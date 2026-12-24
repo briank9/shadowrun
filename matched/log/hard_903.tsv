@@ -1,0 +1,1 @@
+0066a800	60.3	-	316	/O2 /Gy /EHsc /arch:SSE2	unchanged; 80 more loop, Min and accessor forms give the same code; a no-code split at six statements moves the registers (up to 41.9) but never gives 1 in ebx together with remaining in memory

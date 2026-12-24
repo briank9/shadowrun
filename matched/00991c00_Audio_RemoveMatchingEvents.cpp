@@ -1,5 +1,7 @@
-// STATUS: 18.2%
+// STATUS: 97.6% (same size and instructions; in both loops the id passed to Unreg goes through ecx, the original uses eax)
+// DOES: [Audio] Walks the two event lists at 0x38 and 0x58, and removes and frees every event that passes the two optional filters.
 // COMPILER: 1310
+// FLAGS: /O2 /Gy
 // FUNCTION: 00991c00
 
 namespace AK {
@@ -21,11 +23,6 @@ struct Base4_991 {
     virtual void dtor(int flags) = 0;
 };
 
-struct Item991 {
-    int pad0;
-    Base4_991* b4; // placeholder, actually embedded
-};
-
 struct Item991Real {
     int pad0;
     Base4_991* vtbl4;
@@ -42,11 +39,37 @@ struct Node991 {
     Item991Real* item;
 };
 
+struct Iter991 {
+    Node991* pItem;
+    Node991* pPrev;
+    Iter991() {}
+};
+
 struct List991 {
     Node991* head;
     Node991* tail;
     Node991* free;
-    int count;
+    unsigned int count;
+
+    Iter991 Begin() { Iter991 it; it.pItem = head; it.pPrev = 0; return it; }
+    __forceinline Iter991 Erase(Iter991& it) {
+        Iter991 returnedIt;
+        returnedIt.pItem = it.pItem->next;
+        returnedIt.pPrev = it.pPrev;
+        RemoveItem(it.pItem, it.pPrev);
+        return returnedIt;
+    }
+    __forceinline void RemoveItem(Node991* item, Node991* prev) {
+        if (item == head)
+            head = item->next;
+        else
+            prev->next = item->next;
+        if (item == tail)
+            tail = prev;
+        item->next = free;
+        free = item;
+        --count;
+    }
 };
 
 struct Reg995 {
@@ -64,69 +87,16 @@ struct AudioMgr991 {
 
     bool Match(int a1, int id10);
     void Notify(Item991Real* item, int code, int listIdx);
+    __forceinline Iter991 RemoveAndFree(Item991Real* item, List991* list, Iter991 it) {
+        item->sub->vf08();
+        ((Base4_991*)&item->vtbl4)->dtor(1);
+        AK::MemoryMgr::Free(g_pool_1106dd8, item);
+        return list->Erase(it);
+    }
     int Audio_RemoveMatchingEvents(int a1, int a2);
 };
 
 int AudioMgr991::Audio_RemoveMatchingEvents(int a1, int a2) {
-    Node991* cur = list1.head;
-    Node991* prev = 0;
-    while (cur) {
-        Item991Real* item = cur->item;
-        Sub991* sub = item->sub;
-        if ((!a1 || Match(a1, sub->id10)) && (!a2 || item->i34 == a2) && sub->i14 != 0x50100) {
-            Notify(item, 0xd, 0);
-            g_reg_195ae54->Unreg(item->i28);
-            item->sub->vf08();
-            ((Base4_991*)&item->vtbl4)->dtor(1);
-            AK::MemoryMgr::Free(g_pool_1106dd8, item);
-            Node991* next = cur->next;
-            if (cur == list1.head) {
-                list1.head = next;
-            } else {
-                prev->next = cur->next;
-            }
-            if (cur == list1.tail) {
-                list1.tail = prev;
-            }
-            cur->next = list1.free;
-            list1.free = cur;
-            list1.count--;
-            cur = next;
-        } else {
-            prev = cur;
-            cur = cur->next;
-        }
-    }
-
-    cur = list2.head;
-    prev = 0;
-    while (cur) {
-        Item991Real* item = cur->item;
-        Sub991* sub = item->sub;
-        if ((!a1 || Match(a1, sub->id10)) && (!a2 || item->i34 == a2) && sub->i14 != 0x50100) {
-            Notify(item, 0xd, 1);
-            g_reg_195ae54->Unreg(item->i28);
-            item->sub->vf08();
-            ((Base4_991*)&item->vtbl4)->dtor(1);
-            AK::MemoryMgr::Free(g_pool_1106dd8, item);
-            Node991* next = cur->next;
-            if (cur == list2.head) {
-                list2.head = next;
-            } else {
-                prev->next = cur->next;
-            }
-            if (cur == list2.tail) {
-                list2.tail = prev;
-            }
-            cur->next = list2.free;
-            list2.free = cur;
-            list2.count--;
-            cur = next;
-        } else {
-            prev = cur;
-            cur = cur->next;
-        }
-    }
-
+    Iter991 it = list1.Begin(); while (it.pItem) { Item991Real* item = it.pItem->item; Sub991* sub = item->sub; if ((!a1 || Match(a1, sub->id10)) && (!a2 || item->i34 == a2) && sub->i14 != 0x50100) { Notify(item, 0xd, 0); g_reg_195ae54->Unreg(item->i28); it = RemoveAndFree(item, &list1, it); } else { it.pPrev = it.pItem; it.pItem = it.pItem->next; } } it = list2.Begin(); while (it.pItem) { Item991Real* item = it.pItem->item; Sub991* sub = item->sub; if ((!a1 || Match(a1, sub->id10)) && (!a2 || item->i34 == a2) && sub->i14 != 0x50100) { Notify(item, 0xd, 1); g_reg_195ae54->Unreg(item->i28); it = RemoveAndFree(item, &list2, it); } else { it.pPrev = it.pItem; it.pItem = it.pItem->next; } }
     return 1;
 }

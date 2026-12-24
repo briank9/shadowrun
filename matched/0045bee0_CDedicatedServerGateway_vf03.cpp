@@ -1,6 +1,8 @@
-// STATUS: 65.1% every instruction and register is right; only one jump target differs: the null-string branch goes to the h test (short jump, 4 bytes less), in the original straight to return 0
+// STATUS: MATCH
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // DOES: [Network] Handles the buttons of the dedicated server screen: back, join with the typed name, and add or remove the server from the list.
-// NOTE: the dead call Debug_Print(&h) is a no-code knob that keeps h in memory; without it h and the constant 1 take ebx/ebp (21%). The compiler then does not follow the known h == 1
+// FILLER: one test with a compiler barrier in both arms before the first *h = 1 (makes no code). It stops the 1 from being shared, so 1 and h stay out of ebx/ebp
 #include <string.h>
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -98,18 +100,14 @@ struct CDedicatedServerGateway : CSRLogo {
   int vf03(int id, int a, int* h);
 };
 
-void Debug_Print(void*);
 // FUNCTION: 0045bee0
 int CDedicatedServerGateway::vf03(int id, int a, int* h)
 {
   int t = backButton;
-  if (false) Debug_Print(&h);
   if (id == t) {
     XuiSound_LoadBack();
     *h = 0;
-    goto base;
-  }
-  if (g_game->count < 4) {
+  } else if (g_game->count < 4) {
     unsigned idx = g_game->count;
     Entry* e = g_cache.GetOrCreate(&idx);
     if (e != 0) {
@@ -128,6 +126,7 @@ int CDedicatedServerGateway::vf03(int id, int a, int* h)
           e->Add(MakeE16(fa0, fa4, fa8));
           Wrap_ZeroAndInvokeHandle(f94, 0);
         }
+        if (id > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();   // FILLER: keeps the 1 below out of a register
         *h = 1;
       } else if (id == f8c) {
         Xui_PlaySoundAccept();
@@ -135,21 +134,21 @@ int CDedicatedServerGateway::vf03(int id, int a, int* h)
         f1fb = !f1fb;
         f1fd = true;
         *h = 1;
-        return 0;
+
       } else if (id == f90) {
         Xui_PlaySoundAccept();
         e->RemoveMatching(fa0, fa4);
         f1fb = !f1fb;
         f1fd = true;
         *h = 1;
-        goto done;
+
       }
     }
   }
   if (*h == 0) {
-base:
+
     return CSRLogo::vf03(id, a, *h);
   }
-done:
+
   return 0;
 }

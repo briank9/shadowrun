@@ -1,4 +1,5 @@
-// STATUS: 8.1%
+// STATUS: MATCH
+// DOES: [Audio] Copies the current parameter sums and position data of a playing sound into a snapshot, under two locks.
 // FUNCTION: 0x009bdaf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -95,7 +96,6 @@ int SoundCtx::Obj_CopySnapshotLocked(Snapshot* in_pSnap) {
         if ((m_uFlags & 2) == 0) {
             Playback_UpdateStateAndClamp(in_pSnap);
         }
-
         EnterCriticalSection(g_cs3D);
         PosData* pData = &m_pPos->m_data;
         in_pSnap->m_u68 = pData->m_eMode;
@@ -104,35 +104,33 @@ int SoundCtx::Obj_CopySnapshotLocked(Snapshot* in_pSnap) {
         in_pSnap->m_u65 = pData->m_u0a;
 
         switch (pData->m_eMode) {
-            case 2:
-                if (pData->m_bHas44) {
-                    in_pSnap->m_v44 = pData->m_v44;
-                } else {
-                    in_pSnap->m_v44 = g_def44;
-                }
-                if (pData->m_bHas34) {
-                    in_pSnap->m_v34 = pData->m_v34;
-                } else {
-                    in_pSnap->m_v34 = g_def34;
-                }
-                break;
-            case 3:
-                if (pData->m_bHas44) {
-                    in_pSnap->m_v44 = pData->m_v44;
-                } else {
-                    in_pSnap->m_v44 = g_def44;
-                }
+        case 3:
+            if (pData->m_bHas44) {
+                in_pSnap->m_v44 = pData->m_v44;
+            } else {
+                in_pSnap->m_v44 = g_def44;
+            }
+            in_pSnap->m_v34 = pData->m_v34;
+            in_pSnap->m_u54 = pData->m_u50;
+            LeaveCriticalSection(g_cs3D);
+            return eRes;
+        case 2:
+            if (pData->m_bHas44) {
+                in_pSnap->m_v44 = pData->m_v44;
+            } else {
+                in_pSnap->m_v44 = g_def44;
+            }
+            if (pData->m_bHas34) {
                 in_pSnap->m_v34 = pData->m_v34;
-                break;
-            default:
-                return eRes;
+            } else {
+                in_pSnap->m_v34 = g_def34;
+            }
+            in_pSnap->m_u54 = pData->m_u50;
+            LeaveCriticalSection(g_cs3D);
+            return eRes;
         }
-
-        in_pSnap->m_u54 = pData->m_u50;
-        LeaveCriticalSection(g_cs3D);
-    } else {
-        in_pSnap->m_u68 = 1;
+        return eRes;
     }
-
+    in_pSnap->m_u68 = 1;
     return eRes;
 }

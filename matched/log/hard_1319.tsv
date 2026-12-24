@@ -1,0 +1,1 @@
+00991c00	97.6	-	399	/O2 /Gy	was 18.2; flags line was missing; list erase copied from matched 009905f0; left: the id passed to Unreg goes through ecx instead of eax in both loops

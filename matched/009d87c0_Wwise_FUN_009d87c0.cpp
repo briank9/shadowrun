@@ -1,9 +1,10 @@
+// STATUS: MATCH
 // TARGET: 0x009d87c0
 // FUNCTION: 0x009d87c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise_FUN_009d87c0
-// STATUS: 7.6% (insn 79.3%) inline DecodeBlock returning dst; dst copy takes the dead numBlocks slot where the original puts the inner counter there and keeps dst in its own slot (523/528B)
+// DOES: [Audio] Decodes mono IMA ADPCM blocks to 16-bit samples: 64 samples for each block.
 
 extern const short kImaIndexTable[16]; // 0xf656e8
 extern const short kImaStepTable[89];  // 0xf65708
@@ -33,11 +34,11 @@ static __forceinline int NextIndex(int idx, int nibble) {
     return ni;
 }
 
-static __forceinline short* DecodeBlock(const unsigned char* src, short* dst) {
+static __forceinline void DecodeBlock(const unsigned char* src, short*& dst) {
+    const unsigned char* p = src + 4;
     int predictor = *(const short*)src;
     int stepIdx = src[2];
     *dst++ = (short)predictor;
-    const unsigned char* p = src + 4;
     for (int i = 31; i != 0; --i) {
         unsigned char b = *p++;
         int n = b & 0xf;
@@ -49,15 +50,15 @@ static __forceinline short* DecodeBlock(const unsigned char* src, short* dst) {
         stepIdx = NextIndex(idx1, n);
         *dst++ = (short)predictor;
     }
-    int n = *p & 0xf;
-    predictor = Clamp16(predictor + Diff(n, kImaStepTable[stepIdx]));
+    int m = *p & 0xf;
+    predictor = Clamp16(predictor + Diff(m, kImaStepTable[stepIdx]));
     *dst++ = (short)predictor;
-    return dst;
 }
 
 bool Wwise_FUN_009d87c0(const unsigned char* src, short* dst, int numBlocks, int blockAlign) {
+    short* out = dst;
     while (numBlocks != 0) {
-        dst = DecodeBlock(src, dst);
+        DecodeBlock(src, out);
         src += blockAlign;
         --numBlocks;
     }
