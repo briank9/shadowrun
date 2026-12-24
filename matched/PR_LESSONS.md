@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2675: Match 4 small functions (19 hard batches)
+
+- How a product is grouped decides which fields are cached: `x + sx*sy*z + sx*y` reads `sx` from memory twice and frees a register, `(sy*z + y)*sx + x` keeps it in one (005d9920).
+- An extra `lea` of `&next->next` reused by the inlined unlink, plus one loop-alignment byte -> a null test on the iterator before the step, `if (n) n = n->next;` (0069d700).
+- eax/ecx rotated around a field used in two arms -> a by-value getter in each arm, no shared local (00421e70).
+- `this` and a pointer parameter copied in the wrong order -> pass the pointer as a one-member by-value class (0093d100).
+- `return a == b ? obj : 0` and `if (a == b)` give the same code; `if (a != b) return 0` moves the null arm (0086e480).
+- `mov r,[m]; and r,0ffffh` instead of `movzx` -> a volatile read masked in a second statement (00489700).
+- `memcmp() == 0` with a bool result compiles to `test; sete`; an int result adds a zeroed register (00660d60).
+- 0048ae10: the header read as `*(p - 5)` instead of `*(hdr - 4)` gives the original address form, but changes which value is spilled.
+
 ## PR 2674: Match 9 functions, improve 1 (19 hard batches)
 
 - An unrotated loop with a byte-offset counter and `begin` hoisted out -> a real `std::vector` (`_SECURE_SCL 0`, `/MD`): `for (int i = 0; i < (int)v.size(); ++i) v[i]`.

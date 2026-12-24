@@ -1519,3 +1519,17 @@ hard_1517	004b5ca0	Hash_RotateSumBytes	72	43.8%, 5 tries
 hard_1518	00461880	Table_FindSlotIndex	30	18.9%, 5 tries; as listed (30 bytes); 100% over the real 159 bytes, see NOTE
 hard_1519	0046189e	Table_FindEntryIndex	129	8.5%, 5 tries; function was split at 0046189e after the key check in 00461880, includes full entry
 hard_1520	00891640	Obj_UpdateAttackState	896	83.1%, 6 tries; full length; only the two-instruction block amount = 1 sits before the empty-budget branch instead of after it
+hard_1521	00771390	Target_InRangeCheck	465	81.7%, improved from 53.3, 5 tries; only the second Len2 is off: the original adds x*x first, ours y*y (three instructions)
+hard_1522	007d5a60	Wrap_007b5230	424	56.6%, 3 tries; loop shape right (Inc result kept in esi across the vcall); handle Get folds [esi+0x10] where the original uses lea eax,[esi+0x10] + xor esi,esi zero
+hard_1523	005913a0	FUN_005913a0	203	88.2%, 4 tries; only scratch registers in the two delete[] blocks (ecx/edx/eax rotated by one)
+hard_1524	00489700	Mapping_EnterAndRemap	255	80.4%, 4 tries; unneeded volatile removed; original keeps data in eax and pushes data/size/flags before the blk branch (dword load + and 0xffff); ours narrows to movzx and reloads data per branch
+hard_1525	00660d60	Str_CompareBytes8	158	80.2%, 4 tries; memcmp intrinsic body exact; tail keeps the -1/0/1 result in eax (orig ecx) and sete cl+mov vs orig xor eax/sete al
+hard_1526	005d9f20	FUN_005d9f20	469	39.2%, 4 tries; insn ~64%) third arg is an oriented box -> AABB ctor 0x4e5c50 (mn/mx), GetOrDefault(&hi,&lo) on arr[g->id]; left: original loads g->sy then g->sxz once with movaps copies + cvtss2sd, ours reloads/cvtps2pd (13 bytes short)
+hard_1527	0046b9c0	Class_InitLockBuckets	264	98.1%, 5 tries; left: dead high-half load goes to eax (orig edi), so the next entries reload uses edx instead of eax
+hard_1528	0048ae10	Heap_FreeBlock	499	95.8%, 5 tries; small path exact; flags byte is volatile (original keeps it in al and reloads only on the report path) and big path addresses the header via hdr (ebx-4) instead of p (edi-5); non-volatile c makes c take bl (p-5) or this/hdr swap ebx/ebp (hdr-4)
+hard_1529	008632d0	Bits_ComputeRangeSet	186	70.5%, 5 tries; same instructions; left: the masked value and the loaded limit sit in ecx/eax instead of eax/ecx
+hard_1530	00656750	Netlib::KeyPair::ctor_dtor	510	49.3%, 5 tries; Immediate trunk 4 instead of lea and register store shifts the rest by one byte, flag stores reordered.
+hard_1531	0086e480	sr::TreeOfLife::vf37	516	93.6%, 6 tries; unneeded volatile removed; 516/516 bytes, second handle test branches reversed and ebx cleared before dispatcher lookup instead of in event setup
+hard_1532	004e0f40	Sound_PostEventWithMaterial	297	89.6%, 6 tries; same size and code, only the load of obj into ebx sits above the first call instead of at its first use
+hard_1533	007a6640	Obj_InitTrackingState	52	76.9%, 6 tries; store order of f94/f98 and where -1 is loaded differ; original keeps param in esi (push esi), ours uses a plain eax copy
+hard_1534	00603e70	std::bad_alloc::ctor_dtor	413	73.4%, 6 tries; GetCost takes (const unsigned& id, const Src* const& src) -> right length; still this/src esi<->edi swapped, id hoisted to ebp at entry (orig reloads it per call path), vcall paths merged A+B instead of B+C
