@@ -210,6 +210,7 @@ long list of compiler lessons learned so far). The loop per function:
     python3 -I tools/match/info.py <address>            # original assembly (the truth) + Ghidra's C guess
     # write matched/<address>_<name>.cpp  (with `// FUNCTION: <address>` right before the function)
     python3 -I tools/match/check.py matched/<file>.cpp  # compiles with VS2005, scores, shows a side-by-side diff
+    python3 -I tools/match/constcheck.py matched/<file>.cpp  # for a match: are the numbers and texts right too?
 
 Repeat until `MATCH` or the compile budget runs out (BULK RULES / PILOT RULES in INSTRUCTIONS.md), put
 `// STATUS: MATCH` (or `// STATUS: 87.5% <what differs>`) at the top, and append the log line to
@@ -309,6 +310,9 @@ None of them is a reason to stop, to edit `tools/`, or to worry that your work w
 - **Functions that only match with whole-program optimisation (LTCG)** - e.g. a constructor whose EH frame has no
   state stores at all, or code where every temp register is rotated by one. `ltcg.py` can try, but if it does not
   get there, log the best score and move on.
+- **The PR check says WRONG CONSTANTS** - the code matches, but a number or text in the data differs from the game
+  (`1.2` where the game has `1.2f`, or a stand-in text). `check.py` cannot see that. Correct the value shown as
+  `original` and run `constcheck.py` on the file again.
 - **`check.py` says MATCH for you, but your PR is rejected for that function** - you are probably compiling with VS2005
   RTM while the project uses SP1 (see section 1). Most functions come out the same with both, but not all. Switch to
   SP1 and check again.

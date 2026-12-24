@@ -11,6 +11,8 @@ Rules (exit 1 if any fails):
   3. no file for an address that main already has at 100% gets replaced by a worse one
      (including the files with the marked Havok timer, listed in docs/havok_timer_matches.tsv)
   4. no inline assembly except that marked timer, written exactly as in asmrule.py
+  5. a match must not bring in a wrong constant or text (constcheck.py): `1.2` against `1.2f` gives the same code but
+     another value in the data, which the byte score cannot see
 Partial files (`// STATUS: 87.5% ...`) are allowed; they are scored and listed.
 """
 import csv, io, os, re, shutil, subprocess, sys, tempfile, time
@@ -21,6 +23,14 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from check import check     # noqa: E402
 import asmrule              # noqa: E402
+
+def wrong_constants(path):
+    """the CONST lines of constcheck.py for one file, without the offset (it can move)"""
+    t = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'constcheck.py'), path], capture_output=True, text=True,
+                       errors='replace', stdin=subprocess.DEVNULL, cwd=ROOT).stdout
+    if 'constants OK' not in t and not re.search(r'(?m)^CONST ', t):
+        return None                             # it could not be checked (compile error in between, say)
+    return [re.sub(r' \+0x[0-9a-f]+ ', ' ', l) for l in t.splitlines() if l.startswith('CONST ')]
 
 ALLOWED = re.compile(r'^matched/([0-9a-f]{8}_[A-Za-z0-9_]+\.(cpp|c)|log/[A-Za-z0-9_]+\.tsv|claims\.tsv)$')
 
@@ -59,6 +69,8 @@ def main():
     # one folder per run: two branches with the same file must never see each other's version
     tmpdir = tempfile.mkdtemp(prefix='verify_', dir=os.path.join(ROOT, 'matched', 'scratch'))
 
+    constants, unchecked = {}, []
+
     def one(path):
         local = os.path.join(tmpdir, os.path.basename(path))
         open(local, 'w').write(git('show', f'{ref}:{path}'))
@@ -68,6 +80,18 @@ def main():
             os.remove(local)
             return path, claims_match, [(int(os.path.basename(path)[:8], 16), 'INLINE ASM', None, 0.0, 0, 0)]
         res = check(local, quiet=True)
+        if claims_match and res and all(x[3] == 100.0 for x in res):
+            wrong = wrong_constants(local)
+            if wrong is None: wrong = wrong_constants(local)
+            if wrong:                           # only what this branch adds, not what main has already
+                try:
+                    open(local, 'w').write(git('show', f'origin/main:{path}'))
+                    old = wrong_constants(local) or []
+                except subprocess.CalledProcessError:
+                    old = []
+                wrong = [w for w in wrong if w not in old]
+            if wrong is None: unchecked.append(path)
+            elif wrong: constants[path] = wrong
         os.remove(local)
         return path, claims_match, res
 
@@ -99,6 +123,16 @@ def main():
         print('(any variable name; not on one line, not inside a macro):\n')
         print('    // INLINE ASM: Havok timer\n    __asm {\n        rdtsc\n        mov dword ptr [ticks], eax\n    }\n')
         print('If this is the Havok timer, change it to that form and check again. Anything else has to be written in C++.')
+    if constants:
+        ok = False
+        print('\nWRONG CONSTANTS: the code matches, but these values differ from the game (see 5. at the top of this file):')
+        for path in sorted(constants):
+            print('   ', os.path.basename(path))
+            for w in constants[path]: print('       ', w)
+        print('Often a float is written as a double or the other way round (1.2 and 1.2f). Correct the value and check again:')
+        print('    python3 -I tools/match/constcheck.py matched/<file>.cpp')
+    for path in unchecked:
+        print('constants not checked:', path)
     print(f'\n{len(srcs)} source files, {n_match} byte-identical functions')
     print('VERIFIED - ok to merge' if ok else 'REJECT - fix the lines marked above')
     sys.exit(0 if ok else 1)
