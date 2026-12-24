@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates all render targets for a screen size and picks picture formats and edge smoothing that the graphics card supports.
+// NAME: sr::srRenderTargetManager::CreateTargets
 #include <math.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

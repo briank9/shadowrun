@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Creates an array of 8-byte entries as a copy of another one.
+// NAME: Array8_CopyConstruct_00737f60
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

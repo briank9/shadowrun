@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Sets the switches for network debug output: first all off, then a few on.
+// NAME: NetDebug_SetDefaultSwitches
 void w_memset(int value);
 void Global_FillBytePair(unsigned char value);
 void List_SetFlagAll(unsigned char value);

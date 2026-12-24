@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 64-byte records.
+// NAME: Array64_CopyFrom_0072aa30
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

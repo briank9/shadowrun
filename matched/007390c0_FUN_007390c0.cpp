@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Creates the search for private matches, not yet started and without a player.
+// NAME: PrivateMatchSearch_Construct
 extern char g_ref_10_0;
 struct S {
     char f_0;

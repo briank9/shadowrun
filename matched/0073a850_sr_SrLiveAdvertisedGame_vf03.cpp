@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out how well a found match suits the player, by the rules of the current search round.
+// NAME: sr::SrLiveAdvertisedGame::ComputeDesirability
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;

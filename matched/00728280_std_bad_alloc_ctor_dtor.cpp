@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] Creates the pictures and cameras for character shadows, as many as the settings ask for.
+// NAME: Shadow_CreateCanvases
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

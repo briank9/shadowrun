@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Opens a movie file with its sound track and prepares it for playing.
+// NAME: MoviePlayer_Open
 // Video_OpenBinkMovie (0x7323b0): resolves the movie path, opens it with Bink and registers frame buffers.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) int __stdcall IsWindowVisible(void* hwnd);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the answer of a match server to a connection test, with the state of the match.
+// NAME: sr::SrLiveAdvertisedGame::OnQosResponse
 extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
 
 void LogLock();     // 0x471d60

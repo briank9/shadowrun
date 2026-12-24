@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Marks which local players have a voice chat setting of the first kind for another player.
+// NAME: sr::srVoiceManager::GetListenerMask
 struct Identity { bool Equals(const Identity &); };
 struct Player { char pad[0x128]; Identity id; };
 struct Manager { Player *Find(const int &); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the manager of the render targets of the game; the game does not seem to use this copy.
+// NAME: sr::srRenderTargetManager::srRenderTargetManager
 extern char srRenderTargetManager_vftable;
 
 struct BaseManager {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] Deletes all pictures and cameras for character shadows.
+// NAME: Shadow_DestroyCanvases
 #include <new>
 struct HeapTag { int x; };
 extern HeapTag g_allocDesc;                           // 0x011e86e0

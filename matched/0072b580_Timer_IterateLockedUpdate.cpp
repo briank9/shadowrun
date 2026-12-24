@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Mixes all running picture effects of the camera into the colour settings of the frame.
+// NAME: sr::srMultipassCamera::BlendTonemapEvents
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

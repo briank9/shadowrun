@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Tells whether the statistics screen is the active menu screen and no other one is being loaded.
+// NAME: StatsScreen_IsActive
 struct NetSession {
     virtual void v0();
     virtual void v1();

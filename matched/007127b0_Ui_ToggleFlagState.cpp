@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Draws the menus for one frame, unless a movie is playing or the menus are switched off.
+// NAME: sr::srApplication::RenderMenus
 struct Ui;
 struct Mgr { char pad[0x68]; Ui* f68; void f41ff40(); void f41ff30(); void f423340(); };
 extern Mgr* g_mgr;

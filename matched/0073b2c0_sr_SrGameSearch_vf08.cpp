@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the entry for a match from a search result and gives it a name.
+// NAME: sr::SrGameSearch::CreateNamedAdvertisedGame
 // sr::SrGameSearch::vf08: p = new SrLiveAdvertisedGame(a, b); p->vf04(b); p->Set(c); return p;
 namespace std {
 class exception {

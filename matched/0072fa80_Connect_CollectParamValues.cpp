@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Rendering] Returns the list of drawing resources that the settings of the game name under a number, and loads them.
+// NAME: sr::srConfig::GetResourceList
 // FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only raises the register priority of k.
 // FUNCTION: 0072fa80
 // Connect_CollectParamValues: finds the slot of id, then resolves each key of that slot into its value list.

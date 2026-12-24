@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the manager of the screens that are open during a match.
+// NAME: sr::XUIHudManager::~XUIHudManager
 // sr::XUIHudManager::~XUIHudManager (virtual dtor body). EH map (FuncInfo 0x10728fc): state 0 = base (0x49bbb0),
 // 1 = vec at +0x40 (0x734f70), 2 = vec at +0x50 (0x57bcc0), 3 = array at +0x60 (0x4e62d0); body clears +0x70, delete[] +0x68.
 extern void* g_heap;                                  // 0x011e86d8

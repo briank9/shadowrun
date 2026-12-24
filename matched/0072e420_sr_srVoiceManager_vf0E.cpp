@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sends the voice of a player on to the other machines in the match whose players may hear it.
+// NAME: sr::srVoiceManager::RouteVoice
 struct Sub { bool Check(void* key); };          // 0x4e9f90
 struct Entry { char pad_0[0x128]; Sub sub; };
 struct Pool { Entry* FindMatchingEntry(void* o); };   // 0x4ec4e0

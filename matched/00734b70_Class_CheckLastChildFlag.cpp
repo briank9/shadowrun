@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Asks the top screen that is open during a match for one of its flags.
+// NAME: sr::XUIHudManager::GetTopScreenFlag
 #define _SECURE_SCL 0
 #include <vector>
 struct Child {

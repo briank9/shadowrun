@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the manager of the render targets of the game and frees all of them.
+// NAME: sr::srRenderTargetManager::~srRenderTargetManager
 struct Base {
     virtual void update();
     virtual ~Base();

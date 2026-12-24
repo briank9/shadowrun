@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Opens the pause menu for a player, or closes it when it is already open; in single-player games this also stops or continues the game.
+// NAME: sr::XUIHudManager::TogglePauseMenu
 #define _SECURE_SCL 0
 #include <vector>
 struct TagA { int v; TagA(int x) : v(x) {} TagA(const TagA& o) : v(o.v) {} };

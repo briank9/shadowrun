@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Deletes the textures for the pictures of a movie.
+// NAME: MoviePlayer_ReleaseTextures
 // Loop body written with repeated slots[i].q.x expressions (a Quad& reference or inline Clear() picks a different IV base).
 struct RefObj { virtual ~RefObj(); };
 

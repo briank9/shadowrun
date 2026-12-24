@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes an array of 64-byte records (the size of a matrix); the old contents are lost.
+// NAME: Array64_Reset_0072a560
 // FUNCTION: 0072a560
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

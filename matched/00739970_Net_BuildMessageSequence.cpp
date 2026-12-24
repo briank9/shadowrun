@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the conditions of a quick match search, such as skill range, number of players and maps.
+// NAME: QuickMatch_BuildSearchProperties
 struct XUSER_DATA {
     unsigned char type;
     union {

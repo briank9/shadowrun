@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Saves the manager of the in-match screens with its lists of texts and ids to a file.
+// NAME: sr::XUIHudManager::Write
 // sr::XUIHudManager::vf02: serialise: base-class part (thiscall on this), a count + that many wide strings (+0x58), then a count +
 // that many 8-byte records (+0x60), through the stream's virtual Write (slot 7).
 struct Stream {

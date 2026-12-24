@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Tells whether an object is on the list of one of the shadow pictures.
+// NAME: Shadow_IsObjectInAnyCanvas
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

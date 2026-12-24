@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 161/161 bytes)
 // FUNCTION: 0x0072ab90
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies an array of 64-byte records, unless it is the same array.
+// NAME: Array64_Assign_0072ab90
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

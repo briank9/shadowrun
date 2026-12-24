@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Rates a found match in the second round of a quick match search by connection, player skill and number of players.
+// NAME: QuickMatch_RateGamePassTwo
 #include <math.h>
 struct LogObj {
   char pad_0[9];

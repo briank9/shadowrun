@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Rates a found match in the first round of a quick match search: only fast connections count, and full matches are preferred.
+// NAME: QuickMatch_RateGamePassOne
 struct LogObj {
   char pad_0[9];
   char f9;

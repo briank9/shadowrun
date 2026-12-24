@@ -1,5 +1,7 @@
 // STATUS: MATCH (Array<E8>::Assign2 twin of 00455c10)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Fills an array of 8-byte entries with a copy of a given list.
+// NAME: Array8_AssignRange_00737850
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

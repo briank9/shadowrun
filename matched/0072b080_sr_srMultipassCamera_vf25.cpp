@@ -1,4 +1,6 @@
 // STATUS: MATCH game Vec shape (Reserve(n, const int& keep) + int cap = arr.capacity; ResizeKeep(n, int keep) with early return) fixed EBP/EDI; lock+iterator in one local struct LG fixed the slots, the lock ctor also stores the CS pointer into the iterator slot (original dead store)
+// DOES: [Camera] Copies the camera into the state for drawing the frame, with its picture effects and the light projection data.
+// NAME: sr::srMultipassCamera::CopyToFrameState
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

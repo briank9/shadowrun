@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns one of the resources for drawing that are named in the settings resource of the game, and loads it when it is not there.
+// NAME: sr::srConfig::GetResource178
 // Connect_RefreshHandle178: re-resolve the handle at +0x178 by key (+0x108) when the table entry is stale; returns the object
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

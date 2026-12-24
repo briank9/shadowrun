@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Creates the two graphics objects that the movie player draws with, and gives up when one fails.
+// NAME: MoviePlayer_CreateDrawResources
 struct Service {
     #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define SLOT16(n) SLOT4(n##A) SLOT4(n##B) SLOT4(n##C) SLOT4(n##D)

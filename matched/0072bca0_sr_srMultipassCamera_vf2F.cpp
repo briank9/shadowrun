@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Starts a picture effect (colour or brightness change) on the camera, unless it is already running.
+// NAME: sr::srMultipassCamera::AddTonemapEvent
 struct Section { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(Section *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(Section *);

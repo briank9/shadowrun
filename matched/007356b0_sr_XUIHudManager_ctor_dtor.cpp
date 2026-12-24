@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the manager of the screens that are open during a match.
+// NAME: sr::XUIHudManager::XUIHudManager
 // sr::XUIHudManager::ctor_dtor: constructor. Base ctor with the argument, vtable, two std::vector members (at 0x40 and
 // 0x70: inline zeroing ctors, dtors give the EH frame without state stores), zeroed fields, sets the global singleton.
 #include <vector>

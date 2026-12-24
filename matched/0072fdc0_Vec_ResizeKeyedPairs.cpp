@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes an array of lists with 8-byte entries and keeps the old contents.
+// NAME: ListOfArray8_Resize
 // Vec_ResizeKeyedPairs: Array<Array<E8>>::Resize(n, keep) - game custom array template.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0

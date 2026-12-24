@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr96; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Fills an array of 64-byte records with a copy of a given list.
+// NAME: Array64_AssignRange_0072a820
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

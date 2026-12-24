@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Input] Sets the profile option that swaps two buttons in the control settings of a player.
+// NAME: PlayerProfiles_SetSwapOption
 void __stdcall F736b60_737010(struct Ent737010*);
 struct Ent737010 {
     char pad_0[0x3a];

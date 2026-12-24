@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Destroys the settings resource of the game.
+// NAME: sr::srConfig::~srConfig
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void __stdcall Mem_FreeIfSet(void* p);

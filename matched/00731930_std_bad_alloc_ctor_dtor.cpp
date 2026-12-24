@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Creates the movie player of the game.
+// NAME: MoviePlayer_CreateGlobal
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
 extern void* g_heap;

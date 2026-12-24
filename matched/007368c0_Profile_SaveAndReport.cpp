@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Saves the settings of a player to the LIVE profile and writes failures to the log.
+// NAME: PlayerProfiles_SaveToLive
 // Profile_SaveAndReport: writes the profile (serialized into a title-specific setting) with
 // XUserWriteProfileSettings, or, while a write is pending, polls the overlapped result and logs failures.
 #include <string.h>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Divides the screen for one to four players and sets the viewing angle for each part.
+// NAME: SplitScreen_SetLayout
 struct Slot {
     char pad[0x40];
     float fov, aspect;

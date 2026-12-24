@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Registers the network messages of the game with their names and handlers.
 typedef void MsgHandler(unsigned id, int a, int b, int c);
 extern MsgHandler* g_msgHandlers[256]; // 0x01278438
 extern const char* g_msgNames[256];    // 0x01278038

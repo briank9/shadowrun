@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Marks the settings of a player as changed and puts them to use: sound volumes and controls.
+// NAME: PlayerProfiles_ApplySettings
 struct Settings {
     char pad_0[0x18];
     int f18, f1c, f20, f24, f28, f2c, f30, f34;

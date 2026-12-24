@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server opens more places in the match (8, 12, then 16 players) when the match is full.
+// NAME: Session_GrowPlayerLimit
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 int Rand_NextWord();                       // 0x487f60

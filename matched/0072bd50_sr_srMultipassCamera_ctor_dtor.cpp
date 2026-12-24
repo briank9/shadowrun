@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates the camera of the game with three drawing passes and all picture effects switched on.
+// NAME: sr::srMultipassCamera::srMultipassCamera
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" void* __cdecl memset(void* d, int c, unsigned int n);

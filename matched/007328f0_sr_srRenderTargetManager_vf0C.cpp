@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Works out the sizes of five smaller copies of the picture from the size of a render target.
+// NAME: sr::srRenderTargetManager::UpdateScaledSizes
 struct Dim { int pad[2]; int w; int h; };
 struct Elem { int pad[6]; Dim d; int pad2[10]; };
 struct Scaler {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Removes the handlers and names of the network messages of the game.
+// NAME: Msg_UnregisterNetworkMessages
 extern int g_blkA[256];   // 0x1278490
 extern int g_blkB[256];   // 0x1278090
 extern int g_blkC[256];   // 0x1277c90

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server to put a local player on another team.
+// NAME: Net_RequestTeamChange
 namespace PCNetwork {
 struct TeamValue {
     int id;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Rates a found match in the third round of a quick match search, where slower connections are allowed too.
+// NAME: QuickMatch_RateGamePassThree
 #include <math.h>
 struct LogObj {
   char pad_0[9];

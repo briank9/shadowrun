@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stops the search for a quick match.
+// NAME: QuickMatch_StopSearch
 struct LogObj {
   char pad_0[9];
   char f9;

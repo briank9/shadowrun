@@ -1,4 +1,6 @@
 // STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
+// DOES: [Core] Adds a 48-byte record to the end of a list and returns its index.
+// NAME: Array48_Add_00728c10
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

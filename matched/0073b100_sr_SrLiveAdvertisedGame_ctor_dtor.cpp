@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the entry for a match found in a search, with all values unknown.
+// NAME: sr::SrLiveAdvertisedGame::SrLiveAdvertisedGame
 namespace Netlib {
 struct KeyPair {
     KeyPair(int a, int b);

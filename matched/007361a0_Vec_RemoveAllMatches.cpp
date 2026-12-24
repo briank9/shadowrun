@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Puts a screen on top of the screens open during a match.
+// NAME: sr::XUIHudManager::BringToTop
 // Erases every occurrence of p from the vector at +0x40, push_backs p, then calls a member (0x734cc0).
 #define _SECURE_SCL 0
 #include <vector>

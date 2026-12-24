@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Waits until it is time for the next picture of the movie.
+// NAME: MoviePlayer_WaitForFrame
 int __stdcall BinkWait_Ext(int h);
 
 struct BinkObj {

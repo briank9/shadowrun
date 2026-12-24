@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Finds an entry of a list by its name.
 struct String { const wchar_t* data; };
 bool Ustr_Compare(const String& name, const wchar_t* key);
 

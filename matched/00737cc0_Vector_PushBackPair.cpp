@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Adds an 8-byte entry to the end of an array.
+// NAME: Array8_Append_00737cc0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

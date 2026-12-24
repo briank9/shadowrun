@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 007391b0
+// DOES: [Network] Stops the search for private matches.
+// NAME: PrivateMatchSearch_Stop
 struct LogObj {
   char pad_0[9];
   char f9;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets a drawing area that is a given border smaller than the picture and switches it on when enough space is left.
+// NAME: Viewport_SetInsetArea
 struct Ctx {
     char p0[0x18c];
     int m18c;

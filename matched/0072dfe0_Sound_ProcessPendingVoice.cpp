@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server takes the next waiting player into the match, one at a time.
+// NAME: Net_AdmitNextWaitingPlayer
 void __cdecl Net_LockEnter();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();   // 0x631560
 

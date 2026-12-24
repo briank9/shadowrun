@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs the search for private matches and stops it when the player is in a match.
+// NAME: PrivateMatchSearch_Update
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;

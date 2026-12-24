@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes an array of 8-byte entries; the old contents are lost.
+// NAME: Array8_Reset_00736bc0
 // FUNCTION: 00736bc0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

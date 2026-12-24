@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Frees one render target, or all of them.
+// NAME: sr::srRenderTargetManager::ReleaseTargets
 namespace Elemental {
 struct RenderTargetManager {
     char pad_0[0x30];

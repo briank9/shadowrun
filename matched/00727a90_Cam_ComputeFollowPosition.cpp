@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Places the camera that draws the shadow of a character: along the light direction, but never too flat.
+// NAME: ShadowCamera_PlaceForBiped
 #include <math.h>
 
 extern const float g_zero, g_one, g_pi, g_piOver6;

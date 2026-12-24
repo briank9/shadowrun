@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the number of entries of a table that keeps a list of 8-byte entries for each number.
+// NAME: KeyedArray8Table_SetCount
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0
 extern void* g_heap;                                    // 0x011e86d8

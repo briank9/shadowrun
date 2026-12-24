@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes all finished screens off the list of screens open during a match and activates the one below.
+// NAME: sr::XUIHudManager::RemoveFinishedScreens
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void *, unsigned, const void *, unsigned);
 
 struct Entry {

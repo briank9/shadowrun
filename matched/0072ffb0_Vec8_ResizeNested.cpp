@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes an array of lists with 4-byte entries and keeps the old contents.
+// NAME: ListOfDwordArray_Resize
 // Vec8_ResizeNested: Array<Array<E4>>::Resize(n, keep) - game custom array template.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0

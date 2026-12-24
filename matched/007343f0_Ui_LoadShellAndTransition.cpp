@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the pause menu for a player, or switches it to that player with an animation.
+// NAME: PauseMenu_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

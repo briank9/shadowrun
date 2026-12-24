@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the smartlink screen for a player, or switches it to that player with an animation.
+// NAME: SmartlinkScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

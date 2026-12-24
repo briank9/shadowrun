@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Works out the colour and brightness settings of the frame; parts that are switched off get neutral values, and the picture can be made grey.
+// NAME: sr::srMultipassCamera::GetTonemapParameters
 extern const float g_zero;                  // 0xf1b18c
 extern const float g_one;                   // 0xf1b190
 struct Vec3 {

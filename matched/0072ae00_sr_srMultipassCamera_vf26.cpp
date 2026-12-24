@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Camera] Copies the current light projection data into the camera state of the frame.
+// NAME: sr::srMultipassCamera::CopyLightProjections
 // FUNCTION: 0072ae00 ?vf26@srMultipassCamera@@QAEXH@Z
 extern "C" void* __cdecl operator new[](unsigned size, void* tag);
 extern char g_bad_alloc_tag[];

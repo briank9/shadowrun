@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Destroys the camera of the game with its list of picture effects.
+// NAME: sr::srMultipassCamera::~srMultipassCamera
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 
 namespace Elemental {

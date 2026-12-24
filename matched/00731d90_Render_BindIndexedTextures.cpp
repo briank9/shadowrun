@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Sets the textures of the current movie picture for drawing.
+// NAME: MoviePlayer_BindTextures
 struct ITex {
   virtual void __stdcall v00(); virtual void __stdcall v01(); virtual void __stdcall v02(); virtual void __stdcall v03();
   virtual void __stdcall v04(); virtual void __stdcall v05(); virtual void __stdcall v06(); virtual void __stdcall v07();

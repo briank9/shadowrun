@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Closes the movie and frees its file, textures and shaders.
+// NAME: MoviePlayer_Close
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern "C" void __stdcall BinkClose(void*);
 struct Manager {

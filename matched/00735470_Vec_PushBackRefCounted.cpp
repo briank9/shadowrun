@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr6; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Adds a text to the end of a list and returns its index.
+// NAME: StringList_Add_00735470
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

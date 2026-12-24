@@ -1,4 +1,6 @@
 // STATUS: MATCH (built with tools/match/ltcg.py: the original is LTCG; ScreenStack::Count/Top are out-of-line here and inlined at link time, which keeps the size() recompute and the first-null retest)
+// DOES: [Menus] Activates the top screen of those open during a match; when none is left, the menu is closed.
+// NAME: sr::XUIHudManager::ActivateTopScreen
 #define _SECURE_SCL 0
 #include <vector>
 struct Screen;

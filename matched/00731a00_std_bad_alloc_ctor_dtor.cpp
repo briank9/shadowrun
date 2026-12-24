@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a texture for movie pictures and returns its memory address and size.
+// NAME: MovieTexture_Create
 // Creates a DXTexture (class operator new = TLS heap + bad_alloc), optionally locks level 0 and returns bits/pitch/size.
 namespace std {
 class exception {

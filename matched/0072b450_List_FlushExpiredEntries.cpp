@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Moves the picture effects of the camera (colour and brightness changes) forward in time and removes finished ones.
+// NAME: sr::srMultipassCamera::UpdateTonemapEvents
 // NOTE: the barrier in both arms of `if (p)` in EraseAt makes no code; it only keeps the compiler from sharing &p->prev.
 #define _SECURE_SCL 0
 #include <list>

@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00734d50)
+// DOES: [HUD] Tells the smartlink screen, when it is on top, whether the crosshair is on a team mate.
+// NAME: XUIHudManager_SetSmartlinkOnTeammate_00734740
 #define _SECURE_SCL 0
 #include <vector>
 

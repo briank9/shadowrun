@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Takes a closed screen off the list of screens open during a match and activates the one below.
+// NAME: sr::XUIHudManager::RemoveScreen
 #define _SECURE_SCL 0
 #include <vector>
 struct Queue {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Loads one part of a ready-made control layout into the button assignments of a player.
+// NAME: PlayerProfiles_ApplyLayoutPartA
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

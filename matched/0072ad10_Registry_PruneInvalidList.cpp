@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 004ec980
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Counts the objects of a list that still exist and removes the others from it.
+// NAME: HandleList_CountValid
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Passes a render target number on to a more general function of the manager, with an option that depends on a setting.
+// NAME: sr::srRenderTargetManager::ApplyWithDefaultOption
 namespace sr {
 struct RTSub {
     char pad_0[0xa4];

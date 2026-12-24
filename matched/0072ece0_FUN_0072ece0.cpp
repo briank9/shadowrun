@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes an array of 4-byte values that start at zero and keeps the old contents.
+// NAME: ZeroedDwordArray_Resize_0072ece0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Creates the movie player, with no movie open.
+// NAME: MoviePlayer_Construct
 // Constructor (returns this): plain field stores in body order.
 struct Obj {
   int f_0;

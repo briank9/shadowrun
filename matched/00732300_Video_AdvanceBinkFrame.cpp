@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Shows the next picture of the movie and skips pictures when it is late; reports when the movie is over.
+// NAME: MoviePlayer_ShowNextFrame
 struct Bink {
     unsigned width, height, frames, current;
 };

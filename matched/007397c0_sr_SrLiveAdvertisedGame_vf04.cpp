@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over a search result and reads the state of that match from it.
+// NAME: sr::SrLiveAdvertisedGame::ReadSearchResult
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;

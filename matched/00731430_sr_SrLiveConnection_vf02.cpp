@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the state of a match from the data that its server sends in answer to a connection test.
+// NAME: sr::SrLiveConnection::ReadGameStatus
 extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
 
 struct LiveState {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Checks whether the clock of this machine runs faster or slower than that of the server; it corrects the speed, writes it to the log and can end the connection of cheaters.
 // FILLER: no-code knob: J_() (x ? x : x) on the game client pointer, for register choice.
 void __cdecl Net_LockEnter();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();   // 0x631560

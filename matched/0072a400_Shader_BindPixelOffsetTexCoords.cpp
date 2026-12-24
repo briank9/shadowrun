@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives a full-screen shader the size of one pixel and the part of the texture to use.
 #define V5(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4();
 #define V16(a) V5(a##a) V5(a##b) V5(a##c) virtual void a##d();
 

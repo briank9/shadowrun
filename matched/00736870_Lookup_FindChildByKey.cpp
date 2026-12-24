@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the entry of a list that has the same 8-byte id as a given object.
+// NAME: List_FindByObjectId
 struct Key {
     int a, b;
     bool Equals(const Key* other) const {

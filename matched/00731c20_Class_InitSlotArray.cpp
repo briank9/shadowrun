@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Creates the textures for the pictures of a movie: brightness, two colour parts and transparency.
+// NAME: MoviePlayer_CreateTextures
 struct Desc { int a, b; };
 
 struct OutSlot {

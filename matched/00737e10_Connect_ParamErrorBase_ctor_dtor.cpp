@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Loads the default player profiles and the list of achievements.
+// NAME: PlayerProfiles_LoadDefaults
 // Connect::ParamErrorBase::ctor_dtor (0x737e10): loads the player profiles and (unless a flag is set) the
 // achievements data with one shared ErrorLog local.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();

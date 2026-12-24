@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds up the network traffic of the players once per second.
+// NAME: NetTraffic_UpdateStatistics
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern void* g_heap;

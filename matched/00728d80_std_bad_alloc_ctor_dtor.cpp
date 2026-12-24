@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Lights] Notes for every part of the level which character shadows reach it in this frame.
+// NAME: sr::srLightManager::UpdateShadowSectors
 #include <new>
 
 struct AllocDesc { void* h; };

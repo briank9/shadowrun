@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Fills a profile with the settings of another one, or with default values when there is none.
+// NAME: PlayerProfiles_CopySettings
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

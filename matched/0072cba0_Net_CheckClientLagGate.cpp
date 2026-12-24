@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the match has to slow down because too many players, or this one, have a bad connection.
+// NAME: Net_ShouldPauseForLag
 void __cdecl Net_LockEnter();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();   // 0x631560
 

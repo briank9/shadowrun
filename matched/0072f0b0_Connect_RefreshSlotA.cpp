@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns one of the resources for drawing that are named in the settings resource of the game, and loads it when it is not there; there are two versions, chosen by a display setting.
+// NAME: sr::srConfig::GetResource150
 // Connect_RefreshSlotA: re-resolve handle slot [flag] at +0x150 by key (+0xb8 / +0xc0)
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

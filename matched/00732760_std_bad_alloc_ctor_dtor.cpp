@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates the manager of the render targets of the game.
+// NAME: sr::srRenderTargetManager::CreateGlobal
 #include <new>
 extern void* g_heap;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

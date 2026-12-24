@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the statistics screen for a player, or switches it to that player with an animation.
+// NAME: StatsScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

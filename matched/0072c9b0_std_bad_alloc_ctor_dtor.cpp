@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Gives a joining client a fresh table of what it knows about the objects of the world.
+// NAME: Net_CreateClientObjectTable
 namespace std {
 class exception {
 public:

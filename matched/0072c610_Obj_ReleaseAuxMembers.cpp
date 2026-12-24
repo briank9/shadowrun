@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Forgets what a leaving client knew about the objects of the world.
+// NAME: Net_ReleaseClientObjectTable
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 

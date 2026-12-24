@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Creates the graphics objects of the movie again after the screen mode changed and lets the movie go on.
+// NAME: MoviePlayer_ResumeAfterDeviceReset
 struct Source { char pad[0x64]; unsigned width, height; };
 struct Manager { int pad[2]; Source* source; };
 extern Manager* g_manager;

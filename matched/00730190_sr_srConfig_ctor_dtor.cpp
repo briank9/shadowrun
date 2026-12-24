@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates the settings resource of the game with its default values, such as viewing angles.
+// NAME: sr::srConfig::srConfig
 #include <float.h>
 
 struct Handle {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server takes a player into the running match and tells everybody that the player is in.
+// NAME: Net_AdmitPlayer
 void __cdecl Net_LockEnter();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();   // 0x631560
 

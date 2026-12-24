@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Limits a quick match search to matches of the right type and mode.
+// NAME: QuickMatch_SetSearchContexts
 struct Command {
   unsigned id;
   int flag;

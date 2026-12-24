@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an array of 4-byte values with a copy of a given list.
+// NAME: DwordArray_AssignRange_0072ed90
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

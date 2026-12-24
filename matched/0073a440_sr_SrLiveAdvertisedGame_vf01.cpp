@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills in a found private match from the answer of its server: name, state and number of players.
+// NAME: sr::SrLiveAdvertisedGame::OnMessageResponse
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;

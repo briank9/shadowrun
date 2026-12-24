@@ -1,4 +1,6 @@
 // STATUS: MATCH - the session is loaded before the cache entry
+// DOES: [Player] Returns the profile record of a local player and creates a new one when another person has signed in.
+// NAME: PlayerProfiles_GetOrCreate
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* pool) throw();
 extern void* g_strPool;

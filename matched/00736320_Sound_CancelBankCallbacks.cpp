@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows or hides the statistics screen during a match.
+// NAME: sr::XUIHudManager::ShowStatsScreen
 // FILLER: no-code knobs: J_() (x ? x : x) on g_gm and an inline helper with a value copy of the parameter, for register choice.
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Shell_TransitionToScreen(int a, Tag b, bool flag);

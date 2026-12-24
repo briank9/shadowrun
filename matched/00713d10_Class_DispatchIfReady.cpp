@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // DOES: [Menus] Opens or closes the pause menu for a player who pressed the button, or passes the press on to the character controls.
+// NAME: PauseMenu_ToggleForPlayer
 struct Part { void Prepare(); };
 struct Object {
     struct Methods {

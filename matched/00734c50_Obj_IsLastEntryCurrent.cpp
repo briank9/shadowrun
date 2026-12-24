@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Tells whether the statistics screen is on top of the screens that are open during a match.
+// NAME: sr::XUIHudManager::IsStatsScreenOnTop
 #define _SECURE_SCL 0
 #include <vector>
 struct Entry;

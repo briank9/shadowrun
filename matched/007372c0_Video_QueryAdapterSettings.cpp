@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Reads the settings of a player from the LIVE profile, starting from the general console settings of that player.
+// NAME: PlayerProfiles_LoadFromLive
 // Read profile defaults, then start or complete the title-specific profile read.
 #include <string.h>
 #pragma intrinsic(memset)

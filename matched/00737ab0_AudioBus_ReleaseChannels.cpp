@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Loads or saves the profile of the current player when needed, and drops all profiles when nobody is signed in.
+// NAME: PlayerProfiles_Update
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

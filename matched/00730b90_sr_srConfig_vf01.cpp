@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Loads the settings resource of the game from a file; older file versions lack some of the values.
+// NAME: sr::srConfig::Read
 #include <new>
 
 struct HeapVal { void* h; };

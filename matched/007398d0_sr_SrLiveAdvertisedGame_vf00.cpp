@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a found match cannot be joined, for example because its game version differs.
+// NAME: sr::SrLiveAdvertisedGame::GetJoinProblem
 struct LiveAdvBase {
     char vf00();
 };

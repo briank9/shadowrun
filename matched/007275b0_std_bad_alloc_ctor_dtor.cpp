@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /MD
+// DOES: [Magic] Adds a new Strangle crystal to the list of its team; when the team already has its share, an older one is made to vanish.
+// NAME: StrangleLimit_Add
 #include <new>
 
 struct Obj;

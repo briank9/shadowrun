@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the number of entries of a table that keeps a list of 4-byte entries for each number.
+// NAME: KeyedDwordArrayTable_SetCount
 // Ring_ResizeBuffers: Vec { count; reserved; Array<Inner> a; Array<int> b; }::SetCount(n)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0

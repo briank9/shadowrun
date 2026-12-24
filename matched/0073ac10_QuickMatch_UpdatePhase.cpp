@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs the search for a quick match: joins the best match found, starts the next round, or starts an own server.
+// NAME: QuickMatch_Update
 struct LogObj {
   char pad_0[9];
   char f9;

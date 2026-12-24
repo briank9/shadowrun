@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns one of the resources for drawing that are named in the settings resource of the game, and loads it when it is not there.
+// NAME: sr::srConfig::GetResource164
 // Note: the null-lookup path falls off the end without a return (C4715); the original leaves eax = 0 (the failed lookup) there.
 // Connect_RefreshHandle164: re-resolve the handle at +0x164 by key (+0xe0/+0xe4) when the table entry is stale; returns the object
 struct Obj { int f0; unsigned handle; };
