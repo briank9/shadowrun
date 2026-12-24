@@ -1,4 +1,4 @@
-// STATUS: 85.2% rewrite: tridiagonalize (Householder) + implicit QL (Eberly style), same size; left: frame is and esp,-8/0x5c against -16/0x64, so every stack slot is 8 low
+// STATUS: 86.2% tridiagonalize (Householder) + implicit QL, same size; align(16) on e[] gives the and esp,-16 frame but leaves an 8-byte gap above e, so temps sit 8 low (orig: e,d adjacent at the top, double temp right below e, 8 unused bytes at frame bottom)
 // DOES: [Math] Finds the eigenvectors of a symmetric 3x3 matrix in place (tridiagonal QL); false when it does not converge in maxIter steps.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
@@ -39,7 +39,7 @@ hkBool diagonalizeSymmetric(hkMatrix3& m, int maxIter)
                 m(i, j) /= scale;
     }
 
-    hkReal e[3];
+    __declspec(align(16)) hkReal e[3];
     hkReal d[3];
     if (m(0, 2) != 0.0f) {
         d[0] = m(0, 0);

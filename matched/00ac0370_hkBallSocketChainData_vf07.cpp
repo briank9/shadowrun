@@ -2,7 +2,7 @@
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// STATUS: 77.3% improved from 51.1% by knobs (pin m_constraintRuntime, J_ jacobianSchemas); rewrite in Havok buildJacobian form (query-in copy with bodyA/B + transformA/B rolled per link); left: first setTransformedPos x term uses fld [t00] + fxch instead of fmul [t00] (+6 bytes shift), dtor sign test jl vs js
+// STATUS: 77.9% buildJacobian form; loop top bodyA before transformA, dtor test as !(flags & 0x80000000) (js); left: the two inlined setTransformedPos copies have their x87 forms swapped (orig 1st copy: fld v0; fld st0; fmul [t00], 2nd: fld [t00]; fld v0; ...)
 // DOES: [Physics] Builds the solver jacobians for a ball-and-socket constraint chain, one link per pair of chained bodies.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -37,7 +37,7 @@ struct hkInplaceIntArray {
         m_data[m_size++] = v;
     }
     __forceinline ~hkInplaceIntArray() {
-        if (m_capacityAndFlags >= 0) {
+        if (!(m_capacityAndFlags & 0x80000000)) {
             hkThreadMemory::getInstance().deallocateChunk(m_data, getCapacity() * sizeof(int), 0x15);
         }
     }
@@ -151,8 +151,8 @@ void hkBallSocketChainData::vf07(const hkConstraintQueryIn& inNotValid, hkConstr
     void* jac = hkGetJacobian(J_(out.m_jacobianSchemas));
 
     for (int i = 0; i < numConstraints; i++) {
-        in.m_transformA = in.m_transformB;
         in.m_bodyA = in.m_bodyB;
+        in.m_transformA = in.m_transformB;
         hkEntity* e = instance->m_chainedEntities[i + 1];
         in.m_bodyB = e->m_solverData + base;
         accumulators.pushBack(in.m_bodyB - base);
