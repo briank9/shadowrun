@@ -1,4 +1,4 @@
-// STATUS: 17.0% AutoLock/CS listener loop scheduling
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a5690
@@ -31,6 +31,7 @@ struct Node {
     Item m_item;  // +0x04
 };
 
+struct AutoLock { _RTL_CRITICAL_SECTION* cs; AutoLock(void* c) : cs((_RTL_CRITICAL_SECTION*)c) { EnterCriticalSection(cs); } ~AutoLock() { LeaveCriticalSection(cs); } };
 struct Owner {
     char pad00[0x10c];
     Node* m_head; // +0x10c
@@ -42,10 +43,10 @@ struct Owner {
 };
 
 int Owner::ApplyParam(Listener* target) {
-    EnterCriticalSection((_RTL_CRITICAL_SECTION*)m_cs);
+    AutoLock lock(m_cs);
     for (Node* p = m_head; p != 0; p = p->m_next) {
         Item* item = &p->m_item;
-        if (item->m_listener == target) {
+        if (p->m_item.m_listener == target) {
             int t = item->m_type;
             if (t == 2 || t == 1) {
                 item->m_listener->Apply();
@@ -57,6 +58,5 @@ int Owner::ApplyParam(Listener* target) {
             }
         }
     }
-    LeaveCriticalSection((_RTL_CRITICAL_SECTION*)m_cs);
     return 1;
 }

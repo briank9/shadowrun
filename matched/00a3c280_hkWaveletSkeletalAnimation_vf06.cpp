@@ -1,5 +1,8 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // hkWaveletSkeletalAnimation::vf06 (00a3c280)
+// DOES: [Animation] Lists the compressed data blocks that are needed to play an animation at a given time.
+// NOTE: frameDur is volatile only so that it is stored before time is loaded, as in the original.
 struct hkWaveletSkeletalAnimation {
   char pad0[0xc];
   float m_duration;
@@ -14,7 +17,7 @@ struct hkWaveletSkeletalAnimation {
   void f_a3c220(int idx, void* out);
   void vf06(float time, int* out, int mode) {
     int n = m_numOriginalFrames;
-    float frameDur = m_duration / (float)(unsigned int)(n - 1);
+    volatile float frameDur = m_duration / (float)(unsigned int)(n - 1);
     int frame = (int)(time / frameDur);
     if (frame > n - 2) frame = n - 2;
     out[0] = (int)this;

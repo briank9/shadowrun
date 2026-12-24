@@ -1,0 +1,3 @@
+009b1050	100	30	2	/O2 /Gy (cl 13.10)	improved from 78.2%: MATCH; count test written as <= 1 with the removal first. Seconds estimated, compiles counted
+00866780	30.3	500	374	/O2 /Gy	unchanged: about 375 variants, best other form 28.2%; the resolver of the matched siblings (00480a20) scores lower here because the constant 0 is hoisted into ebx; raising the priority of this stops the hoist, but then the node pointer takes ebp (original: this in ebp, node in eax). Seconds estimated, compiles counted
+0098ec10	100	5	0	default	unchanged: already MATCH. Seconds estimated, compiles counted

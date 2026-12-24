@@ -1,0 +1,1 @@
+0048bd70	100	150	32	/O2 /Gy /EHsc	improved from 44.6%: MATCH; the returned string has a destructor and the flags are /EHsc (this gives the stack flag), the handle is compared through the global. Seconds estimated, compiles counted

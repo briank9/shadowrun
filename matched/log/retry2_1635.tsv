@@ -1,0 +1,3 @@
+009e36e0	100	500	394	/O2 /Gy /arch:SSE (cl 13.10)	improved from 12.9%: MATCH; the flag is /arch:SSE, not SSE2; b, c, a read into locals first, Min as inline function for the first two and as macro on a local (b - a) for the third. Seconds estimated, compiles counted
+009cad50	100	200	40	/O2 /Gy (cl 13.10)	improved from 44.2%: MATCH; list iterator {item, previous} with Erase, and the expired flag is part of the payload and read through its pointer. Seconds estimated, compiles counted
+009d65c0	100	60	40	/O2 /Gy (cl 13.10)	improved from 51.7%: MATCH; both tests are written as loopCount != 1 with the last-loop case in else. Seconds estimated, compiles counted

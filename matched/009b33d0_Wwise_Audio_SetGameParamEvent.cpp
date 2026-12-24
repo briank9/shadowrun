@@ -1,10 +1,11 @@
-// STATUS: 97.2% 144/144B; ecx/eax vs eax/edx reg swap on final Vf11C call
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
 extern "C" void Event_QueueAndSignal(int code, int id, int a, float val, int type, int p5);
 extern "C" void Msg_PostEvent4(int code, int id, int a);
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Base
 {
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -46,8 +47,7 @@ struct AudioObj : Base
         {
             Msg_PostEvent4(0x69, m_id, -1);
         }
-        int r = Vf11C(0, val, type, p4, p5);
-        SetRangeValue(r);
+        SetRangeValue(Vf11C(0, val, type, J_(p4), p5));
     }
 };
 

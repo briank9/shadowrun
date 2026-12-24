@@ -1,0 +1,3 @@
+00636b90	100	40	8	/O2 /Gy	improved from 47.9%: MATCH; the body is just the memcmp intrinsic. Seconds estimated, compiles counted
+007d9550	100	90	150	/O2 /Gy	improved from 62.0%: MATCH; registers fixed with a no-code _ReadWriteBarrier test on the map pointer. Seconds estimated, compiles counted
+006f5550	95.8	500	388	/O2 /Gy	improved from 84.5%: registers fixed with a no-code _ReadWriteBarrier test on target; left: test eax,eax comes after the store of n, original has it before. Seconds estimated, compiles counted

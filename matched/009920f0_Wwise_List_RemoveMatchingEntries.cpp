@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -16,12 +17,20 @@ struct MatchNode {
     MatchItem* pItem;
 };
 
+struct List {
+    MatchNode* head; MatchNode* tail; MatchNode* freeList; long count;
+    inline void RemoveItem(MatchNode* pItem, MatchNode* pPrev) {
+        if (pItem == head) head = pItem->pNext; else pPrev->pNext = pItem->pNext;
+        if (pItem == tail) tail = pPrev;
+        pItem->pNext = freeList; freeList = pItem; --count;
+    }
+    struct It { MatchNode* pItem; MatchNode* pPrev; It() {} It(MatchNode* a, MatchNode* b) : pItem(a), pPrev(b) {} It& operator++() { pPrev = pItem; pItem = pItem->pNext; return *this; } MatchItem*& operator*() { return pItem->pItem; } bool operator!=(MatchNode* o) const { return pItem != o; } };
+    It BeginEx() { return It(head, 0); }
+    It Erase(const It& it) { It r; r.pItem = it.pItem->pNext; r.pPrev = it.pPrev; RemoveItem(it.pItem, it.pPrev); return r; }
+};
 struct MatchList {
     char pad0[0x58];
-    MatchNode* m_pFirst;
-    MatchNode* m_pLast;
-    MatchNode* m_pFree;
-    long m_uCount;
+    List l;
 
     bool ContainsAndNotify(unsigned long id, void* pArg);
     void UpdateAndPostEvent(MatchItem* pItem);
@@ -31,32 +40,18 @@ struct MatchList {
 
 // FUNCTION: 009920f0
 int MatchList::RemoveMatching(unsigned long filter, void* pArg, bool bForce) {
-    MatchNode* pCur = m_pFirst;
-    MatchNode* pPrev = 0;
-    while (pCur) {
-        MatchItem* pItem = pCur->pItem;
+    List::It it = l.BeginEx();
+    while (it != 0) {
+        MatchItem* pItem = *it;
         if ((filter == 0 || pItem->m_filter34 == filter) && !ContainsAndNotify(pItem->m_id8, pArg)) {
             if (bForce || pItem->m_count30 == 0) {
                 UpdateAndPostEvent(pItem);
-                MatchNode* pNext = pCur->pNext;
-                if (pCur == m_pFirst) {
-                    m_pFirst = pNext;
-                } else {
-                    pPrev->pNext = pCur->pNext;
-                }
-                if (pCur == m_pLast) {
-                    m_pLast = pPrev;
-                }
-                pCur->pNext = m_pFree;
-                m_pFree = pCur;
-                m_uCount--;
-                pCur = pNext;
+                it = l.Erase(it);
                 continue;
             }
             pItem->m_count30--;
         }
-        pPrev = pCur;
-        pCur = pCur->pNext;
+        ++it;
     }
     return 1;
 }

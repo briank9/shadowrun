@@ -1,0 +1,2 @@
+009920f0	100	100	12	/O2 /Gy (cl 13.10)	improved from 72.9%: MATCH; list iterator {item, previous} with a two-argument constructor and it = Erase(it). Seconds estimated, compiles counted
+00adec80	100	250	56	/O2 /Gy	improved from 25.9%: MATCH; the working pointer is a second variable next to the result, and a no-code _ReadWriteBarrier test before the return gives the result pointer its register. Seconds estimated, compiles counted

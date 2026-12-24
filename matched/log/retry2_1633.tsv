@@ -1,0 +1,3 @@
+00b50900	100	200	15	/O2 /Gy	improved from 65.1%: MATCH; the base class has an inline destructor, and the thread memory is a reference local from getInstance() before freeChunk. Seconds estimated, compiles counted
+00993340	100	300	75	/O2 /Gy (cl 13.10)	improved from 28.6%: MATCH; no /arch flag, the bytes read go to a second local, and the size is copied to a local in each branch. Seconds estimated, compiles counted
+00939030	100	700	376	/O2 /Oy /Gy /GS- /EHs-c-	improved from 82.3%: MATCH; outer flag cleared and counter raised (n + 1) inside the first member's constructor, last member's constructor stores 0x80000000 first, no-code barriers. Seconds estimated, compiles counted

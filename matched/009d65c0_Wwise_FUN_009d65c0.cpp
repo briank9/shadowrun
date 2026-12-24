@@ -1,4 +1,4 @@
-// STATUS: 51.7% 140/147B; flipped end branch and exit block order
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009d65c0
@@ -27,7 +27,7 @@ struct Voice {
   unsigned start;   // +0x28
   unsigned len;     // +0x2c
   char pad30[0xc];
-  unsigned char done; // +0x3c
+  bool done; // +0x3c
   char pad3d[0x3];
   unsigned pos;     // +0x40
   char pad44[0x4];
@@ -35,6 +35,7 @@ struct Voice {
   unsigned loopEnd;   // +0x4c
 
   int Helper(unsigned* pCount); // 0x9ce5a0
+  unsigned GetEnd() const { return loopCount != 1 ? loopEnd : start + len; }
   int Fun(unsigned* pCount);
 };
 
@@ -43,16 +44,17 @@ int Voice::Fun(unsigned* pCount) {
   Fmt* f = &holder->src->fmt;
   unsigned blockAlign = (f->bits_4 >> 10) & 0x1f;
   pos += blockAlign * (*pCount);
-  unsigned end = (loopCount == 1) ? (start + len) : loopEnd;
+  unsigned end = (loopCount != 1) ? loopEnd : (start + len);
   if (pos >= end) {
     unsigned excess = (pos - end) / ((f->bits_4 >> 10) & 0x1f);
     *pCount -= excess;
-    if (loopCount == 1) {
-      done = 1;
+    if (loopCount != 1) {
+      pos = loopStart;
+      if (loopCount > 0) loopCount--;
+    } else {
+      done = true;
       return 0x11;
     }
-    pos = loopStart;
-    if (loopCount > 0) loopCount--;
   }
   return 0x2d;
 }

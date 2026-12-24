@@ -1,43 +1,34 @@
-// STATUS: 4.1% prefetch loop base pointer/regalloc
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE2
+// FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 009e3640
 // NAME: Wwise::Bitmask_ComputeRunsA
-
+// DOES: [Audio] Loads the next part of every sample buffer of this object into the processor cache, also where the buffer wraps round.
 #include <xmmintrin.h>
 
-struct Owner {
-    unsigned int m_size;     // +0x00
-    unsigned int pad04[3];
-    unsigned int m_start[8]; // +0x10
-    unsigned int m_end[8];   // +0x30
-    unsigned int m_curr[8];  // +0x50
-
-    void Bitmask_ComputeRunsA();
+struct Obj {
+  unsigned size;
+  unsigned pad4[3];
+  unsigned a[8]; // +0x10
+  unsigned b[8]; // +0x30
+  unsigned c[8]; // +0x50
+  void Run();
 };
-
-void Owner::Bitmask_ComputeRunsA() {
-    for (int i = 0; i < 8; ++i) {
-        unsigned int target = m_size << 2;
-        if (target > 0x400) {
-            target = 0x400;
-        }
-        unsigned int avail = m_end[i] - m_curr[i];
-        if (avail > target) {
-            avail = target;
-        }
-        for (unsigned int off = 0; off < avail; off += 0x20) {
-            _mm_prefetch((const char*)(m_curr[i] + off), _MM_HINT_NTA);
-        }
-        if (avail < target) {
-            unsigned int rem = target - avail;
-            unsigned int wrap = m_end[i] - m_start[i];
-            if (wrap > rem) {
-                wrap = rem;
-            }
-            for (unsigned int off = 0; off < wrap; off += 0x20) {
-                _mm_prefetch((const char*)(m_curr[i] + off), _MM_HINT_NTA);
-            }
-        }
+#define Min(x, y) (((x) < (y)) ? (x) : (y))
+inline unsigned Min2(unsigned x, unsigned y) { return x < y ? x : y; }
+inline void PreU(unsigned p, unsigned n) { for (unsigned off = 0; off < n; off += 0x20) _mm_prefetch((const char*)(p + off), _MM_HINT_NTA); }
+void Obj::Run() {
+  for (int i = 0; i < 8; ++i) {
+    unsigned bi = b[i];
+    unsigned ci = c[i];
+    unsigned ai = a[i];
+    unsigned want = Min2(size << 2, 0x400);
+    unsigned n1 = Min2(bi - ci, want);
+    PreU(ci, n1);
+    if (n1 < want) {
+      unsigned wr = bi - ai;
+      n1 = Min(wr, want - n1);
+      PreU(ci, n1);
     }
+  }
 }

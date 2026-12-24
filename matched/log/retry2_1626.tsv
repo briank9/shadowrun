@@ -1,0 +1,3 @@
+009bc970	100	60	8	/O2 /Gy (cl 13.10)	improved from 39.2%: MATCH; without /Oy-, and the flag test goes through an unsigned char. Seconds estimated, compiles counted
+00acbbd0	100	80	16	/O2 /Gy	improved from 11.9%: MATCH; three missing stores (owner and both bodies in the embedded constraint) and a middle base class that clears +8. Seconds estimated, compiles counted
+006a4a40	100	5	0	default	unchanged: already MATCH. Seconds estimated, compiles counted

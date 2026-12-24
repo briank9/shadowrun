@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -54,31 +55,33 @@ struct Listener {
     unsigned long m_key;
 };
 
-struct IdxMgr {
-    unsigned long pad0;
+struct IdxMap {
     CRITICAL_SECTION m_cs;
     Listener* m_buckets[31];
 
-    Listener* GetPtrAndAddRef(unsigned long key) {
-        AutoLock lock(m_cs);
-        Listener* p = m_buckets[key % 31];
-        while (p) {
-            if (p->m_key == key) {
-                break;
-            }
-            p = p->pNext;
-        }
-        if (p) {
-            p->m_refCount++;
-        }
-        return p;
+    Listener* Find(unsigned long key) {
+        Listener* n = m_buckets[key % 31];
+        while (n && n->m_key != key) n = n->pNext;
+        return n;
     }
+    Listener* GetPtrAndAddRef(unsigned long key) {
+EnterCriticalSection(&m_cs);
+Listener* n = Find(key);
+if (n) {
+ n->m_refCount++;
+LeaveCriticalSection(&m_cs);
+ return n;
+}
+LeaveCriticalSection(&m_cs);
+return 0;
+}
 };
 
 struct SoundMgr {
     void RemoveEntries(void* pObj);
 };
 
+struct IdxMgr { unsigned long pad0; IdxMap m_idx; };
 extern IdxMgr* g_pIdxMgr;
 extern SoundMgr* g_pSoundMgr;
 
@@ -97,7 +100,7 @@ struct GameObj {
 // FUNCTION: 009bb670
 void GameObj::Dispatch() {
     for (IdNode* pNode = m_pFirst; pNode; pNode = pNode->pNext) {
-        Listener* pListener = g_pIdxMgr->GetPtrAndAddRef(pNode->id);
+        Listener* pListener = g_pIdxMgr->m_idx.GetPtrAndAddRef(pNode->id);
         if (pListener) {
             pListener->Notify(this);
             pListener->Release();

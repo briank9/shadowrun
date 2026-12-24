@@ -1,7 +1,8 @@
-// STATUS: 12.9% COMPILER 1310 /arch:SSE2 prefetch loop, loop counter spill differs
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE2
+// FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 009e36e0
+// DOES: [Audio] Loads the next part of every sample buffer of this object into the processor cache, also where the buffer wraps round.
 #include <xmmintrin.h>
 
 struct Obj {
@@ -12,27 +13,21 @@ struct Obj {
   unsigned c[4]; // +0x108
   void Run();
 };
-
+#define Min(x, y) (((x) < (y)) ? (x) : (y))
+inline unsigned Min2(unsigned x, unsigned y) { return x < y ? x : y; }
+inline void PreU(unsigned p, unsigned n) { for (unsigned off = 0; off < n; off += 0x20) _mm_prefetch((const char*)(p + off), _MM_HINT_NTA); }
 void Obj::Run() {
-  unsigned want0 = size << 3;
   for (int i = 0; i < 4; ++i) {
-    unsigned want = want0;
-    if (want >= 0x400) want = 0x400;
     unsigned bi = b[i];
     unsigned ci = c[i];
     unsigned ai = a[i];
-    unsigned n1 = bi - ci;
-    if (n1 >= want) n1 = want;
-    for (unsigned off = 0; off < n1; off += 0x20) {
-      _mm_prefetch((const char*)(ci + off), _MM_HINT_NTA);
-    }
+    unsigned want = Min2(size << 3, 0x400);
+    unsigned n1 = Min2(bi - ci, want);
+    PreU(ci, n1);
     if (n1 < want) {
-      unsigned rem = want - n1;
-      unsigned n2 = bi - ai;
-      if (n2 >= rem) n2 = rem;
-      for (unsigned off = 0; off < n2; off += 0x20) {
-        _mm_prefetch((const char*)(ci + off), _MM_HINT_NTA);
-      }
+      unsigned wr = bi - ai;
+      n1 = Min(wr, want - n1);
+      PreU(ci, n1);
     }
   }
 }
