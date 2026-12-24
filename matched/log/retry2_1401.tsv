@@ -1,0 +1,2 @@
+00ac1b60	MATCH	87	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+00b397d0	MATCH	87	10	/O2 /Gy	improved from 37.9%: four floats set through an inline fill function; no knobs

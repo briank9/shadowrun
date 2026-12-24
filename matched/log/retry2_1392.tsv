@@ -1,0 +1,2 @@
+00bebcd0	MATCH	85	66	/O2 /Gy	improved from 25.9%: knobs: volatile float v in both branches
+0048cfc0	MATCH	86	25	/O2 /Gy	improved from 81.4%: real constructor, novtable bases, all members set by member constructors; no knobs

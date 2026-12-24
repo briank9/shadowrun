@@ -1,0 +1,2 @@
+00ae8310	MATCH	86	8	/O2 /Gy	improved from 29.1%: constructor with the real constants; no knobs
+00af43f0	MATCH	86	18	/O2 /Gy	improved from 69.8%: zeroed int and its bytes in a union; no knobs

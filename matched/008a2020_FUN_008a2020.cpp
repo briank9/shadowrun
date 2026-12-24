@@ -1,21 +1,10 @@
+// STATUS: MATCH
+// NOTE: Tn(x) = x ? x : x is a no-code knob: it keeps the last two element addresses apart from the element that is copied.
 // FLAGS: /O2 /Gy /EHsc
-struct Item {
-    float a;
-    int b;
-    int c;
-    float pad;
-    int d;
-    int e;
-    float f;
-    int g;
-};
-
-void AdjustHeap(Item* first, Item* mid, Item* last, Item val, int pred);
-
+template<class X> __forceinline X Tn(X x) { return x ? x : x; }
+struct Item { float a; int b, c; float pad; int d, e; float f; int g; Item(const Item& o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
+void PopHeap2(Item* first, Item* last, Item* dest, Item val, int* t);
 // FUNCTION: 008a2020
 void PopHeap(Item* first, Item* last) {
-    if (1 < last - first) {
-        Item val = *(last - 1);
-        AdjustHeap(first, last - 1, last - 1, val, 0);
-    }
+    if (1 < last - first) { Item* q = Tn(last); PopHeap2(first, q - 1, q - 1, last[-1], 0); }
 }

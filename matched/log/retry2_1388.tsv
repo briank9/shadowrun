@@ -1,0 +1,2 @@
+00ee2c30	MATCH	84	10	/O2 /Gy /GS-	improved from 56.8%: reference count set in a non-virtual base; no knobs
+00455100	MATCH	85	62	/O2 /Gy /EHsc /arch:SSE2	improved from 45.9%: plain struct copies of 10 and 18 bytes; knob: _ReadWriteBarrier() between them

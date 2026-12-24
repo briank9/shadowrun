@@ -1,0 +1,3 @@
+00ad2570	MATCH	88	24	RTM /O2 /Gy /EHs-c-	improved from 20.5%: compiler RTM (with SP1 the loop stores 0 from a register); no knobs
+00ad36b0	MATCH	88	117	RTM /O2 /Gy	improved from 51.1%: compiler RTM, four separate switch cases; knob: _ReadWriteBarrier() at the loop start
+00b75129	MATCH	88	6	/O1 /Gy	improved from 50.0%: inline handle lookup, table entry written out for each field; no knobs

@@ -1,28 +1,12 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 extern void* g_heap;
 void __stdcall FreeMem(void* p, void* heap);
-
-struct VBase {
-    int a, b;
-};
-
-struct Base : virtual VBase {
-    int data[16];
-};
-
-struct Derived : Base {
-};
-
-struct Owner {
-    void Call(Derived d);
-};
-
-struct Node {
-    Owner* owner;
-    int pad;
-    Derived obj;
-};
-
+struct Poly { virtual void f(); int d[16]; };
+struct Plain { union { struct { int a, b; }; double al; }; };
+struct Derived : Plain, Poly { virtual void f(); };
+struct Owner { void Call(Derived d); };
+struct Node { Owner* owner; int pad; Derived obj; };
 // FUNCTION: 0072df80
 void Dispatch(Node* n) {
     n->owner->Call(n->obj);

@@ -1,0 +1,2 @@
+00b750b1	MATCH	86	7	/O1 /Gy	improved from 45.3%: inline handle lookup, table entry written out for each field; no knobs
+0048e420	89.7%	87	166	/O2 /Gy /EHsc /arch:SSE2	improved from 88.5%: knobs: volatile members, _ReadWriteBarrier(); left: the tag is stored and reloaded one instruction late, after push edi

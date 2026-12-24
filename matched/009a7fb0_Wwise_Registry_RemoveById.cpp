@@ -1,40 +1,15 @@
+// STATUS: MATCH
 // COMPILER: 1310
+// DOES: [Audio] Removes the entry with the given id from a hash table.
 // FLAGS: /O2 /Gy
+struct Node { int p0; int p4; Node* next; unsigned id; };
+struct Map {
+    Node* buckets[31]; int count;
+    Node* RemoveItem(Node*& slot, Node* it, Node* prev) { if (prev) prev->next = it->next; else slot = it->next; --count; return it; }
+    Node* Unset(unsigned id) { unsigned h = id % 31; Node* it = buckets[h]; Node* prev = 0; while (it) { if (it->id == id) break; prev = it; it = it->next; } if (it) RemoveItem(buckets[h], it, prev); return it; }
+};
+struct Registry { Map m; void RemoveById(unsigned id); };
 // FUNCTION: 009a7fb0
-// STATUS: PARTIAL (92.0%, 87/87B)
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-
-struct Node {
-    int p0;
-    int p4;
-    Node* next;
-    unsigned int id;
-};
-
-struct Registry {
-    Node* buckets[31];
-    int count;
-    void RemoveById(unsigned int id);
-};
-
-void Registry::RemoveById(unsigned int id) {
-    unsigned int h = id % 31;
-    Node* prev = 0;
-    Node* cur = buckets[h];
-    while (cur) {
-        if (cur->id == id) {
-            if (prev) {
-                _ReadWriteBarrier();
-                prev->next = cur->next;
-                --count;
-                return;
-            }
-            buckets[h] = cur->next;
-            --count;
-            return;
-        }
-        prev = cur;
-        cur = cur->next;
-    }
+void Registry::RemoveById(unsigned id) {
+    m.Unset(id);
 }

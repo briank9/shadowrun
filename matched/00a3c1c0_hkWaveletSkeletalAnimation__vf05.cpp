@@ -1,18 +1,9 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-int __cdecl RoundFloat(float x);
-struct Anim {
-  char pad0[0xc];
-  float m_duration;
-  char pad10[0x10];
-  int m_numFrames;
-  int m_numFramesPerBlock;
-  int vf05(float t);
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS- /fp:strict
+struct Anim { char pad00[0x0c]; float m_duration; char pad10[0x10]; int m_numFrames; int m_per;
+    __forceinline int getFrame(float t) const { float ft = m_duration / (float)(unsigned int)(m_numFrames - 1); int f = (int)(t / ft); int m = m_numFrames - 2; if (f > m) f = m; return f; }
+    int vf05(float t); };
 // FUNCTION: 00a3c1c0
 int Anim::vf05(float t) {
-  float frameTime = m_duration / (float)(unsigned int)(m_numFrames - 1);
-  int f = RoundFloat(t / frameTime);
-  int maxF = m_numFrames - 2;
-  if (f > maxF) f = maxF;
-  return (f % m_numFramesPerBlock + 1 == m_numFramesPerBlock) ? 4 : 3;
+    int f = getFrame(t); int r = f % m_per; return (r + 1 == m_per) ? 4 : 3;
 }
