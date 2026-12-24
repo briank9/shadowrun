@@ -1,80 +1,69 @@
-// FUNCTION: 00a51ed0
+// STATUS: MATCH
 // NAME: Havok::hk_00a51ed0
-// SIZE: 701
-// COMPILER: RTM
+// NAME: hkpSphereUtil::castRayUtil
+// DOES: [Physics] Tests whether a ray hits a sphere around the origin; on a hit closer than the last one it stores the hit fraction, the surface normal and an empty shape key.
 // FLAGS: /O2 /Gy
-
 #include <math.h>
-
-struct hkVector4 {
-    float x, y, z, w;
+typedef float hkReal;
+namespace hkMath { __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); } }
+struct hkBool { bool m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = b; } };
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+  __forceinline void mul4(hkReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkReal lengthSquared3() const { return this->dot3(*this); }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkReal rt) {
+    hkReal t = rt;
+    hkReal s = 1.0f - t;
+    hkVector4& d = *this;
+    d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
+  }
 };
-
-struct RayInput {
-    hkVector4 m_from;
-    hkVector4 m_to;
+struct hkpShapeRayCastInput { hkVector4 m_from; hkVector4 m_to; };
+struct hkpShapeRayCastOutput {
+  hkVector4 m_normal; hkReal m_hitFraction; int m_extraInfo; int m_pad[2]; unsigned int m_shapeKeys[8]; int m_shapeKeyIndex;
+  __forceinline void setKey(unsigned int key) { m_shapeKeys[m_shapeKeyIndex] = key; }
 };
-
-struct RayHit {
-    hkVector4 m_normal;
-    float m_hitFraction;    // 0x10
-    float pad[3];
-    int m_storage[8];
-    int m_key;              // 0x40
-};
-
-void __cdecl hk_00a51ed0(bool* hit, float radius, RayInput* input, RayHit* out) {
-    __declspec(align(16)) hkVector4 start;
-    float r2 = radius * radius;
-    float dx = input->m_to.x - input->m_from.x;
-    float dy = input->m_to.y - input->m_from.y;
-    float dz = input->m_to.z - input->m_from.z;
-    float dot = dx * input->m_from.x + dy * input->m_from.y + dz * input->m_from.z;
-    if (dot >= 0.0f) {
-        *hit = false;
-        return;
-    }
-    float len2 = dx * dx + dy * dy + dz * dz;
-    float t0;
-    if (dot * dot <= r2 * len2 * 100.0f) {
-        t0 = 0.0f;
-        start.x = input->m_from.x;
-        start.y = input->m_from.y;
-        start.z = input->m_from.z;
+// FUNCTION: 00a51ed0
+hkBool castRayUtil(hkReal radius, const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& results)
+{
+  {
+    hkReal radius2 = radius * radius;
+    hkVector4 dir; dir.setSub4(input.m_to, input.m_from);
+    hkReal B = hkReal(dir.dot3(input.m_from));
+    if (B >= 0) goto returnFalse;
+    const hkReal A = dir.lengthSquared3();
+    hkReal offset;
+    hkVector4 midPoint;
+    if (B * B > A * radius2 * 100.0f) {
+      if (A < radius2) goto returnFalse;
+      offset = -B;
+      midPoint.setInterpolate4(input.m_from, input.m_to, offset / A);
+      B = 0.0f;
     } else {
-        if (len2 < r2) {
-            *hit = false;
-            return;
-        }
-        t0 = -dot;
-        float frac = t0 / len2;
-        float inv = 1.0f - frac;
-        start.x = input->m_to.x * frac + inv * input->m_from.x;
-        start.y = input->m_to.y * frac + inv * input->m_from.y;
-        start.z = input->m_to.z * frac + inv * input->m_from.z;
-        dot = 0.0f;
+      offset = 0.0f;
+      midPoint = input.m_from;
     }
-    float disc = dot * dot - ((start.z * start.z + start.x * start.x + start.y * start.y) - r2) * len2;
-    if (disc >= 0.0f) {
-        float t = (-dot - (float)sqrt(disc)) + t0;
-        float maxT = len2 * out->m_hitFraction;
-        if (t <= maxT && t >= 0.0f) {
-            float frac = t / len2;
-            out->m_hitFraction = frac;
-            float inv = 1.0f - frac;
-            out->m_normal.x = input->m_to.x * frac + inv * input->m_from.x;
-            out->m_normal.y = inv * input->m_from.y + input->m_to.y * frac;
-            out->m_normal.z = input->m_from.z * inv + input->m_to.z * frac;
-            out->m_normal.w = inv * input->m_from.w + input->m_to.w * frac;
-            float invR = 1.0f / radius;
-            out->m_normal.x *= invR;
-            out->m_normal.y *= invR;
-            out->m_normal.z *= invR;
-            out->m_normal.w *= invR;
-            out->m_storage[out->m_key] = -1;
-            *hit = true;
-            return;
-        }
-    }
-    *hit = false;
+    const hkReal C = hkReal(midPoint.lengthSquared3()) - radius2;
+    const hkReal det = B * B - A * C;
+    if (det <= 0) goto returnFalse;
+    const hkReal sqDet = hkMath::sqrt(det);
+    const hkReal t2 = -B - sqDet;
+    hkReal t = t2 + offset;
+    if (t >= (A * results.m_hitFraction)) goto returnFalse;
+    if (t < 0) goto returnFalse;
+    t = t / A;
+    results.m_hitFraction = t;
+    results.m_normal.setInterpolate4(input.m_from, input.m_to, t);
+    results.m_normal.mul4(1.0f / radius);
+    results.setKey(0xffffffff);
+    return true;
+  }
+returnFalse:
+  return false;
 }

@@ -1,5 +1,5 @@
+// STATUS: MATCH
 // COMPILER: RTM
-// STATUS: 68.1% (RTM jumped 65.0% -> 68.1%)
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;
@@ -94,7 +94,7 @@ void BuildConvexHull(const hkVector4* src, int count, Mesh& mesh, Vectors& verti
     Vectors planes;
     vertices.m_size = 0;
     Solver_SortAndResolvePairs(cfg, points.m_data, points.m_size, mesh, vertices);
-    hkBool valid = ValidateHull(cfg, points.m_data, points.m_size, mesh, vertices);
+    hkBool valid; valid = ValidateHull(cfg, points.m_data, points.m_size, mesh, vertices);
     if (!valid && cfg.weld) {
         planes.m_size = 0;
         bool planar = false;
@@ -109,19 +109,19 @@ void BuildConvexHull(const hkVector4* src, int count, Mesh& mesh, Vectors& verti
             valid = ValidateHull(cfg, src, count, mesh, vertices);
         }
     }
-    if (!cfg.weld) {
-        cfg.normalize = true;
-        if (!valid) {
-            cfg.refine = true;
+    if (cfg.weld)
+        return;
+    cfg.normalize = true;
+    if (!valid) {
+        cfg.refine = true;
+        Solver_SortAndResolvePairs(cfg, src, count, mesh, vertices);
+        if (!ValidateHull(cfg, src, count, mesh, vertices)) {
+            cfg.planeTolerance = 2.0e-7f;
             Solver_SortAndResolvePairs(cfg, src, count, mesh, vertices);
             if (!ValidateHull(cfg, src, count, mesh, vertices)) {
-                cfg.planeTolerance = 2.0e-7f;
+                cfg.tol30 = 1.0e-6f;
                 Solver_SortAndResolvePairs(cfg, src, count, mesh, vertices);
-                if (!ValidateHull(cfg, src, count, mesh, vertices)) {
-                    cfg.tol30 = 1.0e-6f;
-                    Solver_SortAndResolvePairs(cfg, src, count, mesh, vertices);
-                    ValidateHull(cfg, src, count, mesh, vertices);
-                }
+                ValidateHull(cfg, src, count, mesh, vertices);
             }
         }
     }

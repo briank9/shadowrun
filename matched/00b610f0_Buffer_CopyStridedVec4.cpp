@@ -1,5 +1,5 @@
+// STATUS: MATCH
 // COMPILER: RTM
-// STATUS: 82.7% result constants, x87 scheduling in the inertia loop and cleanup differ
 // FLAGS: /O2 /Gy
 // Compute center of mass and inertia for an equally weighted point cloud.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -23,9 +23,10 @@ template<class T> struct hkArray {
     }
     T& operator[](int i) { return data[i]; }
     __forceinline ~hkArray() {
-        int cap = capacity;
-        if (cap >= 0)
-            hkThreadMemory::getInstance().deallocateChunk(data, (cap & 0x3fffffff) * sizeof(T), 0x15);
+        if ((capacity & 0x80000000) == 0) {
+            int n = capacity & 0x3fffffff;
+            hkThreadMemory::getInstance().deallocateChunk(data, n * sizeof(T), 0x15);
+        }
     }
 };
 struct __declspec(align(16)) hkVector4 {
@@ -44,7 +45,8 @@ struct hkMassProperties {
     hkVector4 center;
     hkMatrix3 inertia;
 };
-struct hkResult { int val; }; const hkResult HK_SUCCESS={0}, HK_FAILURE={1};
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+typedef hkResultEnum hkResult;
 
 // FUNCTION: 00b610f0
 hkResult Buffer_CopyStridedVec4(const float* input, int stride, int count, float mass, hkMassProperties& result)

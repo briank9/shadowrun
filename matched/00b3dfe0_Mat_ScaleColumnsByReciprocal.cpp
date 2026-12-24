@@ -1,5 +1,5 @@
+// STATUS: MATCH
 // COMPILER: RTM
-// STATUS: 79.9%
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -46,20 +46,20 @@ void hkQsTransform::fastRenormalizeBatch(hkQsTransform* pose, const float* weigh
     }
 
     hkQsTransform* t = pose;
-    for (unsigned groups = count / 4; groups > 0; --groups) {
+    for (unsigned g = 0; g < count / 4; ++g) {
         hkVector4 length2, invLength;
         length2.x = t[0].m_rotation.m_vec.lengthSquared4();
         length2.y = t[1].m_rotation.m_vec.lengthSquared4();
         length2.z = t[2].m_rotation.m_vec.lengthSquared4();
         length2.w = t[3].m_rotation.m_vec.lengthSquared4();
         invLength.setSqrtInverse4(length2);
-        t[4].m_rotation.m_vec.mul4(invLength.x);
+        t[0].m_rotation.m_vec.mul4(invLength.x);
         t[1].m_rotation.m_vec.mul4(invLength.y);
-        t[1].m_rotation.m_vec.mul4(invLength.z);
+        t[2].m_rotation.m_vec.mul4(invLength.z);
         t[3].m_rotation.m_vec.mul4(invLength.w);
         t += 4;
     }
-    for (unsigned rest = count & 48; rest > 0; --rest) {
+    for (unsigned rest = count & 3; rest > 0; --rest) {
         t->m_rotation.normalize();
         ++t;
     }
