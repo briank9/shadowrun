@@ -1,4 +1,4 @@
-// STATUS: 95.4% same length and instructions; the registers of the three constraint sizes in the inner entity loop rotate (ours ebx/ecx/edx, original ecx/edx/ebx) and 3 stack slots differ
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
 // Havok 4.5 hkWorldOperationUtil::splitSimulationIsland: splits an island into the connected groups of its union-find,
 // moves entities, constraints, actions and collision agents to the new islands.
@@ -200,16 +200,16 @@ struct Island : IslandBase {
   }
   __forceinline void operator delete(void*) {}
   hkBool isFullyConnected(UnionFind& uf);              // 0xad15d0
-  void addConstraintInfo(ConstraintInstance* c, ConstraintInfo& info);                 // 0xad0b20
-  __forceinline void subtractConstraintInfo(ConstraintInstance* c, int a, int r_, int t) {
+  __declspec(noalias) void addConstraintInfo(ConstraintInstance* c, ConstraintInfo& info);   // 0xad0b20
+  __forceinline void subtractConstraintInfo(ConstraintInstance* c, const ConstraintInfo& info) {
     if (c->m_internal) {
-      m_constraintInfo.m_sizeOfSchemas -= a;
-      m_constraintInfo.m_numSolverResults -= r_;
-      m_constraintInfo.m_numSolverElemTemps -= t;
-      ConstraintRuntime* r = c->m_internal;
-      r->m_numSolverResults -= r_;
-      r->m_numSolverElemTemps -= t;
-      r->m_sizeOfSchemas -= a;
+      m_constraintInfo.m_sizeOfSchemas -= info.m_sizeOfSchemas;
+      m_constraintInfo.m_numSolverResults -= info.m_numSolverResults;
+      m_constraintInfo.m_numSolverElemTemps -= info.m_numSolverElemTemps;
+      ConstraintRuntime* runtime = c->m_internal;
+      runtime->m_numSolverResults -= info.m_numSolverResults;
+      runtime->m_numSolverElemTemps -= info.m_numSolverElemTemps;
+      runtime->m_sizeOfSchemas -= info.m_sizeOfSchemas;
     }
   }
 };
@@ -413,23 +413,11 @@ void FUN_00acf250(Island* island, World* world, hkArray<Island*>& newIslandsOut,
         for (int j = 0; j < e->m_numConstraints; j++, c++) {
           ConstraintInfo info;
           info.m_maxSizeOfSchema = island->m_constraintInfo.m_maxSizeOfSchema;
-          int a = c->m_sizeOfSchemas;
-          int r = c->m_numSolverResults;
-          int t = c->m_numSolverElemTemps;
-          info.m_sizeOfSchemas = a;
-          info.m_numSolverResults = r;
-          info.m_numSolverElemTemps = t;
+          info.m_sizeOfSchemas = c->m_sizeOfSchemas;
+          info.m_numSolverResults = c->m_numSolverResults;
+          info.m_numSolverElemTemps = c->m_numSolverElemTemps;
           island->m_numConstraints--;
-          if (c->m_constraint->m_internal) {
-            island->m_constraintInfo.m_sizeOfSchemas -= a;
-            island->m_constraintInfo.m_numSolverResults -= r;
-            island->m_constraintInfo.m_numSolverElemTemps -= t;
-            ConstraintRuntime* rt = c->m_constraint->m_internal;
-            // same code in both arms (merged, no code): the extra uses give 'island' ebp and keep i/numOld in ecx/ebx
-            if (numOld) { rt->m_numSolverResults -= r; } else { rt->m_numSolverResults -= r; }
-            if (a) { if (numOld) { rt->m_numSolverElemTemps -= t; } else { rt->m_numSolverElemTemps -= t; } } else { if (numOld) { rt->m_numSolverElemTemps -= t; } else { rt->m_numSolverElemTemps -= t; } }
-            rt->m_sizeOfSchemas -= a;
-          }
+          island->subtractConstraintInfo(c->m_constraint, info);
           is->m_numConstraints++;
           c->m_constraint->m_owner = is;
           is->addConstraintInfo(c->m_constraint, info);
