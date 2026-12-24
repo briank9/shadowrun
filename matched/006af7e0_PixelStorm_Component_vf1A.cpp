@@ -1,4 +1,6 @@
-// STATUS: 62.8% 7393 vs 7401 bytes. Loop Has(2) branch: frame slot order (world/initial, old/expanded, Step pos/vel), mulsd operand roles in relative/frame products, cross product reloads.
+// STATUS: 63.5% Loop Has(2) branch: slot order (world/sphere/initial, Step pos and velocity), mulsd operand roles in the relative/frame products, cross product reloads
+// FILLER: 28 unused locals dm0..dm27 at the top of the function (older version, not removed yet: without them more rows differ)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Per-frame update of a PixelStorm particle component: moves and ages live particles, grows the bounds, updates child components, ages the effect.
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -34,8 +36,7 @@ template<bool early> __forceinline void* Resolve(HandleEntry* p, const unsigned&
     e.tag = t;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = v;
-    if (a == b) return snapshot.obj;
-    return 0;
+    if (a == b) return snapshot.obj; return 0;
 }
 struct Handle {
     unsigned id;
@@ -238,32 +239,14 @@ __forceinline void Mul0(Mat& result, const Mat& left, const Mat& right) {
     ((float(*)[3])&result)[3][2] = left(3,0) * ((const float(*)[3])&right)[0][2] + left(3,1) * ((const float(*)[3])&right)[1][2] + left(3,2) * ((const float(*)[3])&right)[2][2] + ((const float(*)[3])&right)[3][2];
 }
 __forceinline void MulR(Mat& result, const Mat& left, const Mat& right) {
-    ((float(*)[3])&result)[0][0] = left(0,0) * ((const float(*)[3])&right)[0][0] + left(0,1) * ((const float(*)[3])&right)[1][0] + left(0,2) * ((const float(*)[3])&right)[2][0];
-    ((float(*)[3])&result)[1][0] = left(1,0) * ((const float(*)[3])&right)[0][0] + left(1,1) * ((const float(*)[3])&right)[1][0] + left(1,2) * ((const float(*)[3])&right)[2][0];
-    ((float(*)[3])&result)[2][0] = left(2,0) * ((const float(*)[3])&right)[0][0] + left(2,1) * ((const float(*)[3])&right)[1][0] + left(2,2) * ((const float(*)[3])&right)[2][0];
-    ((float(*)[3])&result)[3][0] = left(3,0) * ((const float(*)[3])&right)[0][0] + left(3,1) * ((const float(*)[3])&right)[1][0] + left(3,2) * ((const float(*)[3])&right)[2][0] + ((const float(*)[3])&right)[3][0];
-    ((float(*)[3])&result)[0][1] = left(0,0) * ((const float(*)[3])&right)[0][1] + left(0,1) * ((const float(*)[3])&right)[1][1] + left(0,2) * ((const float(*)[3])&right)[2][1];
-    ((float(*)[3])&result)[1][1] = left(1,0) * ((const float(*)[3])&right)[0][1] + left(1,1) * ((const float(*)[3])&right)[1][1] + left(1,2) * ((const float(*)[3])&right)[2][1];
-    ((float(*)[3])&result)[2][1] = left(2,0) * ((const float(*)[3])&right)[0][1] + left(2,1) * ((const float(*)[3])&right)[1][1] + left(2,2) * ((const float(*)[3])&right)[2][1];
-    ((float(*)[3])&result)[3][1] = left(3,0) * ((const float(*)[3])&right)[0][1] + left(3,1) * ((const float(*)[3])&right)[1][1] + left(3,2) * ((const float(*)[3])&right)[2][1] + ((const float(*)[3])&right)[3][1];
-    ((float(*)[3])&result)[0][2] = left(0,0) * ((const float(*)[3])&right)[0][2] + left(0,1) * ((const float(*)[3])&right)[1][2] + left(0,2) * ((const float(*)[3])&right)[2][2];
-    ((float(*)[3])&result)[1][2] = left(1,0) * ((const float(*)[3])&right)[0][2] + left(1,1) * ((const float(*)[3])&right)[1][2] + left(1,2) * ((const float(*)[3])&right)[2][2];
-    ((float(*)[3])&result)[2][2] = left(2,0) * ((const float(*)[3])&right)[0][2] + left(2,1) * ((const float(*)[3])&right)[1][2] + left(2,2) * ((const float(*)[3])&right)[2][2];
-    ((float(*)[3])&result)[3][2] = left(3,0) * ((const float(*)[3])&right)[0][2] + left(3,1) * ((const float(*)[3])&right)[1][2] + left(3,2) * ((const float(*)[3])&right)[2][2] + ((const float(*)[3])&right)[3][2];
+    ((float(*)[3])&result)[0][0] = left(0,0) * ((const float(*)[3])&right)[0][0] + left(0,1) * ((const float(*)[3])&right)[1][0] + left(0,2) * ((const float(*)[3])&right)[2][0]; ((float(*)[3])&result)[1][0] = left(1,0) * ((const float(*)[3])&right)[0][0] + left(1,1) * ((const float(*)[3])&right)[1][0] + left(1,2) * ((const float(*)[3])&right)[2][0]; ((float(*)[3])&result)[2][0] = left(2,0) * ((const float(*)[3])&right)[0][0] + left(2,1) * ((const float(*)[3])&right)[1][0] + left(2,2) * ((const float(*)[3])&right)[2][0]; ((float(*)[3])&result)[3][0] = left(3,0) * ((const float(*)[3])&right)[0][0] + left(3,1) * ((const float(*)[3])&right)[1][0] + left(3,2) * ((const float(*)[3])&right)[2][0] + ((const float(*)[3])&right)[3][0]; 
+    ((float(*)[3])&result)[0][1] = left(0,0) * ((const float(*)[3])&right)[0][1] + left(0,1) * ((const float(*)[3])&right)[1][1] + left(0,2) * ((const float(*)[3])&right)[2][1]; ((float(*)[3])&result)[1][1] = left(1,0) * ((const float(*)[3])&right)[0][1] + left(1,1) * ((const float(*)[3])&right)[1][1] + left(1,2) * ((const float(*)[3])&right)[2][1]; ((float(*)[3])&result)[2][1] = left(2,0) * ((const float(*)[3])&right)[0][1] + left(2,1) * ((const float(*)[3])&right)[1][1] + left(2,2) * ((const float(*)[3])&right)[2][1]; ((float(*)[3])&result)[3][1] = left(3,0) * ((const float(*)[3])&right)[0][1] + left(3,1) * ((const float(*)[3])&right)[1][1] + left(3,2) * ((const float(*)[3])&right)[2][1] + ((const float(*)[3])&right)[3][1]; 
+    ((float(*)[3])&result)[0][2] = left(0,0) * ((const float(*)[3])&right)[0][2] + left(0,2) * ((const float(*)[3])&right)[2][2] + left(0,1) * ((const float(*)[3])&right)[1][2]; ((float(*)[3])&result)[1][2] = left(1,0) * ((const float(*)[3])&right)[0][2] + left(1,2) * ((const float(*)[3])&right)[2][2] + left(1,1) * ((const float(*)[3])&right)[1][2]; ((float(*)[3])&result)[2][2] = left(2,0) * ((const float(*)[3])&right)[0][2] + left(2,2) * ((const float(*)[3])&right)[2][2] + left(2,1) * ((const float(*)[3])&right)[1][2]; ((float(*)[3])&result)[3][2] = left(3,0) * ((const float(*)[3])&right)[0][2] + left(3,2) * ((const float(*)[3])&right)[2][2] + left(3,1) * ((const float(*)[3])&right)[1][2] + ((const float(*)[3])&right)[3][2]; 
 }
 __forceinline void MulF(Mat& result, const Mat& left, const Mat& right) {
-    { float& q = ((float(*)[3])&result)[0][0]; q = left(0,0) * ((const float(*)[3])&right)[0][0] + left(0,1) * ((const float(*)[3])&right)[1][0] + left(0,2) * ((const float(*)[3])&right)[2][0]; }
-    { float& q = ((float(*)[3])&result)[1][0]; q = left(1,0) * ((const float(*)[3])&right)[0][0] + left(1,1) * ((const float(*)[3])&right)[1][0] + left(1,2) * ((const float(*)[3])&right)[2][0]; }
-    { float& q = ((float(*)[3])&result)[2][0]; q = left(2,0) * ((const float(*)[3])&right)[0][0] + left(2,1) * ((const float(*)[3])&right)[1][0] + left(2,2) * ((const float(*)[3])&right)[2][0]; }
-    { float& q = ((float(*)[3])&result)[3][0]; q = left(3,0) * ((const float(*)[3])&right)[0][0] + left(3,1) * ((const float(*)[3])&right)[1][0] + left(3,2) * ((const float(*)[3])&right)[2][0] + ((const float(*)[3])&right)[3][0]; }
-    { float& q = ((float(*)[3])&result)[0][1]; q = left(0,0) * ((const float(*)[3])&right)[0][1] + left(0,1) * ((const float(*)[3])&right)[1][1] + left(0,2) * ((const float(*)[3])&right)[2][1]; }
-    { float& q = ((float(*)[3])&result)[1][1]; q = left(1,0) * ((const float(*)[3])&right)[0][1] + left(1,1) * ((const float(*)[3])&right)[1][1] + left(1,2) * ((const float(*)[3])&right)[2][1]; }
-    { float& q = ((float(*)[3])&result)[2][1]; q = left(2,0) * ((const float(*)[3])&right)[0][1] + left(2,1) * ((const float(*)[3])&right)[1][1] + left(2,2) * ((const float(*)[3])&right)[2][1]; }
-    { float& q = ((float(*)[3])&result)[3][1]; q = left(3,0) * ((const float(*)[3])&right)[0][1] + left(3,1) * ((const float(*)[3])&right)[1][1] + left(3,2) * ((const float(*)[3])&right)[2][1] + ((const float(*)[3])&right)[3][1]; }
-    { float& q = ((float(*)[3])&result)[0][2]; q = left(0,0) * ((const float(*)[3])&right)[0][2] + left(0,1) * ((const float(*)[3])&right)[1][2] + left(0,2) * ((const float(*)[3])&right)[2][2]; }
-    { float& q = ((float(*)[3])&result)[1][2]; q = left(1,0) * ((const float(*)[3])&right)[0][2] + left(1,1) * ((const float(*)[3])&right)[1][2] + left(1,2) * ((const float(*)[3])&right)[2][2]; }
-    { float& q = ((float(*)[3])&result)[2][2]; q = left(2,0) * ((const float(*)[3])&right)[0][2] + left(2,1) * ((const float(*)[3])&right)[1][2] + left(2,2) * ((const float(*)[3])&right)[2][2]; }
-    { float& q = ((float(*)[3])&result)[3][2]; q = left(3,0) * ((const float(*)[3])&right)[0][2] + left(3,1) * ((const float(*)[3])&right)[1][2] + left(3,2) * ((const float(*)[3])&right)[2][2] + ((const float(*)[3])&right)[3][2]; }
+    { float& q = ((float(*)[3])&result)[0][0]; q = left(0,0) * ((const float(*)[3])&right)[0][0] + left(0,1) * ((const float(*)[3])&right)[1][0] + left(0,2) * ((const float(*)[3])&right)[2][0]; } { float& q = ((float(*)[3])&result)[1][0]; q = left(1,0) * ((const float(*)[3])&right)[0][0] + left(1,1) * ((const float(*)[3])&right)[1][0] + left(1,2) * ((const float(*)[3])&right)[2][0]; } { float& q = ((float(*)[3])&result)[2][0]; q = left(2,0) * ((const float(*)[3])&right)[0][0] + left(2,1) * ((const float(*)[3])&right)[1][0] + left(2,2) * ((const float(*)[3])&right)[2][0]; } { float& q = ((float(*)[3])&result)[3][0]; q = left(3,0) * ((const float(*)[3])&right)[0][0] + left(3,1) * ((const float(*)[3])&right)[1][0] + left(3,2) * ((const float(*)[3])&right)[2][0] + ((const float(*)[3])&right)[3][0]; } 
+    { float& q = ((float(*)[3])&result)[0][1]; q = left(0,0) * ((const float(*)[3])&right)[0][1] + left(0,1) * ((const float(*)[3])&right)[1][1] + left(0,2) * ((const float(*)[3])&right)[2][1]; } { float& q = ((float(*)[3])&result)[1][1]; q = left(1,0) * ((const float(*)[3])&right)[0][1] + left(1,1) * ((const float(*)[3])&right)[1][1] + left(1,2) * ((const float(*)[3])&right)[2][1]; } { float& q = ((float(*)[3])&result)[2][1]; q = left(2,0) * ((const float(*)[3])&right)[0][1] + left(2,1) * ((const float(*)[3])&right)[1][1] + left(2,2) * ((const float(*)[3])&right)[2][1]; } { float& q = ((float(*)[3])&result)[3][1]; q = left(3,0) * ((const float(*)[3])&right)[0][1] + left(3,1) * ((const float(*)[3])&right)[1][1] + left(3,2) * ((const float(*)[3])&right)[2][1] + ((const float(*)[3])&right)[3][1]; } 
+    { float& q = ((float(*)[3])&result)[0][2]; q = left(0,0) * ((const float(*)[3])&right)[0][2] + left(0,1) * ((const float(*)[3])&right)[1][2] + left(0,2) * ((const float(*)[3])&right)[2][2]; } { float& q = ((float(*)[3])&result)[1][2]; q = left(1,0) * ((const float(*)[3])&right)[0][2] + left(1,1) * ((const float(*)[3])&right)[1][2] + left(1,2) * ((const float(*)[3])&right)[2][2]; } { float& q = ((float(*)[3])&result)[2][2]; q = left(2,0) * ((const float(*)[3])&right)[0][2] + left(2,1) * ((const float(*)[3])&right)[1][2] + left(2,2) * ((const float(*)[3])&right)[2][2]; } { float& q = ((float(*)[3])&result)[3][2]; q = left(3,0) * ((const float(*)[3])&right)[0][2] + left(3,1) * ((const float(*)[3])&right)[1][2] + left(3,2) * ((const float(*)[3])&right)[2][2] + ((const float(*)[3])&right)[3][2]; } 
 }
 __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.a.Set(m.a.x,m.b.x,m.c.x);
@@ -274,14 +257,10 @@ __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.t.z=-m.t.x*m.c.x - m.t.y*m.c.y - m.t.z*m.c.z;
 }
 __forceinline void RotateA(Vec& v,const Mat& m,const Vec& p) {
-    v.Set(m.a.x*p.x + m.b.x*p.y + m.c.x*p.z,
-    m.a.y*p.x + m.b.y*p.y + m.c.y*p.z,
-    m.a.z*p.x + m.b.z*p.y + m.c.z*p.z);
+    v.Set(m.a.x*p.x + m.b.x*p.y + m.c.x*p.z, m.a.y*p.x + m.b.y*p.y + m.c.y*p.z, m.a.z*p.x + m.b.z*p.y + m.c.z*p.z);
 }
 __forceinline void RotateB(Vec& v,const Mat& m,const Vec& p) {
-    { float& q = v.x; q = m.a.x*p.x + m.b.x*p.y + m.c.x*p.z; }
-    { float& q = v.y; q = m.a.y*p.x + m.b.y*p.y + m.c.y*p.z; }
-    { float& q = v.z; q = m.a.z*p.x + m.b.z*p.y + m.c.z*p.z; }
+    { float& q = v.x; q = m.a.x*p.x + m.b.x*p.y + m.c.x*p.z; } { float& q = v.y; q = m.a.y*p.x + m.b.y*p.y + m.c.y*p.z; } { float& q = v.z; q = m.a.z*p.x + m.b.z*p.y + m.c.z*p.z; }
 }
 __forceinline void Normalize(Vec& v) {
     float inv = 1.0 / sqrtf(v.x*v.x + v.y*v.y + v.z*v.z);
@@ -335,7 +314,7 @@ struct Component {
 // FUNCTION: 006af7e0
 bool Component::vf1A(Params* params) {
     if (!(flags & 1)) return false;
-// dm0..dm27: unused locals, they only shift SSE2 register/operand choices (symbol count).
+// FILLER: dm0..dm27, unused locals, they only shift SSE2 register/operand choices (symbol count); kept from an older version.
 float dm0; dm0 = dm0;
 float dm1; dm1 = dm1;
 float dm2; dm2 = dm2;
@@ -410,9 +389,7 @@ float dm27; dm27 = dm27;
                     Inverse(inverse,*params->object);
                     MulR(relative,particle->frame,inverse);
                     // Step receives its own position, separate from the relative transform.
-                    Vec pos(relative.t);
-                    Vec velocity;
-                    RotateA(velocity,inverse,speed);
+                    Vec pos(relative.t); Vec velocity; RotateA(velocity,inverse,speed);
                     sim->Step(values,this,particle,pos,velocity,0,params->dt,params->rest[0]);
                     RotateB(speed,parent,velocity);
                     relative.t.Set(pos);
@@ -438,8 +415,7 @@ float dm27; dm27 = dm27;
                 particle->age = particle->age > 1.0f ? 1.0f : particle->age;
                 if (tree->IsAncestorOf(g_tree)) particle->radius = 0.1f;
                 else particle->radius = def->size->Eval(values);
-                __declspec(align(16)) Sphere sphere;
-                __declspec(align(16)) Bounds expanded;
+                __declspec(align(16)) Sphere sphere; __declspec(align(16)) Bounds expanded;
                 sphere.pos = particle->frame.t;
                 sphere.radius = particle->radius;
                 expanded.Include(bounds,sphere);
@@ -473,8 +449,7 @@ float dm27; dm27 = dm27;
                     children.data[i].Reset();
                     LeaveCriticalSection(&g_releaseLock);
                 } else {
-                    __declspec(align(16)) Bounds old(total);
-                    total.Combine(old,child->bounds);
+                    __declspec(align(16)) Bounds old(total); total.Combine(old,child->bounds);
                 }
             }
         }

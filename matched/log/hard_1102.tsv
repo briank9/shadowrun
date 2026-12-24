@@ -1,0 +1,1 @@
+00669dd0	100.0	900	104	/O2 /Gy /EHsc /arch:SSE	MATCH, natural: log pointer volatile (double-checked lock), used = std::min(k, used)

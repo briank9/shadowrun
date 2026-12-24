@@ -1,4 +1,4 @@
-// STATUS: 98.4% improved from 93.6%: g_ofqLog static (fixes g_log load interleave with fill fstp); volatile min store above the double conv; left: that store still lands before fild (want between fild and jge)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE
 #include <algorithm>
 #include <intrin.h>
@@ -15,7 +15,7 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-static LogObj* g_ofqLog;                         // 0x1540988
+static LogObj* volatile g_ofqLog;                         // 0x1540988
 
 __forceinline LogObj* OfqLog()
 {
@@ -33,22 +33,11 @@ __forceinline LogObj* OfqLog()
     return p;
 }
 
-template<class T> inline const T& Min(const T& a, const T& b) { return b < a ? b : a; }
-
-template<class T> inline T& Min2(T& a, T& b) { return b < a ? b : a; }
-
 struct Named {
     virtual void ComputeName();
     char name[1];
     const char* Name() { if (!name[0]) ComputeName(); return name; }
 };
-
-__forceinline double FreeRatio(unsigned used)
-{
-    unsigned k = 0x800;
-    used = Min(k, used);
-    return (double)(0x800 - used) * (1.0 / 2048.0);
-}
 
 struct Fragment { int id; bool last; };
 
@@ -60,10 +49,8 @@ struct OutboundFragmentQueue {
     double fill;                                 // +0x4010
     static __forceinline double FreeRatio(unsigned used) {
         unsigned k = 0x800;
-        unsigned m = std::min(k, used);
-        *(volatile unsigned*)&used = m;
-        double d = (double)(0x800 - m);
-        return d * (1.0 / 2048.0);
+        used = std::min(k, used);
+        return (double)(0x800 - used) * (1.0 / 2048.0);
     }
     void Add(Fragment* f);
 };

@@ -1,0 +1,1 @@
+00bf3cb0	10.0	1800	178	/O2 /Gy	new file, chain of ball joints with 3x3 blocks, from 00bf35d0; frame 0x3a4 equal, 172 of 1200 rows wrong; the forward loop needs a separate pointer for the first row and no delta for the 3x3 blocks

@@ -1,0 +1,1 @@
+0093ae50	100.0	2400	257	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH, natural: static log pointer volatile (double-checked lock) in a __forceinline accessor; one Change* c for both loops; no filler
