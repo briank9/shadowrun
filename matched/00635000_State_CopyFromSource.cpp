@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Prepares the move of a LIVE session to this machine.
+// NAME: GameSession::BeginMigrateToSelf
 struct Data { unsigned char bytes[36]; };
 struct Source {
     char pad[0x44];

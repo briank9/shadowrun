@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that a user of this machine is now signed in without LIVE.
+// NAME: Netlib::UserManager::OnGoOffline
 // User signed in at slot *pIdx: mark it, read its XUID into the slot's UserIdentifier, check the multiplayer
 // privilege (XUserCheckPrivilege 0xfe) into two flag arrays, bump the count.
 struct XUID { int lo; int hi; };

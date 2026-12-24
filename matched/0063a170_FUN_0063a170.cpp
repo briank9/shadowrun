@@ -1,4 +1,6 @@
 // STATUS: MATCH (ref-form on all four leading stores pins f0 before xor; 0xf0cc38 is an address (extern symbol))
+// DOES: [Network] Creates an empty entry of the list of registered session keys with its two neighbours.
+// NAME: Netlib::KeyPairs::Entry::Entry_Empty
 extern char g_f0cc38;
 struct C63a6796 {
   unsigned char f0;

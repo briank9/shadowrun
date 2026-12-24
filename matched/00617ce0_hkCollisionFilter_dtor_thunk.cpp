@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes the deletion of a collision filter on to the whole object when it is asked for through one of its other base classes.
+// NAME: hkGroupFilter::DeletingDestructor_Adj08
 // hkCollisionFilter multiple-inheritance adjustor thunk: the deleting-dtor slot of the secondary base at +0x8
 // is `sub ecx,0x8; jmp hkCollisionFilter scalar deleting dtor` (00617d20).
 class hkReferencedObject {

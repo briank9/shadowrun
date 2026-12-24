@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an entry of the list of registered session keys.
+// NAME: Netlib::KeyPairs::Entry::Entry
 namespace Netlib {
 struct Moniker {
   virtual void format();

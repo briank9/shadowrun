@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Joins the session of another machine.
+// NAME: GameSession::Join
 struct S36 { short v[18]; };
 struct S18 { short v[9]; };
 struct S16 { short v[8]; };

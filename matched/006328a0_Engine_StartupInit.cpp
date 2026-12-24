@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts the whole network code: log, encryption, LIVE and users.
+// NAME: Netlib_Startup
 void __cdecl Network_CheckLockHoldTime();
 
 struct CritSec { void EnterWithTimestamp(); };

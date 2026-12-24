@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Notes a contact of a character unless the other body is marked to be ignored.
+// NAME: Havok::CharacterPhantomCollector::AddContact
 struct Prop {
     int type;
     int a, b, c;

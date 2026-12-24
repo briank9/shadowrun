@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reacts to a notice from LIVE: the connection has changed or an invitation was accepted.
+// NAME: Netlib::LiveConnection::OnNotification
 struct Obj {
     int pad[5];
     int state;                                   // +0x14

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Works out the place of a character from the place of its ragdoll, not below a given height.
+// NAME: Havok::RagDoll::GetCharacterPosition
 // NOTE: the member's `__restrict` only tells cl that writes through `out` do not change the object (load order).
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

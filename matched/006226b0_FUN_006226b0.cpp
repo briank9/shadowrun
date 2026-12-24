@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Moves the bodies of a ragdoll to the present pose of the animation at a given place.
+// NAME: Havok::RagDoll::SetPose
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 

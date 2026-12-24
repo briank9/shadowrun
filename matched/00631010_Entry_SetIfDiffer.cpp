@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the network address of this machine and logs when it has changed.
+// NAME: Netlib::NetworkManager::GetLocalAddress
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

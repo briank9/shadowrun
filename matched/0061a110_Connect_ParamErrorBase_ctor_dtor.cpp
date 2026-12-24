@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Returns the physics shape with a given id and loads its file when it is not there yet.
+// NAME: Havok_GetShape
 // Res_Acquire: find id in the locked resource tree; if missing and create, load IoResource with an ErrorLog and register it
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);

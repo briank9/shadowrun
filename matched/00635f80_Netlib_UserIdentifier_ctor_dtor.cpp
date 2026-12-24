@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty LIVE session object.
+// NAME: GameSession::GameSession
 // Netlib session-like ctor: inline UserIdentifier/KeyPair/NetworkAddress members (no dtors), six EventObj
 // members (EH states 0-5) and a list object at +0x470, then body stores. UID handle pair = sub-object Hd with ctor.
 extern void* vt_UserIdentifier;               // 0xf0afe0

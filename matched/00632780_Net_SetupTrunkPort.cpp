@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the received messages out of the queues and passes them on.
+// NAME: Netlib::NetworkManager::ProcessMessages
 struct Id { unsigned v; Id() : v(0x80000000) {} };
 extern Id g_trunkId;
 

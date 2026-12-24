@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Lets go of the record of a loaded physics shape and frees it with its last user.
+// NAME: Havok::PhysicsFile::Release
 // RefCounted_ReleaseSelf
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                   // DAT_011e86d8

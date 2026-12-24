@@ -1,6 +1,8 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 // FUNCTION: 0x00628c60
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Moves a game object to where the physics has put its character.
+// NAME: Havok::CharacterPhantomGlue::ReadBack
 struct __declspec(align(16)) Local {
     char data[0x30];
 };

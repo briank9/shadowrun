@@ -1,5 +1,7 @@
 // FUNCTION: 0x0061deb0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Takes the bodies of a ragdoll out of the physics world.
+// NAME: Havok::RagDoll::RemoveFromWorld
 
 struct ChildList {
     char pad0[0x10];

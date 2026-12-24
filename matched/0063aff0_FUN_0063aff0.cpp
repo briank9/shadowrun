@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the network address of a machine from a network message.
+// NAME: Bitstream_ReadNetworkAddress
 struct Rec63;
 void __stdcall Init_65cca0(unsigned char* p);
 

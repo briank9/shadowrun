@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Puts a ragdoll at a new place in its present pose.
+// NAME: Havok::RagDoll::MoveTo
 extern const float g_zero;
 struct Vec3 { float x, y, z;
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

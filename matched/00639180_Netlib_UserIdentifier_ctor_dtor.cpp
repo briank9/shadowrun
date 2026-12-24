@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the object for the connection of this machine to LIVE.
+// NAME: Netlib::LiveConnection::LiveConnection
 // Constructor of a Netlib singleton (stores this in g_instance 0x153cb1c). EH map: X at 0x1dc (state 0),
 // LinkPair at 0x200 (state 1); the trailing group at 0x2c8 is the last member and has no state.
 extern void* vt_UserIdentifier;          // 0xf0afe0

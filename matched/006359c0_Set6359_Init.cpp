@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Network] Notes a LIVE user together with two marks.
+// NAME: Netlib_SetUserWithFlags
 struct Pair { int first; int second; };
 struct Obj6359 { char pad_0[0x48]; Pair pr; };
 struct Set6359 {

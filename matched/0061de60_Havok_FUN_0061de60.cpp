@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys an object of the physics engine that belongs to a ragdoll and frees it when asked to.
+// NAME: Havok_DeleteRagdollObject
 struct MemMgr {
     char pad[0x34];
     int maxCount;

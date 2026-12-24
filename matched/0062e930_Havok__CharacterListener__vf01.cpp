@@ -1,4 +1,6 @@
 // STATUS: MATCH (pass void* a to enable tail jmp)
+// DOES: [Physics] Lets the owner of a character change the surfaces it touches before the character is moved.
+// NAME: Havok::CharacterListener::ProcessConstraints
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Shuts the Windows and LIVE network libraries down.
+// NAME: Netlib::NetworkManager::ShutdownLibraries
 void __cdecl Ordinal_5311();
 void __cdecl Ordinal_2();
 void __cdecl Ordinal_52();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Passes a confirmed contact on to the object whose body it is.
+// NAME: Havok::CollisionListener::OnContactConfirmed
 struct Prop {
     int type;
     int a, b, c;

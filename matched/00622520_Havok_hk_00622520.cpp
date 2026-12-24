@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Puts the bodies of a ragdoll into the physics world.
+// NAME: Havok::RagDoll::AddToWorld
 // Ragdoll glue: switch the simulation to mode 3 and re-add the ragdoll bodies to the physics world
 // (types shared with matched/00621cd0_Sim_ApplyStateTransition.cpp).
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }

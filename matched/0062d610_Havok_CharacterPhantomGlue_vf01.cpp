@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Loading] Loads the physics body of a character, with its ragdoll when it has one.
+// NAME: Havok::CharacterPhantomGlue::Load
 #include <math.h>
 typedef float hkReal;
 extern const float kEps;                                   // 0xf1b174, 0.0001f

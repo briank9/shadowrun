@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Saves the physics body of a character, with its ragdoll when it has one.
+// NAME: Havok::CharacterPhantomGlue::Save
 struct Stream {
     virtual void v0() = 0;
     virtual void v1() = 0;

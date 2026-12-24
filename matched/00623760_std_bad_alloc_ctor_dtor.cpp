@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Sets up a loaded ragdoll: its bodies, joints, friction and the mapping between the skeletons.
+// NAME: Havok::RagDoll::Init
 // Initializes ragdoll bodies, constraints and skeleton poses. The inlined
 // allocation failure paths account for the std::bad_alloc label in the TSV.
 // Real size 1903 bytes (TSV 1897).

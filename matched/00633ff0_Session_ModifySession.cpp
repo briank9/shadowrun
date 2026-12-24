@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks LIVE to change the greatest number of players or the settings of a session.
+// NAME: GameSession::Modify
 // Session_ModifySession (0x633ff0): calls XSessionModify when the session flags or max-player count changed.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

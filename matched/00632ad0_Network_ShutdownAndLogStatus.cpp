@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Closes the network ports and connections.
+// NAME: Netlib::NetworkManager::ClosePorts
 #pragma intrinsic(memset)
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 

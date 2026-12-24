@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a global object of the network code that holds a list and frees it when asked to.
+// NAME: Netlib_DeleteGlobalList_00631840
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();

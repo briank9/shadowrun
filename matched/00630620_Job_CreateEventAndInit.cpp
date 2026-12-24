@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs a user in on this machine and notes his name and whether he may play online.
+// NAME: Netlib::UserManager::SignIn
 // Under the net lock: set up player slot *pIdx (state, id from src+0x48, 64-byte blob, local flag via XNet ordinal), fire callback, create overlapped event once.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

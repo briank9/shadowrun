@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Tests the packing of network messages: writes random values and reads them back.
+// NAME: BitstreamTest_RoundTrip
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int);
 

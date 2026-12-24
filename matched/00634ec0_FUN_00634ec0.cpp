@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00634ec0
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Network] Finishes the creation of a session: registers its key, notes the address of the host and answers connection tests.
+// NAME: GameSession::OnCreated
 // NOTE: the _ReadWriteBarrier makes no code; it only fixes the packet address in eax before its first store.
 struct Globals634 { char pad[0x2d4]; unsigned char flag; };
 extern Globals634* g_634_glob;

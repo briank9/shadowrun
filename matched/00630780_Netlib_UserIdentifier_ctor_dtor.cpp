@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Chooses the user who plays on this machine; without a signed-in one he plays as "Default".
+// NAME: Netlib::UserManager::SelectUser
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

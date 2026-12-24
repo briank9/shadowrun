@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Lets the physics move one body of a ragdoll.
+// NAME: Havok::RagDoll::MakeBodyDynamic
 struct Body;
 struct World { void update(Body*, int, int); };
 struct Body {

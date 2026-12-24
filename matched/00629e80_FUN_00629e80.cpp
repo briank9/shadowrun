@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C10)
+// DOES: [Memory] Gets memory for a movement state of the character physics.
+// NAME: hkCharacterState_New_00629e80
 // Class-level operator new of a hkReferencedObject subclass (HK_DECLARE_CLASS_ALLOCATOR, memory class 0x32):
 // allocate from the thread's hkThreadMemory and remember the size in m_memSizeAndFlags.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

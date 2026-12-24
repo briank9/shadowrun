@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts LIVE and the Windows network libraries.
+// NAME: Netlib::NetworkManager::StartLibraries
 #include <string.h>
 
 struct WSADATA_ {

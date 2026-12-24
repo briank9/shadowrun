@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
+// DOES: [Physics] Starts a jump with the speed needed for the jump height and goes on to the state in the air.
+// NAME: Havok::BadgerCharacterStateJumping::Update
 #include <math.h>
 
 typedef float hkReal;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Makes a ragdoll follow a flight path by steering its hip and chest.
+// NAME: Havok::RagDoll::FollowTrajectory
 // Follow a trajectory by updating the ragdoll's root and torso.
 #include <math.h>
 #pragma intrinsic(sqrt)

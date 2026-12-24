@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the object for the connection of this machine to LIVE.
+// NAME: Netlib::LiveConnection::~LiveConnection
 // Netlib::LiveConnection destructor (vtable 0xf334a0): clears the global instance pointer and the list at +0x348 in
 // the body, then members +0x328 (Buf, dtor 0x668f40), +0x200 (ListA, inline dtor -> FreeAll 0x638170),
 // +0x1dc (Buf). EH map: 3 states (0x1dc, 0x200, 0x328).

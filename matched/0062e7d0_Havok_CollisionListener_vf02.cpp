@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Passes the end of a contact on to the object whose body it was.
+// NAME: Havok::CollisionListener::OnContactRemoved
 struct Prop {
     int type;
     int a, b, c;

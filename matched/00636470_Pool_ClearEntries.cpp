@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Empties the queue of players who wait to be added to a LIVE session or removed.
+// NAME: GameSession::PlayerQueue::Clear
 // Pool_ClearEntries: if a pending flag at +0x54 is set just clear it; otherwise cancel the overlapped op at +0x20,
 // remove every entry from the list at +0x4 (node MemTag 0x18) and free the entry (MemTag 0x67).
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

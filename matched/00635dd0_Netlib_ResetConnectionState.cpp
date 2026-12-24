@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Removes a player of another machine from a LIVE session.
+// NAME: GameSession::RemoveRemotePlayer
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
     virtual void s0(); virtual void s1(); virtual void s2();

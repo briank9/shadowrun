@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys a Havok collector that keeps the closest contact point and frees it when asked to.
+// NAME: hkClosestCdPointCollector::DeletingDestructor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

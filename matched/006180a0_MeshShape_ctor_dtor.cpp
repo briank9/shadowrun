@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a mesh shape of the physics engine together with its list of materials.
+// NAME: Havok::MeshShape::~MeshShape
 // MeshShape destructor: derived from hkStorageMeshShape (vptrs at +0 and +0x10, base dtor out of line),
 // holds an hkArray<4-byte> at +0x70.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

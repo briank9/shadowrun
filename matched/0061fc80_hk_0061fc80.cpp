@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
+// DOES: [Physics] Pushes the four main bodies of a ragdoll.
+// NAME: Havok::RagDoll::ApplyImpulse
 // FILLER: b ? b : b makes no code; it only fixes the operand order of the first scaled component
 __forceinline float ScaleFirst(double a, double b) { b = b ? b : b; a *= b; return (float)a; } // FILLER: operand order of the first product
 struct hkVec4 {

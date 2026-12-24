@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a network address with trunk and port from a network message.
+// NAME: Bitstream_ReadNetworkTrunkPortAddress
 struct State {
   int pad_0;
   bool flag_04;

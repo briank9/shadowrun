@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates the empty table of loaded physics shapes with its lock.
+// NAME: Havok::PhysicsFileTable::PhysicsFileTable
 // Tree_InitSentinelCS: allocates the sentinel node (isnil at +0x21), self-links it, initialises the critical section.
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 

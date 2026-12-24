@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: the property getter is declared with an explicit out pointer (same call as a return by value); SameOwner returns through two exits, that makes no code but sets the base/index order.
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Notes a hard contact of a character with another object, with a pause between two of them.
+// NAME: Havok::CharacterPhantomGlue::OnContactAdded
 #include <math.h>
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 {

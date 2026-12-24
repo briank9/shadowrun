@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Puts the body of a character into the physics world at the place of its object.
+// NAME: Havok::CharacterPhantomGlue::AddToWorld
 extern "C" int __cdecl AssertCheck(const wchar_t* msg);    // 0x4811c0
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Creates the physics body of a character with its movement states.
+// NAME: Havok::CharacterPhantomGlue::CharacterPhantomGlue
 // std::bad_alloc::ctor_dtor (0x62d320) is really a constructor: base ctor (0x614950), zeroed state, two Vec3 members
 // from a static zero vector, a small listener object (0x8 bytes, own vtable) holding the base's +4 value, an init
 // call (0x62c770), tuning constants, and a 4-slot array of 0x34-byte entries.

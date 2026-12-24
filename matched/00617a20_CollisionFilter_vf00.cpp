@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether a ray may hit one part of a compound shape, by their collision filters.
+// NAME: Havok::CollisionFilter::MayCollide_RayPart
 class hkBool {
 public:
     hkBool() {}

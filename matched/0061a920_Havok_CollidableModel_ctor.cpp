@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates the default settings of an object with a physics body.
+// NAME: Havok::Collidable::Model::Model
 // NOTE: m_78 is set twice; the first store is removed by cl but loads 3 in a register.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

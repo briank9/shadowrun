@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees an entry of a sorted tree and everything below it.
+// NAME: Tree_EraseSubtree_006188b0
 // RbTree_DestroySubtree: VS2005 std::_Tree::_Erase(root): recursive subtree free with the game allocator.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

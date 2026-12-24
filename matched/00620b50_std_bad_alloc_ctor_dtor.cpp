@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Matches the bones of the physics skeleton with those of the animation skeleton and logs missing ones.
+// NAME: Havok::RagDoll::MapBones
 // Map Havok joints to Adept indices and build parent links. 3204 bytes through ret.
 #include <new>
 

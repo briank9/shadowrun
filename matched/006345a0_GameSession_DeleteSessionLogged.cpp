@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Checks whether LIVE has deleted a session.
+// NAME: GameSession::UpdateDelete
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all entries from a linked list.
+// NAME: NetList_Clear_00638200
 struct MemTag {
     int id;
     MemTag(int v) : id(v) {}

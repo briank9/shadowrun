@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Changes the whole collision filter of a character and passes it on to its ragdoll.
+// NAME: Havok::CharacterPhantomGlue::SetFilter
 struct SubFilter {
     char pad0[0x10];
     char offset10;

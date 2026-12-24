@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a GUID from text of the form {XXXXXXXX-XXXX-...}.
 // Guid_ParseString: parses "{XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}" with sscanf_s into five 64-bit parts and packs
 // them into the two 64-bit halves of the GUID; returns this.
 extern "C" __declspec(dllimport) int __cdecl sscanf_s(const char* s, const char* fmt, ...);

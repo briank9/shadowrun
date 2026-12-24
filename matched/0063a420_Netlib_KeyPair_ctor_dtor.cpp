@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty list of registered session keys.
+// NAME: Netlib::KeyPairs::KeyPairs
 // Netlib::KeyPair::ctor_dtor (0063a420): object with a flag byte at +0, a two-sentinel list at +4 (dtor 0x63a160,
 // the only EH state) whose node ctor 0x63a170 is inlined, and a critical-section wrapper at +0x100 (ctor 0x6586f0).
 extern void* vt_KeyPair;                 // 0xf0cc38

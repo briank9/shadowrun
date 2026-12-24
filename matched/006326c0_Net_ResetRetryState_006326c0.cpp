@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the other machines not to give up on this one for a given time, for example while it loads.
+// NAME: Netlib::NetworkManager::SendKeepAlive
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 struct Peer {
     char pad[0x68];

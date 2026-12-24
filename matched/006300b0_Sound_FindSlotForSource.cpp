@@ -1,4 +1,6 @@
 // STATUS: MATCH - second read goes through a __restrict local, so cl does not reuse the first load
+// DOES: [Network] Finds the user of this machine who is signed in to LIVE with a given id; 4 means none.
+// NAME: Netlib::UserManager::FindOnlineUser
 void Sound_Lock();
 void Sound_Unlock();
 

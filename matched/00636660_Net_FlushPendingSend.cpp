@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks LIVE to add or remove the next waiting player and checks the running request.
+// NAME: GameSession::PlayerQueue::Update
 struct WsaBuf { unsigned len; char* buf; };
 
 int __stdcall XNet_5277(int a, int b, int c);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Lets the physics move one body of a ragdoll and gives it the collision filter of its bone.
+// NAME: Havok::RagDoll::MakeBodyDynamicForBone
 struct Entry;
 struct Manager { void Notify(Entry*, int, int); };
 struct Entry {

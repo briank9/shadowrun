@@ -1,4 +1,6 @@
 // STATUS: MATCH (add void* arg to enable virtual tail jmp)
+// DOES: [Physics] Tells the owner of a character that it has run into another character.
+// NAME: Havok::CharacterListener::OnCharacterInteraction
 struct Obj {
   virtual void v0();
   virtual void v1();

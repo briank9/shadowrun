@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Creates a short-lived array of 4-byte values in the scratch memory of the physics thread.
+// NAME: HavokLocalArray4_Construct_00625e90
 // hkLocalArray<T>(int capacity), sizeof(T) == 4: stack allocation from the thread's hkThreadMemory.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

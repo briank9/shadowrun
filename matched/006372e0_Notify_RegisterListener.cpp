@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs a function up for one kind of notice from LIVE.
+// NAME: Netlib::NotificationCenter::Register
 struct CS {
     void Enter();
     void Leave();

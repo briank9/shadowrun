@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Builds the text form of the key of a session, as used in the log.
+// NAME: Netlib::KeyPair::BuildName
 void Format(void* self, const char* fmt, ...);
 
 #define B4(x) (unsigned char)(x), (unsigned char)((x) >> 8), (unsigned char)((x) >> 16), (unsigned char)((x) >> 24)

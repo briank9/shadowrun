@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes one entry from a linked list and returns the next one.
+// NAME: NetList_Erase_00638130
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

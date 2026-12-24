@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Unties a physics body from its game object and takes it off the lists of the physics world.
+// NAME: Havok::Glue::DetachBody
 struct hkPropertyValue { unsigned m_data[2]; };
 struct hkpEntity {
     char pad_0[0x28];

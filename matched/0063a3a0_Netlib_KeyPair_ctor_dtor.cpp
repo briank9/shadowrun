@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a session key in the list of registered keys and enters it when it is missing.
+// NAME: Netlib::KeyPairs::FindOrCreate
 namespace Netlib {
 extern void* vt_KeyPair;
 struct KeyPair {

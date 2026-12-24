@@ -1,4 +1,6 @@
 // STATUS: MATCH (pass void* a to enable tail jmp)
+// DOES: [Physics] Tells the owner of a character that a contact has ended.
+// NAME: Havok::CharacterListener::OnContactPointRemoved
 struct Obj {
   virtual void v0();
   virtual void v1();

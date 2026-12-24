@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E15)
+// DOES: [Memory] Takes room for an array of 4-byte values from the scratch memory of the physics thread.
+// NAME: HavokStack4_Allocate_006204c0
 // hkThreadMemory stack allocation of n 4-byte elements: size rounded with (n + 16) & ~15, bump m_cur unless it
 // passes m_end, else the virtual overflow handler (slot 5).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Builds the name of this machine from computer name and player name, as used for log files.
+// NAME: Netlib::NetworkManager::BuildMachineName
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }   // no code, shifts register choice
 extern "C" __declspec(dllimport) int __stdcall GetComputerNameA(char* buf, unsigned long* size);
 void* __cdecl w_memset(void* p, int v, unsigned int n);          // 0x636b80

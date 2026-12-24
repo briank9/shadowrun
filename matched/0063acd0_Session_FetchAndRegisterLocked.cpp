@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a new key for a session and registers it.
+// NAME: Netlib::KeyPairs::CreateKey
 struct XNKID { unsigned char ab[8]; };
 struct XNKEY { unsigned char ab[16]; };
 int __stdcall XNetCreateKey(XNKID* kid, XNKEY* key);   // 0xbbb44c (xnet ordinal 54)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the material notes of a physics shape and of all shapes in it.
+// NAME: HavokShape_FreeMaterialNotes
 struct Node;
 struct Child {
   Node *node;

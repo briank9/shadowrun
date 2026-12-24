@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Obj_ScalarDeletingDtorD: releases the object at +8 through its vtable slot 0 (arg 1), then frees this when flag bit 0 is set.
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Destroys the record of a loaded physics shape together with its file data and frees it when asked to.
+// NAME: Havok::PhysicsFile::DeletingDestructor
 struct Inner {
   virtual void Release(int);   // vtable slot 0
 };

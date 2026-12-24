@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Tells a character about the hardest contact it had in this step.
+// NAME: Havok::CharacterPhantomGlue::OnContactsProcessed
 #include <math.h>
 struct Vec3 { float x, y, z; };
 struct Contact {                                           // 0x34 bytes

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Enters a physics shape under an id in the table of loaded physics shapes.
+// NAME: Havok_RegisterShape
 namespace std {
 class exception {
 public:

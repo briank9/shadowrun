@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty queue of players who wait to be added to a LIVE session or removed.
+// NAME: GameSession::PlayerQueue::PlayerQueue
 struct Node {
   void *data;
   Node *next, *prev;

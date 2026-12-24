@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the channel of the network log with a given name.
+// NAME: Netlib::Log::GetChannel
 // 0x633530 is a thiscall LogNode member: this = root and root also passed as the parent arg.
 extern "C" __declspec(dllimport) size_t strnlen(const char* s, size_t maxlen);
 extern "C" __declspec(dllimport) int strcpy_s(char* d, size_t n, const char* s);

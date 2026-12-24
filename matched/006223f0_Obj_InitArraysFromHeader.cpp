@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the object that steers the bodies of a ragdoll, with three lists of one entry per body.
+// NAME: Havok::RagDoll::Controller::Controller
 // Constructor of the struct holding a header pointer and three hkArrays (48-, 48- and 1-byte elements);
 // its destructor is 00620710.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

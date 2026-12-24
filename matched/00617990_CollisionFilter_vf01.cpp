@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether two bodies may collide, by their layers and the groups they belong to.
+// NAME: Havok::CollisionFilter::MayCollide_Bodies
 class hkBool {
 public:
     hkBool() {}

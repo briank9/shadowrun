@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the object that holds the network ports and connections.
+// NAME: Netlib::NetworkManager::NetworkManager
 extern void* vt_0xf0cc40;
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);

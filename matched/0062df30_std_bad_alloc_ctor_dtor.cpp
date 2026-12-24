@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Returns the material note of a physics shape and creates it when it is missing.
+// NAME: HavokShape_GetMaterialNote
 #include <new>
 
 extern void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

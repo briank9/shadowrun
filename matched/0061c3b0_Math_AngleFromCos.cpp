@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the angle of a rotation (quaternion).
+// NAME: hkQuaternion::getAngle
 #include <math.h>
 
 extern const float g_Pi;

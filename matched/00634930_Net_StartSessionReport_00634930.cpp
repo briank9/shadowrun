@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks LIVE to start taking results of a match.
+// NAME: GameSession::StartReport
 // Net_StartSessionReport (0x634930): XSessionStart, logs failure or "report period started".
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

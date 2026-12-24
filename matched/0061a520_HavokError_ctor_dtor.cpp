@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the object that receives errors of the physics engine and switches off twenty known messages.
+// NAME: HavokError::HavokError
 // HavokError (game hkError implementation) ctor: hkReferencedObject base (refcount 1), an hkPointerMap of disabled
 // assert ids (out-of-line ctor) and an hkArray, then the list of assert ids disabled by default.
 class hkReferencedObject {

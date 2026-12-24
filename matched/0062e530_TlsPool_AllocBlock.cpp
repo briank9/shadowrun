@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Finds the material at a place of a physics shape, going down through shapes made of several parts.
+// NAME: HavokShape_GetMaterialAt
 // Walks a shape-key path down through shape containers (child shapes built into a Havok thread-stack buffer of
 // 8 x 512-byte ShapeBuffers) and returns the material id of the leaf (mesh/triangle-collection lookup tables,
 // otherwise the shape's user data, default 3).

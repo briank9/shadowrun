@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Passes a new contact on to the object whose body it is.
+// NAME: Havok::CollisionListener::OnContactAdded
 struct Prop {
     int type;
     int a, b, c;

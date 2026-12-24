@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys a short-lived array of 4-byte values and gives the scratch memory back.
+// NAME: HavokLocalArray4_Destroy_00625f30
 // hkLocalArray<int>::~hkLocalArray(): give the stack block back, then the inlined ~hkArray (0x622340).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

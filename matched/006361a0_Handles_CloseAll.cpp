@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a LIVE session object and closes its handles.
+// NAME: GameSession::~GameSession
 // Handles_CloseAll: destructor of an object holding six handle wrappers (0x24 bytes each, at +0x344..+0x3f8)
 // and a list at +0x470; the body is empty, only member destructors run.
 struct HandleWrap {

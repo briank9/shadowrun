@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Registers the class Havok::Glue and creates the table of loaded physics shapes.
+// NAME: Havok::Glue::RegisterClass
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

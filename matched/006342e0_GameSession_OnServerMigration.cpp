@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Checks whether the LIVE session has moved to its new host.
+// NAME: GameSession::UpdateMigrate
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

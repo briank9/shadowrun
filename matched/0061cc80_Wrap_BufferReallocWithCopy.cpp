@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Files] Keeps a closing zero behind the bytes that a Havok writer has put into memory.
+// NAME: hkArrayStreamWriter::Terminate
 struct BufHdr {
     int off;
     int len;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (pass void* a to enable tail jmp)
+// DOES: [Physics] Tells the owner of a character about a new contact.
+// NAME: Havok::CharacterListener::OnContactPointAdded
 struct Obj {
   virtual void v0();
   virtual void v1();

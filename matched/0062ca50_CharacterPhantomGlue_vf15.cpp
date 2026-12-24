@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Puts a character at a new place and stops it.
+// NAME: Havok::CharacterPhantomGlue::SetTransform
 extern float g_zero;
 
 struct Vec3 {

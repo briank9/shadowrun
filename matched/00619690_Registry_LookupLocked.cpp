@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Frees the loaded physics shapes that nobody uses any more: those of one group of files and those without a file.
+// NAME: Havok_FreeUnusedShapes
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

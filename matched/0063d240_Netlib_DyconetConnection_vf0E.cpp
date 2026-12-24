@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Logs that a member has joined the session.
+// NAME: Netlib::DyconetConnection::OnMemberAdded
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives scratch memory of the physics thread back.
+// NAME: HavokStack_Free_0062e500
 // FUNCTION: 0062e500
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_0195b754;

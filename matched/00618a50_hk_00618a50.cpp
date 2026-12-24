@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 0089aba0)
+// DOES: [Files] Saves the common part of the link between a game object and its physics body.
+// NAME: Havok::Glue::Save
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 1-byte field at +0x3c.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Checks whether LIVE has created or joined a session.
+// NAME: GameSession::UpdateCreate
 // Finish XSessionCreate: on success record the session, otherwise log.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

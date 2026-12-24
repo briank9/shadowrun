@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Network] Finds a session key in the list of registered keys.
+// NAME: Netlib::KeyPairs::Find
 // List_FindByName: walks the list (head at +0x74, sentinel at +0x7c) for a node whose name matches
 int __cdecl Mem_CompareBytesN_00636b90(const char* a, const char* b, unsigned n);
 struct Name { bool b0; char b1; char d[8]; bool Eq(const Name& o) const { return Mem_CompareBytesN_00636b90(d, o.d, 8) == 0; } };

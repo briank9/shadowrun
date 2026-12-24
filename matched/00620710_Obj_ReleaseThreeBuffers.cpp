@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Frees the three lists of the object that steers the bodies of a ragdoll.
+// NAME: Havok::RagDoll::Controller::~Controller
 // Destructor of a struct holding an int and three hkArrays (48-, 48- and 1-byte elements).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

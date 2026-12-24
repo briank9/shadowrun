@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stops watching for players who sign in or out.
+// NAME: Netlib::UserManager::Stop
 // Class_ResetPendingState: unregisters four notifications, clears pending fields, frees the buffer at +0x2d8.
 struct NotifyCenter {
   void Unregister(int id, void (*cb)(), void* ctx);   // 0x637540

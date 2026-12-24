@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Per-frame update of the users: reacts to changed sign-ins and finishes running requests.
+// NAME: Netlib::UserManager::Update
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 
 struct Timer { void Update(); };

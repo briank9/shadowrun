@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the material notes of a physics shape and of all shapes in it.
+// NAME: HavokShape_LoadMaterialNotes
 struct Node;
 
 struct NodeList {

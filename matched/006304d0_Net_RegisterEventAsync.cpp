@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Gives the player one of the two gamer pictures of the game.
+// NAME: Netlib::UserManager::AwardGamerPicture
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
 void* __cdecl w_memset(void*, int, unsigned int);
 int __stdcall Ordinal_5274(unsigned int s, int code, int flags, void* ov);

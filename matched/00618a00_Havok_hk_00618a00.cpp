@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the common part of the link between a game object and its physics body.
+// NAME: Havok::Glue::Load
 // FUNCTION: 00618a00
 extern int g_table_618a00;
 struct Finder_618a00 { int Find(int key, int table); };

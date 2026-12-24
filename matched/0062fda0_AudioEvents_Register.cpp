@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts watching for players who sign in or out.
+// NAME: Netlib::UserManager::Start
 void Audio_Lock();
 void Audio_Unlock();
 

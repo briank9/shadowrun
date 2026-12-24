@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes the link to a physics body off the first waiting list of the physics world.
+// NAME: Havok::Glue::LeaveFirstQueue
 struct SubHandle { int Lookup(); };
 struct Pool { void Release(int h); };
 struct Mgr { char pad_0[0x164]; Pool pool; };

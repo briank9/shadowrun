@@ -1,6 +1,8 @@
 // FUNCTION: 0x0061cce0 ??0hkArrayStreamWriter@@QAE@PAUhkArrayChar@@H@Z
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Files] Creates a Havok writer that puts its bytes into a growing array in memory.
+// NAME: hkArrayStreamWriter::hkArrayStreamWriter
 struct hkArrayChar {
     char* m_data;
     int m_size;

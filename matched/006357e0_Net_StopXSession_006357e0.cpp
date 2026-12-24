@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Checks whether LIVE has finished taking the results of a match.
+// NAME: GameSession::UpdateEndReport
 // Net_StopXSession (0x6357e0): waits for / checks the overlapped XSessionEnd, logs failure or resets pending flags,
 // logs "report period over" and clears the reporting flags.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0

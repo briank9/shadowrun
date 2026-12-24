@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty list of those who want one kind of notice from LIVE.
+// NAME: Netlib::NotificationCenter::Entry::Entry
 struct Head2 {
   int f0;
   int f4;

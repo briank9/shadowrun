@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stops watching the connection to LIVE.
+// NAME: Netlib::LiveConnection::Stop
 // Net_ShutdownNotifications: unregisters two notification ids, releases the handle at +0x41c, clears lists.
 struct NotifyCenter {
   void Unregister(int id, void (*cb)(), void* ctx);   // 0x637540

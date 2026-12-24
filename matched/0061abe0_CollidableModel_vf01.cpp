@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the settings of an object with a physics body.
+// NAME: Havok::Collidable::Model::Load
 // FUNCTION: 0061abe0
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

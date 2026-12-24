@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the movement settings of the character physics and creates the character body from them.
+// NAME: Havok_LoadCharacterProxy
 // Havok::hk_0062d0b0: loads an hkpCharacterProxyCinfo from an archive and creates an hkpCharacterProxy.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_tlsIdx; // 0x195b754

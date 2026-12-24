@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a user property in the queue of values that wait to be sent to LIVE.
+// NAME: Netlib::LiveConnection::PropertyQueue_Find
 namespace Netlib {
 struct Data { char pad_0[0x48]; };
 struct Key { __int64 id; };

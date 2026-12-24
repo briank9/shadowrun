@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the collision filters of all bodies of a ragdoll anew.
+// NAME: Havok::RagDoll::RefreshFilters
 struct MtCheck { void Lock(); void Unlock(); };
 struct World { char pad[0x130]; MtCheck mt; };
 struct Body;

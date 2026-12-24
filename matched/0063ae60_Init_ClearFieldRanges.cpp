@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the LIVE address of a machine into a network message.
+// NAME: Bitstream_WriteXnAddr
 // Init_ClearFieldRanges: writes the byte ranges of a record through BitWriter::WriteByte (0x65d4c0):
 // +0xa (6), +0x10 (20), +0 (4), +4 (4), +8 (2).
 struct BitWriter {

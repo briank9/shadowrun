@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Adds a user property to the queue of values that wait to be sent to LIVE.
+// NAME: Netlib::LiveConnection::PropertyQueue_Add
 namespace Netlib {
 struct Address {
   __int64 value;

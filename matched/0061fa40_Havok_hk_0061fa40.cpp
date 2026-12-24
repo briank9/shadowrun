@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /arch:SSE2 /GS-
+// DOES: [Physics] Adds speed to the four main bodies of a ragdoll up to a limit.
+// NAME: Havok::RagDoll::AddVelocity
 
 #include <math.h>
 

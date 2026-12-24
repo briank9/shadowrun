@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Destroys the object that receives errors of the physics engine and frees it when asked to.
+// NAME: HavokError::DeletingDestructor
 // hkCollisionFilter scalar deleting destructor: out-of-line virtual dtor, then the class operator delete
 // (HK_DECLARE_CLASS_ALLOCATOR) returns the block to the thread's hkThreadMemory with memory class 0x25.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

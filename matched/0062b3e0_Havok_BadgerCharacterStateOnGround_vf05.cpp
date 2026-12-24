@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Moves a character for one step on the ground, or changes to jumping, falling, climbing or grappling.
+// NAME: Havok::BadgerCharacterStateOnGround::Update
 #include <math.h>
 #include <intrin.h>
 

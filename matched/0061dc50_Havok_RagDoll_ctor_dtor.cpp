@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS
+// DOES: [Physics] Creates an empty ragdoll with its default values.
+// NAME: Havok::RagDoll::RagDoll
 
 #include <intrin.h>
 int __cdecl Rand_NextWord_61dc50(); // 0x487f60

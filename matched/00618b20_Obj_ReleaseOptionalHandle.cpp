@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes the link to a physics body off the second waiting list of the physics world.
+// NAME: Havok::Glue::LeaveSecondQueue
 struct SubHandle2 { int Lookup(); };
 struct Pool2 { void Release(int h); };
 struct Mgr2 { char pad_0[0x174]; Pool2 pool; };

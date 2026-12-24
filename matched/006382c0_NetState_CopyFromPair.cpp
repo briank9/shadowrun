@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills in an invitation: the two players, the session with its key and the address of the host.
+// NAME: Netlib::Invitation::Set
 struct Id { unsigned a; unsigned b; };
 struct IdHolder { char pad[0x48]; Id id; };
 struct Src { int pad[0x12]; Id id; };

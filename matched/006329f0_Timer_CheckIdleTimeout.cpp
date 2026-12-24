@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the other machines for 5 seconds of patience when this machine has not served the network for 0.8 seconds.
+// NAME: Netlib_WatchdogStep
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void __cdecl Network_CheckLockHoldTime();
 

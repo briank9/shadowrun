@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Memory] Takes room for an array of 4-byte values from the scratch memory of the physics thread.
+// NAME: HavokStack4_Allocate_006222c0
 extern "C" __declspec(dllimport) void* __stdcall Hk_GetTlsStack(void* tls);
 extern void* g_hkTlsIndex;
 

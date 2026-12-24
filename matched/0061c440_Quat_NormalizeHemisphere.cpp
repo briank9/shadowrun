@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the axis of a rotation (quaternion).
+// NAME: hkQuaternion::getAxis
 #include <math.h>
 
 struct Quat {

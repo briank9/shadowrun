@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00628bb0
-// NAME: Havok::CharacterPhantomGlue::vf0F
+// DOES: [Physics] Changes the layer part of the collision filter of a character and passes it on to its ragdoll.
+// NAME: Havok::CharacterPhantomGlue::SetFilterLayer
 struct PhysMgr {
     void updatePhantomFilter(char* addr, int flag);
 };

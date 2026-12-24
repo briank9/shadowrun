@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sends a changed property of a user to LIVE and checks the answer.
+// NAME: Netlib::LocalUser::Property::Send
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

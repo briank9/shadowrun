@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Queues a property of a user to be sent to LIVE, or changes its waiting value.
+// NAME: Netlib::LiveConnection::SetUserProperty
 // LiveConnection user-property set: builds a UserIdentifier key entry {id, key, val}; if not in the list, push it
 // and log the count, else overwrite the found entry's value. vptr is a raw store (late in the asm).
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an order to add a player of this machine to a LIVE session or remove him.
+// NAME: GameSession::PlayerOrder::PlayerOrder_Local
 extern char Netlib_UserIdentifier_inner_vftable;
 
 namespace Netlib {

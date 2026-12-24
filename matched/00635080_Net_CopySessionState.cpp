@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Prepares the move of a LIVE session to another host.
+// NAME: GameSession::BeginMigrateToServer
 struct S36 { short v[18]; };
 struct S18 { short v[9]; };
 struct BlkA { char a; char b; S36 s;

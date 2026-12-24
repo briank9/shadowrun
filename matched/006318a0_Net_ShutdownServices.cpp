@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs all parts of the network code for one step.
+// NAME: Netlib_UpdateServices
 void __cdecl Network_CheckLockHoldTime();
 
 struct CritSec { void EnterWithTimestamp(); };

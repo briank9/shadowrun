@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Builds the text form of a network address with trunk and port, as used in the log.
+// NAME: Netlib::NetworkTrunkPortAddress::BuildName
 void w__vsnprintf_s(void* obj, const char* fmt, ...);
 int __stdcall XNetInAddrToString(unsigned int ina, char* buf, int cch);
 

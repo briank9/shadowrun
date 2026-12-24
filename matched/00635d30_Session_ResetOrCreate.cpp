@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Adds a player of another machine to a LIVE session.
+// NAME: GameSession::AddRemotePlayer
 // Session_ResetOrCreate: when idle, bumps the counter, sets two flags and copies the user id of the given
 // object (null-checked base cast); when busy, queues a new node built from the object.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

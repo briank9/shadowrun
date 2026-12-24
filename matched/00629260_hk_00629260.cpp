@@ -1,6 +1,8 @@
 // FUNCTION: 0x00629260
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Memory] Frees the movement states of a character: ground, air, jump, ladder and grapple.
+// NAME: Havok::CharacterPhantomGlue::FreeStates
 struct hkReferencedObject {
     unsigned short m_memSizeAndFlags;
     mutable short m_referenceCount;

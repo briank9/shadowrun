@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the user of this machine with a given LIVE id.
+// NAME: Netlib_FindUserIndex
 // Finds the local user slot (0..3) whose XUID equals the given identifier.
 struct XUID { int lo; int hi; };
 extern "C" unsigned long __stdcall XUserGetXUID(unsigned long index, XUID* out);   // 0xbbb33e (ordinal 5261)

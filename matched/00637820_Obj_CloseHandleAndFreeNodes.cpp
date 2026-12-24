@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the object that hands out the notices from LIVE.
+// NAME: Netlib::NotificationCenter::~NotificationCenter
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 void Mem_Free(void* p) throw();
 extern int g_active;

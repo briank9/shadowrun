@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the invitation that a player has accepted and keeps it for the game.
+// NAME: Netlib::LiveConnection::AcceptInvitation
 struct UserIdentifier;
 struct UserVTable { void (__thiscall* Refresh)(UserIdentifier*); };
 extern UserVTable vt_UserIdentifier;

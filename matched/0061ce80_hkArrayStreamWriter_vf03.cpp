@@ -1,5 +1,7 @@
 // STATUS: MATCH 0061ce80
 // FLAGS: /O2 /Gy
+// DOES: [Files] Writes bytes into the growing array of a Havok writer.
+// NAME: hkArrayStreamWriter::Write
 // BATCH: fresh_0385
 // FUNCTION: 0061ce80
 struct hkArr_0061ce80 {

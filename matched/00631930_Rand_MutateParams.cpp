@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Reads or writes random values to test the packing of network messages.
+// NAME: BitstreamTest_ReadWriteRandom
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 typedef unsigned __int64 U64;
 typedef unsigned short U16;

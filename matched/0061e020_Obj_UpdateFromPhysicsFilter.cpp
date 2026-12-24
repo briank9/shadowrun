@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Lets the animation move one body of a ragdoll, not the physics.
+// NAME: Havok::RagDoll::MakeBodyKeyframed
 struct Body;
 struct World { void update(Body*, int, int); };
 struct Body {

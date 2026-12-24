@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Lets go of a physics shape and frees it with its file when nobody uses it any more.
+// NAME: Havok_ReleaseShape
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

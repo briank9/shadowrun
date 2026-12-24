@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Switches a ragdoll between being moved by the physics and following the animation.
+// NAME: Havok::RagDoll::SetState
 struct Vec3 {
     float x, y, z;
     Vec3() {}

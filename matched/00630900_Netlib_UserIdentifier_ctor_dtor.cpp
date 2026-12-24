@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Compares the users who are signed in with the noted ones and signs them in or out.
+// NAME: Netlib::UserManager::UpdateSignIn
 // Refresh sign-in state and user IDs, including account changes within an active slot.
 extern "C" void _ReadBarrier();
 #pragma intrinsic(_ReadBarrier)

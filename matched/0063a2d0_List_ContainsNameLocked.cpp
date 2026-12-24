@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a session key is registered.
+// NAME: Netlib::KeyPairs::Contains
 struct CritSec {
   void Enter();
   void Leave();

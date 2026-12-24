@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a direction by a rotation (quaternion).
+// NAME: hkVector4::setRotatedDir
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

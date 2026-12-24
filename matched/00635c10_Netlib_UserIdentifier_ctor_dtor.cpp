@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Adds a player of this machine to a LIVE session.
+// NAME: GameSession::AddLocalPlayer
 // Netlib::UserIdentifier::ctor_dtor
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {

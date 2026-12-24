@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Takes room for an array of 512-byte records from the scratch memory of the physics thread.
+// NAME: HavokStack512_Allocate_0062e4b0
 
 typedef unsigned int DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

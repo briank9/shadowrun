@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates or joins a session, without LIVE only on this machine.
+// NAME: GameSession::Init
 struct Obj;
 typedef void (*Callback)();
 bool F002(Obj* self, void* a1, int a2, int a3, bool a4, bool a5, bool a6, int g, Callback cb);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out where the physics has put a character, also while it is a ragdoll.
+// NAME: Havok::CharacterPhantomGlue::GetObjectTransform
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

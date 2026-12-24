@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Destroys the physics body of a character with its ragdoll and movement states.
+// NAME: Havok::CharacterPhantomGlue::~CharacterPhantomGlue
 struct hkRef {
     virtual ~hkRef();
     unsigned short m_memSizeAndFlags;

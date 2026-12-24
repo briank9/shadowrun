@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the lock of the network log and its first channel.
+// NAME: Netlib::Log::Start
 // CSLock_Create
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts watching the connection to LIVE.
+// NAME: Netlib::LiveConnection::Start
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventA(void* sa, int manual, int initial, const char* name);
 struct XNADDR { unsigned char b[0x24]; };

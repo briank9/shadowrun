@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Turns the LIVE address of another machine into an address with trunk number and port.
+// NAME: Netlib::KeyPairs::TranslateTrunkPortAddress
 struct Key { unsigned low, high; };
 struct Input {
     char reserved[0x44];

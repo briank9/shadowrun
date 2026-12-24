@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Adds speed to a character up to a limit; an active ragdoll takes it itself.
+// NAME: Havok::CharacterPhantomGlue::AddVelocity
 #include <math.h>
 extern const float kZero;                                  // 0xf1b18c, 0.0f
 extern const float kEps;                                   // 0xf1b174, 0.0001f

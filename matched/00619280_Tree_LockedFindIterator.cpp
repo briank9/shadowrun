@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Locks the table of loaded physics shapes and looks one up by its id.
+// NAME: Havok::PhysicsFileTable::LockAndFind
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection *);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Sets how much a channel of the network log writes.
+// NAME: Netlib::Logger::SetLevel
 struct Entry {
   char pad_0[0x208];
   char flag;

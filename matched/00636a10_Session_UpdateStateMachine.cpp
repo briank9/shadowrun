@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Per-tick update of a LIVE session: checks its requests, adds waiting players, moves or closes it.
+// NAME: GameSession::Update
 struct IdleObj { bool IsIdle(); };
 extern IdleObj g_idleObj;
 

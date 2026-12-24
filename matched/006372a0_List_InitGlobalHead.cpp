@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the object that hands out the notices from LIVE.
+// NAME: Netlib::NotificationCenter::NotificationCenter
 struct Head {
   int f0;
   int f4;

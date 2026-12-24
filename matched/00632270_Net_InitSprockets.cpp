@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Opens the two network ports of the game, one for all machines and one for direct messages.
+// NAME: Netlib::NetworkManager::OpenPorts
 void __cdecl Network_CheckLockHoldTime();
 
 struct CritSec { void EnterWithTimestamp(); };

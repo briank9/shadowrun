@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a network address with trunk and port.
+// NAME: Netlib::TrunkPortAddress::TrunkPortAddress_Copy
 // Copy ctor of a derived class: the base copy ctor stores its vptr, copies a 16-dword array at +4 (rep movsd), then the
 // derived vptr is stored and four dwords (+0x44..+0x50) are copied.
 struct Arr63 { int d[16]; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an order to add a player of another machine to a LIVE session or remove him.
+// NAME: GameSession::PlayerOrder::PlayerOrder_Remote
 namespace Netlib {
 struct Id {
     unsigned lo, hi;

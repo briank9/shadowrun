@@ -2,6 +2,8 @@
 // Log_RegisterCategoryPath: log category tree node; finds or creates the child named by the first ':'-separated
 // component of path (lower-cased, full name "parent:child"), then recurses on the rest of the path.
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Debug] Finds or creates a channel of the network log, such as "network:status".
+// NAME: Netlib::LogChannel::FindOrCreate
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char*, unsigned int, const char*, unsigned int);

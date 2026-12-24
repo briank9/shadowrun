@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a line to the network log.
+// NAME: Netlib_Log
 #include <stdarg.h>
 extern "C" __declspec(dllimport) int _vsnprintf_s(char* buf, unsigned int size, unsigned int count, const char* fmt, va_list ap);
 

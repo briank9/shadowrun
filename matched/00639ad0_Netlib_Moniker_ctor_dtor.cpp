@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies an entry of the list of registered session keys.
+// NAME: Netlib::KeyPairs::Entry::Entry_Copy
 namespace Netlib {
 struct Moniker {
     virtual void format();

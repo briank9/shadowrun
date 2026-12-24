@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Prepares an entry point for a channel of the network log with a given importance.
+// NAME: Netlib::LogSource::LogSource
 extern "C" __declspec(dllimport) size_t strnlen(const char* s, size_t maxlen);
 extern "C" __declspec(dllimport) int strncpy_s(char* d, size_t n, const char* s, size_t count);
 extern "C" __declspec(dllimport) int _strlwr_s(char* s, size_t n);

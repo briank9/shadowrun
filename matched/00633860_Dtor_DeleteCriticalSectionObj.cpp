@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Frees the channels and the lock of the network log.
+// NAME: Netlib::Log::Shutdown
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0();

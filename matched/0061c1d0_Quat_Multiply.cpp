@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies a rotation (quaternion) by the inverse of another, which gives the turn between them.
+// NAME: hkQuaternion::setMulInverse
 struct __declspec(align(16)) hkVector4 {
   float v[4];
   float& operator()(int i) { return v[i]; }

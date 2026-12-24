@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Passes the contacts of the finished step on to the object whose body they belong to.
+// NAME: Havok::CollisionListener::OnContactsProcessed
 struct Pair { void* a; int b; };
 struct World {
     void* __thiscall find(Pair* out, int key);

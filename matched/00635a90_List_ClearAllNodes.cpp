@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all entries from a linked list.
+// NAME: NetList_Clear_00635a90
 // List_ClearAllNodes: unlink every node of the intrusive list (end sentinel embedded at +0xc), free each through
 // the game allocator (MemTag 0x18) and decrement the count at +0x18.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

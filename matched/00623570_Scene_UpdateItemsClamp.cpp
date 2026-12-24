@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Prepares the bodies of a ragdoll: lets the physics move them, limits their friction, evens out their inertia and sets the first state.
+// NAME: Havok::RagDoll::InitBodies
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Pushes the four main bodies of a ragdoll at a given point; a strong push goes to the middle of each body.
+// NAME: Havok::RagDoll::ApplyImpulseAtPoint
 struct Vec3 { float x, y, z; };
 struct hkVec4 {
     float x, y, z, w;

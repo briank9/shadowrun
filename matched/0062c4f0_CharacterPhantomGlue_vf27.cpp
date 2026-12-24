@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x0062c4f0
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Casts a ray against the body of a character.
+// NAME: Havok::CharacterPhantomGlue::CastRay
 
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;

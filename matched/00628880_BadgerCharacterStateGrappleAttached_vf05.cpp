@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+// DOES: [Physics] Moves a character for one step while he hangs on the grapple.
+// NAME: Havok::BadgerCharacterStateGrappleAttached::Update
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

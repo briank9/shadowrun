@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finishes all running requests of a LIVE session and closes it.
+// NAME: GameSession::Shutdown
 // Session_Shutdown: tears the network session down step by step, closes the event handle (+0x41c) and resets
 // the state flags.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);

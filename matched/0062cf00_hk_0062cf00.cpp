@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Saves the tunable part of a hkCharacterProxy (its Cinfo) to a stream.
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
+// DOES: [Files] Saves the movement settings of the character physics: friction, strength, mass, steepest slope.
+// NAME: Havok_SaveCharacterProxy
 typedef float hkReal;
 
 struct __declspec(align(16)) hkVector4 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Files] Throws away everything that a Havok writer has put into memory.
+// NAME: hkArrayStreamWriter::Clear
 // hkArrayStreamWriter::vf08 (0061ce30)
 extern "C" void __cdecl f_a4dbe0(void* arr, int newCap, int elemSize);
 struct hkByteArray {

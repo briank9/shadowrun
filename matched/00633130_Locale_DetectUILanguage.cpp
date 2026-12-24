@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts Games for Windows - LIVE in the language of the user and tells how that went.
+// NAME: LiveLibrary_Start
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) unsigned short __stdcall GetUserDefaultUILanguage(void);

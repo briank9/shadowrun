@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Leaves the global network lock and logs a warning when it was held longer than 20 ms.
+// NAME: NetLock_Leave
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

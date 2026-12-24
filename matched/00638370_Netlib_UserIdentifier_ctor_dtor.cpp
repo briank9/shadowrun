@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty invitation to a match.
+// NAME: Netlib::Invitation::Invitation
 // Raw stores returning this; hi-first pair, and the KeyPair block (incl. the two 1-stores) as an inline Init() fix the xor/mov dl scheduling.
 extern void* vt_UserIdentifier;          // 0xf0afe0
 extern void* vt_KeyPair;                 // 0xf0cc38

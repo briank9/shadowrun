@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Takes room for an array of 48-byte records from the scratch memory of the physics thread.
+// NAME: HavokStack48_Allocate_00622240
 // Arena allocation into this->ptr: round (48*n+16) to 16, bump the pool cursor if it fits, else pool->Grow(size).
 extern void* g_arenaKey;                               // DAT_0195b754
 extern void* (__stdcall* g_getArena)(void* key);       // import slot 0198b184

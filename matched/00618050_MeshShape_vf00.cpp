@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes the deletion of a mesh shape on to the whole object when it is asked for through one of its other base classes.
+// NAME: Havok::MeshShape::DeletingDestructor_Adj10
 // hkCollisionFilter multiple-inheritance adjustor thunk: the deleting-dtor slot of the base at +0x10
 // (hkRayShapeCollectionFilter) is `sub ecx,0x10; jmp hkCollisionFilter scalar deleting dtor` (00618130).
 class hkReferencedObject {

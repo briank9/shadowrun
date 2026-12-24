@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the object that holds the network ports and connections.
+// NAME: Netlib::NetworkManager::~NetworkManager
 // Implicit destructor of a big class: members A (+0xac), B (+0xb8), B (+0xa928), C[4] (+0x15198).
 // Members read from the EH unwind map (FuncInfo 0x1066858): 0x65eb00 / 0x663d00 / 0x663d00, array dtor 0x667020.
 struct A {               // 0xc bytes

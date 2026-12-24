@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
+// DOES: [Files] Saves the settings for placing the feet of a character on the ground (foot IK).
+// NAME: Havok::HKFootIKData::Save
 struct Stream {
     virtual void v0();
     virtual void v1();

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: AddMul takes the same scale twice (s, r); makes no code, sets the operand order of the y term.
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Pushes a character at a given point; an active ragdoll takes the push itself.
+// NAME: Havok::CharacterPhantomGlue::ApplyImpulseAtPoint
 #include <math.h>
 struct Vec3 { float x, y, z; __forceinline Vec3() {} __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
 static float kEps = 0.0001f;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the data of an invitation to a match.
+// NAME: Netlib::Invitation::Clear
 struct Defaults {
     char pad[0x48];
     unsigned low1, high1;

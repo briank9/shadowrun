@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00626710
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Sets how strongly the joints of a ragdoll hold the pose of the animation, by their motors and friction.
+// NAME: Havok::RagDoll::SetJointStrength
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsSlot;

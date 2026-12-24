@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00628790
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+// DOES: [Physics] Moves a character for one step while the grapple pulls him.
+// NAME: Havok::BadgerCharacterStateGrapplePulling::Update
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

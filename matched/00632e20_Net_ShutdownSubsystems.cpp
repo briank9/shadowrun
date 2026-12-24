@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Shuts the whole network code down.
+// NAME: Netlib_Shutdown
 extern "C" __declspec(dllimport) unsigned int __stdcall timeEndPeriod(unsigned int);
 
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };

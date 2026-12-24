@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C06)
+// DOES: [Memory] Gives the memory of a Havok file writer back.
+// NAME: hkStreamWriter::operator_delete
 // Class-level operator delete of a hkReferencedObject subclass (HK_DECLARE_CLASS_ALLOCATOR, memory class 0x18):
 // the chunk size is the object's m_memSizeAndFlags.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

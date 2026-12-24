@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Turns the LIVE address of another machine into an IP address, with the key of the session.
+// NAME: Netlib::KeyPairs::TranslateAddress
 
 struct IN_ADDR_ { unsigned long s_addr; };
 struct XNADDR_ {

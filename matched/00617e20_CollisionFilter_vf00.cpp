@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether a shape may collide with one part of a compound shape, by their collision filters.
+// NAME: Havok::CollisionFilter::MayCollide_ShapePart
 // hkGroupFilter-style isCollisionEnabled(shape container). The redundant >= test folds away; its extra use of the key gives it ebp, and the Tn on m_type gives the dispatcher edi.
 class hkBool {
 public:

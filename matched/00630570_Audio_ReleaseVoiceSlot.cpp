@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs a user of this machine out.
+// NAME: Netlib::UserManager::SignOut
 // Under the net lock: release voice slot *pIdx (reset if it is the current one), update the counts.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
