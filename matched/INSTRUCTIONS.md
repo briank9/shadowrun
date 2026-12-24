@@ -4169,7 +4169,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - OPEN: 0046b9c0, 0056d5c0, 0093d100, 009444d0, 0048ae10, 00404ca0, 0075cf20, 004e0f40, 005913a0, see matched/scratch/hard_small3/notes.md.
 
 ## LESSONS: SMALL FUNCTIONS 47-80% (Dec 24; 007dfec0, 007bf470, 0089c0a0, 005f19a0 -> 100%, no filler; 00990940 marked filler)
-- A forced `__declspec(align(8))` on a local or its class can stop the compiler from sharing one zero register: remove it (007bf470 together with a by-reference getter, 0089c0a0). About 24 unfinished files still have it.
+- A forced `__declspec(align(8))` on a local or its class can stop the compiler from sharing one zero register: remove it (007bf470 together with a by-reference getter, 0089c0a0). Quick test only: in 13 larger files it changed nothing or the alignment was really needed; an `__int64` union member gives the same code and is the more natural form.
 - `mov ecx, obj` above a branch in the original -> write the shared last call (such as `Unlock()`) in both arms (005f19a0).
 - OPEN: 0069d700 (keep_69d.cpp: all instructions right but one alignment nop), 00489700, 00660d60, 009d9090, 00953280, 008632d0, 008fbae0, 00421e70, 007d5a60, 00944f80, 00656750; barely tried: 0087ba80, 005786f0, 004c9bd0. See matched/scratch/hard_small4/notes.md.
 
@@ -4214,3 +4214,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - ecx is free but never used -> the function is a member that passes `this` straight through.
 - An uninitialised argument slot that gets pushed -> an empty tag struct passed by value.
 - OPEN: 009dbc40 (92.6, one store), 00af6830 (keep_00af6830.cpp, 98.3), 00a869f0 (few forms tried), 0046dc70, 005efb10, 0046b3e0, 005f0700, 0042c710, 0048e420, 0042ef10, 00a721a0, 00b75b31, 009c3230. See matched/scratch/hard_tiny1/notes.md.
+
+## LESSONS: FORCED ALIGNMENT AND ALIASING IN LARGE FUNCTIONS (Dec 24; 13 functions, no new match)
+- A load moved up above stores to a local whose address is passed to calls -> `__declspec(noalias)` on EVERY function that takes that address; a partial set shows no effect, so single-function sweeps miss it (00812de0, keep_812_noalias4.cpp).
+- Only stack slots differ -> also score with the slots masked: it can show a register swap that causes the slot errors (00875820: x in xmm3 and z in xmm5; scm.py and sm.py in matched/scratch/hard_align1).
+- OPEN: 008d6c80 (one instruction, `cmp eax,edx` where ours has `or`), 00875820, 00812de0, 008be180, 00933210, 0082d860; only the alignment test was done on 00896190, 007b59c0, 0056e4c0, 0077f3f0, 007d7db0, 00897f20, 00616410. See matched/scratch/hard_align1/notes.md.

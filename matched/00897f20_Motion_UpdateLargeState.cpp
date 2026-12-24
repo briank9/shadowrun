@@ -1,4 +1,5 @@
 // STATUS: 81.0% the contact loop now keeps its own Kind (it no longer overwrites the one of the hits loop). Same instructions except: contacts dtor's 3 zero stores are dropped (dead), scratch regs of the last team pair rotated, scalar stack slots permuted
+// DOES: [Combat] Handles what an attack motion touched: creates a hit effect and an aim record for every character it struck, reports hits between players to the orders system, and spawns the separate surface effect once when a surface contact is pending.
 // FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

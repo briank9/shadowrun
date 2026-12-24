@@ -1,4 +1,5 @@
 // STATUS: 43.7% complete callback, register allocation and spills differ around property and material lookups (1528/1533 bytes)
+// DOES: [Physics] Records a new Havok contact of a rigid body in the first free slot: speed, intensity from 0 to 1, both materials, layer, normal and position. Contacts that are too slow or too soon after the last one are stored as inactive.
 // Record a newly added Havok contact in the first free slot.
 // The other body's material uses the root shape with the leaf shape key.
 extern "C" double __cdecl fabs(double);
