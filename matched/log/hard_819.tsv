@@ -1,0 +1,1 @@
+009f5dd0	98.4	-	6	/O2 /Gy /arch:SSE	improved from 94.9%: map pointer advanced before the last state store; left: inc of the loop counter three rows early (185 variants)

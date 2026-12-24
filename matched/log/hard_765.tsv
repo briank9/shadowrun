@@ -1,0 +1,1 @@
+00490fe0	86.5	-	2	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: inline Next() with the lock passed in stops the loop rotation but keeps 0 in ebx (55 variants)

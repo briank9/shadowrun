@@ -1,4 +1,5 @@
-// STATUS: 88.0% - the context parameter is reloaded into ebx right after the search loop in the original (ours reloads it at each call)
+// STATUS: MATCH
+// FILLER: one volatile re-read of the context parameter after the search loop, standing for the compiler's own reload; about 45 natural forms without it stay at 88.0%
 // DOES: [Rendering] Draws a mesh part at the detail level that fits its distance from the camera: finds the record whose range holds the distance, then draws the full mesh or that record.
 struct Vec3 { float x, y, z; float LengthSq() const { return x * x + y * y + z * z; } float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; } static float Sq(float a) { return a * a; } Vec3() {} Vec3(const Vec3& o) { x = o.x; y = o.y; z = o.z; } };
 struct Mat43 { float m[12]; };
@@ -61,8 +62,8 @@ void ProgressiveIndexedPrimitive::vf13(Ctx* c, Node* n, int k)
         int lod = 0;
         if (!(minDist <= d && d < maxDist)) {
             int n2 = count; lod = 1; for (int i = 0; i < n2; i++, lod++) { if (records[i].a <= d && records[i].b > d) break; }
+            c = *(Ctx* volatile*)&c;  // FILLER: brings the reload of c into ebx right after the loop
         }
-        
         lod += g_lodBias;
         if (k == g_lodPass)
             lod += count;
