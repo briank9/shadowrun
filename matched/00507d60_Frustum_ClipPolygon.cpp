@@ -1,4 +1,5 @@
 // STATUS: 80.8% (ours 1493/1495B) same frame; left: iv/clipped registers in the flag loop (ecx/edi against eax/ebp), one load in each clip arm, base register of the three saved vertices
+// DOES: [Rendering] Cuts a list of triangles against one plane, writes the parts on the inner side to the output list as triangles and returns how many there are.
 // NOTE: _ReadWriteBarrier() before the first vertex is written is a no-code knob that keeps the loop offset in a register. Two identical inline copies (Intersect1, Intersect2) steer the two clip arms separately; J_, zdum and the unused Vec3 helpers are search leftovers.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern const float g_one; // 0xf1b190

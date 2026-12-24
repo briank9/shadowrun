@@ -1,4 +1,6 @@
 // STATUS: 77.3% - manager load order in the prologue, push order around Matches and InBox, and two extra and-31 masks differ.
+// DOES: [AI] Fills one 4x4 block of navigation tiles: traces down at each of the sixteen points, stores the ground height and marks which points are walkable, raised or blocked and which special area code they have.
+// NAME: NavTile_BuildCells
 // NOTE: the shift count is written as i & 31 at three tests; a plain 1 << i leaves 8 differing instructions but is 5 bytes shorter.
 struct Vec3 {
     float x, y, z;

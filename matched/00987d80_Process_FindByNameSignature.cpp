@@ -1,4 +1,6 @@
 // STATUS: 87.4% all code matches; the original has its own xor al,al in the append path and the epilogue after the success path, ours shares the xor and has the epilogue after the fail path
+// DOES: [Networking] Goes through the list of up to 25 title servers from the end, connects to each one not already on the failed list and waits for the connection; stores the address of the first that answers and returns true.
+// NAME: TitleServer_FindReachable
 // NOTE: _ReadWriteBarrier() (no code) keeps the Leave call of the append path apart; the two exit labels are there for the tail layout only.
 #include <string.h>
 #pragma intrinsic(memcmp)

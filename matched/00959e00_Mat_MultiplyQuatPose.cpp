@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// FILLER: the x ? x : x join on the scalar emits no code; it keeps the w product that cl otherwise drops
 // DOES: [Animation] Sets this transform to the inverse of the first transform multiplied by the second (translation, rotation and scale), used to express a bone relative to its parent.
 typedef float hkReal;
 template<class T> inline T Tn(T x) { return x ? x : x; }

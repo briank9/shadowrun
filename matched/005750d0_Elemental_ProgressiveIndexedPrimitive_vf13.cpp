@@ -1,6 +1,6 @@
-// STATUS: 85.6% - the context parameter is reloaded into ebx after the search loop; order of two float conversions
+// STATUS: 88.0% - the context parameter is reloaded into ebx right after the search loop in the original (ours reloads it at each call)
 // DOES: [Rendering] Draws a mesh part at the detail level that fits its distance from the camera: finds the record whose range holds the distance, then draws the full mesh or that record.
-struct Vec3 { float x, y, z; float LengthSq() const { return x * x + y * y + z * z; } };
+struct Vec3 { float x, y, z; float LengthSq() const { return x * x + y * y + z * z; } float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; } static float Sq(float a) { return a * a; } Vec3() {} Vec3(const Vec3& o) { x = o.x; y = o.y; z = o.z; } };
 struct Mat43 { float m[12]; };
 inline Vec3 Transform(const Vec3& p, const Mat43& m) {
     Vec3 r;
@@ -20,6 +20,7 @@ struct Record {
     int type;
     int data;
     unsigned short count, size, first, last, index;
+    bool Has(float d) const { return a <= d && d < b; }
 };
 extern int g_lodBias;         // 0x1279864
 extern int g_lodPass;         // 0x1101264
@@ -51,21 +52,17 @@ struct ProgressiveIndexedPrimitive {
 // FUNCTION: 005750d0
 void ProgressiveIndexedPrimitive::vf13(Ctx* c, Node* n, int k)
 {
+    
     if (fe4 > 0) {
         Xform* x = n->GetA(c);
         Mat43* const& m = n->GetB(c);
         __declspec(align(16)) Vec3 v = Transform(x->pos, *m);
-        float l = v.LengthSq();
-        float s = c->scale; float d = l * s * s;
+        float l = v.LengthSq(); float s = c->scale; float d = l * s * s;
         int lod = 0;
         if (!(minDist <= d && d < maxDist)) {
-            int n2 = count;
-            lod = 1;
-            for (int i = 0; i < n2; i++, lod++) {
-                if (records[i].a <= d && records[i].b > d)
-                    break;
-            }
+            int n2 = count; lod = 1; for (int i = 0; i < n2; i++, lod++) { if (records[i].a <= d && records[i].b > d) break; }
         }
+        
         lod += g_lodBias;
         if (k == g_lodPass)
             lod += count;

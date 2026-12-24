@@ -4096,3 +4096,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Last resort for a pure register swap: try the use-count knob over every local and every line by script, not only on the variable with the wrong register; the spot that worked was after a later call (kn.py, kc.py, kc2.py in matched/scratch/hard_lib3). Mark it `// FILLER:`.
 - Two `lea ecx,[esi+N]` entries into one call block -> write the call out in both cases, not with a goto (00af7690).
 - A string temporary kept in a register across `+=` -> the real `operator+=` body in the file, noinline (00a4eb10).
+
+## LESSONS: 69-86% GROUP (Dec 24; 008647d0, 00911680, 0063a8c0, 006005d0, 00959e00 -> 100%; 00528510 89.3, 005750d0 88.0, 007d7db0 72.9%)
+- hkQsTransform products -> copy the helpers of the matched 0095b0e0, then knobs.py (00959e00 76 -> 100%).
+- Tile masks -> a small `Bits` class with Set/Get removes the `& 31` masks (006005d0).
+- Second handle resolve that reuses the loaded handle -> read the tag back non-volatile in the first resolve (008647d0). 64-bit id compare in the last loop -> `operator!=` with a volatile read of the handle (00911680).
+- List erase -> iterator by value, `return It(next)` (0063a8c0). Float conversion order -> a user copy constructor on Vec3 (005750d0).
+- OPEN: 005ff970 (8 wrong rows in out/best_y5ff.cpp), 00507d60 (r507.cpp), 00964f70, 00715b30, 00514380, see matched/scratch/hard_mid4/notes.md.

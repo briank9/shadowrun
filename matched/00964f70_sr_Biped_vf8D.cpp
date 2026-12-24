@@ -1,4 +1,5 @@
 // STATUS: 79.4% SSE2 scheduling: original hoists zero (xorps xmm3) first and (double)dt late before jb; ours the reverse, shifting xmm roles
+// DOES: [Animation] Updates a character's animation values each frame: movement amount, time spent moving or still, smoothed direction, turn and aim angles, and flags for the held item.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern const float g_threshold; // 0xf4afa4, 0.1f

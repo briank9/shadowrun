@@ -1,4 +1,6 @@
 // STATUS: 79.1% 27-name check block is laid out inline (original puts it after the ret); downstream ecx/edx rotation
+// DOES: [UI] Runs the front-end state update each frame: player names, sign-in and session flags, menu mode, queued sign-in alerts, and the intro video after 110 seconds without input.
+// NAME: Frontend_UpdateState
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Per-frame state update with queued sign-in alerts and the idle intro timer.
 #include <string.h>

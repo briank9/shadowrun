@@ -1,4 +1,6 @@
 // STATUS: 79.9% Frame and length match. SSE2 register choices, operand order and epilogue scheduling differ.
+// DOES: [Animation] Stores a new world transform for one bone and also saves the same transform relative to the bone's parent.
+// NAME: Anim_SetBoneWorldTransform
 // The incoming transform is stored in world space. The second array holds
 // the same transform relative to the indexed parent.
 struct __declspec(align(16)) Matrix {
