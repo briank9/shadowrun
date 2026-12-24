@@ -3993,3 +3993,6 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Row pointer base off by 0x10 -> name the address: `const hkVector4* ang = &lr.angularA;`, then `ang[0]`, `ang[1]` (00bef750). `add eax, ecx` address form -> `const hkVector4* pts = &m_points[0];`, then `pts[p1 + 1]`, `pts[p1]` (00ab92e0).
 - Unused members, declarations or globals before the class change nothing (up to 32 tried on five functions).
 - OPEN, one pair left each: 00c1cf20, 00c09730, 00bef750, 00b10260, 00b18550; notes in matched/scratch/hard_plain/notes.md.
+
+## LESSON: GETTERS AS REAL MEMBER FUNCTIONS (Dec 24; 00ab4100, 00b3fef0, 00b3f820, 00b3fb80 97.6-99.7 -> 100%, no filler)
+- Havok near-miss with x87 pairs left -> one plain vector class (sqrtf, __forceinline, no copy constructor) plus getters written as real member functions of their classes; it solved three siblings that thousands of variants had not.
