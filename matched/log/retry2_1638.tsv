@@ -1,0 +1,2 @@
+00664e20	90.6	yes	/O2 /Gy /EHsc /arch:SSE2	improved from 50.3%: rewrite with the class shapes of matched sibling 006650c0 (PortAddress : NameBuf, EpVal{port, Ip}); `Port p(port); PortAddress a(p, g_ip);` with a BY-VALUE ctor `PortAddress(Port, Ip)` fixes the global-pair hoist; left: name byte of Assign stored after push esi/mov ecx,edi (orig before push 0), Assign forms/noalias/arg types no effect
+00aa4fa0	100.0			already MATCH on main
