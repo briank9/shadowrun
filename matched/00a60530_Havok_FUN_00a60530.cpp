@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 // DOES: [Havok] Stores the welding type of a MOPP embedded shape and, unless it is 6, computes the welding info of every child triangle and writes it byte-swapped into the MOPP chunk.
-// NOTE: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
+// FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 struct IterObj {
     virtual void vf00();
     virtual void vf04();
@@ -38,6 +38,6 @@ void HavokA60530::run(unsigned char flag) {
     if (flag == 6) return;
     IterObj* it = (IterObj*)&m_iter;
     for (int id = it->first(); id != -1; id = it->next(id)) {
-        u16 v = helper_00a71070(id, this); int lo = J_(id & 0xff); u8* p = m_buf + ((unsigned int)id >> 8) * 0x200; Chunk* c = (Chunk*)(p + (((unsigned)p[1] << 8) | (unsigned)p[2])); setWelding(lo, c, v);
+        u16 v = helper_00a71070(id, this); int lo = J_(id & 0xff); u8* p = m_buf + ((unsigned int)id >> 8) * 0x200; Chunk* c = (Chunk*)(p + (((unsigned)p[1] << 8) | (unsigned)p[2])); setWelding(lo, c, v); // FILLER: see the header
     }
 }

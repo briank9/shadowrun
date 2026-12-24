@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Rendering] Binds the shader entry, applies all its parameters and ends the pass, tracking the current fragment program.
-// NOTE: the do/while loop that runs once (k2 is always false) is a no-code knob: it aligns the code after the loop with mov edi,edi.
+// FILLER: the do/while loop that runs once (k2 is always false) is a no-code knob: it aligns the code after the loop with mov edi,edi.
 struct Item16 { int a; int res; int pad[2]; };
 struct ItemArr { int count; int cap; Item16* items; };
 struct Info { char pad_0[0x18]; int v18; char pad_1c[0x4c - 0x1c]; ItemArr arr; };

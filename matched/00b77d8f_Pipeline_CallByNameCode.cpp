@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
 // FUNCTION: 00b77d8f
-// NOTE: J_ (x ? x : x) makes no code; it only selects registers.
+// FILLER: J_ (x ? x : x) makes no code; it only selects registers.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Range {
   char pad_0[0x18];
@@ -34,7 +34,7 @@ static __declspec(noinline) int __stdcall Resource_ResolveHandle(HXUIOBJ h, char
   if (v != 0) {
     unsigned idx = v & 0xffff;
     if (idx < g_handleCount) {
-      HEntry* e = &J_(g_handlePages[idx >> 9])[idx & 0x1ff];
+      HEntry* e = &J_(g_handlePages[idx >> 9])[idx & 0x1ff]; // FILLER: see the header
       if ((e->flags & 1) && e->tag == (unsigned short)(v >> 16))
         o = e->obj;
     }

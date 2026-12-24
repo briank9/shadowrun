@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knob: _ReadWriteBarrier() emits nothing, it keeps the vtable store before the three flag stores.
+// FILLER: no-code knob: _ReadWriteBarrier() emits nothing, it keeps the vtable store before the three flag stores.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -7,4 +7,4 @@ extern "C" void _ReadWriteBarrier(void);
 struct V { virtual void f(); unsigned short a; unsigned short b; __forceinline V() : b(1) {} };
 struct Obj : V { virtual void f(); float x, y; bool p, q, r; Obj(); };
 // FUNCTION: 00b65d70
-Obj::Obj() : x(1.0f), y(10.0f) { _ReadWriteBarrier(); p = true; q = false; r = false; }
+Obj::Obj() : x(1.0f), y(10.0f) { _ReadWriteBarrier(); p = true; q = false; r = false; } // FILLER: see the header

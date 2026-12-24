@@ -1,8 +1,8 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// NOTE: J_ (x ? x : x) makes no code; it keeps last apart from last - 1.
+// FILLER: J_ (x ? x : x) makes no code; it keeps last apart from last - 1.
 // FUNCTION: 00975020
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct O; typedef bool (*Pred)(O*, O*);
 void Adjust(O** first, int hole, int bottom, O* val, Pred pred);
-void Fn(O** a, O** b, Pred f) { if (1 < b - a) { O** d = J_(b) - 1; O* v = b[-1]; *d = *a; Adjust(a, 0, d - a, v, f); } }
+void Fn(O** a, O** b, Pred f) { if (1 < b - a) { O** d = J_(b) - 1; O* v = b[-1]; *d = *a; Adjust(a, 0, d - a, v, f); } } // FILLER: see the header

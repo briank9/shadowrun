@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Audio] Pauses a delayed audio command: notes the pause time and the fade, puts the command in the list of paused commands and posts an event.
-// NOTE: the volatile stores to m_f14 and m_f30 are a no-code knob that keeps the store order; not from the original.
+// FILLER: the volatile stores to m_f14 and m_f30 are a no-code knob that keeps the store order; not from the original.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct NineDwords { int d[9]; };

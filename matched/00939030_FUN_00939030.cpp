@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knobs: J_ and _ReadWriteBarrier() fix the store order; the outer flag is cleared by the constructor of the first member through a reference.
+// FILLER: no-code knobs: J_ and _ReadWriteBarrier() fix the store order; the outer flag is cleared by the constructor of the first member through a reference.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
@@ -13,14 +13,14 @@ struct __declspec(novtable) ChangeBase {
   virtual void OV();
   char flag;
   int id;
-  ChangeBase() { id = J_(g_195a208); }
+  ChangeBase() { id = J_(g_195a208); } // FILLER: see the header
 };
 struct __declspec(novtable) SubBase {
   virtual void SV();
   char flag;
   char pad[0x48 - 5];
   Handle h;
-  SubBase(int n, char& f) { _ReadWriteBarrier(); f = 0; h.a = 0; g_195a208 = n + 1; { int& q = h.b; q = 0x80000000; } flag = 0; }
+  SubBase(int n, char& f) { _ReadWriteBarrier(); f = 0; h.a = 0; g_195a208 = n + 1; { int& q = h.b; q = 0x80000000; } flag = 0; } // FILLER: see the header
   SubBase(char*) { *(volatile int*)&h.b = 0x80000000; h.a = 0; *(volatile char*)&flag = 0; }
   SubBase() { h.a = 0; h.b = 0x80000000; flag = 0; }
 };

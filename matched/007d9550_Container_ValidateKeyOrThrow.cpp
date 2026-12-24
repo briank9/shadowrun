@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the two arms of the (int)m > 0 test hold only _ReadWriteBarrier(); they add no code and give m its register.
+// FILLER: the two arms of the (int)m > 0 test hold only _ReadWriteBarrier(); they add no code and give m its register.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Obj {
@@ -61,7 +61,7 @@ void Container::ValidateKeyOrThrow(int a, int key)
     if (l) l->OnRemove(key);
     Handle* h = &n->value;
     Obj* o = h->Get();
-  if ((int)(m) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if ((int)(m) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
     h->h = 0;
     m->erase(iterator(n));
     o->Release();

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the log macro caches its channel pointer in a volatile static; this is a no-code knob (as in 004d7310) that gives each ConnSet its own stack slot.
+// FILLER: the log macro caches its channel pointer in a volatile static; this is a no-code knob (as in 004d7310) that gives each ConnSet its own stack slot.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // VoiceMgr: vtable at +0, voice engine at +0x2010, local user count at +0x2014, 0x6c-byte
 // capture buffers from +0x2018, time of the last send at +0x2088.

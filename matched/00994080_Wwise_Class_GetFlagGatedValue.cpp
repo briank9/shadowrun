@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // COMPILER: 1310
-// NOTE: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps b in its register.
+// FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps b in its register.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -10,5 +10,5 @@ struct Sub { int a, b, c; float Get(int x); };
 struct Obj { char pad[0x31]; bool f[3][2]; char pad2; Sub subs[3][2]; float GetVal(int a, int b, int c); };
 // FUNCTION: 00994080
 float Obj::GetVal(int a, int b, int c) {
-  int i = b + a * 2; if (f[0][i]) { KEEP_USE(b) return subs[0][i].Get(c); } return g_zero;
+  int i = b + a * 2; if (f[0][i]) { KEEP_USE(b) return subs[0][i].Get(c); } return g_zero; // FILLER: see the header
 }

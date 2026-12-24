@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
-// NOTE: volatile on the two stores after fopen keeps their order (no code); the class level Mid is only there to set m_handle before the derived vtable store.
+// FILLER: volatile on the two stores after fopen keeps their order (no code); the class level Mid is only there to set m_handle before the derived vtable store.
 #include <intrin.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

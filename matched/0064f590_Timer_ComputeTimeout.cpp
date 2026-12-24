@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: _ReadWriteBarrier() makes no code; it keeps the second call in front of the multiplication.
+// FILLER: _ReadWriteBarrier() makes no code; it keeps the second call in front of the multiplication.
 // FUNCTION: 0064f590
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -20,5 +20,5 @@ unsigned int Timer::ComputeTimeout() {
     if (n > 0)
         --n;
     unsigned int a = fn_0064b580();
-unsigned m = fn_006632f0();  _ReadWriteBarrier(); n -= a; a *= 50000; m *= n; m *= 240; return m + a;
+unsigned m = fn_006632f0();  _ReadWriteBarrier(); n -= a; a *= 50000; m *= n; m *= 240; return m + a; // FILLER: see the header
 }

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: _ReadWriteBarrier() after the flag test emits no code; it keeps the test as an int (xor eax,eax first)
+// FILLER: _ReadWriteBarrier() after the flag test emits no code; it keeps the test as an int (xor eax,eax first)
 // FLAGS: /O2 /Gy
 #include <string.h>
 #pragma intrinsic(memset)
@@ -38,7 +38,7 @@ int __stdcall XuiSel(int h, int a, int b, int c, int d, int e);
 struct CPrivateMatchXboxLive { int f0; int f4; char pad8[0x26 - 8]; char f26; char pad27[0x54 - 0x27]; int f54; char pad58[0x78 - 0x58]; int f78; int f7c; char pad80[5]; unsigned char f85; char pad86[0x90 - 0x86]; int f90; int f94; int f98; unsigned char f9c; void vf12(); };
 // FUNCTION: 0042eaf0
 void CPrivateMatchXboxLive::vf12() {
-    int off = g_live == 0; _ReadWriteBarrier(); f9c = off;
+    int off = g_live == 0; _ReadWriteBarrier(); f9c = off; // FILLER: see the header
     bool sel = XuiA(0xff) == f54;
     int x = f90, y = f94; if (sel) { x = f98; y = x; } XuiSel(f4, x, x, y, 0, 1);
     Wrap_ClearSetValueInvoke(f78, (!g_flag6404 && sel) ? 1 : 0);

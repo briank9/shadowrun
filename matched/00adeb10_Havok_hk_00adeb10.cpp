@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: The two _ReadWriteBarrier() calls make no code; they keep the pop of edi behind the member stores.
+// FILLER: The two _ReadWriteBarrier() calls make no code; they keep the pop of edi behind the member stores.
 // FUNCTION: 00adeb10
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -33,7 +33,7 @@ Buf* allocBuf(int n) {
   Buf* b = (Buf*)hkThreadMemory::getInstance().allocateChunk(sz, 4);
   b->m_2 = (unsigned short)sz;
   b->m_6 = (unsigned short)n;
-  _ReadWriteBarrier();
+  _ReadWriteBarrier(); // FILLER: see the header
   b->m_10 = 0;
   b->m_12 = 3;
   b->m_14 = 0;
@@ -43,7 +43,7 @@ Buf* allocBuf(int n) {
   b->m_24 = 0;
   b->m_28 = 0;
   b->m_2c = 0;
-  _ReadWriteBarrier();
+  _ReadWriteBarrier(); // FILLER: see the header
   b->m_0 = 0x16;
   b->m_4 = 0;
   return b;

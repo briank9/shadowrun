@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-// NOTE: no-code knob: J_() (x ? x : x), for register choice or load order.
+// FILLER: no-code knob: J_() (x ? x : x), for register choice or load order.
 #include <intrin.h>
 template<class T> __forceinline T& J_(T& x) { return &x ? x : x; }
 struct __declspec(align(16)) Quat { float x, y, z, w; Quat() {} __forceinline Quat(const Quat& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
@@ -15,7 +15,7 @@ struct Obj {
 // FUNCTION: 00bc9ab0
 void Obj::eval(Quat* po, double time) {
 #define out (*po)
-    if (time >= m_startTime + m_duration) { J_(out) = q1; return; }
+    if (time >= m_startTime + m_duration) { J_(out) = q1; return; } // FILLER: see the header
     float t = (float)(time - m_startTime) / m_duration;
     Quat q;
     q.setSlerp(q0, q1, t);

@@ -2,7 +2,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Obj_UpdatePairOffsetA
-// NOTE: no-code knob: one volatile read of the converted value; it places the load after the flag test and keeps it 16 bits wide.
+// FILLER: no-code knob: one volatile read of the converted value; it places the load after the flag test and keeps it 16 bits wide.
 struct Fixed16 {
     short m_val;
     Fixed16() : m_val(0) {}

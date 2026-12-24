@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: no-code knob: U(x) is a compiled-away use of x that raises its register priority
+// FILLER: no-code knob: U(x) is a compiled-away use of x that raises its register priority
 struct Node {
     unsigned short type;        // +0
     char pad_2[0xe];
@@ -47,6 +47,6 @@ void InsertNode(Owner* o, Info* info, NodeX* n)
         Tmp t; t.a = 0; t.b = 0; t.c = 0; t.d = 0;
         int fl = n->Make(&t);
         info->Apply(o, &t);
-        Node* m2 = o->tailMark; if (m2) { *((char*)m2 + 0x12) |= fl; U(o) }
+        Node* m2 = o->tailMark; if (m2) { *((char*)m2 + 0x12) |= fl; U(o) } // FILLER: see the header
     }
 }

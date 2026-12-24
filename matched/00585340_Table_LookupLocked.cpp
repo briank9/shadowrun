@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Data] Looks up a key in a table under its lock, copies the found entry to the caller and marks its slot as free.
-// NOTE: The comparisons with _ReadWriteBarrier() in both branches make no code; they only raise the register priority of r and i.
+// FILLER: The comparisons with _ReadWriteBarrier() in both branches make no code; they only raise the register priority of r and i.
 // FUNCTION: 00585340
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -23,7 +23,7 @@ struct Table {
 int Table::LookupLocked(unsigned key, Entry* out) {
   int r = 3; Lock lock(&cs); unsigned i = key & 0x1ff;
   if (entries[i].key == key) { Entry* e = &entries[i];
-    r = e->a == 0; if ((int)(r) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); if ((int)(i) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    r = e->a == 0; if ((int)(r) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); if ((int)(i) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
     if (out) { out->a=e->a; out->b=e->b; out->c=e->c; out->key=e->key; }
     entries[key & 0x1ff].key = 0xffffffff;
     return r; }

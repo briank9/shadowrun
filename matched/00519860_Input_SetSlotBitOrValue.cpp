@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it uses the bit mask before the store, so both branches keep one shared shift
+// FILLER: the if/else with two _ReadWriteBarrier() emits no code; it uses the bit mask before the store, so both branches keep one shared shift
 // FUNCTION: 00519860
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier();
@@ -10,7 +10,7 @@ __forceinline void SetBit(u8& f, int i) { u8 m = 1; m <<= i; f |= m; } __forcein
 void Object::setSlot(u16 next, int index) {
     if (index != -1 && index != -2) {
       u16 n = next;
-      if (n == 0xFFFF) { u8 m = (u8)(1 << index);  flags |= m; } else { u8 m = (u8)(1 << index); if ((int)(m) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); value = n; flags &= ~m; } return;
+      if (n == 0xFFFF) { u8 m = (u8)(1 << index);  flags |= m; } else { u8 m = (u8)(1 << index); if ((int)(m) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); value = n; flags &= ~m; } return; // FILLER: see the header
     }
     if (next == 0xFFFF) flags = 0xFF; else { flags = 0; value = next; }
 }

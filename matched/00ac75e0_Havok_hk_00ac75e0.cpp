@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
+// FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Pair_ac75e0 {
     char* a;
@@ -30,7 +30,7 @@ void Havok_hk_00ac75e0(Arr_ac75e0* arr) {
         char* oa = getOwner(p->a); char* ob = getOwner(p->b);
         int ka = *(int*)(getRigidBody(oa) + 0x98); int kb = *(int*)(getRigidBody(ob) + 0x98);
         if (ka > kb) {
-            char* tmp = p->a; p->a = J_(p)->b; p->b = tmp;
+            char* tmp = p->a; p->a = J_(p)->b; p->b = tmp; // FILLER: see the header
         }
         ++p;
     }

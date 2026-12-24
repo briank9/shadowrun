@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Vehicle] Resets the object: caps its value, clears its state, sends a message, posts the team order event and ticks its children.
-// NOTE: Tn(x) = x ? x : x on g_msgTarget is a no-code knob that shifts the scratch registers after the call. __declspec(noalias) on ChildSrc::Get is a second no-code knob.
+// FILLER: Tn(x) = x ? x : x on g_msgTarget is a no-code knob that shifts the scratch registers after the call. __declspec(noalias) on ChildSrc::Get is a second no-code knob.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <iso646.h>
 namespace std {
@@ -110,7 +110,7 @@ inline void SendMsg(int type, unsigned short id) {
   m->a = 0;
   m->b = 0;
   m->id = id;
-  EventDispatcher_Broadcast(m, Tn(g_msgTarget));
+  EventDispatcher_Broadcast(m, Tn(g_msgTarget)); // FILLER: see the header
 }
 
 struct OrderFormsrEvent {

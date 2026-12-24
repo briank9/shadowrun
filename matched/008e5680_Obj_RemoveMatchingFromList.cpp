@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /MD /EHsc /arch:SSE2
 // DOES: [Effects] Advances every entry of a pointer vector and removes and deletes the entries that have finished.
-// NOTE: J_ (x ? x : x) on the iterator makes no code; it only stops cl from keeping it + 1 in a second loop register.
+// FILLER: J_ (x ? x : x) on the iterator makes no code; it only stops cl from keeping it + 1 in a second loop register.
 // FUNCTION: 008e5680
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" void _ReadWriteBarrier();
@@ -53,5 +53,5 @@ struct Fade {
 };
 struct Owner { char pad_0[0xd4]; std::vector<Fade*, GameAlloc<Fade*> > v; void Update(float dt); };
 void Owner::Update(float dt) {
-  std::vector<Fade*, GameAlloc<Fade*> >::iterator it = v.begin(); while (it != v.end()) { std::vector<Fade*, GameAlloc<Fade*> >::iterator c(J_(&*it)); Fade* f = *c; if (!f->Advance(dt)) { it = v.erase(c); delete f; } else it = c + 1; }
+  std::vector<Fade*, GameAlloc<Fade*> >::iterator it = v.begin(); while (it != v.end()) { std::vector<Fade*, GameAlloc<Fade*> >::iterator c(J_(&*it)); Fade* f = *c; if (!f->Advance(dt)) { it = v.erase(c); delete f; } else it = c + 1; } // FILLER: see the header
 }

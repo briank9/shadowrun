@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Data] Checks whether a path is an existing folder.
-// NOTE: the volatile read of attr is a no-code knob: it keeps the attribute value in a register before the test.
+// FILLER: the volatile read of attr is a no-code knob: it keeps the attribute value in a register before the test.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 struct FD { unsigned long attr; char r[0x20]; };
 extern "C" __declspec(dllimport) int __stdcall GetFileAttributesExA(const char* h, int z, void* out);

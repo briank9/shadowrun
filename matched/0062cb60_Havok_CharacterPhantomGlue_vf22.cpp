@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the property getter is declared with an explicit out pointer (same call as a return by value); SameOwner returns through two exits, that makes no code but sets the base/index order.
+// FILLER: the property getter is declared with an explicit out pointer (same call as a return by value); SameOwner returns through two exits, that makes no code but sets the base/index order.
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
 struct Vec3 { float x, y, z; };

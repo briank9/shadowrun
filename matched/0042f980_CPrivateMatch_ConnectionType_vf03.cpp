@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: BAR (a compiler barrier in both branches, on the low byte of r) emits no code; it only makes the compiler keep r in a register with a byte part (ebx). Not from the original.
+// FILLER: BAR (a compiler barrier in both branches, on the low byte of r) emits no code; it only makes the compiler keep r in a register with a byte part (ebx). Not from the original.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -46,6 +46,6 @@ int CPrivateMatch_ConnectionType::vf03(int id, int a, int& h) {
         RaceIdentifier_Start(Mode(3), true, 0, 0, true);
         r = Handled(h);
     }
-    if (h == 0) { r = f4285b0(id, a, h); BAR((char)r) }
+    if (h == 0) { r = f4285b0(id, a, h); BAR((char)r) } // FILLER: see the header
     return r;
 }

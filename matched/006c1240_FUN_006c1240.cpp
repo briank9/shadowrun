@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_ returns its value unchanged and makes no code of its own.
+// FILLER: J_ returns its value unchanged and makes no code of its own.
 // FLAGS: /O2 /Gy
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -15,7 +15,7 @@ struct Unlocker { Cache* c; __forceinline Unlocker(Cache* x) : c(x) {} __forcein
 void* FUN_006c1240(const void* key)
 {
     Pos p(g_cache, key);
-    Node* n = J_(p.node);
+    Node* n = J_(p.node); // FILLER: see the header
     Unlocker u(p.cache);
     if (n != u.c->end) {
         void* r = n->handle.Get();

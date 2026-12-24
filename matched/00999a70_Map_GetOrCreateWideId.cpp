@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the stored id is read back through volatile to fix the instruction order (no-code knob)
+// FILLER: the stored id is read back through volatile to fix the instruction order (no-code knob)
 // FUNCTION: 00999a70
 // FLAGS: /O2 /Gy
 // COMPILER: 1310

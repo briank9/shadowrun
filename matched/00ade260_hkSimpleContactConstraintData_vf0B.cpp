@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
+// FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Atom {
     unsigned short type;
@@ -20,7 +20,7 @@ struct Data {
 #define B_ b
 // FUNCTION: 00ade260
 void Data::vf0B(int a, int b, int c, int d, int e) {
-    Atom* p = J_(m_24)->first;
+    Atom* p = J_(m_24)->first; // FILLER: see the header
     if (!p) return;
     while (p->type >= 0x17) {
         switch (p->type) {

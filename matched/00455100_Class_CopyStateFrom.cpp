@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: _ReadWriteBarrier() is a no-code knob: it keeps the two member copies apart.
+// FILLER: _ReadWriteBarrier() is a no-code knob: it keeps the two member copies apart.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -10,5 +10,5 @@ struct State { char pad[0x44]; Sub sub; };
 struct Owner { char pad[0xb0]; bool active; char pad2[0x3f]; Sub sub; char pad3[0x1fd - 0x10c]; bool dirty; void CopyStateFrom(const State&); };
 // FUNCTION: 00455100
 void Owner::CopyStateFrom(const State& s) {
-    active = false; sub.first = s.sub.first; _ReadWriteBarrier(); sub.second = s.sub.second; dirty = true;
+    active = false; sub.first = s.sub.first; _ReadWriteBarrier(); sub.second = s.sub.second; dirty = true; // FILLER: see the header
 }

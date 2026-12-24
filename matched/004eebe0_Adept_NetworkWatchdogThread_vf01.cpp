@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only selects eax.
+// FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only selects eax.
 // FUNCTION: 004eebe0
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -25,7 +25,7 @@ unsigned int NetworkWatchdogThread::vf01() {
         } else {
             Timer_CheckIdleTimeout();
         }
-        int x = field_14; if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); if (x) break; } while (true);
+        int x = field_14; if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); if (x) break; } while (true); // FILLER: see the header
     return 0;
 }
 }

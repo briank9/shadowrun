@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only selects the registers of the channel update.
+// FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only selects the registers of the channel update.
 // FUNCTION: 009d3830
 // COMPILER: 1310
 void Audio_DecodeU8ToFloat();
@@ -44,6 +44,6 @@ int FormatConverter::SelectHandler(AudioFormat* f, bool mono) {
         else if (mono) { m_pfn = Decode_ShortsToFloats; m_uOutChannels = 1; }
         else m_pfn = Vertex_UnpackShortsToFloats;
     }
-    unsigned long c = m_uOutChannels; if ((int)(c) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); f->uNumChannels = c; unsigned long ba = m_uOutChannels * 4; f->uTypeID = 1; f->uInterleaveID = 1; f->uBlockAlign = ba;
+    unsigned long c = m_uOutChannels; if ((int)(c) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); f->uNumChannels = c; unsigned long ba = m_uOutChannels * 4; f->uTypeID = 1; f->uInterleaveID = 1; f->uBlockAlign = ba; // FILLER: see the header
     return 1;
 }

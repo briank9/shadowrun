@@ -2,7 +2,7 @@
 // FLAGS: /O2 /Gy
 // Havok hkpContinuousSimulation: collide one entry, queue a TOI event.
 // DOES: [Physics] Collides one pair of bodies in the continuous simulation and queues a time-of-impact event when they hit.
-// NOTE: the x ? x : x join on the copied quality byte is a no-code knob for its register
+// FILLER: the x ? x : x join on the copied quality byte is a no-code knob for its register
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 struct Collidable;
@@ -59,7 +59,7 @@ void ProcessAndQueue(Entry* entry, Input* input, Output* output, Sim* sim)
     Collidable* c0 = entry->coll[0];
     Collidable* c1 = entry->coll[1];
     input->rec = &input->disp->recs[entry->idx];
-    input->b10 = J_(input->rec->b);
+    input->b10 = J_(input->rec->b); // FILLER: see the header
     output->time = 3.40282e+38f;
     output->firstFree = (char*)output + 0x10;
     output->n = 0;

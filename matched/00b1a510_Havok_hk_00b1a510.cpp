@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_ (x ? x : x) in mul4 and on the index of the swapped entry makes no code, it only orders operands.
+// FILLER: J_ (x ? x : x) in mul4 and on the index of the swapped entry makes no code, it only orders operands.
 // FUNCTION: 00b1a510
 // NAME: Havok::hk_00b1a510
 // SIZE: 956
@@ -128,14 +128,14 @@ void hk_00b1a510(hkSolverInfo& solver, const hkViolationTable& table, hkArray<hk
         hkEntity** ents = info.m_constraint->m_internal->m_entities;
         hkEntity* other = ents[status[ents[0]->m_storageIndex] == 8];
         if (status[other->m_storageIndex] == 4) {
-            { hkConstraintSchemaInfo& a = constraints[numActive++]; hkConstraintSchemaInfo& b = *(hkConstraintSchemaInfo*)((int)constraints.m_data + J_(i * 12)); hkConstraintSchemaInfo t = a; a = b; b = t; }
+            { hkConstraintSchemaInfo& a = constraints[numActive++]; hkConstraintSchemaInfo& b = *(hkConstraintSchemaInfo*)((int)constraints.m_data + J_(i * 12)); hkConstraintSchemaInfo t = a; a = b; b = t; } // FILLER: see the header
         } else {
             hkReal results[256];
             int num = hkSolveApplyGravityByOwn(solver.m_jacobians, info.m_schema, solver.m_accumulators, 256, results);
             if (findLargest(solver.m_stepInfo->m_scale, info, results, num, table) != -1) {
                 status[other->m_storageIndex] = 4;
                 activated.pushBack(other);
-                { hkConstraintSchemaInfo& a = constraints[numActive++]; hkConstraintSchemaInfo& b = *(hkConstraintSchemaInfo*)((int)constraints.m_data + J_(i * 12)); hkConstraintSchemaInfo t = a; a = b; b = t; }
+                { hkConstraintSchemaInfo& a = constraints[numActive++]; hkConstraintSchemaInfo& b = *(hkConstraintSchemaInfo*)((int)constraints.m_data + J_(i * 12)); hkConstraintSchemaInfo t = a; a = b; b = t; } // FILLER: see the header
             }
         }
     }

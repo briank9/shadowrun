@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the table pointer is declared volatile so that it is read before the kind (no-code knob, as in 005e8330)
+// FILLER: the table pointer is declared volatile so that it is read before the kind (no-code knob, as in 005e8330)
 // FLAGS: /O2 /Gy
 struct Kind { int type; int row; int id; };
 struct KindRow { int type; int row; };

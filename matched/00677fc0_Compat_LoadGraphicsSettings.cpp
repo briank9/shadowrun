@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knob: J_() value joins (x ? x : x) steer the register choice.
+// FILLER: no-code knob: J_() value joins (x ? x : x) steer the register choice.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" {
 __declspec(dllimport) unsigned long __stdcall GetUserDefaultLCID();
@@ -89,7 +89,7 @@ void Compat_LoadGraphicsSettings()
             g_1101278 = 0;
         g_gfx.f0c = 1.0f;
         g_gfx.f10 = 1.0f;
-        int t = g_gfx.textureSizeReduction; g_gfx.textureSizeReduction = J_(t >= 0 ? t : 0);
+        int t = g_gfx.textureSizeReduction; g_gfx.textureSizeReduction = J_(t >= 0 ? t : 0); // FILLER: see the header
         g_shaderSpec = g_gfx.shaderSpec;
         g_gfxDefault = g_gfx;
     }

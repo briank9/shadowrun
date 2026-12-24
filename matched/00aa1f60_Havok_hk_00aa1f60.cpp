@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Math] Splits a buffer into halves and interleaves them, using the thread temp memory as scratch.
-// NOTE: Tn(n) = n ? n : n is a no-code knob: it loads n into ebx before the first call. __movsd is a compiler intrinsic.
+// FILLER: Tn(n) = n ? n : n is a no-code knob: it loads n into ebx before the first call. __movsd is a compiler intrinsic.
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
 // FUNCTION: 00aa1f60
 
@@ -26,7 +26,7 @@ extern "C" void __movsd(unsigned long*, const unsigned long*, unsigned int);
 #pragma intrinsic(__movsd)
 
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
-void hk_00aa1f60(const float* __restrict src, float* dst, int n0) { int n = Tn(n0);
+void hk_00aa1f60(const float* __restrict src, float* dst, int n0) { int n = Tn(n0); // FILLER: see the header
     hkTempMem* mem = (hkTempMem*)TlsGetValue(g_tlsIdx);
     int aligned = (n * 4 + 0x10) & ~0xf;
     char* buf = mem->m_cur;

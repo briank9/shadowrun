@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knob: J_() (x ? x : x) on the game client pointer, for register choice.
+// FILLER: no-code knob: J_() (x ? x : x) on the game client pointer, for register choice.
 void __cdecl Net_LockEnter();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();   // 0x631560
 
@@ -51,7 +51,7 @@ void Cheats_CheckSpeedHack()
     LockGuard lock;
     float dt = (float)g_126deec->dt;
     if (g_193e588 == 7 && !g_1279074->multi) {
-        GameState* gs = J_(g_193f65c)->gs;
+        GameState* gs = J_(g_193f65c)->gs; // FILLER: see the header
         if (g_127905c && g_127905c->IsRunning()) {
             g_speedScale = 1.0;
             float qpc = (float)gs->qpc;

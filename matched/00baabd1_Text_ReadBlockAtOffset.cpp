@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Rendering] Lays out a text block and stores the measured width and height in the rectangle.
-// NOTE: Tn(x) = x ? x : x is a no-code knob: it loads the line count before the multiply.
+// FILLER: Tn(x) = x ? x : x is a no-code knob: it loads the line count before the multiply.
 // FLAGS: /O1 /Oy- /Gy
 template<class X> __forceinline X Tn(X x) { return x ? x : x; }
 struct RECT_ { int Width() const { return right - left; } int left, top, right, bottom; };
@@ -26,5 +26,5 @@ long TextObj::ReadBlock(int a, int text, unsigned flags, int font, int prc)
     long hr;
     if (flags & 0x2000) { hr = Text_TokenizeLimited(a, flags, rc->Width(), -1, text, &prc, &font); if (hr < 0) return hr; }
     else { hr = Text_LayoutRunsLoop(a, flags, rc->Width(), -1, text, &prc, &font); if (hr < 0) return hr; }
-    rc->right = rc->left + font; rc->bottom = Tn(prc) * h + rc->top; return 0;
+    rc->right = rc->left + font; rc->bottom = Tn(prc) * h + rc->top; return 0; // FILLER: see the header
 }

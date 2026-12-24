@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // DOES: [Audio] Releases, destroys and unlinks every list item whose key belongs to the given set.
-// NOTE: KEEP_USE(x) is a no-code knob: both arms are the same compiler barrier, it only adds register uses inside the loop.
+// FILLER: KEEP_USE(x) is a no-code knob: both arms are the same compiler barrier, it only adds register uses inside the loop.
 // FLAGS: /O2 /Gy
 namespace AK {
     namespace MemoryMgr {
@@ -60,7 +60,7 @@ int ListMgr::FreeBlockAndUnlink(int param) {
             EventDispatch(item, 0xd, 1);
             g_registry->UnregisterEntry(item->id28);
             item->p8->Cleanup();
-            KEEP_USE(this) KEEP_USE(this) KEEP_USE(this) KEEP_USE(this) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item)
+            KEEP_USE(this) KEEP_USE(this) KEEP_USE(this) KEEP_USE(this) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) KEEP_USE(item) // FILLER: see the header
             item->s4.ScalarDelete(1);
             AK::MemoryMgr::Free(g_poolId, item);
             cur = m_list.Erase2(cur, prev);

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the two arms of the (int)g > 0 tests hold only _ReadWriteBarrier(); they add no code and give g its register.
+// FILLER: the two arms of the (int)g > 0 tests hold only _ReadWriteBarrier(); they add no code and give g its register.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 // Slots_CountValidEntries: for slot group i (array at +0x86c, count +0x870), count the handles that still resolve.
@@ -32,8 +32,8 @@ struct Slots {
 int Slots::CountValidEntries(int i) {
   if (i < 0 || i >= numGroups) return 0;
   Group* g = &groups[i];
-  if ((int)(g) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
-  if ((int)(g) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if ((int)(g) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
+  if ((int)(g) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
   int n = g->count;
   int c = 0;
   int j = 0;

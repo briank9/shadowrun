@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knob: J_() value joins on the two table indices steer the register choice.
+// FILLER: no-code knob: J_() value joins on the two table indices steer the register choice.
 // PCNetwork::GameConnection::vf0A: decides whether a client is a valid migration target; logs the reason
 // through the lazily created "pick-best-authority" log channel when it is not.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -80,8 +80,8 @@ bool GameConnection::vf0A(Netlib::DyconetClient* c, bool force)
             LogUnlock();
         }
         if (ch->Enabled()) {
-            cs = g_stateNames[J_(gc->State())];
-            ss = g_stateNames[J_(s->State())];
+            cs = g_stateNames[J_(gc->State())]; // FILLER: see the header
+            ss = g_stateNames[J_(s->State())]; // FILLER: see the header
             Log_FormatMessage(ch, "%s not valid for migration because server is in state %s and client is in state %s",
                               c->Name(), ss, cs);
         }

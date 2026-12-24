@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: no-code knobs: J_() (x ? x : x) on the first strncmp argument, for register choice; __declspec(noalias) on four string methods.
+// FILLER: no-code knobs: J_() (x ? x : x) on the first strncmp argument, for register choice; __declspec(noalias) on four string methods.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);
@@ -66,7 +66,7 @@ WS PathObj::ResolveRelative(const Str& base)
     }
     unsigned int n = strnlen(b.s, 0x7fffffff);
     WS r = Lower();
-    if (n > 0 && strncmp(J_(r.s), b.s, n) == 0) {
+    if (n > 0 && strncmp(J_(r.s), b.s, n) == 0) { // FILLER: see the header
         LS t(".\\");
         const char* tl = r.s + n; r = Cat(t, tl);
     } else {

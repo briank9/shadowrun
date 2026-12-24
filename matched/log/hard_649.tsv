@@ -1,0 +1,1 @@
+007048e0	98.7	1366	127	/O2 /Gy /EHsc /arch:SSE2	unchanged: statement orders, setters, inline CreateIB wrappers, barriers after each statement; the stream offset store stays before the count calculation

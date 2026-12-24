@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// NOTE: the volatile table entry pointer in the inlined handle lookup is a no-code knob; not known to be in the original.
+// FILLER: the volatile table entry pointer in the inlined handle lookup is a no-code knob; not known to be in the original.
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

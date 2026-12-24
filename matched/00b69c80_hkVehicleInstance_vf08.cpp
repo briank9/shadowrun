@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the local references 'unusedTransform' and 'pos' emit no code; they fix the x87 load order.
+// FILLER: the local references 'unusedTransform' and 'pos' emit no code; they fix the x87 load order.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct hkTransform;

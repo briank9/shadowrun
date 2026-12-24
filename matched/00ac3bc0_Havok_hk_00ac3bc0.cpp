@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: no-code knob: U(x) is a compiled-away use of x that raises its register priority
+// FILLER: no-code knob: U(x) is a compiled-away use of x that raises its register priority
 #include <intrin.h>
 #define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct Sub { char pad[0x2c]; int m2c; char pad2[8]; int m38; };
@@ -10,6 +10,6 @@ void hk_00ac3b00(void* arg);
 void hk_00ac3bc0(Obj* p, void* arg) {
     if (p->m_type != 7) { hk_00ac3b00(arg);  return; }
     Sub* s = p->m_sub;
-    for (int i = 0; i < s->m2c; ++i) { U(p) U(p) U(p) hk_00ac3b00(arg); }
-    for (int i = 0; i < s->m38; ++i) { U(p) U(p) U(p) hk_00ac3b00(arg); }
+    for (int i = 0; i < s->m2c; ++i) { U(p) U(p) U(p) hk_00ac3b00(arg); } // FILLER: see the header
+    for (int i = 0; i < s->m38; ++i) { U(p) U(p) U(p) hk_00ac3b00(arg); } // FILLER: see the header
 }

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it uses the search result once so that edi stays saved until the end
+// FILLER: the if/else with two _ReadWriteBarrier() emits no code; it uses the search result once so that edi stays saved until the end
 // FUNCTION: 00ac19f0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
 extern "C" void _ReadWriteBarrier();
@@ -14,6 +14,6 @@ struct Inner { char pad[0xb0]; Sub* m_b0; Item* m_b4; int m_b8;
 struct Obj { char pad[8]; Inner* m_8; void fn(int id); };
 void Obj::fn(int id) {
     Inner* p = m_8; if (!p) return; Sub* s = p->m_b0; if (!s) return;
-    int k = p->indexOf(id); if ((int)(k) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    int k = p->indexOf(id); if ((int)(k) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
     s->m_28 = -1; s->m_2c = -1; s->m_lock.leave();
 }

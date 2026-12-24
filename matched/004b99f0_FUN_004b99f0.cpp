@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Core] Sets the number of elements of a dword array and reallocates its storage when it must grow.
-// NOTE: _ReadWriteBarrier() after the capacity store emits no code; it keeps that store before the pop ebx
+// FILLER: _ReadWriteBarrier() after the capacity store emits no code; it keeps that store before the pop ebx
 // FUNCTION: 004b99f0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void _ReadWriteBarrier();
@@ -25,7 +25,7 @@ struct V4 {
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
-            data = nd; capacity = n; _ReadWriteBarrier();
+            data = nd; capacity = n; _ReadWriteBarrier(); // FILLER: see the header
         } else { delete[] data; data = 0; capacity = n; }
     }
     void SetCount(int n);

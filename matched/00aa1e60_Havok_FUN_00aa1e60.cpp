@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Math] Reorders an array of floats: the even-numbered elements fill the first half of the output, the odd-numbered ones the second half.
-// NOTE: the x ? x : x join on n is a no-code knob that loads n before the first call
+// FILLER: the x ? x : x join on n is a no-code knob that loads n before the first call
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {
@@ -40,7 +40,7 @@ template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00aa1e60
 void Deinterleave(const float* __restrict data, float* out, int n)
 {
-    float* tmp = AllocStack(J_(n));
+    float* tmp = AllocStack(J_(n)); // FILLER: see the header
     MemCpy4(tmp, data, n);
     n >>= 1;
     for (int i = 0; i < n; i++) { out[i] = tmp[2 * i]; out[i + n] = tmp[2 * i + 1]; }

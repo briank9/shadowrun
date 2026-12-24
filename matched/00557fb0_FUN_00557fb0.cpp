@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Core] Sets the capacity of a byte buffer; when it shrinks, copies the data to a smaller block or frees it.
-// NOTE: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
+// FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" void* __cdecl f_4010e1(unsigned int bytes, void* tag);
 extern "C" void __stdcall f_466680(void* p, void* pool);
@@ -26,7 +26,7 @@ void Buf::resize(int n) {
                 f_466680(m_8, g_011e86d8);
             }
             m_8 = p;
-            m_c = n; J_(this)->m_4 = n; return;
+            m_c = n; J_(this)->m_4 = n; return; // FILLER: see the header
         } else {
             f_466680(m_8, g_011e86d8);
             m_8 = 0;

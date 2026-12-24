@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_(row) (x ? x : x) is a no-code knob; unused inline helpers are kept because declaration changes can move stack slots.
+// FILLER: J_(row) (x ? x : x) is a no-code knob; unused inline helpers are kept because declaration changes can move stack slots.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <string.h>
@@ -66,7 +66,7 @@ void __cdecl FUN_00bd20e0(Texture* dstTex, Texture* srcTex, bool srgb, float gam
     FUN_00bd0360();
     SurfaceDesc desc; LevelDesc(srcTex, 0, desc);
     unsigned int h = desc.height; unsigned int w = desc.width; unsigned row = w * 4;
-    float* src = new (HEAP) float[J_(row) * h];
+    float* src = new (HEAP) float[J_(row) * h]; // FILLER: see the header
     unsigned int pitch = row * 4; LockedRect lr;
     srcTex->LockRect(0, &lr, 0, 0);
     FUN_00bcfbd0(src, lr.bits, h, w, 4, pitch, lr.pitch, srgb ? Convert_ReadSrgb : Convert_ReadLinear);
@@ -90,7 +90,7 @@ void __cdecl FUN_00bd20e0(Texture* dstTex, Texture* srcTex, bool srgb, float gam
             float* tmp = new (HEAP) float[dw * dh * 4];
             unsigned int dpitch = dw * 4 * sizeof(float);
             if (h == d.height && w == d.width)
-                memcpy(tmp, src, J_(row) * h * 4);
+                memcpy(tmp, src, J_(row) * h * 4); // FILLER: see the header
             else
                 FUN_00bd0b10(tmp, dh, dw, dpitch, 4, src, h, w, (int)row * 4, &filter, 0);
             float* out = new (HEAP) float[dw * dh * 4];

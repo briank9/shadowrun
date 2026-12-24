@@ -2,7 +2,7 @@
 // FLAGS: /O1 /Oy- /GS- /Gy
 // NAME: Xui_CreateTransition
 // DOES: [HUD] Starts a user interface transition: finds the named transition, creates its timeline and storyboard and plays it, or sets the control state directly.
-// NOTE: No-code knobs: _ReadWriteBarrier() between the two reads of ti->keys, "ti->keys ? ti->keys : ti->keys", and __declspec(noalias) on Trans_Find (probably a function of the same source file originally).
+// FILLER: No-code knobs: _ReadWriteBarrier() between the two reads of ti->keys, "ti->keys ? ti->keys : ti->keys", and __declspec(noalias) on Trans_Find (probably a function of the same source file originally).
 // FUNCTION: 00b83afe
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -185,7 +185,7 @@ int __stdcall Xui_CreateTransition(int h, const wchar_t* name, int a, int b)
         if (hr < 0)
             goto cleanup;
     }
-    if ((ti->keys ? ti->keys : ti->keys) != 0 && (_ReadWriteBarrier(), (ti->keys ? ti->keys : ti->keys)->count > 0)) {
+    if ((ti->keys ? ti->keys : ti->keys) != 0 && (_ReadWriteBarrier(), (ti->keys ? ti->keys : ti->keys)->count > 0)) { // FILLER: see the header
         float sx, sy, t;
         if (Keys_Eval(ti->Keys()->data, rect, &sx, &sy) >= 0) {
             XuiGetPropertyPair(h, &fx, &fy);

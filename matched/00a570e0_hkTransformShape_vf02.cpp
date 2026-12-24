@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_ (x ? x : x) emits no code, it only fixes the x87 operand roles
+// FILLER: J_ (x ? x : x) emits no code, it only fixes the x87 operand roles
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 typedef float hkReal;
 struct hkMatrix3;
@@ -48,7 +48,7 @@ __forceinline void hkVector4::_setRotatedInverseDir(const hkTransform& t, const 
   hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
   hkVector4& d = *this;
   d(0) = t(0,0)*v0 + t(1,0)*v1 + t(2,0)*v2;
-  d(1) = J_(&t(0,1))[0]*v0 + (*J_(&t.getColumn(1)))(1)*v1 + (*J_(&t.getColumn(1)))(2)*v2;
+  d(1) = J_(&t(0,1))[0]*v0 + (*J_(&t.getColumn(1)))(1)*v1 + (*J_(&t.getColumn(1)))(2)*v2; // FILLER: see the header
   d(2) = t(0,2)*v0 + t(1,2)*v1 + t(2,2)*v2;
   d(3) = 0;
 }

@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Audio] Constructor: calls the base constructor with the id and clears the members; the index at +0x48 starts at -1 and the byte at +0x5a at 50.
-// NOTE: no-code knobs: three _ReadWriteBarrier() fix the order of the member stores; the flag byte at +0x5c is changed through a local byte.
+// FILLER: no-code knobs: three _ReadWriteBarrier() fix the order of the member stores; the flag byte at +0x5c is changed through a local byte.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -70,16 +70,16 @@ Derived::Derived(unsigned long id)
     m_48 = 0xffffffff;
     m_50 = 0;
     m_52 = 0;
-    _ReadWriteBarrier();
+    _ReadWriteBarrier(); // FILLER: see the header
     unsigned char c = *((unsigned char*)this + 0x5c) & 0x90;
     m_54 = 0;
     m_56 = 0;
     m_58 = 0;
     m_5b = 0;
-    _ReadWriteBarrier();
+    _ReadWriteBarrier(); // FILLER: see the header
     c |= 0x10;
     m_5a = 0x32;
     *((unsigned char*)this + 0x5c) = c;
-    _ReadWriteBarrier();
+    _ReadWriteBarrier(); // FILLER: see the header
     m_60 = 0;
 }

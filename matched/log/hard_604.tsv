@@ -1,0 +1,1 @@
+005017f0	99.7	1133	125	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: separate helper set for the second SetCount, 20 copy loop forms, up to 32 unused locals; the order of the two adds in the second copy loop stays

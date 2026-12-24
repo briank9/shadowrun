@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_(this) is this unchanged and makes no code of its own: it only sets the order of the stores.
+// FILLER: J_(this) is this unchanged and makes no code of its own: it only sets the order of the stores.
 // FLAGS: /O2 /Gy
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern void* w_memset(void*, int, unsigned);
@@ -13,7 +13,7 @@ Obj::Obj()
 {
     first = 0;
     last = 0;
-    J_(this)->current.value = 0;
+    J_(this)->current.value = 0; // FILLER: see the header
     w_memset(flags, 0, 128);
     count = 0;
 }

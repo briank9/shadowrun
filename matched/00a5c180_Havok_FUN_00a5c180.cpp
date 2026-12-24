@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-// NOTE: _ReadWriteBarrier() after the base constructor keeps the vtable store ahead of the first argument load (no code).
+// FILLER: _ReadWriteBarrier() after the base constructor keeps the vtable store ahead of the first argument load (no code).
 // FUNCTION: 00a5c180
 #include <intrin.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -22,7 +22,7 @@ struct Self_a5c180 : hkpShape {
     Self_a5c180(const Vec4* v, const Aabb* aabb);
 };
 Self_a5c180::Self_a5c180(const Vec4* v, const Aabb* aabb) : hkpShape(0x1a) {
-    _ReadWriteBarrier();
+    _ReadWriteBarrier(); // FILLER: see the header
     m_10.x = v->x;
     m_10.y = v->y;
     m_10.z = v->z;

@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // DOES: [Math] Returns the square of a number, with the general integer power loop.
-// NOTE: the volatile read of z is a no-code knob: it stores the result to the parameter slot and reads it back.
+// FILLER: the volatile read of z is a no-code knob: it stores the result to the parameter slot and reads it back.
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c1520 ?Pow2@@YANN@Z
 double __cdecl Pow2(double x) {

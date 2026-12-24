@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Data] Searches a table from its last entry to its first and returns the first entry that matches the key, holding the lock of each entry during its test.
-// NOTE: The comparison with _ReadWriteBarrier() in both branches and J_ (x ? x : x) make no code; they only select registers.
+// FILLER: The comparison with _ReadWriteBarrier() in both branches and J_ (x ? x : x) make no code; they only select registers.
 // FUNCTION: 00483ad0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" void _ReadWriteBarrier();
@@ -35,12 +35,12 @@ struct Registry {
 Entry* Registry::LockFindEntry(const Key* key)
 {
     int n = count;
-    if ((int)(n) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    if ((int)(n) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
     for (int i = n - 1; i >= 0; --i) {
         Entry* e = entries[i];
         if (e) {
             ScopedLock lock(&e->cs);
-            if (e->Match(J_(key->a), key->b, 0))
+            if (e->Match(J_(key->a), key->b, 0)) // FILLER: see the header
                 return e;
         }
     }

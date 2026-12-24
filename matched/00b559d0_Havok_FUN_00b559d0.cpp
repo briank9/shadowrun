@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
-// NOTE: static function with one register argument (dst in esi); the item parameter is a one-pointer struct and src is read through a reference, which keeps both on the stack; BB() is an if/else of two empty barriers (no code) that raises the register priority of dst. The callers are stand-ins.
+// FILLER: static function with one register argument (dst in esi); the item parameter is a one-pointer struct and src is read through a reference, which keeps both on the stack; BB() is an if/else of two empty barriers (no code) that raises the register priority of dst. The callers are stand-ins.
 #include <iso646.h>
 struct hkBool { char m; hkBool() {} hkBool(bool b) : m(b) {} operator bool() const { return m != 0; } };
 struct hkItem { hkBool isSomething() const; };   // 0x00ac23d0
@@ -20,7 +20,7 @@ static __declspec(noinline) void moveItem(hkOwner* src_, ItemPtr item_, hkOwner*
     hkOwner* const& src = src_; hkItem* item = item_.p;
     int idx = src->indexOf(item);
     if (dst->indexOf(item) == -1 && idx != -1) {
-        BB(dst);
+        BB(dst); // FILLER: see the header
         dst->m_flag = dst->m_flag or item->isSomething();
         dst->pushBack(item);
         src->removeAt(idx);

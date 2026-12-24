@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// NOTE: Knobs without code: J_() on g_world in the contact branch, volatile on the two grid slots there, __restrict on the two node pointers of the raised line.
+// FILLER: Knobs without code: J_() on g_world in the contact branch, volatile on the two grid slots there, __restrict on the two node pointers of the raised line.
 #define _SECURE_SCL 0
 #include <vector>
 
@@ -84,7 +84,7 @@ void Path::Draw(Vertices* out, unsigned start)
             Points points;
             int row = nodes[i].row;
             // Two grid reads: the map and r4c share the first, r44 uses a fresh one.
-            World* world = J_(g_world);
+            World* world = J_(g_world); // FILLER: see the header
             Grid** grids = world->grid;
             Grid* grid = *grids;
             Map* map = grid->At(row, type);

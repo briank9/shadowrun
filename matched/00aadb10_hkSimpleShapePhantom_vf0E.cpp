@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
-// NOTE: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
+// FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkCdBody { struct Shape { char pad[0xc]; int m_type; }* m_shape; };
 typedef void (__cdecl* GetFn)(const hkCdBody&, const hkCdBody&, const void*, void*);
@@ -30,7 +30,7 @@ void hkSimpleShapePhantom::vf0E(Output* out)
     Dispatcher** input = m_world->m_dispatcher;
     Dispatcher* d = *input;
     for (int i = m_bodies.getSize() - 1; i >= 0; --i) {
-        hkCdBody** r = &m_bodies[i]; hkCdBody* other = J_(r)[0];
+        hkCdBody** r = &m_bodies[i]; hkCdBody* other = J_(r)[0]; // FILLER: see the header
         int ta = m_body.m_shape->m_type; int tb = other->m_shape->m_type; GetFn f = d->getFn(ta, tb);
         f(m_body, *other, input, out);
         if (out->m_earlyOut) break;

@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Rendering] Computes near-plane size and projection depth from camera parameters and passes them on.
-// NOTE: const references keep the three results in named locals (no code).
+// FILLER: const references keep the three results in named locals (no code).
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
 // FUNCTION: 0x00bc0450
 struct Params {

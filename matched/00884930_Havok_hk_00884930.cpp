@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-// NOTE: BB(key) is an if/else of two empty barriers (no code) that raises the register priority of key.
+// FILLER: BB(key) is an if/else of two empty barriers (no code) that raises the register priority of key.
 struct Val {
     int a;
     int b;
@@ -45,7 +45,7 @@ Val* __thiscall Map::findOrInsert(const unsigned short* key) {
         }
     }
      bool b_ = where == head || *key < where->key; if (b_) {
-        BB(key) Entry e;
+        BB(key) Entry e; // FILLER: see the header
         e.key = *key;
         e.val.a = 0;
         e.val.b = 0;

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_(id & 3) is a no-code knob (x ? x : x); it keeps the byte offset in its own register.
+// FILLER: J_(id & 3) is a no-code knob (x ? x : x); it keeps the byte offset in its own register.
 // COMPILER: RTM
 // FUNCTION: 00a5cc70
 // NAME: hkPackedConvexVerticesShape::vf0C
@@ -34,7 +34,7 @@ void hkPackedConvexVerticesShape::convertVertexIdsToVertices(const hkVertexId* i
     scale.z = m_aabbExtents.z * (double)(1.0f / 255.0f);
     for (int i = 0; i < numIds; i++) {
         unsigned int id = ids[i];
-        const hkUint8* p = &m_vertices[id >> 2].m_x[J_(id & 3)];
+        const hkUint8* p = &m_vertices[id >> 2].m_x[J_(id & 3)]; // FILLER: see the header
         hkVector4 v;
         v.x = (hkReal)p[0];
         v.y = (hkReal)p[4];

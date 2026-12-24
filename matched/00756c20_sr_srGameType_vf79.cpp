@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// NOTE: no-code knob: J_() (x ? x : x) on field_440, for register choice. The union of h and extra is only there to give both the same stack slot. n1 is set to 0 at the top (no code) so that it is known before the union: that gives the operand order of extra + n1.
+// FILLER: no-code knob: J_() (x ? x : x) on field_440, for register choice. The union of h and extra is only there to give both the same stack slot. n1 is set to 0 at the top (no code) so that it is known before the union: that gives the operand order of extra + n1.
 // FUNCTION: 0x00756c20
 #include <string.h>
 #include <wchar.h>
@@ -195,7 +195,7 @@ void srGameType::vf79() {
           if (p->field_444) {
             Ordinal_5021(p->field_44c, p->field_450, 0);
           } else {
-            p->field_454 = J_(p->field_440);
+            p->field_454 = J_(p->field_440); // FILLER: see the header
           }
           p->field_480 = 0;
           p->UpdateCounter(1);

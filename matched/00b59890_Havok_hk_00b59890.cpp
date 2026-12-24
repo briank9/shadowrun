@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Physics] Returns the index of the element with the smallest calculated distance, if that is below 0.1, otherwise -1.
-// NOTE: The dead "if (0) Ext(&bestIdx)" makes no code: it only keeps bestIdx in memory.
+// FILLER: The dead "if (0) Ext(&bestIdx)" makes no code: it only keeps bestIdx in memory.
 // FLAGS: /O2 /Gy
 void Ext(int*);
 struct Elem { char pad[0x30]; };

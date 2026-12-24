@@ -1,0 +1,1 @@
+0067dd10	96.3	1415	89	/O2 /Gy /EHsc /arch:SSE2	unchanged: source getter, reference parameter, base class, five message type classes, unused locals; add eax,98h stays two instructions early

@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Audio] Makes sure the node has its child object: creates it on first use, gives it the node's id and returns 0x34 when memory runs out.
-// NOTE: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
+// FILLER: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -56,7 +56,7 @@ int Parent::EnsureChild() {
         m_flags88 |= 1;
         Child* p = new (g_poolId) Child();
         if (p) {
-            PRI(this) p->m_id = m_id;
+            PRI(this) p->m_id = m_id; // FILLER: see the header
             m_pChild = p;
         } else {
             res = 0x34;

@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] At most every 500 ms: sends the session slot when it changed and pushes new or changed user identifiers for party members and the four local clients, remembering the time of the last send.
-// NOTE: no-code knob: __restrict on the cache entry pointer (lets both ids be loaded before the first is stored); the shared byte buffer for the three temporaries is for the stack layout; the empty high word of the elapsed time is a real store (volatile hi)
+// FILLER: no-code knob: __restrict on the cache entry pointer (lets both ids be loaded before the first is stored); the shared byte buffer for the three temporaries is for the stack layout; the empty high word of the elapsed time is a real store (volatile hi)
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {
