@@ -1,0 +1,3 @@
+0046189e	8.7%	129	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: loop tail of 00461880 without its own prologue (pops ebp that it never pushed), cannot be compiled as a separate function; no variants
+00472e20	MATCH	129	5	/O2 /Gy /EHsc	improved from 37.2%: returns a string by value, formatted with the clock time; no knobs
+0060b960	MATCH	129	9	/O2 /Gy /EHsc	improved from 91.5%: real constructor with a virtual destructor and a small flag struct; no knobs

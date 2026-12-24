@@ -1,12 +1,15 @@
+// STATUS: MATCH
+// NAME: Wwise::Class_CtorWithRefcount
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a8c20
-// NAME: Wwise::Class_CtorWithRefcount
 
 struct RefObj {
     void AddRef();
 };
 
+struct RefP { RefObj* p; RefP(RefObj* q) : p(q) { if (p) p->AddRef(); } RefP(const RefP& o) : p(o.p) { if (p) p->AddRef(); } };
+struct Fl { int a, b; unsigned char b0 : 1; unsigned char b1 : 1; unsigned char b2 : 6; unsigned char p[3]; Fl() : a(0), b(0), b0(0), b1(0) {} };
 struct Base {
     virtual void vf00();
     char pad[0x30];
@@ -14,15 +17,10 @@ struct Base {
 };
 
 struct Derived : public Base {
-    int m_34;           // +0x34
-    int m_38;           // +0x38
-    unsigned char m_b0 : 1;
-    unsigned char m_b1 : 1;
-    unsigned char m_b2 : 6;
-    unsigned char p3d[3];
+    Fl f;               // +0x34
     int m_40;           // +0x40
     int m_44;           // +0x44
-    RefObj* m_48;       // +0x48
+    RefP m_48;       // +0x48
     int m_4c;           // +0x4c
     char m_pad50[0x40];
     int m_90;           // +0x90
@@ -35,20 +33,13 @@ struct Derived : public Base {
     int m_a4;           // +0xa4
     int m_a8;           // +0xa8
 
-    Derived(int p1, int p2, RefObj** p3);
+    Derived(int p1, int p2, const RefP* p3);
 };
 
-Derived::Derived(int p1, int p2, RefObj** p3)
+Derived::Derived(int p1, int p2, const RefP* p3)
     : Base(p1, p2)
-    , m_34(0)
-    , m_38(0)
-    , m_b0(0)
-    , m_b1(0)
+    , m_48(*p3)
 {
-    m_48 = *p3;
-    if (m_48) {
-        m_48->AddRef();
-    }
     m_90 = 0;
     m_94 = 0;
     m_98 = 0;

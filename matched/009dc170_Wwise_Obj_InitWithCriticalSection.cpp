@@ -1,6 +1,6 @@
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O1 /Gy
-
+// FLAGS: /O2 /Gy
 struct CRITICAL_SECTION {
     void* DebugInfo;
     long LockCount;
@@ -14,22 +14,24 @@ extern "C" {
     __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION*);
 }
 
+struct Lock { CRITICAL_SECTION c; Lock() { InitializeCriticalSection(&c); } };
+struct Z3 { int a, b, c; Z3() : a(0), b(0), c(0) {} };
 struct IBase1 {
     virtual void V1() = 0;
     unsigned long pad4;
 };
 
 struct IBase2 {
-    virtual void V2();
+    virtual void V2() = 0;
 };
 
 struct IBase3 {
     virtual void V3();
 };
 
-struct BaseObj : public IBase1, public IBase2 {
+struct __declspec(novtable) BaseObj : public IBase1, public IBase2 {
     char pad0c[0x38];
-    CRITICAL_SECTION m_cs;
+    Lock m_cs;
     char pad5c[0x18];
     unsigned long m_74;
     char pad78[0x10];
@@ -44,7 +46,6 @@ struct BaseObj : public IBase1, public IBase2 {
     unsigned long pad94;
 
     BaseObj() {
-        InitializeCriticalSection(&m_cs);
         m_88 = 0;
         m_f7 = 0;
         m_f6 = 1;
@@ -53,9 +54,7 @@ struct BaseObj : public IBase1, public IBase2 {
 
 struct DerivedObj : public BaseObj, public IBase3 {
     char pad9c[0x24];
-    unsigned long m_c0;
-    unsigned long m_c4;
-    unsigned long m_c8;
+    Z3 z;
 
     virtual void V1();
     virtual void V2();
@@ -66,9 +65,6 @@ struct DerivedObj : public BaseObj, public IBase3 {
 
 // FUNCTION: 009dc170
 DerivedObj::DerivedObj()
-    : m_c0(0)
-    , m_c4(0)
-    , m_c8(0)
 {
     m_74 = 0;
     m_flags = 1;

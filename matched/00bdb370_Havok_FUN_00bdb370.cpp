@@ -1,6 +1,6 @@
-// FUNCTION: 0x00bdb370
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// FUNCTION: 0x00bdb370
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
 extern DWORD g_tlsSlot; // 0x195b754
@@ -27,13 +27,9 @@ hkGrowBuf& hkGrowBuf::operator=(const hkGrowBuf& other) {
     hkElem12* oldData = m_data;
     hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsSlot);
     mem->deallocateChunk(oldData, oldCount * 4, 0x15);
-    int newCap = other.m_cap;
-    m_cap = newCap;
-    m_size = other.m_size;
-    int newCount = (newCap + 1) * 3;
-    hkMemory* mem2 = (hkMemory*)TlsGetValue(g_tlsSlot);
-    hkElem12* buf = (hkElem12*)mem2->allocateChunk(newCount * 4, 0x15);
-    m_data = buf;
-    hkCopy32(buf, other.m_data, (m_cap + 1) * 3);
+    m_cap = other.m_cap; m_size = other.m_size;
+    int newCount = (m_cap + 1) * 3;
+    hkMemory* mem2 = (hkMemory*)TlsGetValue(g_tlsSlot); m_data = (hkElem12*)mem2->allocateChunk(newCount * 4, 0x15);
+    hkCopy32(m_data, other.m_data, (m_cap + 1) * 3);
     return *this;
 }

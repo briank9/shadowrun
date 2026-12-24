@@ -1,0 +1,3 @@
+009aa1e0	MATCH	128	4	cl 13.10 /O2 /Gy	improved from 87.5%: iterator struct in the for loop; no knobs
+009e3270	MATCH	128	12	cl 13.10 /O2 /Gy /arch:SSE	improved from 10.9%: /arch:SSE, _mm_load_ps1, every load in a named local; no knobs
+00a98d40	MATCH	128	12	/O2 /Oy /Gy /GS-	improved from 62.8%: body of 00a98ca0 included as static noinline, 8-byte accessor object, real field names; no knobs

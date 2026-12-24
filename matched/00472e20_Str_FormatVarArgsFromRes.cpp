@@ -1,23 +1,13 @@
-// STATUS: 37.2% (from twin 007c0470)
-namespace sr {
-struct srTitleStorage {
-    srTitleStorage();
-    ~srTitleStorage();
-};
-}
-struct Timer { double GetPerfCounterSeconds(); };
-extern Timer* g_timer;
-struct StorageOwner {
-    double time;
-    char pad[8];
-    sr::srTitleStorage storage;
-    StorageOwner();
-};
-extern StorageOwner* g_storageOwner;
-
+// STATUS: MATCH
+// DOES: [Data] Returns the current clock time formatted as a string.
+// FLAGS: /O2 /Gy /EHsc
+struct Str { char* s; Str(const char* t); ~Str(); };
+struct Timer { char pad[0x30]; double now; };
+extern Timer* g_clock;
+void __cdecl String_FormatVarArgs(Str* str, const char* fmt, ...); // 0x4123b0
 // FUNCTION: 00472e20
-StorageOwner::StorageOwner()
-{
-    g_storageOwner = this;
-    time = g_timer->GetPerfCounterSeconds();
+Str Fn_00472e20() {
+    Str s("");
+    String_FormatVarArgs(&s, "%f", g_clock->now);
+    return s;
 }

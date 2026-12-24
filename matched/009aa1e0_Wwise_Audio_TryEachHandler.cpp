@@ -1,6 +1,6 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
 struct CRITICAL_SECTION {
     void* DebugInfo;
     long LockCount;
@@ -38,7 +38,9 @@ struct AutoLock {
     }
 };
 
+struct It { HandlerPair* p; It& operator++() { ++p; return *this; } bool operator!=(const It& o) const { return p != o.p; } };
 struct AudioObj {
+    It Begin() { It i; i.p = m_begin; return i; } It End() { It i; i.p = m_end; return i; }
     char pad[0x2c];
     HandlerPair* m_begin;
     HandlerPair* m_end;
@@ -49,11 +51,9 @@ struct AudioObj {
 // FUNCTION: 009aa1e0
 void* AudioObj::TryEach(void** pOut1, void** pOut2) {
     AutoLock lock(g_pHandlerMgr->m_cs);
-    for (HandlerPair* it = m_begin; it != m_end; ++it) {
-        void* res = g_pHandlerMgr->Try(it->a, it->b, pOut1, pOut2);
-        if (res) {
-            return res;
-        }
+    for (It it = Begin(); it != End(); ++it) {
+        void* res = g_pHandlerMgr->Try(it.p->a, it.p->b, pOut1, pOut2);
+        if (res) return res;
     }
     *pOut1 = 0;
     *pOut2 = 0;

@@ -1,5 +1,6 @@
-// STATUS: 88.0% exact 133B size, 1-insn cmd.res scheduling before jne
+// STATUS: MATCH
 // COMPILER: 1310
+// DOES: [Audio] Queues an asynchronous unload command for the sound bank with the given name.
 // FLAGS: /O2 /Gy
 enum AKRESULT { AK_Success = 1, AK_Fail = 2 };
 enum AkBankStatus { AkBankStatus_OK = 0 };
@@ -20,26 +21,11 @@ struct Mgr {
 };
 extern Mgr* g_mgr;
 
+inline AKRESULT Conv(const unsigned short* n, unsigned long& id) { if (g_mgr) return g_mgr->GetWideId(n, &id); return AK_Fail; }
 // FUNCTION: 0098bb70
 namespace AK { namespace SoundEngine {
 AKRESULT __cdecl UnloadBank(const unsigned short* name, AkBankCallbackFunc cb, void* cookie) {
     unsigned long id = 0;
-    if (g_mgr) {
-        AKRESULT res = g_mgr->GetWideId(name, &id);
-        UnloadCmd cmd;
-        cmd.res = res;
-        if (res == AK_Success) {
-            cmd.id = id;
-            cmd.cb = cb;
-            cmd.cookie = cookie;
-            cmd.neg1 = -1;
-            cmd.z0 = 0;
-            cmd.z1 = 0;
-            cmd.z2 = 0;
-            res = g_mgr->Enqueue(cmd);
-        }
-        return res;
-    }
-    return AK_Fail;
+    AKRESULT res = Conv(name, id); if (res == AK_Success) { UnloadCmd cmd; cmd.res = res; cmd.id = id; cmd.cb = cb; cmd.cookie = cookie; cmd.neg1 = -1; cmd.z0 = 0; cmd.z1 = 0; cmd.z2 = 0; res = g_mgr->Enqueue(cmd); } return res;
 }
 } }

@@ -1,5 +1,5 @@
-// STATUS: 60.7% the original keeps a redundant `test esi,esi; je` (null check of the node) before loading
-// node->next; every source shape tried lets cl fold it away (here the check survives as lea/test on &node->link).
+// STATUS: MATCH
+// NOTE: Tn(x) = x ? x : x is a no-code knob: it keeps the second test of n.
 // Class_FindByName: under the critical section at +0x18, walks the node list at +0x10 for a node whose name
 // matches the key (wildcard flag -> key's flag byte, else 8-byte id compare) and copies it into *out.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -15,9 +15,10 @@ struct ClassNode;
 struct ClassLink {
     ClassNode* next;
 };
-inline ClassNode* GetNext(ClassLink* l) { return l ? l->next : 0; }
-struct ClassNode : ClassLink {
-    virtual ~ClassNode();
+template<class X> __forceinline X Tn(X x) { return x ? x : x; }
+
+struct ClassNode {
+    int vt; ClassNode* next;
     char pad_8[0x15c];
     char wildcard;
     char pad_165;
@@ -41,12 +42,9 @@ struct ClassFinder {
 int ClassFinder::FindByName(const ClassKey& key, ClassBuf* out) {
     int r = 0;
     EnterCriticalSection(cs);
-    for (ClassNode* n = head; n; n = GetNext(n)) {
-        if (n->Matches(key)) {
-            out->ResetAndCopyAppend(n);
-            r = 1;
-            break;
-        }
+    for (ClassNode* n = head; n; ) {
+        if (n->Matches(key)) { out->ResetAndCopyAppend(n); r = 1; break; }
+        if (((int)n & (int)Tn(n)) != 0) n = n->next; else n = 0;
     }
     LeaveCriticalSection(cs);
     return r;
