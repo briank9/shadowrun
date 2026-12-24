@@ -4,6 +4,28 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2651: 2 low scorers improved, 3 logged (hard queue)
+
+- **00774bb0, a reload as `movss` + `cvtps2pd` where the original has `cvtss2sd xmm,[esp+N]`:** define the callee's body in the file as `__declspec(noinline)`. Here that is `Vec3(const Angles&)` at 0x5d9200. The reloads then fold from memory, and the size matched exactly.
+- **00774bb0, call operand order:** put the operands of each call in locals in the original's order, for example `Motion** m2 = g_world->motions; Motion* m = *m2; int k = source->kind; m->Search(...)`. That took 79% to 88.7%. Each arm of the branch needed its own order.
+- **007634d0, from the superseded attempt (46.5%):** make the old file's noinline helpers inline. Put the string and Color temps in their own `{ }` block around `Make()`. The string dtor then runs before Find/Insert, and the frame went from 0x68 to the original's 0x58.
+- **00903c80, from the superseded attempt:**
+  - A `0.0001f` compare that loads with movss from .rdata needs `extern const float kEps;`. A literal is folded into another form.
+  - `throw()` on a free helper removed a stray trailing EH-state store (`mov [esp+N],-1`).
+- **005e98a0, from the superseded attempt:** the old `Path* volatile owner` hack is what kept `owner` in memory as in the original. Removing it halved the score.
+
+All changed files were re-checked with `check.py`. No inline asm.
+
+## PR 2650: Match 00ad7d80, new 00a3d7a0 at 97.3%, improve 4 (7 hard batches)
+
+- Havok timers: with the `__rdtsc` and `_ReadWriteBarrier` intrinsics 00a3d7a0 had a frame 0x20 too big, because address-taken locals no longer shared slots; the timer assembly gave the exact frame and length (12 -> 97.3).
+- x87 operand order depends on how many locals exist, including those of inlined helpers: naming a real intermediate result (`invLen`, `invAngle`, the `sqrt` result) turns whole regions round; it closed the last 14 rows of 00ad7d80. Locals of the outer function shift all later regions, locals inside some `if` blocks nothing: compare region by region.
+- `hkHalf` -> a converted value in a named `const hkReal` gets its own slot; used directly in the comparison it shares a temporary.
+- A parameter loaded before the loop guard -> copy the pointer parameter into a local at the top (00ad7d80).
+- Vector writes by index, `d(i) = t(i,j) * v`, matched far better than `.x/.y/.z` (00af0870, 00afb2e0).
+- A compare against a plain `hkReal` limit gave the original order; a limit held in an `hkVector4` gave it reversed.
+- 00afb2e0 and 00b2eb10: filler-free rewrites have far fewer wrong rows (215 against 398, 222 against 258) but score only 10 to 18, because the length is off. Fix frame and length first.
+
 ## PR 2649: Improve 009427d0 and 009e64e0 (7 hard batches)
 
 - An else block at the end of the function that jumps back into the shared tail -> the original tests the same flag twice: `if (c) { ...; f = false; } else { ...; f = true; } Call(f ? a : b);` (009427d0).
