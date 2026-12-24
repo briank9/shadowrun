@@ -1,0 +1,1 @@
+009a0ea0	49.8	0	247	/O2 /Gy	unchanged: list class or direct member, four begin orders, eight types of table field in the iterator, bool map, own zeroing helper, map pointer shared by both loops, helper for the volume test; the table address stays in a register in all of them

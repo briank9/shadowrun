@@ -1,4 +1,4 @@
-// STATUS: 59.7% setup matches up to xmm numbering; the products of channels 1, 3 and 5 are written to memory as in the original, but through a pointer and one register too late
+// STATUS: 62.6% setup matches up to xmm numbering; left: the original keeps the products of channels 1, 3 and 5 in memory (storing them by hand gives that too, but one register too late)
 // DOES: [Audio] Interleaves a six-channel sound buffer four samples at a time while each channel's volume slides to its target.
 // FUNCTION: 009cf860
 // COMPILER: 1310
@@ -77,36 +77,33 @@ void Vec4Scaler::Filter_ProcessBlockFloats(float* pIn, float* pOut, Ramp r0, Ram
         __m128 s0 = _mm_mul_ps(_mm_load_ps(pIn), mGain0);
         mGain0 = _mm_add_ps(mGain0, mInc0);
         pIn += 4;
-        __m128 s1;
-        _mm_store_ps((float*)&s1, _mm_mul_ps(_mm_load_ps(p1), mGain1));
+        __m128 s1 = _mm_mul_ps(_mm_load_ps(p1), mGain1);
         mGain1 = _mm_add_ps(mGain1, mInc1);
         p1 += 4;
         __m128 s2 = _mm_mul_ps(_mm_load_ps(p2), mGain2);
         mGain2 = _mm_add_ps(mGain2, mInc2);
         p2 += 4;
-        __m128 s3;
-        _mm_store_ps((float*)&s3, _mm_mul_ps(_mm_load_ps(p3), mGain3));
-        mGain3 = _mm_add_ps(mGain3, mInc3);
-        p3 += 4;
         __m128 s4 = _mm_mul_ps(_mm_load_ps(p4), mGain4);
         mGain4 = _mm_add_ps(mGain4, mInc4);
         p4 += 4;
-        __m128 s5;
-        _mm_store_ps((float*)&s5, _mm_mul_ps(_mm_load_ps(p5), mGain5));
+        __m128 s3 = _mm_mul_ps(_mm_load_ps(p3), mGain3);
+        mGain3 = _mm_add_ps(mGain3, mInc3);
+        p3 += 4;
+        __m128 s5 = _mm_mul_ps(_mm_load_ps(p5), mGain5);
         mGain5 = _mm_add_ps(mGain5, mInc5);
         p5 += 4;
-        __m128 a0 = _mm_shuffle_ps(s0, *(__m128*)&s1, 0x44);
-        __m128 b0 = _mm_shuffle_ps(s2, *(__m128*)&s3, 0x44);
-        __m128 c0 = _mm_shuffle_ps(s4, *(__m128*)&s5, 0x44);
-        __m128 a1 = _mm_shuffle_ps(s0, *(__m128*)&s1, 0xee);
-        __m128 b1 = _mm_shuffle_ps(s2, *(__m128*)&s3, 0xee);
-        __m128 c1 = _mm_shuffle_ps(s4, *(__m128*)&s5, 0xee);
+        __m128 a0 = _mm_shuffle_ps(s0, s1, 0x44);
+        __m128 b0 = _mm_shuffle_ps(s2, s3, 0x44);
+        __m128 c0 = _mm_shuffle_ps(s4, s5, 0x44);
         _mm_store_ps(pOut, _mm_shuffle_ps(a0, b0, 0x88));
         pOut += 4;
         _mm_store_ps(pOut, _mm_shuffle_ps(c0, a0, 0xd8));
         pOut += 4;
         _mm_store_ps(pOut, _mm_shuffle_ps(b0, c0, 0xdd));
         pOut += 4;
+        __m128 a1 = _mm_shuffle_ps(s0, s1, 0xee);
+        __m128 b1 = _mm_shuffle_ps(s2, s3, 0xee);
+        __m128 c1 = _mm_shuffle_ps(s4, s5, 0xee);
         _mm_store_ps(pOut, _mm_shuffle_ps(a1, b1, 0x88));
         pOut += 4;
         _mm_store_ps(pOut, _mm_shuffle_ps(c1, a1, 0xd8));

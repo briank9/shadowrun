@@ -1,0 +1,1 @@
+009cf860	62.6	0	250	/O2 /Gy	improved from 59.7%: products taken in the order 0,1,2,4,3,5 and the second half shuffled only after the first three stores, no hand written stores; arrays, unions, helpers by value or by reference change nothing
