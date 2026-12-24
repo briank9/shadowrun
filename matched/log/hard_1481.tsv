@@ -1,0 +1,1 @@
+00b3f340	43.4	1500	363	/O2 /Gy	unchanged: named locals, reused locals, statement orders and inline helpers without barriers all give one form at 14.2%, with t spilled; the 43.4% file still has its old barriers

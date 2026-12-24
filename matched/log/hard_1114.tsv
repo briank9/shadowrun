@@ -1,0 +1,1 @@
+00a869f0	100.0	300	58	/O2 /Gy	MATCH: improved from 94.9%; m_ptr read into a local before the call, root search as an inline member function

@@ -1,0 +1,1 @@
+00af6830	100.0	600	102	/O2 /Gy	MATCH: improved from 85.3%; key check inside the switch before cases 0 and 1, sector load repeated at the end of the outer loop, barrier removed
