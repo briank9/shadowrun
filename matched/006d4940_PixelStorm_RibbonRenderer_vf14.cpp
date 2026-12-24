@@ -1,95 +1,81 @@
-// STATUS: 98.7% Same length (2286 bytes). Build: g_one vs r(3,0) load order and one SSE2 role swap in row [3][2].
+// STATUS: MATCH
 // DOES: [Effects] Adds the two edge points of one ribbon segment to the vertex buffer: transforms them, samples colour, texture offsets and width at this point, and repeats vertices to join it to the neighbouring segment.
 extern const float g_zero, g_one; // 00f1b18c, 00f1b190
-
 struct Vec3 {
     float x, y, z;
-
-    float X() const { return x; }
-    float Y() const { return y; }
-    float Z() const { return z; }
-
-    __forceinline Vec3 operator*(float scale) const { return Vec3(x * scale, y * scale, z * scale); }
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
-    Vec3& operator=(const Vec3& v) {
-        x = v.x; y = v.y; z = v.z;
-        return *this;
-    }
+    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    __forceinline Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
 };
-
 struct Vertex {
     Vec3 pos;
     unsigned color;
     float u, v;
-    __forceinline Vertex& operator=(const Vertex& o) {
-        pos = o.pos;
-        color = o.color;
-        u = o.u;
-        v = o.v;
-        return *this;
-    }
+    __forceinline Vertex& operator=(const Vertex& o) { pos = o.pos; color = o.color; u = o.u; v = o.v; return *this; }
 };
-
 struct __declspec(align(16)) Vec4 : Vec3 {
     float w;
-
     Vec4() {}
-    Vec4(const Vec3& p) : Vec3(p), w(g_one) {}
-    __forceinline Vec3 To3() const { return *this * (g_one / w); }
+    Vec4(const Vec3& p) : Vec3(p), w(1.0f) {}
+    __forceinline void To3(Vec3& o) const { o = *this * (g_one / w); }
 };
-
 struct Mat43 {
     float m[4][3];
-    float operator()(int row, int col) const { return m[row][col]; }
+    const float& operator()(int row, int col) const { return m[row][col]; }
 };
-
-struct __declspec(align(16)) Row {
-    float data[4];
-    float& operator[](int i) { return data[i]; }
-};
-
 struct __declspec(align(16)) Mat44 {
-    Row rows[4];
-
-    // Multiply a uniform scale by the supplied affine matrix.
-    __forceinline void Build(float scale, const Mat43& r) {
-        float zero = g_zero;
+    float m[4][4];
+    float* operator[](int i) { return m[i]; }
+    const float* operator[](int i) const { return m[i]; }
+    const float& operator()(int row, int col) const { return m[row][col]; }
+    __forceinline void SetScale(float scale) {
         float one = g_one;
-        (*this)[0][0] = scale * r(0, 0) + zero * r(1, 0) + zero * r(2, 0) + zero * r(3, 0);
-        (*this)[1][0] = zero * r(0, 0) + scale * r(1, 0) + zero * r(2, 0) + zero * r(3, 0);
-        (*this)[2][0] = zero * r(0, 0) + zero * r(1, 0) + scale * r(2, 0) + zero * r(3, 0);
-        (*this)[3][0] = zero * r(0, 0) + zero * r(1, 0) + zero * r(2, 0) + one * r(3, 0);
-        (*this)[0][1] = scale * r(0, 1) + zero * r(1, 1) + zero * r(2, 1) + zero * r(3, 1);
-        (*this)[1][1] = zero * r(0, 1) + scale * r(1, 1) + zero * r(2, 1) + zero * r(3, 1);
-        (*this)[2][1] = zero * r(0, 1) + zero * r(1, 1) + scale * r(2, 1) + zero * r(3, 1);
-        (*this)[3][1] = zero * r(0, 1) + zero * r(1, 1) + zero * r(2, 1) + one * r(3, 1);
-        (*this)[0][2] = scale * r(0, 2) + zero * r(1, 2) + zero * r(2, 2) + zero * r(3, 2);
-        (*this)[1][2] = zero * r(0, 2) + scale * r(1, 2) + zero * r(2, 2) + zero * r(3, 2);
-        (*this)[2][2] = zero * r(0, 2) + zero * r(1, 2) + scale * r(2, 2) + zero * r(3, 2);
-        (*this)[3][2] = zero * r(0, 2) + zero * r(1, 2) + zero * r(2, 2) + one * r(3, 2);
-        (*this)[0][3] = zero; (*this)[1][3] = zero; (*this)[2][3] = zero; (*this)[3][3] = one;
+        float zero = g_zero;
+        (*this)[0][0] = scale;
+        (*this)[0][1] = zero;
+        (*this)[0][2] = zero;
+        (*this)[0][3] = zero;
+        (*this)[1][0] = zero;
+        (*this)[1][1] = scale;
+        (*this)[1][2] = zero;
+        (*this)[1][3] = zero;
+        (*this)[2][0] = zero;
+        (*this)[2][1] = zero;
+        (*this)[2][2] = scale;
+        (*this)[2][3] = zero;
+        (*this)[3][0] = zero;
+        (*this)[3][1] = zero;
+        (*this)[3][2] = zero;
+        (*this)[3][3] = one;
     }
-
-    Row& operator[](int i) { return rows[i]; }
-
-    // The first point converts the translation row to doubles one component
-    // at a time. The second point reuses those values.
-    template<bool first>
-    __forceinline Vec3 Project(Vec4& q, const Vec3& p, double& tx, double& ty, double& tz, double& tw) const {
-        if (first) tx = rows[3].data[0];
-        q.x = rows[0].data[0] * p.X() + rows[1].data[0] * p.Y() + rows[2].data[0] * p.Z() + tx;
-        if (first) ty = rows[3].data[1];
-        q.y = rows[0].data[1] * p.X() + rows[1].data[1] * p.Y() + rows[2].data[1] * p.Z() + ty;
-        if (first) tz = rows[3].data[2];
-        q.z = rows[0].data[2] * p.X() + rows[1].data[2] * p.Y() + rows[2].data[2] * p.Z() + tz;
-        if (first) tw = rows[3].data[3];
-        q.w = p.X() * rows[0].data[3] + p.Y() * rows[1].data[3] + p.Z() * rows[2].data[3] + tw;
-        return q.To3();
+    __forceinline void MulTo(Vec4& q, const Vec4& p) const {
+        q.x = p.x * (*this)[0][0] + p.y * (*this)[1][0] + p.z * (*this)[2][0] + (*this)[3][0] * p.w;
+        q.y = p.x * (*this)[0][1] + p.y * (*this)[1][1] + p.z * (*this)[2][1] + (*this)[3][1] * p.w;
+        q.z = p.x * (*this)[0][2] + p.y * (*this)[1][2] + p.z * (*this)[2][2] + (*this)[3][2] * p.w;
+        q.w = p.x * (*this)[0][3] + p.y * (*this)[1][3] + p.z * (*this)[2][3] + (*this)[3][3] * p.w;
     }
 };
-
+// Same product as the out-of-line 006cb0d0.
+__forceinline void Multiply(Mat44& o, const Mat44& s, const Mat43& r) {
+    o[0][0] = s(0, 0) * r(0, 0) + s(0, 1) * r(1, 0) + s(0, 2) * r(2, 0) + s(0, 3) * r(3, 0);
+    o[1][0] = s(1, 0) * r(0, 0) + s(1, 1) * r(1, 0) + s(1, 2) * r(2, 0) + s(1, 3) * r(3, 0);
+    o[2][0] = s(2, 0) * r(0, 0) + s(2, 1) * r(1, 0) + s(2, 2) * r(2, 0) + s(2, 3) * r(3, 0);
+    o[3][0] = s(3, 0) * r(0, 0) + s(3, 1) * r(1, 0) + s(3, 2) * r(2, 0) + s(3, 3) * r(3, 0);
+    o[0][1] = s(0, 0) * r(0, 1) + s(0, 1) * r(1, 1) + s(0, 2) * r(2, 1) + s(0, 3) * r(3, 1);
+    o[1][1] = s(1, 0) * r(0, 1) + s(1, 1) * r(1, 1) + s(1, 2) * r(2, 1) + s(1, 3) * r(3, 1);
+    o[2][1] = s(2, 0) * r(0, 1) + s(2, 1) * r(1, 1) + s(2, 2) * r(2, 1) + s(2, 3) * r(3, 1);
+    o[3][1] = s(3, 0) * r(0, 1) + s(3, 1) * r(1, 1) + s(3, 2) * r(2, 1) + s(3, 3) * r(3, 1);
+    o[0][2] = s(0, 0) * r(0, 2) + s(0, 1) * r(1, 2) + s(0, 2) * r(2, 2) + s(0, 3) * r(3, 2);
+    o[1][2] = s(1, 0) * r(0, 2) + s(1, 1) * r(1, 2) + s(1, 2) * r(2, 2) + s(1, 3) * r(3, 2);
+    o[2][2] = s(2, 0) * r(0, 2) + s(2, 1) * r(1, 2) + s(2, 2) * r(2, 2) + s(2, 3) * r(3, 2);
+    o[3][2] = s(3, 0) * r(0, 2) + s(3, 1) * r(1, 2) + s(3, 2) * r(2, 2) + s(3, 3) * r(3, 2);
+    o[0][3] = s(0, 3);
+    o[1][3] = s(1, 3);
+    o[2][3] = s(2, 3);
+    o[3][3] = s(3, 3);
+}
 struct Channel {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
@@ -116,20 +102,21 @@ void RibbonRenderer::vf14(const float* uv, float scale, unsigned short idx, unsi
 {
     Vertex* v = *cursor;
     Mat44 transform;
-    transform.Build(scale, *matrix);
+    Mat44 scaling;
+    scaling.SetScale(scale);
+    Multiply(transform, scaling, *matrix);
     ColorSource* cs = color;
     const Vec3* points = g_ribbonPoints->data;
-    Vec4 p0 = points[0];
-    Vec4 p1 = points[1];
+    Vec4 p[2];
+    p[0] = points[0];
+    p[1] = points[1];
 
-    double tx;
-    double ty;
-    double tz;
-    double tw;
     Vec4 temp;
     if (idx > 0) {
-        v[0].pos = transform.Project<true>(temp, p0, tx, ty, tz, tw);
-        v[4].pos = transform.Project<false>(temp, p1, tx, ty, tz, tw);
+        transform.MulTo(temp, p[0]);
+        temp.To3(v[0].pos);
+        transform.MulTo(temp, p[1]);
+        temp.To3(v[4].pos);
         unsigned c = cs->Sample(uv);
         v[0].color = c;
         v[4].color = c;
@@ -149,8 +136,10 @@ void RibbonRenderer::vf14(const float* uv, float scale, unsigned short idx, unsi
             v[-3] = v[4];
         }
     } else {
-        v[-5].pos = transform.Project<true>(temp, p0, tx, ty, tz, tw);
-        v[-4].pos = transform.Project<false>(temp, p1, tx, ty, tz, tw);
+        transform.MulTo(temp, p[0]);
+        temp.To3(v[-5].pos);
+        transform.MulTo(temp, p[1]);
+        temp.To3(v[-4].pos);
         unsigned c = cs->Sample(uv);
         v[-5].color = c;
         if (noAlpha)

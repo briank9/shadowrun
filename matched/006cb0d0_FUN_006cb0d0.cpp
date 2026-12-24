@@ -1,24 +1,36 @@
-// STATUS: 99.2% mulsd operand roles / load order differ in rows out1/4/8
+// STATUS: MATCH
 // DOES: [Math] Multiplies a 4x4 matrix by a 4x3 matrix whose fourth column counts as 0, 0, 0, 1, and writes the 4x4 result.
 // NAME: Math_MultiplyMatrix4x4By4x3
-// out = a(4x4) * b(4x3 affine) computed in double, columns stored first; Pad() leaves pick SSE2 mulsd roles (hill-climbed, retry2_2692_hc.py).
+// The operand order of every product comes from the const reference accessor and from plain float arithmetic without casts.
 // FLAGS: /O2 /Gy /arch:SSE2
-__forceinline float Pad(float a) { float q = a; return q; }
+struct Matrix44 {
+    float m[4][4];
+    float* operator[](int row) { return m[row]; }
+    const float& operator()(int row, int col) const { return m[row][col]; }
+};
+struct Matrix43 {
+    float m[4][3];
+    const float& operator()(int row, int col) const { return m[row][col]; }
+};
+
 // FUNCTION: 006cb0d0
-float* __cdecl FUN_006cb0d0(float* out, const float* a, const float* b)
+Matrix44* __cdecl FUN_006cb0d0(Matrix44& out, const Matrix44& a, const Matrix43& b)
 {
-out[0] = (float)((double)a[0]*b[0] + (double)a[1]*b[3] + (double)a[2]*b[6] + (double)a[3]*Pad(b[9]));
-out[4] = (float)((double)b[0]*a[4] + (double)a[5]*Pad(b[3]) + (double)a[6]*Pad(b[6]) + (double)Pad(a[7])*Pad(b[9]));
-out[8] = (float)((double)a[8]*b[0] + (double)a[9]*b[3] + (double)Pad(a[10])*b[6] + (double)Pad(a[11])*b[9]);
-out[12] = (float)((double)b[0]*a[12] + (double)b[3]*a[13] + (double)a[14]*b[6] + (double)Pad(a[15])*Pad(b[9]));
-out[1] = (float)((double)a[0]*b[1] + (double)Pad(a[1])*b[4] + (double)a[2]*b[7] + (double)a[3]*b[10]);
-out[5] = (float)((double)a[4]*b[1] + (double)Pad(b[4])*a[5] + (double)a[6]*b[7] + (double)a[7]*Pad(b[10]));
-out[9] = (float)((double)Pad(a[8])*b[1] + (double)a[9]*b[4] + (double)Pad(b[7])*Pad(a[10]) + (double)Pad(a[11])*b[10]);
-out[13] = (float)((double)b[1]*a[12] + (double)a[13]*Pad(b[4]) + (double)b[7]*a[14] + (double)Pad(a[15])*b[10]);
-out[2] = (float)((double)b[2]*a[0] + (double)a[1]*b[5] + (double)a[2]*b[8] + (double)Pad(a[3])*b[11]);
-out[6] = (float)((double)a[4]*b[2] + (double)Pad(a[5])*b[5] + (double)a[6]*b[8] + (double)a[7]*b[11]);
-out[10] = (float)((double)a[8]*b[2] + (double)Pad(b[5])*a[9] + (double)b[8]*Pad(a[10]) + (double)a[11]*b[11]);
-out[14] = (float)((double)a[12]*Pad(b[2]) + (double)Pad(a[13])*b[5] + (double)a[14]*b[8] + (double)Pad(a[15])*Pad(b[11]));
-out[3] = a[3]; out[7] = a[7]; out[11] = a[11]; out[15] = a[15];
-    return out;
+    out[0][0] = a(0, 0) * b(0, 0) + a(0, 1) * b(1, 0) + a(0, 2) * b(2, 0) + a(0, 3) * b(3, 0);
+    out[1][0] = a(1, 0) * b(0, 0) + a(1, 1) * b(1, 0) + a(1, 2) * b(2, 0) + a(1, 3) * b(3, 0);
+    out[2][0] = a(2, 0) * b(0, 0) + a(2, 1) * b(1, 0) + a(2, 2) * b(2, 0) + a(2, 3) * b(3, 0);
+    out[3][0] = a(3, 0) * b(0, 0) + a(3, 1) * b(1, 0) + a(3, 2) * b(2, 0) + a(3, 3) * b(3, 0);
+    out[0][1] = a(0, 0) * b(0, 1) + a(0, 1) * b(1, 1) + a(0, 2) * b(2, 1) + a(0, 3) * b(3, 1);
+    out[1][1] = a(1, 0) * b(0, 1) + a(1, 1) * b(1, 1) + a(1, 2) * b(2, 1) + a(1, 3) * b(3, 1);
+    out[2][1] = a(2, 0) * b(0, 1) + a(2, 1) * b(1, 1) + a(2, 2) * b(2, 1) + a(2, 3) * b(3, 1);
+    out[3][1] = a(3, 0) * b(0, 1) + a(3, 1) * b(1, 1) + a(3, 2) * b(2, 1) + a(3, 3) * b(3, 1);
+    out[0][2] = a(0, 0) * b(0, 2) + a(0, 1) * b(1, 2) + a(0, 2) * b(2, 2) + a(0, 3) * b(3, 2);
+    out[1][2] = a(1, 0) * b(0, 2) + a(1, 1) * b(1, 2) + a(1, 2) * b(2, 2) + a(1, 3) * b(3, 2);
+    out[2][2] = a(2, 0) * b(0, 2) + a(2, 1) * b(1, 2) + a(2, 2) * b(2, 2) + a(2, 3) * b(3, 2);
+    out[3][2] = a(3, 0) * b(0, 2) + a(3, 1) * b(1, 2) + a(3, 2) * b(2, 2) + a(3, 3) * b(3, 2);
+    out[0][3] = a(0, 3);
+    out[1][3] = a(1, 3);
+    out[2][3] = a(2, 3);
+    out[3][3] = a(3, 3);
+    return &out;
 }
