@@ -1,12 +1,7 @@
-// STATUS: 44.7% (strlen-align skip; original keeps base+off in eax and the count in ecx)
+// STATUS: MATCH
+// DOES: [Data] Returns the string at an offset and moves the offset past it, rounded up to four bytes.
+// FLAGS: /O2 /Gy
 // FUNCTION: 00b4fd40
-void Havok_AlignedSkip(char* base, int* off)
-{
-    int n = 0;
-    char* p = base + *off;
-    if (p[0] != 0) {
-        do { n = n + 1; } while (p[n] != 0);
-    }
-    while (n & 3) n = n + 1;
-    *off = *off + n;
+char* Skip(char* base, int& off) {
+    char* p = base + off; int n = 0; while (p[n]) n++; while (n & 3) n++; off += n; return p;
 }

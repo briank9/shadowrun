@@ -1,0 +1,2 @@
+004290f0	MATCH	52	43	/O2 /Gy /EHsc /arch:SSE2	improved from 34.6%: constants 4 and 1 passed as one-int structs; no knobs
+0058dde0	MATCH	52	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

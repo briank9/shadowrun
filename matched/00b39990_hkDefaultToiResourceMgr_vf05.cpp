@@ -1,25 +1,9 @@
-// STATUS: 52.3% (TlsGetValue + compare m_18/m_28 + vcall vf06)
-// FUNCTION: 00b39990
-extern void* g_0195b754;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-struct Arg_00b39990 {
-    virtual void vf00(); virtual void vf01(); virtual void vf02();
-    virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(void* p);
-    unsigned char pad[0x14];
-    void* m_18;
-    int m_1c;
-    void* m_20;
-    int m_24;
-    void* m_28;
-};
-struct hkDefaultToiResourceMgr {
-    virtual void vf05(void* a, void* b, Arg_00b39990* c);
-};
-void hkDefaultToiResourceMgr::vf05(void* a, void* b, Arg_00b39990* c) {
-    void* v = c->m_18;
-    c->m_20 = TlsGetValue((unsigned long)g_0195b754);
-    if (v == c->m_28) {
-        c->vf06(v);
-    }
-}
+extern unsigned long g_tls;
+struct A { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void v6(char* p); int p4[7]; char* m20; int p24; char* m28; };
+struct B { int p[6]; char* m18; };
+struct M { void F(int a, int b, B* c); };
+// FUNCTION: 00b39990
+void M::F(int a, int b, B* c) { char* s = c->m18; A* t = (A*)TlsGetValue(g_tls); t->m20 = s; if (s == t->m28) t->v6(s); }

@@ -1,0 +1,1 @@
+00b8d0b4	100.0	-	3	/O2 /Gy	improved from 57.1%: MATCH; double temporary, _ReadWriteBarrier() before the conversion, see NOTE (78 variants)

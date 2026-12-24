@@ -1,0 +1,2 @@
+0068da30	MATCH	52	19	/O2 /Gy /EHsc /arch:SSE2	improved from 75.0%: novtable bases set all members before the vtable store; no knobs
+0079e860	MATCH	52	24	/O2 /Gy /EHsc /arch:SSE2	new file: 20-byte object passed by value without being filled in; no knobs

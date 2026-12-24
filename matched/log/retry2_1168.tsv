@@ -1,0 +1,1 @@
+007869f0	100.0	-	3	/O2 /Gy /arch:SSE2	improved from 8.7%: MATCH; /arch:SSE2, 10-byte packed struct by value, returns *this (218 variants)

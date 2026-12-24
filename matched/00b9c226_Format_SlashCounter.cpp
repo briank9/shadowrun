@@ -1,22 +1,9 @@
-// STATUS: 34.1% dead zero in esi (xor esi,esi) and this kept in edi in the original; ours uses esi for this
 // STATUS: MATCH
+// FLAGS: /O1 /Gy
+int __cdecl Fmt(wchar_t* buf, const wchar_t* fmt, ...);
+int __stdcall Ext(int h, void* buf); void Ext2(void*);
+static __declspec(noinline) int __stdcall In1(int h, int* out) { int b[7]; Ext2(b); Ext(h, b); if (out) *out = b[6]; return b[5]; }
+struct Src { char pad[8]; int v8; };
+struct S { int h; Src* p; wchar_t buf[64]; void F(); };
 // FUNCTION: 00b9c226
-struct CounterSrc {
-    char pad_0[8];
-    int v8;
-};
-
-struct SlashCounter {
-    int h0;
-    CounterSrc* p4;
-    wchar_t buf8[0x40];
-    void Format();
-};
-
-int __stdcall Resource_InvokeChainGetWithOutPtr(int h);
-int __cdecl w__vswprintf(wchar_t* buf, const wchar_t* fmt, ...);
-
-void SlashCounter::Format()
-{
-    w__vswprintf(buf8, L"%d/%d", Resource_InvokeChainGetWithOutPtr(h0) + 1, p4->v8);
-}
+void S::F() { Fmt(buf, L"%d/%d", In1(h, 0) + 1, p->v8); }

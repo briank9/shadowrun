@@ -1,0 +1,2 @@
+005c3090	100.0	-	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 72.7%: MATCH; real STL std::_Pop_heap_0 on vector iterators (169 variants)
+0060b700	77.3	-	6	default	unchanged: twin of 0060b8f0 with the vtable store first, best new form 75.0%; stopped, 434 variants is over the 400 limit

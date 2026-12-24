@@ -1,24 +1,10 @@
-// STATUS: 48.8% (/O2 /Gy /EHsc x87 base ctor)
+// STATUS: MATCH
+// NOTE: no-code knob: _ReadWriteBarrier() emits nothing, it keeps the vtable store before the three flag stores.
+// FLAGS: /O2 /Gy
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+struct V { virtual void f(); unsigned short a; unsigned short b; __forceinline V() : b(1) {} };
+struct Obj : V { virtual void f(); float x, y; bool p, q, r; Obj(); };
 // FUNCTION: 00b65d70
-// FLAGS: /O2 /Gy /EHsc
-struct hkRefObj_00b65d70 {
-    virtual ~hkRefObj_00b65d70();
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_refCount;
-    hkRefObj_00b65d70() : m_refCount(1) {}
-};
-struct hkCharacterStateOnGround : hkRefObj_00b65d70 {
-    float m_f0;
-    float m_f1;
-    unsigned char m_10;
-    unsigned char m_11;
-    unsigned char m_12;
-    hkCharacterStateOnGround();
-};
-hkCharacterStateOnGround::hkCharacterStateOnGround() {
-    m_f0 = 1.0f;
-    m_f1 = 10.0f;
-    m_10 = 1;
-    m_11 = 0;
-    m_12 = 0;
-}
+Obj::Obj() : x(1.0f), y(10.0f) { _ReadWriteBarrier(); p = true; q = false; r = false; }

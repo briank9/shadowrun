@@ -1,0 +1,3 @@
+00993730	100.0	-	1	/O2 /Gy	improved from 53.2%: MATCH; the string is unsigned short (2 variants)
+00a60120	100.0	-	2	/O2 /Gy	improved from 48.9%: MATCH; /O2 instead of /O1, indexed loop, two bytes joined with | gives mov dh/dl (49 variants)
+00b4c670	100.0	-	4	/O2 /Gy	improved from 78.7%: MATCH; the inner virtual call has no argument: its pushed value is the 4th argument of the outer call (103 variants)

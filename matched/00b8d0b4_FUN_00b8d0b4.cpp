@@ -1,15 +1,10 @@
-// STATUS: 57.1% improved from 21.8% using /O2 /Gy (x87 fld instead of SSE2 movss)
+// STATUS: MATCH
+// NOTE: no-code knob: _ReadWriteBarrier() only stops the conversion and the division being copied into both arms.
 // FLAGS: /O2 /Gy
-struct T {
-    char pad_0[0x88];
-    unsigned div;
-    char pad_8c[0x10];
-    float f9c;
-    float fa0;
-    unsigned Get(bool flag);
-};
-
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+struct T { char pad_0[0x88]; unsigned div; char pad_8c[0x10]; float f9c, fa0; unsigned Get(bool flag); __forceinline double V(bool f) { if (f) return f9c; return fa0; } };
+__forceinline unsigned U(double d) { return (unsigned)(__int64)d; }
 // FUNCTION: 00b8d0b4
-unsigned T::Get(bool flag) {
-    return (unsigned)(__int64)(flag ? f9c : fa0) / div;
-}
+unsigned T::Get(bool flag) { double f; if (flag) f = f9c; else f = fa0; _ReadWriteBarrier(); return (unsigned)(__int64)f / div; }

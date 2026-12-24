@@ -1,0 +1,3 @@
+009c0fd0	MATCH	48	17	cl 13.10 /O2 /Gy	improved from 64.6%: inline Find; knob: _ReadWriteBarrier() after it
+009c1520	MATCH	48	203	cl 13.10 /O2 /Gy	improved from 50%: form of 009c1550 with n = 2; knob: volatile read of z
+009c1550	MATCH	48	0	cl 13.10 /O2 /Gy	unchanged: already MATCH

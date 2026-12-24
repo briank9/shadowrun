@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 struct Accessor { char pad_0[0x9c]; float value; int IsNearZero(); };
 // FUNCTION: 00b8d04e

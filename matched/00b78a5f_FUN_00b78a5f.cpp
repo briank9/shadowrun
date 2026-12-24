@@ -1,22 +1,14 @@
-// STATUS: 87.8% /O1 /Gy matches 49/49B and shared ret 0xc tail; only eax/ecx vs ecx/edx register choice differs
+// STATUS: MATCH
+// NOTE: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps a in its register.
 // FLAGS: /O1 /Gy
-int __stdcall Unl6894_Callee(int v);
-
-struct Unl6894_T84 {
-    char pad_0[0x84];
-    unsigned flags;
-};
-struct Unl6894_A1 {
-    char pad_0[0x10];
-    Unl6894_T84* t;
-};
-
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+struct Sub { char pad[0x84]; unsigned flags; void Mark() { flags |= 1; } };
+struct A1 { char pad_0[0x10]; Sub* t; };
+struct A2 { int type; int v; };
+int __stdcall Callee(int v);
 // FUNCTION: 00b78a5f
-int __stdcall Unl6894_Fn(int unused0, Unl6894_A1* a1, int* a2) {
-    if (a1 != 0 && a2[0] == 2) {
-        Unl6894_T84* t = a1->t;
-        if (t) t->flags |= 1;
-        return Unl6894_Callee(a2[1]);
-    }
-    return (int)0x80070057;
+int __stdcall Fn(int unused0, A1* a, A2* b) {
+    if (a != 0 && b->type == 2) { Sub* t = a->t; if (t != 0) t->Mark(); KEEP_USE(a) return Callee(b->v); } return 0x80070057;
 }

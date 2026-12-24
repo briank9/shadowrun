@@ -1,0 +1,2 @@
+00a61410	100.0	-	3	/O2 /Gy	improved from 31.1%: MATCH; parameter read through a const reference, middle bytes swapped first (43 variants)
+00b39990	100.0	-	1	/O2 /Gy	improved from 52.3%: MATCH; TlsGetValue returns the object, the third argument only gives the value (3 variants)

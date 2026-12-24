@@ -1,20 +1,10 @@
-// STATUS: 91.8% base Unl6894_Data(4, 4) + `m4 = 0x10` in the derived body gives the original `mov ecx,4` constant sharing (dead m4=4 store removed after the constant was shared); left: m4=0x10 store lands after the vptr/m10=0 stores (orig before)
-struct Unl6894_Data {
-    int m4;
-    int m8;
-    Unl6894_Data(int a, int b) : m4(a), m8(b) {}
-};
-struct Unl6894_Ct : Unl6894_Data {
-    virtual void vf();
-    int mc;
-    int m10;
-    Unl6894_Ct(int a, const int* p);
-};
-
+// STATUS: MATCH
+struct Data { int m4; int m8; Data(int a, int b) : m4(a), m8(b) {} };
+struct D2 : Data { virtual void vf(); D2(int k) : Data(4, 4) { m4 = k; } };
+struct Rf { int v; Rf() : v(0) {} };
+struct Der : D2 { virtual void vf(); int mc; Rf m10; Der(int a, const int& p); };
+void Der::vf() {}
 // FUNCTION: 0073c8d0
-Unl6894_Ct::Unl6894_Ct(int a, const int* p) : Unl6894_Data(4, 4) {
-    m4 = 0x10;
-    m10 = 0;
-    mc = a;
-    m10 = *p;
+Der::Der(int a, const int& p) : D2(0x10) {
+    mc = a; m10.v = p;
 }

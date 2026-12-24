@@ -1,0 +1,2 @@
+009ab240	100.0	-	4	/O2 /Gy	improved from 90%: MATCH; one argument is __int64, which blocks the tail call (48 variants)
+00aa1d60	100.0	-	1	/O2 /Gy	improved from 59.0%: MATCH; /O2, returns a one-byte class by value (40 variants)

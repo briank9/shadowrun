@@ -1,0 +1,1 @@
+0060ffd0	100.0	-	3	/O2 /Gy /arch:SSE2	improved from 54.8%: MATCH; base with inline virtual destructor, array init list, then reset() (150 variants)

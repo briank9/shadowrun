@@ -1,24 +1,10 @@
-// STATUS: 58.3% m_50/m_54 are a Key sub-object with `Key() : lo(0), hi(0x80000000)`: its dead hi store is kept and its dead lo=0 leaves the shared `xor ecx,ecx` for m_0c (was 33.3%); left: key.lo copy scheduled before the vptr/m_00 stores
-// FUNCTION: 0077d5d0
-extern void* g_vft;
+// STATUS: MATCH
 struct Key { unsigned lo, hi; Key() : lo(0), hi(0x80000000) {} };
-
-struct Big {
-    int pad[18];
-    Key key;
-};
-struct Obj {
-    float m_00;
-    int m_04;
-    void* vptr;
-    unsigned char m_0c;
-    char pad10[0x40];
-    Key key;
-    Obj(float a, Big b);
-};
-Obj::Obj(float a, Big b) {
-    vptr = &g_vft;
-    m_00 = a;
-    key = b.key;
-    m_0c = 0;
+struct Body { bool b; char pad[0x40]; Key key; };
+struct Inner : Body { virtual void f(); Inner() {} Inner(const Inner& o); void operator=(const Inner& o) { key = o.key; b = false; } };
+struct Obj { float m_00; int m_04; Inner in; Obj(float a, Inner b); };
+void Inner::f() {}
+// FUNCTION: 0077d5d0
+Obj::Obj(float a, Inner b) {
+    m_00 = a; in = b;
 }

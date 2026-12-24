@@ -1,0 +1,3 @@
+0077d5d0	MATCH	48	28	/O2 /Gy /EHsc /arch:SSE2	improved from 58.3%: object by value whose plain base holds the key, own operator=; no knobs
+00867510	91.7%	48	113	/O2 /Gy	improved from 56.2%: knobs: volatile read of q, KEEP_USE(r); left: the first argument is loaded through ecx after the first push, not through eax before it
+009b4980	MATCH	48	16	cl 13.10 /O2 /Gy	improved from 95.8%: two-part key as one struct by value; no knobs

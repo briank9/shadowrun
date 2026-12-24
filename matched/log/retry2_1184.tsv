@@ -1,0 +1,3 @@
+00409790	MATCH	50	19	/O2 /Gy	improved from 90.0%: both callees are thiscall members; no knobs
+00409fb0	MATCH	50	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+00491c80	MATCH	50	27	/O2 /Gy /EHsc /arch:SSE2 /GS-	improved from 52.0%: knob: volatile read of attr

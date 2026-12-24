@@ -1,0 +1,3 @@
+00660bd0	100.0	-	0	/O2 /Gy	unchanged: already MATCH
+007ca730	100.0	-	8	/O2 /Gy	improved from 26.2%: MATCH; the notify call is a member of the global object, so ecx stays live (218 variants)
+00804220	100.0	-	2	/O2 /Gy	improved from 77.3%: MATCH; returns bool, one ?: expression with an inline sum (103 variants)

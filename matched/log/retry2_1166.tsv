@@ -1,0 +1,3 @@
+0093a050	100.0	-	7	/O2 /Gy	improved from 61.4%: MATCH; id passed to the base constructor as argument; PRI knob, see NOTE (173 variants)
+00974c60	100.0	-	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 72.7%: MATCH; real STL std::_Pop_heap_0 on vector iterators; over the 400 limit, see report (498 variants)
+00a4a2c0	100.0	-	1	/O2 /Gy	improved from no file: MATCH; static noinline function, stream in edi and string in esi (4 variants)

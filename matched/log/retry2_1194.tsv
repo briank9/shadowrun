@@ -1,0 +1,2 @@
+00b49910	MATCH	51	33	/O2 /Gy	improved from 56.9%: pair copied as a struct, null check in an inline member; no knobs
+00b75c57	MATCH	51	12	/O1 /Gy	improved from 96.1%: callee 00b7478e as static noinline in the file; no knobs

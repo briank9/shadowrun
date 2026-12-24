@@ -1,18 +1,7 @@
-// STATUS: 90.2%
-extern "C" void* w_memset(void* dst, int c, unsigned n);
-
-struct ClearBuffer {
-    int f0, f1, f2, f3, f4;
-    char buf[0x80];
-    void Init_ClearBufferStruct();
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+void* w_memset(void* dst, int c, unsigned n);
+struct A2 { int a, b; __forceinline void Z() { a = 0; b = 0; } };
+struct S { A2 p, q; int f4; char buf[0x80]; void F(); };
 // FUNCTION: 0066b800
-void ClearBuffer::Init_ClearBufferStruct() {
-    f1 = 0;
-    f0 = 0;
-    f2 = 0;
-    f3 = 0;
-    w_memset(buf, 0, 0x80);
-    f4 = 0;
-}
+void S::F() { p.Z(); q.Z(); w_memset(buf, 0, sizeof(buf)); f4 = 0; }
