@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Updates what is visible of an object after it has moved.
+// NAME: sr::Object::UpdateVisuals
 // sr::VTV::vf2D: Collidable::vf2D, a one-time event, then (if the target check passes and the vehicle is idle or
 // moving backwards) activates the object behind +0x60, then vf59 and the fade update (0x8e5680).
 struct Obj {

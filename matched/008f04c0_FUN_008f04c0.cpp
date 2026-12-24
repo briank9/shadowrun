@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Adds a mesh to a portal.
+// NAME: sr::srPortal::AddMesh
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates one entry of 104 bytes for a linked list, the camera target candidates.
+// NAME: ListNode68_Create_008f3010
 #include <new>
 
 struct Data { unsigned words[24]; };

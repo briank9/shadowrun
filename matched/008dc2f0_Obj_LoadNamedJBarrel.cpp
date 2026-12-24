@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Finds a joint of the skeleton by its number in the table of 94 joint names, and remembers it.
+// NAME: sr::Object::GetJointByNumber
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_11e86d8;

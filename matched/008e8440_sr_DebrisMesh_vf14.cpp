@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Adds the mesh of loose debris to the world.
+// NAME: sr::DebrisMesh::AddToWorld
 struct Vec3 { float x, y, z; };
 struct V3 { float x,y,z; V3(const Vec3& o):x(o.x),y(o.y),z(o.z){} V3(float a,float b,float c):x(a),y(b),z(c){} };
 struct Node;

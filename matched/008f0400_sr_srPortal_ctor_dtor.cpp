@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates a portal between two map sectors.
+// NAME: sr::srPortal::srPortal
 // sr::srPortal::srPortal(arg): base ctor, three list-like members (head node, size 0, index -1), then +0x130 = 0.
 struct Node { Node* next; Node* prev; int v; };
 struct L1 { char al; Node* head; int size; int idx; Node* Buynode(); L1() : head(Buynode()), size(0), idx(-1) {} ~L1(); };

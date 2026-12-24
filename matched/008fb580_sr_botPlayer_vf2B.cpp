@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Gives a bot player its character and adds it to the bots of its team.
+// NAME: sr::botPlayer::BindCharacter
 struct Item;
 struct ItemRef { unsigned h; Item* Get(); };         // 0x4f1460
 struct Item { int v0; unsigned h; };

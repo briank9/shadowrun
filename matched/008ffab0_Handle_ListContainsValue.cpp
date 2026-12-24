@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Tells whether an object is in the list of a marker panel.
+// NAME: HUDIcons_ContainsObject
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

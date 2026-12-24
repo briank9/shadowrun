@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Picks a random joint of the skeleton that is close to another one; tries three times.
+// NAME: sr::Object::PickRandomJointNearby
 #include <math.h>
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

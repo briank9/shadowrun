@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Starts the life time of an object and marks it for per-frame updates when it needs them.
+// NAME: sr::Object::ActivateIfNeeded
 struct Target { char pad[0x88]; char flag88; char pad89[0x94 - 0x89]; float f94; char pad98[0xe0 - 0x98]; int a; int b; };
 struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

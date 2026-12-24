@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns the health of an object.
+// NAME: sr::Object::GetHealth
 struct Prop {
   char pad_0[0x284];
   unsigned int field_284;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Colours an object by how much health it has left.
+// NAME: sr::Object::UpdateColorByHealth
 union FloatBits { float f; unsigned bits; };
 void __stdcall Ordinal_5020(unsigned, unsigned, float*);
 struct EncodedFloat {

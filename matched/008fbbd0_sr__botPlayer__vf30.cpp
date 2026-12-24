@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Returns the character resource of a bot player.
+// NAME: sr::botPlayer::GetCharacterId
 struct S { int d; };
 struct Obj {
   char pad_0[0x20];

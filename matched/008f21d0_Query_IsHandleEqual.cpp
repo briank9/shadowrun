@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Tells whether the camera follows the own character.
+// NAME: sr::CameraManager::IsOwnCharacter
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 template<class T> __forceinline T* Resolve(HandleEntry* p, unsigned h) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Probably: Cleans up the list of emitters, protected by a lock.
+// NAME: sr::srWorld::PruneEmitters
 struct Lock { int state[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(Lock*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(Lock*);

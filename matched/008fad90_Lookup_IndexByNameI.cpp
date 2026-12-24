@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Probably: Sorts a list of named entries by the alphabet.
+// NAME: NamedList_SortByName
 // Lookup_IndexByNameI: actually sorts the item list at +0xc (count +0x10) by name, case-insensitively (exchange sort).
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const wchar_t*, const wchar_t*);
 

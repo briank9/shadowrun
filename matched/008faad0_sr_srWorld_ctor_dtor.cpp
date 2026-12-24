@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys the world.
+// NAME: sr::srWorld::~srWorld
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 
 struct Obj { void Release(); };

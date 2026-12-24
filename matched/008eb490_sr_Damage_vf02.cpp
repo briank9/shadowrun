@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Saves the settings of a kind of damage.
+// NAME: sr::Damage::Save
 // Serialize the legacy Damage record, including two optional references and two handle arrays.
 struct Stream {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

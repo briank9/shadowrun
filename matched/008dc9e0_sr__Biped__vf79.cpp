@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Tells the magic or tech that made an object that the object was removed.
+// NAME: sr::Object::NotifyMakerRemoved
 namespace sr { struct Biped; }
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct Obj {

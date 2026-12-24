@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Loads the list of fixed player profiles.
+// NAME: sr::HardcodedProfileList::Load
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

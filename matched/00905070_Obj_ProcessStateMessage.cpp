@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Shows once per round how the round has ended and which team has won.
+// NAME: sr::HUDGameType::ShowRoundResult
 #define _SECURE_SCL 0
 #include <vector>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

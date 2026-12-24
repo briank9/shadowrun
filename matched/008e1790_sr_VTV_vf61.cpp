@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Probably: Marks or unmarks joints and markers with a given name, all of them for an empty name.
+// NAME: sr::Object::ToggleMarkedPart
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);

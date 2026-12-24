@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts, moves or ends the effect that an object shows while it is dead.
+// NAME: sr::Object::UpdateDeadEffect
 // Ai_IssueOrderEvent: resolve own handle (+0xc4); if resolved copy level entry position into it, otherwise spawn an
 // OrderFormsrEvent towards the target unless the target is close enough.
 struct Pair {

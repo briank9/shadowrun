@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the physics bodies of a fixed map mesh, one for each kind of collision.
+// NAME: sr::StaticMesh::CreateBodies
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_hkThreadMemoryTls;   // 0x0195b754
 

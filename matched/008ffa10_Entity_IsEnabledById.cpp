@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Tells whether the object that belongs to a marker is dead.
+// NAME: HUDIcons_IsObjectDead
 struct Flags { bool Has(int f); };            // 0x488ca0
 struct Sub { int Get(); };                    // 0x71eba0
 struct Ent {

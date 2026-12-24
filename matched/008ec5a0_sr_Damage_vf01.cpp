@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Loads the settings of a kind of damage.
+// NAME: sr::Damage::Load
 struct Table;
 namespace std {
 class exception {

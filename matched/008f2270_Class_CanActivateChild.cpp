@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Tells whether the player can turn his character: it is his own, alive and not busy.
+// NAME: sr::CameraManager::CanTurnCharacter
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 template<class T> __forceinline T* Resolve(HandleEntry* p, unsigned h) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Destroys an object with its effects, areas and animation states.
+// NAME: sr::Object::~Object
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_heap;                              // 0x11e86d8

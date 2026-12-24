@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves an object: health, full health, its two names and its animation states.
+// NAME: sr::Object::Save
 extern "C" int __stdcall Ordinal_5020(int a, int b, float* out);
 
 struct Stream {

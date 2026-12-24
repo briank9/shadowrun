@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates a part of the map from a resource with given place and rotation.
+// NAME: Mesh_CreateAtPlace
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

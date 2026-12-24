@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates the camera control of a player.
+// NAME: sr::CameraManager::CameraManager
 #include <math.h>
 
 struct RcWStr {

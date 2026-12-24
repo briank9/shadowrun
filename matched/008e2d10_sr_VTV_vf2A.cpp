@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Follow-up after an object was put into the world.
+// NAME: sr::Object::OnEnteredWorld
 struct Target { char pad[0xe0]; int a; int b; };
 struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

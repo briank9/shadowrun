@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Creates a bot player.
+// NAME: sr::botPlayer::botPlayer
 namespace sr {
 struct Player {
     Player(int);

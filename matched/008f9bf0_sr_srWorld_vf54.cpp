@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Renews the lights and other data that depend on the map.
+// NAME: sr::srWorld::RebuildMapData
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

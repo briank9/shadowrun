@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Finds a value of the difficulty by its name, such as the chance of a grenade or the damage a player takes.
+// NAME: sr::Difficulty::FindValueByName
 bool StrEq(const char* a, const char* b);   // 0x429800
 
 namespace sr {

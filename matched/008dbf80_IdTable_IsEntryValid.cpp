@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Tells whether the object behind a handle still exists.
+// NAME: Handle_IsValid_008dbf80
 struct Obj {
   int dummy;
 };

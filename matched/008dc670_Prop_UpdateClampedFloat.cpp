@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Changes the full health of an object; the health it has lost stays the same.
+// NAME: sr::Object::SetFullHealth
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);

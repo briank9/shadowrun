@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Takes the character away from a bot player and drops the AI that steered it.
+// NAME: sr::botPlayer::ReleaseCharacter
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

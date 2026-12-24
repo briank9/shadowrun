@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Sets the text of one icon of the game mode.
+// NAME: HUDIcons_SetText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_allocator;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads the world and sets which kinds of bodies collide with each other.
+// NAME: sr::srWorld::Load
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex;                       // 0x195b754
 

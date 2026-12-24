@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Notes which magic made the object and takes the owner from it.
+// NAME: sr::Object::SetOwnerFromMagic
 struct Object {
     int pad;
     unsigned handle;

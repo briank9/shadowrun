@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Goes through the meshes and entries of a portal and handles those in view.
+// NAME: sr::srPortal::ProcessVisible
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

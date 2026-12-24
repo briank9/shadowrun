@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Stores the health of an object in its hidden form.
+// NAME: sr::Object::SetHealthValue
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 

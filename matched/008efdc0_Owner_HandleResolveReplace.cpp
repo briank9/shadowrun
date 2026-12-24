@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Takes a mesh and its debris data out of the lists of a portal.
+// NAME: sr::srPortal::RemoveMeshFromLists
 struct Ent;
 struct HE { Ent* obj; unsigned tag; };
 extern HE g_handles[];

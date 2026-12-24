@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an order for a new object in the world with place and speed.
+// NAME: sr::OrderFormObject::OrderFormObject_WithPlace
 // sr::OrderFormObject ctor: out-of-line base ctor (7 args, reordered), vptr, two zeroed ints, two Vec3 copies
 // (member-wise float copy -> x87 fld/fstp), three floats.
 struct Vec3 {

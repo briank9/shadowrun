@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Finds a joint (j_) or marker (s_) of an object by its name.
+// NAME: sr::Object::FindJointOrMarker
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

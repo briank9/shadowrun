@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out a ball around the body of an object.
+// NAME: Object_GetBodySphere
 #include <math.h>
 
 struct Vec3 {

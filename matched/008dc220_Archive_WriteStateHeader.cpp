@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves the values of an object that has no data of its own: standard health and empty names.
+// NAME: sr::Object::SaveDefaults
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_strHeap;                                           // 0x11e86d8

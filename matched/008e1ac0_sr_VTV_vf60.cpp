@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Turns the name of a joint or marker into its number; the names of the gun joint and of blend weights are special cases.
+// NAME: sr::Object::FindPartByName
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, unsigned);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

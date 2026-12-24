@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Finds the point where a line goes through a plane.
+// NAME: Plane_IntersectLine
 struct Vec3 {
     float x, y, z;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Creates a bot player for a team and notes this in the log.
+// NAME: sr::botPlayer::CreateBot
 // The id pointer is taken as an unsigned and read volatile at its use: /GS makes no shadow copy of a non-pointer param, so it is loaded late from its own arg slot.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void* operator new(unsigned int size, int align);

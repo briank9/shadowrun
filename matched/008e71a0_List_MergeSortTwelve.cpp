@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Combat] Sorts the list of attackers by damage.
+// NAME: DamageRecordList_Sort
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

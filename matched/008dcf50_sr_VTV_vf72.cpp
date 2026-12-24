@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Sets the health of an object and kills it when the health falls to its limit.
+// NAME: sr::Object::SetHealth
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret 0x10), result object is the 4th parameter, std::list with the game allocator
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Combat] Finds the best target for the aim help of a controller.
+// NAME: TargetFinder::FindBest
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x466680

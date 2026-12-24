@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Sets the single player hint line with its time values; it stays until it is replaced.
+// NAME: sr::HUDSinglePlayer::SetText
 // Obj::Init: assign WS name (+0xb0) and vector (+0xb4), +0xc4 from src, time -1.0, zero/copy Vec4s
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

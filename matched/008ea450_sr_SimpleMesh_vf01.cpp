@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads a simple map mesh.
+// NAME: sr::SimpleMesh::Load
 // sr::SimpleMesh::vf01 (Load): base Component load with the class index looked up in the global table, then
 // (record count <= 0) reads a 0x30-byte transform, resets the owner's mesh object, creates the mesh from the
 // stream, keeps its handle at +0x34 and hands it the transform.

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Destroys the camera control of a player.
+// NAME: sr::CameraManager::~CameraManager
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

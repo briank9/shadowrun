@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Frees the memory of a Havok array of 16-byte values.
+// NAME: HkArray16_Free_008f2d80
 // Obj_FreeTlsAllocation: hkArray<T>::releaseMemory (sizeof(T) == 16): unless DONT_DEALLOCATE (bit 31) is set,
 // return the buffer to the thread's hkThreadMemory, memory class HK_MEMORY_CLASS_ARRAY (0x15).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

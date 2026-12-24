@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Joins the debris of a map sector into a few large meshes that are drawn at once.
+// NAME: Debris_BuildAggregates
 #include <new>
 #include <string.h>
 #include <math.h>

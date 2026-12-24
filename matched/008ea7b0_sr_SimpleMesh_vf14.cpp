@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Adds a map mesh to the world and divides its parts among the map sectors.
+// NAME: sr::SimpleMesh::AddToWorld
 struct Vec3 { float x, y, z; };
 struct V3 {
     float x, y, z;

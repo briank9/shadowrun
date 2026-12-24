@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 008eafd0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 
+// DOES: [Math] Finds the point of a line segment that is closest to a given point.
+// NAME: Segment_ClosestPoint
 struct Vec3 {
     float x, y, z;
     __forceinline Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches to the second view from outside.
+// NAME: sr::CameraManager::SwitchToSecondOutsideView
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

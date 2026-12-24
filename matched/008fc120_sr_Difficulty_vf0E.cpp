@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Bots] Returns one of the 24 values by which a level of difficulty makes opponents better or worse.
+// NAME: sr::Difficulty::GetValue
 struct LerpF {
     float ModeBlendFloat(float t);
 };

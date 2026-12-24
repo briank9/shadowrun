@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates an empty table of damage by material.
+// NAME: sr::MaterialDamage::MaterialDamage
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

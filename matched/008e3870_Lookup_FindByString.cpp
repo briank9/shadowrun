@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the volatile member only steers the order of loads; not proven to be in the original.
 // FLAGS: /O2 /Gy
+// DOES: [Objects] Finds something attached to an object by its name.
+// NAME: sr::Object::FindAttachedByName
 // FUNCTION: 008e3870
 #include <string.h>
 #pragma intrinsic(wcscmp)

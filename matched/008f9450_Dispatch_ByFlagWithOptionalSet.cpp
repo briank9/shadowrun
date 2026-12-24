@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Changes between the view from the eyes and the view from outside.
+// NAME: sr::CameraManager::ToggleView
 struct Target {
     char pad[0x556];
     bool marked;

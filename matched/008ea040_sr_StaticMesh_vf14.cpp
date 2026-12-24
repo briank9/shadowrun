@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Adds a fixed map mesh with its physics bodies to the world.
+// NAME: sr::StaticMesh::AddToWorld
 struct Lock {
     void Enter();
     void Leave();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Destroys the settings of a kind of damage.
+// NAME: sr::Damage::~Damage
 // sr::Damage::~Damage(): releases the handle at +0x78, every handle of the arrays at +0x7c/+0x88 and the
 // handle at +0x84 (vtable slot 0x1c), then the two arrays free their buffers and the base dtor runs.
 struct Obj {

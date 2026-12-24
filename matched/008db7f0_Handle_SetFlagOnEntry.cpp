@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Probably: Switches a flag on the model of an object on or off, used when an animation moves the object.
+// NAME: sr::Object::SetModelFlag208
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_1279330;

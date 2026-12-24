@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Brings a portal between two map sectors into use; warns when this happens at the wrong time.
+// NAME: sr::srPortal::Activate
 int Stub_ReturnZero_004811e0(const wchar_t* msg);
 
 struct srPortal {

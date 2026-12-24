@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Sets the single player hint line with its time values, two colours and how long it stays.
+// NAME: sr::HUDSinglePlayer::SetTextTimed
 // Obj::Reset: if the name changed stamp the time, assign name/list, copy values.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

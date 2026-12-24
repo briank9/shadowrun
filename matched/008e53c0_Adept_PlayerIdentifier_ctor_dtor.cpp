@@ -1,5 +1,7 @@
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Combat] Adds damage to the note of the attacker who did it, for the credit after a kill.
+// NAME: sr::Object::AddDamageRecord
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

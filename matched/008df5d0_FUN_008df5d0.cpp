@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys one shared reference or an array of them.
+// NAME: RefArray_Delete_008df5d0
 extern "C" void __stdcall FUN_008df5d0_Free(void* p, void* heap);
 extern "C" void __stdcall FUN_008df5d0_VecDel(void* p, unsigned int size, unsigned int count, void* dtor);
 extern "C" void FUN_008df5d0_ElemDtor();

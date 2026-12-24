@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Keeps a copy of the present place of an object.
+// NAME: sr::Object::StoreTransform
 struct HandleRef {
     char* ResolveObject();
 };

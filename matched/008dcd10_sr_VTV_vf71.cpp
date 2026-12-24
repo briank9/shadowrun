@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Heals an object, up to its full health.
+// NAME: sr::Object::Heal
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5020(unsigned int, unsigned int, float*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates the world.
+// NAME: sr::srWorld::srWorld
 struct CriticalSection;
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CriticalSection*);
 struct CriticalSection {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] An object was destroyed: tells the game type, plays its end and starts the time until it is removed.
+// NAME: sr::Object::OnDestroyed
 namespace std {
 class exception {
 public:

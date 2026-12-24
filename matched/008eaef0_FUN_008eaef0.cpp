@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out where along a line segment a point lies.
+// NAME: Segment_ProjectPoint
 extern const float g_zero;
 
 struct Vec3 {

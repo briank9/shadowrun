@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys a portal with its lists.
+// NAME: sr::srPortal::~srPortal
 // sr::srPortal dtor: drains the three lists at +0x134/+0x144/+0x154, then the lists and the base are destroyed
 // (EH states 3 -> 2 -> 1 -> 0 -> -1).
 struct Base {

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Decays every timer entry by rate*dt and erases expired ones (real VS2005 std::list::erase, game allocator).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Combat] Lets old damage on an object count less and less, so that only recent attackers get credit for a kill.
+// NAME: sr::Object::DecayDamageRecords
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Characters] Probably: Collects the characters that need work in this step and stops the weapons that nobody carries.
+// NAME: sr::srWorld::CollectActiveCharacters
 #define _SECURE_SCL 0
 #include <list>
 #define V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();

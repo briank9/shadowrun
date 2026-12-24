@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), cdecl (unit, target), any-hit collector
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] Tests with a ray whether something stands between a light and a point.
+// NAME: Light_IsPointBlocked
 struct __declspec(align(16)) RayCastVec4 { float v[4]; };
 struct RayCastPoint { float x, y, z; };
 struct AnyHitCollector {

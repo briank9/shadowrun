@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Counts how many of the sectors next to a portal are active and reacts when that changes.
+// NAME: sr::srPortal::OnSectorStateChanged
 struct Obj {
     virtual void v0();
     virtual void v1();

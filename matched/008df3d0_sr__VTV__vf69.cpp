@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the animation states of an object.
+// NAME: sr::Object::GetAnimationStates
 struct Obj {
   int dummy;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Sets from which resource the character of a bot is made.
+// NAME: sr::botPlayer::SetResourceId
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern char g_notifyData;

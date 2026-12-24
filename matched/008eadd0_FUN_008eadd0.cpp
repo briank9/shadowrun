@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), third unused parameter, zero length handled
+// DOES: [Math] Sets a line segment from its two end points.
+// NAME: Segment_SetFromPoints
 // FUN_008eadd0(a, b): origin = a, length = |b - a|, dir = (b - a) / length; returns this.
 #include <math.h>
 extern const float g_zero_f1b174;

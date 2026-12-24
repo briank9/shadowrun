@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Sets the colours of one icon of the game mode.
+// NAME: HUDIcons_SetColors
 struct Vec4 {
     float x, y, z, w;
     Vec4 &operator=(const Vec4 &v) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an object with its starting values.
+// NAME: sr::Object::Object
 // The complete object owns the ObjectApplyCallback at +0x278.
 // Its primary vtable at 0xf5d8c4 belongs to sr::Object.
 extern const float g_zero, g_one;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Per-frame update of the life of an object: life time, time until removal, health for the sound and effects when dead.
+// NAME: sr::Object::UpdateLife
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 
 struct ObfFloat {

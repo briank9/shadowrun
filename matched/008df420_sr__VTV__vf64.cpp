@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a value on to the animation states of an object.
+// NAME: sr::Object::ForwardToAnimationStates
 struct Obj {
   void Ext(int a0);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Per-frame update of a bot player; gives a new character its first weapon and the abilities of its race.
+// NAME: sr::botPlayer::Update
 struct Player;
 struct Entry;
 struct Manager {

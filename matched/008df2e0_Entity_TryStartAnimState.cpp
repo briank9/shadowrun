@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts an object into an animation state, unless it is dead or busy with a more important one.
+// NAME: sr::Object::TryPlayAnimationState
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(HandleEntry* p, unsigned h) {

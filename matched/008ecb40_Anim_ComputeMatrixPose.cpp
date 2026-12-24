@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Tests with five rays whether a target is open to an explosion or strike, or fully behind cover.
+// NAME: sr::Damage::IsTargetExposed
 #include <math.h>
 
 extern const float g_zero, g_one, g_epsilon;

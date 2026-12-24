@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Probably: Looks up how strongly a material reacts to this kind of damage.
+// NAME: sr::MaterialDamage::GetFactor
 struct PairArr {
     char pad_0[0x34];
     int* keys;

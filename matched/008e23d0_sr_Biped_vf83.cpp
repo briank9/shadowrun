@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts or ends the effect that an object shows while its health is low.
+// NAME: sr::Object::UpdateLowHealthEffect
 // sr::Biped::vf83: if the owner entity's threshold is set and the (obfuscated) value at +0x284 is within it, spawn an
 // OrderFormsrEvent for this biped; otherwise reset the state flags of the sub-object at +0x308.
 struct Pair {

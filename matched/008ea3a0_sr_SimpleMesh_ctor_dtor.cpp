@@ -1,4 +1,6 @@
 // STATUS: MATCH (plain members, ref-form first body store pins xor before vptr)
+// DOES: [Map] Creates an empty simple map mesh.
+// NAME: sr::SimpleMesh::SimpleMesh
 // sr::SimpleMesh ctor: base Adept::Component ctor (out of line), vptr, then four int fields.
 struct Component {
   virtual ~Component();

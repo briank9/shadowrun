@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Notes which tech made the object and takes the owner from it.
+// NAME: sr::Object::SetOwnerFromTech
 struct Object {
     int pad;
     unsigned handle;

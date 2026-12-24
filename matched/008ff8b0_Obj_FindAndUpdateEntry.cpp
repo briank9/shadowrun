@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Lets one icon of the game mode flash in a colour for a given time.
+// NAME: HUDIcons_StartFlash
 struct Clock {
     char pad[0x30];
     double time;

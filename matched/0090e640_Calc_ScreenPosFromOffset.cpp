@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Works out the place on the screen for a part of the selection wheel.
+// NAME: sr::HUDBinding::GetScreenPosition
 struct Vec2 { float x, y;
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}

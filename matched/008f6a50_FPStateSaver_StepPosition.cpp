@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Turns the view by the movement of stick or mouse, within the limits of the character.
+// NAME: sr::CameraManager::TurnView
 #include <math.h>
 #pragma intrinsic(fabs)
 

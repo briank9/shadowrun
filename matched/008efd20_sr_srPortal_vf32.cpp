@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Takes a mesh away from a portal.
+// NAME: sr::srPortal::RemoveMesh
 struct Tree { bool Tree_IsAncestorOf(void* other); };
 struct Obj { char pad_0[0x10]; int f10; };
 struct Pool { void Pool_ReleaseNodeByKey(void* key); char pad[0x10]; };

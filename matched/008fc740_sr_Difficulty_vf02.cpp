@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Saves the settings of a level of difficulty.
+// NAME: sr::Difficulty::Save
 struct Stream;
 struct Rec { char pad_0[0xc]; int count; };
 struct Element { void Save(Stream* s, Rec* r); };      // 0x46e150

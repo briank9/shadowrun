@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Updates all emitters of the world.
+// NAME: sr::srWorld::UpdateEmitters
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

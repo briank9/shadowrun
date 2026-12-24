@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Tells whether the player owns the magic, tech or item of a wheel entry and can use it now.
+// NAME: sr::HUDBinding::QueryEntryState
 #include <string.h>
 #pragma intrinsic(memset)
 

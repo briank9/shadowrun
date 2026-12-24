@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Works out the damage for one object by friend or foe, body material, distance and difficulty, and applies the hit.
+// NAME: sr::Damage::ApplyToObject
 struct Actor;
 struct Vec3 {
     float x, y, z;

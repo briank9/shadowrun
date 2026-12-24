@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of a panel for message lines.
+// NAME: sr::HUDTextContainer::HUDTextContainer
 extern char g_vt9074d0[];
 __declspec(dllimport) void __stdcall InitCS9074d0(void* p);
 struct Obj9074d0 {

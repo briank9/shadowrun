@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Runs one step for every object in the list of moving objects.
+// NAME: sr::srWorld::StepMovingObjects
 namespace sr {
 struct Item {
     #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();

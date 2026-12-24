@@ -2,6 +2,8 @@
 // List_MergeSortedFloatKeys: VS2005 std::list<V>::merge(list&) (real <list>, _SECURE_SCL 0, /MD, game allocator);
 // V's operator< compares a float key in double. _Incsize and _Splice stay out of line.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Combat] Merges two lists of attackers that are sorted by damage.
+// NAME: DamageRecordList_Merge
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

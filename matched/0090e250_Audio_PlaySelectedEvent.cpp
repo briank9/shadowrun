@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Plays the sound for a new choice in the selection wheel.
+// NAME: sr::HUDBinding::PlaySelectionSound
 struct Entry {
     int pad[9];
     int id;

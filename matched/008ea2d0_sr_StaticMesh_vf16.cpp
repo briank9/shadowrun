@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Moves a simple map mesh to a new place.
+// NAME: sr::SimpleMesh::MoveTo
 struct Obj {
     struct Methods {
         void *pad[0x58 / 4];

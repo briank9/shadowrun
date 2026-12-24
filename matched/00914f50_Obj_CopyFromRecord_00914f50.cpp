@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes a 68-byte record with an array at its end equal to another one.
+// NAME: Record68_Assign
 struct Tail { Tail& operator=(const Tail&); };
 struct Vec4 { int a, b, c, d; };
 struct State {

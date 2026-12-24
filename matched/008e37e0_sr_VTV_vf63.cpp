@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] An animation of the object has ended: decides what comes next.
+// NAME: sr::Object::OnAnimationFinished
 struct Arg {
     char pad_0[0x8d];
     char b8d;

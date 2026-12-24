@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C01)
+// DOES: [Physics] Frees the memory of a Havok array of 12-byte values.
+// NAME: HkArray12_Free_008f2db0
 // hkArray<T>::releaseMemory for a 0xc-byte T (array at this): unless DONT_DEALLOCATE (bit 31) is set,
 // return the buffer to the thread's hkThreadMemory, memory class 0x15 (HK_MEMORY_CLASS_ARRAY).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

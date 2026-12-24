@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Plays an animation on an object.
+// NAME: sr::Object::PlayAnimation
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Sorts a piece of debris into the group of pieces that use the same resource.
+// NAME: Debris_AddAtomToGroup
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 struct AllocDesc { int value; };

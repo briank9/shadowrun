@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a death into the log for statistics, with the places of killer and victim.
+// NAME: sr::Object::LogDeath
 // Log macro as written: block-local Session*/Vec3/tick per expansion and a `static LogChannel* volatile cache`
 // (double-checked lock). The volatile static keeps the three expansions apart and turns stack packing off.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

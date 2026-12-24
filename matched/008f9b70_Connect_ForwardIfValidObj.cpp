@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Passes a line, such as the trace of a shot, on to the sector map.
+// NAME: sr::srWorld::AddSegment
 struct Obj {
   void report(int a, int b, int c, int d, int e, int f, int g, float x);
 };

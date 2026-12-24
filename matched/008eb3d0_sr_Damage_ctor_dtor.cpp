@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates the settings of a kind of damage with standard values.
+// NAME: sr::Damage::Damage
 // sr::Damage::Damage(arg): thiscall ret 4. Base ctor 0x49bb60(arg); two {ptr,count} members at +0x7c/+0x88 zeroed
 // by their inline ctors (stored right after the vptr), then the body's field inits. The handles at +0x78/+0x84 are
 // cleared through a pointer/reference, which makes cl load the constants (xor eax / mov cl,1) early.

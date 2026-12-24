@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Takes the three physics bodies of a fixed map mesh away.
+// NAME: sr::StaticMesh::RemoveBodies
 // Obj_ReleaseThreeOwnedRefs: for each of the entities at +0x38/+0x3c/+0x40, under the global sync lock remove it
 // from the world, drop its reference and release its +0x10 user data (0x619570).
 struct hkBool {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (literal_addr_to_extern, Gemini helper)
+// DOES: [HUD] Allocates and creates a panel for message lines.
+// NAME: sr::HUDTextContainer::Create
 // FUNCTION: 00907530
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);

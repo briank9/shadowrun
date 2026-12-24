@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Ends the lasting effect on an object.
+// NAME: sr::Object::ClearLastingEffect
 struct Obj {
   virtual void v0();
   virtual void v1();

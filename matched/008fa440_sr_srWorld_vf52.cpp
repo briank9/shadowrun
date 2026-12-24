@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an object that the map data places in the world.
+// NAME: sr::srWorld::CreatePlacedObject
 
 #define V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)

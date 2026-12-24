@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Kills an object unless it is dead already.
+// NAME: sr::Object::Kill
 struct Obj {
   char pad_0[0x8d];
   bool b8d;

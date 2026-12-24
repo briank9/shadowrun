@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mWx8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys a table entry with a text key.
+// NAME: TextKeyEntry_Destroy_008fdf40
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

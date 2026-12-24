@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Notes in an order which object it comes from.
+// NAME: sr::OrderFormObject::SetSource
 struct Obj {
     struct Methods {
         void *pad[0x98 / 4];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates a part of the map from a resource at a given place.
+// NAME: Mesh_CreateFromResource
 // Stream_WriteRecordDispatch: serialise a record into the given stream (or a local DynamicStream), append a 4x3
 // transform; when the local stream was used, rewind it and create the object from it.
 struct DynamicStream {

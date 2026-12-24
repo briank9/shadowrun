@@ -2,6 +2,8 @@
 // Entry_RemoveAndReleaseStr: find the entry whose key == k in the pointer vector at +0xb0, destroy it (clear +8,
 // release the refcounted string at +0xc, free it) and erase it from the vector (VS2005 vector::erase, memmove_s).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Removes a marker for a place or object from the HUD.
+// NAME: sr::HUDNavPoint::Remove
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

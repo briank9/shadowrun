@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Takes a simple map mesh out of its map sector.
+// NAME: sr::SimpleMesh::RemoveFromSector
 struct Tree { char IsAncestorOf(int h); };      // 0x488ca0
 struct SimpleMesh;
 struct Target {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Turns the camera so that it looks the way its target looks.
+// NAME: sr::CameraManager::AlignToTarget
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

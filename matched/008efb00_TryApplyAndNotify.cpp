@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Probably: Gets a map entry ready for drawing and draws it when that worked.
+// NAME: MapEntry_SelectAndDraw
 struct Key;
 struct Entry { void Notify(Key *); };
 struct Target {

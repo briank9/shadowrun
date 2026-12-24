@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Brings an animated object into its pose: joints, parts and the movement of the whole body.
+// NAME: sr::Object::ApplyAnimationPose
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

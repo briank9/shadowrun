@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the value of a weapon for the width of the crosshair (+0x48c).
+// NAME: Weapon_GetAimSpread48C
 extern int __stdcall Query(void*, void*, float*);
 
 struct FloatValue {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates empty data of a hit.
+// NAME: HitData_ConstructEmpty
 struct P2 { int x, y; P2() : x(0), y(0) {} };
 extern P2 g_defPair;
 struct Vec3 { float x, y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };

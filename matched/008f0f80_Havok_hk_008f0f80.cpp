@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Moves an angle softly toward its goal like a spring.
+// NAME: AngleSpring_Update
 // FUNCTION: 008f0f80
 // Damped angular spring, integrated in sub-steps of at most maxStep. Only x and y (two wrapped angles) are used.
 

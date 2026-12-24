@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] An object is removed from the world: plays the effect with which it goes.
+// NAME: sr::Object::OnRemoved
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

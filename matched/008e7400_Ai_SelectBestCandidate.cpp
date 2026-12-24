@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] After a death gives the kill and the help to the attackers of the last 7 seconds, sorted by damage.
+// NAME: sr::Object::CreditDamage
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
 union FloatBits { float f; unsigned bits; };

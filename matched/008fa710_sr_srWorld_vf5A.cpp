@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Per-frame drawing step of the world: emitters, the light data of all objects and the draw queue.
+// NAME: sr::srWorld::PrepareDrawing
 #include <math.h>
 
 #define V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();

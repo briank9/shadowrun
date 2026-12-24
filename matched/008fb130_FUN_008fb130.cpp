@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [Player] Creates an empty list of fixed player profiles.
+// NAME: sr::HardcodedProfileList::Create
 // Factory: allocate 0x14 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (2 member store(s) around the vptr store).
 extern int g_ctorArg;

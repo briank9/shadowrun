@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Switches the physics of an object on or off.
+// NAME: sr::Object::SetPhysicsActive
 struct Tree { bool IsAncestorOf(int h); };
 struct SyncObj {
     void ResetEventAndEnter();

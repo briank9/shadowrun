@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Changes the zoom at once or step by step.
+// NAME: sr::CameraManager::SetZoom
 struct Target {
   char pad_0[0x188];
   float field_188;

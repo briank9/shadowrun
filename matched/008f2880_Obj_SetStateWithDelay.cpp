@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches to the view from the eyes of the character.
+// NAME: sr::CameraManager::SwitchToFirstPerson
 struct Ent;
 struct HandleEntry { Ent* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

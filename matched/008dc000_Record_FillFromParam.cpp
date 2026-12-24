@@ -2,6 +2,8 @@
 // Event_FillRecord: copies a 7-field parameter block (floats and ints) into the global event record
 // pointed to by DAT_01279d8c, sets the record type to 0xe and stores the two scalar args.
 // FLAGS: /O2 /Gy
+// DOES: [Combat] Fills the shared message about a hit (kind 0x0e) with the data of the hit.
+// NAME: HitMessage_FillKind0E
 struct Params {
   float f0;
   float f4;

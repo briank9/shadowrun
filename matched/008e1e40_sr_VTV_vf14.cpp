@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] An object was added to the world: starts the effect with which it appears.
+// NAME: sr::Object::OnAdded
 namespace std {
 class exception {
 public:

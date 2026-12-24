@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Shuts down the sector map of the world.
+// NAME: sr::srWorld::ShutDownSectorMap
 struct Obj { void Ext(); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

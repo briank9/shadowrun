@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Map] Allocates and creates a simple map mesh.
+// NAME: sr::SimpleMesh::Create
 extern int g_arg_8ea400;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);
 inline void* operator new(unsigned int, void* p) { return p; }

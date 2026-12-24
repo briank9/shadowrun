@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns a value from the settings of the object (+0x9c).
+// NAME: sr::Object::GetSetting9C
 struct Obj {
   char pad_0[0x9c];
   float f;

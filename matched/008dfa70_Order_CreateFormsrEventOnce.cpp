@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts the start effect of an object, only once.
+// NAME: sr::Object::StartAppearEffectOnce
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

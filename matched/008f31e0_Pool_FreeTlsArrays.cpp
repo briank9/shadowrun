@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Frees the two Havok arrays of a collision shape under construction.
+// NAME: HkGeometry_FreeArrays_008f31e0
 // Destructor of a struct holding two hkArrays (16-byte elements at +0, 12-byte elements at +0xc).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

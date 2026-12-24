@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the zoom back to normal.
+// NAME: sr::CameraManager::ResetZoom
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 template<class T> __forceinline T* Resolve(HandleEntry* p, unsigned h) {

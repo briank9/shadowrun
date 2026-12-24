@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Finds the number of the marker that belongs to an object.
+// NAME: HUDIcons_FindByObject
 // Class_FindEntryByKey: return the first field of the item whose handle resolves to v (sister of 008ffab0).
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

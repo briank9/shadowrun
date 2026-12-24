@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows a new message line: takes the place of the oldest one, or renews the line when it is there already.
+// NAME: sr::HUDTextContainer::AddLine
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct CritSec { int d[6]; };

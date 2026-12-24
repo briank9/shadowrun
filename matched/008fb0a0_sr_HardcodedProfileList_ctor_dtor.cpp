@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Destroys the list of fixed player profiles.
+// NAME: sr::HardcodedProfileList::~HardcodedProfileList
 // sr::HardcodedProfileList destructor: calls vf7 on each profile in the array member (+0xc data, +0x10 count),
 // the array member's inline dtor frees the buffer, then the out-of-line base dtor 0x46dee0.
 extern void* DAT_011e86d8;

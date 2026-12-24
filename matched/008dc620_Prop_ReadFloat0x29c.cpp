@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns the full health of an object.
+// NAME: sr::Object::GetFullHealth
 extern int __stdcall Query(void*, void*, float*);
 
 struct FloatValue {

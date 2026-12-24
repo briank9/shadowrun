@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Lets the areas around an object, such as gas or healing, act on what is inside them.
+// NAME: sr::Object::UpdateAreaEffects
 struct Inner {
     char pad_0[0x8d];
     char b8d;

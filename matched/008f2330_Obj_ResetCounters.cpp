@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Forgets which other player is being watched.
+// NAME: sr::CameraManager::StopWatching
 struct Obj { void Ext(int a); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

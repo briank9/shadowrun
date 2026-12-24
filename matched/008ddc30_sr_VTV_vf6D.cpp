@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Carries out an event of an animation: starts or stops an effect at a joint or marker, or changes a value.
+// NAME: sr::Object::HandleAnimationEvent
 // The original index checks compare against the count only when the signed index is negative.
 extern const float g_two;                                 // 0xf1b194
 struct Vec3 { float x, y, z; };

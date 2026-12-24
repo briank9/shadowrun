@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches to the view from behind the character.
+// NAME: sr::CameraManager::SwitchToOutsideView
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

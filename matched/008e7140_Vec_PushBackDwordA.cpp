@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Adds something to the list of things attached to an object.
+// NAME: sr::Object::AddAttached
 struct Vector {
     int alloc;
     unsigned* first;

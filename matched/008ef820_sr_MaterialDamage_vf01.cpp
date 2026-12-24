@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Loads the table of damage by material.
+// NAME: sr::MaterialDamage::Load
 extern void* g_table;                                  // 0x195a0f0
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves entries from one linked list into another.
+// NAME: List_Splice_008e5840
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

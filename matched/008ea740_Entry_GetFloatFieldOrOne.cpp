@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Returns a number from the settings of a mesh, or 1 when it has none.
+// NAME: sr::SimpleMesh::GetSettingOrOne
 extern const float g_one;
 struct Obj {
   char pad_0[0x54];

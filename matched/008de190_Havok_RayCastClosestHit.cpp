@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Finds out on what material an object stands, with a ray down to the ground.
+// NAME: sr::Object::GetGroundMaterial
 struct Obj;
 struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

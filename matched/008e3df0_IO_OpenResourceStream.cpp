@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the animation states of an object from its resource.
+// NAME: sr::Object::LoadAnimationResource
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
 extern int g_arrHeap;
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_arrHeap); }

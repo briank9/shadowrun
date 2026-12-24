@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Bots] Gives a bot player the name that belongs to its id and enters it anew in the situation reports.
+// NAME: sr::botPlayer::UpdateName
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t*, unsigned, const wchar_t*, unsigned);
 struct Obj;

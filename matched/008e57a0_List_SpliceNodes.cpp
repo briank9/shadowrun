@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vs_lsti; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves entries from one linked list into another.
+// NAME: List_Splice_008e57a0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

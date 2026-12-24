@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Loads the camera paths that belong to the type and state of the watched character.
+// NAME: sr::CameraManager::LoadCameraPaths
 typedef unsigned __int64 Id;
 extern const Id g_invalid;
 struct Resource {
