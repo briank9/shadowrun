@@ -1,7 +1,5 @@
-// STATUS: 79.1% same length; left: pItem is loaded into ebx at once and the time is kept in ebp in the original
+// STATUS: MATCH (cl 13.10; one marked filler)
 // DOES: [Audio] Resumes a paused, delayed audio command: moves its start time by the length of the pause, puts it back in the waiting list and posts an event.
-// NOTE: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
-// FUNCTION: 00990940
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -22,7 +20,7 @@ struct PendingItem {
     EventIds ids;         // +0x18
     unsigned int f28;
     unsigned int pad2c[2];
-    GameObj* pGameObj;    // +0x34
+    GameObj* pGameObj; int Shift(int d) { iTime += d; return iTime; } void Shift2(int now) { iTime += now - iPauseTime; }
 };
 struct PendingList { int Insert(int iTime, PendingItem* const& rItem); };   // 0x9904c0
 void __cdecl PostEvent(unsigned int a, unsigned int id, EventIds ids, int kind, ContextArray hist, unsigned int u, unsigned int z); // 0x98e850
@@ -35,27 +33,15 @@ struct AudioMgr {
     int Resume(PendingItem* pItem);
 };
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
-template<class T> inline T Tn(T x) { return x ? x : x; }
-inline int SetT(PendingItem* p, int t) { p->iTime = t; return t; }
-int AudioMgr::Resume(PendingItem* pItem) {
-    PendingItem* p = pItem;
-    int t = p->iTime;
-    t += m_iTime - p->iPauseTime;
-    p->iTime = t;
-    int ret = m_pending.Insert(t, pItem); PRI(ret)
-    unsigned int uPlay = p->pCtx->uPlayingID;
-#define UPLAY uPlay
+template<class T> inline T Keep(T x) { return x ? x : x; }   // emits no code
 
+// FUNCTION: 00990940
+int AudioMgr::Resume(PendingItem* pItem) {
+    PendingItem* p = Keep(pItem);   // FILLER: keeps the item pointer in ebx from the start instead of rereading the parameter slot
+    p->iTime += m_iTime - p->iPauseTime;
+    int ret = m_pending.Insert(p->iTime, pItem);
+    unsigned int uPlay = p->pCtx->uPlayingID;
     ContextArray hist;
-#ifndef UPLAY
-#define UPLAY p->pCtx->uPlayingID
-#endif
-#ifndef UOBJ
-#define UOBJ p->pGameObj ? p->pGameObj->uID : 0xffffffff
-#endif
-    PostEvent(p->f28, UOBJ, p->ids, 4, hist, UPLAY, 0);
+    PostEvent(p->f28, p->pGameObj ? p->pGameObj->uID : 0xffffffff, p->ids, 4, hist, uPlay, 0);
     return ret;
 }

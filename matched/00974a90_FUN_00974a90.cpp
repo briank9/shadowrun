@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// STATUS: 53.4% Array<12-byte> operator= shape (sister 0053b620 family); copy/loop layout differs
+// STATUS: MATCH
+// DOES: [Containers] Copy assignment of a dynamic array of 12-byte elements: skips self-assignment, reallocates when the size differs and copies the elements, or frees the storage when the source is empty.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -14,7 +15,7 @@ struct Arr12 {
 };
 // FUNCTION: 00974a90
 Arr12& Arr12::Assign(const Arr12& o) {
-    int n = o.capacity;
+    if (this != &o) { int n = o.capacity;
     if (n > 0) {
         const E12* src = o.data;
         if (n != capacity) {
@@ -27,6 +28,7 @@ Arr12& Arr12::Assign(const Arr12& o) {
         delete[] data;
         capacity = 0;
         data = 0;
+    }
     }
     return *this;
 }

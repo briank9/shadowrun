@@ -1,4 +1,5 @@
-// STATUS: 57.8% - unneeded volatile removed; zero reg in ebx/this in edi (orig this=ebx, 0=edi); expression form `result = A==v||B==v` fixes the switch tail-merge but loses the hoisted zero (22.5%, loop gets aligned). real size 508 (TSV 392)
+// STATUS: MATCH
+// DOES: [Game logic] Mission condition on weapons: for every player in the collected list, compares the weapon type or the current slot value with the wanted value, according to the mode, and stores the result.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -38,19 +39,19 @@ struct Target {
 struct Entry { char pad_0[8]; Tree* tree; char pad_c[0x2e0 - 0xc]; unsigned h; };
 
 struct Node;
-struct Cache {
+struct WeaponEntryCache {
   int al;
   Node* head;
   int size;
   int link;
   Node* Buynode();   // 0x46c750
-  Cache() { head = Buynode(); size = 0; link = -1; }
-  ~Cache();          // 0x480fc0
+  WeaponEntryCache() { head = Buynode(); size = 0; link = -1; }
+  ~WeaponEntryCache();          // 0x480fc0
 };
 struct CacheIter {
-  Cache* cache;
+  WeaponEntryCache* cache;
   int pos;
-  CacheIter(Cache* c) : cache(c), pos(0) {}
+  CacheIter(WeaponEntryCache* c) : cache(c), pos(0) {}
   void Reset();          // 0x480c70
   Entry* Next();         // 0x480de0
   void Release();        // 0x480d20
@@ -62,14 +63,14 @@ struct Condition_Weapon {
   int mode;          // +0x68
   int value;         // +0x6c
   bool result;       // +0x70
-  void LookupEntryAndCall(Cache* c);   // 0x5b2810
-  void vf33();
+  void LookupEntryAndCall(WeaponEntryCache* c);   // 0x5b2810
+  void vf33();bool Is(Target* t) { return t->QueryField438() == value || t->GetCurrentSlotValue() == value; } bool Is2(Target* t) { if (t->QueryField438() == value || t->GetCurrentSlotValue() == value) return true; return false; } void Set(bool b) { result = b; }
 };
 
 // FUNCTION: 0089c0a0
 void Condition_Weapon::vf33()
 {
-  __declspec(align(8)) Cache c;
+  WeaponEntryCache c;
   LookupEntryAndCall(&c);
   CacheIter it(&c);
   it.Reset();
@@ -80,8 +81,7 @@ void Condition_Weapon::vf33()
       if (t != 0 && t->tree->IsAncestorOf(g_treeB) && ResolveMid(t->h) != 0) {
         switch (mode) {
         case 1:
-          if (t->QueryField438() == value || t->GetCurrentSlotValue() == value) result = true;
-          else result = false;
+          result = (t->QueryField438() == value || t->GetCurrentSlotValue() == value);
           break;
         case 2:
           result = t->QueryField438() == value;
@@ -90,8 +90,7 @@ void Condition_Weapon::vf33()
           result = t->GetCurrentSlotValue() == value;
           break;
         case 4:
-          if (t->QueryField438() == value || t->GetCurrentSlotValue() == value) result = false;
-          else result = true;
+          result = !(t->QueryField438() == value || t->GetCurrentSlotValue() == value);
           break;
         }
       }

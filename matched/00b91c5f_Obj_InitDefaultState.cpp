@@ -1,4 +1,6 @@
-// STATUS: 84.8% original keeps &m_pos/&m_scale in edx/ecx and stores the trailing zeros from xor eax (x87 zero popped early); ours keeps fldz live
+// STATUS: MATCH 100%
+// NAME: XuiState_ctor
+// DOES: [UI] Constructor of a menu element's display state: reads three default values, sets position and pivot to zero, scale to one, rotation and both matrices to identity, and clears the remaining fields.
 // FLAGS: /O1 /Oy- /Gy
 struct Variant { int type; union { int i; float f; }; int pad[2]; };
 Variant* GetVariantFive();      // 0xb77dea
@@ -37,7 +39,7 @@ __forceinline D3DXMATRIX* D3DXMatrixIdentity(D3DXMATRIX* pOut)
 struct XuiState {
     int m_00;
     int m_04;
-    float m_08;
+    int m_08;
     float m_0c;
     float m_10;
     float m_14;
@@ -48,13 +50,13 @@ struct XuiState {
     D3DXVECTOR3 m_pivot;        // +0x54
     D3DXMATRIX m_mat1;          // +0x60
     D3DXMATRIX m_mat2;          // +0xa0
-    float m_e0, m_e4, m_e8;
+    int m_e0, m_e4, m_e8;
     int m_ec;
     D3DXVECTOR3 m_pos2;         // +0xf0
     D3DXVECTOR2 m_size;         // +0xfc
     D3DXVECTOR2 m_one;          // +0x104
     D3DXVECTOR2 m_scale2;       // +0x10c
-    float m_114, m_118, m_11c;
+    int m_114, m_118, m_11c;
     XuiState();
 };
 
@@ -75,17 +77,17 @@ XuiState::XuiState()
     D3DXQuaternionIdentity(&m_rot);
     D3DXMatrixIdentity(&m_mat1);
     D3DXMatrixIdentity(&m_mat2);
+    m_e0 = 0;
+    m_e4 = 0;
+    m_e8 = 0;
+    m_08 = 0;
+    m_114 = 0;
     m_pos2 = m_pos;
+    m_ec = 3;
     m_14 = 1.0f;
+    m_118 = 0;
     m_size = D3DXVECTOR2(m_0c, m_10);
     m_one = D3DXVECTOR2(1.0f, 1.0f);
     m_scale2 = D3DXVECTOR2(m_scale.x, m_scale.y);
-    m_e0 = 0.0f;
-    m_e4 = 0.0f;
-    m_e8 = 0.0f;
-    m_08 = 0.0f;
-    m_114 = 0.0f;
-    m_118 = 0.0f;
-    m_11c = 0.0f;
-    m_ec = 3;
+    m_11c = 0;
 }

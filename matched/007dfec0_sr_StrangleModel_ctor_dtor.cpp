@@ -1,4 +1,5 @@
-// STATUS: 75.9% float store schedule: original keeps 0.0f in xmm0 from the top (xorps early) and stores f118 last with no extra store; this version gets that via a dead f114(0.0f) init + extern consts, which leaves one extra zero store and loads kAngle after the int stores
+// STATUS: MATCH
+// DOES: [Magic] Constructor of the Strangle spell model: builds the MagicModel base and sets the default counts, timings and the 10 degree angle (0.17453292 radians) of the effect.
 namespace sr {
 struct MagicModel {
     char pad_4[0xf4];
@@ -6,7 +7,11 @@ struct MagicModel {
     virtual ~MagicModel();
 };
 struct PtrCount { void* p; int n; PtrCount() : p(0), n(0) {} };
-extern const float kAngle; extern const float kNeg;
+struct AngleValue {
+    float v;
+    AngleValue() : v(0.0f) {}
+    AngleValue& operator=(float x) { v = x; return *this; }
+};
 struct StrangleModel : public MagicModel {
     PtrCount f8;
     int f100;
@@ -17,14 +22,22 @@ struct StrangleModel : public MagicModel {
     float f114;
     float f118;
     float f11c;
-    float f120;
+    AngleValue f120;
     StrangleModel(int a);
     virtual ~StrangleModel();
 };
 
 // FUNCTION: 007dfec0
-StrangleModel::StrangleModel(int a) : MagicModel(a), f114(0.0f)
+StrangleModel::StrangleModel(int a) : MagicModel(a)
 {
-f108 = 1.5f; f10c = 0.8f; f110 = 0.5f; f11c = 5.0f; f100 = 5; f104 = 20; f120 = kAngle; f114 = kNeg; f118 = 0.0f;
+    f108 = 1.5f;
+    f10c = 0.8f;
+    f110 = 0.5f;
+    f11c = 5.0f;
+    f100 = 5;
+    f104 = 20;
+    f120 = 0.17453292f;
+    f114 = -0.3f;
+    f118 = 0.0f;
 }
 }
