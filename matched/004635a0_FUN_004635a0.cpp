@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00506320)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates copies of a range of records in new memory.
+// NAME: Records_CopyConstructRange_004635a0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the tabs, buttons, choices and sliders of the PC controls screen.
+// NAME: CSettings_Control_PC::BindControls
 struct Base { void f427b20(const wchar_t* n, int* p); };
 
 struct ControlsMenu : Base {

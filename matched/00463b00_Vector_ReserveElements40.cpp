@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs40; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets room for more 40-byte records in an array.
+// NAME: Record40Array_Reserve_00463b00
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

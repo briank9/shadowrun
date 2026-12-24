@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 004620d0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds a number in an array.
+// NAME: Dwords_Find_00461c40
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

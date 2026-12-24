@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees memory and gives it back to the heap it came from.
 extern "C" __declspec(dllimport) void __cdecl _aligned_free(void*);
 struct Heap {
     virtual void* Alloc(unsigned) = 0;

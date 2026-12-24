@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Input] Assigns a key to a command and takes it away from every other command.
+// NAME: CSettings_Control_PC::AssignKey
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Reads a transform from a text with 11 numbers, or with 16 when the rotation is a matrix.
+// NAME: Transform_ParseText_0046a070
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);
 
 struct __declspec(align(16)) Mat34 { float m[12]; };

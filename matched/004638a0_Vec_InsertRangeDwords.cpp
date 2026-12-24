@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a range of 4-byte values into an array.
+// NAME: DwordVector_InsertRange_004638a0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

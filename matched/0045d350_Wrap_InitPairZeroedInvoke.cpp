@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Removes entries from a menu list.
+// NAME: XuiList_DeleteItems_0045d350
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

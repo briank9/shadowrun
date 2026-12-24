@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Chooses an entry of a menu list.
+// NAME: XuiList_SetSelection_0045f850
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

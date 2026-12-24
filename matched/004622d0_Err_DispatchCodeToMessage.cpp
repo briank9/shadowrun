@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Returns the name of a key or mouse button in the language of the game.
+// NAME: CSettings_Control_PC::GetKeyName
 // Real size 3905 including the jump and index tables through 0x463210.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

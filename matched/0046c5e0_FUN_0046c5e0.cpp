@@ -1,5 +1,7 @@
 // STATUS: MATCH (placement new[] Elem_46c5e0[count] with /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Core] Copies an array of 4-byte values.
+// NAME: DwordArray_CopyFrom_0046c5e0
 // FUNCTION: 0046c5e0
 extern int g_poolTag_11e86d8;
 extern char g_allocTag_11e86e0[];

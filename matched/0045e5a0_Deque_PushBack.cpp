@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds a pair of shared texts to the end of an array.
+// NAME: SharedStringPairArray_PushBack_0045e5a0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

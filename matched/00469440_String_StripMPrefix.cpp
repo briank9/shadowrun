@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Removes "m_" from the start of a variable name.
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, unsigned);
 
 struct String {

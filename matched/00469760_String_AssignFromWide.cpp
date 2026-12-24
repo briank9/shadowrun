@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // Reserve/Init defined (noinline) in the same file: the in-TU mod/ref analysis lets r.s stay cached across the imports. Real size 281 (TSV 275).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Turns a text with two bytes per character into UTF-8.
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

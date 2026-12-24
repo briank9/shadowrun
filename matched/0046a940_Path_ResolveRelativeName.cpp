@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Files] Shortens a path: ".\" stands for the folder of a given file, "$\" for the content folder.
+// NAME: Path_ShortenRelativeTo
 // FILLER: no-code knobs: J_() (x ? x : x) on the first strncmp argument, for register choice; __declspec(noalias) on four string methods.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

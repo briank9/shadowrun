@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xvvs2; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills a range with copies of one pair of shared texts.
+// NAME: SharedStringPairs_Fill_0045dd30
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

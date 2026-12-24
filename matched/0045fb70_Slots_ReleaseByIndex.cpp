@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Marks the tab of the PC controls screen that is open: movement, camera, actions or HUD.
+// NAME: CSettings_Control_PC::UpdateTabMarks
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

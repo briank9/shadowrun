@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Remembers the new value when one of the two sensitivity sliders is moved.
+// NAME: CSettings_Control_PC::OnSliderChanged
 struct Base {
     char reserved[0x190];
     int vf0B(void*, int*, int&);

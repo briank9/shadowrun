@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets memory from the memory pool of the running thread or the main heap and can clear it to zero.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" __declspec(dllimport) void* __cdecl _aligned_malloc(unsigned int size, unsigned int align);
 extern "C" void* __cdecl memset(void* p, int v, unsigned int n);

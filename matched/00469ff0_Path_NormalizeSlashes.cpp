@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Turns every backslash of a path into a slash.
+// NAME: Path_BackslashesToSlashes
 void __stdcall Str_CheckShared(char* p);
 
 struct CStr {

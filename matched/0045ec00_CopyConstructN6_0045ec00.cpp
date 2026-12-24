@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills new places of an array with copies of one credits section.
+// NAME: CreditsSections_FillConstruct_0045ec00
 // VS2005 std::_Uninit_fill_n(first, count, val, alloc&) for a 24-byte element {int, int, vector}
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void operator delete(void*, void*) {}

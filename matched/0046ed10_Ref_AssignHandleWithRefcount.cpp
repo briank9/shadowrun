@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a record of a 16-byte key, a shared text and a number.
+// NAME: KeyTextRecord_Assign_0046ed10
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long *);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long *);
 extern void *g_heap;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Keeps only the folder of a path.
 extern "C" __declspec(dllimport) char* __cdecl strchr(const char*, int);
 extern "C" __declspec(dllimport) char* __cdecl strrchr(const char*, int);
 

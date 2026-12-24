@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees the place of an object in its handle pool.
+// NAME: HandlePool_ReleaseSlot
 // Pool_ReleaseSlotLocked: __thiscall; decodes the handle at this+4 into (bucket, index), locks the bucket
 // pool, clears the 8-byte slot and appends it to the pool's free list (64-bit bitfield link).
 typedef struct _RTL_CRITICAL_SECTION* LPCRITICAL_SECTION;

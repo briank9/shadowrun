@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL map<int,vector<E1>>::_Buynode; allocator with a noinline std::_Allocate-style NodeAllocate)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an entry of a sorted tree that holds a list of numbers.
+// NAME: TreeNumbers_NewNode_00464a70
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

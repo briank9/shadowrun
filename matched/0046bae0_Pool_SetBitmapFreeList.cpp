@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Switches a handle pool between handing out numbers itself (server) and getting them from the server.
+// NAME: HandlePool_SetFreeListMode
 struct _RTL_CRITICAL_SECTION { int d[6]; };
 typedef struct _RTL_CRITICAL_SECTION* LPCRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_SECTION);

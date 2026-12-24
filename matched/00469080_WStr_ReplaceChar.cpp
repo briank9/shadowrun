@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Replaces every occurrence of one character in a text by another.
 void __stdcall Str_Unshare_467860(wchar_t* s);
 
 struct WStr {

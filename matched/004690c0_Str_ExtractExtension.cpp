@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Keeps only the file extension of a path.
+// NAME: WPath_KeepExtension
 extern "C" __declspec(dllimport) wchar_t* __cdecl wcsrchr(const wchar_t*, wchar_t);
 
 struct WString {

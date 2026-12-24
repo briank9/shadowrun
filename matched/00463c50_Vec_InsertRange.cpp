@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts one 4-byte value several times into an array.
+// NAME: DwordVector_InsertN_00463c50
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Tests the handle pools with four threads at the same time.
+// NAME: HandlePools_RunTest
 typedef void* HANDLE;
 typedef unsigned long DWORD;
 typedef unsigned long (__stdcall *ThreadProc)(void*);

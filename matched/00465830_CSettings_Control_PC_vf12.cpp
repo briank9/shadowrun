@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Menus] Updates the PC controls screen: shows the assigned keys and leads through assigning a new one.
+// NAME: CSettings_Control_PC::Update
 #include <string.h>
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

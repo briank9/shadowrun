@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Finds a text inside another one and returns the rest from there on.
+// NAME: String_FindTail
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char* a, const char* b, unsigned int n);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

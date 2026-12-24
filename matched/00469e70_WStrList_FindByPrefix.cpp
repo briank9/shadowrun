@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Finds a text inside another one and returns the rest from there on (two bytes per character).
+// NAME: WString_FindTail
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const wchar_t* a, const wchar_t* b, unsigned int n);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Turns three angles into a rotation (quaternion).
 #include <math.h>
 
 struct Vec3 { float x, y, z; };

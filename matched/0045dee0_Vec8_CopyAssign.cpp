@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates a copy of an array of pairs of shared texts.
+// NAME: SharedStringPairArray_CopyConstruct_0045dee0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

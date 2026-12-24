@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vs_ivi2; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills a range with copies of one credits section.
+// NAME: CreditsSections_Fill_0045e920
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

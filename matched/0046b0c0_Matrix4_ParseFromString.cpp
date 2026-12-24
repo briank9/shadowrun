@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Reads a transform from a text with 11 numbers, or with 16 when the rotation is a matrix.
+// NAME: Transform_ParseText_0046b0c0
 // Parse an Xform from a wide string: 11 floats (pos, radius, quat, scale) are read directly; 16 floats are a 3x3
 // rotation matrix + pos + radius + scale, the matrix is converted to the quaternion.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* s, const wchar_t* fmt, ...);

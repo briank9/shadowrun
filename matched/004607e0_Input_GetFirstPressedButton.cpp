@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Returns the first key or button that is pressed now, for assigning keys; 0xba means none.
 struct Game {
     char pad0[0x278];
     bool forceFirstButton;

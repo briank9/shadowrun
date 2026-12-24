@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Loads an object from a file and waits until it is created.
+// NAME: ObjectLoad_LoadAndWait
 struct Job;
 struct RefPtr {
     unsigned h;

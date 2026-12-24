@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Removes "m_" from the start of a variable name (two bytes per character).
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const wchar_t*, const wchar_t*, unsigned);
 
 struct WideString {

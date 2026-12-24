@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the volatile accesses (pack value, its low half, pool->counter) are no-code knobs that force the reloads seen in the original.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an object and enters it under a given number in its handle pool.
+// NAME: HandlePool_AllocateObjectAt
 // Handle-registered allocation: Mem_AllocWithTlsHeap (throws bad_alloc), then decodes the slot key,
 // locks the bucket pool and stores (object, encoded handle) into the 8-byte slot.
 #include <new>

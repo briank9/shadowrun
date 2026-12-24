@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives a row of the credits list its two texts.
+// NAME: CXUICreditsList::OnGetItemText
 struct Entry {
   int first, second;
 };

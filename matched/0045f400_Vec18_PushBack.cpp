@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a credits section to the end of an array.
+// NAME: CreditsSectionArray_PushBack_0045f400
 // Vec24_PushBack (24-byte elements): VS2005 vector::push_back: room -> _Mylast = _Ufill(_Mylast, 1, val); else insert(end(), val).
 struct Ty { int v[6]; };
 struct _Nonscalar_ptr_iterator_tag {};

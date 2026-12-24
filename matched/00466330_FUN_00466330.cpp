@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b41d60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Passes the call on to a function that always returns true.
+// NAME: Stub_ReturnTrue_00466330
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

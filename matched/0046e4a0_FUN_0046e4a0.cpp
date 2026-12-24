@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Files] Creates the object from a file that has finished loading and tells the waiting function.
+// NAME: ObjectLoad_OnFileLoaded
 struct P46e4a0 {
     int res;              // +0x00
     int p4;               // +0x04

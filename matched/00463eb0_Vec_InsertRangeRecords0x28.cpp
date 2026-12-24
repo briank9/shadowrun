@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs40; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts one 40-byte record several times into an array.
+// NAME: Record40Array_InsertN_00463eb0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

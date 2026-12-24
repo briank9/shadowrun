@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates copies of a range of credits sections in new memory.
+// NAME: CreditsSections_CopyConstructRange_0045ea30
 // VS2005 std::_Uninit_copy(first, last, dest, alloc&) for a 24-byte element {int, int, vector}
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void operator delete(void*, void*) {}

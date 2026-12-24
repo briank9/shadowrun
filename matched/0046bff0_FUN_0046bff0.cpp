@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the size of an array of 4-byte values without keeping the old contents.
+// NAME: DwordArray_SetSize_0046bff0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

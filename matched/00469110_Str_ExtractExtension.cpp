@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Keeps only the file extension of a path (one byte per character).
+// NAME: Path_KeepExtension
 extern "C" __declspec(dllimport) char* __cdecl strrchr(const char*, int);
 struct Str {
     char* s;

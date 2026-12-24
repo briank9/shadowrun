@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00c22680)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Passes the call on to a function that always returns zero.
+// NAME: Stub_ReturnZero_00466350
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

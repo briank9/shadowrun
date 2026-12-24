@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Shortens a path by working out its "..\" parts.
+// NAME: Path_CollapseParentFolders
 #include <new>
 extern "C" {
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

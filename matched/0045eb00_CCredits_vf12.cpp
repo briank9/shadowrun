@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the chosen section of the credits and marks the first entry when the list has the focus.
+// NAME: CCredits::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

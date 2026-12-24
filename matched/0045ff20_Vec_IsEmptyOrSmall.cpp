@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vg_ws; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns whether an array is empty.
+// NAME: Vector_IsEmpty_0045ff20
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

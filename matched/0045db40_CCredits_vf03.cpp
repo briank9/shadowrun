@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Chooses the section of the credits that belongs to the pressed button.
+// NAME: CCredits::OnPress
 struct Entry { int id; int pad[5]; };
 
 struct CCredits {

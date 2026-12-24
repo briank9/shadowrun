@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Test of the handle pools: creates and removes 100000 objects in random order.
+// NAME: NodeTestThread::TestHandlePools
 #define _SECURE_SCL 0
 #include <new>
 #include <list>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the PC controls screen.
+// NAME: CSettings_Control_PC::OnInit
 // CSettings_Control_PC::vf02: stores this in a global, switches the scene view, binds the controls page,
 // resets some state, then calls the base vf02.
 

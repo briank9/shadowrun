@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Saves an object to a stream and writes its length in front of it.
+// NAME: Serializer_WriteWithLength
 struct Archive {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

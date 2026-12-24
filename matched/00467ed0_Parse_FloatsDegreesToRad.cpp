@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Reads a rotation from a text: four numbers are a quaternion, three are angles in degrees.
+// NAME: Quat_ParseText_00467ed0
 // Parse a quaternion from a wide string: 4 floats are taken as is, 3 floats are Euler angles in degrees.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* s, const wchar_t* fmt, ...);
 struct Vec3 {

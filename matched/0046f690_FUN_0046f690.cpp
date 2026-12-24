@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Core] Fills a new entry of a sorted tree with its neighbours, value and colour mark.
+// NAME: TreeNode_Construct_0046f690
 struct Sub46f690 { void Fn46f330(int x); };
 struct Obj46f690 {
     int f0;

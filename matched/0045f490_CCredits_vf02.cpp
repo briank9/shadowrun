@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Sets up the credits screen: finds its eight section buttons and loads the names for each.
+// NAME: CCredits::OnInit
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

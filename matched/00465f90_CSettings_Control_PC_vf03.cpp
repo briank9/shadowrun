@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the PC controls screen: tabs, save, defaults and the start of a key change.
+// NAME: CSettings_Control_PC::OnPress
 struct XStr { int f0, f4, len; };
 int __stdcall Xui_PropagateToChildren(int scene, int a, int b, int c, int d, int e);   // 0xb81691
 int __stdcall Xui_GetChildHandle(int obj, int* out);                                 // 0xb82e9b

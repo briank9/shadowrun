@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a tree value from a 16-byte key and its record with a shared text.
+// NAME: KeyTextPair_Construct_0046f4b0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct Key { unsigned a, b, c, d; };
 struct Value {

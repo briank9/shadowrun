@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads an object from a stream: finds its class by number, checks the version and creates it.
 struct Archive {
     virtual void vf0();
     virtual void vf1();

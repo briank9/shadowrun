@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a rotation matrix into a quaternion.
 #include <math.h>
 extern const float g_half, g_zero, g_one;
 struct Matrix3 {

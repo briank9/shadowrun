@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Fills the credits list with the names of one section.
+// NAME: CXUICreditsList::ShowSection
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

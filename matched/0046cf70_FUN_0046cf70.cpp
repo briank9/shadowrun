@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds the handle of an object to the end of a list.
+// NAME: HandleList_PushBack_0046cf70
 struct Item {
     int pad_0;
     unsigned id;

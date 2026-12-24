@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // CSettings_Control_PC ctor: CXUIBaseScene base (vptr, no dtor -> no EH state), Member +0x54, zeroed block, vector, set.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Creates the settings screen for mouse and keyboard with its starting values.
+// NAME: CSettings_Control_PC::CSettings_Control_PC
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vs_ivi2; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates a copy of one credits section with its list of names.
+// NAME: CreditsSection_CopyConstruct_0045e330
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

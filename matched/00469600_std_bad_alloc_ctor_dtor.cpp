@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Turns a variable name such as m_maxSpeed into a readable name such as "Max Speed".
+// NAME: SharedWString_MakeDisplayName
 #include <new>
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const wchar_t* a, const wchar_t* b, unsigned int n);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a pair of shared texts into another one.
+// NAME: SharedStringPair_Assign
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*);
