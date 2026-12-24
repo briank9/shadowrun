@@ -1,5 +1,5 @@
 // FUNCTION: 0x0090f600
-// STATUS: 87.3% same size (5348) and frame; left: float register order around pos.y/top, copies of pos into points[0], marker height xmm2/xmm3
+// STATUS: 90.0% same size (5348); points[0] = pos copied once before if (active); left: active arm gets merged/args evaluated in a different order (orig: GetColor call first, hud in edx), marker height xmm2/xmm3, float order around pos.y/top
 // NAME: sr::HUDBinding::DrawSegment (guess; the file name Collision_TestSweep is wrong, nothing collides here)
 // DOES: [HUD] Draws one segment of the round selection wheel: its background layers, the icon tinted by state (active, selected, normal, disabled), one marker per item or essence point, and the label beside it.
 #include <math.h>
@@ -126,6 +126,7 @@ struct HUDBinding {
     char pad248[0x2a0 - 0x248];
     Color normalText, selectedMissing, normalMissing;
     __declspec(noinline) void Rotate(float, float, Vec2&, Angle);
+    const Color& Tint(int c) { return hud->GetColor(c); }
     void DrawSegment(const Vec2&, Angle, bool, bool, const Binding*);
 };
 
@@ -281,6 +282,7 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
         pos.y = center.y - drawScale.y * halfHeight;
         float top = pos.y;
         if (icon) {
+            points[0] = pos;
             points[1].x = drawScale.x * size.x + pos.x;
             points[1].y = pos.y;
             points[2].x = points[1].x;
@@ -288,22 +290,16 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
             points[3].x = pos.x;
             points[3].y = points[2].y;
             if (active) {
-                points[0] = pos;
-                const Color& tint = hud->GetColor(activeColor);
-                icon->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, 1);
+                icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(activeColor), hud, 1);
             } else {
-                points[0] = pos;
                 if (enabled) {
                     if (selected) {
-                        const Color& tint = hud->GetColor(selectedColor);
-                        icon->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, 1);
+                        icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(selectedColor), hud, 1);
                     } else {
-                        const Color& tint = hud->GetColor(normalColor);
-                        icon->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, 1);
+                        icon->DrawTinted(points[0], points[1], points[2], points[3], Tint(normalColor), hud, 1);
                     }
                 } else {
-                    const Color& tint = hud->GetColor(disabledColor);
-                    icon->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, 0);
+                    icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(disabledColor), hud, 0);
                 }
             }
         }
