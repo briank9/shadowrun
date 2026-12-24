@@ -1,4 +1,4 @@
-// STATUS: 89.7%
+// STATUS: MATCH
 // DOES: [Networking] Scores the candidate entries, weighting down recently used ones from the history, sorts them, and picks one at random from a score group near the top; returns its id, or 0 when the score is zero.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
@@ -22,7 +22,6 @@ struct Id {
     __int64 value;
     Id() : value(0x8000000000000000ui64) {}
     Id(int index) : value(index) {}
-    bool valid() const { return value != 0x8000000000000000ui64; }
 };
 struct Entry {
     char pad[0x3c];
@@ -84,6 +83,11 @@ struct Lobby {
     Id Netlib_ComputeUserScores();
 };
 
+inline void DivideScore(std::vector<Score>& scores, int index, double factor)
+{
+    scores[index].value *= 1.0 / factor;
+}
+
 // FUNCTION: 0074f540
 Id Lobby::Netlib_ComputeUserScores()
 {
@@ -125,17 +129,14 @@ Id Lobby::Netlib_ComputeUserScores()
         // Recent selections get smaller weights, with the largest penalty on the newest entry.
         SessionInfo* info = g_game.Info();
         for (int i = 0; i < 3; ++i) {
-            const Id& id = info->history[i];
-            int const& index = (int)id.value;
-            if (id.valid()) {
-                double factor;
+            __int64 id = info->history[i].value;
+            if (id != 0x8000000000000000ui64) {
                 switch (i) {
-                case 0: factor = pow(users, 4); break;
-                case 1: factor = pow(users, 3); break;
-                case 2: factor = pow(users, 2); break;
-                default: factor = pow(users, 2); break;
+                case 0: DivideScore(scores, (int)id, pow(users, 4)); break;
+                case 1: DivideScore(scores, (int)id, pow(users, 3)); break;
+                case 2: DivideScore(scores, (int)id, pow(users, 2)); break;
+                default: DivideScore(scores, (int)id, pow(users, 2)); break;
                 }
-                scores[index].value *= 1.0 / factor;
             }
         }
     }
@@ -143,7 +144,7 @@ Id Lobby::Netlib_ComputeUserScores()
     std::sort(scores.begin(), scores.end(), HigherScore);
     // Skip a random number of distinct score groups, then draw among tied entries.
     int first = 0, skip = 0;
-    while (RandUnit() >= 0.99)
+    while (RandUnit() >= 0.99f)
         ++skip;
     for (int i = 0; i < count; ++i) {
         if (!skip) break;
