@@ -1070,3 +1070,21 @@ hard_1068	00457330	Lookup_WStrOrDefault	268	game, under 60% by bytes
 hard_1069	0057dee0	FUN_0057dee0	170	game, under 60% by bytes
 hard_1070	007ad770	FUN_007ad770	642	game, under 60% by bytes
 hard_1071	004dd040	Adept::WSoundIO::vf03	815	game, under 60% by bytes
+hard_1072	009d7f00	Wwise::Vertex_UnpackShortsToFloats	574	Wwise and library, under 60% by bytes
+hard_1073	00999680	Wwise::Audio_SubmitEventWithDedupe	758	Wwise and library, under 60% by bytes
+hard_1074	009d0190	Wwise::FUN_009d0190	903	Wwise and library, under 60% by bytes
+hard_1075	009b0510	Wwise::Scene_ApplyStateChange	497	Wwise and library, under 60% by bytes
+hard_1076	009cf860	Wwise::Filter_ProcessBlockFloats	812	Wwise and library, under 60% by bytes
+hard_1077	009a0ea0	Wwise::Voices_BuildActiveMask	701	Wwise and library, under 60% by bytes
+hard_1078	009be600	Wwise::Queue_DrainPending	518	Wwise and library, under 60% by bytes
+hard_1079	009f5660	Wwise::Filter_DesignBiquadCoeffs	1296	Wwise and library, under 60% by bytes
+hard_1080	00991060	Wwise::Set_ContainsAndNotify	196	Wwise and library, under 60% by bytes
+hard_1081	009d89d0	Wwise_FUN_009d89d0	591	Wwise and library, under 60% by bytes
+hard_1082	0098b1b0	Cpu_HasSse2	181	Wwise and library, under 60% by bytes
+hard_1083	009d30e0	Wwise::Stream_DecodeBlockWithAlloc	331	Wwise and library, under 60% by bytes
+hard_1084	009bd310	Wwise::Ctor_CriticalSectionObj_009bd310	447	Wwise and library, under 60% by bytes
+hard_1085	00ade3a0	Havok::hk_00ade3a0	265	Wwise and library, under 60% by bytes
+hard_1086	00ba2ef7	Geom_SegmentsIntersect	281	Wwise and library, under 60% by bytes
+hard_1087	00bd7c50	Render_CollectDrawItems	644	Wwise and library, under 60% by bytes
+hard_1088	00b17940	Havok::hk_00b17940	186	Wwise and library, under 60% by bytes
+hard_1089	00b99f33	Parse_SiuxHeaderRecords	330	Wwise and library, under 60% by bytes
