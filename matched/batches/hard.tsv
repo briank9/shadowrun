@@ -998,3 +998,23 @@ hard_996	004e0f40	Sound_PostEventWithMaterial	297	86-98%, small, few rows
 hard_997	005913a0	FUN_005913a0	203	86-98%, small, few rows
 hard_998	0088d090	Value_AdjustClamp150	223	86-98%, small, few rows
 hard_999	008865e0	RingBuffer_PushSample	271	86-98%, small, few rows
+hard_1000	00489700	Mapping_EnterAndRemap	255	small, 47-80%, structure or registers
+hard_1001	00660d60	Str_CompareBytes8	158	small, 47-80%, structure or registers
+hard_1002	00990940	Wwise::Audio_UpdateAndPostEvent	153	small, 47-80%, structure or registers
+hard_1003	009d9090	AK::MemoryMgr::Malloc	185	small, 47-80%, structure or registers
+hard_1004	00953280	sr::srAIEntity::vf06	180	small, 47-80%, structure or registers
+hard_1005	007dfec0	sr::StrangleModel::ctor_dtor	166	small, 47-80%, structure or registers
+hard_1006	008632d0	Bits_ComputeRangeSet	186	small, 47-80%, structure or registers
+hard_1007	008fbae0	Body_UpdateFromSource	237	small, 47-80%, structure or registers
+hard_1008	0087ba80	Registry_NotifyAndRemove	262	small, 47-80%, structure or registers
+hard_1009	0069d700	CritList_PruneExpired	164	small, 47-80%, structure or registers
+hard_1010	0089c0a0	sr::Condition_Weapon::vf33	508	small, 47-80%, structure or registers
+hard_1011	00421e70	GameState_Update	189	small, 47-80%, structure or registers
+hard_1012	007d5a60	Wrap_007b5230	424	small, 47-80%, structure or registers
+hard_1013	005786f0	Shader_CheckModelSupport	404	small, 47-80%, structure or registers
+hard_1014	00974a90	FUN_00974a90	174	small, 47-80%, structure or registers
+hard_1015	004c9bd0	std::bad_alloc::ctor_dtor	483	small, 47-80%, structure or registers
+hard_1016	00944f80	Biped_TryCreateProjectileChange	694	small, 47-80%, structure or registers
+hard_1017	005f19a0	Vec3_DistanceToNext	450	small, 47-80%, structure or registers
+hard_1018	007bf470	World_UpdateAndDrainEntries	217	small, 47-80%, structure or registers
+hard_1019	00656750	Netlib::KeyPair::ctor_dtor	510	small, 47-80%, structure or registers
