@@ -1,4 +1,5 @@
-// STATUS: 52.5% (ltcg.py; 35.4% check.py) quat normalize: original forwards stored x,y,z into regs (movaps copies), only w reloaded; ours reloads all 4
+// STATUS: MATCH
+// NOTE: __declspec(align(16)) on the local length is a no-code knob (stack alignment).
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Stream {
@@ -10,8 +11,8 @@ struct Stream {
 };
 inline void Ser(Stream* s, char* v) { if (s->mode == 2) s->Read(v); else s->Write(v); }
 float Lerp_ByBitFraction(int v, float lo, float hi, int bits, int r);
-extern const float g_posMin;
-extern const float g_posMax;
+static const float g_posMin = -1200.0f;
+static const float g_posMax = 1200.0f;
 extern const float g_zero;
 extern const float g_one;
 extern const float g_eps;
@@ -22,21 +23,16 @@ struct Quat {
     float x, y, z, w;
     Quat() {}
     Quat(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    __forceinline void SetW(float a, float b, float c, float d) { w = d; x = a; y = b; z = c; }
     __forceinline void Normalize() {
-        const float zero = g_zero, one = g_one;
         float s2 = x * x + y * y + z * z + w * w;
         __declspec(align(16)) float len = (float)sqrt((double)s2);
+        const float zero = g_zero, one = g_one;
         if (Abs(len - zero) <= g_eps) {
-            w = one;
-            x = zero;
-            z = zero;
-            y = zero;
+            w = one; x = zero; z = zero; y = zero;
         } else {
             float inv = one / len;
-            x = x * inv;
-            y = y * inv;
-            z = z * inv;
-            w = w * inv;
+            x = x * inv; y = y * inv; z = z * inv; w = w * inv;
         }
     }
 };
@@ -72,10 +68,7 @@ void CollidablePositionUpdate::vf08(Stream* s, int)
     fx = Lerp_ByBitFraction(x, g_posMin, g_posMax, 0x12, 1);
     fy = Lerp_ByBitFraction(y, g_posMin, g_posMax, 0x12, 1);
     fz = Lerp_ByBitFraction(z, g_posMin, g_posMax, 0x12, 1);
-    q.x = qx / 32767.0;
-    q.y = qy / 32767.0;
-    q.z = qz / 32767.0;
-    q.w = qw / 32767.0;
+    q.SetW(qx / 32767.0, qy / 32767.0, qz / 32767.0, qw / 32767.0);
     q.Normalize();
     Ser(s, &b2b4);
     if (b2b4)

@@ -1,5 +1,5 @@
-// STATUS: 43.7%
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 51.9% one extra dword of frame; the 0x450 handle copy should take the dead second argument slot
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Biped_TryCreateProjectileChange (0x944f80): range/state checks on a target; depending on the target's class either
 // queues a BipedProjectileChange, adds the target's handle to the biped's unique list, or forwards to the net handler.
 struct Node2;
@@ -62,7 +62,7 @@ struct BipedProjectileChange : Change {
 };
 struct World {
   char pad_0[0x10d];
-  volatile bool enabled;                                           // +0x10d
+  bool enabled; __forceinline bool IsEnabled() const { return enabled; }                                           // +0x10d
   void QueueApply(Change* c);                             // 0x7249d0
   void HandleMessage(Biped* b, Target* t);                // 0x720220
 };

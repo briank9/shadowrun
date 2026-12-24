@@ -1,58 +1,47 @@
-// STATUS: 5.2% (/O2 /Gy /EHsc /GS /arch:SSE2, aligned A60E_Vec4, virtual A60E_Scope dtor)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+struct hkVector4 { float x, y, z, w; };
+struct hkBool { bool m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool; } };
+struct hkAabb {
+    hkVector4 m_min;
+    hkVector4 m_max;
+    __forceinline hkBool containsPoint(const hkVector4& p, const hkVector4& mn) const {
+        int m1 = (mn.x <= p.x ? 8 : 0) | (mn.y <= p.y ? 4 : 0) | (mn.z <= p.z ? 2 : 0) | (mn.w <= p.w ? 1 : 0);
+        int m2 = (p.x <= m_max.x ? 8 : 0) | (p.y <= m_max.y ? 4 : 0) | (p.z <= m_max.z ? 2 : 0) | (p.w <= m_max.w ? 1 : 0);
+        return hkBool(((m1 & m2) & 0xe) == 0xe);
+    }
+};
+struct Broadphase {
+    char pad0[0x70];
+    hkAabb m_extents;                                      // +0x70
+    void castRay(const hkVector4* from, void* collector);  // 0xac0bc0
+};
+struct RayQuery {
+    virtual void vf00(); virtual void vf04();
+    virtual bool GetResult();                              // +0x08
+    virtual void vf0c();
+    virtual void* GetCollector();                          // +0x10
+    char pad4[0xc];
+    hkVector4 m_from;                                      // +0x10
+    hkVector4 m_to;                                        // +0x20
+};
+struct __declspec(align(16)) CasterBase {
+    virtual ~CasterBase()  {}
+    int pad4[15];
+    int m_a;                                               // +0x40
+    int m_b;                                               // +0x44
+    __forceinline CasterBase() : m_a(0), m_b(0) {}
+};
+struct Caster : CasterBase {
+    __forceinline Caster() {}
+    virtual ~Caster()  {}
+};
 // FUNCTION: 0060e760
-// FLAGS: /O2 /Gy /EHsc /GS /arch:SSE2
-struct __declspec(align(16)) A60E_Vec4 {
-    float x, y, z, w;
-};
-struct A60E_Box {
-    char pad00[0x70];
-    A60E_Vec4 min;
-    A60E_Vec4 max;
-    void __thiscall hk_00ac0bc0(void* p, void* q);
-};
-struct A60E_Obj {
-    virtual void vf00();
-    virtual void vf04();
-    virtual bool vf08();
-    virtual void vf0C();
-    virtual void* vf10();
-    char pad04[0x0c];
-    A60E_Vec4 v0;
-    A60E_Vec4 v1;
-};
-struct A60E_Scope {
-    char pad04[0x40];
-    int a;
-    int b;
-    virtual void vf00() {}
-    A60E_Scope() : a(0), b(0) {}
-    virtual ~A60E_Scope() {}
-};
-
-bool __stdcall AdeptWorldRayCaster_check(A60E_Obj* obj, A60E_Box* box) {
-    A60E_Scope sc;
-    unsigned int c0 = (obj->v0.x >= box->min.x ? 8 : 0)
-                    | (obj->v0.y >= box->min.y ? 4 : 0)
-                    | (obj->v0.z >= box->min.z ? 2 : 0)
-                    | (obj->v0.w >= box->min.w ? 1 : 0);
-    unsigned int c1 = (box->max.x >= obj->v0.x ? 8 : 0)
-                    | (box->max.y >= obj->v0.y ? 4 : 0)
-                    | (box->max.z >= obj->v0.z ? 2 : 0)
-                    | (box->max.w >= obj->v0.w ? 1 : 0);
-    if (((c0 & c1) & 0x0e) == 0x0e) {
-        unsigned int d0 = (obj->v1.x >= box->min.x ? 8 : 0)
-                        | (obj->v1.y >= box->min.y ? 4 : 0)
-                        | (obj->v1.z >= box->min.z ? 2 : 0)
-                        | (obj->v1.w >= box->min.w ? 1 : 0);
-        unsigned int d1 = (box->max.x >= obj->v1.x ? 8 : 0)
-                        | (box->max.y >= obj->v1.y ? 4 : 0)
-                        | (box->max.z >= obj->v1.z ? 2 : 0)
-                        | (box->max.w >= obj->v1.w ? 1 : 0);
-        if (((d0 & d1) & 0x0e) == 0x0e) {
-            void* p = obj->vf10();
-            box->hk_00ac0bc0(&obj->v0, p);
-            return obj->vf08();
-        }
+bool __stdcall AdeptWorldRayCaster_Cast(RayQuery* query, Broadphase* bp) {
+    Caster caster; const hkVector4& mn = bp->m_extents.m_min;
+    if (bp->m_extents.containsPoint(query->m_from, mn) && bp->m_extents.containsPoint(query->m_to, mn)) {
+        bp->castRay(&query->m_from, query->GetCollector());
+        return query->GetResult();
     }
     return false;
 }

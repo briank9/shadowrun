@@ -1,0 +1,1 @@
+00981780	MATCH	710	534	-	from 35.4% (check.py): w stored first in the inline setter, constants copied after the length, limits as static const float with a value instead of extern; matches in check.py
