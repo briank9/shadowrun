@@ -1,5 +1,6 @@
 file	hash	address	name	score	bytes
 matched/00a3cc20_hkWaveletSkeletalAnimation_vf03.cpp	0092977fca37	00a3cc20	hkWaveletSkeletalAnimation::vf03	100.0	1342
+matched/00a3d7a0_Havok_FUN_00a3d7a0.cpp	817cfd803fd0	00a3d7a0	Havok::FUN_00a3d7a0	98.2	4500
 matched/00a41340_hkDeltaCompressedSkeletalAnimation_vf03.cpp	385947ccef40	00a41340	hkDeltaCompressedSkeletalAnimation::vf03	100.0	1382
 matched/00a52e30_hkCapsuleShape_vf07.cpp	dfd792493d8d	00a52e30	hkCapsuleShape::vf07	100.0	1960
 matched/00a54c50_hkTriangleShape_vf07.cpp	93fea7ba027a	00a54c50	hkTriangleShape::vf07	100.0	1316

@@ -4,6 +4,27 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2688: hard: 00c0c220 to 16.1%, 008befb0 and 00b26970 logged
+
+- **00c0c220, the horizontalAdd3 sites:** the jump in instruction match from 14% to 62% comes from only two horizontalAdd3 sites, both `tau * q - v.horizontalAdd3()` (cases 9 and 12). With J_ off at those two sites the code comes out 48 B short, so the length has to be made up elsewhere. matched/scratch/hard_004_base.cpp has one `HA1`..`HA7` macro per site for per-site tests.
+- **00c0c220, the hkSimdReal typedef:** `typedef hkReal hkSimdReal` instead of hkReal on any single helper line gives byte-identical code.
+- **00c0c220, insndiff limits:** on this switch, insndiff.py shows fake block moves of 400-600 instructions, because difflib is confused by the repeated row code. The case order already matches the jump table.
+- **008befb0, slots that won't move:** the j0/j1 x-offset slots (0x2c/0x30 swapped) and the loop's xmm roles don't move with local count (0-8 extra), named temps, store forms or loop shape (about 280 variants). The leftover is probably not in the loop source.
+- **00b26970, two errors that cancel:** the existing file has two errors that cancel out in size. The cell is a 16-byte hkpBpNode, not 0x18, and the bit tests run 1,2,4,8, not 1,2,8,4. A corrected base is in matched/scratch/hard_1023_c.cpp.
+- **00b26970, the open bias:** the loop node pointer bias always lands on an m_handle offset (0xc/0x1c/0x3c), never on the original's 0x24. This is the same open problem as 00b26bb0.
+
+## PR 2687: 1 match (005cf3a0), 1 improved, 3 logged (second rounds)
+
+- **005cf3a0, a handle lookup result stored in a different slot from the volatile entry's `obj`, plus an extra else block:** this came from `return J_(e.obj)`. Writing `if (a == b) return const_cast<HandleEntry&>(e).obj; return 0;` puts the result in the `e.obj` slot and spills it right after `test edi,edi` (43.9% to 97.7%). The ternary, plain `e.obj`, a result variable and the `a != b` forms all scored lower.
+- **005cf3a0, eax/ecx/edx rotated in every `CastRay`/`CastShot` argument setup:** use a by-value `Info* Inf() const { return info; }` getter at all four `->info->high` sites (97.7% to 100%). It must be all four sites: any single site gave at most 99.8%, and a getter returning the bool directly gave 94%.
+- **00657ba0:** the original tests `r == 0` and lets the success block fall through. Written that way, ours lost `&op` from ebx and the zero from edi, until `IsPending` became `volatile bool pending; bool IsPending() const { bool p = pending; return p; }`. 15 other forms kept the wrong registers.
+- **00657ba0, `mov eax,[entries]; ...; lea edi,[edx+eax]` where ours had `add edi,[mem]`:** bind the element twice (`Entry& e1 = entries[idx]; Entry& e2 = entries[idx];`). About 30 spellings with a single binding gave identical code.
+- **00687630:** about 700 variants compiled byte-identical: declaration order and scope, statement order, loop forms, early returns, compare forms, named or anonymous temps, and noalias on each callee. Extra uses that emit no code (`x = x;`, `{T& q = x; q = x;}`) never moved a slot. Use counts are taken after optimisation, so a slot swap needs a real load or store.
+- **005da6c0:** the original's registers already match ours. Only the load order differs, so it is probably set by the scheduler, after register allocation.
+  - A plain local struct that never has its address taken is split back into scalars and changes nothing. Once a member's address is passed, it acts like memory.
+  - With every local in memory, cl loads the second operand of `a + b` first, whatever the source order.
+- **005e2930 (open):** the reload order of two loop-carried xmm values after an outlined `operator=` call did not respond to component order, scopes, knobs, or 0 to 16 dummy symbols.
+
 ## PR 2686: Logs and lessons for 6 Havok near-misses (13 batches)
 
 - **x87 commutative operand order** (`fld a; fadd b` against `fld b; fadd a`) does not respond to source rewrites. `x += a.x`, `x = a.x + x`, `(*this)(i)`, `pq[i]` and `q.m_vec.x` all give the same code. This held for 00c09730 (500 forms), 00b45780 (81 forms) and 00be3ff0. Only the symbol count moves it.

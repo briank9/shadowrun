@@ -1564,3 +1564,9 @@ hard_1562	00be3ff0	Havok::Constraint_BuildContactBatch	2001	98.8%, 5 tries; exac
 hard_1563	00b2ca40	Havok::FUN_00b2ca40	3577	98.4%, 5 tries; createPlanarHull (gift wrapping): writes the hull vertices and one plane per edge; same size, only esi/edi swapped in the first 260 instructions (43 rows), the rest is exact. hkVector4 is the stock Havok FPU source with hkSimdReal as a struct p
 hard_1564	00bed6f0	Havok::Mesh_BuildTangentFrame	2680	99.7%, 6 tries; exact size; 9 of 559 instructions differ, only in stack offsets: the slots of three loop counters are rotated)
 hard_1565	0054bab0	Anim_TickTimedState	1940	96.1%, 6 tries; frame, slots, control flow and length right; 10 of 429 instructions wrong: which operand of a product is loaded first in four spots (one element of the matrix product, two of the row scaling)
+hard_1566	00687630	PCNetwork::TeamIdentifier::ctor_dtor	1232	95.9%, improved from 89.6, 5 tries; exact size; left: order of the spill slots (this and nA, nB, bestSkill, diff per pair), and a few scratch registers
+hard_1567	00b26970	Havok::Broadphase_CollectBitmaskPairs	573	83.2%, improved from 82.2, 3 tries
+hard_1568	00657ba0	Netlib_ProcessPendingSlots	468	34.0%, improved from 31.6, 4 tries; insn 95.8%, 7 rows; 466 vs 468 B) tail order and ebx/edi registers now right (r == 0 tested first; volatile bool pending read into a named bool); left: cur read into eax for the compare and copied to ebp after the g_netSvc l
+hard_1569	005e2930	AI_CanReachPosition	1022	99.6%, 6 tries; time out-param in own {} block fixes its slot; only xmm4/xmm5 reload order after g_invalidPosition assign remains
+hard_1570	005da6c0	Grid_TryNeighborCell	329	98.8%, 6 tries; final offset add: original loads row before oy (edx/ecx swap)
+hard_1571	008befb0	Render_BuildViewTransform	1274	98.0%, 6 tries; only the xmm registers of the 3 x 2 offset loop and two stack slots differ (original hoists the middle x offset, ours the first)
