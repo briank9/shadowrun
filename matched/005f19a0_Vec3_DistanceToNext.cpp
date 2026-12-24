@@ -1,5 +1,6 @@
 // STATUS: MATCH
-// DOES: [Math] Yaw, pitch and distance from the current track element to the next one, zero for the last element or when the track cannot be locked. The track is type 6's own list or the common one.
+// DOES: [AI] Returns sideways angle, up and down angle and distance from the present path point of an AI character to the next one.
+// NAME: gaia::AIMovement::GetDirectionToNextPoint
 #include <math.h>
 struct Vec3 {
     float x, y, z;

@@ -1,5 +1,6 @@
 // STATUS: MATCH
-// DOES: [Graphics] Returns the index of the next valid cell in the block around the center cell, stepping through x, then y, then z, or -1 when all were visited.
+// DOES: [AI] Returns the next area on a walk through the areas of an AI map grid around a place, or -1 at the end.
+// NAME: gaia::AIMap::Grid::NextArea
 struct Grid {
     char pad[0x14];
     int sx;

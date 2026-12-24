@@ -1,5 +1,6 @@
 // STATUS: 39.2% (insn ~64%) third arg is an oriented box -> AABB ctor 0x4e5c50 (mn/mx), GetOrDefault(&hi,&lo) on arr[g->id]; left: original loads g->sy then g->sxz once with movaps copies + cvtss2sd, ours reloads/cvtps2pd (13 bytes short)
-// DOES: [Graphics] Sets up a grid cell iterator: finds the cell coordinates of the given index and, from the bounds of the oriented box, how many cells to visit around it on each axis, starting at the lowest corner.
+// DOES: [AI] Prepares a walk through all areas of an AI map grid that a box touches.
+// NAME: gaia::AIMap::Grid::BeginAreaWalkInBox
 template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 // FLAGS: /O2 /Gy /arch:SSE2
 

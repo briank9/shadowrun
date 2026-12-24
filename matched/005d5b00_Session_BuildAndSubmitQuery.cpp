@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // The entry list is a real std::vector: its element access leaves the unused 4-byte slot below the query.
-// DOES: [Network] Builds the search query of a session from its key, filter and entry list (or the fallback entry) and submits it; rebuilds the session once more when the query is refused.
+// DOES: [AI] Searches the first piece of a path, from the start to the first node; when that fails, the whole path is planned again.
+// NAME: gaia::AIMap::PathFinder::FindStartPiece
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

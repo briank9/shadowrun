@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// DOES: [Physics] Loads a rigid body from a stream: mass, damping, friction, motion and quality type, collision filter, shape resource and inertia, then creates the Havok body.
-// NAME: Havok::hk_00616ea0
+// DOES: [Loading] Loads a rigid body: mass, damping, friction, speed limits, collision filter, shape and inertia, and creates it.
+// NAME: Havok_LoadRigidBody
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;                  // 0x195b754
