@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Steers the AI along its path, and starts a turn on the spot when it stands and has to face another way.
+// NAME: sr::srAI::UpdateMovementAndTurn
 float* Math_AngleDiffWrap(float* out, const float* a, const float* b);   // 0xbc22f0
 
 inline float AngleDiff(float b, float a)

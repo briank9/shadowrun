@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Joins a match: with the whole party when there is one, otherwise alone.
+// NAME: sr::srApplication::JoinSession
 // Netlib: join a session via the logged-in user when possible, otherwise start the network with a fresh
 // random DyconetConnectionIdentifier; then mark this as started.
 struct DyconetId {

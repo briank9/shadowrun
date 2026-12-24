@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns the second loaded value (eax role at ret))
+// DOES: [HUD] Sets the texture of a HUD picture by its resource id; an empty id counts as ready.
+// NAME: HUDPicture_SetTexture
 extern int g_targetA;
 extern int g_targetB;
 

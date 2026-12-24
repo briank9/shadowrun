@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Fills a drawing order for coloured lines through four points.
+// NAME: HUDDraw_SetLines
 // FUNCTION: 00789b10
 struct Mat8 {
     double a, b, c, d;

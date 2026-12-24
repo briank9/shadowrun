@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Marks a player as gone (abandoned) and tells the other machines about it.
+// NAME: Player_Abandon
 namespace std {
 class exception {
 public:

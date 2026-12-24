@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Joins a match by its address, when the session behind the address is known.
+// NAME: sr::srApplication::JoinSessionByAddress
 struct UserIndex { unsigned v; };
 
 struct KeyBuf {

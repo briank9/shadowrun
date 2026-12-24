@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a thin line between two points in one colour.
+// NAME: sr::HUDWindow::DrawLine
 struct Vec2 {
     float x, y;
     Vec2() {}

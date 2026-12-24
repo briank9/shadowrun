@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Marks a character as seen by the player for a moment, for example after a hit.
+// NAME: Player_MarkCharacterSeen
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

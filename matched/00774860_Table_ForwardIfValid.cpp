@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Passes two values on to the squad of the AI and its team rules.
+// NAME: AI_NotifySquad
 struct Obj { void Ext(void* owner, int a, int b); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

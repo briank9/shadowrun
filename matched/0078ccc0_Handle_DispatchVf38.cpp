@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Opens or closes the selection wheel.
+// NAME: sr::HUDWindow::SetBindingWheelVisible
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the note of the player about a given character, or nothing.
+// NAME: Player_FindSeenCharacter
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

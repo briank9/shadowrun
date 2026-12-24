@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Puts a tech or a magic into a quick slot; a tech that is always on takes its share of the essence.
+// NAME: Player_AssignQuickSlot
 struct Mapping {
     int Get();          // 0x880dc0
 };

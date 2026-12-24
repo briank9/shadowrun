@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how much the AI likes a weapon or item according to its load-out preference, or 0.
+// NAME: AI_GetLoadOutWeight
 struct Entry {
     float value;
     char pad[12];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes a new array of 8-byte records of a given size; the old contents are dropped.
+// NAME: Array8_Recreate_007817d0
 // FUNCTION: 007817d0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

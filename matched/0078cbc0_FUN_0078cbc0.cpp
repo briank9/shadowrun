@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns the crosshair panel of the HUD.
+// NAME: sr::HUDWindow::GetReticle
 // FUNCTION: 0078cbc0
 struct HandleEntry_78cbc0 { void* obj; unsigned tag; };
 extern HandleEntry_78cbc0 table_78cbc0[];

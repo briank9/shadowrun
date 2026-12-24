@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Takes over the second note of weapons and items as the first one.
+// NAME: sr::srPlayer::UseSavedEquipment
 #include <new>
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Start-up: registers the class for the AI of characters.
+// NAME: sr::srAI::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);

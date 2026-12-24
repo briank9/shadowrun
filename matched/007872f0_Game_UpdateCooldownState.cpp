@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Runs the countdown in the lobby before a match: starts it at 5.9 seconds, counts down or stops it.
+// NAME: Lobby_UpdateCountdown
 struct Sub { char pad_0[4]; int busy; bool active; char pad_9[3]; float time; };
 struct Game {
   char pad_0[0x68];

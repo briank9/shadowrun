@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Gives the AI a new load-out preference; its behaviours replace those of the same kind.
+// NAME: AI_SetLoadOutPref
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

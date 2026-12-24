@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a chosen part of a picture at a place with a scale, a colour and an alignment.
+// NAME: HUDPicture_DrawPart
 struct Vec2 {
     float x, y;
     Vec2() {}

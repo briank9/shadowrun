@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Looks up a number in a sorted tree and keeps the result next to the end marker for a later check.
+// NAME: Tree24_Lookup_0078eaf0
 // Havok::hk_00884090_dup: constructor of a (map, found, end) lookup holder: iterators default to 0, then
 // found = map->find(key), end = map->end(); returns this.
 struct Node;

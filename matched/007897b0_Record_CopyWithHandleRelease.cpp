@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Fills a drawing order for a coloured shape without a texture.
+// NAME: HUDDraw_SetShape
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct TestNode {

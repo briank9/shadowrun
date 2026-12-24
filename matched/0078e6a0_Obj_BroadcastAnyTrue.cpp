@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Passes a movement of the stick to all panels and tells whether one of them used it.
+// NAME: sr::HUDWindow::OnStickMoved
 struct Cache;
 struct Item {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

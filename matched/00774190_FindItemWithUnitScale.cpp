@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether one of the opponents the AI knows about is noticed completely.
+// NAME: AI_HasFullyNoticedTarget
 struct Item {
     virtual void vf00();
     virtual void vf01();

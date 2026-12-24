@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Enters a player into the game and tells the other machines about him, his team and whether he only watches.
+// NAME: sr::srPlayer::OnAdded
 namespace std {
 class exception {
 public:

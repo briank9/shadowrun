@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Takes a panel out of the HUD and clears the quick access to it.
+// NAME: sr::HUDWindow::RemovePanel
 extern int g_first, g_second, g_third;
 struct Type { bool isA(int); };
 struct Entry {

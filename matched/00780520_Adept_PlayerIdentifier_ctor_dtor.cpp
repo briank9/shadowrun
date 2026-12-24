@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Charges the player the upkeep for all magic, tech and weapons he owns.
+// NAME: Player_PayUpkeep
 extern void* vt_Identifier;      // 0xf0b568
 
 struct Pair { int lo; int hi; Pair() { lo = 0; hi = 0x80000000; } };

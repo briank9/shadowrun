@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells a summoned minion which character it has to stay with, whose it is and where that character stands.
+// NAME: Minion_SetMaster
 struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Info { char pad_0[0x24]; Vec3 pos; };
 struct HObj {

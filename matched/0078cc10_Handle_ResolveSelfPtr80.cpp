@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns the selection wheel of the HUD.
+// NAME: sr::HUDWindow::GetBindingWheel
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry table[];
 __forceinline void* Resolve(HandleEntry* p, unsigned h) {

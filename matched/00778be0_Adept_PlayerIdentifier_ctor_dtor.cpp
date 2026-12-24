@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the AI of a character with its standard settings.
+// NAME: sr::srAI::srAI
 struct Pair {
     unsigned lo, hi;
     Pair() : lo(0), hi(0x80000000) {}

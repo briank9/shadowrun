@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns the panel of the HUD with a given number.
+// NAME: sr::HUDWindow::FindPanel
 struct Object {
     virtual void vf0();
     virtual void vf1();

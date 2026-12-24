@@ -1,5 +1,7 @@
 // STATUS: MATCH (element size fixed from shl (96/192-byte E))
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for a number of 96-byte records and throws "bad allocation" when there is none.
+// NAME: Array96_Allocate_00781670
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

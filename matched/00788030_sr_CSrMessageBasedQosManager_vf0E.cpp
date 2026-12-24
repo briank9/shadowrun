@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the answer of another machine about its match into the matching search result.
+// NAME: sr::CSrMessageBasedQosManager::OnAnswer
 void __cdecl Net_LockEnter();          // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 

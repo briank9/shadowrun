@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: builds the list of dangerous areas the path search of the AI has to avoid.
+// NAME: sr::srAI::CollectDangerAreas
 #include <math.h>
 struct Vec3 {
   float x, y, z;

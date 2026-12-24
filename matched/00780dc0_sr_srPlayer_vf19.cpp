@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Copies money and statistics of a player into a new record, to keep them when he leaves.
+// NAME: sr::srPlayer::SaveStats
 #include <new>
 #include <string.h>
 #pragma intrinsic(memset)

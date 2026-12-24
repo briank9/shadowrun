@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Creates a record of a time and the identity of a player.
+// NAME: PlayerTimeRecord_Construct
 struct Pair {
     unsigned lo, hi;
     Pair() : lo(0), hi(0x80000000) {}

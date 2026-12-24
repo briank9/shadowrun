@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether the player has enough essence to equip a tech; yes when it is in a quick slot already.
+// NAME: Player_HasEssenceForTech
 struct Entry {
   int GetXorFieldValueRaw();        // 0x880dc0
 };

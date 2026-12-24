@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates an empty HUD picture.
+// NAME: HUDPicture_Construct
 struct V2 {
     float x, y;
     V2() {}

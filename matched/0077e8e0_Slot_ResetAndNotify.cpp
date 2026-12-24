@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Empties a quick slot; a tech or magic that is in no other slot any more is switched off and gives its essence back.
+// NAME: Player_ClearQuickSlot
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

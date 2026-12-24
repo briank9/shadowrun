@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Starts a note about another character that came into the world.
+// NAME: sr::srPlayer::OnCharacterAdded
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

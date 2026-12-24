@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows or hides the crosshair.
+// NAME: sr::HUDWindow::SetReticleVisible
 struct Obj {
   virtual void v0();
   virtual void v1();

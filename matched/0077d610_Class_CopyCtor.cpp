@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Creates the note of a player about another character: whether and when it was seen.
+// NAME: SeenCharacter_Construct
 struct Transform {
     char data[0x90];
     Transform();

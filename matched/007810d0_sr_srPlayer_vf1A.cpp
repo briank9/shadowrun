@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Takes money and statistics of a player back from a saved record.
+// NAME: sr::srPlayer::RestoreStats
 void __stdcall Ordinal_5021(unsigned int a, int b, unsigned int c);
 __forceinline unsigned int Enc(unsigned int x, unsigned int k) { return (~x & k) | (~k & x); }
 struct Obf {

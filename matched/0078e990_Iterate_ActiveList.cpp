@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Clears the message area with a given number.
+// NAME: sr::HUDWindow::ClearMessages
 struct Type { bool IsA(int); };
 extern int g_type;
 struct Item {

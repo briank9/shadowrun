@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b41d60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys a range of records that hold two texts each.
+// NAME: StringPair_DestroyRange
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

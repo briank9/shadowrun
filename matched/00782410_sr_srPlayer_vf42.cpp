@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Counts the enemies the player saw in the last two seconds and returns the most important one: the carrier of the artifact, else the nearest.
+// NAME: sr::srPlayer::GetSeenEnemies
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

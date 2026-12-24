@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether the player has enough essence for a magic.
+// NAME: Player_HasEssenceForMagic
 struct Limit { float Get(); };   // 0x87d020
 struct HandleObj {
   virtual void h000();

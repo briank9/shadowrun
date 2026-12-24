@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Fills a drawing order for a line of text with font, place, colour and size.
+// NAME: HUDDraw_SetText
 struct Pair { int a, b; };
 struct Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Node;

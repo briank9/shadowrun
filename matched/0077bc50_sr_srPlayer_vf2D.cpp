@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Clears the mark that the player has a character.
+// NAME: sr::srPlayer::OnCharacterLost
 namespace sr {
 struct srPlayer {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

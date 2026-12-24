@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Per-frame work for the session that depends on the state of the application: starts the running match and sends its state to the others.
+// NAME: sr::srApplication::UpdateSession
 void Net_Lock();     // 0x631550
 void Net_Unlock();   // 0x631560
 

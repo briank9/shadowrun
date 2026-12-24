@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Lets a local user join the party of another player.
+// NAME: Party_JoinUser
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

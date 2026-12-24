@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a picture at a place with a scale, a colour and an alignment.
+// NAME: HUDPicture_Draw
 // Geom_BuildSpriteQuad: sister of 0078a2d0 with the uv rect taken from fields +0x20..+0x2c.
 struct Vec2 {
     float x, y;

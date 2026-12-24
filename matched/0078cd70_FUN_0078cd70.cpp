@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Tells whether the selection wheel is open.
+// NAME: sr::HUDWindow::IsBindingWheelVisible
 struct Obj {
   char pad_0[0xc];
   bool f;

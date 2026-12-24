@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Takes a tech away from a player and his character.
+// NAME: Player_RemoveTech
 struct Options {
   char pad_0[0x10d];
   bool enabled;

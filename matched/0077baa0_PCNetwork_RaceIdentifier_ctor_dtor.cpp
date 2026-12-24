@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the object for a local user, signs the user up for voice chat and starts with no race chosen.
+// NAME: sr::SrLocalUser::SrLocalUser
 extern char sr_SrLocalUser_vftable;
 extern char PCNetwork_RaceIdentifier_vftable;
 

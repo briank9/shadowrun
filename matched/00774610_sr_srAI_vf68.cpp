@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the encounter, the platoon and the squad the AI belongs to.
+// NAME: sr::srAI::UpdateGroupLinks
 struct Tree { bool IsAncestorOf(void* other); };   // 0x488ca0
 extern void* g_19596fc;
 extern void* g_1959700;

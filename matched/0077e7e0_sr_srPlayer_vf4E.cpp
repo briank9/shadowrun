@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Asks the server to buy a weapon for the player.
+// NAME: sr::srPlayer::RequestPurchaseWeapon
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

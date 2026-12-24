@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Gives a player a magic and hands it to his character.
+// NAME: Player_AddMagic
 struct Network {
     char pad[0x10d];
     bool enabled;

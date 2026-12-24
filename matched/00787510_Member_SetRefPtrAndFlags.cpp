@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills the answer about the own match for other players who search: name, address, map and state.
+// NAME: MatchStatus_Set
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

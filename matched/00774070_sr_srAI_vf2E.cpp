@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Reacts to a message about another character: when it belongs to an enemy AI, notes it as an opponent and takes a fresh look at it.
+// NAME: sr::srAI::OnEnemyContact
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

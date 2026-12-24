@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Empties a list of 8-byte records.
+// NAME: List8_Clear_00778b10
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

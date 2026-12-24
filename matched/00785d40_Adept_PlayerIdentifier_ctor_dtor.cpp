@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Adds the time a player carried the artifact to his record, kept apart by the linked player who gets a share.
+// NAME: Player_AddArtifactTime
 struct Pair { int lo; int hi; Pair() { lo = 0; hi = 0x80000000; } };
 struct IdHead {
   virtual void v0();

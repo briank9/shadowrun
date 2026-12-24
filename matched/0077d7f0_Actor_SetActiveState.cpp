@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Puts a player into the body of another character, which joins his team; used by mission scripts.
+// NAME: Player_SwitchCharacter
 
 struct Color {
   int value;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Binds a new character to the player at the start of a life: name, owner, dialogue, time and team settings.
+// NAME: sr::srPlayer::BindCharacter
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                          // 0x11e86d8

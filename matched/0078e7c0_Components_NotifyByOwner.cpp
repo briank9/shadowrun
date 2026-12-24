@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows a message in the message area with a given number, with colour, time and size.
+// NAME: sr::HUDWindow::AddMessage
 struct Cache;
 struct Node {
     bool IsAncestorOf(void* other);   // 0x488ca0

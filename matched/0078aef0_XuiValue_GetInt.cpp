@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Asks a menu element for a number.
+// NAME: Xui_GetNumber
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

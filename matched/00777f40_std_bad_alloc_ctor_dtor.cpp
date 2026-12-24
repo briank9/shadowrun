@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Fits out the character of an AI: motion variant, dialogue, magic, tech and its two weapons.
+// NAME: sr::srAI::SetupCharacter
 #define _SECURE_SCL 0
 #include <new>
 #include <vector>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes all entries from a linked list and frees them.
+// NAME: List_Clear_007813e0
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

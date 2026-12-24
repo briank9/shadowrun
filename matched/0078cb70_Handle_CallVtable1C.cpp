@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls the release function of a linked object when it still exists.
+// NAME: Handle_CallRelease_0078cb70
 struct Obj {
   virtual void v0();
   virtual void v1();

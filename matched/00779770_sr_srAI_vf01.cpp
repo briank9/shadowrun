@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Loads the settings of an AI from the game data: weapons, magic, tech, load-out preferences and dialogue.
+// NAME: sr::srAI::Load
 #define _SECURE_SCL 0
 #include <vector>
 struct Table;

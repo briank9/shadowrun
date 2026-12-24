@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether a player is ready for the round: abandoned, or with a weapon in the chosen slot.
+// NAME: Player_IsReadyForRound
 struct Flag { unsigned char value; };
 struct Target {
 #define SLOTS10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); virtual void v##n##4(); \

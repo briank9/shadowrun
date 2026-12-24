@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of lists of 8-byte records.
+// NAME: NestedArray8_Assign
 // Vec_AssignArray8: Array<Array<E8>>::Assign(const&) - resizes the outer array of 8-byte inner arrays and
 // copy-assigns every inner array (inline Array<E8>::operator=).
 struct AllocDesc { int x; };

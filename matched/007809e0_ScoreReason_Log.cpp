@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the name of a reason for a payment, such as "Killing Blow" or "Flag Score", for the log.
+// NAME: MoneyReason_GetName
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

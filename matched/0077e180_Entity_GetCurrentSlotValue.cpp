@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the type number of the other weapon of a player, the one not in the hand, or -1.
+// NAME: Player_GetOtherWeaponType
 struct Res3 { char pad[0x438]; int f438; };
 struct Res2b { Res3* Table_LookupIdValue_5(); };
 struct Res2 { char pad[0x1c]; Res2b sub; };

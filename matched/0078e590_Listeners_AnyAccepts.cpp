@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Offers a pressed number key to all panels and tells whether one of them used it.
+// NAME: sr::HUDWindow::OnNumberKey
 struct Listener {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

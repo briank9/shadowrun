@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls the virtual function 0x24 of the object.
+// NAME: CallVirtual24_00786a40
 struct S {
     virtual void vf0();
     virtual void vf1();

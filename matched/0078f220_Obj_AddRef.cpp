@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills new memory with copies of an object handle and counts the new references.
+// NAME: HandleArray_FillNew_0078f220
 struct Object { char reserved[12]; long refs; };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct HandleEntry { Object* object; unsigned tag; };

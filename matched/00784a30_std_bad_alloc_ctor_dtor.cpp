@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Resets a player for a new match: no money, no statistics, no magic, tech or weapons, empty quick slots.
+// NAME: sr::srPlayer::Reset
 #include <new>
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Adds an amount to the record of a player, kept apart by the linked player who gets a share.
+// NAME: Player_AddSharedAmount
 // Tracker::Add(float): resolve team->player->entry Ident; if back() has the same Ident accumulate, else push_back(Value(x, id)). noalias on the Ident copy ctor/CopyStateFrom lets the Value temp share the Ident slot (frame 0xac). noalias on Buynode lets the Value temp stores sink past the head->prev load.
 struct Pair {
   int lo;

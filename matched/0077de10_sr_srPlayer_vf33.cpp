@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Marks a player who left as abandoned: clears his identity and releases or stops his character.
+// NAME: sr::srPlayer::SetAbandoned
 struct LogObj {
   char pad_0[9];
   char f9;

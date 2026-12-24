@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Translates the name of a value in the AI rules, such as "ammo", "essence" or "hasflag", into its number.
+// NAME: sr::srAI::GetPropertyId
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const wchar_t*, const wchar_t*, unsigned);
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 

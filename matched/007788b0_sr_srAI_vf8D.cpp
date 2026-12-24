@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Forgets opponents that are out of date and works out which players the AI has noticed and whether one of them carries the artifact.
+// NAME: sr::srAI::UpdateTargets
 #define _SECURE_SCL 0
 #include <vector>
 

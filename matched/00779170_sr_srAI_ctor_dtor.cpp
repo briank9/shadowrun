@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the AI of a character and releases its load-out preference and dialogue.
+// NAME: sr::srAI::~srAI
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

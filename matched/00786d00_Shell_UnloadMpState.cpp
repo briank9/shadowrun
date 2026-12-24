@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Leaves the multiplayer menus: stops the searches for matches and unloads the menu state.
+// NAME: sr::srApplication::UnloadShellState
 struct LogObj {
   char pad_0[9];
   char f9;

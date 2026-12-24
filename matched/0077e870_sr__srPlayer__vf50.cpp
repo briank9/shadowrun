@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether the player carries a given weapon.
+// NAME: sr::srPlayer::HasWeapon
 struct Pair { int a, b; Pair(const Pair& p) : a(p.a), b(p.b) {} };
 struct Obj {
   bool Ext(Pair p);

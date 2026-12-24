@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a text with one of the fonts of the HUD, from a place on or centred on it.
+// NAME: sr::HUDWindow::DrawText
 struct Vec2 { float x, y; };
 struct WStr {
     wchar_t* s;

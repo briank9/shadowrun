@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Pays a player the start money once, with the extra amount of his race.
+// NAME: Player_GiveStartMoney
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 void __stdcall Ordinal_5021(unsigned int a, int b, unsigned int c);
 __forceinline unsigned int Enc(unsigned int x, unsigned int k) { return (~x & k) | (~k & x); }

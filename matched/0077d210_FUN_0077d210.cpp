@@ -1,5 +1,7 @@
 // STATUS: MATCH (2-arg allocate overload with own body (ret 8) + element size)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for a number of 96-byte records and throws "bad allocation" when there is none.
+// NAME: Array96_Allocate_0077d210
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

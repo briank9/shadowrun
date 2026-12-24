@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a picture with free corners, texture parts and colours for each corner.
+// NAME: HUDPicture_DrawFree
 struct Vec2 {
     float x, y;
     Vec2() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Destroys a player and releases his notes, dialogue, running ray tests and money value.
+// NAME: sr::srPlayer::~srPlayer
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

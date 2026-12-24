@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Removes a player when the game world shuts down, after it let go of its character if that is asked for.
+// NAME: Player_Shutdown
 struct Handle {
     unsigned value;
     void* Resolve();

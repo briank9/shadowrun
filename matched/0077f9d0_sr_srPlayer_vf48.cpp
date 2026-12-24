@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Lets the player call out to the team (events 0x4a to 0x4e). The line depends on who has the artifact: the player, his team or the enemy.
+// NAME: sr::srPlayer::CallOut_4A
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

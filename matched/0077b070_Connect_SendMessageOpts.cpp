@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a character with an AI at a place in the world, gives both a name and puts them into an encounter, platoon and squad.
+// NAME: AI_SpawnCharacter
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

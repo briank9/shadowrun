@@ -1,4 +1,6 @@
 // STATUS: MATCH (hand-written vector with _Insert_n defined noinline in this file: the compiler then knows &cand does not escape and keeps first/last in ebx/edi across calls)
+// DOES: [AI] Picks a load-out preference for the AI at random, by weight, from those that suit its race and are not in use yet.
+// NAME: AI_ChooseLoadOutPref
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the character a minion belongs to; when it is gone, the current character of its player.
+// NAME: Minion_GetMaster
 struct Obj;
 struct S { Obj* Ext(); };
 struct X { char pad_0[0x11c]; S s; };

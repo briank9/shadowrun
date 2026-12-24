@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: hands the network control of the character over during a running match.
+// NAME: sr::srPlayer::UpdateCharacterControl
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Gives a player a tech and hands it to his character.
+// NAME: Player_AddTech
 struct Manager {
     char pad_0[0x10d];
     bool enabled;

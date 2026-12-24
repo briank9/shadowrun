@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Asks the character of the player a yes or no question about an item; no without a character.
+// NAME: sr::srPlayer::AskCharacter
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Probably: returns half of the vertical angle of view of the camera of the player, or -1 without one.
+// NAME: sr::srPlayer::GetHalfVerticalFov
 struct Properties {
     char pad[0x40];
     float f40;

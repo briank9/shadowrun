@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0078e160
+// DOES: [Core] Copies a range of object handles into new memory and counts the new references.
+// NAME: HandleArray_CopyNew_0078e1e0
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct Obj { int pad[3]; long refs; };

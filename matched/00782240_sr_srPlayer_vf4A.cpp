@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether the player sees a given character for long enough.
+// NAME: sr::srPlayer::IsCharacterSeen
 namespace sr {
 struct Type { bool IsAncestorOf(Type*); };
 extern Type* g_type;

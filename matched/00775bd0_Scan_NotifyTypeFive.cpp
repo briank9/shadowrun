@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Resets how well the AI has noticed those opponents that have reached the state 5.
+// NAME: AI_ResetNoticedTargets
 struct Entry {
     struct Methods {
         void *pad[0x24/4];

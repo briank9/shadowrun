@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Creates the body of a player at the standard place and puts it into the world.
+// NAME: sr::srPlayer::CreateCharacter
 void __stdcall Mem_FreeOrRelease(void*, void*);
 extern void* g_heap;
 

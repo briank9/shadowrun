@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Enters the multiplayer menus: resets the old state and the timeouts and opens the menu data.
+// NAME: sr::srApplication::LoadShellState
 struct LogObj {
   char pad_0[9];
   char f9;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Offers a pressed button to all panels and tells whether one of them used it.
+// NAME: sr::HUDWindow::OnButton
 // FILLER: BB(a) is an if/else of two empty barriers in the loop (no code) that keeps a in edi.
 struct Entry {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

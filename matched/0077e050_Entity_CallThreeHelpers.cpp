@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns a number of the weapon a player carries of a given kind for the buy menu, or 0.
+// NAME: Player_GetOwnedWeaponValue
 struct Res3 { int Call(); };
 struct Res2 { Res3* Lookup(); };
 

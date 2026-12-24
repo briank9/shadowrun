@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a filled rectangle in one colour.
+// NAME: sr::HUDWindow::DrawRectangle
 struct Vec2 {
     float x, y;
     Vec2() {}

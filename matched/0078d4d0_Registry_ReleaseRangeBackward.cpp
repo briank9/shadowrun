@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a range of object handles from the back to the front.
+// NAME: HandleArray_CopyBackward_0078d4d0
 struct Object;
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];

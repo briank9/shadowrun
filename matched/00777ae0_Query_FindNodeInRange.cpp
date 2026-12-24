@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether one of the places in a list is close to the character.
+// NAME: AI_IsNearPlaceInList
 struct Vec3 {
   float x, y, z;
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}

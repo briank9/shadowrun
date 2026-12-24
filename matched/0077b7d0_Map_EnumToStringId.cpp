@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Turns the number of a player statistic into the property id under which Games for Windows LIVE stores it.
+// NAME: LiveStats_GetPropertyId
 // FUNCTION: 0077b7d0
 int Map_EnumToStringId(int e)
 {

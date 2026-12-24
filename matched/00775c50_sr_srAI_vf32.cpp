@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update: in a fight picks the better of its two weapons once a second, and may use the vision tech when it has lost sight of its target.
+// NAME: sr::srAI::UpdateCombat
 // sr::srAI::vf32: runs the MoverAI update, refreshes a timestamp, then (when not busy) updates the range target
 // and ticks timer 0xe when the slot list has id 0xe and the current target is not over the 0.20000000298023224 threshold.
 struct Slots { bool Slots_FindMatchingId(const int* id); };   // 0x952b20

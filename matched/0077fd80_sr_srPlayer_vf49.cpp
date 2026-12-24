@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Lets the player call out to the team (events 0x4f to 0x53). The line depends on who has the artifact: the player, his team or the enemy.
+// NAME: sr::srPlayer::CallOut_4F
 struct WString {
     wchar_t* data;
     void Assign(const wchar_t*);

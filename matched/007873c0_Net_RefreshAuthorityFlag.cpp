@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Checks again whether this machine is the server and tells the object manager.
+// NAME: Net_RefreshAuthority
 struct Network {
     char pad[0x68];
     int state;

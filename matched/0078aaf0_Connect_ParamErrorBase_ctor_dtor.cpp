@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the texture of a HUD picture and works out its size and the part of the texture to show.
+// NAME: HUDPicture_Load
 #include <math.h>
 #pragma intrinsic(fabs)
 

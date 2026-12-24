@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Checks every half second whether the player can see the artifact or the character that carries it.
+// NAME: Player_UpdateArtifactVisible
 struct Vec3 {
   float x, y, z;
   Vec3() {}

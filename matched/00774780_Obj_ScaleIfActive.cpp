@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets the squad of the AI change the weight of a wish, so that the orders of the group count.
+// NAME: AI_ApplySquadWeight
 struct Obj {
   float ApplyChainedFloat(void* t, int a, float f, int c);
 };

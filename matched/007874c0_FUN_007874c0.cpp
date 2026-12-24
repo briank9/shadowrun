@@ -1,4 +1,6 @@
 // STATUS: MATCH (ctor takes unsigned short v stored at +0x68 without DyconetConnectionIdentifier or enabled/status fields)
+// DOES: [Network] Creates the message that asks another machine for the state of its match.
+// NAME: StatusRequestMessage_Construct
 namespace Netlib {
 extern int g_messageType;
 

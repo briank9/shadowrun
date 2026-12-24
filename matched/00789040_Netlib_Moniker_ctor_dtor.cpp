@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts an own match on this machine as the server with the standard settings.
+// NAME: sr::srApplication::HostSessionDefault
 #pragma pack(push, 2)
 struct Addr10 { char b; char pad[9]; Addr10() { b = 1; } };
 struct Addr18 { char b; char pad[17]; Addr18() { b = 1; } };

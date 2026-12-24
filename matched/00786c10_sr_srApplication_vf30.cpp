@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes in the log that the player leaves the game and ends the network connection to it.
+// NAME: sr::srApplication::LeaveGame
 void __cdecl Net_LockEnter();             // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH (/MD for the memmove_s IAT call; no align(8) on CacheIter: the and esp,-8 comes from the __int64 compare and frees ebp; plain HandleEntry copy with volatile e; end() read before begin())
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Starts new notes about all other characters in the world, none of them seen yet.
+// NAME: Player_ResetSeenCharacters
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

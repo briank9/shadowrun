@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Fills a drawing order for a ring or part of a ring, as used by the crosshair.
+// NAME: HUDDraw_SetRing
 struct Pair8 { int a, b; };
 struct Quat { float x, y, z, w;
   Quat& operator=(const Quat& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };

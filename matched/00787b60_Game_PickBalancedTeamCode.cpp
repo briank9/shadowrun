@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Counts which match size the players in the session accept and returns the most popular one: 8, 12 or 16 players.
+// NAME: Session_ChooseMatchSize
 namespace Netlib { struct User { virtual ~User(); }; }
 namespace PCNetwork { struct GameUser : Netlib::User { char pad[0x1d8]; unsigned teams; }; }
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets a range of object handles to the same object.
+// NAME: HandleArray_Fill_0078e050
 struct Object;
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];

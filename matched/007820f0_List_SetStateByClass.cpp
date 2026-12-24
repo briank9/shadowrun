@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Marks a character as shown by the enhanced vision tech, with the time and whether it is near enough.
+// NAME: Player_MarkSeenByVision
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

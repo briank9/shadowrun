@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Puts the character of a player at a given place, facing a given way.
+// NAME: Player_SetPose
 // Wrap_004f11a0: build a rotation from euler angles plus a position, then hand it to the handle's object (vslot 37).
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Xform {

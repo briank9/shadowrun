@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the motion variant of the AI, its own way to move, and gives it to the character.
+// NAME: sr::srAI::LoadMotionVariant
 // sr::srAI::vf3E: base MoverAI::vf3E, resolve owner handle, load resource id into target+0xe08 and this+0x448.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;

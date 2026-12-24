@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Notes which weapons and items the character carries, to give them back in the next life or round.
+// NAME: sr::srPlayer::SaveEquipment
 #include <new>
 struct AllocDesc { int heap; };
 extern AllocDesc g_allocDesc;

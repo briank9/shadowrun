@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a picture with four free corners in one colour.
+// NAME: HUDPicture_DrawCorners
 struct Vec2 {
     float x, y;
 };

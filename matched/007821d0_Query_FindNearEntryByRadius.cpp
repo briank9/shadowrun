@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether a character the player sees is within a given distance.
+// NAME: Player_SeesCharacterWithin
 struct Entry {
     bool enabled;
     char pad_1[0x2c - 1];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Takes a magic away from a player and his character.
+// NAME: Player_RemoveMagic
 struct GameState { char pad[0x10d]; bool active; };
 extern GameState *g_state;
 struct Owner { void Clear(int); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Steers the AI along its path for one step and checks the area ahead.
+// NAME: sr::srAI::UpdateMovement
 struct Guard {
     bool TryEnter();
     void Leave();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns how much money a player earned or lost for one kind of reason, or the total; used for the scoreboard.
+// NAME: Player_GetMoneyByReason
 struct Stats {
     char pad_0[0x484];
     int f484;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an enemy of the AI carries the artifact.
+// NAME: sr::srAI::IsArtifactCarriedByEnemy
 namespace sr {
 struct Group { bool Contains(void*); };
 struct User {

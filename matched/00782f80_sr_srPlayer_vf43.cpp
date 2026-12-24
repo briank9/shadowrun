@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Works out which characters the player sees: tests one after the other with rays from the camera and updates its notes.
+// NAME: sr::srPlayer::UpdateSeenCharacters
 #define _SECURE_SCL 0
 #define protected public
 #include <vector>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes a player out of the game and tells the other machines about it.
+// NAME: sr::srPlayer::Remove
 // gaia::MoverAI::vf7F: this->stimulus = new AIStimulus(this) (0x68 bytes, class operator new throws bad_alloc).
 namespace std {
 class exception {

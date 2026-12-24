@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out how many players, from 6 to 16, the bandwidth of this machine can serve.
+// NAME: sr::srApplication::GetMaxPlayersForBandwidth
 // sr::srApplication: pick a player/slot count from the connection bandwidth (kbps buckets), capped below by the
 // current session user count when the session is in state 7.
 struct NetSystem {

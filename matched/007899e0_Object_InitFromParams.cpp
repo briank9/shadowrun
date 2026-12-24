@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Fills a drawing order for a picture with four corners, a colour per corner and its part of the texture.
+// NAME: HUDDraw_SetPicture
 struct V8 { float f[8]; };
 struct M16 { float m[16]; };
 struct NodeRef { int h; void Assign(int v); };

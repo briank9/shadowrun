@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Tells whether the crosshair is shown.
+// NAME: sr::HUDWindow::IsReticleVisible
 struct Obj {
   char pad_0[0xc];
   bool f;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of lists of 8-byte records, unless both are the same.
+// NAME: NestedArray8_Copy
 // Vec_AssignArrayOfPairs: Array<Array<E8>>::operator=(const&) - self-check, resize outer array of 8-byte inner
 // arrays and copy-assign every inner array (inline Array<E8>::operator=). Sister of 00784860.
 struct AllocDesc { int x; };

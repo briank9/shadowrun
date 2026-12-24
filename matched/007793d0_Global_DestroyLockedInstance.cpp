@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Removes the class data of the AI when the game shuts down.
+// NAME: sr::srAI::UnregisterClass
 struct Section;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(Section *);
 extern Section lock;

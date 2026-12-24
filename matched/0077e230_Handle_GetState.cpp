@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether the character of the player is alive; no without a character.
+// NAME: Player_IsAlive
 struct S1c { int Get(); };
 struct Obj {
   bool Check(int v);

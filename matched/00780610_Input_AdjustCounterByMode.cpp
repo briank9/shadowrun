@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Changes the money of a player, never below zero, and adds the amount to the statistics for its reason.
+// NAME: Player_AddMoney
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 void __stdcall Ordinal_5021(unsigned int a, int b, unsigned int c);
 __forceinline unsigned int Enc(unsigned int x, unsigned int k) { return (~x & k) | (~k & x); }

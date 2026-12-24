@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads a load-out preference (which weapons, magic and behaviours an AI likes) by its resource id.
+// NAME: LoadOutPref_Load
 // Connect::ParamErrorBase::ctor_dtor (0x777c60): loads an object from a resource id with an error-log local
 // (ErrorLog, see 005d75d0); on success stores the id in the object, otherwise dumps the log and returns 0.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

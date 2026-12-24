@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Uses what is in a quick slot: tech, magic or a thrown item.
+// NAME: Player_UseQuickSlot
 struct V3 { float x, y, z; };
 extern const float g_fltMax;
 struct Sub { int Get(); };   // 0x6fd750

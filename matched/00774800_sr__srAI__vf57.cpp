@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a value of the squad the AI belongs to, or 0 without a squad.
+// NAME: sr::srAI::GetSquadValue
 struct Obj {
   virtual void v0();
   virtual void v1();

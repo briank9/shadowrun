@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts an own match on this machine as the server.
+// NAME: sr::srApplication::HostSession
 struct WS {
   char* s;
   WS() : s(0) {}
