@@ -4340,3 +4340,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 00ae7cf0: the slots are right but the frame is 0x30 too big; the covariance matrix should share a slot with the rotation, and every form that shares it swaps the old slots back.
 - 00b24d00 and 00b20630 have the same open problem (reload order in the collect loops); a fix for one probably fixes both.
 - Tried without success: 00bef750 (about 5,000 forms; rows 62 and 168/171 always flip together), 00b06c60 (about 1,200), 00b18ab0 (the same 6 rows in every form).
+
+## LESSONS: MID-SIZE HAVOK FUNCTIONS, SECOND GROUP (Dec 24; 00a449c0, 00a443b0, 00ad50d0 -> 100% without filler, 00b117e0 96.1 -> 100% with 1 filler)
+- Parentheses around a single product change the x87 order. Search them together with the accessor form and the operand order, separately for each inlined copy (00b117e0).
+- Real inline members with `const&` parameters, or small accessors, can fix dead stores, frame size and registers without filler: pose flags in 00a449c0 and 00a443b0, an `end()` accessor on the island in 00ad50d0 (it replaced an old `if (0)` trick).
+- Read the constcheck.py result before installing: 00b117e0 scored 100% with 1.2 where the game has 1.2f.
+- Still open, do not start without a new idea (what was tried is in matched/scratch/hard_havok5/notes.md):
+  - 00c1bb70 97.0%: order of 5 sums and 5 products. 00bc4cc0 96.6%: SSE2 roles in the matrix product. 00bc3110 96.0%: loop counter in ecx, the original uses eax.
+  - 00bbe940 93.7%: order around the line's end point. 00ad9c60 92.6%: sector load around the constructor, one extra stack slot. 00bb2518 89.0%: registers in the corner scaling.
+  - 00b2a620 87.6%: `second = 1` is stored too early. 00aa98b0 83.4%: the agents branch sits after the shared end of the function. 00b194f0 79.1%: both motion addresses are computed early in ecx/edx.
