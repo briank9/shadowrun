@@ -93,6 +93,10 @@ def main():
         only = {os.path.normpath(l.strip()).replace(os.sep, '/') for l in open(lst) if l.strip()}
     old = load_status()
     files = sorted(glob.glob(os.path.join(ROOT, 'matched/*.cpp')) + glob.glob(os.path.join(ROOT, 'matched/*.c')))
+    # files kept for reference whose address is no longer a function of its own (it was the middle of another one)
+    known = {r['address'].lower() for r in csv.DictReader(open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t')}
+    files = [p for p in files if os.path.basename(p)[:8].lower() in known
+             or not open(p, errors='replace').read(60).startswith('// OLD VERSION')]
     # many files to (re)score: compile them ~30 per cl call with check_many (check.py's own scoring, verified
     # identical to check.py); SR_BATCH=0 turns this off
     def _rel(p):
