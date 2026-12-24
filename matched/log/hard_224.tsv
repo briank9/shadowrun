@@ -1,0 +1,1 @@
+00ad43a0	54.8	5	/O2 /Gy /GS-	unchanged: RTM identical; removing the file's no-code knobs drops to 23.2; /EHsc 8.4, SSE2 6.3; structure matches original (buffer retry loop decoded), left is register/slot choice

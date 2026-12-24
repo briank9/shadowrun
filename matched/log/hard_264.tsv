@@ -1,0 +1,1 @@
+00ae3db0	85.2	22	RTM /O2 /Gy	rewrite 11.3->85.2: Householder tridiagonal + implicit QL (Eberly style), exact size; left: frame and esp,-8/0x5c vs -16/0x64 so all slots 8 low (Tri struct / hkVector4 scale / column copy tried); knobs best 89.0 only with J_ filler, not applied

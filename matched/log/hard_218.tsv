@@ -1,0 +1,1 @@
+00ae16a0	69.6	460	RTM /O2 /Gy /GS-	24.4->69.6: real // COMPILER: RTM line + no empty hkVector4/hkMatrix3 ctors (insn 96.6%), A/B helpers split with hkReal r = s in mul4A and tt copy in setInterpolate4B, size now exact; left: x87 order of 1st component in setInterpolate4/mul4/setMul4 (300-variant random search no gain)
