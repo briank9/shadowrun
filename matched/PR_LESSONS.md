@@ -4,6 +4,16 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2681: Improve 3 large Havok functions (3 hard batches and a follow-up)
+
+- The marked asm timer instead of `__rdtsc` fixed the frame of 00b69fb0 at once (0x604 -> 0x564).
+- Scaled-vector helpers: `const hkReal& rs = s; const double r = rs;` gives `fstp [t]; fld [t]; fld [x]; fmul st,st(1)`; without the reference the store is folded away.
+- Named `const double` components fix cross, rotate and normalize in 00b69fb0 (load order follows declaration order); in 00b13700 the same change everywhere made things worse, so test each site separately.
+- A transform with its own slot at the end of the frame -> declare it at function scope (00b13700, 0x4a4 -> exactly 0x4e4).
+- `mov edi, ecx` at a loop entry can mean the flag was copied into a new local.
+- A scalar min needs the limit as double for the compare and as float for the store: `fld st(0); fld [d]; fcomp st(1)`.
+- `(flags & MASK) == 0` gives `test; js`, `>= 0` gives `cmp; jl`.
+
 ## PR 2680: Improve 3 Havok functions, clean 00b6fef0 (5 hard batches and follow-ups)
 
 - Let the Havok math helpers take and return `hkSimdReal` by value (`setMul4`, `lengthInverse3`, `lengthSquared3`, `dot3`, the parameter of `sqrtInverse`), and `set` take const references: 00b2eb10 from 50 to 64, and no filler needed in 00b6fef0.
