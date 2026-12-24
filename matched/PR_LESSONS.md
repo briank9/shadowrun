@@ -4,6 +4,27 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2674: Match 9 functions, improve 1 (19 hard batches)
+
+- An unrotated loop with a byte-offset counter and `begin` hoisted out -> a real `std::vector` (`_SECURE_SCL 0`, `/MD`): `for (int i = 0; i < (int)v.size(); ++i) v[i]`.
+- Constructor constants held in registers (`mov eax,3`) -> the member's own constructor sets the value and the derived body sets it again. Vtable first with a zero register above it -> a novtable base with zeroed members (0061a9a0, 006461a0).
+- A store between `test` and `je` -> write it separately in both paths, not once before the `if`.
+- Arguments in xmm registers -> a `static __declspec(noinline)` function with small callers in the same file, and `// FUNCTION: <addr> <mangled name>` (006e70c0).
+- A tail `jmp eax` after the stack teardown -> the virtual and its wrapper both take a stack argument that is passed through (00571850).
+- Bit set/clear -> a small `{int byte; unsigned char bit;}` built from the id, `1 << p.bit` in each arm; a `const unsigned&` to the byte index declared before the base pointer fixes the index/base order (004eafd0).
+- Swapped register pairs -> one result variable (`int r = 1; ... r = 0; return r;`) instead of separate returns, or the test result in a named `bool` (008736b0, 004509b0).
+- `mov eax,[ecx]; mov ecx,[ecx+4]; ret` -> a volatile read of an 8-byte entry that returns only the first field (0046b820).
+
+## PR 2673: Match 8 functions, improve 5 (20 hard batches)
+
+- A 1310 file without a `// FLAGS: /O2 /Gy` line is compiled with the wrong flags: adding it moved the new source of 00991c00 from 37 to 97.6.
+- Result variable on the stack and an import pointer in its register -> give every switch case its own end code and `return`, and put the else branch after the `if` (009bdaf0, 8 -> 100).
+- An output pointer that must stay in its own argument slot -> copy it to a local in the caller and pass that local to the inline helper as `short*&` (009d87c0, 7 -> 98); computing the read pointer before the first store gave the rest.
+- Scratch registers wrong at `X(this->Vf(a), b, c)` -> check which call the pushes belong to; look at the `ret N` of the next callee (009b6200).
+- `mov ecx,esi` copy of a list end, or `mov eax,ecx` before `rep movsd` -> a named local (`e = arr.End()`, `uSize = sizeof(...)`) (009c5ae0, 009bbc20).
+- cmov in cl 13.10: `n = a; if (a >= z) n = z;` gives `cmovae`; a ternary into another variable gives `jb` + `mov`.
+- Copy the class and helper forms of a matched function with the same body first (009905f0, 0099a2a0, 009c4a70, 0098bb70), including `Iterator` returned by value.
+
 ## PR 2672: Match 0093ae50 and 00669dd0, 2 new files, improve 2 (5 hard batches and a follow-up)
 
 - A lazy static log pointer checked twice around a lock must be `static T* volatile` (or a volatile global), read inside a `__forceinline` accessor: this alone finished two near misses. It keeps dead stores of other locals, reloads escaped locals and corrects slot sharing (0093ae50, 00669dd0).

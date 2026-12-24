@@ -1498,3 +1498,24 @@ hard_1496	00a67d20	Havok::hk_00a67d20	849	27.4%, improved from 26.9, 2 tries; al
 hard_1497	00a7f180	Havok::hk_00a7f180	572	98.3%, 1 tries; same length and slots; left: two products of the y row of the vertex transform have their operands reversed (as in 00a7e430, 00a7ebe0)
 hard_1498	00aa3080	Havok::hk_00aa3080	800	23.8%, 2 tries; switch, u16 reader that advances the pointer, bit buffer through a reference; ebx/ebp choice in the loops differs
 hard_1499	00a62150	Havok::MeshShape::vf06	376	24.1%, 4 tries; hkMeshShape::getAabb; register allocation differs (orig: part/t reloaded into eax/esi, zero re-made per inner loop, out kept in edx)
+hard_1500	00991c00	Wwise::Audio_RemoveMatchingEvents	422	97.6%, improved from 18.2, 5 tries; same size and instructions; in both loops the id passed to Unreg goes through ecx, the original uses eax)
+hard_1501	005f9470	Geom_BuildBasisFromPoints	814	84.6%, improved from 76.4, 5 tries; structure, frame and branches match; left: scheduling and xmm registers of the x product sum
+hard_1502	00997e10	Wwise::Bank_Unload	468	74.3%, improved from 18.6, 4 tries; 470/468B, 11 rows: list length in eax instead of edx, id loaded into eax and copied to edi, one loop-alignment nop)
+hard_1503	009e3590	Wwise_FUN_009e3590	81	70.7%, improved from 70.4, 5 tries; partial (82/81B; one instruction differs: the last minimum uses a jump and a move, the original a cmovae)
+hard_1504	009f7f80	Wwise_FUN_009f7f80	81	70.7%, improved from 70.4, 5 tries; partial (82/81B; one instruction differs: the last minimum uses a jump and a move, the original a cmovae)
+hard_1505	00a06f70	Wwise_FUN_00a06f70	81	70.7%, improved from 70.4, 5 tries; partial (82/81B; one instruction differs: the last minimum uses a jump and a move, the original a cmovae)
+hard_1506	009d3650	Wwise::Audio_ComputeRoundedPowState	107	94.4%, 4 tries
+hard_1507	009994c0	Wwise::Str_SetOwnedWide	178	89.9%, 4 tries
+hard_1508	009d21a0	Wwise::RingBuf_ComputeAvailable	137	88.3%, 4 tries
+hard_1509	0060b700	Havok_FUN_0060b700	44	77.3%, 4 tries; vptr-first ctor; constant register order and store order still differ
+hard_1510	0074b650	Profile_InitGenericDefaults	789	71.5%, 4 tries; same calls, frame and loops, constant 1 in ebx as in the original; left: one extra compare in the first array copy, order of the field stores, ecx/edx roles
+hard_1511	00a0f050	Wwise_FUN_00a0f050	19	10.5%, 4 tries
+hard_1512	009c9400	Wwise::Scene_FindOwnerOfTarget	121	96.7%, 5 tries
+hard_1513	00581820	Param_RegisterDescriptor	732	94.4%, 5 tries; score with tools/match/ltcg.py) this/new-object esi/edi swapped; state -1 store scheduled before the WS reload
+hard_1514	008201b0	sr::State_Evade::vf32	604	91.2%, 5 tries; 604/604 bytes. Left: one push edi sits after the local static guard instead of before Lookup
+hard_1515	00490fe0	Generic::TextLogger::vf01	507	86.5%, 5 tries; inner pop loop rotated (Enter+size test duplicated at the bottom); unrotated forms (Next()/hkBool, scratch big_1994_tl_v6/v7) keep 0 in ebx or cache LeaveCriticalSection in ebp
+hard_1516	00554760	Mat4_MultiplyTransformPair	1031	85.2%, 5 tries; 1031 bytes, frame matches; SSE2 xmm register roles/scheduling differ (accessor form per product element searched, all natural)
+hard_1517	004b5ca0	Hash_RotateSumBytes	72	43.8%, 5 tries
+hard_1518	00461880	Table_FindSlotIndex	30	18.9%, 5 tries; as listed (30 bytes); 100% over the real 159 bytes, see NOTE
+hard_1519	0046189e	Table_FindEntryIndex	129	8.5%, 5 tries; function was split at 0046189e after the key check in 00461880, includes full entry
+hard_1520	00891640	Obj_UpdateAttackState	896	83.1%, 6 tries; full length; only the two-instruction block amount = 1 sits before the empty-budget branch instead of after it
