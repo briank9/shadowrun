@@ -1,4 +1,5 @@
 // STATUS: 83.8% 1031 bytes, frame matches; SSE2 xmm register roles/scheduling differ (leaf form per product element searched greedily: elems 1,5 use operator()(i,j))
+// DOES: [Math] Looks up two 4x3 transforms for a context, multiplies them through a temporary and writes the product to the output matrix.
 struct Matrix {
     float m[4][3];
     Matrix() {}

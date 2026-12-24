@@ -1,4 +1,6 @@
 // STATUS: 73.4% GetCost takes (const unsigned& id, const Src* const& src) -> right length; still this/src esi<->edi swapped, id hoisted to ebp at entry (orig reloads it per call path), vcall paths merged A+B instead of B+C
+// DOES: [AI] A* search: works out the cost of a node from its parent, and unless the node is already in the open set, allocates a search node with its costs and parent and inserts it.
+// NAME: gaia::AIUtil_AStar::Push
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // gaia::AIUtil_AStar open-list insert: cost = vf2(id, from, ref, &w, k); if id not yet in maps[k], build a node,
 // insert it into the cost-sorted open list (dropping it if the id is already queued) and record id in maps[k].

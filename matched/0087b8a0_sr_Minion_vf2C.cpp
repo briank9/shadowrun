@@ -1,4 +1,5 @@
 // STATUS: 80.1% length exact (397); this/node/zero registers differ (ebx/edi/esi, original edi/esi/ebx), handle reloaded through eax instead of ebp
+// DOES: [Gameplay] After the base class handling, removes and frees the entries of the minion's two lists whose handle resolves to the given object; the first list also reports the entry's id to the owner.
 // p is a volatile re-read of the address-taken key k: that keeps p in ebp and spills self as in the original.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

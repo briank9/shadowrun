@@ -4067,3 +4067,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `[eax+ecx]` against `[ecx+eax]` -> `int p2 = p1 + 1;` between two separate `if (...) break;` lines (00ab92e0).
 - `add edi,7` between two 16-bit reads -> `a = ...; commands += 7; b = commands[-2]...`; shape pointer loaded in another order than the key -> named `const hkpShape* shape` before `getContainer()` (00b15a80).
 - OPEN: 00c09730, 00bef750, 00b18ab0, 00b45780, 00c09dc0, 00bbe940, 00b15a80, see matched/scratch/hard_x87d/notes.md.
+
+## LESSONS: 72-90% GROUP (Dec 24; 0048a0c0 83.8, 00822a00, 008d0830, 00886960 -> 100%, 0069da20 84.6 -> 99.2%)
+- Low score with the right shape -> check field offsets first (0048a0c0: the owner id is at 0x1c, not 0x18). Swapped load order of call arguments -> read one argument through an inline getter; `throw()` on the String constructor.
+- A folded stack-slot address -> construct the vector with placement new inside the call argument (00822a00).
+- OPEN: 00866d50 and 0087b8a0 share one problem (handle taken through a copy or through the original variable), see matched/scratch/hard_mid3/notes.md.

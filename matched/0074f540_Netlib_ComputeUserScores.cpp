@@ -1,4 +1,5 @@
 // STATUS: 89.7%
+// DOES: [Networking] Scores the candidate entries, weighting down recently used ones from the history, sorts them, and picks one at random from a score group near the top; returns its id, or 0 when the score is zero.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

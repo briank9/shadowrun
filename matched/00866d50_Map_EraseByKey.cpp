@@ -1,5 +1,5 @@
-// STATUS: 72.2% this=ebx is right now; left: key stays in ebp in ours, original compares it from memory and loads the item pointer into ebp
-// NOTE: Tn(*i) (x ? x : x) is a no-code knob.
+// STATUS: 84.8% list iterator is in esi (original edx) and the handle chain registers follow. A volatile copy of the item pointer read back through out->handle gives the original instructions with callee-saved registers rotated (50% by bytes, matched/scratch/hard_mid3/x66g.cpp)
+// DOES: [Gameplay] Finds the list item whose handle resolves to the given object, removes and frees it, and, unless another item shares its id, clears the current id and tells the owner's target that the id is gone.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -35,6 +35,7 @@ template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -73,20 +74,17 @@ struct Owner {
 __forceinline Obj* ResolveP(HandleEntry* p, Item*& in, Item*& out) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  out = in;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = out->handle; e.tag = t;
+  volatile HandleEntry e; e.obj = o; out = *(Item* const volatile*)&in; e.tag = t; unsigned hh = in->handle;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
+  if (a == b) return e.obj; return 0;
 }
 // FUNCTION: 00866d50
 void Owner::EraseByKey(Obj* key) {
   Target* t = (Target*)Resolve(&g_HandleTable[handle & 0xffff], handle);
   for (L::iterator i = list.begin(); i != list.end(); ++i) {
-    Item* it = Tn(*i); Item* p;
-    if (ResolveP(&g_HandleTable[it->handle & 0xffff], it, p) == key) {
+    Item* v = *i; Item* it = v; Item* p;
+    if (ResolveP(&g_HandleTable[v->handle & 0xffff], it, p) == key) {
       int x = p->x;
       list.remove(it);
       Mem_FreeOrRelease(p, DAT_011e86d8);

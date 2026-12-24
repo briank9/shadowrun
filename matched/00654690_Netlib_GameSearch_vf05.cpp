@@ -1,4 +1,5 @@
 // STATUS: 72.9% only one instruction differs (cmp word [count], bx instead of cmp word [count], 0 before the property loop), which shifts the bytes behind it by one
+// DOES: [Networking] Runs the Xbox Live session search: asks for the needed buffer size, allocates it, starts the search, and logs the procedure and each search property; cancels when the search cannot start.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

@@ -1,4 +1,5 @@
 // STATUS: 84.5% - unneeded volatile removed; improved from 83.0% (dead Pad x2 after vf16); frame/length match, Guard register alloc & SSE2 scheduling differ
+// DOES: [Gameplay] Each update of the hearing tech, looks through all registered objects for moving actors other than the owner within its radius, works out their direction from the owner, and adds them to the owner's detection table when not there yet.
 __forceinline float Pad(float a) { float q = a; return q; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

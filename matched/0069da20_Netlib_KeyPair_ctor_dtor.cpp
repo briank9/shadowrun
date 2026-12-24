@@ -1,4 +1,6 @@
-// STATUS: 84.6% /GS shadow-copy slots of a1/a3 swapped (orig a1,one,a3), and the 9-arg vcall starts its scratch registers at eax instead of ecx, which also moves the scheduling around the Tag(1) temp
+// STATUS: 99.2% every instruction right; left: slots of the two saved parameters and the constant 1 rotated (orig third parameter, constant, first parameter), same as 0069dd10
+// DOES: [Network] Joins as a party client by name: looks the class name up in the class table, copies its address and key, logs the start, makes a random connection identifier and starts the network layer; returns 0x3ee when already running or not found, otherwise 0x3ec.
+// NAME: Netlib::Network::StartAsPartyClient
 // Adept::Network: start up as party client: look up the named class, copy its address/key, then start the
 // network with a fresh random DyconetConnectionIdentifier.
 void LogLock();     // 0x471d60
@@ -31,7 +33,7 @@ __forceinline LogChannel* GetPartyChannel(LogChannel* ch)
     return ch;
 }
 
-struct Sing { short a; short b; const char* f4; };
+struct Sing { short a; short b; const char* f4; const char* N() const { return f4; } };
 Sing* Singleton_GetLazy();                   // 0x632250
 
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
@@ -47,6 +49,7 @@ struct DyconetIdData {
     DyconetIdData() { m_str[0] = 0; }
 };
 struct DyconetConnectionIdentifier : DyconetIdData {
+    void Gen() { m_id.GenerateNonZero(); m_str[0] = 0; }
     virtual int ToString();
 };
 struct DyconetIdentifier : DyconetIdData {
@@ -120,11 +123,10 @@ struct NetSvc {
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
     virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
-    virtual void Start(void* a1, int* a2, int* one, void* a3, Tag t, NetworkTrunkPortAddress* addr, Key* key,
+    virtual int Start(void* a1, int* a2, const int& one, void* a3, Tag t, NetworkTrunkPortAddress* addr, Key* key,
                        int flag, DyconetConnectionIdentifier* id);
 };
-struct NetBlob { int vt; };
-extern NetBlob g_netSvc;                     // 0x1940160
+extern NetSvc g_netSvc; inline NetSvc& Svc() { return g_netSvc; }                     // 0x1940160
 
 namespace Adept {
 struct Network {
@@ -138,7 +140,6 @@ int Network::StartAsPartyClient(void* a1, int* a2, void* a3, const char* name)
 {
     PartyAddr pa;
     Key key;
-    int one;
     if (*a2 == 1)
         return 0x3ee;
     {
@@ -152,12 +153,10 @@ int Network::StartAsPartyClient(void* a1, int* a2, void* a3, const char* name)
     }
     LogChannel* ch = GetPartyChannel(g_partyCh);
     if (ch->Enabled())
-        Log_FormatMessage(ch, "%s starting up as party client", Singleton_GetLazy()->f4);
+        Log_FormatMessage(ch, "%s starting up as party client", Singleton_GetLazy()->N());
     DyconetConnectionIdentifier id;
-    id.m_id.GenerateNonZero();
-    id.m_str[0] = 0;
-    one = 1;
-    ((NetSvc*)(void*)&g_netSvc)->Start(a1, a2, &one, a3, Tag(1), &pa.addr, &key, 1, &id);
+    id.m_id.GenerateNonZero(); id.m_str[0] = 0;
+    Svc().Start(a1, a2, 1, a3, Tag(1), &pa.addr, &key, 1, &id);
     return 0x3ec;
 }
 }

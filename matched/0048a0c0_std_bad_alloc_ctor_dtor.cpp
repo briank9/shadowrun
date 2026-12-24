@@ -1,4 +1,6 @@
-// STATUS: 83.8%
+// STATUS: MATCH
+// DOES: [IO] Creates a resource object for a file name, writes its name, owner, target and manager to the "resource" log when that log is on, and registers it with its resource manager for the given target.
+// NAME: Resource_Create
 namespace std {
 class exception {
 public:
@@ -22,12 +24,12 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 extern void* DAT_01268e30;
 
-struct String {
+struct NameStr {
     char* s;
-    String(const char* p);                 // 0x467360
+    NameStr(const char* p) throw();         // 0x467360
     static void Free(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
     long* Rc() const { return (long*)(s - 4); }
-    ~String() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } }
+    ~NameStr() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } }
 };
 
 struct LogObj {
@@ -55,12 +57,12 @@ struct LogSlot {
         return false;
     }
     LogStream* Begin(unsigned id);                   // 0x472250
-    void WriteStr(LogStream* s, const String* ps);   // 0x472220
+    void WriteStr(LogStream* s, const NameStr* ps);   // 0x472220
     void End(LogStream* s);                          // 0x4721c0
     void WriteInt(LogStream* s, int v);              // 0x471e30
 };
 
-__forceinline void Emit(LogSlot* q, const String* n, int m, int o, int v)
+__forceinline void Emit(LogSlot* q, const NameStr* n, int m, int o, int v)
 {
     LogStream* s = 0;
     if (q->Enabled()) {
@@ -81,6 +83,7 @@ void __stdcall CritSection_ReleaseRef();
 extern LogSlot* g_resLog;
 
 struct Target { char pad_0[0x18]; int id; };
+inline Target* Get(Target** t) { return *t; }
 
 namespace IO { struct Resource; }
 struct ResMgr {
@@ -88,7 +91,7 @@ struct ResMgr {
 };
 
 namespace IO {
-struct Owner { char pad_0[0x18]; int id; };
+struct Owner { char pad_0[0x1c]; int id; };
 struct Resource {
     static void* operator new(unsigned size) {
         void* p = Mem_AllocWithTlsHeap(size, DAT_01268e30);
@@ -116,8 +119,8 @@ void Resource_Create(const char* name, Target** t)
         CritSection_ReleaseRef();
     }
     if (g_resLog->Enabled()) {
-        String n(r->name);
-        Emit(g_resLog, &n, (int)r->mgr, r->owner->id, (*t)->id);
+        NameStr n(r->name);
+        Emit(g_resLog, &n, (int)r->mgr, r->owner->id, Get(t)->id);
     }
     r->mgr->Register(r, t);
 }

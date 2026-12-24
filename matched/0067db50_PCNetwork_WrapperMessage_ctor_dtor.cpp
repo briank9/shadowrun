@@ -1,4 +1,6 @@
 // STATUS: 74.8% scratch regs one step off at the type byte (movzx ecx vs eax, push 1 order) and the msg ctor arg setup; volatile g read at the ctor call helps a little
+// DOES: [Networking] Logs a packet when logging is on, counts its size and type in the network statistics, and sends it on the owner's peer channel when forced or when the channel is idle for more than half a second.
+// NAME: Sender::SendPacket
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // 0x11e86d8
 
