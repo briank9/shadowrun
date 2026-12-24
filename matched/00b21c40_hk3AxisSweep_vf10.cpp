@@ -1,7 +1,7 @@
-// STATUS: PARTIAL (60.6%)
-// FLAGS: /O2 /Gy /GS-
+// STATUS: PARTIAL (61.2%)
 // NAME: hkp3AxisSweep::castRay
 // DOES: [Physics] Casts a bundle of rays from one start point through the collision broad phase to find which objects they could hit.
+// FLAGS: /O2 /Gy /GS-
 // NOTE: open: spill slots and pointer reloads of the start-position loop, creation order of the four node pointers,
 // NOTE: one extra x87 copy of the scaled direction in the axis setup, one register in the end-point walk.
 #include <math.h>
@@ -24,7 +24,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4(const hkVector4& a) { for (int i = 0; i < 4; i++) (*this)(i) *= a(i); }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = hkMath::min2(a.x, b.x); y = hkMath::min2(a.y, b.y); z = hkMath::min2(a.z, b.z); w = hkMath::min2(a.w, b.w); }
     __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = hkMath::max2(a.x, b.x); y = hkMath::max2(a.y, b.y); z = hkMath::max2(a.z, b.z); w = hkMath::max2(a.w, b.w); }
@@ -169,8 +169,8 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
         }
     }
 
-    bits[0] = 0x88; int numNodes = m_numNodes;
-    hkBroadPhaseCastCollector* collector = collectorBase;
+    bits[0] = 0x88;
+    hkBroadPhaseCastCollector* collector = collectorBase; int numNodes = m_numNodes;
     for (int c = 0; c < input.m_numCasts; c++, collector = hkAddByteOffset(collector, collectorStriding))
     {
         hkReal earlyOut = earlyOuts[c];

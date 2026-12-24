@@ -1,0 +1,1 @@
+005535c0	52.4	2733	394	/O2 /Gy /EHsc /arch:SSE2	unchanged: naming the y factor before the x factor of each product and one uniform helper form fixes the load order (142 instead of 221 wrong rows) but scores lower (28.8), kept as matched/scratch/hard_446_142rows.cpp

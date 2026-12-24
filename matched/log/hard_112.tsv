@@ -1,0 +1,1 @@
+00b21c40	61.2	352	311	/O2 /Gy /GS-	improved from 60.6%: mul4 as an index loop, collector set before the node count; left: the start position is reread in the walk loop, order of the four node pointers, x87 copies of the scaled direction, scratch registers in the end point loop
