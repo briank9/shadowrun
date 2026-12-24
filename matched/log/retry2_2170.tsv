@@ -1,0 +1,1 @@
+009d1500	100.0	-	-	/O2 /Gy	improved from 26.9%: MATCH. log function returns float, 1-z declared in each branch, square of -x by inline function; constcheck and refcheck OK (about 564 variants)

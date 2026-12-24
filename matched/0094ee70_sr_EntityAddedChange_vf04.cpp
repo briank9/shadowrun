@@ -1,4 +1,4 @@
-// STATUS: 69.1% - unneeded volatile removed
+// STATUS: 99.4% two stack slots only (world 0x20 instead of 0x24, EntityRef temporary 0x18 instead of 0x20)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -39,12 +39,14 @@ struct WString {
     wchar_t* data;
     WString() : data(0) {}
     void Assign(const wchar_t*);
-    ~WString() {
-        if (data && !InterlockedDecrement((long*)data - 1))
-            Mem_FreeOrRelease((long*)data - 16, DAT_011e86d8);
-    }
+    long* Rc() { return (long*)((char*)data - 4); }
+    char* S() const { return (char*)data; }
+    static void Free(char* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+    __forceinline void Release() { if (data && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(Rc(), DAT_011e86d8); }
+    ~WString() { if (data && InterlockedDecrement(Rc()) == 0) Free((char*)Rc()); }
 };
 void Format_UShortAsWide(WString&, unsigned short);
+inline void Fmt(WString& s, unsigned short v) { Format_UShortAsWide(s, v); }
 
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -65,6 +67,7 @@ struct Entity {
     V4(a) V4(b) virtual void v8(); virtual void v9();
     virtual void SetName(const WString&);
     unsigned id;
+    unsigned short Id() const { return (unsigned short)id; }
     Type* type;
     char pad0c[0x10];
     ModelRef model;
@@ -121,14 +124,18 @@ struct World {
     bool SkipCreate() const { return skipCreate; }
     char pad10e[0x18c - 0x10e];
     std::list<EntityRef, GameAlloc<EntityRef> > entities;
+    void Add(const EntityRef& r) { entities.push_back(r); }
+    void Add2(Entity* p) { entities.push_back(p); }
 };
 extern World* g_world;
 
+__forceinline World* GetWorld() { return g_world; }
 namespace sr {
 struct EntityAddedChange {
     char pad[0xc];
     char data0c[0x14], data20[0x10], data30[8];
     unsigned short id;
+    unsigned short Id() const { return id; }
     void vf04();
 };
 
@@ -137,12 +144,10 @@ void EntityAddedChange::vf04()
 {
     World* world = g_world;
     if (!g_world->SkipCreate()) {
-        Registry* registry = g_registry;
-        Entity* entity = registry->Create(data30, data0c, data20, id);
+        Registry* registry = g_registry; Entity* entity = registry->Create(data30, data0c, data20, id);
         WString number;
-        Format_UShortAsWide(number, (unsigned short)entity->id);
-        WString name;
-        name.Assign(number.data);
+        Format_UShortAsWide(number, entity->Id());
+        WString name; name.Assign(number.data);
         entity->SetName(name);
         if (entity->type->IsA(g_baseType) && g_dispatcher) {
             Dispatcher* dispatcher = g_dispatcher;
@@ -158,14 +163,10 @@ void EntityAddedChange::vf04()
         }
     }
 
-    EntityRef table;
-    Entity* added = table.Get(id);
-    std::list<EntityRef, GameAlloc<EntityRef> >& list = world->entities;
-    EntityRef item(added);
-    list.push_back(item);
+    Entity* added = EntityRef().Get(Id());
+    std::list<EntityRef, GameAlloc<EntityRef> >& l = world->entities; l.push_back(added);
     added->added = true;
-    CacheIter it(&g_world->cache);
-    it.Reset();
+    CacheIter it(&g_world->cache); it.Reset();
     while (Observer* observer = it.Next()) {
         it.Release();
         observer->OnAdded(added);

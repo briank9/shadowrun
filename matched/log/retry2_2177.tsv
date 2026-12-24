@@ -1,0 +1,1 @@
+007ad770	35.8	-	-	/O2 /Gy /arch:SSE2	improved from 34.4%: matrix part matches; left: register choice of the copied vectors in the projection part (about 956 variants)

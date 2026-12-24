@@ -1,0 +1,1 @@
+006ed120	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 4.6%: MATCH. RemoveKey of a piecewise linear curve, new[] once called and once inlined; constcheck and refcheck OK (about 587 variants)
