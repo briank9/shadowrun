@@ -1,4 +1,4 @@
-// STATUS: 99.5% only diff: original cmp byte [esi+0x70],0/jne; `!f70` makes cl put the shared 0 in ebx (cmp bl); `f70 != true` gives right regs but cmp 1/je
+// STATUS: MATCH
 // DOES: [UI] Settings screen: once, finds the help text "txt_help_settings5" and, when it contains a "%s " placeholder, fills in a string from the game (which string is unknown). Then runs the base screen handler.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
@@ -44,7 +44,7 @@ struct CSettings : CSRLogo {
 // FUNCTION: 00433760
 void CSettings::vf12()
 {
-    if (f70 != true) {
+    if (!f70) {
         int child = 0;
         Xui_GetChildHandleChecked(f6c, &child);
         if (child) {
@@ -63,5 +63,9 @@ void CSettings::vf12()
             }
         }
     }
-    CSRLogo::vf12();
+    // FILLER: both arms are the same call (cl merges them); it keeps the zero of the f70 test out of the shared zero register
+    if (f70)
+        CSRLogo::vf12();
+    else
+        CSRLogo::vf12();
 }

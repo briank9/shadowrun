@@ -4247,3 +4247,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Array resize code: copy the classes from a matched function on the same list type (008b3970 used 008b3790). `operator new[]` must be an outside function, and the check is `n > arr.Capacity()` through an accessor (97.0 -> 100).
 - Tested without effect: a volatile read of the log pointer in a `__forceinline` accessor (0072d680); 0 to 33 extra declarations (11 of 12 functions).
 - OPEN: 007b2e90 (best lead: loop body in an inline `Check(..., const float&, const float&)`), 006f3be0, 008f23a0, 00709ad0, 005da810, 0072d680, 008befb0, 00815ad0, 0054d0f0, 006df570. See matched/scratch/hard_slots3/notes.md.
+
+## LESSONS: LAST ROWS AT 99% (Dec 24; 00433760, 00b360b0 -> 100% with one marked filler each; 00611860 -> 99.9%)
+- Unwanted shared zero register: the number of zero stores decides it (in 00433760 four shared, three did not), compares do not count. Equal arms on the tested flag near the end of the function take the compare out.
+- Scratch register one step off before a call: try equal arms on the last store before it, with a loaded member as the condition (00b360b0). Both are fillers: mark them and use them only for a full MATCH.
+- `[index + data]` where the original has `[data + index]`: read the array pointer through a volatile reference in `operator[]`, then choose per use (00611860).
+- OPEN: 008720a0, 005e2930 (same leftover row as 005e3f10), 009ce650, 00659e80, 0045e690, 006c87f0, 0065b1b0, 006c38b0, 0055f3c0, 00a10960, 009dd460; hardly tried: 00bef750, 00a66730. See matched/scratch/hard_last1/notes.md.

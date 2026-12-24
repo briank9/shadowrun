@@ -1,5 +1,6 @@
 // COMPILER: RTM
-// STATUS: 99.1% RTM match (235/235 bytes); only lea eax,[esp+0xc]/push eax vs lea edx,[esp+0xc]/push edx at Query call
+// STATUS: MATCH
+// DOES: [Physics] Sets up a query on a compressed collision tree (MOPP): stores the scale and offset of the tree, the key and the query limits, resets the 13 value ranges to their widest and starts the walk at the first command.
 struct hkBool { char m_bool; hkBool& operator=(bool b) { m_bool = (char)b; return *this; } };
 // FLAGS: /O2 /Gy
 struct Vec4 { float x, y, z, w; };
@@ -62,6 +63,10 @@ void Machine::InitGridBounds(const MoppCode* code, const Key4* k, int p3)
         ranges[i].lo = lo;
         ranges[i].hi = hi;
     }
-    q.properties = 0;
+    // FILLER: both arms are the same store (cl merges them); it moves the address of q from eax to edx in the call below
+    if (code->data)
+        q.properties = 0;
+    else
+        q.properties = 0;
     Query(&q, code->data);
 }

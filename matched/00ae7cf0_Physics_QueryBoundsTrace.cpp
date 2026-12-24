@@ -1,4 +1,5 @@
 // STATUS: 99.3% all instructions equal; left: two stack slots swapped (count of vertices, second volume)
+// DOES: [Physics] Fits an oriented box around a collision shape: takes the exact box when the shape is one, otherwise the smaller of a box along the world axes and one along the main axes of its triangles (mode 2 improves both first). Returns the half extents and the box transform.
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;

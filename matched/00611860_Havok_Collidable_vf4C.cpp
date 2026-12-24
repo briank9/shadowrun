@@ -1,4 +1,4 @@
-// STATUS: 99.3% base and index order in five addresses data[index]
+// STATUS: 99.9% one lea left: place.pos reads [index + data], the original [data + index]; reading the array pointer through the volatile reference in operator[] fixed the other four
 // DOES: [Physics] Collision effect: takes the contact with the largest absolute distance value among those selected by the mask, posts an effect event at its position and normal with its strength, and stores the hit count, material and strength.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
@@ -37,7 +37,10 @@ struct Contact {                                           // 0x34 bytes
     Vec3 m_pos;                                            // +0x24
     bool m_used;                                           // +0x30
 };
-struct ContactArray { Contact* data; int capacity; };
+struct ContactArray {
+    Contact* data; int capacity;
+    const Contact& operator[](int i) const { Contact* const volatile& d = data; return d[i]; }
+};
 struct EffectId { unsigned a, b; };
 struct Ent { char pad0[0x70]; EffectId m_effect; };
 struct HandleEntry { Ent* obj; unsigned tag; };
@@ -103,13 +106,13 @@ void Collidable::vf4C(unsigned mask, const ContactArray& contacts) {
     place.pos = contacts.data[index].m_pos;
     place.rot.BuildOrthonormalFrame(contacts.data[index].m_normal, 1, 0, 2);
     GetPlacement();
-    const MaterialId& material = contacts.data[index].m_other;
+    const MaterialId& material = contacts[index].m_other;
     Effect* e = new Effect(effect, material, 3, 0, place, 0, 0, Effect_Callback);
     e->SetTarget(GetTarget(0, 0, 0, 0, 0, 0, 0, 0));
-    e->SetNormal(contacts.data[index].m_normal);
-    e->SetStrength(contacts.data[index].m_strength);
+    e->SetNormal(contacts[index].m_normal);
+    e->SetStrength(contacts[index].m_strength);
     e->Post();
     ++m_hitCount;
     m_hitMaterial = material.Index();
-    m_hitStrength = contacts.data[index].m_strength;
+    m_hitStrength = contacts[index].m_strength;
 }
