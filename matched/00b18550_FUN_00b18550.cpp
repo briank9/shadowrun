@@ -1,4 +1,5 @@
 // STATUS: 99.6% shares its force-inlined body with 00b17dd0 (offset 0, dummy counter); left: fld st(0)/fmul mem in the w of case 2 addMul4
+// DOES: [Physics] Runs the collision agent of one pair of bodies: works out their relative transform, skips the pair while the stored separating distance is still large enough, otherwise calls the agent that belongs to the pair type.
 // NOTE: the unused references zf0..zf3 to g_unusedReal are no-code knobs for the x87 load order, probably not original source.
 // FLAGS: /O2 /Gy
 typedef float hkReal;

@@ -1,4 +1,6 @@
 // STATUS: 99.2% x87 operand order of one cross term (cross.z) and int-copy scheduling of rb velocity loads differ
+// DOES: [Animation] Drives the rigid bodies of a ragdoll towards the bone positions and rotations of an animation pose by setting their linear and angular velocities.
+// NAME: hkaKeyFrameHierarchyUtility::applyKeyFrame (Havok name)
 // FLAGS: /O2 /Gy /GS-
 // hkaKeyFrameHierarchyUtility::applyKeyFrame (Havok 4.5 hkKeyFrameHierarchyUtility)
 #include <math.h>

@@ -3986,3 +3986,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Copy temporaries of an inlined transform in the wrong register -> fetch both shape pointers before the first transform (00a78230, 00a77af0). Rotated-inverse rows -> `a*v0 + (b*v1) + (c*v2)`; pointer spilled inside a branch -> no named local, call the getter in both branches (00af5a70).
 - Later registers swapped though rows look equal -> check the jump targets (00a858a0). Normal dot product in the wrong order -> named vertex references, cross product into a temporary that is copied (00a54c50). Unused out-ints below an aligned object -> `int planes[2]` inside an inline helper (00b29a60).
 - OPEN: 00a52e30 (a version with filler has 2 rows left), 00a66730, 00af6b00, see matched/scratch/hard_timer3/notes.md; 00b061f0, 00b2b8c0, see hard_x87/notes.md.
+
+## LESSONS: ONE KNOB PER COMPONENT (Dec 24; 00a5d940 97.2 -> 100%, 00bef750 96.5 -> 99.8, 00ab92e0 94.3 -> 99.1%)
+- A Havok function stuck around 97% with the plain class -> score it with `// COMPILER: RTM` first (00a5d940).
+- Wrong `fld [a]; fmul [b]` order -> do not rewrite the statement (180 spellings gave one result in 00bef750); vary the accessor per component in the inlined helpers (`a.x`, `a(0)`, `(*this)(0)`) with a genetic search, tools gt.py and hv.py in matched/scratch/hard_plain.
+- Row pointer base off by 0x10 -> name the address: `const hkVector4* ang = &lr.angularA;`, then `ang[0]`, `ang[1]` (00bef750). `add eax, ecx` address form -> `const hkVector4* pts = &m_points[0];`, then `pts[p1 + 1]`, `pts[p1]` (00ab92e0).
+- Unused members, declarations or globals before the class change nothing (up to 32 tried on five functions).
+- OPEN, one pair left each: 00c1cf20, 00c09730, 00bef750, 00b10260, 00b18550; notes in matched/scratch/hard_plain/notes.md.

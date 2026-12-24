@@ -1,4 +1,5 @@
 // STATUS: 93.7% same length and frame; left: operand order of length*direction and origin+offset where the end point is computed before the inner loop
+// DOES: [Physics] Transforms each line of an array by a 4x3 matrix and clips it against six planes.
 // NOTE: transforms a line by a 4x3 matrix, then runs the inlined 00bbba80 body against six planes. J_, zdum references, the separate A/B helper copies and the unused z2 are no-code knobs.
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>

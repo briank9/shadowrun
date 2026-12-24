@@ -1,4 +1,6 @@
 // STATUS: 99.4% 1721 bytes. Saved bodyA/bodyB slots swapped (0x58/0x5c) and the sector-loop compare loads i before track.
+// DOES: [Physics] Walks through all body pairs stored in a track of memory sectors, runs the collision agent of each pair and passes any contact points found to the contact manager. Stops early when the physics memory runs out and records how many pairs could be skipped.
+// NAME: hkAgentNnMachine_ProcessTrack (Havok name)
 // FLAGS: /O2 /Gy
 // hkAgentNnMachine_ProcessTrack, including the inline ProcessAgent cases.
 

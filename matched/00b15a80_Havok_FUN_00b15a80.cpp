@@ -1,4 +1,6 @@
 // STATUS: 96.6% left: x87 fld st(N)/fmul [mem] operand forms in split interps (y,z) and scale mul4; 0x23 add edi,7 placement; 0x29/0x53 byte-read register choice; terminal this-load order
+// DOES: [Physics] Follows a ray through the compact MOPP bounding tree of a collision mesh, cutting the ray at each split, and reports the triangles that the ray may hit.
+// NAME: hkpMoppLongRayVirtualMachine::queryRayOnTree (Havok name)
 // FLAGS: /O2 /Gy /GS-
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline float Pad(float a) { float q = a; return q; }
