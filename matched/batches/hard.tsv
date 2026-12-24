@@ -842,3 +842,13 @@ hard_840	00911680	Connect::ParamErrorBase::ctor_dtor	1003	69-86%, structure or r
 hard_841	006005d0	AI_UpdateFlyPaths	1014	69-86%, structure or registers
 hard_842	007d7db0	Pool_FindNearestSqrt	896	69-86%, structure or registers
 hard_843	004c4340	Mat4_MultiplyTransforms	6271	99.5%, commutative operand order
+hard_844	0062a1a0	Havok::hk_0062a1a0	3354	85-98%, second round, larger game functions
+hard_845	0096ba50	Orient_ComputeRelativeMatrix	2968	85-98%, second round, larger game functions
+hard_846	006851c0	GameUser_TryAdd	2212	85-98%, second round, larger game functions
+hard_847	00569740	Anim_BlendPoseFrames	2498	85-98%, second round, larger game functions
+hard_848	007b59c0	Havok::CharacterPhantomCollector::ctor_dtor	3640	85-98%, second round, larger game functions
+hard_849	00969100	sr::Biped::vf59	2126	85-98%, second round, larger game functions
+hard_850	008f4c90	Havok::hk_008f4c90	1969	85-98%, second round, larger game functions
+hard_851	006c1570	Connect::ParamErrorBase::ctor_dtor	1004	85-98%, second round, larger game functions
+hard_852	0096c5f0	Light_ComputeShadingTerms	3141	85-98%, second round, larger game functions
+hard_853	0070f0c0	sr::srApplication::vf33	2901	85-98%, second round, larger game functions
