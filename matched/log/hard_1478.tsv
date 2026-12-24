@@ -1,0 +1,1 @@
+00b70e70	100.0	900	43	RTM /O2 /Gy	MATCH: improved from 49.5%, no filler: plain stock Havok FPU vector helpers, with the scalar parameter passed by value (typedef hkReal hkSimdReal) and copied into a local hkReal

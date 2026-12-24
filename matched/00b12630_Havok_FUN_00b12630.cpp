@@ -1,49 +1,46 @@
-// STATUS: 50.9% x87 operand order in cp/velocity/refinement math, stack slot assignment, register choice; 18 bytes short; reading both motion states of the bodies again into two locals before the shape gives the exact length and the original stack allocator code, but a lower score until the x87 order in front of it is right
+// STATUS: 56.5% exact length; stock vector helpers, both motion states read again before the shape block; left: stack slot assignment, x87 operand order in the velocity and rotation math, register choice at the end
+// COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // Havok predictive GSK agent: TOI search between two convex bodies (secant iterations on the distance, then a
 // conservative-advancement refinement through FUN_00b12170) and addToi on the contact manager. x87 code.
 #include <math.h>
-typedef float hkReal;
 typedef float hkTime;
-template<class T> inline T Tn(T x) { return x ? x : x; }
 
-struct hkTransform;
-struct hkSimdReal { hkReal r; };
+typedef float hkReal;
+namespace hkMath {
+  __forceinline hkReal sqrt(const hkReal r) { return hkReal(::sqrt(r)); }
+}
+typedef hkReal hkSimdReal;
+typedef hkSimdReal hkSimdRealParameter;
+struct hkQuadReal { hkReal x, y, z, w; };
+struct hkQuaternion; struct hkMatrix3; struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
-    hkVector4() {}
-    void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    hkReal& operator()(int i) { return (&x)[i]; }
-    const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    __forceinline void setCrossH(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
-        const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
-        const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
-        this->set(nx, ny, nz, 0.0f);
-    }
-    __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkReal rt) {
-        hkReal t = hkReal(rt);
-        hkReal s = 1.0f - t;
-        hkVector4& d = *this;
-        d(0) = s * v0(0) + t * v1(0);
-        d(1) = s * v0(1) + t * v1(1);
-        d(2) = s * v0(2) + t * v1(2);
-        d(3) = s * v0(3) + t * v1(3);
-    }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
-    __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + b.x * r; y = a.y + b.y * r; z = a.z + b.z * r; w = a.w + b.w * r; }
-    __forceinline void setAddMul4b(const hkVector4& a, const hkVector4& b, hkReal r) { x = b.x * r + a.x; y = b.y * r + a.y; z = b.z * r + a.z; w = b.w * r + a.w; }
-    __forceinline void setAddMul4c(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
-    __forceinline void setAddMul4d(const hkVector4& a, const hkVector4& b, hkReal r) { x = r * b.x + a.x; y = r * b.y + a.y; z = r * b.z + a.z; w = r * b.w + a.w; }
-    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += a.x * r; y += a.y * r; z += a.z * r; w += a.w * r; }
-    // out-of-line ones
-    void setTransformedPos(const hkTransform& t, const hkVector4& p);      // 0xb3bfa0
-    void setRotatedDir(const hkTransform& t, const hkVector4& v);          // 0xb3c0c0
-    void setRotatedInverseDir(const hkTransform& t, const hkVector4& v);   // 0xb3c140
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+  __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
+  __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+  __forceinline void addMul4(hkSimdRealParameter rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkSimdRealParameter r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+    x = nx; y = ny; z = nz; w = 0.0f;
+  }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt); hkReal s = 1.0f - t; x = s * v0.x + t * v1.x; y = s * v0.y + t * v1.y; z = s * v0.z + t * v1.z; w = s * v0.w + t * v1.w;
+  }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
+  __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+  void setTransformedPos(const hkTransform& t, const hkVector4& p);      // 0xb3bfa0
+  void setRotatedDir(const hkTransform& t, const hkVector4& v);          // 0xb3c0c0
+  void setRotatedInverseDir(const hkTransform& t, const hkVector4& v);   // 0xb3c140
 };
 struct hkTransform {
     hkVector4 c0, c1, c2, t;
@@ -227,6 +224,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
     hkReal radiusSum = in3->bodyA->shape->radius + in3->bodyB->shape->radius;
     hkReal ratio = (d1 - d0) / (t1 - t0);
     hkReal t;
+
     hkReal dist;
     char done;
     Frame fr;
@@ -318,7 +316,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
         int r = 2;
         if (in3->bodyB->shape->type == 5) {
             Ids ids;
-            int nb = gsk->dimB;
+            const int nb = gsk->dimB;
             unsigned short ff = 0xffff;
             ids.v[0] = gsk->vertsB[0].id;
             char cnt = (char)nb;
@@ -338,10 +336,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             hkReal ts = (toi - mA->swept.com0.w) * mA->swept.com1.w;
             hkVector4 c;
             c.setInterpolate4(mA->swept.com0, mA->swept.com1, ts);
-            hkVector4 r0;
-            r0.x = cp.pos.x - c.x;
-            r0.y = cp.pos.y - c.y;
-            r0.z = cp.pos.z - c.z;
+            hkVector4 r0; r0.setSub4(cp.pos, c);
             hkVector4 cr;
             cr.x = angVel[0].y * r0.z - angVel[0].z * r0.y;
             cr.y = angVel[0].z * r0.x - angVel[0].x * r0.z;
@@ -352,17 +347,14 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             hkReal ts = (toi - mB->swept.com0.w) * mB->swept.com1.w;
             hkVector4 c;
             c.setInterpolate4(mB->swept.com0, mB->swept.com1, ts);
-            hkVector4 r0;
-            r0.x = cp.pos.x - c.x;
-            r0.y = cp.pos.y - c.y;
-            r0.z = cp.pos.z - c.z;
+            hkVector4 r0; r0.setSub4(cp.pos, c);
             hkVector4 cr;
             cr.x = angVel[1].y * r0.z - angVel[1].z * r0.y;
             cr.y = angVel[1].z * r0.x - angVel[1].x * r0.z;
             cr.z = angVel[1].x * r0.y - angVel[1].y * r0.x;
             vel.sub4(cr);
         }
-        hkReal pv = vel.x * cp.normal.x + vel.y * cp.normal.y + vel.z * cp.normal.z;
+        hkReal pv = vel.dot3(cp.normal);
         if (r == 1 && pv > -1.1920928955078125e-07f) {
             Motion& mo = fr.mo;
             mo.t = t;
@@ -381,22 +373,14 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             dB.w = sB * mB->deltaAngle.w;
             mo.angA = dA;
             mo.angB = dB;
-            hkVector4 ca;
-            ca.x = dA.y * cp.normal.z - dA.z * cp.normal.y;
-            ca.y = dA.z * cp.normal.x - dA.x * cp.normal.z;
-            ca.z = dA.x * cp.normal.y - dA.y * cp.normal.x;
-            hkVector4 cb;
-            cb.x = dB.y * cp.normal.z - dB.z * cp.normal.y;
-            cb.y = dB.z * cp.normal.x - dB.x * cp.normal.z;
-            cb.z = dB.x * cp.normal.y - dB.y * cp.normal.x;
-            hkReal lA = hkSqrt(ca.x * ca.x + ca.y * ca.y + ca.z * ca.z) * mA->objectRadius;
-            hkReal lB = hkSqrt(cb.x * cb.x + cb.y * cb.y + cb.z * cb.z) * mB->objectRadius;
+            hkVector4 ca; ca.setCross(dA, cp.normal);
+            hkVector4 cb; cb.setCross(dB, cp.normal);
+            hkReal lA = ca.length3() * mA->objectRadius;
+            hkReal lB = cb.length3() * mB->objectRadius;
             hkReal rot = lB + lA;
             hkReal lv = lin.x * cp.normal.x + lin.y * cp.normal.y + lin.z * cp.normal.z;
             mo.f44 = rot + lv;
-            mo.mA = mA;
-            mo.mB = mB;
-            mo.stepInfo = &in3->input->stepInfo;
+            const hkMotionState* msA = in3->bodyA->motion; const hkMotionState* msB = in3->bodyB->motion; mo.mA = msA; mo.mB = msB; mo.stepInfo = &in3->input->stepInfo;
             mo.radiusSum = in3->bodyB->shape->radius + in3->bodyA->shape->radius;
             mo.linVel = lin;
             const hkpShape* sh = in3->bodyA->shape;
@@ -406,8 +390,8 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             hkSphere* buf = (hkSphere*)hkThreadMemory::getInstance().allocateStack(ns * sizeof(hkSphere));
             mo.pts = buf;
             sh->getCollisionSpheres(buf);
-            hkReal qB = mo.mB->objectRadius * mo.angB.w * mo.angB.w;
-            hkReal qA = mo.mA->objectRadius * mo.angA.w * mo.angA.w;
+            hkReal qB = msB->objectRadius * mo.angB.w * mo.angB.w;
+            hkReal qA = msA->objectRadius * mo.angA.w * mo.angA.w;
             mo.f18 = qA + qB;
             mo.f1c = 1.0f / (mo.f18 + 1.1920928955078125e-07);
             mo.normalB.setRotatedInverseDir(transB, cp.normal);
@@ -455,7 +439,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
         output->toi.cp.pos = cp.pos;
         output->toi.cp.normal = cp.normal;
         output->toi.props = props;
-        output->toi.time = toi;
         output->toi.cache = cache;
+        output->toi.time = toi;
     }
 }
