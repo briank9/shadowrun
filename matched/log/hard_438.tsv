@@ -1,0 +1,1 @@
+00774bb0	88.7	2400	12	/O2 /Gy /EHsc /arch:SSE2	improved from 51.3%: Vec3(const Angles&) body (0x5d9200) defined in the file as noinline -> origin reloads become cvtss2sd [mem] (exact size); then sink over call-statement orders (manager pointer, manager, kind as locals) and per-arm Sweep forms; RTM identical; remaining: eax/ecx/edx roles around Search/Check/Sweep

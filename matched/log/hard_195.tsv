@@ -1,0 +1,1 @@
+005cf3a0	43.8	900	2	/O2 /Gy /EHsc /arch:SSE2	improved from 37.5% by knobs (J_ on e.obj, info->high and the delay value, pins on b442/b490, volatile store of conf); source block register roles (source edi, -1 in ebx, owner spilled) still differ
