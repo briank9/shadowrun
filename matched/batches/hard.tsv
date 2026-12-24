@@ -960,3 +960,21 @@ hard_958	009dc8f0	Wwise::Pool_TrimTailLocked	244	Wwise 1310, registers and few r
 hard_959	009dc5b0	Wwise::AkPool_AllocOrGrow	302	Wwise 1310, registers and few rows
 hard_960	009b0cf0	Wwise::Obj_SetTargetOrFreeList	334	Wwise 1310, registers and few rows
 hard_961	009acd10	Wwise::Pool_PickRandomActiveEntry	882	Wwise 1310, registers and few rows
+hard_962	00b8239a	Path_JoinWideStrings	298	library, registers and x87 order
+hard_963	00ade160	Havok::hk_00ade160	249	library, registers and x87 order
+hard_964	00bd8ca0	Havok_FUN_00bd8ca0	245	library, registers and x87 order
+hard_965	00af3550	Havok::Physics_CreateCapsuleShapes	225	library, registers and x87 order
+hard_966	00b3a550	Havok::Grid_InitCells	282	library, registers and x87 order
+hard_967	00a68c10	hkConvexTranslateShape::vf0C	236	library, registers and x87 order
+hard_968	00b87a87	Xui_RegisterObjectByName	265	library, registers and x87 order
+hard_969	00b11a30	Havok::FUN_00b11a30	666	library, registers and x87 order
+hard_970	00b37e20	Havok::FUN_00b37e20	343	library, registers and x87 order
+hard_971	00a554b0	Havok::FUN_00a554b0	713	library, registers and x87 order
+hard_972	00b117e0	Havok::FUN_00b117e0	589	library, registers and x87 order
+hard_973	00bd06d0	std::bad_alloc::ctor_dtor	372	library, registers and x87 order
+hard_974	00b9cbc9	FUN_00b9cbc9	481	library, registers and x87 order
+hard_975	00b7e991	Anim_SelectKeyframeByTime	541	library, registers and x87 order
+hard_976	00ba5d26	Init_ValidateAndApplyConfig	231	library, registers and x87 order
+hard_977	00bb2518	Table_ReadCachedEntry	634	library, registers and x87 order
+hard_978	00b06c60	Havok::Geom_TriangleSweepTest	1157	library, registers and x87 order
+hard_979	00b65430	Havok_FUN_00b65430	531	library, registers and x87 order
