@@ -4355,3 +4355,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Operand forms in the copies of an unrolled loop depend on the number of locals in the outer function. Add dummy `int` locals to find the right count, then look for a natural source form with that count and remove the dummies.
 - Comb loops: in 00a07020 all combs became exact by changing only the header read order and the form of the loop body.
 - Left: 00a0a500 (2 rows, reload order of three channel pointers in the scalar mix loop), 00a07020 (about 36 rows, low-pass tail loop and final mix), 009e64e0 (about 55 rows, the loop over combs 1-7), 009e7930 (delay line and diffuser need the right source form). Next steps: matched/scratch/hard_reverb3/notes.md.
+
+## LESSONS: STACK SLOT ORDER (Dec 24; 008122c0 99.5 -> 100%)
+- Slots go by references divided by size: count how often a variable is used, divide by its bytes, and sort. The lowest value gets the lowest address. All variables that share a slot count together. Ties are not decided by this.
+- So two swapped slots often mean a wrong object size. In 008122c0 the second candidate (16 bytes) and the iterator (12 bytes) had been written as one 28-byte union; as two objects with their natural sizes the slots were right.
+- Before trying declaration orders, check: is a struct too big or too small, are two objects merged into one, is one read counted twice?
