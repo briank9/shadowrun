@@ -4,6 +4,38 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2603: retry2 2269,2271,2292,2546,2657: 4 matches, 1 improved
+
+- All scalar slots off by 4 with a hole beside an 8-byte id: make the id one `unsigned __int64`. That 8-aligns it, and the 64-bit compare still gives the two 32-bit compares (00616ea0).
+- Frame 16 bytes too small: a plain float record may be `__declspec(align(16))`. This also fixed the copy schedule (00616ea0).
+- `fld dword ptr [zero]` instead of `fldz` means the zero is not visible to the compiler: read it from an extern such as hkQuadReal0000. A static const zero becomes fldz (00b3ed00).
+- With such a hoisted x87 constant, SP1 writes `fld c; fadd x; fxch` and RTM writes `fld x; fadd c`. No source form changed this under SP1, so try RTM early.
+- Scalar Havok code with `and esp,-16`, repeated `fstp/fld` of one value and only component 0 used is a stock hkVector4 helper whose other components were removed.
+- `x * 8.0f` on a member passed on as a float: `{ float t = p->m; r = t * 8.0f; }` gives the SSE2 multiply; the direct form gives x87 `fld/fmul` (00621900).
+- A pointer or reference local for a by-reference argument (`const T* c = &x; f(*c)`) changes argument evaluation order. Together with `__assume` in the lock guard's destructor it took 009438d0 from 50% to 98%.
+
+## PR 2602: retry2 2266,2272,2295,2296,2445,2480,2513,2564,2569 (Havok): 7 matches, 2 improved
+
+- `if (x) return;` instead of `if (!x) { ... }` duplicates the destructors, and they are merged again later. That adds uses without adding code, so it can change the stack order of locals (00b32220, 42% to 100%).
+- `hkBool v; v = f();` keeps the value in a byte register. `hkBool v = f();` compares it in memory.
+- hkResult as a plain enum gives `mov eax,1` / `xor eax,eax`. A const struct loads from memory, and a class with a constructor returns through a hidden pointer (00b610f0).
+- `ptr += count` on a `float*` schedules differently from `bytes += count * 4` on an int. That alone moved a whole block of `fst` (00ad4020, 91% to 100%).
+- The final base vtable store in an inlined destructor is dropped if the object has its own inner `{ }`. Declare it in the same scope as the earlier objects to keep it (00b476a0).
+- In setInterpolate4, `const hkReal& s = 1.0f - t;` fixes the x87 order of the interpolation and of the later rotate. In lengthInverse4, `l2 ? sqrtInverse(l2) : 0` keeps the 0 on the stack (00b40f60).
+- Address-taken timer variables share slots with other locals only when declared inside the inlined helper, not at function scope (00a83540).
+- `cl /FAs` prints the compiler's own stack map with variable names; useful when only stack slots differ.
+
+## PR 2601: retry2 1712-1730 (14 batches): 25 matches, 4 improved
+
+- Late float loads that appear early: a getter that returns a small vector by value loads all three values before storing them (0052b4a0).
+- Extra exception-state store with no visible reason: a call that can throw was inlined and then removed as dead code, for example `Resize(0)` with its `new[]` branch (00693650).
+- Result constant kept in a register (cl 13.10): one result variable and one return, through an else-if chain, a success flag or a goto. Early returns give a different block order (009c5e00, 009ddbe0, 00999a70).
+- Wwise flags: try without `/G7` first. `dec`/`inc` instead of `sub 1`/`add 1` points to no `/G7`.
+- Kind and index table lookup (`type == 1 || 4 || 3`): pass the kind by value to the inline lookup and make the table pointer volatile (005e8050, 005e8330).
+- Handle lookup in table 0x11e8cf0: copy the entry through a volatile local and read the object's own handle between the two stores. `align(8)` on the entry breaks the frame in functions without other aligned locals (00612af0).
+- Start index in eax with a copy in another register: pass the index by reference to the inline search and leave the loop with `break` (006f88f0).
+- Read the refcheck detail rows, not only MATCH: a wrong import still scores 100%. A leftover `fld` often means that the function returns a float (006284e0).
+
 ## PR 2600: retry2 1641-1655 (12 batches): 19 matches, 4 improved
 
 - Handle members: write `slots[i] = p; p->owner = this;` with one inline `Handle::operator=(const Handled*)` that tests for null. cl 14 drops the test for `this`. This matched all three vf0E functions (00519a80, 00543960, 00570f20) without knobs; worth trying on every "attach child" function.
