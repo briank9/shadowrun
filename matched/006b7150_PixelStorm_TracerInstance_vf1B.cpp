@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Starts a running tracer.
+// NAME: PixelStorm::TracerInstance::Start
 #include <string.h>
 namespace PixelStorm {
 extern int Rand_NextWord();

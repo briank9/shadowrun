@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Ends an effect that is held directly or by a reference, and forgets it if asked to.
+// NAME: EffectHolder_Stop_006a8f20
 struct Subobject {
     virtual void vf00() = 0;
     virtual void Release() = 0;

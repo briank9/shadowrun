@@ -1,4 +1,6 @@
 // STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
+// DOES: [Core] Makes room for more entries in a list of references.
+// NAME: RefArray_Reserve_006ae5c0
 // FUNCTION: 006ae5c0
 extern void* g_heapFree; // 0x011e86d8
 struct AllocDesc { int dummy; };

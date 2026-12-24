@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys a group of particles.
+// NAME: PixelStorm::Component::~Component
 // PixelStorm::Component::~Component (virtual dtor body): delete[] of a 4-byte handle array at +0x150
 // (element dtor 0x6accc0, class operator delete[] on the game heap), then the handle member at +0xf8
 // (dtor 0x40155f), then the base Elemental::SortedPrimitive dtor (0x5731a0).

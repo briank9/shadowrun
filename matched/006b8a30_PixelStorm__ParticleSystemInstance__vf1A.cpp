@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Prepares a running particle layer of an effect.
+// NAME: PixelStorm::ParticleSystemInstance::Init
 struct Obj {
   virtual void v0();
   virtual void v1();

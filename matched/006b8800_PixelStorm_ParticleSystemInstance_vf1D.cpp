@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Lets a running particle layer make no new particles; those that are there live on.
+// NAME: PixelStorm::ParticleSystemInstance::StopEmitting
 // PixelStorm::BakedInstance::vf1D: resolve the handle at +0x120 through the global handle table and tail-call
 // virtual slot 27 of the object.
 struct Obj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Tells whether an effect runs on and on instead of ending by itself.
+// NAME: PixelStorm::Event::IsLooping
 struct Obj {
   char pad[0x31];
   bool open;

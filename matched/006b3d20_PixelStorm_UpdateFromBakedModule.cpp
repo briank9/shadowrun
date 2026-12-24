@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Sets up a large group of particles from its settings.
+// NAME: PixelStorm::HighCapacityComponent::Init
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8
 extern const float g_zero;                   // 0xf1b18c

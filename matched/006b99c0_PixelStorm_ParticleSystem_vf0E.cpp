@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a running particle layer from these settings, chosen by the level of detail of the game.
+// NAME: PixelStorm::ParticleSystem::CreateInstance
 struct Settings {
     char pad[0xd0];
     float threshold;

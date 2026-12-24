@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the network data of a machine in the party and frees its memory when asked to.
+// NAME: PCNetwork::PartyClient::DeletingDestructor
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();

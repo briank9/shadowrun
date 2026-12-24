@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sends an answer to the request to take the party to another match.
+// NAME: PCNetwork::PartyConnection::SendDestinationResponse
 template<class T> inline T Tn(T x){ return x ? x : x; }
 namespace Netlib { struct User { virtual void f0(); }; }
 struct Id8 { int lo; int hi; };

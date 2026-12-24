@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the leader of a new party; the party has no match yet.
+// NAME: PCNetwork::PartyState::InitLeader
 struct NameBase { char name[0x48]; };
 struct Id { unsigned lo, hi; };
 struct Source : NameBase, Id {};

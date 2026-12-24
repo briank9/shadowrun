@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /GS- /Gy /EHsc /arch:SSE2
+// DOES: [Network] Notes news about a player of the party, such as joined, left or kicked, so that the menus can show it.
+// NAME: PCNetwork::PartyConnection::PushNotice
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma function(memset)
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* dst, unsigned int n, const wchar_t* src, unsigned int count);

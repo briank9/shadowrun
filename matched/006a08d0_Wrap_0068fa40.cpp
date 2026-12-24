@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a change about the state of the party.
+// NAME: PCNetwork::PartyState::OnTransaction
 template<class T> inline T Tn(T x){ return x ? x : x; }
 struct S10 { short s[5]; };
 struct S18 { short s[9]; };

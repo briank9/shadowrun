@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Effects] Sets up a record of an effect with its starting values.
+// NAME: PixelStorm_InitRecord_006a96d0
 struct S {
     char f_0;
     char f_1;

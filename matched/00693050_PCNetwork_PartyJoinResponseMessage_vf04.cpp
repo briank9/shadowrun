@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the answer to a player who wants to join the party.
+// NAME: PCNetwork::PartyJoinResponseMessage::Serialize
 struct Field68 { int x; };
 struct KeyPair { int a, b; };
 struct SubsysCC { int x; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH (real VS2005 _Tree::insert(iterator,val); value 0x68 bytes; noinline comparator defined in file keeps _Rmost in ebx)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted tree, starting at the place where it probably belongs.
+// NAME: Tree_InsertHint_006a3a00
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

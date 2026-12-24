@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006a1a30
+// DOES: [Network] Reads or writes the place where a party is going: match, address, keys and leader.
+// NAME: PCNetwork::PartyDestination::Serialize_006a1af0
 struct T16c { int v; };
 struct Sub60 { int d; };
 struct Session;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Lets go of an effect that is held directly or by a reference.
+// NAME: EffectHolder_Release_006a5380
 // Obj_ReleaseSubobjectFlags: release whichever object is held: the owned interface at +4 (flag at +0 set: slot 1,
 // then cleared) or the object behind the handle at +8 (slot 7, handle cleared).
 struct Iface { virtual void v0(); virtual void Release(); };

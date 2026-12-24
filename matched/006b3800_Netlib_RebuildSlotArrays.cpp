@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Gives a large group of particles room for its data and takes over unused room of the same size.
+// NAME: PixelStorm::ParticleManager::AddComponent
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

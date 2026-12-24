@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the first match found in the local network.
+// NAME: AdvertisedGameList_GetFirst
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

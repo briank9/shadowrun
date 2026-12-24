@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Puts both graphics parts of an effect into the right part of the map.
+// NAME: PixelStorm::Event::ApplyPlacementMarks
 struct Listener {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

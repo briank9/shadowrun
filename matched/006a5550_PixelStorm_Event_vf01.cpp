@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads a running effect from saved data.
+// NAME: PixelStorm::Event::Load
 struct Table;
 struct Stream;
 struct Context;

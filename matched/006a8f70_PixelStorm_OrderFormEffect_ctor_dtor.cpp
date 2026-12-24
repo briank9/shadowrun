@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates an empty order for a new effect.
+// NAME: PixelStorm::OrderFormEffect::OrderFormEffect_006a8f70
 extern const float g_zero;   // 0xf1b18c
 extern const float g_one;    // 0xf1b190
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };

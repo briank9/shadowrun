@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Adds a mark to the screen of a player that shows from where a hit came.
+// NAME: DirectionalHits_Add
 struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Rec {

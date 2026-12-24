@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Starts a group of particles.
+// NAME: PixelStorm::Component::Start
 struct Matrix {
     float m[4][3];
     __forceinline float operator()(int i, int j) const { return m[i][j]; }

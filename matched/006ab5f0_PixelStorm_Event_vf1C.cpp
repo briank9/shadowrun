@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts an effect when everything it needs is loaded.
+// NAME: PixelStorm::Event::OnLoaded
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct HandleEntry;
 struct Target { char pad[0x60]; char active; };

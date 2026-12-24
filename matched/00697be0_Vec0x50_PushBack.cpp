@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a network id (80 bytes) to the end of a list.
+// NAME: UserIdArray_PushBack_00697be0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of a layer of an effect and frees their memory when asked to.
+// NAME: PixelStorm::Layer::DeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

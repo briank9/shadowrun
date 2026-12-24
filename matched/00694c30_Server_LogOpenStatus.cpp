@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Handles the answer of a party that this machine wants to join.
+// NAME: PCNetwork::PartyConnection::HandleJoinResponse
 // NOTE: the dead `const int& z = 0;` temp at the end (highest $T number) makes the EH esp-save $T for the Join call share the SendAuthorityResponse(1) temp slot, as in the original.
 struct LogObj {
     char pad[9];

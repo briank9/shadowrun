@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<Identifier,Value>::operator[], real <xtree>, _SECURE_SCL 0, /MD)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Returns the entry of a player in a sorted tree and creates it when it is missing.
+// NAME: PlayerMap_FindOrAdd_006a4040
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

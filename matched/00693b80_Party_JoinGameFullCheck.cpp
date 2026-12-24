@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs when the party has tried to join a match, and notes whether it worked or the match was full.
+// NAME: PCNetwork::PartyConnection::OnGameJoinResult
 struct LogObj {
   char pad_0[9];
   char f9;

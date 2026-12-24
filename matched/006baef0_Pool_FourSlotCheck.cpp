@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Probably: hands the four hit marks of a player on to the shaders.
+// NAME: DirectionalHits_SetShaderValues
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} Vec3& operator=(const Vec3& o) { float a = o.x, b = o.y, c = o.z; x = a; y = b; z = c; return *this; } };
 struct Entry {
     char pad_0[0xc];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the first entry of a sorted tree that is not smaller than a key.
+// NAME: Tree_LowerBound_006a21b0
 struct Moniker {
     char name[0x48];
 };

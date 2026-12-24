@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Tests for the effects what a ray hits in the world, with a limit of 100 rays per frame.
+// NAME: PixelStorm_RayCast
 struct Vec3 {
   float x, y, z;
   Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a bounding sphere to one that holds two others.
+// NAME: Bounds_Merge_006ac770
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern const float g_zero;   // 0xf1b18c

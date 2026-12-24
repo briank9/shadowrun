@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a large group of particles.
+// NAME: PixelStorm::HighCapacityComponent::HighCapacityComponent
 // PixelStorm::HighCapacityComponent::ctor_dtor: constructor. Runs the BakedComponent base ctor, writes the
 // vtable and clears the component's buffers/counters.
 

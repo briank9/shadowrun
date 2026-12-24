@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the player at this machine is the leader of the party.
+// NAME: PCNetwork::PartyConnection::IsLocalLeader
 void Network_Lock();                                   // 0x631550
 void Network_Unlock();                                 // 0x631560
 struct LockGuard {

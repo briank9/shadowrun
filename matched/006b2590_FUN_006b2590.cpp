@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of a list of 4-byte values.
+// NAME: DwordArray_Resize_006b2590
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

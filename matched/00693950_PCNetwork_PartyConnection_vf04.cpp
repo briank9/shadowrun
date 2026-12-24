@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs when an attempt to join a party is over, and notes whether it worked or the party was full.
+// NAME: PCNetwork::PartyConnection::OnJoinFinished
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };

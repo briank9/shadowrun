@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Copies the starting values of a particle.
+// NAME: ParticleStart_CopyFrom_006b3c50
 struct Record {
     float a, b, c, d, e, f, g, h, i, j;
     unsigned char r, green, blue, alpha;

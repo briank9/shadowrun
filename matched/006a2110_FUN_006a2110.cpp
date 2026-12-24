@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be14e0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the end mark of an entry of a sorted tree.
+// NAME: Tree_NodeMark_006a2110
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

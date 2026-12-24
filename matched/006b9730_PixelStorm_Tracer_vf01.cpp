@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a tracer.
+// NAME: PixelStorm::Tracer::Load
 extern int DAT_01942bd0;
 extern int DAT_01941a54;
 

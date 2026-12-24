@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Remembers which LIVE account belongs to a gamertag (up to 100 players).
+// NAME: PlayerNameCache_Add
 #include <new>
 
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned);

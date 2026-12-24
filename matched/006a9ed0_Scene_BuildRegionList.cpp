@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Updates the graphics of an effect with the camera places of the players.
+// NAME: PixelStorm::Event::UpdateElements
 #include <math.h>
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

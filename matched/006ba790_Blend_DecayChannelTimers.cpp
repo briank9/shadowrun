@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Lets the marks on the screen that show from where the player was hit fade away.
+// NAME: DirectionalHits_Update
 extern "C" void _ReadBarrier();
 #pragma intrinsic(_ReadBarrier)
 struct Channel {

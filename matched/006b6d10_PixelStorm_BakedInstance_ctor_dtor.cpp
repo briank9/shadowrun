@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a running prepared particle layer of an effect.
+// NAME: PixelStorm::BakedInstance::BakedInstance
 struct LayerInstance;
 struct BakedInstance;
 extern char PixelStorm_BakedInstance_vftable;

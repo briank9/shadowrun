@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of an effect with very many particles with standard values.
+// NAME: PixelStorm::HighCapacityRenderer::HighCapacityRenderer
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct RefObj {

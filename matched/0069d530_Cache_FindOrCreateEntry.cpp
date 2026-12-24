@@ -1,4 +1,6 @@
 // STATUS: MATCH (unsigned char loop index keeps the 4-iteration loop rolled with 3 pointers)
+// DOES: [Network] Adds a match to the list of matches found in the local network, or updates it.
+// NAME: AdvertisedGameList_AddOrUpdate
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern void* g_netHeap;                               // 0x0193e158

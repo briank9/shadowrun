@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host handles the wish to take a further player into the party.
+// NAME: PCNetwork::PartyConnection::HandleUserCreateRequest
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };

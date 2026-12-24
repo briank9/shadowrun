@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns a match found in the local network by its place in the list.
+// NAME: AdvertisedGameList_GetAt
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

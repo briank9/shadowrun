@@ -1,5 +1,7 @@
 // STATUS: MATCH (real VS2005 std::set::insert, value 0x138 bytes with an Id{unsigned __int64} base at +0x48)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted tree unless its key is there already.
+// NAME: Tree_Insert_006a3840
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

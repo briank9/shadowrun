@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /arch:SSE2
+// DOES: [Particles] Fills a small record for a particle effect.
+// NAME: PixelStorm_InitRecord_006ace30
 // FUNCTION: 0x006ace30
 #pragma pack(push, 4)
 struct Src_6ace30 {

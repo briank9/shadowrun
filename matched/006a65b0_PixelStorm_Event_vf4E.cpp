@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Places an effect at a bone or part of the object it is attached to.
+// NAME: PixelStorm::Event::AttachToPart_006a65b0
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Matrix {
     Vec3 r0, r1, r2, pos;

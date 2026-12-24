@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Creates an empty function made of curves.
+// NAME: PixelStorm::Function::Create
 // return new PixelStorm::Function(g): class operator new (Mem_AllocWithTlsHeap + throw bad_alloc), out-of-line
 // base ctor 0x6abb60, vptr, then zeroed fields.
 #include <new>

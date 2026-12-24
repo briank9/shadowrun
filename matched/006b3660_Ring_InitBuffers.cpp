@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the manager that keeps the data of effects with very many particles.
+// NAME: PixelStorm::ParticleManager::ParticleManager
 struct AllocDesc { int x; };
 extern AllocDesc g_ringDesc;                          // 0x01941a14
 extern void* g_heap;                                  // 0x011e86d8

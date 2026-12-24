@@ -1,4 +1,6 @@
 // STATUS: MATCH - returns 0x3ec; Tn(a8) (x ? x : x) is a no-code knob
+// DOES: [Network] Joins a match directly at a known address.
+// NAME: PCNetwork::PCNetworkManager::JoinGame
 void LogLock();     // 0x471d60
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 void LogUnlock();   // 0x471d80

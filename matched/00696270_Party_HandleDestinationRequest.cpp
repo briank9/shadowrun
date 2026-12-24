@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Handles the question where the party is going, or the wish to take it there.
+// NAME: PCNetwork::PartyConnection::HandleDestinationRequest
 struct LogObj {
   char pad_0[9];
   char f9;

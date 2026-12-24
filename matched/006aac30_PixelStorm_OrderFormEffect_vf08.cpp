@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Notes in the order for an effect to which object the effect is attached.
+// NAME: PixelStorm::OrderFormEffect::SetAttachment
 struct Object {
     int field0;
     unsigned handle;

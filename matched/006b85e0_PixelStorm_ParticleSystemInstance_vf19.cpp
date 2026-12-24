@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Draws a running particle layer of an effect.
+// NAME: PixelStorm::ParticleSystemInstance::Draw
 // PixelStorm::ParticleSystemInstance::vf19
 struct Item;
 struct Ctx {

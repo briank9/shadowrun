@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes the answer of a party member on to the connection of the party.
+// NAME: PCNetwork::PartyMemberResponseMessage::Handle
 struct ConnIface { virtual void f0(); };
 struct VoteMsg;
 struct GameConn : ConnIface {

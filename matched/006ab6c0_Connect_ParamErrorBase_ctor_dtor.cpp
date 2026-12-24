@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the graphics of an effect by their number.
+// NAME: PixelStorm::Event::SetElement
 // Connect::ParamErrorBase::ctor_dtor (0x6ab6c0): when the 64-bit resource id changes, loads the object
 // through an IoResource + ErrorLog (see 0058bc20), copies the resolved owner's transform into it and links it.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

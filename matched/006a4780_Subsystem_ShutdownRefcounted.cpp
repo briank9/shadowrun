@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shuts the effect system down.
+// NAME: PixelStorm_Shutdown
 extern int g_refCount;
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();

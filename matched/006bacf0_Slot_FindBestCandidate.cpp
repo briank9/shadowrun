@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Picks the best of four places for a new hit mark on the screen.
+// NAME: DirectionalHits_PickSlot
 #include <math.h>
 struct Slot {
   float score;

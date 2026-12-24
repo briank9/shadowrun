@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Looks up a match found in the local network by its key.
+// NAME: AdvertisedGameList_FindByKey
 // FILLER: Tn(x) = x ? x : x is a no-code knob: it keeps the second test of n.
 // Class_FindByName: under the critical section at +0x18, walks the node list at +0x10 for a node whose name
 // matches the key (wildcard flag -> key's flag byte, else 8-byte id compare) and copies it into *out.

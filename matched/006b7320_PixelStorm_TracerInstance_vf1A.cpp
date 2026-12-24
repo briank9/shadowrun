@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Prepares a running tracer.
+// NAME: PixelStorm::TracerInstance::Init
 namespace PixelStorm {
 struct Vec3 { float x, y, z; };
 struct Transform { Vec3 first, second; };

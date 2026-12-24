@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns the graphics part of an effect.
+// NAME: PixelStorm::Event::GetElement
 struct Cls;
 extern Cls* g_194210c;
 struct Type { bool IsA(Cls* c); };

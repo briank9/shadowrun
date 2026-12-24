@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes the wish to take a further player into the party on to the connection of the party.
+// NAME: PCNetwork::PartyUserCreateRequestMessage::Handle
 struct ConnIface { virtual void f0(); };
 struct VoteMsg;
 struct GameConn : ConnIface {

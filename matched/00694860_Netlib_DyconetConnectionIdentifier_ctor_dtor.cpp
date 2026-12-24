@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs when the user accepts an invitation: joins the party or the match of the friend.
+// NAME: PCNetwork::PartyConnection::OnInvite
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Sets up a group of prepared particles from its settings.
+// NAME: PixelStorm::BakedComponent::Init
 typedef unsigned char byte;
 typedef unsigned short word;
 extern const float g_zero, g_one;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes the news that a player was kicked on to the connection of the party.
+// NAME: PCNetwork::PartyInformKickMessage::Handle
 struct ConnIface { virtual void f0(); };
 struct VoteMsg;
 struct GameConn : ConnIface {

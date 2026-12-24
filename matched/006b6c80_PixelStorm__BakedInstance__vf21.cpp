@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Tells whether a running prepared particle layer goes on without end.
+// NAME: PixelStorm::BakedInstance::IsLooping
 struct Obj {
   char pad_0[0x180];
   unsigned flags;

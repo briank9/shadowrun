@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Regular update of the party: carries out waiting jobs and keeps members, leader and match up to date.
+// NAME: PCNetwork::PartyConnection::Update
 struct LogObj;
 struct LogSlot {
     LogObj* obj;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Per-frame update of a running tracer.
+// NAME: PixelStorm::TracerInstance::Update
 #include <math.h>
 #include <string.h>
 #include <new>

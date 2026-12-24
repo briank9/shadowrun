@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Frees the list of particle groups when the effect system shuts down.
+// NAME: PixelStorm_FreeComponentList
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern void* g_heap;

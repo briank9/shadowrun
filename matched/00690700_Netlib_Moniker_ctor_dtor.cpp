@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills the message that asks the leader of the party where the party is going.
+// NAME: PCNetwork::PartyDestinationRequestMessage::PartyDestinationRequestMessage_00690700
 // Netlib message ctor (vtable 0xf3bd88): UserIdentifier copy (null-checked base), two ints, KeyPair copy, member init via 0x63ef50, two flags.
 extern void* vt_Msg_f3bd88;                   // 0xf3bd88
 extern char NameBase_vftable;                 // 0xf0afd4

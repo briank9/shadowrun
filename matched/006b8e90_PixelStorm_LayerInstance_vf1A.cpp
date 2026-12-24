@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Prepares a running layer of an effect.
+// NAME: PixelStorm::LayerInstance::Init
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;

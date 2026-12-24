@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the wish to take a further player into the party.
+// NAME: PCNetwork::PartyUserCreateRequestMessage::Serialize
 // PartyUserCreateRequestMessage::vf01 = serialize: base message, then four fields read (mode 2) or written.
 struct Stream {
   int f0;

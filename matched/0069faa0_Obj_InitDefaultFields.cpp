@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the shared state of a match back to its starting values.
+// NAME: PCNetwork::GameState::Reset
 struct RcStr {
     char* s;
     RcStr& operator=(const char* src);

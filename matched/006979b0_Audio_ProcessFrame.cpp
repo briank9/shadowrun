@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Checks whether a machine may make a change to the shared data of the party.
+// NAME: PCNetwork::PartyConnection::AuthorizeStateTransaction
 void __cdecl Net_Lock();            // 0x631550
 void __cdecl Net_Unlock();          // 0x631560
 

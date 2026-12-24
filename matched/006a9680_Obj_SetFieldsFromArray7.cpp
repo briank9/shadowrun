@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Fills the shared message that tells characters about a sound they heard (message kind 15).
+// NAME: HeardSoundMessage_FillShared
 struct Fields {
     int id;
     float x, y, z;

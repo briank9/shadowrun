@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Handles the news that a player was kicked from the party.
+// NAME: PCNetwork::PartyConnection::HandleInformKick
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

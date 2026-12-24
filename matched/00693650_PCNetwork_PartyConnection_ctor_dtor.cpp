@@ -2,6 +2,8 @@
 // PCNetwork::PartyConnection destructor: the body empties the first of two arrays (Resize(0)); then the second array,
 // the first array, the member at +0xf88 and the Condition base are destroyed (EH map: 4 states).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Destroys the connection of the party.
+// NAME: PCNetwork::PartyConnection::~PartyConnection
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }

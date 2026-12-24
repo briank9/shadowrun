@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Notes in the order for an effect to which objects and joints the effect is attached.
+// NAME: PixelStorm::OrderFormEffect::SetAttachments
 struct Res { int vt; unsigned id; };
 struct Mat3x4 {
     float m[12];

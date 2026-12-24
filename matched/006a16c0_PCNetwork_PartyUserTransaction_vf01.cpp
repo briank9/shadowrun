@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a change about a player in the party.
+// NAME: PCNetwork::PartyUserTransaction::Serialize
 // PartyUserTransaction::vf01 = serialize: base transaction, result + id, then (result == 0) the user fields.
 struct Stream {
   int f0;

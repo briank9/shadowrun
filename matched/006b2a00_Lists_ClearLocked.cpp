@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Under the object's critical section: free every entry of two std::list<Entry*> (entry + its two buffers), then clear them.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Empties the lists of the manager for effects with very many particles.
+// NAME: PixelStorm::ParticleManager::Clear
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

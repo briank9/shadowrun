@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006a65b0
+// DOES: [Effects] Places an effect at a bone or part of the object it is attached to; second version.
+// NAME: PixelStorm::Event::AttachToPart_006a6970
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Matrix {
     Vec3 r0, r1, r2, pos;

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006a7140
+// DOES: [Effects] Places an effect relative to an object or joint with a given offset.
+// NAME: PixelStorm::Event::AttachWithOffset_006a6d30
 struct Matrix {
     float m[4][3];
     __forceinline const float* operator[](int row) const { return m[row]; }

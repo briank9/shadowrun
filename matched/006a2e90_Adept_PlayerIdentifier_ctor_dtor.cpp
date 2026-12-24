@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Writes the packed state of a match, with teams and players, into a message.
+// NAME: PCNetwork::MatchState::Write
 // Record::Serialize write side (sister of 006a4270): bits/bools, counted int map, two PlayerIdentifier-keyed maps + null id.
 #define _SECURE_SCL 0
 #include <map>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Moves both graphics parts of an effect to a new place.
+// NAME: PixelStorm::Event::SetTransform
 struct X {
   virtual void v0();
   virtual void v1();

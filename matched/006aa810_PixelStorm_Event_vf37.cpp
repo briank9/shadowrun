@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Changes the state of an effect; when it ends, the graphics stop making new particles and the sound stops.
+// NAME: PixelStorm::Event::SetState
 namespace Adept {
 struct Ancestor {
   void Dispatch();

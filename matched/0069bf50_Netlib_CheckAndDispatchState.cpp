@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Network] Reads or writes the number of a team; no team takes only one bit.
+// NAME: Net_SerializeTeamId
 
 struct Obj {
     char m_pad00[0x44];

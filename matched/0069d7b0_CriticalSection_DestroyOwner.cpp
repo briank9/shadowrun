@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the list of matches found in the local network.
+// NAME: AdvertisedGameList_Destroy
 struct CriticalSection;
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);

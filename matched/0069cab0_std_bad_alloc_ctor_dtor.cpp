@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a change about a player: joining, leaving, team, race, loading state and so on.
+// NAME: PCNetwork::GameUserList::OnTransaction
 // Game user list: apply a GameUserTransaction (create / delete / field change + "game-user" log).
 namespace std {
 class exception {

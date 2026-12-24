@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Probably: sets how strongly the player feels a shock, within limits.
+// NAME: PixelStorm::Feedback::SetStrength
 struct Obj {
   char pad_0[0x4c];
   float f4c;   // +0x4c

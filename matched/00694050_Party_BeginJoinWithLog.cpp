@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%) Tn(owner)->conn fixed eax/ecx/edx temp rotation
+// DOES: [Network] Starts to join a party.
+// NAME: PCNetwork::PartyConnection::JoinParty
 template<class T> inline T Tn(T x) { return x ? x : x; }
 struct LogObj {
   char pad_0[9];

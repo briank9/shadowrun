@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a change about a machine in the match: ready, map loaded, game running and so on.
+// NAME: PCNetwork::GameClientList::OnTransaction
 struct LogObj {
     char pad[9];
     char f9, fa, fb;

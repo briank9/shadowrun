@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Registers the class PixelStorm::Component so that objects of it can be created by name.
+// NAME: PixelStorm::Component::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct CRITICAL_SECTION_ { int d[6]; };

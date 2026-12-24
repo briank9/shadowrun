@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes the wish to kick a player on to the connection of the party.
+// NAME: PCNetwork::PartyRequestKickMessage::Handle
 struct ConnIface { virtual void f0(); };
 struct VoteMsg;
 struct GameConn : ConnIface {

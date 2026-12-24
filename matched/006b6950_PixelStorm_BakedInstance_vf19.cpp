@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Draws a running prepared particle layer of an effect.
+// NAME: PixelStorm::BakedInstance::Draw
 // PixelStorm::BakedInstance::vf19
 struct Item;
 struct Ctx {

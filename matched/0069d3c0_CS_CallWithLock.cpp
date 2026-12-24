@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Calls a function with the matches found in the local network, safe against other threads.
+// NAME: AdvertisedGameList_CallLocked
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

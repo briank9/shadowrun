@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Takes a large group of particles out of the manager and keeps its room for later.
+// NAME: PixelStorm::ParticleManager::RemoveComponent
 #define _SECURE_SCL 0
 #include <list>
 #include <algorithm>

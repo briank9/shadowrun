@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: tells whether the player with the given gamertag is the leader of the party.
+// NAME: PCNetwork::PartyConnection::IsLeaderByName
 #include <string.h>
 #pragma intrinsic(wcscmp)
 void __cdecl Network_EnterLock();          // 0x631550

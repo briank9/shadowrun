@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the second graphics of an effect, for the view of the own player.
+// NAME: PixelStorm::Event::SetSecondElement
 struct Id {
   int a, b;
 };

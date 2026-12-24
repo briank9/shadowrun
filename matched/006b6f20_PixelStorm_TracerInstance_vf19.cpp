@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Draws a running tracer, the streak of a shot.
+// NAME: PixelStorm::TracerInstance::Draw
 namespace PixelStorm {
 struct Slot;
 struct Pool {

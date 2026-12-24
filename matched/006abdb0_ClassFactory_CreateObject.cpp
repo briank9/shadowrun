@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 004b85c0
+// DOES: [Effects] Reads a small effect object, such as a curve, from the game data and creates it.
+// NAME: Pixy_CreateFromStream
 struct Ctx { char pad_0[0xc]; int errors; };       // +0xc
 void __cdecl Debug_SetByteFormatted(Ctx* ctx, const wchar_t* fmt, ...);   // 0x48f100
 

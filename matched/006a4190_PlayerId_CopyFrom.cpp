@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stores the statistics of a player in the packed state of a match.
+// NAME: PCNetwork::MatchState::AddPlayer
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 struct Big { int d[0x3a]; };

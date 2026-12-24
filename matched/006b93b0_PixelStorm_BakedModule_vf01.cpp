@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a prepared particle layer.
+// NAME: PixelStorm::BakedModule::Load
 // PixelStorm::BakedModule::vf01: serialization. Runs Layer::vf01, then for old records reads the resource id
 // (and re-resolves it unless it is the null id) plus a few small fields.
 struct Stream {

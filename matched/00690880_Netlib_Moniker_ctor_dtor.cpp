@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills the message that asks the host of a match for places for the players.
+// NAME: PCNetwork::GameJoinReserveMessage::GameJoinReserveMessage_00690880
 // GameJoinReserveMessage ctor (vtable 0xf3ae60): message base, ConnectionIdentifier copy, plain fields.
 extern void* vt_PortAddress;                  // 0xf0f4ec
 extern void* vt_GameJoinReserveMessage;       // 0xf3ae60

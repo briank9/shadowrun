@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the first entry of a sorted tree that is not smaller than a key.
+// NAME: Tree_LowerBound_006a2150
 struct Name { char name[0x48]; };
 struct Id { unsigned __int64 value; };
 struct Key : Name, Id {

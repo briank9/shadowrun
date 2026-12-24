@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a change about the state of the match.
+// NAME: PCNetwork::GameStateTransaction::Serialize
 struct Stream {
     int id, mode;
     void Read5(unsigned*); void Write5(unsigned*);

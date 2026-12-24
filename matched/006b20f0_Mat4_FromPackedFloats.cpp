@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a 4x3 matrix into a full 4x4 matrix.
+// NAME: Matrix4x4_FromMatrix4x3_006b20f0
 extern const float g_zero;
 extern const float g_one;
 struct Vec3 { float x, y, z; };

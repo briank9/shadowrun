@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Switches an effect off and removes what is left of its graphics.
+// NAME: PixelStorm::Event::SwitchOff
 struct HandleList {
     void NotifyAll();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys a function made of up to four curves.
+// NAME: PixelStorm::Function::~Function
 namespace PixelStorm {
 struct Base {
   virtual ~Base();

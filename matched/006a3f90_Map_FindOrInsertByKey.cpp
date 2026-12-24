@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Map_FindOrInsertByKey: std::map<Moniker-like key, 24-byte POD> operator[] (real VS2005 <xtree>, _SECURE_SCL 0).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Returns the entry of a player in a sorted tree and creates it when it is missing.
+// NAME: PlayerMap_FindOrAdd_006a3f90
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

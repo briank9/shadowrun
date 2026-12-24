@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts the graphics of an effect with the camera places of the players.
+// NAME: PixelStorm::Event::StartElement
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Keeps the match data of the party in step with the match that its leader is in.
+// NAME: PCNetwork::PartyConnection::UpdateGameState
 struct LogObj {
     char pad[9];
     char f9, fa, fb;

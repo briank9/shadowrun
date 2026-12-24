@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the packed state of a match, with teams and players, from a message.
+// NAME: PCNetwork::MatchState::Read
 // Record::Serialize(Stream*): bits/bools, a counted int map, then two PlayerIdentifier-keyed maps until a null id.
 namespace Adept {
 struct Hd {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Network] Collects all changes that a joining machine needs to know the state of the match.
+// NAME: PCNetwork::GameState::CollectTransactions
 // List node layout and append implementation from 00645d70.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {

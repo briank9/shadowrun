@@ -1,5 +1,7 @@
 // STATUS: MATCH 100.0% (222/222 bytes) improved from 47.3%. unsigned short id = a->id; before Fill.
 // STATUS: 47.3% structure/EH/GS/inline WStr dtor right; original caches &m in edi (push edi; mov ecx,edi; push ecx) and loads the vcall id before the vtable, ours rematerialises lea each time
+// DOES: [Network] Answers the question of another machine about the state of the party.
+// NAME: PCNetwork::PartyConnection::HandleStatusRequest
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

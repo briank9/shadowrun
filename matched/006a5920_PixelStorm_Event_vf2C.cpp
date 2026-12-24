@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Probably: per-frame update of an effect that keeps the sound of the effect up to date.
+// NAME: PixelStorm::Event::UpdateSound
 struct StrBuf {
     char* p;
     StrBuf() : p(0) {}

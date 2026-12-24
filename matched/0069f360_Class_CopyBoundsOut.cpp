@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a copy of four numbers.
+// NAME: Int4_Copy_0069f360
 struct Vec4i {
     int a;
     int b;

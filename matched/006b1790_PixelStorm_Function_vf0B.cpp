@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Works out a value from up to four curves that are added or multiplied.
+// NAME: PixelStorm::Function::Evaluate
 namespace PixelStorm {
 struct Child {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Per-frame update of what the player sees and feels of an effect, such as graphics and shaking.
+// NAME: PixelStorm::Event::UpdateVisuals
 #include <math.h>
 #pragma intrinsic(fabs)
 

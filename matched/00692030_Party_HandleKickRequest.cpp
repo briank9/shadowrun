@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host of the party handles the wish to kick a player from the party.
+// NAME: PCNetwork::PartyConnection::HandleKickRequest
 struct LogObj {
   char pad_0[9];
   char f9;

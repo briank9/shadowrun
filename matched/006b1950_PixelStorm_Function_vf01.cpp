@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads a function made of curves from the game data.
+// NAME: PixelStorm::Function::Load
 extern int DAT_01941a54;
 extern int DAT_01941a2c;
 

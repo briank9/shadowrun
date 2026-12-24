@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the host of the party whether this member can go along to a match.
+// NAME: PCNetwork::PartyConnection::SendMemberResponse
 struct LogObj {
   char pad_0[9];
   char f9;

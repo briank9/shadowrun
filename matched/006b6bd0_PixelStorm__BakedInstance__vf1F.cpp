@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Probably: tells whether a running prepared particle layer has come to its end and has no particles left.
+// NAME: PixelStorm::BakedInstance::IsFinished
 struct Obj {
   virtual void v0();
   virtual void v1();

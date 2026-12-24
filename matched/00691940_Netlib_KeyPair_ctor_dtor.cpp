@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host of the party answers a player who wants to join it.
+// NAME: PCNetwork::PartyConnection::HandleJoinReserve
 // Handles PartyJoinReserve and sends PartyJoinResponse. KeyPair is a temporary in this handler.
 struct LogObj {
   char pad_0[9];

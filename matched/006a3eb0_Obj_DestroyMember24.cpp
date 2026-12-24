@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the packed state of a match.
+// NAME: PCNetwork::MatchState::~MatchState
 extern int g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
 

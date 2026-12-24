@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a change about a player in the party: joining, leaving and so on.
+// NAME: PCNetwork::PartyUserList::OnTransaction
 // Party user list: on a PartyUserTransaction, create (state 0) or delete (state 1) the PartyUser.
 namespace std {
 class exception {

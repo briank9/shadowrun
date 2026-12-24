@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: starts a new search for matches in the local network with an empty list.
+// NAME: AdvertisedGameList_StartSearch
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

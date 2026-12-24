@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /arch:SSE2
 // STATUS: MATCH
+// DOES: [Math] Returns the end point of a ray.
+// NAME: Ray_EndPoint_006a4ad0
 struct Vec3 {
     float x, y, z;
     __forceinline Vec3 operator*(float k) const {

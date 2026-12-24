@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Draws the particles of an effect.
+// NAME: PixelStorm::Component::Draw
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 
 namespace PixelStorm {

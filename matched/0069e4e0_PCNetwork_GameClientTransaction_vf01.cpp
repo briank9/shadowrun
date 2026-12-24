@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a change about a machine in the match.
+// NAME: PCNetwork::GameClientTransaction::Serialize
 struct BitStream {
     int pad_0;
     int mode;

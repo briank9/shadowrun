@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the connection of the party, without members at first.
+// NAME: PCNetwork::PartyConnection::PartyConnection
 // PCNetwork::PartyConnection ctor. Members as plain inline Init() helpers keep store order; the UserIdentifier pair Set() at +0x12b8 in m1 is a dead store (DSE) re-set in the body, which places mov eax,0x80000000 early. Ref-form stores on TP1 na.b44 and Pair4.b fix the rest.
 extern void* vt_KeyPair;                      // 0xf0cc38
 extern void* vt_NetworkTrunkPortAddress;      // 0xf0cc48

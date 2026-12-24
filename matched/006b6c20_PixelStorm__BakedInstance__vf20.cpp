@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Asks the particle group of a running prepared particle layer a question that is always answered with yes.
+// NAME: PixelStorm::BakedInstance::AlwaysTrue
 struct Obj {
   void Ext();
 };

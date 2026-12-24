@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an entry with 24 bytes of data for a player in the packed state of a match.
+// NAME: MatchState_MakePlayerEntry
 namespace Netlib {
 struct Moniker {
   virtual void format();

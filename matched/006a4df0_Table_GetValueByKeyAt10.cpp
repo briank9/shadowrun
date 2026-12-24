@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the object that the reference inside another object points to, or nothing when it no longer exists.
+// NAME: HandleRef_GetFrom_006a4df0
 struct Obj;
 struct Thing { char pad_0[0x10]; unsigned h; };
 struct HandleEntry { Obj* obj; unsigned tag; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Effects] Saves a small effect object together with its length.
+// NAME: PixelStorm::Pixy::WriteWithLength
 
 struct Stream {
     virtual void vf00();

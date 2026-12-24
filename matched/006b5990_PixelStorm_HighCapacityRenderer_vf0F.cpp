@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a large group of particles from these settings.
+// NAME: PixelStorm::HighCapacityRenderer::CreateComponent
 namespace PixelStorm {
 struct HighCapacityRenderer;
 struct HighCapacityComponent {

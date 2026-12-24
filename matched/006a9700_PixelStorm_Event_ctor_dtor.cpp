@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates an effect that does nothing yet.
+// NAME: PixelStorm::Event::Event
 #include <string.h>
 extern const float g_zero;   // 0xf1b18c
 extern const float g_one;    // 0xf1b190

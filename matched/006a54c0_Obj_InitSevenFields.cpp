@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Probably: fills the record for a message about something that happened at a place, such as a sound.
+// NAME: PlaceMessage_Init_006a54c0
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& v)

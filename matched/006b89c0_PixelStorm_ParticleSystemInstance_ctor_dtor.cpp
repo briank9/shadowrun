@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 008c8080)
+// DOES: [Particles] Creates a running particle layer of an effect.
+// NAME: PixelStorm::ParticleSystemInstance::ParticleSystemInstance
 // Factory: allocate 0x74 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
 extern int g_ctorArg;

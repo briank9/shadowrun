@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Destroys the settings of an effect with very many particles.
+// NAME: PixelStorm::HighCapacityRenderer::~HighCapacityRenderer
 // PixelStorm::HighCapacityRenderer destructor: frees a buffer (+0x140), releases a handle reference (+0x50),
 // then the members std::list (+0x14c) and TableRef (+0x148), then the base dtor (0x6b91c0).
 #define _SECURE_SCL 0

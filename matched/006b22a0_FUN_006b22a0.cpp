@@ -1,4 +1,6 @@
 // STATUS: MATCH (capacity stored through a reference: int& cr = capacity; cr = n;)
+// DOES: [Core] Changes the size of a list of 4-byte values.
+// NAME: DwordArray_Resize_006b22a0
 struct AllocDesc { int x; };
 extern AllocDesc k_desc_1941a14;
 void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1

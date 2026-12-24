@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty message that asks to take a further player into the party.
+// NAME: PCNetwork::PartyUserCreateRequestMessage::PartyUserCreateRequestMessage_006907f0
 #include <string.h>
 namespace Netlib {
 struct Moniker {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the entry that holds the statistics of a player in the packed state of a match.
+// NAME: MatchState_MakeStatsEntry
 // Netlib-style copy ctor: key copied through a null-checked pointer, vptr A, 16-dword data copy, vptr B, 0x3a-dword tail copy.
 #include <string.h>
 #pragma intrinsic(memcpy)

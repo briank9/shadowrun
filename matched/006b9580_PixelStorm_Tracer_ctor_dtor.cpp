@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of a tracer.
+// NAME: PixelStorm::Tracer::Tracer
 namespace PixelStorm {
 struct Layer {
     Layer(int);

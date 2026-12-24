@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a list of 68-byte records as a copy of another one.
+// NAME: Array68_CopyCtor_006990a0
 // Game custom Array<E> copy constructor, E = 0x44-byte element {int; 0x40-byte name} with an out-of-line ctor.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

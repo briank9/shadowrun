@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a group of particles from its settings.
+// NAME: PixelStorm::Component::Component
 #include <string.h>
 
 namespace Elemental {

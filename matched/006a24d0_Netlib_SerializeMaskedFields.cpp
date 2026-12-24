@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the statistics of a player into a message, only the values that are set.
+// NAME: PlayerStats_Write
 struct BitStream {
     int pad0;
     int mode;

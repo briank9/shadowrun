@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Signs up the network messages of the party.
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct Allocator {
     virtual void s0(); virtual void s1(); virtual void s2();

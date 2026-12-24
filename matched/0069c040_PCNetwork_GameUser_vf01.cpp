@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the change that tells a new machine everything about this player.
+// NAME: PCNetwork::GameUser::CreateTransaction
 extern void* createUser(void*, void*, void*, int*, char*, int*, int, void*, void*,
                         int*, void*, int, int, int, void*, int);
 struct GameUser {

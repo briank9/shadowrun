@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Ends an effect.
+// NAME: PixelStorm::Event::Stop
 struct Class {
 	virtual void s0();
 	virtual void s1();

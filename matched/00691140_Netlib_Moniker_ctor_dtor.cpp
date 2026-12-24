@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the data about the place where a party is going: address, keys and leader.
+// NAME: PCNetwork::PartyDestination::PartyDestination
 // Copy constructor of the 0x174-byte object with vtable 0xf0cc38 (the KeyPair-like key embedded in
 // Netlib messages): NameBase base (vtable 0xf0afd4), two short-array structs, an out-of-line
 // TrunkPortAddress copy (0x63ef50), a ConnectionIdentifier (vtable 0xf0afe0) and three plain fields.

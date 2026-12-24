@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a change about the state of the party.
+// NAME: PCNetwork::PartyStateTransaction::Serialize
 namespace Netlib {
 struct Stream {
   int pad_0;

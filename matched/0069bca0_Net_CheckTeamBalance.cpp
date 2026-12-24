@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a player may change to another team without making the teams too uneven.
+// NAME: PCNetwork::GameUser::CanChangeTeam
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
 void* operator new[](unsigned int size);

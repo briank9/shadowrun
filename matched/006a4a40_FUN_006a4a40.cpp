@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), (t, out pointer)
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Returns the point at a given distance along a ray.
+// NAME: Ray_PointAt_006a4a40
 struct Vec3 {
     float x, y, z;
     __forceinline Vec3 operator*(float k) const {

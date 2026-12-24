@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 007eb7d0)
+// DOES: [Core] Sets the size of a list of 68-byte records without keeping what was in it.
+// NAME: Array68_Allocate_00692cc0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

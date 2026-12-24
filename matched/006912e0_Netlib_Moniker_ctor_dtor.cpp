@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: returns the network id of the party leader.
+// NAME: PCNetwork::PartyConnection::GetLeaderId
 // Returns the UserIdentifier of the party user whose key matches; copy ctor copies the id as one __int64 (keeps the temp stores).
 extern char NameBase_vftable;                 // 0xf0afd4
 extern char UserId_vftable;                   // 0xf0afe0

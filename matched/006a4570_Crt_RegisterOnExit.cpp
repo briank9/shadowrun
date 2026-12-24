@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts the effect system and registers all its classes.
+// NAME: PixelStorm_Startup
 extern "C" __declspec(dllimport) void* __stdcall EncodePointer(void*);
 extern int g_initCount;
 extern void* g_encoded;

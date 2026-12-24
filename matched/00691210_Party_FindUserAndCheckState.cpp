@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a machine is the one of the party leader.
+// NAME: PCNetwork::PartyConnection::IsLeaderClient
 namespace Netlib { struct User { virtual void f0(); }; }
 struct Id8 { int lo; int hi; };
 struct SrcA { char pad_0[0x48]; };

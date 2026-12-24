@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Collects the names and ids of the players in the party.
+// NAME: PCNetwork::PartyConnection::CollectUsers
 #include <new>
 
 struct AllocDesc { void* heap; };

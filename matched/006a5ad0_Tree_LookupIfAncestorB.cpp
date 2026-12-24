@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns the second graphics part of an effect, the version for the view of the own player.
+// NAME: PixelStorm::Event::GetSecondElement
 struct Cls;
 extern Cls* g_194210c;
 struct Cls;

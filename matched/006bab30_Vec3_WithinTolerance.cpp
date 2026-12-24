@@ -1,6 +1,8 @@
 // FUNCTION: 006bab30
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Tells whether two points are nearly equal.
+// NAME: Vec3_IsNear_006bab30
 
 struct Vec3 {
     float x, y, z;

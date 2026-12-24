@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Lets go of the curves of a function.
+// NAME: PixelStorm::Function::Release
 struct Ent {
   virtual void s0();
   virtual void s1();

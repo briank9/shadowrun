@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of a particle layer.
+// NAME: PixelStorm::ParticleSystem::Save
 namespace PixelStorm {
 struct Stream {
     virtual void v0();

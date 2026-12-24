@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an arrived network message and reads its content.
+// NAME: Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::CreateMessage
 // WS release: s read through a volatile lvalue and passed to the inline GFree -> s load scheduled before g_heap.
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

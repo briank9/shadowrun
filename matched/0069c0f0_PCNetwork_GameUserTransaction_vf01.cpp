@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a change about a player, such as team, race or loading state.
+// NAME: PCNetwork::GameUserTransaction::Serialize
 // GameUserTransaction::vf01 = serialize: base transaction, result + id, then (result == 0) the user fields.
 struct Stream {
   int f0;

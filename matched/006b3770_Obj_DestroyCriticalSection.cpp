@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the manager for effects with very many particles.
+// NAME: PixelStorm::ParticleManager::~ParticleManager
 struct _CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_CRITICAL_SECTION_*);
 

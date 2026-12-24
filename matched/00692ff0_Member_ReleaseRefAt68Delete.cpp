@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the answer about the state of a party and frees its memory when asked to.
+// NAME: PCNetwork::PartyStatusResponseMessage::DeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* volatile g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

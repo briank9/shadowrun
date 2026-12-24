@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Orders a change of the shared party data: the match of the party and its leader.
+// NAME: PCNetwork::PartyConnection::SetPartyState
 // Netlib_CreateKeyPairTxn: under the network lock, allocates a transaction request (0x378 bytes, game allocator
 // tag 0x38), clears +0xd0, copies the argument into +0xd8 and hands it to this object (0x64edf0).
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

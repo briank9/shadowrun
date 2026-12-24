@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a change about the state of the match.
+// NAME: PCNetwork::GameState::OnTransaction
 struct Log {
     int data[3];
     Log(int, const char*);

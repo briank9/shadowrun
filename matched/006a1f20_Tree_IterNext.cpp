@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Goes one entry back in a sorted tree.
+// NAME: Tree_StepBack_006a1f20
 struct Node {
     Node* left;
     Node* parent;

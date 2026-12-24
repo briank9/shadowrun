@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: tells the lobby whether this machine is ready, depending on the state of the match and on who leads the party.
+// NAME: PCNetwork::GameClient::IsReady
 struct Session {
     char pad[12];
     int status;

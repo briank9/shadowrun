@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a list of 68-byte records.
+// NAME: Array68_CopyFrom_00697cf0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

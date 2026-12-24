@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the common settings of a layer of an effect.
+// NAME: PixelStorm::Layer::Load
 // Anim::AnimLimitedSpeedBlender::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) the cdecl field serializer on +0x54.
 extern int g_table;                                    // DAT_01277a1c

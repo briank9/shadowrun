@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the drawing step of a tracer.
+// NAME: PixelStorm::TracerInstance::AddDrawCommand
 // PixelStorm::TracerInstance::vf12: __thiscall, two stack args (ret 8). Looks up a handle-table entry
 // (8-byte stride, pointer at +0, tag at +4), then runs a chain of calls; each step stops the chain on failure.
 struct Curve;

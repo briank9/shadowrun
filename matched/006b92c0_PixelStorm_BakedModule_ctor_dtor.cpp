@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of a prepared particle layer.
+// NAME: PixelStorm::BakedModule::BakedModule
 // PixelStorm::BakedModule ctor: twin of 0052eda0 (base Layer, handle ref at +0x50).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 

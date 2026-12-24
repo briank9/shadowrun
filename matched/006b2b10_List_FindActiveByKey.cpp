@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Tells whether a drawing pass has any large group of particles to draw.
+// NAME: PixelStorm::ParticleManager::HasActiveComponent
 struct _CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION_*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION_*);

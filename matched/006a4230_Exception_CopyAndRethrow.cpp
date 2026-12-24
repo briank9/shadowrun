@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stores the value of a team in the packed state of a match.
+// NAME: PCNetwork::MatchState::AddTeam
 extern int DAT_011e86d8;
 __declspec(dllimport) void* __stdcall Mem_FreeOrRelease_dummy(void*);
 void __stdcall Mem_FreeOrRelease(void*, int);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Draws a group of prepared particles.
+// NAME: PixelStorm::BakedComponent::Draw
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned int size, const void* src, unsigned int count);
 
 struct A;

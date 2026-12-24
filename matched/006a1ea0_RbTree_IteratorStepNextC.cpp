@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Goes one entry back in a sorted tree.
+// NAME: Tree_StepBack_006a1ea0
 // Tree_IteratorDecrement: VS2005 std::_Tree::const_iterator::_Dec.
 struct Node {
   Node* _Left;                                         // +0x00

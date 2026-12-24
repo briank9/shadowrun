@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the statistics of a player from a message.
+// NAME: PlayerStats_Read
 struct BitStream {
     int pad0;
     int mode;

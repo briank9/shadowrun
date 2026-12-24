@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /GS- /Gy /EHsc /arch:SSE2
+// DOES: [Network] Puts a job about a player of the party on a list for later, such as kicking or making the player leader.
+// NAME: PCNetwork::PartyConnection::QueueAction
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma function(memset)
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* dst, unsigned int n, const wchar_t* src, unsigned int count);

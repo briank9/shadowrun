@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs when the leader leaves the party, and makes another player leader.
+// NAME: PCNetwork::PartyConnection::OnLeaderLeft
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* dst, unsigned int dstCount, const wchar_t* src, unsigned int count);
 void* __cdecl Zero_Bytes(void* p, int c, unsigned int n);   // 0x98924c
 

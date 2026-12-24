@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the object that a reference points to, or nothing when it no longer exists.
+// NAME: HandleRef_Get_006a5470
 // Table_GetValueByKeyAt8: resolves the handle stored at +8 through the global 8-byte handle table
 // (entry copied to a volatile local, 64-bit compare of the tag against the handle); 0 on mismatch.
 struct Obj;

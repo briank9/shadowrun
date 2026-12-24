@@ -1,4 +1,6 @@
 // STATUS: MATCH (normal virtual V(void* a) for virtual tail jmp)
+// DOES: [Particles] Starts a running prepared particle layer of an effect.
+// NAME: PixelStorm::BakedInstance::Start
 struct Obj {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
   virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();

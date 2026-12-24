@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Removes all particles of a running particle layer at once.
+// NAME: PixelStorm::ParticleSystemInstance::KillAll
 struct Obj {
   virtual void v0();
   virtual void v1();

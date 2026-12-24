@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Makes another player the leader of the party.
+// NAME: PCNetwork::PartyConnection::PromoteToLeader
 #include <string.h>
 #pragma intrinsic(wcscmp)
 void __cdecl Network_EnterLock();          // 0x631550
