@@ -1,0 +1,1 @@
+00a0fde0	87.1	yes	1310 /O2 /Gy /arch:SSE	9.0->87.1 rewrite as ToneSource::WaveSweepLin (sibling of 00a102a0, same helpers); left inline-asm round, biquad operand order

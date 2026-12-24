@@ -1,0 +1,1 @@
+00a11a50	18.6	yes	1310 /O2 /Gy /arch:SSE	3.9->18.6 rewrite as CAkPeakLimiterFX::ProcessLinked; insn 70%; left this=edi/pCur=ecx swap, stack slots off by 4; volatile-read round stand-in 4.7->18.6

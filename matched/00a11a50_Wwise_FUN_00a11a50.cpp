@@ -1,172 +1,158 @@
-// STATUS: 3.9% NOFILE Wwise cl 13.10 /arch:SSE compressor/limiter DSP block (3 compiled variants)
+// STATUS: 18.6% rewritten; the original rounds the table index with inline-asm fld/fsub/fistp (stand-in: x87 magic round). Left: this/pCur registers (orig this=edi, pCur=ecx), cmovb chunk clamp
+// NAME: Wwise::CAkPeakLimiterFX::ProcessLinked
+// DOES: [Audio] Peak limiter for all channels together: delays the signal by the look-ahead length, tracks the loudest channel's peak with a hold time, turns the dB overshoot above the threshold into a smoothed gain reduction and applies it to every channel.
 // FUNCTION: 00a11a50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-
 #include <math.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
-extern float g_f0b034;
-extern float g_f0b038;
-extern float g_f0b114;
-extern float g_f2a96c;
-extern float g_f633f0;
-extern float g_f65100;
-extern float g_f66e74;
-extern float g_f66e98;
-extern float g_f66ce0[];
+extern float g_fDbToLinTable[];     // 00f66ce0
 
-struct CompState {
-    float f00;
-    float fPeak;
-    unsigned int uHold;
+static __forceinline int LimRound(const float& f) { double t = ((double)*(volatile float*)&f - 0.5f) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
+
+struct LimState {
+    float fGainDb;          // +0x00
+    float fPeak;            // +0x04
+    unsigned int uHold;     // +0x08
 };
 
-struct RingBuf {
-    float* pStart;
-    float* pEnd;
-    float* pCur;
+struct LimRing {
+    float* pStart;          // +0x00
+    float* pEnd;            // +0x04
+    float* pCur;            // +0x08
 };
 
-struct AudioBuf {
-    float** ppChans;
-    unsigned int uMaxFrames;
-    unsigned int uFrames;
+struct LimBuffer {
+    float** ppChannels;     // +0x00
+    unsigned int uMaxFrames;    // +0x04
+    unsigned int uValidFrames;  // +0x08
 };
 
-struct CompParams {
-    float fThreshold;
-    float fRatio;
-    float fAttack;
-    float fRelease;
+struct LimParams {
+    float fThreshold;       // +0x00
+    float fRatio;           // +0x04
+    float fLookAhead;       // +0x08
+    float fRelease;         // +0x0c
 };
 
-struct CompFX {
-    char pad00[0x20];
-    unsigned int m_uChans;
-    unsigned int m_uSampleRate;
-    unsigned int* m_pChanMap;
-    char pad2c[0x04];
-    unsigned int m_uHoldLen;
-    CompState* m_pState;
-    RingBuf* m_pRing;
-    unsigned int m_uTailRem;
-    float m_fLastRelease;
-    float m_fReleaseCoef;
-    float m_fAttackCoef;
-    unsigned char m_bFirstBlock;
+struct CAkPeakLimiterFX {
+    unsigned char pad00[0x20];
+    unsigned int m_uNumChannels;    // +0x20
+    unsigned int m_uSampleRate;     // +0x24
+    unsigned int* m_pChannelMap;    // +0x28
+    unsigned char pad2c[0x04];
+    unsigned int m_uLookAhead;      // +0x30
+    LimState* m_pState;             // +0x34
+    LimRing* m_pRing;               // +0x38
+    unsigned int m_uTailRemain;     // +0x3c
+    float m_fRelease;               // +0x40
+    float m_fReleaseCoef;           // +0x44
+    float m_fAttackCoef;            // +0x48
+    bool m_bFirstExecute;           // +0x4c
 
-    int Execute(CompParams* pParams, AudioBuf* pBuf, unsigned char bTail);
+    int ProcessLinked(LimParams* pParams, LimBuffer* pBuf, bool bTail);
 };
 
-// FUNCTION: 00a11a50
-int CompFX::Execute(CompParams* pParams, AudioBuf* pBuf, unsigned char bTail)
-{
-    float fThresh = pParams->fThreshold;
-    float fAtkCoef = m_fAttackCoef;
-    float fSlope = (1.0f / pParams->fRatio) - 1.0f;
-
-    if (pParams->fRelease != m_fLastRelease) {
-        m_fLastRelease = pParams->fRelease;
-        float sr = (float)m_uSampleRate;
-        m_fReleaseCoef = (float)exp((double)(g_f66e98 / (sr * pParams->fRelease)));
+int CAkPeakLimiterFX::ProcessLinked(LimParams* pParams, LimBuffer* pBuf, bool bTail) {
+    float fThreshold = pParams->fThreshold;
+    float fAttack = m_fAttackCoef;
+    float fSlope = 1.0f / pParams->fRatio - 1.0f;
+    if (pParams->fRelease != m_fRelease) {
+        m_fRelease = pParams->fRelease;
+        m_fReleaseCoef = expf(-2.2f / (m_uSampleRate * pParams->fRelease));
     }
-
-    CompState* pState = m_pState;
-    RingBuf* pRing = m_pRing;
-    float fPeak = pState->fPeak;
-    float* pCur = pRing->pCur;
-    float fGain = pState->f00;
-    unsigned int uHold = pState->uHold;
-    unsigned int uHoldLen = m_uHoldLen;
-    unsigned int uFrames = pBuf->uFrames;
-    float fRelCoef = m_fReleaseCoef;
-    int eStatus = 0x2d;
-
+    float fGainDb = m_pState->fGainDb;
+    float fPeak = m_pState->fPeak;
+    unsigned int uHold = m_pState->uHold;
+    float* pCur = m_pRing->pCur;
+    unsigned int uLookAhead = m_uLookAhead;
+    float fRelease = m_fReleaseCoef;
+    unsigned int uFrames = pBuf->uValidFrames;
+    int eResult = 45;
     if (bTail && uFrames < pBuf->uMaxFrames) {
-        unsigned int uEnd = uFrames + m_uTailRem;
-        if (uEnd > pBuf->uMaxFrames) uEnd = pBuf->uMaxFrames;
-        pBuf->uFrames = uEnd;
-        m_uTailRem -= (uEnd - uFrames);
-        uFrames = uEnd;
-        if (m_uTailRem == 0) eStatus = 0x11;
+        unsigned int uOld = uFrames;
+        uFrames = m_uTailRemain + uFrames;
+        if (uFrames >= pBuf->uMaxFrames) uFrames = pBuf->uMaxFrames;
+        pBuf->uValidFrames = uFrames;
+        if ((m_uTailRemain -= uFrames - uOld) == 0) eResult = 17;
     } else {
-        m_uTailRem = uHoldLen;
+        m_uTailRemain = uLookAhead;
     }
 
-    unsigned int uChans = m_uChans;
-    float* ppCh[4];
-    for (unsigned int i = 0; i < uChans; ++i) {
-        ppCh[i] = pBuf->ppChans[m_pChanMap[i]];
-    }
+    unsigned int uChannels = m_uNumChannels;
+    float* pChan[8];
+    float fDelayed[8];
+    unsigned int c;
+    for (c = 0; c < uChannels; ++c)
+        pChan[c] = pBuf->ppChannels[m_pChannelMap[c]];
 
-    if (m_bFirstBlock) {
-        unsigned int uScan = (uHoldLen < pBuf->uFrames) ? uHoldLen : pBuf->uFrames;
-        for (unsigned int c = 0; c < uChans; ++c) {
-            float* p = ppCh[c];
+    if (m_bFirstExecute) {
+        unsigned int uScan = uLookAhead < pBuf->uValidFrames ? uLookAhead : pBuf->uValidFrames;
+        for (c = 0; c < uChannels; ++c) {
             for (unsigned int i = 0; i < uScan; ++i) {
-                float a = (float)fabs(p[i]);
-                if (a > fPeak) {
-                    fPeak = a;
+                float fAbs = fabsf(pChan[c][i]);
+                if (fAbs > fPeak) {
+                    fPeak = fAbs;
                     uHold = uScan - i;
                 }
             }
         }
-        m_bFirstBlock = 0;
+        m_bFirstExecute = false;
     }
 
-    unsigned int uPos = 0;
-    while (uPos < uFrames) {
-        unsigned int uRingSpace = (unsigned int)((pRing->pEnd - pCur) / (int)uChans);
-        unsigned int uRem = uFrames - uPos;
-        unsigned int uChunk = (uRem < uRingSpace) ? uRem : uRingSpace;
-
-        for (unsigned int n = 0; n < uChunk; ++n, ++uPos) {
-            float fDelayed[4];
-            float fMax = 0.0f;
-            for (unsigned int c = 0; c < uChans; ++c) {
-                fDelayed[c] = pCur[c];
-                float s = ppCh[c][uPos];
-                pCur[c] = s;
-                float a = (float)fabs(s);
-                if (a > fMax) fMax = a;
-            }
-            pCur += uChans;
-
-            if (uHold != 0 && fMax <= fPeak) {
-                --uHold;
-            } else {
-                uHold = uHoldLen;
-                fPeak = fMax;
-            }
-
-            float fDb = (float)(20.0 * log10((double)fPeak)) - fThresh;
-            if (fDb < 0.0f) fDb = 0.0f;
-            float fCoef = (fDb > fGain) ? fAtkCoef : fRelCoef;
-            fGain = fDb + (fGain - fDb) * fCoef;
-
-            float fTarget = fGain * fSlope;
-            float fLin;
-            if (fTarget <= g_f633f0) {
-                fLin = 0.0f;
-            } else if (fTarget >= 0.0f) {
-                fLin = 1.0f;
-            } else {
-                float fScaled = fTarget + g_f65100;
-                int idx = (int)(fScaled - g_f66e74);
-                float frac = fScaled - (float)(unsigned int)idx;
-                fLin = (1.0f - frac) * g_f66ce0[idx] + frac * g_f66ce0[idx + 1];
-            }
-
-            for (unsigned int c = 0; c < uChans; ++c) {
-                ppCh[c][uPos] = fDelayed[c] * fLin;
-            }
+    unsigned int uDone = 0;
+    while (uDone < uFrames) {
+        unsigned int uSpace = (unsigned int)(m_pRing->pEnd - pCur) / uChannels;
+        unsigned int uRun = uFrames - uDone < uSpace ? uFrames - uDone : uSpace;
+        if (uRun != 0) {
+            unsigned int uOfs = uDone;
+            uDone += uRun;
+            do {
+                float fMax = 0.0f;
+                for (c = 0; c < uChannels; ++c) {
+                    fDelayed[c] = pCur[c];
+                    float fIn = pChan[c][uOfs];
+                    pCur[c] = fIn;
+                    float fAbs = fabsf(fIn);
+                    if (fAbs > fMax) fMax = fAbs;
+                }
+                pCur += uChannels;
+                if (uHold != 0 && !(fMax > fPeak)) {
+                    --uHold;
+                } else {
+                    uHold = uLookAhead;
+                    fPeak = fMax;
+                }
+                float fDb = log10f(fPeak) * 20.0f - fThreshold;
+                float fOver = 0.0f;
+                if (fDb > 0.0f) fOver = fDb;
+                float fCoef = fOver - fGainDb >= 0.0f ? fAttack : fRelease;
+                fGainDb = (fGainDb - fOver) * fCoef + fOver;
+                float fTarget = fGainDb * fSlope;
+                float fGain;
+                if (fTarget <= -96.3f) {
+                    fGain = 0.0f;
+                } else if (fTarget >= 0.0f) {
+                    fGain = 1.0f;
+                } else {
+                    float fIdx = fTarget + 97.0f;
+                    unsigned int uIdx = LimRound(fIdx);
+                    float fFrac = fIdx - (float)uIdx;
+                    fGain = (1.0f - fFrac) * g_fDbToLinTable[uIdx] + fFrac * g_fDbToLinTable[uIdx + 1];
+                }
+                for (c = 0; c < uChannels; ++c)
+                    pChan[c][uOfs] = fDelayed[c] * fGain;
+                ++uOfs;
+            } while (--uRun);
         }
-        if (pCur == pRing->pEnd) pCur = pRing->pStart;
+        if (pCur == m_pRing->pEnd) pCur = m_pRing->pStart;
     }
 
-    pState->f00 = fGain;
-    pState->fPeak = fPeak;
-    pState->uHold = uHold;
-    pRing->pCur = pCur;
-    return eStatus;
+    m_pState->fGainDb = fGainDb;
+    m_pState->fPeak = fPeak;
+    m_pState->uHold = uHold;
+    m_pRing->pCur = pCur;
+    return eResult;
 }

@@ -1,0 +1,1 @@
+00a102a0	88.3	yes	1310 /O2 /Gy /arch:SSE	1.4->88.3 rewrite as ToneSource::WaveSweepLog (class from 00a0e130); inline-asm fistp round replaced by x87 double magic round taking const float&; left biquad operand order
