@@ -612,3 +612,31 @@ hard_610	007b2e90	Havok::hk_007b2e90	788	99%+, only stack slots left
 hard_611	005dc7f0	FUN_005dc7f0	520	99%+, only stack slots left
 hard_612	005d5b00	Session_BuildAndSubmitQuery	509	99%+, only stack slots left
 hard_613	0045e690	Str_SplitWideTokens	493	99%+, only stack slots left
+hard_614	008d6c80	sr::srAggregateDebrisPrimitive::vf19	764	99%+, last registers or instruction order
+hard_615	007bf580	sr::srSectorMap::vf33	812	99%+, last registers or instruction order
+hard_616	004d21c0	Adept::SectorMap::vf31	1681	99%+, last registers or instruction order
+hard_617	00780150	Camera_ComputeOffsetPosition	969	99%+, last registers or instruction order
+hard_618	006add80	Obj_InitFromRecord	1054	99%+, last registers or instruction order
+hard_619	006a5c30	PixelStorm::Event::vf4D	1209	99%+, last registers or instruction order
+hard_620	00648240	Netlib::DyconetConnection::vf00	984	99%+, last registers or instruction order
+hard_621	006294c0	Havok::CharacterPhantomGlue::vf1B	643	99%+, last registers or instruction order
+hard_622	004d7ce0	Netlib::UserIdentifier::ctor_dtor	1550	99%+, last registers or instruction order
+hard_623	00559370	Obj_InitFromParamList	1683	99%+, last registers or instruction order
+hard_624	008be180	Render_DrawFrameCamera	1361	99%+, last registers or instruction order
+hard_625	0066d1f0	Netlib::PortAddress::ctor_dtor	1438	99%+, last registers or instruction order
+hard_626	00746200	Table_ResolveNamedEntry	563	99%+, last registers or instruction order
+hard_627	00713150	Loader_ProcessPackageList	868	99%+, last registers or instruction order
+hard_628	00441d20	CStatsList::vf05	488	99%+, last registers or instruction order
+hard_629	00477df0	Str_ExpandMacroRefs	370	99%+, last registers or instruction order
+hard_630	00433760	CSettings::vf12	374	99%+, last registers or instruction order
+hard_631	00476e90	BufferedFile_SaveToPath	345	99%+, last registers or instruction order
+hard_632	00659e80	Netlib::StartReplicationResponseMessage::ctor_dtor	277	99%+, last registers or instruction order
+hard_633	00611860	Havok::Collidable::vf4C	668	99%+, last registers or instruction order
+hard_634	0042da00	CSRBasicTrainingLoading::vf02	1156	99%+, last registers or instruction order
+hard_635	008b0b20	sr::srCinema::vf15	617	99%+, last registers or instruction order
+hard_636	008720a0	sr::SmartlinkPrimitive::vf13	1551	99%+, last registers or instruction order
+hard_637	00783a50	Game_ReleaseSoundAndAI	524	99%+, last registers or instruction order
+hard_638	006c38b0	PixelStorm::ProjectionComponent::vf13	1045	99%+, last registers or instruction order
+hard_639	0065b1b0	Net_UpdateBandwidthTest	1108	99%+, last registers or instruction order
+hard_640	006cb0d0	FUN_006cb0d0	1241	99%+, last registers or instruction order
+hard_641	0088d7f0	Ai_UpdateTargetState	1595	99%+, last registers or instruction order
