@@ -1,0 +1,1 @@
+00c1f4c0	68.4	yes	/O2 /Gy	improved from 32.9%: rewrite with hkVector4 helpers and typed setup/output structs, SP1 (RTM unrolls, 1071 B), no /EHsc; setRotatedDir via hkVector4& d = *this; left: mass[2] slot at 0x28 vs 0x38 (hkVector4 slot there = 75.1%, not kept), 2nd loop double t / counters; knobs 69.5% not applied
