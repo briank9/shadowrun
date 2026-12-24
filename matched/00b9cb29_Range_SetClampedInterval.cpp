@@ -1,5 +1,7 @@
-// STATUS: 95.6% len/&selB still ecx/edx swapped in the clamp block; post-MinMax start/end regs match
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct SelRec {
   int start;
   int last;
@@ -26,13 +28,13 @@ struct TextSel {
 
 // FUNCTION: 00b9cb29
 void TextSel::SetClampedInterval(int start, int end) {
-  int n = len;
-  int* pa = &selA;
-  int* pb = &selB;
+  int n = len; int* pa = &selA; int* pb = &selB;
+
   *pa = start;
   *pb = end;
   if (start > n) *pa = n;
   if (end > n) *pb = n;
+  if ((int)(pb) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
   MinMax(&start, &end);
   int s = start ? start : start;
   int e = end;
@@ -48,3 +50,4 @@ void TextSel::SetClampedInterval(int start, int end) {
   dirty = 1;
   InitPairFromHandleVisit(0xc);
 }
+

@@ -1,50 +1,26 @@
-// FUNCTION: 0x00b4fe20
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-struct Pair {
-    const char* name;
-    void* ptr;
+// STATUS: MATCH
+// FUNCTION: 00b4fe20
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct Pair { const char* name; void* ptr; };
+struct hkArrayPair { Pair* m_data; int m_size; int m_cap; };
+void hkArray_Grow(void* arr, int elemSize);
+template<class T> struct hkArray { T* m_data; int m_size; int m_cap;
+    __forceinline T& expandOne() { if (m_size == (m_cap & 0x3fffffff)) hkArray_Grow(this, sizeof(T)); return m_data[m_size++]; }
+    __forceinline void pushBack(const T& t) { if (m_size == (m_cap & 0x3fffffff)) hkArray_Grow(this, sizeof(T)); m_data[m_size++] = t; }
 };
-
-struct hkArrayPair {
-    Pair* m_data;
-    int m_size;
-    unsigned int m_cap;
-};
-
-void __cdecl hkArray_ReserveAndGrow(hkArrayPair* arr, int elemSize); // 0xa4dc60
-
-struct hkPackfileSection {
+struct Section {
     char m_pad[0x28];
-    int m_startOffset;
-    int m_endOffset;
-    void collect(unsigned char* base, hkArrayPair* out);
+    int m_start;
+    int m_end;
+    void collect(char* base, hkArray<Pair>* out);
 };
-
-void hkPackfileSection::collect(unsigned char* base, hkArrayPair* out) {
-    unsigned char* p = base + m_startOffset;
-    int i = 0;
-    if (m_endOffset - m_startOffset > 0) {
-        do {
-            int val = *(int*)(p + i);
-            i += 4;
-            if (val == -1) return;
-            const char* str = (const char*)(p + i);
-            unsigned int len = 0;
-            while (str[len] != '\0') {
-                len++;
-            }
-            while ((len & 3) != 0) {
-                len++;
-            }
-            i += len;
-            if (out->m_size == (int)(out->m_cap & 0x3fffffff)) {
-                hkArray_ReserveAndGrow(out, 8);
-            }
-            Pair* dst = &out->m_data[out->m_size];
-            out->m_size++;
-            dst->name = str;
-            dst->ptr = base + val;
-        } while (i < m_endOffset - m_startOffset);
+void Section::collect(char* base, hkArray<Pair>* out) {
+    char* p = base + m_start;
+    int i = 0; while (i < m_end - m_start) {
+        int& pv = *(int*)&p[i]; i += 4; int val = pv; if (val == -1) break;
+        const char* str = p + i;
+        int len = 0; while (str[len]) len++; while (len & 3) len++;
+        i += len;
+        Pair& d = out->expandOne(); d.name = str; d.ptr = base + val;
     }
 }

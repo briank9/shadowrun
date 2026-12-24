@@ -1,0 +1,3 @@
+00629350	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2	improved from 15.4%: MATCH. one-byte hkBool class passed by value; constcheck and refcheck OK (about 85 variants)
+0064a020	100.0	-	-	default	unchanged: already MATCH
+0098e850	100.0	-	-	/O2 /Gy	unchanged: already MATCH

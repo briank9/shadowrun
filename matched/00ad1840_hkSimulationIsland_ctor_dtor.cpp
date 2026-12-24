@@ -1,86 +1,42 @@
-// STATUS: 7.7% new partial from NOFILE (non-polymorphic hkRefBase, /O2 /Gy /EHs-c- /GS-)
-// FLAGS: /O2 /Gy /EHs-c- /GS-
+// STATUS: MATCH
+// NAME: hkSimulationIsland::hkSimulationIsland
+// DOES: [Physics] Sets up an empty, active simulation island for the given world.
 // FUNCTION: 00ad1840
-
-struct hkArrayBase {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+typedef unsigned short hkUint16;
+template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
+    __forceinline hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+    __forceinline hkArray(T* p, int n, int cap) : m_data(p), m_size(n), m_capacityAndFlags(cap | 0x80000000) {} };
+template <class T, unsigned N> struct hkInplaceArray : hkArray<T> { T m_storage[N];
+    __forceinline hkInplaceArray() : hkArray<T>(m_storage, 0, N) {} };
+struct hkReferencedObject { virtual ~hkReferencedObject(); hkUint16 m_memSizeAndFlags; hkUint16 m_referenceCount; __forceinline hkReferencedObject() : m_referenceCount(1) {} };
+struct hkConstraintInfo { int m_maxSizeOfJacobians, m_sizeOfJacobians, m_sizeOfSchemas, m_numSolverResults;
+    __forceinline void clear() { m_maxSizeOfJacobians = 0; m_sizeOfJacobians = 0; m_sizeOfSchemas = 0; m_numSolverResults = 0; } };
+struct hkConstraintOwner : hkReferencedObject { hkConstraintInfo m_constraintInfo; __forceinline hkConstraintOwner() {} };
+struct hkMultiThreadCheck { unsigned int m_threadId; hkUint16 m_markCount; __forceinline hkMultiThreadCheck() { m_threadId = 0xffffffd1; m_markCount = 0; } };
+struct hkAgentTrack { int m_bytesUsedInLastSector; hkInplaceArray<void*, 1> m_sectors; __forceinline hkAgentTrack() { m_bytesUsedInLastSector = 0x200; } };
+struct hkWorld;
+struct hkSimulationIsland : hkConstraintOwner {
+    hkWorld* m_world;
+    int m_numConstraints;
+    hkUint16 m_storageIndex, m_dirtyListIndex;
+    unsigned char m_splitCheckFrameCounter, m_highFrequencyDeactivationCounter, m_lowFrequencyDeactivationCounter;
+    bool m_splitCheckRequested : 2; bool m_sparseEnabled : 2; bool m_actionListCleanupNeeded : 2; bool m_allowIslandLocking : 2;
+    bool m_isInActiveIslandsArray : 2; bool m_active : 2; bool m_inIntegrateJob : 2;
+    hkMultiThreadCheck m_multiThreadCheck;
+    float m_timeSinceLastHighFrequencyCheck, m_timeSinceLastLowFrequencyCheck;
+    hkArray<void*> m_actions;
+    float m_timeOfDeactivation;
+    hkInplaceArray<void*, 1> m_entities;
+    hkAgentTrack m_agentTrack;
+    virtual ~hkSimulationIsland();
+    hkSimulationIsland(hkWorld* world);
 };
-
-template <typename T>
-struct hkInplaceArray1 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    T m_storage;
-    hkInplaceArray1() : m_data(&m_storage), m_size(0), m_capacityAndFlags(0x80000001) {}
-};
-
-struct hkRefBase {
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-    hkRefBase() : m_referenceCount(1) {}
-};
-
-struct hkSimulationIsland : hkRefBase {
-    virtual void v0() {}
-    int f08, f0c, f10, f14;
-    void* m_world;
-    int f1c;
-    short f20;
-    short m_storageIndex;
-    char f24;
-    unsigned char f25;
-    unsigned char f26;
-    unsigned char f27_b0 : 2;
-    unsigned char f27_b2 : 2;
-    unsigned char f27_b4 : 2;
-    unsigned char f27_b6 : 2;
-    unsigned char f28_b0 : 1;
-    unsigned char f28_b1 : 1;
-    unsigned char f28_b2 : 1;
-    unsigned char f28_b3 : 3;
-    unsigned char f28_b6 : 2;
-    char pad29[3];
-    int m_id;
-    short f30;
-    short pad32;
-    float f34;
-    float f38;
-    hkArrayBase m_arr3c;
-    float f48;
-    hkInplaceArray1<int> m_arr4c;
-    int f5c;
-    hkInplaceArray1<int> m_arr60;
-
-    hkSimulationIsland(void* world);
-};
-
-hkSimulationIsland::hkSimulationIsland(void* world)
-    : m_world(world),
-      m_storageIndex(-1),
-      f25(0),
-      f26(0),
-      m_id(-47),
-      f30(0),
-      f34(0.0f),
-      f38(0.0f),
-      f48(-10.0f)
+hkSimulationIsland::hkSimulationIsland(hkWorld* world)
+  : m_world(world), m_dirtyListIndex(0xffff), m_highFrequencyDeactivationCounter(0), m_lowFrequencyDeactivationCounter(0),
+    m_splitCheckRequested(false), m_actionListCleanupNeeded(false),
+    m_isInActiveIslandsArray(true), m_active(true), m_inIntegrateJob(false),
+    m_timeSinceLastHighFrequencyCheck(0.0f), m_timeSinceLastLowFrequencyCheck(0.0f), m_timeOfDeactivation(-10.0f)
 {
-    f27_b0 = 0;
-    f27_b2 = 0;
-    f27_b4 = 0;
-    f27_b6 = 0;
-    f28_b0 = 1;
-    f28_b1 = 0;
-    f28_b2 = 1;
-    f28_b3 = 0;
-    f5c = 0x200;
-    f08 = 0;
-    f0c = 0;
-    f10 = 0;
-    f14 = 0;
-    f1c = 0;
+    m_allowIslandLocking = false; m_constraintInfo.clear(); m_sparseEnabled = false; m_numConstraints = 0;
 }

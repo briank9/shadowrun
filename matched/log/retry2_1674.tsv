@@ -1,0 +1,1 @@
+00b4fe20	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 28.6% (PARTIAL): MATCH. value read through a pointer and index raised before the -1 test, hkArray pushBack inline; constcheck and refcheck OK (about 142 variants)

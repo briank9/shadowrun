@@ -1,6 +1,10 @@
-// STATUS: 96.9% partial
-// partial 96.9%: remaining diffs are loop rotation (original keeps top test via jmp) and store order of data/capacity around the free
+// STATUS: MATCH
+// DOES: [Core] Sets the number of elements of a dword array and reallocates its storage when it must grow.
+// NOTE: _ReadWriteBarrier() after the capacity store emits no code; it keeps that store before the pop ebx
+// FUNCTION: 004b99f0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -12,11 +16,8 @@ struct V4 {
     int count;
     unsigned* data;
     int capacity;
-    void SetCount(int n);
-};
-// FUNCTION: 004b99f0
-void V4::SetCount(int n) {
-    if (n > capacity) {
+    __forceinline void Set(unsigned* d, int c) { data = d; capacity = c; }
+    __forceinline void Realloc(int n) {
         if (n > 0) {
             unsigned* nd = new (g_allocDesc) unsigned[n];
             if (data) {
@@ -24,13 +25,12 @@ void V4::SetCount(int n) {
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
-            data = nd;
-        } else {
-            delete[] data;
-            data = 0;
-        }
-        capacity = n;
-        count = n;
+            data = nd; capacity = n; _ReadWriteBarrier();
+        } else { delete[] data; data = 0; capacity = n; }
     }
-    count = n;
+    void SetCount(int n);
+};
+void V4::SetCount(int n) {
+    if (n > capacity) { Realloc(n); count = n; } 
+
 }

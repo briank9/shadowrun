@@ -1,0 +1,1 @@
+0060e250	100.0	-	-	/O2 /Gy /arch:SSE2	improved from 80.0%: MATCH. returns a small class with a constructor by value, not an out pointer; constcheck and refcheck OK (about 43 variants)

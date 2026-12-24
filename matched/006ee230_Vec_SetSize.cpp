@@ -1,6 +1,10 @@
-// STATUS: 97.5% improved from 16.8% (exact 161/161 bytes; pop ebx vs mov [esi+0xc], edi order differs)
+// STATUS: MATCH
+// DOES: [Core] Reallocates a float array to a new capacity when that is smaller and keeps the values that fit.
+// NOTE: _ReadWriteBarrier() after the capacity store emits no code; it keeps that store before the pop ebx
 // FUNCTION: 0x006ee230
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -24,6 +28,7 @@ template<class T> struct Vec6ee {
             }
             data = nd;
             capacity = n;
+            _ReadWriteBarrier();
         } else {
             delete[] data;
             data = 0;

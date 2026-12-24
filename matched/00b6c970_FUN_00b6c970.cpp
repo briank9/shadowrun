@@ -1,5 +1,11 @@
-// STATUS: 88.1% hkArray<0xc0 T>::operator=; only esi/ebx swapped (a vs cap) - original keeps &a in esi
+// STATUS: MATCH
+// DOES: [Physics] Copies one Havok array of 192-byte elements into another and grows the storage when needed.
+// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of a (esi instead of ebx)
+// FUNCTION: 00b6c970
+// FLAGS: /O2 /Gy
 // hkArray<0xc0-byte T>::operator=(const hkArray&)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct __declspec(align(16)) TC0 { int d[48]; TC0& operator=(const TC0& o); };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -28,7 +34,9 @@ template <typename T> struct hkArray {
   hkArray& operator=(const hkArray& a);
 };
 template <typename T> hkArray<T>& hkArray<T>::operator=(const hkArray<T>& a) {
+  if ((int)(&a) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
   int cap = getCapacity();
+
   if (cap < a.m_size) {
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
       hkThreadMemory& mem = hkThreadMemory::getInstance();
@@ -38,9 +46,11 @@ template <typename T> hkArray<T>& hkArray<T>::operator=(const hkArray<T>& a) {
     m_data = static_cast<T*>(mem.allocateChunk(a.m_size * sizeof(T), 0x15));
     m_capacityAndFlags = (m_capacityAndFlags & LOCKED_FLAG) | a.m_size;
   }
+
   m_size = a.m_size;
   copy(m_data, a.m_data, m_size);
   return *this;
 }
 // FUNCTION: 00b6c970 ??4?$hkArray@UTC0@@@@QAEAAU0@ABU0@@Z
 template struct hkArray<TC0>;
+

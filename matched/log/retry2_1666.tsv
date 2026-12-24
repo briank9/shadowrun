@@ -1,0 +1,3 @@
+00b6c970	100.0	-	-	/O2 /Gy	improved from 88.1%: MATCH. priority knob on a (NOTE line); constcheck and refcheck OK (about 46 variants)
+0058bb00	100.0	-	-	/O2 /Gy	improved from 93.1%: MATCH. priority knob on this (NOTE line); constcheck and refcheck OK (about 13 variants)
+005c2130	100.0	-	-	/O2 /Gy /EHsc	improved from 12.9% (PARTIAL): MATCH. returns Vec3 by value, separate null and empty tests; constcheck and refcheck OK (about 56 variants)
