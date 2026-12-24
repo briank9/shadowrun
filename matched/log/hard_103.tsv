@@ -1,0 +1,1 @@
+00624010	99.6	1500	95	/O2 /Gy /EHsc /arch:SSE2	unchanged: two separate velocity vectors give the right frame but land in low slots; only objects over 16 bytes go to the slots of the two pose buffers; about 60 declaration forms tried

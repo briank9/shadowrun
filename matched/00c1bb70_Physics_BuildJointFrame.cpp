@@ -1,4 +1,4 @@
-// STATUS: 96.3% exact size, same instructions; left: operand order of commutative x87 products in the cross products and of some sums
+// STATUS: 97.0% exact size, same instructions; left: operand order of 15 commutative x87 products and 3 sums (cross products, inverse of the mass matrix, add)
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Prepares the solving of one contact point between two bodies: transposed jacobians per body, the 3x3 inverse mass matrix along the contact axes, and its inverse.
 #include <math.h>
@@ -16,7 +16,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setZero4() { (*this)(0) = (*this)(1) = (*this)(2) = (*this)(3) = 0; }
   __forceinline void add4(const hkVector4& a) { (*this)(0) += a(0); (*this)(1) += a(1); (*this)(2) += a(2); (*this)(3) += a(3); }
   __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { hkReal s = hkReal(rs); x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
-  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a.x * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
   __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
   __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
 };
@@ -63,7 +63,7 @@ extern "C" void hkSimpleConstraintUtil_InitInfo(const InitInput& bodyA, const In
   {
     ConstraintInfo::Side& side = info.m_side[n];
     const hkVector4& arm = body->m_arm; hkMatrix3& jacT = side.m_jacT;
-    jacT.getColumn(0).setCross(arm, axes.getColumn(0)); jacT.getColumn(1).setCross(arm, axes.getColumn(1)); jacT.getColumn(2).setCross(arm, axes.getColumn(2));
+    jacT.getColumn(0).setCross(body->m_arm, axes.getColumn(0)); jacT.getColumn(1).setCross(body->m_arm, axes.getColumn(1)); jacT.getColumn(2).setCross(body->m_arm, axes.getColumn(2));
     side.m_invIJac.setMul(body->m_invInertia, jacT);
     side.m_jacT.transpose();
     hkMatrix3 part; part.setMul(side.m_jacT, side.m_invIJac);
