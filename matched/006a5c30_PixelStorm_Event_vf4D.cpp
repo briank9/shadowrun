@@ -1,4 +1,5 @@
 // STATUS: 99.8% per-product leaf forms + split double temps (d24/d25/d29/d33) fix col2; only col1 row0 a00*b01 xmm5/xmm6 role differs
+// DOES: [Effects] Multiplies the event's own transform with the transform of the object its owner refers to, and hands the resulting matrix to the given receiver.
 struct Mat43 { float m[4][3]; __forceinline const float& E(int i,int j) const { return m[i][j]; } };
 struct __declspec(align(16)) AMat43 { float m[4][3]; };
 

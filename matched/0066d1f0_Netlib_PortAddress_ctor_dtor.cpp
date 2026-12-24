@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// NAME: Conduit::WritePacket (own name; the class is taken from its "conduit:status" log)
 // DOES: [Network] Writes one outgoing packet: the opening handshake, or sequence number, acknowledgements and payload, and records it as in flight.
 // FILLER: J_() (x ? x : x, emits nothing) in Ring::Size and the byte rounding fixes registers
 // NOTE: the volatile write of c.hi keeps a store that the compiler would drop

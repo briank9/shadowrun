@@ -1,4 +1,5 @@
 // STATUS: 99.9% PortalInfo copy stores use [esi+ecx] in place of [ecx+esi]. Real size 1681 (TSV 1669).
+// DOES: [Map] Draws the map as seen from the given sector: collects the sectors and portals that can be seen from it and draws each of them. A debug switch draws only the given sector.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct HeapTag { void* heap; };

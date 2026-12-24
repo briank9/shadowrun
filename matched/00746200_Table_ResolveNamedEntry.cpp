@@ -1,4 +1,5 @@
 // STATUS: 99.3% value is a second string type (Str2) whose dtor caches p=s-4 (fixes value/concat slot swap + final release); left: final release loads s into eax and does lea esi,[eax-4] where the original loads esi and does add esi,-4
+// DOES: [Data] Looks up an entry by key and returns its name with the value and, if not blank, the suffix added, each after a separator (purpose unknown).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

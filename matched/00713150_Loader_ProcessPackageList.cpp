@@ -1,4 +1,5 @@
 // STATUS: 99.3% only the loop-top reload order of the 3 strength-reduced down-counters differs (edi/ecx/edx); real size 868 (TSV 863)
+// DOES: [Loading] Fills the global package tables from the package list: packages with all four flags set go to the front, the others to the back marked with state 3. It also builds a text from the package code and the player name that is not used.
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

@@ -1,4 +1,6 @@
 // STATUS: 99.7% improved from 99.5% (J_(obj) join in LogChannel::Enabled); left: at the rotated loop head the original reloads this ([esp+0x18]) before i ([esp+0x28])
+// NAME: VoiceManager::ProcessMuteList (from its own log text)
+// DOES: [Voice chat] Checks for every remote talker which local players have muted them, and passes the result on to the two network sessions and the talker list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define _SECURE_SCL 0

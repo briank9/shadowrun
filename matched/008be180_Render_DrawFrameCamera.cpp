@@ -1,4 +1,5 @@
 // STATUS: 99.4% fld and cvtss2sd scheduled in reverse order at +0x29a
+// DOES: [Rendering] Post-processing step: draws one full pass into one of two render targets that swap roles, reading the other one and a second texture that holds a grid of animation frames, with values from the camera settings.
 #include <math.h>
 
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
