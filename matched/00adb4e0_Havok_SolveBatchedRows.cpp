@@ -1,4 +1,4 @@
-// STATUS: 99.4% registers and slots in the constraint collection loop differ
+// STATUS: 99.6% improved from 99.4%: entity loop increments e and entityIndex in the for header (slots now right); left: cEnd in eax instead of ecx and one late `sub edi,eax` (other = 1 - master)
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Sorts all constraints of an island into solver batches in which no body appears twice, so several threads can build and solve them at once.
 // NOTE: two _ReadWriteBarrier() calls in the collection loop only fix instruction order (they emit no code).
@@ -347,7 +347,7 @@ void Havok_SolveBatchedRows(hkpSimulationIsland* island, hkBool singlePass, Buil
         hkUint32 solverData = 0x80;
         hkpEntity** e = entities;
         hkObjectIndex entityIndex = 0;
-        for (; e < entitiesEnd; e++) {
+        for (; e < entitiesEnd; e++, entityIndex++) {
             hkpEntity* entity = e[0];
             if (solverData != entity->m_solverData) entity->m_solverData = solverData;
             hkConstraintInternal* c = entity->m_constraintsMaster;
@@ -367,7 +367,6 @@ void Havok_SolveBatchedRows(hkpSimulationIsland* island, hkBool singlePass, Buil
                 if (c->m_priority < 3) normalConstraints.pushBackUnchecked(ci);
                 else highPriorityConstraints.pushBackUnchecked(ci);
             }
-            entityIndex++;
         }
     }
 

@@ -1,0 +1,1 @@
+0062a1a0	94.9	5	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: RTM same 94.9; ref-local symbol scan 1-73 never better (worse from 61 up); diffs left are cvtss2sd register roles in rows 145-230 (normalize/cross block)

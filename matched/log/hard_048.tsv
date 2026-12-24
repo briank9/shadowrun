@@ -1,0 +1,1 @@
+00aeb6e0	99.8	0	14	/O2 /Gy /GS-	unchanged: 0x29 byte-decode forms (J_ per byte, |, casts, reversed add; 18 variants) and x87 operand order per transformPosition copy (12 variants) did nothing; earlier knobs/RTM already logged
