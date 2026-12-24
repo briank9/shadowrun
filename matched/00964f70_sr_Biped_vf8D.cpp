@@ -1,6 +1,5 @@
-// STATUS: 79.4% SSE2 scheduling: original hoists zero (xorps xmm3) first and (double)dt late before jb; ours the reverse, shifting xmm roles
+// STATUS: 90.9% left: smoothed.z is computed before the test of flat in the original; written there it moves the load of motion.z and the zero register
 // DOES: [Animation] Updates a character's animation values each frame: movement amount, time spent moving or still, smoothed direction, turn and aim angles, and flags for the held item.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern const float g_threshold; // 0xf4afa4, 0.1f
 extern const float g_epsilon;   // 0xf1b174, 0.0001f
@@ -41,7 +40,7 @@ __forceinline void* ResolvePre(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-struct Clock { char pad_0[0x40]; double delta; };
+struct Clock { char pad_0[0x40]; double delta; float Delta() const { return (float)delta; } };
 extern Clock* g_clock;                     // 0x126deec
 struct Owner { char pad_0[0x92]; bool flag92; };
 
@@ -117,8 +116,8 @@ void Biped::vf8D()
   float scale = sqrtf(z * z + x * x) * speed;
   // Track how long motion has been above or below the threshold.
   if (scale >= g_threshold) {
+    activeTime += dt;
     idleTime = 0.0f;
-    activeTime = activeTime + (dt);
   } else {
     scale = 0.0f;
     z = x = 0.0f;
@@ -126,17 +125,18 @@ void Biped::vf8D()
     activeTime = 0.0f;
   }
   magnitude = scale;
-  smoothed.z = smoothed.z * 0.5f + motion.z * 0.5f;
-  smoothed.x = J_(smoothed.x * 0.5f + motion.x * 0.5f);
+  smoothed.x = smoothed.x * 0.5f + motion.x * 0.5f;
   if (flat) {
     smoothed.y = 0.0f;
   } else {
     smoothed.y = motion.y * 0.5f + smoothed.y * 0.5f;
   }
+  smoothed.z = smoothed.z * 0.5f + motion.z * 0.5f;
 
   // Use the axis values directly near zero to avoid a degenerate atan2.
+  float mx = motion.x;
   float angle = 1.5707964f;
-  float dx = fabsf(motion.x);
+  float dx = fabsf(mx);
   if (dx <= g_epsilon) {
     angle = 0.0f;
   } else {
@@ -144,7 +144,7 @@ void Biped::vf8D()
     if (!(dz <= g_epsilon))
       angle = atan2f(dx, dz);
   }
-  if (motion.x > 0.0f) angle *= -1.0f;
+  if (mx > 0.0f) angle *= -1.0f;
   turn = angle / 0.7853982f;
   if (owner->flag92)
     f440 = f438 / 1.0471976f;

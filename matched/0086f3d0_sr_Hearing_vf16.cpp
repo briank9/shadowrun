@@ -1,6 +1,5 @@
-// STATUS: 84.5% - unneeded volatile removed; improved from 83.0% (dead Pad x2 after vf16); frame/length match, Guard register alloc & SSE2 scheduling differ
+// STATUS: 84.5% frame and length match, no filler; left: register of the registry pointer in the guard, SSE2 scheduling of the subtraction and of ToLocal
 // DOES: [Gameplay] Each update of the hearing tech, looks through all registered objects for moving actors other than the owner within its radius, works out their direction from the owner, and adds them to the owner's detection table when not there yet.
-__forceinline float Pad(float a) { float q = a; return q; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -78,10 +77,11 @@ struct Vec3 {
     static const Vec3& Zero();
     static const Vec3& Epsilon();
 };
+inline void Sub(Vec3& r, const Vec3& a, const Vec3& b) { r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; }
 struct Transform {
     char pad[0x90];
     Vec3 x, y, z, position;
-    Vec3 ToLocal(const Vec3& v) const { return Vec3(x.Dot(v), y.Dot(v), z.Dot(v)); }
+    Vec3 ToLocal(const Vec3& v) const { return Vec3(v.Dot(x), v.Dot(y), v.Dot(z)); }
 };
 struct Angles {
     float pitch, yaw, distance;
@@ -137,7 +137,7 @@ struct Hearing : AntiMagicTech {
 // FUNCTION: 0086f3d0
 void Hearing::vf16(float dt)
 {
-    AntiMagicTech::vf16(dt); { float q = Pad(Pad(dt)); }
+    AntiMagicTech::vf16(dt);
     Config* cfg = (Config*)ResolveMid(&g_HandleTable[config & 0xffff], config);
     Obj* self = ResolvePre(&g_HandleTable[owner & 0xffff], owner);
     if (!self->Active() || self->BelowThreshold(self->state.Get())) return;
@@ -157,9 +157,11 @@ void Hearing::vf16(float dt)
 
         Transform* local = self->transform.Get();
         const Vec3& position = other->transform.Get()->position;
-        Vec3 delta = position - local->position;
+        Vec3 delta;
+        Sub(delta, position, local->position);
         if (delta.LengthSquared() < (float)(cfg->radius * cfg->radius)) {
             Angles angles;
+
             angles.FromVector(local->ToLocal(delta));
             if (!self->table.Check(other->table))
                 self->table.Update(other->table);

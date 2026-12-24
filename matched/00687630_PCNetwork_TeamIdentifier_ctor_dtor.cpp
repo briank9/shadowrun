@@ -1,4 +1,4 @@
-// STATUS: 94.1% exact size; left: order of the spill slots, the last jump of the choice test, and the order of best and bestSkill in the final log
+// STATUS: 95.6% exact size; left: order of the spill slots (this and nA, nB, bestSkill, diff per pair), and the last jump of the choice test
 // DOES: [Network] Team balance: while the teams differ by more than one player, moves the best-fitting player (by skill, keeping parties together) from the bigger team to the smaller one and logs each move.
 #include <math.h>
 #include <cmath>
@@ -101,6 +101,15 @@ struct TeamIdentifier {
 };
 }
 
+inline void Take(GameUser*& best, float& bestScore, unsigned& bestSkill, bool& bestOk,
+                 GameUser* u, float score, unsigned skill, bool ok)
+{
+    best = u;
+    bestScore = score;
+    bestSkill = skill;
+    bestOk = ok;
+}
+
 // FUNCTION: 00687630
 void PCNetwork::TeamIdentifier::ctor_dtor()
 {
@@ -147,10 +156,7 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
                         IdLocal* t2 = new (w.buf) IdLocal(0x80000000);
                         bool ok = GetTeam(u, t2) && u->team.v == t2->v;
                         if (!best || (score < bestScore ? (!ok || bestOk) : (bestOk && !ok))) {
-                            best = u;
-                            bestScore = score;
-                            bestSkill = skill;
-                            bestOk = ok;
+                            Take(best, bestScore, bestSkill, bestOk, u, score, skill, ok);
                         }
                     }
                 }

@@ -1,4 +1,4 @@
-// STATUS: 70.0% Matrix multiplication SSE register allocation and string stack slots differ
+// STATUS: 70.1% left: SSE registers in the matrix product (the original keeps the two loaded values of the left row in xmm5/xmm6), and the string slots are 4 bytes too high
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -54,6 +54,7 @@ Resource* Resource_LoadAndPublish(const Id&, ErrorLog*);  // 0x49d0f0
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Matrix {
     float m[4][3];
+    float& operator()(int i, int j) { return m[i][j]; }
     void SetFromEulerAngles(const Vec3&);              // 0x4f11a0
 };
 __forceinline void Multiply(Matrix& product, const Matrix& left, const Matrix& right)
@@ -180,7 +181,7 @@ void Action_Animation::vf33()
         Resource* resource = Resource_LoadAndPublish(animation, &log);
         for (int i = 0; i < resource->Count(); ++i) {
             Entry& entry = resource->entries[i];
-            WS line = entry.name;
+            WS line(entry.name);
             line.ToLower();
             WS token = line.Token(0, L" ");
             Selector selector(token);
@@ -196,9 +197,9 @@ void Action_Animation::vf33()
                             &pos.x, &pos.y, &pos.z, &angles.y, &angles.x, &angles.z) == 6) {
                         Matrix local;
                         local.SetFromEulerAngles(angles);
-                        local.m[3][0] = pos.x;
-                        local.m[3][1] = pos.y;
-                        local.m[3][2] = pos.z;
+                        local(3, 0) = pos.x;
+                        local(3, 1) = pos.y;
+                        local(3, 2) = pos.z;
                         Matrix base = origin.GetTransform(context->actor.ResolveSelf());
                         Matrix product;
                         Multiply(product, local, base);
