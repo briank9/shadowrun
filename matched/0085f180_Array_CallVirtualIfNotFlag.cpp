@@ -1,5 +1,6 @@
 // STATUS: MATCH
-// DOES: [AI] Updates the respawn pose of every player in the array whose flag is not set, and then calls its virtual function 3.
+// DOES: [Network] Probably: goes through a set of world updates and, for each one whose flag is not set, notes which player it belongs to and starts it.
+// NAME: NetUpdateSet_UpdateOwners
 // FILLER: no-code knob: PRI only puts a barrier behind a test; it makes no code of its own and only settles the registers.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
