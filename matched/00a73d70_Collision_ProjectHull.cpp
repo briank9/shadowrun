@@ -1,4 +1,5 @@
-// STATUS: 18.9% (check.py; insn-aligned 98.1%, 18 of ~860 insns differ, 7 bytes long): x87 operand order in the posA inverse rotation (fld [eax] vs fmul [eax]) and the contains() mask OR register (ecx vs eax). Earlier inline-contains form scored 65.8% check.py but 33 insns differ.
+// STATUS: 80.3% exact length; left: x87 order in the posA inverse rotation rows 0-1 and in the relPos x deltaAngle cross product
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy /EHsc
 // hkpBvTreeAgent::calcAabbAndQueryTree (Havok 4.5, out-of-line instance)
 typedef float hkReal;
@@ -50,10 +51,11 @@ public:
     }
     __forceinline hkVector4Comparison compareLessThanEqual4(const hkVector4& a) const {
         hkVector4Comparison ret;
-        ret.m_mask = ((x <= a.x) ? hkVector4Comparison::MASK_X : 0) |
-                     ((y <= a.y) ? hkVector4Comparison::MASK_Y : 0) |
-                     ((z <= a.z) ? hkVector4Comparison::MASK_Z : 0) |
-                     ((w <= a.w) ? hkVector4Comparison::MASK_W : 0);
+        int mx = (x <= a.x) ? hkVector4Comparison::MASK_X : 0;
+        int my = (y <= a.y) ? hkVector4Comparison::MASK_Y : 0;
+        int mz = (z <= a.z) ? hkVector4Comparison::MASK_Z : 0;
+        int mw = (w <= a.w) ? hkVector4Comparison::MASK_W : 0;
+        ret.m_mask = mw | mz | my | mx;
         return ret;
     }
     __forceinline void _setRotatedInverseDir(const struct hkRotation& r, const hkVector4& v);
@@ -83,12 +85,12 @@ __forceinline void hkVector4::_setRotatedInverseDir(const hkRotation& r, const h
 }
 __forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, const hkVector4& v) {
     hkReal v0 = v(0) - t(0, 3);
-    hkReal v1 = v(1) - t(1, 3);
+    hkReal v1 = J_(v(1) - t(1, 3));
     hkReal v2 = v(2) - t(2, 3);
     hkVector4& d = *this;
     d(0) = t(0, 0) * v0 + t(1, 0) * v1 + t(2, 0) * v2;
     d(1) = t(0, 1) * v0 + t(1, 1) * v1 + t(2, 1) * v2;
-    d(2) = t(0, 2) * v0 + t(1, 2) * v1 + t(2, 2) * v2;
+    d(2) = t(1, 2) * v1 + t(2, 2) * v2 + t(0, 2) * v0;
     d(3) = 0.0f;
 }
 
@@ -137,7 +139,7 @@ public:
     unsigned m_shapeKey;
     const void* m_motion;
     __forceinline const void* getShape() const { return m_shape; }
-    __forceinline const hkMotionState* getMotionState() const { return (const hkMotionState*)m_motion; }
+    __forceinline const hkMotionState* getMotionState() const { return J_((const hkMotionState*)m_motion); }
     __forceinline const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
 };
 

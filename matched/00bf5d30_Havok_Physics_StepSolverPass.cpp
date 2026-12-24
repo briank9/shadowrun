@@ -1,4 +1,4 @@
-// STATUS: 42.8% (432 of 959 instructions differ, nearly all in the final loop: stack slots, registers, x87 operand order; frame 0x1e4 instead of 0x1c4)
+// STATUS: 43.1% (312 instructions differ, insn 67.6%, nearly all in the final loop: stack slots, registers, x87 operand order; frame 0x1e4 instead of 0x1c4)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // Havok 4.5 powered chain solver step (hkPoweredChainData): solves the block tridiagonal system of a chain of
@@ -36,13 +36,12 @@ __forceinline void hkVector4::setRotatedDir(const hkMatrix3& m, const hkVector4&
 }
 __forceinline void hkMatrix6_mulVector(hkVector8& out, const hkMatrix6& m, const hkVector8& a)
 {
-    hkVector8 tmp;
-    tmp.m_lin.setRotatedDir(m.m_m[0][0], a.m_lin);
+    hkVector4 t0; t0.setRotatedDir(m.m_m[0][0], a.m_lin);
     out.m_lin.setRotatedDir(m.m_m[0][1], a.m_ang);
-    tmp.m_ang.setRotatedDir(m.m_m[1][0], a.m_lin);
+    hkVector4 t1; t1.setRotatedDir(m.m_m[1][0], a.m_lin);
     out.m_ang.setRotatedDir(m.m_m[1][1], a.m_ang);
-    out.m_lin.add4(tmp.m_lin);
-    out.m_ang.add4(tmp.m_ang);
+    out.m_lin.add4(t0);
+    out.m_ang.add4(t1);
 }
 
 struct hkVelocityAccumulator {
