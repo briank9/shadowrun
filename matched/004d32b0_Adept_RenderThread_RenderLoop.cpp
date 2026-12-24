@@ -1,4 +1,6 @@
-// STATUS: 79.2% register rotation only (every eax/ecx/edx temp shifted by one, like sister 005829a0); volatile quit/flag29 needed for mov/test
+// STATUS: MATCH
+// DOES: [Rendering] Render thread loop: waits for work, flushes pools, runs the scheduler and signals completion.
+// NOTE: Tn(x) = x ? x : x is a no-code knob: it shifts the temporary registers by one; quit and flag29 are volatile.
 // Adept::RenderThread::RenderLoop: waits on the render event (500 ms), flushes pools, runs the per-thread
 // scheduler, signals the done event; on exit calls the renderer's slot 1 and flushes once more.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -32,11 +34,12 @@ struct RenderThread {
   int RenderLoop();
 };
 
+template<class X> __forceinline X Tn(X x) { return x ? x : x; }
 // FUNCTION: 004d32b0
 int RenderThread::RenderLoop() {
   Scheduler* s = (Scheduler*)TlsGetValue(g_tlsIndex);
   do {
-    if (WaitForSingleObject(hEvent, 500) != 0x102) {
+    if (WaitForSingleObject(Tn(hEvent), 500) != 0x102) {
       obj->CallVtbl30Member();
       Pool_FlushSLists(this);
       if (s) s->RunUntilDeadline(g_deadline);

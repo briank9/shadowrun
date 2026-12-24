@@ -1,0 +1,3 @@
+00b50680	MATCH	176	43	/O2 /Gy /EHs-c-	improved from 16.5%: base class constructor sets the reference count, class operator new with a named memory pointer; no knobs
+00bc0450	MATCH	176	33	/O2 /Gy /EHs-c- /arch:SSE2	improved from 33.5%: results read through const references, which keeps evaluation and store order
+00612bb0	MATCH	177	14	/O2 /Gy /EHsc /arch:SSE2	improved from 28.3%: one and zero are globals, identity matrix written row by row; no knobs

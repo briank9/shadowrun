@@ -1,0 +1,2 @@
+00675240	MATCH	173	48	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	improved from 22.5%: output as float array, -f, 32768.0 as double; knob: Tn(delta), Tn(k * 2)
+00b75a31	MATCH	173	25	/O1 /Gy /EHsc	improved from 15.6%: __forceinline handle lookup with one result variable; knob: Tn on the page pointer

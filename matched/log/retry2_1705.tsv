@@ -1,0 +1,2 @@
+00bc26e0	MATCH	175	5	/O2 /Gy /arch:SSE2	improved from 97.7%: result swapped to return false on a difference, true at the end; no knobs
+0048a5b0	MATCH	176	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

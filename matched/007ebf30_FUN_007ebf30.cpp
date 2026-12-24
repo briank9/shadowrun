@@ -1,4 +1,4 @@
-// STATUS: 77.7% (from twin 00511980)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 extern void* g_heap;
 extern int g_pool;
@@ -6,9 +6,10 @@ extern int g_pool;
 extern "C" void __stdcall Mem_Free(void* p, void* heap);
 extern "C" void* __cdecl operator_new(unsigned int size, int* pool);
 
+struct F1 { float f; F1() {} F1(float a) : f(a) {} F1& operator=(const F1& o) { f = o.f; return *this; } };
+struct __declspec(align(8)) P8 { int a, b; };
 struct Elem8 {
-    char npad1[8]; int a;
-    int b;
+    F1 x; P8 p;
     Elem8();
 };
 

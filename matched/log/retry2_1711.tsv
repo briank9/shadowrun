@@ -1,0 +1,2 @@
+00883040	MATCH	179	18	/O2 /Gy /EHsc /arch:SSE2	improved from 97.2%: one of the six sums written as f[4] += in->f[1]; no knobs
+009b6200	96.1%	179	78	cl 13.10 /O2 /Gy	unchanged: last statement loads p4 into edx and p3 into eax and pushes two arguments before the vtable load; ours eax and ecx; argument types, references, Tn, KEEP_USE tried

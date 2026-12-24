@@ -1,0 +1,3 @@
+009d9f00	98.3%	172	106	cl 13.10 /O2 /Gy	improved from 49.4%: result of Init in a local, nested ifs; only mov ecx, esi stands after push ebx, original before; knob: Tn(g_poolId)
+00a8d9f0	MATCH	172	74	/O2 /Gy /EHs-c- /GS-	improved from 13.2%: x87 code (no /arch:SSE2), unused third parameter, constant 3.40282e+38f, /EHs-c-; no knobs
+00aa4e40	MATCH	172	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

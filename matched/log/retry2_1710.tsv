@@ -1,0 +1,3 @@
+00b44dd0	MATCH	178	0	/O2 /Gy	unchanged: already MATCH
+00bd8100	-	178	0	-	unchanged: __allrem, C runtime routine written in assembly (checked in the disassembly); no variants, no file
+00ee4f40	MATCH	178	11	/O2 /Gy /GS- /arch:SSE	improved from 38.8%: two-vector constructor called with two calls of a static-local getter; no knobs

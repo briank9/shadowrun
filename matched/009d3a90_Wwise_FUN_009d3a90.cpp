@@ -1,8 +1,8 @@
-// STATUS: PARTIAL 2.3%
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE2
-// FUNCTION: 009d3a90
 // NAME: Wwise_FUN_009d3a90
+// FLAGS: /O2 /Gy /arch:SSE
+// FUNCTION: 009d3a90
 
 #include <string.h>
 
@@ -28,25 +28,13 @@ struct Owner {
 };
 
 int Owner::FUN_009d3a90(Buf* in, Buf* out, unsigned int maxFrames) {
-    unsigned int inFrames = in->m_frames;
-    unsigned int outSpace = maxFrames - m_outIdx;
-    unsigned int n = (outSpace < inFrames) ? outSpace : inFrames;
-    float* src = in->m_data + m_inIdx;
-    float* dst = out->m_data + m_outIdx;
+    unsigned int inFrames = in->m_frames; float* src = in->m_data + m_inIdx; unsigned int outSpace = maxFrames - m_outIdx; float* dst = out->m_data + m_outIdx; unsigned int n = (outSpace < inFrames) ? outSpace : inFrames;
+
     memcpy(dst, src, n * 4);
-    in->m_frames = (unsigned short)(in->m_frames - n);
+    in->m_frames -= (unsigned short)n;
     out->m_frames = (unsigned short)(m_outIdx + n);
     m_state->m_last = src[n - 1];
     m_state->m_zero = 0.0f;
-    if (n == inFrames) {
-        m_inIdx = 0;
-    } else {
-        m_inIdx += n;
-    }
-    if (n == outSpace) {
-        m_outIdx = 0;
-        return 0x2d;
-    }
-    m_outIdx += n;
-    return 0x2b;
+    if (n == inFrames) m_inIdx = 0; else m_inIdx += n;
+    if (n == outSpace) { m_outIdx = 0; return 0x2d; } m_outIdx += n; return 0x2b;
 }
