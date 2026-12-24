@@ -883,3 +883,12 @@ hard_881	00565c60	Adept::ChoppedElement::vf17	1549	98.5%+, last rows
 hard_882	006e5730	PixelStorm::HighCapacityEmitterCube::vf0E	1716	98.5%+, last rows
 hard_883	00636250	GameSession_OnPlayerJoinLeave	543	98.5%+, last rows
 hard_884	005156a0	Xform_UpdateWorldMatrix	1148	98.5%+, last rows
+hard_885	00ace3d0	Havok::Graph_MergeNodeLists	864	89-99.6%, register swaps and slots
+hard_886	00a62400	Havok::MeshShape::vf05	377	89-99.6%, register swaps and slots
+hard_887	00b0d030	Havok::Table_FindAndMoveToFront	370	89-99.6%, register swaps and slots
+hard_888	00a6a1d0	hkConvexPieceMeshShape::vf05	623	89-99.6%, register swaps and slots
+hard_889	00ada320	Havok_FUN_00ada320	630	89-99.6%, register swaps and slots
+hard_890	00adc150	Havok::Anim_IntegrateActions	1114	89-99.6%, register swaps and slots
+hard_891	00b20630	hk3AxisSweep::vf0C	1710	89-99.6%, register swaps and slots
+hard_892	00b19a70	Havok::hk_00b19a70	607	89-99.6%, register swaps and slots
+hard_893	00b64d80	Havok_FUN_00b64d80	562	89-99.6%, register swaps and slots
