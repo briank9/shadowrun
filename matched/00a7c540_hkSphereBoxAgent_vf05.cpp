@@ -1,34 +1,33 @@
-// STATUS: 99.8% (2 instructions: the order in which three unused x87 values are dropped before the inside-the-box branch, fstp st(1) twice against st(2), st(0))
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Sphere against box: finds the contact point and normal and adds, updates or removes the one contact point of the pair.
-// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
+// NOTE: the Havok timer is inline asm in the original too; no other asm. The named components in normalize3 and setXYZ set the x87 order.
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
 struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
-struct TimerCommand {
-    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
-    __forceinline void setTime() {
-        unsigned int ticks;
+// Times are written as records into a per-thread log buffer.
+struct TimeMark {
+    const char* label; unsigned start; unsigned unused;
+    __forceinline void Stamp() {
+        unsigned ticks;
         // INLINE ASM: Havok timer
         __asm {
             rdtsc
             mov dword ptr [ticks], eax
         }
-        m_time0 = ticks;
+        start = ticks;
     }
 };
-struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
-struct hkMonitorStream {
-    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
-    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
-    __forceinline char* getEnd() { return m_end; }
-    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
-    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+struct TimeMarkList : TimeMark { const char* firstPart; };
+struct TimeLog {
+    char* begin; char* pos; char* cap; char* limit;
+    static __forceinline TimeLog& Current() { return *(TimeLog*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline hkBool HasRoom() { return pos < limit; }
 };
-#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
-#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define TIME_LIST(LABEL, FIRST) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMarkList* m = (TimeMarkList*)log.pos; m->label = LABEL; m->firstPart = FIRST; m->Stamp(); log.pos = (char*)(m + 1); } }
+#define TIME_MARK(LABEL) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMark* m = (TimeMark*)log.pos; m->label = LABEL; m->Stamp(); log.pos = (char*)(m + 1); } }
 struct Transform;
 struct __declspec(align(16)) Vec4 {
     union {
@@ -52,7 +51,7 @@ struct __declspec(align(16)) Vec4 {
     __forceinline void mul3(float s) { x *= s; y *= s; z *= s; }
     __forceinline void setSub(const Vec4& p, const Vec4& q) { x = p.x - q.x; y = p.y - q.y; z = p.z - q.z; w = p.w - q.w; }
     __forceinline float normalize3() {
-        const float len = sqrtf(x*x + (y*y) + z*z);
+        const float vx = x; const float vy = y; const float vz = z; const float len = sqrtf(vx*vx + vy*vy + vz*vz);
         mul3(1.0f / len);
         return len;
     }
@@ -64,7 +63,7 @@ struct __declspec(align(16)) Vec4 {
     }
     __forceinline void negate3() { x = -x; y = -y; z = -z; }
     __forceinline void negate4() { x = -x; y = -y; z = -z; w = -w; }
-    __forceinline void setXYZ(const Vec4& v) { x = v.x; y = v.y; z = v.z; }
+    __forceinline void setXYZ(const Vec4& v) { x = v.x; y = v.y; const float vz = v.z; z = vz; }
     __forceinline void setAddMul(const Vec4& a, float s, const Vec4& b) {
         x = a.x + s*b.x; y = a.y + s*b.y; z = a.z + s*b.z; w = a.w + s*b.w;
     }
@@ -188,7 +187,7 @@ static __forceinline bool getClosestPoint(const Body& a, const Body& b, const In
 // tolerance and commit a record only when the manager accepts the contact.
 // FUNCTION: 00a7c540
 void hkSphereBoxAgent::vf05(const Body& a, const Body& b, const Input& input, Output& output) {
-    HK_TIMER("TtSphereBox")
+    TIME_MARK("TtSphereBox")
     ContactRecord* record = output.firstFree;
     if (getClosestPoint(a, b, input, record->point)) {
         if (contactId == INVALID_ID) {
@@ -202,5 +201,5 @@ void hkSphereBoxAgent::vf05(const Body& a, const Body& b, const Input& input, Ou
         mgr->removeContactPoint(contactId, *output.owner);
         contactId = INVALID_ID;
     }
-    HK_TIMER("Et")
+    TIME_MARK("Et")
 }
