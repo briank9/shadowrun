@@ -1,4 +1,4 @@
-// STATUS: 99.8% one instruction pair left: original loads direction.x and multiplies by the first m_x value, ours the other way round
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // COMPILER: RTM
 // DOES: [Physics] Finds the vertex of a convex shape that lies furthest along a direction, testing four stored vertices at a time, and returns it with its index in w.
@@ -31,13 +31,12 @@ struct hkConvexVerticesShape {
 // FUNCTION: 00a677c0
 void hkConvexVerticesShape::getSupportingVertex(const hkVector4& direction, hkCdVertex& supportingVertex) const
 {
-    hkVector4 maxDot4; maxDot4.setAll(-3.40282e+38f);
+    const hkVector4& dir = direction; hkCdVertex& out = supportingVertex; hkVector4 maxDot4; maxDot4.setAll(-3.40282e+38f);
     const FourVectors* fv = m_arr.begin();
     int n = m_arr.getSize() * 4;
     int best = 0;
     for (int i = 0; i < n; i += 4, fv++) {
-        hkVector4 px, py, pz, dot;
-        px.setMulS(direction(0), fv->m_x); py.setMulS(direction(1), fv->m_y); dot.setAdd4(py, px); pz.setMulS(direction(2), fv->m_z); dot.setAdd4(pz, dot);
+        hkVector4 px, py, pz, dot; px.setMulS(dir(0), fv->m_x); py.setMulS(dir(1), fv->m_y); dot.setAdd4(py, px); pz.setMulS(dir(2), fv->m_z); dot.setAdd4(pz, dot);
         const int mask = maxDot4.compareLessThan4(dot);
         if (mask) {
             hkReal maxDot;
@@ -75,8 +74,8 @@ void hkConvexVerticesShape::getSupportingVertex(const hkVector4& direction, hkCd
     }
     const FourVectors& f = m_arr[(unsigned)best / 4];
     int lane = best & 3;
-    supportingVertex(0) = f.m_x(lane);
-    supportingVertex(1) = f.m_y(lane);
-    supportingVertex(2) = f.m_z(lane);
-    supportingVertex.setVertexId(best);
+    out(0) = f.m_x(lane);
+    out(1) = f.m_y(lane);
+    out(2) = f.m_z(lane);
+    out.setVertexId(best);
 }

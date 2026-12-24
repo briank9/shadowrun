@@ -1,4 +1,4 @@
-// STATUS: 99.5% left: one multiply order (w * d, ours d * w). The J_ joins are still an artificial knob that keeps w*h from being shared
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 #include <string.h>
@@ -17,20 +17,19 @@ inline void __cdecl operator delete[](void* p)
     Mem_FreeOrRelease(p, g_heap);
 }
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// FILLER: makes no code; keeps w * d * h separate from the w * h of the loop and fixes the order of the first multiply.
+template<class T> __forceinline T KeepApart(T x) { return x ? x : x; }
 // FUNCTION: 00bd06d0
 void Transpose2(float* data, int w, unsigned int h, unsigned int d)
 {
-    int total = J_(w) * J_(d) * h;
+    int width = KeepApart(w);
+    int total = KeepApart(d) * KeepApart(width) * h;
     float* tmp = new float[total];
-    const float* s = data; float* plane = tmp;
+    const float* s = data;
     for (unsigned int k = 0; k < d; k++) {
-        for (unsigned int j = 0; j < h; j++) { float* row = &tmp[k * h * w + j];
-            float* p = row;
+        for (unsigned int j = 0; j < h; j++) { float* p = &tmp[k * h * w + j];
             for (int i = w; i > 0; i--) { *p = *s; s++; p += h; }
-            row++;
         }
-        plane += w * h;
     }
     memcpy_s(data, total * 4, tmp, total * 4);
     delete[] tmp;
