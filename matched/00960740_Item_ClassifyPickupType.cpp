@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Tells whether a character turns on the spot and in which direction.
+// NAME: sr::Biped::GetTurnInPlaceState
 struct Obj {
   char pad_0[0x54];
   int state;     // +0x54

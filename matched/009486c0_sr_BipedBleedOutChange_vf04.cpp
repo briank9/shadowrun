@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: starts or ends the bleeding out of a character.
+// NAME: sr::BipedBleedOutChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

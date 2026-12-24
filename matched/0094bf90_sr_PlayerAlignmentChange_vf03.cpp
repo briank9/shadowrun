@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the team change of a player from a network packet.
+// NAME: sr::PlayerAlignmentChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

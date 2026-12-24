@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: resurrects a character.
+// NAME: sr::BipedResurrectionChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a call on to the animation states of the character.
+// NAME: sr::Biped::ForwardToAnimationStates
 // sr::Biped::vf64: resolves the handle in slots[index_364] through the handle table and, if live, tail-calls the
 // object's anim state engine update.
 struct AnimObj { void UpdateStateEngine(int a); };          // 0x8c5350

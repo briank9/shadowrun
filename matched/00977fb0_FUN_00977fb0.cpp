@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Counts for the achievements at the end of a round, such as rounds won in a row.
+// NAME: sr::PlayerAchievements::OnRoundEnd
 static __forceinline void SatInc(unsigned short& v)
 {
     if (v < 65000) v = v + 1;

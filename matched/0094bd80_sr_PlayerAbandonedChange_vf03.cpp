@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the leaving of a player who keeps his place from a network packet.
+// NAME: sr::PlayerAbandonedChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

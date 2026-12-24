@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Bends an arm or a leg so that its end reaches a target.
+// NAME: TwoBoneIk_Solve
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 

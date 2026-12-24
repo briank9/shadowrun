@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes place, movement and look of a character into a network packet.
+// NAME: sr::BipedPositionUpdate::Write
 struct Settings {
   char pad[0x10d];
   bool enabled;

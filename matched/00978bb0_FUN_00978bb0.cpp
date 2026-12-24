@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Blends a camera shot in over time.
+// NAME: sr::CameraShot::BlendInA
 // FILLER: no-code knob: volatile on t and from in Blend, for the order of the stores.
 struct Curve {
   void Init(int mode, float a, float b, float c, float d, int e, int f);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the reset of the world into a network packet.
+// NAME: sr::WorldResetChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

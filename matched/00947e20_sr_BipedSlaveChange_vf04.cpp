@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: joins an object made by a magic or tech to its character or takes it from him.
+// NAME: sr::BipedSlaveChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

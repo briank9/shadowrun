@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00978d50
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+// DOES: [Camera] Blends a camera shot out over time.
+// NAME: sr::CameraShot::BlendOutA
 
 struct Curve {
     void Init(int mode, float a, float b, float c, float d, int e, int f);

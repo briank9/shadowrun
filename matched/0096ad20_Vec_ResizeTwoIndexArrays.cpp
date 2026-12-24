@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Connects the animations of a weapon kind with the models of a weapon, or lets them go when there is no weapon.
+// NAME: sr::Biped::SetWeaponAnimationModels
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

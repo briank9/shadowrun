@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns one value of the body of the character, or 0 without a body.
+// NAME: sr::Biped::GetBodyValue8C
 struct Obj {
   char pad_0[0x8c];
   int f;

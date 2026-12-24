@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Lists the characters that can be seen and works out the lights that reach each of them.
+// NAME: EntityLighting::Update
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

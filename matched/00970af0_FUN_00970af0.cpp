@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the Tn (x ? x : x) calls are a no-code knob (register weights).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Sets a row of animation values by name, each kept between 0 and 1.
+// NAME: Animation_SetValuesByName
 #include <new>
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

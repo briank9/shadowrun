@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Follows a strike of the character and notes when it starts and ends.
+// NAME: sr::Biped::UpdateStrikeAnimation
 namespace sr {
 struct HandleEntry { void* object; unsigned tag; };
 extern HandleEntry g_HandleTable[];

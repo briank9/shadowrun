@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Walks the world entity cache and queues a new sr::EntityAlignmentChange for each entry into a locked change list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Tells a player who joins a running match the teams of all objects.
+// NAME: sr::EntityAlignmentChange::QueueAll
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_changeHeap;            // 0x1942e4c

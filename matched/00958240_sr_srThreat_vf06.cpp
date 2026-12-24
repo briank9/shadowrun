@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Judges an opponent again: friend or enemy, dead or not, which magic he has ready, and whether he counts as a target.
+// NAME: sr::srThreat::Evaluate
 struct Class;
 struct Type { bool IsA(Class* c); };
 extern Class* g_19579e8;

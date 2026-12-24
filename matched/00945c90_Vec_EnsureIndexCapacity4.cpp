@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Makes an array of 4-byte values large enough for a given index and keeps what is in it.
+// NAME: DwordArray_EnsureIndex_00945c90
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Switches a dead character to its death animation.
+// NAME: sr::Biped::StartDeathAnimation
 struct Target {
     char pad_0[0x54];
     int f54;

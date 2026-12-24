@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the fighting state of a character, to be sent: weapon in use, shooting and reloading.
+// NAME: sr::BipedCombatUpdate::Collect
 #include <string.h>
 #pragma intrinsic(memset)
 struct Obj;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Last animation step of a frame: moves the smoothed values on and updates the model.
+// NAME: sr::Biped::FinishAnimationFrame
 struct Entry {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

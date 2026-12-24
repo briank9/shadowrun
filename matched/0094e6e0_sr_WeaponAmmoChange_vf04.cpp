@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: moves rounds from one weapon to another or sets the rounds of a weapon.
+// NAME: sr::WeaponAmmoChange::Apply
 struct LogObj {
     char pad0[9];
     char f9, fa, fb;

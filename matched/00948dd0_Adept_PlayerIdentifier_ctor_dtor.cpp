@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player has left the match but keeps his place in it.
+// NAME: sr::PlayerAbandonedChange::PlayerAbandonedChange_ForPlayer
 namespace Adept {
 struct Pair {
     unsigned low, high;

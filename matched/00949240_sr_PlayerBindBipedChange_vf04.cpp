@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: gives a player his character at a place and direction.
+// NAME: sr::PlayerBindBipedChange::Apply
 extern const float g_two;                                 // 0xf1b194
 struct Vec3 { float x, y, z; };
 struct Quat { float x, y, z, w; };

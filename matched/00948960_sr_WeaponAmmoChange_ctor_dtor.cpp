@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a weapon has a new number of total and loaded rounds.
+// NAME: sr::WeaponAmmoChange::WeaponAmmoChange_Set
 struct SotwSrc { char pad_0[4]; unsigned short id; };
 struct StateOfTheWorldChange {
     void* vftable;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Counts the map a match was won on; having won on all nine maps counts as one more.
+// NAME: sr::PlayerAchievements::CountMapWin
 #include <string.h>
 
 struct Opts { char pad[0x68]; char enabled; };

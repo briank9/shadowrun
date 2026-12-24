@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates a list of light samples as a copy of another one.
+// NAME: LightSampleList_CreateCopy
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1

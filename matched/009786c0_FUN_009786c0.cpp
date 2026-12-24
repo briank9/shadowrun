@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Starts to change one value of a camera shot over time.
+// NAME: CameraShotValue_Start
 struct Inner {
     void Init(int a, float f0, float f1, float f2, float f3, int z0, int z1);
 };

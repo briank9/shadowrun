@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a new object from a network packet.
+// NAME: sr::EntityAddedChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

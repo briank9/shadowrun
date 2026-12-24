@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts a number of equal 20-byte records into an array and gets more memory when needed.
+// NAME: Record20Array_InsertN_00955010
 // std::vector<Rec20>::_Insert_n (VS2005 STL shape) with try/catch-rethrow around the reallocating copy.
 struct Rec20 {
   int a, b, c, d; float e;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that an object gets a new group number.
+// NAME: sr::ObjectGroupIDChange::ObjectGroupIDChange
 struct SotwChange {
   virtual ~SotwChange();
   char field_04;

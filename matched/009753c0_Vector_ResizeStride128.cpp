@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Changes the number of light samples in a list.
+// NAME: LightSampleList_SetCount
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

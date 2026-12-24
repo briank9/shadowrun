@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Turns the camera of a shot around its first axis over time.
+// NAME: sr::CameraShot::RotateAxis1
 struct Mat3 { float m[9]; };
 struct Euler {
   float x, y, z;

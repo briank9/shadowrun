@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives an AI character a new list of points, together with one value.
+// NAME: sr::srAIEntity::SetPoints
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

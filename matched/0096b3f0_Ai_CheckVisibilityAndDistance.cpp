@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates the animation of a character only when he can be seen, is near a player of this machine or must be updated.
+// NAME: sr::Biped::UpdateAnimationIfNeeded
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Looks for an entry of the character and, when he has none, of the weapon he holds.
+// NAME: sr::Biped::vf6B_FindInHeldWeapon
 struct Target {
   virtual void v0();
   virtual void v1();

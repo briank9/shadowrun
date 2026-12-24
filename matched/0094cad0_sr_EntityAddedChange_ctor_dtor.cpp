@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a new object appears in the world.
+// NAME: sr::EntityAddedChange::EntityAddedChange
 struct Mat34 { float m[12]; };
 struct __declspec(align(16)) Quat {
     float x, y, z, w;

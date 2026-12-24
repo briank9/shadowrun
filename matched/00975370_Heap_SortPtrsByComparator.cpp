@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Part of sorting: brings a heap of pointers into sorted order.
+// NAME: PointerSort_SortHeap_00975370
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

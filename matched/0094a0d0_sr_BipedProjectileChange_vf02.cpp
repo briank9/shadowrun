@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the change of a character's grenade into a network packet.
+// NAME: sr::BipedProjectileChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

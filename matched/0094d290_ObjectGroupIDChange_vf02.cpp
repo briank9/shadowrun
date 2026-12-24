@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0094d090
+// DOES: [Network] Writes the new group number of an object into a network packet.
+// NAME: sr::ObjectGroupIDChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

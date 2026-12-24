@@ -1,6 +1,8 @@
 // STATUS: MATCH (cached LogChannel* r = s_ptr + KeyObj::c_str() + Stream::writeKey())
 // FUNCTION: 0094e4e0 ?vf02@PlayerRespawnSync@sr@@QAEXPAUStream@@@Z
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Writes the respawn of a player into a network packet.
+// NAME: sr::PlayerRespawnSync::Write
 struct LogSystem {
     char pad[0x09];
     char f09;

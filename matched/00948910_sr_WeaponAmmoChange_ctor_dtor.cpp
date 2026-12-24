@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that rounds move from one weapon to another.
+// NAME: sr::WeaponAmmoChange::WeaponAmmoChange_Transfer
 namespace sr {
 struct Source {
     char pad[4];

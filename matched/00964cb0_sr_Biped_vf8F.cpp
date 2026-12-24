@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates the animation of the body and the weapon.
+// NAME: sr::Biped::UpdateBodyAnimation
 #include <math.h>
 #pragma intrinsic(fabs)
 

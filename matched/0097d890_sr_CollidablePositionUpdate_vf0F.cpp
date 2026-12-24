@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the place of a moving object must be sent to a player again.
+// NAME: sr::CollidablePositionUpdate::IsDue
 struct Ctx {
   double time;
   char pad_8[0x48];

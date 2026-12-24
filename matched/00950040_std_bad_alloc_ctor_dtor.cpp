@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Queues an sr change (type 10..19 via HasA/GetA, then 0..8 via HasB/GetB) for every cached world entity into a locked change list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Tells a player who joins a running match the magic and tech all players own.
+// NAME: sr::PlayerInventoryChange::QueueAll
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the present state of the own match for the server list.
+// NAME: sr::GameStatus::FillFromCurrentGame
 struct R4 {
   int v;
   R4(const R4& o) : v(o.v) {}

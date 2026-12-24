@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Walks the world entity cache and queues a new sr::BipedBleedOutChange for each bleeding-out entry under g_rootNode into a locked change list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Tells a player who joins a running match all characters who are bleeding out.
+// NAME: sr::BipedBleedOutChange::QueueAll
 #define _SECURE_SCL 0
 #include <new>
 #include <list>

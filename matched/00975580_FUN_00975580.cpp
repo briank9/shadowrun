@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00975580
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Lights] Copies a list of light samples into another one.
+// NAME: LightSampleList_Assign
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

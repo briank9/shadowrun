@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Counts one of about 40 events that lead to achievements.
+// NAME: sr::PlayerAchievements::CountEvent
 struct Config {
     char pad[0x1e];
     unsigned short value;

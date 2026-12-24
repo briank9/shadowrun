@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an AI notices an opponent without seeing him: because he is close, by the vision tech unless he is smoke, or by the smartlink.
+// NAME: sr::srThreat::IsSensed
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
 

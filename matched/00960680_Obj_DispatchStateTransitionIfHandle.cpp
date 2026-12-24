@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a call on to the present body animation of the character.
+// NAME: sr::Biped::ForwardToBodyEngine2
 struct Obj { void Ext(); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

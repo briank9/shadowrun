@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Writes the achievement counters into the saved profile.
+// NAME: sr::PlayerAchievements::WriteToProfile
 namespace Netlib {
 struct Bitstream {
     int pad0[2];

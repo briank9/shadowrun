@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Moves the camera of a shot to a point over time.
+// NAME: sr::CameraShot::MoveTo
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 

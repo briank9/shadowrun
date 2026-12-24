@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player gets a character, with its place and direction.
+// NAME: sr::PlayerBindBipedChange::PlayerBindBipedChange_ForPlayer
 // PlayerBindBipedChange ctor: StateOfTheWorldChange base, identifier at +0x10 copied from the source, biped/bind,
 // resolved entity's rotation (quat from matrix) and translation, then the lazy "stateofworldencode" log channel.
 struct LogObj {

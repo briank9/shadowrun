@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a link that turns an object toward a part of an object.
+// NAME: AimConstraint::AimConstraint_ObjectToPart
 struct Ref { void* p; Ref() : p(0) {} ~Ref(); };
 struct Src { int a; int h; };
 struct Vec3 { float x, y, z; };

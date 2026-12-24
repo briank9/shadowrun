@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the knowledge of an AI about an opponent of whom only the place is known.
+// NAME: sr::srThreat::srThreat_FromPlace
 namespace gaia {
 struct Threat {
   Threat(int a, int b, float c, float d);   // 0x005d0720

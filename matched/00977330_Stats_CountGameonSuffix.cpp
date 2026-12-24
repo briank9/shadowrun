@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Counts a finished training chapter, 1 to 6.
+// NAME: sr::PlayerAchievements::CountTrainingChapter
 #include <string.h>
 
 struct Opts { char pad[0x68]; char enabled; };

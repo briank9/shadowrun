@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the fighting state of a character from the network, such as the weapon in use and shooting.
+// NAME: sr::BipedCombatUpdate::Apply
 struct Handle {
     void* Get();
     void* Get2();

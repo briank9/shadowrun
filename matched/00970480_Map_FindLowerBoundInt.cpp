@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<int,T> find(key) from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the first entry of a sorted map whose number is not smaller than the given one.
+// NAME: Map_FindLowerBound_00970480
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

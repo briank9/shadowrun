@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Sets all animation values of a character to their start.
+// NAME: sr::Biped::ResetAnimationValues
 // Reset the biped's pose and resize three animation handle arrays.
 // The bad_alloc label comes from the allocator's failure path.
 #include <new>

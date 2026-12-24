@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Makes the next numbered world update out of the collected updates.
+// NAME: WorldChangeList_CreateVersion
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define _SECURE_SCL 0
 #include <vector>

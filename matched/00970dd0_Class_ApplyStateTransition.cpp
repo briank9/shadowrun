@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Changes all animations of a character to those of a new weapon.
+// NAME: sr::Biped::ChangeWeaponAnimations
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                             // 0x011e86e0
 extern void* g_heap;                                      // 0x011e86d8

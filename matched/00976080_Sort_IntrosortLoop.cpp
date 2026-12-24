@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorts a range of pointers with a given comparison function.
+// NAME: PointerSort_Sort_00976080
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

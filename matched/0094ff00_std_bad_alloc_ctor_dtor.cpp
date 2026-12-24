@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells a player who joins a running match who is a spectator.
+// NAME: sr::PlayerSpectatorChange::QueueAll
 namespace std {
 class exception {
 public:

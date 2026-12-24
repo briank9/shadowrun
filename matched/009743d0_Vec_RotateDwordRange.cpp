@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Rotates a range of 4-byte values so that a chosen one comes first.
+// NAME: Dwords_RotateRange_009743d0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

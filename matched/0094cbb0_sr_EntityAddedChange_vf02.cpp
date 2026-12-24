@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a new object into a network packet. Takes the present place of the object first.
+// NAME: sr::EntityAddedChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

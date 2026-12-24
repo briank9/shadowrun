@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the health and related values of an object from the network.
+// NAME: sr::ObjectDamageUpdate::Apply
 float Curve_Eval(int key, float lo, float hi, int mode, int flag);
 struct Target {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

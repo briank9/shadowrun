@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the resurrection of a character into a network packet.
+// NAME: sr::BipedResurrectionChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

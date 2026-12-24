@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the number of a joint or marker of the model by its name.
+// NAME: sr::Biped::FindJointOrMarker
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, unsigned);

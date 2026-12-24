@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up a character with his model; first removes an extra joint of the old skeleton.
+// NAME: sr::Biped::InitModel
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_1279334;

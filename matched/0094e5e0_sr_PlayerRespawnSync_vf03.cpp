@@ -1,6 +1,8 @@
 // STATUS: MATCH (cached LogChannel* r = s_ptr + KeyObj::c_str() + Stream::readKey())
 // FUNCTION: 0094e5e0 ?vf03@PlayerRespawnSync@sr@@QAEXPAUStream@@@Z
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Reads the respawn of a player from a network packet.
+// NAME: sr::PlayerRespawnSync::Read
 struct LogSystem {
     char pad[0x09];
     char f09;

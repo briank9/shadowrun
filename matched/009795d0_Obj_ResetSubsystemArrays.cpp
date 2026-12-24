@@ -1,4 +1,6 @@
 // STATUS: MATCH (volatile store on i10 moves the xor eax,eax before push esi)
+// DOES: [Camera] Creates an empty camera shot.
+// NAME: sr::CameraShot::CameraShot
 struct Bounds {
   int i0;
   float f4, f8, fc, f10;

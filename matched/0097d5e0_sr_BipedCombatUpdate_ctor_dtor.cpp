@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the network update about the fighting of a character: weapon in use, shooting, reloading.
+// NAME: sr::BipedCombatUpdate::BipedCombatUpdate
 // The zeroed fields live in a member struct with its own inline ctor (same as sister 0097d700).
 #include <string.h>
 #pragma intrinsic(memset)

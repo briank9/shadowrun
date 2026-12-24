@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Per-frame step of the achievements of a player; saves and checks them when something changed.
+// NAME: sr::PlayerAchievements::Update
 void Audio_Lock();          // 0x631550
 void Audio_Unlock();        // 0x631560
 struct AudioGuard {

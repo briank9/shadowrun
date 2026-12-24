@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Shows or hides a marked part of the character and of the weapon he holds.
+// NAME: sr::Biped::ToggleMarkedPart
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Tells whether a character is dead, lying or in an animation of dying or standing up.
+// NAME: sr::Biped::IsLyingOrDying
 struct Target { int GetState(); };
 struct Handle { unsigned h; Target* ReturnValueIfLive(); };
 struct Anim {

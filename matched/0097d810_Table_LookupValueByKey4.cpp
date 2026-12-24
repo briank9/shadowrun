@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the object a network update of the kind CollidablePositionUpdate is about.
+// NAME: sr::CollidablePositionUpdate::GetObject
 struct Obj {
   int dummy;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: puts an object into another team.
+// NAME: sr::EntityAlignmentChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

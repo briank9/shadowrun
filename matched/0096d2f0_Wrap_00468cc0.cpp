@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Notes how the second hand is turned.
+// NAME: sr::Biped::StoreSecondHandRotation
 // Wrap_00468cc0: resolves the handle at +0x3a4, converts bone matrix [+0x648] (0x30-byte entries at
 // obj+0x258) to a quaternion and stores it at +0x6a0.
 struct Mat34 { float m[12]; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: notes that the wait for the respawn of a player is over.
+// NAME: sr::PlayerRespawnSync::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

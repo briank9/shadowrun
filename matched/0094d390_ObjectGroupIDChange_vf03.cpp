@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0094d190
+// DOES: [Network] Reads the new group number of an object from a network packet.
+// NAME: sr::ObjectGroupIDChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

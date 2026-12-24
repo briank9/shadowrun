@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads place, movement and look of a character from a network packet.
+// NAME: sr::BipedPositionUpdate::Read
 struct Stream {
     int x; int mode;
     void Read(char* v);            // 0x65cca0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads which character a player gets from a network packet.
+// NAME: sr::PlayerBindBipedChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: marks a player as connected to the world; a player of this machine starts as a spectator.
+// NAME: sr::PlayerConnectToWorldChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

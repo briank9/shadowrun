@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Decides each frame which animations run: those of the own view, those others see, or both.
+// NAME: sr::Biped::UpdateAnimations
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

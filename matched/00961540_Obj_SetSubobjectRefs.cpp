@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Takes over from a weapon where the hands have to hold it.
+// NAME: sr::Biped::SetHandPlacement
 struct Object { int pad; unsigned handle; };
 struct Reference { Object* resolve(); };
 struct Source {

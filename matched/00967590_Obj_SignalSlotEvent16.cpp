@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Asks the weapon animation to change to state 0x16.
+// NAME: sr::Biped::RequestWeaponState16
 struct Obj { void Signal(int a, int b); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

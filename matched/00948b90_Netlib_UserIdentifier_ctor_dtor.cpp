@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player joins the match.
+// NAME: sr::PlayerAddedChange::PlayerAddedChange_ForPlayer
 extern "C" void* __cdecl memset(void*, int, unsigned);
 #pragma function(memset)
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t*, unsigned, const wchar_t*, unsigned);

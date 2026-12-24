@@ -1,4 +1,6 @@
 // STATUS: MATCH (Resolve returns ((HandleEntry&)e).obj - non-volatile obj read)
+// DOES: [Animation] Moves eight animation values step by step toward those of a table.
+// NAME: PoseWeights_MoveTowardTable
 #include <math.h>
 #pragma intrinsic(fabs)
 struct AllocDesc { int x; };

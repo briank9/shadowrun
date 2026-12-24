@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: gives an object a new group number.
+// NAME: sr::ObjectGroupIDChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

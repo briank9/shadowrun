@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the present animation states of the character.
+// NAME: sr::Biped::GetAnimationStates
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

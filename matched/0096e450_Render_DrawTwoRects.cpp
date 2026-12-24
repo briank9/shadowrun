@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves both arms so that the hands reach their places on the weapon.
+// NAME: sr::Biped::PlaceBothArms
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

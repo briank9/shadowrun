@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: takes a player out of the match.
+// NAME: sr::PlayerRemovedChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

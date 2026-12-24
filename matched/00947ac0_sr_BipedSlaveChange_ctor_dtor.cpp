@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that an object made by a magic or tech is joined to its character or taken from him.
+// NAME: sr::BipedSlaveChange::BipedSlaveChange
 namespace sr {
 struct Entity { unsigned reserved; unsigned short id; };
 struct StateOfTheWorldChange {

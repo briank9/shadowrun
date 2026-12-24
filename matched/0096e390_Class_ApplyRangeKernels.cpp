@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out where the hands are relative to the weapon after they were moved onto it.
+// NAME: sr::Biped::UpdateHandOffsets
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 template<class T> __forceinline T* Resolve(HandleEntry* p, unsigned h) {

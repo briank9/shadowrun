@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::_Allocate<0x14-byte T>, game operator new inlined)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates memory for a number of 20-byte records; throws an error when memory runs out.
+// NAME: Record20_Allocate_00953080
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

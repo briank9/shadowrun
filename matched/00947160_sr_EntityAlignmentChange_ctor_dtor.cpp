@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that an object gets a new team.
+// NAME: sr::EntityAlignmentChange::EntityAlignmentChange
 struct SotwChange {
   virtual ~SotwChange();
   char field_04;

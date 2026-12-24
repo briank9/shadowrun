@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the object that holds the commands of an AI for its character.
+// NAME: sr::srAIEntity::srAIEntity
 // The unit vector reads its own shared constant, distinct from the blend initializer.
 #include <string.h>
 #pragma intrinsic(memset)

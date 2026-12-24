@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the data about the look of a character.
+// NAME: BipedVisualData_Copy
 struct Data {
     int a, b, c, d;
     unsigned char flags[12];

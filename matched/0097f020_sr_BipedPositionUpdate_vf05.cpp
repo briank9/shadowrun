@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes which place and look of a character were sent to a player last.
+// NAME: sr::BipedPositionUpdate::OnSent
 struct Vec3f { float x, y, z; };
 extern Vec3f g_rateTable[][4];        // 0x1959768
 struct World { char pad_0[0x10d]; bool paused; };

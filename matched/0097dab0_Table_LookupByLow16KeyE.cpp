@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the object a network update of the kind ObjectDamageUpdate is about.
+// NAME: sr::ObjectDamageUpdate::GetObject
 struct Obj {
   int dummy;
 };

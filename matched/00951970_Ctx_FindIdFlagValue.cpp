@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a number value of a match in a LIVE search result.
+// NAME: LiveSearch_FindIntProperty
 struct Entry {
   int id;
   int pad_4;

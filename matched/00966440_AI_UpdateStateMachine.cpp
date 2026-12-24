@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Changes what the body of a character does, such as crouching or striking, and starts the fitting animations.
+// NAME: sr::Biped::SetBodyState
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(const unsigned& h) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Clears the data about the look of a character.
+// NAME: BipedVisualData_Clear2
 struct S {
     int f_0;
     int f_4;

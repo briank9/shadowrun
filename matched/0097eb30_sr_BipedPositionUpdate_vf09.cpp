@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over place and look of a character from the network; the movement is smoothed.
+// NAME: sr::BipedPositionUpdate::Apply
 // The shared step, delay and window are 0.0333f, 0.1f and 0.05f. Both angle scales are one degree in radians.
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets how long an AI waits before it reacts to an opponent.
+// NAME: sr::srThreat::SetReactionDelays
 // Obj_SetTimerPair: resolves the handle at +0x14, and for each positive float arg copies the object's time
 // (double at +0x30) to +0x508 and stores the arg as double at +0x510 / +0x518 with a flag byte.
 struct Obj { char pad_0[0x30]; double time; };

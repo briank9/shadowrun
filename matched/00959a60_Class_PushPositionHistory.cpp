@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the direction a character looks; it can also be recorded or played back.
+// NAME: sr::Biped::SetLookAngles
 struct Vec3 {
   float x, y, z;
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

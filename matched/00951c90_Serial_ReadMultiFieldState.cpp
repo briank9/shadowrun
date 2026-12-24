@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the state of a match from a network packet.
+// NAME: sr::GameStatus::Read
 struct State {
     int f0;          // +0x00
     int f4;          // +0x04

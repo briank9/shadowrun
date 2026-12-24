@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the stored place of one end of an aim-at link.
+// NAME: AimConstraint::GetEndTransformPointer
 struct Type {
     bool IsAncestorOf(Type* other);
 };

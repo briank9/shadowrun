@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the object or part at one end of an aim-at link.
+// NAME: AimConstraint::SetEndTransform
 struct Node { bool IsAncestorOf(Node*); };
 extern Node* g_node;
 struct Object;

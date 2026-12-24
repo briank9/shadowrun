@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Plays an animation on the character.
+// NAME: sr::Biped::PlayAnimation
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 void __stdcall eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));

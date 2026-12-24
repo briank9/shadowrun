@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the joining of a player into a network packet.
+// NAME: sr::PlayerAddedChange::Write
 struct A160 { int a, b; };
 struct A60 { int a, b; };
 struct A10 { int a, b; };

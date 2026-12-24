@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the second of two extra body turns back to none.
+// NAME: sr::Biped::ResetSecondBodyTurn
 extern unsigned int g_flag_00959cc0;
 extern float g_a_00959cc0;
 extern float g_b_00959cc0;

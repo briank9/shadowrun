@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: gives a player a magic or tech or takes it away.
+// NAME: sr::PlayerInventoryChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

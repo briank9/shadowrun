@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Lets go of all animation engines of a character.
+// NAME: sr::Biped::ReleaseAnimationEngines
 struct Obj {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4(); virtual void s5(); virtual void s6(); virtual void Release();

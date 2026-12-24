@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Walks the world entity cache and queues a new sr::EntityAddedChange for each entry into a locked change list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Tells a player who joins a running match all objects that exist now.
+// NAME: sr::EntityAddedChange::QueueAll
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_changeHeap;            // 0x1942e4c

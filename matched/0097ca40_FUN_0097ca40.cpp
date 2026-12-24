@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the data about the look of a character.
+// NAME: BipedVisualData_Clear
 struct Rec {
     char pad_0[0x1b];
     void Zero();

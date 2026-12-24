@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Probably: tells whether the ragdoll of the character is active.
+// NAME: sr::Biped::IsRagdollActive
 struct P { bool Check(); };
 struct Obj {
   char pad_0[0x8c];

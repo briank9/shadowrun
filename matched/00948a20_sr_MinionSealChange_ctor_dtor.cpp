@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that the seal of a minion changes.
+// NAME: sr::MinionSealChange::MinionSealChange
 struct Base {
     virtual void v0();
     volatile bool active;

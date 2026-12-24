@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player is taken out of the match.
+// NAME: sr::PlayerRemovedChange::PlayerRemovedChange_ForPlayer
 struct Pair {
     unsigned lo, hi;
     Pair() : lo(0), hi(0x80000000) {}

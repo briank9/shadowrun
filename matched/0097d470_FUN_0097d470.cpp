@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Clears the combat data of a character update.
+// NAME: BipedCombatData_Clear
 struct S {
     int f_0;
     char f_4;

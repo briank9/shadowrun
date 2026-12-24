@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Finds the ground under a foot of a character; ground that is too steep does not count.
+// NAME: sr::Biped::FootIkRaycastInterface::castRay
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Vec3 { float x, y, z; };

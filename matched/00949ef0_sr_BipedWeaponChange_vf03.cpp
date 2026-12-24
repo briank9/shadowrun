@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the change of a character's weapon from a network packet.
+// NAME: sr::BipedWeaponChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

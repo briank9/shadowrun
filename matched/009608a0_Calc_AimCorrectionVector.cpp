@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Turns the look of a character smoothly toward the wanted direction.
+// NAME: sr::Biped::TurnLookToward
 #include <math.h>
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Gives the player an achievement on LIVE.
+// NAME: sr::PlayerAchievements::Unlock
 struct XUID { unsigned lo, hi; };
 int __stdcall Ordinal_5020(unsigned lo, unsigned hi, int* out);
 int __stdcall Ordinal_5021(unsigned lo, unsigned hi, int v);

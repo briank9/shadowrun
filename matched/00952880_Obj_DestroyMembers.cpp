@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the state of a match into a network packet.
+// NAME: sr::GameStatus::Write
 // Obj_DestroyMembers: really a stream writer: writes a record's fields, optional ones behind a "null" bit.
 struct Hd {
   unsigned a; unsigned b;

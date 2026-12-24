@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Chooses the animations of body and weapon for a posture and a weapon.
+// NAME: sr::Biped::ChooseAnimations
 struct Obj { int Current(); int Active(); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

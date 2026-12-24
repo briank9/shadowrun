@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player gets or loses a magic or tech he owns.
+// NAME: sr::PlayerInventoryChange::PlayerInventoryChange_ForPlayer
 // PlayerIdentifier-carrying StateOfTheWorldChange: base ctor, embedded identifier at +0x10 (pair base at +0x48),
 // copies the source identifier's pair, then type/range flags.
 extern void* vt_ThisChange;      // 0xf5f62c

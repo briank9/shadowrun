@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Changes the angle of view of a shot over time.
+// NAME: sr::CameraShot::ChangeFieldOfView
 struct Curve {
   void Init(int mode, float a, float b, float c, float d, int e, int f);
 };

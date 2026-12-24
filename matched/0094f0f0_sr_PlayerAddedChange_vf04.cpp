@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: creates the player who joins, or brings back one who had left.
+// NAME: sr::PlayerAddedChange::Apply
 struct Identifier { __int64 id; };
 struct Key { virtual void Format(); char name[0x44]; };
 struct PlayerKey : Key, Identifier { PlayerKey(const PlayerKey&); };

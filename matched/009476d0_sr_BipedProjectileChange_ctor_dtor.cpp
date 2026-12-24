@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a character throws or drops a grenade, with its place and direction.
+// NAME: sr::BipedProjectileChange::BipedProjectileChange_Throw
 struct Base {
     Base();
     virtual void update();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 004df570)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes a range of 20-byte records from an array and moves the rest up.
+// NAME: Record20Array_EraseRange_00954910
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

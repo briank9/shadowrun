@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the name, the times and the points of an aim-at link.
+// NAME: AimConstraint::Setup
 #include <math.h>
 #pragma intrinsic(fabs)
 

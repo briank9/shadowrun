@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the network update about the look of a character: crouching, gliding, animations.
+// NAME: sr::BipedVisualUpdate::BipedVisualUpdate
 // The zeroed fields live in a member struct with its own inline ctor: that keeps the vptr store right after the base ctor.
 namespace Netlib {
 struct DyconetConnectionIdentifier {

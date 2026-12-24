@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the leaving of a player who keeps his place into a network packet.
+// NAME: sr::PlayerAbandonedChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

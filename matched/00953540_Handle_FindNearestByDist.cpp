@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the nearest object of a kind within 50 metres of the character.
+// NAME: AI_FindNearestObject
 // Handle_FindNearestByDist: scans vector #i of 20-byte {handle,...,dist} entries for the smallest dist below 2500
 // and returns its resolved object (global handle table, volatile entry copy, 64-bit tag compare).
 struct Obj;

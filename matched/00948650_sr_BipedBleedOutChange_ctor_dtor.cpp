@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a character starts or stops bleeding out.
+// NAME: sr::BipedBleedOutChange::BipedBleedOutChange
 namespace sr {
 struct Entity { unsigned reserved; unsigned short id; };
 struct StateOfTheWorldChange {

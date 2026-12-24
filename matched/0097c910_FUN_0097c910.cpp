@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the position data of a character update.
+// NAME: BipedPositionData_Clear
 struct S {
     int f0;
     int f4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the look of a character at once, also for the camera.
+// NAME: sr::Biped::SnapLook
 struct Vec3 { float x, y, z; };
 struct Target { void SetPair(Vec3* v); };          // 0x7978a0
 struct Sub { Target* Lookup(); };                  // 0x74c0d0

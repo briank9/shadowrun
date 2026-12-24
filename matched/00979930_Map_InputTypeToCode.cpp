@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Camera] Moves the camera of a shot to a point over time, with a chosen way of speeding up and slowing down.
+// NAME: sr::CameraShot::MoveToEased
 struct Interpolation {
     void Init(void*, void*, float, int);
     void Update();

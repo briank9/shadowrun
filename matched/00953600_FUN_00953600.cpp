@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns the smallest distance (float), not an object; no handle lookup)
+// DOES: [AI] Returns the distance to the nearest object of a kind, or -1 when there is none.
+// NAME: AI_DistanceToNearestObject
 // FUN_00953600: scans vector #i of 20-byte {handle,...,dist} entries and returns the smallest dist
 // (-1 when the vector is empty).
 struct Entry { unsigned handle; int pad_4[3]; float dist; };

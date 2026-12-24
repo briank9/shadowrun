@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a weapon leaves the character who carries it.
+// NAME: sr::BipedWeaponChange::BipedWeaponChange_Detach
 namespace sr {
 struct StateOfTheWorldChange {
     virtual ~StateOfTheWorldChange();

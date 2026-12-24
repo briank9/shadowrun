@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player starts or stops being a spectator.
+// NAME: sr::PlayerSpectatorChange::PlayerSpectatorChange_ForPlayer
 // PlayerSpectatorChange ctor: StateOfTheWorldChange base, identifier at +0x10 copied from the source, spectator flag,
 // then a lazy "spectator" log channel.
 struct LogObj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the removal of an object from a network packet.
+// NAME: sr::EntityRemovedChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

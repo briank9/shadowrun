@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [Animation] Moves the weapon in the own view step by step to the place its present pose asks for.
+// NAME: sr::Biped::UpdateWeaponViewPlacement
 #include <math.h>
 #pragma intrinsic(fabs)
 

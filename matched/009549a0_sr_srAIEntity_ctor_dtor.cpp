@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the object that holds the commands of an AI for its character.
+// NAME: sr::srAIEntity::~srAIEntity
 // sr::srAIEntity destructor. EH unwind map (FuncInfo 0x108ac94): base gaia::AIEntity (0x5f4ab0), +0x234 buffer
 // (0x4dc090), +0x2b8 Vec[2] (0x9548a0), +0x2d8 Vec, +0x2e8 Vec, +0x2f8 NodeRef (0x71d9e0), +0x308 NodeRef.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

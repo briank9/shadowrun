@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Works out the size and middle of a lit character, together with his hologram; the size is kept between 0.25 and 4.
+// NAME: EntityLighting::UpdateBounds
 // Obj_UpdateScaleClamped: copy the resolved object's bounds, merge in the bounds of related objects, clamp the
 // scale (w) to 0.25..4.0 and store the first Vec4.
 struct Obj;

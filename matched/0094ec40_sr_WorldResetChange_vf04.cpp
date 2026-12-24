@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: removes everything that was added during play and creates the placed objects of the map anew.
+// NAME: sr::WorldResetChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

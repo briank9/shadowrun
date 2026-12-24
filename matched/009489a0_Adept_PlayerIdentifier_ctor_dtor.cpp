@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message about which character a player watches; no longer in use, it only reports "Depricated".
+// NAME: sr::PlayerObserveBipedChange::PlayerObserveBipedChange_ForPlayer
 struct Pair {
     int lo, hi;
     Pair() : lo(0), hi(0x80000000) {}

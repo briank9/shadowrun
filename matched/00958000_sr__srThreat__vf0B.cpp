@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Clears what an AI noted about an opponent, with extra steps when it is a character.
+// NAME: sr::srThreat::vf0B_Character
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_19579e8;

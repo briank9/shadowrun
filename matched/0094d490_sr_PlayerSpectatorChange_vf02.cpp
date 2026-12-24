@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes whether a player is a spectator into a network packet.
+// NAME: sr::PlayerSpectatorChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

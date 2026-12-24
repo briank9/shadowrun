@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the character a network update of the kind BipedPositionUpdate is about.
+// NAME: sr::BipedPositionUpdate::GetObject
 struct Obj {
   int dummy;
 };

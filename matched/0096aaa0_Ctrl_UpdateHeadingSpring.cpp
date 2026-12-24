@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out how far a standing character turns his body after his look.
+// NAME: sr::Biped::UpdateTurnInPlace
 extern "C" void _ReadBarrier();
 #pragma intrinsic(_ReadBarrier)
 #include <math.h>

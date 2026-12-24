@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Part of sorting: moves a middle value of a range to the place around which it is split.
+// NAME: PointerSort_ChooseMedian_009742c0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

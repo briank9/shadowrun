@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Finds a marker of the model by its name.
+// NAME: Model_FindMarkerIndex
 #include <string.h>
 #pragma intrinsic(strcmp)
 

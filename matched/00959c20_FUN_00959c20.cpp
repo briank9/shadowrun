@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the first of two extra body turns back to none.
+// NAME: sr::Biped::ResetFirstBodyTurn
 extern unsigned int g_flag_00959c20;
 extern float g_a_00959c20;
 extern float g_b_00959c20;

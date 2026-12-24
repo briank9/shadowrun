@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a range with equal 20-byte records.
+// NAME: Record20_FillN_00954720
 struct Elem14 {
     int a;
     int b;

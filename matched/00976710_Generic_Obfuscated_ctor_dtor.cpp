@@ -1,6 +1,8 @@
 // FUNCTION: 0x00976710
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
+// DOES: [Core] Destroys a number that is kept scrambled in memory against cheating.
+// NAME: Generic::ObfuscatedTypeOf_ulong::~ObfuscatedTypeOf
 struct Bitset {
     void clearForKey(void* a, void* b);
 };

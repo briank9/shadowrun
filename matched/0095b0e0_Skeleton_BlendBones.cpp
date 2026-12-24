@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the position of one bone relative to its parent and marks the bones below it as out of date.
+// NAME: hkaPose::setBoneLocalSpace
 // NOTE: hkaPose::setBoneLocalSpace. Stock Havok hkBool (operator= returning hkBool&) for m_modelInSync fixed the final flag loop (dead add) and the parentless copy order; flag loops in plain stock form.
 typedef float hkReal;
 template<class T> inline T Tn(T x) { return x ? x : x; }

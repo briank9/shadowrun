@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the look of a character from the network, such as crouching, gliding and the present animation.
+// NAME: sr::BipedVisualUpdate::Apply
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

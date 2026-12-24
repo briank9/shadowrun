@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts the state of the match into the 18 LIVE values that other players see when they search for a match.
+// NAME: sr::GameStatus::WriteToSession
 struct SlotObj {
   void SetSlot(int idx, int value);   // 0x63b2b0
   void SetEntry(int idx, int value);  // 0x63b2d0

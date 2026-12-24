@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a text report about the achievement counters of a player.
+// NAME: sr::PlayerAchievements::PrintReport
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

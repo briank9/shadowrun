@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the state of a match out of a LIVE search result.
+// NAME: sr::GameStatus::ReadSearchResult
 // Session property decoding, related to 00951b90 and 00951e80.
 struct Session {
     unsigned __int64 id;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Reads the achievement counters from the saved profile.
+// NAME: sr::PlayerAchievements::ReadFromProfile
 #include <string.h>
 namespace Netlib {
 struct Bitstream {

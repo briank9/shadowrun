@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Reacts to an event in a first-person animation: shows effects, speaks a line or starts and ends a strike.
+// NAME: sr::Biped::OnFirstPersonAnimationEvent
 struct WString {
   wchar_t* s;
   void Assign(const wchar_t* p);   // 0x467320

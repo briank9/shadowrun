@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] First judgement of an opponent by an AI: friend or enemy, minion or not, and where he is.
+// NAME: sr::srThreat::Classify
 struct Vec3 {
     float x, y, z;
     Vec3() {}

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Carries out a world change: marks a player as gone but keeps his place in the match.
+// NAME: sr::PlayerAbandonedChange::Apply
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

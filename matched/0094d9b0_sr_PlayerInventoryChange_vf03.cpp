@@ -1,4 +1,6 @@
 // STATUS: MATCH (one volatile store: volatile turns off frame stack packing, k/m get their own slots)
+// DOES: [Network] Reads the change of a player's owned magic or tech from a network packet.
+// NAME: sr::PlayerInventoryChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

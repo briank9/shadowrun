@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the knowledge of an AI about a certain character.
+// NAME: sr::srThreat::srThreat_FromCharacter
 // sr::srThreat::ctor_dtor (constructor, 2-arg)
 struct Tree { bool IsAncestorOf(Tree* t); };
 extern Tree* g_tree;

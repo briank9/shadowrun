@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out the angles from which an aim-at link starts.
+// NAME: AimConstraint::InitAngles
 #include <math.h>
 #pragma intrinsic(fabs)
 extern const float g_eps;

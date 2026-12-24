@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the change of a character's weapon into a network packet.
+// NAME: sr::BipedWeaponChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

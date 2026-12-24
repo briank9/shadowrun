@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the connection of a player to the running world from a network packet.
+// NAME: sr::PlayerConnectToWorldChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Brings the achievement counters and the profile in line and checks for new achievements.
+// NAME: sr::PlayerAchievements::SyncWithProfile
 // NOTE: the two "if (r) barrier; else barrier;" pairs have identical arms: they emit no code, they only keep r as a separate
 // NOTE: value in both paths (the original, link-time compiled, kept the lea and the +0x910 base conversion apart).
 #include <intrin.h>

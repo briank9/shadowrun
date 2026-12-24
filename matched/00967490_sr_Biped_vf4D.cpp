@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Switches the physics of a character on or off.
+// NAME: sr::Biped::SetPhysicsActive
 struct Tree { bool IsAncestorOf(void* a); };                // 0x488ca0
 struct Obj { char pad_0[8]; Tree* tree; char pad_c[0x30]; char flag_3c; };
 struct HandleEntry { Obj* obj; unsigned tag; };

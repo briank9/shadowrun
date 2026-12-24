@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the joining of a player from a network packet.
+// NAME: sr::PlayerAddedChange::Read
 struct Stream {
   int pad_0;
   int mode;

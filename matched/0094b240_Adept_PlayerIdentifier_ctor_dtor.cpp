@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player respawns.
+// NAME: sr::PlayerRespawnSync::PlayerRespawnSync_ForPlayer
 namespace Adept {
 struct Id {
     unsigned a, b;

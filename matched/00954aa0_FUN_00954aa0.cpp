@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00689e00)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Empties an array of 20-byte records.
+// NAME: Record20Array_Clear_00954aa0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

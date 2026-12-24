@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the place of one end of an aim-at link, including its own offset.
+// NAME: AimConstraint::GetFullTransform
 extern const float g_zero, g_one;
 
 struct Matrix {

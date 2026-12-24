@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Changes the mood of an AI and lets the character react when mood 2 begins.
+// NAME: sr::srAIEmotion::SetMode
 struct Manager {
     void SetParams(int, int, int, float, float);
 };

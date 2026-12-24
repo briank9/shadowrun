@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Tells a player who joins a running match which character belongs to which player.
+// NAME: sr::PlayerBindBipedChange::QueueAll
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

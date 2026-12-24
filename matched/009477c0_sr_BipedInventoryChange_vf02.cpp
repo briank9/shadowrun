@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the change of a character's magic or tech into a network packet.
+// NAME: sr::BipedInventoryChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

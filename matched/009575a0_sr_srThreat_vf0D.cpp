@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the difficulty value number 6 for the AI that watches an opponent.
+// NAME: sr::srThreat::GetDifficultyValue
 struct ThreatSvc {
   virtual void s0();
   virtual void s1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 347, TSV 341); ResizeKeep as `if (n != capacity) {...}` block like sister 009753c0
+// DOES: [Lights] Empties a list of light samples.
+// NAME: LightSampleList_Clear
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

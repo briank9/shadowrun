@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets a camera shot back to its start.
+// NAME: sr::CameraShot::Reset
 // Reset transform, interpolators and flags.
 extern float g_zero; // 0x00f1b18c
 extern float g_one;  // 0x00f1b190

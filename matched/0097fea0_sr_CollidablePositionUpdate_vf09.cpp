@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the place of a moving object from the network; the movement is smoothed.
+// NAME: sr::CollidablePositionUpdate::Apply
 namespace std {
 class exception {
 public:

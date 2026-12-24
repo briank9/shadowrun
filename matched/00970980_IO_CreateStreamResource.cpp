@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a set of animations for the body or for the first-person view.
+// NAME: AnimationSet_Load
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 void __stdcall eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));

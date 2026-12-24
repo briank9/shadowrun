@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the change of a minion's seal from a network packet.
+// NAME: sr::MinionSealChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

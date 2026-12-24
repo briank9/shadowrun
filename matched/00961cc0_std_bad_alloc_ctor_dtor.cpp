@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Puts the present pose onto the first-person arms.
+// NAME: sr::Biped::ApplyPoseToFirstPersonArms
 #include <new>
 
 struct HeapVal { void* h; };

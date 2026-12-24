@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Clears a record of place, direction and flags to its start values.
+// NAME: UpdateRecord_Clear_0097d430
 // Thiscall reset to defaults (returns this): bytes +0x30 = 1, +0x31/+0x32 = 0; dwords +0,+4,+8,+0xc,+0x1c,+0x24,+0x2c = 0;
 // floats +0x10,+0x14,+0x18,+0x20,+0x28 = 0.0.
 struct Cfg97d430 {

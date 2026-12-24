@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sorts the present animation of a character into standing, moving, busy with the weapon or something else.
+// NAME: sr::Biped::GetAnimationClass
 struct Obj {
   bool IsActiveOrReady();
   int VCall74NullGuard();

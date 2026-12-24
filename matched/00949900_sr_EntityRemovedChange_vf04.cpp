@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: removes an object from the world.
+// NAME: sr::EntityRemovedChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

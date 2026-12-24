@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: puts a weapon into a place of a character or takes it from its carrier.
+// NAME: sr::BipedWeaponChange::Apply
 struct LogObj {
     char pad0[9];
     char f9, fa, fb;

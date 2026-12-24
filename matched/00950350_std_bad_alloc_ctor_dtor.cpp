@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Walks the world entity cache and, for each of the 4 weapon slots of each entry under g_rootNode whose handle resolves, queues a new sr::BipedWeaponChange into a locked change list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Tells a player who joins a running match the weapons of all characters.
+// NAME: sr::BipedWeaponChange::QueueAll
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_changeHeap;            // 0x1942e4c

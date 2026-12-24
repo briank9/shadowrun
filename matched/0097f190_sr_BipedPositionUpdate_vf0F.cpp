@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether place or look of a character changed enough to be sent to a player again.
+// NAME: sr::BipedPositionUpdate::IsDue
 struct Key {
   int a, b;
   bool operator==(const Key& k) const { return a == k.a && b == k.b; }

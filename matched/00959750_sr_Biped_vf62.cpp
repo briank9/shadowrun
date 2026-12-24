@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets one value of the character, then does the step of the basic class.
+// NAME: sr::Biped::vf62_BaseStep
 namespace sr {
 struct Biped {
   virtual void v0();

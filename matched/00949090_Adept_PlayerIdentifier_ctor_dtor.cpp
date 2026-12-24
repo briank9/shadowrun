@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player is now connected to the running world.
+// NAME: sr::PlayerConnectToWorldChange::PlayerConnectToWorldChange_ForPlayer
 // PlayerConnectToWorldChange ctor: StateOfTheWorldChange base, identifier at +0x10 copied from the source, connected
 // flag, then two lazy log channels ("stateofworldencode", "spectator") sharing one static guard.
 struct LogObj {

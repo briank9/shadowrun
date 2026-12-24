@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Notes how the first hand is turned.
+// NAME: sr::Biped::StoreFirstHandRotation
 // Obj_CopyVec4FromHandle: resolves the handle at +0x3a4, converts bone matrix [+0x644] (0x30-byte entries at
 // obj+0x258) to a quaternion and stores it at +0x690.
 struct Mat34 { float m[12]; };

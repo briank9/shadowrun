@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the latest event an AI noticed; for two kinds of events it also warns the bots nearby.
+// NAME: sr::srAIStimulus::OnStimulus
 extern const float g_f41a20;
 extern const float g_f116f4;
 extern const float g_f0df2c;

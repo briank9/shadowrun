@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a character gets or loses a magic or tech.
+// NAME: sr::BipedInventoryChange::BipedInventoryChange
 namespace sr {
 struct StateOfTheWorldChange {
   StateOfTheWorldChange();

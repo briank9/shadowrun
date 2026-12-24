@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Puts the present pose onto the first-person weapon.
+// NAME: sr::Biped::ApplyPoseToFirstPersonWeapon
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0

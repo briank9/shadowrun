@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the fighting state of a character from a network packet.
+// NAME: sr::BipedCombatUpdate::Read
 struct Stream {
     int x; int mode;
     void Read(char* v);              // 0x65cca0

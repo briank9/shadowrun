@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the character to standing, walking or falling when his present animation is over.
+// NAME: sr::Biped::UpdateReturnToIdle
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

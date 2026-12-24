@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Takes the angle of view of the player camera into a shot, once.
+// NAME: sr::CameraShot::InitView
 struct Record {
     void GetFields(float* a, float* b, float* c, int* d, int e);
 };

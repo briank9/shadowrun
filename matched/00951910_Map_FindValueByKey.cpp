@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a setting of a match in a LIVE search result by its number.
+// NAME: LiveSearch_FindContext
 struct Entry {
     int key, value;
 };

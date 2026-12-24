@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the removal of a player into a network packet.
+// NAME: sr::PlayerRemovedChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

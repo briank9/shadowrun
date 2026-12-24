@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a player changes his team.
+// NAME: sr::PlayerAlignmentChange::PlayerAlignmentChange_ForPlayer
 struct IdPair {
   unsigned lo, hi;
   IdPair() : lo(0), hi(0x80000000) {}

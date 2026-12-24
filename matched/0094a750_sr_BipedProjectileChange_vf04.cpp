@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: makes a character pick up, throw or drop a grenade.
+// NAME: sr::BipedProjectileChange::Apply
 struct LogObj {
     char pad0[9];
     char f9, fa, fb;

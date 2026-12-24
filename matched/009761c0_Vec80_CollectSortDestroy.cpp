@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: J_ (x ? x : x) and the identical-arm `if (p)` barriers emit no code; they keep the data load before the counter spill.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] Sorts a list of light samples by how important they are.
+// NAME: LightSampleList_Sort
 #define _SECURE_SCL 0
 #include <vector>
 #include <algorithm>

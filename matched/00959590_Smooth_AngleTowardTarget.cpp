@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out how fast the look of a character turns left or right and up or down, smoothed over time.
+// NAME: sr::Biped::UpdateTurnSpeeds
 // The second quotient is written twice (cl merges it): the extra use of dt gives dt xmm0 across the whole function.
 // The volatile store to f424 keeps the fld/fstp reload for f42c.
 struct SmoothObj {

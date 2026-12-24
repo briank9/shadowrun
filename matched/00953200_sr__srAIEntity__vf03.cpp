@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame step of the commands of an AI; passes a new order on to the character once.
+// NAME: sr::srAIEntity::vf03_Update
 struct S { int Get(); };
 struct Obj {
   typedef void (__thiscall *Callback)(Obj*, int);

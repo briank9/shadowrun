@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Animation] Returns where one end of an aim-at link is, an object or a part of one.
+// NAME: AimConstraint::GetEndTransform
 // FUNCTION: 0097afb0
 
 extern const float g_zero, g_one;

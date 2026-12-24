@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Camera] Starts another kind of camera movement of a shot over time.
+// NAME: sr::CameraShot::StartMoveMode5
 struct Interpolation {
     void Init(void*, void*, float, int);
     void Update();

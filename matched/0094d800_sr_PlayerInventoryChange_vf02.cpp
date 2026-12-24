@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the change of a player's owned magic or tech into a network packet.
+// NAME: sr::PlayerInventoryChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

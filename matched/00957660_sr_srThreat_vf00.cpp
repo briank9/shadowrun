@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Waits until the reaction time of an AI is over, lets it react to the opponent and updates what it knows about him.
+// NAME: sr::srThreat::Update
 struct Vec3 {
   float x, y, z;
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

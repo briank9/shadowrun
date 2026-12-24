@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the place of a moving object into a network packet.
+// NAME: sr::CollidablePositionUpdate::Write
 struct Stream {
     int x; int mode;
     void Read(char* v);             // 0x65cca0

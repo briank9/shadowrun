@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Rounds four numbers to the nearest whole ones.
+// NAME: Vec4_RoundToInt
 struct Vec4 { float x, y, z, w; };
 
 union FU { float f; unsigned u; };

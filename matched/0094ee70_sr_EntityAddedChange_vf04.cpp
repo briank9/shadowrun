@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Carries out a world change: creates a new object in the world.
+// NAME: sr::EntityAddedChange::Apply
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the character of an AI has a certain magic or tech in one of its places.
+// NAME: sr::srAIEntity::HasAbility
 struct Slot {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

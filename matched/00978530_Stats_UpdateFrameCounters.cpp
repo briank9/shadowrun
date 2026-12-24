@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Counts for the achievements at the end of a match, such as matches, maps and races won.
+// NAME: sr::PlayerAchievements::OnMatchEnd
 static __forceinline void SatInc(unsigned short& v)
 {
     if (v < 65000) v = v + 1;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Updates what an AI knows about the health of an opponent and whether he is dead.
+// NAME: sr::srThreat::UpdateTargetState
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

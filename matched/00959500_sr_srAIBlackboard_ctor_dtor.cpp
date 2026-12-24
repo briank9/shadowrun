@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs12; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates the memory of an AI for facts about the match.
+// NAME: sr::srAIBlackboard::srAIBlackboard
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

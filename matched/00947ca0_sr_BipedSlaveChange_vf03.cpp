@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the link between a character and an object made by his magic or tech from a network packet.
+// NAME: sr::BipedSlaveChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

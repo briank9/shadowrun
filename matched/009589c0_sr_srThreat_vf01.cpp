@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out how far an AI is aware of an opponent; the difficulty can make it ignore him.
+// NAME: sr::srThreat::UpdateAwareness
 // fixed by flat sequential stats ifs (if (b446 && state<2){..} if (b446){..} if (b446 && f[5]){..}) + plain tail; nested ifs made cl reload t into ebx at the merges
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

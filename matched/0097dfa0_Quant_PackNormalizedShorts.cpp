@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Packs a rotation into four 16-bit numbers for sending.
+// NAME: Quat_PackToShorts
 struct Vec4 { float x, y, z, w; };
 
 union FU { float f; unsigned u; };

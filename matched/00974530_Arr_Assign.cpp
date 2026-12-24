@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of points into another one.
+// NAME: PointArray_Assign_00974530
 // FUNCTION: 00974530
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

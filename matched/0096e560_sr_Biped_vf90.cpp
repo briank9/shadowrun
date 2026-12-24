@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Turns the body of a character after his look, also while his ragdoll moves.
+// NAME: sr::Biped::UpdateBodyHeading
 #include <math.h>
 extern "C" void _ReadBarrier();
 #pragma intrinsic(_ReadBarrier)

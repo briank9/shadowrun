@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the connection of a player to the running world into a network packet.
+// NAME: sr::PlayerConnectToWorldChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

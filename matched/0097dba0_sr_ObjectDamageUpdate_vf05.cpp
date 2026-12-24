@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that the health of an object was sent to a player.
+// NAME: sr::ObjectDamageUpdate::OnSent
 struct Index {
     unsigned lo, hi;
     bool operator==(const Index& rhs) const {

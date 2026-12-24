@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Counts a match for the race the player used; a win with each of the four races counts as one more.
+// NAME: sr::PlayerAchievements::CountMatchByRace
 struct Mode { char pad[0x3a0]; int mode; };
 
 static inline void SatInc(unsigned short& v)

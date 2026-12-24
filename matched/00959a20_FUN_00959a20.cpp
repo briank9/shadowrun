@@ -1,6 +1,8 @@
 // STATUS: MATCH (53/53 bytes, VS2005)
 // FUNCTION: 0x00959a20
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Animation] Stores a point in the character and then calls the matching step for it.
+// NAME: sr::Biped::SetPointAndNotify
 struct Obj959a20 {
     virtual void d0();  virtual void d1();  virtual void d2();  virtual void d3();
     virtual void d4();  virtual void d5();  virtual void d6();  virtual void d7();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: gives a character a magic or tech, also in a quick slot, or takes it away.
+// NAME: sr::BipedInventoryChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

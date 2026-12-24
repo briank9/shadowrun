@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of points and keeps what is in it.
+// NAME: PointArray_ResizeKeep_00973440
 // FUNCTION: 00973440
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Runs only the step of the basic class.
+// NAME: sr::srAIStimulus::vf0A_BaseOnly
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_1279d84;

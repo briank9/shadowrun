@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the change of a character's grenade from a network packet.
+// NAME: sr::BipedProjectileChange::Read
 struct LogObj {
   char pad_0[9];
   char f9;

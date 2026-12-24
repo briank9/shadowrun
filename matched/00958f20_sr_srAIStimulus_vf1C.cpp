@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets an AI react to an event caused by an enemy.
+// NAME: sr::srAIStimulus::vf1C_OnEvent
 struct Event {
   char pad_0[0x144];
   int key;

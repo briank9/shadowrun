@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies one light sample.
+// NAME: LightSample_Assign
 struct SubRec { int a[6]; SubRec& operator=(const SubRec& o); };   // 0x974c90
 struct Record {
   int a;              // +0x00

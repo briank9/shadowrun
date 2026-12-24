@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Returns where the camera of the first player is.
+// NAME: Camera_GetFirstPlayerPosition
 struct Vec3 {
   float x, y, z;
   Vec3() {}

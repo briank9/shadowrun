@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Creates the achievement counters of a player, all at zero.
+// NAME: sr::PlayerAchievements::PlayerAchievements
 #include <string.h>
 #pragma intrinsic(memset)
 int __stdcall Ordinal_5021(int a, int b, unsigned v);

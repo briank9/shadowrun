@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Probably: creates the footstep effect of a character, but not while he is smoke.
+// NAME: sr::Biped::CreateStepEffect
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

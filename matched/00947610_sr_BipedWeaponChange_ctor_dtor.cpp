@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a character gets a weapon in one of his places.
+// NAME: sr::BipedWeaponChange::BipedWeaponChange
 namespace sr {
 struct StateOfTheWorldChange {
     virtual ~StateOfTheWorldChange();

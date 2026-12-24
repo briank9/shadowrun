@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes which character a player gets into a network packet.
+// NAME: sr::PlayerBindBipedChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

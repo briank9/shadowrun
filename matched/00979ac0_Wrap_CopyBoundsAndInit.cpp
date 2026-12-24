@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Puts the camera of a shot at a place at once.
+// NAME: sr::CameraShot::SetPlace
 struct Vec {
     float x, y, z;
     Vec(const Vec &v) : x(v.x), y(v.y), z(v.z) {}

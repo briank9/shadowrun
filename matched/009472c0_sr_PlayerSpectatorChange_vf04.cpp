@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a world change: makes a player a spectator or ends that.
+// NAME: sr::PlayerSpectatorChange::Apply
 struct LogObj {
   char pad_0[9];
   char f9;

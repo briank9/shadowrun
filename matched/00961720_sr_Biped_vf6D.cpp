@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Reacts to an event in an animation of the character; leaves out two of the effects.
+// NAME: sr::Biped::OnAnimationEvent
 struct Obj { char pad[0x8d0]; int key1, key2; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

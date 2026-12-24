@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the team change of an object into a network packet.
+// NAME: sr::EntityAlignmentChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

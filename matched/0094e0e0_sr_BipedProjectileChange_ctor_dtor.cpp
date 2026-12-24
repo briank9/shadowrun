@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that a character gets a grenade.
+// NAME: sr::BipedProjectileChange::BipedProjectileChange_Give
 namespace sr {
 struct Vec3 {
     float x, y, z;

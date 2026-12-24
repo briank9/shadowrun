@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Turns the camera of a shot around its second axis over time.
+// NAME: sr::CameraShot::RotateAxis2
 struct Euler {
     float x, y, z;
     void FromMatrix(const void* m);

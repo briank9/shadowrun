@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the link between a character and an object made by his magic or tech into a network packet.
+// NAME: sr::BipedSlaveChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;

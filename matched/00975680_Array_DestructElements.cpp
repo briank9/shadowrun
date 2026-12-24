@@ -1,5 +1,7 @@
 // STATUS: MATCH (game Vec<T>::PushBack, align(16) 128-byte element)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Lights] Appends a light sample to a list.
+// NAME: LightSampleList_Append
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the health of an object must be sent to a player again.
+// NAME: sr::ObjectDamageUpdate::IsDue
 struct NetId { int lo; int hi; };
 inline bool operator==(const NetId& a, const NetId& b) { return a.lo == b.lo && a.hi == b.hi; }
 struct IdHolder : NetId { };

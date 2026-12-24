@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Takes over from LIVE which achievements the player already has.
+// NAME: sr::PlayerAchievements::ReadUnlocked
 int __stdcall Ordinal_5021(int a, int b, unsigned v);
 struct Hive { void SendTransactionRequest(int x); };   // 0x7c6060
 struct Item { int id; char pad_4[0x1c]; unsigned flags; };

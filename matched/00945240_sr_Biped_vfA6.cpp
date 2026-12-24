@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Makes a character drop the weapon of one place: it falls in front of him with some speed, or is removed when the rules do not allow dropping.
+// NAME: sr::Biped::DropWeaponInternal
 // sr::Biped::DropWeaponInternal
 struct Vec3 {
     float x, y, z;

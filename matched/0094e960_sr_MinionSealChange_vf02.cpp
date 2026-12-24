@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the change of a minion's seal into a network packet.
+// NAME: sr::MinionSealChange::Write
 struct LogObj {
   char pad_0[9];
   char f9;
