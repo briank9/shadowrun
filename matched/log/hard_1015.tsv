@@ -1,0 +1,1 @@
+004c9bd0	100.0	48	188	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: improved from 52.4%: element count computed in each branch of an if (size / elemSize in both arms), the last-node pointer reused as the memmove source (++last), new block set through the members (cur = base + blockSize). No filler

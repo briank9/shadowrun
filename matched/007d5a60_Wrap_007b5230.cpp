@@ -1,14 +1,14 @@
-// STATUS: 56.6% loop shape right (Inc result kept in esi across the vcall); handle Get folds [esi+0x10] where the original uses lea eax,[esi+0x10] + xor esi,esi zero
+// STATUS: MATCH
 // DOES: [Core] Calls one virtual function on every object of one map and another on every object of a second map (both keyed by handle), then runs two update steps.
 // NAME: CallAllAndUpdate
-// Wrap_007b5230: walks the two handle maps of the object (+0x8ec then +0x8b0) calling a virtual on each
-// resolved entry, then runs two follow-up members with the argument.
+// FLAGS: /O2 /Gy
+// InitRange is defined here (noinline) so cl knows the Range local does not escape and keeps the iterator in esi
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
+__forceinline Obj* ResolveR(const unsigned& h) {
+  volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
   Obj* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
   volatile HandleEntry e;
@@ -25,14 +25,13 @@ struct Obj {
   virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
   virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
   virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-  virtual void v14(); virtual void v15(); virtual void v16();
-  virtual void v17();        // +0x5c
-  virtual void v18();        // +0x60
+  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+  virtual void v18();
 };
 
 struct Hnd {
   unsigned h;
-  __forceinline Obj* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
+  __forceinline Obj* Get() const { return ResolveR(h); }
 };
 
 struct Node {
@@ -47,59 +46,49 @@ struct Node {
 
 struct Iter {
   Node* p;
-  Node* Inc() {
-    Node* q = p;
-    if (!q->isnil) {
-      if (!q->right->isnil) {
-        q = q->right;
-        while (!q->left->isnil) q = q->left;
-      } else {
-        Node* n;
-        while (!(n = q->parent)->isnil && q == n->right) q = n;
-        q = n;
-      }
-      p = q;
+  static Node* Min(Node* q) { while (!q->left->isnil) q = q->left; return q; }
+  void Inc() {
+    if (p->isnil)
+      ;
+    else if (!p->right->isnil)
+      p = Min(p->right);
+    else {
+      Node* n;
+      while (!(n = p->parent)->isnil && p == n->right) p = n;
+      p = n;
     }
-    return q;
   }
 };
-
 struct Range { void* m; Iter first; Iter last; };
-struct Map1 { void InitRange(Range* r); };    // 0x7b5230
-struct Map2 { void InitRange(Range* r); };    // 0x7b5250
+struct Map1 { int pad; Node** head; __declspec(noinline) void InitRange(Range* r) { r->first.p = 0; r->last.p = 0; r->m = this; r->first.p = *head; r->last.p = (Node*)head; } };    // 0x7b5230
+struct Map2 { int pad; Node** head; __declspec(noinline) void InitRange(Range* r) { r->first.p = 0; r->last.p = 0; r->m = this; r->first.p = *head; r->last.p = (Node*)head; } };    // 0x7b5250
 
 struct Owner {
   char pad_0[0x8b0];
-  Map1 m1;                                       // +0x8b0
-  char pad_8b1[0x8ec - 0x8b1];
-  Map2 m2;                                       // +0x8ec
-  void Update1(int a);                           // 0x7d4050
-  void Update2(int a);                           // 0x7d13a0
-  void Run(int a);
+  Map1 b;                                        // +0x8b0
+  char pad_8b8[0x8ec - 0x8b8];
+  Map2 a;                                        // +0x8ec
+  void Update1(int dt);                          // 0x7d4050
+  void Update2(int dt);                          // 0x7d13a0
+  void Run(int dt);
 };
 
 // FUNCTION: 007d5a60
-void Owner::Run(int a) {
+void Owner::Run(int dt) {
   Range r;
-  m2.InitRange(&r);
-  Node* n = r.first.p;
-  if (n != r.last.p) {
-    do {
-      Obj* o = n->key.Get();
-      n = r.first.Inc();
-      o->v18();
-    } while (n != r.last.p);
+  a.InitRange(&r);
+  while (r.first.p != r.last.p) {
+    Obj* o = r.first.p->key.Get();
+    r.first.Inc();
+    o->v18();
   }
   Range r2;
-  m1.InitRange(&r2);
-  n = r2.first.p;
-  if (n != r2.last.p) {
-    do {
-      Obj* o = n->key.Get();
-      n = r2.first.Inc();
-      o->v17();
-    } while (n != r2.last.p);
+  b.InitRange(&r2);
+  while (r2.first.p != r2.last.p) {
+    Obj* o = r2.first.p->key.Get();
+    r2.first.Inc();
+    o->v17();
   }
-  Update1(a);
-  Update2(a);
+  Update1(dt);
+  Update2(dt);
 }
