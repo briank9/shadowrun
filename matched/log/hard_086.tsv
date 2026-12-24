@@ -1,0 +1,1 @@
+00a9e7f0	69.4	2600	370	RTM	unchanged: with the plain RTM form and a named column (hkVector4& c1 = out.getColumn(1)) about 46 rows are wrong (source matched/scratch/hr_a9c_1.cpp, 36.8 because two instructions are too many); the same named column gives 98.9 without filler on the small twin 00a99380; left: x87 order of the cross product after normalize3 in the three inlined copies

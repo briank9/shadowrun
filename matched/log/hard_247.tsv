@@ -1,1 +1,1 @@
-007d75c0	94.4	2400	182	default	natural: single stop test after the hit, hit declared after res; left: operand roles of point.x row, load order in pos.x, first store to hit
+007d75c0	96.6	4600	432	default	one hit flag also holds the result of ClosestContact (bool hit = false; if (IsInactive()) hit = ClosestContact(...); if (hit) return true;) and is cleared again before the loop, operator+ reads its left side through a getter; left: x row of the point transform (two matrix elements loaded before the scaled point)

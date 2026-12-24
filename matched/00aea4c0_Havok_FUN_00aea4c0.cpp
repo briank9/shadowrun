@@ -1,6 +1,5 @@
-// STATUS: 63.6% port of its twin 00aeb6e0 (MATCH) with setMul3 called for the box extents; code size exact, 11 wrong rows with registers and slots masked. Left: spill slots of this/node/code offsets and mask rotated (0x1c-0x34), one decode ecx/edx swap in each split loop, a few x87 orders. J_ joins are search knobs, not original source.
+// STATUS: 64.0% size exact, one natural test() for the three culling loops, no filler. Left: spill slots of this, node, code offsets and mask permuted (0x1c-0x34), add order m_max+m_min in the first and third copy, r and moved centre slots swapped in the first two copies, ecx/edx swaps in 24-bit decodes and mask bits.
 // FLAGS: /O2 /Gy /GS-
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned char hkUint8;
 typedef unsigned int hkUint32;
 
@@ -30,19 +29,9 @@ struct __declspec(align(16)) hkVector4 {
     float m_quad[4];
     __forceinline float& operator()(int i) { return m_quad[i]; }
     __forceinline const float& operator()(int i) const { return m_quad[i]; }
-    __forceinline void operator=(const hkVector4& v) { { float& q = m_quad[0]; q = v.m_quad[0]; } m_quad[1] = v.m_quad[1]; m_quad[2] = v.m_quad[2]; m_quad[3] = v.m_quad[3]; }
-    __forceinline void cAL(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; (*this)(1) = a.m_quad[1] + b(1); m_quad[2] = a.m_quad[2] + b.m_quad[2]; m_quad[3] = a.m_quad[3] + b.m_quad[3]; }
-    __forceinline void eSL(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] - b.m_quad[0]; J_(m_quad)[1] = a.m_quad[1] - b.m_quad[1]; (*this)(2) = a(2) - b(2); m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
-    __forceinline void dSL(const hkVector4& a, const hkVector4& b) { (*this)(0) = a.m_quad[0] - b.m_quad[0]; m_quad[1] = a.m_quad[1] - b.m_quad[1]; m_quad[2] = a.m_quad[2] - b.m_quad[2]; m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
-    __forceinline void tAL(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; m_quad[1] = a.m_quad[1] + b.m_quad[1]; m_quad[2] = a.m_quad[2] + b.m_quad[2]; (*this)(3) = a.m_quad[3] + b(3); }
-    __forceinline void cAC(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; (*this)(1) = a.m_quad[1] + b(1); m_quad[2] = a.m_quad[2] + b.m_quad[2]; m_quad[3] = a.m_quad[3] + b.m_quad[3]; }
-    __forceinline void eSC(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] - b.m_quad[0]; J_(m_quad)[1] = a.m_quad[1] - b.m_quad[1]; (*this)(2) = a(2) - b(2); m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
-    __forceinline void dSC(const hkVector4& a, const hkVector4& b) { (*this)(0) = a.m_quad[0] - b.m_quad[0]; m_quad[1] = a.m_quad[1] - b.m_quad[1]; m_quad[2] = a.m_quad[2] - b.m_quad[2]; m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
-    __forceinline void tAC(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; m_quad[1] = a.m_quad[1] + b.m_quad[1]; m_quad[2] = a.m_quad[2] + b.m_quad[2]; (*this)(3) = a.m_quad[3] + b(3); }
-    __forceinline void cAR(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; (*this)(1) = a.m_quad[1] + b(1); m_quad[2] = a.m_quad[2] + b.m_quad[2]; m_quad[3] = a.m_quad[3] + b.m_quad[3]; }
-    __forceinline void eSR(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] - b.m_quad[0]; J_(m_quad)[1] = a.m_quad[1] - b.m_quad[1]; (*this)(2) = a(2) - b(2); m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
-    __forceinline void dSR(const hkVector4& a, const hkVector4& b) { (*this)(0) = a.m_quad[0] - b.m_quad[0]; m_quad[1] = a.m_quad[1] - b.m_quad[1]; m_quad[2] = a.m_quad[2] - b.m_quad[2]; m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
-    __forceinline void tAR(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; m_quad[1] = a.m_quad[1] + b.m_quad[1]; m_quad[2] = a.m_quad[2] + b.m_quad[2]; (*this)(3) = a.m_quad[3] + b(3); }
+    __forceinline void operator=(const hkVector4& v) { m_quad[0] = v.m_quad[0]; m_quad[1] = v.m_quad[1]; m_quad[2] = v.m_quad[2]; m_quad[3] = v.m_quad[3]; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; m_quad[1] = a.m_quad[1] + b.m_quad[1]; m_quad[2] = a.m_quad[2] + b.m_quad[2]; m_quad[3] = a.m_quad[3] + b.m_quad[3]; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] - b.m_quad[0]; m_quad[1] = a.m_quad[1] - b.m_quad[1]; m_quad[2] = a.m_quad[2] - b.m_quad[2]; m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
     __declspec(noalias) void setMul3(const struct hkMatrix3& r, const hkVector4& v);
 };
 struct hkMatrix3 {
@@ -52,9 +41,7 @@ struct hkMatrix3 {
 struct hkMatrix4 {
     hkVector4 m_col0, m_col1, m_col2, m_col3;
     __forceinline const float& operator()(int r, int c) const { return (&m_col0)[c](r); }
-    __forceinline void tpRb(const hkVector4& v, hkVector4& out) const { float v0 = v(0); float v1 = v(1); float v2 = v(2); const hkVector4 &c0 = m_col0; out(0) = m_col0(0)*v0 + m_col1(0)*v1 + m_col2(0)*v2 + m_col3(0); out.m_quad[1] = m_col0.m_quad[1]*v0 + m_col1.m_quad[1]*v1 + m_col2.m_quad[1]*v2 + m_col3.m_quad[1]; out(2) = m_col0(2)*v0 + m_col1(2)*v1 + m_col2(2)*v2 + m_col3(2); out(3) = (*this)(3,0)*v0 + (*this)(3,1)*v1 + (*this)(3,2)*v2 + (*this)(3,3); }
-    __forceinline void tpLb(const hkVector4& v, hkVector4& out) const { float v0 = v(0); float v1 = v(1); float v2 = v(2); const hkVector4 &c0 = m_col0; out(0) = m_col0(0)*v0 + m_col1(0)*v1 + m_col2(0)*v2 + m_col3(0); out.m_quad[1] = m_col0.m_quad[1]*v0 + m_col1.m_quad[1]*v1 + m_col2.m_quad[1]*v2 + m_col3.m_quad[1]; out(2) = m_col0(2)*v0 + m_col1(2)*v1 + m_col2(2)*v2 + m_col3(2); out(3) = (*this)(3,0)*v0 + (*this)(3,1)*v1 + (*this)(3,2)*v2 + (*this)(3,3); }
-    __forceinline void tpCb(const hkVector4& v, hkVector4& out) const { float v0 = v(0); float v1 = v(1); float v2 = v(2); const hkVector4 &c0 = m_col0; out(0) = m_col0(0)*v0 + m_col1(0)*v1 + m_col2(0)*v2 + m_col3(0); out.m_quad[1] = m_col0.m_quad[1]*v0 + m_col1.m_quad[1]*v1 + m_col2.m_quad[1]*v2 + m_col3.m_quad[1]; out(2) = m_col0(2)*v0 + m_col1(2)*v1 + m_col2(2)*v2 + m_col3(2); out(3) = (*this)(3,0)*v0 + (*this)(3,1)*v1 + (*this)(3,2)*v2 + (*this)(3,3); }
+    __forceinline void transformPosition(const hkVector4& v, hkVector4& out) const { float v0 = v(0); float v1 = v(1); float v2 = v(2); out(0) = (*this)(0,0)*v0 + (*this)(0,1)*v1 + (*this)(0,2)*v2 + (*this)(0,3); out(1) = (*this)(1,0)*v0 + (*this)(1,1)*v1 + (*this)(1,2)*v2 + (*this)(1,3); out(2) = (*this)(2,0)*v0 + (*this)(2,1)*v1 + (*this)(2,2)*v2 + (*this)(2,3); out(3) = (*this)(3,0)*v0 + (*this)(3,1)*v1 + (*this)(3,2)*v2 + (*this)(3,3); }
 };
 
 struct hkAabb {
@@ -68,49 +55,7 @@ struct hkVector4Comparison {
     __forceinline void setAnd(const hkVector4Comparison& a, const hkVector4Comparison& b) { m_mask = a.m_mask & b.m_mask; }
     __forceinline bool allAreSet() const { return m_mask == 0xf; }
 };
-__forceinline hkVector4Comparison LessZeroMaskRD(const hkVector4& v)
-{
-    hkVector4Comparison c;
-    float x = v(0); float y = v(1); float z = v(2); float w = v(3);
-    int q = J_((x < 0) ? 8 : 0) | J_((y < 0) ? 4 : 0) | ((z < 0) ? 2 : 0) | J_((w < 0) ? 1 : 0); c.m_mask = q;
-    return c;
-}
-__forceinline hkVector4Comparison LessZeroMaskRT(const hkVector4& v)
-{
-    hkVector4Comparison c;
-    float x = v(0); float y = v(1); float z = v(2); float w = v(3);
-    { unsigned int& q = c.m_mask; q = J_((x < 0) ? 8 : 0) | J_((y < 0) ? 4 : 0) | ((z < 0) ? 2 : 0) | J_((w < 0) ? 1 : 0); }
-    return c;
-}
-__forceinline hkVector4Comparison LessZeroMaskLD(const hkVector4& v)
-{
-    hkVector4Comparison c;
-    float x = v(0); float y = v(1); float z = v(2); float w = v(3);
-    { unsigned int& q = c.m_mask; q = ((v(0) < 0) ? 8 : 0) | ((v(1) < 0) ? 4 : 0) | ((v(2) < 0) ? 2 : 0) | ((v(3) < 0) ? 1 : 0); }
-    return c;
-}
-__forceinline hkVector4Comparison LessZeroMaskLT(const hkVector4& v)
-{
-    hkVector4Comparison c;
-    float x = v(0); float y = v(1); float z = v(2); float w = v(3);
-    { unsigned int& q = c.m_mask; q = ((v(0) < 0) ? 8 : 0) | ((v(1) < 0) ? 4 : 0) | ((v(2) < 0) ? 2 : 0) | ((v(3) < 0) ? 1 : 0); }
-    return c;
-}
-__forceinline hkVector4Comparison LessZeroMaskCD(const hkVector4& v)
-{
-    hkVector4Comparison c;
-    float x = v(0); float y = v(1); float z = v(2); float w = v(3);
-    { unsigned int& q = c.m_mask; q = J_((x < 0) ? 8 : 0) | ((y < 0) ? 4 : 0) | J_((z < 0) ? 2 : 0) | J_((w < 0) ? 1 : 0); }
-    return c;
-}
-__forceinline hkVector4Comparison LessZeroMaskCT(const hkVector4& v)
-{
-    hkVector4Comparison c;
-    float x = v(0); float y = v(1); float z = v(2); float w = v(3);
-    int q = J_((x < 0) ? 8 : 0) | ((y < 0) ? 4 : 0) | J_((z < 0) ? 2 : 0) | J_((w < 0) ? 1 : 0); c.m_mask = q;
-    return c;
-}
-
+__forceinline hkVector4Comparison LessZeroMask(const hkVector4& v) { hkVector4Comparison r; const float* p = v.m_quad; r.m_mask = ((p[0] < 0) ? 8 : 0) | ((p[1] < 0) ? 4 : 0) | ((p[2] < 0) ? 2 : 0) | ((p[3] < 0) ? 1 : 0); return r; }
 struct Offsets {
     hkUint32 m_primitiveOffset;
     hkUint32 m_properties[1];
@@ -129,77 +74,17 @@ struct Culler {
 
     __forceinline int test(const hkAabb& aabb, const Offsets* s, const hkUint8* code)
     {
+        
         hkVector4Comparison mask; mask.m_mask = 0xf; const hkMatrix4* pa = m_a; int i = m_count - 1;
-        hkVector4 c; c.cAL(aabb.m_min, aabb.m_max); hkVector4 e; e.eSL(aabb.m_max, aabb.m_min);
-        if (i >= 0) {
-            do {
+        hkVector4 c; c.setAdd4(aabb.m_min, aabb.m_max); hkVector4 e; e.setSub4(aabb.m_max, aabb.m_min);
+        for (; i >= 0; --i) {
                 hkVector4 r; r.setMul3(*(const hkMatrix3*)&pa[8], e); hkVector4 sv;
-                pa->tpLb(c, sv);
-                hkVector4 d;
-                d.dSL(sv, r);
-                hkVector4 t;
-                t.tAL(r, sv);
-                if (LessZeroMaskLD(d).allAreSet())
-                    mask.setAnd(mask, LessZeroMaskLT(t));
-                else
-                    return 0;
+                pa->transformPosition(c, sv);
+                hkVector4 d; d.setSub4(sv, r); hkVector4 t; t.setAdd4(r, sv);
+                if (LessZeroMask(d).allAreSet()) mask.setAnd(mask, LessZeroMask(t)); else return 0;
                 pa++;
-            } while (--i >= 0);
-        }
-        if (mask.allAreSet()) {
-            query(s, code);
-            return 1;
-        }
-        return 2;
-    }
-    __forceinline int testC(const hkAabb& aabb, const Offsets* s, const hkUint8* code)
-    {
-        hkVector4Comparison mask; mask.m_mask = 0xf; const hkMatrix4* pa = m_a; int i = m_count - 1;
-        hkVector4 c; hkVector4 e; c.cAC(aabb.m_min, aabb.m_max); e.eSC(aabb.m_max, aabb.m_min);
-        if (i >= 0) {
-            do {
-                hkVector4 r; r.setMul3(*(const hkMatrix3*)&pa[8], e); hkVector4 sv;
-                pa->tpCb(c, sv);
-                hkVector4 d;
-                d.dSC(sv, r);
-                hkVector4 t;
-                t.tAC(r, sv);
-                if (LessZeroMaskCD(d).allAreSet())
-                    mask.setAnd(mask, LessZeroMaskCT(t));
-                else
-                    return 0;
-                pa++;
-            } while (--i >= 0);
-        }
-        if (mask.allAreSet()) {
-            query(s, code);
-            return 1;
-        }
-        return 2;
-    }
-    __forceinline int testR(const hkAabb& aabb, const Offsets* s, const hkUint8* code)
-    {
-        hkVector4Comparison mask; mask.m_mask = 0xf; const hkMatrix4* pa = m_a; int i = m_count - 1;
-        hkVector4 c; hkVector4 e; c.cAR(aabb.m_min, aabb.m_max); e.eSR(aabb.m_max, aabb.m_min);
-        if (i >= 0) {
-            do {
-                hkVector4 r; hkVector4 sv; r.setMul3(*(const hkMatrix3*)&pa[8], e);
-                pa->tpRb(c, sv);
-                hkVector4 d;
-                d.dSR(sv, r);
-                hkVector4 t;
-                t.tAR(r, sv);
-                if (LessZeroMaskRD(d).allAreSet())
-                    mask.setAnd(mask, LessZeroMaskRT(t));
-                else
-                    return 0;
-                pa++;
-            } while (--i >= 0);
-        }
-        if (mask.allAreSet()) {
-            query(s, code);
-            return 1;
-        }
+            }
+        if (mask.allAreSet()) { query(s, code); return 1; }
         return 2;
     }
 };
@@ -215,19 +100,13 @@ struct MoppVm {
 };
 
 __forceinline unsigned int R24(const unsigned char* p) { return (((p[0] << 8) + p[1]) << 8) + p[2]; }
-__forceinline unsigned int R24C(const unsigned char* p) { unsigned int v = p[0]; v = (v << 8) + p[1]; return (v << 8) + p[2]; }
 __forceinline int R24i(const unsigned char* p) { int v = (p[0] << 8) + p[1]; return (v << 8) + p[2]; }
 // FUNCTION: 00aea4c0
 void MoppVm::queryRecurse(const Offsets* offsets, const hkUint8* code, hkAabb* aabb0)
 {
     hkAabb* aabb = aabb0; Offsets local; hkAabb right;
     for (;;) {
-        unsigned int op = *code;
-        unsigned int key;
-        unsigned int propNum;
-        unsigned int prop;
-        unsigned int leftOff;
-        unsigned int rightOff;
+        const unsigned int op = *code; unsigned int key; unsigned int prop; int leftOff; int rightOff;
         switch (op) {
         case 0x13: case 0x14: case 0x15: case 0x16: case 0x17:
         case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c: {
@@ -272,36 +151,27 @@ void MoppVm::queryRecurse(const Offsets* offsets, const hkUint8* code, hkAabb* a
         }
         split:
         {
-        // split node: apply following bound commands to both children
         for (;;) {
-            int c = code[leftOff]; if (c < 0x26 || c > 0x2b) break;
-            const int a9 = c - 0x29; const int a6 = c - 0x26;
+            int c = code[leftOff]; if (c < 0x26) break; if (c > 0x2b) break;
             if (c >= 0x29) {
-                aabb->m_min(a9) = (float)(int)(R24(&code[leftOff + 1])) * m_scale;
-                aabb->m_max(a9) = (float)(int)(R24(&code[leftOff + 4])) * m_scale;
-                leftOff = leftOff + 7;
+                const int ax = c - 0x29; const int lo = (R24(&code[leftOff + 1])); aabb->m_min(ax) = (float)lo * m_scale; const int hi = (R24(&code[leftOff + 4])); aabb->m_max(ax) = (float)hi * m_scale;
+                leftOff += 7;
             } else {
-                aabb->m_min(a6) = (float)(int)((code[leftOff + 1] << offsets->m_shift) + offsets->m_offset[a6]) * m_scale;
-                aabb->m_max(a6) = (float)(int)((code[leftOff + 2] << offsets->m_shift) + offsets->m_offset[a6]) * m_scale;
-                leftOff = 3 + leftOff;
+                aabb->m_min(c - 0x26) = (float)(int)((code[leftOff + 1] << offsets->m_shift) + offsets->m_offset[c - 0x26]) * m_scale; aabb->m_max(c - 0x26) = (float)(int)((code[leftOff + 2] << offsets->m_shift) + offsets->m_offset[c - 0x26]) * m_scale;
+                leftOff += 3;
             }
         }
         for (;;) {
-            int c = code[rightOff]; if (c < 0x26 || c > 0x2b) break;
-            const int a9 = c - 0x29; const int a6 = c - 0x26;
+            int c = code[rightOff]; if (c < 0x26) break; if (c > 0x2b) break;
             if (c >= 0x29) {
-                right.m_min(a9) = (float)(int)((((code[rightOff + 1] << 8) + code[rightOff + 2]) << 8) + code[rightOff + 3]) * m_scale;
-                right.m_max(a9) = (float)(int)(R24(&code[rightOff + 4])) * m_scale;
+                right.m_min(c - 0x29) = (float)(int)((R24(&code[rightOff + 1]))) * m_scale; right.m_max(c - 0x29) = (float)(int)((R24(&code[rightOff + 4]))) * m_scale;
                 rightOff += 7;
             } else {
-                right.m_min(a6) = (float)(int)((code[rightOff + 1] << offsets->m_shift) + offsets->m_offset[a6]) * m_scale;
-                right.m_max(a6) = (float)(int)((code[rightOff + 2] << offsets->m_shift) + offsets->m_offset[a6]) * m_scale;
-                rightOff = rightOff + 3;
+                right.m_min(c - 0x26) = (float)(int)((code[rightOff + 1] << offsets->m_shift) + offsets->m_offset[c - 0x26]) * m_scale; right.m_max(c - 0x26) = (float)(int)((code[rightOff + 2] << offsets->m_shift) + offsets->m_offset[c - 0x26]) * m_scale;
+                rightOff += 3;
             }
         }
-
-        int resRight = m_culler.testR(right, offsets, code + rightOff);
-        int resLeft = m_culler.test(*aabb, offsets, code + leftOff);
+        int resRight = m_culler.test(right, offsets, code + rightOff); int resLeft = m_culler.test(*aabb, offsets, code + leftOff);
         if (resRight != 2) {
             if (resLeft != 2)
                 return;
@@ -330,7 +200,7 @@ void MoppVm::queryRecurse(const Offsets* offsets, const hkUint8* code, hkAabb* a
         }
         checkBounds:
             { const unsigned char nx = *code; if (nx >= 0x26 && nx <= 0x2b) continue; }
-            if (m_culler.testC(*aabb, offsets, code) != 2)
+            if (m_culler.test(*aabb, offsets, code) != 2)
                 return;
             continue;
         case 5:
@@ -344,7 +214,7 @@ void MoppVm::queryRecurse(const Offsets* offsets, const hkUint8* code, hkAabb* a
             continue;
         case 1: case 2: case 3: case 4:
             local.m_offset[0] = (code[1] << offsets->m_shift) + offsets->m_offset[0];
-            J_(local.m_offset)[1] = (code[2] << offsets->m_shift) + offsets->m_offset[1];
+            local.m_offset[1] = (code[2] << offsets->m_shift) + offsets->m_offset[1];
             local.m_offset[2] = (code[3] << offsets->m_shift) + offsets->m_offset[2];
             local.m_shift = offsets->m_shift - op;
             local.m_properties[0] = offsets->m_properties[0];

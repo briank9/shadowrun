@@ -1,9 +1,10 @@
-// STATUS: 80.7% natural statement order in all split cases; left: byte scaled K-DOP index, temp registers in the property and key cases
+// STATUS: 81.5% split and property cases exact; left: byte scaled K-DOP index, temp registers of the keys 0x51 and 0x52
 // FLAGS: /O2 /Gy /GS-
 // Notes: hkpMoppKDopGeometriesVirtualMachine::queryRec (x87, no /arch:SSE2). Every split case computes newMax and newMin
 // first and sets axis, offL, offR and commands afterwards; 0x26 and 0x29 reuse newMin and newMax. All split cases are exact.
 // Left: orig scales the K-DOP index to bytes (lea ebx,[8*ebx-0x130], then [ebx+ebp+44h]) where ours keeps 2 * axis and [ebp+4*ebx+44h],
-// and temp registers in the property cases 0x60 to 0x68 and the keys 0x51 and 0x52.
+// and the keys 0x51 and 0x52. The exact form of 0x51 is known: int hi = commands[1] << 8; m_primitiveKey = commands[2]; m_primitiveKey += hi;
+// 0x52 also reads commands[1] first, but its two adds come out in the other order, and both forms score lower for now (78.6).
 struct hkOstream {
     void* vptr;
     void* writer;
@@ -115,8 +116,11 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             continue;
         }
         case 0x60: case 0x61: case 0x62: case 0x63:
-            tmp.m_properties[command - 0x60] = commands[1];
+        {
+            unsigned value = commands[1];
             commands += 2;
+            tmp.m_properties[command - 0x60] = value;
+        }
             goto setProperty;
         case 0x64: case 0x65: case 0x66: case 0x67:
             tmp.m_properties[command - 0x64] = commands[2] + (commands[1] << 8);

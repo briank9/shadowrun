@@ -1,0 +1,1 @@
+00a459e0	14.1	2700	364	/O2 /Gy /GS-	from 9.4; wrong rows 482 to 331 of 1,722 with slots masked: reference[t] in place of a held reference, named components in the pose loops; left: loop invariant vectors on the x87 stack as doubles, min/max compare form, frame 0x374 for 0x364

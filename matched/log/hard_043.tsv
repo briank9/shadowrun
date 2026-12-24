@@ -1,0 +1,1 @@
+00b07ea0	19.1	2600	334	/O2 /Gy /EHsc	unchanged: natural rewrite without filler has the exact frame 0x224 and the inverse length slot (matched/scratch/hr_b05_1.cpp, 8.9 by byte position, about 20 bytes of code order differ early); left: ray pointer not kept in ebx (ours keeps shapeB, 0 and the address of m_dimB there), inner switch header copied into each continue in the original

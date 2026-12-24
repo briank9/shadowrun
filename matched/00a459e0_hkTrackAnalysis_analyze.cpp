@@ -1,4 +1,4 @@
-// STATUS: 9.4% (insn 54%) structure/calls/report block right; x87 differs: ref translation/rotation not hoisted into x87 regs in the pose loops (original keeps them on the FPU stack, spills z/w as qword), bbox min compare form, block layout of rot/scale else-branches
+// STATUS: 14.1% all calls and blocks right, 331 of 1,722 instructions wrong with stack slots masked (482 before). Left: the reference vectors of the pose loops are kept on the x87 stack (z and w as doubles) in the original, bounding box min/max compare form, reload order of the input pointer, frame 0x374 instead of 0x364.
 // FLAGS: /O2 /Gy /GS-
 // Havok 4.5 animation: hkTrackAnalysis::analyze (.\animation\util\hkTrackAnalysis.cpp).
 #include <math.h>
@@ -248,11 +248,9 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
   // Bounding box of all positions
   hkVector4 bbMin; bbMin.setAll(3.40282e+38f);
   hkVector4 bbMax; bbMax.setAll(-3.40282e+38f);
-  for (hkUint32 t = 0; t < input.m_numberOfTracks; t++) {
-    for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
+  for (hkUint32 t = 0; t < input.m_numberOfTracks; t++) { for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
       hkVector4 pos = input.m_boneData[p * input.m_numberOfTracks + t].m_translation;
-      bbMin.setMin4(bbMin, pos);
-      bbMax.setMax4(bbMax, pos);
+      bbMin.setMin4(bbMin, pos); bbMax.setMax4(bbMax, pos);
     }
   }
   hkVector4 range; range.setSub4(bbMax, bbMin);
@@ -266,20 +264,20 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     const hkBool relTooSmall = (relPosTol > 0.0f) && (range.lengthSquared3() * (relPosTol * relPosTol) < 1.1920928955078125e-07);
 
     hkQsTransform& ref = reference[t];
-    ref.setZero();
+    reference[t].setZero();
     for (hkUint32 p = 0; p < input.m_numberOfPoses; p++)
-      ref.blendAddMul(input.m_boneData[input.m_numberOfTracks * p + t], 1.0f);
-    ref.blendNormalize(hkReal(input.m_numberOfPoses));
+      reference[t].blendAddMul(input.m_boneData[input.m_numberOfTracks * p + t], 1.0f);
+    reference[t].blendNormalize(hkReal(input.m_numberOfPoses));
 
     hkUint16 mask = 0x15;
 
-    // Position
     if (relPosTol > 0.0f || absPosTol > 0.0f) {
       hkVector4 absTol; absTol.setAll(absPosTol);
       hkVector4 relTol; relTol.setMul4(relPosTol, range);
+      const hkReal ax = reference[t].m_translation.x, ay = reference[t].m_translation.y, az = reference[t].m_translation.z, aw = reference[t].m_translation.w;
       for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
         const hkQsTransform& pose = input.m_boneData[input.m_numberOfTracks * p + t];
-        hkVector4 d; d.setSub4(ref.m_translation, pose.m_translation);
+        hkVector4 d; d.set(ax - pose.m_translation.x, ay - pose.m_translation.y, az - pose.m_translation.z, aw - pose.m_translation.w);
         d.setAbs4(d);
         int absMask = d.compareLessThanEqual4(absTol).getMask() & hkVector4Comparison::MASK_XYZ;
         int relMask = d.compareLessThanEqual4(relTol).getMask() & hkVector4Comparison::MASK_XYZ;
@@ -295,13 +293,14 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     // Rotation
     if (rotTol > 0.0f) {
       hkVector4 tol; tol.setAll(rotTol);
+      hkVector4 a0; a0 = reference[t].m_rotation.m_vec;
       for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
         const hkQsTransform& pose = input.m_boneData[input.m_numberOfTracks * p + t];
-        hkVector4 d; d.setSub4(pose.m_rotation.m_vec, ref.m_rotation.m_vec);
+        hkVector4 d; d.setSub4(pose.m_rotation.m_vec, a0);
         d.setAbs4(d);
         int m = d.compareLessThanEqual4(tol).getMask() & hkVector4Comparison::MASK_XYZW;
         if (m != hkVector4Comparison::MASK_XYZW) {
-          hkVector4 d2; d2.setSub4(ref.m_rotation.m_vec, pose.m_rotation.m_vec);
+          hkVector4 d2; d2.setSub4(a0, pose.m_rotation.m_vec);
           d2.setAbs4(d2);
           int m2 = d2.compareLessThanEqual4(tol).getMask() & hkVector4Comparison::MASK_XYZW;
           if (m2 != hkVector4Comparison::MASK_XYZW)
@@ -315,6 +314,7 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     // Scale
     if (sclTol > 0.0f) {
       hkVector4 tol; tol.setAll(sclTol);
+      
       for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
         const hkQsTransform& pose = input.m_boneData[input.m_numberOfTracks * p + t];
         hkVector4 d; d.setSub4(ref.m_scale, pose.m_scale);
