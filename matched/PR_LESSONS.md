@@ -4,6 +4,13 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2701: Match 4 Havok functions (7 hard batches)
+
+- 00a721a0: a struct field that comes from a call: read it into a local first and store it last, the other fields in member order.
+- 00af6830: return blocks follow the source order; a check written inside the switch before `case 0` and `case 1: return 0` puts the `return 0` epilogue last. Loading the first element before the outer loop and again at its end raises the loop pointer's register priority without a barrier.
+- 00a869f0: reading one call argument into a local before the call swapped ebx and ebp around the virtual call.
+- 00b3f260: a single-use local gets moved down to its use; reusing one of its operands for a later value keeps it early, so `volatile` is not needed. Mask in place (`lsh &= pm;`), and mind the order of independent locals (sign before exponent).
+
 ## PR 2700: Match 5 functions, improve 3 (18 hard batches)
 
 - 009d9090 (cl 13.10): a "pure register rotation" can come from a static callee that takes an argument in a register. If the callee uses a register the caller never pushes, put its body in the file as `static __declspec(noinline)`.
