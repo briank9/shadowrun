@@ -1,0 +1,1 @@
+009d43e0	100	15	155	/O2 /Gy /arch:SSE	improved from 36.3%: two channel version of 009d41a0; both results are computed before the two stores (first loop) and new samples loaded into locals, right channel first (second loop)

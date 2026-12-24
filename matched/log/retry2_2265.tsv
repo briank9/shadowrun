@@ -1,0 +1,1 @@
+009a0ea0	43.9	58	590	/O2 /Gy	improved from 6.8%: iterators as in the matched sibling 0098e540 (begin loop written in the owner class), records by index in a plain 8 step loop; the byte map pointer does not stay in ebx yet

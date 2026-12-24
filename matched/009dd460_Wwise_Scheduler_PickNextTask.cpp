@@ -1,180 +1,170 @@
-// STATUS: 18.7% improved from 13.0%: cl 13.10 /O2 /Gy /G7
-// FUNCTION: 0x009dd460
+// STATUS: 98.9% (one instruction: order of push ebx and the store to *outId in the branch for automatic streams)
+// DOES: [Audio] Streaming device scheduler: under the task lock, removes finished tasks, picks the task with the most urgent deadline and gets a transfer buffer for it (or, when that has none, for the task with the largest deadline).
+// FUNCTION: 009dd460
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7
+// FLAGS: /O2 /Gy
+typedef unsigned int u32;
+typedef unsigned char u8;
+typedef __int64 i64;
 
-typedef unsigned int AkUInt32;
-typedef int AkInt32;
-typedef __int64 AkInt64;
-typedef unsigned char AkUInt8;
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(AkInt64* lpPerformanceCount);
-
-struct SubHolder {
-    AkUInt8 pad[0x84];
-    bool bFlag;
+struct Sub68 {
+    u8 pad[0x84];
+    bool m_84;
 };
 
-struct StreamTask {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void InstantDestroy() = 0; // +0x14
-    virtual void v6() = 0;
-    virtual void v7() = 0;
-    virtual int TryGetBuffer() = 0;    // +0x20
-    virtual int TryPopBuffer() = 0;    // +0x24
-    virtual float EffectiveDeadline() = 0; // +0x28
-    virtual bool ReadyForIO() = 0;     // +0x2c
+struct Candidate {
+    virtual void v00() = 0;
+    virtual void v04() = 0;
+    virtual void v08() = 0;
+    virtual void v0c() = 0;
+    virtual void v10() = 0;
+    virtual void v14_Kill() = 0;
+    virtual void v18() = 0;
+    virtual void v1c() = 0;
+    virtual int v20_GetId() = 0;
+    virtual int v24_PopBuffer() = 0;
+    virtual float v28_GetDist() = 0;
+    virtual bool v2c_IsValid() = 0;
 
-    AkUInt8 pad0[0x64];
-    SubHolder* m_pHolder;   // +0x68
-    AkUInt8 pad1[0x18];
-    signed char m_priority; // +0x84
-    AkUInt8 pad2[3];
-    AkUInt32 m_uFlags;      // +0x88
+    float Elapsed(const i64& now);
 
-    float TimeSinceLastTransfer(AkInt64* pNow);
+    u8 pad04[0x64];
+    Sub68* m_68;       // 0x68
+    u8 pad6c[0x18];
+    char m_prio;       // 0x84
+    u8 pad85[3];
+    union {
+        u32 m_flags;
+        u8 m_flagByte;
+        struct {
+            u32 m_type : 2;
+            u32 m_b2 : 1;
+            u32 m_b3 : 1;
+            u32 m_b4 : 1;
+            u32 m_b5 : 1;
+            u32 m_b6 : 1;
+            u32 m_b7 : 1;
+        };
+    };
 };
 
-struct DeviceScheduler {
-    AkUInt8 pad0[0x18];
-    bool m_bFlag18;         // +0x18
-    AkUInt8 pad1[3];
-    AkInt32 m_i1c;          // +0x1c
-    AkUInt8 pad2[0x8];
-    AkUInt8 m_cs28[0x1c];   // +0x28
-    StreamTask** m_pFirst;  // +0x44
-    StreamTask** m_pLast;   // +0x48
-    AkUInt8 m_csList[0x1c]; // +0x4c
-    float m_fThreshold;     // +0x68
-    AkUInt8 pad3[0xc];
-    AkInt64 m_iNow;         // +0x78
+extern "C" {
+    __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+    __declspec(dllimport) int __stdcall QueryPerformanceCounter(i64*);
+}
+struct Lock {
+    u8 cs[0x18];
+    __forceinline void Enter() { EnterCriticalSection(cs); }
+    __forceinline void Leave() { LeaveCriticalSection(cs); }
+};
+struct AutoLock {
+    Lock& m_l;
+    __forceinline AutoLock(Lock& l) : m_l(l) { m_l.Enter(); }
+    __forceinline ~AutoLock() { m_l.Leave(); }
+};
+struct Selector {
+    u8 pad00[0x18];
+    bool m_bSimple;      // 0x18
+    int m_1c;            // 0x1c
+    u8 pad20[8];
+    Lock m_lockIO;       // 0x28
+    int m_40;
+    Candidate** m_begin; // 0x44
+    Candidate** m_end;   // 0x48
+    Lock m_lockTasks;    // 0x4c
+    int m_64;
+    float m_fMaxDeadline; // 0x68
+    int m_6c[3];
+    i64 m_time;          // 0x78
 
-    StreamTask* PickNearest(int* pOut);
-    void ResetEventHelper();
-
-    StreamTask* Scheduler_PickNextTask(int* pOut);
+    Candidate* PickNearest(int* outId);
+    void ResetWaitEvent();
+    Candidate* PickNextTask(int* outId);
 };
 
-StreamTask* DeviceScheduler::Scheduler_PickNextTask(int* pOut) {
-    EnterCriticalSection(m_csList);
-    QueryPerformanceCounter(&m_iNow);
+Candidate* Selector::PickNextTask(int* outId)
+{
+    AutoLock lock(m_lockTasks);
+    QueryPerformanceCounter(&m_time);
+    if (m_bSimple)
+        return PickNearest(outId);
 
-    if (m_bFlag18) {
-        StreamTask* pTask = PickNearest(pOut);
-        LeaveCriticalSection(m_csList);
-        return pTask;
-    }
-
-    StreamTask** it = m_pFirst;
-    StreamTask* pBest = 0;
-
-    while (it != m_pLast) {
-        StreamTask* pCur = *it;
-        if ((pCur->m_uFlags & 0x20) != 0 && (!pCur->m_pHolder->bFlag || (signed char)pCur->m_uFlags < 0)) {
-            pCur->InstantDestroy();
-            if ((unsigned int)(m_pLast - m_pFirst) > 1) {
-                *it = *(m_pLast - 1);
-            }
-            --m_pLast;
-        } else {
-            if (pCur->ReadyForIO()) {
-                pBest = *it;
-                break;
-            }
-            ++it;
+    Candidate** it = m_begin;
+    Candidate* best = 0;
+    Candidate* maxTask;
+    while (it != m_end) {
+        Candidate* c = *it;
+        if (c->m_b5 && (!c->m_68->m_84 || c->m_b7)) {
+            c->v14_Kill();
+            if ((u32)(m_end - m_begin) > 1)
+                *it = *(m_end - 1);
+            --m_end;
+            continue;
         }
-    }
-
-    if (pBest) {
-        float fSmallest = pBest->EffectiveDeadline();
-        float fLargest = fSmallest;
-        StreamTask* pLargest = pBest;
-
+        if (c->v2c_IsValid()) {
+            best = maxTask = *it;
+            break;
+        }
         ++it;
-        while (it != m_pLast) {
-            StreamTask* pCur = *it;
-            if ((pCur->m_uFlags & 0x20) != 0 && (!pCur->m_pHolder->bFlag || (signed char)pCur->m_uFlags < 0)) {
-                pCur->InstantDestroy();
-                if ((unsigned int)(m_pLast - m_pFirst) > 1) {
-                    *it = *(m_pLast - 1);
+    }
+    if (!best) {
+        if (m_end == m_begin)
+            m_1c = -1;
+        return 0;
+    }
+    float bestDist = best->v28_GetDist();
+    float maxDist = bestDist;
+    ++it;
+    while (it != m_end) {
+        Candidate* c = *it;
+        if (c->m_b5 && (!c->m_68->m_84 || c->m_b7)) {
+            c->v14_Kill();
+            if ((u32)(m_end - m_begin) > 1)
+                *it = *(m_end - 1);
+            --m_end;
+            continue;
+        }
+        if (c->v2c_IsValid()) {
+            float d = (*it)->v28_GetDist();
+            if (d == 0.0f) {
+                Candidate* cur = *it;
+                if (cur->m_prio > best->m_prio || bestDist > 0.0f) {
+                    best = cur;
+                    bestDist = d;
+                } else if (cur->m_prio == best->m_prio) {
+                    i64 t1 = m_time;
+                    i64 t2 = m_time;
+                    float e1 = cur->Elapsed(t1);
+                    float e2 = best->Elapsed(t2); if (e1 > e2) {
+                        best = cur;
+                        bestDist = d;
+                    }
                 }
-                --m_pLast;
+            } else if (d < bestDist) {
+                best = *it; bestDist = d;
+            }
+            if ((*it)->m_type == 1 && d > maxDist) {
+                maxDist = d; maxTask = *it;
+            }
+        }
+        ++it;
+    }
+
+    if (best->m_type == 0) {
+        *outId = best->v20_GetId();
+        if (*outId == 0) return 0;
+    } else {
+        *outId = best->v20_GetId();
+        if (*outId == 0) {
+            if (best != maxTask && maxDist > m_fMaxDeadline) {
+                *outId = maxTask->v24_PopBuffer();
+                if (*outId == 0) return 0;
             } else {
-                if (pCur->ReadyForIO()) {
-                    float fCur = (*it)->EffectiveDeadline();
-                    if (fCur == 0.0f) {
-                        StreamTask* pCand = *it;
-                        if (pCand->m_priority > pBest->m_priority || fSmallest > 0.0f) {
-                            pBest = pCand;
-                            fSmallest = fCur;
-                        } else if (pCand->m_priority == pBest->m_priority) {
-                            AkInt64 now1 = m_iNow;
-                            AkInt64 now2 = m_iNow;
-                            float t1 = pCand->TimeSinceLastTransfer(&now1);
-                            float t2 = pBest->TimeSinceLastTransfer(&now2);
-                            if (t2 < t1) {
-                                pBest = pCand;
-                                fSmallest = fCur;
-                            }
-                        }
-                    } else if (fCur < fSmallest) {
-                        pBest = *it;
-                        fSmallest = fCur;
-                    }
-
-                    if (((*it)->m_uFlags & 3) == 1 && fCur > fLargest) {
-                        fLargest = fCur;
-                        pLargest = *it;
-                    }
-                }
-                ++it;
+                { AutoLock lockIO(m_lockIO); *outId = best->v20_GetId(); if (*outId == 0) ResetWaitEvent(); }
+                if (*outId == 0) return 0; return best;
             }
         }
-
-        if ((pBest->m_uFlags & 3) == 0) {
-            *pOut = pBest->TryGetBuffer();
-            if (*pOut == 0) {
-                LeaveCriticalSection(m_csList);
-                return 0;
-            }
-        } else {
-            *pOut = pBest->TryGetBuffer();
-            if (*pOut == 0) {
-                if (pBest != pLargest && fLargest > m_fThreshold) {
-                    *pOut = pLargest->TryPopBuffer();
-                    if (*pOut == 0) {
-                        LeaveCriticalSection(m_csList);
-                        return 0;
-                    }
-                } else {
-                    EnterCriticalSection(m_cs28);
-                    *pOut = pBest->TryGetBuffer();
-                    if (*pOut == 0) {
-                        ResetEventHelper();
-                    }
-                    LeaveCriticalSection(m_cs28);
-                    if (*pOut == 0) {
-                        LeaveCriticalSection(m_csList);
-                        return 0;
-                    }
-                    LeaveCriticalSection(m_csList);
-                    return pBest;
-                }
-            }
-        }
-        LeaveCriticalSection(m_csList);
-        return pBest;
     }
-
-    if (m_pLast == m_pFirst) {
-        m_i1c = -1;
-    }
-    LeaveCriticalSection(m_csList);
-    return 0;
+    return best;
 }

@@ -1,0 +1,1 @@
+009d3eb0	100	15	151	/O2 /Gy /arch:SSE	improved from 4.4%: two channel version of 009d3c40 (pitch ramp of 1024 frames); the last sample variables are reused in the second loop, new samples loaded right channel first
