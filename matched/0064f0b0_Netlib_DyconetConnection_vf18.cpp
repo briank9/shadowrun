@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // DOES: [Network] Takes over as the host during host migration: swaps the authority's identity, removes the old host, boots clients that failed to migrate and waits for replication to finish.
+// NAME: Netlib::DyconetConnection::OnBecomeAuthority
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

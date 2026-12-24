@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// DOES: [Network] Reads the achievement list of the selected user into a newly allocated buffer, if that user slot is active.
+// DOES: [Network] Reads the list of achievements of the chosen user from LIVE when he is signed in.
+// NAME: Netlib::UserManager::ReadAchievements
 // FILLER: J_ (x ? x : x) on the active flag makes no code; it only fixes the register order after the test.
 // FUNCTION: 00630400
 typedef void* HANDLE;

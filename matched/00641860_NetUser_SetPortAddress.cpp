@@ -1,5 +1,6 @@
 // STATUS: MATCH
-// DOES: [Network] When the user is in state 7 and active, sends a message with the network address of the user and logs it.
+// DOES: [Network] Answers the question of another machine for the clock time of the host.
+// NAME: Netlib::DyconetConnection::HandleTimeSyncRequest
 // FILLER: PRI() emits no code; four of them raise the register priority of the message pointer, so it is loaded early into esi and this stays in ecx.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier();

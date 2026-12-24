@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// DOES: [Core] Constructor of an object with two linked cells (vtable, flag, empty array with capacity 0x80000000, two links). Same code as 00638000 for a second type.
+// DOES: [Network] Creates an empty queue of values about LIVE users that wait to be sent, with its two end marks.
+// NAME: Netlib::LiveConnection::PropertyQueue_Construct_00638060
 // FUNCTION: 00638060 ??0Outer@@QAE@XZ
 extern char g_vt[]; // 0xf0afe0
 struct Arr { int n; unsigned cap; __forceinline Arr() : n(0), cap(0x80000000) {} };

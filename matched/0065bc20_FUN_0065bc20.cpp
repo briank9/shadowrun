@@ -1,5 +1,6 @@
 // STATUS: MATCH
-// DOES: [Game] Constructor of an object with a value, a flag, an empty array and an empty circular list at +0x20.
+// DOES: [Network] Creates a message that carries changes of the shared game state, with its message number.
+// NAME: Netlib::ReplicationMessage::ReplicationMessage_Send
 // FLAGS: /O2 /Gy
 // FUNCTION: 0065bc20
 extern int g_default; // 0x153dcc0
