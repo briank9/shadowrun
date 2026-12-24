@@ -1,0 +1,1 @@
+00b0d7c0	58.8	1500	400	/O2 /Gy	improved from 57.9%: plain hkVector4 helpers (dot, setCross, setInterpolate4 with local s and t, normalize3) instead of the old order fillers; the rest is x87 operand order that moves with the number of local symbols; RTM scores the same

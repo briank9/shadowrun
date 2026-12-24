@@ -1,44 +1,32 @@
-// STATUS: 57.9% NOFILE written from disassembly: GSK simplex closest point switch on dimA*4+dimB (6 cases, sister 00b0c840 = case 13); structure, regs, frame and case offsets match; left: x87 operand order in crosses/dots/interpolations (commutation-insensitive)
+// STATUS: 58.8% GSK simplex closest point switch on dimA*4+dimB (6 cases, sister 00b0c840 = case 13), plain Havok vector class, no fillers; structure, regs, frame and case offsets match; left: x87 operand order in dots/interpolations and the edi slot of the 4-part mask
 // FLAGS: /O2 /Gy
 #include <math.h>
-
-template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float sqrtInverse(float r) { return 1.0f / (float)sqrt(r); }
 struct __declspec(align(16)) Vec4 {
-    union { struct { float x, y, z, w; }; float v[4]; };
+    float x, y, z, w;
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
+    __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
     __forceinline void operator=(const Vec4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
-    __forceinline void setSub4(const Vec4& a, const Vec4& b) {
-        for (int i = 0; i < 4; ++i) v[i] = a.v[i] - b.v[i];
+    __forceinline void setSub4(const Vec4& a, const Vec4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setSub3(const Vec4& a, const Vec4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setCross(const Vec4& v1, const Vec4& v2) {
+        const float nx = v1(1)*v2(2) - v1(2)*v2(1); const float ny = v1(2)*v2(0) - v1(0)*v2(2); const float nz = v1(0)*v2(1) - v1(1)*v2(0); set(nx, ny, nz, 0.0f);
     }
-    __forceinline void setSub3(const Vec4& a, const Vec4& b) { PIN_(x) = a.x-b.x; y = a.y-b.y; z = a.z-b.z; }
-    __forceinline void setCross(const Vec4& a, const Vec4& b) {
-        float i = a.y * b.z - a.z * b.y;
-        float j = a.z * b.x - a.x * b.z;
-        float k = a.x * b.y - a.y * b.x;
-        x = i; y = j; z = k; w = 0.0f;
-    }
-    __forceinline float dot(const Vec4& v) const { return x*v.x + y*v.y + z*v.z; }
-    __forceinline void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline float dot(const Vec4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline void mul4(float rs) { float s = rs; x *= s; y *= s; z *= s; w *= s; }
     __forceinline float lengthInverse3() const {
-        float l2 = dot(*this);
-        float inv;
-        if (l2 != 0.0f) inv = 1.0f / (float)sqrt(l2);
-        else inv = 0.0f;
-        return inv;
+        float l2 = (x*x) + (y*y) + (z*z); return l2 ? sqrtInverse(l2) : 0;
     }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
-    __forceinline void setAddMul4(const Vec4& p, float d, const Vec4& n) { x = J_(p.x + d*n.x); y = p.y + d*n.y; z = p.z + d*n.z; w = p.w + d*n.w; }
-    __forceinline void setInterpolate4(const Vec4& a, const Vec4& b, float t) {
-        float s = 1.0f - t;
-        x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+    __forceinline void setAddMul4(const Vec4& a, const Vec4& b, float r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+    __forceinline void setInterpolate4(const Vec4& v0, const Vec4& v1, float rt) {
+        float t = float(rt); float s = 1.0f - t;
+        Vec4& d = *this; d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
     }
-    __forceinline void setNeg4(const Vec4& a) { x = J_(-a.x); y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline int negativeMask3() const {
-        return (x < 0.0f ? 8 : 0) | (y < 0.0f ? 4 : 0) | (z < 0.0f ? 2 : 0);
-    }
-    __forceinline int negativeMask() const {
-        return (x < 0.0f ? 8 : 0) | (y < 0.0f ? 4 : 0) | (z < 0.0f ? 2 : 0) | (w < 0.0f ? 1 : 0);
-    }
+    __forceinline void setNeg4(const Vec4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
+    __forceinline int negativeMask3() const { return (x < 0.0f ? 8 : 0) | (y < 0.0f ? 4 : 0) | (z < 0.0f ? 2 : 0); }
+    __forceinline int negativeMask() const { return (x < 0.0f ? 8 : 0) | (z < 0.0f ? 2 : 0) | (y < 0.0f ? 4 : 0) | (w < 0.0f ? 1 : 0); }
 };
 struct Simplex { unsigned char dimA, dimB, pad2, pad3; unsigned char i0, i1, i2, i3; };
 struct Shape {
@@ -60,9 +48,9 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         const Vec4& b = s->vertex(t->i1);
         Vec4 d;
         d.setSub4(a, b);
-        float lsq = PIN_(d.x)*d.x + d.y*d.y + d.z*d.z;
+        float lsq = d.dot(d);
         if (lsq > s->m_11c) return 1;
-        J_(out)->difference = d;
+        out->difference = d;
         out->normal = s->direction;
         out->position = a;
         return 0;
@@ -88,7 +76,7 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         float lsq = d.dot(d);
         int mask = dots.negativeMask3();
         if (s->m_11c * lsq < 0.0f || (mask & 0xc)) return 1;
-        float tt = dots.x / (dots.x + dots.y);
+        const float tt = dots.x / (dots.x + dots.y);
         Vec4 p;
         p.setInterpolate4(b0, b1, tt);
         out->difference.setSub4(a, p);
@@ -126,7 +114,7 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         dots.x = n.dot(sideB);
         dots.y = n.dot(sideC);
         dots.z = n.dot(sideA);
-        PIN_(dots.w) = n.dot(s->direction);
+        dots.w = n.dot(s->direction);
         out->normal = n;
         int mask = dots.negativeMask();
         if (mask & 1) out->normal.setNeg4(n);
@@ -148,11 +136,11 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         Vec4 dots;
         dots.x = e.dot(d);
         dots.y = f.dot(d);
-        PIN_(dots.z) = c.dot(c);
+        dots.z = c.dot(c);
         float lsq = d.dot(d);
         int mask = dots.negativeMask3();
         if (s->m_11c * lsq < 0.0f || (mask & 0xc)) return 1;
-        float tt = dots.x / (dots.x + dots.y);
+        const float tt = dots.x / (dots.x + dots.y);
         out->position.setInterpolate4(a1, a0, tt);
         out->difference.setSub4(out->position, b);
         return 0;
@@ -176,13 +164,13 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         Vec4 c2;
         c1.setCross(dA, n);
         c2.setCross(dB, n);
-        { Vec4& q = out->normal; q = s->direction; }
+        out->normal = s->direction;
         Vec4 dots;
         dots.x = g.dot(c2);
         dots.y = g.dot(c1);
         dots.z = h.dot(c2);
         dots.w = h.dot(c1);
-        int mask = (dots.x < 0.0f ? 8 : 0) | (dots.z < 0.0f ? 2 : 0) | (dots.y < 0.0f ? 4 : 0) | (dots.w < 0.0f ? 1 : 0);
+        int mask = dots.negativeMask();
         if (mask != 12 && mask != 3) return 1;
         float t1 = dots.x / (dots.x - dots.z);
         out->position.setInterpolate4(a0, a1, t1);
@@ -224,9 +212,9 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         dots.x = n.dot(sideB);
         dots.y = n.dot(sideC);
         dots.z = n.dot(sideA);
-        PIN_(dots.w) = n.dot(s->direction);
+        dots.w = n.dot(s->direction);
         float dist = n.dot(out->difference);
-        out->position.setAddMul4(p, dist, n);
+        out->position.setAddMul4(p, n, dist);
         out->normal = n;
         int mask = dots.negativeMask();
         if (mask & 1) out->normal.setNeg4(n);

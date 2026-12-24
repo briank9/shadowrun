@@ -1,28 +1,31 @@
-// STATUS: 59.3% structure, frame, switch and calls match; x87 operand-load choices in setInterpolate4/mul4 (split clip, scale, single split) and hkBool filter test via [eax] differ (4476 vs 4472 B)
+// STATUS: 79.2% plain Havok vector helpers; structure, frame, switch, calls and most x87 code match; left: operand loads in the scale mul4 and two interpolations, the grouping of the 4-byte id sum, hkBool filter test via [eax] (4476 vs 4472 B)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 // hkpMoppLongRayVirtualMachine::queryRayOnTree (MOPP ray virtual machine, x87 Havok)
 
 typedef float hkReal;
+typedef unsigned int hkUint32;
 
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
-  __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void mul4(hkReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
   __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
-    hkReal s = 1.0f - t;
-    x = s * a.x + t * b.x;
-    y = s * a.y + t * b.y;
-    z = s * a.z + t * b.z;
-    w = s * a.w + t * b.w;
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkReal rt) { hkReal t = rt; hkReal s = 1.0f - t;
+    hkVector4& d = *this; d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
   }
 };
 
-struct hkBool { char m_bool; };
+struct hkBool {
+  __forceinline char get() const { return m_bool; }
+  __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = static_cast<char>(b); }
+  __forceinline operator bool() const { return m_bool != 0; }
+  char m_bool;
+};
 
 struct QueryInt {
   hkVector4 m_offset;
@@ -314,10 +317,7 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
     case 0x01: case 0x02: case 0x03: case 0x04:
       {
         hkVector4 offset;
-        offset.x = (hkReal)PC[1];
-        offset.y = (hkReal)PC[2];
-        offset.z = (hkReal)PC[3];
-        offset.w = 0.0f;
+        offset(0) = (hkReal)PC[1]; offset(1) = (hkReal)PC[2]; offset(2) = (hkReal)PC[3]; offset(3) = 0.0f;
         const int shift = command;
         hkReal scale = (hkReal)(1 << shift);
         fQuery->m_rayEnds[0].sub4(offset);
@@ -362,8 +362,7 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
       continue;
 
     case 0x60: case 0x61: case 0x62: case 0x63:
-      querySub.m_properties[command - 0x60] = PC[1];
-      PC += 2;
+      { unsigned int v = PC[1]; PC += 2; querySub.m_properties[command - 0x60] = v; }
       goto propertyCopy;
     case 0x64: case 0x65: case 0x66: case 0x67:
       querySub.m_properties[command - 0x64] = (PC[1] << 8) + PC[2];
@@ -374,9 +373,7 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
       PC += 5;
     propertyCopy:
       {
-        unsigned int prop = querySub.m_properties[0];
-        if (query != &querySub) { querySub = *query; query = &querySub; }
-        querySub.m_properties[0] = prop;
+        unsigned int prop = querySub.m_properties[0]; if (query != &querySub) { querySub = *query; query = &querySub; } querySub.m_properties[0] = prop;
         continue;
       }
 
@@ -411,15 +408,12 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
         unsigned int key = (query->m_primitiveOffset + id) | (chunkId << 8);
         ShapeBuffer shapeBuffer;
         const hkpShape* childShape = m_collection->getChildShape(key, shapeBuffer);
-        if (m_input.m_rayShapeCollectionFilter) {
-          hkBool r = m_input.m_rayShapeCollectionFilter->isCollisionEnabled(m_input, *childShape, m_collection, key);
-          if (!r.m_bool) return;
-        }
+        if (m_input.m_rayShapeCollectionFilter) { hkBool r = m_input.m_rayShapeCollectionFilter->isCollisionEnabled(m_input, *childShape, m_collection, key); if (!r.get()) return; }
         if (m_rayResultPtr) {
           m_rayResultPtr->m_shapeKeyIndex++;
           hkBool hit = childShape->castRay(m_input, *m_rayResultPtr);
           m_rayResultPtr->m_shapeKeyIndex--;
-          if (hit.m_bool) {
+          if (hit) {
             m_hitFound = hit;
             m_earlyOutHitFraction = m_rayResultPtr->m_hitFraction;
             m_rayResultPtr->m_shapeKeys[m_rayResultPtr->m_shapeKeyIndex] = key;

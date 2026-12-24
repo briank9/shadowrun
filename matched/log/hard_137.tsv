@@ -1,0 +1,1 @@
+00b12630	50.9	1500	400	/O2 /Gy /GS-	improved from 50.2%: squared angle speeds summed as named locals, radius first; a plain rewrite with setMul4/setCross/dot3 has the lowest row difference but shifts the early code and scores 41; RTM scores the same
