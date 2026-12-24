@@ -4,6 +4,43 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2655: Improve 00964f70 to 99.3%, correct 004ffb60 (3 hard batches and follow-ups)
+
+- Where a local copy is taken decides where its spill store goes: reading `motion.x` and `motion.z` directly in the blends and copying them afterwards gave 90.9 -> 99.3 (00964f70).
+- `jne take; jmp skip` where we get a single `je skip` -> an inline bool function with separate `return true` and `return false`; one `||`/`&&` expression merges the jumps (00687630).
+- The declaration order of two zeroed out-parameters swaps their zero stores and their slots (00897f20).
+- A search loop: `it != end && !found` and `!found && it != end` give different block orders; take the order from the first compare in the original.
+- An early `return` with destructors pending can call them out of line; a `goto` to the common end shares one inlined cleanup (0042d010).
+- Two sources of 1.0f: 0xf0b038 is the usual literal, 0xf1b190 is `extern const float g_one` in several geometry files (004ffb60).
+- Copy constructor plus `-=`, swapped `operator-` arguments and reference getters all compile to the same vector subtraction (0083ae30).
+
+## PR 2654: Improve 00b06c60 and 00b68180 to over 99% (6 hard batches)
+
+- The plain vector class does badly -> keep the named scalar locals and search term order, load order and vector declaration order together (00b06c60, 83.8 -> 99.5; the plain class gave 13%).
+- In a dot product the term order and the order in which the locals are declared are separate knobs: vary both.
+- Normalize-heavy code -> one plain class with `(x*x) + (y*y) + (z*z)`, `lengthInverse3` and `mul4` nested works better than tuned copies (00b68180).
+- `fstp [x]; fld [x]; fcompp` on a comparison -> one side was cast to hkReal: `a > (hkReal)(b * b)`.
+- Start the search from a hand-chosen natural form: a random start for 00b68180 stuck at 23 wrong rows, a chosen one reached 4.
+- RTM is much worse for 00b06c60 and 00b44e90; 00b2e2f0 needs it; no difference for 00b68180, 00a5d140 and 00ad9c60.
+- A vector copied by float members (`fld/fstp`) and one copied as a struct (integer moves) differ: choose for each copy (00b44e90).
+
+## PR 2653: Match 008d4590 (7 hard batches and a follow-up)
+
+- Only the first product of a normalize has the wrong `mulsd` destination -> name both factors as double, the scale first: `double scale = s, first = x; x = first*scale; y = y*s; z = z*s;` (008d4590). With `first` declared before `scale`, or only one of them named, it did not work. Nested divide helpers, `const float&` and a second reference had no effect there.
+- Declaration order of vectors in one scope does not change their slots; the place where an inner block opens does (00bd4340: frame 0xd4 or 0xe4).
+- 00bd4340: the original loads `out` before a branch and again on the jump path, so some use of `out` between the last call and the branch is missing in our source.
+- A matrix product that ignores its own accessors -> look at the code before it (the second products of 0096c5f0 and 0096ba50).
+- 0070f0c0: a plain `extern int g_check` with `if (--g_check <= 0)` leaves only the zero of `Finish(0)` and 3 rows in `old + step`.
+
+## PR 2652: Logs for 5 hard batches (3 independent matches, already on main)
+
+- **Matched twins:** 006010c0 matched on the first compile by porting its MATCH twin 006009d0 (TileEntry::DrawCells: same types, uniform quad, 16-cell loop). Likewise, 005fa400 is the twin of 005fa120 (nav tile cost). Grepping the callee addresses from info.py across MATCH files finds such twins.
+- **An index argument re-read from its stack slot, with `ebp` pushed only after an early return:** write the call with no `w`/`wh` locals: `ComputeCellBounds(idx % g.w, idx / (g.h * g.w), (idx % (g.h * g.w)) / g.w, &c)` (005fa400, 14.9% to 56.3%).
+- **A `je` to one shared `fld -1` before the epilogue:** write `if (Rule(...) != -1) { ...; return x; } return -1.0f;`, not an early return (005fa400, 56% to 97%).
+- **Unrolled corners whose stored value alternates between two slots:** use two named floats, one for the right corners and one for the left, and one `Vec2 p` shared by all four corners (0090bbb0, to MATCH).
+- **Two switch cases sharing a tail, with the kept copy placed after the later case:** end that later case with `break` instead of `return` (0069f550, 28.2% to 100% in one step).
+- **Both 32-bit halves of a global ID loaded into ecx/edx:** use a non-volatile struct with `__forceinline bool operator==(ResourceId o) const` taking its argument by value. Without `__forceinline`, the by-value operator stays a call (00895450).
+
 ## PR 2651: 2 low scorers improved, 3 logged (hard queue)
 
 - **00774bb0, a reload as `movss` + `cvtps2pd` where the original has `cvtss2sd xmm,[esp+N]`:** define the callee's body in the file as `__declspec(noinline)`. Here that is `Vec3(const Angles&)` at 0x5d9200. The reloads then fold from memory, and the size matched exactly.
