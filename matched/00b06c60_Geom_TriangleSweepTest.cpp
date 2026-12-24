@@ -1,6 +1,7 @@
-// STATUS: 83.8% structure and length exact; left: x87 term order of the three dot products and of the first squared normal, slots of the edge vectors
+// STATUS: 99.5% left: operand order of the three products in the first dot product (6 x87 instructions)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tests a point against the three side planes of a tetrahedron and picks the side planes that it lies nearest to or outside of.
+// FUNCTION: 00b06c60
 #include <math.h>
 #pragma intrinsic(fabs)
 typedef float hkReal;
@@ -62,12 +63,15 @@ inline void swapReal(hkReal& a, hkReal& b) {
     b = t;
 }
 
-// FUNCTION: 00b06c60
 static __declspec(noinline) int Geom_TriangleSweepTest(const hkVector4& point, const hkVector4* verts, hkReal sign)
 {
-    hkVector4 bc, bd;
-    hkVector4 ca, ad, ab, cd;
+    hkVector4 bc;
+    hkVector4 bd;
+    hkVector4 ca;
     hkVector4 normals[3];
+    hkVector4 ad;
+    hkVector4 ab;
+    hkVector4 cd;
     bc.x = verts[2].x - verts[1].x;
     bc.y = verts[2].y - verts[1].y;
     bc.z = verts[2].z - verts[1].z;
@@ -94,16 +98,15 @@ static __declspec(noinline) int Geom_TriangleSweepTest(const hkVector4& point, c
     normals[1].setCross(ca, cd);
     normals[2].setCross(ab, ad);
 
-    hkVector4 delta;
+    hkVector4 delta; hkVector4 dots;
     delta.setSub4(point, verts[3]);
     { const double scale = sign; delta.x *= scale; delta.y *= scale; delta.z *= scale; }
-    hkVector4 dots;
-    const double ay0 = normals[0].y, dy = delta.y, ax0 = normals[0].x, dx = delta.x, az0 = normals[0].z, dz = delta.z;
-    dots.x = ax0 * dx + (ay0 * dy) + az0 * dz;
-    const double ax1 = normals[1].x, ay1 = normals[1].y, az1 = normals[1].z;
-    dots.y = ax1 * dx + (ay1 * dy + az1 * dz);
-    const double ay2 = normals[2].y, ax2 = normals[2].x, az2 = normals[2].z;
-    dots.z = ay2 * dy + ax2 * dx + az2 * dz;
+    const double ay0 = normals[0].y; const double dy = delta.y; const double ax0 = normals[0].x; const double dx = delta.x; const double az0 = normals[0].z; const double dz = delta.z;
+    dots.x = dx * ax0 + (ay0 * dy) + az0 * dz;
+    const double ax1 = normals[1].x; const double ay1 = normals[1].y; const double az1 = normals[1].z;
+    dots.y = ax1 * dx + (dy * ay1) + dz * az1;
+    const double ay2 = normals[2].y; const double ax2 = normals[2].x; const double az2 = normals[2].z;
+    dots.z = ax2 * dx + (ay2 * dy) + az2 * dz;
     dots.w = 0.0f;
 
     hkVector4 absolute, signedSquares;
@@ -116,9 +119,9 @@ static __declspec(noinline) int Geom_TriangleSweepTest(const hkVector4& point, c
 
     const hkReal big = 3.40282e+38f;
     hkVector4 dist;
-    hkReal nx = ax0 * ax0 + (ay0 * ay0) + az0 * az0;
+    hkReal nx = ay0 * ay0 + ax0 * ax0 + az0 * az0;
     if (nx != 0.0f) dist.x = signedSquares.x / nx; else dist.x = big;
-    hkReal ny = ay1 * ay1 + ax1 * ax1 + az1 * az1;
+    hkReal ny = ay1 * ay1 + (ax1 * ax1) + az1 * az1;
     if (ny != 0.0f) dist.y = signedSquares.y / ny; else dist.y = big;
     hkReal nz = ay2 * ay2 + ax2 * ax2 + az2 * az2;
     if (nz != 0.0f) dist.z = signedSquares.z / nz; else dist.z = big;
