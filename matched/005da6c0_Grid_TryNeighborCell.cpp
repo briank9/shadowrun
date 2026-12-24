@@ -26,12 +26,11 @@ struct Grid {
 // 005d9170; the original compiler could see this body: it decides the order in which row and oy are loaded for the call
 __declspec(noinline) int Grid::GetCellIndex(int x, int layer, int y)
 {
-    const int* __restrict w = &width;
     if (x >= width || x < 0)
         return -1;
     if (layer >= layers || layer < 0 || y >= height || y < 0)
         return -1;
-    return (height * layer + y) * *w + x;
+    return (height * layer + y) * width + x;
 }
 
 // FUNCTION: 005da6c0

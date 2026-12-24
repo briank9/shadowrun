@@ -4417,3 +4417,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Frame 16 bytes too big in 006df570: gone with a copy-constructed local that copies row by row, a separate `Vec3 dir` declared before `product`, and small helpers for each transform.
 - An accessor in one product can fix a later one (006df570). Reordering terms, swapping factors and adding parentheses in the wrong element itself never helped.
 - Tools and next steps: matched/scratch/hard_vec1 (`gab.py` scores blocks of rows separately, `na2.py` tests noalias sets).
+
+## LESSONS: VISIBLE CALLEE SWEEP (Dec 24; 41 functions at 90-99.9% tried, 4 -> 100%, 3 improved, 3 of the matches from a callee body)
+- It pays when the only difference is scratch registers or load order near a call to a small matched leaf function or to a compiler-made copy. That is a tendency from a few hits, not a rule: 34 of the 41 did not change.
+- Go straight to the real matched body. Probing with an invented stand-in body is not a usable filter: it missed 005da6c0 and 005fa400.
+- Tools in matched/scratch/hard_callee: `real.py ADDR` tries the real body of each callee ("ok" means it compiles to the original callee), `combo.py 20 ADDR` several together, `table.py ADDR` lists the call targets. New addresses go into `list.txt` and `base/` first.
+- Run `python3 -I tools/match/similar.py ADDR` before anything else: 006a60f0 was solved by its twin.
+- Functions tried without gain and how: matched/scratch/hard_callee/notes.md.

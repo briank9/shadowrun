@@ -10,8 +10,7 @@ struct Vec3 {
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
     Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
-    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
-    float LengthSq() const { return X()*X() + Y()*Y() + Z()*Z(); }
+    float LengthSq() const { return x*x + y*y + z*z; }
     float Length() const { return sqrtf(LengthSq()); }
 };
 struct CellRef {
@@ -29,7 +28,7 @@ __declspec(noinline) float Score_ComputeTileCost(int a, int b, float dist, float
     } else {
         r = (float)(3 - a) * 50.0 + 500.0 + (float)(3 - b) * 20.0 - pen - dist * 0.5;
     }
-    return (float)r;
+    return r;
 }
 struct Tile { unsigned short mask, pad[3]; unsigned short slots[16]; unsigned char heights[16]; };
 struct Area {
@@ -74,7 +73,7 @@ struct Grid {
 float Score_AreaReach(Grid* grid, int index, const CellRef& start, const CellRef& to, Criteria* criteria, int id)
 {
     short m = grid->areaMap[index]; if (m == -1) return -1.0f;
-    if ((short)grid->coverMap[to.area] == (short)-1) {
+    if (grid->coverMap[to.area] == -1) {
         Vec3 pos;
         grid->Pos2(index, &pos);
         float d1 = (pos - to.pos).Length(); float d2 = (start.pos - pos).Length(); return 5000.0 - d1 * 2.0 - d2;
@@ -82,8 +81,7 @@ float Score_AreaReach(Grid* grid, int index, const CellRef& start, const CellRef
     Area area(g_world->maps->map->areas[m]);
     CoverRating cover(grid->GetCover(to.area));
     if (area.ResolveDamageCode(id, criteria) != -1) {
-        int a, b, side; Vec3 p;
-        {
+        int a, b, side;
         Vec3 pos;
         grid->Pos2(index, &pos);
         Angles angles(to.pos, pos);
@@ -93,9 +91,7 @@ float Score_AreaReach(Grid* grid, int index, const CellRef& start, const CellRef
         phase.FromAngles(angles);
         a = cover.Rate(main.index, phase.index, &side, 0);
         b = cover.Rate(alt.index, phase.index, 0, 0);
-        p = pos;
-        }
-        float d1 = (p - to.pos).Length(); float d2 = (start.pos - p).Length(); return Score_ComputeTileCost(a, b, d2, d1, side);
+        float d1 = (pos - to.pos).Length(); float d2 = (start.pos - pos).Length(); return Score_ComputeTileCost(a, b, d2, d1, side);
     }
     }
     return -1.0f;
