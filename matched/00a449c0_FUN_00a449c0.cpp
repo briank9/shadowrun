@@ -1,4 +1,4 @@
-// STATUS: 98.1% hkaPose::accessBoneModelSpace-like (Havok 4.5), same length, 6 rows left: first parent index must be loaded as a value (movzx/movsx) without a stack copy, ours re-reads it through a reference
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // COMPILER: RTM
 // DOES: [Animation] Returns a bone's model-space transform for writing; marks the bone changed and, when asked to propagate, first refreshes the local transforms of its descendants.
@@ -107,6 +107,17 @@ struct hkaPose {
   __forceinline int isFlagOn(int i, int f) const { return m_boneFlags[i] & f; }
   __forceinline void setFlags(int i, int f) { m_boneFlags[i] |= f; }
   __forceinline void clearFlags(int i, int f) const { m_boneFlags.m_data[i] &= (unsigned char)~f; }
+  __forceinline void updateLocal(int b, const hkQsTransform& current) {
+    const short parentId = m_skeleton->m_parentIndices[b];
+    if (parentId != -1) {
+      const hkQsTransform& p = getModel(parentId);
+      hkQsTransform& out = m_localPose[b];
+      hkQsTransform inv; inv.setInverse(p);
+      out.setMul(inv, current);
+    } else {
+      m_localPose[b] = current;
+    }
+  }
   __forceinline void markLocalDirty(int bone) {
     if (isFlagOn(bone, 2)) updateModel(bone);
     m_boneFlags.m_data[bone] = 1;
@@ -129,15 +140,7 @@ hkQsTransform& hkaPose::accessBoneModelSpace(int bone, int propagate)
       const short parent = m_skeleton->m_parentIndices[b];
       if (isFlagOn(parent, 4)) {
         if (isFlagOn(b, 1)) {
-          const short& parentId = m_skeleton->m_parentIndices[b];
-          const hkQsTransform* model = m_modelPose.m_data; const hkQsTransform& current = model[b];
-          if (-1 != parentId) {
-            const hkQsTransform& p = getModel(parentId);
-            hkQsTransform& out = m_localPose.m_data[b];
-            hkQsTransform inv; inv.setInverse(p); out.setMul(inv, current);
-          } else {
-            m_localPose.m_data[b] = current;
-          }
+          updateLocal(b, m_modelPose[b]);
           m_boneFlags[b] &= ~1;
         }
         setFlags(b, 4);

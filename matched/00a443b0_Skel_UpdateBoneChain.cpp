@@ -1,4 +1,4 @@
-// STATUS: 96.3% hkaPose::accessBoneLocalSpace (Havok 4.5): same length; left are the reload of the first parent index and the scratch registers of the last block
+// STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -127,18 +127,35 @@ struct hkaSkeleton { const char* m_name; short* m_parentIndices; int m_numParent
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   inline T* begin() { return m_data; } inline const T* begin() const { return m_data; }
   inline T& operator[](int i) { return m_data[i]; } inline const T& operator[](int i) const { return m_data[i]; } };
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline hkBool& operator=(bool b) { m_bool = (char)b; return *this; } };
 struct hkaPose {
   const hkaSkeleton* m_skeleton;
   hkArray<hkQsTransform> m_localPose;
   hkArray<hkQsTransform> m_modelPose;
   hkArray<unsigned char> m_boneFlags;
-  bool m_modelInSync;
-  bool m_localInSync;
+  hkBool m_modelInSync;
+  hkBool m_localInSync;
   const hkQsTransform& calculateBoneModelSpace(int boneIdx) const;   // 0xa43420
   inline int isFlagOn(int i, int f) const { return m_boneFlags[i] & f; }
   inline void setFlag(int i, int f) { m_boneFlags[i] |= f; }
   inline void clearFlag(int i, int f) { m_boneFlags[i] &= ~f; }
   inline const hkQsTransform& getBoneModelSpace(int i) const { if (!isFlagOn(i, 2)) return m_modelPose[i]; return calculateBoneModelSpace(i); }
+  __forceinline void updateLocal(int b, const hkQsTransform& current) {
+    const short pp = m_skeleton->m_parentIndices[b];
+    if (pp != -1) {
+      m_localPose[b].setMulInverseMul(getBoneModelSpace(pp), current);
+    } else {
+      hkQsTransform& out = m_localPose[b]; out.copy(current);
+    }
+  }
+  __forceinline void updateLastLocal(int b, const hkQsTransform& current) {
+    const short pp = m_skeleton->m_parentIndices[b];
+    if (pp != -1) {
+      m_localPose[b].setMulInverseMul(getBoneModelSpace(pp), current);
+    } else {
+      m_localPose[b] = current;
+    }
+  }
   hkQsTransform& accessBoneLocalSpace(int bone);
 };
 // FUNCTION: 00a443b0
@@ -147,15 +164,10 @@ hkQsTransform& hkaPose::accessBoneLocalSpace(int bone)
   const int numBones = m_skeleton->m_numBones;
   setFlag(bone, 4);
   for (int b = bone + 1; b < numBones; b++) {
-    if (isFlagOn(m_skeleton->m_parentIndices[b], 4)) {
+    const short parent = m_skeleton->m_parentIndices[b];
+    if (isFlagOn(parent, 4)) {
       if (isFlagOn(b, 1)) {
-        const short& pp = m_skeleton->m_parentIndices[b];
-        const hkQsTransform& current = m_modelPose[b];
-        if (pp != -1) {
-          m_localPose[b].setMulInverseMul(getBoneModelSpace(pp), current);
-        } else {
-          m_localPose[b].copy(current);
-        }
+        updateLocal(b, m_modelPose[b]);
         clearFlag(b, 1);
       }
       setFlag(b, 4);
@@ -164,26 +176,17 @@ hkQsTransform& hkaPose::accessBoneLocalSpace(int bone)
   }
   for (int b = bone + 1; b < numBones; b++) {
     if (isFlagOn(b, 4)) {
-      hkArray<unsigned char>& flags = m_boneFlags;
-      flags[b] |= 2;
+      setFlag(b, 2);
       clearFlag(b, 4);
     }
   }
   if (isFlagOn(bone, 1)) {
-    const short pp = m_skeleton->m_parentIndices[bone];
-    const hkQsTransform& current = m_modelPose[bone];
-        if (pp != -1) {
-          const hkQsTransform& parent = getBoneModelSpace(pp);
-          hkQsTransform& out = m_localPose[bone];
-          hkQsTransform inv;
-          inv.setInverse(parent);
-          out.setMul(inv, current);
-        } else {
-          m_localPose[bone] = current;
-        }
+    updateLastLocal(bone, m_modelPose[bone]);
     clearFlag(bone, 1);
   }
   m_boneFlags[bone] = 2;
   m_modelInSync = false;
-  return m_localPose[bone];
+  hkQsTransform& res = m_localPose[bone];
+  return res;
 }
+// DOES: [Animation] Returns a bone's local-space transform for writing: refreshes the stale local transforms of all its descendants first, marks their model transforms as out of date, and brings the bone's own local transform up to date.
