@@ -1,11 +1,11 @@
-// STATUS: 99.9% (72.3% -> 99.9%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Physics] Sorts the pieces of a debris group by address with an insertion sort and moves their transforms along.
-// NOTE: The last handle test is written as low half and high half, so that the handle is compared from memory.
 // FUNCTION: 008d6c80
 // sr::srAggregateDebrisPrimitive::vf19: insertion sort of the piece list by resolved node pointer; the handle
 // array (+0xe0, count +0xe4) and the parallel 0xc0-byte transform array (+0xf0) are moved together.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 
@@ -19,18 +19,7 @@ struct TestNode {
 struct __declspec(align(8)) HandleEntry { TestNode* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline TestNode* ResolvePre(HandleEntry* p, unsigned h) {
-  HandleEntry* q = p;
-  TestNode* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-__forceinline TestNode* ResolveMid(HandleEntry* p, unsigned h) {
+__forceinline TestNode* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   TestNode* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
@@ -40,40 +29,36 @@ __forceinline TestNode* ResolveMid(HandleEntry* p, unsigned h) {
   if (a == b) return e.obj;
   return 0;
 }
-__forceinline TestNode* ResolveMidV(HandleEntry* p, const unsigned& h) {
+// same lookup, reading the handle through a volatile reference as 007ab420 does
+__forceinline TestNode* ResolveOwned(HandleEntry* p, const volatile unsigned& h) {
   volatile HandleEntry* q = p;
   TestNode* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
-  e.obj = o; unsigned hh = *(const volatile unsigned*)&h; e.tag = t;
+  e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
   return 0;
 }
-
-__forceinline TestNode* ResolvePost(HandleEntry* p, const unsigned& h) {
-  HandleEntry* q = p;
-  TestNode* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = h;
-  if (a == b) return e.obj;
-  return 0;
-}
-
-__forceinline TestNode* ResolveQ(HandleEntry* p, const unsigned& h) { volatile HandleEntry* q = p; TestNode* o = q->obj; unsigned t = q->tag; volatile HandleEntry e; e.obj = o; e.tag = t; typedef unsigned __int64 U; U a = e.tag; if ((unsigned)a == h && a >> 32 == 0) return e.obj; return 0; }
 struct NodeRef {
   unsigned handle;
   NodeRef() : handle(0) {}
   ~NodeRef() {
-    TestNode* o = ResolveMidV(&g_HandleTable[handle & 0xffff], handle);
+    // FILLER: volatile read of the handle, it puts the load before the tag store
+    TestNode* o = ResolveOwned(&g_HandleTable[handle & 0xffff], handle);
     if (o && InterlockedDecrement(&o->refs) == 0) o->Destroy();
   }
-  TestNode* Get() const { return ResolveMid(&g_HandleTable[handle & 0xffff], handle); }
-  NodeRef& operator=(TestNode* n);   // 0x47c770
-  NodeRef& operator=(const NodeRef& o) { return *this = ResolveMid(&g_HandleTable[o.handle & 0xffff], o.handle); }
-  __forceinline NodeRef& Set(const NodeRef& o) { return *this = ResolveQ(&g_HandleTable[o.handle & 0xffff], o.handle); }
+  TestNode* Get() const { return Resolve(&g_HandleTable[handle & 0xffff], handle); }
+  // 0x47c770: the original compiler could see this body (it decides the registers of the last handle test)
+  __declspec(noinline) NodeRef& operator=(TestNode* n) {
+    if (n) InterlockedIncrement(&n->refs);
+    TestNode* old = Get();
+    if (old && InterlockedDecrement(&old->refs) == 0) old->Destroy();
+    if (n) handle = n->handle;
+    else handle = 0;
+    return *this;
+  }
+  NodeRef& operator=(const NodeRef& o) { return *this = o.Get(); }
 };
 
 struct Buf {
@@ -97,7 +82,7 @@ struct Xf : Mat3x4 {
   float f54, f58, f5c, f60, f64, f68, f6c, f70, f74, f78, f7c;
   float f80, f84, f88, f8c, f90, f94, f98, f9c;
   float fa0, fa4, fa8, fac, fb0, fb4, fb8, fbc;
-  Xf& operator=(const Xf& o);   // 0x8d67d0
+  // implicit operator= = 0x8d67d0
 };
 
 namespace sr {
@@ -121,12 +106,11 @@ void srAggregateDebrisPrimitive::vf19() {
     cur = refs[i];
     tmp = xfs[i];
     int j;
-    unsigned key = cur.handle;
-    for (j = i; j > 0 && refs[j - 1].Get() > ResolveMid(&g_HandleTable[key & 0xffff], key); j--) {
+    for (j = i; j > 0 && refs[j - 1].Get() > cur.Get(); j--) {
       refs[j] = refs[j - 1];
       xfs[j] = xfs[j - 1];
     }
-    refs[j].Set(cur);
+    refs[j] = cur;
     xfs[j] = tmp;
   }
 }

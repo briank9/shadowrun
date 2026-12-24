@@ -4377,6 +4377,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSONS: GAME FUNCTIONS ONE OR TWO INSTRUCTIONS OFF (Dec 24)
 - 005e2930 (99.6 -> 100%, no filler): the reload order of two xmm registers in the caller was decided by a callee. With the body of Angles::FromVector (00598270) visible in the file as `__declspec(noinline)`, the compiler knows which registers it uses and keeps other values in them. If only a reload order or a scratch register is wrong near a call, put the matched body of that callee into the file before trying other forms.
 - 004d7ce0 (99.7 -> 100%, 1 filler): small getters (`Level()`, `Threshold()`, `IsRegistered()`) in the inlined log and talker checks set the reload order at a loop head far away. They replaced a J_ join.
+- 008d6c80 (99.9 -> 100%, 1 filler): the same cause again. The matched body of NodeRef::operator= (0047c770), visible as `__declspec(noinline)`, replaced four special forms of the handle lookup.
 
 ## LESSONS: LARGE GAME FUNCTIONS, SECOND GROUP (Dec 24; 008feca0 -> 100% with 1 filler, 00884ba0 -> 100% with 4, 005e5ca0 97.6 -> 98.2%, 007c1570 71.2 -> 75.7%, 00405aa0 72.4 -> 74.3%, 00979dd0 47.4 -> 52.1%)
 - A whole range of slots off by 8 or 16: look for a wrong object size (00405aa0: PCNetworkManager is 8 bytes smaller) or a missing inline helper (00979dd0: the animation sampling).
