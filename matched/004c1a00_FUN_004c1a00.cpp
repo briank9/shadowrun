@@ -1,4 +1,4 @@
-// STATUS: 98.1% improved from 98.0%: identity copied from a reference (const Quat& idRef = Quat::Identity(); at the top, Quat identity = idRef; after the barrier) gives the r prefetch as [ecx+eax]; left: r prefetch 4 instructions early, identity load scheduling, normalize mulsd roles (dest inv vs component). Earlier: operator* copies its operand first, dead 33-deep Pad(t) block. Real size 9085 (TSV 9056).
+// STATUS: 98.5% left: register rotation (47 instructions); the compiler barrier in the old version was wrong
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -6,7 +6,6 @@ __forceinline float Pad(float a) { float q = a; return q; }
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 extern const float g_zero, g_one, g_eps;
 
 inline float AbsF(float f) {
@@ -133,7 +132,6 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4* dp = (Vec4*)(wbase + dst->pos);
     Vec4* ds = (Vec4*)(wbase + dst->scale);
     float* df = (float*)(wbase + dst->floats);
-    _ReadWriteBarrier();
     Quat identity = idRef;
     Event* de = (Event*)(wbase + dst->events);
 

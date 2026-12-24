@@ -1,4 +1,4 @@
-// STATUS: 98.0% left: owner copy before the null test (@40), duration clamp (@133-140) and charge ?: (@161, zero shares xmm3). 'duration = duration < 0 ? 0 : duration' gives the exact clamp, but then the sizes no longer cancel and the score drops
+// STATUS: 98.6% left: owner copy before the null test, the compare in the duration clamp (comiss with 0 on the left) and the operand order of one product
 // DOES: [Weapons] Updates a weapon each tick: spin and charge timers and their start, ready and end effects, the weaponCharge sound parameter, the charge shown on the models, the rotation, and the stored status value from the movement and angle curves (value name unknown).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" void _ReadWriteBarrier();
@@ -195,6 +195,7 @@ struct Weapon : Object {
     bool HasValidHandle44C();
     int CallGetter448();
     int CallIfResolved();
+    bool Firing() const { return state == 5 || state == 6 || (state == 2 && active); }
     void vf2C(Tick*);
 };
 static inline float Clamp(const float& src, float low, float high) {
@@ -259,7 +260,7 @@ void Weapon::vf2C(Tick* tick)
         }
     }
 
-    charge = state == 5 || state == 6 || (state == 2 && active) ? 1.0f : 0.0f;
+    charge = Firing() ? 1.0f : 0.0f;
     if (owner && !owner->IsEligibleAction()) charge = 0.0f;
     if (ShouldTriggerTimed()) charge = 1.0f;
 

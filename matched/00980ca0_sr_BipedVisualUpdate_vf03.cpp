@@ -1,4 +1,4 @@
-// STATUS: 97.3% - full length; one zero register (esi for ebx) in the second handle check and three register names after it
+// STATUS: 99.7% left: scratch register rotation after GetActiveIndex (byte load into cl, original dl) and at the next address push
 // DOES: [Network] Collects a character's visible state (movement direction, posture flags, weapon numbers) and, when it changed since the last send, packs it into the update stream.
 #include <math.h>
 #include <string.h>
@@ -19,8 +19,8 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   if (a == b) return e.obj;
   return 0;
 }
-__forceinline Obj* ResolvePre(HandleEntry* p, unsigned h) {
-  HandleEntry* q = p;
+__forceinline Obj* ResolvePre(HandleEntry* p, const volatile unsigned& h) {
+  volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
   volatile HandleEntry e;
@@ -48,7 +48,9 @@ struct Biped {
   int hidx;              // +0x364
   char pad_368[0x494 - 0x368];
   int f494;              // +0x494
-  char pad_498[0xb8c - 0x498];
+  char pad_498[0x9ac - 0x498];
+  unsigned bits;         // +0x9ac
+  char pad_9b0[0xb8c - 0x9b0];
   int fb8c;              // +0xb8c
   char pad_b90[0xcc0 - 0xb90];
   float fcc0;            // +0xcc0
@@ -151,6 +153,10 @@ __forceinline void Touch(HandleEntry* p) {
   e.tag = t;
 }
 
+}
+// 007a9780; the original compiler could see this body: it decides the registers after the three calls
+__declspec(noinline) bool Biped::TestBit(unsigned bit) { return (bits & (1u << bit)) != 0; }
+namespace sr {
 // FUNCTION: 00980ca0
 void BipedVisualUpdate::vf03(Context* ctx)
 {
@@ -180,7 +186,7 @@ void BipedVisualUpdate::vf03(Context* ctx)
   cur.bit9 = b9;
   cur.any = cur.bit7 | cur.bit8 | cur.bit9;
   unsigned* ph = &hn[b->hidx];
-  b = (Biped*)ResolvePre(&g_HandleTable[*ph & 0xffff], *(volatile unsigned*)ph);
+  b = (Biped*)ResolvePre(&g_HandleTable[*ph & 0xffff], *ph);
   if (b) {
     Target* t = (Target*)b;
     cur.active = t->IsActiveOrReady();
