@@ -1,0 +1,1 @@
+00560770	59.3	-	350	/O2 /Gy /EHsc /arch:SSE2	unchanged; this and the pair t/i swap edi and ebx; member accessors, handle Lookup, count read twice and other loop forms change nothing

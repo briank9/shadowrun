@@ -1,0 +1,1 @@
+006c8420	58.4	-	372	/O2 /Gy /EHsc /arch:SSE2	unchanged; reading the origin member by member gives the right subtraction code (no movq) but 17 bytes too few and a lower score; 120 of the compiles failed on a script error

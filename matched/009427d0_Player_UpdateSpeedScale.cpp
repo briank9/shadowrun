@@ -1,5 +1,5 @@
-// STATUS: 68.8% improved from 67.0%: float result via inline Calc() return; still a memory phi (fld/fstp) at the join. Per-branch SetHoldTimer calls (orig shape, cross-jumped) lose e2's ebx to constant 1 (use-count tie: one extra real use of e2 or one fewer store of 1 flips it; no fold-away form found)
-struct Ai { void UpdateActionState(bool b); };          // 0x8c3490
+// STATUS: 89.1% partial: layout, registers and calls match; left: the operand order of the products and one double to float conversion that comes after the join
+struct Ai { void UpdateActionState(bool b); };
 struct H { Ai* Get(); int d; };                          // 0x7aba60
 struct Data { char pad_0[0x3a4]; float f3a4; float f3a8; };
 struct Sub1c { Data* Get(); };                           // 0x77d080
@@ -30,17 +30,6 @@ struct Player {
     bool GetFlag2C(int x);                               // 0x7d8d20
     bool CheckReady();                                   // 0x9403a0
     Tab* Lookup(int x);                                  // 0x7d5e70
-    __forceinline float Calc(Obj* o, Data* d, float scale, bool& force) {
-        if (o->GetOrdinal() != 0 && !force) {
-            speed = (float)((double)scale * d->f3a4);
-            force = false;
-            return (float)((double)scale * d->f3a4);
-        } else {
-            speed = (float)((double)d->f3a8 * scale);
-            force = true;
-            return (float)((double)d->f3a8 * scale);
-        }
-    }
     void UpdateSpeedScale(bool force);
 };
 
@@ -61,9 +50,15 @@ void Player::UpdateSpeedScale(bool force)
     Obj* o = arr[sel].Get();
     if (o) {
         Data* d = o->s1c.Get();
-        f830 = 1;
-        f831 = 1;
-        o->SetHoldTimer(Calc(o, d, scale, force));
+        f830 = 1; f831 = 1;
+        if (o->GetOrdinal() != 0 && !force) {
+            speed = d->f3a4 * scale;
+            force = false;
+        } else {
+            speed = d->f3a8 * scale;
+            force = true;
+        }
+        o->SetHoldTimer(force ? (float)((double)scale * d->f3a8) : d->f3a4 * scale);
         if (e2) e2->UpdateActionState(force);
         if (e1) e1->UpdateActionState(force);
     }
