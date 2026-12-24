@@ -4,6 +4,40 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2594: retry2 2342-2612 (16 Wwise batches): 9 matches, 7 improved
+
+- Simple float loops are unrolled by 4 by the compiler itself. The signs are `lea edi,[n-4]; shr edi,2; inc edi` followed by a remainder loop. Write a plain `for`; hand-unrolled drafts could not match.
+- `if ((u32)(end - cur) < n) n1 = (u32)(end - cur); else n1 = n;`, with the difference written twice, keeps the copy and the second compare. A named difference or a ternary merges them.
+- Check /arch first. A call to `_ftol` and x87 math next to movss means /arch:SSE, not SSE2 (00a06770). x87 math around `_mm_*` code means no /arch at all (009d0190).
+- An inline `ReadBankData<T>(p, size)` helper gives the bank readers at once (009adfd0, 25.6% to 78%).
+- "Bytes left" loops: `for (uLeft = pEnd - pCur; uLeft >= 8; uLeft = pEnd - pCur) { ...; uLeft -= 8; }` keeps pEnd on the stack and fixed the whole register allocation (009d82f0).
+- Early `return 7` checks in an inline bool function share one exit block; written directly they give several copies.
+- Scratch registers rotated by one before a call that never loads ecx: the callee is probably a member function and `this` is still in ecx (0099fa00).
+- `memset(p, 0, sizeof(*p))` does `xor eax,eax` right there. Single `= 0` stores put the zero in a callee-saved register for the whole function (009cd9e0, 15% to 98.5%).
+- AkHashList loops: write Begin on a separate iterator and copy it (009a1160, 79.9% to 98.5%).
+
+## PR 2593: retry2 1632-1734, 3100, 3103 (10 Havok batches): 22 matches, 1 improved
+
+- Use-count knob: `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` generates no code but raises the register priority of x. It fixed the last register choice in 00af6640 and 00adf1f0.
+- Endian swap in memory (`mov [slot],ax; mov [slot],ah; mov [slot+1],al`): a two-byte struct whose constructor stores the word and then both bytes. The target address must be computed first in a value that cannot be folded (00a60530).
+- Tail jump that rewrites the argument slots: the callee takes as many arguments as the caller. Look up the callee's signature in matched files first. A byte store followed by a dword reload means `hkBool` by value (00ad4dc0).
+- Two paths ending in the same code: one shared variable and one shared tail, not a copy with a return in each (00b49710, 32.9 to MATCH).
+- Stock Havok inline helpers and constructors beat knobs: `m_data[m_size] = t; m_size++;` in pushBack, `hkCdBody(parent)`, and `setShape(shape, local.m_parent->m_shapeKey)`.
+- Class with a vtable and an align(16) member: the vtable and first fields must be in a base class, or the first member moves to 0x10 (00a942e0).
+- Static function with one stack argument: pass that argument as a one-pointer struct by value (00a99a50).
+- Else block placed at the function end: an inline `bool` helper used as `if (!helper()) return;` (00adf1f0). A missing `add esp,4` after a call means the callee is a member function (00add190).
+
+## PR 2592: retry2 1748-1772 (12 batches): 17 matches, 3 improved
+
+- If an element copy loop is biased to the wrong member, build the element from nested structs, each with its own inline `operator=`. Copy 8 byte pairs as a struct (007a4230, 007052c0, 007ebd70).
+- Wwise list removal: an iterator struct {item, previous}, `it = list.Erase(it)`, and the item copied to a local (0099bf90).
+- Use a global directly as the call argument. A local copy shifts all later scratch registers (007731f0).
+- Handle lookup plus `push_back`: read pointer and tag, store them in a volatile local entry, copy the handle between the two stores and compare as 64 bit. Then `List& l = ...; int id; if (c) id = ...; else id = 0; l.push_back(id);` (005a7030).
+- Three float results: fill a local vector member by member, then copy with three plain member stores (005daf00).
+- Use `array[i].` directly in loops. The order of first use sets the induction registers and the increment order (00b6de00).
+- Havok constructors: base class constructors and member structs with their own constructors give the store order (00abbbc0). Casting a member to its second base gives `lea; test; je` (00b68760).
+- A template function that the exe calls out of line but cl inlines can be declared as an explicit specialization without a body: `template<> void ...::_Inc();`.
+
 ## PR 2591: retry2 2233,2234,2265,2275,2331,2332,2369,2389: 5 matches, 3 improved
 
 - `MIN(expr, n)` as a macro on the whole expression gives different registers than a local plus MIN. A form that looks equivalent can move `n` from ecx to ebp for the whole function.
