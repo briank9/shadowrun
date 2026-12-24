@@ -1,4 +1,5 @@
 // STATUS: 52.7% registers and block order match; only the neg/sbb/inc of each !IsLeft result is missing (cl folds !x ^ !y to x ^ y)
+// DOES: [Math] Tells whether two 2D line segments cross each other.
 // FLAGS: /O1 /Oy- /Gy
 struct Pt { float x, y; };
 struct Geom {

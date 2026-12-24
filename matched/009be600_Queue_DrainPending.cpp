@@ -1,4 +1,6 @@
-// STATUS: 30.3% PlayHistory pop loop: original keeps size in ecx and a copy in eax (mov eax,ecx; cmp eax,ebx), ours decs memory; item.m_uMultiPlay in ecx vs eax; alt while(RemoveLast()>0) form scores insn 91% (26.4%)
+// STATUS: MATCH
+// DOES: [Audio] Finds the next sound of a continuously playing instance: walks the list of open containers, asks the last one for its next item, and stores its id, history entry, transition mode and transition time.
+// NAME: Wwise::ContinuousPBI_PrepareNextToPlay
 // FUNCTION: 009be600
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -27,7 +29,7 @@ struct CAkContinueListItem {
     CAkRanSeqCntr* m_pContainer;  // +0x00
     void* m_pContainerInfo;       // +0x04
     unsigned long m_loopingInfo;  // +0x08
-    unsigned long m_uMultiPlay;   // +0x0c
+    struct MultiPlayNode* m_pMulti;   // +0x0c
     unsigned long m_uAltId;       // +0x10
 
     ~CAkContinueListItem();
@@ -67,15 +69,10 @@ struct AkSmartPtr {
 struct PlayHistory {
     unsigned long arraySize;       // +0x00
     unsigned char HistArray[32];   // +0x04
-    unsigned char IsContinuous[32];// +0x24
-
-    int RemoveLast() { return --arraySize; }
-    void RemoveLastAndUnset() {
-        for (;;) { if (!RemoveLast()) break; if (IsContinuous[arraySize - 1]) break; }
-    }
+    void RemoveLast() { --arraySize; }
 };
 
-CAkContinuationList* __stdcall RefList_ReleaseItem(unsigned long id);
+struct MultiPlayNode { CAkContinuationList* RefList_ReleaseItem(unsigned long id); };
 
 struct CAkContinuousPBI {
     unsigned char pad0[0x80];
@@ -83,6 +80,7 @@ struct CAkContinuousPBI {
     unsigned char pad1[0xc4];
     AkSmartPtr m_spContList;       // +0x148
     PlayHistory m_PlayHistory;     // +0x14c
+    bool m_IsContinuous[32]; // +0x170
     unsigned long m_uTransTime;    // +0x190
     unsigned long m_uNextNodeId;   // +0x194
     int m_eTransitionMode : 4;     // +0x198
@@ -99,7 +97,7 @@ void CAkContinuousPBI::PrepareNextToPlay(bool in_bIsPreliminary) {
     if (!(m_uFlags & 4) && m_spContList.m_pT != 0) {
         while (!m_spContList.m_pT->m_listItems.IsEmpty()) {
             CAkContinueListItem& item = m_spContList.m_pT->m_listItems.Last();
-            if (item.m_uMultiPlay == 0) {
+            if (item.m_pMulti == 0) {
                 unsigned long uHistory = 0;
                 CAkNode* pNode = item.m_pContainer->GetNextToPlay(m_pGameObj, uHistory, item.m_pContainerInfo, item.m_loopingInfo);
                 if (pNode) {
@@ -116,14 +114,15 @@ void CAkContinuousPBI::PrepareNextToPlay(bool in_bIsPreliminary) {
                     Unlock();
                     return;
                 }
-                m_PlayHistory.RemoveLastAndUnset();
+                m_PlayHistory.RemoveLast();
+                while (m_PlayHistory.arraySize && !m_IsContinuous[m_PlayHistory.arraySize - 1]) m_PlayHistory.RemoveLast();
                 m_spContList.m_pT->m_listItems.RemoveLast();
             } else {
                 if (in_bIsPreliminary) {
                     Unlock();
                     return;
                 }
-                CAkContinuationList* pNext = RefList_ReleaseItem(item.m_uAltId);
+                CAkContinuationList* pNext = item.m_pMulti->RefList_ReleaseItem(item.m_uAltId);
                 if (pNext) {
                     pNext->AddRef();
                 }

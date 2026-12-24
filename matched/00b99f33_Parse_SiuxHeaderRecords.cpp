@@ -1,4 +1,5 @@
 // STATUS: 49.5% body right; the original spills this at entry and puts the E_INVALIDARG block in the middle, ours keeps this in edx
+// DOES: [UI] Reads the XUIS string table header (magic number and version 1) and adds one entry per record; on an error it frees the partial record and clears the table.
 // FLAGS: /O1 /Gy
 // Parse_SiuxHeaderRecords: check the big-endian "XUIS" v1 header, then read `count` records (an id or a name plus a
 // value string) and add one entry object per record; on failure free the partial record and clear the table.

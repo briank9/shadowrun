@@ -1,4 +1,4 @@
-// STATUS: 43.9% (all code in place; open: register choice, pMap should stay in ebx and &m_list should be recomputed for the second loop)
+// STATUS: 46.4% rewritten with the stock hash list iterator; left: the original keeps this in ebp and the map pointer in ebx, and has one more dead iterator slot (frame 0x20, ours 0x1c)
 // DOES: [Audio] Sends the monitoring data of all voices with a non-zero volume to the profiler: counts and marks them in a temporary byte map, then writes one record (id, 8 + 8 volumes) per marked voice.
 // FUNCTION: 009a0ea0
 // COMPILER: 1310
@@ -54,64 +54,41 @@ struct HashList {
         Item** pTable;
         unsigned int uiTable;
         Item* pItem;
-        __forceinline Iterator& operator++() {
+        Iterator& operator++() {
             pItem = pItem->pNext;
-            while ((pItem == 0) && (++uiTable < 31))
-                pItem = pTable[uiTable];
+            while ((pItem == 0) && (++uiTable < 31)) pItem = pTable[uiTable];
             return *this;
         }
-        __forceinline Item* operator*() { return pItem; }
-        __forceinline bool operator!=(const Iterator& r) const { return pItem != r.pItem; }
+        Item* operator*() const { return pItem; }
+        bool operator!=(const Iterator& r) const { return pItem != r.pItem; }
     };
     Item* m_table[31];
     unsigned int m_uiSize;
-    __forceinline Iterator Begin() {
+    Iterator Begin() {
         Iterator r;
         r.pTable = &m_table[0];
         r.uiTable = 0;
         r.pItem = m_table[0];
-        while ((r.pItem == 0) && (++r.uiTable < 31))
-            r.pItem = m_table[r.uiTable];
+        while ((r.pItem == 0) && (++r.uiTable < 31)) r.pItem = m_table[r.uiTable];
         return r;
     }
-    __forceinline Iterator End() {
-        Iterator r;
-        r.pItem = 0;
-        return r;
-    }
+    Iterator End() { Iterator r; r.pItem = 0; return r; }
+    unsigned int Length() const { return m_uiSize; }
 };
-
 struct VoiceMonitor {
     char pad0[0x28];
     HashList m_list; // 0x28
-    __forceinline HashList::Iterator BeginVoices() {
-        HashList::Iterator r;
-        r.pTable = &m_list.m_table[0];
-        r.uiTable = 0;
-        r.pItem = m_list.m_table[0];
-        while ((r.pItem == 0) && (++r.uiTable < 31))
-            r.pItem = r.pTable[r.uiTable];
-        return r;
-    }
-    __forceinline HashList::Iterator EndVoices() {
-        HashList::Iterator r;
-        r.pItem = 0;
-        return r;
-    }
     void SendVolumes();
 };
 
 void VoiceMonitor::SendVolumes() {
-    
-    unsigned int uCount = 0; unsigned int uNum = m_list.m_uiSize;
-    unsigned char* p = (unsigned char*)AK::MemoryMgr::Malloc(g_pool_1106e04, uNum);
-    unsigned char* pMap = p;
-    if (!p)
-        return;
-    memset(p, 0, uNum);
-
-    HashList::Iterator it;
-for (it = BeginVoices(); it != m_list.End(); ++it) {
+    unsigned int uCount = 0;
+    unsigned int uNum = m_list.m_uiSize;
+    unsigned char* pMap = (unsigned char*)AK::MemoryMgr::Malloc(g_pool_1106e04, uNum);
+    if (!pMap) return;
+    memset(pMap, 0, uNum);
+    unsigned char* p = pMap;
+    for (HashList::Iterator it = m_list.Begin(); it != m_list.End(); ++it, ++p) {
         VolumeData* pData = (*it)->pData;
         for (int i = 0; i < 8; ++i) {
             if (pData->a[i] != 0.0f || pData->b[i] != 0.0f) {
@@ -120,23 +97,27 @@ for (it = BeginVoices(); it != m_list.End(); ++it) {
                 break;
             }
         }
-        ++p;
     }
-    unsigned int uSize = uCount * sizeof(Record) + 12; if (g_mgr_195aee0->enabled) {
+    unsigned int uSize = uCount * sizeof(Record) + 12;
+    if (g_mgr_195aee0->enabled) {
         Packet* pPacket = (Packet*)g_mgr_195aee0->queue.Reserve(uSize);
         if (pPacket) {
             pPacket->type = 0x1000000;
             pPacket->time = g_id_195aeec;
             pPacket->count = uCount;
-unsigned int k2 = 0; unsigned int j = 0; for (it = BeginVoices(); it != m_list.End(); ++it) {
-                if (pMap[k2++]) {
+            unsigned char* q = pMap;
+            unsigned int j = 0;
+            for (HashList::Iterator it = m_list.Begin(); it != m_list.End(); ++it) {
+                if (*q++) {
                     pPacket->records[j].key = (*it)->key;
-                    for (int i = 0; i < 8; ++i) { VolumeData* d = (*it)->pData; float x = d->b[i]; pPacket->records[j].a[i] = d->a[i]; pPacket->records[j].b[i] = x; }
+                    for (int i = 0; i < 8; ++i) { float x = (*it)->pData->b[i]; pPacket->records[j].a[i] = (*it)->pData->a[i]; pPacket->records[j].b[i] = x; }
                     ++j;
                 }
             }
             AK::MemoryMgr::Free(g_pool_1106e04, pMap);
-            Monitor* pM = g_mgr_195aee0; pM->queue.Commit(pPacket, uSize); SetEvent(pM->hEvent);
+            Monitor* pM = g_mgr_195aee0;
+            pM->queue.Commit(pPacket, uSize);
+            SetEvent(pM->hEvent);
         }
     }
 }

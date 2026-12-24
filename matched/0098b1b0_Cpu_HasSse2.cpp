@@ -1,4 +1,5 @@
 // STATUS: 23.7% - unneeded volatile removed; CPUID intrinsic spills registers, SSE probe uses MXCSR instead of xorps, real size 181 (TSV 119)
+// DOES: [Audio] Checks whether the processor and the operating system can run SSE instructions (CPUID bit plus a test instruction under an exception guard).
 // FLAGS: /O2 /Gy /GS- /Oy-
 #include <intrin.h>
 #include <xmmintrin.h>

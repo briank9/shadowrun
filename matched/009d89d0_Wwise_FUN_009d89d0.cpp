@@ -1,4 +1,6 @@
-// STATUS: 24.9% IMA ADPCM stereo decoder; decode core matches, outer-loop IV/slot choice (p=src+6 IV, in ptr in edx, c2 in dst slot) differs
+// STATUS: MATCH
+// DOES: [Audio] Decodes stereo IMA ADPCM blocks (two channels, eight samples at a time) into interleaved 16 bit samples.
+// NAME: Wwise::ImaAdpcm_DecodeStereo
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern const short g_stepTable_f65708[];
@@ -21,21 +23,16 @@ static __forceinline void DecodeNibble(int nib, int& pred, int& idx) {
 bool __cdecl Wwise_FUN_009d89d0(const unsigned char* src, unsigned int* dst, unsigned int numBlocks, unsigned int blockAlign, unsigned int samplesPerBlock) {
     unsigned int* out = dst;
     unsigned int count = numBlocks;
-    unsigned int rem = samplesPerBlock - 1;
     while (count != 0) {
-        const unsigned char* in = src + 6;
-        int pred1 = *(const short*)src;
-        int idx1 = in[-4];
-        int pred2 = *(const short*)(in - 2);
-        int idx2 = *in;
+        const unsigned char* in = src;
+        int pred1 = (short)*(const unsigned short*)in; in += 2;
+        int idx1 = (unsigned char)*(const unsigned short*)in; in += 2;
+        int pred2 = (short)*(const unsigned short*)in; in += 2;
+        unsigned int n = samplesPerBlock - 1;
+        int idx2 = (unsigned char)*(const unsigned short*)in; in += 2;
         *out++ = (unsigned short)pred1 | ((unsigned int)(unsigned short)pred2 << 16);
-        in += 2;
-        unsigned int n = rem;
         while (n != 0) {
-            unsigned int c1 = *(const unsigned int*)in;
-            unsigned int c2 = *(const unsigned int*)(in + 4);
-            in += 4;
-            in += 4;
+            unsigned int c1 = *(const unsigned int*)in; ((const unsigned int*&)in)++; unsigned int c2 = *(const unsigned int*)in; ((const unsigned int*&)in)++;
             unsigned int cnt = (n < 8) ? n : 8;
             for (unsigned int k = 0; k < cnt; k++) {
                 DecodeNibble(c1 & 0xf, pred1, idx1);

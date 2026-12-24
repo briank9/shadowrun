@@ -1,4 +1,5 @@
 // STATUS: 21.9% (insn: 7 instructions wrong, was 38; 333 of 331 bytes) only the copy of the three config dwords differs
+// DOES: [Audio] Gets the next buffer of a sound source and runs it through its filter, allocating an output buffer when needed; passes the data on unchanged while the filter is bypassed.
 // FUNCTION: 009d30e0
 // FLAGS: /O2 /Gy
 // COMPILER: 1310

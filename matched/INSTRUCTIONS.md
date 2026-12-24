@@ -4172,3 +4172,18 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A forced `__declspec(align(8))` on a local or its class can stop the compiler from sharing one zero register: remove it (007bf470 together with a by-reference getter, 0089c0a0). About 24 unfinished files still have it.
 - `mov ecx, obj` above a branch in the original -> write the shared last call (such as `Unlock()`) in both arms (005f19a0).
 - OPEN: 0069d700 (keep_69d.cpp: all instructions right but one alignment nop), 00489700, 00660d60, 009d9090, 00953280, 008632d0, 008fbae0, 00421e70, 007d5a60, 00944f80, 00656750; barely tried: 0087ba80, 005786f0, 004c9bd0. See matched/scratch/hard_small4/notes.md.
+
+## LESSONS: LIBRARY REGISTERS AND X87 (Dec 24; 00ade160, 00bd8ca0, 00af3550, 00b3a550, 00b37e20, 00a68c10, 00b9cbc9 -> 100%, no filler)
+- Scaled index kept in a register across a call -> a local byte offset `int o = j * 8;` used by both reads (00b9cbc9).
+- Duplicated function tails with separate returns -> `if (c) return a; return b;` instead of `x -= ...; return x;` (00b117e0).
+- Many wrong x87 rows in a cross product -> check the argument order first (00b117e0: `ang x r`, not `r x ang`).
+- Spill and reload differences in loops -> a separate pointer per loop (00b3a550). Wrong addressing in an array loop -> `const T& f = arr[i]` (00bd8ca0).
+- Constraint info code -> a struct member with plain methods, stored in both branches (00ade160). x87 order with parameters -> copy them into locals that are used (00a68c10).
+- OPEN: 00bd06d0 (99.5, one multiply order), 00b06c60, 00b117e0, 00bb2518, 00b87a87, 00b11a30, 00b65430, 00b7e991, 00ba5d26. See matched/scratch/hard_lib5/notes.
+
+## LESSONS: WWISE AND LIBRARY UNDER 60% (Dec 24; 00b17940, 009bd310, 009b0510, 009be600, 009d89d0, 00ade3a0 -> 100%, no filler)
+- Move single statements to every position: `n = samples - 1` between the header reads instead of after them decided which pointer got the register (009d89d0, 26 -> 100%); parameter stores first in the source (009bd310).
+- Havok: try `// COMPILER: RTM` early. Sign: a constant built as `lea edx,[eax+1Fh]` where the original has `mov edx,20h` (00ade3a0; also clear all members first, assign the maximum after, keep the first pointer read in its own variable).
+- Wwise iterator kept in memory -> the stock iterator with postfix `q++` (009b0510). History loop -> keep the size member with an inline `RemoveLast()`, the bool array as a separate member of the outer class (009be600).
+- hkBool -> by value to a real member getter, returned by value (00b17940).
+- OPEN: 00bd7c50 (59.9, frame 0x50 instead of 0x5c), 009a0ea0, 009d30e0, 00ba2ef7, 00b99f33, 009cf860; barely tried: 009d0190, 009d7f00, 009f5660, 00999680. 0098b1b0 is inline asm in the original. See matched/scratch/hard_low2/notes.md.

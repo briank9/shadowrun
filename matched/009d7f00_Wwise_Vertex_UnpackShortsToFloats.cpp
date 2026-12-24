@@ -1,4 +1,5 @@
 // STATUS: 54.9%
+// DOES: [Audio] Splits interleaved 16 bit stereo samples into two float channels scaled to -1..1, sixteen frames at a time with MMX/SSE and the rest one by one.
 // NOTE: typed __m64*/__m128* loop pointers give the original IV elimination (pL/pR as pSrc+diff spills, sub esp,0x14); uVec = (uFrames/16)*16 gives shr/shl. Left: MMX copy roles (orig pslld on the copy, psrad in place; no Split form moved it) and whole-function GPR naming (orig ecx=pSrc eax=uFrames esi=pL edx=pR)
 // FUNCTION: 0x009d7f00
 // COMPILER: 1310
