@@ -1,4 +1,4 @@
-// STATUS: 92.0% left: stack slots (settings, dt and the curve displacement share other slots in the original) and Normalized loading y before x (three places)
+// STATUS: 99.8% left: first product of Normalize has the inverse in xmm1 in place of xmm2 (2 rows, three places)
 // DOES: [Weapons] Per-frame update of a flying projectile: counts down its removal, drops it when owner or target is gone, moves it or places it in the player view, starts the delay and contact timers, sends the explosion or hit orders when a timer or the range runs out, and scales its effects by the distance flown.
 #include <math.h>
 
@@ -34,20 +34,27 @@ struct Vec3 {
     static const Vec3& Default();                         // 0x53d440
     static const Vec3& Zero();                            // 0x4a8ec0
     static const Vec3& Epsilon();                         // 0x4a8f00
-    bool Close(const Vec3&, const Vec3&) const;           // 0x4a8f40
+    bool Close(const Vec3& o, const Vec3& tol) const;     // 0x4a8f40
+    void Normalize() { float s = 1.0f / sqrtf(x*x + y*y + z*z); x = x*s; y = y*s; z = z*s; }
     __forceinline Vec3 Normalized() const {
         Vec3 out = Default();
         if (!Close(Zero(), Epsilon())) {
-            double dx = x, dy = y, dz = z;
-            float sq = dx*dx + dy*dy + dz*dz;
-            float inv = 1.0f / (float)sqrt((double)sq);
             out = *this;
-            out.x *= inv; out.y *= inv; out.z *= inv;
+            out.Normalize();
         }
         return out;
     }
 };
 
+#pragma intrinsic(sqrt)
+__declspec(noinline) float Vec3::Length() const { return sqrtf(x*x + y*y + z*z); }
+inline float FAbs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
+__declspec(noinline) bool Vec3::Close(const Vec3& o, const Vec3& tol) const
+{
+    if (FAbs(x - o.x) <= tol.x && FAbs(y - o.y) <= tol.y && FAbs(z - o.z) <= tol.z)
+        return true;
+    return false;
+}
 struct __declspec(align(16)) Transform {
     Vec3 x, y, z, pos;
     Transform(const Transform& m) : x(m.x), y(m.y), z(m.z), pos(m.pos) {}

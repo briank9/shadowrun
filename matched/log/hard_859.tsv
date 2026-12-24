@@ -1,0 +1,1 @@
+00bd4f80	93.5	1500	349	/O2 /Gy /EHsc /arch:SSE2	unchanged: plain setCross + addMul(ai(3),bi) + addMul4 gives the same bytes as the pinned accessors; cross, blend and scalar forms, pads and callee body tried

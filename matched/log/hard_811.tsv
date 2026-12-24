@@ -1,0 +1,1 @@
+008d4590	99.8	4200	397	default	improved from 92.0%: real visible noinline bodies of Vec3::Length (004a9050) and Vec3::Close (004a8f40) fix all slots, the length and the load order; Normalize as a member called on the copy
