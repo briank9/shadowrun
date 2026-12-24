@@ -1,0 +1,1 @@
+008632d0	70.5	400	97	default	unchanged: decoding the lower limit first gives 45 instead of 52 wrong rows but a lower score; left: the slot holding this is stored too early, edx/esi/edi rotated

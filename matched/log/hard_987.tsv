@@ -1,0 +1,1 @@
+0048ae10	95.8	400	390	default	unchanged: reading the block header as *(p - 5) plus one no-code use of hdr after the size load leaves 18 rows with one structural difference (add ebp,44h against lea), 96.0%, no match

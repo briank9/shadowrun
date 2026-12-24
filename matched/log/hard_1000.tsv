@@ -1,0 +1,1 @@
+00489700	80.4	400	139	default	unchanged: original pushes flags, size, data once before the branch; a volatile read of flags gives the and with 0xffff instead of movzx, the common pushes were not reached

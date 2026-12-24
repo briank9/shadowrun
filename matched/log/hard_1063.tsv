@@ -1,0 +1,1 @@
+005d9f20	39.2	400	79	/O2 /Gy /arch:SSE2	unchanged: original keeps a separate float copy of the y and z cell size per use (cvtss2sd in place); helpers by value/reference/double, locals and vector forms do not give the copies; the +x corner is computed before the -x corner
