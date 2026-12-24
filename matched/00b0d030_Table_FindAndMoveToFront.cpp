@@ -1,62 +1,50 @@
-// STATUS: 88.9% only n (orig esi) / entry pointer (orig edx) register swap left; unsigned int n + J_(t->n) join (knobs) fixed t in ecx
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-// FLAGS: /O2 /Gy /arch:SSE2
-// DOES: [Physics] Looks a pair of keys up in a small cache table, moves a full hit to the front and returns true; on a miss with a single key it clears the outdated entry.
-struct Entry {
-  unsigned char a;
-  unsigned char b;
-  unsigned short pad;
-  unsigned char off[4];
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// NAME: hkGskManifold_doesPointExistAndResort
+// DOES: [Physics] Looks a contact (its pair of vertex id sets) up in the small contact manifold of two convex shapes, moves a full hit to the front and returns true; on a miss with a single vertex it clears the outdated contact point.
+typedef unsigned char hkUchar; typedef unsigned short hkUint16; typedef unsigned int hkUint32;
+struct hkpGskCache { hkUint16 m_vertices[4]; hkUchar m_dimA; hkUchar m_dimB; };
+struct hkpGskManifold {
+  struct ContactPoint { hkUchar m_dimA; hkUchar m_dimB; hkUint16 m_id; union { hkUchar m_vert[4]; hkUint32 m_allVerts; }; };
+  typedef hkUint16 VertexId;
+  __forceinline const VertexId* getVertexIds() const { return (const VertexId*)&m_contactPoints[m_numContactPoints]; }
+  __forceinline VertexId getVertexId(const ContactPoint& cp, int vertNr) const { return *(const VertexId*)((const char*)getVertexIds() + (cp.m_vert[vertNr] >> 3)); }
+  hkUchar m_numVertsA; hkUchar m_numVertsB; hkUchar m_numContactPoints;
+  ContactPoint m_contactPoints[4];
 };
-
-struct Table {
-  short s0;
-  unsigned char n;
-  char pad;
-  Entry e[1];
-  short Get(unsigned int cnt, unsigned char off) const { return *(const short*)((const char*)&e[cnt] + (off >> 3)); }
-};
-
-struct Raw { int lo, hi; };
-
-struct Key {
-  short k[4];
-  unsigned char ka;
-  unsigned char kb;
-};
-
 // FUNCTION: 00b0d030
-bool Table_FindAndMoveToFront(Table* t, const Key* key)
+bool Table_FindAndMoveToFront(hkpGskManifold& manifold, const hkpGskCache& cache)
 {
-  unsigned int i = 0;
-  unsigned int n = J_(t->n);
-  if (n > 0) do {
-    Entry* e = &t->e[i];
-    if (key->ka == e->a && key->kb == e->b) {
-      int total = key->kb + key->ka;
-      if (key->k[0] == t->Get(n, e->off[0]) &&
-          key->k[1] == t->Get(n, e->off[1]) &&
-          (total <= 2 || key->k[2] == t->Get(n, e->off[2])) &&
-          (total <= 3 || key->k[3] == t->Get(n, e->off[3]))) {
-        if (i > 0) {
-          Raw* r = (Raw*)t->e;
-          Raw tmp = r[i];
-          r[i] = r[0];
-          r[0] = tmp;
-        }
-        return true;
+  for (hkUint32 i = 0; i < manifold.m_numContactPoints; i++) {
+    const hkpGskManifold::ContactPoint& cp = manifold.m_contactPoints[i];
+    if (cache.m_dimA != cp.m_dimA) continue;
+    if (cache.m_dimB != cp.m_dimB) continue;
+    const int total = cache.m_dimA + cache.m_dimB;
+    if (cache.m_vertices[0] != manifold.getVertexId(cp, 0)) continue;
+    if (cache.m_vertices[1] != manifold.getVertexId(cp, 1)) continue;
+    if (total > 2 && cache.m_vertices[2] != manifold.getVertexId(cp, 2)) continue;
+    if (total > 3 && cache.m_vertices[3] != manifold.getVertexId(cp, 3)) continue;
+    if (i > 0) { struct TwoWords { int a, b;
       }
+      ;
+      TwoWords* p = (TwoWords*)manifold.m_contactPoints;
+      TwoWords tmp = p[i];
+      p[i] = p[0];
+      p[0] = tmp;
     }
-    i++;
-    n = t->n;
-  } while (i < n);
-  if (key->ka == 1 || key->kb == 1) {
-    for (unsigned int j = 0; j < n; j++) {
-      Entry* e = &t->e[j];
-      if ((key->ka == 1 && e->a == 1 && t->Get(n, e->off[0]) == key->k[0]) ||
-          (key->kb == 1 && e->b == 1 && t->Get(n, e->off[e->a]) == key->k[key->ka])) {
-        e->b = 0;
-        e->a = 0;
+    return true;
+  }
+  if (cache.m_dimA == 1 || cache.m_dimB == 1) {
+    for (hkUint32 j = 0; j < manifold.m_numContactPoints; j++) {
+      hkpGskManifold::ContactPoint& cp = manifold.m_contactPoints[j];
+      if (cache.m_dimA == 1 && cp.m_dimA == 1 && manifold.getVertexId(cp, 0) == cache.m_vertices[0]) {
+        cp.m_dimA = 0;
+        cp.m_dimB = 0;
+        return false;
+      }
+      if (cache.m_dimB == 1 && cp.m_dimB == 1 && manifold.getVertexId(cp, cp.m_dimA) == cache.m_vertices[cache.m_dimA]) {
+        cp.m_dimA = 0;
+        cp.m_dimB = 0;
         return false;
       }
     }
