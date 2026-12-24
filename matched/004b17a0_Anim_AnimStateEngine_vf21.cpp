@@ -1,4 +1,4 @@
-// STATUS: 18.3% logic, calls and registers right; left: the original puts the shared tail (cur, trans, Enter, Started) right after the first path and jumps back to it from the last one, and keeps 0 in edx for the early compares
+// STATUS: 37.9% (722 of 723 bytes) selection of the transition as an inline helper, one shared start after it; left: the original keeps 0 in edx for the early compares, and the last 'blocked' exit has its own epilogue
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Tree { bool IsAncestorOf(int g); };                      // 0x488ca0
 extern int g_12779b8;
@@ -83,34 +83,31 @@ struct AnimStateEngine {
         Started(trans);
         return true;
     }
+    __forceinline Node* Pick();
     bool vf21();
 };
 
-// FUNCTION: 004b17a0
-bool AnimStateEngine::vf21()
+__forceinline Node* AnimStateEngine::Pick()
 {
-    
-    Node* s = FindP(states, count, index);
+    Node* s = Find(index);
     Node* c = cur; Node* tr = trans; int a = f5c;
     Node* t;
     index = -1; f5c = 0;
     if (s == 0)
-        return false;
+        return 0;
     if (tr == 0) {
         if (s == c && a == 0)
-            return false;
-        if ((c == 0 && a == 0) || ((t = FindTrans(c, s, a)) == 0 && c == 0)) {
-            cur = s;
-            s->Enter();
-            return false;
-        }
+            return 0;
+        if (c == 0 && a == 0) { cur = s; s->Enter(); return 0; }
+        t = FindTrans(c, s, a);
+        if (t == 0 && c == 0) { cur = s; s->Enter(); return 0; }
         if (t == 0) {
             if (a != 0)
-                return false;
+                return 0;
             if (!s->b2e)
-                return false;
+                return 0;
             if (c->Blocks(s) && !b18)
-                return false;
+                return 0;
             t = MakeTransA(c, s);
             t->f6c = s->f34;
             t->f80 = s->f30;
@@ -120,51 +117,62 @@ bool AnimStateEngine::vf21()
             t->ba4 = true;
             t->SetFrom(c);
         } else {
-            if (s == c && a != 0 && t->i38 == 0) return false;
-            if (c == 0) { if (t->i38 == 0) { cur = s; s->Enter(); return false; } } else if (c->Blocks(t) && !b18) return false;
+            if (s == c && a != 0 && t->i38 == 0) return 0;
+            if (c == 0) { if (t->i38 == 0) { cur = s; s->Enter(); return 0; } } else if (c->Blocks(t) && !b18) return 0;
             t->SetFrom(c);
         }
-        ;
-        tail: cur = 0; trans = t; t->Enter(); Started(trans); return true;
+        return t;
     } else {
         if (a == 0 && tr->Target() == s)
-            return false;
+            return 0;
         t = FindTrans(tr, s, a);
         if (!tr->IsDone()) {
-            if (t == 0) return false; if (t->f14 < 1000) return false;
+            if (t == 0) return 0; if (t->f14 < 1000) return 0;
         }
         if (a != 0 && t == 0)
-            return false;
+            return 0;
         if (t == tr)
-            return false;
+            return 0;
         if (a == 0 && !s->b2e && !b18)
-            return false;
+            return 0;
         if (t != 0 && t->IsLoop()) {
             if (t->f24 >= 6)
-                return false;
+                return 0;
             t->f24 = 6;
             t->SetTarget(t->Target());
             t->SetTime(0.0f);
-            return false;
+            return 0;
         }
         if (tr->Conflicts(t) && !b18)
-            return false;
+            return 0;
         if (a == 0 && Busy() && !b18)
-            return false;
+            return 0;
         if (t == 0) {
             if (tr->Blocks(s))
-                return false;
+                return 0;
             t = MakeTransB(tr, s);
             t->f6c = s->f34;
             t->f80 = s->f30;
             t->ba4 = true;
         } else {
             if (tr->Blocks(t) && !b18)
-                return false;
+                return 0;
         }
         tr->Leave();
         t->SetFromTrans(tr);
-        goto tail;
+        return t;
     }
+}
+
+// FUNCTION: 004b17a0
+bool AnimStateEngine::vf21()
+{
+    Node* t = Pick();
+    if (t == 0) return false;
+    cur = 0;
+    trans = t;
+    t->Enter();
+    Started(trans);
+    return true;
 }
 }

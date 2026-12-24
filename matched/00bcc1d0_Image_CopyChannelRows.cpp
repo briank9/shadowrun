@@ -1,4 +1,5 @@
-// STATUS: 30.4% real size 443; reg alloc: orig spills i to [esp+0x10], keeps ch in ebp and makes channels+i an IV (fill-channels); ours keeps i in ebp
+// STATUS: MATCH
+// DOES: [Render] Fills the four channels of a texture, each from a matching channel of an image file or with a constant fill byte.
 // DXTexture: fill each of the 4 channels of the locked texture either from the matching channel of an image file
 // (name per channel, channel letter b/g/r/a picks the source byte) or with a constant fill byte.
 struct D3DLOCKED_RECT { int Pitch; void* pBits; };
@@ -43,6 +44,7 @@ struct WS {
 struct ImageInfo { unsigned Width, Height, Depth, MipLevels; int Format, ResourceType, ImageFileFormat; };  // D3DXIMAGE_INFO
 IDirect3DTexture9* Image_LoadTexture(const char* name, ImageInfo* info);   // 0xbd2840
 
+inline IDirect3DTexture9* Open(const char* n, ImageInfo* i, D3DLOCKED_RECT* r) { IDirect3DTexture9* t = Image_LoadTexture(n, i); t->LockRect(0, r, 0, 0x10); return t; }
 struct DXTexture {
   void* vtbl;
   IDirect3DTexture9* m_tex;
@@ -61,13 +63,12 @@ void DXTexture::FillChannels(int unused, WS* names, const char* channels, const 
   for (int i = 0; i < 4; i++) {
     if (!names[i].IsBlankWs()) {
       int ch = 0;
-      char c = channels[i];
+      const char& c = channels[i];
       if (c == 'b') ch = 0;
       else if (c == 'g') ch = 1;
       else if (c == 'r') ch = 2;
       else if (c == 'a') ch = 3;
-      tex = Image_LoadTexture(names[i].s, &info);
-      tex->LockRect(0, &src, 0, 0x10);
+      tex = Open(names[i].s, &info, &src);
       for (unsigned y = 0; y < info.Height; y++) {
         unsigned char* s = (unsigned char*)src.pBits + src.Pitch * y + ch;
         unsigned char* d = (unsigned char*)dst.pBits + dst.Pitch * y + i;

@@ -1,28 +1,23 @@
-// FUNCTION: 0x006f7e60
-extern unsigned char g_flagA;
-extern unsigned char g_flagB;
-extern float g_num;
-extern double g_c1;
-extern double g_c2;
-
-struct Out {
-    float x;
-    float y;
+// STATUS: MATCH
+struct Vec2 {
+    float x, y;
+    Vec2() {}
+    Vec2(float a, float b) : x(a), y(b) {}
 };
+extern Vec2 g_hudScale;        // 0x1102150
+extern bool g_flagA, g_flagB;  // 0x193da70, 0x193da71
 
 struct Obj {
     char pad[0x18];
-    float m_w;
-    float m_h;
-    Out* vf(Out* out);
+    float width, height;
+    Vec2 Scale() const;
 };
 
-Out* Obj::vf(Out* out) {
-    out->x = (float)((double)g_num * g_c1 / (double)m_w);
-    float y = (float)(g_c1 / (double)m_h);
-    out->y = y;
-    if (g_flagA != 0 && g_flagB != 0) {
-        out->y = (float)((double)y * g_c2);
-    }
-    return out;
+// FUNCTION: 006f7e60
+Vec2 Obj::Scale() const {
+    Vec2 r;
+    r.x = g_hudScale.x * 2.0f / width;
+    r.y = 2.0f / height;
+    if (g_flagA && g_flagB) r.y *= 0.9f;
+    return r;
 }

@@ -1,0 +1,1 @@
+00671c50	16.8	-	0	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged; body equal, but the FPU control word guard is inline assembly, not possible without __asm
