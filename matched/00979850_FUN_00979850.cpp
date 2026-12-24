@@ -1,26 +1,11 @@
-// STATUS: 12.7% stack struct/fldz call layout differs
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
-struct Vec3 {
-    float x, y, z;
-};
-struct Sub {
-    void call(Vec3* a, Vec3* b, void* owner, int zero);
-};
-struct Obj {
-    int m_state;
-    char pad4[0x48];
-    Sub m_sub;
-    char pad4d[0x148];
-    float m_x, m_y, m_z;
-    void run();
-};
-
+struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct Sub { void call(const V3* a, const V3* b, float f, int zero); };
+struct Obj { int state; char pad4[0x48]; Sub sub; char pad4d[0x147]; V3 v; void run(); };
 // FUNCTION: 00979850
 void Obj::run() {
-    m_state = 4;
-    Vec3 v;
-    v.x = m_x;
-    v.y = m_y;
-    v.z = m_z;
-    m_sub.call(&v, &v, this, 0);
+    state = 4;
+    const V3& s = v; V3 t(s.x, s.y, s.z);
+    sub.call(&t, &t, 0.0f, 0);
 }

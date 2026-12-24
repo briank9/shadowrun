@@ -1,12 +1,13 @@
-// STATUS: 15.2% improved from 12.5% (3 variants tested)
+// STATUS: 50.6% (79/79 bytes); eax and edx are swapped for the source pointer and the first stream
+// FLAGS: /O2 /Gy /arch:SSE2
+struct V3 { float x, y, z, w; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3& operator=(const V3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct V4 { float x, y, z, w; };
+struct Src { char pad0[0x24]; int off; int pad28; char* a; char* b; };
+struct Dst { char pad0[0x50]; V3 v; V4 q; void Set(const Src* s); };
+// DOES: [Math] Copies one three-float vector and one four-float vector out of two streams at the same byte offset.
 // FUNCTION: 008b2ef0
-struct Src { char pad_0[0x24]; int off24; char pad_28[4]; float* p2c; float* p30; };
-struct Dst { char pad_0[0x50]; float v0, v1, v2, vw; float a0, a1, a2, a3; void Set(const Src* s); };
 void Dst::Set(const Src* s) {
-    int off = s->off24;
-    float* b = (float*)((char*)s->p30 + off);
-    v0 = b[0]; v1 = b[1]; v2 = b[2];
-    float* c = (float*)((char*)s->p2c + off);
-    a0 = c[0]; a1 = c[1];
-    a2 = s->p2c[2]; a3 = s->p2c[3];
+    const int& off = s->off; char* const& pb = s->b;
+    v = V3(((float*)(pb + off))[0], ((float*)(pb + off))[1], ((float*)(pb + off))[2]);
+    q.x = *(float*)(s->a + off); q.y = *(float*)(s->a + off + 4); q.z = *(float*)(s->a + off + 8); q.w = *(float*)(s->a + off + 12);
 }

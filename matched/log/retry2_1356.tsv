@@ -1,0 +1,1 @@
+009c6140	100.0	200	19	/O2 /Gy (COMPILER 1310)	improved from 88.6%: MATCH; the first field of the second base is a small struct with its own constructor, which puts the vtable store before it

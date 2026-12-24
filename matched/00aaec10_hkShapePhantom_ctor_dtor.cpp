@@ -1,36 +1,13 @@
-// FUNCTION: 0x00aaec10
-// STATUS: PARTIAL (26.9%)
-extern void* g_shapePhantomVtbl;
-struct Mat4 {
-    void CopyFrom(const void* src);
-    char pad[0x40];
-};
-struct hkWorldObject {
-    void* m_vtbl;
-    char pad4[0xc];
-    char m_base[8];
-    void* m_ptr;
-    char pad1c[4];
-    unsigned char m_offset;
-    char pad21[0x37];
-    hkWorldObject(void* p1, int type);
-};
-struct hkShapePhantom : public hkWorldObject {
-    void* m_58;
-    int m_5c;
-    unsigned int m_60;
-    void* m_64;
-    int m_68;
-    unsigned int m_6c;
-    Mat4 m_mat;
-    hkShapePhantom(void* p1, const void* p2);
-};
-hkShapePhantom::hkShapePhantom(void* p1, const void* p2)
-    : hkWorldObject(p1, 2),
-      m_58(0), m_5c(0), m_60(0x80000000u),
-      m_64(0), m_68(0), m_6c(0x80000000u) {
-    m_offset = (unsigned char)((char*)this - m_base);
-    m_vtbl = &g_shapePhantomVtbl;
-    m_ptr = &m_mat;
-    m_mat.CopyFrom(p2);
-}
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+typedef signed char hkInt8;
+template<class T> struct hkArray { T* d; int n; unsigned cap; hkArray() : d(0), n(0), cap(0x80000000) {} ~hkArray(); };
+struct Hd { hkInt8 owner, type; };
+struct Coll { const void* shape; int key; void* motion; Coll* parent; Hd h; char pad[0x34]; __forceinline void setOwner(void* o) { h.owner = hkInt8((int)o - (int)this); } };
+struct Ref { virtual void v0(); unsigned short a, b; };
+struct WObj : Ref { void* w; void* u; Coll c; WObj(const void* s, int t); };
+struct Ph : WObj { hkArray<void*> a1, a2; Ph(const void* s) : WObj(s, 2) { c.setOwner(this); } };
+struct MS { char b[0x40]; MS() {} void init(const void* t); };
+struct SP : Ph { MS m; void v0(); SP(const void* s, const void* t); };
+// FUNCTION: 00aaec10
+SP::SP(const void* s, const void* t) : Ph(s) { Coll* q = &c; q->motion = &m; m.init(t); }

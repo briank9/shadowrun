@@ -1,30 +1,15 @@
-// STATUS: 27.3% (from twin 00b878d9)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-
-struct Entry {
-    virtual void __stdcall AddRef();
-    virtual void __stdcall Release();
-};
-struct Map {
-    int count;
-    Entry** data;
-    int Find(void* key);
-    void Remove(int index);
-};
-extern Map* g_map;
-extern char g_lock[];
-
+struct M { char pad[0x18]; M* next; int Flush(); };
+extern M* g_head; extern char g_lock[];
 // FUNCTION: 00ba8cb6
-void __stdcall FUN_00ba8cb6(void* key)
-{
+int __stdcall f(M* m) {
+    int r = 0;
     EnterCriticalSection(g_lock);
-    Map* map = g_map;
-    int index = map->Find(key);
-    if (index >= 0) {
-        map->data[index]->Release();
-        g_map->Remove(index);
-    }
+    if (m) r = m->Flush();
+    else for (M* p = g_head; p; p = p->next) { r = p->Flush(); if (r < 0) break; }
     LeaveCriticalSection(g_lock);
+    return r;
 }

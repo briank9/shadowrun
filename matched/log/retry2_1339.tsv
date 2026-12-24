@@ -1,0 +1,2 @@
+00a704a0	100.0	300	51	/O2 /Gy /EHs-c- /GS-	improved from 48.2%: MATCH; fourth and fifth argument are an hkBool by value (with copy constructor) and a separate 0.0f
+00a869a0	100.0	100	11	/O2 /Gy /EHs-c- /GS-	improved from 53.2%: MATCH; the transform is copied by a method call in the constructor body, after the float literal is set

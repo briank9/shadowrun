@@ -1,0 +1,2 @@
+00aadb90	100.0	60	9	/O2 /Gy /EHs-c- /GS-	improved from 38.1%: MATCH; /O2, not /O1; stock pushBack that takes the slot address before the size changes
+00aae0e0	100.0	60	7	/O2 /Gy /EHs-c- /GS-	improved from 57.1%: MATCH; stock fireCollidableAdded with hkArray operator[] by reference

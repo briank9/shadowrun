@@ -1,26 +1,12 @@
-// STATUS: 59.2% (from twin 00abf840)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
-struct RefBase {
-    unsigned short flags;
-    unsigned short ref;
-    RefBase() : ref(1) {}
-};
-struct Sub_00ab0eb0 {
-    void set(void* p); // 0x00ad3210
-};
-__declspec(align(16)) struct Obj_00ab0eb0 : RefBase {
-    virtual void v0();
-    int pad_8;
-    
-    Sub_00ab0eb0 sub;
-    int pad_mid;
-    void* p;
-    char pad_end[0x30 - 0x14 - 4];
-};
+typedef unsigned short U16;
+struct Flag { };
+struct Ref { virtual void v0(); U16 mem, cnt; Ref(Flag) : cnt(1) {} Ref() : cnt(1) {} };
+struct CD : Ref { int user; CD(Flag f) : Ref(f) {} };
+struct Atom { U16 type; void* fn; CD* data; void init(CD* d); Atom(Flag) { init(data); } };
+struct Atoms { Atom b; Atoms(Flag f) : b(f) {} };
+struct hkArray { void* d; int n; unsigned cap; hkArray() : d(0), n(0), cap(0x80000000) {} hkArray(Flag) {} };
+struct Data : CD { Atoms m; hkArray infos; float tau, damp, cfm; void v0(); Data(Flag f) : CD(f), m(f) { m.b.init(this); } };
 // FUNCTION: 00ab0eb0
-void* __cdecl hkBreakableConstraintData_ctor_dtor() {
-    Obj_00ab0eb0 tmp;
-    tmp.sub.set(tmp.p);
-    tmp.sub.set(&tmp);
-    return *(void**)&tmp;
-}
+void* __cdecl getVtbl() { Flag f; __declspec(align(16)) Data x(f); return *(void**)&x; }

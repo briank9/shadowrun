@@ -1,19 +1,9 @@
-// FUNCTION: 0x00a52690
-// STATUS: 94.9%
-// FLAGS: /O2 /Gy /EHsc
-struct hkCapsuleShape {
-    char pad[0x30];
-    float a[4];
-    float b[4];
-    void vf0E(float* out);
-};
-void hkCapsuleShape::vf0E(float* out) {
-    out[0] = a[0] + b[0];
-    out[1] = a[1] + b[1];
-    out[2] = a[2] + b[2];
-    out[3] = a[3] + b[3];
-    out[0] = out[0] * 0.5;
-    out[1] = out[1] * 0.5;
-    out[2] = out[2] * 0.5;
-    out[3] = out[3] * 0.5;
-}
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct V { float x, y, z, w;
+  void setAdd4(const V& a, const V& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  void mul4(float s) { x *= s; y *= s; z *= s; w *= s; } };
+struct Shape { char pad[0x20]; V a, b; void vf0E(V& out); };
+// DOES: [Physics] Writes the middle of the two capsule end points.
+// FUNCTION: 00a52690
+void Shape::vf0E(V& out) { out.setAdd4(a, b); out.mul4(0.5f); }

@@ -1,14 +1,11 @@
-// STATUS: 54.1% - old hacks removed, natural source form; Cast calls _ftol instead of inline x87 control-word save and restore
-// FLAGS: /O2 /Gy
-__int64 QueryCounter();
-double Math_ScaleInt64ToFloat(const __int64* ticks);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE2
+unsigned __int64 QueryCounter();
+double Math_ScaleInt64ToFloat(const __int64* t);
 extern unsigned g_start;
-
+// DOES: [Time] Milliseconds of the performance counter plus the start offset.
 // FUNCTION: 00679630
-unsigned Timer_GetMilliseconds()
-{
-    __int64 ticks = QueryCounter();
-    double seconds = Math_ScaleInt64ToFloat(&ticks);
-    volatile unsigned delta = (unsigned)(seconds * -1000.0);
-    return g_start - delta;
+unsigned Timer_GetMilliseconds() {
+    __int64 t = QueryCounter();
+    return g_start - (unsigned)(Math_ScaleInt64ToFloat(&t) * -1000.0);
 }

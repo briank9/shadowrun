@@ -1,18 +1,12 @@
-// STATUS: PARTIAL 40.3% (72/77b, register allocation diff)
-// FUNCTION: 0x0057dfd0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-struct Item_57dfd0 {
-    char pad[0x40];
-    unsigned int m_key;
-};
-extern "C" void sort_57dfd0(Item_57dfd0** arr, int count) {
-    for (int i = 1; i < count; i++) {
-        Item_57dfd0* cur = arr[i];
-        int j = i;
-        while (j > 0 && arr[j - 1]->m_key > cur->m_key) {
-            arr[j] = arr[j - 1];
-            j--;
-        }
+struct Item { char pad[0x40]; unsigned key; };
+// DOES: [Sort] Insertion sort of an array of pointers by the unsigned key at offset 0x40, smallest first.
+// FUNCTION: 0057dfd0
+void __cdecl sort_57dfd0(Item** arr, int count) {
+    Item* cur; int i, j;
+    for (i = 1; j = i, cur = arr[i], i < count; i++) {
+        while (j > 0 && arr[j - 1]->key > cur->key) { arr[j] = arr[j - 1]; j--; }
         arr[j] = cur;
     }
 }

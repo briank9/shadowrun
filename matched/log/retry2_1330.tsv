@@ -1,0 +1,2 @@
+0074e790	100.0	60	9	/O2 /Gy /arch:SSE2	improved from 39.5%: MATCH; the function has a third argument (compare) that is passed on; elements of four ints
+009bddc0	100.0	60	5	/O2 /Gy (COMPILER 1310)	improved from 51.9%: MATCH; list without tail pointer and count

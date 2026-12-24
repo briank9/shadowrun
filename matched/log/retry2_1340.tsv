@@ -1,0 +1,2 @@
+00aa08a0	100.0	60	2	/O2 /Gy /EHs-c- /GS-	improved from 64.7%: MATCH; static one-time flag, then two plain cdecl calls: the middle call takes one argument, not three; real table names
+00aa08f0	100.0	10	2	/O2 /Gy /EHs-c- /GS-	improved from 64.7%: MATCH; static one-time flag, then two plain cdecl calls: the middle call takes one argument, not three; real table names

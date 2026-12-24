@@ -1,0 +1,2 @@
+00acd140	100.0	900	333	/O2 /Gy /EHs-c- /GS-	improved from 4.6%: MATCH; static noinline function with a stand-in caller; index argument has one more pointer level and is read through a reference, which keeps it on the stack; no knob needed
+00ad23f0	100.0	200	53	/O2 /Gy /EHs-c- /GS-	improved from 80.8%: MATCH; hkBool returned by value; one _ReadWriteBarrier() after the store of 0

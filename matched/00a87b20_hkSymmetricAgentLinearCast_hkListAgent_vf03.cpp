@@ -1,19 +1,7 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
-// hkSymmetricAgentLinearCast<hkListAgent>::vf03 (00a87b20)
-extern float g_f2a7a4;
-struct Wrap {
-  virtual ~Wrap() {}
-  float f;
-  int p;
-};
-extern "C" void __cdecl f_a89910(int a, int b, Wrap* w1, int c, Wrap* w2);
-// FUNCTION: 00a87b20 _hkSymmetricAgentLinearCast_vf03
-extern "C" void __stdcall hkSymmetricAgentLinearCast_vf03(int a, int b, int c, int d) {
-  Wrap w1, w2;
-  w1.f = g_f2a7a4;
-  w1.p = d;
-  w2.f = g_f2a7a4;
-  w2.p = d;
-  f_a89910(a, b, &w1, c, &w2);
-}
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+extern const float kF;
+struct C { virtual void add(); float f; void* p; C(void* q) : p(q) { f = kF; } };
+void __cdecl cast(int a, int b, int c, C* w);
+// FUNCTION: 00a87b20
+void __stdcall vf03(int a, int b, int c, C* d) { C w1(d); C w2(&w1); cast(a, b, c, &w2); }

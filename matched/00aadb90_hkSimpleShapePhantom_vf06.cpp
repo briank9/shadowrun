@@ -1,30 +1,10 @@
-// STATUS: 38.1%
-// FLAGS: /O1 /Gy /MD
-
-struct hkArray {
-    void** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-extern "C" void __cdecl _reserveMore(hkArray* arr, int elemSize);
-
-struct hkSimpleShapePhantom {
-    char m_pad00[0x130];
-    hkArray m_arr;
-
-    int notify(void** item);
-    void vf06(void** item);
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+void __cdecl reserveMore(void* a, int sz);
+typedef void* T;
+struct Arr { T* d; int n; int cap;
+  __forceinline void pushBack(const T& t) { if (n == (cap & 0x3fffffff)) reserveMore(this, 4); T* e = d + n; n++; *e = t; } };
+struct P { char pad[0x130]; Arr arr; int notify(void* c); void vf06(void** c); };
+// DOES: [Physics] Adds a collidable to the phantom when it has a shape and the listeners accept it.
 // FUNCTION: 00aadb90
-void hkSimpleShapePhantom::vf06(void** item) {
-    if (*item) {
-        if (!notify(item)) {
-            if (m_arr.m_size == (m_arr.m_capacityAndFlags & 0x3fffffff)) {
-                _reserveMore(&m_arr, 4);
-            }
-            m_arr.m_data[m_arr.m_size++] = item;
-        }
-    }
-}
+void P::vf06(void** c) { if (*c) { if (notify(c) == 0) arr.pushBack(c); } }

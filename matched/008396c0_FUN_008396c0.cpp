@@ -1,13 +1,10 @@
-// STATUS: 29.1% 12-byte copy/div-by-12 layout differs
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
-struct Elem12 {
-    double a;
-    int b;
-};
-extern void __cdecl Helper_8395f0(Elem12* first, int zero, int count, Elem12 val);
-
+struct E { int a, b, c; };
+void __cdecl AdjustHeap(E* first, int hole, int bottom, E val);
+// DOES: [Sort] Inner part of pop_heap for 12 byte elements: stores the first element at dest and sifts val down from the top.
 // FUNCTION: 008396c0
-void FUN_008396c0(Elem12* first, Elem12* last, Elem12* out, Elem12 val) {
-    *out = *first;
-    Helper_8395f0(first, 0, (int)(last - first), val);
+void __cdecl FUN_008396c0(E* first, E* last, E* dest, E val) {
+    *dest = *first;
+    AdjustHeap(first, 0, (int)(last - first), val);
 }
