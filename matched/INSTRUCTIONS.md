@@ -3717,7 +3717,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - OPEN, matched/scratch/hard_anim2/notes.md: 00b09360 continue from c_diag.cpp; about 23 natural locals are missing (98.9% with dummies).
 
 ## RULES DECIDED ON DEC 23: TIMER ASSEMBLY AND FILLER
-- Inline assembly is allowed ONLY for the Havok timer (the `rdtsc` time stamp), because the original macro was written that way. Nothing else in the file may be assembly. Mark it `// INLINE ASM: Havok timer`. Needed so far: 00bd8470. Functions that already match without it stay as they are.
+- Inline assembly is allowed ONLY for the Havok timer (the `rdtsc` time stamp), because the original macro was written that way. Nothing else in the file may be assembly. Mark it `// INLINE ASM: Havok timer` and write it exactly as in tools/match/asmrule.py (`__asm {`, `rdtsc`, `mov dword ptr [ticks], eax`, `}`, each on its own line, not in a macro); any other form is rejected by the pull request check. Needed so far: 00bd8470. Functions that already match without it stay as they are.
 - Filler (code that emits nothing and only nudges the compiler: unused locals or references, equal-armed branches, self-assigns) is a LAST RESORT: only when natural forms were searched seriously and the filler gives a MATCH, not just a higher score. Use as little as possible and mark every spot `// FILLER: <what it fixes>`, plus one line in the header. If you find a natural form later, replace it (009df4e0, 00b07330, 00968600).
 - Older files with unmarked filler stay valid; add the mark when you edit them.
 
@@ -4226,3 +4226,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Loop over records with a running state pointer: take the byte offset before the inner loop (009f5dd0). hk3AxisSweep bit field: write the loop out with its own locals and use a plain indexOf loop (00b20170; perhaps also 00b20630).
 - 0065c120, best lead: in CanDelta `if (!set) return false; if (!empty) { if (!(ge)) return false; return true; } return false;` puts the later rows into the right registers.
 - OPEN: 005017f0, 00adb4e0, 008cfe30, 004f8da0, 0064a9e0, 0065c120, 00528510, 0088a1f0. See matched/scratch/hard_near2/dec24/notes.md.
+
+## LESSONS: BARELY TRIED GAME FUNCTIONS (Dec 24; 0060ddf0, 0087ba80, 005786f0 -> 100%, no filler)
+- Copy loop with wrong addressing or registers -> group the members copied together into a sub-struct with its own `operator=` (0060ddf0, 47.8 -> 99.1%).
+- One load out of order at the end can depend on how many declarations come before the function: an accessor or `Min` template that the code really uses fixed it, no filler needed.
+- Two pushes from `[eax+ecx+N]` and `[eax+ecx+N+4]` -> pass the field as one `__int64` (00657ba0).
+- A member's address or a zero kept in a register can mean the source repeats a path that the compiler merged, e.g. reset and fail written out twice (00657ba0).
+- `cmp bh,N` on a version number -> take the byte into an `unsigned char` local through an inline getter with a `const unsigned&` parameter (005786f0).
+- Handle lists: a real `std::list` of a one-pointer class, as in 0087b8a0 (0087ba80).
+- Vector members read straight from memory after a call -> the small callee's body must be visible in the file as `__declspec(noinline)` (00865100).
+- OPEN: 007c5cc0, 00865100, 005f55a0, 00999680, 004dd040, 009d0190, 009f5660, 00657ba0; hardly tried: 004c9bd0, 009d7f00. See matched/scratch/hard_fresh1/notes.md.
