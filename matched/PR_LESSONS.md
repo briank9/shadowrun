@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2590: retry2 1785-1845 (12 batches): 13 matches, 5 improved
+
+- A static noinline callee gets its private register convention only when a caller is in the same file. A `__declspec(align(8))` local in the caller switches that convention off (00aa1960).
+- SetCount family: `if (n > cap) { Resize; count = n; return; } count = n; _ReadWriteBarrier();` keeps the early-exit tail separate (005578d0, 00579480, 00557d40).
+- `do { k2 = false; ... } while (k2);` around the code after a loop produces the 16-byte alignment `mov edi,edi` (00562f10).
+- Havok: put vector results in inline hkVector4 helpers (rot, sub, setZero) instead of scalar floats. Frame alignment and store order then follow (00b1ad20, 00a60fd0).
+- x87 functions with a low score: follow the FPU stack by hand first, the draft logic may be wrong. After that `a < b ? a : b` against `a > b ? b : a` selects `test 0x5/jp` or `test 0x41/jne` (00bf05d0).
+- Nested scopes around accessor locals fix stack slot sharing (00a97a90). A separate pointer variable per scan loop fixes registers (00aa2b40).
+- cl 13.10: pushes made long before a call can belong to a later call, so count them against the next `add esp` (009c1ef0). A small `{node, prev}` iterator struct fixes list-loop registers (009a48c0).
+- Write `if (n > 0) __movsd(dst, src, n);` for an inline `rep movsd` with a count test (00aa1f60).
+
 ## PR 2589: retry2 2433,2448,2449,2554,2664,2681,2691,2749: 4 matches, 4 improved
 
 - Where a merged switch tail lands depends on `break` against `return` in the case that shares it. If a shared block sits after the wrong case, change that one case first (0069f550).
