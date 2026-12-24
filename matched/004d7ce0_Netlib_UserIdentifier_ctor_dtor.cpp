@@ -1,8 +1,7 @@
-// STATUS: 99.7% improved from 99.5% (J_(obj) join in LogChannel::Enabled); left: at the rotated loop head the original reloads this ([esp+0x18]) before i ([esp+0x28])
+// STATUS: MATCH
 // NAME: VoiceManager::ProcessMuteList (from its own log text)
 // DOES: [Voice chat] Checks for every remote talker which local players have muted them, and passes the result on to the two network sessions and the talker list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define _SECURE_SCL 0
 #include <map>
 #include <new>
@@ -45,6 +44,7 @@ struct LogObj {
   char fb;
   char pad_c[0x60];
   int f6c;
+  int Threshold() const { return f6c; }
 };
 
 struct LogSlot {
@@ -52,11 +52,12 @@ struct LogSlot {
   int level;
   int pad_8;
   LogSlot(int level, const char* name);
+  int Level() const { return level; }
   bool Enabled() const {
-    LogObj* o = J_(obj);
+    LogObj* o = obj;
     if (o->f9 || o->fa || o->fb) {
-      int threshold = o->f6c;
-      if (level >= threshold) return true;
+      int threshold = o->Threshold();
+      if (Level() >= threshold) return true;
     }
     return false;
   }
@@ -125,6 +126,7 @@ extern Hive g_hive1, g_hive2;  // 0x1940160, 0x193e520
 
 struct LocalTalker {
   bool registered;
+  bool IsRegistered() const { return registered; }
   char pad_1[0x6b];
 };
 
@@ -162,7 +164,7 @@ void VoiceMgr::ProcessMuteList() {
     unsigned previous = it->second;
     unsigned mask = 0;
     for (int j = 0; j < count; ++j) {
-      if (local[j].registered) {
+      if (local[j].IsRegistered()) {
         int muted;
         unsigned result = XUserMuteListQuery(j, xuid, &muted);
         if (result == 0) {
@@ -186,6 +188,7 @@ void VoiceMgr::ProcessMuteList() {
       SyncHiveTransactionBits(&g_hive2, unit, mask);
     }
     previous = (previous & 0xffffff00) | mask;
+    // FILLER: the volatile store keeps the find() iterator and the talker pointer in separate stack slots
     *(volatile unsigned*)&talkers[xuid] = previous;
   }
 }
