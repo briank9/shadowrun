@@ -1,0 +1,1 @@
+00607850	95.7	900	7	default	unchanged: knobs (428 variants), RTM, ctor taking Vec3 by value / Id by value / three floats (floats put start y,z at the original 0x18/0x14 but move x and the frame: 92.5%), float overload for start only (+18 bytes), named start temps: no gain; only stack slots differ

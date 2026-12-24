@@ -1,4 +1,4 @@
-// STATUS: 91.4% 3856 vs 3840 bytes. settings slot (0x4c vs 0x34; Iterator shares it instead of dt), Normalized xmm3/xmm4 load order, write-lock cleanup (mov ebx,1) differ.
+// STATUS: 91.6% 3856 vs 3840 bytes: curve displacement Vec3 at esp+0x88 (orig shares 0x28 with the Normalized results), settings slot (0x4c vs 0x34), Normalized loads y before x, write-lock cleanup (mov ebx,1; lea ecx,[eax+130h]) differ. The pinned d.x store in operator- is a knobs stand-in.
 #include <math.h>
 
 extern const float g_zero, g_one;
@@ -10,7 +10,8 @@ struct Vec3 {
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     Vec3 operator-(const Vec3& b) const {
         Vec3 d;
-        d.x = x-b.x; d.y = y-b.y; d.z = z-b.z;
+        // FILLER: pinned x store (knobs, 91.4 -> 91.6%)
+        { float& q = d.x; q = x-b.x; } d.y = y-b.y; d.z = z-b.z;
         return d;
     }
     Vec3 Offset(const Vec3& v, float d) const {

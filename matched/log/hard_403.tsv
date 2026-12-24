@@ -1,0 +1,1 @@
+00670e00	31.0	900	10	default	unchanged: single-exit if(complete){...} rewrite with hkBool flags (21.8%), separate gap/complete breaks, t local, bool vs hkBool, first loop as inline helper, while form, RTM, zero-to-77 probe per group: 0 stays in ebx in every form; knobs best 35.5% only with filler (volatile head store)

@@ -1,0 +1,1 @@
+0066a800	60.3	1500	22	default	improved from 41.8%: GetCS() result in a named local before Enter() in the log macro stops the three Stop() tails merging (exact size); remaining still enregistered in ebx where the original keeps it in memory and holds the constant 1 in ebx

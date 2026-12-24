@@ -1,0 +1,1 @@
+0077f3f0	24.7	600	3	/O2 /Gy /EHsc /arch:SSE2	unchanged: 16 hack on/off combinations (align(8) entry, non-volatile self, no align(16) on found, non-volatile special) all <= 24.7%; non-volatile self is 100 bytes short (1391 B). Left: this lives only in [esp+0x34] in the original (three callee-saved regs go to actor, state, director under the ebp frame); needs a clean rewrite

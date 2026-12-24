@@ -1,0 +1,1 @@
+00671430	41.9	1000	9	default	unchanged: seq = f->seq local + GetCS() local in the macros gives 86% instruction match (48 rows, was 102) but 31.9% bytes (2 bytes short: this is spilled instead of the log-2 name pointer, tail/head in eax/ecx swapped) - kept in matched/scratch/hard_431_c.cpp; 8 Contains spellings, 625 level-compare forms, Name/seq/const variants, knobs: no gain
