@@ -1,4 +1,5 @@
 // STATUS: 99.5% - own helper copy for the first four quaternions; left: a few commutative operand orders and xmm roles there
+// DOES: [Animation] Combines a pose with a second one: multiplies and renormalizes the bone rotations (eight at a time), and applies the second pose's scale and translation tracks.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
 #include <math.h>

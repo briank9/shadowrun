@@ -4117,3 +4117,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Two more wrappers for the search: a `const T&` identity and a by-value copy.
 - Never run two scripts in the same variant folder: they read each other's .obj files and give false hits.
 - OPEN: 0068bc90 (s5_68b.cpp has the right frame, only scratch registers from row 322 on), 0069dd10, 0069da20, 00691400, 00636250, 005e3f10, see matched/scratch/hard_last/notes.md.
+
+## OPEN: LARGE NEAR-MATCHES (Dec 24; 009316c0 -> 100%, no filler; 0096eca0 97.0%)
+- 006cfed0: matched/scratch/hard_large/sq_best2.cpp is one `addsd` off in the sum for `m[3][0]` (original `c += (a+b); d += c`). 696 groupings and 2,400 accessor mixes tried.
+- A `NodeCount()` getter in the loop fixed the loop counter of 0096eca0. 006cdf00 and 004c4340: the wide searches (gq.py) never ran. Rest in matched/scratch/hard_large/notes.md.

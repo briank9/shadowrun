@@ -1,4 +1,4 @@
-// STATUS: 96.8% 16 instructions left: y factor roles in the rotated move vector (products of the local matrix), one x * inv role in the inlined normalize, load order of two rotation x reads
+// STATUS: 97.0% left: y factor roles in the rotated move vector (its extra spill shifts the low stack slots by 4), one x * inv role in the inlined normalize, load order of two rotation x reads
 // DOES: [Animation] Applies one evaluated animation frame to an actor: bone positions and rotations go to the output pose, attached nodes get their matrices and weights, root motion sets the actor's movement or its position and angles, and the frame's events and weight channels are passed on.
 // NAME: AnimatedActor::ApplyPose (own name)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -303,6 +303,7 @@ struct AnimatedActor : AnimatedActorBase {
     Vec3 displacement;
     Handle<void>* CurrentSlot();
     int BoneCount() const { return boneCount; }
+    int NodeCount() const { return nodeCount; }
     int Mode() const { return mode; }
     void PostEvent(AttachedNode*);
     void OnRight();
@@ -345,7 +346,7 @@ void AnimatedActor::ApplyPose(AnimFrameData* frame) {
     AttachedNode* b = left.Resolve();
     a->SetWeight(weights[r->right]);
     b->SetWeight(weights[r->left]);
-    for (int i = 0; i < nodeCount; ++i) {
+    for (int i = 0; i < NodeCount(); ++i) {
         AttachedNode* n = nodes[i];
         if (n == a && (a->weight < 1.f || disabled)) continue;
         if (n == b && (b->weight < 1.f || disabled)) continue;
