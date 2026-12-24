@@ -4,6 +4,24 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2657: hard: 00a73d70 to 80%, 00bf5d30 and 00af6b00 raised
+
+- **Mask collected in the last flag (00a73d70):** `xor eax,eax / or eax,ecx / or eax,esi / or eax,edi`, where the last-set flag collects the others, came from `int mx=..; my=..; mz=..; mw=..; m_mask = mw|mz|my|mx;`. The stock `(x<=a.x?8:0)|...` form collects into the first flag instead.
+- **x87 dot rows:** swapping the operands of a multiply changes nothing, but reordering the terms of the sum does change the schedule. Row 2 needed `t(1,2)*v1 + t(2,2)*v2 + t(0,2)*v0` (216 orders tried).
+- **When only the length is off:** run knobs.py join knobs once the instruction-aligned score is about 99% and only the length differs. Knobs on an inline accessor and on one inverse-pos local took 00a73d70 from 4 bytes long to exact (23% → 80%).
+- **Temps in the 6x6 multiply (00bf5d30):** a `hkVector8 tmp` split into two `hkVector4` locals in the inline 6x6 multiply cut the differing instructions from 338 to 312.
+- **Keep the compiler (00bf5d30):** this file needs RTM. SP1 gives 24% and RTM+/arch:SSE gives 8%.
+
+## PR 2656: Improve 5 large functions (6 hard batches and follow-ups)
+
+- A function-wide flag stays in memory instead of `bl` when the same bool also holds an earlier result (007d75c0).
+- `operator+` that reads its left side through a getter (`X() + o.x`) sets the load order of the first sum (007d75c0).
+- MOPP property cases: read the value before `commands += 2` and store it after; this fixes the register rotation (00b353f0).
+- A named column, `hkVector4& c1 = out.getColumn(1)`, used for perpendicular, normalize and cross, takes stock buildOrthonormal under RTM from 97.9 to 98.9 without filler (00a99380).
+- The original rebuilds `data + offset` in each section -> write `reference[t]` there instead of holding one reference (00a459e0).
+- Large functions with a wrong frame size: rank candidates by wrong instructions with stack slots masked (longest common subsequence), not by the byte score.
+- 00626b60: a copy loop `for (i < 4) m_vec(i) = q(i)` in place of `m_vec = q` cut the wrong instructions of the quaternion product from 168 to 130.
+
 ## PR 2655: Improve 00964f70 to 99.3%, correct 004ffb60 (3 hard batches and follow-ups)
 
 - Where a local copy is taken decides where its spill store goes: reading `motion.x` and `motion.z` directly in the blends and copying them afterwards gave 90.9 -> 99.3 (00964f70).
