@@ -1,6 +1,6 @@
-// FUNCTION: 0x00b47430
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// FUNCTION: 00b47430
 struct Fixup {
     int offset;
     int a;
@@ -11,6 +11,7 @@ struct SectionHeader {
     char pad[0x1c];
     int start;
     int end;
+    int size() const { return end - start; }
     char pad2[0x0c]; // total 0x30
 };
 
@@ -20,7 +21,7 @@ struct SectionInfo {
 };
 
 struct hkPackfileFixup {
-    char pad[0x18];
+    char pad[0x14];
     SectionInfo* m_info;     // 0x18
     SectionHeader* m_headers; // 0x1c
     char** m_buffers;        // 0x20
@@ -33,15 +34,12 @@ struct hkPackfileFixup {
 
 int hkPackfileFixup::fixupAll() {
     for (int s = 0; s < m_info->count; ++s) {
-        char* buf = m_buffers[s];
-        if (buf != 0) {
+        if (m_buffers[s] != 0) {
+            char* buf = m_buffers[s];
             SectionHeader* h = &m_headers[s];
-            int n = (h->end - h->start) / 4;
-            for (int i = 0; i < n; i += 3) {
-                Fixup* f = (Fixup*)(buf + h->start + i * 4);
-                if (f->offset != -1) {
-                    *(int*)(buf + f->offset) = resolve(f->a, f->b);
-                }
+            int* p = (int*)(buf + h->start);
+            for (int i = 0; i < h->size() / 4; i += 3) {
+                int off = p[i]; if (off != -1) { int a = p[i + 1]; int b = p[i + 2]; *(int*)(buf + off) = resolve(a, b); }
             }
         }
     }

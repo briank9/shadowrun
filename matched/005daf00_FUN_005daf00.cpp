@@ -1,4 +1,7 @@
-// STATUS: 27.8% (from twin 005dafd0)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Computes the world position of the corner of a grid area from its three indices, the cell size and the bounds of the map unit.
+// FUNCTION: 005daf00
 struct Vec3 { float x, y, z; };
 struct Node74 {
     void GetBounds(Vec3* mx, Vec3* mn);
@@ -14,22 +17,16 @@ struct Grid {
     int f4;
     float cellH;
     float cellW;
-    void ComputeCellBounds(int ix, int iy, int iz, Vec3* out);
+    void ComputeCellCorner(int ix, int iy, int iz, Vec3* out);
 };
 
-// FUNCTION: 005daf00
-void Grid::ComputeCellBounds(int ix, int iy, int iz, Vec3* out)
+void Grid::ComputeCellCorner(int ix, int iy, int iz, Vec3* out)
 {
     Vec3 mn, mx;
     g_game->world->tbl->nodes[node].GetBounds(&mx, &mn);
-    float w = cellW;
-    float x = ix * w * 16.0 + mn.x;
-    float y = iy * cellH + mn.y;
-    float z = iz * w * 16.0 + mn.z;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-    out->x = cellW * 4.0 * 4.0 * 0.5 + x;
-    out->y = cellH * 0.5 + y;
-    out->z = cellW * 4.0 * 4.0 * 0.5 + z;
+    Vec3 t;
+    t.x = (float)ix * cellW * 16.0 + mn.x;
+    t.y = (float)iy * cellH + mn.y;
+    t.z = (float)iz * cellW * 16.0 + mn.z;
+    out->x = t.x; out->y = t.y; out->z = t.z;
 }

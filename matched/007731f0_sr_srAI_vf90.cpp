@@ -1,4 +1,7 @@
-// STATUS: 65.7% only the heap-global load/throw temp use ecx/edx in the original (eax/ecx ours); same in 6 unmatched sisters (LTCG?)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Creates the task object for an entity, unless the entity is of a certain type and holds no item.
+// FUNCTION: 007731f0
 // sr::srAI::vf90: unless the entity is of type g_type with no item, create a 0x520-byte task(this, e).
 namespace std {
 class exception {
@@ -45,10 +48,8 @@ struct srAI {
 };
 }
 
-// FUNCTION: 007731f0
 Task* sr::srAI::vf90(Ent* e)
 {
-  unsigned g = g_type;
-  if (e->type->IsA(g) && !e->items.Get()) return 0;
+  if (e->type->IsA(g_type) && !e->items.Get()) return 0;
   return new Task(this, e);
 }

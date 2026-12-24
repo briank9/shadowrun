@@ -1,5 +1,6 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// FUNCTION: 00b6de00
 // hkVehicleDefaultSuspension::vf02 (00b6de00)
 struct Motion {
   float getInvMass();
@@ -7,6 +8,7 @@ struct Motion {
 struct Body {
   char pad[0xa0];
   Motion m_motion;
+  Motion* getMotion() { return &m_motion; }
 };
 struct Data {
   char pad[0x20];
@@ -41,26 +43,22 @@ struct hkVehicleDefaultSuspension {
   HardPoint* m_hardPoints;
   int pad2[2];
   WheelParams* m_wheelParams;
-  void vf02(void*, VehicleInstance* inst, WheelInfo* wheels, float* out) {
-    float invMass = inst->m_entity->m_motion.getInvMass();
+  void vf02(void*, VehicleInstance* inst, WheelInfo* wheels, float* out);
+};
+void hkVehicleDefaultSuspension::vf02(void*, VehicleInstance* inst, WheelInfo* wheels, float* out) {
+    Body* c = inst->m_entity; float invMass = c->getMotion()->getInvMass();
     Data* data = inst->m_data;
     for (int i = 0; i < data->m_numWheels; ++i) {
-      WheelInfo& w = wheels[i];
-      if (w.m_contact != 0) {
-        WheelParams& p = m_wheelParams[i];
-        float lenDiff = m_hardPoints[i].m_restLength - w.m_clippedInvContactDot;
-        float kTerm = lenDiff * p.m_strength * w.m_suspensionForce;
-        float v = w.m_suspensionRelativeVelocity;
-        float damp = (v < 0.0f) ? p.m_dampingCompression : p.m_dampingRelaxation;
+      
+      if (wheels[i].m_contact != 0) {
+        const HardPoint& hp = m_hardPoints[i];  float lenDiff = hp.m_restLength - wheels[i].m_clippedInvContactDot;
+        float kTerm = lenDiff * m_wheelParams[i].m_strength * wheels[i].m_suspensionForce;
+        float v = wheels[i].m_suspensionRelativeVelocity;
+        float damp = (v < 0.0f) ? m_wheelParams[i].m_dampingCompression : m_wheelParams[i].m_dampingRelaxation;
         float total = kTerm - damp * v;
         out[i] = total * invMass;
       } else {
         out[i] = 0.0f;
       }
     }
-  }
-};
-// FUNCTION: 00b6de00 ?vf02@hkVehicleDefaultSuspension@@QAEXPAXPAUVehicleInstance@@PAUWheelInfo@@PAM@Z
-void fn(hkVehicleDefaultSuspension* s, void* a, VehicleInstance* i, WheelInfo* w, float* o) {
-  s->vf02(a, i, w, o);
 }

@@ -1,0 +1,2 @@
+005daf00	100.0	972	81	/O2 /Gy /EHsc /arch:SSE2	improved from 27.8%: result filled into a local vector and copied with three plain member stores. Seconds are an estimate; compiles is the counted number of variants.
+00b511d0	100.0	10	0	/O2 /Gy /GS-	unchanged: already MATCH

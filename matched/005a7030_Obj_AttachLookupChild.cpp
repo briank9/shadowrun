@@ -1,5 +1,7 @@
-// STATUS: 39.3% Resolve null path threaded and list this kept in ebx (original re-leas it, keeps new node in ebp); likely LTCG
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Attaches a child object to a parent: adds the id of the child to the list of the parent, links the two objects and copies a flag from the source.
+// FUNCTION: 005a7030
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
@@ -64,24 +66,14 @@ struct Ent {
 struct HandleEntry { Ent* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Ent* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Ent* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
+__forceinline Ent* Resolve(const unsigned& h0) {
+  volatile HandleEntry* q = &g_HandleTable[h0 & 0xffff]; Ent* o = q->obj; unsigned t = q->tag; volatile HandleEntry e; e.obj = o; unsigned hh = h0; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return e.obj; return 0;
 }
-
 struct Src { char pad[0x63]; char flag; };
 
-// FUNCTION: 005a7030
 bool Obj_AttachLookupChild(Src* src, Ent* child, Ent* parent) {
-  Ent* c = Resolve(&g_HandleTable[child->handle & 0xffff], child->handle);
-  parent->children.push_back(c ? c->field4 : 0);
+  Ent* c = Resolve(child->handle);
+  List& l = parent->children; int id; if (c) id = c->field4; else id = 0; l.push_back(id);
   parent->AddChild(c);
   c->SetParent(parent);
   c->flag = src->flag;

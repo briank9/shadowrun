@@ -1,5 +1,8 @@
-// STATUS: 46.7% logic/branches identical; original spills (float)p[1] to the dead arg slot before storing v.x (likely LTCG-inlined D3DXVECTOR3 ctor arg temps), shifting a/b/v stack slots
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [HUD] Tests whether a query point lies inside the rectangle of an object, after moving the point into the space of the object.
+// NOTE: fy is volatile so that the second coordinate is stored to its own stack slot before the vector is filled, as in the original.
+// FUNCTION: 00b89730
 struct D3DXVECTOR3 { float x, y, z; D3DXVECTOR3() {} D3DXVECTOR3(float a, float b, float c) { x = a; y = b; z = c; } };
 struct D3DXVECTOR2 { float x, y; D3DXVECTOR2(float a, float b) { x = a; y = b; } };
 struct D3DXMATRIX { float m[16]; };
@@ -19,7 +22,6 @@ struct VisObj {
     int TestBox(Query* q);
 };
 
-// FUNCTION: 00b89730
 int VisObj::TestBox(Query* q)
 {
     float a, b;
@@ -31,8 +33,9 @@ int VisObj::TestBox(Query* q)
         D3DXMATRIX inv;
         D3DXMatrixInverse(&inv, 0, &world);
         D3DXVECTOR3 v;
-        v.y = (float)p[1];
+        volatile float fy = (float)p[1];
         v.x = (float)p[0];
+        v.y = fy;
         v.z = 0.0f;
         D3DXVec3TransformCoord(&v, &v, &inv);
         if (v.x >= -1.0f && v.x <= a + 1.0f && v.y >= -1.0f && v.y <= b + 1.0f) {

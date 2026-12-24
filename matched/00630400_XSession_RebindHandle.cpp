@@ -1,7 +1,12 @@
-// STATUS: 91.3%
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Reads the achievement list of the selected user into a newly allocated buffer, if that user slot is active.
+// NOTE: J_ (x ? x : x) on the active flag makes no code; it only fixes the register order after the test.
+// FUNCTION: 00630400
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(HANDLE h);
 // XUserCreateAchievementEnumerator
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct XUID8 { unsigned __int64 v; };
 extern "C" unsigned long __stdcall Ordinal_5280(unsigned long, unsigned long, unsigned __int64,
                                                 unsigned long, unsigned long, unsigned long, unsigned long*, HANDLE*);
@@ -38,11 +43,10 @@ struct XSession {
     void RebindHandle();
 };
 
-// FUNCTION: 00630400
 void XSession::RebindHandle() {
     int i = idx;
     flag = 1;
-    if (IsActive(i)) {
+    if (J_(IsActive(i))) {
         SessEntry* const& e = &entries[i];
         unsigned long size = 0;
         XUID8 xuid = e->xuid;

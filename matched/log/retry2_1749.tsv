@@ -1,0 +1,2 @@
+00b3ec30	59.4	60	1	/O2 /Gy /QIfist	unchanged: the original has inline assembly hkToIntFast (fistp dword), so no variants. Seconds are an estimate; compiles is the counted number of variants.
+00455770	100.0	10	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

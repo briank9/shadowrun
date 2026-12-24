@@ -1,7 +1,7 @@
 // STATUS: 46.6% EH guard and register allocation differ; holder/iterator slots match, g lives in esi instead of edi
 // FLAGS: /O2 /Gy /EHsc
-// List_ForEachFilteredRemove: lock a global list owner, walk its nodes. Nodes that fail the map check are
-// erased; the others get their virtual slot 7 called and the walk moves on.
+// List_ForEachFilteredRemove: lock a global set owner and walk its nodes. Entries that fail the map check are
+// skipped; the others get their virtual slot 7 called and are erased (0x560be0 is std::_Tree::erase, 0x560110 is _Inc).
 struct Obj {
   virtual void f0();
   virtual void f1();

@@ -1,0 +1,3 @@
+0099bf90	100.0	1788	149	/O2 /Gy	improved from 18.5%: Wwise list walk with an iterator struct {item, previous}, it = list.Erase(it), item copied to a local. Seconds are an estimate; compiles is the counted number of variants.
+009bd7f0	100.0	10	0	/O2 /Gy	unchanged: already MATCH
+00470550	100.0	10	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

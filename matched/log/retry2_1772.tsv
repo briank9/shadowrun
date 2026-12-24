@@ -1,0 +1,2 @@
+00630400	100.0	852	71	/O2 /Gy /EHsc /arch:SSE2	improved from 91.3%: J_ (x ? x : x, no code) on the result of the active test fixes all registers after it. Seconds are an estimate; compiles is the counted number of variants.
+00b6de00	100.0	1224	102	/O2 /Gy /EHsc	improved from 14.9%: body rewritten; wheels[i] and m_wheelParams[i] used directly in the loop, without references, so the order of first use sets the induction pointers. Seconds are an estimate; compiles is the counted number of variants.

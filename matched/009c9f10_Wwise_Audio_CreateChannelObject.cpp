@@ -1,7 +1,7 @@
-// STATUS: 94.2%
-// FUNCTION: 0x009c9f10
-// COMPILER: 1310
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// FUNCTION: 009c9f10
+// COMPILER: 1310
 
 namespace AK {
 namespace MemoryMgr {
@@ -28,14 +28,14 @@ struct BaseObj {
 };
 
 struct ChannelObj : BaseObj {
-    unsigned int m_0c;
+    struct W { unsigned int v; W() : v(0) {} W& operator=(unsigned a) { v = a; return *this; } } m_0c;
     Sub10 m_sub10;
     unsigned int m_44;
     unsigned int m_48;
     unsigned char pad4C[0x28];
     unsigned int m_74;
 
-    ChannelObj() : m_0c(0), m_44(0), m_48(0), m_74(0) {
+    ChannelObj() : m_44(0), m_48(0), m_74(0) {
         *(unsigned int*)((unsigned char*)this + 0x24) = 0;
     }
 

@@ -1,7 +1,10 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: 99.5% (6.1% -> 99.5%)
+// FLAGS: /O2 /Gy /GS-
+// NOTE: J_ (x ? x : x) makes no code; it only keeps the matrix base and the row pointer in separate registers.
+// FUNCTION: 00abea80
 // hkCachingShapePhantom::vf06 (00abea80)
 extern "C" void __cdecl f_a4dc60(void* arr, int elemSize);
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Collidable;
 extern "C" int __cdecl f_aae0e0(Collidable* c);
 struct Entry {
@@ -12,18 +15,21 @@ struct hkArray {
   Entry* m_data;
   int m_size;
   int m_capacityAndFlags;
+  __forceinline Entry& expandOne() { if (m_size == (m_capacityAndFlags & 0x3fffffff)) f_a4dc60(this, 8); return m_data[m_size++]; }
 };
 struct Dispatch {
+  typedef void* (__cdecl* CreateFn)(void* a, Collidable* b, void* env, void* c);
   char pad0[0x194];
+  void* pool() { return (char*)this + 0x1b3c; }
+  CreateFn fn(int a, int b) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; }
   unsigned char m_matrix[32][32];
   char pad1[0x400];
-  typedef void* (__cdecl* CreateFn)(void* a, Collidable* b, void* env, void* c);
   struct AgentEntry {
     CreateFn create;
     char pad[0x10];
   } m_agents[1];
 };
-struct ProcessInput {
+struct __declspec(align(16)) ProcessInput {
   Dispatch* m_dispatcher;
   char pad0[0xc];
   unsigned char m_10;
@@ -49,21 +55,18 @@ struct hkCachingShapePhantom {
   Collidable m_collidable;
   char pad2[0x11c];
   hkArray m_130;
-  void vf06(Collidable* other) {
-    if (!other->m_shape) return;
-    if (f_aae0e0(other)) return;
-    if (m_130.m_size == (m_130.m_capacityAndFlags & 0x3fffffff)) {
-      f_a4dc60(&m_130, 8);
-    }
-    Entry* e = &m_130.m_data[m_130.m_size++];
-    ProcessInput input = *m_world->m_68;
-    Dispatch* d = input.m_dispatcher;
-    input.m_30 = (char*)d + 0x1b3c;
-    input.m_10 = 0;
-    unsigned char idx = d->m_matrix[m_collidable.m_shape->m_type][other->m_shape->m_type];
-    e->agent = d->m_agents[idx].create(&m_collidable, other, &input, 0);
-    e->body = other;
-  }
+  int skip(Collidable* c);
+  void vf06(Collidable* other);
 };
-// FUNCTION: 00abea80 ?vf06@hkCachingShapePhantom@@QAEXPAUCollidable@@@Z
-void fn(hkCachingShapePhantom* p, Collidable* o) { p->vf06(o); }
+void hkCachingShapePhantom::vf06(Collidable* other) {
+  if (!other->m_shape) return;
+  if (skip(other)) return;
+  Entry& e = m_130.expandOne();
+  ProcessInput input = *m_world->m_68;
+  Shape* s2 = other->m_shape;
+  input.m_30 = input.m_dispatcher->pool();
+  input.m_10 = 0;
+  Dispatch::CreateFn f = input.m_dispatcher->fn(m_collidable.m_shape->m_type, s2->m_type);
+  e.agent = f(&m_collidable, other, &input, 0);
+  e.body = other;
+}
