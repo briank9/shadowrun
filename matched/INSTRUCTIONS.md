@@ -4384,6 +4384,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 006a60f0 (98.7 -> 100%): its bytes are the same as in the matched 006a5c30. Before any search, look for a matched function with the same code (tools/match/twins.py).
 - 00980ca0 (97.3 -> 99.7%): body of 007a9780 visible as noinline.
 - A `(double)` cast on a float product, or a named reference for one result, that only sets the operand order is filler: label it.
+- Put callee bodies in one at a time, also those not next to the wrong instruction. One that should not be visible costs many rows at once, so the test is clear. `callees.py ADDR` in matched/scratch/hard_last3 lists each callee with its matched file.
+- Trivial getters in inlined checks: try them in pairs. In 004d7ce0 one group fixed the order but broke two other rows until the second group was added.
+- To find a cause, cut two functions with the same loop down until their orders differ, then swap parts between them.
+- Open after thousands of variants (matched/scratch/hard_last3/notes.md): 005e3f10 (loop 1 reloads z then x, loop 2 x then z), 00559370, 005017f0 (a volatile read fixes the order but the frame grows by 4), 00611860, 006c87f0, 00896190, 0064b600.
 
 ## LESSONS: LARGE GAME FUNCTIONS, SECOND GROUP (Dec 24; 008feca0 -> 100% with 1 filler, 00884ba0 -> 100% with 4, 005e5ca0 97.6 -> 98.2%, 007c1570 71.2 -> 75.7%, 00405aa0 72.4 -> 74.3%, 00979dd0 47.4 -> 52.1%)
 - A whole range of slots off by 8 or 16: look for a wrong object size (00405aa0: PCNetworkManager is 8 bytes smaller) or a missing inline helper (00979dd0: the animation sampling).
