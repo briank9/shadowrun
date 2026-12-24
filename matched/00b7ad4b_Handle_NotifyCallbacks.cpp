@@ -1,4 +1,4 @@
-// STATUS: 92.3% only the handle-lookup temp registers differ (obj in esi vs edx, page in edx vs esi)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -11,19 +11,20 @@ struct TreeNode { char pad[0xc]; Res* res; };
 struct HEntry { unsigned short tag; unsigned char flags; char pad; TreeNode* obj; int x; };
 
 extern unsigned g_handleCount;
-extern HEntry* volatile g_handlePages[];
+extern HEntry* g_handlePages[];
 extern HookFn g_notifyHook;
 
 int __stdcall Query_ResourceStatus(int id);
 
+// The page table is indexed again for every field; a local entry pointer folds the page load into the add.
 static __forceinline TreeNode* Lookup(unsigned k) {
   TreeNode* n = 0;
   if (k != 0) {
     unsigned idx = k & 0xffff;
     if (idx < g_handleCount) {
-      HEntry* page = g_handlePages[idx >> 9]; HEntry* e = page + (idx & 0x1ff);
-      if ((e->flags & 1) && e->tag == (unsigned short)(k >> 16))
-        n = e->obj;
+      if ((g_handlePages[idx >> 9][idx & 0x1ff].flags & 1) &&
+          g_handlePages[idx >> 9][idx & 0x1ff].tag == (unsigned short)(k >> 16))
+        n = g_handlePages[idx >> 9][idx & 0x1ff].obj;
     }
   }
   return n;

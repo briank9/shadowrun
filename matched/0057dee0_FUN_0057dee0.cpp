@@ -1,11 +1,11 @@
-// STATUS: 14.1% loop/regalloc differs
+// STATUS: 25.9% only the loop head differs: the original reloads hi at the top of the loop (jumped over on entry), ours at the end of the body
 // FUNCTION: 0057dee0
 struct Item_57DE {
     char pad00[0x84];
     unsigned int m_key;
 };
 
-void __cdecl FUN_0057dee0(Item_57DE** arr, int lo, int hi) {
+int __cdecl FUN_0057dee0(Item_57DE** arr, int lo, int hi) {
     Item_57DE* pivot = arr[lo];
     Item_57DE** leftSlot = &arr[lo];
     int i = lo;
@@ -24,4 +24,5 @@ void __cdecl FUN_0057dee0(Item_57DE** arr, int lo, int hi) {
     }
     *leftSlot = arr[j];
     arr[j] = pivot;
+    return j;
 }

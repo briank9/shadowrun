@@ -1,22 +1,30 @@
-// STATUS: 29.6% partial (NOFILE -> 29.6%; COMPILER 1310)
-// FUNCTION: 0x009e0e70
+// STATUS: 69.8% (everything but the float to int rounding, see NOTE)
+// DOES: [Audio] Gets a gain in decibel from the parameter node (under its lock) and converts it to a linear factor by interpolating in a table with 1 dB steps.
+// FUNCTION: 009e0e70
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE2
-extern const float g_f65c48[];
-struct Audio_009e0e70 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
-    virtual void v10(); virtual void v14(); virtual void v18();
-    char pad[0x24 - 4];
-    float DbToLinear();
+// FLAGS: /O2 /Gy /arch:SSE
+extern const float g_dBToLin_a[]; // 0xf65c48
+// NOTE: the original rounds with fistp, which cl 13.10 with /arch:SSE only emits from inline assembly; the helper below uses the magic number addition with the same rounding (nearest) instead.
+static __forceinline int RoundSub(float f) { union { double f; int i; } u; u.f = (double)(f - 0.5f) + 6755399441055744.0; return u.i; }
+
+static __forceinline float ToLin(float db) { if (db <= -96.3f) return 0.0f; if (db >= 0.0f) return 1.0f; db += 97.0f; unsigned int i = RoundSub(db); float fr = db - (float)i; return (1.0f - fr) * g_dBToLin_a[i] + fr * g_dBToLin_a[i + 1]; }
+
+struct ParamNode {
+    virtual void v0() = 0;
+    virtual void v1() = 0;
+    virtual void v2() = 0;
+    virtual void v3() = 0;
+    virtual void v4() = 0;
+    virtual void Lock() = 0;
+    virtual void Unlock() = 0;
+    char pad04[0x18];
+    float m_fGainDb; // 0x1c
+    float GetLinearGain();
 };
-float Audio_009e0e70::DbToLinear() {
-    v14();
-    float db = *(float*)((char*)this + 0x1c);
-    v18();
-    if (db <= -96.3f) return 0.0f;
-    if (db >= 0.0f) return 1.0f;
-    float f = db + 97.0f;
-    unsigned int idx = (unsigned int)f;
-    float frac = f - (float)idx;
-    return frac * g_f65c48[idx + 1] + (1.0f - frac) * g_f65c48[idx];
+
+float ParamNode::GetLinearGain() {
+    Lock();
+    float db = m_fGainDb;
+    Unlock();
+    return ToLin(db);
 }

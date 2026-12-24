@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0098d840
@@ -42,19 +43,8 @@ int __cdecl Init(AkInitSettings* in_pSettings, AkPlatformInitSettings* in_pPlatf
     int res = 2;
     if (!g_bInit) {
         if (Audio_CreateMemoryPools() == 1) {
-            res = Init_CreateSubsystemChain(in_pSettings);
-            if (res == 1) {
-                res = Audio_EnsureInitState(in_pPlatformSettings);
-                if (res == 1) {
-                    g_bInit = true;
-                    return res;
-                }
-            }
-            Term();
-        }
-        if (!g_bInit) {
-            AudioPools_Destroy();
-        }
+res = Init_CreateSubsystemChain(in_pSettings); if (res == 1) { res = Audio_EnsureInitState(in_pPlatformSettings); } if (res != 1) Term(); else g_bInit = true; }
+        if (!g_bInit) AudioPools_Destroy();
     }
     return res;
 }

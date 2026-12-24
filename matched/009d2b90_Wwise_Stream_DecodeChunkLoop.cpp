@@ -1,4 +1,5 @@
-// STATUS: 74.5% 612/612B exact size; identical instructions, two early-return blocks before epilogue
+// STATUS: MATCH
+// DOES: [Audio] Gets the next buffer of a pitched voice: reads source chunks, resamples them into the output buffer until it is full or the source ends, then hands the buffer over.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -104,32 +105,17 @@ int StreamLoop::Stream_DecodeChunkLoop(BufDesc* pOut)
     m_dec.SetSmoothing((float)m_68->m_08);
     u32 overrideFrames = m_6c->v20_GetFrames();
     int res;
-
-    do
-    {
+    do {
         if (m_chunk.m_06 == 0)
         {
-            if (m_70)
-            {
-                pOut->m_06 = 0;
-                return 0x11;
-            }
-            m_chunk.m_08 = 0x400;
-            int r = m_src->GetBuf(&m_chunk);
-            if (r != 0x2d)
-            {
-                if (r != 0x11)
-                    return r;
-                m_70 = 1;
-            }
+            if (m_70) { pOut->m_06 = 0; return 0x11; } m_chunk.m_08 = 0x400; int r = m_src->GetBuf(&m_chunk); if (r != 0x2d) { if (r != 0x11) return r; m_70 = 1; }
         }
 
         if (!m_buf.m_pData)
         {
             void* p = AllocPages(m_chunk.m_04);
             m_buf.m_pData = p;
-            if (!p)
-                return 0x34;
+            if (!p) return 0x34;
             m_buf.m_04 = m_chunk.m_04;
             m_buf.m_06 = 0;
             m_buf.m_08 = (u16)aligned;
@@ -174,7 +160,6 @@ int StreamLoop::Stream_DecodeChunkLoop(BufDesc* pOut)
             if (m_70 == 1)
             {
                 res = 0x11;
-                break;
             }
         }
     } while (res == 0x2b);
@@ -188,8 +173,6 @@ int StreamLoop::Stream_DecodeChunkLoop(BufDesc* pOut)
     pOut->m_meta = m_buf.m_meta;
     Grid_ZeroCells(pOut);
 
-    if (overrideFrames != 0xffffffff && res == 0x2d)
-        res = 0x11;
-
+    if (overrideFrames != 0xffffffff && res == 0x2d) res = 0x11;
     return res;
 }

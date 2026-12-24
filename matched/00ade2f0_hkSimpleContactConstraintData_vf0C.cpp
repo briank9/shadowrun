@@ -1,5 +1,7 @@
+// STATUS: MATCH
+// NOTE: the "m_data ? m_data : 0" in getData is a no-code knob; it only changes which register the first load uses.
 // FUNCTION: 00ade2f0
-// FLAGS: /O2 /Gy /EHsc /MD
+// FLAGS: /O2 /Gy
 
 struct NodeADE {
     unsigned short m_type;
@@ -19,27 +21,16 @@ struct DataADE {
 struct hkSimpleContactConstraintData {
     unsigned char m_pad[0x24];
     DataADE* m_data;
+    __forceinline DataADE* getData() { return m_data ? m_data : 0; }
 
     void vf0C(void* a, float b, void* c, void* d, void* e, void* f);
 };
 
 void hkSimpleContactConstraintData::vf0C(void* a, float b, void* c, void* d, void* e, void* f)
 {
-    NodeADE* n = m_data->m_head;
-    if (n != 0) {
-        while (n->m_type >= 0x17) {
-            switch (n->m_type) {
-            case 0x17:
-                n->fn17(a, b, c, d, e, f);
-                break;
-            case 0x18:
-                n->fn18(a, b, c, d, e, f);
-                break;
-            case 0x1a:
-                n->fn1A(a, b, c, d, e, f);
-                break;
-            }
-            n = n->m_next;
-        }
-    }
+    NodeADE* n = getData()->m_head;
+    if (n != 0) { while (n->m_type >= 0x17) {
+        switch (n->m_type) { case 0x17: n->fn17(a, b, c, d, e, f); break; case 0x18: n->fn18(a, b, c, d, e, f); break; case 0x1a: n->fn1A(a, b, c, d, e, f); break; }
+        n = n->m_next;
+    } }
 }
