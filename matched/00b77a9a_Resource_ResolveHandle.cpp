@@ -1,6 +1,6 @@
-// STATUS: 89.7% (47.3% -> 89.7%)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
-// NOTE: J_ (x ? x : x) on the page pointer makes no code; it only keeps the page load as a separate instruction.
+// FILLER: J_ (x ? x : x) on the page pointer and the equal-armed barrier branch on h make no code; they keep the page load separate and pick ecx for the handle.
 // FUNCTION: 00b77a9a
 // Resource_ResolveHandle: register-ABI static helper (index in eax, out handle in ebx).
 // Looks the handle up in the paged handle table, then walks the object's range list (and the
@@ -40,7 +40,7 @@ static __declspec(noinline) int __stdcall Resource_ResolveHandle(HXUIOBJ h, char
   if (v != 0) {
     unsigned idx = v & 0xffff;
     if (idx < g_handleCount) {
-      HEntry* e = &J_(g_handlePages[idx >> 9])[idx & 0x1ff];
+      HEntry* e = &J_(g_handlePages[idx >> 9])[idx & 0x1ff]; // FILLER: see the header
       if ((e->flags & 1) && e->tag == (unsigned short)(v >> 16))
         o = e->obj;
     }
@@ -51,7 +51,7 @@ static __declspec(noinline) int __stdcall Resource_ResolveHandle(HXUIOBJ h, char
   while (r != 0) {
     if (index >= r->first && index < r->first + r->count) {
       *outRec = r->records + (index - r->first) * 0x34;
-      *outH = h;
+      *outH = h; if ((int)(h) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); 
       return 0;
     }
     r = r->next;
