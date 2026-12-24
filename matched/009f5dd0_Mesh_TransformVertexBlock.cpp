@@ -1,4 +1,4 @@
-// STATUS: 94.9% map pointer set after an early exit, do-while loop, state stored through a pointer from a byte offset; left: the map pointer is reloaded into ebx after the state stores (original ebp, before them)
+// STATUS: 98.4% left: the loop counter is increased three rows early, before the last state store instead of after it
 // FUNCTION: 009f5dd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -8,7 +8,7 @@ struct AudioBuf { float** channels; int pad4; int numFrames; };
 struct BiquadFilter {
     int pad0;
     int pad4;
-    unsigned numCh;       // 0x08
+    unsigned Num() const { return numCh; } unsigned numCh;       // 0x08
     char padc[0x54];
     int map[8]; int M(unsigned i) const { return map[i]; }           // 0x60
     void Mesh_TransformVertexBlock(AudioBuf* buf, const BiquadCoeffs* c, BiquadState* state);
@@ -24,7 +24,6 @@ void BiquadFilter::Mesh_TransformVertexBlock(AudioBuf* buf, const BiquadCoeffs* 
         int o = i * 16; while (p < end) {
             float x = *p; float y = x2 * b2 + x * b0; x2 = x1; y += x1 * b1; x1 = x; y += y2 * a2; y2 = y1; y += y1 * a1; *p++ = y; y1 = y;
         }
-        BiquadState* w = (BiquadState*)((char*)state + o); w->x1 = x1; w->x2 = x2; w->y1 = y1; w->y2 = y2;
-    ++i; ++m; } while (i < numCh);
+        BiquadState* w = (BiquadState*)((char*)state + o); w->x1 = x1; w->x2 = x2; w->y1 = y1; ++i; ++m; w->y2 = y2; } while (i < Num());
 }
 // DOES: [Audio] Runs a second-order filter (biquad) over every channel of a sound buffer and keeps the last two input and output samples per channel for the next buffer.
