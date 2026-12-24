@@ -1,10 +1,12 @@
-// STATUS: 80.3% only g_mgr register choice differs: shared 0xe/0x18 Notify tail and lock release (orig mov eax,[g]; lea ecx,[eax+0x130] = known LTCG shape)
+// STATUS: MATCH
+// DOES: [HUD] Refreshes the status display when it is marked as changed: under the world lock it either shows the value of the linked object (code 0x1f) or clears it and sends the stored value with code 0x18 or 0xe, then clears the changed flag.
 struct Sync { void Enter(); void Leave(); };    // 0xbbb660 / 0xbbb6a0
 struct Mgr { char pad_0[0x130]; Sync sync; };
 extern Mgr* g_mgr;                              // 0x12790c4
+inline Sync* GetWorldLock(Mgr* m) { return m ? &m->sync : 0; }
 struct Lock {
   Lock() { g_mgr->sync.Enter(); }
-  ~Lock() { g_mgr->sync.Leave(); }
+  ~Lock() { Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Leave(); }
 };
 extern __int64 g_id;   // 0x1277b08
 
@@ -16,6 +18,7 @@ struct Obj {
   virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
   virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
   virtual void Notify(Mgr* m, int code, unsigned short v);   // slot 0x40
+  __forceinline void Tell(int code, unsigned short v) { Notify(g_mgr, code, v); }
   void Obj_MarkDirtyOnce();          // 0x619c70
   void Obj_ReleaseOptionalHandle();  // 0x618b20
   void Obj_ClearSubHandleFlag();     // 0x618ae0
@@ -69,11 +72,11 @@ void Hud::UpdatePlayerStatus() {
           o->Init_OnceFlag();
           if (f3ea != 0) {
             if (f41c > 0.6f && p->b404 == 0)
-              o->Notify(g_mgr, 0x18, f4);
+              o->Tell(0x18, f4);
             else
               o->Notify(g_mgr, 0x18, (unsigned short)f450);
           } else {
-            o->Notify(g_mgr, 0xe, f4);
+            o->Tell(0xe, f4);
           }
         }
         f447 = 0;

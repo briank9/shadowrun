@@ -1,11 +1,8 @@
-// STATUS: 82.6% (82.0% -> 82.6%)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: MATCH
 // DOES: [Effects] Resets a segment set: releases its reference, clears the counters, makes room for 15000 vertices and 2500 records and sets each of them to its start value.
-// NOTE: _ReadWriteBarrier in the record copy only keeps the element address computed before the first load; it makes no code.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // FUNCTION: 00886960
 #include <new>
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -60,7 +57,7 @@ struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y
 inline const Vec3& Zero() { static Vec3 v(0.0f, 0.0f, 0.0f); return v; }
 
 struct Vtx {
-  __int64 a, b, c, d;
+  __int64 a, b, c, d; Vtx() {}
 };
 
 struct Record {
@@ -71,7 +68,7 @@ struct Record {
   int f20;
   int f24;
   int f28;
-  __forceinline Record& operator=(const Record& o) { _ReadWriteBarrier(); f0 = o.f0; a = o.a; b = o.b; f1c = o.f1c; f20 = o.f20; f24 = o.f24; f28 = o.f28; return *this; }
+  __forceinline Record& operator=(const Record& o) { f0 = o.f0; a = o.a; b = o.b; f1c = o.f1c; f20 = o.f20; f24 = o.f24; f28 = o.f28; return *this; }
   Record() : f1c(0), f20(0) {}
   static void* operator new[](unsigned int size, AllocDesc& d) {
     void* p = Mem_AllocWithTlsHeap(size, d.heap);
@@ -82,6 +79,7 @@ struct Record {
   static void operator delete[](void* p, AllocDesc&) { Mem_FreeOrRelease(p, g_heap); }
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> struct Array {
   T* data;
   int capacity;
@@ -103,6 +101,28 @@ template<class T> struct Array {
   }
 };
 
+// Same array, but Resize takes the size by reference.
+template<class T> struct ArrayR {
+  T* data;
+  int capacity;
+  __forceinline void Resize(const int& n) {
+    if (n == capacity) return;
+    if (n > 0) {
+      T* nd = new (g_segDesc) T[n];
+      if (data) {
+        int c = n < capacity ? n : capacity;
+        while (c) { --c; nd[c] = data[c]; }
+        delete[] data;
+      }
+      data = J_(nd);   // FILLER: operand order of the copy loop's source address, lea eax,[ecx+edi]
+    } else {
+      delete[] data;
+      data = 0;
+    }
+    capacity = n;
+  }
+};
+
 struct SegmentSet {
   char pad_0[0xd4];
   NodeRef ref;          // 0xd4
@@ -112,7 +132,7 @@ struct SegmentSet {
   int f0e8;
   int pad_ec;
   Array<Vtx> verts;     // 0xf0
-  Array<Record> recs;   // 0xf8
+  ArrayR<Record> recs;   // 0xf8
   void WriteVertex(int i);   // 0x885d70
   void ResetRecord(int i);
   void Reset();

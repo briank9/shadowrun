@@ -1,10 +1,12 @@
-// STATUS: 84.1% only diff: goal-branch Face vcall slot address folded early (add edi,0x1e8 before the Vec3 ctor call; orig uses [edi+0x1e8] after)
+// STATUS: MATCH
+// DOES: [AI] Berserk state update of a bot: sets its scale back to 1 when asked, then faces the point its senses report; if they report nothing it faces its goal, or else the position of its current target.
 struct Vec3 { float x, y, z;
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& a, const Vec3& b);            // 0x5ea290
 };
 inline const Vec3& MaxV() { static Vec3 v(3.402823466e+38F, 3.402823466e+38F, 3.402823466e+38F); return v; }
+inline void* operator new(unsigned, void* p) { return p; }
 struct Ang { float x, y, z; void From(const void* p); };   // 0x598270
 struct VPos { Vec3* Get(); };                     // 0x598ba0
 struct Tgt { VPos* Pos(void* buf); };             // 0x5bd860
@@ -215,7 +217,8 @@ __forceinline void State_Berserk::Run()
   const Vec3& m = MaxV();
   const Vec3& g = bot->goal;
   if ((g.x != m.x || g.y != m.y || g.z != m.z) && f48) {
-    bot->Face(&Vec3(bot->sub->pos, g));
+    Vec3 dir;
+    bot->Face(new (&dir) Vec3(bot->sub->pos, g));
     return;
   }
   if (!f47 && tgt) {
