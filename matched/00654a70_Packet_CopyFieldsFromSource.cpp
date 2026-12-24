@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills in what a search for matches asks for: the user, the kind of search, properties and contexts.
+// NAME: Netlib_SetSearchQuery
 struct Id { int a; int b; };
 struct Src { char pad[0x48]; Id id; };
 struct E24 { double a, b, c; };

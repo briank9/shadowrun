@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a session id is among the matches that could not be joined.
+// NAME: Netlib::CGameSearchBase::Unjoinable_Contains
 extern int Compare(const void*, const void*, unsigned);
 struct ID {
     bool empty;

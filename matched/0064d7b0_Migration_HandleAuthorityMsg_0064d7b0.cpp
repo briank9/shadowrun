@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reacts to the answer of the machine that shall become the host.
+// NAME: Netlib::DyconetConnection::HandleTransferAuthorityResponse
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

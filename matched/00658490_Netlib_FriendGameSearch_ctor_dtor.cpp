@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the search for matches of friends.
+// NAME: Netlib::FriendGameSearch::~FriendGameSearch
 extern int g_friendSearchActive;
 
 struct Releasable {

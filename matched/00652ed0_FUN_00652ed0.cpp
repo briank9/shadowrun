@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Creates an empty connection test for a found match.
+// NAME: Netlib::QosLookup::QosLookup
 struct S {
     char f_0;
     char pad_1[0x27];

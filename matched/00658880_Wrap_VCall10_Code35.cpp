@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory of a ring list of recorded changes.
+// NAME: TransactionRing_Destroy
 // Wrap_VCall10_Code35: member; calls virtual slot 4 of the global object with (this->+0x10, MemTag(0x35)).
 struct MemTag {
   int v;

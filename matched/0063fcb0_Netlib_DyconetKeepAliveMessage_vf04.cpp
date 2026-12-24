@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a keep-alive message.
+// NAME: Netlib::DyconetKeepAliveMessage::Serialize
 // Netlib::DyconetKeepAliveMessage::vf04: serializes the message (base first, then four fields) through the
 // stream; mode 2 = read, otherwise write.
 struct Field68 { int x; };

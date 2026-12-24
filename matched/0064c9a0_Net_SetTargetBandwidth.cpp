@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the bandwidth that a session tries to reach.
+// NAME: Netlib::DyconetConnection::SetTargetBandwidth
 // Net_SetTargetBandwidth: __thiscall on the Net object; two lazily-created bandwidth-test log objects (one guard word).
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

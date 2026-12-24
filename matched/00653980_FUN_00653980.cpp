@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00658880)
+// DOES: [Memory] Frees the memory of a ring list of session ids.
+// NAME: SessionIdRing_Destroy
 // FUN_00653980: member; calls virtual slot 4 of the global object with (this->+0x10, MemTag(0x35)).
 struct MemTag {
   int v;

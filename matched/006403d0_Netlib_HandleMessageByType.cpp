@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the answer of a player about the move to a new host.
+// NAME: Netlib::ClientMigrationResponse::Serialize
 // Message_ForwardVf01_Route
 struct Msg {
   int pad_0;

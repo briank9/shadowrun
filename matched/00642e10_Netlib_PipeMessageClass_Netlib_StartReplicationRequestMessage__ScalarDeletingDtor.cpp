@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs one kind of network message off and frees its class object when asked to.
+// NAME: Netlib::PipeMessageClass<StartReplicationRequestMessage>::DeletingDestructor
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty keep-alive message, before it is read from the network.
+// NAME: Netlib::DyconetKeepAliveMessage::DyconetKeepAliveMessage
 extern char vt_PortAddress[];
 extern char vt_ConnectionMessage[];
 extern char vt_DyconetConnectionIdentifier[];

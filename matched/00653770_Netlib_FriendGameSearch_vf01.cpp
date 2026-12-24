@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the search for matches of friends is still running.
+// NAME: Netlib::FriendGameSearch::IsSearching
 void Network_Lock();
 void Network_CheckLockHoldTime();
 struct NetworkGuard {

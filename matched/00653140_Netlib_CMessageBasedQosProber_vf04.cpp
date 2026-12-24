@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Registers the key of a found match, so that its host can be asked.
+// NAME: Netlib::CMessageBasedQosProber::Begin
 // Netlib::CMessageBasedQosProber::vf04: under the net lock, sends a probe message built from the prober's
 // 64-byte key (+0x10) and its two addresses (+0x50, 10 bytes; +0x5a, 18 bytes) through the net manager.
 void __cdecl Net_LockEnter();          // 0x631550

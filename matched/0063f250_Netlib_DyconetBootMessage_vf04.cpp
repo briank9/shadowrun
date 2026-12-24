@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the message that throws a player out of the session.
+// NAME: Netlib::DyconetBootMessage::Serialize
 // Netlib::DyconetBootMessage::vf04: serializes the message (base first, then four fields) through the
 // stream; mode 2 = read, otherwise write.
 struct Field68 { int x; };

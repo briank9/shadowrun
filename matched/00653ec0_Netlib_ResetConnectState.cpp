@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Prepares the connection test of a found match with the address of its host and its key.
+// NAME: Netlib::QosLookup::Init
 struct XNADDR { unsigned ina; unsigned inaOnline; unsigned short wPortOnline; unsigned char abEnet[6]; unsigned char abOnline[20]; };
 struct XNKID { unsigned char ab[8]; };
 struct XNKEY { unsigned char ab[16]; };

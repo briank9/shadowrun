@@ -1,4 +1,6 @@
 // STATUS: MATCH (mode and c as one-int member structs with ctor inits: fixes the mode-store vs loop-count lea order and the c=3 store order)
+// DOES: [Network] Creates a connection to a game or party session.
+// NAME: Netlib::DyconetConnection::DyconetConnection
 // The member offsets and timer destructors agree with DyconetConnection::~DyconetConnection at 0063d080.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 namespace Netlib {

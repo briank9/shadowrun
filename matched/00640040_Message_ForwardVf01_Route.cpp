@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the message about a new host.
+// NAME: Netlib::ChangeAuthorityMessage::Serialize
 // Message_ForwardVf01_Route
 struct Msg {
   int pad_0;

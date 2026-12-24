@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the match that a friend is playing.
+// NAME: Netlib::FriendGameSearch::HandleResult
 extern "C" __declspec(dllimport) int __cdecl wsprintfW(wchar_t*, const wchar_t*, ...);
 void NetLock_Enter();
 void Network_CheckLockHoldTime();

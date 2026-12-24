@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Frees the lists of the search for matches of friends and marks it as failed.
+// NAME: Netlib::FriendGameSearch::Abort
 struct MemTag {
     int v;
     MemTag(int x) : v(x) {}

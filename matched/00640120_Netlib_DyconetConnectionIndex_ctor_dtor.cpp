@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that tells a player to whom he sends his voice chat.
+// NAME: Netlib::SetVoiceDestinationsMessage::SetVoiceDestinationsMessage
 extern int g_idxDefault;                         // 0x153cef0
 
 struct Id { unsigned h; Id() : h(0x80000000) {} };

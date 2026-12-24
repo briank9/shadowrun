@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes the answer of a player about the move to a new host.
+// NAME: Netlib::DyconetConnection::HandleClientMigrationResponse
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

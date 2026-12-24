@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the object that asks the hosts of found matches by own messages.
+// NAME: Netlib::CMessageBasedQosManager::CMessageBasedQosManager
 struct KeyPair { KeyPair(); char d[0x10]; };
 struct LNode { int p0; LNode* next; LNode* prev; };
 struct IList {

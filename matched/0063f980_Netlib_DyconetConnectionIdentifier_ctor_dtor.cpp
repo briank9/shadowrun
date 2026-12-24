@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty answer to a request to leave a session.
+// NAME: Netlib::DyconetLeaveResponseMessage::DyconetLeaveResponseMessage_Send
 namespace Netlib {
 extern int g_messageType;
 

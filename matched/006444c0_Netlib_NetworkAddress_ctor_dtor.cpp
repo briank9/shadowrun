@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty answer to a request to join, before it is read from the network.
+// NAME: Netlib::DyconetJoinResponseMessage::DyconetJoinResponseMessage
 // Netlib message constructor (vtable 0xf33f24): id at +4, several embedded address members with vtables;
 // same macro form as 00643de0/006407e0.
 extern void* vt_PortAddress;                  // 0xf0f4ec

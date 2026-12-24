@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over speed and delay of the connection to a found match.
+// NAME: Netlib::LiveAdvertisedGame::OnQosResult
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

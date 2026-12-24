@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a request to leave a session.
+// NAME: Netlib::DyconetLeaveRequestMessage::Serialize
 // Netlib::DyconetLeaveRequestMessage::vf04: serializes the message (base first, then three fields) through the
 // stream; mode 2 = read, otherwise write.
 struct Field68 { int x; };

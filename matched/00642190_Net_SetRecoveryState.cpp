@@ -1,4 +1,6 @@
 // STATUS: MATCH (implicit Stamp copy through a `Stamp& rt = recoveryTime;` ref bound before the state store)
+// DOES: [Network] Changes how the bandwidth is recovering and logs the reason.
+// NAME: Netlib::DyconetConnection::SetRecoveryState
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

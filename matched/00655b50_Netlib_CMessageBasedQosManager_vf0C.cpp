@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the question that belongs to a found match.
+// NAME: Netlib::CMessageBasedQosManager::FindProber
 int Mem_CompareBytesN_00636b90(const void* a, const void* b, int n);
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

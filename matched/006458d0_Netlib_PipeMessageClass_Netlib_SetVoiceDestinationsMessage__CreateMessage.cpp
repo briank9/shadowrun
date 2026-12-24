@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an arrived network message and reads its content.
+// NAME: Netlib::PipeMessageClass<SetVoiceDestinationsMessage>::CreateMessage
 // Netlib::PipeMessageClass<...>::CreateMessage (006458d0): allocator new (0x910, MemTag 0x26), nothrow ctor
 // (class, pipe), then virtual slot 1 with the argument; returns it.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

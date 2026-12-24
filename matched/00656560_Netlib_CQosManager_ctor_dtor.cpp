@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the object that runs the connection tests of found matches.
+// NAME: Netlib::CQosManager::~CQosManager
 namespace Netlib {
 struct QosRecord {
   int d[0x60 / 4];

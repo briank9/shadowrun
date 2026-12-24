@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that asks the host for its clock time.
+// NAME: Netlib::DyconetTimeSyncRequestMessage::DyconetTimeSyncRequestMessage_Fill
 namespace Netlib {
 extern int g_owner;
 struct Pair {

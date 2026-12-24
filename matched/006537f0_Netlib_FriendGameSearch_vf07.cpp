@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries the connection tests of the matches of friends on for one step.
+// NAME: Netlib::FriendGameSearch::UpdateQos
 struct IObj {
     virtual void s0(void);
     virtual void s1(void);

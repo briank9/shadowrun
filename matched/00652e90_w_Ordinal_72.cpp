@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Ends the connection test of a found match and clears it for the next one.
+// NAME: Netlib::QosLookup::Release_00652e90
 void __stdcall Ordinal_72(int h);
 
 struct Pool {

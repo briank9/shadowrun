@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns id and key of the session that a connection test belongs to.
+// NAME: Netlib::QosLookup::GetSessionKey
 #pragma pack(push, 2)
 struct Key10 { char flag, pad; __int64 value; Key10() : flag(1) {} };
 struct Key18 { char flag, pad; __int64 value[2]; Key18() : flag(1) {} };

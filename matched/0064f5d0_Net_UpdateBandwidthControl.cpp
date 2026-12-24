@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Searches the best bandwidth of the host step by step and keeps the results for later matches.
+// NAME: Netlib::DyconetConnection::UpdateBandwidthControl
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

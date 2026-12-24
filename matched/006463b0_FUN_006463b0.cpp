@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a LIVE user id into a message; an unset one takes one bit.
+// NAME: Bitstream_WriteUserIdentifier
 // Thiscall with one pointer arg: flag = (k->a48 == 0 && k->a4c == 0x80000000) as a byte on the stack;
 // this->Check(&flag); if (!flag) this->Fix(k).
 struct Key6463b0 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the connection of this machine that belongs to a given session id.
+// NAME: Netlib::ConnectionList::Find
 int CompareBytes(const void*, const void*, unsigned);
 struct Key {
     bool empty;

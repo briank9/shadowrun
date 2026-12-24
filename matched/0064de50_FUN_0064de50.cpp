@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a message that carries changes of the shared game state.
+// NAME: Netlib::ReplicationMessage::ReplicationMessage
 struct Data {
   int a1;
   int a2;

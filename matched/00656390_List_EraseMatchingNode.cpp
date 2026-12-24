@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes the entry with a given value from a linked list.
+// NAME: NetList_Remove_00656390
 // List_RemoveNodeFree: find the node holding the value (from the first node up to the end sentinel at +0xc), unlink
 // it and return it to the game allocator (MemTag 0x18), --count.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

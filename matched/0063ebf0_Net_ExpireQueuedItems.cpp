@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Throws away the recorded changes that are older than a given number.
+// NAME: Netlib_DiscardOldTransactions
 struct Item {
     virtual ~Item();
     int pad[3];

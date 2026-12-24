@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks all machines in a session not to give up on this one for a given time.
+// NAME: Netlib::DyconetConnection::SendKeepAlive
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

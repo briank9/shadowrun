@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a reservation of places for a player who wants to join.
+// NAME: Netlib::DyconetConnection::SlotReservation::Assign
 // Obj::CopyHeaderFields(src) (thiscall, ret 4): copies words 0,1 and 0x16,0x17 from src, copies the pair at src+0x50 into
 // words 0x14,0x15 (the pair pointer is null when src+8 is null), clears the byte at +0x0c. Returns this (eax).
 struct Pair {

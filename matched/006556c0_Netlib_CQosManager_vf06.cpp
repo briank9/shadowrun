@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries all running connection tests on for one step.
+// NAME: Netlib::CQosManager::Update
 // Netlib::CQosManager::vf06: under the net lock, steps every connection in the list whose state is not 4/5.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

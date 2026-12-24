@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Ends the connection to a session for a given reason.
+// NAME: Netlib::DyconetConnection::Disconnect
 struct CS { void Enter(); void Leave(); };
 CS* GetCS();
 

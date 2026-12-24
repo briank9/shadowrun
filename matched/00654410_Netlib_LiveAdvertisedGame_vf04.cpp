@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes name and numbers of places of a found match from the search result.
+// NAME: Netlib::LiveAdvertisedGame::ReadSearchResult
 // LiveAdvertisedGame::vf04: builds a (discarded) NetworkTrunkPortAddress from the search result's host XNADDR,
 // copies the game name and slot counts. Each local block in its own {} so trunk and s share one stack slot.
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* dst, unsigned int n, const wchar_t* src, unsigned int cnt);

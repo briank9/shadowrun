@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Prepares the question to the host of a found match.
+// NAME: Netlib::CMessageBasedQosProber::Init
 void Network_Lock();
 void Network_CheckLockHoldTime();
 struct NetworkGuard {

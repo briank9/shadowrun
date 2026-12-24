@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the hosts of the found matches one after the other.
+// NAME: Netlib::CMessageBasedQosManager::Update
 void __cdecl Net_LockEnter();             // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 

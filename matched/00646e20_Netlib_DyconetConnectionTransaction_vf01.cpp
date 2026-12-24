@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a change about the machines in a session.
+// NAME: Netlib::DyconetConnectionTransaction::Serialize
 struct Stream {
     int field0, mode;
     void ReadType(void*); void WriteType(void*);

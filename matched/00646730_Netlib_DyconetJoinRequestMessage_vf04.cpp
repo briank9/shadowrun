@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a request to join a session.
+// NAME: Netlib::DyconetJoinRequestMessage::Serialize
 // Netlib::DyconetJoinRequestMessage::vf04: serializer (mode 2 = read), sister of 0063f0a0.
 struct Field68 { int x; };
 struct IdBase { char pad[0x48]; };

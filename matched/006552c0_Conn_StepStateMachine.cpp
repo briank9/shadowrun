@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries the connection test of a found match on for one step.
+// NAME: Netlib::QosLookup::Update
 struct Search {
     int pad[2];
     unsigned flags;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the answer to a request to join a session.
+// NAME: Netlib::DyconetJoinResponseMessage::Serialize
 namespace Netlib {
 struct Field68 { int x; };
 struct IdBase { char pad[0x48]; };

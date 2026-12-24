@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message with which the host tells its clock time.
+// NAME: Netlib::DyconetTimeSyncResponseMessage::DyconetTimeSyncResponseMessage_Fill
 extern int messageId;
 extern void *portMethods, *baseMethods, *derivedMethods;
 struct Pair {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stops a search for matches and throws the results away.
+// NAME: Netlib::CGameSearchBase::Stop
 struct SearchHelper {
     virtual void s0(void);
     virtual void s1(void);

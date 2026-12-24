@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Throws all results of a search for matches away.
+// NAME: Netlib::CGameSearchBase::ClearResults
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 

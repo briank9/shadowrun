@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Enters the global network lock and notes the time, to find out later how long it was held.
+// NAME: NetLock_EnterTimed
 __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 void* __cdecl w_timeGetTime(void*);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Picks the machine that suits best as the host for the bandwidth needed.
+// NAME: Netlib::DyconetConnection::PickBestAuthority
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

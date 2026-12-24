@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty request to leave a session, before it is read from the network.
+// NAME: Netlib::DyconetLeaveRequestMessage::DyconetLeaveRequestMessage
 // Netlib message constructor (vtable 0xf33ec4): id at +4, several embedded address members with vtables.
 extern void* vt_PortAddress;                  // 0xf0f4ec
 extern void* vt_DyconetLeaveRequestMessage;   // 0xf33ec4

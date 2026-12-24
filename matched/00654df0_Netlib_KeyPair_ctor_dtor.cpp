@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the store of 100 question objects for the hosts of found matches.
+// NAME: Netlib::QosProberPool::QosProberPool
 // Netlib::KeyPair::ctor_dtor (00654df0): pool of 100 CMessageBasedQosProber (0x88 bytes each, at +0x198) plus a
 // pointer table at +4; each prober ctor runs its Reset under the net lock.
 void NetLock_Enter();            // 0x631550

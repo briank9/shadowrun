@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills in the answer to a player who may join a session: his numbers, the host and the clock times.
+// NAME: Netlib::DyconetJoinResponseMessage::SetAccepted
 // NetPlayer_InitFields: copies an address, ids (null-checked base casts of the user objects) and handles into
 // the player, clears the flag bytes.
 struct Addr10 { short s[5]; };

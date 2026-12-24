@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006545b0
+// DOES: [Network] Starts a new search for matches of friends.
+// NAME: Netlib::FriendGameSearch::Start
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

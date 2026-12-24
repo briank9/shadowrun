@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the host of a found match again every 0.1 seconds, ten times at most.
+// NAME: Netlib::CMessageBasedQosProber::Update
 #pragma pack(push, 4)
 struct Stamp {
     unsigned __int64 time;

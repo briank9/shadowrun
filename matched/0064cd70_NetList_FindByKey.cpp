@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a player of a session by his number.
+// NAME: Netlib::DyconetConnection::FindUserByIndex
 struct Entry { char pad[0x50]; int id; };
 struct Key { char pad[0x44]; int id; };
 struct LNode { char pad[0x50]; Entry* entry; LNode* next; };

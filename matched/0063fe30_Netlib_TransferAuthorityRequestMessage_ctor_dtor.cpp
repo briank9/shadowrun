@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message with which the host asks another machine to become the host.
+// NAME: Netlib::TransferAuthorityRequestMessage::TransferAuthorityRequestMessage
 extern int DAT_0153cee0;
 extern char TransferAuthorityRequestMessage_vftable;
 

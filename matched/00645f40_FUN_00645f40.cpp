@@ -1,5 +1,7 @@
 // FUNCTION: 0x00645f40
 // STATUS: MATCH (100.0%)
+// DOES: [Network] Reads or writes the number of a machine in a session; an unset number takes one bit.
+// NAME: Bitstream_SerializeConnectionIndex
 struct Val32 { int v; };
 struct Obj { char pad_0[0x44]; Val32 v; };
 

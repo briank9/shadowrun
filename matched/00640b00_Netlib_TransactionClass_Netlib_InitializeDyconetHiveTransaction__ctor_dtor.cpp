@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs one kind of change of the shared network data off and frees its class object.
+// NAME: Netlib::TransactionClass<InitializeDyconetHiveTransaction>::DeletingDestructor
 // Netlib::TransactionClass<...>::ctor_dtor: scalar deleting destructor: unregister from the global transaction
 // registry, clear the class singleton, free through the game allocator (MemTag 0x39).
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

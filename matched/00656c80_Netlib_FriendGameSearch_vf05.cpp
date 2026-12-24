@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Begins a round of the search for matches of friends.
+// NAME: Netlib::FriendGameSearch::BeginRound
 struct UserIdMgr {
     bool Get(void* key, unsigned* out);
 };

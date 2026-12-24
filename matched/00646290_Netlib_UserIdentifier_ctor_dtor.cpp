@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty request to join a session, before it is read from the network.
+// NAME: Netlib::DyconetJoinRequestMessage::DyconetJoinRequestMessage
 // DyconetJoinRequestMessage ctor: raw stores returning this; 0x118=2 then the short/ptr string block as an inline Init().
 extern void* vt_PortAddress;              // 0xf0f4ec
 extern void* vt_DyconetJoinRequestMessage; // 0xf34820

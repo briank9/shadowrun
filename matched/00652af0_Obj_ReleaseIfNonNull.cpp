@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Frees a message with changes of the shared game state.
+// NAME: Netlib::ReplicationMessage::Release
 struct MemTag {
     int v;
     MemTag(int x) : v(x) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that asks the other machines not to give up on this one for a given time.
+// NAME: Netlib::DyconetKeepAliveMessage::DyconetKeepAliveMessage_Fill
 // Dyconet message ctor (vtable 0xf33f6c): id from global, 10-byte addr, ConnectionIdentifier copy, two ints.
 extern void* vt_PortAddress;                  // 0xf0f4ec
 extern void* vt_DyconetMessengerMessage;      // 0xf33eac

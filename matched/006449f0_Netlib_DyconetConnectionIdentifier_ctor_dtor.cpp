@@ -1,4 +1,6 @@
 // STATUS: MATCH (replaced DyconetConnectionIdentifier + status with IdPair a, b; 78/78B)
+// DOES: [Network] Creates an empty message about the clock time of the host, before it is read from the network.
+// NAME: Netlib::DyconetTimeSyncResponseMessage::DyconetTimeSyncResponseMessage
 namespace Netlib {
 
 struct IdPair {

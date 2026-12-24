@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Frees all results of a search for matches.
+// NAME: Netlib::CGameSearchBase::Results_Clear
 void __cdecl Wrap_FreeWithAllocator(int p);
 
 struct DrainOwner {

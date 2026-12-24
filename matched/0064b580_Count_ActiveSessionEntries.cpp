@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Counts the connected machines that get an extra share in the bandwidth of the host.
+// NAME: Netlib::DyconetConnection::CountExtraBandwidthClients
 struct Status {
   char pad[0x48];
   bool active;

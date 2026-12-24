@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes the wish to make another machine the host.
+// NAME: Netlib::DyconetConnection::RequestMigration
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

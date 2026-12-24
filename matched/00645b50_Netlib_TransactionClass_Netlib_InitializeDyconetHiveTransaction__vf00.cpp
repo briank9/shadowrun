@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the change that sets up a session and reads it from the network.
+// NAME: Netlib::TransactionClass<InitializeDyconetHiveTransaction>::Create
 // Netlib::TransactionClass<...>::vf00: create the transaction: class operator new through the game allocator
 // (0x100 bytes, MemTag 0x45), nothrow ctor, then virtual slot 1 with the argument; returns it.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

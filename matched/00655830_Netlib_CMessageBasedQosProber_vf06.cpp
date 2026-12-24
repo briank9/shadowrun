@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00655830
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Sends the question to the host of a found match.
+// NAME: Netlib::CMessageBasedQosProber::SendProbe
 namespace Netlib {
 struct NameBuf {
     char name[0x40];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a number by its id among the properties of a search result.
+// NAME: SearchResult_FindNumber
 struct Ent { unsigned int key; char pad_4[4]; unsigned char flag; char pad_9[7]; unsigned int value; char pad_14[4]; };
 struct Tbl {
   char pad_0[0x4c];

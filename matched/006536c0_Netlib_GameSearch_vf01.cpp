@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the search for matches is still running.
+// NAME: Netlib::GameSearch::IsSearching
 void enterNetworkLock();
 void leaveNetworkLock();
 struct Guard {

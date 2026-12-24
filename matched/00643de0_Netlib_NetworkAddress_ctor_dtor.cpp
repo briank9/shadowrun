@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty message that throws a player out, before it is read from the network.
+// NAME: Netlib::DyconetBootMessage::DyconetBootMessage
 // Netlib message constructor (vtable 0xf33edc): id at +4, several embedded address members with vtables.
 extern void* vt_PortAddress;                  // 0xf0f4ec
 extern void* vt_DyconetBootMessage;   // 0xf33edc

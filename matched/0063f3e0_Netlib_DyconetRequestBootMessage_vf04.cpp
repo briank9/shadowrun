@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the message that asks the host to throw a player out.
+// NAME: Netlib::DyconetRequestBootMessage::Serialize
 // Netlib::DyconetRequestBootMessage::vf04: serializes the message (base first, then three fields) through the
 // stream; mode 2 = read, otherwise write.
 struct Field68 { int x; };

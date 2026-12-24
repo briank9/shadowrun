@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Brings the clock of this machine closer to that of the host, slowly or at once when it is far off.
+// NAME: Netlib::DyconetConnection::AdjustClock
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

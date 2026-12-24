@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the hosts of all found matches have been asked.
+// NAME: Netlib::CMessageBasedQosManager::IsFinished
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

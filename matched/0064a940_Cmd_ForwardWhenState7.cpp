@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the clock time of the host from its answer.
+// NAME: Netlib::DyconetConnection::HandleTimeSyncResponse
 struct Command {
     char pad_0[8];
     unsigned a, b, c, d;

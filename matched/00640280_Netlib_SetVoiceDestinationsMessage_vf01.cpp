@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the message about the ways of voice chat, 32 entries in a short form.
+// NAME: Netlib::SetVoiceDestinationsMessage::Serialize
 struct Id { unsigned v; };
 struct Stream {
     int pad0;

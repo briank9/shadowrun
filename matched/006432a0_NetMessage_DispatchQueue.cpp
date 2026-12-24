@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the message that stops the sending of the shared game state.
+// NAME: Netlib::StopReplicationRequestMessage::Serialize
 // Message_ForwardVf01_Route
 struct Msg {
   int pad_0;

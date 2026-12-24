@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes an unused question object out of the store.
+// NAME: Netlib::QosProberPool::Take
 // thiscall: pop the next entry from a 99-slot pointer queue (count at +0), clear the slot, mark the item,
 // return it (0 when the queue is empty).
 struct QItem {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the object that runs the connection tests of found matches.
+// NAME: Netlib::CQosManager::CQosManager
 namespace Netlib {
 struct CQosManager;
 extern CQosManager* g_qos;   // 0x153da94

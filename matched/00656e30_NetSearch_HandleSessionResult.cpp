@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes a match that cannot be joined and removes it from the results.
+// NAME: Netlib::CGameSearchBase::MarkUnjoinable
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 

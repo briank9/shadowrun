@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a found match into the queue of those whose host will be asked.
+// NAME: Netlib::CMessageBasedQosManager::Add
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

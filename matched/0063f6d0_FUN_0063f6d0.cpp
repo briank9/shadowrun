@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills in the answer to a player who may not join a session, with the reason.
+// NAME: Netlib::DyconetJoinResponseMessage::SetRefused
 #pragma pack(push, 2)
 struct Tail10 {
     __int64 q;

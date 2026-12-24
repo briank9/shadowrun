@@ -1,4 +1,6 @@
 // STATUS: MATCH (hkBool done-flag loop + volatile tail read in PopFront; 8-byte Id struct with post-increment operator, `Id id = next++; next.hi = 0; t->id = id;`)
+// DOES: [Network] Records a change of the shared network data, numbers it and carries it out.
+// NAME: Netlib::Hive::AddTransaction
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the common part of a message between machines that need no connection yet.
+// NAME: Netlib::DyconetMessengerMessage::DyconetMessengerMessage
 namespace Netlib {
 extern int g_owner;
 struct Pair {

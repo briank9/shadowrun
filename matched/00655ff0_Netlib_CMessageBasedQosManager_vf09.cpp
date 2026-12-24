@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Ends all questions and empties the queue.
+// NAME: Netlib::CMessageBasedQosManager::Clear
 void __cdecl Net_LockEnter();          // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 

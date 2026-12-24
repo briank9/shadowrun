@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a LIVE user id; an unset one takes one bit.
+// NAME: Bitstream_SerializeUserIdentifier
 struct U64Val { unsigned int lo; int hi; };
 struct Obj { char pad_0[0x48]; U64Val v; };
 

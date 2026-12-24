@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the host of a found match has been asked already.
+// NAME: Netlib::CMessageBasedQosManager::IsDone
 namespace Netlib {
 struct QosHit {
   char pad_0[0x81];

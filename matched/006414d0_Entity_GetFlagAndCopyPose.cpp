@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the LIVE user noted in the session of a connection and whether there is one.
+// NAME: Netlib::DyconetConnection::GetSessionUser
 struct Pose {
     int a, b;
     Pose& operator=(const Pose& r) { a = r.a; b = r.b; return *this; }

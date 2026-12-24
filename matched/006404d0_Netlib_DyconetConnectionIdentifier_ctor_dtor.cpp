@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the first change of the shared network data, which sets up the session.
+// NAME: Netlib::InitializeDyconetHiveTransaction::InitializeDyconetHiveTransaction
 namespace Netlib {
 struct LongId {
     unsigned __int64 value;

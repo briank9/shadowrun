@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host asks a machine to leave, or throws it out when it cannot be reached.
+// NAME: Netlib::DyconetConnection::RequestClientLeave
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

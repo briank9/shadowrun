@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns this)
+// DOES: [Network] Creates the empty list of the connections of this machine.
+// NAME: Netlib::ConnectionList::ConnectionList
 struct ListHeadX;
 extern ListHeadX* g_list_head;   // [0x153ceb4]
 

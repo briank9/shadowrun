@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs up all kinds of messages and changes that the game connection knows.
+// NAME: Netlib_RegisterMessageClasses
 namespace Netlib {
 struct MemTag {
     int value;

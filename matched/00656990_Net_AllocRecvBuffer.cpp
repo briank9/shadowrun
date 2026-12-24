@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks LIVE for the list of friends of a user.
+// NAME: Netlib::FriendGameSearch::RequestFriends
 // Net_AllocRecvBuffer: queries the receive size (Ordinal_5312), allocates the buffer from the game heap
 // (tag 0x7f), clears it and starts the receive (Ordinal_5256); on alloc failure resets the buffers.
 struct MemTag {

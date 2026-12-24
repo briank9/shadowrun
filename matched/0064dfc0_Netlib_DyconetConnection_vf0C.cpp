@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Closes a connection and frees its network slot and shared data.
+// NAME: Netlib::DyconetConnection::Shutdown
 
 void w_timeGetTime(__int64* out);
 struct Timer {

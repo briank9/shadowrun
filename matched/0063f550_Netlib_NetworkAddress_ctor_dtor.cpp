@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty answer to a request to join a session.
+// NAME: Netlib::DyconetJoinResponseMessage::DyconetJoinResponseMessage_Send
 extern int DAT_0153cebc;
 // Netlib message constructor (vtable 0xf33f24): global id (0x153cebc) at +4, no args, several embedded address members with vtables;
 // same macro form as 00643de0/006407e0.

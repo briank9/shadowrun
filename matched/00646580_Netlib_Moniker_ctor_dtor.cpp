@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message with which a player asks the host to join the session.
+// NAME: Netlib::DyconetJoinRequestMessage::DyconetJoinRequestMessage_Fill
 // Netlib message ctor (vtable 0xf34820): MessengerMessage head, 10-byte addr, UserIdentifier + ConnectionIdentifier
 // copies (null-checked bases), int(2) member, short string at +0x11c (has dtor -> EH state 0), 0xb8-byte member
 // built out of line (0x63ef50), default ConnectionIdentifier at +0x1e0 then assigned from a user id.

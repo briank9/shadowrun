@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that asks the host to throw a player out.
+// NAME: Netlib::DyconetRequestBootMessage::DyconetRequestBootMessage_Fill
 // DyconetRequestBootMessage ctor (vtable 0xf33ef4): id from global, 10-byte addr, ConnectionIdentifier copy, int.
 extern void* vt_PortAddress;                  // 0xf0f4ec
 extern void* vt_DyconetMessengerMessage;      // 0xf33eac

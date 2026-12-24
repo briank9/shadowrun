@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Ends all connection tests and empties the queue.
+// NAME: Netlib::CQosManager::Clear
 void __cdecl Net_LockEnter();             // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 int __stdcall Ordinal_72(int h);

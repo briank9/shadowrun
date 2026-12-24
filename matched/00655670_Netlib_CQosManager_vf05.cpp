@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether all connection tests are finished.
+// NAME: Netlib::CQosManager::IsFinished
 namespace Netlib {
 struct QosEntry {
     char pad_0[0x54];

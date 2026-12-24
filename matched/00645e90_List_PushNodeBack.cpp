@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a value at the end of a linked list.
+// NAME: NetList_PushBack_00645e90
 // List_PushNodeAlloc_00635a30: intrusive list push_back: node (value, next = sentinel, prev = tail) from the game
 // allocator (MemTag 0x18), link it before the sentinel at +0xc, ++count.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

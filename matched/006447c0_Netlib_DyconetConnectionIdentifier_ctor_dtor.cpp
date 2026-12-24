@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty answer to a request to leave, before it is read from the network.
+// NAME: Netlib::DyconetLeaveResponseMessage::DyconetLeaveResponseMessage
 namespace Netlib {
 
 struct IdPair {

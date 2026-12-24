@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Turns a network address into the form that Windows sockets need.
+// NAME: Netlib::PortAddress::ToSockAddr
 // Net_FillSockAddr
 extern "C" unsigned long __stdcall htonl(unsigned long hostlong);
 extern "C" unsigned short __stdcall htons(unsigned long hostshort);

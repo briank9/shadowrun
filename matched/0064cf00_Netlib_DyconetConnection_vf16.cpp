@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the changes that describe the whole shared network data, for a machine that starts from nothing.
+// NAME: Netlib::DyconetConnection::CollectFullState
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc {
   virtual void s0(); virtual void s1(); virtual void s2();

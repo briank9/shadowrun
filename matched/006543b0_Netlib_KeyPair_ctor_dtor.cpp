@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty question to the host of a found match.
+// NAME: Netlib::CMessageBasedQosProber::CMessageBasedQosProber
 extern void enter();
 extern void leave();
 struct Base {

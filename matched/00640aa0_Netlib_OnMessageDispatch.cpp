@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the message in which a player asks the host for a change of the shared network data.
+// NAME: Netlib::DyconetHiveTransactionRequestMessage::Serialize
 namespace Netlib {
 struct Bitstream {
   void* vptr;

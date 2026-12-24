@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes an arrived message on to the connection it belongs to: the request to become the host.
+// NAME: Netlib::TransferAuthorityRequestMessage::Handle
 // Netlib::SetVoiceDestinationsMessage::vf02: forwards this to the handler reached through three pointers (+8, +0x8080, +0x44).
 struct SetVoiceDestinationsMessage;
 

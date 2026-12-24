@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an arrived network message and reads its content.
+// NAME: Netlib::PipeMessageClass<StopReplicationResponseMessage>::CreateMessage
 // Netlib::PipeMessageClass<...>::CreateMessage: class operator new through the game allocator (0x10 bytes,
 // MemTag 0x49), inline ctor (class, pipe, 0), then virtual slot 1 with the argument; returns it.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an arrived request to leave a session and drops it when it cannot be read.
+// NAME: Netlib::MessengerMessageClass<DyconetLeaveRequestMessage>::CreateMessage
 // Netlib::MessengerMessageClass<...>::vf02: create the message (allocator new 0x180, MemTag 0x2a, nothrow ctor
 // with the class), let it read the packet (slot 4); a rejected packet (+0x31) frees it and returns 0.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

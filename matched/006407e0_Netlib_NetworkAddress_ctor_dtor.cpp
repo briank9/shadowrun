@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty change of the shared network data about the machines in a session.
+// NAME: Netlib::DyconetConnectionTransaction::DyconetConnectionTransaction
 // Netlib message constructor (vtable 0xf3402c), no args, returns this: global id at +8 and several embedded address
 // members with vtables; same macro form as 006405e0/00643b80/00643de0.
 extern int DAT_0153dca4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host checks whether a machine may make a change about the machines in the session.
+// NAME: Netlib::DyconetConnection::AuthorizeConnectionTransaction
 // Party_ValidateSlotMatch: true when the message's peer is the local session peer, or when the session is in
 // state 2 and its id matches the id of the item found for the peer.
 struct Peer {

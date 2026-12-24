@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the answer of the host of a found match and ends the question.
+// NAME: Netlib::CMessageBasedQosProber::OnResponse
 void __cdecl Net_LockEnter();          // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 

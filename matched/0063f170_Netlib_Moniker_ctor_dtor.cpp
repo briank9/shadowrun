@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that throws a player out of the session.
+// NAME: Netlib::DyconetBootMessage::DyconetBootMessage_Fill
 // DyconetBootMessage ctor (vtable 0xf33edc): id from global, 10-byte addr, ConnectionIdentifier copy,
 // a 0xb8-byte member copy-constructed out of line (0x63ef50) at +0xc8, int at +0x180.
 extern void* vt_PortAddress;                  // 0xf0f4ec

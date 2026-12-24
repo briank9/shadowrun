@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] The host checks whether a machine may add, change or remove a player.
+// NAME: Netlib::DyconetConnection::AuthorizeUserTransaction
 // FILLER: U(p) makes no code; it only raises the use count of p so that ebx and ebp hold the two key addresses as in the original
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

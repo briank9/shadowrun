@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the answer to a request to join a session and frees it when asked to.
+// NAME: Netlib::DyconetJoinResponseMessage::DeletingDestructor
 struct MemTag {
   int v;
   MemTag(int x) : v(x) {}

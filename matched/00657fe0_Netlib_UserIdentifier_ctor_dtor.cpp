@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the common part of a search for matches, with room for 100 session ids that could not be joined.
+// NAME: Netlib::CGameSearchBase::CGameSearchBase
 // Netlib::UserIdentifier::ctor_dtor (00657fe0): really the CGameSearchBase ctor (vtable 0xf36f00, dtor 006580c0):
 // two-sentinel list at +8 (dtor 0x657f80 = the only EH state), buffer of cap*10 bytes from the net heap (tag 0x35),
 // handle at +0x38, embedded UserIdentifier (vtable 0xf0afe0) at +0x40.

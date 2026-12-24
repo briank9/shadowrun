@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills in a message about a connection: address, connection id and one value.
+// NAME: DyconetMessage_SetConnectionAndValue
 // FUNCTION: 006469b0
 #pragma pack(push, 2)
 struct NetAddr_6469b0 {

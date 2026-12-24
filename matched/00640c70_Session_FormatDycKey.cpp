@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Builds the name of a session for the log, such as "DYC#game#..." or "DYC#party#...".
+// NAME: Netlib::DyconetConnection::BuildName
 struct DycInfo {
   char pad_0[4];
   int id;

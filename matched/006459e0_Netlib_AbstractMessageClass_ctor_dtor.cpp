@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs one kind of network message off.
+// NAME: Netlib::PipeMessageClass<ClientMigrationResponse>::Destructor
 // Netlib::AbstractMessageClass::ctor_dtor: destructor of a concrete message class: unregister,
 // clear the singleton, then the inline base dtor (name member dtor).
 struct Name {

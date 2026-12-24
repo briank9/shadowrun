@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes a player who has left out of the LIVE session.
+// NAME: Netlib::DyconetConnection::OnUserRemoved
 // FUNCTION: 006419d0
 struct Owner_6419d0 {
   void Ctor(void* p1, void* p2);

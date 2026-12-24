@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty message that asks the host to throw a player out, before it is read from the network.
+// NAME: Netlib::DyconetRequestBootMessage::DyconetRequestBootMessage
 namespace Netlib {
 
 struct IdPair {

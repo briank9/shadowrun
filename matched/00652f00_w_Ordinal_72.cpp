@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Ends the connection test of a found match and clears it.
+// NAME: Netlib::QosLookup::Reset_00652f00
 void __stdcall Ordinal_72(int h);
 
 struct Ord72Obj {

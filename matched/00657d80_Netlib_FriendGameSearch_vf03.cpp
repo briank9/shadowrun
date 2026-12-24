@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Per-tick update of the search for matches of friends; a new round starts every 30 seconds.
+// NAME: Netlib::FriendGameSearch::Update
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

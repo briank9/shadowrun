@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes a found match out of the queue for connection tests.
+// NAME: Netlib::CQosManager::Remove
 void __stdcall Ordinal_72(int h);
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

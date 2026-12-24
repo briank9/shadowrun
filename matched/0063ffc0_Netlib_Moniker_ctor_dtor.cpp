@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that tells everybody that the host has changed, with the key of the new session.
+// NAME: Netlib::ChangeAuthorityMessage::ChangeAuthorityMessage
 #include <string.h>
 #pragma intrinsic(memcpy)
 #pragma pack(push, 2)

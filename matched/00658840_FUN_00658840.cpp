@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty ring list for a number of recorded changes.
+// NAME: TransactionRing_Construct
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct IAlloc {
     virtual void s0();

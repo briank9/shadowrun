@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a reservation of places for a player who wants to join.
+// NAME: Netlib::DyconetConnection::SlotReservation::SlotReservation
 namespace Netlib {
 
 struct IdPair {

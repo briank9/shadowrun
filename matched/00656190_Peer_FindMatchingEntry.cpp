@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a match with a given session id among the results of a search.
+// NAME: Netlib::CGameSearchBase::Results_Find
 extern int compare(const void*, const void*, int);
 struct Key {
     bool special;

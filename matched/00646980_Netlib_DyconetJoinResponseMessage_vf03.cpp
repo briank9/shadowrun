@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Frees the answer to a request to join a session.
+// NAME: Netlib::DyconetJoinResponseMessage::Release
 // Netlib::DyconetJoinResponseMessage::vf03
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {

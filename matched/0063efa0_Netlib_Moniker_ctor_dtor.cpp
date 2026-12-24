@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message with which a player asks the host to leave the session.
+// NAME: Netlib::DyconetLeaveRequestMessage::DyconetLeaveRequestMessage_Fill
 // Dyconet message ctor (vtable 0xf33ec4): id from global, 10-byte addr, ConnectionIdentifier copy, member init via 0x63ef50.
 extern void* vt_PortAddress;                  // 0xf0f4ec
 extern void* vt_DyconetMessengerMessage;      // 0xf33eac

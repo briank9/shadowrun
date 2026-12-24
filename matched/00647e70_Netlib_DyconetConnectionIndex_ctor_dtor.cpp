@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a new session with this machine as its host.
+// NAME: Netlib::DyconetConnection::Create
 template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" void _ReadWriteBarrier();
