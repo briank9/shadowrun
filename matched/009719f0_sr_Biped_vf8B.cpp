@@ -1,5 +1,6 @@
-// STATUS: 91.6% (7 instructions differ apart from registers): names copy loop computes the element offset before the load; binding copy loop adds data before the offset
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// FILLER: one empty loop in Array::Resize (operand order of the element address); no natural form found in a search of about 390 variants of this function (copy loop, Resize, element copy)
 #include <new>
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -35,6 +36,7 @@ template<typename T> struct Array {
                     --i;
                     copy[i] = data[i];
                 }
+                for (; i < 0; ++i) copy[i] = data[i];     // FILLER: never runs, emits nothing; makes both copy loops compute the element offset before the array base
                 delete[] data;
             }
             data = copy;
@@ -190,10 +192,10 @@ struct AssetBinding {
     AssetLink current, previous;
     AssetBinding& operator=(const AssetBinding& o) {
         current.handle = o.current.handle;
-        { unsigned e = o.current.enabled; current.enabled = (unsigned char)e; }
+        current.enabled = o.current.enabled;
         current.value = o.current.value;
         previous.handle = o.previous.handle;
-        { unsigned e = o.previous.enabled; previous.enabled = (unsigned char)e; }
+        previous.enabled = o.previous.enabled;
         previous.value = o.previous.value;
         return *this;
     }

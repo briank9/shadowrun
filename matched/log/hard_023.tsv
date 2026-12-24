@@ -1,0 +1,1 @@
+00701f40	93.6	565	752	/O2 /Gy /EHsc /arch:SSE2	improved from 93.55% to 93.63%: redundant null test (filler) and noalias removed, real bodies for two callees, one Turn helper for a*v*b; left: xmm registers in some quaternion products, angle setup order

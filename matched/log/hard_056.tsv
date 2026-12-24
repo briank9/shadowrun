@@ -1,0 +1,1 @@
+0066df20	99.0	213	987	/O2 /Gy /EHsc /arch:SSE2	improved from 91.9%: real noinline body for TimeStamp::IsDefault; stand-in filler removed; left: upper clamp of the timeout (constant 2000 in eax), 8 rows
