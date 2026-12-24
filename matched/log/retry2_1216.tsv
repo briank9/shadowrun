@@ -1,0 +1,3 @@
+00a61570	100.0	676	154	/O2 /Gy	improved from 7.4% (92.6% in the scratch version): const reference to the parameter, used after the swap, gives the temp its own stack slot
+00a68bd0	100.0	508	112	/O2 /Gy /fp:fast	improved from 92.6%: /fp:fast and a barrier after reading out[0]
+00aa0ba0	100.0	92	8	/O2 /Gy /EHs-c- /GS-	improved from 50.8%: static noinline callee with (object, member name)

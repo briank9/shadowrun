@@ -1,0 +1,3 @@
+00a4e120	100.0	168	27	/O2 /Gy	improved from 28.9%: plain memcmp intrinsic
+00a4f590	96.5	1232	293	/O2 /Gy	improved from 63.4%: use count of pad; only xor ecx,ecx is placed after add esp,0xc
+00557fb0	100.0	100	10	/O2 /Gy	improved from 97.2%: J_(this) for the last store

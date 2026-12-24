@@ -1,0 +1,3 @@
+00a8b400	100.0	116	14	/O2 /Gy /EHs-c-	improved from 91.0%: begin and end inline accessors
+00b5d460	100.0	436	94	/O2 /Oy /Gy /GS- /EHs-c-	improved from 15.2%: member function; in-place array in a derived collector
+00b9547f	100.0	1292	308	/O1 /Oy- /Gy	improved from 85.7%: use count of nCount and this, with pragma intrinsic(_ReadWriteBarrier) at /O1

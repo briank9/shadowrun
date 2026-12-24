@@ -1,9 +1,7 @@
-// STATUS: PARTIAL (5.5%)
+// STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
-struct Entry {
-    float f[8];
-};
-
+struct V4 { float x, y, z, w; __forceinline V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+struct Entry { V4 a, b; };
 struct RingBuf {
     char pad[8];
     int m_head;
@@ -11,15 +9,11 @@ struct RingBuf {
     Entry* m_data;
     void push(const Entry& e);
 };
-
 // FUNCTION: 00b6fe70
 void RingBuf::push(const Entry& e)
 {
-    if (e.f[7] == 0.0f) {
-        int prev = (m_head + m_cap - 1) % m_cap;
-        if (m_data[prev].f[7] == 0.0f) {
-            return;
-        }
+    if (e.b.w == 0.0f) {
+        int prev = (m_head + m_cap - 1) % m_cap; if (m_data[prev].b.w == 0.0f) return;
     }
     m_data[m_head] = e;
     m_head = (m_head + 1) % m_cap;

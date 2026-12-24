@@ -1,41 +1,30 @@
-// STATUS: PARTIAL 00a509b0 83.7%
-// FLAGS: /O2 /Gy /arch:SSE2
-// BATCH: fresh_0386
-// FUNCTION: 00a509b0
-struct StrBuf_00a509b0 {
-    int m_len;
-    int m_cap;
-    int m_ref;
-    void release();
-    static StrBuf_00a509b0* __cdecl alloc(int len);
-};
-int __cdecl strLen_00a4e000(const char* s);
-void __cdecl memCpy_00a4e0f0(void* dst, const void* src, int n);
-extern StrBuf_00a509b0 g_emptyStr_0195b904;
-
-struct hkString_00a509b0 {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// DOES: [Core] Assigns a C string to a reference-counted string, making a new buffer when the old one is shared or too small.
+struct StrBuf { int m_len; int m_cap; int m_ref; void release(); static StrBuf* __cdecl alloc(int len); };
+int __cdecl hkStrLen(const char* s);                            // 0xa4e000
+void __cdecl hkMemCpy(void* dst, const void* src, int n);       // 0xa4e0f0
+extern StrBuf g_emptyStr;                                       // 0x195b904
+struct hkString {
     char* m_str;
-    hkString_00a509b0& assign(const char* s);
+    __forceinline StrBuf* buf() const { return (StrBuf*)m_str - 1; }
+    __forceinline void removeRef() { StrBuf* b = buf(); if (--b->m_ref < 0) b->release(); }
+    hkString& assign(const char* s);
 };
-hkString_00a509b0& hkString_00a509b0::assign(const char* s) {
+// FUNCTION: 00a509b0
+hkString& hkString::assign(const char* s) {
     if (s == 0 || *s == 0) {
-        StrBuf_00a509b0* cur = (StrBuf_00a509b0*)(m_str - 12);
-        if (--cur->m_ref < 0) {
-            cur->release();
-        }
-        g_emptyStr_0195b904.m_ref++;
-        m_str = (char*)(&g_emptyStr_0195b904 + 1);
+        removeRef();
+        g_emptyStr.m_ref++;
+        m_str = (char*)(&g_emptyStr + 1);
         return *this;
     }
-    int len = strLen_00a4e000(s);
-    StrBuf_00a509b0* cur = (StrBuf_00a509b0*)(m_str - 12);
-    if (cur->m_cap < len || cur->m_ref > 0) {
-        if (--cur->m_ref < 0) {
-            cur->release();
-        }
-        m_str = (char*)(StrBuf_00a509b0::alloc(len) + 1);
+    int len = hkStrLen(s);
+    if (buf()->m_cap < len || buf()->m_ref > 0) {
+        removeRef();
+        m_str = (char*)(StrBuf::alloc(len) + 1);
     }
-    memCpy_00a4e0f0(m_str, s, len + 1);
-    ((StrBuf_00a509b0*)(m_str - 12))->m_len = len;
+    hkMemCpy(m_str, s, len + 1);
+    buf()->m_len = len;
     return *this;
 }

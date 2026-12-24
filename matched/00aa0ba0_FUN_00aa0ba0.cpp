@@ -1,23 +1,17 @@
-// STATUS: 50.8%
-// FLAGS: /O2 /Gy /EHsc
-struct Finder {
-    int v;
-    __declspec(noinline) void Find(int a) { v = a; }
-};
-struct Helper {
-    int v;
-    __declspec(noinline) char* Write(char* p) { return p + v; }
-    __declspec(noinline) int* Get(int i) { return &v + i; }
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkBool { char m_bool; hkBool() {} operator bool() const { return m_bool != 0; } };
+struct hkClassMemberAccessor {
+    void* m_address; const void* m_member;
+    hkClassMemberAccessor(void* obj, const void* member);   // 0xbd9080
+    hkBool isOk() const;                                          // 0xbd90f0
+    int& asInt32(int i);                                          // 0xbd9120
 };
 // FUNCTION: 00aa0ba0
-void FUN_00aa0ba0(int in_eax) {
-    Finder f;
-    f.Find(in_eax);
-    char local_9[9];
-    Helper h;
-    char* pcVar1 = h.Write(local_9);
-    if (*pcVar1 != 0) {
-        int* p = h.Get(0);
-        *p = 0;
-    }
+static __declspec(noinline) void Fn_aa0ba0(void* obj, const char* member) {
+    hkClassMemberAccessor a(obj, member);
+    if (a.isOk()) a.asInt32(0) = 0;
 }
+struct V { void* obj; const void* klass; };
+#define F(o, n) Fn_aa0ba0(o, n)
+void Caller(V* v, const char* n) { F(v->obj, n); }
