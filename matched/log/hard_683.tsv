@@ -1,0 +1,1 @@
+00765180	95.9	-	398	/O2 /Gy /EHsc /arch:SSE2	unchanged: a second copy of the attach helper with a named Point* for the second marker gives 96.2 but only steers registers, not installed; left: item, HUD and key registers in the inner loop, and this reloaded after the loop instead of inside it

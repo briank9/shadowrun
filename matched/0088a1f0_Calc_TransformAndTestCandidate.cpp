@@ -1,4 +1,6 @@
-// STATUS: 82.7% loop l *= n->local: b0/b1 column values get xmm0/xmm1 swapped (orig b0->xmm1, b1 loaded late into xmm0), so x-term/y-term product order swaps in every loop row; final l*m block matches
+// STATUS: 83.4% left: in the loop l *= n->local the values b0 and b1 of the x and y columns sit in xmm0/xmm1 the other way round, so the first two products of each row are swapped; the final l * m matches
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FUNCTION: 0088a1f0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -60,15 +62,15 @@ struct Mat43 {
       t.x = sf[9] * b0 + sf[10] * b1 + sf[11] * b2 + b.t.x;
     }
     {
-      float b2 = b.r[2].y; float b0 = b.r[0].y; float b1 = b.r[1].y;
-      { float& q = r[0].y; q = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2; }
-      r[1].y = s.r[1].x * b0 + s.r[1].y * b1 + s.r[1].z * b2;
-      r[2].y = s.r[2].x * b0 + s.r[2].y * b1 + s.r[2].z * b2;
-      t.y = s.t.x * b0 + s.t.y * b1 + s.t.z * b2 + b.t.y;
+      float b0 = b.r[0].y; float b1 = b.r[1].y; float b2 = b.r[2].y;
+      { float& q = r[0].y; q = b0 * s.r[0].x + b1 * s.r[0].y + b2 * s.r[0].z; }
+      r[1].y = b0 * s.r[1].x + b1 * s.r[1].y + b2 * s.r[1].z;
+      r[2].y = b0 * s.r[2].x + b1 * s.r[2].y + b2 * s.r[2].z;
+      t.y = b0 * s.t.x + b1 * s.t.y + b2 * s.t.z + b.t.y;
     }
     {
       float b1 = b.r[1].z; float b0 = b.r[0].z; float b2 = b.r[2].z;
-      r[0].z = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2;
+      { float& q = r[0].z; q = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2; }
       r[1].z = s.r[1].x * b0 + s.r[1].y * b1 + s.r[1].z * b2;
       r[2].z = s.r[2].x * b0 + s.r[2].y * b1 + s.r[2].z * b2;
       t.z = s.t.x * b0 + s.t.y * b1 + s.t.z * b2 + b.t.z;
@@ -133,7 +135,6 @@ struct Calc {
   void Calc_TransformAndTestCandidate(Arg* arg);
 };
 
-// FUNCTION: 0088a1f0
 void Calc::Calc_TransformAndTestCandidate(Arg* arg)
 {
   Site* a = (Site*)ResolvePre(&g_HandleTable[arg->h & 0xffff], arg->h);
