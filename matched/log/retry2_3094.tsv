@@ -1,0 +1,2 @@
+00b4c200	100.0	900	400	/O2 /Gy /EHs-c- /GS-	improved from 12.0%: MATCH; reserve by swap with a local array, then a constructor loop; clamp reads n through a const reference
+009e1380	100.0	30	19	/O2 /Gy /arch:SSE (COMPILER 1310)	improved from 66.7%: MATCH; same source as 009f6b00 with other field offsets

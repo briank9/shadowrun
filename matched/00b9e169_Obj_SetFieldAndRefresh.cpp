@@ -1,14 +1,10 @@
-// STATUS: 91.2% static __declspec(noinline) InitTag keeps ecx live (mov eax, ecx), 125/125B; only push 0xbb8 vs mov eax, 0xbb8 differs
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS-
-struct Scratch {
-  char pad_0[0x8];
-  int field_8;
-  char pad_c[0x8];
-};
-static __declspec(noinline) void InitTag(Scratch* s, int v) { s->field_8 = v; }
-
+extern "C" void* __cdecl memset(void*, int, unsigned);
+#pragma intrinsic(memset)
+struct Scratch { int size; int id; int field_8; int pad[2]; __declspec(noinline) void Init(int v); };
+void Scratch::Init(int v) { memset(this, 0, sizeof(*this)); size = sizeof(*this); id = v; }
 void __stdcall Resource_InvokeChainForHandle(unsigned int handle, Scratch* s);
-
 struct Obj {
   unsigned int field_0;
   unsigned short* field_4;
@@ -25,13 +21,13 @@ struct Obj {
   void SetClampedInterval(int a, int b);
   int SetFieldAndRefresh(int param);
 };
-
+// NOTE: Scratch::Init includes the body of the callee 00b9ab04 (noinline), so the compiler knows that ecx survives the call.
 // FUNCTION: 00b9e169
 int Obj::SetFieldAndRefresh(int param) {
   Scratch s;
   field_24 = param;
   Scratch* p = &s;
-  InitTag(p, 3000);
+  p->Init(3000);
   Resource_InvokeChainForHandle(field_0, p);
   if (s.field_8 == 0) {
     ReleaseAll();
