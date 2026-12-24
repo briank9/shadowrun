@@ -1,60 +1,33 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// FILLER: named reference r in scale: x87 operand order
 // DOES: [Physics] Works out the rotation of a moving body at a point in time between its two stored rotations.
 #include <math.h>
-__forceinline float inverseRoot(float v) { return 1.0f / (float)sqrt(v); }
-struct __declspec(align(16)) Vec4 {
-  float x, y, z, w;
-  __forceinline float& operator[](int i) { return (&x)[i]; }
-  __forceinline const float& operator[](int i) const { return (&x)[i]; }
-  __forceinline void setSum(const Vec4& a, const Vec4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-  __forceinline void scale(float f) { { const float& r = f; x *= r; } y *= f; z *= f; w *= f; }  // FILLER: emits nothing, steers x87 operand order
-  __forceinline void scaleBy(float f) { x *= f; y *= f; z *= f; w *= f; }
-  __forceinline float lengthSquared() const { return x * x + y * y + z * z + w * w; }
-  __forceinline void blend(const Vec4& from, const Vec4& to, float amount) {
-    const float share = amount;
-    float keep = 1.0f - share;
-    (*this)[0] = keep * from[0] + share * to[0];
-    (*this)[1] = keep * from[1] + share * to[1];
-    (*this)[2] = keep * from[2] + share * to[2];
-    (*this)[3] = keep * from[3] + share * to[3];
-  }
-  __forceinline float inverseLength() const {
-    float lengthSq = x * x + y * y + z * z + w * w;
-    return lengthSq != 0.0f ? inverseRoot(lengthSq) : 0.0f;
-  }
-  __forceinline void normalize() {
-    scaleBy(inverseLength());
-  }
+typedef float hkReal;
+typedef hkReal hkSimdReal;
+namespace hkMath {
+  __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
+struct hkMatrix3; struct hkRotation; struct hkTransform;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkSimdReal rt) { hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this; d(0) = s * a(0) + t * b(0); d(1) = s * a(1) + t * b(1); d(2) = s * a(2) + t * b(2); d(3) = s * a(3) + t * b(3); }
+  __forceinline hkSimdReal dot4(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z) + (w * a.w); }
+  __forceinline hkSimdReal lengthSquared4() const { return this->dot4(*this); }
+  __forceinline hkSimdReal lengthInverse4() const { hkReal l2 = (x * x) + (y * y) + (z * z) + (w * w); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize4() { this->mul4(this->lengthInverse4()); }
 };
-// A body moving through one physics step: where it was and where it ends up.
-struct BodySweep {
-  Vec4 startPosition;   // +0x00
-  Vec4 endPosition;     // +0x10
-  Vec4 startRotation;   // +0x20
-  Vec4 endRotation;     // +0x30
-  Vec4 localCenter;     // +0x40
-};
-
+struct hkQuaternion { hkVector4 m_vec;  };
+struct hkSweptTransform { hkVector4 m_centerOfMass0, m_centerOfMass1; hkQuaternion m_rotation0, m_rotation1; hkVector4 m_centerOfMassLocal; };
 // FUNCTION: 00b3f500
-void Math_SlerpQuaternion(const BodySweep& sweep, float t, Vec4& result)
-{
-  Vec4 start = sweep.startRotation;
-  Vec4 end = sweep.endRotation;
-
-  // Halfway rotation: the sum of both, brought back to about unit length
-  // with one estimate and one Newton step instead of a square root.
-  result.setSum(start, end);
-  float lengthSq = result.lengthSquared();
-  float scale = 0.75f - 0.125f * lengthSq;
-  scale = scale * (1.5f - 0.5f * lengthSq * scale * scale);
-  result.scale(scale);
-
-  // Blend within the half of the step that t falls in.
-  if (t < 0.5f)
-    result.blend(start, result, 2.0f * t);
-  else
-    result.blend(result, end, 2.0f * t - 1.0f);
-  result.normalize();
+void hkSweptTransformUtil_lerp2(const hkSweptTransform& sweep, hkReal t, hkQuaternion& result) {
+  hkVector4 rot0 = sweep.m_rotation0.m_vec; hkVector4 rot1 = sweep.m_rotation1.m_vec;
+  { result.m_vec.setAdd4(rot0, rot1); hkReal len2 = result.m_vec.lengthSquared4(); hkReal r = 0.75f - 0.125f * len2; r = r * (1.5f - 0.5f * len2 * r * r); result.m_vec.mul4(r); }
+  if (t < 0.5f) { result.m_vec.setInterpolate4(rot0, result.m_vec, 2.0f * t); }
+  else { result.m_vec.setInterpolate4(result.m_vec, rot1, 2.0f * t - 1.0f); }
+  result.m_vec.normalize4();
 }

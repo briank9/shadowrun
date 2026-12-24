@@ -1,34 +1,33 @@
-// STATUS: 96.0%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NAME: hkVector4Util_invertSymmetric
+// DOES: [Physics] Inverts a symmetric 3x3 matrix through the cross products of its columns; a small epsilon cubed is added to the determinant so it cannot be zero.
+#include <math.h>
 typedef float hkReal;
+typedef hkReal hkSimdReal;
+struct hkMatrix3; struct hkRotation; struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
-    float v[4];
-    float& operator()(int i) { return v[i]; }
-    const float& operator()(int i) const { return v[i]; }
-    __forceinline void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1)*v2(2) - v1(2)*v2(9);
-        const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
-        const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
-        set(nx, ny, nz, 0.0f);
-    }
-    __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
-    __forceinline void setMul4(hkReal s, const hkVector4& a) { v[0] = s * a(0); v[1] = s * a(1); v[2] = s * a(2); v[3] = s * a(3); }
+  hkReal x, y, z, w;
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { hkReal s = hkReal(rs); x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
 };
-struct hkMatrix3 { hkVector4 m_col[3];
-  __forceinline const hkVector4& getColumn(int i) const { return m_col[i]; }
-  __forceinline hkVector4& getColumn(int i) { return m_col[i]; } };
-
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+};
 // FUNCTION: 00c1b8c0
-void Mat4_Invert(const hkMatrix3& m, hkReal eps, hkMatrix3& out)
+void Mat4_Invert(const hkMatrix3& in, hkReal eps, hkMatrix3& out)
 {
-    hkMatrix3 r;
-    for (int i = 0; i < 3; i++) { r.m_col[i].setCross(m.m_col[(i+1)%3], m.m_col[(i+2)%3]); }
-    hkReal det = m.m_col[0].dot3(r.m_col[0]);
-    hkReal e3 = eps * eps * eps;
-    det = det + e3;
-    hkReal inv = 1.0f / det;
-    for (int j = 0; j < 3; j++) out.m_col[j].setMul4(inv, r.m_col[j]);
-    
-    
+  hkVector4 r0; r0.setCross(in.getColumn(1), in.getColumn(2));
+  hkVector4 r1; r1.setCross(in.getColumn(2), in.getColumn(0));
+  hkVector4 r2; r2.setCross(in.getColumn(0), in.getColumn(1));
+  hkSimdReal det = hkReal(eps*eps*eps) + in.getColumn(0).dot3(r0);
+  hkSimdReal inv = hkReal(1.0f) / det;
+  out.getColumn(0).setMul4(inv, r0);
+  out.getColumn(1).setMul4(inv, r1);
+  out.getColumn(2).setMul4(inv, r2);
 }
