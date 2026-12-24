@@ -1,4 +1,5 @@
-// STATUS: 99.6% only the big-read unsigned->float temp: ours [res slot], original reuses the size param slot
+// STATUS: MATCH
+// DOES: [Audio] Reads the next bytes of a sound stream into the given buffer: copies what is already buffered, reads large amounts directly from the stream and refills the buffer for small ones. Returns 1 when done, 2 when a large read needs another call, and an error code otherwise; sounds kept in memory are copied from there.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
@@ -44,12 +45,6 @@ struct Reader {
     int Stream_ReadBytes(void* pOut, u32 size, u32* outRead);
 };
 
-template<class T> inline T Tn(T x) { return x ? x : x; }
-static inline u32 SubI(u32& s, u32 n) { s -= n; return s; }
-static __forceinline u32 SubF(u32& s, u32 n) { s -= n; return s; }
-static inline u32 Id(u32 s) { return s; }
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 // FUNCTION: 00992f70
 int Reader::Stream_ReadBytes(void* pOut, u32 size, u32* outRead)
 {
@@ -58,8 +53,7 @@ int Reader::Stream_ReadBytes(void* pOut, u32 size, u32* outRead)
     u8* pDst = (u8*)pOut;
     if (m_pStream)
     {
-        u32 left = size;
-        while (left > 0)
+        while (size > 0)
         {
             if (m_28->m_dc)
             {
@@ -68,33 +62,30 @@ int Reader::Stream_ReadBytes(void* pOut, u32 size, u32* outRead)
             }
             if (m_avail != 0)
             {
-                u32 n = m_avail < left ? m_avail : left;
+                u32 n = m_avail < size ? m_avail : size;
                 memcpy(pDst, m_pCur, n);
                 VOL_(m_pCur) += n;
                 *outRead += n;
                 pDst += n;
                 VOL_(m_avail) -= n;
-                u32 s2 = size - n;
-                size = s2;
-                left = s2;
+                size -= n;
             }
             else
             {
                 Stream* s = m_pStream;
-                if (left >= m_bufSize)
+                if (size >= m_bufSize)
                 {
-                    u32 toRead = left / m_blockSize * m_blockSize;
+                    u32 toRead = size / m_blockSize * m_blockSize;
                     u32 got;
                     res = s->Read(pDst, toRead, 1, m_prio, (float)toRead / m_rate, &got);
                     if (res != 1 || m_pStream->GetStatus() != 1)
                         return res;
                     pDst += got;
                     *outRead += got;
-                    left -= got;
-                    size = left;
-                    if (left >= m_bufSize)
+                    size -= got;
+                    if (size >= m_bufSize)
                     {
-                        m_pStream->GetInfo(&size);
+                        u32 info; m_pStream->GetInfo(&info);
                         return 2;
                     }
                 }

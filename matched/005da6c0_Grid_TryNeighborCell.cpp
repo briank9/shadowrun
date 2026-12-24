@@ -1,4 +1,5 @@
 // STATUS: 98.8% final offset add: original loads row before oy (edx/ecx swap)
+// DOES: [AI] Finds the map cell next to a given one in one of the eight directions, on the same layer or one above or below, and fills in the new position (cell, tile and turn). Returns false when that would leave the map.
 struct CellRef {
     int d0, d4;
     int index;   // +8

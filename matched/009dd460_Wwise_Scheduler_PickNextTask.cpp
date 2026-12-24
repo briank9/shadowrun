@@ -1,4 +1,4 @@
-// STATUS: 98.9% (one instruction: order of push ebx and the store to *outId in the branch for automatic streams)
+// STATUS: 99.2% (one instruction: order of push ebx and the store to *outId in the branch for automatic streams)
 // DOES: [Audio] Streaming device scheduler: under the task lock, removes finished tasks, picks the task with the most urgent deadline and gets a transfer buffer for it (or, when that has none, for the task with the largest deadline).
 // FUNCTION: 009dd460
 // COMPILER: 1310
@@ -113,8 +113,8 @@ Candidate* Selector::PickNextTask(int* outId)
             m_1c = -1;
         return 0;
     }
-    float bestDist = best->v28_GetDist();
-    float maxDist = bestDist;
+    float maxDist = best->v28_GetDist();
+    float bestDist = maxDist;
     ++it;
     while (it != m_end) {
         Candidate* c = *it;

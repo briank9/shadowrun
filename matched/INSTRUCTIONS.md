@@ -4146,3 +4146,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - ebx/edi swapped in a list loop -> `p = it.cur; it.cur = p->next; it.prev = p` (00991ed0). `mov eax,edi; mov [global],eax` in an erase -> a separate inline unlink function (0099bdb0).
 - Count and array swapped -> `arr[k++]` instead of a moving pointer (009b0cf0). Late `push esi/edi` -> `break` on failures instead of `return` (00998fc0). Store before the argument pushes -> store through a small struct's `operator=` (009c9cf0).
 - OPEN: 009ce650, 0099b100, 009d1250, 00996100, 009ce350, 009ab6a0, 00991aa0, 009acd10 (near/k_ad0.cpp 91.4%), see matched/scratch/hard_wwise3/near/notes.md.
+
+## LESSONS: SLOTS AND ONE-ROW SWAPS (Dec 24; 00992f70, 00710580, 0043e1d0 -> 100%, no filler; 006ac4f0, 0066c030 -> 100%, one marked filler each; 009dd460 99.2%)
+- An int-to-float temp lands in a local's slot instead of the dead parameter's -> the parameter's address must not be taken: use the parameter directly, no copy, and give the out-call its own `u32 info;` (00992f70).
+- A float spill goes to the wrong dead argument slot -> an inline member with an out-parameter, `float dist; a.Dist(b, dist);` (006ac4f0). Ours reuses a dead argument's slot, the original does not -> the argument's address escapes somewhere, for example into a log line (0066c030).
+- Scratch registers rotated around string calls -> check which string function is really called; 0x45cc40 is `operator+=(const char*)` (00710580).
+- A value and `&temp` swap eax/ecx in a call -> an inline member that holds the named temp, `Send(p) { WString w(p); Post(f4, .., &w); }` (0043e1d0). Two float slots exchanged -> swap which one receives the call result, `maxDist = f(); bestDist = maxDist;` (009dd460).
+- OPEN: 0045e690, 005e2930, 00698540, 00611860, 006f3be0, 008f23a0, 009a4e30, 005da6c0 (with 005da810), 004d1ef0, 008f6910, see matched/scratch/hard_last2/notes.md.
