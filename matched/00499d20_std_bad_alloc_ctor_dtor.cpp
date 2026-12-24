@@ -1,5 +1,7 @@
 // STATUS: 98.8% improved from 59.1%: &chunks[j] + J_(c->flags + 1), volatile item read, J_(MakeReadCommand), Insert with named head->next + key locals; left: rem imul scheduled after the chunks load (4 insns, inert to ~400 source/join variants)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Submits a read of a mapped file: queues a read for every 320 KiB chunk of the range that is not loaded yet, starts it or raises its priority, and completes the request at once when everything is already loaded.
+// NAME: MappedFile::SubmitRead
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
 

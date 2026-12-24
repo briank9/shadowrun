@@ -1,4 +1,5 @@
 // STATUS: 97.8% vcall vptr vs size-arg load order before Alloc (ours loads the size first: eax/edx swapped); entry/&entry.n esi/edi fixed by the Size() accessor
+// DOES: [Network] Reads a state block from a message: checks the marker 0x2024 and reads up to three entries of at most 0x5000 bytes each; clears the block when the data is bad.
 #include <string.h>
 namespace Netlib {
 struct Bitstream {

@@ -1,4 +1,5 @@
 // STATUS: 98.9% user arg (+0x1340) loaded one slot early into eax (orig ecx after the flags push)
+// DOES: [Network] Makes a party member follow the party's shared state: leaves the current game when the party says so or is in a different one, and joins the party's game when idle.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
     char pad[9];

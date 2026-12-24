@@ -1,4 +1,6 @@
 // STATUS: 98.6% balance/market spill slots swapped (0x28/0x2c, needs 2 more balance uses); first-resolve handle reload in eax after the tag store (orig ecx before it)
+// DOES: [AI] Lets a bot go shopping: picks the best and second best scored item it can use and afford from its plan and tries to buy the best one, then the other.
+// NAME: sr::Bot_Purchase::TryPairs
 // sr::Bot_Purchase: pick the best/second-best purchasable pair entry and try to buy it.
 struct Key {
     int lo, hi;

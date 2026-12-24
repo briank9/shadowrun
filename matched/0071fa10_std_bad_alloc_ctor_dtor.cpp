@@ -1,4 +1,6 @@
-// STATUS: 98.6%
+// STATUS: MATCH
+// DOES: [Network] Creates the world update for one client. The server sends it to the client with a completion notice; the client compares checksums and flags a mismatch.
+// NAME: ObjectManager::CreateWorldUpdate
 // ObjectManager::CreateWorldUpdate, including the server notification.
 namespace std {
 class exception {
@@ -43,15 +45,16 @@ struct Notifier : NotifierBase {
 
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
-struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level;
+inline bool GE(int a, int b) { return a >= b; }
+struct LogCfg { char pad_0[9]; char a, b, c; bool Any() const { return a || b || c; } char pad_c[0x6c - 0xc]; int level;
     int Th() const { return level; }
     bool On(int lvl) const { return (a != 0 || b != 0 || c != 0) && lvl >= Th(); } };
 struct LogChannel {
     LogCfg* cfg;
-    int level;
+    int level; int Lv() const { return level; }
     int f8;
     LogChannel(int on, const char* name);   // 0x473140
-    int Lvl() const { return cfg->level; } bool Enabled() { return (cfg->a || cfg->b || cfg->c) && level >= Lvl(); } bool Enabled2() { LogCfg* c = cfg ? cfg : cfg; return (c->a || c->b || c->c) && level >= c->level; }
+    int Lvl() const { return cfg->level; } bool Enabled() { return (cfg->a || cfg->b || cfg->c) && level >= Lvl(); } bool Enabled2() { return cfg->Any() && level >= cfg->Th(); }
 };
 void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
 extern LogChannel* g_chHost;    // 0x1942ec0
@@ -67,6 +70,7 @@ struct Packet {
     int crc;
     int pad68;
     Notifier* pending[32];  // +0x6c, indexed by client ID, capacity unconfirmed
+    void SetPending(unsigned i, Notifier* n) { pending[i] = n; InterlockedIncrement(&n->refs); }
     int ComputeCrc();                               // 0x860cb0
 };
 struct Clock {
@@ -231,7 +235,7 @@ __forceinline void CWU(ObjectManager* ps, Client* client, unsigned char debug, u
         if (!client->local) {
             Adept::NetMessage msg(0x3a);
             Packet* server = s.clock->Current();
-            LogChannel* ch = g_chHost ? g_chHost : g_chHost;
+            LogChannel* ch = g_chHost ? g_chHost : g_chHost;   // FILLER: equal arms emit nothing, fixes register choice
             if (!ch) {
                 LogLock();
                 ch = g_chHost;
@@ -255,9 +259,8 @@ __forceinline void CWU(ObjectManager* ps, Client* client, unsigned char debug, u
             SerInt(msg, p->crc);
             msg.End();
             Notifier* notifier = new Notifier;
-            server->pending[client->key.id] = notifier;
-            InterlockedIncrement(&notifier->refs);
-            network->Send(client, &msg, 1, 0, 1, notifier);
+            server->SetPending(client->key.id, notifier);
+            network->Send(client, &msg, 1, 0, 0, notifier);
         }
     } else {
         LogChannel* ch = g_chClient;

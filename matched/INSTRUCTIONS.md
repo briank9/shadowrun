@@ -3949,3 +3949,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - x, y, z sums interleaved in xmm5-7, translation z first -> `Vec3 p = Vec3(m[3][0], m[3][1], m[3][2]); p += Scale(row, s);` (0056e4c0).
 - Rotation starting with the y term -> `b[0]*v.Y() + a[0]*v.X() + c[0]*v.Z()`: matrix by `operator[]`, vector by value getters (007b97d0).
 - OPEN, matched/scratch/hard_big4/notes.md: 007b97d0 has a better starting point in b9_best.cpp (128 instead of 145 wrong instructions, 8 bytes too long).
+
+## LESSONS: REFERENCES TO LOCALS (Dec 23; 0066d790 98.0, 0071fa10 98.6, 0074a570 98.0, 007b07c0 98.1 -> all 100%, 00466740 99.0%)
+- A double compared with a passed limit, inlined twice, with wrong operand order, slots or tail merge -> bind both sides to references: `double& limit = limitValue; double& elapsed = elapsedValue; if (elapsed < limit)`; one of the two is not enough (007b07c0).
+- `J_()` on a call result can often become `T* result = f(); T*& r = result;` (0066d790; same score in 0068dea0). Try it wherever `J_` is left.
+- `push 0` after the member zero stores of an inlined Clear -> small inline methods on the member type, `head.Zero(); tail.Zero();` (0066d790).
+- `this` loaded right after InterlockedIncrement -> the store and the increment in one inline method, `server->SetPending(id, notifier)` (0071fa10).
+- All slots 4 off because a spill reuses a dead parameter home -> `Roster*& p = dst; Roster& out = *p;`; no volatile on the global; noalias on the callee that gets the string's address (0074a570).
+- Late slots shifted after loops -> declare by-address temporaries before the outer loop, one per loop, and pass them by reference to the helper (00466740).
+- OPEN, matched/scratch/hard_near_h/notes.md: nine functions; 007254e0 has a version with 3 wrong rows but 2 bytes too short.

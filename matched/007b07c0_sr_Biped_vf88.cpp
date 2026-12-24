@@ -1,4 +1,5 @@
-// STATUS: 98.1% float and source pointer stack slots exchanged, handle/message reload order and xmm0/xmm1 for the duration check differ.
+// STATUS: MATCH
+// DOES: [Combat] Works out which player is responsible for a hit on a biped (the attacker's owner, the weapon's owner, or a recent attacker within 0.5, 2 or 3 seconds) and passes it on with the hit message.
 #include <intrin.h>
 
 struct Hd {
@@ -110,10 +111,12 @@ struct Biped : BipedBase {
   Source s_f40;          // +0xf40
   HndE self;             // +0xf90
 
-  __forceinline void SelectTimedSource(PlayerIdentifier& pid, Entry* r, double dt) const {
-    // Keep the duration load before the clock read so both cases share the comparison.
-    _ReadWriteBarrier();
-    if (g_clock->now - time < dt) pid.CopyFrom(&s_ee0);
+  __forceinline void SelectTimedSource(PlayerIdentifier& pid, Entry* r, double duration) const {
+    double limitValue = duration;
+    double& limit = limitValue;
+    double elapsedValue = g_clock->now - time;
+    double& elapsed = elapsedValue;
+    if (elapsed < limit) pid.CopyFrom(&s_ee0);
     else if (r) pid.CopyFrom(&r->src);
     else {
       pid.hd.b = 0x80000000;

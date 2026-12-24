@@ -1,4 +1,5 @@
 // STATUS: 98.7% stream offset store scheduled before index count calculation and push
+// DOES: [Rendering] Builds a stack of quads covering -1..1 in x and y, spread evenly from depth 0 to 1, as vertex and index buffers; does nothing when they already exist. The light manager calls it for lights of mode 4.
 struct IndexedPrimitive;
 struct Entry { IndexedPrimitive* obj; unsigned tag; };
 extern Entry g_HandleTable[];

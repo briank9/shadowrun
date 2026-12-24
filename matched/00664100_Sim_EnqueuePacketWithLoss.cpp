@@ -1,4 +1,5 @@
 // STATUS: 98.5% only the pop-time add differs: original adds now.lo from memory into edx then copies to ebx (ours mov ebx,[now]; add ebx,edx)
+// DOES: [Network] Simulates a bad connection: drops a packet at random or when the queue is full, otherwise queues it for delivery after a random delay.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

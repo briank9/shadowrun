@@ -1,7 +1,8 @@
-// STATUS: 98.0% (1174 bytes, only stack slot offsets differ)
+// STATUS: MATCH
+// DOES: [Network] Fills the two-team player roster (name, kind text, ready label, flags, ids) from the session's players and adds "Bot N" entries for each team.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
 extern "C" __declspec(dllimport) int wcscpy_s(wchar_t* d, unsigned n, const wchar_t* s);
-extern void* volatile g_heap;                       // 0x11e86d8
+extern void* g_heap;                       // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x466680
 
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
@@ -16,7 +17,7 @@ struct WS {
     }
   }
 };
-void FormatWideStringAlloc(WS* out, const wchar_t* fmt, ...);   // 0x412400
+__declspec(noalias) void FormatWideStringAlloc(WS* out, const wchar_t* fmt, ...);   // 0x412400
 
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -94,7 +95,8 @@ struct Roster {
 // FUNCTION: 0074a570
 void Session_BuildPlayerRoster(Roster* dst)
 {
-  Roster& out = *dst;
+  Roster*& p = dst;
+  Roster& out = *p;
   out.count[0] = 0;
   out.count[1] = 0;
   Session* s = g_session;

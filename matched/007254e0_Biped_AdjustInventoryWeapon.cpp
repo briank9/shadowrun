@@ -1,4 +1,5 @@
 // STATUS: 97.6% loaded -= taken - reserve with a volatile read: right length, but loaded lands at slot 0x18 (world/ids shift +4) and the sum is still reassociated (reserve - taken, add [loaded]); original computes taken - reserve then loaded - it
+// DOES: [Objects] Handles the network message that changes a character's weapons: picks a weapon up (merging ammo with one of the same kind, or dropping the old one) or drops one with the given ammo.
 #include <intrin.h>
 struct Bitstream {
     int pad0, mode;

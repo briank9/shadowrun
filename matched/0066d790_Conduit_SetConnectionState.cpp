@@ -1,4 +1,5 @@
-// STATUS: 98.0% only the memset push ebx sits above the head stores in both inlined Ring::Clear (ours push 0x80, lea, push 0, head, push p; original pushes 0 after head). Packing off via volatile head.hi; restrict w_timeGetTime pointer form fixes the now copy; J_ on the second call result + p load before the copy fixes connectedTime; Owner* o local fixes logger registers
+// STATUS: MATCH
+// DOES: [Network] Changes a connection's state (connecting, connected, closed) and logs it; when a connected link goes down, packets still under way count as lost and unfinished fragments are dropped.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -41,7 +42,8 @@ struct Owner { char pad_0[0xca8]; Session* active; };
 struct Session { char pad_0[0x44]; Owner* owner; };
 struct Fragments { void Start(); void Stop(); };
 struct Token { unsigned lo, hi; void Generate(); };
-struct PacketId { union { unsigned __int64 value; struct { unsigned lo, hi; }; }; };
+struct PacketId { union { unsigned __int64 value; struct { unsigned lo, hi; }; }; void Set(unsigned __int64 v) { value = v; } void Zero() { lo = 0; hi = 0; } };
+struct Seq { unsigned lo, hi; Seq() {} Seq(unsigned l) : lo(l), hi(0) {} };
 struct Reason { int code; Reason(int x) : code(x) {} };
 void w_memset(void*, unsigned char, unsigned);
 struct Ring {
@@ -50,14 +52,7 @@ struct Ring {
     unsigned char done[128];
     char pad94[0x898 - 0x94];
     bool Empty() const { return head.value == tail.value; }
-    void Clear() {
-        head.lo = 0;
-        *(volatile unsigned*)&head.hi = 0;
-        tail.lo = 0;
-        tail.hi = 0;
-        w_memset(done, 0, 128);
-        *(volatile int*)&count = 0;
-    }
+    void Clear() { head.Zero(); tail.Zero(); w_memset(done, 0, 128); count = 0; }
 };
 
 struct Named {
@@ -92,7 +87,6 @@ struct Conduit : Named {
     void SetConnectionState(int);
 };
 
-template<class T> inline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0066d790
 void Conduit::SetConnectionState(int next)
 {
@@ -119,7 +113,8 @@ void Conduit::SetConnectionState(int next)
         fragments.Start();
         connected = true;
         TimeStamp t;
-        TimeStamp* r = J_(w_timeGetTime(&t));
+        TimeStamp* result = w_timeGetTime(&t);
+        TimeStamp*& r = result;
         LogObj* p = g_connected;
         connectedTime = *r;
         timeout = 600000;
@@ -145,7 +140,7 @@ void Conduit::SetConnectionState(int next)
         token.Generate();
         second.lo = 0;
         first.lo = 0;
-        _ReadWriteBarrier();
+        _ReadWriteBarrier();   // FILLER: keeps both low halves stored before the high halves
         second.hi = 0x80000000u;
         first.hi = 0x80000000u;
         sequence = 0;

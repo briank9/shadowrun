@@ -670,3 +670,17 @@ hard_668	0087d080	sr::Resurrection::vf30	722	97%+, SSE2 operand roles in matrix 
 hard_669	007fca00	sr::srEvent::vf58	693	97%+, SSE2 operand roles in matrix and vector products
 hard_670	005beee0	Pos_CompareWithTolerance	470	97%+, SSE2 operand roles in matrix and vector products
 hard_671	008d58b0	Class_UpdateTransformFromParent	1455	97%+, SSE2 operand roles in matrix and vector products
+hard_672	00754680	Adept::PlayerIdentifier::ctor_dtor	1129	95%+, slots, registers or instruction order
+hard_673	008d0e70	Class_TryStartOrderForm	546	95%+, slots, registers or instruction order
+hard_674	00662ff0	Sprocket_RegisterMachine	543	95%+, slots, registers or instruction order
+hard_675	00696ee0	Netlib::KeyPair::ctor_dtor	2439	95%+, slots, registers or instruction order
+hard_676	00980ca0	sr::BipedVisualUpdate::vf03	1334	95%+, slots, registers or instruction order
+hard_677	00923210	Ai_ApplyPathHits	480	95%+, slots, registers or instruction order
+hard_678	00648620	Netlib::DyconetConnectionIndex::ctor_dtor	1978	95%+, slots, registers or instruction order
+hard_679	00891090	Actor_ComputeRelativePos	1452	95%+, slots, registers or instruction order
+hard_680	008b3970	sr::CameraPath::vf01	1058	95%+, slots, registers or instruction order
+hard_681	006080b0	AI_ProcessPathRequest	740	95%+, slots, registers or instruction order
+hard_682	008fb780	sr::botPlayer::vf38	860	95%+, slots, registers or instruction order
+hard_683	00765180	Class_SyncEntityStates	1816	95%+, slots, registers or instruction order
+hard_684	004bdd70	Queue_TryDequeueLocked	594	95%+, slots, registers or instruction order
+hard_685	00636250	GameSession_OnPlayerJoinLeave	543	95%+, slots, registers or instruction order

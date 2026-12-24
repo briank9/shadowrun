@@ -1,4 +1,5 @@
 // STATUS: 98.4% stack slots xmin/ymin/e still +4 (esp+8 vs +4); cos fld/movss order tied to e slot
+// DOES: [Combat] Applies weapon spread to an aim direction: picks a random point inside the ellipse given by the minimum and maximum spread and turns the direction by it.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern const float g_zero;

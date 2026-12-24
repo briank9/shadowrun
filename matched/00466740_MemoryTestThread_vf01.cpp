@@ -1,5 +1,6 @@
-// STATUS: 98.6% EBX/EBP swapped for freeCount/used (decl order, scopes, loop forms tried by sink); final two Release flags use flag slots, orig reuses pass/i slots
+// STATUS: 99.0% EBX/EBP swapped for freeCount/used, 10 instructions; all stack slots right (two flags locals before the pass loop). Declaration order, loop forms, references, helpers and a state struct do not change it
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Memory stress test thread: does 300,000 random allocations and frees with up to 8,192 live blocks, then frees everything.
 #include <new>
 #include <malloc.h>
 #include <string.h>
@@ -42,6 +43,24 @@ __forceinline Manager* Release(void* p, Manager* manager = g_manager) {
     }
 }
 
+__forceinline Manager* Release(void* p, Manager* manager, MemFlags& flags) {
+    if (!p) return manager;
+    if (manager && !g_fallback) {
+        flags = g_flags;
+        unsigned char* bytes = static_cast<unsigned char*>(p);
+        if ((bytes[-1] & 0x7f) == 0x7f) {
+            Heap* owner = *reinterpret_cast<Heap**>(bytes - 8);
+            owner->Release(p);
+        } else {
+            manager->Release(p, &flags);
+        }
+        return g_manager;
+    } else {
+        _aligned_free(p);
+        return manager;
+    }
+}
+
 int Rand_NextWord();
 extern float g_randomScale;
 inline float RandomFloat() {
@@ -68,6 +87,7 @@ int MemoryTestThread::vf01()
     int* freeSlots = static_cast<int*>(Allocate(capacity * sizeof(int)));
     memset(blocks, 0, capacity * sizeof(void*));
 
+    MemFlags slotFlags, finalFlags;
     for (int pass = 0; pass < 1; ++pass) {
         // Pick a free slot before extending the occupied range.
         int freeCount = 0;
@@ -89,13 +109,13 @@ int MemoryTestThread::vf01()
                     if (++index == used) index = 0;
                 }
                 freeSlots[freeCount++] = index;
-                Release(blocks[index]);
+                Release(blocks[index], g_manager, slotFlags);
                 blocks[index] = 0;
             }
         }
         for (int i = 0; i < used; ++i) {
             if (blocks[i]) {
-                Release(blocks[i]);
+                Release(blocks[i], g_manager, finalFlags);
                 blocks[i] = 0;
             }
         }
