@@ -1,29 +1,14 @@
-// STATUS: 39.7%
-// FLAGS: /O1 /Oy- /Gy
-namespace PixelStorm {
-struct HighCapacityRenderer;
-struct HighCapacityComponent {
-    void UpdateFromBakedModule(HighCapacityRenderer* r, int p);
-};
-struct SlotRebuilder {
-    void RebuildSlotArrays(HighCapacityComponent* c);
-};
-}
-
-extern PixelStorm::SlotRebuilder* g_slot_rebuilder;
-PixelStorm::HighCapacityComponent* __cdecl Alloc_HighCapacityComponent(int n);
-
-namespace PixelStorm {
-struct HighCapacityRenderer {
-    HighCapacityComponent* vf0F(int p);
-};
-}
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct Res;
+struct G { void* vt; __forceinline void Created(Res* r) { ((void (__thiscall*)(G*, Res*))(*(void***)this)[61])(this, r); } };
+extern G* g_mgr;
+struct Class { Res* Lookup(int key, int size); Res* Create(int key); Res* Get(int key);
+  __forceinline Res* LookupOrCreate(int key) { Res* r = Lookup(key, 4); if (r) return r; return Create(key); } };
 // FUNCTION: 005d7700
-PixelStorm::HighCapacityComponent* PixelStorm::HighCapacityRenderer::vf0F(int p)
+Res* Class::Get(int key)
 {
-    HighCapacityComponent* c = Alloc_HighCapacityComponent(4);
-    c->UpdateFromBakedModule(this, p);
-    g_slot_rebuilder->RebuildSlotArrays(c);
-    return c;
+    Res* r = LookupOrCreate(key);
+    if (g_mgr) g_mgr->Created(r);
+    return r;
 }

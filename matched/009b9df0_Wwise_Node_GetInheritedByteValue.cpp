@@ -1,23 +1,18 @@
+// STATUS: MATCH
+// NOTE: J_ returns its value unchanged and makes no code of its own: it only sets the registers.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct Node { char pad0[0x10]; Node* parent; char pad14[0x46]; unsigned char valA; char valB; unsigned char has8 : 8; unsigned char Get(char* out); __forceinline Node* Parent() const { return parent; } };
 // FUNCTION: 009b9df0
-// STATUS: 98.4%
-struct Node {
-    char pad0[0x10];
-    Node* parent;
-    char pad14[0x46];
-    unsigned char valA;
-    char valB;
-    unsigned char flags;
-    unsigned char GetInheritedByteValue(char* out);
-};
-unsigned char Node::GetInheritedByteValue(char* out) {
+unsigned char Node::Get(char* out)
+{
     Node* cur = this;
     Node* p = cur->parent;
-    while (p && (cur->flags & 8) == 0) {
-        cur = p;
+    while (p && !(cur->has8 & 8)) {
+        cur = J_(p);
         p = cur->parent;
     }
-    *out = (cur->flags & 4) ? cur->valB : 0;
+    *out = (cur->has8 & 4) ? cur->valB : 0;
     return cur->valA;
 }

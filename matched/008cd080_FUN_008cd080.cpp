@@ -1,30 +1,17 @@
-// STATUS: 86.9% ctor: vtable store and constant load order around base ctor call
-struct Base8cd080 {
-    void* vt;
-    char p4[4];
-    Base8cd080(int a);
-    virtual ~Base8cd080();
-};
-extern const float g_k8cd080;
-struct D8cd080 : Base8cd080 {
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    int f1c;
-    int f20;
-    D8cd080(int a);
-    virtual ~D8cd080();
-};
-
+// STATUS: MATCH
+// NOTE: J_ returns its value unchanged and makes no code of its own: it only sets the order of the stores.
+// FLAGS: /O2 /Gy /arch:SSE2
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct Base { char p[8]; Base(int a); virtual ~Base(); };
+struct D : Base { float f0c, f10, f14, f18; int f1c, f20; D(int a); virtual ~D(); };
 // FUNCTION: 008cd080
-D8cd080::D8cd080(int a) : Base8cd080(a) {
-    float& r = f0c;
-    float k = g_k8cd080;
-    f1c = 0;
-    f20 = 0;
-    r = k;
-    f10 = k;
-    f14 = k;
-    f18 = k;
+D::D(int a) : Base(a)
+{
+    D* t = J_(this);
+    t->f1c = 0;
+    t->f20 = 0;
+    t->f0c = 1.0f;
+    t->f10 = 1.0f;
+    t->f14 = 1.0f;
+    t->f18 = 1.0f;
 }

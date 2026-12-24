@@ -1,0 +1,3 @@
+0065eba0	100	23	363	/O2 /Gy /MD	improved from 87.1%: real CRT prototypes (_vsnprintf_s with size_t) and a named unsigned short length
+00b87584	100	0	4	/O1 /Gy /Oy-	improved from 27%: local variable for the object instead of the reused parameter
+00b9d52e	100	1	18	/O1 /Gy	improved from 29.5%: new with inline constructor, second member is 16 bits

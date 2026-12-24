@@ -1,35 +1,19 @@
-// STATUS: PARTIAL
-struct Inner_4af780 {
-    virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
-    virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
-    virtual void p8(); virtual void p9(); virtual void pA(); virtual void pB();
-    virtual void pC(); virtual void pD();
-    virtual float vf38();
-};
-struct Mid_4af780 {
-    char pad[0x38];
-    Inner_4af780* m_38;
-    virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
-    virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
-    virtual void p8(); virtual void p9(); virtual void pA();
-    virtual float vf2C();
-};
-struct Obj_4af780 {
-    char pad[0x64];
-    Mid_4af780* m_64;
-    float fn();
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE
+struct Anim { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void aA(); virtual void aB(); virtual void aC(); virtual void aD(); virtual float remaining(); };
+struct State { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void aA(); virtual float duration(); char pad[0x34]; Anim* anim; };
+struct Obj { char pad[0x64]; State* state; float fn(); };
 // FUNCTION: 004af780
-float Obj_4af780::fn()
+float Obj::fn()
 {
-    if (m_64) {
-        if (m_64->m_38) {
-            float v = m_64->m_38->vf38();
-            if (v >= 0.0f)
-                return v;
+    State* s = state;
+    if (s) {
+        Anim* a = s->anim;
+        if (a) {
+            float v = a->remaining();
+            if (v >= 0.0f) return v;
         }
-        return m_64->vf2C();
+        return s->duration();
     }
-    return 0.0f;
+    return -1.0f;
 }

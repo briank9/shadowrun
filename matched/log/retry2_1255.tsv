@@ -1,0 +1,2 @@
+005f6390	100	1	12	/O2 /Gy /arch:SSE2	improved from 19.7%: constructor with initializer list, V3 with its own copy constructor
+00667dc0	100	1	16	/O2 /Gy /arch:SSE2	improved from 88.5%: intrinsic memset on 12 bytes gives pxor and movq

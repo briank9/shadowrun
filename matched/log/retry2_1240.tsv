@@ -1,0 +1,3 @@
+00a98d00	100	0	1	/O2 /Gy	improved from 89.8%: the copy helper with register arguments is in the file as a static noinline function
+00aa0be0	100	0	0	/O2 /Gy	unchanged: already MATCH
+00abf060	100	0	0	/O2 /Gy	unchanged: already MATCH

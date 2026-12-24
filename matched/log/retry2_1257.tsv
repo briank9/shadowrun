@@ -1,0 +1,2 @@
+00943850	100	2	24	/O2 /Gy	improved from 41%: the select is written directly as the const int& argument
+00979770	100	0	4	/O2 /Gy	improved from 18.5%: ends with a tail call on the reference with 0.0f
