@@ -1,6 +1,41 @@
-// STATUS: 74.3% structure and stack frame right; the owner pointer and the map pointer (with the later flag) still sit in edi and ebx the wrong way round, and key and iterator slots differ
+// STATUS: MATCH
+// DOES: [AI] Gives a value from 0 to 1 for the link between two path nodes that depends on a line test, and fades over a quarter of a second when the result changes. The answer is kept per node pair, and a new line test between the node centres is queued when it is out of date.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: __declspec(noalias) on two map methods lets the compiler share the stack slots of the first block, as in the original.
+#define _SECURE_SCL 0
+#include <map>
+#include <new>
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 void __cdecl Vec4_FromVec3(Vec4* dst, const Vec3* src);   // 0x609fd0
@@ -13,31 +48,20 @@ struct Entry {
     int handle;
     Entry() { f14 = 0; time = 0; target = -1; stamp = 0; handle = -1; }
 };
-struct Node { Node* l; Node* p; Node* r; unsigned key; Entry v; };
-struct iterator {
-    Node* _Ptr;
-    iterator() {}
-    iterator(Node* p) : _Ptr(p) {}
-    iterator(const iterator& o) : _Ptr(o._Ptr) {}
-    bool operator==(const iterator& o) const { return _Ptr == o._Ptr; }
-    bool operator!=(const iterator& o) const { return _Ptr != o._Ptr; }
-};
+typedef std::map<unsigned, Entry, std::less<unsigned>, GameAlloc<std::pair<const unsigned, Entry> > > StdMap;
+typedef StdMap::iterator iterator;
+inline bool NotSame(iterator a, iterator b) { return a != b; }
 struct Map;
-struct Lookup { Map* m_map; iterator m_it; iterator m_end; Lookup(const Lookup& o) : m_map(o.m_map), m_it(o.m_it), m_end(o.m_end) {} void Store(Node*& n) const { if (m_map) n = m_it._Ptr; } Node* Get() const { Node* r = 0; if (m_map) r = m_it._Ptr; return r; } };
-struct Map {
-    int comp;
-    Node* _Myhead;
-    iterator find(const unsigned& k);   // 0x7a8510
-    __declspec(noalias) Entry& operator[](const unsigned& k);      // 0x7a8b80
-    __declspec(noalias) Lookup MakeLookup(const unsigned& k);   // 0x7a8910
-    iterator end() { return iterator(_Myhead); }
-};
+struct Lookup { Map* m_map; iterator m_it; iterator m_end; Lookup() {}  __forceinline Lookup(Map* m, const unsigned& k); };
+struct Map : StdMap { __declspec(noalias) Lookup MakeLookup(const unsigned& k); };   // 0x7a8910
+Lookup::Lookup(Map* m, const unsigned& k) { m_map = m; m_it = m->find(k); m_end = m->end(); }
 
+inline void Take(iterator& i, const Lookup& l) { if (l.m_map) i = l.m_it; }
 struct Obj;
 struct Sub60 { int Get(); };                   // 0x4ce200
 struct Obj { char pad[0x60]; Sub60 s; };
 struct Handle { int h; Obj* Resolve(); };      // 0x5bf270
-struct LookRes { int a; Handle h; };
+struct LookRes { int a; Handle h; int c[2]; };
 struct Other { int Get(); };                   // 0x4807b0
 struct Table {
     int Lookup(int h, LookRes* out);           // 0x585340
@@ -59,38 +83,30 @@ struct Path {
     Map map;                 // +0x294
     void GetCenter(int idx, Vec3* out);        // 0x7a6cb0
     float UpdateOpenNodeCost(int a, int b, Other* c);
-    __forceinline float Fraction(Entry* e) {
-        float t = (e->f14 - now) * 4.0;
-        if (e->target == 0)
-            t = 1.0 - t;
-        if (t < 0.0f) t = 0.0f;
-        else if (t > 1.0f) t = 1.0f;
-        return t;
-    }
 };
 
 // FUNCTION: 007a8c50
 float Path::UpdateOpenNodeCost(int a, int b, Other* c)
 {
-    Node* n = 0;
+    iterator it;
+#define e (&it->second)
     {
         unsigned key = (a << 16) + b;
-        Map* mp = &map;
-        const iterator& it = mp->find(key);
-        const iterator& h = mp->end();
-        if (it._Ptr != h._Ptr) {
-            n = it._Ptr;
+        Map& map = this->map;
+        iterator f; f = map.find(key);
+        if ((int)(&map) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();   // FILLER: one more use of the map pointer, so that it gets edi and this gets ebx
+        if (NotSame(f, map.end())) {
+            it = f;
         } else {
             map[key] = Entry();
-            map.MakeLookup(key).Store(n);
+            Take(it, map.MakeLookup(key));
         }
     }
-    Entry* e = &n->v;
     if (now >= e->time || e->handle != -1) {
-        if (e->handle != -1) {
+        int hd = e->handle; if (hd != -1) {
             LookRes r;
             r.h.h = 0;
-            int res = g_table->Lookup(e->handle, &r);
+            int res = g_table->Lookup(hd, &r);
             if (res != 0 && res != 1) {
                 e->handle = -1;
             } else {

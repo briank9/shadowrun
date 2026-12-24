@@ -1,4 +1,5 @@
-// STATUS: 91.4% i and the new capacity swap eax/ebx in the last PushBack
+// STATUS: MATCH
+// DOES: [Render] Gives the visible light entries to the free light slots: clears the old slots, adds up the light colour of each entry, stores its brightness as a weight, and refreshes the slots that stay unused.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0
@@ -137,7 +138,9 @@ void LightManager::Assign() {
         bool b_ = slot < g_maxSlots && j < g->items.count; if (b_) {
             Entry* e = &entries[j];
             Obj* o = Resolve(&g_HandleTable[e->handle & 0xffff], e->handle);
-            if (o && Cam_ComputeFollowPosition(g->items.arr.data[slot]->listener, e, 0x11)) {
+            if (!o) continue;
+            Listener* l = g->items.arr.data[slot]->listener;
+            if (Cam_ComputeFollowPosition(l, e, 0x11)) {
                 const Vec4& id = Identity();
                 Vec4 acc; acc.x = id.x; acc.y = id.y; acc.z = id.z;
                 for (int k = 0; k < e->numLights; k++) {
@@ -148,10 +151,10 @@ void LightManager::Assign() {
                     acc.z = c.z + acc.z;
                 }
                 Vec3 t = e->ambient + Vec3(acc.x, acc.y, acc.z);
-                float avg = (t.x + t.y + t.z) * 0.3333;
+                float avg = (t.x + t.y + t.z) * 0.3333f;
                 float v = Lerp(0.0, 1.0, avg);
-                if (v < 0.4) v = 0.4f;
-                else if (v > 0.9) v = 0.9f;
+                if (v < 0.4f) v = 0.4f;
+                else if (v > 0.9f) v = 0.9f;
                 weights.PushBack(e->scale * v);
                 targets[e->index].slot = slot; slot++;
             }

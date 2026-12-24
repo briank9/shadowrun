@@ -1,7 +1,6 @@
-// STATUS: 64.4% - the zero test of the resolved object and the element address in the transform copy loop differ.
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH
 // DOES: [Physics] Builds one physics aggregate from a list of shapes and adds it to the output list.
-// NOTE: the first handle lookup is the body of Resolve written out, so that the object is read again from its slot.
+// FLAGS: /O2 /Gy /EHsc
 struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc;                          // 0x11e86e0
 extern void* g_heap;                                   // 0x11e86d8
@@ -17,8 +16,8 @@ template<class T> struct Array {
         if (n > 0) {
             T* next = new (g_allocDesc) T[n];
             if (data) {
-                int keep = n;
-                if (capacity < n) keep = capacity;
+                int keep = capacity;
+                if (n < keep) keep = n;
                 while (keep) {
                     --keep;
                     next[keep] = data[keep];
@@ -34,26 +33,10 @@ template<class T> struct Array {
     }
 };
 
-struct Vector3 {
-    float x, y, z;
-    __forceinline Vector3& operator=(const Vector3& v) {
-        x = v.x; y = v.y; z = v.z;
-        return *this;
-    }
-};
-struct __declspec(align(16)) Vector4 {
-    float x, y, z, w;
-    __forceinline Vector4& operator=(const Vector4& v) {
-        x = v.x; y = v.y; z = v.z; w = v.w;
-        return *this;
-    }
-};
-struct __declspec(align(16)) Transform {
-    Vector4 a;
-    Vector4 b;
-    Vector3 c;
-    __forceinline Transform& operator=(const Transform& o) { a = o.a; b = o.b; c = o.c; return *this; }
-};
+struct Real { float v; Real& operator=(const Real& o) { v = o.v; return *this; } };
+struct Vector3 { Real x, y, z; };
+struct __declspec(align(16)) Vector4 { Real x, y, z, w; };
+struct __declspec(align(16)) Transform { Vector4 a, b; Vector3 c; };
 struct Obj;
 struct ObjVtable {
     void* pad0[0x64 / 4];
@@ -98,8 +81,9 @@ struct Iter {
     void Begin();                                      // 0x480c70
     void Advance();                                    // 0x480d20
     Shape* Get();                                      // 0x480de0
-    Iter(Cache* p) : owner(p), node(0) { Begin(); }
+    Iter(Cache* const& p) : owner(p), node(0) { Begin(); }
 };
+inline Iter MakeIter(Cache* c) { return Iter(c); }
 struct QueryTable {
     void Query(int, int, int, unsigned __int64, Vector4*);  // 0x700330
 };
@@ -139,7 +123,7 @@ void Physics_BuildAggregateShapes(Cache* ids, Cache* shapes, List* out, int key)
     AtomList* atoms = CreateAtomList(4);
     agg->SetSlot(agg->Add(atoms), -1);
     int index = 0;
-    Iter source(ids);
+    Iter source = MakeIter(ids);
     Iter it(shapes);
     while (Shape* shape = it.Get()) {
         if (shape->type->IsA(g_shapeType)) {
@@ -157,7 +141,7 @@ void Physics_BuildAggregateShapes(Cache* ids, Cache* shapes, List* out, int key)
             e.tag = t;
             unsigned __int64 a = e.tag;
             unsigned __int64 b = tag;
-            if (a == b && e.obj) {
+            if ((a == b ? e.obj : 0) != 0) {
                 int n = agg->transforms.capacity;
                 agg->transforms.Resize(n + 1);
                 agg->transforms.data[n] = shape->transform;
