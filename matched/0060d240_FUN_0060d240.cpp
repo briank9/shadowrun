@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C01)
+// DOES: [Memory] Frees an array of 96-byte ray hits of the physics engine.
+// NAME: HavokArray96_Free_0060d240
 // hkArray<T>::releaseMemory for a 0x60-byte T (array at this): unless DONT_DEALLOCATE (bit 31) is set,
 // return the buffer to the thread's hkThreadMemory, memory class 0x15 (HK_MEMORY_CLASS_ARRAY).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Creates the memory manager that the game gives to the physics engine.
+// NAME: CustomMemory::CustomMemory
 // CustomMemory constructor: hkMemory base, a 4000-entry member at +0xa30, 128 records cleared.
 extern void* vt_CustomMemory;   // 0xf2f20c
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for 12-byte entries of a linked list.
+// NAME: ListEntry12_Allocate_00602990
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

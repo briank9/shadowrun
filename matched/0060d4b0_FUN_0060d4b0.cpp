@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0060d4b0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Changes the number of rays in a group of rays and keeps the old ones.
+// NAME: RayArray_ResizeKeep_0060d4b0
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

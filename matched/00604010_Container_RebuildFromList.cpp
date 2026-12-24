@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] A* search: builds the result by walking back from the end to the start.
+// NAME: gaia::AIUtil_AStar::BuildResult
 #define _SECURE_SCL 0
 #include <list>
 #include <vector>

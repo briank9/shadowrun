@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Files] Saves the physics bodies of a skeleton.
+// NAME: Havok::SkeletonGlue::Save
 // FILLER: no-code knobs: J_() (x ? x : x) on the id argument and __restrict on the returned pair, for register choice and load order.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Stream {

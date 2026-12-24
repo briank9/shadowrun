@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the direction from a viewer to a point.
+// NAME: gaia::ViewDirection::Set_005f9820
 struct Vec3 { float x, y, z; };
 struct Mat3x4 { float m[12]; void CopyFromBlock(const Mat3x4&); };
 struct Obj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Makes an empty note for the memory of an AI.
+// NAME: gaia::AIBlackboard::Note::Note
 #include <float.h>
 
 struct Vec3 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the physics body of an object in the background.
+// NAME: Havok::Collidable::LoadBodyJob
 // Connect::ParamErrorBase::ctor_dtor (0x612130): loads an object of the job's class with an error-log local
 // (ErrorLog, see 0053a000), asserts on load errors, hands the result to the target (vf 0x15c) and releases the job.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

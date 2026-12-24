@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Makes an empty entry for one ray of a group of rays.
+// NAME: Havok::GroupRayCaster::Ray::Ray
 extern int g_1277b08;                                   // DAT_01277b08
 extern int g_1277b0c;                                   // DAT_01277b0c
 struct Class_SetHandle_Obj {

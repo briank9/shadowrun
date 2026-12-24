@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of a list of areas for the path search and keeps the old ones.
+// NAME: PositionInfoArray_Resize_005fbfa0
 // std::vector<gaia::AIMap_PositionInfo>::resize(n) { resize(n, T()); } - by-value temp built in the arg area
 namespace gaia {
 struct AIMap_PositionInfo {

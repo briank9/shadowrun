@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the direction in which the surface that a ray hit points.
+// NAME: Havok::RayCaster::GetHitNormal
 // Vec3_TransformAndNormalize: transforms the vector by the object's matrix at +0x60, then normalizes it
 // (math done in double like the rest of this code).
 #include <math.h>

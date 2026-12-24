@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives back the memory that the physics engine no longer needs, for all its threads.
+// NAME: Havok_FreeUnusedMemory
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Path search through the air: gets ready for a new search.
+// NAME: gaia::AIMap::FlyPath::Reset
 struct Record;
 struct Tag {
     char value;

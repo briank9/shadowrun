@@ -1,5 +1,7 @@
 // STATUS: MATCH 00615250
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Returns speed and spin of a rigid body.
+// NAME: Havok::RigidBodyGlue::GetVelocities
 // BATCH: fresh_0433
 // FUNCTION: 00615250
 struct __declspec(align(16)) hkVec4_00615250 {

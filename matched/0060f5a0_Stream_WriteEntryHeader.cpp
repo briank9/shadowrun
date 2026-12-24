@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a shape that only reports contacts: its number and collision filter.
+// NAME: Havok_SaveShapePhantom
 struct Id { unsigned lo, hi; };
 extern const Id g_empty;
 extern const Id& getId(void*);

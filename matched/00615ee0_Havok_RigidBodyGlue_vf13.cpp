@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Physics] Puts a rigid body into the physics world.
+// NAME: Havok::RigidBodyGlue::AddToWorld
 
 struct Vec3 {
     float x, y, z;

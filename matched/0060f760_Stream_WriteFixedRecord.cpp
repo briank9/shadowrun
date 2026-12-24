@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a box that only reports contacts: its size and collision filter.
+// NAME: Havok_SaveBoxPhantom
 struct Stream {
     virtual void f0();
     virtual void f1();

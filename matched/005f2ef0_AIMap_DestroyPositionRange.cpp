@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 40-byte records to new memory.
+// NAME: Record40_CopyRange_005f2ef0
 namespace gaia {
 struct AIMap_Position {
     char pad[0x28];

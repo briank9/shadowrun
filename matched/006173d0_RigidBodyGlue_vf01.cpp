@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a rigid body.
+// NAME: Havok::RigidBodyGlue::Load
 // FUNCTION: 006173d0
 // Reads the rigid body glue from a stream: type name, base class, then version-gated fields and the rigid body itself.
 struct Stream {

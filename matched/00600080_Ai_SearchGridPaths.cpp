@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Numbers the zones of a block: cells that are connected on foot get the same number.
+// NAME: gaia::AIMap::Block::AssignZones
 template<class T> __forceinline T KJ_(T x) { return x ? x : x; }
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct Target {

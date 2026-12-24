@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an object with a physics body.
+// NAME: Havok::Collidable::Create_00611e50
 extern "C" char FA_vftable[];
 extern "C" void* __cdecl FA_Mem_Alloc(unsigned int size, int tag);
 extern int g_fa_arg;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys the memory manager of the physics engine.
+// NAME: CustomMemory::~CustomMemory
 // CustomMemory destructor: Free-all, then the inline pool member dtor (unlink from the global pool list under the
 // global semaphore), then the hkMemory base dtor.
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);

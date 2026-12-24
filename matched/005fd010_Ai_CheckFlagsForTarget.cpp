@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a cell of a block, or any of its cells, can be used in a zone and with given kinds of movement.
+// NAME: gaia::AIMap::Block::CheckCell
 // Slot word: low 12 bits = target id, bits 14/15 = flags. slot == 16 means "any of the 16 slots".
 struct Settings { char pad_0[0x16]; char flag16; };
 struct Holder { Settings* s; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), (world, data)
+// DOES: [Physics] Takes the bodies of a skeleton out of the physics world.
+// NAME: Havok::SkeletonGlue::RemoveFromWorld
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = (char)b; } };
 struct hkPropertyValue { unsigned m_data[2]; };
 struct hkpEntity { hkPropertyValue removeProperty(unsigned key); };     // 0xac18d0

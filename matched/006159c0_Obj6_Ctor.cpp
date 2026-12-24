@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Makes an empty record for one contact of a rigid body.
+// NAME: Havok::RigidBodyGlue::Contact::Contact
 struct Vec3 {
   float x, y, z;
   Vec3() {}

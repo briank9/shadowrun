@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an empty hash table with whole number keys.
+// NAME: HashSet32_Construct_00603870
 struct Node;
 struct List {
     int pad;

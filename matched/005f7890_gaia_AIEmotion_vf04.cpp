@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets the mood of an AI react to an event, such as being hurt or noticing an enemy.
+// NAME: gaia::AIEmotion::OnEvent
 namespace gaia {
 struct Settings { char pad[12]; float range; };
 extern Settings* settings;

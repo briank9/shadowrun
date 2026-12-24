@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns the order in which an object is chosen among others, from the settings of its type.
+// NAME: Havok::Collidable::GetPriority
 struct Obj {
   char pad_0[0x7c];
   int f;

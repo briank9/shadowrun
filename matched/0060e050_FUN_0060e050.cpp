@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Probably: takes part in one step of the physics engine as a helper thread.
+// NAME: Havok_RunStepJob
 struct A {
     int __thiscall tryLock();
     void __thiscall wait(float t);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates an entry that holds a name and a number.
+// NAME: NamedValue_Construct
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;

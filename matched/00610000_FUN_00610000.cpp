@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D19)
+// DOES: [Memory] Gives the memory of a hit collector back to the physics thread.
+// NAME: HavokCollector_Free
 // inlined hkThreadMemory::deallocateChunk for a fixed size (free-list row 12): flush the row when full, then
 // push the block (count++ is written before the link stores).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

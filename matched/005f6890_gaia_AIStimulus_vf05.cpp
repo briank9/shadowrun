@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: returns what an AI knows about its last attacker.
+// NAME: gaia::AIStimulus::GetLastAttackerNote
 extern int g_type;
 struct Type { bool isA(int); };
 struct Object {

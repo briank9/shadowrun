@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a key into a hash table and makes the table larger when it gets too full.
+// NAME: HashSet32_Insert_00603b50
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

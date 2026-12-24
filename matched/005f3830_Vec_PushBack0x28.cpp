@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs40; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds a 40-byte record to the end of an array.
+// NAME: Record40Vector_PushBack_005f3830
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

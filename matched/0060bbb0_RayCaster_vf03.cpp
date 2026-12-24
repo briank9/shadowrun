@@ -2,6 +2,8 @@
 // NOTE: J_ only changes the identity of one operand, it emits no code
 // FUNCTION: 0060bbb0
 // FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE2
+// DOES: [Physics] Returns the point where a ray hit something.
+// NAME: Havok::RayCaster::GetHitPoint
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __declspec(align(16)) struct hkVector4 {

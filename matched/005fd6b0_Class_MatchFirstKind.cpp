@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a cell of a given zone in a block, trying the middle cells first.
+// NAME: gaia::AIMap::Block::FindCellWithZone
 struct Class {
   bool CheckFlags(int kind, int a, int b);   // 0x005fd010
   int MatchFirstKind(int a, int b);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether a shape touches any body: puts it into the physics world for a moment.
+// NAME: Havok::World::IsShapeTouching
 struct QueryData {
   char pad_0[0xc];
   int result;

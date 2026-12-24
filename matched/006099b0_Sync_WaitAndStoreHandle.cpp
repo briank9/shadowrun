@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Enters a waiting object of the physics engine in the list of all such objects.
+// NAME: HavokSyncList_Add
 struct Semaphore {
     void Wait();
     void Release(int count);

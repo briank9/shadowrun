@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 vector<AIMap_PositionInfo,GameAlloc>::_Insert_n, real STL; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a number of equal 40-byte records into an array and gets more memory when needed.
+// NAME: Record40Vector_InsertN_005f33e0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Destroys the memory of an AI with all its notes.
+// NAME: gaia::AIBlackboard::~AIBlackboard
 // gaia::AIBlackboard destructor: frees the node chain (next at +0x10) of every bucket, clears the bucket
 // vector (erase(begin,end) -> memmove_s), then the vector member's _Tidy frees the storage.
 #define _SECURE_SCL 0

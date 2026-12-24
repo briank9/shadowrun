@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Takes a rigid body out of the physics world.
+// NAME: Havok::RigidBodyGlue::RemoveFromWorld
 extern "C" int g_val1;
 extern "C" int g_val2;
 struct Body {

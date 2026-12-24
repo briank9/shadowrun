@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: rates a cell in a place search by how well it covers the enemy side while staying hard to hit itself.
+// NAME: gaia::SearchRequest::RateCellAmbush
 #include <math.h>
 
 struct Vec3 {

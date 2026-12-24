@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the direction from a viewer to a point as a sideways angle in the world.
+// NAME: gaia::ViewDirection::GetWorldYaw
 #include <math.h>
 extern const float g_fZero;     // 0xf1b18c
 extern const float g_fEps;      // 0xf1b174

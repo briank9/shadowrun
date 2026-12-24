@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] A* search: works through the open nodes until the goal is found, nothing is left or the limit of steps is reached.
+// NAME: gaia::AIUtil_AStar::Run
 #define _SECURE_SCL 0
 #include <new>
 #include <list>

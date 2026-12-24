@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether a ray may hit a body by their collision filters.
+// NAME: Havok::CollisionFilter::IsRayEnabled
 class hkBool {
 public:
     hkBool() {}

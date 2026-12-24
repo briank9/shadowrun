@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets up a request for a path search between two points of the world.
+// NAME: gaia::AIMap::PathRequest::BeginAtPoints
 #include <float.h>
 struct Vec3 {
     float x, y, z;

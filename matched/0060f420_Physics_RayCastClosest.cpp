@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Casts a ray through the physics world and returns the nearest hit: point, surface direction and body.
+// NAME: Havok::World::CastRayClosest
 struct __declspec(align(16)) Vec16 { float v[4]; };
 
 struct Vec3 {

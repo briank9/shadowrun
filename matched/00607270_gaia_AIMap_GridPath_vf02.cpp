@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Path search over the ground: works out the cost of a step.
+// NAME: gaia::AIMap::GridPath::GetStepCost
 #include <math.h>
 struct Vec3 {
   float x, y, z;

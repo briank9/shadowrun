@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00611480)
+// DOES: [Physics] Adds spin to an object that has a physics body.
+// NAME: Havok::Collidable::AddSpin
 struct Obj {
   virtual void nv00(); virtual void v0();
   virtual void v1();

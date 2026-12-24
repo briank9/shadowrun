@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the notes that an AI has about a topic.
+// NAME: gaia::AIBlackboard::Count
 struct Holder {
     void ResizeAndFill(int, int);
 };

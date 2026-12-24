@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the material at the place that a ray hit.
+// NAME: Havok::RayCaster::GetHitMaterial
 struct Record {
     char pad[0xc];
     int type;

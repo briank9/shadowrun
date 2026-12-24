@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Removes all notes that are out of date from the memory of an AI.
+// NAME: gaia::AIBlackboard::RemoveExpired
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

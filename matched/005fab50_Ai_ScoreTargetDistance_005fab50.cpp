@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates a cell in a place search for cover: covered from the target, at least 8 m away from it, higher ground is better.
+// NAME: gaia::SearchRequest::RateCellCoverFar
 #include <math.h>
 
 struct Vec3 {

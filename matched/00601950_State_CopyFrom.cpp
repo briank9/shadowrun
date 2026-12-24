@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Copies a request for a path search.
+// NAME: gaia::AIMap::PathRequest::CopyFrom
 struct Flags { unsigned f0 : 1; unsigned f1 : 1; unsigned f2 : 1; unsigned f3 : 1;
   Flags& operator=(const Flags& o) { f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3; return *this; } };
 struct Bounds {

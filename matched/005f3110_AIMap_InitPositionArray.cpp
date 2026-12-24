@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills new memory with copies of one 40-byte record.
+// NAME: Record40_FillNew_005f3110
 namespace gaia {
 struct AIMap_Position {
     char pad[0x28];

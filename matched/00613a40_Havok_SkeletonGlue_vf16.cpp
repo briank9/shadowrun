@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00613a40
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+// DOES: [Physics] Returns speed and spin of the first body of a skeleton.
+// NAME: Havok::SkeletonGlue::GetVelocities
 
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;

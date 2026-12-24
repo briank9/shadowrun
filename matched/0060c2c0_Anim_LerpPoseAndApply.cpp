@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the point that one ray of a group of rays hit.
+// NAME: Havok::GroupRayCaster::GetHitPointAt
 // NOTE: J_(&b)->x is a no-code pointer join (x ? x : x); it only sets the operand order of the first product.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 

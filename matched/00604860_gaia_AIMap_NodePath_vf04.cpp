@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Path search along map nodes: returns the place of a node.
+// NAME: gaia::AIMap::NodePath::GetNodePlace
 struct Vec3 {
   float x, y, z;
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

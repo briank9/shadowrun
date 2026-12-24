@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00611540)
+// DOES: [Physics] Gives an object that has a physics body a push that makes it spin.
+// NAME: Havok::Collidable::ApplyAngularImpulse
 struct Obj {
   virtual void nv00(); virtual void v0();
   virtual void v1();

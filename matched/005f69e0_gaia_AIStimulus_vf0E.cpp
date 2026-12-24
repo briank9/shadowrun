@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells the mood of an AI about something that happened to a friend; it differs when the other object is active.
+// NAME: gaia::AIStimulus::OnFriendEventBySource
 // gaia::AIStimulus::vf0E: if the stimulus' cache says the owner's entry is type two, report the stimulus to the
 // owner's listener (+0x184, vtable slot 4) as event 9 when its source (handle at +0x1c) resolves to a live
 // object whose +0xc8 flag is set, otherwise as event 6.

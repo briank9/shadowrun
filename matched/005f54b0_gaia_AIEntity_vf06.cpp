@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes over a character for an AI and notes its health values.
+// NAME: gaia::AIEntity::SetCharacter
 struct Obj { char pad_0[0x4c]; float f4c; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

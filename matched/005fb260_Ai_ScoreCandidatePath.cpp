@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates a cell in a place search for a place to fire from.
+// NAME: gaia::SearchRequest::RateCellFiring
 #include <math.h>
 
 struct Vec3 {

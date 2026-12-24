@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, pvs0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes a range of 4-byte values from an array and moves the rest up.
+// NAME: DwordVector_EraseRange_005f8520
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

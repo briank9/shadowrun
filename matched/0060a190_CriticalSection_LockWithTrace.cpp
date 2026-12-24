@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a lock of the physics engine and notes the time of waiting for the time measurement.
+// NAME: hkCriticalSection::Enter
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(void*);

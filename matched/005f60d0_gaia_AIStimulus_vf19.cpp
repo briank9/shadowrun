@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells the mood of an AI about something that happened with an opponent, if it is an enemy.
+// NAME: gaia::AIStimulus::OnEnemyEvent
 typedef void (__thiscall *NotifyFn)(void* self, int a, unsigned b);
 
 struct Target {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a box that only reports contacts and creates it.
+// NAME: Havok_LoadBoxPhantom
 // Phantom_CreateAabb: reads 6 floats + a filter word from a stream, builds an hkAabb and creates an
 // hkAabbPhantom (0xa0 bytes, memory class 0x2f) with collision filter info (layerGroup << 16) | word.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

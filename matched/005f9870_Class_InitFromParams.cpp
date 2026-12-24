@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the direction from a viewer to a point.
+// NAME: gaia::ViewDirection::Set_005f9870
 struct Vector {
     float x, y, z;
     Vector& operator=(const Vector& v) {

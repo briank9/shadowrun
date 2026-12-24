@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests the ground at one point while the AI map is built: height, slope, ledges and room to stand.
+// NAME: AIMapBuild_TraceCell
 // NOTE: the if/else with a _ReadWriteBarrier in both arms emits no code; it is one extra use of found, which gives it bl.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

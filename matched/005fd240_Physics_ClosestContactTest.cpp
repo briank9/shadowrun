@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a character has room to stand at a point, if asked with double height.
+// NAME: AIMap_HasRoomToStand
 struct Vec3 { float x, y, z; };
 
 struct Entry {

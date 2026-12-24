@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Spawning] Rates a spawn point: 0 inside an area to avoid, otherwise a random number, and higher on ground that characters can use.
+// NAME: SpawnPoint_Rate
 struct Item { int d[9]; };
 struct ItemList { int pad; Item* first; Item* last; };
 

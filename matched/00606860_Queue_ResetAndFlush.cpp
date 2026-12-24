@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006058e0
+// DOES: [AI] Path search through the air: frees the path that was found.
+// NAME: gaia::AIMap::FlyPath::ClearResult
 union Marker { char byte; volatile int word; };
 struct Item;
 Item* Shift(Item* first, Item* last, Item* dest, int, int, int);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns how far up or down a point lies, as seen by the viewer.
+// NAME: gaia::ViewDirection::GetLocalPitch
 #include <math.h>
 
 extern const float g_zero;

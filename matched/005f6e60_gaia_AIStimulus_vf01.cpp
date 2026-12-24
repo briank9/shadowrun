@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Forgets all damage, times, attackers and danger zones of an AI.
+// NAME: gaia::AIStimulus::Reset
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Path search over the ground: gets ready for a new search.
+// NAME: gaia::AIMap::GridPath::Reset
 struct Record;
 struct Tag {
     char value;

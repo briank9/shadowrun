@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: the volatile store to field_1a8 and Tn(x) are no-code knobs (store order; the last argument in ebx); not from the original.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Path search through the air: searches a path between two cells.
+// NAME: gaia::AIMap::FlyPath::Find
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

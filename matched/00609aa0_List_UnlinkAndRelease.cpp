@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a lock of the physics engine and takes it out of the list of all locks.
+// NAME: hkCriticalSection::~hkCriticalSection
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lock);
 struct Semaphore {
     void Wait();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Changes the collision filter of a rigid body.
+// NAME: Havok::RigidBodyGlue::SetFilter
 struct SubFilter {
     char pad0[0x10];
     char offset10;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates the cover in one direction, standing and crouching, with four rays each.
+// NAME: gaia::AIMap::CoverBlock::RateDirection
 struct Angle { float value; };
 struct Direction { unsigned index; Angle Radians() const; };
 struct Phase { unsigned index; Angle Constant() const; };

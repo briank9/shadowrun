@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the path search over the ground.
+// NAME: gaia::AIMap::GridPath::GridPath
 struct AStar {
   virtual ~AStar();
   char pad_4[0xe0];

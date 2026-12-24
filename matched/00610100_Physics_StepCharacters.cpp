@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: equal-armed branch in ~WriteGuard; makes no code, sets the address form of the lock and how the zero is held.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Moves all characters of the physics world by one step.
+// NAME: Havok_StepCharacters
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
 void __cdecl Vec3ToVec4(hkVector4* out, const Vec3* in);    // 0x609fd0

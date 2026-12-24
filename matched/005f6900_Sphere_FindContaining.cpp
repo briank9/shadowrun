@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a danger zone around a point that has at least a given level and returns its mark.
+// NAME: gaia::AIStimulus::FindDangerZone
 struct Vec3 {
     float x, y, z;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Starts the physics engine: memory, classes and settings.
+// NAME: Havok_Init
 extern "C" {
 __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 __declspec(dllimport) void* __stdcall EncodePointer(void*);

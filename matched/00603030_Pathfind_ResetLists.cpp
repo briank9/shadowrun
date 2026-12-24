@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] A* search: frees all nodes and the result of the last search.
+// NAME: gaia::AIUtil_AStar::ClearNodes
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

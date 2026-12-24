@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns how far to the side a point lies, as seen by the viewer.
+// NAME: gaia::ViewDirection::GetLocalYaw
 #include <math.h>
 extern const float g_fZero;     // 0xf1b18c
 extern const float g_fEps;      // 0xf1b174

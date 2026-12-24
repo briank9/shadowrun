@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the direction in which an AI character wants to move; the sideways part is limited to full speed.
+// NAME: gaia::AIEntity::SetMoveDirection
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Vec3 { float x, y, z; };

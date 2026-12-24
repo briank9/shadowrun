@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Changes the mood of an AI and clears its marks; a dead one keeps its mood.
+// NAME: gaia::AIEmotion::SetMood
 struct Handler { void Reset(); };
 struct Pair { int value; short tag; };
 

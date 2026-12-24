@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the path search through the air.
+// NAME: gaia::AIMap::FlyPath::~FlyPath
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Looks for a later path point that can be reached directly with a special kind of movement and goes on from there; tells whether it found one.
+// NAME: gaia::AIMovement::SkipToReachablePoint
 struct Vec3 {
     float x, y, z;
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}

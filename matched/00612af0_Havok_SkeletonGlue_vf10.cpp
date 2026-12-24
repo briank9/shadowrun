@@ -2,6 +2,8 @@
 // FILLER: volatile on the handle entry is a no-code knob for the store order; not proven to be in the original.
 // FUNCTION: 00612af0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Changes the collision filter of all bodies of a skeleton.
+// NAME: Havok::SkeletonGlue::SetFilter
 
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct HandleEntry { void* ptr; unsigned tag; };

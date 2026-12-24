@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether two objects may collide by their collision filters.
+// NAME: Havok::CollisionFilter::IsEnabled
 // FUNCTION: 0060b7c0
 class hkBool {
 public:

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Sets up a request for a place search: start, goal, kind of place, greatest distance and the allowed and forbidden areas.
+// NAME: gaia::SearchRequest::Begin
 __forceinline float Pad(float a) { float q = a; return q; }
 #define _SECURE_SCL 0
 #include <vector>

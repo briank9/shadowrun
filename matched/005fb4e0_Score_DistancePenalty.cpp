@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates a cell in a place search by how near it is to the goal, without looking at cover.
+// NAME: gaia::SearchRequest::RateCellNear
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)

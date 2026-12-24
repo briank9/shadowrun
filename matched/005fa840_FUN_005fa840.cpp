@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates an area in a place search for a place near a goal: the nearer the better, height counts double.
+// NAME: gaia::SearchRequest::RateAreaNear
 #include <math.h>
 
 struct Vec3 {

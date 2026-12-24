@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Compares two requests for a place search.
+// NAME: gaia::SearchRequest::IsEqual
 
 struct Key4 { int d[8]; bool Equals(const Key4& o) const; };
 struct Flags4 { int f; bool Match(const Flags4& o) const; };

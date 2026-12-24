@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x006155f0
 // FLAGS: /O2 /arch:SSE2 /GS-
+// DOES: [Physics] Adds spin to a rigid body up to a limit.
+// NAME: Havok::RigidBodyGlue::AddSpin
 
 #include <math.h>
 

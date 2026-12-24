@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Path search along map nodes: frees the path that was found.
+// NAME: gaia::AIMap::NodePath::ClearResult
 union Marker { char byte; volatile int word; };
 struct Item;
 Item* Shift(Item* first, Item* last, Item* dest, int, int, int);

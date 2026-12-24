@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Compares two requests for a path search.
+// NAME: gaia::AIMap::PathRequest::IsEqual
 // FUNCTION: 0x006014f0
 
 struct Str20_006014f0 {

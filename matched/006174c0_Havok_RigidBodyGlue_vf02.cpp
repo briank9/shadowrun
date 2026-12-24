@@ -1,5 +1,7 @@
 // STATUS: MATCH 006174c0
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Files] Saves a rigid body.
+// NAME: Havok::RigidBodyGlue::Save
 // BATCH: fresh_0385
 // FUNCTION: 006174c0
 struct Stream_006174c0 {

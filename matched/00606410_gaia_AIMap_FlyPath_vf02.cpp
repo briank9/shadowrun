@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Path search through the air: works out the cost of a step.
+// NAME: gaia::AIMap::FlyPath::GetStepCost
 #include <math.h>
 
 struct Vec3 {

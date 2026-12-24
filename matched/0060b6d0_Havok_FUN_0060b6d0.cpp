@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Empties the collector that keeps the nearest hit of a ray.
+// NAME: HavokClosestHit_Reset
 extern const float g_f0b038;
 struct Init5415 {
   int pad0;

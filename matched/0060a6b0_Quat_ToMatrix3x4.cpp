@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Makes a matrix from a place and a rotation of the physics engine.
+// NAME: HavokTransform_ToMatrix
 // NOTE: the field copy order z,y,w,x in Normalized() was found by search; it only sets the mulsd operand roles.
 // Ported from the twin code inlined in 00962950.
 #include <math.h>

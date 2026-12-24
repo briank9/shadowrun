@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the cell of a zone that has the most cells of the same zone around it.
+// NAME: gaia::AIMap::Block::FindInnerCell
 extern int DAT_01279e9c;
 void Table_LookupPair8(int idx, int* x, int* y);
 void Global_CopyDwordPair(int idx, int* x, int* y);

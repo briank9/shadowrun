@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Destroys the record of what an AI has felt and frees its danger zones.
+// NAME: gaia::AIStimulus::~AIStimulus
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

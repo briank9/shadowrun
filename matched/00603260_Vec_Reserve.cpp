@@ -2,6 +2,8 @@
 // Vec_Reserve: VS2005 std::vector<E, GameAlloc<E> >::_Construct_n(count, val) from the real <vector>
 // (_Buy, then _Ufill inside try/catch(...){ _Tidy(); throw; }); _SECURE_SCL 0, /MD, game allocator.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes a new array of 4-byte values filled with copies of one value.
+// NAME: DwordVector_ConstructN_00603260
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a waiting object of the physics engine out of the list of all such objects.
+// NAME: HavokSyncList_Remove
 // ported from sister 00609aa0 (same unlink under the global semaphore, extern globals instead of literal addresses)
 struct Semaphore {
     void Wait();

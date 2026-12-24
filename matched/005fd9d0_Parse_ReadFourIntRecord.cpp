@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads a block of 4x4 cells of the AI map from text.
+// NAME: gaia::AIMap::Block::ReadText
 // Parse_ReadFourIntRecord: reads "%d %d %d %d" from the current line into four shorts, then parses the two
 // sub-blocks at +0x8 and +0x28.
 // FILLER: the four shorts are volatile only to fix the order of the stores; it adds no code.

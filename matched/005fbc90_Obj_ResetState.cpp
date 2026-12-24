@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates an empty request for a place search.
+// NAME: gaia::SearchRequest::SearchRequest
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

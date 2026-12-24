@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /arch:SSE2 /Gy
+// DOES: [Physics] Forgets the hit of the last ray.
+// NAME: Havok::RayCaster::Reset
 struct RayCaster {
     unsigned char m_pad[0x54];
     float m_f54;

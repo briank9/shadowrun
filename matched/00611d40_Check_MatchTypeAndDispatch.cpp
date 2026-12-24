@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the game object that belongs to a physics body.
+// NAME: HavokBody_GetObject
 struct Result { char ok; };
 struct Table { int Lookup(); };
 struct Owner { char pad[0x14]; Table table; };

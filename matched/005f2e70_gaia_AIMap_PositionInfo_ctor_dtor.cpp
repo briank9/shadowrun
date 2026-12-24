@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes one new 40-byte record, an area of the AI map with a weight, as a copy of another.
+// NAME: Record40_Construct_005f2e70
 #include <new>
 
 namespace gaia {

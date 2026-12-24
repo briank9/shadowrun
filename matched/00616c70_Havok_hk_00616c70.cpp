@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-// NAME: Havok::hk_00616c70
+// DOES: [Files] Saves the settings of a rigid body: mass, damping, friction, speed limits, collision filter, shape and inertia.
+// NAME: Havok_SaveRigidBody
 #include <intrin.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates a cell in a place search for cover: covered from the target but near to it.
+// NAME: gaia::SearchRequest::RateCellCoverNear
 #include <math.h>
 
 struct Vec3 {

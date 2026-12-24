@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Loading] Loads an object with a physics body.
+// NAME: Havok::Collidable::Load
 struct Stream {
     int pad[14];
     Stream(const void* id, int a, int b);   // 0x489c90

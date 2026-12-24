@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the mood of an AI.
+// NAME: gaia::AIEmotion::AIEmotion
 extern char gaia_AIEmotion_vftable;
 
 namespace gaia {

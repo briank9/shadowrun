@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Path search along map nodes: lists the nodes that can be reached from a node on foot, by a jump or in another way that is allowed.
+// NAME: gaia::AIMap::NodePath::GetNeighbours
 // gaia::AIMap_NodePath::vf01 (0x605c00): collect the node ids of a map cell (links, then flag-gated slot groups) with a type per id.
 #define _SECURE_SCL 0
 #include <vector>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Adds a danger zone for an AI, with place, radius, level and end time, in place of weaker ones that it covers.
+// NAME: gaia::AIStimulus::AddDangerZone
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

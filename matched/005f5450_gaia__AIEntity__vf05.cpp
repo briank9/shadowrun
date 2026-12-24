@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets go of the character that an AI controls.
+// NAME: gaia::AIEntity::ReleaseCharacter
 struct Obj {
   virtual void v0();
   virtual void v1();

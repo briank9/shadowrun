@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a note in the memory of an AI.
+// NAME: gaia::AIBlackboard::Find
 struct Vec3 { float x, y, z; };
 struct Ent { char pad_0[0x16c]; short id; };
 struct Entry {

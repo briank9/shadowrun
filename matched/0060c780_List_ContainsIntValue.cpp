@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells whether a physics body has a property of a given number.
+// NAME: HavokBody_HasProperty
 // List_ContainsIntValue: writes 1 to *out if any 16-byte record's first dword equals v, else 0.
 struct ListI {
   int pad_0[0x4c / 4];

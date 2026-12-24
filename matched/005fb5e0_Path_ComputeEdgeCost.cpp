@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates a cell in a place search for a place to hide: by its cover, at least 5 m away.
+// NAME: gaia::SearchRequest::RateCellHiding
 #include <math.h>
 
 struct Vec3 {

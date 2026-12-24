@@ -1,5 +1,6 @@
 // FUNCTION: 0x006104a0
-// NAME: Havok::CharacterPhantomCollector::vf00
+// DOES: [Physics] Destroys the collector that keeps the contacts of a character and gives its memory back to the physics thread.
+// NAME: Havok::CharacterPhantomCollector::DeletingDtor
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
 typedef unsigned long DWORD;

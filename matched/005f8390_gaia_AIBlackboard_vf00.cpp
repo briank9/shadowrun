@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates an empty note for the memory of an AI.
+// NAME: gaia::AIBlackboard::CreateNote
 #include <new>
 extern void* __stdcall Allocate(unsigned, unsigned);
 extern unsigned heap;

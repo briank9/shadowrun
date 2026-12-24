@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Pushes an object that has a physics body.
+// NAME: Havok::Collidable::ApplyImpulse
 struct Obj {
   virtual void v0();
   virtual void v1();

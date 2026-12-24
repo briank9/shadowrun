@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies the collector that keeps the nearest hit of a ray.
+// NAME: HavokClosestHit_CopyFrom
 
 struct SubState {
     int d[0x14];

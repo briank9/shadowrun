@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests the ground around a point with rays to four sides while the AI map is built.
+// NAME: AIMapBuild_TestGroundAround
 struct Vec3 {
     float x, y, z;
     Vec3() {}

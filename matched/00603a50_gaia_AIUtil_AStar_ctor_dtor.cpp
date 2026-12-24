@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // gaia::AIUtil_AStar dtor: ResetLists() throw() leaves only the two list members as EH states (0,1).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] A* search: destroys the search with its lists.
+// NAME: gaia::AIUtil_AStar::~AIUtil_AStar
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

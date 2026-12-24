@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the path search through the air.
+// NAME: gaia::AIMap::FlyPath::FlyPath
 struct AStar {
   virtual ~AStar();
   char pad_4[0xe0];

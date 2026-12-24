@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS /MD
+// DOES: [Objects] Destroys an object that has a physics body.
+// NAME: Havok::Collidable::~Collidable
 // NOTE: __assume(m != 0) in the lock guard and the volatile handle copy are no-code knobs.
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Spawning] Picks random points in a spawn box that lie on usable ground of the AI map and adds them to a list.
+// NAME: SpawnBox_PickPoints
 extern const float g_two;                                 // 0xf1b194
 struct Vec3 { float x, y, z; };
 struct Quat { float x, y, z, w; };

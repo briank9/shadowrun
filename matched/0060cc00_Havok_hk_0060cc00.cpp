@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /arch:SSE2 /MT
+// DOES: [Physics] Casts a ray against a single shape and measures the time for it.
+// NAME: Havok_CastRayAtShape
 // FUNCTION: 0060cc00
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)

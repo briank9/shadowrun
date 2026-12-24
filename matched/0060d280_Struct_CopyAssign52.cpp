@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the entry of one ray of a group of rays.
+// NAME: Havok::GroupRayCaster::Ray::CopyFrom
 struct Record {
     float values[8];
     unsigned char b20;

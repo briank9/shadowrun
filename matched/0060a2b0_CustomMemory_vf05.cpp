@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives the physics engine a block of memory; large blocks are kept and used again.
+// NAME: CustomMemory::AllocateChunk
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern unsigned long g_tls_pool;          // 0x195b754

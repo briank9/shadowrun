@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Multiplies the speed of an object that has a physics body by a factor for each direction.
+// NAME: Havok::Collidable::ScaleVelocity
 struct Obj {
   virtual void v0();
   virtual void v1();

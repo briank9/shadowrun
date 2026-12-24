@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the movement of an AI character for one step: waits for the searches, follows the path, looks for a way around obstacles and gives up when it is stuck.
+// NAME: gaia::AIMovement::Update
 // Advance a navigation request. A clear path is followed until an obstacle
 // calls for a second search or progress has stopped.
 struct Angles {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees all large blocks that the memory manager of the physics engine has kept.
+// NAME: CustomMemory::FreeKeptBlocks
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection *);
 struct TracedLock {

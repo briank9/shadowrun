@@ -1,5 +1,6 @@
 // FUNCTION: 0x00610450
-// NAME: hkAllCdPointCollector::vf00
+// DOES: [Physics] Destroys a collector that keeps all contact points and gives its memory back to the physics thread.
+// NAME: hkAllCdPointCollector::DeletingDtor
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
 typedef unsigned long DWORD;

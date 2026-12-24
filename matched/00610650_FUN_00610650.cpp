@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds an object to the first waiting list of the physics world and marks that the list is in use.
+// NAME: Havok::World::AddToFirstQueue
 struct Node { Node* _Next; Node* _Prev; int _Myval; };
 struct List {
   int alnod;

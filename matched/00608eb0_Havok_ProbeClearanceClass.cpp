@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Casts a ray from a point and tells whether cover is near, far or missing.
+// NAME: AIMapBuild_TestCoverRay
 struct Angles { float pitch; float yaw; float radius; };
 struct Vec3 { float x, y, z; Vec3(const Angles& a); };
 struct __declspec(align(16)) F4 { float a, b, c, d; };

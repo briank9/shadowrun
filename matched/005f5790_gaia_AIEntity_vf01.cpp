@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Reads place, direction, speed, ground, height and team of the character that an AI controls.
+// NAME: gaia::AIEntity::ReadCharacter
 struct Vec3 {
   float x, y, z;
   Vec3& operator=(const Vec3& v) {

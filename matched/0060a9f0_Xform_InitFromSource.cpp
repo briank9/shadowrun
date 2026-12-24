@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Splits a matrix into place, rotation and scale for the physics engine.
+// NAME: HavokTransform_FromMatrix
 struct Mat34 { float m[9]; float t[3]; };
 struct __declspec(align(16)) Quat {
   float x, y, z, w;

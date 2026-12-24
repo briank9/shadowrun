@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00615450
 // FLAGS: /O2 /arch:SSE2 /GS-
+// DOES: [Physics] Adds speed to a rigid body up to a limit.
+// NAME: Havok::RigidBodyGlue::AddVelocity
 
 #include <math.h>
 

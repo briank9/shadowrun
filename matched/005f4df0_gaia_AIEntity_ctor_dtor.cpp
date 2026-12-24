@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the object that holds the commands of an AI for its character.
+// NAME: gaia::AIEntity::AIEntity
 extern const float g_zero, g_one;
 
 struct Vec3 {

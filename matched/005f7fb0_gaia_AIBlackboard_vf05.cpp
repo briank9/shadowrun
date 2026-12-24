@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Removes a given note from the memory of an AI.
+// NAME: gaia::AIBlackboard::RemoveNote
 namespace gaia {
 struct Src {
     char p0[0x14];

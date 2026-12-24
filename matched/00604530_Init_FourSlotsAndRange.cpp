@@ -2,6 +2,8 @@
 // gaia::AIUtil_AStar search init. The original keeps the dead STL iterator-tag byte stores; any volatile local (here the
 // vector-clear tag) makes cl keep the STL's own tag stores too.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] A* search: searches the way from one node to another with a limit of steps.
+// NAME: gaia::AIUtil_AStar::Search
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

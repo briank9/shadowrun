@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates the cover at a place of the AI map in eight directions and at three heights.
+// NAME: gaia::AIMap::CoverBlock::Build
 struct Vec3 { float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

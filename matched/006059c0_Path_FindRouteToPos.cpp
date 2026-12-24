@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Path search along map nodes: searches a path between two cells.
+// NAME: gaia::AIMap::NodePath::Find
 struct Elem {
   int d[8];
   unsigned bits;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates a collector that keeps the nearest hit of a ray.
+// NAME: HavokClosestHit_Construct
 // FUNCTION: 0060b870 ?Init@Obj@@QAEPAU1@H@Z
 extern const float g_c;
 inline void* operator new(unsigned int, void* p) { return p; }

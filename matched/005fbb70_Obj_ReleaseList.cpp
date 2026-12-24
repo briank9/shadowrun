@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Frees the allowed and forbidden areas of a request for a place search.
+// NAME: gaia::SearchRequest::ClearAreas
 #include <stddef.h>
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, size_t dstSize, const void* src, size_t count);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

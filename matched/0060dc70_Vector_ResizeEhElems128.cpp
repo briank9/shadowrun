@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Changes the number of collectors that keep the nearest hits of a group of rays.
+// NAME: ClosestHitArray_Resize_0060dc70
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

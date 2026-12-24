@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 008df6a0
+// DOES: [Core] Removes a range of entries from a linked list.
+// NAME: List_EraseRange_00602ed0
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

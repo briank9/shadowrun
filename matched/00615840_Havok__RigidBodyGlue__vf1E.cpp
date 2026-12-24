@@ -1,5 +1,7 @@
 // FUNCTION: 0x00615840
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Tells whether a rigid body rests on something below it.
+// NAME: Havok::RigidBodyGlue::IsOnGround
 struct Entry {
     char pad0[0x1c];
     float f1c;

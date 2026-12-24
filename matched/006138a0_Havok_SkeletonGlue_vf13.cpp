@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x006138a0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Puts the bodies of a skeleton into the physics world at the places of its bones.
+// NAME: Havok::SkeletonGlue::AddToWorld
 // NOTE: J4 (zero through a barrier in both arms) makes no code; it keeps the 64-bit property zero inside the loop.
 
 struct Vec3 { float x, y, z; };

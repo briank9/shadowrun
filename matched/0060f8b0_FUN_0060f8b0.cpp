@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 006205d0)
+// DOES: [Memory] Frees an array of 48-byte records of the physics engine.
+// NAME: HavokArray48_Free_0060f8b0
 extern int DAT_0195b754;
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 

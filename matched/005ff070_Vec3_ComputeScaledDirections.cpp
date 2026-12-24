@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Looks in eight directions around a point for a wall with a special surface while the AI map is built.
+// NAME: AIMapBuild_FindSpecialWall
 #include <math.h>
 
 struct Angles { float pitch, yaw, radius; };

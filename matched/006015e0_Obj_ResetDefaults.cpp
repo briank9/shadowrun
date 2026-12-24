@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty request for a path search.
+// NAME: gaia::AIMap::PathRequest::PathRequest
 struct Bounds {
     Bounds();
     int d[8];

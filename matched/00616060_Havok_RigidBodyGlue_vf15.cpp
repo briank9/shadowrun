@@ -1,6 +1,8 @@
 // FUNCTION: 00616060
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Puts a rigid body at a new place, with a given speed and spin.
+// NAME: Havok::RigidBodyGlue::SetTransform
 
 extern "C" void __cdecl Matrix_CopyTransform(void* dst, const void* src); // 0x609f40
 extern "C" void __cdecl Struct_CopyWithZeroTail(void* dst, const void* src); // 0x609fd0

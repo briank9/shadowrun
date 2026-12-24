@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the number of physics bodies of a skeleton.
+// NAME: Havok::SkeletonGlue::SetBodyCount
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 
 struct AllocDesc { int x; };

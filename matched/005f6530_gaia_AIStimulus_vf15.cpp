@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells the mood of an AI when an opponent is fully noticed or lost, and notes the time.
+// NAME: gaia::AIStimulus::OnAwarenessChanged
 struct Entry { char pad[0x148]; bool flag; };
 struct Sink {
     virtual void vf00() = 0;

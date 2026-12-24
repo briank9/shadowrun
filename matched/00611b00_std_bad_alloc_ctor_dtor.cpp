@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Plays an effect at the place of an object.
+// NAME: Havok::Collidable::PlayEffect
 namespace std {
 class exception {
 public:

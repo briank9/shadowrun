@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Removes the note with the given content from the memory of an AI.
+// NAME: gaia::AIBlackboard::Remove
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                             // 0x11e86d8
 

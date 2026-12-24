@@ -1,5 +1,7 @@
 // STATUS: MATCH (check.py shows 97.8%: it cuts the original at Ghidra size 131 and misses the final ret 0x4 = c2 04 00, which the exe has)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Removes all notes of an AI about one topic or about all topics.
+// NAME: gaia::AIBlackboard::RemoveAll
 // gaia::AIBlackboard::vf08: slot == -1 clears the bucket vector, otherwise grows it to slot+1 and frees the
 // node chain (next at +0x10) in that bucket.
 #define _SECURE_SCL 0

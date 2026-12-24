@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds a note to the memory of an AI under a topic.
+// NAME: gaia::AIBlackboard::Add
 // gaia::AIBlackboard::vf04: post an entry. If an existing one is found (vslot 2) refresh its time; otherwise
 // allocate a node (vslot 0), fill it (source id, position, payload, expiry time) and push it on bucket idx.
 namespace gaia {

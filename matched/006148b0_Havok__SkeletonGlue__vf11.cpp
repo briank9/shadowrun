@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Moves the bodies of a skeleton to the pose of the object by giving them speed.
+// NAME: Havok::SkeletonGlue::DriveToObject
 struct S { int d; };
 struct Obj {
   char pad_0[0xc0];

@@ -1,6 +1,8 @@
 // STATUS: MATCH (double-promoted SSE2 ops + extern Vec3_Copy, /O2 /Gy /arch:SSE2)
 // FUNCTION: 0x0060da80
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Returns the point of the present hit of a ray that goes through everything.
+// NAME: Havok::RayCasterAllHits::GetHitPoint
 __declspec(align(16)) struct Vec4 {
     float x, y, z, w;
 };

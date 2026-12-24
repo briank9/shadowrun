@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Physics] Moves all bodies of a skeleton to a pose, directly or by giving them speed.
+// NAME: Havok::SkeletonGlue::ApplyPose
 
 // Row-vector affine transform with translation in row three.
 struct __declspec(align(16)) Mat3x4 {

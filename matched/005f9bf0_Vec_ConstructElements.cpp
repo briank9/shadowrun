@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Copies the cover ratings of an area of the AI map.
+// NAME: gaia::AIMap::Cover::Copy_005f9bf0
 
 void __stdcall VecCtorIter(void* first, unsigned elemSize, unsigned count, void (*ctor)(void*, void*));
 void VecElemCtor(void* a, void* b);

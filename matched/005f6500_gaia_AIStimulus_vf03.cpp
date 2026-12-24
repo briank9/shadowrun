@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an AI was hurt within the last given seconds.
+// NAME: gaia::AIStimulus::WasHurtWithin
 namespace gaia {
 struct AIOwner {
     char pad_0[0x30];

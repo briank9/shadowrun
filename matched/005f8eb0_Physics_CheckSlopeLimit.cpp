@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Tells whether a point is in front of a viewer, if asked within 22.5 degrees to each side, up and down.
+// NAME: gaia::ViewDirection::IsInFront
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 

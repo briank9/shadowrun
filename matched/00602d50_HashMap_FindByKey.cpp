@@ -1,4 +1,6 @@
 // STATUS: MATCH (stdext::hash_map lower_bound, key^0xdeadbeef hash, _SECURE_SCL 0, begin/end iterators as locals)
+// DOES: [Core] Finds an entry of a hash table with whole number keys.
+// NAME: HashSet32_Find_00602d50
 #define _SECURE_SCL 0
 #include <hash_map>
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Brings a rotation (quaternion) to length 1, or makes it "no rotation" when it is too short.
+// NAME: Quaternion_NormalizeOrIdentity
 #include <math.h>
 
 extern const float g_zero;

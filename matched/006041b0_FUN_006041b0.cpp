@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Empties a hash table with whole number keys.
+// NAME: HashSet32_Clear_006041b0
 struct Sub {
     int d;
     void Init();

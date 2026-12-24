@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells the mood of an AI about a second kind of event that happened to a friend; it differs when the other object is active.
+// NAME: gaia::AIStimulus::OnSecondFriendEventBySource
 struct Cache { bool IsEntryTypeTwo(int k); };
 struct HObj { char pad_0[0xc8]; char flag; };
 struct HandleEntry { HObj* obj; unsigned tag; };

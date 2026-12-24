@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Makes an object with a rigid physics body fixed or movable.
+// NAME: Havok::Collidable::SetFixed
 struct Cls;
 extern Cls* g_1279f54;
 struct Cls;

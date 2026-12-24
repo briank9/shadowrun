@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Tells whether a point lies in front of a viewer within given angles.
+// NAME: gaia::ViewDirection::IsWithinAngles
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Physics {

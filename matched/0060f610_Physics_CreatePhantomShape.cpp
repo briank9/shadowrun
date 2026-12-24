@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a shape that only reports contacts and creates it.
+// NAME: Havok_LoadShapePhantom
 // Physics_CreatePhantomShape: reads a filter word and a shape handle from a stream, resolves the shape and
 // creates an hkSimpleShapePhantom (0x140 bytes, memory class 0x2f) at the identity transform.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

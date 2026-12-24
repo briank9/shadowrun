@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Casts a ray through the physics world when both ends lie inside it.
+// NAME: Havok::AdeptWorldRayCaster::CastInWorld
 struct hkVector4 { float x, y, z, w; };
 struct hkBool { bool m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool; } };
 struct hkAabb {

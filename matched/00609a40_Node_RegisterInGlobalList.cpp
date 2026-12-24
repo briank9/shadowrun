@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates a lock of the physics engine and enters it in the list of all locks.
+// NAME: hkCriticalSection::hkCriticalSection
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(CriticalSection*, unsigned long);
 

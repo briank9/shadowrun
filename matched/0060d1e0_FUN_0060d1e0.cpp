@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the material that one ray of a group of rays hit.
+// NAME: Havok::GroupRayCaster::GetHitMaterialAt
 struct Record {
     char pad[0xc];
     int type;

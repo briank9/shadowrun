@@ -1,6 +1,8 @@
 // FUNCTION: 0x0060ec10
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /GS /MT
 // STATUS: MATCH
+// DOES: [Physics] Destroys the physics world of the game.
+// NAME: Havok::World::~World
 
 struct RefObj {
     virtual void dtor(int del);

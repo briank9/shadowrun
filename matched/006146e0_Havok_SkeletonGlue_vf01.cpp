@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the physics bodies of a skeleton.
+// NAME: Havok::SkeletonGlue::Load
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_threadMemoryTls;
 

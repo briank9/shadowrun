@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the direction from a viewer to a point as an up and down angle in the world.
+// NAME: gaia::ViewDirection::GetWorldPitch
 #include <math.h>
 
 extern const float g_zero;

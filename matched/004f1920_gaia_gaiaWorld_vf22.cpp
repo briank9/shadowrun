@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes an object from the world: takes it off the list of objects and clears its link to the world.
+// NAME: Adept::World::RemoveObject
 struct Pool {
     void ReleaseNodeByKey(void* p);
 };

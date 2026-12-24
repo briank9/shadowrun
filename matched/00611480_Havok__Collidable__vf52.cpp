@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds speed to an object that has a physics body.
+// NAME: Havok::Collidable::AddVelocity
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Makes the direction from a viewer to a point empty.
+// NAME: gaia::ViewDirection::Clear
 // Transform_InitIdentity: clear flags, 3x3 identity, position = static zero vector.
 struct Vec3 {
   float x, y, z;

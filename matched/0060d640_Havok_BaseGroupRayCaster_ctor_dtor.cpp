@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Creates an empty group of rays.
+// NAME: Havok::BaseGroupRayCaster::BaseGroupRayCaster
 // Base constructor of the group ray caster: stores the ray count and sizes the
 // per-ray result array (0x40 bytes each).
 struct AllocDesc { int x; };

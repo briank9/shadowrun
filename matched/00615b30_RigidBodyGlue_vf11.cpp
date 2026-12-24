@@ -1,5 +1,7 @@
 // STATUS: MATCH (handle lookup through an inline helper taking const unsigned& (index and tag read separately, as in the original); toQuat is __thiscall ctor on the output, 8-aligned handle copy)
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Moves a rigid body to the place of its object by giving it speed.
+// NAME: Havok::RigidBodyGlue::DriveToObject
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 

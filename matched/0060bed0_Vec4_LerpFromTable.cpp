@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the point of one of the hits of a ray that goes through everything.
+// NAME: Havok::RayCasterAllHits::GetHitPointAt
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec4 { float x; float y; float z; float w; };
 void Vec3_Copy(float* a, const float* b);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Probably: tells whether an object can be moved by the physics or its type is marked for it.
+// NAME: Havok::Collidable::IsMovable
 // FUNCTION: 00611830
 struct Data_611830 {
     char pad[0x81];

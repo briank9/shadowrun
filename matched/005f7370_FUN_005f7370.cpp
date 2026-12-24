@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts one 4-byte value into an array and returns its place.
+// NAME: DwordVector_InsertOne_005f7370
 // Vec_PushBackDword: VS2005 vector<int>::push_back: room -> scalar _Ufill of one element; else insert(end(), val).
 typedef int Ty;
 struct iterator {

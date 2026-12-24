@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives the memory manager of the physics engine a ready block of memory to use.
+// NAME: CustomMemory::AddBlock
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
 

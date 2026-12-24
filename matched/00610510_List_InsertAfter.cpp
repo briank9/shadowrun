@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds the number of an object to the end of a list.
+// NAME: HandleList_Append_00610510
 // Map_InsertNode: list push_back of (p ? p->value : 0) (VS2005 std::list::_Insert at end()); returns *this.
 struct Node {
   Node* _Next;                                         // +0x00

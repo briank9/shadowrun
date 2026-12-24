@@ -1,6 +1,8 @@
 // FUNCTION: 0x00610560
 // FLAGS: /O2 /Oy /Gy /GS /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Creates the physics world of the game.
+// NAME: Havok::World::World
 
 struct Base {
     Base(void* arg);

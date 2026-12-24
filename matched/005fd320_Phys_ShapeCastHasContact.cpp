@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a character has room at a point between two given heights.
+// NAME: AIMap_HasRoomBetween
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct ShapeDesc { char pad[0x40]; float a; char pad2[0xc]; float b; char pad3[0x8]; };
 struct PhysWorld {

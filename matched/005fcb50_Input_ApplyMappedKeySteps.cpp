@@ -1,4 +1,6 @@
 // STATUS: MATCH (default flags)
+// DOES: [Loading] Reads a block of 4x4 cells of the AI map from a binary file.
+// NAME: gaia::AIMap::Block::ReadBinary
 // FUNCTION: 005fcb50
 struct A {
     short v;

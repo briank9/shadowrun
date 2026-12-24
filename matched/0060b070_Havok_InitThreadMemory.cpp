@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Prepares a thread for the use of the physics engine.
+// NAME: Havok_InitThread
 extern "C" __declspec(dllimport) void* __cdecl _aligned_malloc(unsigned int size, unsigned int align);
 extern "C" __declspec(dllimport) void __cdecl _aligned_free(void* p);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

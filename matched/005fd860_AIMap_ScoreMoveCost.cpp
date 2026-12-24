@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a character can step from one cell to another or the height difference is too large; more is allowed on stairs.
+// NAME: gaia::AIMap::Block::CanStepTo
 // AIMap_ScoreMoveCost (0x5fd860): true when a move between cell i of this map and cell j of another map is
 // allowed: both cells of type 0xff1, or the height difference is below the limit (scaled 3.25 / 2.25 by flags).
 #include <math.h>

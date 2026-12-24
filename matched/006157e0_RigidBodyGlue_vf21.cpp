@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Makes a rigid body fixed or movable.
+// NAME: Havok::RigidBodyGlue::SetFixed
 
 struct InnerObj {
     char m_pad00[0x2a];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes that an AI was hurt: how much, when and by whom (the last five attackers), and tells its mood.
+// NAME: gaia::AIStimulus::OnDamage
 namespace gaia {
 struct Target {
     void** vptr;

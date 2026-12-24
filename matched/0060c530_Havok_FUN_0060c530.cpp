@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the start, end and filter of a ray.
+// NAME: HavokRayInput_CopyFrom
 struct Src {
   float f[8];
   unsigned char b;

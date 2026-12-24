@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys a request for a place search.
+// NAME: gaia::SearchRequest::~SearchRequest
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*);
 struct Buffer {

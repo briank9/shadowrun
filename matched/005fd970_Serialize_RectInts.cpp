@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a block of 4x4 cells of the AI map as text.
+// NAME: gaia::AIMap::Block::WriteText
 struct Output {
     int count, capacity;
     char** lines;

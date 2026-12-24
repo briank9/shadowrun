@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns speed and spin of an object, or zero when it has no physics body.
+// NAME: Havok::Collidable::GetVelocities
 struct Vec3 {
   float x, y, z;
   Vec3() {}

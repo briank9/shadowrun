@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Destroys a collector that keeps all hits of a ray.
+// NAME: hkAllRayHitCollector::~hkAllRayHitCollector
 extern "C" unsigned long g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

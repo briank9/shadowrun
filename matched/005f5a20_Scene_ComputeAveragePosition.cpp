@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Returns place and direction of what a script value names: an object, a point, or the average place of a group of characters.
+// NAME: gaia::ScriptValue::GetTransform
 extern const float g_zero, g_one;
 struct Vec3 {
     float x, y, z;

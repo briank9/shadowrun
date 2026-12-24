@@ -1,6 +1,8 @@
 // FUNCTION: 0x00617170
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Changes the number of contacts that a rigid body can note.
+// NAME: Havok::RigidBodyGlue::ResizeContacts
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

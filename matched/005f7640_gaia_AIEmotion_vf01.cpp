@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Puts the mood of an AI back to its start.
+// NAME: gaia::AIEmotion::Reset
 namespace gaia {
 struct AIEmotion {
     char pad_0[0x8];

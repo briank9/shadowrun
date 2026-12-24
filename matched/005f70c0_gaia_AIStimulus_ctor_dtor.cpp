@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the record of what an AI has felt: damage, attackers and danger zones.
+// NAME: gaia::AIStimulus::AIStimulus
 extern char g_vftable_AIStimulus[];
 
 namespace gaia {

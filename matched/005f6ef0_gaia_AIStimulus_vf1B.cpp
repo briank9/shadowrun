@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Per-frame update of what an AI feels: warns its mood at low health, lets old damage fade and drops danger zones that are over.
+// NAME: gaia::AIStimulus::Update
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

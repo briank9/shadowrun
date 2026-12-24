@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evs36; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Changes the size of a list of areas for the path search and keeps the old ones.
+// NAME: PositionInfoArray_Resize_005fbec0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

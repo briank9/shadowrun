@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Casts a group of rays through the physics world in one go.
+// NAME: Havok::World::CastRays
 // World ray group query. The constructor inlined here belongs to the local caster.
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

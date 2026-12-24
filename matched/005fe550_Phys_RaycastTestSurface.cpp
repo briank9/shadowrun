@@ -1,4 +1,6 @@
 // STATUS: MATCH (improved from 97.9%: dead { float q = Pad(Pad(Pad(Pad(d.x)))); } before h fixes Dot product order; float c = -Dot(h, d); fixes the negation load order)
+// DOES: [AI] Tests whether a ray hits a wall with a special surface almost straight on while the AI map is built.
+// NAME: AIMapBuild_TestSpecialWall
 #include <math.h>
 __forceinline float Pad(float a) { float q = a; return q; }
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [AI] Finds the neighbour of a cell of the AI map, also when it lies in the next block.
+// NAME: gaia::AIMap::Block::GetNeighbourCell
 struct Offset {
     int dx;
     int dy;

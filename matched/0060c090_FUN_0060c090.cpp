@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the speed of the body at one of the hits of a ray, or zero when it cannot move.
+// NAME: Havok::RayCasterAllHits::GetHitVelocityAt
 struct Vec3_0060c090 {
     float x;
     float y;

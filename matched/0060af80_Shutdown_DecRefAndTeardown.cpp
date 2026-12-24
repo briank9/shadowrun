@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Shuts the physics engine down when its last user leaves.
+// NAME: Havok_Shutdown
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

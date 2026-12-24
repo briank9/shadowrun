@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Probably: returns which group of effects belongs to an object; the object can change the value of its type.
+// NAME: Havok::Collidable::GetEffectGroup
 struct Obj {
   char pad_0[0x78];
   int v;

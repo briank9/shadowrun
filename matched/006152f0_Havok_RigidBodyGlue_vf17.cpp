@@ -1,5 +1,7 @@
 // FUNCTION: 0x006152f0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Sets speed and spin of a rigid body.
+// NAME: Havok::RigidBodyGlue::SetVelocities
 struct Vec4 {
     float x, y, z, w;
 };

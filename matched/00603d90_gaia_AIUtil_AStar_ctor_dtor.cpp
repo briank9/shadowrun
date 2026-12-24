@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] A* search: creates the search with empty lists.
+// NAME: gaia::AIUtil_AStar::AIUtil_AStar
 // gaia::AIUtil_AStar ctor: two lists (out-of-line _Buynode head, out-of-line dtor), Elem[4] (eh vector ctor),
 // an empty vector, then scalar fields zeroed in the body.
 struct Node;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Switches an object off and takes its physics body out of the world.
+// NAME: Havok::Collidable::SwitchOff
 extern void* DAT_012790c4;
 struct Entry_611f50 {
     char pad[0x1b];
