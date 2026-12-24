@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to chase its target: when it sees it but it is too far away.
+// NAME: sr::State_Pursuit::GetDesire
 #include <math.h>
 struct Dist { char pad_0[8]; float len; float sq; char pad_10[0x1e-0x10]; char valid;
   float Get() { if (valid) return len; float l = (float)sqrt((double)sq); len = l; valid = 1; return l; } };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the bot behaviour "go where it can shoot".
+// NAME: sr::State_MoveToFire::~State_MoveToFire
 // sr::State_MoveToFire::ctor_dtor (00839b50)
 extern "C" void __stdcall f_466680(void* p, void* g);
 extern void* g_011e86d8;

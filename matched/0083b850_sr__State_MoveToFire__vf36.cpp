@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the way to a place from which the bot can shoot its target.
+// NAME: sr::State_MoveToFire::Enter
 struct P {
   virtual void v0();
   virtual void v1();

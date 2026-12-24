@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes an AI character out of its squad.
+// NAME: sr::srPlatoon::RemoveMember
 struct Tree {
     bool IsAncestorOf(Tree* type) const;
 };

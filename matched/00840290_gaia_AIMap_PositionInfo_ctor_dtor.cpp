@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
+// DOES: [AI] Sends a charging bot towards its target.
+// NAME: sr::State_Charge::StartMove
 // sr state vf (mislabelled gaia::AIMap_PositionInfo::ctor_dtor): resolve actor handle +0x20, get its target, fill a
 // position list, push one PositionInfo at the target position, then actor->GetField0x1D0()->TryExecute(...).
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \

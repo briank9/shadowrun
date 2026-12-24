@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: asks the senses of a bot for a new look at its surroundings when it finds no way to cover.
+// NAME: sr::State_TakeCover::OnNoPath
 struct Sub {
   virtual void v0();
   virtual void v1();

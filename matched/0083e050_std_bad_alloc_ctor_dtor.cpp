@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "search for a lost opponent" with its standard values.
+// NAME: sr::State_Search::State_Search
 namespace std {
 class exception {
 public:

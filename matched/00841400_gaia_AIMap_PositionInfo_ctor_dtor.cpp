@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot to cover away from its target.
+// NAME: sr::State_TakeCover::StartMove
 struct Vec3 { float x, y, z; };
 struct Color { int v; void Set(int c); };
 namespace gaia {

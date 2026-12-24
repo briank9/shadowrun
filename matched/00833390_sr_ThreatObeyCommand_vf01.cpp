@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the order "whom to fight" for a character.
+// NAME: sr::ThreatObeyCommand::Load
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

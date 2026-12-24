@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the link between a platoon and the character it looks after.
+// NAME: sr::srPlatoon::ClearLinkedCharacter
 struct Own { char pad_0[0x240]; int link; };
 typedef Own Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

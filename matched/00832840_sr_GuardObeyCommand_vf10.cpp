@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Keeps the character on guard while the order "guard a place" runs, and tells when its time is over.
+// NAME: sr::GuardObeyCommand::IsFinished
 // sr::GuardObeyCommand::vf10: true when the unit has no guard target; otherwise makes sure the target node is
 // attached under the global guard tree, then returns whether the guard time has elapsed.
 struct Node;

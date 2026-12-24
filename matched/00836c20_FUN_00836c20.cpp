@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "calm" with its standard values.
+// NAME: sr::State_Calm::State_Calm
 extern char g_vt_f53f6c[];
 extern const float g_c_f2cb50;
 extern const float g_c_f0b038;

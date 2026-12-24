@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "use the magic Strangle".
+// NAME: sr::State_Strangle::Load
 struct Stream {
     virtual void s0();
     virtual void s1();

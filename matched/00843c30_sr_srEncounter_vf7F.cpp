@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes an AI character off the list of all bots of a team.
+// NAME: sr::srEncounter::RemoveBot
 extern void* DAT_019541bc;
 
 struct Tree {

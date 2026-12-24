@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "go where it can shoot".
+// NAME: sr::State_MoveToFire::Save
 // sr::State_MoveToFire::vf02: serialize; base state first, then the old-version fields through stream slot 7.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

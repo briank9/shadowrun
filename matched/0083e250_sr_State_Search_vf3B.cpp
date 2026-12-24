@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to search for the opponent it has lost.
+// NAME: sr::State_Search::GetDesire
 // sr::State_Search::vf3B: resolve the owner handle; returns f2c when the target is weak and the state allows it.
 
 struct Sub { char pad_0[8]; int kind; };

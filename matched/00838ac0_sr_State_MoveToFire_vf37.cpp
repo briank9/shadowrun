@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the way to a firing place and gives the place back to the squad.
+// NAME: sr::State_MoveToFire::Leave
 // sr::State_MoveToFire::vf37: base vf37, resolve own handle, set flag, resolve the handle the object's
 // vfunc 0x19c returns, and clear refs to the object there.
 struct Obj;

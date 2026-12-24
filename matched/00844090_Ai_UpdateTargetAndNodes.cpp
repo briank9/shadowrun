@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets a bot call out to the team that the enemy who carries the artifact has been seen.
+// NAME: sr::srEncounter::CallOutArtifactCarrier
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

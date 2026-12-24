@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the order "use tech" for a character.
+// NAME: sr::TechObeyCommand::Load
 // Adept::IKSite::vf01: two chained table lookups (empty helpers in a dead arg slot: key in the first table, the
 // result in the second), then base vf01 with (stream, index, info).
 extern int g_table1;                                   // DAT_0127940c

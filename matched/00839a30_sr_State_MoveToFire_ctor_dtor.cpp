@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "go where it can shoot" with its standard values.
+// NAME: sr::State_MoveToFire::State_MoveToFire
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;

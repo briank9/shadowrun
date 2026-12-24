@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Creates a new bot behaviour "use the magic Strangle".
+// NAME: sr::State_Strangle::Create
 namespace sr {
 extern int g_emitterType;
 struct Object {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the leader object for all bots of a team.
+// NAME: sr::srEncounter::srEncounter
 namespace sr {
 struct Base {
   Base(void*);

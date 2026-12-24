@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes with the target that the bot has reached it.
+// NAME: sr::State_Close::OnReachedDestination
 struct X { void Ext(int a); };
 struct Obj {
   virtual void v0();

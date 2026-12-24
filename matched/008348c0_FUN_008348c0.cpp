@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes a range of 4-byte values from a list.
+// NAME: DwordArray_EraseRange_008348c0
 // Vec_AssignFromRange: VS2005 vector<T*>::erase(first, last) with _Copy_opt inlined; returns first.
 #include <stddef.h>
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, size_t dstSize, const void* src, size_t count);

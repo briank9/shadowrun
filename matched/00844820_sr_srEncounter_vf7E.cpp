@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds an AI character to the list of all bots of a team.
+// NAME: sr::srEncounter::AddBot
 extern void* DAT_019541bc;
 
 struct Tree {

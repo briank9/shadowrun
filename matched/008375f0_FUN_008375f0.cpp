@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Tells the bot behaviour "find a spot with a view of the hidden opponent" that no way to the goal was found.
+// NAME: sr::State_MoveToUncover::Msg_NoPath
 struct S {
     virtual void v00();
     virtual void v01();

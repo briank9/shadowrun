@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs12; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes room in a list for a number of 12-byte records.
+// NAME: Array12_Reserve_00839b90
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

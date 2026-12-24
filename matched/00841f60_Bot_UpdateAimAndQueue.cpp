@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0083ef60
+// DOES: [AI] Sends a bot after its target.
+// NAME: sr::State_Pursuit::StartMove
 // Bot_UpdateAimAndQueue (really an sr state/action vf): resolve actor handle +0x20, get its target, fill a temp,
 // build R via actor vf132 (by value, hidden return) and start the mover: act->Run()->Start(&t->f74, &sub->f24, 6, R, &tmp, 2.0, 1, 0, 0).
 struct Tmp {

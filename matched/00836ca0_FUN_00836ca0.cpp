@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new bot behaviour "calm".
+// NAME: sr::State_Calm::Create
 extern "C" void* __cdecl FUN_00836ca0_Alloc(unsigned int size, int tag);
 extern void* vt_836ca0;
 extern int g_836ca0_arg;

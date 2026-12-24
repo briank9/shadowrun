@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Clears all goals of a platoon.
+// NAME: sr::srPlatoon::ClearGoals
 #define _SECURE_SCL 0
 #include <vector>
 

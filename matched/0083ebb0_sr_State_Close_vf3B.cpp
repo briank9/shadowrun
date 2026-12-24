@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to close in on its target.
+// NAME: sr::State_Close::GetDesire
 struct Buf { float Vec_GetCachedLength(); };
 struct Weapon {
   char pad_0[0x148]; char b148; char pad_149[0x16c - 0x149]; short s16c; char pad_16e[0x446 - 0x16e];

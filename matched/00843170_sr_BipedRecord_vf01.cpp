@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a recorded movement of a character: directions and pressed buttons for each frame.
+// NAME: sr::BipedRecord::Load
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

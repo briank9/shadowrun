@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts standing guard: the bot takes the nearest guard place, or stays where it is.
+// NAME: sr::State_Guard::Enter
 struct Vec3 {
   float x, y, z;
   Vec3() {}

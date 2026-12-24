@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a wandering bot: sets pace and pose and picks a new point when it is time.
+// NAME: sr::State_Wander::Update
 // sr::State_Wander::vf32: speed by distance from home (walk/run), then path/arrival checks and posture changes.
 struct Vec3 {
   float x, y, z;

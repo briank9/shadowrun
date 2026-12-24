@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Carries out the order "show an effect": starts an effect on the character, if wanted at one body part.
+// NAME: sr::EffectObeyCommand::Start
 namespace std {
 class exception {
 public:

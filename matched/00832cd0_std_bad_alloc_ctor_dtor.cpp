@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Gets memory for a number of 4-byte values.
+// NAME: DwordArray_Allocate_00832cd0
 // Game STL allocator<T>::allocate(n, hint): Mem_AllocWithTlsHeap(n * sizeof(T), heap), throws bad_alloc on null.
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

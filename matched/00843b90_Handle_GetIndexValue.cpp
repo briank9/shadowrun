@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the object behind a handle, or nothing when it no longer exists.
+// NAME: Handle_ResolveCopy_00843b90
 struct Obj {
   int dummy;
 };

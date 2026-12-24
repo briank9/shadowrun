@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "plant a Tree of Life" with its standard values.
+// NAME: sr::State_Tree::State_Tree
 namespace gaia {
 struct State {
     State(int a);   // 0x5b7f20

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "charge with a melee attack" with its standard values.
+// NAME: sr::State_Charge::State_Charge
 namespace gaia {
 struct State {
     State(int a);   // 0x5b7f20

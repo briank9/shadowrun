@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%, was 22.0%) removed spurious __declspec(align(8)) on CacheIter
+// DOES: [AI] Lets a bot call out how many enemies are seen.
+// NAME: sr::srEncounter::CallOutEnemyCount
 struct Entity {
   virtual void v0();
   virtual void v1();

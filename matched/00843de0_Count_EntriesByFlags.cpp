@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the bots of a team, if wanted only the living ones or without those under special control.
+// NAME: sr::srEncounter::CountBots
 struct Entry {
   virtual void v00();
   virtual void v01();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Mission script action that moves an object or a player to a given place at once.
+// NAME: sr::Action_Model::Teleport
 // Obj_DispatchUpdate: if param_1 is under the root and has a valid entry under the second root, builds a position +
 // euler orientation from two average-position matrices and hands them to the entry and the registry listener;
 // otherwise resolves the handle at field_54+0x70 and passes its average-position matrix to param_1's vf37.

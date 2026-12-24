@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "find a spot with a view of the hidden opponent" with its standard values.
+// NAME: sr::State_MoveToUncover::State_MoveToUncover
 namespace std {
 class exception {
 public:

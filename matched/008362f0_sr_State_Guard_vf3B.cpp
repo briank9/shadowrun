@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to guard its place.
+// NAME: sr::State_Guard::GetDesire
 struct Counter { char pad_0[0xc]; int n; };
 struct Checker { virtual void s0(); virtual void s1(); virtual void s2(); virtual bool Test(float f); };
 struct Query { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

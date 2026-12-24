@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts walking around; the present place becomes the home place.
+// NAME: sr::State_Wander::Enter
 struct X { char pad_0[0x24]; float x, y, z; };
 struct Obj {
   virtual void v0();

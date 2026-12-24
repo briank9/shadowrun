@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update that keeps a bot in its calm mood.
+// NAME: sr::State_Calm::Update
 struct Target {
   virtual void s0();
   virtual void s1();

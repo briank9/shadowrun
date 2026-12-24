@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Tells the bot behaviour "go where it can shoot" that no way to the goal was found.
+// NAME: sr::State_MoveToFire::Msg_NoPath
 struct S {
     virtual void v00();
     virtual void v01();

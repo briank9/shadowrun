@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0081f380
+// DOES: [AI] Destroys the bot behaviour "go where it can shoot" and frees its memory if asked to.
+// NAME: sr::State_MoveToFire::DeletingDtor
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot to the place where it noticed something.
+// NAME: sr::State_Investigate::StartMove
 // State_Investigate updates movement and constructs a temporary gaia::AIMap_PositionInfo.
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();

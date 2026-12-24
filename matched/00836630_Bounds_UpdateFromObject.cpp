@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot on guard to its place or to a point around it and picks the time of the next move.
+// NAME: sr::State_Guard::StartMove
 struct Vec3 {
     float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

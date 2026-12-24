@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts closing in on the target.
+// NAME: sr::State_Close::Enter
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

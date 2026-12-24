@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the order "walk to a place": the lower body of the character walks to the named place.
+// NAME: sr::MoveToObeyCommand::Start
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

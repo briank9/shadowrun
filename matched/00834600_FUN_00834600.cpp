@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [AI] Creates a new order "use tech" for a character.
+// NAME: sr::TechObeyCommand::Create
 // Factory: allocate 0x10 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
 extern int g_ctorArg;

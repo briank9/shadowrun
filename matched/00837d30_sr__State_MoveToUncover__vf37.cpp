@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the search for a spot with a view of the hidden opponent.
+// NAME: sr::State_MoveToUncover::Leave
 struct Obj {
   char pad_0[0x1cc];
   bool flag;

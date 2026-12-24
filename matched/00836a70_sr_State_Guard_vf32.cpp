@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot on guard: sets its speed, turns it to the right side and sends it to the next point.
+// NAME: sr::State_Guard::Update
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 struct Unit;

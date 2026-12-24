@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the order "show an effect" for a character.
+// NAME: sr::EffectObeyCommand::~EffectObeyCommand
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*) throw();
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();

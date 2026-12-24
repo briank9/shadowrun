@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that chases its target.
+// NAME: sr::State_Pursuit::Update
 // sr::State_Pursuit::vf32: aim at target if farther than the yaw/pitch roll value, then set speed scaled by field_30.
 #include <math.h>
 struct Vec3 { float x, y, z; };

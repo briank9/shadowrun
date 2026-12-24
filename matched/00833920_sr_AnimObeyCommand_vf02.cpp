@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the order "play an animation" for a character.
+// NAME: sr::AnimObeyCommand::Save
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the point ahead of the target to which a charging bot runs.
+// NAME: sr::State_Charge::GetInterceptPoint
 #include <math.h>
 
 struct Vec3 {

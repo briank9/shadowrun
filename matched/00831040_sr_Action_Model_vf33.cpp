@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Mission script action that moves, kills, groups, attaches or animates all chosen objects.
+// NAME: sr::Action_Model::Execute
 struct Obj;
 
 struct List {

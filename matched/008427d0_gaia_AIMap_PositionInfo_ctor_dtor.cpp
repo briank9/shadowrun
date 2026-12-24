@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a wandering bot to a random point around its home place.
+// NAME: sr::State_Wander::StartMove
 // sr state vf (mislabelled gaia::AIMap_PositionInfo::ctor_dtor): resolve actor handle +0x20, refresh the cached
 // target position from the actor's ground block, fill a position list, push one PositionInfo, then TryExecute.
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \

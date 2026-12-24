@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Mission script action for the weapons of a character: give, take, select one, previous, next or reload.
+// NAME: sr::Action_Weapon::Execute
 extern void* DAT_01279d84;
 extern void* DAT_019579e8;
 

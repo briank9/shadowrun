@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Copies all bots of a platoon into a list.
+// NAME: sr::srPlatoon::CollectBots
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

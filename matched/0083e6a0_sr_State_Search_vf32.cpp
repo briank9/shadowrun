@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a searching bot: sends it to one of the found places, picked by chance.
+// NAME: sr::State_Search::Update
 // sr::State_Search::vf32
 struct Tmp {
   int x;

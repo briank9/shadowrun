@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the first living bot of a platoon, if possible one of the wanted kind.
+// NAME: sr::srPlatoon::FindFirstBot
 // NOTE: _ReadWriteBarrier emits no code; it keeps the compiler from merging the return of the default case with the one of case 3.
 // OLD: 98.7% case order 1,3,2,4: neg-pair merge+default@case1; want case2->case4 pos merge
 extern "C" void _ReadWriteBarrier();

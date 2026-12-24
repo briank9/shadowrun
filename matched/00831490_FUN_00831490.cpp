@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Creates the mission script action for weapons with its standard values.
+// NAME: sr::Action_Weapon::Action_Weapon
 // ctor: base ctor, vptr, then field zeros in asm order via ref-form stores; g_1277b08/0c copied last
 extern int g_1277b08;
 extern int g_1277b0c;

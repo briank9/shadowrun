@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves a recorded movement of a character.
+// NAME: sr::BipedRecord::Save
 struct Vec3 { float x, y, z; };
 
 struct Elem {

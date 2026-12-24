@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to use Strangle against its target.
+// NAME: sr::State_Strangle::GetDesire
 // sr::State_Strangle::vf3B
 struct Vec { float Vec_GetCachedLength(); };
 struct Victim {

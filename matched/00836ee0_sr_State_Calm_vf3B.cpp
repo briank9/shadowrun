@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to be calm: only when there has been no fight for a while.
+// NAME: sr::State_Calm::GetDesire
 // sr::State_Calm::vf3B: resolve the owner handle; returns f2c unless the state is blocked.
 
 struct Sub { char pad_0[8]; int kind; };

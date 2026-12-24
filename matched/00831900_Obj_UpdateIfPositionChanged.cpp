@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Mission script action that creates a weapon where the character stands and gives it to him.
+// NAME: sr::Action_Weapon::GiveWeapon
 // Obj_UpdateIfPositionChanged
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct __declspec(align(16)) Mat { float r[9]; Vec3 pos; Vec3 Pos() const { return Vec3(pos.x, pos.y, pos.z); } };

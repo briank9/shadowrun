@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Copies a list of areas of the map into a set of handles.
+// NAME: AreaHandleSet_Assign_00846d60
 // List_BuildFromSourceEntries: ctor of an object holding a std::list of handles (+0) and an index (-1, +0xc);
 // fills the list with the handle of every valid entry of the source (_Buynode 0x46c7b0, _Incsize 0x46c390).
 struct Target { int pad_0; unsigned handle; };

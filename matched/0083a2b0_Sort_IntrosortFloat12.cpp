@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, ae12; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Sorts firing places by distance; those without a valid distance come last.
+// NAME: FiringPlaces_Sort
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

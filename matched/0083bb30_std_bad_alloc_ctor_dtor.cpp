@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates the bot behaviour "look into something it noticed" with its standard values.
+// NAME: sr::State_Investigate::State_Investigate
 #include <new>
 #include <float.h>
 

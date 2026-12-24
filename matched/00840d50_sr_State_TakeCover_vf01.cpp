@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "take cover".
+// NAME: sr::State_TakeCover::Load
 // sr::State_TakeCover::vf01: serialization. Maps the type id through a binary table lookup, runs gaia::State::vf01,
 // then for old headers (version <= 0) reads the take-cover fields, gated on the stream version in *id.
 struct Stream {

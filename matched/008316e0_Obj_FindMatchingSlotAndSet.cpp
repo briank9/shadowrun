@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Mission script action that makes a character draw a given weapon if he carries it.
+// NAME: sr::Action_Weapon::SelectWeapon
 struct Id {
   int a, b;
   bool operator==(const Id& o) const { return a == o.a && b == o.b; }

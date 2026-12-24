@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Mission script action that kills a character by dealing damage worth his full health.
+// NAME: sr::Action_Model::Kill
 // Builds a default event (ctor 0x8eb190), fills value/vectors/type 0x11, sends it to the actor's vf 0x1bc
 // with the object resolved from the actor's handle at +0x1c.
 extern const float g_float_00f1b18c;   // 0.0f (00000000)

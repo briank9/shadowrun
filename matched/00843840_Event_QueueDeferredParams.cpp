@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Passes a notice of a player on to the plan the bots of the team follow, attack or defence.
+// NAME: sr::srEncounter::ForwardNotice
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };   // 0x488ca0
 extern TreeNode* DAT_01959740;
 extern TreeNode* DAT_0195973c;

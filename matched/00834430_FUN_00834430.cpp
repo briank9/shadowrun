@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new order "play an animation" for a character.
+// NAME: sr::AnimObeyCommand::Create
 namespace sr {
 extern int g_emitterType2;
 struct Object {

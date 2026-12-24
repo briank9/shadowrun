@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the time when a bot on guard has reached its place.
+// NAME: sr::State_Guard::OnReachedDestination
 struct Obj {
   char pad_0[0x30];
   double t;

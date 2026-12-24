@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Probably: mission script action that makes an object follow another object or one of its parts.
+// NAME: sr::Action_Model::FollowPart
 struct Obj { int f0; int id; };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

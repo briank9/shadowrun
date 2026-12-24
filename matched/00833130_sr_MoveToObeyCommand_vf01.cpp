@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the order "walk to a place" for a character.
+// NAME: sr::MoveToObeyCommand::Load
 // sr::MoveToObeyCommand::vf01: two chained table lookups (empty helpers in dead arg slots), base vf01 with
 // (stream, index, info), then for old versions: skip/read a 12-byte value (old key format) or the +0x10 member,
 // and the +0x3c byte.

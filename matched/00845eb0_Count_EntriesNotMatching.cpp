@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the living bots of a platoon.
+// NAME: sr::srPlatoon::CountBots
 struct Object {
     struct Methods {
         void *pad[0xec / 4];

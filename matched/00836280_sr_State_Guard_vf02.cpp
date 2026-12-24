@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "guard a place".
+// NAME: sr::State_Guard::Save
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

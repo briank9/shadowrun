@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls a fixed function of the object it is given; nothing in the game seems to use it.
+// NAME: Obj_CallSlot103_00831f20
 // stdcall one-arg wrapper: virtual call through vtable slot 0x19c (index 103), no tail jump.
 struct V {
     virtual void v0() {}

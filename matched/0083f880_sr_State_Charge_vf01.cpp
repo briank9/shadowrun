@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "charge with a melee attack".
+// NAME: sr::State_Charge::Load
 // sr::State_Charge::vf01: serialization. Maps the type id through a binary table lookup, runs gaia::State::vf01,
 // then for old headers (version <= 0) reads the charge fields, gated on the stream version in *id.
 struct Stream {

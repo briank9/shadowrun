@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a charging bot: follows the target, strikes when near and gives up when it cannot get there.
+// NAME: sr::State_Charge::Update
 #include <math.h>
 
 struct Vec3 {

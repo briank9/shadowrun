@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new order "guard a place" for a character.
+// NAME: sr::GuardObeyCommand::Create
 // FUNCTION: 00834380
 extern "C" char vftable_834380[];
 extern int g_arg_834380;

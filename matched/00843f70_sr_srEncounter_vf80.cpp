@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: tells whether any living bot of the team is in a fight.
+// NAME: sr::srEncounter::IsAnyBotFighting
 struct Cache;
 struct Unit {
     virtual void v00();

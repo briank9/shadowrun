@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [AI] Creates a new bot behaviour "close in on the target".
+// NAME: sr::State_Close::Create
 extern "C" char g_vftable_f54944[];
 extern int g_arg_019596e4;
 extern "C" void* __cdecl Mem_Alloc(unsigned int size, int tag);

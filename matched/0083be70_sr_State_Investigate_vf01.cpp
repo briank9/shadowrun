@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "look into something it noticed".
+// NAME: sr::State_Investigate::Load
 extern int g_table;                                    // DAT_01959560
 struct Finder { int Find(const unsigned* key, int table); };
 struct Stream {

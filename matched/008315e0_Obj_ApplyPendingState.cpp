@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Mission script action that takes a given weapon from a character: he drops it, or it is removed when he is in a special state.
+// NAME: sr::Action_Weapon::TakeWeapon
 struct Id {
   int a, b;
   bool operator==(const Id& o) const { return a == o.a && b == o.b; }

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that uses Strangle: turns to the point on the ground and casts.
+// NAME: sr::State_Strangle::Update
 #include <math.h>
 #pragma intrinsic(fabs)
 

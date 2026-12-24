@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Mission script action that plays a recorded movement on the chosen character.
+// NAME: sr::Action_Recording::Execute
 struct WStr {
     const wchar_t* p;
     bool IsBlank() const;   // 0x466dc0

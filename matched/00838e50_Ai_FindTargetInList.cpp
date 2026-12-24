@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks a firing place of the squad from which the target can be seen, one check of the view after the other.
+// NAME: sr::State_MoveToFire::FindFiringPlace
 struct Vec3 {
   float x, y, z;
   Vec3() {}

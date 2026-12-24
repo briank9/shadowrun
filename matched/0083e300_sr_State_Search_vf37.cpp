@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the search for a lost opponent.
+// NAME: sr::State_Search::Leave
 struct Obj { char pad_0[0x1cc]; bool flag; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

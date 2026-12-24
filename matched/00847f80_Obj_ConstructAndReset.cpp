@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives a platoon the goal of one step of a plan.
+// NAME: sr::srPlatoon::SetGoalFromPlan
 struct Src {
     int f0;
     int f4;

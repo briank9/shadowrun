@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends taking cover.
+// NAME: sr::State_TakeCover::Leave
 struct P {
   virtual void v0();
   virtual void v1();

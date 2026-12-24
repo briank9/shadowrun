@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Tells the bot behaviour "walk around" that the bot has reached its goal.
+// NAME: sr::State_Wander::Msg_ReachedDestination
 struct S {
     virtual void v00();
     virtual void v01();

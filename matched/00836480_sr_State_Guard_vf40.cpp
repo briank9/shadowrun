@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes for the debug display how long a bot still stands guard, or that it is walking to its place.
+// NAME: sr::State_Guard::GetDebugText
 int __cdecl w_vswprintf_s(wchar_t* buf, const wchar_t* fmt, ...);   // 0x7704e0
 
 struct SharedStr {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: picks the nearest dead team mate a platoon has to look after, so that he can be resurrected.
+// NAME: sr::srPlatoon::UpdateLinkedCharacter
 struct Obj;
 struct Entity;
 struct HandleEntry { Obj* obj; unsigned tag; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a platoon, one group of the bots of a team.
+// NAME: sr::srPlatoon::srPlatoon
 // sr::srPlatoon ctor: base gaia::Platoon(a), lists at +0x1f8/+0x22c/+0x23c (head from Buynode 0x46c750),
 // vectors at +0x210/+0x220 (layout from the dtor 00847690).
 namespace gaia {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Weapons] Loads the settings of the mission script action for weapons.
+// NAME: sr::Action_Weapon::Load
 extern int g_table;
 struct Finder { int find(int, int); };
 struct Stream {

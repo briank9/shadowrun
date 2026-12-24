@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the order "start an activity" for a character.
+// NAME: sr::ActivityObeyCommand::Load
 extern int g_table1, g_table2;
 struct Finder { int Find(int key, int table); };
 inline int Lookup(int key, int table) {

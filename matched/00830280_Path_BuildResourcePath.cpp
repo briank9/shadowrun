@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Probably: mission script action that moves an object, or what it is linked to, into another named group and changes its name to fit.
+// NAME: sr::Action_Model::MoveToGroup
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;

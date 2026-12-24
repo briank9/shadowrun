@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot to a spot from which it can shoot its target, without using the firing places of the squad.
+// NAME: sr::State_MoveToFire::StartMoveFree
 // Build movement waypoints and choose the pursuit mode for the current target.
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();

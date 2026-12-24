@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Saves the settings of the mission script action for weapons.
+// NAME: sr::Action_Weapon::Save
 // FUNCTION: 00831530
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

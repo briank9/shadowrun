@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00832ae0
+// DOES: [AI] Loads the order "wait" for a character.
+// NAME: sr::PauseObeyCommand::Load
 extern int g_table1, g_table2;
 struct Finder { int Find(int key, int table); };
 inline int Lookup(int key, int table) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the charge of a bot.
+// NAME: sr::State_Charge::Leave
 struct X { char pad_0[0x1dc]; int kind; void Ext(int a, int b, int c, float d, float e); };
 struct Obj {
   char pad_0[0x1d8];

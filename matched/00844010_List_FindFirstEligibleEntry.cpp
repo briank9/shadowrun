@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the first bot of the team that is alive and in play.
+// NAME: sr::srEncounter::GetFirstActiveBot
 struct Object {
     struct Methods {
         void *pad[0xec / 4];

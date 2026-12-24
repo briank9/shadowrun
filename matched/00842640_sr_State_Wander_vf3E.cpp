@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the named area of the map in which a wandering bot has to stay.
+// NAME: sr::State_Wander::GetArea
 namespace sr {
 struct Output { int data; unsigned id; };
 struct Context;

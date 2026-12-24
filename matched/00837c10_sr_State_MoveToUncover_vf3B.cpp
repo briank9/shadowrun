@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE
+// DOES: [AI] Rates how much a bot wants to look for a spot from which it can see its hidden opponent.
+// NAME: sr::State_MoveToUncover::GetDesire
 struct Vec { double Length(); };
 struct Target {
   char pad_0[0x460];

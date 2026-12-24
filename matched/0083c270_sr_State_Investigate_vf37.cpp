@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends looking into something the bot has noticed and stops its way there.
+// NAME: sr::State_Investigate::Leave
 namespace gaia {
 struct State_nullLower {
   char pad_0[0x20];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "go where it can shoot".
+// NAME: sr::State_MoveToFire::Load
 // sr::State_MoveToFire::vf01: serialization. Maps the type id through the binary table, runs gaia::State::vf01,
 // then for old records (h->version <= 0) streams fields.
 struct Stream {

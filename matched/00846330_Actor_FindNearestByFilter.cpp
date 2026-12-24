@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the bot of a platoon nearest to a point, with a preference for certain kinds of bots.
+// NAME: sr::srPlatoon::FindNearestBot
 struct Vec3 { float x, y, z; };
 inline Vec3 operator-(const Vec3& a, const Vec3& b) {
     Vec3 r;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends closing in on the target.
+// NAME: sr::State_Close::Leave
 struct Obj { char pad_0[0x1cc]; bool flag; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

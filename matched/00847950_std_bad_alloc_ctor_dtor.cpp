@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds one goal area to a platoon.
+// NAME: sr::srPlatoon::AddGoalArea
 // Owner::Add(item): link item into the list at +0x22c, reset +0x258, push new Wrapper(item) onto the vector at +0x21c.
 namespace std {
 class exception {

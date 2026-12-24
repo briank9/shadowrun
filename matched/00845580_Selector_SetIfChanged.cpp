@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves a bot into the squad of the platoon with a given number.
+// NAME: sr::srPlatoon::MoveBotToSquad
 struct Obj;
 struct P {
   virtual void v0();

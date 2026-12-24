@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Loads the list of orders a character has to follow.
+// NAME: sr::ObeyCommandList::Load
 // sr::ObeyCommandList::vf01 (load): base load, then name, a flag byte, a u16 count and that many class-created
 // command objects (each through a ParamErrorBase error collector), pushed into the command vector.
 #define _SECURE_SCL 0

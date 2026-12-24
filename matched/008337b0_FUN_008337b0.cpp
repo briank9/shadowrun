@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the order "play an animation" for a character with its standard values.
+// NAME: sr::AnimObeyCommand::AnimObeyCommand
 void __stdcall Obj_SetField8(int v);
 
 struct Unl6894_Base1 {

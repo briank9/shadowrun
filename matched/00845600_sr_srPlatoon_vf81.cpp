@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the place of the character a platoon looks after, his area of the map and a flag for his state.
+// NAME: sr::srPlatoon::GetLinkedCharacter
 // sr::srPlatoon::vf81
 extern const float g_fltMax;
 struct Vec3 {

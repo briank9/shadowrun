@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sorts a short list of firing places by distance.
+// NAME: FiringPlaces_InsertionSort
 // NOTE: Tn(x) (x ? x : x) is a no-code knob; the inner loop walks a pointer to the key field of the elements.
 // Hand-written std::_Insertion_sort shape over 12-byte {int,float key,int}; key order: non-negative first, then by key.
 

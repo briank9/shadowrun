@@ -1,6 +1,8 @@
 // STATUS: MATCH real VS2005 vector push_back (h shares the dead v slot) + _ReadWriteBarrier at the end of HandleSet ctor keeps the ctor stores before the vec loads
 // Owner::Reset(v): vcall 0x1c4 with Obj_GetLazyChildA(1), store v, flush pending, push new HandleSet onto vector at +0x21c.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Gives a platoon a new task, such as capture, defend or regroup, and clears its old goals.
+// NAME: sr::srPlatoon::SetTask
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

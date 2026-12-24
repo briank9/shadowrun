@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, ae12; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Part of sorting firing places by distance: turns the list into a heap.
+// NAME: FiringPlaces_MakeHeap
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

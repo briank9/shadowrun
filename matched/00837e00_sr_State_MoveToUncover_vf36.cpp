@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the search for a spot with a view of the hidden opponent.
+// NAME: sr::State_MoveToUncover::Enter
 struct P {
   virtual void v0(); virtual void v1(); virtual void v2();
   virtual void V(int a);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts 16-byte records into a list.
+// NAME: Array16_InsertCopies_00847bf0
 #define _SECURE_SCL 0
 #include <vector>
 

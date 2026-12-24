@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Part of sorting firing places by distance: takes the entries out of the heap in order.
+// NAME: FiringPlaces_SortHeap
 // Sort_HeapAdjust12: std::sort_heap over 12-byte records (VS2005 _Sort_heap / _Pop_heap shape).
 
 struct Rec12 {

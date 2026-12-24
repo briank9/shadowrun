@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the order "walk to a place" and clears the goal of the walking behaviour.
+// NAME: sr::MoveToObeyCommand::Stop
 #include <float.h>
 namespace sr {
 struct Vec3 {

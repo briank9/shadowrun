@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Gives a platoon a list of goal areas and tells its squads.
+// NAME: sr::srPlatoon::AddGoalAreas
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

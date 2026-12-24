@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "take cover" with its standard values.
+// NAME: sr::State_TakeCover::State_TakeCover
 namespace gaia {
 struct State {
     State(int a);   // 0x5b7f20

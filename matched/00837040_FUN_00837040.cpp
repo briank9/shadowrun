@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new bot behaviour "fight".
+// NAME: sr::State_Combat::Create
 extern int g_19596c8;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);
 inline void* operator new(unsigned int, void* p) throw() { return p; }

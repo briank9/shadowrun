@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds an AI character to a platoon by putting it into the first squad.
+// NAME: sr::srPlatoon::AddMember
 struct Tree { bool IsAncestorOf(Tree* other); };
 extern Tree* g_type;
 

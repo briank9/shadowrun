@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether any bot of a platoon wants to resurrect a team mate.
+// NAME: sr::srPlatoon::WantsResurrection
 struct Entry;
 struct Cache;
 struct CacheIter {

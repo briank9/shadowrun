@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "guard a place" with its standard values.
+// NAME: sr::State_Guard::State_Guard
 struct Vec3 {
     float x, y, z;
     Vec3() {}

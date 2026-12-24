@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to walk around; much less when it has a target.
+// NAME: sr::State_Wander::GetDesire
 struct Obj;
 struct Vtable {
   void* slots[0x250 / 4];

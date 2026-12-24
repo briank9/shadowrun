@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds an object to the end of a list, by its number.
+// NAME: ObjectIdList_Add_00846b90
 struct Item {
     int pad_0;
     unsigned id;

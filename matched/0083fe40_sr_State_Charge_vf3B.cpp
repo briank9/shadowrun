@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Rates how much a bot wants to charge at its target.
+// NAME: sr::State_Charge::GetDesire
 // FILLER: no-code knobs: __restrict on the target pointer and on a second copy of the owner pointer (oo), to drop the dead p.z store and move the ctl load up.
 #include <math.h>
 

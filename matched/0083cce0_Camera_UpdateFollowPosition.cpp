@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the point on the ground near the target where the Strangle crystals should grow.
+// NAME: sr::State_Strangle::GetAimPoint
 #include <math.h>
 struct RawVec3 {
   float x, y, z;

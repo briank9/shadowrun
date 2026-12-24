@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the order "walk to a place" for a character.
+// NAME: sr::MoveToObeyCommand::~MoveToObeyCommand
 // sr::MoveToObeyCommand destructor (labelled ObeyCommand::ctor_dtor): member at +0x10 (dtor 0x5865e0), then the
 // inline ObeyCommand dtor (refcounted string at +0xc), then the out-of-line base dtor 0x46dee0.
 extern void* DAT_011e86d8;

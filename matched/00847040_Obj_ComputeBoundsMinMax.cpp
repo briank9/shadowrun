@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the goal areas for one squad of a platoon, or areas around the character it looks after.
+// NAME: sr::srPlatoon::GetGoalAreas
 // srPlatoon builds a target list for the requested group, falling back to all actors.
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();

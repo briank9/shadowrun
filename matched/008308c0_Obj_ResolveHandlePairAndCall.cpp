@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Mission script action that fastens a part of one object to a part of another.
+// NAME: sr::Action_Model::AttachObjects
 struct Obj;
 struct Alternate;
 struct Vec3 { float x, y, z; };

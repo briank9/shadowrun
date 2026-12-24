@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the list of orders a character has to follow.
+// NAME: sr::ObeyCommandList::Save
 // sr::ObeyCommandList::vf02 (Save): base save, then a WString (+0xc), a byte (+0x14), the command count as a
 // 16-bit value and every command (vector of pointers at +0x18), then the load-error check.
 struct Stream {

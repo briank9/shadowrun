@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Copies all bots of a team into a list.
+// NAME: sr::srEncounter::CollectBots
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

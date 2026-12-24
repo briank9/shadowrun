@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the order "whom to fight" for a character.
+// NAME: sr::ThreatObeyCommand::~ThreatObeyCommand
 // sr::MoveToObeyCommand destructor (labelled ObeyCommand::ctor_dtor): member at +0x10 (dtor 0x5865e0), then the
 // inline ObeyCommand dtor (refcounted string at +0xc), then the out-of-line base dtor 0x46dee0.
 extern void* DAT_011e86d8;

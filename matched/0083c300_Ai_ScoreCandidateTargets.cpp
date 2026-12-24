@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks the noticed but unseen opponent that is most worth looking for.
+// NAME: sr::State_Investigate::FindBestTarget
 // Ai_ScoreCandidateTargets: resolve own handle, walk the candidate list, pick the best target.
 struct Vec3 { float x, y, z; };
 struct Xf { char pad_0[0xc]; float dist; char pad_10[0x14]; Vec3 pos; };

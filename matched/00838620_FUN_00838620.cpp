@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00838be0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves a range of 12-byte records towards the end, last one first.
+// NAME: Array12_CopyBackward_00838620
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

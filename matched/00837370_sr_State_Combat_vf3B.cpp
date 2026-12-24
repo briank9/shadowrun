@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to fight.
+// NAME: sr::State_Combat::GetDesire
 struct Sub { char pad_0[8]; int kind; };
 struct Sensor { virtual void v0(); virtual void v1(); virtual void v2(); virtual bool Check(float f); };
 struct Tbl { bool CheckEntryFlag(unsigned id); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "take cover".
+// NAME: sr::State_TakeCover::Save
 // sr::State_TakeCover::vf02: serialize; base state first, then the old-version fields through stream slot 7.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "look into something it noticed".
+// NAME: sr::State_Investigate::Save
 // sr::State_Investigate::vf02: base vf02, then if param_3[3] <= 0 serialises its fields via stream slot 7.
 struct VObj {
   virtual void s0();

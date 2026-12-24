@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "guard a place".
+// NAME: sr::State_Guard::Load
 // sr::State_Guard::vf01: serialization. Maps the type id through the binary table, runs gaia::State::vf01,
 // then for old records (h->version <= 0) streams fields; more when the id's high bits are set.
 struct Stream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to go to a place from which it can shoot its target.
+// NAME: sr::State_MoveToFire::GetDesire
 // sr::State_MoveToFire::vf3B: utility score: field_2c if the owner can fire at its target, else 0.
 struct Weapon { char pad_0[0x460]; float charge; int pad_464; int state; };
 struct Inv { char pad_0[8]; int kind; int count; };

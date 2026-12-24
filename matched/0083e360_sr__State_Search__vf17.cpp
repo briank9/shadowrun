@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets a searching bot look around when it has reached a place.
+// NAME: sr::State_Search::OnReachedDestination
 struct P { void Ext(int a, int b, int c, float d, float e); };
 struct Obj {
   char pad_0[0x1d8];

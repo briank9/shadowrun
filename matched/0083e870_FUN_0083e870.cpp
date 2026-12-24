@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "close in on the target" with its standard values.
+// NAME: sr::State_Close::State_Close
 struct ObjC {
     virtual void Update();
     int pad[2];

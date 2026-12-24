@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes that there is no way to the target, waits up to four seconds and looks at it.
+// NAME: sr::State_Close::OnNoPath
 // sr::State_Close::vf18: owner via handle +0x20; if its target (slot 0x24c) is flagged, play anim, copy aim point; set random delay
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8

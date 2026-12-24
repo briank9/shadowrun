@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Carries out the chosen kind of the model action for one object: move, kill, change group, follow, attach or end an animation.
+// NAME: sr::Action_Model::ApplyTo
 struct Target {
     virtual void v0();
     virtual void v1();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Creates the bot behaviour "use the magic Strangle" with its standard values.
+// NAME: sr::State_Strangle::State_Strangle
 struct State {
     State(void*);
     virtual void update();

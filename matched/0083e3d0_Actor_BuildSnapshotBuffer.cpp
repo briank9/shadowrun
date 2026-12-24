@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Asks the path search for places around that a searching bot can reach.
+// NAME: sr::State_Search::FindPlaces
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

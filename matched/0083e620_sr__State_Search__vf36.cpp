@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the search for a lost opponent.
+// NAME: sr::State_Search::Enter
 struct P {
   virtual void v0();
   virtual void v1();

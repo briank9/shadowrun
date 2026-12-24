@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the bot of a platoon farthest from a point, with a preference for certain kinds of bots.
+// NAME: sr::srPlatoon::FindFarthestBot
 struct Vec3 { float x, y, z; };
 struct Xform { char pad[0x24]; Vec3 pos; };
 struct Entry {

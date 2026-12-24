@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /arch:SSE2
+// DOES: [Core] Removes a range of 12-byte records from a list.
+// NAME: Array12_EraseRange_00839900
 // FUNCTION: 0x00839900
 #pragma pack(push, 4)
 struct Vec3 {

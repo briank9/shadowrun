@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts looking into something the bot has noticed.
+// NAME: sr::State_Investigate::Enter
 // sr::State_Investigate::vf36: base vf36, resolve own handle, reset fields, copy the clock, poke the
 // controller, update the timeout flag.
 struct P {

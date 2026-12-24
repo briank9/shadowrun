@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the charge of a bot at its target.
+// NAME: sr::State_Charge::Enter
 // sr::State_Charge::vf36: base vf36, then the owner behind handle +0x20 (virtual slot 0x24c/4) feeds 0x5c2ab0,
 // a random charge delay (+0x88) and a tail call to 0x840290.
 int Rand_NextWord();                         // 0x487f60

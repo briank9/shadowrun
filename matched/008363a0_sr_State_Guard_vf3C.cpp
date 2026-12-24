@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: tells the aiming of a bot on guard to look from its own place.
+// NAME: sr::State_Guard::NotifyOwnPlace
 struct Handler {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

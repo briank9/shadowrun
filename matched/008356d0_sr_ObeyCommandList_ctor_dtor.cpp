@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates an empty list of orders for a character.
+// NAME: sr::ObeyCommandList::ObeyCommandList
 #define _SECURE_SCL 0
 #include <vector>
 struct Ref {

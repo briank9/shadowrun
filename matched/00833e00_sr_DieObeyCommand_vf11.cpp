@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Carries out the order "die": kills the character.
+// NAME: sr::DieObeyCommand::Update
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct P2 { int x, y; };
 struct Vec3 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that takes cover: picks when to move on and how it gets there.
+// NAME: sr::State_TakeCover::Update
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 

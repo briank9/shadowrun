@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Every 30 seconds lets a squad that stands in its area call out an order for this area.
+// NAME: sr::srPlatoon::UpdateCallOut
 // Obj_UpdateGameState: unless the state is 0/3/11/12, once 30 s have passed since the last try it walks the
 // param cache at +0x8c and stops at the first entry that accepts the selection, stamping the time.
 struct Entry {

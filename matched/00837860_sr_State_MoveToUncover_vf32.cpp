@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot whose opponent is hidden: looks for a spot where he could appear, goes there and aims at it.
+// NAME: sr::State_MoveToUncover::Update
 #include <math.h>
 struct Vec3 {
     float x, y, z;

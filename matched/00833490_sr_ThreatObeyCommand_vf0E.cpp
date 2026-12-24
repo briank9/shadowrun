@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Carries out the order "whom to fight": adds or removes characters on the list of opponents or sets and clears a fixed target.
+// NAME: sr::ThreatObeyCommand::Start
 // sr::ThreatObeyCommand::vf0E: clear the target flag, resolve the named object (if the name is set) and apply
 // the command mode (+0x3c) to the actor.
 struct Target {

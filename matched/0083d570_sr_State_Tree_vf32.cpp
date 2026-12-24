@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that plants a Tree of Life: looks for free ground close by, goes there and casts.
+// NAME: sr::State_Tree::Update
 // sr::State_Tree::vf32
 struct Vec3 {
   float x, y, z;

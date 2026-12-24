@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Creates a new mission script action for weapons.
+// NAME: sr::Action_Weapon::Create
 extern "C" char GE_vftable[];
 extern "C" void* __cdecl GE_Mem_Alloc(unsigned int size, int tag);
 extern int g_ge_arg;
