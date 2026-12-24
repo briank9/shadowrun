@@ -1,0 +1,1 @@
+004ebc10	89.5	0	322	/O2 /Gy /EHsc /arch:SSE2	unchanged: with the right item size (20 bytes) this file gives 83.5% (length exact, 9 rows); the record array pointer sits in a register in the original and the index is spilled, 90 forms of the record choice and 7 of the handle test do not do that; the draft named in STATUS is not on this PC

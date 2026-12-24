@@ -1,0 +1,1 @@
+005913a0	88.2	0	397	/O2 /Gy /EHsc /arch:SSE2	unchanged: natural forms (as in the matching resize functions, also with a constant keep argument) give this in ebp and n in edi (19%); joins at other places change nothing; left: scratch registers of the two delete blocks

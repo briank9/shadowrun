@@ -1,0 +1,1 @@
+004ffb60	91.1	0	395	/O2 /Gy /EHsc /arch:SSE2	unchanged: with the shared 1.0 constant 804 bytes, 9 rows; product order, double factors, vector operators and lerp helpers do not fold the constant into cvtss2sd; left: scratch xmm registers of the lerp

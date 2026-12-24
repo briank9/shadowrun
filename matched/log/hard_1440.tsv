@@ -1,0 +1,1 @@
+0042d010	88.1	0	221	/O2 /Gy /EHsc /arch:SSE2	unchanged: with the inactive-mode block first in the source (inverted test) all registers are right (26 rows, all layout, 61%), but the block then stays in line; the original has it after the function end. 25 control-flow forms tried

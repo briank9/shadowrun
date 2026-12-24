@@ -1,4 +1,4 @@
-// STATUS: 95.6% left: register copy of the list vtable. NOTE: the original calls Resize(Count() + 1) BEFORE Add(target); that order scores only 90.5% here because one mov edx,edi is missing
+// STATUS: MATCH (no fillers; the count to add is a named local)
 // DOES: [Rendering] Sets up the camera of one split-screen view: finds the view's camera, sets its field of view from the layout, resets its matrix, and adds the game's main object to the shared view list if missing.
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
@@ -163,8 +163,9 @@ void View::SetupCameraMatrices(int arg) {
         if (Resolve<Target>(&g_HandleTable[*h & 0xffff], *h) == target) break;
     }
     if (i == list->Count()) {
-        list->Add(*(Target* volatile*)&target);
-        list->Resize(list->Count() + 1);
+        int n = 1;
+        list->Resize(list->Count() + n);
+        list->Add(target);
     }
     target->Update(arg);
     camera->Refresh(-1);

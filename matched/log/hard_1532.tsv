@@ -1,0 +1,1 @@
+004e0f40	89.6	0	240	/O2 /Gy /EHsc /arch:SSE2	unchanged: natural forms (no Z knob, six placement forms, four exit forms) save ebx only around the block that uses it (63.6%); the knob at ten other places always loads obj early; left: what else keeps ebx busy in the original
