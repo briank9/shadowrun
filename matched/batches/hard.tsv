@@ -852,3 +852,18 @@ hard_850	008f4c90	Havok::hk_008f4c90	1969	85-98%, second round, larger game func
 hard_851	006c1570	Connect::ParamErrorBase::ctor_dtor	1004	85-98%, second round, larger game functions
 hard_852	0096c5f0	Light_ComputeShadingTerms	3141	85-98%, second round, larger game functions
 hard_853	0070f0c0	sr::srApplication::vf33	2901	85-98%, second round, larger game functions
+hard_854	00a4eb10	Havok::String_ReplaceAllInPlace	416	88-97%, library, registers or order
+hard_855	00bc4cc0	Integrator_ExpBlend	1750	88-97%, library, registers or order
+hard_856	00bc3110	Radix_SortIndicesByBytes	701	88-97%, library, registers or order
+hard_857	00b92daa	Texture_QuerySize	1128	88-97%, library, registers or order
+hard_858	00bc9db0	Anim_UpdateInterpolation	2301	88-97%, library, registers or order
+hard_859	00bd4f80	Fx_UpdateFadeState	2850	88-97%, library, registers or order
+hard_860	00ad50d0	Havok_FUN_00ad50d0	822	88-97%, library, registers or order
+hard_861	00ad9c60	hkDeferredConstraintOwner::ctor_dtor	1129	88-97%, library, registers or order
+hard_862	00b6e4f0	hkVehicleDefaultEngine::vf02	461	88-97%, library, registers or order
+hard_863	00b8774a	Config_ParseMemorySectionPath	399	88-97%, library, registers or order
+hard_864	00a3bc2d	Error_ReportWithDialog	478	88-97%, library, registers or order
+hard_865	00a3be0b	Error_ReportUnexpectedHResult	476	88-97%, library, registers or order
+hard_866	00acd2f0	Havok::Island_AddBodyOrCreate	370	88-97%, library, registers or order
+hard_867	00af7690	Havok::hk_00af7690	392	88-97%, library, registers or order
+hard_868	00acf250	Havok::FUN_00acf250	3390	88-97%, library, registers or order
