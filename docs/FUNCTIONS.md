@@ -3403,7 +3403,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00456e70](../matched/00456e70_FUN_00456e70.cpp) | `Array8_Assign_00456e70` | Copies an array of 8-byte values into another one. | matched | from code |
 | [00456f10](../matched/00456f10_PtrVec_CopyRefCounted.cpp) | `SharedStringArray_Assign_00456f10` | Copies an array of shared texts into another one. | matched | from code |
 | [00457070](../matched/00457070_Buffer_EnsureAllocated.cpp) | `SortBuffer_Reserve_00457070` | Gets temporary memory for sorting a list of 4-byte values. | matched | from code |
-| [00457330](../matched/00457330_Lookup_WStrOrDefault.cpp) | `Lookup_WStrOrDefault` | Takes the name of the object behind the handle and returns the part before the separator, or the given default string when there is no separator. | in progress | from code |
+| [00457330](../matched/00457330_Lookup_WStrOrDefault.cpp) | `Lookup_WStrOrDefault` | Takes the name of the object behind the handle and returns the part before the separator, or the given default string when there is no separator. | matched | from code |
 | [00457790](../matched/00457790_List_ResetToEmpty.cpp) | `Tree_Clear_00457790` | Removes all entries from a sorted tree. | matched | from code |
 | [00457810](../matched/00457810_Array8_CopyConstruct.cpp) | `Int64List_Copy_00457810` | Copies a list of 64-bit numbers. | matched | from code |
 | [00457930](../matched/00457930_Map_FindLowerBoundNode.cpp) | `Tree64_Find_00457930` | Looks up a 64-bit key in a sorted tree and returns the entry, or the end when it is missing. | matched | from code |
@@ -6368,7 +6368,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [007d5640](../matched/007d5640_Havok_hk_00884090_dup.cpp) | `TreeRange_Construct_007d5640` | Fills in the result of a search in a sorted tree. | matched | from code |
 | [007d5680](../matched/007d5680_std_length_error_ctor_dtor.cpp) | `Tree_InsertNode_007d5680` | Puts a new entry into a sorted tree and keeps the tree balanced. | matched | from code |
 | [007d5870](../matched/007d5870_std_length_error_ctor_dtor.cpp) | `Tree_InsertNode_007d5870` | Puts a new entry into a sorted tree and keeps the tree balanced. | matched | from code |
-| [007d5a60](../matched/007d5a60_Wrap_007b5230.cpp) | `CallAllAndUpdate` | Calls one virtual function on every object of one map and another on every object of a second map (both keyed by handle), then runs two update steps. | in progress | from code |
+| [007d5a60](../matched/007d5a60_Wrap_007b5230.cpp) | `CallAllAndUpdate` | Calls one virtual function on every object of one map and another on every object of a second map (both keyed by handle), then runs two update steps. | matched | from code |
 | [007d6b90](../matched/007d6b90_Map_MakeRangeFromIter.cpp) | `Tree_Lookup_007d6b90` | Looks up a number in a sorted tree and returns the entry together with the end of the tree. | matched | from code |
 | [007d6bd0](../matched/007d6bd0_Wrap_MapFindNodeByIntKeyB.cpp) | `Tree_Lookup_007d6bd0` | Looks up a number in a sorted tree and returns the entry together with the end of the tree. | matched | from code |
 | [007d6c50](../matched/007d6c50_Map_InitLowerBoundWithCheck.cpp) | `Tree_Insert_007d6c50` | Adds an entry to a sorted tree unless its number is there already. | matched | from code |
@@ -10659,7 +10659,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [004c99f0](../matched/004c99f0_std_bad_alloc_ctor_dtor.cpp) | `BlockPool::BlockPool` | Creates a pool that hands out memory blocks of one size. | matched | from code |
 | [004c9ad0](../matched/004c9ad0_ListNode_Unlink.cpp) | `BlockPool::~BlockPool` | Frees all pages of a memory pool and takes it off the list of pools. | matched | from code |
 | [004c9b30](../matched/004c9b30_std_bad_alloc_ctor_dtor.cpp) | `BlockPool::Advance` | Goes to the next free place of a memory pool and adds a page when it is full. | matched | from code |
-| [004c9bd0](../matched/004c9bd0_std_bad_alloc_ctor_dtor.cpp) | `Pool_Compact` | Compacts a fixed-size pool: sorts the free list by address, frees the blocks whose elements are all free and rebuilds the free list. | in progress | from code |
+| [004c9bd0](../matched/004c9bd0_std_bad_alloc_ctor_dtor.cpp) | `Pool_Compact` | Compacts a fixed-size pool: sorts the free list by address, frees the blocks whose elements are all free and rebuilds the free list. | matched | from code |
 | [004ed9f0](../matched/004ed9f0_sr_ObjectManager_vf05.cpp) | `sr_ObjectManager_vf05` | Cleans up objects waiting to be deleted: walks the handle list, asks each object whether it can go, and stops after 0.5 ms once at most 64 objects are waiting. | matched | from code |
 | [00505540](../matched/00505540_Havok_FUN_00505540.cpp) | `HavokMemory_FreeSmall_00505540` | Gives a small block of memory back to the Havok store of the present thread. | matched | from code |
 | [00505a60](../matched/00505a60_Obj_FreeTlsAllocation.cpp) | `HavokArray_Release_00505a60` | Frees the memory of a Havok array unless it belongs to someone else. | matched | from code |

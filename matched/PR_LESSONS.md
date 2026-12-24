@@ -4,6 +4,16 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2703: Match 4 functions (8 hard batches)
+
+- 00457330: what looked like link-time frame packing is a `static` function. With a caller in the same file cl loads the hidden return pointer into ebp at entry. Worth trying on other functions marked "likely LTCG". Copying the handle value into a local first (`int id = *h; WString name(Obj_GetName(id));`) puts the object into the dead argument slot.
+- 00615360: one swapped mulsd in a vector product was fixed by a by-value `operator*` that copies and then calls `mul4` written on `(*this)(i)`.
+- 007d5a60: give the range function a visible noinline body, so cl knows the iterator does not escape (the matched sibling 007b6800 had the whole shape).
+- 004c9bd0: write a division in both arms of the `if` instead of dividing a `?:` result, and reuse the pointer (`++last`) instead of making a new one: 53 wrong rows -> 5.
+- 004b17a0 (open): a branch into the middle of a later test is often `t = 0; if (c != 0 || a != 0) t = Find(...); if (t == 0) { if (c == 0) ... }`.
+- 005f55a0 (open): for a clamp that ignores y, copy the vector, set y to 0, clamp with the normal member, put y back.
+- 005d9f20 (open): extra `movaps` copies of a float come from a small struct with a user copy constructor passed by value.
+
 ## PR 2702: Match 2 Havok functions, improve 3 (12 hard batches)
 
 - 00b70e70: `typedef hkReal hkSimdReal`, passed by value and copied into a local `hkReal`, with the stock FPU helpers and RTM: 49.5 -> MATCH. The same set did not help 00ad7790, 00b44e90 or 00afb2e0.
