@@ -1,0 +1,2 @@
+00b17770	100	0	0	/O2 /Gy	unchanged: already MATCH
+00b532a0	100	1346	4	/O2 /Gy	improved from 73.5%: MATCH; the two flags are hkBool members with an inline constructor in the initialiser list, that moves the vtable store

@@ -1,0 +1,3 @@
+0073df90	100	2236	86	/O2 /Gy	improved from 27.5%: MATCH; member of a small class type set in the initialiser list and again in the body: the dead store leaves mov ecx,4 / mov [eax+8],ecx
+0076e020	100	1510	14	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 60.9%: MATCH; real std::vector of a 4 byte struct, loop with end() in a local, erase(it) and return inside
+007d8150	100	2199	19	/O2 /Gy	improved from 91.3%: MATCH; tail call with address-taken locals needs the callee MakeLookup (map, find, end) defined noinline in the same file

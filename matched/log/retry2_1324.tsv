@@ -1,0 +1,1 @@
+00610072	26.7	2806	0	/O2 /Gy	unchanged: no variants: the address is the middle of the destructor that starts at 00610040 (after its exception frame set-up), not a function of its own

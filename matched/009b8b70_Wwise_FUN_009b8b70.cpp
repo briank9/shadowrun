@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 84.3%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Out { int a; int b; int c; unsigned char d; };
@@ -13,13 +13,13 @@ struct Self {
     int f48; int f4c;
     char pad50[0x38];
     unsigned char flags;
-    unsigned char Sub(int x);
+    unsigned char Sub(int x); __forceinline Node* GetP() { return p; }
     int Fn(Out* o, int x);
 };
 // FUNCTION: 009b8b70
 int Self::Fn(Out* o, int x) {
     if (!(flags & 2)) {
-        if (p) return p->vf61(o, x);
+        if (GetP()) return GetP()->vf61(o, x);
     }
     o->a = f48;
     o->c = fc;

@@ -1,0 +1,1 @@
+006ae3a0	100	1008	4	/O2 /Gy /EHsc /MD	improved from 22.4%: MATCH; scalar deleting destructor of a class without vtable with delete[] of an array whose elements have a destructor

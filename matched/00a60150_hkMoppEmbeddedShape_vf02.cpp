@@ -1,21 +1,9 @@
-// FUNCTION: 0x00a60150
+// STATUS: MATCH
 // NAME: hkMoppEmbeddedShape::vf02
-// STATUS: PARTIAL
+// DOES: [Havok] hkMoppEmbeddedShape: finds the first 512 byte chunk whose big-endian word at +3 is positive and gives its number times 256; -1 when there is none.
 // FLAGS: /O2 /Gy
-struct hkMoppEmbeddedShape {
-    void* vtbl;
-    int m4;
-    unsigned char* m_data;
-    unsigned int m_size;
-    int vf02();
-};
-int hkMoppEmbeddedShape::vf02() {
-    unsigned char* p = m_data + 4;
-    unsigned int maxChunks = m_size >> 9;
-    for (unsigned int i = 0; ; ++i) {
-        int count = (int)(((unsigned int)p[-1] << 8) | p[0]);
-        if (count > 0) return (int)(i << 8);
-        if (i == maxChunks) return -1;
-        p += 0x200;
-    }
-}
+// FUNCTION: 00a60150
+struct Shape { int m_0, m_4; const unsigned char* m_data; unsigned int m_size; int find(); };
+struct Chunk { unsigned char b[512]; };
+static __forceinline int word(const unsigned char* p) { return (p[3] << 8) | p[4]; }
+int Shape::find() { int i = 0; int v = word(m_data); unsigned n = m_size >> 9; while (v <= 0) { if (i++ == n) return -1; v = word(m_data + i * 512); } return i << 8; }

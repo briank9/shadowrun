@@ -1,16 +1,6 @@
-// STATUS: PARTIAL
-// FUN_00401d70 (00401d70)
-struct Flags {
-  unsigned int v;
-  void set(int n) {
-    v = (v & ~0x0f000000u) | ((n & 0xf) << 24);
-    if (n != 0) {
-      if ((v & 0x80000000u) == 0 || n >= 3) {
-        int cur = (v >> 24) & 0xff;
-        v = (v & ~0x0f000000u) | (((cur + 1) & 0xf) << 24);
-      }
-    }
-  }
-};
-// FUNCTION: 00401d70 ?set@Flags@@QAEXH@Z
-void fn(Flags* o, int n) { o->set(n); }
+// STATUS: MATCH
+// DOES: [Core] Sets the 4 bit count in bits 24 to 27 of a flag word; a count that is not 0 is raised by one when bit 31 is set or the count is at least 3.
+// FLAGS: /O2 /Gy
+// FUNCTION: 00401d70
+struct Flags { union { unsigned int v; struct { unsigned int low : 24; unsigned int count : 4; unsigned int b28 : 3; unsigned int top : 1; }; }; void SetCount(int n); };
+void Flags::SetCount(int n) { count = n; if (n && ((v & 0x80000000) == 0x80000000 || n >= 3)) count++; }

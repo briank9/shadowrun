@@ -1,0 +1,2 @@
+00a718a0	100	1765	30	/O2 /Gy	improved from 9.5%: MATCH; the function returns the output pointer, the vector has its own inline operator= with four floats, and a second pointer walks the output
+00abc870	100	493	4	/O2 /Gy /MD	improved from 17.6%: MATCH; static getVtable: temporary object (16 byte aligned) built with the load constructor, returns its first word

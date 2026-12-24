@@ -1,27 +1,9 @@
-// STATUS: 56.8% (from twin 00ac3ef0)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-struct Arr {
-    int* data;
-    int size;
-    int indexOf(int val) const {
-        for (int i = 0; i < size; ++i) {
-            if (data[i] == val) return i;
-        }
-        return -1;
-    }
-    void removeAt(int idx) {
-        --size;
-        for (int i = idx; i < size; ++i) {
-            data[i] = data[i + 1];
-        }
-    }
-};
-struct Foo {
-    char pad0[0x80];
-    Arr arr;
-    void __thiscall vf(int val);
-};
+// STATUS: MATCH
+// DOES: [Havok] Removes a pointer from the array at 0x80: the last element takes its place.
+// FLAGS: /O2 /Gy
 // FUNCTION: 00b59e30
-void __thiscall Foo::vf(int val) {
-    arr.removeAt(arr.indexOf(val));
-}
+struct hkArray { int* m_data; int m_size;
+  __forceinline int indexOf(int v) const { for (int i = 0; i < m_size; ++i) if (m_data[i] == v) return i; return -1; }
+  __forceinline void removeAt(int index) { m_size--; m_data[index] = m_data[m_size]; } };
+struct World { char pad[0x80]; hkArray m_arr; void removeListener(int l); };
+void World::removeListener(int l) { m_arr.removeAt(m_arr.indexOf(l)); }

@@ -1,0 +1,3 @@
+00ab8f00	100	382	8	/O2 /Gy	improved from 54.8%: MATCH; real constructor: base with reference count and one int, atom member with its own type constructor, sub atom init called on the atom (this) and not a stdcall
+005d9170	100	0	0	default	unchanged: already MATCH
+009bbc20	17.6	2638	61	1310 /O2 /Gy	unchanged: 61 variants incl. 12 flag sets (1310): loop identical, the start mov eax,ecx / mov esi,[eax+80] was never made; /Oy- shows 80% but adds a frame the original does not have, so not installed

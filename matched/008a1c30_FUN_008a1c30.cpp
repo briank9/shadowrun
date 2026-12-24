@@ -1,23 +1,10 @@
-// STATUS: 12.7%
-// FUNCTION: 0x008a1c30
-// 008a1c30  FUN_008a1c30
+// STATUS: MATCH
+// DOES: [Core] std::_Pop_heap_0 for a vector of 0x20 byte elements: calls _Pop_heap with a copy of the last element as the value.
 // FLAGS: /O2 /Gy /EHsc /MD
-
-struct Elem32 {
-    float a;
-    int b;
-    int c;
-    int pad;
-    int d;
-    int e;
-    float f;
-    int g;
-};
-
-void __cdecl helper_8a1350(void* vec, Elem32* p1, Elem32* p2, Elem32 val, int flag);
-
-void __cdecl FUN_008a1c30(void* vec, Elem32* pos)
-{
-    Elem32* prev = pos - 1;
-    helper_8a1350(vec, prev, prev, *prev, 0);
-}
+// FUNCTION: 008a1c30
+#define _SECURE_SCL 0
+#include <vector>
+#include <algorithm>
+struct Elem { float a; int b; int c; int pad; int d; int e; float f; int g; Elem(const Elem& o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g) {} };
+bool operator<(const Elem& x, const Elem& y);
+void Pop(std::vector<Elem>& v) { std::pop_heap(v.begin(), v.end()); }

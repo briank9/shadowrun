@@ -1,30 +1,8 @@
-// STATUS: 54.8% constant 1 is in ecx (original keeps it in edx and uses lea ecx for w10); the refcount tail and vtable are right
+// STATUS: MATCH
+// DOES: [Havok] Constructor of a wrapper constraint: keeps the inner constraint data and adds a reference to it, sets the strength 0.01 and prepares its bridge atom.
 // FLAGS: /O2 /Gy
-// Havok-style ctor-like init: owner pointer stored, header words, vftable 0xfe9470, float 0.01f, owner refcount bump, hook call.
-extern void* vt_0xfe9470;
-struct Q { char pad0[4]; unsigned short w4; unsigned short w6; };
-struct K {
-  void* vp;                    // +0x00 0xfe9470
-  char pad4[2];
-  unsigned short w6;           // +0x06
-  int d8;                      // +0x08
-  Q* p0c;                      // +0x0c
-  unsigned short w10;          // +0x10
-  char pad12[0x0a];            // +0x12
-  float f1c;                   // +0x1c
-  K* Init(Q* q);
-};
-void __stdcall HkHook(K* k);
 // FUNCTION: 00ab8f00
-K* K::Init(Q* q) {
-  float c = 0.01f;
-  p0c = q;
-  w6 = 1;
-  d8 = 0;
-  { void*& r = vp; r = (void*)&vt_0xfe9470; }
-  { unsigned short& r = w10; r = 1; }
-  f1c = c;
-  if (p0c->w4 != 0) p0c->w6 += 1;
-  HkHook(this);
-  return this;
-}
+struct hkReferencedObject { unsigned short m_memSize; unsigned short m_ref; int m_8; virtual ~hkReferencedObject(); __forceinline hkReferencedObject() : m_ref(1), m_8(0) {} __forceinline void addReference() { if (m_memSize != 0) m_ref += 1; } };
+struct BridgeAtom { unsigned short m_type; int p4; void* m_data; __forceinline BridgeAtom() : m_type(1) {} void init(void* data); }; // 0xad3210
+struct Wrapper : hkReferencedObject {  hkReferencedObject* m_inner; BridgeAtom m_atom; float m_tau; Wrapper(hkReferencedObject* inner); virtual ~Wrapper(); }; // vtable 0xfe9470
+Wrapper::Wrapper(hkReferencedObject* inner) : m_inner(inner), m_tau(0.01f) {  m_inner->addReference(); m_atom.init(this); }

@@ -1,19 +1,14 @@
-// STATUS: 91.3%
-struct Obj { virtual void nv00(); virtual void nv01(); virtual void nv02(); virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
-  virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-  virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void F(); };
-struct H { Obj* Get(); };
-struct Item { char pad[0x10]; H h; };
-struct Iter { int c; Item* cur; Item* end; };
-struct Map { void Find(Iter* out, const int* key); };
-__forceinline void FindKey(Map& m, Iter& it, int key) { m.Find(&it, &key); }
-struct C { char pad[0x8ec]; Map m; void Notify(); };
+// STATUS: MATCH
+// NOTE: Map::MakeLookup (0x7d5520, matched in its own file) is defined noinline here: the compiler must see that it does not keep the addresses, or it makes no tail call
+// DOES: [Game] Looks up entry 4 in the map at +0x8ec and calls slot 29 of its object when there is one.
+// FLAGS: /O2 /Gy
 // FUNCTION: 007d8150
-void C::Notify() {
-  Iter it;
-  FindKey(m, it, 4);
-  if (it.cur != it.end) {
-    Obj* o = it.cur->h.Get();
-    if (o) return o->F();
-  }
-}
+struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void F(); };
+struct H { Obj* Get(); }; // 0x7ab7b0
+struct Node { char pad[0x10]; H h; };
+struct Map;
+struct Lookup { Map* m_map; Node* m_it; Node* m_end; __forceinline Lookup(Map* map, const int& key); };
+struct Map { int comp; Node* m_head; Node* find(int key); __forceinline Node* end() { return m_head; } __declspec(noinline) Lookup MakeLookup(const int& key) { return Lookup(this, key); } }; // MakeLookup: 0x7d5520
+Lookup::Lookup(Map* map, const int& key) { m_map = map; m_it = map->find(key); m_end = map->end(); }
+struct C { char pad[0x8ec]; Map m; __forceinline Obj* Find(int key) { Lookup l = m.MakeLookup(key); return l.m_it != l.m_end ? l.m_it->h.Get() : 0; } void Notify(); };
+void C::Notify() { Obj* o = Find(4); if (o) o->F(); }

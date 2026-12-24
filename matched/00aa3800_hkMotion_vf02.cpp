@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct hkMotion { virtual void vf00(); virtual void vf01(); virtual void vf02(float v); virtual void vf03(float inv); };
 // FUNCTION: 00aa3800
