@@ -1,4 +1,5 @@
 // STATUS: 98.7% Same length (2286 bytes). Build: g_one vs r(3,0) load order and one SSE2 role swap in row [3][2].
+// DOES: [Effects] Adds the two edge points of one ribbon segment to the vertex buffer: transforms them, samples colour, texture offsets and width at this point, and repeats vertices to join it to the neighbouring segment.
 extern const float g_zero, g_one; // 00f1b18c, 00f1b190
 
 struct Vec3 {

@@ -1,4 +1,5 @@
 // STATUS: 98.2% - control flow, frame and the second affine product (Mul2) match; Mul1 commutative operand order (a?1 vs a?0 term first, x/y xmm3/xmm4) still differs. Any edit inside Mul1 or any extra local anywhere flips the whole SSE2 schedule (count-sensitive).
+// DOES: [Objects] Updates where an attached or carried biped is: stops its controller when needed, copies the world transform of the object it is attached to, or combines its stored rotation and offset with that base transform, and applies the result. Returns true when it moved.
 struct Vec3 { float x, y, z; };
 struct Float3 {
   float value[3];

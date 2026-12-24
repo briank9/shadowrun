@@ -1,4 +1,6 @@
-// STATUS: 98.6% Multiply k=0/k=1 product roles (left cols / right rows swapped in every element), Name addref lea vs add, res esi vs ebx in tail
+// STATUS: 99.5% (compares the result of OpenResourceStream in eax and keeps it in esi, the original keeps it in ebx); matrix product, name copy and frame are exact
+// DOES: [Objects] Sets up a multi-part model object: counts and collects its nodes and parts, inverts the chosen node's matrix, stores the attached item's relative transform, clears the per-part flags, then starts the resource stream with its controller.
+// The accessors and term order in Multiply only steer cl's operand order; the math is one plain product.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 template<class T> inline T Tn(T x){ return x ? x : x; }
@@ -17,15 +19,14 @@ struct Name {
     Name();
     ~Name();
     long* Rc() const { return (long*)(s - 4); }
+    void AddRef() { InterlockedIncrement((long*)(s - 4)); }
     Name& operator=(const Name& other) {
         if (s && !InterlockedDecrement(Rc())) Free(s - 4);
         s = other.s;
-        if (s) InterlockedIncrement(Rc());
+        if (s) { long* r = Rc(); InterlockedIncrement(r); };
         return *this;
     }
 };
-template<class T> __forceinline void CopyEl(T* a, T* b, int k) { a[k] = b[k]; }
-template<class T> __forceinline void CopyEl2(int k, T* a, T* b) { a[k] = b[k]; }
 template<class T> struct Array {
     T* data;
     int capacity;
@@ -79,6 +80,7 @@ __forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
   if (a == b) return e.obj;
   return 0;
 }
+struct V3 { float x, y, z; __forceinline const float& operator[](int i) const { return (&x)[i]; } };
 struct Matrix {
     float m[4][3];
     __forceinline void SetRow(int i, const float* p) {
@@ -86,7 +88,11 @@ struct Matrix {
         m[i][1] = p[1];
         m[i][2] = p[2];
     }
+  __forceinline const V3& Row(int i) const { return *(const V3*)m[i]; }
+  __forceinline V3& R(int i) const { return *(V3*)m[i]; }
     __forceinline float operator()(int i, int j) const { return m[i][j]; }
+    __forceinline const float& At(int i, int j) const { return m[i][j]; }
+    __forceinline const float* operator[](int i) const { return m[i]; }
     Matrix* CopyFromBlock(const Matrix*);
     __forceinline void Invert() {
         __declspec(align(16)) Matrix copy;
@@ -117,45 +123,18 @@ struct Matrix {
 };
 void Mat34_InvertRigid(Matrix* d, const Matrix* s);
 __forceinline void Multiply(Matrix& product, const Matrix& left, const Matrix& right) {
-    product.m[0][0] = left.m[0][1] * right.m[1][0] +
-                      left.m[0][0] * right.m[0][0] +
-                      left.m[0][2] * right.m[2][0];
-    product.m[1][0] = left.m[1][1] * right.m[1][0] +
-                      left.m[1][0] * right.m[0][0] +
-                      left.m[1][2] * right.m[2][0];
-    product.m[2][0] = left.m[2][1] * right.m[1][0] +
-                      left.m[2][0] * right.m[0][0] +
-                      left.m[2][2] * right.m[2][0];
-    product.m[3][0] = left.m[3][1] * right.m[1][0] +
-                      left.m[3][0] * right.m[0][0] +
-                      left.m[3][2] * right.m[2][0] +
-                      right.m[3][0];
-    product.m[0][1] = left.m[0][1] * right.m[1][1] +
-                      left.m[0][0] * right.m[0][1] +
-                      left.m[0][2] * right.m[2][1];
-    product.m[1][1] = left.m[1][0] * right.m[0][1] +
-                      left.m[1][1] * right.m[1][1] +
-                      left.m[1][2] * right.m[2][1];
-    product.m[2][1] = left.m[2][1] * right.m[1][1] +
-                      left.m[2][0] * right.m[0][1] +
-                      left.m[2][2] * right.m[2][1];
-    product.m[3][1] = left.m[3][1] * right.m[1][1] +
-                      left.m[3][0] * right.m[0][1] +
-                      left.m[3][2] * right.m[2][1] +
-                      right.m[3][1];
-    product.m[0][2] = left.m[0][1] * right.m[1][2] +
-                      left.m[0][0] * right.m[0][2] +
-                      left.m[0][2] * right.m[2][2];
-    product.m[1][2] = left.m[1][1] * right.m[1][2] +
-                      left.m[1][0] * right.m[0][2] +
-                      left.m[1][2] * right.m[2][2];
-    product.m[2][2] = left.m[2][1] * right.m[1][2] +
-                      left.m[2][0] * right.m[0][2] +
-                      left.m[2][2] * right.m[2][2];
-    product.m[3][2] = left.m[3][1] * right.m[1][2] +
-                      left.m[3][0] * right.m[0][2] +
-                      left.m[3][2] * right.m[2][2] +
-                      right.m[3][2];
+  { float& e = product.m[0][0]; e = left[0][0] * right.Row(0).x + left.Row(0).y * right[1][0] + left[0][2] * right[2][0]; }
+  product.m[1][0] = left[1][0] * right.Row(0).x + left.Row(1).y * right.Row(1).x + left[1][2] * right.Row(2).x;
+  product.m[2][0] = left.R(2)[0] * right[0][0] + left.Row(2).y * right.Row(1).x + left[2][2] * right[2][0];
+  product.m[3][0] = right.Row(0).x * left(3,0) + left[3][1] * right.Row(1).x + right.At(2,0) * left[3][2] + right.m[3][0];
+  product.m[0][1] = left.m[0][0] * right.Row(0).y + right.Row(1).y * left.Row(0).y + left.At(0,2) * right.Row(2).y;
+  product.m[1][1] = (double)(left[1][0] * right.Row(0).y) + left[1][1] * right.Row(1).y + left[1][2] * right.Row(2).y;
+  product.m[2][1] = left.R(2)[0] * right.Row(0).y + left.R(2)[1] * right.Row(1).y + left.R(2)[2] * right.Row(2).y;
+  product.m[3][1] = left[3][0] * right.Row(0).y + left[3][1] * right.Row(1).y + right.Row(2).y * left.At(3,2) + right.m[3][1];
+  product.m[0][2] = right.Row(0).z * left.At(0,0) + right.Row(1).z * left[0][1] + left.At(0,2) * right.Row(2).z;
+  product.m[1][2] = left.At(1,0) * right(0,2) + left[1][1] * right[1][2] + left[1][2] * right.Row(2).z;
+  product.m[2][2] = left.At(2,0) * right(0,2) + left.Row(2).y * right[1][2] + left.At(2,2) * right.Row(2).z;
+  product.m[3][2] = left.Row(3).y * right[1][2] + left.At(3,0) * right[0][2] + left[3][2] * right[2][2] + right.m[3][2];
 }
 struct Tree {
     bool IsAncestorOf(Tree*);
@@ -181,6 +160,7 @@ struct Pair {
     int a, b;
     Pair(const Pair& rhs) : a(rhs.a), b(rhs.b) {}
     bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
+    bool operator!=(const Pair& o) const { return a != o.a || b != o.b; }
 };
 extern Pair g_empty;
 struct Config {
@@ -198,6 +178,11 @@ struct Controller {
     void Start();
 };
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+template<class T> struct Ref {
+    unsigned id;
+    __forceinline void Set(T* p) { if (p) id = p->handle; else id = 0; }
+    __forceinline Ref& operator=(T* p) { if (p) id = p->handle; else id = 0; return *this; }
+};
 struct Resource {
     V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
     virtual void v24();
@@ -209,6 +194,7 @@ struct Resource {
     char pad_8[0x70 - 8];
     unsigned owner;
     void Update(int);
+    void SetOwner(unsigned h) { owner = h; }
 };
 struct State { int index; State(const State&); };
 struct World { State GetState(); };
@@ -237,12 +223,13 @@ struct VTV {
     char pad174[0x1c0 - 0x174];
     Matrix inverse;
     char pad1f0[0x238 - 0x1f0];
-    unsigned resourceHandle;
+    Ref<Resource> resourceHandle;
     Controller* controller;
     char pad240[0x18];
     char settings[0xe0];
     bool enabled;
     Resource* OpenResourceStream(Pair, void*);
+    void SetController(Controller* c) { controller = c; }
     void vf5F(void*);
 };
 
@@ -279,13 +266,12 @@ void VTV::vf5F(void* context)
         nodeFlags.Reset(names.capacity);
         itemFlags.Reset(items.capacity);
     }
-    if (!(config->resource == g_empty) && enabled) {
+    if (config->resource != g_empty && enabled) {
         controller = new Controller(settings);
         Resource* res = Tn(OpenResourceStream(config->resource, context));
-        if (res) resourceHandle = res->handle;
-        else resourceHandle = 0;
-        res->owner = handle;
-        if (g_world->GetState().index == 5) {
+        if (res) resourceHandle.id = res->handle; else resourceHandle.id = 0;
+        { unsigned h = handle; res->owner = h; }
+        if (5 == g_world->GetState().index) {
             res->Enable(1);
         } else {
             res->Update(1);

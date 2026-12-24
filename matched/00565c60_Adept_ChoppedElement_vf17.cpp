@@ -1,4 +1,5 @@
 // STATUS: 98.9% Multiply(world, local, par) with r = #define (p->world) (every parent leaf through p), live Pads on row (0,1) l leaves, knobs joins on rows (3,1) and (0,2). Still: row (0,0) second product operand roles (orig preloads r(0,0) into xmm2, ours l(0,0)); 323 leaf J_/Pad x product J_ variants no help.
+// DOES: [Objects] Refreshes an attached element's world matrix: takes the pending local matrix, multiplies it by the parent's world matrix (or copies it when there is no parent), moves the element's bounding pose to world space and tells the manager.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 namespace Adept {
 __forceinline float Pad(float a) { float q = a; return q; }

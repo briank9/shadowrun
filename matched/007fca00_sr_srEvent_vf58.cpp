@@ -1,4 +1,5 @@
 // STATUS: 98.0% noalias on LengthSquared fixes the Sub/radius x87 scheduling; left: vcall vptr reg (eax vs edx) before the Angle arg push, eax vs ecx vecs reload
+// DOES: [Combat] Handles a hit on one point of the event object: checks the range to the hitting object, then creates a reaction object at that point, scales and turns it, applies its force and passes on the value of the hit slot.
 // sr::srEvent::vf58: on a hit by `other` at slot idx, optional range check, then builds the reaction object
 // through IO_ConstructStreamAndCall (ErrorLog local) and applies it.
 struct ErrorLog {

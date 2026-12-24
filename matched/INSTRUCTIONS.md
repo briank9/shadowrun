@@ -4000,3 +4000,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSON: NESTED DIVIDE HELPER (Dec 24; 00879d80, 008f1410 97.4, 00781d90 98.8 -> 100%, no filler)
 - First product of a normalize has the other `mulsd` operand order than y and z -> nested inline helpers, `DivideBy(len) { Scale(1/len); }`.
 - The null id at 01277b08 is one `unsigned __int64`, not two ints.
+
+## LESSONS: MATRIX PRODUCTS, ONE HELPER AGAIN (Dec 24; 006a5c30, 005beee0, 0087d080, 008d58b0, 007bd890 97.3-99.8 -> 100%, no filler)
+- Pins in the file -> start again from one plain helper and search accessor, term order, cast and named result together (006a5c30: `Mul(o, a, b)` with `a.At(i,k) * b[k][j]`, y term first), then reduce the hit to uniform forms. Tools: ga.py, simp.py, show.py in matched/scratch/hard_sse.
+- Two floats that share slots with the x and z of a dead vector are x and z of a second Vec3 whose y is unused (007bd890).
+- `cvtps2pd` order before `comisd` -> read one side through a value getter, try `>=` against `<=` (007bd890).
+- `subsd`/`addsd` on the wrong register after a two-way select -> the full expression in both arms (005beee0).
+- `Normalize() { float len = Length(); *this *= (float)(1.0 / len); }` with `operator*=(const float&)` (0087d080). Rows read through `Vec3::operator[]`, one helper per product (008d58b0).
+- OPEN: 00969100 (g969c.py) and 007b59c0 (g7b5.py) are the least explored, see matched/scratch/hard_sse/notes.md.

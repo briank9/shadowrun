@@ -1,4 +1,5 @@
 // STATUS: 98.9% Only initial velocity rotation XMM loads and conversions differ near +0x4b7.
+// DOES: [Effects] Creates one particle inside a box: random position and velocity within the emitter's ranges, moved into the emitter's frame unless the particle is local, plus part of the source's velocity, and random life and size values.
 int Rand_LaggedFibonacci();                 // 0x6e6090
 extern const float g_randScale;             // 0x1942798
 inline float Rand01() { return (float)(Rand_LaggedFibonacci() & 0xffffff) * g_randScale; }
