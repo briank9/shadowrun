@@ -1,4 +1,7 @@
-// STATUS: 87.7% x87 store order: the zero register xor is hoisted above the 2 store; ref-form stores pin the rest
+// STATUS: MATCH
+// FILLER: _ReadWriteBarrier() emits no code; it holds the store of 2 before the zero register is made.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // FLAGS: /O2 /Gy
 struct S { int a0; int a4; float a8; int ac; unsigned char b10, b11, b12, b13; char pad[0xc]; float f20, f24, f28, f2c, f30, f34, f38, f3c;
   S* Init();
@@ -7,6 +10,7 @@ struct S { int a0; int a4; float a8; int ac; unsigned char b10, b11, b12, b13; c
 S* S::Init() {
   { float& q = a8; q = 0.0f; }
   { int& q = ac; q = 2; }
+  _ReadWriteBarrier();
   { int& q = a0; q = 0; }
   { int& q = a4; q = 0; }
   { unsigned char& q = b10; q = 0; }

@@ -1,20 +1,8 @@
-// FUNCTION: 0x0060d9e0
-// STATUS: PARTIAL (31.8%)
-struct Base {
-    Base(int a, int b, int c, int d);
-    char pad[0x50];
-};
-struct Member {
-    Member();
-    char pad[0x320];
-    void* m_owner;
-};
-struct Derived : public Base {
-    Member m_mem;
-    Derived(int a, int b, int c, int d);
-    virtual void v0();
-};
-Derived::Derived(int a, int b, int c, int d)
-    : Base(a, b, c, d), m_mem() {
-    m_mem.m_owner = this;
-}
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct Base { Base(int a, int b, int c, int d); virtual ~Base(); char pad[0x4c]; };
+struct Coll { Coll(); virtual void v0(); char pad[0x31c]; };
+struct Member : Coll { void* m_owner; virtual void v0(); Member(void* o) : m_owner(o) {} };
+struct Derived : Base { Member m_mem; virtual ~Derived(); Derived(int a, int b, int c, int d); };
+// FUNCTION: 0060d9e0
+Derived::Derived(int a, int b, int c, int d) : Base(a, b, c, d), m_mem(this) {}

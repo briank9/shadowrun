@@ -1,0 +1,2 @@
+006e7080	100	60	10	/O2 /Gy /arch:SSE2	improved from 9.4%: MATCH; static noinline function gets floats in xmm registers, test written as y < x, factor -1.0. Seconds estimated, compiles counted
+00744d20	100	5	0	default	unchanged: already MATCH

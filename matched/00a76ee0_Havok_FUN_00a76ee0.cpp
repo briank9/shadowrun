@@ -1,4 +1,4 @@
-// STATUS: 98.5%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern char HkThing_vtA[];
 extern char HkThing_vtB[];
@@ -11,11 +11,11 @@ struct HkThing {
     int f8;
     char sub[0x10];
     int f1c, f20, f24, f28;
-    HkThing* Init(void** a1, int a2, int a3, int a4);
+    HkThing* Init(int a2, void** a1, int a3, int a4);
 };
 
 // FUNCTION: 00a76ee0
-HkThing* HkThing::Init(void** a1, int a2, int a3, int a4) {
+HkThing* HkThing::Init(int a2, void** a1, int a3, int a4) {
     f8 = a4;
     s6 = 1;
     vptr = HkThing_vtA;

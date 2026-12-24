@@ -1,7 +1,7 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009d2e00
-// STATUS: 18.5%
 struct Param {
     int f0;
     short f4;
@@ -19,10 +19,8 @@ struct Obj {
 int Obj::FlushIfActive(Param* p, int level) {
     int res = 1;
     if (p->f6 > 0) {
-        if (p->f0 == 0)
-            return 2;
-        m_sub.SetTargetLevel(level);
-        m_sub.CallNoDenormal(p);
+        if (p->f0) { m_sub.SetTargetLevel(level); m_sub.CallNoDenormal(p); }
+        else res = 2;
     }
     return res;
 }

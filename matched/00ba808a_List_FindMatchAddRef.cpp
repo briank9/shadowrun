@@ -1,4 +1,4 @@
-// STATUS: 13.6% structure right; original does mov eax,[g]; test eax,eax BEFORE push esi (test hoisted ahead of prologue), ours pushes esi first / jmp-to-test
+// STATUS: 49.3% the original tests the list head in eax before push esi; a form with two returns has only that difference but scores 13.6% because its length is off
 // FLAGS: /O1 /Gy
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
@@ -9,18 +9,12 @@ struct Node {
   Node* next;
   bool Matches(int a, float b, int c);
 };
-extern Node* g_head;
+struct Lst { Node* head; Node* First() { return head; } bool Empty() const { return head == 0; } };
+extern Lst g_l;
 
 // FUNCTION: 00ba808a
 Node* __stdcall List_FindMatchAddRef(int a, float b, int c) {
-  Node* h = g_head;
-  Node* n = h;
-  for (; h != 0; h = h->next) {
-    n = h;
-    if (n->Matches(a, b, c)) {
-      InterlockedIncrement(&n->ref);
-      return n;
-    }
-  }
-  return 0;
+  Node* r = 0;
+  for (Node* n = g_l.head; n; n = n->next) if (n->Matches(a, b, c)) { InterlockedIncrement(&n->ref); r = n; break; }
+  return r;
 }

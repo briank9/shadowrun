@@ -1,21 +1,49 @@
-// STATUS: 55.6% /O1 /Oy- /Gy; LTCG custom reg-ABI callee (eax/ebx)
-// FLAGS: /O1 /Oy- /Gy
-struct TagVal {
-    int tag;
-    float fval;
-};
-struct Buf20 { int d[5]; };
-void __stdcall InitBuf(float f);
-int __stdcall FetchStr(int p2);
-int __stdcall InvokeChain(int h, Buf20* b);
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+struct TagVal { int tag; float fval; };
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
 
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
+};
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
+struct XUIData {
+    float f0;
+};
+
+static __declspec(noinline) void __stdcall Rec_InitTag7FaStoreOne(XUIMessage* pMsg, XUIData* pData, float a0)
+{
+    pMsg->Init(0x7fa);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+    pData->f0 = a0;
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall FetchStr(int p2);
 // FUNCTION: 00b7b58f
 int __stdcall Prop_ReadStringTag4(int p1, int p2, TagVal* p3) {
-    if (p3->tag != 4) {
-        return (int)0x80070057;
-    }
-    Buf20 tmp;
-    InitBuf(p3->fval);
-    int h = FetchStr(p2);
-    return InvokeChain(h, &tmp);
+    if (p3->tag != 4) return (int)0x80070057;
+    XUIMessage msg; XUIData d;
+    Rec_InitTag7FaStoreOne(&msg, &d, p3->fval);
+    return Resource_InvokeChainForHandle(FetchStr(p2), &msg);
 }

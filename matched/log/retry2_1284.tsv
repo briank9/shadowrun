@@ -1,0 +1,3 @@
+00615150	100	40	3	/O2 /Gy	improved from 62.1%: MATCH; the argument is hkpCollidable::getOwner() of the collidable at +0x10. Seconds estimated, compiles counted
+0061a920	100	100	61	/O2 /Gy	improved from 66.7%: MATCH; dead first store of 3 through a local reference. Seconds estimated, compiles counted
+0065ed60	100	60	16	/O2 /Gy	improved from 31.8%: MATCH; char and not wchar_t (imports _vscprintf and _vsnprintf_s), 16-bit length and capacity, format pointer kept in a local. Seconds estimated, compiles counted

@@ -1,0 +1,2 @@
+00b86f12	60.6	200	185	/O1 /Gy	improved from 39.4%: element address taken first; the list pointer is in eax, original ecx. Seconds estimated, compiles counted
+00ba808a	49.3	200	84	/O1 /Gy	improved from 13.6%: one result variable; the original tests the list head before the first push. Seconds estimated, compiles counted

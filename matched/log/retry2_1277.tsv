@@ -1,0 +1,3 @@
+00417c50	100	10	2	/O2 /Gy	improved from 94.1%: MATCH; the field at +0x54 of the twin does not exist here. Seconds estimated, compiles counted
+004fe150	100	100	54	/O2 /Gy /arch:SSE	improved from 15.4%: MATCH; two vectors, each passed by value to an inline set function. Seconds estimated, compiles counted
+00415480	87.7	400	389	/O2 /Gy	improved from 66.2%: fields stored through local references; only the order of the first field store and the vtable store differs. Seconds estimated, compiles counted

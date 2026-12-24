@@ -1,4 +1,4 @@
-// STATUS: 82.2% (from twin 00a79f10)
+// STATUS: MATCH
 // Havok-style ctor: pool fields 0xffff, word 1 header, vftable 0xfce194 then 0xfce1cc, cdecl pool call on [h]+0x20.
 extern void* vt_0xfce194;
 extern void* vt_0xfce1cc;
@@ -11,10 +11,10 @@ struct W {
   unsigned short wc;           // +0x0c
   unsigned short we;           // +0x0e
   unsigned short w10;          // +0x10
-  W* Init(char** h, int a2, int a3, unsigned x);
+  W* Init(int a2, char** h, int a3, unsigned x);
 };
 // FUNCTION: 00a78890
-W* W::Init(char** h, int a2, int a3, unsigned x) {
+W* W::Init(int a2, char** h, int a3, unsigned x) {
   pad8 = x;
   wc = 0xffff;
   we = 0xffff;
@@ -22,6 +22,5 @@ W* W::Init(char** h, int a2, int a3, unsigned x) {
   w6 = 1;
   { void*& q = vp; q = (void*)&vt_0xfce194; }
   HkDestroyPool(*h + 0x20, (char*)this + 0x14);
-  { void*& q = vp; q = (void*)&vt_0xfce1cc; }
   return this;
 }

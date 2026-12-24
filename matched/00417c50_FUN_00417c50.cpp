@@ -1,4 +1,4 @@
-// STATUS: 94.1% copied from near-twin 0044f6b0, which matches
+// STATUS: MATCH
 struct Data {
   struct Z2 { int a, b; Z2() { a = 0; b = 0; } } z1, z2, z3, z4;
   bool b24, b25;
@@ -21,12 +21,10 @@ struct Data {
 };
 struct Scene : Data {
   virtual ~Scene();
-  int f54;
   Scene();
 };
 // FUNCTION: 00417c50
 Scene::Scene() {
-  f54 = 0;
 }
 
 

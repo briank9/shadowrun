@@ -1,5 +1,4 @@
-// STATUS: 39.4% baseline verified (eax vs ecx for g_list load)
-// FUNCTION: 00b86f12
+// STATUS: 60.6% only registers differ (list pointer in eax, original ecx) plus one extra lea; without the lea it scores 39.4%
 // FLAGS: /O1 /Gy
 struct CS;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);
@@ -23,9 +22,7 @@ void Vec_ReleaseBuffers();
 // FUNCTION: 00b86f12
 void List_ReleaseAllLocked() {
   EnterCriticalSection(&g_cs);
-  for (int i = 0; i < g_list->count; i++) {
-    g_list->data[i]->Release();
-  }
+  for (int i = 0; i < g_list->count; i++) { List* l = g_list; Item** d = l->data; d += i; (*d)->Release(); }
   Vec_ReleaseBuffers();
   LeaveCriticalSection(&g_cs);
 }

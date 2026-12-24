@@ -1,0 +1,2 @@
+00a76ee0	100	10	1	/O2 /Gy /EHsc /arch:SSE2	improved from 98.5%: MATCH; the pool pointer is the second parameter. Seconds estimated, compiles counted
+00b0c260	100	60	25	/O2 /Gy	improved from 80.0%: MATCH; two post-decremented pointers and the count used as the loop variable. Seconds estimated, compiles counted

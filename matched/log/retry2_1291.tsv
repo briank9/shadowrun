@@ -1,0 +1,2 @@
+00a662e0	100	150	48	/O2 /Gy /QIfist	improved from 55.6%: MATCH; the epsilon is 1 - 00a65610(), whose body is in the file with /QIfist, so ecx survives the call. Seconds estimated, compiles counted
+00a78890	100	30	2	/O2 /Gy	improved from 82.2%: MATCH; the pool pointer is the second parameter and only one vtable is stored. Seconds estimated, compiles counted

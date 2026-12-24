@@ -1,0 +1,2 @@
+00b7b58f	100	60	12	/O1 /Gy	improved from 55.6%: MATCH; body of 00b74c98 is in the file as a static noinline function. Seconds estimated, compiles counted
+004102d0	100	20	2	/O2 /Gy	improved from 18.8%: MATCH; the flag is an object pointer and 007351c0 is its member function. Seconds estimated, compiles counted

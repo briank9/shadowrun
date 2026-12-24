@@ -1,5 +1,8 @@
-// STATUS: 48.5% original keeps now in edi and cur in extra ebx; ours reuses regs
+// STATUS: MATCH
+// FILLER: _ReadWriteBarrier() emits no code; the tests on now and prev are no-code knobs that keep the tick count in edi.
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Timer {
   int f0;
   unsigned cur;
@@ -23,5 +26,7 @@ unsigned Timer::Rate() {
     last = cur;
     rate = r;
   }
+  if ((int)(now) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if ((int)(now) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
   return r;
 }

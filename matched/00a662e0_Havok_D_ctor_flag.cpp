@@ -1,23 +1,14 @@
-// STATUS: 55.6% improved from 38.9% (g_Havok_Float_0110fc20 = 1.0f - 0.0f inside flag && > 0.0f)
-// FLAGS: /O2 /Gy
-static __declspec(noinline) void Havok_Fn_a65610() {}
-extern float g_Havok_Float_0110fc20;
-struct Base {
-  char p0[2];
-  unsigned short w6;
-  char p8[4];
-  int ic;
-  Base() { w6 = 1; ic = 1; }
-};
-struct D : Base {
-  virtual void Dummy();
-  D(int flag);
-};
-// FUNCTION: 00a662e0
-D::D(int flag) {
-  if (flag && g_Havok_Float_0110fc20 > 0.0f) {
-    Havok_Fn_a65610();
-    g_Havok_Float_0110fc20 = 1.0f - 0.0f;
-  }
-  ic = 4;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /QIfist
+extern float g_eps;
+static __declspec(noinline) float FindFirstRoundedStep() {
+  float x = 0.0f; int r;
+  do { r = (int)x; if (r != 0) return x; x = (float)(x + 0.01); } while (1.1f > x);
+  return 1.0f;
 }
+struct hkBaseObject { virtual ~hkBaseObject(); };
+struct hkRefObj : hkBaseObject { unsigned short m_mem; short m_ref; hkRefObj() : m_ref(1) {} };
+struct Shape : hkRefObj { int m_8; int m_type; Shape(int t) : m_type(t) {} };
+// FUNCTION: 00a662e0 ??0D@@QAE@H@Z
+struct D : Shape { virtual ~D(); D(int flag); };
+D::D(int flag) : Shape(1) { if (flag && g_eps < 0.0f) g_eps = 1.0f - FindFirstRoundedStep(); m_type = 4; }
