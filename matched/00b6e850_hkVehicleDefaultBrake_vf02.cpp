@@ -1,97 +1,68 @@
-// STATUS: 3.6% (insn 59.5%, was 1.9%) rewritten: /O2 /Gy /EHsc x87, numWheels reread per iteration, timer reset/accumulate/block-loop tail; left: orig keeps vehicle in edi and puts the handbrake flag in the dead vehicle-param slot (frame 0x10 vs 0x14), -radius stored to the t slot before the fmul
-// FUNCTION: 00b6e850
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // NAME: hkVehicleDefaultBrake::vf02
-
+// DOES: [Physics] Works out the brake torque of every vehicle wheel from the pedal and the handbrake, limited to the wheel maximum, and blocks the wheels once the pedal has been pressed hard for long enough.
 #include <math.h>
-
-struct WheelBrake {
-    float maxTorque;          // 0x00
-    float minPedalToBlock;    // 0x04
-    unsigned char handbrake;  // 0x08
-    unsigned char pad09[3];
+typedef float hkReal;
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline operator bool() const { return m_bool != 0; } };
+template <typename T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; __forceinline T& operator[](int i) { return m_data[i]; } __forceinline const T& operator[](int i) const { return m_data[i]; } };
+namespace hkMath { __forceinline hkReal fabs(hkReal r) { return fabsf(r); } __forceinline hkReal mulNeg(hkReal r, hkReal v) { r = -r; return r * v; } }
+struct hkpVehicleData {
+  struct WheelComponentParams { hkReal m_radius; hkReal m_mass; int m_pad[8]; };
+  char pad0[0x20]; signed char m_numWheels; char pad21[0x67]; hkArray<WheelComponentParams> m_wheelParams;   // +0x20, +0x88
 };
-
-struct WheelInfo {
-    float radius; // 0x00
-    float mass;   // 0x04
-    int pad08[8]; // total 0x28
+struct hkpVehicleInstance {
+  struct WheelInfo { char pad0[0xa0]; hkReal m_spinVelocity; char pada4[0x1c]; };
+  char pad0[0x1c]; hkpVehicleData* m_data; char pad20[0x28]; hkArray<WheelInfo> m_wheelsInfo;   // +0x1c, +0x48
 };
-
-struct VehicleData {
-    unsigned char pad00[0x20];
-    char numWheels;      // 0x20
-    unsigned char pad21[0x67];
-    WheelInfo* wheels;   // 0x88
+struct hkpVehicleDriverInput {
+  struct FilteredDriverInputOutput { hkReal m_acceleratorInput; hkReal m_brakePedalInput; hkReal m_steeringAngle; hkBool m_handbrakeOn; };
 };
-
-struct WheelState {
-    unsigned char pad00[0xa0];
-    float spinVel;       // 0xa0
-    unsigned char pada4[0x1c]; // total 0xc0
+struct hkpVehicleBrake {
+  struct WheelBreakingOutput { hkArray<hkReal> m_brakingTorque; hkArray<hkBool> m_isFixed; hkReal m_wheelsTimeSinceMaxPedalInput; };   // +0, +0xc, +0x18
+  virtual ~hkpVehicleBrake();
+  int m_ref;
+  virtual void calcBreakingInfo(const hkReal deltaTime, const hkpVehicleInstance* vehicle, const hkpVehicleDriverInput::FilteredDriverInputOutput& filteredInfo, WheelBreakingOutput& breakingInfo) = 0;
 };
-
-struct VehicleInst {
-    unsigned char pad00[0x1c];
-    VehicleData* data;     // 0x1c
-    unsigned char pad20[0x28];
-    WheelState* wheelSt;   // 0x48
+struct hkpVehicleDefaultBrake : hkpVehicleBrake {
+  struct WheelBrakingProperties { hkReal m_maxBreakingTorque; hkReal m_minPedalInputToBlock; hkBool m_isConnectedToHandbrake; };
+  hkArray<WheelBrakingProperties> m_wheelBrakingProperties;   // +0x8
+  hkReal m_wheelsMinTimeToBlock;                              // +0x14
+  virtual void calcBreakingInfo(const hkReal deltaTime, const hkpVehicleInstance* vehicle, const hkpVehicleDriverInput::FilteredDriverInputOutput& filteredInfo, WheelBreakingOutput& breakingInfo);
 };
-
-struct BrakeInput {
-    int pad00;
-    float pedal;              // 0x04
-    int pad08;
-    unsigned char handbrake;  // 0x0c
-};
-
-struct BrakeOutput {
-    float* torque;            // 0x00
-    int pad04[2];
-    unsigned char* blocked;   // 0x0c
-    int pad10[2];
-    float timer;              // 0x18
-};
-
-struct hkVehicleDefaultBrake {
-    int pad00[2];
-    WheelBrake* m_props;  // 0x08
-    int pad0c[2];
-    float m_timeToBlock;  // 0x14
-
-    void vf02(float dt, const VehicleInst* vehicle, const BrakeInput* input, BrakeOutput* out);
-};
-
-void hkVehicleDefaultBrake::vf02(float dt, const VehicleInst* vehicle, const BrakeInput* input, BrakeOutput* out) {
-    float pedal = input->pedal;
-    bool hb = input->handbrake != 0;
-    bool anyBlock = false;
-    for (int i = 0; i < vehicle->data->numWheels; ++i) {
-        out->blocked[i] = (m_props[i].handbrake != 0) & hb;
-        const WheelBrake& wb = m_props[i];
-        if (wb.minPedalToBlock < pedal) {
-            anyBlock = true;
-        }
-        const WheelInfo& wi = vehicle->data->wheels[i];
-        float r = wi.radius;
-        float t = -r * (vehicle->wheelSt[i].spinVel * r * (wi.mass * (1.0f / dt)));
-        float maxT = wb.maxTorque * pedal;
-        if ((float)fabs(t) > maxT) {
-            t = (t > 0.0f) ? maxT : -maxT;
-        }
-        out->torque[i] = t;
+// FUNCTION: 00b6e850
+void hkpVehicleDefaultBrake::calcBreakingInfo(const hkReal deltaTime, const hkpVehicleInstance* vehicle, const hkpVehicleDriverInput::FilteredDriverInputOutput& filteredInfo, WheelBreakingOutput& breakingInfo)
+{
+  const hkReal brake_pedal_input = filteredInfo.m_brakePedalInput;
+  const hkBool handbrakeOn = filteredInfo.m_handbrakeOn;
+  hkBool wheels_blocked = false;
+  for (int w_it = 0; w_it < vehicle->m_data->m_numWheels; w_it++) {
+    breakingInfo.m_isFixed[w_it] = (bool)m_wheelBrakingProperties[w_it].m_isConnectedToHandbrake & (bool)handbrakeOn;
+    if (m_wheelBrakingProperties[w_it].m_minPedalInputToBlock < brake_pedal_input) {
+      wheels_blocked = true;
     }
-    if (anyBlock) {
-        if (out->timer >= m_timeToBlock) {
-            for (int i = 0; i < vehicle->data->numWheels; ++i) {
-                if (m_props[i].minPedalToBlock < pedal) {
-                    out->blocked[i] = 1;
-                }
-            }
-        } else {
-            out->timer += dt;
+    const hkReal radius = vehicle->m_data->m_wheelParams[w_it].m_radius;
+    const hkReal mass = vehicle->m_data->m_wheelParams[w_it].m_mass;
+    const hkReal spin = vehicle->m_wheelsInfo[w_it].m_spinVelocity;
+    const hkReal force = -(spin * radius * (mass * (1.0f / deltaTime)));
+    hkReal torque = force * radius;
+    const hkReal max_torque = m_wheelBrakingProperties[w_it].m_maxBreakingTorque * brake_pedal_input;
+    if (hkMath::fabs(torque) > max_torque) {
+      if (torque > 0.0f) torque = max_torque; else torque = -max_torque;
+    }
+    breakingInfo.m_brakingTorque[w_it] = torque;
+  }
+  if (wheels_blocked) {
+    if (breakingInfo.m_wheelsTimeSinceMaxPedalInput >= m_wheelsMinTimeToBlock) {
+      for (int w_it = 0; w_it < vehicle->m_data->m_numWheels; w_it++) {
+        if (m_wheelBrakingProperties[w_it].m_minPedalInputToBlock < brake_pedal_input) {
+          breakingInfo.m_isFixed[w_it] = true;
         }
+      }
     } else {
-        out->timer = 0.0f;
+      breakingInfo.m_wheelsTimeSinceMaxPedalInput += deltaTime;
     }
+  } else {
+    breakingInfo.m_wheelsTimeSinceMaxPedalInput = 0.0f;
+  }
 }

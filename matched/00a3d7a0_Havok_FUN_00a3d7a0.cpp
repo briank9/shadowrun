@@ -1,4 +1,4 @@
-// STATUS: 97.3% hkaSkeletonMapper::mapPose; same length, frame and instructions; 41 of 1176 rows differ, all x87 operand order (fld a / fmul b turned round) in the inlined setRotatedDir copies
+// STATUS: 97.4% natural form, exact length and frame; left: operand order of about 40 x87 rows in the inlined rotations
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
 #include <intrin.h>
@@ -33,17 +33,17 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void addMul4(hkSimdRealParameter rs, const hkVector4& a) {
     x += rs * a.x; y += rs * a.y; z += rs * a.z; w += rs * a.w; }
   __forceinline void addMul4(const hkVector4& a, const hkVector4& b) {
-    x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
+    x += b.x * a.x; y += b.y * a.y; z += b.z * a.z; w += b.w * a.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) {
     x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
   __forceinline void setBroadcast(const hkVector4& v, int i) {
     hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
-  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + ( y * a.y ) + ( z * a.z ); }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return ((*this)(0) * a.x) + ( y * a.y ) + ( z * a.z ); }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     
     const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
     const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
-    const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+    const hkReal nz = v1.x*v2.y - v1.y*v2(0);
     this->set( nx, ny, nz , 0.0f );
   }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
@@ -102,6 +102,7 @@ public:
     if (end <= m_stack.m_end) { m_stack.m_current = end; return p; }
     else { return onStackOverflow(actualBytes); }
   }
+  __forceinline char* getStackBase() const { return m_stack.m_base; }
   __forceinline void deallocateStack(void* p) {
     m_stack.m_current = static_cast<char*>(p);
     if (p == m_stack.m_base) { onStackUnderflow(p); }
@@ -110,6 +111,7 @@ public:
 };
 
 template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+template <typename T> __forceinline void hkDeallocateStackR(T* const& p) { hkThreadMemory::getInstance().deallocateStack(p); }
 template <typename T> __forceinline void hkDeallocateChunk(T* const& p, int n, int cl) {
   hkThreadMemory& mem = hkThreadMemory::getInstance();
   mem.deallocateChunk(p, n * sizeof(T), cl);
@@ -166,6 +168,7 @@ struct TimerEntry { const char* name; unsigned tsc; unsigned pad; };
 struct TimerListEntry { const char* name; unsigned tsc; unsigned pad; const char* first; };
 struct TimerBuf { int pad; TimerEntry* cur; int pad8; TimerEntry* end; };
 // INLINE ASM: Havok timer (rdtsc time stamp in the two macros below)
+// the time stamp is stored to a local first, as Havok's timer macros do
 #define TIMER(label) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { \
   e->name = (label); unsigned tsc; __asm { __asm rdtsc __asm mov tsc, eax } e->tsc = tsc; tb->cur = e + 1; } } while (0)
 #define TIMER_LIST(label, split) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerListEntry* e = (TimerListEntry*)tb->cur; if ((TimerEntry*)e < tb->end) { \
@@ -222,14 +225,14 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       hkQuaternion extra;
       extra.setShortestRotation(currentDir, desiredDir);
       {
-        hkQuaternion old = poseBInOut[startBoneB].m_rotation;
         hkQuaternion res;
+        hkQuaternion old = poseBInOut[startBoneB].m_rotation;
         res.setMul(extra, old);
         poseBInOut[startBoneB].m_rotation = res;
       }
       for (int k = 1; k < bones.getSize() - 1; k++) {
-        const short bone = bones[k];
         const short parent = bones[k - 1];
+        const short bone = bones[k];
         poseBInOut[bone].setMul(poseBInOut[parent], originalPoseB[bone]);
       }
     }

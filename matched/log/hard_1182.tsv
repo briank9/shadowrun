@@ -1,0 +1,1 @@
+00c1f260	36.3	1500	373	/O2 /Gy	improved from 31.3%: old filler J_ removed; double locals for the interpolation weights and squares; left: x87 copy counts in the search loop

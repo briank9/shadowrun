@@ -1,1 +1,1 @@
-00a3d7a0	97.3	1500	385	/O2 /Gy /GS-	new file, natural Havok form; exact length and frame; only the operand order of 41 x87 rows in the inlined rotations is left; timers need inline asm rdtsc (barrier intrinsics add 0x20 to the frame)
+00a3d7a0	97.4	3000	797	/O2 /Gy /GS-	improved from 97.3%: improved from 97.33% to 97.42%: cross product through .x members and the index form in the dot product; writing the chain loop limit as k <= size - 2 fixes the x87 order of the last two copies (98.6%) but gives the wrong immediates there, so not used

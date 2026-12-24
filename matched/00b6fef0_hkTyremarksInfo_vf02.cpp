@@ -1,8 +1,8 @@
-// STATUS: PARTIAL
+// STATUS: 91.1% wheel pointer read before the point is filled; left: two one-row groups (push edi order, ecx for edx in the address of the point); the old order filler J_ is still in
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Adds one tyre mark point per wheel: strength from the skid energy between a minimum and a maximum (0 to 255), left and right edge of the wheel contact moved forward by the chassis velocity for this step.
 // NAME: hkpTyremarksInfo::updateTyremarksInfo
-// NOTE: no-code knob: J_(vehicle) returns its argument and only changes the order of the x87 constants. The right point is added component by component. Open: one load (wheel pointer) sits later than in the original.
+// NOTE: no-code knob: J_(vehicle) returns its argument and only changes the order of the x87 constants. The right point is added component by component. Open: edi is pushed later in the original, and the address of the point goes through ecx, not edx.
 typedef float hkReal;
 struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(const hkReal& x) : m_real(x) {} __forceinline operator hkReal() const { return m_real; } };
 struct __declspec(align(16)) hkVector4 {
@@ -72,6 +72,7 @@ void hkpTyremarksInfo::updateTyremarksInfo(hkReal timestep, const hkpVehicleInst
     hkVector4 offR; offR.setMul4(width * 0.5f, chassisRight);
     hkVector4 right; right.setAdd4(pos, offR);
     left.add4(movement);
+    hkpTyremarksWheel* wheel = m_tyremarksWheel[w_it];
     right.x += movement.x;
     hkpTyremarkPoint point;
     point.m_pointLeft = left;
@@ -82,6 +83,6 @@ void hkpTyremarksInfo::updateTyremarksInfo(hkReal timestep, const hkpVehicleInst
     right.z += movement.z;
     point.m_pointRight.z = right.z;
     point.m_pointRight.w = strength;
-    m_tyremarksWheel[w_it]->addTyremarkPoint(point);
+    wheel->addTyremarkPoint(point);
   }
 }
