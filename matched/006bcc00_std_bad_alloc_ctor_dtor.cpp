@@ -3,7 +3,8 @@
 // multiplied into the global pose, then a sine-modulated position/angle offset multiplied in as a second matrix.
 // The bodies of all five callees are visible, as in the original: none of them keeps a pointer to its arguments.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// DOES: [Animation] Per-frame shaking or swaying motion (camera-shake style): position and angle offsets that follow sine waves, applied to a pose matrix.
+// DOES: [Effects] Per-frame update of a shock that keeps vibration and shaken camera place in shared values instead of handing them to a player.
+// NAME: PixelStorm::Feedback::UpdateCameraPose
 #include <new>
 #include <math.h>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);         // 004665d0
