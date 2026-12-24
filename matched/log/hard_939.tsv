@@ -1,0 +1,1 @@
+00b45780	99.2	900	5	/O2 /Gy /GS-	unchanged: left 1 fmul operand pair in the inlined setRotatedDir cross.z (0xb45d37) and 2 one-row moves of the rb velocity int copies (0xb4598f, 0xb460f2); 81 operand/accessor forms of cross.z, stock named nx/ny/nz + set(), 1-32 dummy refs, 5 forms of the velocity copy, knobs 322: none better
