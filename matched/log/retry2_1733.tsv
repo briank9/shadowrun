@@ -1,0 +1,3 @@
+005ea290	100.0	0	0	-	unchanged: already MATCH
+009b8590	100.0	2400	363	/O2 /Gy (COMPILER 1310)	improved from 29.3%: MATCH; sister of 009b8650, same source with flag 1 and other offsets
+009d9400	100.0	150	4	/O2 /Gy (COMPILER 1310)	improved from 13.6%: MATCH; the two helpers with register arguments (009d9230, 009d9290) are in the file as static noinline functions

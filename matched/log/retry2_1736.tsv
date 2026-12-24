@@ -1,0 +1,3 @@
+009baa70	100.0	200	12	/O2 /Gy (COMPILER 1310)	improved from 2.6%: MATCH; erase loop with the last element read into a local before it, buffer cleanup as inline Term()
+009bf940	100.0	100	5	/O2 /Gy (COMPILER 1310)	improved from 99.0%: MATCH; clamp written as if (!(t < 1.0f)) t = 1.0f; else if (!(t > 0.0f)) t = 0.0f;
+00a4bb40	100.0	1200	171	/O2 /Gy /EHs-c-	improved from 47.4%: MATCH; handle set by a middle base class (inferred), isOk set in the initializer list, hkBool returned by value; knob: volatile on the two stores after fopen

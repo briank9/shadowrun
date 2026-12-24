@@ -1,0 +1,2 @@
+00b70280	100.0	400	52	/O2 /Gy /EHs-c-	improved from 31.6%: MATCH; real base classes with inline hkArray and an inline operator new; the child sets its two floats and the array size in the constructor body
+009da3a0	100.0	400	60	/O2 /Gy (COMPILER 1310)	improved from 12.7%: MATCH; the four outputs are fields of one transfer struct plus a separate file local; write flag read through an inline bool getter

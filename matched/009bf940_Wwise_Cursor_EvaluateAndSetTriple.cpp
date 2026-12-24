@@ -1,4 +1,4 @@
-// STATUS: 99%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009bf940
@@ -28,7 +28,7 @@ struct Cursor {
 
 void Cursor::Cursor_EvaluateAndSetTriple(unsigned int in_uPos) {
     float t = (float)in_uPos * m_scale_40 + m_offset_44;
-    if (t < 0.0f) { t = 0.0f; } else if (t > 1.0f) { t = 1.0f; }
+    if (!(t < 1.0f)) t = 1.0f; else if (!(t > 0.0f)) t = 0.0f;
     Vec3 v;
     v.x = t * m_ax_58 + m_bx_4c;
     v.y = t * m_ay_5c + m_by_50;

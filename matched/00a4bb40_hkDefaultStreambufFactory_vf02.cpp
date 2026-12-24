@@ -1,79 +1,49 @@
-// FUNCTION: 0x00a4bb40
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_tlsSlot; // 0x195b754
-extern "C" void* __cdecl fopen(const char* name, const char* mode);
+// NOTE: volatile on the two stores after fopen keeps their order (no code); the class level Mid is only there to set m_handle before the derived vtable store.
+#include <intrin.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
+struct FILE_;
+extern "C" __declspec(dllimport) FILE_* __cdecl fopen(const char* name, const char* mode);
 
-struct hkMemory {
-    void* allocateChunk(int size, int memClass); // 0xa49c70
+
+struct hkThreadMemory {
+    void* allocateChunk(int nbytes, int cls);   // 0x00a49c70
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-
-struct hkBaseObject {
-    virtual ~hkBaseObject();
+struct hkBool { char m; hkBool() {} __forceinline hkBool(bool b) : m(b) {} __forceinline operator bool() const { return m != 0; } };
+struct hkReferencedObject {
+    unsigned short m_memSizeAndFlags; short m_referenceCount;
+    __forceinline hkReferencedObject() : m_referenceCount(1) {}
+    virtual ~hkReferencedObject();
+    static void* operator new(unsigned n) { hkReferencedObject* p = (hkReferencedObject*)hkThreadMemory::getInstance().allocateChunk(n, 0x18); p->m_memSizeAndFlags = (unsigned short)n; return p; }
+    static void operator delete(void*);
+    __forceinline void removeReference() { if (m_memSizeAndFlags != 0) { if (--m_referenceCount == 0) delete this; } }
 };
-
-struct hkReferencedObject : hkBaseObject {
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
-
 struct hkStreamReader : hkReferencedObject {
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual const char* isOk(const char** out); // 0x14
+    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual hkBool isOk() const;   // +0x14
 };
-
-struct hkStdioStreamReader : hkStreamReader {
-    int m_handle;
-    void* m_fp;
-    bool m_isOk;
-    hkStdioStreamReader(const char* filename) {
-        m_memSizeAndFlags = 0x14;
-        m_referenceCount = 1;
-        m_handle = -1;
-        m_isOk = true;
-        m_fp = fopen(filename, "rb");
-        m_isOk = (m_fp != 0);
+struct Mid : hkStreamReader { int m_handle; __forceinline Mid() : m_handle(-1) {} };
+struct hkStdioStreamReader : Mid { FILE_* m_fp; hkBool m_isOk;
+    __forceinline hkStdioStreamReader(const char* filename) : m_isOk(true) {
+        FILE_* f = fopen(filename, "rb"); bool ok = f != 0; *(FILE_* volatile*)&m_fp = f; *(volatile bool*)&m_isOk = ok;
     }
+    __forceinline bool isOpen() const { return m_fp != 0; }
+    __forceinline void setOk(bool b) { m_isOk = b; }
+    virtual hkBool isOk() const;
 };
-
-struct hkBufferedStreamReader : hkStreamReader {
-    hkBufferedStreamReader(hkStreamReader* r, int bufSize); // 0xa4f8c0
-};
-
-struct hkDefaultStreambufFactory {
-    hkStreamReader* openReader(const char* name);
-};
-
+struct hkBufferedStreamReader : hkStreamReader { char pad[0x1c]; hkBufferedStreamReader(hkStreamReader* r, int bufSize); };   // 0x00a4f8c0
+struct hkDefaultStreambufFactory { hkStreamReader* openReader(const char* name); };
+// FUNCTION: 00a4bb40
 hkStreamReader* hkDefaultStreambufFactory::openReader(const char* name) {
-    hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsSlot);
-    void* p = mem->allocateChunk(0x14, 0x18);
-    hkStdioStreamReader* r = (hkStdioStreamReader*)p;
-    r->m_memSizeAndFlags = 0x14;
-    r->m_referenceCount = 1;
-    r->m_handle = -1;
-    r->m_isOk = true;
-    r->m_fp = fopen(name, "rb");
-    r->m_isOk = (r->m_fp != 0);
-    const char* ok = r->isOk(&name);
-    if (*ok != 0) {
-        return r;
+    hkStreamReader* r = new hkStdioStreamReader(name);
+    if (!r->isOk()) {
+        hkStreamReader* b = new hkBufferedStreamReader(r, 4096);
+        r->removeReference();
+        return b;
     }
-    mem = (hkMemory*)TlsGetValue(g_tlsSlot);
-    void* bp = mem->allocateChunk(0x24, 0x18);
-    hkBufferedStreamReader* br = (hkBufferedStreamReader*)bp;
-    br->m_memSizeAndFlags = 0x24;
-    // placement ctor call
-    br->hkBufferedStreamReader::hkBufferedStreamReader(r, 0x1000);
-    if (r->m_memSizeAndFlags != 0) {
-        r->m_referenceCount -= 1;
-        if (r->m_referenceCount == 0) {
-            delete r;
-        }
-    }
-    return br;
+    return r;
 }

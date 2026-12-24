@@ -1,0 +1,2 @@
+00aa1c90	100.0	500	124	/O2 /Gy /EHsc	improved from 7.3%: MATCH with COMPILER RTM; plain loop, the compiler unrolls it; in[i - 1] read into a local
+006285a0	100.0	600	240	/O2 /Gy /EHsc /arch:SSE2	improved from 48.7%: MATCH; the up vector is set through an inline set(x, y, z) call; seven wrong constants fixed (0.1, 0.05, 10, 10, 3.40282e+38, 1.5707964 and the vector)

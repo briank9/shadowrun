@@ -1,4 +1,5 @@
-// STATUS: 86.1% g_reg load now first; arg-slot store scheduled after push, eax/ecx/edx choices at Shell call, g_cur push and else vcall differ
+// STATUS: MATCH
+// NOTE: no-code knobs: J_() (x ? x : x) on g_gm and an inline helper with a value copy of the parameter, for register choice.
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Shell_TransitionToScreen(int a, Tag b, bool flag);
 extern char g_cancel, g_pending;
@@ -14,10 +15,14 @@ struct Gm { char pad[0x20]; unsigned f20; };
 extern Gm* g_gm;
 struct Sub { void f6f8020(); };
 struct Prof { char pad[0x100]; int f100; char pad104[0x2e0 - 0x104]; Sub s; };
-struct Reg { Prof* f4eafc0(unsigned* p); Prof* Lookup(unsigned p) { return f4eafc0(&p); } };
+struct Reg { Prof* f4eafc0(unsigned* p); };
 extern Reg* g_reg;
 extern "C" void __cdecl Snd_Stop(int v);
 struct Snd { void f7361a0(Obj* o); void Sound_CancelBankCallbacks(bool b); };
+static __forceinline Prof* Look(unsigned p) { return g_reg->f4eafc0(&p); }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+static __forceinline Prof* Look2(unsigned* p, Reg* r) { return r->f4eafc0(p); }
+static __forceinline Prof* Look3(unsigned p) { Reg* r = g_reg; unsigned q = p; return r->f4eafc0(&q); }
 // FUNCTION: 00736320
 void Snd::Sound_CancelBankCallbacks(bool b) {
     g_cancel = 1;
@@ -27,9 +32,9 @@ void Snd::Sound_CancelBankCallbacks(bool b) {
         if (g_pending && (!e || !e->f42)) return;
     }
     if (b) {
-        unsigned p = g_gm->f20;
+        unsigned p = J_(g_gm)->f20;
         if (p < 4) {
-            Reg* r = g_reg; Prof* pr = r->Lookup(p);
+            Prof* pr = Look3(p);
             if (pr) {
                 pr->s.f6f8020();
                 Shell_TransitionToScreen(pr->f100, Tag(4), true);
