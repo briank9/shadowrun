@@ -1,4 +1,4 @@
-// STATUS: 99.5% only the mulsd operand order of a[0][1] * b[1][2] in Project is left (3 instructions)
+// STATUS: 99.6% only the order of two loads around a[0][1] * b[1][2] in Project (row 0 of the z column) is left
 // Fills one render item: object id, a value pair and a colour from GetParameters, time and frame time, white, then the
 // matrices: identity, local-to-world * view-projection, local-to-world, and the position. Submits it if a callback is given.
 // The mixed accessors in Project only steer cl's operand order; the math is one plain 4x3 * 4x4 product.
@@ -56,7 +56,7 @@ __forceinline void Project(Mat44& out, const Mat43& a, const Mat44& b) {
     out.r[1].y = b(0,1) * a[1][0] + b(1,1) * a[1][1] + b(2,1) * a[1][2];
     out.r[2].y = b(0,1) * a[2][0] + b(1,1) * a[2][1] + b(2,1) * a[2][2];
     out.r[3].y = b(0,1) * a[3][0] + b(1,1) * a[3][1] + b(2,1) * a[3][2] + b(3,1);
-    out.r[0].z = a.r[0].x * b.r[0].z + a(0,1) * b.r[1].Z() + a.r[0].z * b.r[2].z;
+    out.r[0].z = b.Row(0).z * a.r[0].x + (double)(b.Row(1).z * a(0,1)) + b[2][2] * a.r[0].z;
     out.r[1].z = (double)(a[1][1] * b(1,2)) + a[1][0] * b(0,2) + a[1][2] * b(2,2);
     out.r[2].z = (double)(a[2][1] * b(1,2)) + a[2][0] * b(0,2) + a[2][2] * b(2,2);
     out.r[3].z = (double)(a[3][1] * b(1,2)) + a[3][0] * b(0,2) + a[3][2] * b(2,2) + b(3,2);

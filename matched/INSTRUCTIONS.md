@@ -4260,3 +4260,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Scalar mix that loads the 4th channel before multiplying: one shared `float fS;` for all channels, and one shared `__m128 vS;` in the vector loop.
 - esi/edi swapped over a long stretch: check where a pointer copy that is used much later is declared.
 - OPEN: 00a0a500 (three channel pointers reloaded in the wrong order), 00a0c180, 00a07020, 009f07d0 (19 KB, rebuilt source, not tuned). See matched/scratch/hard_reverb2/notes.md.
+
+## LESSONS: WORLD MATRIX AND TRANSFORM CODE (Dec 24; 006cb0d0, 006d4940, 006d2cc0 -> 100%, no filler)
+- Inlined 4x4 or 4x3 product with operand or load order off: `out[i][j] = a(i,0)*b(0,j) + a(i,1)*b(1,j) + ...`, columns outside. Inputs through `const float& operator()(int,int) const`, the output through `float* operator[](int)`, the out-parameter a reference, no casts (an outer `(float)(...)` changes the operand order). The kind of accessor matters, swapping the factors does not.
+- "Build a scaled matrix": a full local scale matrix (`SetScale`, 16 stores, `one` declared before `zero`) followed by that same `Multiply(out, scale, world)`; cl removes the local matrix.
+- Point transform where m(3,j) is spilled as a double: `Vec4(p)` with `w(1.0f)`, the last term written `m(3,j)*p.w`.
+- Divide by w: `Vec3 To3() const { Vec3 r(*this); float inv = g_one / w; r *= inv; return r; }`, called through `TransformCoord(const Vec4&, const Mat44&)` that returns a Vec3 (006d2cc0).
+- OPEN: 006cb9b0, 006db8a0, 00565c60, 00559370, 00969100, 004c4340, 0092f040. In 00565c60 and 00559370 row 0 of each column is ordered differently from rows 1-3. Worth a try with these forms: 006d1920; 006dcbc0 and 006de760 (to drop their fillers). See matched/scratch/hard_matrix2/notes.md.
