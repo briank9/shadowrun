@@ -1,4 +1,5 @@
-// STATUS: 82.7% landing main/other regs+slots, rotate SSE2 roles, dt/cfg spill slots differ
+// STATUS: 86.8% both rotations nearly exact, dt/cfg slots right; left: landing block (which registers and slots hold main/other/variant), a few SSE2 role swaps
+// DOES: [Animation] Per-tick update of a character: clears flag bits older than a quarter second, advances timers and blends, turns the velocity into the new facing, moves the body, sets the ground/air/glide sound levels, posts footsteps, and plays the soft, medium or hard landing with its event.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 #include <intrin.h>
@@ -41,6 +42,10 @@ struct Vec3 {
         return *this;
     }
     Vec3(float a,float b,float c) : x(a),y(b),z(c) {}
+    __forceinline float X() const { return x; }
+    __forceinline float Y() const { return y; }
+    __forceinline float Z() const { return z; }
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
     __forceinline float dot(const Vec3& v) const { return x*v.x + y*v.y + z*v.z; }
     __forceinline float length() const { return sqrtf(dot(*this)); }
     __forceinline static const Vec3& Up() { static Vec3 up(0,1,0); return up; }
@@ -56,15 +61,15 @@ struct Matrix {
     }
     void SetEuler(const Vec3&);
     __forceinline void rotate(Vec3& r,const Vec3& v) const {
-        r.x = a.x*v.x+b.x*v.y+c.x*v.z;
-        r.y = a.y*v.x+b.y*v.y+c.y*v.z;
-        r.z = a.z*v.x+b.z*v.y+c.z*v.z;
+        r.x = b[0]*v.Y()+a[0]*v.X()+c[0]*v.Z();
+        r.y = b[1]*v.Y()+a[1]*v.X()+c[1]*v.Z();
+        r.z = b[2]*v.Y()+a[2]*v.X()+c[2]*v.Z();
     }
     __forceinline Vec3 unrotate(const Vec3& v) const {
         return Vec3(a.dot(v),b.dot(v),c.dot(v));
     }
     __forceinline void unrotate(Vec3& r, const Vec3& v) const {
-        r.x = a.dot(v); r.y = b.dot(v); r.z = c.dot(v);
+        r.x = v.y*a.Y()+v.x*a.X()+v.z*a.Z(); r.y = v.y*b.Y()+v.x*b.X()+v.z*b.Z(); r.z = v.y*c.Y()+v.x*c.X()+v.z*c.Z(); 
     }
 };
 struct Six { float data[6]; void Copy(const Six&); };
@@ -137,6 +142,8 @@ __forceinline Controller* Resolve(const unsigned& id) {
     unsigned __int64 a = entry.tag, b = handle;
     return a == b ? entry.obj : 0;
 }
+__forceinline void PlayState(Controller* c,int state,int variant) { if (c) c->Transition(state,variant); }
+__forceinline void PlayOverride(Controller* c,int state,int mode) { if (c) c->Override(state,mode); }
 struct Audio { void Set(const wchar_t*,float,void*); };
 extern Audio* g_audio;
 struct Team {
@@ -175,10 +182,10 @@ struct Order {
 };
 
 __forceinline void Expire(volatile unsigned& mask, double* times, int count) {
-    for (int i=0; i<count; ++i, ++times) {
+    for (int i=0; i<count; ++i) {
         unsigned bit = 1u << i;
         unsigned bits = mask;
-        if ((bits & bit) && g_clock->time - *times > 0.25)
+        if ((bits & bit) && g_clock->time - times[i] > 0.25)
             mask = bits & ~bit;
     }
 }
@@ -445,7 +452,7 @@ void Biped::vf2C(Frame* frame) {
         int smode = g_session->mode;
         if (smode == 1 && ctrl && ctrl->type->IsA(g_playerType) &&
             (ctrl->Moving() || climbing)) {
-            Vec3 v = velocity;
+            Vec3 v(velocity.x,velocity.y,velocity.z);
             if (!climbing) v.y = 0;
             bool moving = !Near(v.x,g_epsilon) || !Near(v.y,0.0f) || !Near(v.z,g_epsilon);
             if (moving) {
@@ -467,7 +474,7 @@ void Biped::vf2C(Frame* frame) {
                     }
                     stepTime = 0;
                     _ReadWriteBarrier();
-                } else stepTime += dt;
+                } else stepTime = stepTime + dt;
             } else stepTime = 0;
         }
 
@@ -475,24 +482,24 @@ void Biped::vf2C(Frame* frame) {
             if (impact.y < -5.0f) {
                 lastImpact = impact;
                 Controller* main = Tn(Resolve(primary[index]));
-                Controller* other = Resolve(secondary[index]);
+                Controller* volatile other = Tn(Resolve(secondary[index]));
                 int variant = LandingVariant(style);
                 bool full = ratio >= 1.0f;
                 bool blended = false;
                 if (-impact.y > cfg->hard && !full) {
-                    if (main) main->Transition(52,variant);
-                    if (other) other->Override(20,1);
-                    initialLandingTime = landingTime = cfg->hardTime;
+                    PlayState(main,52,variant);
+                    PlayOverride(other,20,1);
+                    float ht = cfg->hardTime; landingTime = ht; initialLandingTime = ht;
                     blended = BlendImpact(impact,cfg);
                 } else if (-impact.y > cfg->medium && !full) {
-                    if (main) main->Transition(52,variant);
-                    if (other) other->Override(20,1);
+                    PlayState(main,52,variant);
+                    PlayOverride(other,20,1);
                     float t = (-impact.y - cfg->medium)/cfg->hard;
                     initialLandingTime = landingTime = (1.0f-t)*cfg->mediumTime + t*cfg->hardTime;
                     blended = BlendImpact(impact,cfg);
                 } else {
-                    if (main) main->Transition(53,variant);
-                    if (other) other->Override(21,1);
+                    PlayState(main,53,variant);
+                    PlayOverride(other,21,1);
                     softTime = 0.5f;
                 }
                 if (!blended && !(cfg->landingEvent == g_NoTeam)) {

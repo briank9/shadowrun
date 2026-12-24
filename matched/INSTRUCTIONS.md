@@ -3941,3 +3941,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `movzx` registers swapped in a later loop -> split a chained assignment and change its order (006add80).
 - One component with the wrong `mulsd` order -> read that one directly and the others through getters; look at earlier scales of the same vector too (006294c0). xmm registers swapped at the start of a normalize -> by-value getter plus a copy constructor `{ *this = v; }` (00780150).
 - OPEN, matched/scratch/hard_regs1/notes.md: 008d6c80, 004d21c0, 006a5c30, 00559370, 004d7ce0, 008be180, 00746200, 00713150.
+
+## LESSONS: SSE2 PRODUCTS IN BIG GAME FUNCTIONS (Dec 23; 00896190 91.8 -> 99.5%, 008e00d0 77.0 -> 95.7%, 0056e4c0 82.5 -> 95.1%, 007b97d0 82.7 -> 86.8%)
+- `mulsd` with the wrong operand as destination -> swapping `a*b` rarely matters; how each factor is reached does: reference local, full member path, `.At()`, `(i,j)` or a by-value getter. Change it per matrix column first (008e00d0, 0056e4c0).
+- One product's spelling changes the register roles of another in the same function -> search them together, scoring wrong rows plus wrong product terms.
+- Spilled locals share slots with variables of a closed block -> real nested blocks instead of one Frame struct (00896190). Vector add done as a copy, then in place -> `from = a; from += b;`.
+- x, y, z sums interleaved in xmm5-7, translation z first -> `Vec3 p = Vec3(m[3][0], m[3][1], m[3][2]); p += Scale(row, s);` (0056e4c0).
+- Rotation starting with the y term -> `b[0]*v.Y() + a[0]*v.X() + c[0]*v.Z()`: matrix by `operator[]`, vector by value getters (007b97d0).
+- OPEN, matched/scratch/hard_big4/notes.md: 007b97d0 has a better starting point in b9_best.cpp (128 instead of 145 wrong instructions, 8 bytes too long).

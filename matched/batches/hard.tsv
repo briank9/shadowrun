@@ -659,3 +659,14 @@ hard_657	0066d790	Conduit_SetConnectionState	1119	97.6%+, slots, registers or in
 hard_658	0064f0b0	Netlib::DyconetConnection::vf18	1241	97.6%+, slots, registers or instruction order
 hard_659	00661430	Bitstream_ReadBlockAndReset	451	97.6%+, slots, registers or instruction order
 hard_660	007254e0	Biped_AdjustInventoryWeapon	1154	97.6%+, slots, registers or instruction order
+hard_661	00565c60	Adept::ChoppedElement::vf17	1549	97%+, SSE2 operand roles in matrix and vector products
+hard_662	006e5730	PixelStorm::HighCapacityEmitterCube::vf0E	1716	97%+, SSE2 operand roles in matrix and vector products
+hard_663	006d4940	PixelStorm::RibbonRenderer::vf14	2286	97%+, SSE2 operand roles in matrix and vector products
+hard_664	008e4880	sr::VTV::vf5F	2866	97%+, SSE2 operand roles in matrix and vector products
+hard_665	00969100	sr::Biped::vf59	2126	97%+, SSE2 operand roles in matrix and vector products
+hard_666	007bd890	sr::Biped::vf6F	3432	97%+, SSE2 operand roles in matrix and vector products
+hard_667	007b59c0	Havok::CharacterPhantomCollector::ctor_dtor	3640	97%+, SSE2 operand roles in matrix and vector products
+hard_668	0087d080	sr::Resurrection::vf30	722	97%+, SSE2 operand roles in matrix and vector products
+hard_669	007fca00	sr::srEvent::vf58	693	97%+, SSE2 operand roles in matrix and vector products
+hard_670	005beee0	Pos_CompareWithTolerance	470	97%+, SSE2 operand roles in matrix and vector products
+hard_671	008d58b0	Class_UpdateTransformFromParent	1455	97%+, SSE2 operand roles in matrix and vector products

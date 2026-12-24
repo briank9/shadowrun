@@ -1,4 +1,5 @@
-// STATUS: 77.0% (insn-aligned 80.4%) frame, stack slots, length 5813 and block layout match; remaining diffs are SSE2 matrix-product register roles (xmm0/xmm1 b-loads, a vs b as mulsd dest) in the 4 inlined Mul copies and RotateTo
+// STATUS: 95.7% frame, slots, length, block order and the second pair of matrix products match; left: operand roles in the first pair (MulA, MulB are the same product spelled per call; one shared Mul gives 90.5%)
+// DOES: [Objects] Per-tick update that places the VTV object: follows its owner's attachment node or site (or its own rotation, position and offset when driven), passes the new transform and velocities on, and returns whether it moved.
 struct Vec3 { float x, y, z; };
 struct Float3 {
   float value[3];
@@ -8,6 +9,10 @@ struct Mat {
   Float3 rows[4];
   __forceinline float* operator[](int i) { return rows[i].value; }
   __forceinline const float* operator[](int i) const { return rows[i].value; }
+  __forceinline const float& At(int i, int j) const { return rows[i].value[j]; }
+  __forceinline const float& operator()(int i, int j) const { return rows[i][j]; }
+  __forceinline const Float3& Row(int i) const { return rows[i]; }
+  __forceinline float& Ref(int i, int j) { return rows[i].value[j]; }
 };
 struct __declspec(align(16)) Matrix : Mat {
   Matrix() {}
@@ -19,29 +24,47 @@ struct __declspec(align(16)) Matrix : Mat {
 };
 
 __forceinline void Mul(Mat& product, const Mat& a, const Mat& b) {
-    product.rows[0].value[0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
-    product.rows[1].value[0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
-    product.rows[2].value[0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
-    product.rows[3].value[0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
-
-    product.rows[0].value[1] = a[0][1] * b[1][1] + a[0][0] * b[0][1] + a[0][2] * b[2][1];
-    product[1][1] = a[1][1] * b[1][1] + a[1][0] * b[0][1] + a[1][2] * b[2][1];
-    product.rows[2].value[1] = a[2][1] * b[1][1] + a[2][0] * b[0][1] + a[2][2] * b[2][1];
-    product.rows[3].value[1] = a[3][1] * b[1][1] + a[3][0] * b[0][1] + a[3][2] * b[2][1] + b[3][1];
-
-    product.rows[0].value[2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
-    product.rows[1].value[2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
-    product.rows[2].value[2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
-    product.rows[3].value[2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.rows[3][2];
+    product[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    product[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    product[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    product[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
+    product[0][1] = a[0][0] * b.At(0,1) + a[0][1] * b.At(1,1) + a[0][2] * b.At(2,1);
+    { float& e = product.rows[1].value[1]; e = a[1][0] * b.At(0,1) + a[1][1] * b.At(1,1) + a[1][2] * b.At(2,1); }
+    product[2][1] = a[2][0] * b.Row(0)[1] + a[2][1] * b.Row(1)[1] + a[2][2] * b.Row(2)[1];
+    product[3][1] = a[3][0] * b.At(0,1) + a[3][1] * b.At(1,1) + a[3][2] * b.At(2,1) + b.At(3,1);
+    product[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    product[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    product[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    product[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b[3][2];
 }
-__forceinline Vec3 Rotate(const Mat& m, const Vec3& v) {
-    Vec3 r;
-    r.x = m[0][0]*v.x + m[1][0]*v.y + m[2][0]*v.z;
-    r.y = m[0][1]*v.x + m[1][1]*v.y + m[2][1]*v.z;
-    r.z = m[0][2]*v.x + m[1][2]*v.y + m[2][2]*v.z;
-    return r;
+__forceinline void MulA(Mat& product, const Mat& a, const Mat& b) {
+    { float& e = product.rows[0].value[0]; e = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0]; }
+    product[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    product[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    product[3][0] = b[0][0] * a[3][0] + b[1][0] * a[3][1] + b[2][0] * a[3][2] + b[3][0];
+    product[0][1] = b.At(1,1) * a[0][1] + b.At(0,1) * a[0][0] + b.At(2,1) * a[0][2];
+    product.Ref(1,1) = b.At(1,1) * a[1][1] + b.At(0,1) * a[1][0] + b.At(2,1) * a[1][2];
+    product[2][1] = b.Row(1)[1] * a[2][1] + b.Row(0)[1] * a[2][0] + b.Row(2)[1] * a[2][2];
+    product[3][1] = b.At(1,1) * a[3][1] + b.At(0,1) * a[3][0] + b.At(2,1) * a[3][2] + b.At(3,1);
+    product[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    product[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    product[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    product[3][2] = b[1][2] * a[3][1] + b[0][2] * a[3][0] + b[2][2] * a[3][2] + b[3][2];
 }
-
+__forceinline void MulB(Mat& product, const Mat& a, const Mat& b) {
+    product[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    product[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    product[2][0] = b[1][0] * a[2][1] + b[0][0] * a[2][0] + b[2][0] * a[2][2];
+    product[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
+    product[0][1] = a[0][0] * b.At(0,1) + a[0][1] * b.At(1,1) + a[0][2] * b.At(2,1);
+    product[1][1] = a[1][0] * b.At(0,1) + a[1][1] * b.At(1,1) + a[1][2] * b.At(2,1);
+    product[2][1] = a[2][1] * b(1,1) + a[2][0] * b(0,1) + a[2][2] * b(2,1);
+    product.rows[3].value[1] = a[3][0] * b.At(0,1) + a[3][1] * b.At(1,1) + a[3][2] * b.At(2,1) + b.At(3,1);
+    product.Ref(0,2) = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    product.Ref(1,2) = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    product.Ref(2,2) = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    product.Ref(3,2) = b[1][2] * a[3][1] + b[0][2] * a[3][0] + b[2][2] * a[3][2] + b[3][2];
+}
 __forceinline void RotateTo(Vec3& r, const Mat& m, const Vec3& v) {
     r.x = m[0][0]*v.x + m[1][0]*v.y + m[2][0]*v.z;
     r.y = m[0][1]*v.x + m[1][1]*v.y + m[2][1]*v.z;
@@ -80,7 +103,6 @@ struct HRef {
     if (a == b) r = ((HandleEntry&)e).obj;
     return r != 0;
   }
-  __forceinline Obj* Get() { return ((HandleEntry&)e).obj; }
 };
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
     volatile HandleEntry* q = p;
@@ -190,13 +212,11 @@ bool VTV::vf59(const Update* u)
         Matrix m;
         m.SetRotation(rotation);
         Matrix t;
-        const float x = position.x;
-        const float y = position.y;
-        m[3][1] = y;
-        m[3][0] = x;
+        m[3][0] = position.x;
+        m[3][1] = position.y;
         m[3][2] = position.z;
-        Mul(t, m, offset);
-        Mul(m, t, base);
+        MulA(t, m, offset);
+        MulB(m, t, base);
         SetTransform(&m, 0);
         moved = true;
       }
@@ -242,10 +262,8 @@ bool VTV::vf59(const Update* u)
     Matrix m;
     m.SetRotation(rotation);
     Matrix t;
-    const float x = position.x;
-    const float y = position.y;
-    m[3][1] = y;
-    m[3][0] = x;
+    m[3][0] = position.x;
+    m[3][1] = position.y;
     m[3][2] = position.z;
     Mul(t, m, offset);
     Mul(m, t, base);
