@@ -1,0 +1,3 @@
+0098a210	19.7	30	0	/O2 /Gy /Oi /Oy-	unchanged: C runtime code in hand-written assembly (pushfd, popfd, cpuid); no variants tried
+0098e990	100.0	0	0	/O2 /Gy	unchanged: already MATCH
+0098e9f0	100.0	0	0	/O2 /Gy	unchanged: already MATCH

@@ -1,0 +1,3 @@
+00ab4bc0	100.0	192	33	/O2 /Gy	improved from 38.7%: atoms with inline constructors as members; volatile cast on one store
+00ab50a0	100.0	84	6	/O2 /Gy	improved from 37.6%: stock constructor with an initializer list, then init(this)
+004e3500	100.0	128	17	/O2 /Gy /EHsc	improved from 60.6%: same source as 004e3560 with the two handle arrays swapped

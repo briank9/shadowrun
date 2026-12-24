@@ -1,0 +1,2 @@
+009cb6e0	100.0	492	108	/O2 /Gy	improved from 71.1%: inline Exists(id) returns a pointer or 0; the failure block returns 2 first
+00a4f350	100.0	188	32	/O2 /Gy /EHs-c-	improved from 19.6%: stock constructor: member list, addReference, then the thread memory allocator

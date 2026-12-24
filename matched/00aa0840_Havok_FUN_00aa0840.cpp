@@ -1,24 +1,23 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// NOTE: no-code knob: U(x) is a compiled-away use of x that raises its register priority
+#include <intrin.h>
+#define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 extern const char g_str1[];
 extern const char g_str2[];
 void __cdecl logMsg(const char* s);
 void __cdecl prep(void* a);
 int __cdecl checkVal(void* a, void* b, const char* s);
 void __cdecl onFail();
-struct Guard {
-  bool m_init;
-  Guard() {}
-};
+struct Guard { bool m_init; Guard() {} };
 // FUNCTION: 00aa0840
 int __cdecl Havok_FUN_00aa0840(void* a, void* b) {
   static Guard g;
-  if (!g.m_init) {
-    logMsg(g_str1);
-    g.m_init = true;
-  }
+  if (!g.m_init) { logMsg(g_str1); g.m_init = true; }
   prep(a);
   if (checkVal(a, b, g_str2) == 0) {
     onFail();
+    U(a)
     return 0;
   }
   return 1;

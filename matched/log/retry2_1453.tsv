@@ -1,0 +1,2 @@
+00ae0d80	100.0	288	57	/O2 /Gy	improved from 55.8%: while loop with the pointer step in each case of the switch
+00bd12a0	100.0	68	2	/O2 /Gy	improved from 53.5%: four parameters; two interface pointers read, passed to one call and released

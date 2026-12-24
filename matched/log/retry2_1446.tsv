@@ -1,0 +1,1 @@
+00ee2e20	100.0	64	1	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 56.4%: placement new of hkTypeInfo with an inline getVtable that builds the object locally

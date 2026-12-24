@@ -1,0 +1,2 @@
+0098926a	100.0	156	24	/O1 /Oy- /GS	improved from 43.6%: plain C with __try/__except, /O1 /Oy- /GS and a noreturn terminate in the filter; no assembly needed
+0098ed90	100.0	0	0	/O2 /Gy	unchanged: already MATCH

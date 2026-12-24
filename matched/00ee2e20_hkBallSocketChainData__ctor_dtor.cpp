@@ -1,7 +1,11 @@
-// STATUS: 56.4% (from twin 00ac0330)
-// FUNCTION: 00ee2e20
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-extern void* g_vt_fe97bc;
+// DOES: [Data] Fills in the start-up type information (name, load and cleanup functions, virtual table) for hkBallSocketChainData.
+extern void* g_vt_fe97bc[];
+extern const char g_name_fd5e50[];
+void __cdecl finishLoaded_00ac0300(void* p);
+void __cdecl cleanupLoaded_00ac0110(void* p);
+inline void* operator new(unsigned int, void* p) { return p; }
 struct Sub {
     int f0;
     int f4;
@@ -17,11 +21,23 @@ struct __declspec(align(16)) HkObj {
     Sub sub;                // +0x0c
     char pad[0x28];
 };
-int __cdecl Havok_00ee2e20() {
+struct hkTypeInfo {
+    const char* m_typeName;
+    void (__cdecl *m_finishLoadedObjectFunction)(void*);
+    void (__cdecl *m_cleanupLoadedObjectFunction)(void*);
+    const void* m_vtable;
+    __forceinline hkTypeInfo(const char* n, void (__cdecl *f)(void*), void (__cdecl *c)(void*), const void* v) : m_typeName(n), m_finishLoadedObjectFunction(f), m_cleanupLoadedObjectFunction(c), m_vtable(v) {}
+};
+static __forceinline const void* getVtable() {
     HkObj o;
     o.refCnt = 1;
-    o.vt = &g_vt_fe97bc;
+    o.vt = g_vt_fe97bc;
     o.sub.Call(o.sub.f8);
     o.sub.Call((int*)&o);
-    return *(int*)&o;
+    return *(void**)&o;
+}
+extern hkTypeInfo g_typeInfo_01985f7c;
+// FUNCTION: 00ee2e20
+void __cdecl StaticInit_00ee2e20() {
+    new (&g_typeInfo_01985f7c) hkTypeInfo(g_name_fd5e50, finishLoaded_00ac0300, cleanupLoaded_00ac0110, getVtable());
 }

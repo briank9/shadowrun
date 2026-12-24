@@ -1,0 +1,2 @@
+00a6b540	100.0	64	1	/O2 /Gy	improved from 56.1%: hkBool returned by value through the hidden pointer
+00a6b600	100.0	276	54	/O2 /Gy	improved from 23.7%: inline indexOf, removeAt and removeReference

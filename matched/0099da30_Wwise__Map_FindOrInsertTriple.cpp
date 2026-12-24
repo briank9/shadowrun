@@ -1,47 +1,26 @@
-// STATUS: 17.9% (from twin 009cb4f0)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-struct Val8 {
-    int v1;
-    int v2;
+// DOES: [Audio] Stores a value for a two-part key in an array map, adding an entry if the key is new.
+struct Key { int a, b; __forceinline bool operator==(const Key& o) const { return a == o.a && b == o.b; } };
+struct Item { Key key; int value; };
+struct Map {
+    int m_uReserved; Item* m_pItems; Item* m_pEnd;
+    Item* AddLast();
+    __forceinline int* Exists(Key key) { Item* it = m_pItems; while (it != m_pEnd) { if (it->key == key) break; ++it; } return (it != m_pEnd) ? &it->value : 0; }
+    int* Set(Key key, int val);
 };
-
-struct Pair12 {
-    int key;
-    Val8 val;
-};
-
-struct Map12 {
-    int m_uReserved;
-    Pair12* m_pItems;
-    Pair12* m_pEnd;
-
-    Pair12* AddLast();
-    Val8* Exists(int key) {
-        Pair12* it = m_pItems;
-        while (it != m_pEnd) {
-            if (it->key == key)
-                break;
-            ++it;
-        }
-        return (it != m_pEnd) ? &it->val : 0;
-    }
-
-    Val8* Set(int key, Val8 val);
-};
-
 // FUNCTION: 0099da30
-Val8* Map12::Set(int key, Val8 val) {
-    Val8* p = Exists(key);
+int* Map::Set(Key key, int val) {
+    int* p = Exists(key);
     if (p) {
         *p = val;
     } else {
-        Pair12* pItem = AddLast();
-        if (pItem) {
-            pItem->key = key;
-            pItem->val = val;
-            p = &pItem->val;
+        Item* i = AddLast();
+        if (i) {
+            i->key = key;
+            i->value = val;
+            p = &i->value;
         }
     }
     return p;

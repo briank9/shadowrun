@@ -1,28 +1,26 @@
-// STATUS: 83.0% esi and edi assignment reversed for this and the active flag
-struct Item { int id, value; };
-struct Ref { unsigned handle; int Resolve(); };
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
+// NOTE: no-code knobs: U(x) is a compiled-away use of x that raises its register priority; J_(x) is x ? x : x, it stops the value being folded into its use
+#include <intrin.h>
+#define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct Handled { int id; int handle; };
+struct Handle { int h; __forceinline Handle& operator=(const Handled* p) { if (p) h = p->handle; else h = 0; return *this; } int Resolve(); __forceinline bool valid() { return Resolve() != 0; } };
 struct Slots {
-    char pad[0x38];
-    bool* active;
-    char pad2[12];
-    Ref* refs;
-    int reserved;
-    int* items;
+    char pad[0x38]; bool* active; char pad2[12]; Handle* refs; int reserved; Handle* items;
     void Update();
-    void SetItemOrClear(int, Item*);
+    void SetItemOrClear(int i, Handled* item);
 };
-
 // FUNCTION: 004e3560
-void Slots::SetItemOrClear(int i, Item* item) {
-    int& slot = items[i];
+void Slots::SetItemOrClear(int i, Handled* item) {
+    items[i] = item;
     if (item) {
-        slot = item->value;
-        active[i] = true;
+        *(J_(active) + J_(i)) = true;
     } else {
-        slot = 0;
-        Ref& ref = refs[i];
-        bool& flag = active[i];
-        flag = ref.Resolve() != 0;
+        Handle& r = refs[i];
+        bool& f = active[i];
+        U(&f)
+        f = r.valid();
     }
     Update();
 }

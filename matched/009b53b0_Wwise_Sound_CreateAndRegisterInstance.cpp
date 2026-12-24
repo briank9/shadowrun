@@ -1,11 +1,12 @@
-// STATUS: 70.1%
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7
+// FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound object, initializes it, and releases it again if that fails.
 extern int g_pool;
 void* AkMalloc(int size, int pool);
 struct SoundInst;
-extern SoundInst* g_head;
-extern SoundInst* g_tail;
+struct List { SoundInst* m_pFirst; SoundInst* m_pLast; };
+extern List g_list;
 struct SoundInst {
     virtual void v0();
     virtual void v1();
@@ -15,23 +16,18 @@ struct SoundInst {
     static SoundInst* Create(int a);
 };
 inline void* operator new(unsigned int, void* p) { return p; }
-
 // FUNCTION: 009b53b0
 SoundInst* SoundInst::Create(int a) {
     void* mem = AkMalloc(0xbc, g_pool);
-    if (mem) {
-        SoundInst* p = new (mem) SoundInst(a);
-        if (p) {
-            if (p->Init() != 1) {
-                p->Release();
-                return 0;
-            }
-            if (!g_head) {
-                g_head = p;
-                g_tail = p;
-            }
+    SoundInst* p = mem ? new (mem) SoundInst(a) : 0;
+    if (p) {
+        if (p->Init() != 1) {
+            p->Release();
+            p = 0;
+        } else if (!g_list.m_pFirst) {
+            g_list.m_pFirst = p;
+            g_list.m_pLast = p;
         }
-        return p;
     }
-    return 0;
+    return p;
 }
