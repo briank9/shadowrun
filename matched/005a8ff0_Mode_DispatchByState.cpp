@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Marks the squads of an encounter, a platoon or a squad so that they create their characters, for a mission script.
+// NAME: gaia::Action_Encounter::MarkSquads
 struct Target {
     void Fn5();
     void Fn6();

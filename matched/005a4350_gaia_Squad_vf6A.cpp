@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Chooses which of its two sets of goals a squad uses.
+// NAME: gaia::Squad::SelectGoals
 namespace gaia {
 struct Member {
     #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();

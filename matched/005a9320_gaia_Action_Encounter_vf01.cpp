@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the mission script action for whole groups of AI characters.
+// NAME: gaia::Action_Encounter::Load
 // gaia::Action_Encounter::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the fields at +0x58 (4) and +0x5c (1) through slot 6.
 extern int g_table;                                    // DAT_01279cec

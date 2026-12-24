@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Returns what kind of thing a mission script action is for, such as a character, a squad or a platoon.
+// NAME: gaia::Action::GetTargetKind
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

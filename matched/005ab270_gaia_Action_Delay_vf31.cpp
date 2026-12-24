@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Prepares a step of a waiting script action: lets the condition it waits for prepare itself.
+// NAME: gaia::Action_Delay::PrepareStep
 // gaia::Action_Delay::vf31
 struct Iface {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();

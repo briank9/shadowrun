@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Saves the settings of the mission script condition about objects in an area.
+// NAME: gaia::Condition_IsWithin::Save
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

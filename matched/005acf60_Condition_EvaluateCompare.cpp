@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: compares two values (equal, greater, smaller, different) or tells whether one has changed.
+// NAME: gaia::Condition_Counter::Evaluate
 struct Condition {
     char pad_0[0x21];
     char result;

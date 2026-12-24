@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Moves all characters of a squad to a squad, to the squad of the same name in a platoon, or to that of an encounter.
+// NAME: gaia::Action_Migrate::MoveSquad
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

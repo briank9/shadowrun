@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds a squad to a platoon and enters it under its full name.
+// NAME: gaia::Platoon::AddSquad
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

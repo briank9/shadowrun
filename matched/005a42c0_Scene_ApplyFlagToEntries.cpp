@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Carries out an order of a mission script for all characters of a squad: removes them from the game or kills them.
+// NAME: gaia::Squad::PassScriptOrder
 struct Tree { bool IsAncestorOf(void* other); };
 struct Sub190 { void SetFlag190(); };
 extern void* g_rootTree;

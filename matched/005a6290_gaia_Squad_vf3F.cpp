@@ -1,6 +1,8 @@
 // FUNCTION: 0x005a6290
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [AI] Gives all members of a squad a team.
+// NAME: gaia::Squad::SetTeam
 struct Entry {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

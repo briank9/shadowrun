@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Destroys the mission script condition about what can be seen.
+// NAME: gaia::Condition_OnScreen::~Condition_OnScreen
 // gaia::Condition_OnScreen destructor: Clear() (0x5afea0), then the dword vector at +0xb8 (inline tidy) and the
 // string pair at +0x80 (0x5865e0) released IN THE BODY (EH map has only the base state), then base gaia::Condition.
 extern void* DAT_011e86d8;

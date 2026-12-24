@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a platoon: changes the goals of its squads, or moves their members on, when it is weakened enough.
+// NAME: gaia::Platoon::Update
 namespace gaia {
 struct AI {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();

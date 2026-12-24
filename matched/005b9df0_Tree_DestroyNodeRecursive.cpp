@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees all entries with text keys of a part of a sorted tree.
+// NAME: TextTree_EraseSubtree_005b9df0
 // VS2005 std::map _Erase: node value = pair<RcStr, {int, RcStr}>, deallocate via Mem_FreeOrRelease
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

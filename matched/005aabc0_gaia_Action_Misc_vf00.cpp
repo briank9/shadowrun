@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Destroys the mission script action for the course of the match and frees its memory if asked to.
+// NAME: gaia::Action_Misc::DeletingDestructor
 extern const void* actionVtable[];
 extern void* g_heap;
 extern void __stdcall release(void*, void*);

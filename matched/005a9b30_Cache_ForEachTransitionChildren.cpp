@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves the characters of an encounter to the platoons and squads of the same names in another encounter.
+// NAME: gaia::Action_Migrate::MoveEncounter
 struct List {};
 struct Parent { char reserved[0x8c]; List children; };
 struct Child { char reserved[0x16c]; unsigned key; };

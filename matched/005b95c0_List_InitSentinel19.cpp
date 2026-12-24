@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree with text keys.
+// NAME: TextTree_InitEmpty_005b95c0
 struct Node19 {
   Node19* f0;
   Node19* f4;

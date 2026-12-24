@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rebuilds the full names of the squads and triggers of a platoon after its own name changed.
+// NAME: gaia::Platoon::UpdateChildNames
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile *);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile *);
 extern void *heap;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, ym2_0_1_1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Lets go of the name and the text of a script variable in a sorted tree.
+// NAME: ScriptVariableNode_ReleaseTexts
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Destroys the mission script action for the course of the match.
+// NAME: gaia::Action_Misc::~Action_Misc
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

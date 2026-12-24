@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Tells whether a point lies in one of the boxes of an area, with a margin around them.
+// NAME: gaia::AreaOfOperation::BoxesContain
 #include <math.h>
 struct Quat { float x, y, z, w; };
 extern const float g_two;

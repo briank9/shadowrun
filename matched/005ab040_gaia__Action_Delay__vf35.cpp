@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Lets the condition that a waiting script action depends on look up its objects by name.
+// NAME: gaia::Action_Delay::ResolveNames
 struct X {
   virtual void v0();
   virtual void v1();

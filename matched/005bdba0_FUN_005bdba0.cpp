@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00c22680)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies an array whose entries are arrays of 4-byte values themselves.
+// NAME: NestedVector_CopyFrom_005bdba0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

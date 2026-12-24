@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: tells whether objects are inside or outside an area; it must be so in three checks in a row.
+// NAME: gaia::Condition_IsWithin::Evaluate
 // gaia::Condition_IsWithin::vf33: periodic update; skips when the owner has nothing to test or the next-check time
 // has not come, updates the entity set, then counts consecutive hits (capped at 3) and sets the result flag.
 

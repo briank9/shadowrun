@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells all members of a squad that an opponent is lost.
+// NAME: gaia::Squad::OnTargetLost
 namespace gaia {
 struct Member {
 #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();

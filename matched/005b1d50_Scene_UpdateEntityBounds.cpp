@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Notes the places of all characters that a script checks against an area.
+// NAME: gaia::Condition_IsWithin::NoteCharacters
 #define _SECURE_SCL 0
 #include <xutility>
 struct Cache; struct Target;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the mission script action for console commands with its standard values.
+// NAME: gaia::Action_Console::Action_Console
 namespace gaia {
 struct Action {
     Action(int);

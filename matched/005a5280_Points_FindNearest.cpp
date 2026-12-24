@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: takes the nearest point off the list of points of a squad that it still has to look at.
+// NAME: gaia::Squad::TakeNearestPoint
 #include <math.h>
 struct Vec3 {
   float x, y, z;

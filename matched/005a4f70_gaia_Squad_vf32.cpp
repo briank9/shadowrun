@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Per-frame update of a squad: picks a new area of the mission by chance when it has reached its present one.
+// NAME: gaia::Squad::Update
 #define _SECURE_SCL 0
 #include <vector>
 struct Vec3 { float x, y, z; };

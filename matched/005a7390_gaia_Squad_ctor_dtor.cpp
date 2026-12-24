@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty squad with its standard values.
+// NAME: gaia::Squad::Squad
 struct Node;
 template<int K> struct List {
   char al;

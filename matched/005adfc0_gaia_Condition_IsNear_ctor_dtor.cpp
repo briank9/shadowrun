@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 151/151B)
 // FUNCTION: 0x005adfc0 ??0Condition_IsNear@gaia@@QAE@H@Z
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Game logic] Creates the mission script condition about the distance of objects with its standard values.
+// NAME: gaia::Condition_IsNear::Condition_IsNear
 #define _SECURE_SCL 0
 #include <vector>
 namespace gaia {

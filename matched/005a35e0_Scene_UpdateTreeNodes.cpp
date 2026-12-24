@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves the characters of all squads of a platoon to the squads that are set as their next ones.
+// NAME: gaia::Platoon::MoveMembersToNextSquads
 struct Cache;
 struct Tree { bool IsAncestorOf(void* other); };   // 0x488ca0
 extern void* g_treeRoot;                            // 0x1279d84

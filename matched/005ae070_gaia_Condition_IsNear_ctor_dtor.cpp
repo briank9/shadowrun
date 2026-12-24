@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Destroys the mission script condition about the distance of objects.
+// NAME: gaia::Condition_IsNear::~Condition_IsNear
 // gaia::Condition_IsNear destructor: the dword vectors at +0xa8 and +0x98 (inline tidy) and the string pair at
 // +0x6c (0x5865e0) released IN THE BODY (EH map has only the base state), then base gaia::Condition.
 // Same shape as matched/005b0170 (Condition_OnScreen).

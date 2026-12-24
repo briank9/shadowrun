@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates the note about an object of which a mission script wants to know whether it is seen.
+// NAME: OnScreenEntry_Init
 struct Mat {
     float m[12];
 };

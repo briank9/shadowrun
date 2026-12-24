@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script condition about opponents that were noticed.
+// NAME: gaia::Condition_Threat::Load
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2();
     virtual void f3(); virtual void f4(); virtual void f5();

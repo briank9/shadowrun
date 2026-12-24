@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of all shared texts of an array and frees its memory.
+// NAME: TextVector_Destroy_005b6990
 // Class_ReleaseHandles: VS2005 vector::_Tidy() with non-trivial elements: _Destroy_range then free the buffer
 // (game heap), clear the three pointers.
 extern void* g_heap;                                   // DAT_011e86d8

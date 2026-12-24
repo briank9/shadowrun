@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Part of sorting the actions of a cut scene by their time: puts the middle one of a few entries in the middle.
+// NAME: CinemaActions_SortMedian
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

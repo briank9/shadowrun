@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an empty area of a map.
+// NAME: gaia::AreaOfOperation::AreaOfOperation
 // gaia::AreaOfOperation ctor. EH map FuncInfo 0x1061308: base dtor 0x46dee0, +0xc/+0x10/+0x14/+0x9c/+0xa0 (0x40114f),
 // +0x18 (0x4e62d0), +0x20 (0x4eaa00), +0x84 (0x59fda0), +0xa4 (0x4194b0), +0xac (0x59df70).
 namespace gaia {

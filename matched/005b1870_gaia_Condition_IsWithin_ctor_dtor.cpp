@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates the mission script condition about objects in an area with its standard values.
+// NAME: gaia::Condition_IsWithin::Condition_IsWithin
 // gaia::Condition_IsWithin constructor.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

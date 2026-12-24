@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Saves the settings of the mission script condition about what can be seen.
+// NAME: gaia::Condition_OnScreen::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

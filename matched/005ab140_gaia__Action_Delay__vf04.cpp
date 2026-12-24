@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Puts a waiting script action back to its start, with its condition.
+// NAME: gaia::Action_Delay::Reset
 extern const float g_f0df24;
 struct Obj {
   virtual void v0();

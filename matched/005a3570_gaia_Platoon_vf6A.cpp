@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells all squads of a platoon which of their two sets of goals to use.
+// NAME: gaia::Platoon::SelectGoals
 struct Cache {};
 struct Entry;
 struct Iterator {

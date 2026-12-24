@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script condition that compares two values.
+// NAME: gaia::Condition_Counter::Load
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();

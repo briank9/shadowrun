@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Notes the trigger that a waiting script action belongs to, also in its condition.
+// NAME: gaia::Action_Delay::SetTrigger
 struct Obj { char pad_0[0x54]; int a; void* owner; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all entries of a sorted tree with text keys and frees its start entry.
+// NAME: TextTree_Destroy_005a1610
 // Dtor_EraseRangeAndFreeBuffer: VS2005 std::_Tree::_Tidy(): erase(begin(), end()), free the head node, reset.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

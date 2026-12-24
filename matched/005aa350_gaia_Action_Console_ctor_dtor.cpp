@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Destroys the mission script action for console commands.
+// NAME: gaia::Action_Console::~Action_Console
 // FUNCTION: 005aa350 ??1Action_Console@gaia@@UAE@XZ
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* alloc) throw();

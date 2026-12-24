@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds a character to a squad and lets him be awake or asleep like the squad.
+// NAME: gaia::Squad::AddMember
 // gaia::Squad::vf4F: resolve handle +0x35c; if its vf150() is false call arg->vf148() else arg->vf14c(); then base vf4F(arg).
 #define V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)

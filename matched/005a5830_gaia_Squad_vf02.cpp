@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a squad with its members, goals, places and numbers.
+// NAME: gaia::Squad::Save
 struct Rec {
   char pad_0[0xc];
   int count;                                           // +0x0c

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Part of sorting the actions of a cut scene by their time: swaps two neighbouring blocks of the list.
+// NAME: CinemaActions_SortRotate
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

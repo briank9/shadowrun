@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script condition about whether something is there.
+// NAME: gaia::Condition_Exist::Load
 namespace gaia {
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Brings the notes up to date when only one object is watched.
+// NAME: gaia::Condition_OnScreen::UpdateSingleEntry
 struct Item {
     char pad[0x41];
     bool flag;

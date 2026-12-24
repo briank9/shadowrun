@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a living member of a squad by the number at the end of a name.
+// NAME: gaia::Squad::FindMember
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const wchar_t*);
 

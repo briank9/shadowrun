@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the encounter of a platoon and passes it on to all its squads.
+// NAME: gaia::Platoon::SetEncounter
 struct Target { int tag, id; };
 struct Object { void Set(Target *); };
 struct Cache { char data[0x30]; };

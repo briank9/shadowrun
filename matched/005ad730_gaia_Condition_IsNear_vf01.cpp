@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script condition about the distance of objects.
+// NAME: gaia::Condition_IsNear::Load
 // gaia::Condition_IsNear::vf01: serialization. Maps the type id through a binary table lookup, runs the base
 // Condition::vf01, then for old versions (hdr->version <= 0) reads radius/flags/name from the stream.
 struct Stream {

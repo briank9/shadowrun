@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Saves the settings of the mission script action that calculates.
+// NAME: gaia::Action_Counter::Save
 namespace gaia {
 struct Archive {
     virtual void vf00() = 0;

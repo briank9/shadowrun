@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty platoon, one group of squads.
+// NAME: gaia::Platoon::Platoon
 namespace gaia {
 struct AI {
   AI(int a);

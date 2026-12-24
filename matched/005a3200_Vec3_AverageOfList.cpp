@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the average position of all squads of a platoon.
+// NAME: gaia::Platoon::GetAveragePosition
 struct Vec3 {
     float x, y, z;
     Vec3() {}

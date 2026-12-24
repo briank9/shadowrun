@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Returns the second value that a mission script condition compares.
+// NAME: gaia::Condition_Counter::GetSecondValue
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

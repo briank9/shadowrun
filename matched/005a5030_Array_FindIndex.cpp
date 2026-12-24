@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the firing places of a squad that are free for a character or already his.
+// NAME: gaia::Squad::CountFreeFiringPlaces
 struct Object;
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];

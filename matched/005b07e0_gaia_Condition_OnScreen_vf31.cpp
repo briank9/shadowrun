@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Prepares a step of the script condition about what can be seen: notes the viewpoint and the objects and checks them from time to time.
+// NAME: gaia::Condition_OnScreen::PrepareStep
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Mat34 { float r[9]; Vec3 pos; };
 struct Scene { Mat34* ComputeAveragePosition(Mat34* out, void* obj); };  // 0x5f5a20

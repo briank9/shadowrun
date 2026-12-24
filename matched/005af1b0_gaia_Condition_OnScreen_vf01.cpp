@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script condition about what can be seen.
+// NAME: gaia::Condition_OnScreen::Load
 // gaia::Condition_OnScreen::vf01: serialization. Maps the type id through a binary table lookup, runs the base
 // Condition::vf01, then for old versions (hdr->version <= 0) reads its fields and the name from the stream.
 // Same shape as matched/005ad730 (Condition_IsNear::vf01).

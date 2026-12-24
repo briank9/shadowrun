@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Destroys the mission script condition about objects in an area.
+// NAME: gaia::Condition_IsWithin::~Condition_IsWithin
 // gaia::Condition_IsWithin destructor: empty body; members destroyed in reverse: list at +0xb0 (0x480fc0),
 // dword vector at +0xa0 (inline tidy, EH funclet 0x5b11f0), string pair at +0x74 (0x5865e0), then base gaia::Condition.
 // EH map (FuncInfo 0x10624f0): state 0 base, 1 +0x74, 2 +0xa0.

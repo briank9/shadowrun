@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the basic part of a mission script action.
+// NAME: gaia::Action::Save
 namespace gaia {
 struct Archive {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

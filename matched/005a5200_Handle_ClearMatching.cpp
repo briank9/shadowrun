@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: gives back the guard places of a squad that a character has reserved.
+// NAME: gaia::Squad::ReleaseGuardPlaces
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

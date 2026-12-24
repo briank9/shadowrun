@@ -1,4 +1,6 @@
 // STATUS: MATCH (*(volatile int*)&o->i60 = 0; keeps vtable store before zeroing +0x60)
+// DOES: [Game logic] Creates a new mission script action that waits.
+// NAME: gaia::Action_Delay::Create
 extern "C" void* __cdecl FUN_005aaef0_Alloc(unsigned int size, int tag);
 extern void* vt_005aaef0;
 extern int g_005aaef0_tag;

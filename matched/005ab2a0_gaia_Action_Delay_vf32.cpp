@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script action that waits: ends when a time has passed or when a condition is met.
+// NAME: gaia::Action_Delay::Execute
 struct Iface {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
   virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();

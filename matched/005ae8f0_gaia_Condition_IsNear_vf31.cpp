@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Prepares a distance check of a mission script: collects the objects of both sides with their places.
+// NAME: gaia::Condition_IsNear::PrepareStep
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates the mission script condition about what can be seen with its standard values.
+// NAME: gaia::Condition_OnScreen::Condition_OnScreen
 // gaia::Condition_OnScreen constructor. EH map (FuncInfo 0x106239c): state 0 = base gaia::Condition (dtor 0x5b2ac0),
 // state 1 = member at +0x80 (ctor 0x586510, dtor 0x5aeab0).
 namespace gaia {

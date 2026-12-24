@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Saves the settings of the mission script condition about opponents that were noticed.
+// NAME: gaia::Condition_Threat::Save
 // gaia::Action_Misc::vf02: base serialize, then (old data version) stream the 4-byte field at +0x68 and run the
 // cdecl field serializer on +0x5c.
 struct Stream {

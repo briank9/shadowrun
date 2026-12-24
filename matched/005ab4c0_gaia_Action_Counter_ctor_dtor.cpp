@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates the mission script action that calculates with its standard values.
+// NAME: gaia::Action_Counter::Action_Counter
 // gaia::Action_Counter constructor: base gaia::Action (0x58 bytes), three 0x2c-byte string members, int at +0xdc.
 struct Str2C {
   int data[0xb];

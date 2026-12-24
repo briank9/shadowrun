@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Saves the settings of the mission script condition about the distance of objects.
+// NAME: gaia::Condition_IsNear::Save
 namespace gaia {
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

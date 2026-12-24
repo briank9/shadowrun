@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a shared text to the end of an array.
+// NAME: TextVector_PushBack_005b77a0
 // Vec_PushBack: VS2005 vector::push_back: room -> _Mylast = _Ufill(_Mylast, 1, val); else insert(end(), val).
 typedef int Ty;
 struct _Nonscalar_ptr_iterator_tag {};

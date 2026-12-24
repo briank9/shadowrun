@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, pvn0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts one 4-byte value several times into an array.
+// NAME: DwordVector_InsertN_005a6760
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

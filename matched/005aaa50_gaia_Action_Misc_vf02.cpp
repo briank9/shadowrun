@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Saves the settings of the mission script action for the course of the match.
+// NAME: gaia::Action_Misc::Save
 // gaia::Action_Misc::vf02: base serialize, then (old data version) stream the 4-byte field at +0x58 and run the
 // cdecl field serializer on +0x5c.
 struct Stream {

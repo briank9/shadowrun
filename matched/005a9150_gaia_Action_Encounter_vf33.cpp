@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Mission script action for a group of AI characters, part at the end of a step: kills all of them or removes them.
+// NAME: gaia::Action_Encounter::FinishStep
 namespace Adept {
 struct AIInterface {
     int pad_0[0x50 / 4];

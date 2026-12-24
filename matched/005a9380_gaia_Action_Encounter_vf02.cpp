@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the mission script action for whole groups of AI characters.
+// NAME: gaia::Action_Encounter::Save
 // Anim::PoseHolder::vf02: base serialize, then (old data version) stream the fields at +0x58 (4) and +0x5c (1).
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

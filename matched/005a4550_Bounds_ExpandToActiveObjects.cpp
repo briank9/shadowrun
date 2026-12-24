@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the smallest box that holds all living members of a squad.
+// NAME: gaia::Squad::GetMemberBox
 struct Vec3 {
     float x, y, z;
     Vec3() {}

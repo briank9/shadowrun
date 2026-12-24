@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks a place to look at by chance, by the weight of each place.
+// NAME: gaia::Squad::PickLookPlace
 int Rand_NextWord();
 extern float g_randScale;
 

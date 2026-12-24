@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Destroys the basic part of a mission script condition.
+// NAME: gaia::Condition::~Condition
 // gaia::Condition destructor: Str24 member at +0x24 (out-of-line dtor), refcounted string at +0x1c (inline release),
 // base AICoreObject.
 extern void* DAT_011e86d8;

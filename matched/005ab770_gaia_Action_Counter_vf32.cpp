@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script action that calculates with two values (set, add, subtract, multiply, divide or a random number) and stores the result.
+// NAME: gaia::Action_Counter::Execute
 struct Ctx;
 struct HandleRef {
   Ctx* Resolve();                       // 0x4807b0

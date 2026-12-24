@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Part of sorting the opponents an AI knows by their importance: moves the top of the heap to its end and repairs the heap.
+// NAME: AIThreats_SortPopHeap
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

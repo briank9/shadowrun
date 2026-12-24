@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Wakes up an encounter, a platoon or a squad for a mission script.
+// NAME: gaia::Action_Encounter::WakeGroup
 // ported from sister 005a9110 (switch with three identical cases; vtable slot 0x52 instead of 0x53)
 struct Obj {
   void (__thiscall **vt)(Obj*);

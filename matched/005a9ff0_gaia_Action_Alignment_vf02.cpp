@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Saves the settings of the mission script action that changes teams.
+// NAME: gaia::Action_Alignment::Save
 struct Stream {
     virtual void vf00();
     virtual void vf01();

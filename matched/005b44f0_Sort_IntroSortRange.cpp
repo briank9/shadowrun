@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Sorts the actions of a cut scene by their time.
+// NAME: CinemaActions_Sort
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

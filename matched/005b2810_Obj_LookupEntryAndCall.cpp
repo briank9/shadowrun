@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Collects the characters that a mission script condition is about.
+// NAME: gaia::Condition::CollectCharacters
 struct Obj;
 struct Src { char pad_0[0x70]; unsigned h; };
 struct Sub { int Eval(int a, Obj* o); };

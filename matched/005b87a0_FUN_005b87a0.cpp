@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Copies a script variable, its number and its text.
+// NAME: ScriptVariable_Assign
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;

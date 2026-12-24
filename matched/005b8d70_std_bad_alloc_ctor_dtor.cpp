@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn28; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 28-byte tree entries.
+// NAME: TreeEntry28_Allocate_005b8d70
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

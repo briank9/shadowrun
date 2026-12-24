@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Mission script action that ends the match or switches a setting of the game mode on or off.
+// NAME: gaia::Action_Misc::Execute
 struct Service {
 #define VF(n) virtual void f##n();
 #define TEN(n) VF(n##0) VF(n##1) VF(n##2) VF(n##3) VF(n##4) VF(n##5) VF(n##6) VF(n##7) VF(n##8) VF(n##9)

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Looks up the areas that the script values of a squad stand for and notes them in its five lists of goals.
+// NAME: gaia::Squad::ResolveGoals
 // Target::RebuildLists (0x5a6d40): for five state vectors, push the output id of each element into the paired id list unless already present.
 #define _SECURE_SCL 0
 #include <list>

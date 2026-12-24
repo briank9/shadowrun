@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script action that waits.
+// NAME: gaia::Action_Delay::Load
 // gaia::Action_Delay::vf01: base load with the looked-up index; then (version <= 0) reads two ints and,
 // for mode 2, creates the referenced object and stores its handle.
 struct Stream {

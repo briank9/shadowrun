@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes one area from a list of areas for the path search.
+// NAME: PositionInfoVector_EraseOne_005bbcf0
 struct Record {
     virtual ~Record();
     char pad[32];

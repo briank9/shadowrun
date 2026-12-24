@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0059bc90
+// DOES: [AI] Finds a squad of a platoon by its name.
+// NAME: gaia::Platoon::FindSquad
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

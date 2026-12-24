@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the basic part of a mission script condition.
+// NAME: gaia::Condition::Save
 namespace gaia {
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

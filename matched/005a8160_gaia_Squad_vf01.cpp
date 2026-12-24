@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a squad with its members, goals, places and numbers.
+// NAME: gaia::Squad::Load
 #define _SECURE_SCL 0
 #include <new>
 #include <list>

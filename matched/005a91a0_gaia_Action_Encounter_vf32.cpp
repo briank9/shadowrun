@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Mission script action for a group of AI characters: lets it appear, wakes it up or puts it to sleep.
+// NAME: gaia::Action_Encounter::Execute
 namespace gaia {
 struct Action_Encounter {
     char pad[0x50];

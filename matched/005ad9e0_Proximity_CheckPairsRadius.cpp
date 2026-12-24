@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Compares the places of two groups of objects, notes those that are close to each other and tells whether the condition holds.
+// NAME: gaia::Condition_IsNear::CheckDistances
 // gaia::Condition_IsNear. Both return paths extend past the 567-byte listing to 580 bytes.
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

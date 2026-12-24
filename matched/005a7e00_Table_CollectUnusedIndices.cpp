@@ -1,5 +1,7 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Collects the numbers of the firing places of a squad that are free for a character or already his.
+// NAME: gaia::Squad::CollectFreeFiringPlaces
 #define _SECURE_SCL 0
 #include <vector>
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Mission script action that wakes AI characters up, puts them to sleep, or takes away and gives back their free will.
+// NAME: gaia::Action_AI::Execute
 struct Cache;
 struct Entry {
     virtual void v000();

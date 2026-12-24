@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Switches a waiting script action on or off, with its condition.
+// NAME: gaia::Action_Delay::SetActive
 struct Obj {
   virtual void v0();
   virtual void v1();

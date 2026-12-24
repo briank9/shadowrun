@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script action that switches another trigger on or off.
+// NAME: gaia::Action_Trigger::Execute
 // gaia::Action_Trigger::vf32: if the base step is not done, sets the target's active state to field_58
 // (target "active" = flag at +0x30 or a non-empty pointer vector at +0x78), marks done.
 namespace gaia {

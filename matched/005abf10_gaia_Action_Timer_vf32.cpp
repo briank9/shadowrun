@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script action that starts, stops, pauses, resumes or restarts a timer.
+// NAME: gaia::Action_Timer::Execute
 namespace gaia {
 struct Timer {
     void CopyStampIfDirty();

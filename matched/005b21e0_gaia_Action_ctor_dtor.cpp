@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates the basic part of a mission script action.
+// NAME: gaia::Action::Action
 namespace gaia {
 struct Base {
     char pad[0x18];

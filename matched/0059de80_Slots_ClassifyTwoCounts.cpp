@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells which side holds an area, seen from one team: only enemies or many of them, both sides, nobody, or only friends.
+// NAME: gaia::AreaOfOperation::GetHolder
 struct Slot {
   int id;
   bool CheckFlag(int key);

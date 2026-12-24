@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Returns what kind of thing a mission script condition is about.
+// NAME: gaia::Condition::GetTargetKind
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

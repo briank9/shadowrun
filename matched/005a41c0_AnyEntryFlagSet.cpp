@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: tells whether a squad has a leader at the moment.
+// NAME: gaia::Squad::HasLeader
 
 struct EntryPool {
     int ReleaseInactiveNodes();

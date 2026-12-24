@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Collects the characters that a mission script action is for.
+// NAME: gaia::Action::CollectCharacters
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the team of a platoon, taken from its encounter.
+// NAME: gaia::Platoon::GetTeam
 struct X { int d; };
 extern X g_10f1e8c;
 struct Obj {

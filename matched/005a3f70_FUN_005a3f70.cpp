@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x005a3f70
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+// DOES: [Math] Makes a box larger so that it also holds a given point.
+// NAME: Box_IncludePoint
 
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves the characters of a platoon to the squads of the same names in another platoon or encounter.
+// NAME: gaia::Action_Migrate::MovePlatoon
 struct Obj;
 struct Cache { int x; };
 struct CacheIter {

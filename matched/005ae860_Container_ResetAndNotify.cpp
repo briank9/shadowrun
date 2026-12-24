@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Container_ResetAndNotify: vector<E16> erase(begin,end) written out (_Copy_opt kept out of line by a declared specialization), reserve(1), push_back(E(o->vf124(0)->pos, o->field4)).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Notes the place of a single object for a distance check.
+// NAME: gaia::Condition_IsNear::NotePlace
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

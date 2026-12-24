@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mw12; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the first entry of a sorted tree whose text key is not smaller than a given one.
+// NAME: TextTree_LowerBound_005b8850
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

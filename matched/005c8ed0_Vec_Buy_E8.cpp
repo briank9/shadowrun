@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets the memory of an empty growing array of 8-byte records.
+// NAME: Record8Vector_Buy_005c8ed0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

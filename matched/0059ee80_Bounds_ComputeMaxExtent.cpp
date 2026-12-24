@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Probably: returns the largest x, y and z of the middles of all boxes of an area.
+// NAME: gaia::AreaOfOperation::GetLargestCenter
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;

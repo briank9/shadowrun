@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys an area of a map with its boxes, texts and links.
+// NAME: gaia::AreaOfOperation::~AreaOfOperation
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();   // 0x466680
 extern int DAT_011e86d8;

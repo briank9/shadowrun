@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Files] Saves an area of a map.
+// NAME: gaia::AreaOfOperation::Save
 template<class T> struct Vec { int al; T* b; T* e; T* c; };
 struct Stream {
   virtual void s0();

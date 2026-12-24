@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a platoon with its squads and the rules for when it changes its goals.
+// NAME: gaia::Platoon::Load
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* DAT_011e86d8;
 

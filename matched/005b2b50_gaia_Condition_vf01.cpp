@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the basic part of a mission script condition: what it is about.
+// NAME: gaia::Condition::Load
 // gaia::Condition::vf01: serialization. Maps the type id through the binary table, runs the base
 // Adept::AICoreObject::vf01, then for old records (h->version <= 0) reads its fields and a name.
 struct Stream {

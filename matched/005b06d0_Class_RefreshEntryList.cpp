@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Brings the notes about all watched objects up to date.
+// NAME: gaia::Condition_OnScreen::UpdateEntries
 // Class_RefreshEntryList: reserves the entry vector (+0xb8) for the cache's count, clears the "seen" byte
 // (+0x41) of every entry, then walks the cache and re-adds each element (vcall 0x1cc gives its key), and
 // finally frees the entries that were not flagged again.

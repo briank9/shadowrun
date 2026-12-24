@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Puts a new entry with a text key into a sorted tree and balances the tree.
+// NAME: TextTree_InsertNode_005a05c0
 // std::_Tree<T>::_Insert(addleft, wherenode, val) (VS2005 STL): throws length_error("map/set<T> too long").
 struct StdString {
   int pad_0[7];

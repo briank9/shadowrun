@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Registers the class gaia::MoverAI with the messages it understands and sets up its messages for sounds and hits.
+// NAME: gaia::MoverAI::RegisterClass
 // gaia::MoverAI static init: ReceiverClassData registration + two static ReceiverDataMessageOf<> prototypes
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

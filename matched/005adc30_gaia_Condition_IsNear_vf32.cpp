@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: checks from time to time whether objects have come close to each other or have moved apart.
+// NAME: gaia::Condition_IsNear::Evaluate
 namespace gaia {
 struct Clock {
   char pad[0x30];

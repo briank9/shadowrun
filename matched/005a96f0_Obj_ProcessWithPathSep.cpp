@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves one AI character to another squad, gives him the matching new name and puts him into the right mission.
+// NAME: gaia::Action_Migrate::MoveCharacter
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680

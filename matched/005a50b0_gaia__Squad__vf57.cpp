@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a value of the platoon of a squad, or 0 without a platoon.
+// NAME: gaia::Squad::GetPlatoonValue
 struct Obj {
   virtual void v0();
   virtual void v1();

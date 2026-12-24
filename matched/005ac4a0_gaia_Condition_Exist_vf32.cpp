@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: tells whether an object or one of a group is there and alive, or that none is.
+// NAME: gaia::Condition_Exist::Evaluate
 struct Tree { bool IsAncestorOf(void*); };
 extern void* g_root;
 struct Entry {

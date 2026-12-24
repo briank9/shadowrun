@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Loads the settings of the mission script action that changes teams.
+// NAME: gaia::Action_Alignment::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

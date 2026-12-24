@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Passes an order of a mission script on to all characters of a platoon.
+// NAME: gaia::Platoon::PassScriptOrder
 struct Obj {
     void __thiscall applyScene(int flag);
 };

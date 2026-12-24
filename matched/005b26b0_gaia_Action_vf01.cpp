@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the basic part of a mission script action: what it is for.
+// NAME: gaia::Action::Load
 extern int g_table;
 struct Finder { int find(const unsigned*, int); };
 struct Stream {

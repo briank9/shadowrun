@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads an area of a map: name, boxes, kind and the names of the areas next to it.
+// NAME: gaia::AreaOfOperation::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

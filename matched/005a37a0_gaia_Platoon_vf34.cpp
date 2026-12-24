@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Puts a platoon back to its start: wakes it up or lets it sleep, and gives its squads their first goals.
+// NAME: gaia::Platoon::Restart
 // gaia::Platoon::vf34
 struct Cache;
 struct Entry {

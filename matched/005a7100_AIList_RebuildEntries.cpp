@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Moves the living members of a squad to the squad that is set as the next one.
+// NAME: gaia::Squad::MoveMembersToNextSquad
 // AI::RebuildEntries (0x5a7100): resolves the target handle, then moves idle entries of the id list (+0x8c) into a temporary list and back; busy entries get the state output.
 #define _SECURE_SCL 0
 #include <list>

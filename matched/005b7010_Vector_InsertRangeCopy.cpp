@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts one shared text several times into an array and gets more memory when needed.
+// NAME: TextVector_InsertN_005b7010
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

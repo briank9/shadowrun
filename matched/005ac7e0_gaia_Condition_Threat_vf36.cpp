@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Switches the mission script condition about opponents that were noticed on or off: enters it in the active ones of its trigger or takes it out.
+// NAME: gaia::Condition_Threat::SetActive
 // gaia::Condition_Exist::vf36
 struct Iface {
   virtual void s0(void*); virtual void s1(void*); virtual void s2(void*); virtual void s3(void*); virtual void s4(void*);

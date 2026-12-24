@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Throws away the notes about objects that are no longer watched.
+// NAME: gaia::Condition_OnScreen::RemoveUnusedEntries
 #define _SECURE_SCL 0
 #include <vector>
 extern void* g_allocator;

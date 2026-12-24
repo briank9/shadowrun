@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finds the nearest point inside the boxes of an area, half a metre in from the edge.
+// NAME: gaia::AreaOfOperation::GetNearestPoint
 #include <math.h>
 
 extern const float g_maxFloat, g_epsilon;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Puts an encounter, a platoon or a squad to sleep for a mission script.
+// NAME: gaia::Action_Encounter::PutGroupToSleep
 struct Obj {
   void (__thiscall **vt)(Obj*);
 };

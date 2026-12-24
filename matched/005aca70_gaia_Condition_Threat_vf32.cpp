@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: tells whether AI characters know about given characters, or are fully aware of any opponent.
+// NAME: gaia::Condition_Threat::Evaluate
 struct Node;
 struct NodeAlloc { int d; Node* Buynode(); };      // 0x46c750
 

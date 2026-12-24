@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Mission script action that gives characters another team or sets how two teams stand to each other.
+// NAME: gaia::Action_Alignment::Execute
 struct Cache;
 struct Entry {
     virtual void v000();

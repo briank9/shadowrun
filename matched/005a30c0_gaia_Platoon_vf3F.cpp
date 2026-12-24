@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives a platoon and all its squads a team.
+// NAME: gaia::Platoon::SetTeam
 struct Cache {};
 struct Entry;
 struct Iterator {

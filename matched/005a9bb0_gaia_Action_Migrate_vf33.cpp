@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Mission script action that moves a character, a squad, a platoon or an encounter to another group.
+// NAME: gaia::Action_Migrate::Execute
 struct Obj;
 
 struct List {

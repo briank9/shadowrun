@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi12; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Turns a part of a sorted tree with text keys to the right to keep the tree balanced.
+// NAME: TextTree_RotateRight_005b8460
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates the basic part of a mission script condition.
+// NAME: gaia::Condition::Condition
 struct AICoreObject {
   AICoreObject(int p);
   virtual ~AICoreObject();

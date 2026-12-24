@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the name of a member of a squad: the name of the squad and his number.
+// NAME: gaia::Squad::GetMemberName
 // operator+= (0x4010fa) has a stand-in noinline body here so cl knows it does not leak &r; WS_Concat is a made-up name
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

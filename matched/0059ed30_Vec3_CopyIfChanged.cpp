@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Returns the main point of an area, or the middle of its first box when none is set.
+// NAME: gaia::AreaOfOperation::GetMainPoint
 extern const float g_epsValue;                        // 0xf1b174
 extern const float g_initValue;                       // 0xf1b18c
 struct Vec3 {

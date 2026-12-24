@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a group is as weakened as asked: three, two or one quarter of its members left, one member, or none.
+// NAME: AIGroup_IsWeakened
 struct Output {
     virtual void v0();
     virtual void v1();

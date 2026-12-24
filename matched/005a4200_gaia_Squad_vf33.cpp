@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] End of an AI step of a squad: orders new members when too few of them are left alive.
+// NAME: gaia::Squad::FinishStep
 extern char g_paused;                               // 0x1279cd8
 namespace gaia {
 struct MissCineCoreAI {

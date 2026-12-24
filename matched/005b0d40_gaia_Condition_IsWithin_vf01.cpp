@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script condition about objects in an area.
+// NAME: gaia::Condition_IsWithin::Load
 // gaia::Condition_IsWithin::vf01: serialization. Maps the type id through a binary table lookup, runs the base
 // Condition::vf01, then for old versions (hdr->version <= 0) reads flags/name and version-gated flags.
 struct Stream {

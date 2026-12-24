@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Returns the object that a mission script action is for.
+// NAME: gaia::Action::GetTarget
 struct Object;
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];

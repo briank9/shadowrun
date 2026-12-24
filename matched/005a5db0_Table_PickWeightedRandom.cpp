@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: picks a free guard place of a squad by chance, by the weight of each place, and reserves it.
+// NAME: gaia::Squad::PickGuardPlace
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

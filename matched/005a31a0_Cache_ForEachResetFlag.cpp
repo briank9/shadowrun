@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [AI] Sets a mark in all squads of a platoon and starts their counters anew, for a mission script.
+// NAME: gaia::Platoon::MarkSquads
 struct Entry {
     void reset();
 };

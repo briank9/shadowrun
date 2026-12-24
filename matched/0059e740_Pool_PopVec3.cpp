@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Returns the place of an area: the middle of its first box.
+// NAME: gaia::AreaOfOperation::GetFirstCenter
 // Pool_PopVec3: returns the first Vec3 of a pointer vector (begin 0x88, end 0x8c), or a static default vector.
 extern const float g_initValue;                       // 0xf1b18c
 struct Vec3 {

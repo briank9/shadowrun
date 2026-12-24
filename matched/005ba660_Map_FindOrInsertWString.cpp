@@ -1,5 +1,7 @@
 // STATUS: MATCH (real VS2005 map<WS,T>::operator[]; T={float; WS2} with ctor 0x5f5eb0; WS2 copy uses a named long* r for the lea)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the entry of a text key in a sorted tree, or creates an empty one.
+// NAME: TextTree_FindOrCreate_005ba660
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

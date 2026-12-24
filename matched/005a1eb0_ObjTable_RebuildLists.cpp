@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Links the areas of a mission to the areas next to them, which the files give by name.
+// NAME: gaia::gaiaMission::LinkAreas
 #define _SECURE_SCL 0
 #include <string.h>
 #pragma intrinsic(wcscmp)

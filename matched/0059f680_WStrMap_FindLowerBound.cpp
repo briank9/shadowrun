@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds an entry of a sorted tree by its text key.
+// NAME: TextTree_Find_0059f680
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

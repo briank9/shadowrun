@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Destroys the mission script action for console commands and frees its memory if asked to.
+// NAME: gaia::Action_Console::DeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*) throw();
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();

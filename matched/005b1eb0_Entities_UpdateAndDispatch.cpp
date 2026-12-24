@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Notes the places of all players and objects that a script checks against an area, or only of the active ones.
+// NAME: gaia::Condition_IsWithin::NoteObjects
 #define _SECURE_SCL 0
 #include <xutility>
 struct Ent;

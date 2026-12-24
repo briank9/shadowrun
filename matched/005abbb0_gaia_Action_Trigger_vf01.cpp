@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script action that switches a trigger.
+// NAME: gaia::Action_Trigger::Load
 // Anim::AnimTransHolderState::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the 1-byte field at +0x58 through slot 6.
 extern int g_table;                                    // DAT_012779b8

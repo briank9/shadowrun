@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Saves the settings of the mission script condition about whether something is there.
+// NAME: gaia::Condition_Exist::Save
 // gaia::Condition_Exist::vf02(sink, info): base Condition::vf02(sink, info) first; if info->field_0c <= 0, call the
 // sink's virtual slot 7 twice, with (&field_68, 1) and (&field_69, 1).
 struct Sink {

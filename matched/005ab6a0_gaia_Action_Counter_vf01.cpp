@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script action that calculates.
+// NAME: gaia::Action_Counter::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Finds the note about a watched object and brings its place up to date, or makes a new note.
+// NAME: gaia::Condition_OnScreen::UpdateEntry
 // Owner::ctor_dtor (0x5b04c0): finds the item whose handle resolves to param_2 (or the first item whose handle is
 // dead) in the owner's item vector, refreshes it from the 12-float transform; otherwise allocates a new 0x50-byte
 // item (throws bad_alloc on failure), constructs it and push_backs it.

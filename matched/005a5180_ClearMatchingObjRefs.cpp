@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives back the firing places of a squad that a character has reserved.
+// NAME: gaia::Squad::ReleaseFiringPlaces
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

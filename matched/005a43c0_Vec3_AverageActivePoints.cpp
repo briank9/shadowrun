@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the average position of the living members of a squad.
+// NAME: gaia::Squad::GetAveragePosition
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;
