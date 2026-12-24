@@ -1,5 +1,7 @@
 // STATUS: 99.0% (all code right; one product of the vertex transform has its operands loaded the other way round, and one temporary sits in the next stack slot)
 // NOTE: the if/else pairs with two identical arms make no code; the reads in their conditions only change stack slot weights.
+// NAME: hkSphereTriangleAgent static closest-point query
+// DOES: [Physics] Finds the closest point between a sphere and a triangle and hands it to the point collector when it lies within the collision tolerance.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

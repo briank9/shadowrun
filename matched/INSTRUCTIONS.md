@@ -4033,3 +4033,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - An effect launch written inline -> `(new Event(...))->Launch(t, a, b)` with target, colour and Post calls inside the helper (00877820, 00878970).
 - Heap load and pointer swapped in a string release -> different release forms (string classes) per loop (0059b960).
 - OPEN: matched/scratch/hard_mid/notes.md.
+
+## LESSONS: HAVOK, EXACT HELPER SHAPE (Dec 24; 00a52e30 74.3, 00aff680 98.3 -> 100%, no filler; 00a66730 64.5 -> 99.3, 00b2b8c0 99.8%)
+- x87 order wrong in many places -> one plain `hkVector4`, all helpers `__forceinline`, `hkSimdReal` as a typedef of float, helpers nested as in the original. Only the number of local symbols modulo 32 matters; rows that no pad count moves mean the structure is wrong (tools knob.py, padscan.py, phase.py in matched/scratch/hard_x87c).
+- Interpolation helpers are member functions that use getters, not free functions that take the struct by reference (00b3f820, 00b3fb80).
+- Havok timer: one shared "Et" stamp -> in the destructor of a scope object (00a52e30); a copy at each return -> written before each `return` (00a66730). check.py gave 100% with the wrong timer string; only constcheck.py caught it.
+- Transform into an output record -> write through `hkContactPoint& pc = point.m_contact;`, read the input through references and then copy it, `const hkVector4& tr = t.getTranslation();` (00aff680).
+- 00b3f500 matches with this class without its filler (still to be replaced).

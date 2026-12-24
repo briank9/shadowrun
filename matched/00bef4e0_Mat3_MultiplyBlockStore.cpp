@@ -1,4 +1,5 @@
 // STATUS: 98.4% lin.y self-assign + 5 dummy refs in setMul4(s,b) + 1 dummy ref at outer loop top; left: loop-head copy eax vs ecx (mov [esp+18]), aa.x x87 operand order (fixing it via Pad(a.x)/i!=3 flips 2-4 others)
+// NOTE: the unused references (dh2_, dp0_) and the Pad() block make no code of their own; they only change x87 operand order.
 // DOES: [Physics] Fills one 3x3 part of the four blocks of a 6x6 matrix from pairs of constraint rows, weighted by the inverse masses of a body.
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
