@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty pipe for voice chat.
+// NAME: Netlib::VoiceDataPipe::VoiceDataPipe
 namespace Netlib {
 struct VoiceDataPipe {
     VoiceDataPipe();

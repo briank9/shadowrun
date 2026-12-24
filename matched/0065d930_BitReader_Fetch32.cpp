@@ -1,6 +1,8 @@
 // FUNCTION: 0x0065d930
 // STATUS: MATCH (64-bit shift from lo|hi<<32, /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Network] Reads a 32-bit number from a message.
+// NAME: Netlib::Bitstream::Read32
 
 struct BitReader {
     int pad0[2];

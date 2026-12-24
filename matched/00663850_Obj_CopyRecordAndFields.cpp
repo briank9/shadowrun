@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the address to which a packet goes.
+// NAME: Netlib::Packet::SetDestination
 struct Table {
     void CopyEntry64(int src, void* dst);
 };

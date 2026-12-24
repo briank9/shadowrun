@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Core] Creates a clock, on request as a part of another clock.
+// NAME: Generic::Clock::Clock
 struct Clock {
   virtual ~Clock();
   Clock* parent;

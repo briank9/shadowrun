@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a machine is in the table of known machines.
+// NAME: Netlib::MachineTable::Contains
 struct Key { unsigned pad[0x11]; unsigned a, b, c; };
 struct Table {
   unsigned count;

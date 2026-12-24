@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Applies the bandwidth setting (unlimited, adaptive or fixed) and the send rate.
+// NAME: Net_ApplyBandwidthSettings
 void NetLock_Enter();            // 0x631550
 void Network_CheckLockHoldTime(); // 0x631560
 struct NetLock {

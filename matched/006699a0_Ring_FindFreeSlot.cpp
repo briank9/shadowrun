@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether any message piece still waits to be sent.
+// NAME: Netlib::OutboundFragmentQueue::HasWaiting
 struct Slot {
   char pad_0[0x30];
   int a;

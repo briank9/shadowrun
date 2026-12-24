@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the number that tells the kind of a message.
+// NAME: Netlib::Message::Serialize
 struct Net_Param {
   int f0;
   int f4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes a network message that carries a message of the game.
+// NAME: PCNetwork::WrapperMessage::Serialize
 struct AllocDesc { int x; };
 extern AllocDesc g_wrapDesc;
 void* operator new[](unsigned int bytes, AllocDesc& d);

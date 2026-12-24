@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Network] Reads the next 32-bit number of a message without moving on.
+// NAME: Netlib::Bitstream::Peek32
 struct BitReader {
     char pad0[8];
     unsigned char* m_data;

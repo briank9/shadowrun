@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs up a kind of change of the shared network data and gives it the next number.
+// NAME: Netlib::TransactionRegistry::Register
 struct Entry {
   int field0;
   unsigned index;

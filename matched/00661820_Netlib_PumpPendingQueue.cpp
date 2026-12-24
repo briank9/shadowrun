@@ -2,6 +2,8 @@
 // FILLER: BAR((char)i) (a compiler barrier in both branches) emits no code, it only steers i into ebx; not from the original.
 // The __restrict pointers of the two address copies fix the order of loads and stores (byte and qword are both read before the first store).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Finds the notes for the network this machine is in, or creates them in place of the oldest, and saves changes.
+// NAME: Netlib::MachineStorageFile::Update
 #include <string.h>
 #pragma intrinsic(memcpy)
 extern "C" void _ReadWriteBarrier();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the record of the three files that LIVE stores for a user.
+// NAME: Netlib::UserStorage::UserStorage
 namespace Netlib {
 struct Id {
     unsigned lo, hi;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Destroys the input system.
+// NAME: PC::DInput::~DInput
 struct IInput {
     virtual long __stdcall QueryInterface(void*, void**) = 0;
     virtual unsigned __stdcall AddRef() = 0;

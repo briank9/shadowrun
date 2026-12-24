@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a machine in the list of addresses.
+// NAME: AddressList_Find
 // List_FindMatchingPeer: walks the peer list (first at +0xbc, sentinel at this+0xc4, next link at node+0xbc)
 // for a node equal to the key (key's wildcard flag -> node's flag, else 6-byte id compare; then two dwords).
 int __cdecl Mem_CompareBytesN_00636b90(const void* a, const void* b, unsigned n);

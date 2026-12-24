@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Sets the vibration of an older controller.
+// NAME: PC::DXController::SetVibration
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(fabs)

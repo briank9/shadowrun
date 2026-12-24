@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Loads the notes about hosted matches when the file of the user is there, and saves them after changes.
+// NAME: Netlib::HostingHistory::Update
 // FILLER: J_ (x ? x : x) on the slot address makes no code; it keeps the flag test and the slot address apart.
 // FUNCTION: 00662c00
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

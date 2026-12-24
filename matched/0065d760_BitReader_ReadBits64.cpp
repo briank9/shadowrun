@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a number of up to 64 bits from a message.
+// NAME: Netlib::Bitstream::ReadBits64
 struct Bitstream {
   char pad_0[8];
   unsigned char* buf;      // +0x08

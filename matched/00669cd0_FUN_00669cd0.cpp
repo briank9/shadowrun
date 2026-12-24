@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the store of all outgoing message pieces.
+// NAME: Netlib::OutboundFragmentPool::OutboundFragmentPool
 struct Ent40 {
     char pad_0[0x2c];
     unsigned char flag2c;

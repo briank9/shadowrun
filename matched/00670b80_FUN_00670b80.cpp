@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Network] Creates the store of all incoming message pieces.
+// NAME: Netlib::InboundFragmentPool::InboundFragmentPool
 struct Node {
     char pad[0x2c];
     unsigned char m_flag;

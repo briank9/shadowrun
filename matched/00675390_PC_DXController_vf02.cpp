@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reads the state of an older controller.
+// NAME: PC::DXController::Update
 #include <string.h>
 
 struct Device {

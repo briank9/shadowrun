@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Loads the list of earlier bandwidth tests once the store is open, and saves it after changes.
+// NAME: Netlib::BandwidthHistory::Update
 struct Bits { char a; char b; };
 extern char g_enabled;
 extern Bits g_bits;

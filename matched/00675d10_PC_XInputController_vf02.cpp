@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reads the state of an Xbox controller, and keeps the screen saver away while it is used.
+// NAME: PC::XInputController::Update
 struct XInputState {
     unsigned packet;
     unsigned short buttons;

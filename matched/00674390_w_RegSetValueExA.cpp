@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a number into the Windows registry.
+// NAME: RegistryKey::WriteDword
 extern "C" __declspec(dllimport) long __stdcall RegSetValueExA(void* hkey, const char* name, unsigned reserved,
                                                              unsigned type, const unsigned char* data, unsigned cb);
 

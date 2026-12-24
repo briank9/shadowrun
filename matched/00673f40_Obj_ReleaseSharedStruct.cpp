@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of a shared Windows COM text and frees it after the last use.
+// NAME: ComText_Release
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) void __stdcall Ordinal_6(void*);
 extern void* g_heap;

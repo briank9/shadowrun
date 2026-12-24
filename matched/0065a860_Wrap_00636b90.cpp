@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the machine with a given address in a session.
+// NAME: Netlib::ClientList::FindByAddress
 int __cdecl Mem_CompareBytesN_00636b90(const void* a, const void* b, unsigned n);
 
 struct Peer {

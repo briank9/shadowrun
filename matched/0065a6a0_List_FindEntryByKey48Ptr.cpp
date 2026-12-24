@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the machine with a given connection id in a session.
+// NAME: Netlib::ClientList::FindById
 struct Moniker { char name[0x48]; };
 struct Id {
     unsigned first, second;

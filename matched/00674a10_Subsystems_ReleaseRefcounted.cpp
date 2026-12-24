@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Shuts the basic parts of the engine down when their last user lets go.
+// NAME: EngineBasics_Release
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern int g_refCount;
 extern void* g_handle;

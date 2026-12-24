@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a group of 18 connections that share one network port.
+// NAME: Netlib::Trunk::Trunk
 struct Obj;
 struct Elem {
     char pad_0[0x4c];

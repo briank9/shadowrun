@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that a sent packet was lost: its content is sent again, and the bandwidth is lowered when that happens often.
+// NAME: Netlib::Conduit::OnPacketLost
 struct CS { void Enter(); void Leave(); };
 CS* GetCS();
 struct LogCfg { char pad[0x20c]; int level; };

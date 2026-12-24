@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00679c10
+// DOES: [Network] Stops the search for matches in the network.
+// NAME: PCNetwork::PCNetworkManager::StopSessionSearch
 struct LogObj {
   char pad_0[9];
   char f9;

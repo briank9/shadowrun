@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number into a message with a given number of bits.
+// NAME: Netlib::Bitstream::WriteBits32
 namespace Netlib {
 struct Bitstream {
   virtual void v00();

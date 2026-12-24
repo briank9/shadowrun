@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills an outgoing packet with waiting message pieces as long as there is room.
+// NAME: Netlib::OutboundFragmentQueue::WriteFragments
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

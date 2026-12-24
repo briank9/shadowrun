@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: Tn(x) = x ? x : x is a no-code knob: it keeps the parameter and the doubled index in their own registers.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
+// DOES: [Input] Stores the position of a stick axis of an older controller.
+// NAME: PC::DXController::SetAxis
 #include <iso646.h>
 extern "C" double g_off;
 extern "C" double g_div;

@@ -2,6 +2,8 @@
 // BitWriter_WriteBits: ORs a 16-bit value into the bit buffer at the current bit position, unless the
 // remaining space is too small; then sets the overflow flag (byte +0x31) and only advances on success.
 // FLAGS: /O2 /Gy
+// DOES: [Network] Writes a 16-bit number into a message with a given number of bits.
+// NAME: Netlib::Bitstream::WriteBits16
 struct BitWriter {
   char pad_0[8];
   unsigned int* buf;        // +0x08

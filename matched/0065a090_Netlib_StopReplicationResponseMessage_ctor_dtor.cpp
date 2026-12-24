@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Confirms the wish of a machine to stop the sending of the shared game state.
+// NAME: Netlib::DyconetClient::HandleStopReplicationRequest
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);
 struct LogCfg { char pad_0[0x20c]; int level; };

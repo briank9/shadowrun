@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a line of the network log into the event log in memory.
+// NAME: ShadowrunLogger::Log
 // WS by-value param of a __forceinline wrapper lands in the dead arg slot.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

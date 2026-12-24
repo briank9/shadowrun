@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00658e60)
+// DOES: [Network] Finds the entry for a number in the list of the kinds of changes, or creates it.
+// NAME: Netlib::TransactionRegistry::FindOrCreate
 struct Entry {
   int field0;
   unsigned index;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Saves a screenshot.
+// NAME: PC::Rasterizer::SaveScreenshot
 struct Rect;
 struct Surface {
     virtual void __stdcall QueryInterface();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Gives the name of a machine for the log, or its address when it is not known.
+// NAME: Netlib::MachineTable::GetName
 struct Key {
   virtual void Init();
   char name[1];

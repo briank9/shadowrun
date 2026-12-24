@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the next 16-bit number of a message without moving on.
+// NAME: Netlib::Bitstream::Peek16
 // Peek-style 16-bit read: the original adds 16 to the position inside the read branch and subtracts it again on the
 // shared exit test, so the net position change is zero (out receives the 16 bits at pos).
 struct BitReader {

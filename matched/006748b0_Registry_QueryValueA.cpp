@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a block of raw data from the Windows registry.
+// NAME: RegistryKey::ReadBinary
 typedef unsigned long DWORD;
 typedef long LONG;
 typedef struct HKEY__* HKEY;

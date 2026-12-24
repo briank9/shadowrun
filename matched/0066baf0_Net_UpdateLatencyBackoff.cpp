@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Changes the rating of a connection (good, high delay, loss and so on) and sets new limits for the delay.
+// NAME: Netlib::Conduit::SetBandwidthState
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

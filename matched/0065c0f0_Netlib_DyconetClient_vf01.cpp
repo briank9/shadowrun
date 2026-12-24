@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a machine of a session and frees it when asked to.
+// NAME: Netlib::DyconetClient::DeletingDestructor
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();

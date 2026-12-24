@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sends the waiting match results of the players to LIVE for their skill values, one after the other.
+// NAME: Netlib::StatisticsWriter::Update
 struct CS { void Enter(); void Leave(); };
 CS* GetCS();
 struct LogCfg { char pad[0x20c]; int level; };

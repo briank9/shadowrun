@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty state of a session: no users, no machines, no host.
+// NAME: Netlib::DyconetHiveState::DyconetHiveState
 // Netlib::UserIdentifier::ctor_dtor (0065c550): object (vtable 0xf37590) with a two-sentinel list of UserIdentifier
 // nodes at +8, a NetworkAddress member at +0xd0 (ctor 0x65ba80) and two more address members; returns this.
 extern void* vt_Obj_f37590;              // 0xf37590

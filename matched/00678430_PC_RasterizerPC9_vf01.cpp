@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Shuts the Direct3D 9 drawing object down.
+// NAME: PC::RasterizerPC9::Shutdown
 // FUNCTION: 00678430 ?vf01@RasterizerPC9@PC@@QAEXXZ
 void* __cdecl memset(void*, int, unsigned int);
 struct IObj { virtual void __stdcall s0(); virtual void __stdcall s1(); virtual void __stdcall s2(); };

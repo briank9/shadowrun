@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Builds the name of a machine for the log.
+// NAME: Netlib::DyconetClient::BuildName
 int __cdecl w__vsnprintf_s(void* buf, const char* fmt, ...);
 
 struct DycFlagHolder {

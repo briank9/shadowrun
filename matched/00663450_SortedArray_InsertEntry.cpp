@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Puts a delayed packet into its place in the simulation of a bad connection, by the time it is due.
+// NAME: Netlib::SocketSimulation::Insert
 extern void moveEntries(void*, const void*, unsigned);
 struct Entry { int value, pad; struct Pair {
         unsigned key;

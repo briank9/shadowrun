@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Collects everything that a new machine must know about the session.
+// NAME: Netlib::DyconetHiveState::GetFullState
 struct Inner {
   virtual void v0();
   virtual void v1();

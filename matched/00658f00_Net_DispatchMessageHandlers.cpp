@@ -1,4 +1,6 @@
 // STATUS: MATCH (message list serializer: factory lookup in global key map + intrusive list append)
+// DOES: [Network] Reads or writes a message with a row of changes of the shared network data.
+// NAME: Netlib::ReplicationMessage::Serialize
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;

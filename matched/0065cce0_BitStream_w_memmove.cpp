@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads whole bytes from a message at a byte border.
+// NAME: Netlib::Bitstream::ReadAlignedBytes
 // BitStream::w_memmove(dst, n) (thiscall, ret 8): bits = 8*n; sets the overrun flag at +0x31 when end - pos < bits
 // (unsigned); otherwise memmove(dst, data + pos/8, n) and pos += bits.
 #include <string.h>

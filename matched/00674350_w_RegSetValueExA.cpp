@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a block of raw data into the Windows registry.
+// NAME: RegistryKey::WriteBinary
 extern "C" __declspec(dllimport) long __stdcall RegSetValueExA(void* hKey, const char* name, unsigned reserved, unsigned type, const unsigned char* data, unsigned cb);
 
 struct RegWriter {

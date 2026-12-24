@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes a received packet, notes where it came from and puts it into the queue.
+// NAME: Netlib::Sprocket::OnReceive
 // FILLER: no-code knobs for dead stores the original keeps: struct s (host copy next to the escaping timestamp buffer) and the volatile pv for the port
 // Incoming packet path on the manager containing the PortAddress at +0xa800.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

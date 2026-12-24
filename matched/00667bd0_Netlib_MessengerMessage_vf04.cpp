@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the head of a single message; when reading it notes the address of the sender.
+// NAME: Netlib::MessengerMessage::Serialize
 namespace Netlib {
 struct Fields {
   unsigned a, b, c, d;

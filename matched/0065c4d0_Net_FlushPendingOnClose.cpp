@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the changes of the shared network data that the host has sent, as additions or as a whole new state.
+// NAME: Netlib::DyconetClient::ApplyReplication
 struct Node { int value; Node* next; };
 struct Pending {
     char pad[0x10];

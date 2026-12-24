@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Creates four Xbox controllers plus keyboard and mouse; looks for older controllers only when no Xbox controller is there.
+// NAME: PC::DInput::CreateControllers
 // PC input manager: create 4 XInputControllers + keyboard/mouse; class op new throws bad_alloc, Array<T>::Resize inline
 namespace std {
 class exception {

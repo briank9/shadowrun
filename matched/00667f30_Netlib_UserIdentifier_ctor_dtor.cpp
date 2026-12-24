@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty list of match results that wait to be sent to LIVE.
+// NAME: Netlib::StatisticsWriter::Queue_Construct
 // NOTE: the sentinel identifier is set twice; the first stores are removed by cl but make it keep 0x80000000 in a register.
 namespace Netlib {
 struct Moniker {

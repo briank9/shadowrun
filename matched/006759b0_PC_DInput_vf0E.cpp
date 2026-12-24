@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reads all input devices once per frame.
+// NAME: PC::DInput::Update
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow();
 void Input_UpdateCursorClip(int);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Closes all connections of a port.
+// NAME: Netlib::Trunk::Close
 struct Reason {
     int value;
     Reason(int r) : value(r) {}

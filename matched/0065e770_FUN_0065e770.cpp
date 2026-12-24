@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Removes a user from a list by the LIVE id.
+// NAME: UserList_Remove
 struct MemTag {
     int id;
     MemTag(int v) : id(v) {}

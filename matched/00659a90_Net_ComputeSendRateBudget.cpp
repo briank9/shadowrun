@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Rates how well a machine suits as the host for the bandwidth needed.
+// NAME: Netlib::DyconetClient::ComputeHostRating
 struct RateVal { unsigned lo; unsigned hi; };
 
 struct NetConn {

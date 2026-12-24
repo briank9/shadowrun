@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts the bandwidth control of a connection with a given bandwidth.
+// NAME: Netlib::Conduit::StartBandwidthControl
 struct Level {
   int value;
   Level(int n) : value(n) {}

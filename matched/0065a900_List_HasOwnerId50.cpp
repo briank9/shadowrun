@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a number is already given to a user of the session.
+// NAME: Netlib::DyconetHiveState::IsUserIndexUsed
 struct OwnerObj {
     char pad_0[0x50];
     int id50;

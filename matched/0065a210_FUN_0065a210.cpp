@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills a list entry with an empty address, and the entries before and after it.
+// NAME: AddressNode_Init
 extern void* vt_0xf0cc48;
 extern void* vt_0xf0cc40;
 struct Ctor65A210 {

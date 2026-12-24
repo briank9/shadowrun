@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stops the search for matches in the network and forgets the matches found.
+// NAME: PCNetwork::PCNetworkManager::ClearSessionSearch
 struct LogObj {
   char pad_0[9];
   char f9;

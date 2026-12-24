@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes the result of a bandwidth test and works out the middle one of the last 20.
+// NAME: BandwidthResults_Add
 typedef long long __time64_t;
 __time64_t* w__time64(__time64_t* p);            // 0x66a3b0
 

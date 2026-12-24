@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a packet has no further message piece, or no room for one.
+// NAME: Netlib::FragmentSerializer::IsAtEnd
 struct Stream {
     int pad0;
     int mode;

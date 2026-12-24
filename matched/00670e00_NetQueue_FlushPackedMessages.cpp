@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts the pieces of the next complete message together and reads the message.
+// NAME: Netlib::InboundFragmentQueue::TakeNextMessage
 // FILLER: J_ value joins on two log arguments are a no-code knob (the original loads them before the inline Name() call)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0

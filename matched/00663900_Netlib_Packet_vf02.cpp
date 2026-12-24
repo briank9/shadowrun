@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the head of a packet: check mark, time of sending and number.
+// NAME: Netlib::Packet::ReadHeader
 namespace Netlib {
 struct Address { char data[16]; };
 struct Packet {

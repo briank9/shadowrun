@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the picture on the screen into a texture and clears the screen on request.
+// NAME: PC::Rasterizer::CopyScreenToTexture
 __forceinline float Pad(float a) { float q = a; return q; }
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Unk {

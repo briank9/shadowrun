@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sends the packets that are due on all connections of a port.
+// NAME: Netlib::Trunk::SendPackets
 struct Tag {
     int value;
     Tag(int v) : value(v) {}

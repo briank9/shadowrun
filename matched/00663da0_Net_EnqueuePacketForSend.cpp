@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a packet into the queue for sending, or marks it as sent at once.
+// NAME: Netlib::Sprocket::Send
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 void __stdcall Ordinal_31(int h);                // 0xbbb48e

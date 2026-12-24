@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts writing a message, or goes on with one that has been read.
+// NAME: Netlib::Bitstream::BeginWrite
 extern "C" void* Mem_Fill(void* p, int v, unsigned n);
 
 namespace Netlib {

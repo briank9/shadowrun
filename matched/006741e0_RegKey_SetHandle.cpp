@@ -2,6 +2,8 @@
 // RegKey_SetHandle: thiscall (ret 4). Flushes the old key when the flag at +0x14 is set (status to +4), closes the
 // old handle when +8 is set, then stores the new handle at +0.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Data] Takes over another registry key and closes the old one.
+// NAME: RegistryKey::Attach
 __declspec(dllimport) long __stdcall RegFlushKey(void* key);
 __declspec(dllimport) long __stdcall RegCloseKey(void* key);
 

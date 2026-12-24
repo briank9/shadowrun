@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Moves the packets of a network port through the simulation of a bad connection.
+// NAME: Netlib::Sprocket::UpdateSimulation
 struct Raw { unsigned lo; int hi; };
 struct Tm64 { unsigned lo; int hi; Tm64& operator=(const Raw& o){ lo=o.lo; hi=o.hi; return *this; } };
 Raw* __cdecl w_timeGetTime(Raw* out);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets up an empty list of the users in a session.
+// NAME: Netlib::UserList::UserList
 // Ctor of an outer object with an embedded sub-object at +0x60. Stores in asm order: the int/byte data, then the vptr
 // (g_vt, shared table), the pointer to the sub-object, then the sub-object's own data, vptr, and back pointer.
 extern void* g_vt_65a1d0[];

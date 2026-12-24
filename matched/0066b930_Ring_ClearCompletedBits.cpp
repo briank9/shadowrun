@@ -1,4 +1,6 @@
 // STATUS: MATCH - unneeded volatile removed
+// DOES: [Network] Moves the start of the list of awaited packets on, past those that have arrived.
+// NAME: Netlib::AckWindow::Advance
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 struct Ring {
   unsigned __int64 limit;   // +0

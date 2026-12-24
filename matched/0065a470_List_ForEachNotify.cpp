@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Throws away the recorded changes and carries out a whole list of new ones instead.
+// NAME: Netlib::Hive::ReplaceTransactions
 struct Queue;
 struct Listener {
   virtual void v0(); virtual void v1();

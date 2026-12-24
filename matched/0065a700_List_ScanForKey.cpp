@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a session has a machine with a given number.
+// NAME: Netlib::ClientList::ContainsIndex
 struct Key { unsigned id; };
 struct Name { char name[0x44]; };
 struct Identifier : Name, Key {};

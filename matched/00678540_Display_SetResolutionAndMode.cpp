@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Changes the resolution or switches between window and full screen; takes the nearest mode the screen can show.
+// NAME: PC::RasterizerPC9::SetDisplayMode
 #include <stdlib.h>
 
 struct DisplayMode {

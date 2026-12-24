@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the next complete message out of a pipe, and stops the connection when the pipe has been stopped.
+// NAME: Netlib::MessagePipe::TakeNext
 // Msg_TakeNextLogged (0x66ac20): MessagePipe::TakeNext. When the pipe is stopped, log it and stop the conduit
 // (Tag 7) and return 0; otherwise take the next message from the queue and log "message received".
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0

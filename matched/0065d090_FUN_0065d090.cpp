@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether any bit in a range of a message is set.
+// NAME: Netlib::Bitstream::AnyBitSet
 extern "C" unsigned char __cdecl FUN_00636c20(const unsigned char* p, unsigned int count);
 
 struct BitSrc {

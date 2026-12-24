@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the head of a packet, with room for the time of sending.
+// NAME: Netlib::Packet::WriteHeader
 extern int dword_1540210, dword_1540218;
 
 namespace Netlib {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Stops the vibration of one controller.
+// NAME: PC::DInput::StopVibration
 struct DInputItem {
     virtual void v0();
     virtual void v1();

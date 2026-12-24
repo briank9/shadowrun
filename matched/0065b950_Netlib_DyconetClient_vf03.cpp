@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the changes that tell a new machine everything about this one.
+// NAME: Netlib::DyconetClient::GetFullState
 struct Addr;
 struct V4 { int v; };
 struct S8 { int a, b; };

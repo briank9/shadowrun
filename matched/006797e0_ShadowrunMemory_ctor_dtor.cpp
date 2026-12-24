@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Creates the memory manager of the network code.
+// NAME: ShadowrunMemory::ShadowrunMemory
 struct MemSlot {
     unsigned a : 15;
     unsigned b : 1;

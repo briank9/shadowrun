@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the result of a player that waits to be sent to LIVE.
+// NAME: Netlib::StatisticsWriter::Entry_CopyConstruct
 struct Name { char bytes[0x40]; };
 struct Named {
     virtual void format();

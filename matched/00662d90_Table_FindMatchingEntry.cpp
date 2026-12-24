@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a machine by its address in the table of known machines.
+// NAME: Netlib::MachineTable::Find
 struct Identifier {
     char name[0x44];
     unsigned type;

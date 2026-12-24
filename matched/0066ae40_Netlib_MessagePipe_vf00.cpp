@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Builds the name of a pipe for the log.
+// NAME: Netlib::MessagePipe::BuildName
 void w__vsnprintf_s(void* dst, const char* fmt, const char* a, int b);
 
 namespace Netlib {

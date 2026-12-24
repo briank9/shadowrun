@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out the share of successes among the noted bandwidth tests that say something about a given rate.
+// NAME: Netlib::BandwidthHistory::GetSuccessRatio
 struct Entry {
     unsigned value;
     bool hit;

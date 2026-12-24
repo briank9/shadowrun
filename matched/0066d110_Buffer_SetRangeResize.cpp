@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the range of the received packet numbers.
+// NAME: Netlib::AckWindow::SetRange
 typedef unsigned __int64 u64;
 // 32-bit sequence number stored in 64 bits (bit 63 = "not set").
 struct Number {

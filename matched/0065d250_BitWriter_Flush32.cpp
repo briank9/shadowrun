@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a 32-bit number into a message.
+// NAME: Netlib::Bitstream::Write32_0065d250
 struct BitWriter {
     char pad_0[8];
     char* buf;

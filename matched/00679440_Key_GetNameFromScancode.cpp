@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Returns the name of a key in the language of the keyboard.
 extern "C" __declspec(dllimport) int __stdcall GetKeyNameTextW(long lParam, wchar_t* buf, int n);
 int __cdecl Input_GetKeyboardKind(void);         // 0x679300
 

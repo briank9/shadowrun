@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Compares the failed bandwidth tests up to a given rate with the number of successful ones.
+// NAME: Netlib::BandwidthHistory::GetFailureRatio
 struct Entry {
   char pad[8];
   unsigned value;

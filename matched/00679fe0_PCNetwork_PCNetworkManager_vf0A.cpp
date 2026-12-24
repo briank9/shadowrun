@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs the network code once per frame.
+// NAME: PCNetwork::PCNetworkManager::Update
 struct Svc {
   void Setup();
   void Check();

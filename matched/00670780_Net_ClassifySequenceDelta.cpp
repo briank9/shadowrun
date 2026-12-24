@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out how many bits a message piece needs in a packet.
+// NAME: Netlib::FragmentSerializer::GetSize
 struct Sequence {
     unsigned number;
     bool valid;

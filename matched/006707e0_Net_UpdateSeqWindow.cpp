@@ -1,4 +1,6 @@
 // STATUS: MATCH (was 99.4%): per-branch ReadBits/WriteBits with J_ on the WriteBits address (two-stage hoist gives push n first), J_(g_fragLog), named Stream* t after the bits call
+// DOES: [Network] Writes a message piece into a packet or reads it from there.
+// NAME: Netlib::FragmentSerializer::Serialize
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 006707e0
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0

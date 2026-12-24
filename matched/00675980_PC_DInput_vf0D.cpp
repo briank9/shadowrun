@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Lets go of all input devices.
+// NAME: PC::DInput::UnacquireAll
 struct Item {
     virtual void s0();
     virtual void s1();

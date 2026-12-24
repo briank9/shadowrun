@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a 64-bit number into a message.
+// NAME: Netlib::Bitstream::Write64
 // Bitstream::WriteU64: writes a 64-bit value as two 32-bit words (low first); mirror of ReadU64 (0065d3a0).
 
 struct U64Bits { unsigned __int64 lo : 32; unsigned __int64 hi : 32; };

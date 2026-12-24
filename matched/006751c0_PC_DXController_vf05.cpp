@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Lets go of an older controller and clears its values.
+// NAME: PC::DXController::Unacquire
 struct InputDevice {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

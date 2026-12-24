@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a closed connection to a machine.
+// NAME: Netlib::Conduit::Conduit
 #include <string.h>
 #include <intrin.h>
 template<class T> inline T Tn(T x) { return x ? x : x; }

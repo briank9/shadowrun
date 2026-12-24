@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Resets the counters of a traffic measurement.
+// NAME: Netlib::TrafficStatistics::Reset
 void* w_memset(void*, int, unsigned);
 
 struct StateBlock {

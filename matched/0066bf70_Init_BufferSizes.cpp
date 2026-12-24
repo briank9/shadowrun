@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Ends the bandwidth control of a connection and goes back to full-size packets.
+// NAME: Netlib::Conduit::StopBandwidthControl
 int FUN_006632f0();
 int Const_Return0x2C();
 

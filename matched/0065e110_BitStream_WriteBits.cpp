@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes any number of bits from memory into a message.
+// NAME: Netlib::Bitstream::WriteBitBlock
 struct BitStream {
   char pad_0[8];
   unsigned char* data;

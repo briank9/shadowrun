@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the arrived pieces of a packet and lets every complete message do its work.
+// NAME: Netlib::MessagePipe::Receive
 struct Task {
     virtual void v0();
     virtual void v1();

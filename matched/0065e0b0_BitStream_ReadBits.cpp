@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads any number of bits from a message into memory.
+// NAME: Netlib::Bitstream::ReadBitBlock
 struct BitStream {
     char reserved[8];
     unsigned char* data;

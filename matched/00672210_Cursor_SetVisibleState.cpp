@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Shows or hides the mouse pointer.
+// NAME: Cursor_SetVisible
 #include <windows.h>
 
 struct CursorState {

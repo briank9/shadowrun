@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Takes the next due packet out of the simulation of a bad connection.
+// NAME: Netlib::SocketSimulation::Pop
 // stores through a __restrict copy of this: the original loads g_simLog before them (no alias with the global).
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

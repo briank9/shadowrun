@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a text with its length from a message.
+// NAME: Netlib::Bitstream::ReadString
 struct String {
     unsigned size;
     char* data;

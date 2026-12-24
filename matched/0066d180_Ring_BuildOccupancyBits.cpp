@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Packs into bits which of the last packets have arrived, for the answer to the other machine.
+// NAME: Netlib::AckWindow::GetBits
 typedef unsigned __int64 u64;
 extern void* w_memset(void*, int, unsigned);
 // 32-bit sequence number stored in 64 bits (bit 63 = "not set").

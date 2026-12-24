@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reacts to window messages about focus, screen saver and mouse position.
+// NAME: Input_HandleWindowMessage
 struct tagPOINT { long x; long y; };
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(tagPOINT* p);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Takes hold of all input devices while the game window is in front.
+// NAME: PC::DInput::AcquireAll
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow();
 struct DInput {
     char pad0[0x2c];

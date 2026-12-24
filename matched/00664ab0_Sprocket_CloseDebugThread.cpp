@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Closes a network port: ends its thread and throws the waiting packets away.
+// NAME: Netlib::Sprocket::Close
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);

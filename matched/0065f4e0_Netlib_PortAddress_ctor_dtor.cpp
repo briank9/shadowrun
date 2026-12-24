@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty network packet with its own memory.
+// NAME: Netlib::Packet::Packet
 void* w_memset(void* p, int v, unsigned n);
 struct Bitstream {
  Bitstream(int a, int b, int c);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads the end mark after the message pieces of a packet.
+// NAME: Netlib::FragmentSerializer::End
 struct Stream {
     int pad_0;
     int mode;

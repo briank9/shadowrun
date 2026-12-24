@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Returns the name of a key.
+// NAME: PC::DInput::GetKeyName
 extern int g_keyCount;           // 0x10fcee8
 extern int g_keyScancodes[];     // 0x193daa0
 

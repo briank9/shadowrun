@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Takes hold of keyboard and mouse.
+// NAME: PC::KeyboardMouseInputController::Acquire
 struct Device {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6();

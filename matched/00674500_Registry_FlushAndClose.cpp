@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Closes a key of the Windows registry.
+// NAME: RegistryKey::~RegistryKey
 extern "C" __declspec(dllimport) long __stdcall RegFlushKey(void*);
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void*);
 extern void* g_heap;

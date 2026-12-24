@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stops both queues of a message pipe.
+// NAME: Netlib::MessagePipe::Stop
 struct Sub1_0066a600 {
   void Singleton_EnsureOutboundQueue(int n);
 };

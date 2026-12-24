@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds the bits that each part of a message took to the traffic statistics.
+// NAME: Netlib::Bitstream::AddBitUsage
 struct Netlib {
   char pad00[0x18];
   unsigned total;

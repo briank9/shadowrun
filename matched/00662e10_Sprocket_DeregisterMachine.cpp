@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: Tn (x ? x : x) emits no code, it only makes the first test of count load it into a register
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Gives up one use of a machine in the table of known machines and removes it after the last.
+// NAME: Netlib::MachineTable::Deregister
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 // Sprocket machine table: drop a reference; when it reaches 0, shift the later entries down.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes to the log which parts of a message took how many bits.
+// NAME: Netlib::Bitstream::LogBitUsage
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

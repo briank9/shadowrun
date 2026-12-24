@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts the search for matches in the network.
+// NAME: PCNetwork::PCNetworkManager::StartSessionSearch
 struct LogObj {
   char pad_0[9];
   char f9;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Reports the error that a list has become too long.
+// NAME: Array20_ThrowTooLong_00672460
 // std::vector/deque<T>::_Xlen(): throw length_error("vector<T> too long").
 struct StdString {
   int pad_0[7];

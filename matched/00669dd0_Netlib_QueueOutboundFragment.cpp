@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE
+// DOES: [Network] Adds a message piece to the queue for sending.
+// NAME: Netlib::OutboundFragmentQueue::Add
 #include <algorithm>
 #include <intrin.h>
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts the time of sending into a finished packet.
+// NAME: Netlib::Packet::WriteSendTime
 struct Pair { unsigned first, second; };
 struct Object {
     virtual void f0();

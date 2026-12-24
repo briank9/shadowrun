@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty network message for a message of the game, before it is read.
+// NAME: PCNetwork::WrapperMessage::WrapperMessage_Receive
 namespace Netlib {
 struct Base {
     virtual ~Base();

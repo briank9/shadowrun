@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the user with a given number in a session.
+// NAME: Netlib::DyconetHiveState::FindUserByIndex
 struct Key { unsigned id; };
 struct Name { char name[0x44]; };
 struct Identifier : Name, Key {};

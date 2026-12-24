@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes the data of a sent packet in a ring with room for 128.
+// NAME: Netlib::PacketRing::Push
 struct Counter {
     unsigned lo;
     volatile unsigned hi;

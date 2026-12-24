@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Makes the buffer for reading registry values larger.
+// NAME: RegistryKey::GrowBuffer
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*);
 void* Allocate(unsigned bytes);

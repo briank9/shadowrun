@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that a match with this machine as the host has ended well.
+// NAME: Netlib::HostingHistory::OnSessionEnded
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

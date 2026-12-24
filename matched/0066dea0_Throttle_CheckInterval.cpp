@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts a stopped connection again after a waiting time that depends on its state.
+// NAME: Netlib::Conduit::RetryStart
 typedef unsigned __int64 Time;
 extern void getTime(Time*);
 extern unsigned g_intervals[5];

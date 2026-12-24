@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Handles the window messages for pointer and input before Windows gets them.
+// NAME: Window_HandleInputAndCursor
 typedef long (__stdcall *WndProcFn)(void*, unsigned, unsigned, long);
 struct WndHook { WndProcFn fn; volatile int priority; };
 extern WndHook g_wndHook;

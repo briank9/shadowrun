@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out from the earlier tests which bandwidth this machine can send reliably, 64 kbps at least.
+// NAME: Netlib::BandwidthHistory::ComputeReliableBandwidth
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

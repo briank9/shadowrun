@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty list of all kinds of messages.
+// NAME: Netlib::MessageRegistry::MessageRegistry
 struct Head {
   int f0;
   int f4;

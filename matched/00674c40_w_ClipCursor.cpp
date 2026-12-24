@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Input] Enlarges the area in which the mouse may move to a new screen size.
+// NAME: PC::DInput::GrowClipArea
 __declspec(dllimport) int __stdcall ClipCursor(const void* rect);
 
 struct Cursor {

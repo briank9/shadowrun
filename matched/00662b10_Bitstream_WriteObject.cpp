@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes into the store how earlier matches with this machine as the host ended.
+// NAME: Netlib::HostingHistory::Write
 struct Bitstream {
     int pad_0[2];
     void* data;

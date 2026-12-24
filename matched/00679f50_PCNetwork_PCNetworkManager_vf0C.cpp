@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Keeps the network running for up to two seconds, so that the last messages still go out.
+// NAME: PCNetwork::PCNetworkManager::FlushBeforeExit
 struct Timer { double Now(); };
 extern Timer* g_timer;
 struct Network {

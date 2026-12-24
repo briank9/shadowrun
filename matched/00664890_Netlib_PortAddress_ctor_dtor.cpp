@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a network port with its queues for sending and receiving.
+// NAME: Netlib::Sprocket::Sprocket
 // The complete object is a network manager with a PortAddress member at 0xa800.
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char*, unsigned, const char*, unsigned);

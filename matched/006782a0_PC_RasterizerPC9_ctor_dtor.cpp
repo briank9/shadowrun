@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the Direct3D 9 drawing object.
+// NAME: PC::RasterizerPC9::RasterizerPC9
 namespace Elemental {
 struct RasterizerElemental {
   char pad_4[0x68];

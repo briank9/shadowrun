@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Resets the network manager after a game and gives up the search for matches.
+// NAME: PCNetwork::PCNetworkManager::Reset
 struct AdeptNetwork {
     char pad_0[0x18];
     void vf07(void);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Opens a key of the Windows registry or creates it.
+// NAME: RegistryKey::Open
 typedef void* HKEY;
 typedef long LONG;
 typedef unsigned long DWORD;

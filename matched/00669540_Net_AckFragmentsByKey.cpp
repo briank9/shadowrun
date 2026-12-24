@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Gives back the message pieces of a packet that has arrived at the other side.
+// NAME: Netlib::OutboundFragmentQueue::OnPacketAcknowledged
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __cdecl Wrap_FreeWithAllocator(void*);
 

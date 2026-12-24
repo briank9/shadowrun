@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Marks the message pieces of a lost packet so that they are sent again.
+// NAME: Netlib::OutboundFragmentQueue::OnPacketLost
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

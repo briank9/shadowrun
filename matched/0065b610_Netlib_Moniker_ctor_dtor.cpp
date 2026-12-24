@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a free number for a new user of the session, 32 at most.
+// NAME: Netlib::DyconetHiveState::NextUserIndex
 // Returns the next free UserIndex slot of the moniker into *out (explicit out pointer: the possible aliasing
 // keeps the base vptr store 0xf0afd4 that a by-value/RVO return drops).
 extern char NameBase_vftable;

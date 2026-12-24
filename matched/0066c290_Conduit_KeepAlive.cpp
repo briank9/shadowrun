@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Keeps a connection alive for a given time although no packets arrive.
+// NAME: Netlib::Conduit::KeepAlive
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

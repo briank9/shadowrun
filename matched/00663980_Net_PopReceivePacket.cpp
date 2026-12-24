@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the next packet out of the queue of received packets.
+// NAME: Netlib::Sprocket::PopReceived
 // out is __restrict: the original loads g_rqLog before the *out store (no alias with the global).
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

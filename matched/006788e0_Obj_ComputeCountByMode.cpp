@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the points that were put into the shared vertex buffer.
+// NAME: PC::RasterizerPC9::DrawDynamicVertices
 struct VertexBuffer {
     virtual void f0();
     virtual void Prepare();

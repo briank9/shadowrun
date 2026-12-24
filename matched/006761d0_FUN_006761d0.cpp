@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the length of a list of numbers.
+// NAME: DwordArray_Resize_006761d0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

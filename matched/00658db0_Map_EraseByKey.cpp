@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Removes the entry for a number from the list of the kinds of changes.
+// NAME: Netlib::TransactionRegistry::Erase
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();

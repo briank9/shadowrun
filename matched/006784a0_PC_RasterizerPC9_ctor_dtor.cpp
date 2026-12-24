@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the Direct3D 9 drawing object.
+// NAME: PC::RasterizerPC9::~RasterizerPC9
 // PC::RasterizerPC9::~RasterizerPC9 (virtual dtor body): clears the state block at +0x34, releases the
 // COM object at +0x80, shuts the base down (0x57f160), clears the global instance pointer, then the
 // base Elemental::RasterizerElemental dtor (0x57eb90). EH: 1 state (the base).

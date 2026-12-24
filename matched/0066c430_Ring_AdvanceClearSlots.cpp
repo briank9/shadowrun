@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the marks of awaited packets up to a given number.
+// NAME: Netlib::AckWindow::ClearUpTo
 typedef unsigned __int64 u64;
 // 32-bit sequence number stored in 64 bits (bit 63 = "not set").
 struct Number {

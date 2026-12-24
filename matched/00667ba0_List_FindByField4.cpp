@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the kind of a message by its number.
+// NAME: Netlib::MessageRegistry::Find
 struct ListElem {
     char pad_0[4];
     int f4;

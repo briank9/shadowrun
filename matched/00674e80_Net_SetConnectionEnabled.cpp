@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Switches the force feedback of an older controller on or off.
+// NAME: PC::DXController::EnableForceFeedback
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma function(memset)
 

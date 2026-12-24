@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Sets the vibration of one controller.
+// NAME: PC::DInput::SetVibration
 struct Elem {
   virtual void s0();
   virtual void s1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Lets the pipes of an open connection put their waiting data into a packet.
+// NAME: Netlib::Conduit::WritePipes
 struct Receiver {
     virtual void vf00();
     virtual void vf01(void* arg);

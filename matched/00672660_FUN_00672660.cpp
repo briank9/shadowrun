@@ -1,5 +1,7 @@
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Gy /GS
+// DOES: [App] Starts another program and waits until it has ended.
+// NAME: Process_RunAndWait
 typedef unsigned long DWORD;
 typedef void* HANDLE;
 typedef int BOOL;

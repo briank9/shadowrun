@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts reading a message.
+// NAME: Netlib::Bitstream::BeginRead
 namespace Netlib {
 struct Bitstream {
   virtual void v00();

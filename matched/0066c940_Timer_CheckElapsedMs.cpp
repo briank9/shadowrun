@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the last time mark of an open connection is less than a second old.
+// NAME: Netlib::Conduit::WasActiveRecently
 struct TimeStamp {
     volatile unsigned lo;
     volatile unsigned hi;

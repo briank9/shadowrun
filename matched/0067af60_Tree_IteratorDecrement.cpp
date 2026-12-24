@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Goes to the next entry of a sorted tree.
+// NAME: Tree_Next_0067af60
 struct Node {
   Node* left;
   Node* parent;

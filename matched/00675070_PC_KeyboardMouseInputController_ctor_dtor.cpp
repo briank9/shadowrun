@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Destroys the object for keyboard and mouse.
+// NAME: PC::KeyboardMouseInputController::~KeyboardMouseInputController
 // PC::KeyboardMouseInputController destructor: unacquire both DirectInput devices (+0x14 keyboard, +0x18 mouse),
 // clear the acquired flag, release them (mouse first), then the out-of-line base dtor.
 struct IDirectInputDevice8 {

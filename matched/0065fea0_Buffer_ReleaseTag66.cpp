@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Frees the content of a file that is stored on LIVE for a user.
+// NAME: Netlib::UserStorageFile::ReleaseBuffer
 
 struct MemTag {
     int v;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes an arrived packet with a single message apart and lets the message act.
+// NAME: Netlib::Messenger::ProcessPacket
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

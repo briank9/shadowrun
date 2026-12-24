@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets an option of the NVIDIA driver for computers with several graphics cards.
+// NAME: Nvidia_SetMultiGpuOption
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char*);
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void*, const char*);
 extern "C" __declspec(dllimport) int __cdecl _strupr_s(char*, unsigned int);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Opens the file in which notes about this machine are kept for each network it is used in.
+// NAME: Netlib::MachineStorageFile::Open
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

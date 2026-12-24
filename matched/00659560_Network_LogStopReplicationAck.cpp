@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that a machine has confirmed the end of the sending of the shared game state.
+// NAME: Netlib::DyconetClient::HandleStopReplicationResponse
 struct Lock { void Enter(); void Leave(); };
 Lock* GetLogLock();
 struct LogCfg { char pad[0x20c]; int level; };

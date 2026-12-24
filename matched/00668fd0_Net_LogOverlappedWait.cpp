@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Waits until a running call to LIVE is finished.
+// NAME: Netlib::Overlapped::Wait
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Stores the direction of the direction pad of an older controller.
+// NAME: PC::DXController::SetDirectionPad
 // Clearing through a struct field (W::f) may alias this->m_data (reload after); the paired 1.0 stores go through float*.
 // Map_MarkTileFlags: clears 4 weights at data[i..i+3]; if the angle is valid, sets the weight of the nearest
 // direction (two neighbours when the angle falls between) to 1.0 through the direction table.

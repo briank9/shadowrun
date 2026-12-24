@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty network packet in memory that is given.
+// NAME: Netlib::Packet::Packet_Buffer
 void* w_memset(void* p, int v, unsigned n);
 namespace Netlib {
 struct Hd { int a; unsigned b; Hd() : a(0), b(0x80000000) {} };

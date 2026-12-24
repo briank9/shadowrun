@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Goes back to an earlier place in a message and clears what was written after it.
+// NAME: Netlib::Bitstream::Rewind
 struct Buffer {
     char pad[0x14];
     unsigned position;

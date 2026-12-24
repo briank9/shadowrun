@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Creates the object for an older controller.
+// NAME: PC::DXController::DXController
 namespace PC {
 struct Controller {
     virtual void update();

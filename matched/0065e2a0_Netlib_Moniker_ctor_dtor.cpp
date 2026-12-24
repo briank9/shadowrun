@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a list entry with the LIVE id of a user.
+// NAME: UserListNode_Construct
 #include <string.h>
 #pragma intrinsic(memcpy)
 namespace Netlib {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (__declspec(noreturn) Std_LengthError + __cdecl Mem_AllocBytes(n,0) + 20B elem, 75/75B)
+// DOES: [Core] Makes sure that a list has room for a number of 20-byte records.
+// NAME: Array20_Reserve_00673310
 void* __cdecl Mem_AllocBytes_672870(unsigned n, int zero);
 __declspec(noreturn) void __cdecl Std_LengthError_672460();
 struct Vector20 {

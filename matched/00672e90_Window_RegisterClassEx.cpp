@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Signs up the window class and creates the window of the game.
+// NAME: Window_Create
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);

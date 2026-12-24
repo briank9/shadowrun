@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out in how many of the earlier matches with this machine as the host it stayed to the end.
+// NAME: Netlib::HostingHistory::ComputeReliability
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

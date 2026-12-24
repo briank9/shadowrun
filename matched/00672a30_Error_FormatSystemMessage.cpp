@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the Windows text for an error number.
+// NAME: System_GetErrorText
 // Error_FormatSystemMessage: FormatMessageW (allocate buffer, system, ignore inserts) into a WString returned by value.
 extern "C" __declspec(dllimport) unsigned long __stdcall FormatMessageW(unsigned long, const void*, unsigned long,
                                                                         unsigned long, wchar_t*, unsigned long, void*);

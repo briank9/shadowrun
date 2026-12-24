@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Opens one of the 18 connections of a port to a machine.
+// NAME: Netlib::Trunk::OpenConduit
 namespace Netlib {
 struct PortAddress {
     char data[0x97f8];

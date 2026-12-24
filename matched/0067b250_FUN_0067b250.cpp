@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a network message that carries a message of the game, ready for sending.
+// NAME: PCNetwork::WrapperMessage::WrapperMessage_Send
 extern "C" char VT_f3a610[], VT_f0f4e4[], VT_f1c910[];
 extern int g_193e098;
 struct C97 { C97* Ctor(); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the notes about this machine into a file of the user.
+// NAME: Netlib::MachineStorageFile::Write
 namespace Netlib {
 struct Bitstream {
     int pad0[2];

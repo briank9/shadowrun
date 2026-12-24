@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the open connection to a given machine.
+// NAME: Netlib::Trunk::FindConduitByClient
 struct Sub { bool Cmp(int k); };
 struct Slot {
     Sub sub;

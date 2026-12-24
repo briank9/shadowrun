@@ -1,6 +1,8 @@
 // STATUS: MATCH (66/66 bytes, VS2005)
 // FUNCTION: 0x0065a260
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Finds a user in a list by the LIVE id.
+// NAME: UserList_Find
 namespace Netlib {
 struct Data { char pad_0[0x48]; };
 struct Key { int k0; int k1; };

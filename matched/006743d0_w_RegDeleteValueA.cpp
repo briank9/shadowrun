@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Deletes a value from the Windows registry.
+// NAME: RegistryKey::DeleteValue
 extern "C" __declspec(dllimport) long __stdcall RegDeleteValueA(void* hKey, const char* lpValueName);
 
 struct RegWrap {

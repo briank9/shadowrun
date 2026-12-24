@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Adds a user to a session, with gamertag, skill value and mute marks.
+// NAME: Netlib::User::User
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);
 struct LogCfg { char pad_0[0x20c]; int level; };

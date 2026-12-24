@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Once a second opens or closes the files on LIVE when a user signs in or out, and moves their transfers on.
+// NAME: Netlib::UserStorageManager::Update
 // NOTE: Tn(x) = x ? x : x emits no code; the bool class keeps the loop test at the top
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a message as a row of bits.
+// NAME: Netlib::Bitstream::Bitstream
 namespace Netlib {
 struct Bitstream {
     virtual void Clear();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the simulation of a bad connection with its default values.
+// NAME: Netlib::SocketSimulation::SocketSimulation
 struct Id {
     unsigned lo, hi;
     Id() : lo(0), hi(0x80000000) {}

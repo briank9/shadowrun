@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes 4 bytes of raw data into the Windows registry.
+// NAME: RegistryKey::WriteBinary4
 extern "C" __declspec(dllimport) long __stdcall RegSetValueExA(void* hkey, const char* name, unsigned reserved,
                                                              unsigned type, const unsigned char* data, unsigned cb);
 

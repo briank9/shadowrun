@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a session has a machine with a given connection id.
+// NAME: Netlib::ClientList::ContainsId
 struct Moniker { char name[0x48]; };
 struct Id {
     unsigned first, second;

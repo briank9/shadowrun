@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a change about a user of a session: removes the user or sets a new skill value or new mute marks.
+// NAME: Netlib::UserTransaction::ApplyTo
 // real size 217 (TSV 198). Orphan EH state (unwind funclet frees a local, never entered): a local
 // guard + a dead throwing call in the int3 branch keeps the frame (likely LTCG leftovers in the original).
 struct Obj {

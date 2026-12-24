@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a number from the Windows registry; returns a default value when it is missing.
+// NAME: RegistryKey::ReadDword
 // FUNCTION: 00674720
 extern "C" __declspec(dllimport) int __stdcall RegQueryValueExA(
     void* hKey,

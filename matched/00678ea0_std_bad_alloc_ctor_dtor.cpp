@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates the Direct3D 9 drawing object for a window.
+// NAME: RasterizerPC9_CreateForWindow
 #include <new>
 #include <string.h>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

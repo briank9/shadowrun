@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the open connection to a given address.
+// NAME: Netlib::Trunk::FindConduitByAddress
 struct NetAddr { int a, b, c, d;
     bool operator==(const NetAddr& o) const { return d == o.d && b == o.b && c == o.c && a == o.a; } };
 struct Addr {

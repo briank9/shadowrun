@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the list of earlier bandwidth tests into the store.
+// NAME: Netlib::BandwidthHistory::Write
 struct Rec8 { int a; int b; };
 struct Bitstream {
     int pad_0[2];

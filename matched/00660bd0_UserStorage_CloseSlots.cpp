@@ -1,5 +1,7 @@
 // STATUS: MATCH (hkBool top-test loop, /O2 not /O1: add edi,1)
 // FLAGS: /O2 /Gy
+// DOES: [Network] Closes the files on LIVE of all four local users.
+// NAME: Netlib::UserStorageManager::Shutdown
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 struct UserSlot {
     char pad_0[0xd60];

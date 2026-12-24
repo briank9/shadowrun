@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Gives the text for the last error of Windows sockets.
+// NAME: Net_GetWsaErrorString
 // Net_GetWsaErrorString: maps WSAGetLastError() to a message; unknown codes are formatted into a static buffer.
 int __stdcall WSAGetLastError();
 int Str_FormatN(char* buf, int size, const char* fmt, ...);

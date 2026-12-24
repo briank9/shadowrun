@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a number of bits from one message into another.
+// NAME: Netlib::Bitstream::WriteBitsFrom
 struct Bitstream {
     char pad0[8];
     unsigned char* data;     // +0x08

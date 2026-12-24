@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Picks graphics settings that suit the computer with the help of the library srcompat.dll.
 // FILLER: no-code knob: J_() value joins (x ? x : x) steer the register choice.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the match information that others get as the answer to a connection test.
+// NAME: Netlib::QosListener::SetData
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

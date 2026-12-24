@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Adds a result of the bandwidth test to a sorted list of the last 20 and drops the oldest one.
+// NAME: BandwidthResults_Insert
 // NOTE: the shift loop is written with an integer cursor (p -= 16), which gives sub eax,10 instead of add eax,-10.
 struct Entry {
   unsigned __int64 val;   // +0x0

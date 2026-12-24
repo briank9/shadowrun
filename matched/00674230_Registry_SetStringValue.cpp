@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a text into the Windows registry.
+// NAME: RegistryKey::WriteString
 typedef unsigned long DWORD;
 typedef long LONG;
 typedef struct HKEY__* HKEY;

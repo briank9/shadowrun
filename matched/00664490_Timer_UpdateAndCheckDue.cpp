@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Tells whether the simulation of a bad connection has to hold the next packet back.
+// NAME: Netlib::SocketSimulation::MustWait
 // NOTE: Tn(x) (x ? x : x) is a no-code knob: it keeps the address of the entry's due time in its own register.
 struct Raw { unsigned lo; int hi; };
 struct Tm64 { unsigned lo; int hi; Tm64& operator=(const Raw& o){ lo=o.lo; hi=o.hi; return *this; } };

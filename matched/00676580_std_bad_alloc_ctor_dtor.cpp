@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Input] Adds an older controller that was found on the computer.
+// NAME: PC::DInput::OnDeviceFound
 #include <new>
 
 struct AllocDesc { void* h; };

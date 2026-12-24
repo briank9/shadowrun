@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes an arrived message on to the game when it fits the present state.
+// NAME: PCNetwork::PCNetworkManager::NotifyApp
 struct LogObj {
   char pad_0[9];
   char f9;

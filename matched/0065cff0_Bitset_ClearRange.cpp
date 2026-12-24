@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets a range of bits of a message to zero.
+// NAME: Netlib::Bitstream::ClearBits
 void __cdecl w_memset(void* p, unsigned char c, unsigned int n);
 
 struct Bitset {

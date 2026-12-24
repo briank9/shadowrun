@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates a Windows COM text from a normal text.
+// NAME: ComText_Create
 // _bstr_t-style wrapper ctor: m_Data = new Data_t(s) (game operator new), Data_t(const wchar_t*) inline:
 // m_str = 0, m_RefCount = 1, m_wstr = SysAllocString(s), _com_issue_error(E_OUTOFMEMORY) on failure.
 #include <new>

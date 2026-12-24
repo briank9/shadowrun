@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Data] Goes to the next value while listing a registry key.
+// NAME: RegistryKey::NextValue
 extern "C" __declspec(dllimport) long __stdcall RegEnumValueW(
     void* hKey, unsigned long dwIndex, void* lpValueName, unsigned long* lpcchValueName,
     unsigned long* lpReserved, unsigned long* lpType, void* lpData, unsigned long* lpcbData);

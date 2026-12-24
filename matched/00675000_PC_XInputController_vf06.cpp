@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Sets the vibration of an Xbox controller.
+// NAME: PC::XInputController::SetVibration
 struct XINPUT_VIBRATION {
     unsigned short wLeftMotorSpeed;
     unsigned short wRightMotorSpeed;

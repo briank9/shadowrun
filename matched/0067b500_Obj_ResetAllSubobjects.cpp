@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the news about an open match in the local network.
+// NAME: Bitstream_WriteAdvertisedGame
 struct A4 { int v[0x2f]; };
 struct B { int v[0x14]; };
 struct C { int v[0x18]; };

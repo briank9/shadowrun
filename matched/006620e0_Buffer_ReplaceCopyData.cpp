@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Replaces the content of a stored note by a copy of new data.
+// NAME: Netlib::MachineStorageEntry::SetData
 struct MemTag {
     int id;
     MemTag(int i) : id(i) {}

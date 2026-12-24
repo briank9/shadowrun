@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reads the state of keyboard and mouse.
+// NAME: PC::KeyboardMouseInputController::Update
 #include <string.h>
 #include <stdlib.h>
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host lets one machine after the other test its bandwidth while the test is allowed.
+// NAME: Netlib_UpdateBandwidthTests
 struct Id { unsigned value; };
 struct MonikerBase { int tag; char name[64]; };
 struct Moniker : MonikerBase, Id {

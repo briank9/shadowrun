@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that a machine is ready to get the shared game state, and from which point on.
+// NAME: Netlib::DyconetClient::HandleStartReplicationResponse
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);
 struct LogCfg { char pad_0[0x20c]; int level; };

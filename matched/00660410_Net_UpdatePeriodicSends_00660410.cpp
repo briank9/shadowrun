@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Downloads or uploads a file that LIVE stores for a user, and tries again after five minutes when it fails.
+// NAME: Netlib::UserStorageFile::Update
 // User storage file update, called by the storage manager at 0x660c30.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

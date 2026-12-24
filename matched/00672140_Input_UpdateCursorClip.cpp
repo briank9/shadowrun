@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Shows or hides the mouse pointer when Windows asks, and keeps it in the middle of the window while playing.
+// NAME: Cursor_Update
 struct RECT_ { long left, top, right, bottom; };
 struct PT_ { long x, y; };
 struct CRITSEC_ { int d[6]; };

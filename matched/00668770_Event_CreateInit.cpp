@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the object that sends match results to LIVE.
+// NAME: Netlib::StatisticsWriter::StatisticsWriter
 struct Event4 {
   void Create();
 };

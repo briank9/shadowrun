@@ -1,4 +1,6 @@
 // STATUS: MATCH (plain check.py 100%; ltcg.py gives 94.5%: only the EH state-0 store is scheduled before the s.m load/test instead of after
+// DOES: [App] Asks the Windows Game Explorer whether the parental controls allow this game.
+// NAME: App_CheckParentalControls
 struct GUID_ { unsigned long a; unsigned short b, c; unsigned char d[8]; };
 struct IUnknown_;
 extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const GUID_& clsid, IUnknown_* outer,

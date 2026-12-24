@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a message pipe with a queue for each direction.
+// NAME: Netlib::MessagePipe::MessagePipe
 namespace Netlib {
 struct MessagePipe;
 struct Sender {

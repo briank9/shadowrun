@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty list of the machines in a session, sorted out by address.
+// NAME: AddressList_Construct
 extern char NetworkTrunkPortAddress_vftable;
 extern char NetworkAddressPort_vftable;
 

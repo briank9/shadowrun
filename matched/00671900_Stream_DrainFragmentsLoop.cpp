@@ -1,4 +1,6 @@
 // STATUS: MATCH (family_3: src routed through a join `src ? src : src` so its temp leaves the eax/ecx/edx round robin)
+// DOES: [Network] Reads all message pieces of an arrived packet.
+// NAME: Netlib::InboundFragmentQueue::ReadFragments
 // Stream_DrainFragmentsLoop: opens a reader on the given source, then reads fragments until it is drained;
 // each fragment is inserted unless the connection is closing (+0x400c), finally the reader is closed.
 struct BitBuf {

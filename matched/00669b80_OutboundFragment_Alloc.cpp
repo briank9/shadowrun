@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes an unused message piece out of the store and fills it.
+// NAME: Netlib::OutboundFragmentQueue::AllocFragment
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

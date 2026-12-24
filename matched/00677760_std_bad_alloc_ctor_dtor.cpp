@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Creates the input system with its table of keys.
+// NAME: PC::DInput::DInput
 // PC::DInput::DInput (0x677760): input manager ctor: fills the DIK -> key index table, then either creates five
 // NullControllers (no-input mode) or DirectInput8 + the real controllers, and saves the clip cursor rect.
 namespace std {

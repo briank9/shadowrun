@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Queues a piece of voice chat for a machine; when 32 pieces wait, the oldest is thrown away.
+// NAME: Netlib::VoiceDataPipe::Add
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
