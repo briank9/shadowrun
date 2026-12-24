@@ -1,6 +1,6 @@
 // STATUS: MATCH (global is an object: callee is a thiscall member on it (mov ecx,[g]; test ecx,ecx))
-// DOES: [AI] Tells the AI manager once that this human player is to be left out.
-// NAME: sr::humanPlayer::NotifyAIRemoved
+// DOES: [Player] Probably: reports once that this player is out, with his name.
+// NAME: sr::humanPlayer::ReportOut
 struct Scene7c { void Scene_CullIfAvailable(void* p); };
 extern Scene7c* g_01959e38;
 struct srPlayer {

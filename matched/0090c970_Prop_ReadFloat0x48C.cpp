@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// DOES: [Weapons] Returns the value of a weapon for the width of the crosshair (+0x48c).
-// NAME: Weapon_GetAimSpread48C
+// DOES: [Weapons] Returns how steady the aim of a weapon is, for the width of the crosshair.
+// NAME: Weapon_GetAimSteadiness
 extern int __stdcall Query(void*, void*, float*);
 
 struct FloatValue {

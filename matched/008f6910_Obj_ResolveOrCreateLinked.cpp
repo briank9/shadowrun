@@ -1,5 +1,5 @@
 // STATUS: 98.7% only the copy mov ebp,ebx after the null test sits one instruction later than in the original (after the je)
-// DOES: [Unknown] Returns the object linked to this one. If the current target already has a link and may be used, its position data is copied and that link is returned; otherwise the link of the second target is used, and when there is none it looks for a matching target first (purpose unknown).
+// DOES: [Camera] Returns the object linked to this one. If the current target already has a link and may be used, its position data is copied and that link is returned; otherwise the link of the second target is used, and when there is none it looks for a matching target first (purpose unknown).
 // NOTE: the value joins (x ? x : x) and _ReadWriteBarrier() uses are no-code knobs; they only steer instruction order and registers.
 struct Obj;
 extern "C" void _ReadWriteBarrier();

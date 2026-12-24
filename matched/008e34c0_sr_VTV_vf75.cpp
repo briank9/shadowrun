@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Vehicle] Resets the object: caps its value, clears its state, sends a message, posts the team order event and ticks its children.
+// DOES: [Combat] Reacts to the death of an object: caps its health, ends lasting effects, tells its magic or tech and starts the time until it is removed.
 // FILLER: Tn(x) = x ? x : x on g_msgTarget is a no-code knob that shifts the scratch registers after the call. __declspec(noalias) on ChildSrc::Get is a second no-code knob.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <iso646.h>

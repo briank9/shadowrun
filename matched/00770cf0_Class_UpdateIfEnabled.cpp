@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [AI] Sets order 3 for this AI: marks its character and tells the AI manager.
+// DOES: [AI] Sets order 3 for this AI: marks its character and notes it for the call-outs on the HUD.
 // NAME: AI_SetOrder3
 struct Object;
 struct Manager {

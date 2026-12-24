@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Combat] Reacts to damage taken: updates the alert value, works out from the hit direction whether the hit came from the front or the back, starts the matching flinch, stagger or knock-down animation, reports heavy hits to the message dispatcher and queues the bleed-out change.
+// DOES: [Combat] Reacts to damage taken: updates the alert value, works out from the hit direction whether the hit came from the front or the back, starts the matching flinch, stagger or knock-down animation, lets a spoken line follow a heavy hit and queues the bleed-out change.
 #include <math.h>
 extern const float g_minLengthSq;                         // 0x00f1b174, 0.0001f
 

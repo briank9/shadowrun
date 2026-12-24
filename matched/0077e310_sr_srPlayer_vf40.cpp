@@ -1,5 +1,5 @@
 // STATUS: 50.8% - 6 differing instructions: current must be a float (fstp dword, cvtss2sd), but then cl drops the 8-byte frame alignment; as a double it is stored with an extra round trip
-// DOES: [Objects] Runs the player's per-frame update: counts down timers and tells the game when health falls below the warning level, when the player loses or gets a character and when effects end.
+// DOES: [Objects] Runs the player's per-frame update: counts down timers and triggers spoken lines when health falls below the warning level, when the player loses or gets a character and when effects end.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                          // 0x11e86d8

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Objects] Sets up a multi-part model object: counts and collects its nodes and parts, inverts the chosen node's matrix, stores the attached item's relative transform, clears the per-part flags, then starts the resource stream with its controller.
+// DOES: [Objects] Sets up an object with a model of several parts: counts and collects its nodes and parts, inverts the chosen node's matrix, stores the attached item's relative transform, clears the per-part flags, then starts the resource stream with its controller.
 // The accessors and term order in Multiply only steer cl's operand order; the math is one plain product.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }

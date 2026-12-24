@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [AI] Gives the AI an order by number and tells the AI manager, unless the AI is dead, busy or led by somebody else.
+// DOES: [AI] Gives the AI an order by number and notes it for the call-outs on the HUD, unless the AI is dead, busy or led by somebody else.
 // NAME: AI_SetOrder
 #define V(n) virtual void v##n();
 #define V10(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7) V(n##8) V(n##9)

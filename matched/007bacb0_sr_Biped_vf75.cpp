@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FILLER: ~Guard tests the lock count and releases in both arms; the test emits no code but keeps the constant 1 in a register
-// DOES: [Characters] Sets up a character after its form or owner changed: refreshes its state and offsets, tells the owning player, starts the effect attached to the character's parameters and updates its model and animation. (what triggers it is unknown)
+// DOES: [Characters] Probably: A character dies: ends its zoom, drops its grenades, tells its player and starts the death effect.
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
