@@ -4424,3 +4424,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Tools in matched/scratch/hard_callee: `real.py ADDR` tries the real body of each callee ("ok" means it compiles to the original callee), `combo.py 20 ADDR` several together, `table.py ADDR` lists the call targets. New addresses go into `list.txt` and `base/` first.
 - Run `python3 -I tools/match/similar.py ADDR` before anything else: 006a60f0 was solved by its twin.
 - Functions tried without gain and how: matched/scratch/hard_callee/notes.md.
+
+## LESSONS: WRONG DECLARATIONS AND WRONG COMPILER (Dec 24; 00659e80 99.3 -> 100%, 0042c710 94.6 -> 100%, 00ba6083 95.4 -> 100%)
+- A member function declared as a free `__stdcall` function without `this` hides that ecx is loaded for the call. In 00659e80 the callee 0066a800 is `conn->Send(&m)`; with that, all volatile stand-ins went away, also in the matched twin 00659d70. When registers around a call are wrong, look at the callee: does it read ecx before writing it? Then it is a member (or __fastcall).
+- 0042c710: one final store after the if/else instead of one in each arm, and `if (a == k && a == -1) return;` before the row is chosen.
+- 00ba6083: the function was built with cl 13.10 (`// COMPILER: 1310`), like its twin 00ba5b1a. Check the compiler of the matched neighbours first. A test of 142 unfinished library functions with every compiler version found no other case.

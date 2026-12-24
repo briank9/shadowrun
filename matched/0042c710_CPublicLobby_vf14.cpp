@@ -1,11 +1,6 @@
-// STATUS: 94.6% (72.5% -> 94.6%)
+// STATUS: MATCH
 // DOES: [UI] Public lobby: reads which row is selected in the two lists and shows one of two label texts for it, depending on a flag stored for that row; does nothing when neither list has a selection.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only stops cl from keeping 0 in a register.
-// FUNCTION: 0042c710
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -38,23 +33,25 @@ static __declspec(noinline) int Wrap_ReadFirstOutViaHandle(int h, int* out) {
 int __stdcall XuiSetText(int h, const wchar_t* a, const wchar_t* b, const wchar_t* c);
 extern const wchar_t s_a[], s_b[], s_c[], s_d[];
 struct Info { char pad[0x30]; char rows[2][16]; unsigned char f50; };
-struct CPublicLobby { char pad[0x1c]; int f1c; char pad20[0x34 - 0x20]; char f34; char pad35[0x35148 - 0x35]; int f35148; int f3514c; Info* f35150; Info* f35154; void vf14();
-    __forceinline void Show(Info* p, int idx) { if (!p) return; if (p->rows[p->f50][idx]) { SetLabel(s_a, s_b); return; } SetLabel(s_c, s_d); }
-    __forceinline void SetLabel(const wchar_t* x, const wchar_t* y) { XuiSetText(f1c, x, x, y); f34 = 0; } };
-static __forceinline bool Has(Info* p, int idx) { return p->rows[p->f50][idx] != 0; }
-static __forceinline int Slot(int h, int* t) { return Wrap_ReadFirstOutViaHandle(h, t); }
-void CPublicLobby::vf14() {
+struct CPublicLobby {
+    char pad[0x1c]; int f1c; char pad20[0x34 - 0x20]; char f34; char pad35[0x35148 - 0x35];
+    int f35148; int f3514c; Info* f35150; Info* f35154;
+    void vf14();
+};
+inline int Read2(int h, int& t) { return Wrap_ReadFirstOutViaHandle(h, &t); }
+
+// FUNCTION: 0042c710
+void CPublicLobby::vf14()
+{
     int tmp;
-    int a = Slot(f35148, &tmp);
-    int b = Slot(f3514c, &tmp); if ((int)(b) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
-    Info* p; int idx;
-    if (a == b) {
-        if (a == -1) return;
-        p = f35150; idx = a;
-    } else if (a != -1) {
-        p = f35150; idx = a;
-    } else {
-        p = f35154; idx = b;
-    }
-    Show(p, idx);
+    int a = Read2(f35148, tmp);
+    int k = Read2(f3514c, tmp);
+    if (a == k && a == -1) return;
+    Info* e; int idx;
+    if (a != -1) { e = f35150; idx = a; }
+    else { e = f35154; idx = k; }
+    if (!e) return;
+    if (e->rows[e->f50][idx]) XuiSetText(f1c, s_a, s_a, s_b);
+    else XuiSetText(f1c, s_c, s_c, s_d);
+    f34 = 0;
 }
