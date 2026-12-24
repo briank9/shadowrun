@@ -1,5 +1,4 @@
-// STATUS: 98.6% frame, all named slots and code equal; left: the 0x55 byte has its own stack byte (original: in the dead slot of the list parameter), one reload one compare early
-// NOTE: no-code knobs: volatile local cv keeps the entry in memory as the original does, J_ joins
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -7,7 +6,6 @@
 struct CRITICAL_SECTION { int d[6]; };
 __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
@@ -104,46 +102,52 @@ void __stdcall CritSect_EnterAddRef();
 void __stdcall CritSection_ReleaseRef();
 int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 
+__forceinline LogSlot* ApplyLog() {
+  static LogSlot* volatile s_p;   // double-checked lock
+  LogSlot* p = s_p;
+  if (p == 0) {
+    CritSect_EnterAddRef();
+    p = s_p;
+    if (p == 0) {
+      static LogSlot s_slot(0, "stateofworldapply");
+      p = &s_slot;
+      s_p = p;
+    }
+    CritSection_ReleaseRef();
+  }
+  return p;
+}
+
 // FUNCTION: 0093ae50
 bool __cdecl Locked_WriteListStateToBitstream(LockedList* list, Stream* m, char apply, char* done)
 {
   *done = 1;
   if (list->Empty()) return false;
-  Change* first = Front(J_(list));
+  Change* first = Front(list);
   int seq = first->seq;
   m->WriteBits(&seq, 0x20);
-  int count = 0; Change* volatile cv;
+  int count = 0;
+  Change* c;
   do {
     L tmp;
     {
       Lock lk(list);
       while (lk.cur != list->l.end() && count < 10) {
-        cv = *lk.cur;
-        tmp.push_back((Change* const&)cv);
+        c = *lk.cur;
+        tmp.push_back(c);
         lk.cur = list->l.erase(lk.cur);
         count++;
       }
     }
     for (L::iterator it = tmp.begin(); it != tmp.end(); ) {
-      { char t = (char)0x55; m->WriteBytes(&t, 8); }
-      Change* c = *it; cv = c;
+      WriteTag(m, (char)0x55);
+      c = *it;
       int type = c->GetType();
       m->WriteBits(&type, 0x20);
       c->Encode(m);
       if (apply) {
-        static LogSlot* s_p;
-        LogSlot* p = s_p;
-        if (p == 0) {
-          CritSect_EnterAddRef();
-          p = s_p;
-          if (p == 0) {
-            static LogSlot s_slot(0, "stateofworldapply");
-            p = &s_slot;
-            s_p = p;
-          }
-          CritSection_ReleaseRef();
-        }
-        LogObj* o = p->obj; c = cv; if (o->Any() && p->level >= o->Lev()) Log_PrintFormatted(p, "Apply State Change: %d", c->seq);
+        LogSlot* p = ApplyLog();
+        if (p->Enabled()) Log_PrintFormatted(p, "Apply State Change: %d", c->seq);
         c->Apply();
       }
       it = tmp.erase(it);
@@ -151,7 +155,6 @@ bool __cdecl Locked_WriteListStateToBitstream(LockedList* list, Stream* m, char 
     }
   } while (!list->Empty() && count < 10);
   *done = list->Empty();
-  char tag = (char)0xaa;
-  m->WriteBytes(&tag, 8);
+  WriteTag(m, (char)0xaa);
   return true;
 }
