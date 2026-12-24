@@ -1,0 +1,2 @@
+0048c430	100	1035	43	/O2 /Gy /EHsc /MD	improved from 70.1%: MATCH; inline release helper with delete and clear through a reference to the global, text read through an inline accessor (gives eax)
+006e70c0	3.4	571	256	/O2 /Gy /arch:SSE2	improved from 3.3%: argument order corrected (x, min, max, scale); xmm0/xmm1 register arguments and xmm0 result are link time code generation, not reachable with cl /c (also tried __m128 parameters with intrinsics, up to 18.9% but not plausible source)

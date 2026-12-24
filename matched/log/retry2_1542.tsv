@@ -1,0 +1,2 @@
+0053c410	100	228	68	/O2 /Gy	improved from 16.5%: MATCH; inline hash helper used twice, loop while (*s) { char c = *s++; ... }, 64 bit result built with shifts and masks
+006da930	100	158	12	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 15.3%: MATCH; real std::list with iterators: insert(it, 1, item) before the first larger item, else push_back

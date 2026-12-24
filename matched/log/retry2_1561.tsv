@@ -1,0 +1,3 @@
+00a11240	52.5	778	2	/O2 /Gy /arch:SSE /d2QIfist	improved from 38.4%: COMPILER 1310; float index parts in float, rounding to nearest through /d2QIfist (cvtss2si) instead of truncation; left: x87 inline assembly add and fistp dword
+00a4e4b0	100	523	400	/O2 /Gy /MD	improved from 24.2%: MATCH; the thread memory reference is a local (hkThreadMemory& m = TlsGetValue) in the inline free helper, so the size argument is computed before the call; no volatile, no knobs
+00ac3a80	60.3	377	114	/O2 /Gy /EHsc /MD	improved from 0% (no file): new file; pointer to the key as a local gives lea + movzx; magic number rounding keeps the 4 byte frame of the inline assembly (/QIfist takes 8)

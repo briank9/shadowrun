@@ -1,0 +1,3 @@
+00a82b00	100	154	6	/O2 /Gy /MD	improved from 42.4%: MATCH; four parameters (third unused), class operator new with a thread memory reference local that sets the size field, derived class with inline constructor
+00a888c0	83.1	364	400	/O2 /Gy /EHsc /MD /GS-	unchanged: two loads (child.shapeKey and bodyB) are scheduled 2 and 4 instructions too early; constructor, setShape, statement order, identity joins and COMPILER RTM all give the same 83.05%
+00674690	100	106	19	default	improved from 80.7%: MATCH; the registry key copied to a local before the API call, constructor with member initialisers; API is RegQueryInfoKeyA, 0x440f00 is operator new

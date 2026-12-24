@@ -1,0 +1,3 @@
+009e0df0	52.5	599	170	/O2 /Gy /arch:SSE /d2QIfist	improved from 38.4%: COMPILER 1310; float index parts in float, rounding to nearest through /d2QIfist (cvtss2si) instead of truncation; left: x87 inline assembly add and fistp dword
+009e3160	52.5	296	2	/O2 /Gy /arch:SSE /d2QIfist	improved from 38.4%: COMPILER 1310; float index parts in float, rounding to nearest through /d2QIfist (cvtss2si) instead of truncation; left: x87 inline assembly add and fistp dword
+009f67f0	52.5	324	2	/O2 /Gy /arch:SSE /d2QIfist	improved from 38.4%: COMPILER 1310; float index parts in float, rounding to nearest through /d2QIfist (cvtss2si) instead of truncation; left: x87 inline assembly add and fistp dword

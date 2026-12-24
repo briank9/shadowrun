@@ -1,0 +1,2 @@
+006332c0	100	274	6	/O2 /Gy /MD	improved from 12.2%: MATCH; one result variable that starts at 7 with an else-if chain (r = 7 for all and both) and string literals
+00806440	100	225	320	/O2 /Gy /arch:SSE2	improved from 59.2%: MATCH; the member at 0x40 is a range struct whose constructor sets 1.0, 0.0, -999999.0 and false, the dead stores keep 1.0 in xmm0; then the right order of the assignments

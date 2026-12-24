@@ -1,14 +1,10 @@
-// STATUS: 16.5% string hash x2 (unsigned __int64 result); register set differs (extra ebp push)
+// STATUS: MATCH
+// DOES: [Core] Makes a 62 bit hash of a text: the low half is the hash of the text, the high half is the hash continued over the text again, with the top bits set to 01.
+// FLAGS: /O2 /Gy
 // FUNCTION: 0053c410
-unsigned __int64 Hash64_0053c410(const char* const* ps) {
-    const char* s = *ps;
-    unsigned h1 = 0x1505;
-    const char* p = s;
-    char c = *p;
-    if (c) do { unsigned t = (h1 << 5) + (h1 >> 2) + c; ++p; c = *p; h1 ^= t; } while (c);
-    unsigned h2 = h1;
-    p = s;
-    c = *p;
-    if (c) do { unsigned t = (h2 << 5) + (h2 >> 2) + c; ++p; c = *p; h2 ^= t; } while (c);
-    return ((unsigned __int64)((h2 & 0x3fffffff) | 0x40000000) << 32) | h1;
+typedef unsigned __int64 u64;
+static __forceinline unsigned int Hash(const char* s, unsigned int h) { while (*s) { char c = *s++; h ^= (h << 5) + (h >> 2) + c; } return h; }
+u64 __cdecl HashText64(const char* const* text) {
+    unsigned int a = Hash(*text, 5381); unsigned int b = Hash(*text, a);
+    return ((u64)(b & 0x3fffffff) << 32) | a | ((u64)0x40000000 << 32);
 }

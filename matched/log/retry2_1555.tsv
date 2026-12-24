@@ -1,0 +1,3 @@
+00a76050	100	266	8	/O2 /Gy /MD	improved from 45.4%: MATCH; real base classes (reference count, manager pointer), in-place array of 4 keys with setSize/reserve methods
+00aa4140	100	277	20	/O2 /Gy	improved from 32.8%: MATCH; no locals: every ratio is computed from and stored in its member, vectors filled by setAll(float) by value
+00b971db	100	0	0	/O1 /Gy	unchanged: already MATCH

@@ -1,32 +1,24 @@
-// STATUS: 42.6% remove-from-ptr-array under CS; key volatile load (eax) and cnt form differ, 6 bytes long
-__declspec(dllimport) void __stdcall EnterCS_X(void* cs);   // 0x198b27c
-__declspec(dllimport) void __stdcall LeaveCS_X(void* cs);   // 0x198b278
-typedef int (__cdecl *MoveFn)(void* d, unsigned dsz, const void* s, unsigned n);
-extern MoveFn g_moveFn;          // [0x198b4f8]
-extern void* g_cs;               // 0x1279088
-extern void* g_heap;             // 0x11e86d8
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-struct PtrArr { int pad0; void** begin; void** end; };
-struct Owner { char pad[0x30]; PtrArr arr; };
-extern Owner* g_owner;           // [0x1279084]
-// FUNCTION: 004f0280
-void RemoveFromPtrArr(void* key) {
-    PtrArr* a = &g_owner->arr;
-    EnterCS_X(&g_cs);
-    void** p = a->begin;
-    if (p != a->end) {
-        MoveFn mv = g_moveFn;
-        do {
-            if (*p == *(void* volatile*)&key) {
-                void* ob = *p;
-                int cnt = ((char*)a->end - (char*)(p + 1)) >> 2;
-                if (cnt > 0) mv(p, cnt * 4, p + 1, cnt * 4);
-                a->end = a->end - 1;
-                Mem_FreeOrRelease(ob, g_heap);
-            } else {
-                ++p;
-            }
-        } while (p != a->end);
+// STATUS: MATCH
+// NOTE: J_ (x ? x : x) in the step to the next entry is a no-code knob: it keeps cl from sharing it + 1 with the erase; not proven to be in the original.
+// DOES: [Core] Removes every occurrence of an object from the pointer list of the global owner under its lock and frees the object.
+// FLAGS: /O2 /Gy /EHsc /MD
+// FUNCTION: 004f0280 ?RemoveAndFree@@YAXPAX@Z
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct CritSec { int m[6]; };
+extern "C" { __declspec(dllimport) void __stdcall EnterCriticalSection(CritSec*); __declspec(dllimport) void __stdcall LeaveCriticalSection(CritSec*);
+__declspec(dllimport) int __cdecl memmove_s(void* d, unsigned int dn, const void* s, unsigned int n); }
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x466680
+extern void* g_heap; // 0x11e86d8
+struct List { int m_al; void **m_first, **m_last, **m_end;
+  __forceinline void** erase(void** it) { void** s = it + 1; int n = m_last - s; if (n > 0) memmove_s(it, n * 4, s, n * 4); --m_last; return it; } };
+struct Owner { char p0[0x30]; List m_list; };
+extern Owner* g_owner; // 0x1279084
+extern CritSec g_lock; // 0x1279088
+void __cdecl RemoveAndFree(void* key) {
+    List& v = g_owner->m_list;
+    EnterCriticalSection(&g_lock);
+    for (void** it = v.m_first; it != v.m_last;) {
+        void* p = *it; if (p == key) { it = v.erase(it); Mem_FreeOrRelease(p, g_heap); } else it = J_(it + 1);
     }
-    LeaveCS_X(&g_cs);
+    LeaveCriticalSection(&g_lock);
 }

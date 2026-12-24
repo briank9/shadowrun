@@ -1,0 +1,3 @@
+00989ac0	0	0	0	-	unchanged: C runtime routine in assembly (__aullrem, ullrem.asm: hand written shift loop, div and cf use), no C++ source, no variants; no file
+0098edf0	100	0	0	/O2 /Gy	unchanged: already MATCH
+0098ee70	100	0	0	/O2 /Gy	unchanged: already MATCH

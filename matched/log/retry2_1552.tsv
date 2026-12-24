@@ -1,0 +1,1 @@
+0048e480	100	224	128	default	improved from 84.7%: MATCH; table entry read through a volatile pointer, tag and handle widened to 64 bit in that order (volatile, see NOTE)

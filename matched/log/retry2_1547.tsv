@@ -1,0 +1,3 @@
+008a2470	100	453	144	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 69.2%: MATCH; real std::_Sort_heap over vector<Record>::iterator (not raw pointers), record with flat members and its own copy constructor
+008e2680	100	206	6	/O2 /Gy /arch:SSE2	improved from 5.4%: MATCH; the callee 008df290 is defined in the same file (noinline), so cl knows which registers it keeps (edx, xmm1); inline helper for one root
+009899f6	0	0	0	-	unchanged: C runtime routine in assembly (_ftol2, ftol2.asm: value comes in st(0), fistp qword with truncation fix up by adc/sbb), no C++ source, no variants; no file

@@ -1,0 +1,3 @@
+009b7360	100	165	2	/O2 /Gy	improved from 26.7%: MATCH; COMPILER 1310; the first base class also has a virtual function, so the destructor is called through the second vtable at +4
+009cec70	100	185	1	/O2 /Gy	improved from 64.7%: MATCH; COMPILER 1310; growing the free list is an inline method with a success flag (model of the sister 0099ba80), so the return 0 block goes to the end
+00a630d0	100	309	5	/O2 /Gy /MD	improved from 8.6%: MATCH; both base classes belong to one middle class whose out of line constructor takes the type (10), so there is no extra vtable store; array reserve(4) inline

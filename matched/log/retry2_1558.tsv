@@ -1,0 +1,1 @@
+00819540	100	219	320	/O2 /Gy /arch:SSE2	improved from 58.3%: MATCH; the member at 0x40 is a range struct whose constructor sets 1.0, 0.0, -999999.0 and false, the dead stores keep 1.0 in xmm0; then the right order of the assignments
