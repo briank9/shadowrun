@@ -826,3 +826,18 @@ hard_824	00b86a58	Path_ResolveRelative	457	90-99%, audio and library, registers 
 hard_825	00baf4c2	Image_BuildAlphaFromBlockSums	305	90-99%, audio and library, registers or order
 hard_826	00a95c30	Havok::Phys_ComputeContactResponseA	647	90-99%, audio and library, registers or order
 hard_827	00a107d0	Wwise_FUN_00a107d0	400	90-99%, audio and library, registers or order
+hard_828	005750d0	Elemental::ProgressiveIndexedPrimitive::vf13	872	69-86%, structure or registers
+hard_829	008647d0	std::bad_alloc::ctor_dtor	596	69-86%, structure or registers
+hard_830	00528510	Mat4_MultiplyByLookup	1120	69-86%, structure or registers
+hard_831	00507d60	Frustum_ClipPolygon	1495	69-86%, structure or registers
+hard_832	00514380	Anim_BlendTransformKey	1281	69-86%, structure or registers
+hard_833	00964f70	sr::Biped::vf8D	1239	69-86%, structure or registers
+hard_834	00715b30	Audio_RenderAndUpdateState	1728	69-86%, structure or registers
+hard_835	005ff970	Sampler_BuildVisibilityMask	1795	69-86%, structure or registers
+hard_836	00959e00	Mat_MultiplyQuatPose	1385	69-86%, structure or registers
+hard_837	00987d80	Process_FindByNameSignature	673	69-86%, structure or registers
+hard_838	008b6ef0	Query_FindNearestEntryInRange	685	69-86%, structure or registers
+hard_839	0063a8c0	Net_UnregisterKeyLogged	978	69-86%, structure or registers
+hard_840	00911680	Connect::ParamErrorBase::ctor_dtor	1003	69-86%, structure or registers
+hard_841	006005d0	AI_UpdateFlyPaths	1014	69-86%, structure or registers
+hard_842	007d7db0	Pool_FindNearestSqrt	896	69-86%, structure or registers
