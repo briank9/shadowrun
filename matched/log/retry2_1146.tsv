@@ -1,0 +1,2 @@
+00b2a8e0	100.0	-	0	/O2 /Gy	unchanged: already MATCH in check.py, only the missing STATUS line was added
+00ba0a0c	100.0	-	1	/O1 /Gy	improved from 71.1%: MATCH; /O1 with a plain pointer loop (20 variants)

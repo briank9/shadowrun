@@ -1,0 +1,1 @@
+00466c40	MATCH	49	12	/O2 /Gy /EHsc /arch:SSE2	improved from 41.5%: imported iswspace, while ((c = *s++) != 0); no knobs

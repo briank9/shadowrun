@@ -1,0 +1,3 @@
+00b4fd40	MATCH	47	29	/O2 /Gy	improved from 44.7%: returns the string pointer; no knobs
+00b65880	MATCH	47	10	/O2 /Gy /EHs-c-	improved from 19.1%: constructor over a base class that sets the reference count; no knobs
+00bdb0f0	MATCH	47	0	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	unchanged: already MATCH

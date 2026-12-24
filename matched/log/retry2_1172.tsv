@@ -1,0 +1,2 @@
+005c1260	100.0	-	3	/O2 /Gy /arch:SSE2	improved from 34.0%: MATCH; /arch:SSE2, memberwise operator= with a leading 3-int struct (movq + mov) (30 variants)
+00690460	100.0	-	3	/O2 /Gy	improved from 91.5%: MATCH; novtable base with virtual slot and members, base init list, derived body (121 variants)

@@ -1,11 +1,11 @@
-// STATUS: PARTIAL (52.0% byte-match)
-// FUNCTION: 00491c80
+// STATUS: MATCH
+// DOES: [Data] Checks whether a path is an existing folder.
+// NOTE: the volatile read of attr is a no-code knob: it keeps the attribute value in a register before the test.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-extern "C" __declspec(dllimport) int __stdcall ImpQuery(void* h, int z, unsigned int* out);
-bool FUN_00491c80(void** pp) {
-    struct Big { unsigned int f; char r[0x20]; } q;
-    if (ImpQuery(*pp, 0, &q.f)) {
-        return (q.f & 0x10) ? true : false;
-    }
-    return false;
+struct FD { unsigned long attr; char r[0x20]; };
+extern "C" __declspec(dllimport) int __stdcall GetFileAttributesExA(const char* h, int z, void* out);
+struct Path { const char* s; };
+// FUNCTION: 00491c80
+bool IsDir(const Path& p) {
+    FD d; const char* s = p.s; if (GetFileAttributesExA(s, 0, &d)) { return (unsigned char)(*(volatile unsigned long*)&d.attr & 0x10) > 0; } return false;
 }

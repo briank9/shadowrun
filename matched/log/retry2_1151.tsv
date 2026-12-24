@@ -1,0 +1,3 @@
+00bb7732	100.0	-	3	/O1 /Oy- /Gy	improved from 32.5%: MATCH; real static callees from 00bb73f7, frame pointer omission by pragma for this function (14 variants)
+00497ec0	100.0	-	0	/O2 /Gy /EHsc	unchanged: already MATCH
+0066b800	100.0	-	2	/O2 /Gy	improved from 90.2%: MATCH; two pairs zeroed by an inline member function (62 variants)

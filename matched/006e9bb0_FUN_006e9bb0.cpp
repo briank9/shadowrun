@@ -1,17 +1,6 @@
-// STATUS: 0.0% initial candidate
-// FLAGS: /O2 /arch:SSE2 /Gy
-struct Vec3 {
-    float x, y, z;
-};
-struct Vec4 {
-    float x, y, z, w;
-    Vec4* set(const Vec3* v, float w_);
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE2
+struct V3 { float x, y, z; };
+struct V4 { float x, y, z, w; V4(const V3& v, float w_); };
 // FUNCTION: 006e9bb0
-Vec4* Vec4::set(const Vec3* v, float w_) {
-    x = v->x;
-    y = v->y;
-    z = v->z;
-    w = w_;
-    return this;
-}
+V4::V4(const V3& v, float w_) { float a = v.x, b = v.y, c = v.z; x = a; y = b; z = c; w = w_; }

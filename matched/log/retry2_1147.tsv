@@ -1,0 +1,3 @@
+00712b60	100.0	-	3	/O2 /Gy	improved from 66.7%: MATCH; last argument is a one-int class built from 4 (30 variants)
+00745090	100.0	-	2	default	improved from 92.3%: MATCH; callee is a member function, this stays in ecx (4 variants)
+00770c00	100.0	-	4	/O2 /Gy	improved from 94.9%: MATCH; (mode == 6 ? b : a)->val == 3; PRI knob, see NOTE (174 variants)

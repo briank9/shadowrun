@@ -1,0 +1,3 @@
+005f0440	MATCH	50	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+00608e10	MATCH	50	18	/O2 /Gy /EHsc /arch:SSE2	improved from 19.2%: uses the second parameter; no knobs
+00640490	MATCH	50	63	/O2 /Gy /EHsc /arch:SSE2	improved from 48.0%: implicit upcast to a second base gives the null check; knob: KEEP_USE(x)

@@ -1,28 +1,9 @@
-// STATUS: PARTIAL 59.5%
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /arch:SSE2
-// FUNCTION: 0x006100c0
-struct hkArray_6100c0 {
-    void* m_data;
-    int m_size;
-    unsigned int m_cap;
-    int m_pad;
-    char m_inline[16];
-    hkArray_6100c0() {
-        m_data = m_inline;
-        m_cap = 0x80000008;
-        m_size = 0;
-    }
-};
-struct Obj_6100c0 {
-    void* vt;
-    float m_4;
-    int m_8;
-    int m_c;
-    hkArray_6100c0 m_arr;
-    Obj_6100c0();
-};
-extern void* vft_6100c0;
-Obj_6100c0::Obj_6100c0() : m_arr() {
-    m_4 = 1.0f;
-    vt = &vft_6100c0;
-}
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE2
+struct __declspec(align(16)) Hit { float data[12]; };
+struct Arr { Hit* d; int n, c; Hit st[8]; __forceinline Arr() : d(st), n(0), c(0x80000008) {} };
+struct V { virtual void f(); float m4; };
+struct __declspec(novtable) B1 : V { virtual void f(); Arr a; __forceinline B1() { Reset(); } __forceinline void Reset() { a.n = 0; m4 = 3.40282e+38f; } };
+struct Obj : B1 { virtual void f(); Obj(); };
+// FUNCTION: 006100c0
+Obj::Obj() {}

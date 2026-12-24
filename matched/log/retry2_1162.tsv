@@ -1,0 +1,2 @@
+00b65d70	100.0	-	7	/O2 /Gy	improved from 48.8%: MATCH; _ReadWriteBarrier() at the start of the constructor body, see NOTE (142 variants)
+00b8d04e	100.0	-	0	/O1 /Gy	unchanged: already MATCH in check.py, only the missing STATUS line was added

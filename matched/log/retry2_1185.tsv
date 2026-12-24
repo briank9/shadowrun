@@ -1,0 +1,3 @@
+00493220	MATCH	50	19	/O2 /Gy /EHsc /arch:SSE2	improved from 16.0%: second pair made from the first by an inline member; no knobs
+004eafd0	26.0%	50	69	/O2 /Gy /EHsc /arch:SSE2	improved from 18.0%: inline Put on the bit array; no knobs; left: register choice of the mask, the index and the bits pointer
+005059f0	MATCH	50	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

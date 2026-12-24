@@ -1,22 +1,10 @@
-// STATUS: 45.1% original keeps p2 in eax and the table pointer in edx; z=0 slot order differs
-
-void __stdcall RefPtr_AssignFromTable(unsigned dst, void* table, unsigned src);
-extern char g_pairFlag;
-
-struct WrapSel {
-    char pad_0[0x78];
-    char t78[0x18];
-    char t90[0x40];
-    unsigned Wrap_GetPairSelectByFlag(unsigned p1, unsigned p2);
-};
-
+// STATUS: MATCH
+// DOES: [Data] Returns the name of an entry from one of two tables, selected by a flag.
+struct Ref { void* p; ~Ref(); };
+struct Table { int a, b; };
+extern bool g_flag;
+struct Wrap { char pad_0[0x78]; Table t78; char p1[0x10]; Table t90; char p2[0x10]; Table ta8; Ref Assign(Table* t, int id); Ref Get(int id); };
 // FUNCTION: 007450c0
-unsigned WrapSel::Wrap_GetPairSelectByFlag(unsigned p1, unsigned p2) {
-    char* t = (char*)this + 0x90;
-    if (g_pairFlag != 0) {
-        t = (char*)this + 0x78;
-    }
-    volatile int z = 0;
-    RefPtr_AssignFromTable(p1, t, p2);
-    return p1;
+Ref Wrap::Get(int id) {
+    if (g_flag) return Assign(&t78, id); return Assign(&t90, id);
 }

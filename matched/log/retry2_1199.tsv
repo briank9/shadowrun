@@ -1,0 +1,3 @@
+007a6640	76.9%	52	119	/O2 /Gy /EHsc /arch:SSE2	unchanged: best other form 75.0%; left: store order of f98 and f94 and the load of the parameter before -1
+00846170	MATCH	52	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+00939170	MATCH	52	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

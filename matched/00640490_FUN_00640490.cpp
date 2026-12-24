@@ -1,22 +1,16 @@
-// STATUS: 48.0% null-checked base add/je and extra load order differ (original uses add ecx,0x264; je; lea; xor form)
+// STATUS: MATCH
+// NOTE: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the null check on the same register as the address.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+struct M16 { int d[16]; };
+extern char g_vt[];
+struct Ex { int extra; };
+struct Bd { void* vt; M16 m; };
+struct Blob2 : Bd, Ex { };
+struct Hold2 { void Get(Blob2* d); };
 // FUNCTION: 00640490
-#pragma intrinsic(memcpy)
-extern "C" void* memcpy(void*, const void*, unsigned int);
-extern char g_vt6935[];
-struct Blob6935 {
-    void* vt;
-    int data[16];
-    int extra;
-};
-struct Pre6935 { char pad_0[0x264]; };
-struct Holder6935 : Pre6935, Blob6935 {
-    void CopyOut(Blob6935* dst);
-};
-
-void Holder6935::CopyOut(Blob6935* dst) {
-    Blob6935* p = this;
-    int ex = p->extra;
-    memcpy(dst->data, p->data, 64);
-    dst->extra = ex;
-    dst->vt = (void*)&g_vt6935;
+void Hold2::Get(Blob2* d) {
+    Blob2* p = (Blob2*)((char*)this + 0x264); Ex* x = p; KEEP_USE(x) int e = x->extra; d->m = p->m; d->extra = e; d->vt = g_vt;
 }

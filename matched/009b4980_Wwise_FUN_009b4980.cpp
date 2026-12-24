@@ -1,20 +1,12 @@
-// STATUS: 95.8%
+// STATUS: MATCH
 // COMPILER: 1310
+// DOES: [Audio] Returns a pointer to the value of a two-part key, or 0 if the key is unknown.
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x009b4980
-
-struct Entry_009b4980 { int k1; int k2; int val; };
-struct Map_009b4980 {
-    int pad0;
-    Entry_009b4980* m_pBegin;
-    Entry_009b4980* m_pEnd;
-    void Find(Entry_009b4980** out, int k1, int k2);
-    int* Get(int k1, int k2);
-};
-int* Map_009b4980::Get(int k1, int k2) {
-    Find((Entry_009b4980**)&k1, k1, k2);
-    Entry_009b4980* it = (Entry_009b4980*)k1;
-    if (it != m_pEnd)
-        return &it->val;
-    return 0;
+struct K { int a, b; };
+struct E { int k1; int k2; int val; };
+struct It { E* p; bool operator!=(const It& o) const { return p != o.p; } };
+struct Map { int pad0; E* b; E* e; It FindR(K k); It End() const { It i; i.p = e; return i; } int* Get(K k); };
+// FUNCTION: 009b4980
+int* Map::Get(K k) {
+    It i = FindR(k); if (i != End()) return &i.p->val; return 0;
 }

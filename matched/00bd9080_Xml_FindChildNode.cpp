@@ -1,24 +1,13 @@
-// STATUS: 56.9% thiscall returning this; zero-store/iVar1 load order and reg choice differ
+// STATUS: MATCH
+// NOTE: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the table pointer in its register.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct Entry { char pad_0[0x12]; unsigned short f12; };
-
-struct NameTable {
-  Entry* FindEntryByNameB(unsigned name);
-};
-
-struct XmlChild {
-  int f0;
-  int f4;
-  XmlChild* FindChildNode(int* param_1, unsigned param_2);
-};
-
+struct NameTable { Entry* Find(unsigned name); };
+struct Ctx { int base; NameTable* t; Entry* Get(unsigned n) const { return t->Find(n); } };
+struct XmlChild { int f0; Entry* f4; XmlChild(const Ctx& c, unsigned name); };
 // FUNCTION: 00bd9080
-XmlChild* XmlChild::FindChildNode(int* param_1, unsigned param_2)
-{
-  int iVar1 = *param_1;
-  Entry* e = ((NameTable*)param_1[1])->FindEntryByNameB((f0 = 0, param_2));
-  f4 = (int)e;
-  if (e != 0) {
-    f0 = (unsigned)e->f12 + iVar1;
-  }
-  return this;
+XmlChild::XmlChild(const Ctx& c, unsigned name) {
+    int base = c.base; NameTable* t = c.t; KEEP_USE(t) f0 = 0; Entry* e = t->Find(name); f4 = e; if (e) f0 = e->f12 + base;
 }

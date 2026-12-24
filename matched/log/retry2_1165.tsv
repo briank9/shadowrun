@@ -1,0 +1,3 @@
+0060b8f0	100.0	-	4	/O2 /Gy /arch:SSE2	improved from 90.9%: MATCH; init list of the hit point plus an inline reset() in a novtable base (294 variants)
+006e9bb0	100.0	-	1	/O2 /Gy /arch:SSE2	improved from 0.0%: MATCH; constructor with init list, /arch:SSE2 (15 variants)
+007b13e0	100.0	-	0	default	unchanged: already MATCH

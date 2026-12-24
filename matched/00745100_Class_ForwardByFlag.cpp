@@ -1,22 +1,10 @@
-// STATUS: 0.0% (in progress)
-
-void __stdcall RefPtr_AssignFromTable(unsigned dst, void* table, unsigned src);
-extern char g_pairFlag;
-
-struct FwdSel {
-    char pad_0[0x78];
-    char t78[0x30];
-    char ta8[0x40];
-    unsigned Class_ForwardByFlag(unsigned p1, unsigned p2);
-};
-
+// STATUS: MATCH
+// DOES: [Data] Returns the name of an entry from one of two tables, selected by a flag.
+struct Ref { void* p; ~Ref(); };
+struct Table { int a, b; };
+extern bool g_flag;
+struct Wrap { char pad_0[0x78]; Table t78; char p1[0x10]; Table t90; char p2[0x10]; Table ta8; Ref Assign(Table* t, int id); Ref Get(int id); };
 // FUNCTION: 00745100
-unsigned FwdSel::Class_ForwardByFlag(unsigned p1, unsigned p2) {
-    char* t = (char*)this + 0xa8;
-    if (g_pairFlag != 0) {
-        t = (char*)this + 0x78;
-    }
-    volatile int z = 0;
-    RefPtr_AssignFromTable(p1, t, p2);
-    return p1;
+Ref Wrap::Get(int id) {
+    if (g_flag) return Assign(&t78, id); return Assign(&ta8, id);
 }

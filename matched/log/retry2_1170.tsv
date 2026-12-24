@@ -1,0 +1,2 @@
+0079d590	100.0	-	1	/O2 /Gy	improved from 58.7%: MATCH; thiscall forwarder: ecx is passed on untouched (2 variants)
+00890dd0	100.0	-	4	/O2 /Gy /EHsc /arch:SSE2	improved from 57.7%: MATCH; early return false on 1.0 > d, last return written as ? true : false (268 variants)

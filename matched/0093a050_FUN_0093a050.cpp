@@ -1,23 +1,13 @@
-// STATUS: 61.4% novtable IdBase + m(id + 1) member-ctor arg (00939a20 recipe) fixes all store order; left: counter/zero register swap (orig loads counter into edx before mov eax,ecx, zero in ecx)
-// FLAGS: /O2 /Gy /EHsc
-extern int g_195a208;
-struct __declspec(novtable) IdBase {
-  virtual void V();
-  char flag;
-  int id;
-  IdBase() { id = g_195a208; flag = 0; }
-};
-struct Pair { int a; int b; };
-struct Mem {
-  Pair p, q;
-  Mem(int n) { p.a = 0; p.b = 0; g_195a208 = n; q.a = 0; q.b = 0; }
-};
-struct Obj93a050 : IdBase {
-  virtual void V();
-  int pad;
-  Mem m;
-  Obj93a050();
-};
+// STATUS: MATCH
+// NOTE: no-code knob: PRI(n) is an if/else with _ReadWriteBarrier() in both arms, it only raises the register priority of n.
+// FLAGS: /O2 /Gy
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+extern int g_id;
+struct __declspec(novtable) IdBase { virtual void V(); bool flag; int id; __forceinline IdBase(int n) { PRI(n) id = n; flag = false; } };
+struct Pr { int a, b; __forceinline Pr() : a(0), b(0) {} };
+struct Mem { Pr p, q; __forceinline Mem(int n) { p.a = 0; p.b = 0; g_id = n; q.a = 0; q.b = 0; } };
+struct Obj : IdBase { virtual void V(); int pad; Mem m; Obj(); };
 // FUNCTION: 0093a050
-Obj93a050::Obj93a050() : m(id + 1) {
-}
+Obj::Obj() : IdBase(g_id), m(id + 1) {}

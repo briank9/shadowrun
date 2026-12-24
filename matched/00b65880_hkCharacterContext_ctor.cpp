@@ -1,24 +1,7 @@
-// STATUS: pending
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
+struct Rb { virtual ~Rb(); };
+struct Ref : Rb { unsigned short size; unsigned short ref; Ref() : ref(1) {} void add() const { if (size != 0) ++*(unsigned short*)&ref; } ~Ref(); };
+struct Ctx : Ref { const Ref* m8; int mc; Ctx(const Ref* a, int b); virtual ~Ctx(); };
 // FUNCTION: 00b65880
-// FLAGS: /O2 /Gy /EHsc /MD
-extern void* g_vft;
-struct hkRefObj {
-    void* vptr;
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    void addRef() {
-        if (m_memSizeAndFlags != 0) ++m_referenceCount;
-    }
-};
-struct hkCharacterContext : hkRefObj {
-    hkRefObj* m_08;
-    int m_0c;
-    hkCharacterContext(hkRefObj* a, int b);
-};
-hkCharacterContext::hkCharacterContext(hkRefObj* a, int b) {
-    m_0c = b;
-    m_referenceCount = 1;
-    vptr = &g_vft;
-    m_08 = a;
-    a->addRef();
-}
+Ctx::Ctx(const Ref* a, int b): m8(a), mc(b) { m8->add(); }

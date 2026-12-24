@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // FUNCTION: 00b2a8e0 ?Op@@YAXPBMPAMUP@@@Z
 struct P { const float* p; };

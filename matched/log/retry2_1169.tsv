@@ -1,0 +1,2 @@
+00ba0cde	100.0	-	1	/O1 /Gy	the file was marked MATCH but scored 62.2%: g_arr is a pointer; now MATCH
+006b1500	100.0	-	2	/O2 /Gy /arch:SSE2	improved from 35.4%: MATCH; /arch:SSE2, value-initialised 16-byte struct member (92 variants)

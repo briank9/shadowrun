@@ -1,4 +1,5 @@
-// STATUS: 59.0%
-// FLAGS: /O1 /Gy
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct HB { char c; __forceinline HB(bool b) { c = b; } };
 // FUNCTION: 00aa1d60
-void __stdcall Cmp60(bool* out, const float* a, const float* b) { if (*a < *b) *out = false; else *out = true; }
+HB __stdcall F(const float* a, const float* b) { return *a < *b; }

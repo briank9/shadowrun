@@ -1,0 +1,3 @@
+00b7e4ff	MATCH	51	12	/O1 /Gy /GS-	improved from 47.1%: message helpers as static noinline in the file; knob: _ReadWriteBarrier()
+00bc8970	MATCH	51	50	/O2 /Gy /EHsc /arch:SSE2	improved from 57.4%: double stored through a pointer to the member; no knobs
+00bd9080	MATCH	51	24	/O2 /Gy /EHsc /arch:SSE2	improved from 56.9%: constructor; knob: KEEP_USE(t)

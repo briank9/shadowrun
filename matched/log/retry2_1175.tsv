@@ -1,0 +1,2 @@
+00610042	20.8%	48	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: the range is only the first 48 bytes of a larger function with exception handling and has no return, so it cannot be compiled alone
+00636b40	MATCH	48	12	/O2 /Gy /EHsc /arch:SSE2	improved from 47.2%: loop with an hkBool done flag; no knobs

@@ -1,0 +1,3 @@
+00522c60	MATCH	49	8	/O2 /Gy /EHsc /arch:SSE2	improved from 35.3%: scalar deleting destructor of a real class with an own operator delete; no knobs
+0073c850	MATCH	49	29	/O2 /Gy /EHsc /arch:SSE2	improved from 91.8%: class between Data and the function's class sets m4 again, zeroed member with its own constructor; no knobs
+0073c8d0	MATCH	49	21	/O2 /Gy /EHsc /arch:SSE2	improved from 91.8%: same form as 0073c850; no knobs

@@ -1,16 +1,68 @@
-// STATUS: 65.2% first call takes ecx = &local+0x14 (a sub-object) plus eax = &local; the eax setup cannot be expressed, so the first call is a method on the sub-object
-// Tree_InitPairThenVisitAncestors: stdcall (ret 0xc). Inits a pair object (local_c) and calls the ancestor visitor with a 36-byte local.
-// FLAGS: /O1 /Oy- /Gy /GS-
-struct Pair { char pad_0[8]; };
-struct Sub { int field_0; void Init(void* pair, int a, int b, int c); };
-struct Buf36 { char pad_0[0x14]; Sub sub; char pad_1[0xc]; };
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
 
-void __stdcall Tree_VisitAncestorsCallback(int node, void* buf);
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
+};
 
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
+struct XUINotify {
+    unsigned dwNotify;
+    unsigned hObjSource;
+    unsigned cbData;
+    void* pvData;
+};
+static __declspec(noinline) void __stdcall XuiNotify(XUIMessage* pMsg, XUINotify* pNotify, unsigned dwNotify, unsigned hObjSource)
+{
+    pMsg->Init(0xe);
+    _XuiMessageExtra(pMsg, pNotify, sizeof(*pNotify));
+    pNotify->dwNotify = dwNotify;
+    pNotify->hObjSource = hObjSource;
+}
+static __declspec(noinline) void _XuiNotifyExtra(XUINotify* pNotify, void* pData, unsigned cbData)
+{
+    pNotify->pvData = pData;
+    memset(pData, 0, cbData);
+    pNotify->cbData = cbData;
+}
+
+struct XUIData {
+    int f0;
+    int f4;
+};
+
+static __declspec(noinline) void __stdcall Rec_InitTag04StoreTwo(XUIMessage* pMsg, XUINotify* pNotify, XUIData* pData, unsigned hObjSource, int a0, int a4)
+{
+    XuiNotify(pMsg, pNotify, 0x4, hObjSource);
+    _XuiNotifyExtra(pNotify, pData, sizeof(*pData));
+    pData->f0 = a0;
+    pData->f4 = a4;
+}
+
+void __stdcall Tree_VisitAncestorsCallback(int node, XUIMessage* m);
 // FUNCTION: 00b88efa
-void __stdcall Tree_InitPairThenVisitAncestors(int param_1, int param_2, int param_3) {
-  Buf36 local_30;
-  Pair local_c;
-  local_30.sub.Init(&local_c, param_1, param_2, param_3);
-  Tree_VisitAncestorsCallback(param_1, &local_30);
+void __stdcall Tree_InitPairThenVisitAncestors(int h, int a, int b)
+{
+    XUIMessage msg; XUINotify n; XUIData d;
+    Rec_InitTag04StoreTwo(&msg, &n, &d, h, a, b);
+    Tree_VisitAncestorsCallback(h, &msg);
 }

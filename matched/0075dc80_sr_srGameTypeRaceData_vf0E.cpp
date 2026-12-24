@@ -1,23 +1,8 @@
-// STATUS: 41.2% else branch: original loads f18 into edx and folds the second field through add ecx,0x18; ours folds the field offset into [ecx+N]
-struct srGameTypeRaceData {
-    char pad_0[0x10];
-    unsigned f10;
-    unsigned f14;
-    unsigned f18;
-    unsigned f1c;
-    void vf0E(unsigned* out, int* sel);
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+struct Pair { int a, b; Pair(const Pair& o) : a(o.a), b(o.b) {} };
+struct Data { char pad[0x10]; Pair p0, p1; Data(); Pair vf0E(const int& sel); };
 // FUNCTION: 0075dc80
-void srGameTypeRaceData::vf0E(unsigned* out, int* sel) {
-    if (*sel == 0) {
-        unsigned* p = &f10;
-        out[0] = p[0];
-        out[1] = p[1];
-        return;
-    }
-    unsigned v = f1c;
-    out[0] = f18;
-    out[1] = v;
-    return;
+Pair Data::vf0E(const int& sel) {
+    return sel == 0 ? p0 : p1;
 }

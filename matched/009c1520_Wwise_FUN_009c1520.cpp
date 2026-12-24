@@ -1,17 +1,11 @@
-// STATUS: 50%
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7
-// FUNCTION: 0x009c1520
-
-double __cdecl EvalPow_009c1520(double x) {
-    double z = x;
-    x = 1.0;
-    unsigned int n = 2;
-    for (;;) {
-        if (n & 1) x *= z;
-        n >>= 1;
-        if (n == 0) break;
-        z *= z;
-    }
-    return x;
+// DOES: [Math] Returns the square of a number, with the general integer power loop.
+// NOTE: the volatile read of z is a no-code knob: it stores the result to the parameter slot and reads it back.
+// FLAGS: /O2 /Gy
+// FUNCTION: 009c1520 ?Pow2@@YANN@Z
+double __cdecl Pow2(double x) {
+    double b = x; unsigned int n = 2; double z = 1.0;
+    for (;; b *= b) { if ((n & 1) != 0) z *= b; if ((n >>= 1) == 0) break; }
+    double r = *(volatile double*)&z; return r;
 }
