@@ -4332,3 +4332,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `__declspec(align(8))` on the volatile handle entry and dropping structs that force slots fixed whole slot blocks; two delays in one small struct gave the exact frame of 006654a0.
 - Most `noalias` marks are unnecessary; remove them one by one (008f55a0 needs only the one on FindTarget).
 - Rows count, not bytes: a variant of 008f55a0 with 91.4% of the bytes has 250 wrong instructions, the installed one with 62.4% has 22.
+
+## LESSONS: HAVOK FUNCTIONS AT 97-99.8% (Dec 24; 00a7f180, 00bd3b10, 00a66730 -> 100%, no filler; 00ae7cf0 99.3 -> 99.8%, 00b24d00 99.2 -> 99.4%)
+- One helper copy per call site with separate operand forms, searched and merged back, also finishes functions that earlier groups gave up on (00bd3b10: the old filler is gone, 00a66730, 00a7f180).
+- constcheck.py only checks byte matches. For a partial file "constants OK" says nothing: compare its numbers with the listing by hand.
+- Best one to continue: 00c09dc0. Two drafts (98.63% and 98.78%) have three x87 pairs left each, and the two sets do not overlap (matched/scratch/hard_lib8/notes.md).
+- 00ae7cf0: the slots are right but the frame is 0x30 too big; the covariance matrix should share a slot with the rotation, and every form that shares it swaps the old slots back.
+- 00b24d00 and 00b20630 have the same open problem (reload order in the collect loops); a fix for one probably fixes both.
+- Tried without success: 00bef750 (about 5,000 forms; rows 62 and 168/171 always flip together), 00b06c60 (about 1,200), 00b18ab0 (the same 6 rows in every form).

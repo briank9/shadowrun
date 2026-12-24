@@ -1,15 +1,12 @@
-// STATUS: 99.6% improved from 99.4%: entity loop increments e and entityIndex in the for header (slots now right); left: cEnd in eax instead of ecx and one late `sub edi,eax` (other = 1 - master)
+// STATUS: 99.4% plain version without barriers; left: one late `sub edi,eax` (other = 1 - master) and the order of a few instructions in the collection loop (one _ReadWriteBarrier() there gives 99.8%)
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Sorts all constraints of an island into solver batches in which no body appears twice, so several threads can build and solve them at once.
-// NOTE: two _ReadWriteBarrier() calls in the collection loop only fix instruction order (they emit no code).
 // Writer side: 00adc150 calls this in the "StBuildJobs" path.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;  // 0x195b754
 extern unsigned long g_tlsMonitorStream;   // 0x195b8f8
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 typedef unsigned char hkUint8;
@@ -157,6 +154,8 @@ struct hkConstraintInternal {
     void* m_runtime;                // 0x1c
     hkUint16 m_runtimeSize;         // 0x20
     char pad22[0x30 - 0x22];
+    __forceinline int getMaster() const { return m_whoIsMaster; }
+    __forceinline int getOtherIndex() const { return 1 - m_whoIsMaster; }
     __forceinline hkpEntity* getOther() const { return m_entities[1 - m_whoIsMaster]; }
     __forceinline hkpEntity* getEntity(int i) const { return m_entities[i]; }
 };
@@ -165,9 +164,8 @@ struct hkpEntity {
     char pad00[0x64];
     hkUint32 m_solverData;                      // 0x64
     char pad68[4];
-    hkConstraintInternal* m_constraintsMaster;  // 0x6c
-    hkUint16 m_numConstraintsMaster;            // 0x70
-    char pad72[0xb0 - 0x72];
+    union { hkSmallArray<hkConstraintInternal> m_master; };
+    char pad74[0xb0 - 0x74];
     hkTransform m_transform;                    // 0xb0
 };
 struct hkpSimulationIsland {
@@ -350,17 +348,15 @@ void Havok_SolveBatchedRows(hkpSimulationIsland* island, hkBool singlePass, Buil
         for (; e < entitiesEnd; e++, entityIndex++) {
             hkpEntity* entity = e[0];
             if (solverData != entity->m_solverData) entity->m_solverData = solverData;
-            hkConstraintInternal* c = entity->m_constraintsMaster;
+            hkConstraintInternal* c = entity->m_master.begin();
             solverData += 0x80;
-            _ReadWriteBarrier();
-            hkConstraintInternal* cEnd = c + entity->m_numConstraintsMaster;
+            hkConstraintInternal* cEnd = entity->m_master.end();
             for (; c < cEnd; c++) {
                 ConstraintAndIndices ci;
-                int master = c->m_whoIsMaster;
-                int other = 1 - master;
+                const int master = c->m_whoIsMaster;
                 ci.m_constraint = c;
+                const int other = 1 - master;
                 ci.m_index[master] = entityIndex;
-                _ReadWriteBarrier();
                 ci.m_index[other] = hkObjectIndex(indexMap.getWithDefault((unsigned)(c->m_entities[other]), 0xffff));
                 allMultiThreadable &= int(c->m_multiThreadable != 0);
                 if (c->m_callbackRequest & 3) callbackConstraints.pushBackUnchecked(ci);

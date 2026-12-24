@@ -1,4 +1,5 @@
 // STATUS: 98.0% no filler, exact size; left: load, shift and add of the third vertex index sit one slot later than in the original (3 instructions)
+// DOES: [Physics] Computes the volume of a triangle mesh and the volume integrals of x, y, z, their squares and their products (first and second moments), shifted by an offset; the mass, center of mass and inertia of the shape follow from them.
 // FLAGS: /O2 /Gy
 #include <math.h>
 

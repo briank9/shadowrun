@@ -1,8 +1,9 @@
-// STATUS: 99.2% same length; left: load order of two pairs of stack loads in the collect loops (node list/size, bit field/row) and one fld order
+// STATUS: 99.4% same length; left: load order of two pairs of stack loads in the collect loop (list data/size, end/node pointer), as in 00b20630
+// DOES: [Physics] Broad phase query: finds every object whose box overlaps a given box and writes their sorted end points per axis into a list block.
+// NAME: hk3AxisSweep query of one box (virtual slot 13)
+// NOTE: the body of 0xb23d00 (00b23d00 is a match) has to be visible: the compiler then knows that it does not change the found list.
 // SIZE: 1772
-// NAME: hk3AxisSweep::vf13
 // COMPILER: RTM
-// NOTE: class and helpers of 00b20630 (RTM). A local reference to scale before the first convertVector fixes the fld order (99.4), it is not used here.
 // FLAGS: /O2 /Gy /GS-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls_0195b754; // 0x195b754
@@ -117,9 +118,9 @@ struct Node {
     hkUint16 minX, maxX;
     unsigned handle;
 
-    __forceinline unsigned isMarker() const { return handle & 1; }
+    __forceinline bool isMarker() const { return (handle & 1) != 0; }
     // Each subtraction compares the Y and Z endpoint indices in parallel.
-    __forceinline unsigned isDisjointYZ(const Bounds& box) const { return ((box.max.both - minYZ) | (maxYZ - box.min.both)) & 0x80008000; }
+    __forceinline unsigned isDisjointYZ(const Bounds& box) const { unsigned r = box.max.both - minYZ; r |= maxYZ - box.min.both; return r & 0x80008000; }
 };
 
 __forceinline void toggle(unsigned* bits, int i) {
@@ -133,7 +134,18 @@ __forceinline void clearBit(unsigned* bits, int i) {
     bits[word] &= ~mask;
 }
 
-struct hkBroadPhaseHandle;
+
+struct KeyLess {};
+void __cdecl quickSortRecursive(EndPoint* data, int low, int high, KeyLess less);
+template <class T, class L> __forceinline void quickSort(T* arr, int numElem, L less) { if (numElem > 1) quickSortRecursive(arr, 0, numElem - 1, less); }
+inline void* __cdecl operator new(unsigned int, void* p) throw() { return p; }
+struct EndPointList {
+    EndPoint* m_data;
+    int m_size, m_capacityAndFlags;
+    __forceinline EndPointList(EndPoint* p, int n, int cap) : m_data(p), m_size(n), m_capacityAndFlags(cap | 0x80000000) {}
+    __forceinline void pushBackUnchecked(const EndPoint& e) { m_data[m_size] = e; m_size += 1; }
+};
+struct NodeBounds { hkUint16 minY, minZ, maxY, maxZ, minX, maxX; };
 struct hk3AxisSweep {
     int pad00[16];
     hkVector4 offsetLow, offsetHigh, scale;
@@ -144,12 +156,12 @@ struct hk3AxisSweep {
 
     __forceinline void convert(const hkAabb& aabb, Quantized& lo, Quantized& hi) const
     {
+        const hkVector4& limit = g_sweepMax;
         hkVector4 zero;
         zero.setZero4();
-        const hkVector4& limit = g_sweepMax;
         struct { hkUint16 u16[8]; } min, max;
-        convertVector(aabb.min, offsetLow, scale, zero, limit, min.u16);
-        convertVector(aabb.max, offsetHigh, scale, zero, limit, max.u16);
+        const hkVector4& oh = offsetHigh; hkUint16* ob = max.u16; convertVector(aabb.min, offsetLow, scale, zero, limit, min.u16);
+        convertVector(aabb.max, oh, scale, zero, limit, ob);
         // Starts use even keys, ends use odd keys.
         lo.x = min.u16[0] & 0xfffe;
         lo.y = min.u16[1] & 0xfffe;
@@ -183,12 +195,40 @@ struct hk3AxisSweep {
             if (!(p->value & 1)) toggle(bits, p->nodeIndex);
     }
 
-    __declspec(noalias) void convertNodes(hkArray<const Node*>& nodesIn, hkArray<hkBroadPhaseHandle*>& out); // 0xb23d00
-    void vf13(const hkAabb& aabb, hkArray<hkBroadPhaseHandle*>& out);
+    void collectEndPoints(const hkArray<const Node*>& found, EndPointList* lists); // 0xb23d00
+    void vf13(const hkAabb& aabb, EndPointList* out);
 };
 
+
+// 0xb23d00: builds the three sorted end point lists of the found nodes
+__declspec(noinline) void hk3AxisSweep::collectEndPoints(const hkArray<const Node*>& found, EndPointList* lists)
+{
+    EndPoint* base = (EndPoint*)(lists + 3);
+    int cap = found.size * 2 + 2;
+    new (&lists[0]) EndPointList(base, 0, cap);
+    new (&lists[1]) EndPointList(base + cap, 0, cap);
+    new (&lists[2]) EndPointList(base + cap * 2, 0, cap);
+    EndPoint e;
+    e.value = 0; e.nodeIndex = 0;
+    lists[0].pushBackUnchecked(e); lists[1].pushBackUnchecked(e); lists[2].pushBackUnchecked(e);
+    const NodeBounds** node = (const NodeBounds**)found.data;
+    int count = found.size;
+    while (--count >= 0) {
+        lists[0].pushBackUnchecked(x.data[(*node)->minX]);
+        lists[0].pushBackUnchecked(x.data[(*node)->maxX]);
+        lists[1].pushBackUnchecked(y.data[(*node)->minY]);
+        lists[1].pushBackUnchecked(y.data[(*node)->maxY]);
+        lists[2].pushBackUnchecked(z.data[(*node)->minZ]);
+        lists[2].pushBackUnchecked(z.data[(*node)->maxZ]);
+        ++node;
+    }
+    for (int i = 0; i < 3; ++i) { EndPointList* list = &lists[i]; quickSort(list->m_data + 1, list->m_size - 1, KeyLess()); }
+    e.value = 0xfffc; e.nodeIndex = 0;
+    lists[0].pushBackUnchecked(e); lists[1].pushBackUnchecked(e); lists[2].pushBackUnchecked(e);
+}
+
 // FUNCTION: 00b24d00
-void hk3AxisSweep::vf13(const hkAabb& aabb, hkArray<hkBroadPhaseHandle*>& out)
+void hk3AxisSweep::vf13(const hkAabb& aabb, EndPointList* out)
 {
     hkLocalArray<const Node*> found(nodes.size);
     {
@@ -202,7 +242,7 @@ void hk3AxisSweep::vf13(const hkAabb& aabb, hkArray<hkBroadPhaseHandle*>& out)
         convert(aabb, lo, hi);
         sweep(bits, lo, hi);
 
-        Bounds box;
+        struct { Bounds b; } bx; Bounds& box = bx.b;
         y.range(lo.y, hi.y, box.min.y, box.max.y); z.range(lo.z, hi.z, box.min.z, box.max.z);
         const unsigned* it = bits;
         const Node* row = nodes.data;
@@ -223,5 +263,5 @@ void hk3AxisSweep::vf13(const hkAabb& aabb, hkArray<hkBroadPhaseHandle*>& out)
         }
         hkThreadMemory::getInstance().release(bits);
     }
-    convertNodes(found, out);
+    collectEndPoints(found, out);
 }
