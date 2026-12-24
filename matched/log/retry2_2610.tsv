@@ -1,0 +1,1 @@
+005fa400	97.1	103	1299	/O2 /Gy /arch:SSE2 /EHsc /MD	improved from 9.2%: sibling of 005f9e40 (same types and argument list); inline X/Y/Z accessors for the cell coordinates keep the index on the stack; left: 12 bytes of frame, the spill of the second difference has its own slot

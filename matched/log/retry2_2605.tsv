@@ -1,0 +1,1 @@
+006010c0	100	99	1431	/O2 /Gy /arch:SSE2 /EHsc /MD	improved from 8.8%: types and square drawing from 005e83f0; tile centre = copy of the cell position, then += x and z of an offset vector, half size computed before the y line

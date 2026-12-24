@@ -1,0 +1,1 @@
+004c8f80	91.2	124	1344	/O2 /Gy /EHsc /arch:SSE2	improved from 3.0%: sibling of 004c7090 (same class); a const reference to the floor result makes the compiler inline floorf; left: first frame number goes through eax instead of ebx, one or/fadd order

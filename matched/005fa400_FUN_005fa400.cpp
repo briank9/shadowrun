@@ -1,155 +1,102 @@
-// STATUS: PARTIAL (9.2%)
-// FUNCTION: 0x005fa400
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS
-
+// STATUS: 97.1% all instructions present; left: the spilled z of the second difference sits in the slot of pos in the original, here in its own 12 bytes (frame 0x49c instead of 0x490)
+// DOES: [AI] Rates an AI map area as a position on the way from a start cell to a target: cover of the target cell and the distances to target and start.
+// FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
+#pragma warning(disable:4291)
 #include <math.h>
-
 struct Vec3 {
-    float x;
-    float y;
-    float z;
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+    void Sub(const Vec3& a, const Vec3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+    void RSub(const Vec3& a) { x = a.x - x; y = a.y - y; z = a.z - z; }
+    float LengthSq() const { return X()*X() + Y()*Y() + Z()*Z(); }
+    float Length() const { return sqrtf(LengthSq()); }
 };
-
-struct NavNode {
-    int pad00;
-    int pad04;
-    int idxB;
-    int pad0c;
-    int pad10;
+inline float Dist(const Vec3& a, const Vec3& b) { return (a - b).Length(); }
+struct CellRef {
+    int type, unit, area, tile, dir;
     Vec3 pos;
+    CellRef(); // 0x5e6e40
 };
-
-struct NavGrid {
-    unsigned char pad00[0x14];
-    int sx;
-    int sy;
-    int sz;
-    unsigned short* tableA;
+struct Criteria;
+float Score_ComputeTileCost(int a, int b, float dist, float pen, int mode); // 0x5f99e0
+struct Tile { unsigned short mask, pad[3]; unsigned short slots[16]; unsigned char heights[16]; };
+struct Area {
+    Tile tiles[16];
+    int tail;
+    Area(const Area&); // 0x5d1e00
+    int ResolveDamageCode(unsigned id, const Criteria* ctx) const; // 0x5e7760
+};
+struct Angles { float pitch, yaw, distance; Angles() {} Angles(const Vec3& from, const Vec3& to); }; // 0x5ea290
+struct Octant { int index; Octant() : index(0) {} int ToOctant(const Angles& a, Octant* alt); }; // 0x5efdb0
+struct Phase { int index; Phase() : index(1) {} void FromAngles(const Angles& a); }; // 0x608d20
+struct CoverRating {
+    unsigned words[51];
+    int ref;
+    CoverRating(const CoverRating&); // 0x5f9bf0
+    int Rate(int dir, int phase, int* side, int* blocked) const; // 0x5e8660
+};
+struct Map {
+    char pad0[0x18];
+    Area* areas;
+    char pad1c[8];
+    CoverRating* covers;
+    Area& GetA(short i) { return areas[i]; }
+};
+struct MapHolder { Map* map; Map* Get() const { return map; } };
+struct World { char pad[0x3c0]; MapHolder* maps; };
+extern World* g_world; // 0x1279d80
+struct Grid {
+    int unit, type;
+    float cellH, cellW, heightScale;
+    int width, layers, depth;
+    short* areaMap;
     int pad24;
-    unsigned short* tableB;
-
-    void __thiscall GetPos(int x, int z, int y, Vec3* out) {
-        typedef void (__thiscall *Fn)(NavGrid*, int, int, int, Vec3*);
-        ((Fn)0x005dafd0)(this, x, z, y, out);
-    }
+    short* coverMap;
+    void ComputeCellBounds(int x, int y, int z, Vec3* out); // 0x5dafd0
+    short AreaIdx(int i) const { return areaMap[i]; } short Cover(int i) const { return coverMap[i]; }
+    short AreaIdxR(const int& i) const { return areaMap[i]; }
+    Area& GetAreaR(const int& i) { return g_world->maps->map->areas[areaMap[i]]; }
+    typedef int PT;
+    void Split(PT i, int& x, int& y, int& z) { int plane = depth * width; x = i % width; y = i / plane; z = (i % plane) / width; }
+    void Split2(PT i, int& x, int& y, int& z) { int plane = depth * width; y = i / plane; i % plane; z = (i % plane) / width; x = i % width; }
+    int X(PT i) { return i % width; } int Y(PT i) { return i / (depth * width); } int Z(PT i) { return i % (depth * width) / width; }
+    __forceinline void Pos(PT i, Vec3* p) { int plane = depth * width; ComputeCellBounds(i % width, i / plane, (i % plane) / width, p); }
+    __forceinline void Pos2(PT i, Vec3* p) { ComputeCellBounds(X(i), Y(i), Z(i), p); }
+    __forceinline void Pos3(PT i, Vec3* p) { int x, y, z; Split(i, x, y, z); ComputeCellBounds(x, y, z, p); }
+    __forceinline void Pos4(PT i, Vec3* p) { int x, y, z; Split2(i, x, y, z); ComputeCellBounds(x, y, z, p); }
+    Area& GetArea(int i) { return g_world->maps->map->areas[areaMap[i]]; }
+    CoverRating& GetCover(int i) { return g_world->maps->map->covers[coverMap[i]]; }
 };
 
-struct Obj1 {
-    unsigned char data[0x374];
-    void __thiscall Init(void* p) {
-        typedef void (__thiscall *Fn)(Obj1*, void*);
-        ((Fn)0x005d1e00)(this, p);
-    }
-    int __thiscall Find(int a, int b) {
-        typedef int (__thiscall *Fn)(Obj1*, int, int);
-        return ((Fn)0x005e7760)(this, a, b);
-    }
-};
-
-struct Obj2 {
-    unsigned char data[0xd0];
-    void __thiscall Init(void* p) {
-        typedef void (__thiscall *Fn)(Obj2*, void*);
-        ((Fn)0x005f9bf0)(this, p);
-    }
-    int __thiscall Step(int a, int b, int* c, int d) {
-        typedef int (__thiscall *Fn)(Obj2*, int, int, int*, int);
-        return ((Fn)0x005e8660)(this, a, b, c, d);
-    }
-};
-
-struct PairObj {
-    int a;
-    int b;
-    void __thiscall Make(Vec3* p, Vec3* q) {
-        typedef void (__thiscall *Fn)(PairObj*, Vec3*, Vec3*);
-        ((Fn)0x005ea290)(this, p, q);
-    }
-};
-
-struct HelperA {
-    int v;
-    void __thiscall Run(PairObj* p, int* out) {
-        typedef void (__thiscall *Fn)(HelperA*, PairObj*, int*);
-        ((Fn)0x005efdb0)(this, p, out);
-    }
-};
-
-struct HelperB {
-    int v;
-    void __thiscall Run(int* p) {
-        typedef void (__thiscall *Fn)(HelperB*, int*);
-        ((Fn)0x00608d20)(this, p);
-    }
-};
-
-static inline float __cdecl CombineCost(int a, int b, float d1, float d2, int c) {
-    typedef float (__cdecl *Fn)(int, int, float, float, int);
-    return ((Fn)0x005f99e0)(a, b, d1, d2, c);
-}
-
-static inline float Dist3(const Vec3& a, const Vec3& b) {
-    float dx = (float)((double)a.x - (double)b.x);
-    float dy = (float)((double)a.y - (double)b.y);
-    float dz = (float)((double)a.z - (double)b.z);
-    return sqrtf((float)((double)dx * (double)dx + (double)dy * (double)dy + (double)dz * (double)dz));
-}
-
-extern "C" float __cdecl FUN_005fa400(NavGrid* grid, int idxA, NavNode* nodeB, NavNode* nodeC, int arg4) {
-    unsigned short a = grid->tableA[idxA];
-    if (a == (unsigned short)-1) {
-        return *(const float*)0x00f0df24;
-    }
-
-    if (grid->tableB[nodeB->idxB] == (unsigned short)-1) {
-        int sx = grid->sx;
-        int stride = grid->sz * sx;
-        int z = idxA / stride;
-        int rem = idxA % stride;
+// FUNCTION: 005fa400
+float Score_AreaReach(Grid* grid, int index, const CellRef& start, const CellRef& to, Criteria* criteria, int id)
+{
+    short m = grid->areaMap[index]; if (m == -1) return -1.0f;
+    if ((short)grid->coverMap[to.area] == (short)-1) {
         Vec3 pos;
-        grid->GetPos(rem % sx, z, rem / sx, &pos);
-
-        float d1 = Dist3(pos, nodeB->pos);
-        float d2 = Dist3(nodeC->pos, pos);
-        return (float)((*(const double*)0x00f2e4a0 - (double)(d1 + d1)) - (double)d2);
+        grid->Pos2(index, &pos);
+        float d1 = (pos - to.pos).Length(); float d2 = (start.pos - pos).Length(); return 5000.0 - d1 * 2.0 - d2;
+    } {
+    Area area(g_world->maps->map->areas[m]);
+    CoverRating cover(grid->GetCover(to.area));
+    if (area.ResolveDamageCode(id, criteria) != -1) {
+        Vec3 pos;
+        grid->Pos2(index, &pos);
+        Angles angles(to.pos, pos);
+        Octant main, alt;
+        main.ToOctant(angles, &alt);
+        Phase phase;
+        phase.FromAngles(angles);
+        int side;
+        int a = cover.Rate(main.index, phase.index, &side, 0);
+        int b = cover.Rate(alt.index, phase.index, 0, 0);
+        float d1 = (pos - to.pos).Length(); float d2 = (start.pos - pos).Length(); return Score_ComputeTileCost(a, b, d2, d1, side);
     }
-
-    char* d = **(char***)((char*)*(void**)0x01279d80 + 0x3c0);
-    Obj1 o1;
-    o1.Init(*(char**)(d + 0x18) + (int)(short)a * 0x384);
-
-    Obj2 o2;
-    o2.Init(*(char**)(d + 0x24) + (int)(short)grid->tableB[nodeB->idxB] * 0xd0);
-
-    int r = o1.Find(arg4, idxA);
-    if (r == -1) {
-        return *(const float*)0x00f0df24;
     }
-
-    int sx = grid->sx;
-    int stride = grid->sz * sx;
-    int z = idxA / stride;
-    int rem = idxA % stride;
-    Vec3 pos;
-    grid->GetPos(rem % sx, z, rem / sx, &pos);
-
-    PairObj pair;
-    pair.Make(&nodeB->pos, &pos);
-
-    HelperA ha;
-    ha.v = 0;
-    int outA = 0;
-    ha.Run(&pair, &outA);
-
-    HelperB hb;
-    hb.v = 1;
-    hb.Run(&pair.a);
-
-    int tmp = 0;
-    int s1 = o2.Step(pair.b, hb.v, &tmp, 0);
-    int s2 = o2.Step(outA, tmp, 0, 0);
-
-    float d1 = Dist3(pos, nodeB->pos);
-    float d2 = Dist3(nodeC->pos, pos);
-    return CombineCost(s1, s2, d2, d1, outA);
+    return -1.0f;
 }

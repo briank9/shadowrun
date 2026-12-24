@@ -1,140 +1,146 @@
-// FUNCTION: 007ad350
+// STATUS: MATCH
+// DOES: [Physics] Tests whether a character can stand at a position: moves its collision phantom there, asks for contacts, checks the AI map and the level bounds, and reports the new place to the character when it is free.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// STATUS: 4.0% SEH unwind and stack layout differ
-
+extern const float g_hkRealMax;                         // 0xf2a7a4
 struct Vec3 {
     float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-
-struct Vec4 {
+struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
+    Vec4() {}
+    Vec4(const Vec4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+    Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-
-struct HandleEntry {
-    int obj;
-    int check;
+struct Transform {
+    float rot[9];
+    Vec3 pos;
+    int flags;                                          // +0x30, not copied
+    void SetPos(const Vec3& p) { pos = p; }
+    Transform(const Transform& o);                      // 0x4ceb80
 };
-
-static HandleEntry* const g_HandleTable = (HandleEntry*)0x011e8cf0;
-static char* const g_SyncSingleton = *(char**)0x012790c4;
-static char* const g_GlobalObj = *(char**)0x01279d80;
-static void* const g_FilterSingleton = *(void**)0x01957c54;
-static float const g_MaxFloat = *(float*)0x00f2a7a4;
-
-struct CriticalSectionGuard {
-    char* m_cs;
-    CriticalSectionGuard(char* cs) : m_cs(cs) {
-        typedef void (__thiscall *EnterFn)(char*);
-        ((EnterFn)0x00bbb660)(m_cs);
+void ToVec4(Vec4*, const Vec3*);                        // 0x609fd0
+void FromVec4(Vec3*, const Vec4*);                      // 0x609fb0
+struct Lock {
+    int cs[6];
+    int count;                                          // +0x18
+    void EnterWrite();                                  // 0xbbb660
+    void LeaveWrite();                                  // 0xbbb6a0
+};
+struct World {
+    char pad0[0x130];
+    Lock lock;                                          // +0x130
+};
+extern World* g_world;                                  // 0x12790c4
+struct WriteGuard {
+    WriteGuard() { g_world->lock.EnterWrite(); }
+    ~WriteGuard() { World* w = g_world; int n = w->lock.count; if (n == 1) w->lock.LeaveWrite(); else w->lock.LeaveWrite(); }
+};
+struct hkBool { char value; hkBool() {} hkBool(bool b) : value(b) {} operator bool() const { return value != 0; } };
+struct hkCdPointCollector {
+    float m_earlyOutDistance;
+    virtual ~hkCdPointCollector() {}
+};
+struct hkSimpleClosestContactCollector : hkCdPointCollector {
+    hkBool m_hasHit;
+    char pad_9, pad_a, pad_b; int pad_c;
+    Vec4 m_position;
+    Vec4 m_separatingNormal;                            // distance in the last component
+    hkSimpleClosestContactCollector() { m_hasHit = false; m_separatingNormal.w = g_hkRealMax; m_earlyOutDistance = g_hkRealMax; }
+    virtual ~hkSimpleClosestContactCollector() {}
+};
+struct hkShapePhantom {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c();
+    virtual void getPenetrations(hkCdPointCollector& c); // +0x34
+};
+struct CharacterProxy {
+    const Vec4& GetPosition();                          // 0xb58fb0
+    const Vec4& GetLinearVelocity();                    // 0xb58ff0
+    void SetPosition(const Vec4&);                      // 0xb58fc0
+    void SetLinearVelocity(const Vec4&);                // 0xb59000
+};
+struct Controller {
+    char pad0[0x18];
+    hkShapePhantom* phantom;                            // +0x18
+    char pad1c[0x48 - 0x1c];
+    CharacterProxy* proxy;                              // +0x48
+};
+struct __declspec(align(8)) HandleEntry { Controller* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];                     // 0x11e8cf0
+__forceinline void Resolve(HandleEntry* p) {
+    volatile HandleEntry* q = p;
+    Controller* o = q->obj; unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.obj = o; e.tag = t;
+}
+struct Map {
+    char pad0[0x14];
+    bool loaded[2];                                     // +0x14
+    bool IsWalkable(const Vec3& pos, int type);         // 0x595cf0
+};
+struct MapHolder {
+    Map* map;
+    Map* M() { return map; }
+    bool GetFlag(int type) {                            // 0x594550
+        if (map == 0) return false;
+        int idx;
+        if (type == 1 || type == 4 || type == 3) idx = 1; else idx = 0;
+        return map->loaded[idx];
     }
-    ~CriticalSectionGuard() {
-        typedef void (__thiscall *LeaveFn)(char*);
-        ((LeaveFn)0x00bbb6a0)(m_cs);
+};
+struct Game { char pad[0x3c0]; MapHolder* maps; MapHolder* N() { return maps; } };
+extern Game* g_game;                                    // 0x1279d80
+struct LevelBounds { bool Contains(Vec3 pos); };        // 0x7da630
+extern LevelBounds* g_levelBounds;                      // 0x1957c54
+const Vec3* GetOnes();                                  // 0x4a8ec0
+struct Entity { char pad0[0x90]; Transform transform; const Transform& Get() const { return transform; } };
+struct EntityRef { unsigned id; Entity* Get(); };       // 0x4ce200
+#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
+struct CharacterActor {
+    V16(a) V16(b) V16(c) V16(d) V4(e) V4(f) virtual void g0(); virtual void g1(); virtual void g2();
+    virtual int GetMapLayer();                          // +0x12c
+    virtual void h0(); virtual void h1(); virtual void h2();
+    virtual void MoveTo(const Transform& where, const Vec3& velocity, const Vec3& scale, int flags); // +0x13c
+    char pad4[0x60 - 4];
+    EntityRef entity;                                   // +0x60
+    char pad64[0xf90 - 0x64];
+    unsigned controller;                                // +0xf90
+    bool TryStandAt(Controller* c, const Vec3& where, int* tries, bool testOnly);
+};
+
+// FUNCTION: 007ad350
+bool CharacterActor::TryStandAt(Controller* c, const Vec3& where, int* tries, bool testOnly) {
+    Vec3 pos(where); bool rejected = false; Resolve(&g_HandleTable[controller & 0xffff]);
+    WriteGuard lock;
+    Vec4 oldPos = c->proxy->GetPosition(); Vec3 oldPos3; FromVec4(&oldPos3, &oldPos);
+    Vec4 oldVel = c->proxy->GetLinearVelocity();
+    Vec4 newPos;
+    ToVec4(&newPos, &pos);
+    c->proxy->SetPosition(newPos);
+    bool hit;
+    {
+        hkSimpleClosestContactCollector col;
+        c->phantom->getPenetrations(col);
+        hit = col.m_hasHit;
+        c->proxy->SetPosition(oldPos);
     }
-};
-
-struct Collector {
-    void* vtbl;
-    float m_earlyOutDistance; // 0x04
-    char m_hasHit;            // 0x08
-    char pad_9[0x23];
-    float m_hitFraction;      // 0x2c
-
-    Collector() {
-        vtbl = (void*)0x00f2a7b8;
-        m_hasHit = 0;
-        m_hitFraction = g_MaxFloat;
-        m_earlyOutDistance = g_MaxFloat;
-    }
-};
-
-struct PhantomBody {
-    char pad_0[0x18];
-    void** m_shape;   // 0x18
-    char pad_1c[0x2c];
-    void* m_phantom;  // 0x48
-};
-
-struct Actor {
-    void** vtbl;
-    char pad_4[0x5c];
-    char m_handle[0x4]; // 0x60
-    char pad_64[0xf2c];
-    unsigned int m_ownerHandle; // 0xf90
-};
-
-extern "C" bool __fastcall hkSimpleClosestContactCollector_ctor_dtor(
-    Actor* self,
-    int /*edx*/,
-    PhantomBody* body,
-    const Vec3* pos,
-    int* outCount,
-    char skipEvent)
-{
-    Vec3 localPos = *pos;
-    unsigned int idx = self->m_ownerHandle & 0xffff;
-    int obj = g_HandleTable[idx].obj;
-    int check = g_HandleTable[idx].check;
-    bool rejected = false;
-
-    CriticalSectionGuard lock(g_SyncSingleton + 0x130);
-
-    typedef Vec4* (__thiscall *GetVecFn)(void*);
-    typedef void (__cdecl *CopyVec3Fn)(Vec3*, const Vec4*);
-    typedef void (__cdecl *MakeStructFn)(void*, const Vec3*);
-    typedef void (__thiscall *PhantomFn)(void*, void*);
-
-    Vec4 v0 = *((GetVecFn)0x00b58fb0)(body->m_phantom);
-    Vec3 tmp0;
-    CopyVec3Fn cv3 = (CopyVec3Fn)0x00609fb0;
-    cv3(&tmp0, &v0);
-
-    Vec4 v1 = *((GetVecFn)0x00b58ff0)(body->m_phantom);
-    char structBuf[0x24];
-    ((MakeStructFn)0x00609fd0)(structBuf, &localPos);
-    ((PhantomFn)0x00b58fc0)(body->m_phantom, structBuf);
-
-    Collector col;
-    typedef void (__thiscall *CastFn)(void*, Collector*);
-    ((CastFn)(*(void***)body->m_shape)[0x34 / 4])(body->m_shape, &col);
-
-    bool hasHit = col.m_hasHit != 0;
-    ((PhantomFn)0x00b58fc0)(body->m_phantom, &v0);
-
-    if (!hasHit) {
-        typedef int (__thiscall *GetTypeFn)(Actor*);
-        int t = ((GetTypeFn)self->vtbl[0x12c / 4])(self);
-        char** ppFilter = *(char***)(g_GlobalObj + 0x3c0);
-        if (*ppFilter != 0) {
-            int flagIdx = (t == 1 || t == 4 || t == 3) ? 1 : 0;
-            if ((*ppFilter)[0x14 + flagIdx] != 0) {
-                typedef bool (__thiscall *EvalFn)(char*, const Vec3*, int);
-                if (!((EvalFn)0x00595cf0)(*ppFilter, &localPos, t)) {
-                    rejected = true;
-                }
-            }
+    if (!hit) {
+        int type = GetMapLayer();
+        if (g_game->maps->GetFlag(type) && !g_game->N()->M()->IsWalkable(pos, type)) rejected = true;
+        if (!g_levelBounds->Contains(pos)) rejected = true; else if (!rejected && !testOnly) {
+            Transform xf(entity.Get()->transform); xf.pos = pos;
+            Vec3 vel; FromVec4(&vel, &oldVel);
+            MoveTo(xf, vel, *GetOnes(), 0);
+            c->proxy->SetLinearVelocity(oldVel);
         }
-
-        typedef bool (__thiscall *CheckWorldFn)(void*, Vec3);
-        if (!((CheckWorldFn)0x007da630)(g_FilterSingleton, localPos)) {
-            rejected = true;
-        } else if (!rejected && skipEvent == 0) {
-            typedef char* (__thiscall *ResolveFn)(void*);
-            char* resolved = ((ResolveFn)0x004ce200)(self->m_handle);
-            char stateBuf[0x3c];
-            typedef void (__thiscall *CopyStateFn)(void*, void*);
-            ((CopyStateFn)0x004ceb80)(stateBuf, resolved + 0x90);
-            *(Vec3*)(stateBuf + 0x20) = localPos;
-            Vec3 tmp1;
-            cv3(&tmp1, &v1);
-            typedef void* (__cdecl *GetListFn)(int);
-            void* list = ((GetListFn)0x004a8ec0)(0);
-            typedef void (__thiscall *OnHitFn)(Actor*, char*, Vec3*, void*);
-            ((OnHitFn)self->vtbl[0x13c / 4])(self, stateBuf, &tmp1, list);
-            ((PhantomFn)0x00b59000)(body->m_phantom, &v1);
-        }
     }
-
-    (*outCount)++;
-    return (!hasHit && !rejected);
+    ++*tries;
+    if (!hit && !rejected) return true; return false;
 }

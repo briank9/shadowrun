@@ -1,5 +1,4 @@
-// COMPILER: RTM
-// STATUS: 26.3% (up from 25.9%) - // COMPILER: RTM improved slightly; Resize copy-loop schedule still differs
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -37,8 +36,7 @@ struct __declspec(align(16)) V4 { float x, y, z, w; V4(float a, float b, float c
 struct Vec4 {
   float x, y, z, w;
   Vec4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
-  Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
-  __forceinline void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+  Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } Vec4() {}
 };
 
 struct Geo {
@@ -50,16 +48,9 @@ struct Geo {
 // FUNCTION: 007cb160
 void Geo::FillBoxCorners(int)
 {
-  float w = g_boxW;
-  float h = g_boxH;
+
+  float w = g_boxW; float h = g_boxH;
   Array<Vec4>* a = &corners; a->Resize(8);
   Vec4* d = corners.data;
-  d[0] = V4(w * 1.5, 0.0f, w * 7.5, 0.0f);
-  d[1] = V4(w * 3.5, 0.0f, w * 9.5, 0.0f);
-  d[2] = V4(w * 5.5, 0.0f, w * 11.5, 0.0f);
-  d[3] = V4(0.0f, h * 1.5, 0.0f, h * 7.5);
-  d[4] = V4(0.0f, h * 3.5, 0.0f, h * 9.5);
-  d[5] = V4(0.0f, h * 5.5, 0.0f, h * 11.5);
-  d[6] = V4(-w, -h, w, -h);
-  d[7] = V4(-w, h, w, h);
+  d[0] = V4(w * 1.5, 0.0f, w * 7.5, 0.0f); d[1] = V4(w * 3.5, 0.0f, w * 9.5, 0.0f); d[2] = V4(w * 5.5, 0.0f, w * 11.5, 0.0f); d[3] = V4(0.0f, h * 1.5, 0.0f, h * 7.5); d[4] = V4(0.0f, h * 3.5, 0.0f, h * 9.5); d[5] = V4(0.0f, h * 5.5, 0.0f, h * 11.5); d[6] = V4(-w, -h, w, -h); d[7] = V4(-w, h, w, h);
 }
