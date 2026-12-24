@@ -4,6 +4,21 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2684: 2 improved, 3 logged (retry2: Wwise biquad 29 to 47%)
+
+- **009f5660, cl 13.10 (Wwise):**
+  - Without /Op this compiler reassociates floats freely. Declaration order (719 orders), join store order and sum operand order (`a+b+c` vs `a+(b+c)`) changed nothing, so don't search float expression forms with this compiler.
+  - Normalising in place (`a0 = 1.0f / a0; b0 *= a0; ...`) saved 12 bytes.
+  - No inline asm is needed here.
+- **005cf3a0, `mov eax,[cnt]; test; jne` with `add eax,1; mov [cnt],eax` in the else arm:** write a plain `b442 = b445; count++;`. The old ref-pin filler blocked it.
+- **005cf3a0, an `fstp/fld` round trip before `fsubr`:** this came from fillers (`J_` on the delay, `VOL_` on conf). Plain `delay = (float)(d - o->GetElapsed() * 100.0); conf = 1.0f;` gives the original order.
+- **005cf3a0, a `jne` to the shared `mov byte [b443],1` of an earlier case:** negate the test so the long arm falls through: `if (!isTypeTwo(..)) {...} else b443 = true;`.
+- **0066a800:** when `remaining` is address-taken only by an inlined const-ref `Min`, SP1, RTM and LTCG all keep it in ebx. Moving the loop into an inline helper does not keep it in memory either.
+- **00af6b00 (RTM):** the stack slots of local arrays follow neither declaration order nor block scope. All 24 orders gave the same layout.
+- **00bf5d30:** scalar locals of an inlined loop land at +0xC, in the 16-byte gaps between aligned vectors. Neither inlining nor hoisting moved them.
+
+check.py was re-run on both changed files. This PR adds no inline asm.
+
 ## PR 2683: hard: 00c1f4c0 to 77.7%, 00ac0370 and 00ae3db0 raised
 
 - **Frame alignment:** `and esp,-8` where the original has -16 is fixed by `__declspec(align(16))` on one plain float array. This leaves a gap above that array (00ae3db0).
