@@ -4,6 +4,18 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2694: 004c1a00 to 98.1%, 00bf5d30 logged (requeued hard)
+
+- **004c1a00, the original's `prefetcht0 [ecx+eax]` against ours `prefetcht0 [ecx]` after every static-identity store:** split the guarded static from its stack copy. Put `const Quat& idRef = Quat::Identity();` at the top, so the guard stays first, and `Quat identity = idRef;` after the `_ReadWriteBarrier`. The prefetch is then no longer held back.
+  - Moving the whole `Quat identity = Quat::Identity();` later moves the guard block with it, and the score drops to 6-97%.
+- **004c1a00, other findings:**
+  - RTM gives the same bytes as SP1, so this is SP1 code.
+  - Normalize through a `double` scale drops the float rounding of `inv` (31%).
+  - The real size is 9085 bytes, not the table's 9056.
+- **00bf5d30, extra 0x20 of frame:** this is two spills, `i` and `v`. They sit at +0xC inside vector-sized slots among the 24 aligned hkVector4 temps.
+  - Use counts and the scope of `i` did not move them, so treat this gap as unreachable through use counts.
+  - The index IVs are rotated: edx/esi/edi = matrix/lin/ang, where the original has lin/ang/matrix.
+
 ## PR 2692: hard: 00664e20 PortAddress ctor/dtor MATCH
 
 - **Late byte store:** the byte store of an inlined Assign was scheduled after `push esi; mov ecx,edi`, while the original has it before `push 0`. Writing it through a reference local, `{ char& q = name[0]; q = 0; }`, moves it up (90.6% to 96.0%).
