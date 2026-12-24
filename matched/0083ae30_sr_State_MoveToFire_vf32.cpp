@@ -24,6 +24,8 @@ struct Buffer {
     float Length();                                // 0x5cea10
 };
 struct Movement {
+    // volatile in the original as well: IsBusy (0x5f0500) reads this field again from memory for each of its
+    // comparisons, and here its value is loaded into a register before the test.
     volatile int state;
     bool IsBusy();                                 // 0x5f0500
     void Reset();                                  // 0x5eff40
@@ -303,7 +305,7 @@ bool State_MoveToFire::vf32()
         d.x -= target->pos.x;
         d.y -= target->pos.y;
         d.z -= target->pos.z;
-        *(volatile float*)&offset.dist = d.Length();
+        offset.dist = d.Length();
         target->Flag442();
         if (actor->region->Check(g_two) || offset.dist < 0.5f) {
             timer = 0.0f;
