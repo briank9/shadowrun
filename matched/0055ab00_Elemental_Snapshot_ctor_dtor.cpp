@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the store for the drawing steps of a frame.
+// NAME: Elemental::Snapshot::~Snapshot
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

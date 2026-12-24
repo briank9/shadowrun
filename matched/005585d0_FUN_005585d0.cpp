@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds an entry to a list of 12-byte records in the store of a frame; fails when the store is full.
+// NAME: Elemental::Snapshot::AddRecord12
 // Same types and shape as 00558710 (the version that appends n records).
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

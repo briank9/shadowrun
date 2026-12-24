@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the mixer that changes the brightness settings of a camera smoothly.
+// NAME: TonemapMixer::TonemapMixer
 // Tonemap_Init: constructor of a holder with two TonemapControl pointers (+0, +4) and two handle refs (+8, +0xc,
 // out-of-line dtor 0x539240). The controls come from the aligned operator new 0x46dc70(size, 4) (no matching delete).
 void* operator new(unsigned int size, int align);

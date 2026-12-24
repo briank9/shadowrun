@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a short change of brightness and colours.
+// NAME: Elemental::TonemapEvent::~TonemapEvent
 struct Res {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void Release();

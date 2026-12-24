@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the matrix that takes a thing to its place on the screen from a group of shader parameters.
+// NAME: ParameterScope::GetClipMatrix
 struct Context;
 struct Entry {
     int data[2];

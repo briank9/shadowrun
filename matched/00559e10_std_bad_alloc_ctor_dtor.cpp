@@ -1,5 +1,7 @@
 // STATUS: MATCH Elemental::Snapshot constructor; whole body in a __forceinline Construct(Snapshot* ps, ...) { Snapshot& s = *ps; ... } fixed the Triple copy-loop SIB. TSV 3247, real 3279
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates the store for the drawing steps of a frame, with room for given numbers of steps and parameters.
+// NAME: Elemental::Snapshot::Snapshot
 // Elemental::Snapshot constructor. The table name comes from the inlined
 // allocation failure path. The constructor returns at 0055aadc (ret 18h).
 #include <new>

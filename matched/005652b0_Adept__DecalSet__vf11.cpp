@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds the numbers of this shape, such as its triangles, to the statistics.
+// NAME: Elemental::Primitive::AddStatistics
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

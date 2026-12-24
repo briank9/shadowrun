@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a font: line height, the letters and their places in the font texture.
+// NAME: Elemental::TextPrimitive::Load
 #include <new>
 struct AllocDesc { int x; };
 extern AllocDesc g_desc;                              // 0x011e86e0

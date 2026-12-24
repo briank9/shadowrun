@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty style.
+// NAME: Elemental::Style::Style
 // Elemental::Style::Style(arg): thiscall, ret 4. Base ctor 0x49bb60(arg) (EH state 0, base dtor 0x49bbb0), TableRef member
 // at +0x40 (EH state 1, dtor thunk 0x562a40), ints +0x48/+0x4c, and a sentinel tree at +0x50 (ctor = 0x564810 inlined, no dtor).
 struct Base {

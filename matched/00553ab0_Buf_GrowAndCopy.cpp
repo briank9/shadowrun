@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Builds a sorted list of all parameters of a group and its parent, so that a shader finds them quickly.
+// NAME: ParameterScope::BuildSortedIndex
 // Build the sorted lookup index, replacing inherited entries with local definitions.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

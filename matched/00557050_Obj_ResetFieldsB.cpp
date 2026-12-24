@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws all things of which only the depth is needed.
+// NAME: Elemental::Snapshot::DrawDepthItems
 // Obj_ResetFieldsB: if there are passes, save FP state, upload pass constants, then per pass set device states.
 typedef void (__stdcall* SetVSFn)(void*, int, const void*, int);
 struct IDev9 { void** vt; };

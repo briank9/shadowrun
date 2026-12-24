@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets all values for brightness and colours of the picture to their standard.
+// NAME: TonemapSettings_InitDefaults
 extern const float g_zero;                  // 0xf1b18c
 extern const float g_one;                   // 0xf1b190
 struct Vec3 {

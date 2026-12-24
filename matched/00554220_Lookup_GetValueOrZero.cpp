@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the matrix for the place in the world from a group of shader parameters.
+// NAME: ParameterScope::GetWorldMatrix
 struct Context;
 struct Entry {
     int data[2];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Makes room for a number of corner points of a given size in the shared memory.
+// NAME: VertexPool_Reserve
 // ref-form pin of the iterator store in Pick packs the find temp with the old-count spill; __declspec(noalias) on MakeLookup fixes the ebx/ebp swap
 template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD

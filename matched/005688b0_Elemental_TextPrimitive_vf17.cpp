@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Adds the text with its place, colour and size to a group of shader parameters.
+// NAME: Elemental::TextPrimitive::AddParameters
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_mem_tag_0x11e86d8;
 extern const float g_zero;

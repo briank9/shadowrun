@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the common part of a drawable shape with its standard values.
+// NAME: Elemental::Primitive::Primitive
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct TestNode { char pad_0[0xc]; long rc; void vf07(); };   // 0x46d8c0
 struct HandleEntry { TestNode* obj; unsigned tag; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the nearest and most detailed shader for the present quality level.
+// NAME: Elemental::Mode::GetFirstShader
 struct Obj {
   char pad_0[0x1c];
   float f;

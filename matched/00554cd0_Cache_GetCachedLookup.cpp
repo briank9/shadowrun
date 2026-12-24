@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the matrix of the camera and remembers where it was found.
+// NAME: ParameterScope::GetCameraMatrixCached
 struct Source;
 struct Entry {
     int pad[2];

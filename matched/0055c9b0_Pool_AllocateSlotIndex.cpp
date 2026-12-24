@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a group of shader parameters with the values of a camera.
+// NAME: Elemental::Snapshot::NewCameraScope
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc38;                       // 0x01279918
 extern void* g_heap;                                  // 0x011e86d8

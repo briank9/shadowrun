@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a shader choice: shaders with their distances for up to three quality levels.
+// NAME: Elemental::Mode::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

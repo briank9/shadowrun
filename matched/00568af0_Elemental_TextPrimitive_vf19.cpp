@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Draws a text directly on the screen, without storing a drawing step.
+// NAME: Elemental::TextPrimitive::DrawNow
 struct World;
 struct HandleEntry { World* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

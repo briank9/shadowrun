@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /arch:SSE2
+// DOES: [Camera] Sets the view for the collected drawing steps: nearest and farthest distance, viewing angle and shape of the picture.
+// NAME: Elemental::Snapshot::SetProjection
 
 #include <math.h>
 

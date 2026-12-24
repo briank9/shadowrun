@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Files the drawing step of a text in its group, or draws it at once.
+// NAME: Elemental::TextPrimitive::SubmitDrawCommand
 namespace Elemental {
 struct Entry {
     void Apply(int);

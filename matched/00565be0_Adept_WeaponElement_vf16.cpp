@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the place in the world of an object that can be fixed to another one.
+// NAME: Elemental::Child::SetWorldPlace
 namespace Adept {
 struct Matrix {
     float m[12];

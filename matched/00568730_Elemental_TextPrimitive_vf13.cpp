@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Draws a text from its stored drawing step.
+// NAME: Elemental::TextPrimitive::DrawCommand
 struct Entity { char pad[0x21c]; int f21c; };
 struct Prop {
   void GetStr(Entity* e, void* out);   // 0x57f700

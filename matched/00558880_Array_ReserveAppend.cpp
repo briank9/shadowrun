@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes room for one shader parameter from the store of a frame; fails when the store is full.
+// NAME: Elemental::Snapshot::ReserveParameter
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

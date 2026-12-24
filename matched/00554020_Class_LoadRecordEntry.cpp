@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a matrix in the world and its product with the camera matrix to a group of shader parameters.
+// NAME: ParameterScope::AddWorldMatrix
 struct __declspec(align(16)) Mat34 {
     float m[12];
     Mat34() {}

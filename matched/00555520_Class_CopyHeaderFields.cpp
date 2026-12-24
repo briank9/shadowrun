@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a group of shader parameters.
+// NAME: ParameterScope::CopyFrom
 struct Header {
     int reserved, id;
     unsigned short width, height;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Notes a thing of which only the depth is to be drawn, with its buffers and matrices.
+// NAME: Elemental::Snapshot::AddDepthItem
 struct Mat43 { float m[4][3]; };
 struct Mat44 { float m[4][4]; };
 struct Rec {

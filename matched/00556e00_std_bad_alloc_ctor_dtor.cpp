@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates the groups into which drawing steps are sorted.
+// NAME: Elemental::Snapshot::CreateBuckets
 #include <new>
 struct AllocDesc { void* heap; };
 extern AllocDesc g_arrayHeap;                       // 0x01279918

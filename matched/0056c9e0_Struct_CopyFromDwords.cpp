@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the settings for brightness and colours of the picture.
+// NAME: TonemapSettings_CopyFrom
 // Struct_CopyFromDwords (0x56c9e0): the compiler-generated operator= of a 0x158-byte record: 0x4e floats copied
 // member-wise (x87 fld/fstp), the handle reference at +0x138 assigned through its own operator= (resolve the
 // source handle via the handle table, then Assign), 6 more floats and a trailing int.

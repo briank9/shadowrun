@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns how much memory a texture uses.
+// NAME: Elemental::Texture::GetMemorySize
 extern const double g_mipScale;
 int Format_BitsPerPixel(int fmt);
 namespace Elemental {

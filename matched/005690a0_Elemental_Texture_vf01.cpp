@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a texture and creates it on the graphics card.
+// NAME: Elemental::Texture::Load
 // Elemental::Texture::vf01 (Load): base load with the class index looked up in the global table, then
 // (record count <= 0) reads the level count and, if > 0, creates the device texture and fills it.
 extern int DAT_01279b48;

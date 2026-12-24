@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Lights] Notes a thing that throws a shadow, with its buffers and matrices.
+// NAME: Elemental::Snapshot::AddShadowItem
 // RenderItem_CreateWithMatrix (005590a0)
 struct RenderItem {
   float m0[12];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the common part of a drawable shape.
+// NAME: Elemental::Primitive::Load
 // Config block vf01: base load with the index from the global table, then (record count <= 0) raw field reads.
 extern int g_cfg_table;                                // DAT_01279b18
 

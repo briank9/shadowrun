@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns how strong a change of brightness and colours is at a moment, from its curve or falling evenly.
+// NAME: Elemental::TonemapEvent::GetStrength
 #include <string.h>
 
 struct Curve {

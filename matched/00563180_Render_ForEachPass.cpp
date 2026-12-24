@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws triangles with an index buffer and additional shader values, once for each pass of the shader.
+// NAME: Shader_DrawIndexedPasses
 struct Pass { int a; int b; char enabled; };
 struct Mat { char pad[0x18]; int v; };
 struct Obj { char pad[0x40]; Mat* mat; };

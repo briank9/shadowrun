@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the shaders of a style for a given pass of drawing.
+// NAME: Elemental::Style::GetMode
 struct Sub {
     int Get();
 };

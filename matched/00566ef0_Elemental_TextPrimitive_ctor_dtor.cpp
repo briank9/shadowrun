@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Creates an empty font for writing texts, made for a screen of 1280 by 720.
+// NAME: Elemental::TextPrimitive::TextPrimitive
 extern const float g_float_00f1b190;   // 1.0f (3f800000)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

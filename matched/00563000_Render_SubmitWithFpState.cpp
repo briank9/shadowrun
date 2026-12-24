@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Prepares one pass of a shader: chooses the render target, sets the values and starts the pass.
+// NAME: Shader_BeginTargetPass
 // Render_SubmitWithFpState: optional pre-pass on the state object, binds the pass' resource on the device
 // (vtable slot 4), dispatches the targets, then the matching post-pass.
 struct Entry16 { int res; int pad[3]; };

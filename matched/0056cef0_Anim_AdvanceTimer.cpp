@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Moves a change of brightness and colours forward in time, with fading in and out.
+// NAME: TonemapEventPlayer::Update
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct TestNode {

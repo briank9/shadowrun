@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a font: line height, the letters and their places in the font texture.
+// NAME: Elemental::TextPrimitive::Save
 // Elemental::TextPrimitive::vf02: serializer (base fields, then per-line glyph records; times and sizes are
 // written scaled by the timestep / GetScaleOrDefault).
 struct Stream {

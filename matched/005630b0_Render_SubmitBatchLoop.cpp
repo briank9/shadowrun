@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws corner points without an index buffer, once for each pass of the shader.
+// NAME: Shader_DrawPasses
 struct Ctx { char pad[0x18]; int val; };
 struct Obj3 { char pad[0x40]; Ctx* ctx; };
 struct Obj4 { char pad[8]; char flag; };

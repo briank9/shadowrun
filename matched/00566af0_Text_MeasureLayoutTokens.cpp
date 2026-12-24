@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Measures how wide and how high a text will be on the screen.
+// NAME: Elemental::TextPrimitive::MeasureText
 struct Glyph {
     int pad[4];
     float offset;

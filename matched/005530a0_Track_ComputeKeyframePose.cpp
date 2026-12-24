@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the place of a thing to a group of shader parameters, as a matrix in the world and as one seen from the camera.
+// NAME: ParameterScope::AddPlace
 // named locals declared a1,b4,b0,a0,a2 set xmm0..4 naming; Pad() on the 2nd-term leaf of every row fixes load order (decl-order lesson 38).
 struct Mat43 { float m[12]; };
 struct __declspec(align(16)) Mat44 { float m[16]; };

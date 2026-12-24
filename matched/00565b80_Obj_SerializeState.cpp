@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the common part of an object that is fixed to another one, with its own place and its place in the world.
+// NAME: Elemental::Child::Save
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6();

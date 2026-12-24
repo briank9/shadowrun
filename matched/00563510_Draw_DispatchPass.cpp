@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Prepares a shader and returns room for corner points that are drawn directly.
+// NAME: Shader_BeginDirectDraw
 struct Entry16 { int res; int pad[3]; };
 struct Opts { char pad[8]; char single; char pad9[0x18 - 9]; Entry16* entries; };
 struct Item16 { int a; int v; int pad[2]; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives an object its own group of shader parameters when it is in view and tells the lights about it.
+// NAME: Element_OpenScope
 struct Target;
 struct TargetMethods {
     void* pad[30];

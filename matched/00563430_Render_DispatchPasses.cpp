@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws with data straight from memory, once for each pass of the shader.
+// NAME: Shader_DrawFromMemoryPasses
 struct Inner { char pad[0x18]; int v; };
 struct Pass { char pad[0x40]; Inner* inner; };
 struct Opts { char pad[8]; char single; };

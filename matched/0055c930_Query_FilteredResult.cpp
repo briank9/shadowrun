@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a drawing step into the store of a frame and drops it when the thing does not want to be drawn there.
+// NAME: Elemental::Snapshot::CopyDrawCommandIfWanted
 // Query_FilteredResult: thiscall(rec). v = this->Clone(rec); if (!v) return 0; c = rec->pred->Check(this, v) (virtual slot 14); return c ? v : 0.
 struct Rec {
     int pad_0[0x0f];        // +0x00 .. +0x3b

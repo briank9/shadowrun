@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Draws the things that throw shadows, using the mask textures of the lights.
+// NAME: Elemental::Snapshot::DrawShadowItems
 #include <string.h>
 #pragma intrinsic(memcpy)
 

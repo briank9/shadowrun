@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the texture that a material uses for a given shader parameter.
+// NAME: Elemental::ShaderBall::FindTexture
 struct Object;
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];

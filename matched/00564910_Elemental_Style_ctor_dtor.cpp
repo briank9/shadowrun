@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Destroys a style and its shaders.
+// NAME: Elemental::Style::~Style
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

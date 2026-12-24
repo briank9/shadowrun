@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the style of a material when it is not there yet and returns whether that went well.
+// NAME: Elemental::ShaderBall::LoadStyle
 struct Obj;
 struct A { char pad_0[0xc]; int fc; };
 struct S78 { int pad; };

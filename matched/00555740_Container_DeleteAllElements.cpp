@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys all objects of a list.
+// NAME: PointerList_DeleteAll
 typedef void (__thiscall *DeleteFn)(void* self, int flags);
 
 struct Elem;

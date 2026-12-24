@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a drawing step for a thing and looks up the textures that its shader needs.
+// NAME: Elemental::Snapshot::CreateDrawCommand
 struct Item;
 struct HandleEntry { Item* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];                  // 0x11e8cf0

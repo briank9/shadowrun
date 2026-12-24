@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Starts to change to other brightness settings within a given time, or changes at once.
+// NAME: TonemapMixer::ChangeTo
 struct Obj;
 struct Mtx {
   void CopyFrom(const Mtx* o);                                  // 0x56c9e0

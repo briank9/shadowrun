@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a short change of brightness and colours with its standard values.
+// NAME: Elemental::TonemapEvent::TonemapEvent
 extern const float g_zero;
 extern const float g_one;
 

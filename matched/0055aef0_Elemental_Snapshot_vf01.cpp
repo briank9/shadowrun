@@ -1,4 +1,6 @@
 // STATUS: MATCH (sister 006ee5c0 PixelStormSnapshot::vf01 shape; ResizeKeep as if (n != capacity) block; copy loop int k = --c; T& d = nd[k]; d = data[k];)
+// DOES: [Rendering] Empties the store for the next frame and enlarges the parts that were too small.
+// NAME: Elemental::Snapshot::Reset
 struct AllocDesc { int x; };
 extern AllocDesc g_Elements;                        // 0x1279918
 extern AllocDesc g_Default;                         // 0x11e86e0

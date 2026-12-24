@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds the next wanted parameter while walking through the sorted list of a group.
+// NAME: ParameterScope::FindNextSorted
 extern int g_cursor;
 struct Entry { int fields[2]; };
 struct Index { int offset, key; };

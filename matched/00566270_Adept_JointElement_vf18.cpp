@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Works out the place in the world of an object and tells the light manager when it moved.
+// NAME: Elemental::Child::UpdatePlace
 struct Vec3 { float x, y, z; };
 struct Mat3x4 {
   Vec3 a, b, c, t;

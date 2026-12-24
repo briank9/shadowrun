@@ -1,5 +1,7 @@
 // STATUS: MATCH (VecS8 sister 00557b90; pointer joins on &vec and &s keep the data reload first in the copy loop)
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Adds a shader parameter whose value lies in a block that is already in the store.
+// NAME: Elemental::Snapshot::AddParameterInBlock
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x01279918

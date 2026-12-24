@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates the common part of an object that is fixed to another one.
+// NAME: Elemental::Child::Child
 extern const float g_zeroF;                      // 0xf1b18c
 extern const float g_oneF;                       // 0xf1b190
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

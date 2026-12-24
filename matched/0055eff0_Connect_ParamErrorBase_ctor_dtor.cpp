@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads all textures of a material that are missing and asks for their full versions.
+// NAME: Elemental::ShaderBall::LoadTextures
 // Connect::ParamErrorBase::ctor_dtor (0x55eff0): for each 0x18-byte entry, resolve its handle; if stale and the id
 // is set, load it with an ErrorLog local and re-resolve; then call vf 0x40(0) on objects whose +0x44 is 0.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

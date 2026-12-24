@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives a shader all values it needs: from the drawing step, its textures and additional ones.
+// NAME: Shader_ApplyParameters
 struct Entry16 { int f0; int f4; int f8; int fc; };
 struct Target {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

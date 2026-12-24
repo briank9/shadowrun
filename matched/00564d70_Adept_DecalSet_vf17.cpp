@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the values of this shape to a group of shader parameters: height range, texture size and mix of two shaders.
+// NAME: Elemental::Primitive::AddParameters
 struct Vec4f { float x, y, z, w; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct CamInfo { char pad[0x58]; float scale; };

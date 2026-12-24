@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Destroys a font.
+// NAME: Elemental::TextPrimitive::~TextPrimitive
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // DAT_011e86d8

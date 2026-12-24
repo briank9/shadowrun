@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Lets all shaders release their graphics memory before the graphics device is reset.
+// NAME: ShaderList_OnLostDevice
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

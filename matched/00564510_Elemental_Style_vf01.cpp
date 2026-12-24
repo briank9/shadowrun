@@ -1,4 +1,6 @@
 // STATUS: MATCH Finder f in its own {} block so the loop key shares its dead h arg slot
+// DOES: [Loading] Loads a style, which names the shaders of a material for each pass of drawing.
+// NAME: Elemental::Style::Load
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Lets all shaders set up their graphics memory again after the graphics device was reset.
+// NAME: ShaderList_OnResetDevice
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

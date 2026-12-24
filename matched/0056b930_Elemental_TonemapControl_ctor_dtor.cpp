@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates settings for brightness and colours of the picture with their standard values.
+// NAME: Elemental::TonemapControl::TonemapControl
 namespace Elemental {
 struct Control {
     Control(int arg);

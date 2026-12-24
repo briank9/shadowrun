@@ -1,5 +1,7 @@
 // FUNCTION: 0x00554d50
 // STATUS: MATCH (100.0%)
+// DOES: [Rendering] Returns the matrix that takes a thing to its place on the screen and remembers where it was found.
+// NAME: ParameterScope::GetClipMatrixCached
 struct Source;
 struct Entry {
     int pad[2];

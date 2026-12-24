@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Stops a running change of brightness and colours at once.
+// NAME: TonemapEventPlayer::Reset
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct TestNode {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the values of a material to a group of shader parameters.
+// NAME: Elemental::ShaderBall::AddParameters
 #include <string.h>
 #pragma intrinsic(memset)
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Elemental::Mode::~Mode: notify every resolved handle object that is not registered in g_owner's map
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Destroys a shader choice and lets go of shaders that are not in the common list.
+// NAME: Elemental::Mode::~Mode
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

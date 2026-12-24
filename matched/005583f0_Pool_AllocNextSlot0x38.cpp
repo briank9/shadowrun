@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes a new group of shader parameters from the store of a frame.
+// NAME: Elemental::Snapshot::NewScope
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc38;                       // 0x01279918
 extern void* g_heap;                                  // 0x011e86d8

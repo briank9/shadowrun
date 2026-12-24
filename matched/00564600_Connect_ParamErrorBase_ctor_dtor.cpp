@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0055fca0
+// DOES: [Loading] Background job that loads a style, or takes it from the cache when it is already there.
+// NAME: Style_LoadJob
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

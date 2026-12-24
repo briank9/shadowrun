@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty material.
+// NAME: Elemental::ShaderBall::ShaderBall
 template<class T> struct Array {
   T* data;
   int capacity;

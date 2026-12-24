@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the matrix of the camera from a group of shader parameters.
+// NAME: ParameterScope::GetCameraMatrix
 struct Context;
 struct Entry {
     int data[2];

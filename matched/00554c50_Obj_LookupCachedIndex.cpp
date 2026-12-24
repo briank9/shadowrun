@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the matrix for the place in the world and remembers where it was found.
+// NAME: ParameterScope::GetWorldMatrixCached
 struct Source;
 struct Entry {
     int pad[2];

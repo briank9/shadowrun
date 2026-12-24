@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Globals 0x1279ad0..0x1279ae4: map* (VS2005 std::map, node 0x22 bytes), count, x, buf, cap.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Shutdown: frees the shared memory for corner points.
+// NAME: VertexPool_Free
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

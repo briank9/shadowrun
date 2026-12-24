@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the common part of an object that is fixed to another one.
+// NAME: Elemental::Child::Load
 // Serialization (vf01-style): base load with the id mapped through the binary table, then for old records
 // rebuilds two matrices from the one at +0x90 and copies 11 floats +0x40..+0x68 to +0x120..+0x148.
 struct Stream;

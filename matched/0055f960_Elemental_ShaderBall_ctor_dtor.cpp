@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a material.
+// NAME: Elemental::ShaderBall::~ShaderBall
 // Elemental::ShaderBall::~ShaderBall (virtual dtor body). EH map (FuncInfo 0x105e300): state 0 = base (0x49bbb0),
 // 1 = array at +0x40 (0x55f1c0), 2 = array at +0x48 (0x512300), 3 = array at +0x50 (0x50f8c0); +0x70 TableRef last.
 extern void* g_heap;                                  // 0x011e86d8

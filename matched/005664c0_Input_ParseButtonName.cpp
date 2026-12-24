@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Reads the name of a controller button inside a text, such as [left trigger], and returns the sign for it.
+// NAME: Elemental::TextPrimitive::ParseButtonName
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const wchar_t*, const wchar_t*, unsigned int);
 
 wchar_t* Text_UnmappedLabel(void* ctx, const wchar_t* p, unsigned short* out, int max);   // 0x76c420

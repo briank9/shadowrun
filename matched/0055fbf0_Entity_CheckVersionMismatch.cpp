@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the shaders that a material uses for a given pass of drawing.
+// NAME: Elemental::ShaderBall::GetMode
 struct Value {
   int Check();
 };

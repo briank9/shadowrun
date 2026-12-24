@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Fades a change of brightness and colours out within a given time, or ends it at once.
+// NAME: TonemapEventPlayer::FadeOut
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct TestNode {

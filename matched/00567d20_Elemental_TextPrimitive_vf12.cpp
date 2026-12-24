@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Hands a text over for drawing when its material is ready.
+// NAME: Elemental::TextPrimitive::Draw
 // Elemental::TextPrimitive::vf12: copy a field from the arg, resolve the owner handle (+0xd4) through the
 // global 8-byte handle table, then query it and forward to this's vtable slot 0x54.
 struct Arg {

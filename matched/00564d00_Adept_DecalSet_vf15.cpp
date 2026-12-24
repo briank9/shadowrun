@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a drawing step for this shape and files it for every pass that its material asks for.
+// NAME: Elemental::Primitive::AddDrawCommand
 struct DecalSet;
 struct Target;
 struct Record { int key; char pad[0x1C]; };

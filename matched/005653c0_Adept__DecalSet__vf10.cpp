@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the textures of the material of this shape to a list.
+// NAME: Elemental::Primitive::CollectTextures
 struct Obj {
   virtual void v0();
   virtual void v1();

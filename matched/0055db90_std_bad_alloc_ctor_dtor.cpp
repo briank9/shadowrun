@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Start-up: creates the shared memory for corner points, sorted by their size.
+// NAME: VertexPool_Init
 #include <new>
 struct AllocDesc { int x; };
 extern AllocDesc g_desc;                              // 0x01279918

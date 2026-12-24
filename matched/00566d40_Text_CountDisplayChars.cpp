@@ -1,5 +1,7 @@
 // STATUS: MATCH (do-while loop without volatile avoids hoisting *text into ax)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [UI] Counts how many letters and signs a text will show; names of buttons count as what is shown for them.
+// NAME: Elemental::TextPrimitive::CountShownCharacters
 #include <wchar.h>
 
 struct Text {

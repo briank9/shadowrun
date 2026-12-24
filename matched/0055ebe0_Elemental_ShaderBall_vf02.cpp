@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a material: its style, textures and values.
+// NAME: Elemental::ShaderBall::Save
 // loop: the element is bound TWICE straight from the member before any call (Elem& e1 = elems[i]; Elem& e2 = elems[i];) -> cl CSEs elems[i] into a temp: mov eax,[elems]; mov ecx,[off]; lea edi,[eax+ecx]
 // Elemental::ShaderBall::vf02
 struct Archive {

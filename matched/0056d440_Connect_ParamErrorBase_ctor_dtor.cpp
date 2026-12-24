@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a resource by the path of its file.
+// NAME: Resource_LoadByPath
 // Connect::ParamErrorBase::ctor_dtor (0x56d440): opens a resource by path; if it is valid, loads it with an
 // error-log local (0x6618-byte ErrorLog, see 0053a000) and stores the result.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

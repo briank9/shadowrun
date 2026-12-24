@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a shader choice: shaders with their distances for up to three quality levels; shaders already loaded are shared.
+// NAME: Elemental::Mode::Load
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

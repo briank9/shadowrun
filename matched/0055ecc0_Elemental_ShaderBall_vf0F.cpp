@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds all textures of a material to a list.
+// NAME: Elemental::ShaderBall::CollectTextures
 namespace std {
 class exception {
 public:

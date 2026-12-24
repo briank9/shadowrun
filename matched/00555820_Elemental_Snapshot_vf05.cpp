@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws everything that was collected for a frame, one group of drawing steps after the other.
+// NAME: Elemental::Snapshot::Draw
 namespace Elemental {
 struct Snapshot;
 

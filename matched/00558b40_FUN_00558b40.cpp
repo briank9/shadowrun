@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a range of shader parameters within the store of a frame.
+// NAME: Elemental::Snapshot::CopyParameters
 // FUNCTION: 00558b40
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 

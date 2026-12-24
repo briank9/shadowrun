@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys the common part of an object that is fixed to another one and takes it out of its group.
+// NAME: Elemental::Child::~Child
 // Class_ReleaseTableEntry: non-virtual destructor: resolve the owner handle at +0x10 and tell it (vf 0x3c) this
 // is going away, then the base destructor (EH state 0).
 struct Owner {

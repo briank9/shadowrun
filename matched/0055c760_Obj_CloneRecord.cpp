@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a drawing step into the store of a frame.
+// NAME: Elemental::Snapshot::CopyDrawCommand
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 
 struct Owner;

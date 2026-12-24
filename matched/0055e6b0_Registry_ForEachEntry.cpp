@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives all textures of a material to the shader.
+// NAME: Elemental::ShaderBall::BindTextures
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

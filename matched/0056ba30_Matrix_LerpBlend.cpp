@@ -1,4 +1,6 @@
 // STATUS: MATCH. The per-call-site copies of the lerp helper were found by search; bytes match, exact original helper source not proven.
+// DOES: [Rendering] Mixes two settings for brightness and colours of the picture.
+// NAME: TonemapSettings_Blend
 #include <string.h>
 
 struct HandleEntry { void* obj; unsigned tag; };

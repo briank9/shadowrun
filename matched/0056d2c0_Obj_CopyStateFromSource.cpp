@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the state of the mixer for brightness settings.
+// NAME: TonemapMixer::CopyFrom
 struct Data {
     int field;
     Data& operator=(const Data&);

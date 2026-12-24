@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes a new record from the store of a frame for a thing that throws a shadow.
+// NAME: Elemental::Snapshot::NewShadowItem
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc90;                       // 0x01279918
 extern void* g_heap;                                  // 0x011e86d8

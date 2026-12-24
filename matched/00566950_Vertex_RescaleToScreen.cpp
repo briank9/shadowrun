@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Fits the sizes of all letters of a font to a new screen size.
+// NAME: Elemental::TextPrimitive::RescaleToScreen
 struct Vert {
   int pad_0[4];
   float u;      // +0x10

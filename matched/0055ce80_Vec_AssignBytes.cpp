@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink sarr250; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies a list of bytes with its counters.
+// NAME: ByteList_CopyFrom
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

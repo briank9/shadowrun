@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Multiplies the world matrix of a group of shader parameters with its camera matrix.
+// NAME: ParameterScope::GetPlaceSeenFromCamera
 struct Matrix {
     float m[4][3];
 };

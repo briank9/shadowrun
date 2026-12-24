@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Starts a change of brightness and colours and fades it in within a given time.
+// NAME: TonemapEventPlayer::FadeIn
 struct NodeRef {
   int ResolveB();
   void Assign(int h);
