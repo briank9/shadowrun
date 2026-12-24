@@ -1,0 +1,1 @@
+008929a0	96.4	900	4	default	unchanged: charge ?: forms (bool local, if/else into a local, zero local, negated, J_ on 0 or on the result, inline float/bool helpers) with and without the duration ternary, owner forms (= p, p ? p : 0, J_(p), const), RTM all <= base; duration ternary still gives insn 13 differ but 59% bytes until the charge xmm0/xmm3 coalescing matches

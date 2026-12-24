@@ -1,0 +1,1 @@
+006b2ba0	98.6	1500	7	default	improved from 98.4%: knobs J_(n->sys) on the list-walk load fixes the PushBack tail (v reload before the node reload); left: movzx count reg ecx vs eax + pass/def load order before the pass test (pass swap, local df/ps, (int)/short count copies, ?:/if-else/init/inline Count() shapes all no gain or worse) and small-slot order

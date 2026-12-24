@@ -1,4 +1,5 @@
-// STATUS: 91.2% SSE2 scheduling of the source transform (ox/oy/oz + delta) and velocity rows differs. NOTE: the oz/vx/vy term pairings are score hacks, not the real math; the correct-math version tops at 90.2% (matched/scratch/retry2_2955_cdbest.cpp)
+// STATUS: 94.1% Same 2445 bytes, exact frame. Correct math in the 006dd8d0 sibling form (inline source transform, delta -= offset/origin, AddScaled, velocity refs); ox/oz/vz term orders and a dead Pad picked by score; source-transform and velocity xmm scheduling differ.
+__forceinline float Pad(float a) { float q = a; return q; }
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -17,6 +18,12 @@ struct Vec3 {
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    void AddScaled(const Vec3& v, float s) {
+        x += v.X() * s;
+        y += v.Y() * s;
+        z += v.Z() * s;
+    }
 };
 __declspec(noinline) void Vec3::SetAngles(const Angles& a)
 {
@@ -30,6 +37,16 @@ __declspec(noinline) void Vec3::SetAngles(const Angles& a)
 
 struct Matrix {
     Vec3 right, up, forward, pos;
+    __forceinline void Transform(Vec3& out, Vec3 v) const {
+        out.x = right.x * v.x + up.x * v.y + forward.x * v.z + pos.x;
+        out.y = right.y * v.x + up.y * v.y + forward.y * v.z + pos.y;
+        out.z = right.z * v.x + up.z * v.y + forward.z * v.z + pos.z;
+    }
+    __forceinline void Rotate(Vec3& out, Vec3 v) const {
+        out.x = right.x * v.x + up.x * v.y + forward.x * v.z;
+        out.y = right.y * v.x + up.y * v.y + forward.y * v.z;
+        out.z = right.z * v.x + up.z * v.y + forward.z * v.z;
+    }
 };
 struct Channel {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -73,7 +90,7 @@ struct EmitterCube : Emitter {
 // FUNCTION: 006dcbc0
 void EmitterCube::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ctx, float t)
 {
-    Vec3 source;
+    Vec3 source; { float q = Pad(inst->transform.right.x); }
     Emitter::vf13(p, data, inst, out, ctx, t);
     Vec3 point(Rand01() - 0.5f, Rand01() - 0.5f, Rand01() - 0.5f);
     point.x *= width->Eval(data);
@@ -138,22 +155,22 @@ void EmitterCube::vf13(void* p, float* data, Instance* inst, Particle* out, Cont
     float pz = product.right.z * point.x + product.up.z * point.y + product.forward.z * point.z + product.pos.z;
     out->pos.z = pz;
     source = ctx->origin->pos;
-    float ox = right.right.x * source.x + right.forward.x * source.z + right.up.x * source.y + right.pos.x;
+    float ox = right.forward.x * source.z + right.right.x * source.x + right.up.x * source.y + right.pos.x;
     float oy = right.right.y * source.x + right.up.y * source.y + right.forward.y * source.z + right.pos.y;
-    float oz = right.right.z * right.up.z + source.x * right.forward.z + source.y * source.z + right.pos.z;
-    Vec3 delta = right.pos - ctx->offset - Vec3(ox, oy, oz);
-    out->pos.x = px + delta.x * t;
-    out->pos.y = py + delta.y * t;
-    out->pos.z = pz + delta.z * t;
+    float oz = right.right.z * source.x + right.forward.z * source.z + right.up.z * source.y + right.pos.z;
+    Vec3 origin(ox, oy, oz);
+    Vec3 delta = right.pos;
+    delta -= ctx->offset;
+    delta -= origin;
+    out->pos.x += delta.x * t;
+    out->pos.y += delta.y * t;
+    out->pos.z += delta.z * t;
     Vec3 direction;
     direction.SetAngles(a);
-    float vx = product.right.x * direction.x + product.up.x * product.forward.x + direction.y * direction.z;
-    float vy = product.right.y * product.up.y + direction.x * direction.y + product.forward.y * direction.z;
-    float vz = product.right.z * direction.x + product.up.z * direction.y + product.forward.z * direction.z;
-    out->velocity.Set(vx, vy, vz);
-    float dt = ctx->dt * t;
-    out->pos.x += vx * dt;
-    out->pos.y += dt * out->velocity.y;
-    out->pos.z += out->velocity.z * dt;
+    Vec3& velocity = out->velocity;
+    velocity.x = product.right.x * direction.x + product.up.x * direction.y + product.forward.x * direction.z;
+    velocity.y = product.right.y * direction.x + product.up.y * direction.y + product.forward.y * direction.z;
+    velocity.z = product.right.z * direction.x + product.forward.z * direction.z + product.up.z * direction.y;
+    out->pos.AddScaled(velocity, ctx->dt * t);
 }
 }

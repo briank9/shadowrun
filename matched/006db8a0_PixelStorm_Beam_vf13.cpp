@@ -1,4 +1,5 @@
-// STATUS: 87.3% Vec3(const Angles&) ctor with Angles(p,y,r) ctor arg fixes rand/pitch scheduling; union Angles fields hold span/c/s; term order per row via sink. Still: Angles above r1/tmp scalars (orig below), SSE2 roles in transforms.
+// STATUS: 94.8% Same 2439 bytes, exact frame. 006dd8d0 sibling tail: out->pos rows written directly, delta = right.pos; delta -= offset; delta -= origin; += delta*t; Vec3& velocity = out->velocity with rows; AddScaled(velocity, ctx->dt * t) with X() getters; Transform row z plain order; dead Pad x8 (knobs). Vec3(const Angles&) ctor + union Angles kept. Left: product row scheduling near 0xc38, source-transform xmm roles.
+__forceinline float Pad(float a) { float q = a; return q; }
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -16,10 +17,11 @@ struct Vec3 {
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     void AddScaled(const Vec3& v, float s) {
-        x += v.x * s;
-        y += v.y * s;
-        z += v.z * s;
+        x += v.X() * s;
+        y += v.Y() * s;
+        z += v.Z() * s;
     }
 };
 __declspec(noinline) Vec3::Vec3(const Angles& a)
@@ -37,7 +39,7 @@ struct Matrix {
     __forceinline void Transform(Vec3& out, Vec3 v) const {
         out.x = pos.x + right.x * v.x + up.x * v.y + forward.x * v.z;
         out.y = up.y * v.y + forward.y * v.z + right.y * v.x + pos.y;
-        out.z = pos.z + forward.z * v.z + up.z * v.y + right.z * v.x;
+        out.z = right.z * v.x + up.z * v.y + forward.z * v.z + pos.z;
     }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z;
@@ -87,7 +89,7 @@ struct Beam : Emitter {
 // FUNCTION: 006db8a0
 void Beam::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ctx, float t)
 {
-    Emitter::vf13(p, data, inst, out, ctx, t);
+    Emitter::vf13(p, data, inst, out, ctx, t); { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(inst->transform.right.x * out->pos.x)))))))); }
     float r1 = Rand01();
     Angles a(r1 * 3.14159274f - 1.57079637f, Rand01() * 6.28318548f, data[2]);
     Vec3 point(a);
@@ -151,25 +153,22 @@ void Beam::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ct
                       right.pos.z;
 
     if (inst->SkipTime()) t = 0.0f;
-    float px = product.right.x * point.x + product.up.x * point.y + product.forward.x * point.z + product.pos.x;
-    float py = product.right.y * point.x + product.up.y * point.y + product.forward.y * point.z + product.pos.y;
-    float pz = product.pos.z + product.forward.z * point.z + product.right.z * point.x + product.up.z * point.y;
-    out->pos.x = px;
-    out->pos.y = py;
-    out->pos.z = pz;
+    out->pos.x = product.right.x * point.x + product.up.x * point.y + product.forward.x * point.z + product.pos.x;
+    out->pos.y = product.right.y * point.x + product.up.y * point.y + product.forward.y * point.z + product.pos.y;
+    out->pos.z = product.right.z * point.x + product.up.z * point.y + product.forward.z * point.z + product.pos.z;
     Vec3 origin;
     Vec3 source = ctx->origin->pos;
     right.Transform(origin, source);
-    Vec3 delta = right.pos - ctx->offset - origin;
-    out->pos.x = px + delta.x * t;
-    out->pos.y = py + delta.y * t;
-    out->pos.z = pz + delta.z * t;
-    Vec3 velocity;
-    product.Rotate(velocity, dir);
-    out->velocity = velocity;
-    float dt = ctx->dt * t;
-    out->pos.x += velocity.x * dt;
-    out->pos.y += out->velocity.y * dt;
-    out->pos.z += out->velocity.z * dt;
+    Vec3 delta = right.pos;
+    delta -= ctx->offset;
+    delta -= origin;
+    out->pos.x += delta.x * t;
+    out->pos.y += delta.y * t;
+    out->pos.z += delta.z * t;
+    Vec3& velocity = out->velocity;
+    velocity.x = product.right.x * dir.x + product.up.x * dir.y + product.forward.x * dir.z;
+    velocity.y = product.right.y * dir.x + product.up.y * dir.y + product.forward.y * dir.z;
+    velocity.z = product.right.z * dir.x + product.up.z * dir.y + product.forward.z * dir.z;
+    out->pos.AddScaled(velocity, ctx->dt * t);
 }
 }

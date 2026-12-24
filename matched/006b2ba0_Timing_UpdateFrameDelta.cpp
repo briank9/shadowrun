@@ -1,4 +1,4 @@
-// STATUS: 98.4% Small-local stack slot order (dev/pool/effect handles vs QPC temp), PushBack tail reload order and the movzx count register differ.
+// STATUS: 98.6% Small-local stack slot order (dev/pool/effect handles vs QPC temp) and the movzx count register (ecx vs eax) before the pass test differ.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01941a14
@@ -255,7 +255,7 @@ bool ParticleManager::Render(Script* s, int pass)
         Guard guard(&cs);
         systems.SetCount(0);
         for (Node* n = list->next; n != list; n = n->next) {
-            System* sys = n->sys;
+            System* sys = J_(n->sys);
             if (sys && sys->visible)
                 systems.PushBack(sys);
         }

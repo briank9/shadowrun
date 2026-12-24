@@ -1,4 +1,5 @@
-// STATUS: 92.2% Same 2344 bytes. Frame 16 bytes too big (transformed gets its own slot), source-transform SSE2 scheduling and velocity load order differ.
+// STATUS: 96.5% Same 2344 bytes. Frame 16 bytes too big (sub 0x94 vs 0x84); xmm roles in two Compose products and the source-transform load order differ. Source transform via sibling 006dd8d0 form Transform(out, Vec3 v) + delta -= ; knobs Pad/pin.
+__forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 int Rand_NextWord();
 extern float g_randScale;
@@ -17,6 +18,16 @@ struct Vec3 {
     float x, y, z;
 
     Vec3() {}
+    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    float X() const { return x; }
+    float Y() const { return y; }
+    float Z() const { return z; }
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    void AddScaled(const Vec3& v, float s) {
+        x += v.X() * s;
+        y += v.Y() * s;
+        z += v.Z() * s;
+    }
     __declspec(noalias) void Set(const Angles&);
     Vec3& operator=(const Vec3& p) {
         x = p.x; y = p.y; z = p.z;
@@ -35,7 +46,7 @@ struct Matrix {
     float m[4][3];
     __forceinline Matrix& operator=(const Matrix& other) {
         m[0][0] = other.m[0][0];
-        m[0][1] = other.m[0][1];
+        { float& q = m[0][1]; q = other.m[0][1]; }
         m[0][2] = other.m[0][2];
         m[1][0] = other.m[1][0];
         m[1][1] = other.m[1][1];
@@ -50,6 +61,11 @@ struct Matrix {
     }
     __forceinline const float* operator[](int i) const { return m[i]; }
     const Vec3& Position() const { return *(const Vec3*)m[3]; }
+    __forceinline void Transform(Vec3& out, Vec3 v) const {
+        out.x = m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z + m[3][0];
+        out.y = m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z + m[3][1];
+        out.z = m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z + m[3][2];
+    }
 };
 
 __forceinline void Compose(Matrix& product, const Matrix& left, const Matrix& right) {
@@ -141,14 +157,11 @@ void Explosion::vf13(void* context, Params* params, Emitter* emitter,
     particle->position.y = offset.x * product.m[0][1] + offset.y * product.m[1][1] + offset.z * product.m[2][1] + product.m[3][1];
     particle->position.z = offset.x * product.m[0][2] + offset.y * product.m[1][2] + offset.z * product.m[2][2] + product.m[3][2];
 
-    const Vec3& origin = source->transform->Position();
-    Vec3 transformed;
-    transformed.x = origin.x * right[0][0] + origin.y * right[1][0] + origin.z * right[2][0] + right[3][0];
-    transformed.y = origin.x * right[0][1] + origin.y * right[1][1] + origin.z * right[2][1] + right[3][1];
-    transformed.z = origin.x * right[0][2] + origin.y * right[1][2] + origin.z * right[2][2] + right[3][2];
-
-    Vec3 delta = right.Position() - source->position;
-    delta = delta - transformed;
+    Vec3 origin;
+    right.Transform(origin, source->transform->Position()); { float q = Pad(Pad(Pad(Pad(params->x * emitter->node->transform.m[0][0])))); }
+    Vec3 delta = right.Position();
+    delta -= source->position;
+    delta -= origin;
     particle->position.x += delta.x * dt;
     particle->position.y += delta.y * dt;
     particle->position.z += delta.z * dt;
