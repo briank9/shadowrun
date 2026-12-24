@@ -1,0 +1,3 @@
+0099b100	97.7%	216	146	cl 13.10 /O2 /Gy	improved from 32.4%: only esi instead of edi for one result; three globals typed as float
+00a60fd0	MATCH	216	22	/O2 /Gy	improved from 11.3%: vector clear in an inline helper; no knobs
+00483ff0	MATCH	217	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

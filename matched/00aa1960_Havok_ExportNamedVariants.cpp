@@ -1,10 +1,11 @@
-// STATUS: 65.8% LTCG-only: original static callees use 3 register args (aa1870 takes tracker in ebx, aa18f0 tracker in eax); plain cl passes tracker on the stack, so root/i regs (esi/ebx) and call setup differ
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 struct hkClass {
   const char* getName() const;
   int getObjectSize() const;
 };
 
-struct hkVariant { void* m_object; const hkClass* m_class; };
+struct hkVariant { void* m_object; const hkClass* m_class; const hkClass* getClass() const { return m_class; } const hkClass*& getC() { return m_class; } };
 
 struct SimpleArray { char* data; int size; };
 
@@ -62,10 +63,9 @@ void Havok_ExportNamedVariants(hkRootLevelContainer& root, const ClassNameRename
   for (int i = 0; i < root.m_numNamedVariants; i++) {
     const hkClass* k = root.m_namedVariants[i].m_class;
     if (strCmp(k->getName(), "hkRootLevelContainer") == 0) {
-      __declspec(align(8)) hkClassMemberAccessor acc(root.m_namedVariants[i], "namedVariants");
+      hkClassMemberAccessor acc(root.m_namedVariants[i], "namedVariants");
       SimpleArray& arr = acc.asSimpleArray(0);
-      const hkClass* ek = acc.object().m_class;
-      renameArray(tracker, ek, renames, arr);
+      renameArray(tracker, acc.object().getClass(), renames, arr);
     }
     if (strCmp(k->getName(), "hkRootLevelContainerNamedVariant") == 0) {
       renameVariantClass(tracker, root.m_namedVariants[i], renames);

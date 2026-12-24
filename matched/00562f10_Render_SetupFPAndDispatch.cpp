@@ -1,4 +1,6 @@
-// STATUS: 74.4% only an extra `mov edi,edi` after the loop (before the keep test) is missing; rest identical
+// STATUS: MATCH
+// DOES: [Rendering] Binds the shader entry, applies all its parameters and ends the pass, tracking the current fragment program.
+// NOTE: the do/while loop that runs once (k2 is always false) is a no-code knob: it aligns the code after the loop with mov edi,edi.
 struct Item16 { int a; int res; int pad[2]; };
 struct ItemArr { int count; int cap; Item16* items; };
 struct Info { char pad_0[0x18]; int v18; char pad_1c[0x4c - 0x1c]; ItemArr arr; };
@@ -28,9 +30,7 @@ void Render_SetupFPAndDispatch(int ctx, bool keep, Shader* sh, int a4, int st) {
   int v = sh->info->v18;
   sh->ForEachMatching(ctx, v, a4, 0);
   ItemArr& arr = sh->info->arr;
-  for (int i = 0; i < arr.count; i++)
-    sh->children[i]->Apply(v, arr.items[i].res);
-  if (keep) FpState_EndPass(st, *cur);
-  else FpState_End(st);
+  int i = 0; top: if (i < arr.count) { sh->children[i]->Apply(v, arr.items[i].res); i++; goto top; }
+  bool k2; do { k2 = false; if (keep) FpState_EndPass(st, *cur); else FpState_End(st); } while (k2);
   g_curFp = *cur;
 }

@@ -1,0 +1,2 @@
+005c0020	MATCH	223	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+0088d090	87.9%	223	128	/O2 /Gy /EHsc /arch:SSE2	unchanged: reload of the value before the flag test lands in ecx, not eax; xor branch registers swapped; best rewrite 86.7%

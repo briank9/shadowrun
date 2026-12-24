@@ -1,8 +1,11 @@
-// FUNCTION: 0x00a68c10
+// STATUS: 93.2% x87 operand order of some fld/fadd pairs in the unrolled loop
+// DOES: [Physics] Gets supporting vertices of the child shape and adds the translation to each.
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// FUNCTION: 0x00a68c10
 
 struct Vec4 {
     float x, y, z, w;
+    __forceinline void addA(const Vec4& b) { x += b.x; y += b.y; z += b.z; }
     __forceinline void add3(const Vec4& a, const Vec4& b) {
         x = a.x + b.x;
         y = a.y + b.y;
@@ -35,7 +38,7 @@ struct hkConvexTranslateShape {
     void vf0C(const void* dirs, int numDirs, Vec4* out) {
         m_childShape->getSupportingVertexOrBatch(dirs, numDirs, out);
         for (int i = 0; i < numDirs; i++) {
-            out[i].add3(out[i], m_translation);
+            Vec4& o = out[i]; o.addA(m_translation);
         }
     }
 };

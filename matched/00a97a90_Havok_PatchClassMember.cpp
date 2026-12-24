@@ -1,5 +1,6 @@
-// FUNCTION: 00a97a90
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// FUNCTION: 00a97a90
 
 struct hkClass {
     void* getRef();
@@ -36,8 +37,7 @@ void __cdecl CheckClass(bool* out, void* obj, const char* name);
 void __cdecl Havok_FUN_00a97a90(void* arg0, void* arg1) {
     hkVariant v1(arg1);
     hkVariant v0(arg0);
-    hkClassMemberAccessor acc1(v0.m_object, v0.m_class, g_name1);
-    void* ptr = *acc1.asPointer(0);
+    void* ptr; { void* o = v0.m_object; hkClassMemberAccessor acc1(o, v0.m_class, g_name1); ptr = *acc1.asPointer(0); }
     if (g_registry) {
         void* found = g_registry->findObject(ptr, 0);
         if (found) {
@@ -45,11 +45,7 @@ void __cdecl Havok_FUN_00a97a90(void* arg0, void* arg1) {
             CheckClass(&ok, found, g_name2);
             if (ok) return;
         }
-        hkClassMemberAccessor acc2(v1.m_object, v1.m_class, g_name3);
-        void* obj = acc2.asObject();
-        void* cls = acc2.getClass()->getRef();
-        hkVariant v2(obj, cls);
-        hkClassMemberAccessor acc3(v2.m_object, v2.m_class, g_name4);
-        *acc3.asChar(0) = -1;
+        hkClassMemberAccessor acc2(v1.m_object, v1.m_class, g_name3); void* obj = acc2.asObject(); void* cls = acc2.getClass()->getRef();
+        { hkVariant v2(obj, cls); { hkClassMemberAccessor acc3(v2.m_object, v2.m_class, g_name4); *acc3.asChar(0) = -1; } }
     }
 }

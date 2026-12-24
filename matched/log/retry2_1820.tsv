@@ -1,0 +1,3 @@
+009a77f0	MATCH	234	0	/O2 /Gy	unchanged: already MATCH
+009c1ef0	MATCH	234	14	cl 13.10 /O2 /Gy	improved from 18.8%: pushes before the memory setup belong to the later queue call; Rec9 r = { 0 }; no knobs
+00aa2b40	MATCH	234	24	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT	improved from 11.1%: one pointer variable per scan loop, compare written s == expr; no knobs

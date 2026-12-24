@@ -1,0 +1,3 @@
+00aa1f60	99.2%	254	48	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT	improved from 12.6%: one instruction order left (ecx load for rep movsd after edi); __movsd intrinsic; knob: Tn(n), Tn(src); RTM compiler gives the same
+00ab4ac0	MATCH	254	0	/O2 /Gy	unchanged: already MATCH
+00489700	80.4%	255	106	/O2 /Gy /EHsc /arch:SSE2	unchanged: pushes before the branch and dword load + and 0xffff not reproduced; struct copy of the flags gives the dword load but movzx eax,ax

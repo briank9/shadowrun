@@ -1,0 +1,1 @@
+006ac3c0	92.8%	222	326	/O2 /Gy /arch:SSE2	improved from 85.6%: second product of r0.y loads its operands in the other order; first row read through pointers

@@ -1,0 +1,2 @@
+005578d0	MATCH	224	14	/O2 /Gy /EHsc /arch:SSE2	improved from 74.1%: early-exit tail kept separate; knob: _ReadWriteBarrier() after the last store (no instruction)
+00579480	MATCH	224	2	/O2 /Gy /EHsc /arch:SSE2	improved from 74.1%: early-exit tail kept separate; knob: _ReadWriteBarrier() after the last store (no instruction); twin of 005578d0

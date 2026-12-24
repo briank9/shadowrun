@@ -1,13 +1,14 @@
-// STATUS: PARTIAL 18.8%
+// STATUS: MATCH
 // COMPILER: 1310
+// NAME: Wwise::Audio_BuildAndPostEventParams
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c1ef0
-// NAME: Wwise::Audio_BuildAndPostEventParams
 
 struct NineWords {
     unsigned int w[9];
 };
 
+struct Big { unsigned int w[17]; };
 struct FourWords {
     unsigned int w[4];
 };
@@ -18,18 +19,18 @@ struct HandleObj {
     virtual void Release(); // +0x08
     virtual void vf0c();
     virtual void vf10();
-    virtual int Invoke(unsigned int p34, int* pOutPair, FourWords* pFour, NineWords* pNine, int z, unsigned int p10); // +0x14
+    virtual int Invoke(unsigned int p34, int* pOutPair, FourWords* pFour, Big* pNine, int z, unsigned int p10); // +0x14
 };
 
-struct HashTbl {
-    unsigned int pad00;
+struct HashSub {
     HandleObj* FindAndRef(unsigned int id); // 0x0098ca80
 };
+struct HashTbl { unsigned int pad00; HashSub sub; };
 extern HashTbl* g_pHashTbl; // 0x0195ae2c
 
 extern "C" {
     unsigned int __cdecl Rand_OffsetRange(void* p); // 0x009a9740
-    void __cdecl Event_AllocQueueAndSignal(unsigned int p28, unsigned int id); // 0x0098e850
+    void __cdecl Event_AllocQueueAndSignal(unsigned int p28, unsigned int id, FourWords fw, int code, NineWords nw, unsigned int id2, int z); // 0x0098e850
     void __cdecl Cmd_QueueAndSignal(int code); // 0x0098e790
 }
 
@@ -42,7 +43,7 @@ struct EventParam {
     unsigned char pad2c[0x08];
     unsigned int m_34;  // +0x34
 
-    unsigned int GetSubobjectIdOrNeg1(FourWords fw, int code); // 0x0098fcc0
+    unsigned int GetSubobjectIdOrNeg1(); // 0x0098fcc0
 };
 
 struct AudioObj {
@@ -56,21 +57,18 @@ struct AudioObj {
 };
 
 int AudioObj::BuildAndPostEventParams(EventParam* p) {
-    HandleObj* h = g_pHashTbl->FindAndRef(m_id);
+    HandleObj* h = g_pHashTbl->sub.FindAndRef(m_id);
     if (h) {
         int pair[2];
         pair[0] = (int)Rand_OffsetRange(m_24);
         pair[1] = (m_30 << 0x1b) >> 0x1b;
-        NineWords nw;
-        nw.w[0] = 0;
-        int res = h->Invoke(p->m_34, pair, &p->m_four, &nw, 0, p->m_10);
+        Big nw; nw.w[0] = 0;
+        unsigned a34 = p->m_34; int res = h->Invoke(a34, pair, &p->m_four, &nw, 0, p->m_10);
         h->Release();
         return res;
     }
-    NineWords nw;
-    nw.w[0] = 0;
-    unsigned int subId = p->GetSubobjectIdOrNeg1(p->m_four, 0x13);
-    Event_AllocQueueAndSignal(p->m_28, subId);
+    NineWords nw; nw.w[0] = 0;
+    Event_AllocQueueAndSignal(p->m_28, p->GetSubobjectIdOrNeg1(), p->m_four, 0x13, nw, m_id, 0);
     Cmd_QueueAndSignal(0x3ec);
     return 0xf;
 }

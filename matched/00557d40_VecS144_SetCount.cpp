@@ -1,6 +1,11 @@
-// FUNCTION: 00557d40
+// STATUS: MATCH
+// DOES: [Data] Sets the element count of an array of 144-byte records, growing and copying the storage when needed.
+// NOTE: _ReadWriteBarrier() emits no instruction: it keeps the early-exit tail separate from the shared one.
 // FLAGS: /O2 /Gy
+// FUNCTION: 00557d40
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -42,6 +47,5 @@ struct VecS144 {
 
 void VecS144::SetCount(int n) {
     if (n > reserved) reserved = n;
-    if (n > arr.capacity) arr.ResizeKeep(reserved, count);
-    count = n;
+    if (n > arr.capacity) { arr.ResizeKeep(reserved, count); count = n; return; } count = n; _ReadWriteBarrier();
 }

@@ -1,0 +1,3 @@
+00a97a90	MATCH	226	33	/O2 /Gy	improved from 96.9%: nested scopes for the accessors fix slot sharing; no knobs
+00aa1960	MATCH	226	57	/O2 /Gy	improved from 65.8%: real bodies of the two static callees, no align(8) local, class read with getClass() on the returned object; no knobs
+00ad3a70	56.6%	226	271	/O2 /Gy	unchanged: k*16+0x10 is folded and eax/edx swap in the size computation; versions without volatile 27-42%, RTM compiler not better
