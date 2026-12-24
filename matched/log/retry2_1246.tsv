@@ -1,0 +1,2 @@
+00b8aa67	100	0	3	/O1 /Gy /Oy-	improved from 39%: the helper that takes register arguments is in the file as a static noinline function
+00b98d66	100	0	3	/O1 /Gy /Oy-	improved from 52.5%: the helper that takes register arguments is in the file as a static noinline function

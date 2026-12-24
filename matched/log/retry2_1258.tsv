@@ -1,0 +1,3 @@
+00a1284f	67.2	18	272	/O1 /Oy- /hotpatch /Gy	unchanged: one row left, the second test compares with a literal 0 where ours reuses eax; real strsafe.h, RTM, five flag sets, volatile and J_ tried
+00abc830	100	1	12	/O2 /Gy	improved from 39.3%: placement new with the loaded-object constructor
+00b87547	100	0	4	/O1 /Gy /Oy-	improved from 27%: local variable for the object instead of the reused parameter

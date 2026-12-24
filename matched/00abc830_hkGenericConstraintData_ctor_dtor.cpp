@@ -1,27 +1,20 @@
-// STATUS: 39.3% 39.3% original caches imm 1 in ebx for refCount and init arg
-extern char g_vt_fe95d4[];
-struct Sub1 {
-    int m0, m4, m8;
-    void init(void* p);
-};
-struct Sub2 {
-    void init(int flag);
-};
-struct hkGenericConstraintData {
-    void* vt;
-    short s4;
-    short m_refCount;
-    int m8;
-    Sub1 m_sub1;
-    Sub2 m_sub2;
+// STATUS: MATCH
+// DOES: [Physics] Prepares a hkGenericConstraintData object for use after it was loaded from a file.
+// FLAGS: /O2 /Gy
+inline void* operator new(unsigned int, void* p) { return p; }
+struct hkFinishLoadedObjectFlag { int m_finishing; __forceinline hkFinishLoadedObjectFlag() : m_finishing(1) {} };
+struct hkConstraintData;
+struct hkBridgeConstraintAtom { unsigned short m_type; void* m_fn; hkConstraintData* m_constraintData; void init(hkConstraintData* data); __forceinline hkBridgeConstraintAtom(hkFinishLoadedObjectFlag f) { init(m_constraintData); } };
+struct hkGenericConstraintDataScheme { char pad[0x40]; hkGenericConstraintDataScheme(hkFinishLoadedObjectFlag f); };
+struct hkReferencedObject { __forceinline hkReferencedObject(hkFinishLoadedObjectFlag f) : m_referenceCount(1) {} virtual ~hkReferencedObject(); unsigned short m_memSizeAndFlags; short m_referenceCount; };
+struct hkConstraintData : hkReferencedObject { int m_userData; __forceinline hkConstraintData(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) {} };
+struct hkGenericConstraintData : hkConstraintData {
+    hkBridgeConstraintAtom m_atoms; hkGenericConstraintDataScheme m_scheme; virtual ~hkGenericConstraintData();
+    __forceinline hkGenericConstraintData(hkFinishLoadedObjectFlag f) : hkConstraintData(f), m_atoms(f), m_scheme(f) { m_atoms.init(this); }
 };
 // FUNCTION: 00abc830
-void __cdecl hkGenericConstraintData_init(hkGenericConstraintData* p) {
-    if (p) {
-        p->m_refCount = 1;
-        p->vt = g_vt_fe95d4;
-        p->m_sub1.init((void*)p->m_sub1.m8);
-        p->m_sub2.init(1);
-        p->m_sub1.init(p);
-    }
+void finish_hkGenericConstraintData(void* p)
+{
+    hkFinishLoadedObjectFlag f;
+    new (p) hkGenericConstraintData(f);
 }

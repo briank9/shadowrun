@@ -1,20 +1,15 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-struct hkRefObj {
-    virtual void dtor(int flags);
-    short m_4; short m_6;
-};
-struct hkShapeContainer { virtual ~hkShapeContainer() {} };
+// STATUS: MATCH
+// DOES: [Physics] Destroys a Havok shape that holds one child object: gives up its reference to the child.
+// FLAGS: /O2 /Gy
 struct hkBaseObject { virtual ~hkBaseObject() {} };
-struct hkTriSampledHeightFieldCollection : hkBaseObject, hkShapeContainer {
-    int pad8; int padC;
-    hkRefObj* m_18;
-    virtual ~hkTriSampledHeightFieldCollection();
-};
-
-// FUNCTION: 00a55b30 ??1hkTriSampledHeightFieldCollection@@UAE@XZ
-hkTriSampledHeightFieldCollection::~hkTriSampledHeightFieldCollection()
+struct hkReferencedObject : hkBaseObject { unsigned short m_memSize; short m_refCount;
+  __forceinline void removeReference() { if (m_memSize != 0) { --m_refCount; if (m_refCount == 0) del(); } }
+  virtual void del1(int); __forceinline void del() { delete this; } };
+struct hkShapeContainer { virtual ~hkShapeContainer() {} };
+struct hkShape : hkBaseObject { int m_ref, m_user, m_type; };
+struct Coll : hkShape, hkShapeContainer { int m_14; hkReferencedObject* m_child; virtual ~Coll(); };
+// FUNCTION: 00a55b30
+Coll::~Coll()
 {
-    if (m_18->m_4 != 0 && --m_18->m_6 == 0)
-        m_18->dtor(1);
+    m_child->removeReference();
 }

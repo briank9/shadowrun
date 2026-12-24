@@ -1,0 +1,2 @@
+00489170	100	0	12	/O2 /Gy	improved from 53.4%: inline atomic add; J_ on the masked index
+005d7700	100	0	12	/O2 /Gy	improved from 39.7%: inline function with two returns for the lookup

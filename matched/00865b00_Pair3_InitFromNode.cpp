@@ -1,18 +1,12 @@
-// STATUS: 52.5% null path: original keeps the second 0 store and the x/y loads after the test; the duplicated b/c stores are merged by the optimiser
-struct Node { char pad_0[4]; unsigned v4; };
-struct Pair3 {
-  unsigned a;
-  unsigned b;
-  unsigned c;
-  Pair3* Pair3_InitFromNode(Node* n, unsigned x, unsigned y);
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct Node { int pad; unsigned v4; };
+struct Ref { unsigned v; __forceinline Ref() : v(0) {} __forceinline void Set(Node* n) { if (n) v = n->v4; else v = 0; } };
+struct Pair3 { Ref a; unsigned b, c; Pair3(Node* n, unsigned x, unsigned y); };
 // FUNCTION: 00865b00
-Pair3* Pair3::Pair3_InitFromNode(Node* n, unsigned x, unsigned y) {
-  a = 0;
-  if (n != 0) {
-    a = n->v4;
-  }
-  b = x;
-  c = y;
-  return this;
+Pair3::Pair3(Node* n, unsigned x, unsigned y)
+{
+    a.Set(n);
+    b = x;
+    c = y;
 }

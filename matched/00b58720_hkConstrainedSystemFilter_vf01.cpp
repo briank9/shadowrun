@@ -1,26 +1,17 @@
-// STATUS: pending
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct Inner { virtual void v0(); virtual void v1(); virtual void v2(); virtual int v3(); };
+struct Sub { int x; }; struct Body { char pad[0x10]; Sub sub; };
+struct Input { char pad00[0x0c]; Inner* m_0c; int m_10; Body* m_14; Body* m_18; };
+void* __cdecl pairLookup(Sub* a, Sub* b);
+void __cdecl checkPair(void* p);
+struct F { void vf01(Input* in); };
 // FUNCTION: 00b58720
-struct Inner {
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual int v3();
-};
-struct Input {
-    char pad00[0x0c];
-    Inner* m_0c;
-    int m_10;
-    char* m_14;
-    char* m_18;
-};
-extern int __cdecl pairLookup(char* a, char* b);
-extern void __cdecl checkPair(int p);
-struct hkConstrainedSystemFilter {
-    void vf01(Input* in);
-};
-void hkConstrainedSystemFilter::vf01(Input* in) {
-    if (in->m_0c->v3() != 0xb) {
-        int r = pairLookup(in->m_14 + 0x10, in->m_18 + 0x10);
-        if (r) {
-            checkPair(r);
-        }
-    }
+void F::vf01(Input* in)
+{
+    if (in->m_0c->v3() == 0xb) return;
+    Body* y = in->m_18;
+    Body* x = in->m_14;
+    void* r = pairLookup(&x->sub, &y->sub);
+    if (r) checkPair(r);
 }

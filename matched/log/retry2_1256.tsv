@@ -1,0 +1,2 @@
+00865b00	100	1	12	/O2 /Gy	improved from 52.5%: first member is a class with an inline Set
+008cd080	100	2	32	/O2 /Gy /arch:SSE2	improved from 86.9%: J_(this) for the member stores keeps the vtable store before them

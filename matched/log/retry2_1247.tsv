@@ -1,0 +1,3 @@
+00bd9310	93.2	20	293	/O2 /Gy	unchanged: sub edx,eax / mov ecx,edx still in the other order; int and unsigned types, casts, inline helpers, J_ and RTM tried
+00bdadf0	100	6	76	/O2 /Gy	improved from 11.3%: inline element access for each read; returns idx at the end
+00be5e70	100	5	92	/O2 /Gy	improved from 23.1%: both dwords read into locals before the stores

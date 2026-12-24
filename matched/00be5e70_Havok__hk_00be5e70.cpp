@@ -1,30 +1,17 @@
-// FLAGS: /O2 /Gy /GS- /arch:SSE
-// FUNCTION: 0x00be5e70
-// STATUS: 23.1%
-struct Src {
-    char pad[0x50];
-    int a;
-    int b;
-};
-struct Entry {
-    unsigned char tag;
-    unsigned char b1;
-    short pad2;
-    short s4;
-    short s6;
-    float f8;
-    int padc;
-};
-struct EntryRef {
-    float f0;
-    int pad[3];
-};
-void __cdecl hk_00be5e70(Src* src, Entry** ptr, float f, unsigned char b) {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct Src { char pad[0x50]; int a; int b; };
+struct Entry { union { float f0; struct { unsigned char tag, b1; short p2; }; }; short s4, s6; int f8; int fc; };
+// FUNCTION: 00be5e70
+void __cdecl Write(Src* src, Entry** ptr, int f, unsigned char b)
+{
     Entry* e = *ptr;
-    e->s4 = (short)src->a;
-    *(float*)e = (float)(*(float*)e + 1.1920929e-07);
+    int k = src->b;
+    int j = src->a;
+    e->f0 = (float)(e->f0 + 1.1920928955078125e-07);
+    e->s4 = (short)j;
     e->f8 = f;
-    e->s6 = (short)src->b;
+    e->s6 = (short)k;
     e->tag = 1;
     e->b1 = b;
     *ptr = e + 1;

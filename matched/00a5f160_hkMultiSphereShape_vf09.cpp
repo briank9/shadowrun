@@ -1,28 +1,12 @@
+// STATUS: MATCH
+// DOES: [Physics] Copies all spheres of a Havok multi-sphere shape to the output buffer and returns the buffer.
+// FLAGS: /O2 /Gy
+struct hkVector4 { float x, y, z, w; };
+static __forceinline void cp(hkVector4& o, const hkVector4& v) { o.x = v.x; o.y = v.y; o.z = v.z; o.w = v.w; }
+struct hkMultiSphereShape { char pad[0x10]; int m_numSpheres; char pad2[0xc]; hkVector4 m_spheres[8]; hkVector4* vf09(hkVector4* out); };
 // FUNCTION: 00a5f160
-// FLAGS: /O2 /Gy /EHsc /GS-
-struct Vec4_a5f160 {
-  float x, y, z, w;
-};
-struct hkMultiSphereShape {
-  char pad[0x10];
-  int m_numSpheres;
-  char pad2[0x0c];
-  Vec4_a5f160 m_spheres[1]; // +0x20
-  void vf09(Vec4_a5f160* out);
-};
-void hkMultiSphereShape::vf09(Vec4_a5f160* out) {
-  int i = 0;
-  if (m_numSpheres > 0) {
-    const Vec4_a5f160* src = m_spheres;
-    Vec4_a5f160* dst = out;
-    do {
-      dst->x = src->x;
-      dst->y = src->y;
-      dst->z = src->z;
-      dst->w = src->w;
-      ++i;
-      ++src;
-      ++dst;
-    } while (i < m_numSpheres);
-  }
+hkVector4* hkMultiSphereShape::vf09(hkVector4* out)
+{
+    for (int i = 0; i < m_numSpheres; i++) cp(out[i], m_spheres[i]);
+    return out;
 }

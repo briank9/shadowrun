@@ -1,0 +1,2 @@
+00a5f160	100	3	57	/O2 /Gy	improved from 6.8%: returns the out pointer; copy through an inline function with references
+00a8b190	100	0	0	/O2 /Gy	unchanged: already MATCH

@@ -1,0 +1,1 @@
+00629d50	100	1	18	/O2 /Gy /arch:SSE	improved from 10.6%: returns a one-float struct with its own copy constructor by value

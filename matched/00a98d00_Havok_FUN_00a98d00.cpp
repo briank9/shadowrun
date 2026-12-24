@@ -1,14 +1,20 @@
-// STATUS: 89.8% (59/58 bytes) agent=g7 - helper 0xa98ca0 takes s1 in eax (custom reg)
-// FUNCTION: 0x00a98d00
+// STATUS: MATCH
+// DOES: [Data] Copies the values of the member "transitions" from one Havok object to another.
 // FLAGS: /O2 /Gy
-extern "C" const char g_fmt_a98d00[];
-struct HkStr_a98d00 {
-    int a, b;
-    HkStr_a98d00(int x, const char* fmt);
-};
-extern "C" void __cdecl helper_a98d00(HkStr_a98d00* s1, HkStr_a98d00* s2);
-void Havok_FUN_00a98d00(int a, int b) {
-    HkStr_a98d00 s1(a, g_fmt_a98d00);
-    HkStr_a98d00 s2(b, g_fmt_a98d00);
-    helper_a98d00(&s1, &s2);
+struct Info { int getStride() const; }; struct Arr { char* data; int size; };
+struct Obj { int d[2]; Obj(void* o, const char* name); int* getPtr(int i); const Info* getInfo() const; Arr* getArr(); };
+static __declspec(noinline) void Copy(Obj& s, Obj& d)
+{
+    int ss = s.getInfo()->getStride();
+    int ds = d.getInfo()->getStride();
+    Arr* sa = s.getArr(); Arr* da = d.getArr();
+    const char* sp = sa->data; int n = sa->size; char* dp = da->data;
+    for (int i = 0; i < n; ++i) { *(int*)dp = *(const int*)sp; sp += ss; dp += ds; }
+}
+// FUNCTION: 00a98d00
+void __cdecl fixup_00a98d00(void* a, void* b)
+{
+    Obj f1(a, "transitions");
+    Obj f2(b, "transitions");
+    Copy(f1, f2);
 }

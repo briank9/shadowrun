@@ -1,20 +1,19 @@
-// FLAGS: /O2 /Gy /EHs-c-
+// STATUS: MATCH
+// NOTE: J_ returns its value unchanged and makes no code of its own: it only sets the order of the stores.
+// FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct Sub550 { char pad[0x10]; signed char off; };
+struct Base550 { virtual ~Base550(); char pad4[0xc]; Sub550 sub10; char pad21[0x37]; Base550(int a, int b); };
+struct Obj550 : Base550 { unsigned v[6]; Obj550(int a); virtual ~Obj550(); };
 // FUNCTION: 00aaec90
-struct Hd550 { unsigned lo; unsigned hi; Hd550(unsigned l, unsigned h) : lo(l), hi(h) {} };
-struct Sub550 { char pad[0x10]; unsigned char off; };
-struct Base550 {
-    virtual ~Base550();
-    char pad4[0xc];
-    Sub550 sub10;
-    char pad21[0x37];
-    Base550(int a, int b);
-};
-struct Obj550 : Base550 {
-    Hd550 a58;
-    Hd550 b60;
-    Hd550 c68;
-    Obj550(int a);
-};
-Obj550::Obj550(int a) : Base550(a, 2), a58(0, 0), b60(0x80000000u, 0), c68(0, 0x80000000u) {
-    { Sub550* s = &sub10; s->off = (unsigned char)((char*)this - (char*)s); }
+Obj550::Obj550(int a) : Base550(a, 2)
+{
+    J_(this)->v[0] = 0;
+    J_(this)->v[1] = 0;
+    J_(this)->v[2] = 0x80000000;
+    J_(this)->v[3] = 0;
+    J_(this)->v[4] = 0;
+    J_(this)->v[5] = 0x80000000;
+    Sub550* s = &sub10;
+    s->off = (signed char)((char*)this - (char*)s);
 }
