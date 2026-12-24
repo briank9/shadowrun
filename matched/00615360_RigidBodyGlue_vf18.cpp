@@ -1,8 +1,20 @@
 // FUNCTION: 0x00615360
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE2
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
+    Vec4() {}
+    Vec4(const Vec4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+    float& operator()(int i) { return (&x)[i]; }
+    const float& operator()(int i) const { return (&x)[i]; }
+    void mul4(const Vec4& v)
+    {
+        (*this)(0) *= v(0);
+        (*this)(1) *= v(1);
+        (*this)(2) *= v(2);
+        (*this)(3) *= v(3);
+    }
+    Vec4 operator*(const Vec4& v) const { Vec4 r = *this; r.mul4(v); return r; }
 };
 
 struct RigidBodyVtbl {
@@ -29,26 +41,11 @@ struct RigidBodyGlue {
     void vf18(const Vec4* v);
 };
 
-static inline void MulVec4(Vec4& out, const Vec4& a, const Vec4& b) {
-    out.x = (float)((double)a.x * (double)b.x);
-    out.y = (float)((double)a.y * (double)b.y);
-    out.z = (float)((double)a.z * (double)b.z);
-    out.w = (float)((double)a.w * (double)b.w);
-}
-
 void RigidBodyGlue::vf18(const Vec4* v) {
     RigidBody* body = m_body;
     Vec4 tmp;
     CopyWithZeroTail(&tmp, v);
-    Vec4 out;
-    out.x = body->m_scale.x;
-    out.y = body->m_scale.y;
-    out.z = body->m_scale.z;
-    out.w = body->m_scale.w;
-    out.x = (float)(tmp.x * (double)out.x);
-    out.y = (float)(tmp.y * (double)out.y);
-    out.z = (float)(tmp.z * (double)out.z);
-    out.w = (float)(tmp.w * (double)out.w);
+    Vec4 out = body->m_scale * tmp;
     body->registerIfIdle();
     body->m_a0.v15(&out);
     body->registerIfIdle();

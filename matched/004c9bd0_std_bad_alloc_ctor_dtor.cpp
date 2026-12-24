@@ -1,4 +1,4 @@
-// STATUS: 52.4% sort+alloc+rebuild exact; block loop has b/key(ebx/ebp) swapped and found-path regs rotated
+// STATUS: MATCH
 // DOES: [Memory] Compacts a fixed-size pool: sorts the free list by address, frees the blocks whose elements are all free and rebuilds the free list.
 // NAME: Pool_Compact
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -19,8 +19,8 @@ inline void* GameNew(unsigned int size)
     return p;
 }
 
-struct Block { Block* next; unsigned size; };
 struct Node { Node* next; };
+struct Block { Block* next; unsigned size; };
 
 struct Pool {
     Block* block;        // +0x00
@@ -74,17 +74,19 @@ void Pool::Compact()
         if (lo <= hi) {
             Node** pos = &arr[mid];
             Block* nx = b->next;
-            unsigned cnt = (nx ? b->size : (unsigned)(cur - base)) / elemSize;
+            unsigned cnt; if (nx) cnt = b->size / elemSize; else cnt = (cur - base) / elemSize;
             Node** last = pos + cnt - 1;
-            if ((unsigned)(last - arr) < n && (char*)*last == (char*)b + 8 + (cnt - 1) * elemSize) {
+            if ((unsigned)(last - arr) < n) {
+            if ((char*)*last == (char*)b + 8 + (cnt - 1) * elemSize) {
                 free(b);
-                Node** src = last + 1;
-                unsigned bytes = (char*)(arr + n) - (char*)src;
+                ++last;
+                unsigned bytes = (char*)(arr + n) - (char*)last;
                 n -= cnt;
                 if (bytes > 0)
-                    memmove(pos, src, bytes);
+                    memmove(pos, last, bytes);
                 b = nx;
                 continue;
+            }
             }
         }
         prev->next = b;
@@ -101,9 +103,8 @@ void Pool::Compact()
     prev->next = 0;
     char* p = (char*)prev + 8;
     if (base != p) {
-        unsigned sz = prev->size;
-        blockSize = sz;
+        blockSize = prev->size;
         base = p;
-        cur = p + sz;
+        cur = base + blockSize;
     }
 }

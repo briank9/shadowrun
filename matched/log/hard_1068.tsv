@@ -1,0 +1,1 @@
+00457330	100.0	361	45	-	MATCH: improved from 26.5%: the original is a static function; with a caller in the same file cl loads the hidden return pointer at entry (ebp). Name built from a local copy of the handle value, WString constructor calls Assign. No filler
