@@ -64,6 +64,15 @@ def active(rows):
 def done_batches():
     return {os.path.basename(p)[:-4] for p in remote_files('matched/log/') if p.endswith('.tsv')}
 
+def solved_batches(queue):
+    """batches of a queue whose functions are all at 100% already (matched through another batch): nothing left to do"""
+    ok = {r['address'] for path in ('matched/status.tsv', 'docs/havok_timer_matches.tsv')
+          for r in csv.DictReader(io.StringIO(remote_text(path) or ''), delimiter='\t') if float(r['score']) == 100.0}
+    left = {}
+    for r in csv.DictReader(open(os.path.join(ROOT, 'matched/batches', f'{queue}.tsv')), delimiter='\t'):
+        left[r['batch']] = left.get(r['batch'], False) or r['address'] not in ok
+    return {b for b, open_ in left.items() if not open_}
+
 _QCACHE = {}
 
 def queue_batches(queue):
@@ -138,7 +147,7 @@ def cmd_next(argv):
         fetch()
         rows = load_claims(remote_text(CLAIMS))
         taken = {r['batch'] for r in active(rows)}
-        done = done_batches()
+        done = done_batches() | solved_batches(queue)
         free = [b for b in queue_batches(queue) if b not in taken and b not in done]
         if not free:
             sys.exit(f'nothing free in {queue}')

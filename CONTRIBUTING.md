@@ -152,6 +152,11 @@ Work is split into **batches** (`matched/batches/<queue>.tsv`; columns: batch, a
 | `hard` | (called `fable` before Dec 21) the BIG and complex ones: 518 functions of 2 KB+ (or 1 KB+ below 60%), ONE per batch, most unmatched bytes first (1.15 MB = ~40% of everything left; many are giant Havok solver switches at the top). `hint` = PARTIAL N% <file> / NOFILE, unmatched bytes, earlier tries, the last STATUS note. See "Hard queue" below | Opus (no need to spend Fable tokens) |
 | `unlisted` | 40,864 functions that were in NO row of the old function table (found by walking the gaps; needs `src/Shadowrun_exe_functions.new.tsv` swapped in first): smallest first, 5 per batch up to 128 bytes, 3 above; names `FUN_` / `StaticInit_` (dynamic initializers of globals) / `Havok_FUN_` / `Wwise_FUN_`; `hint` = Havok / Wwise / StaticInit and the best MATCHED `SISTER` (>= 60%) | Haiku for the tiny ones (<= 16 bytes), Sonnet/Opus after |
 
+**Unmatched functions come back by themselves.** After every merge `tools/match/requeue.py` puts each function that was tried but is still
+below 100% back into the `hard` queue as a new batch, the ones whose last try raised the score first. So send in a log and your best version
+also when you did not reach 100%; the `hint` tells the next person the score, the number of tries and what is left. Only functions that would
+need inline assembly stay out (`requeue.py --blocked` lists them).
+
 Check a batch with `claim.py check <batch>` (by batch NAME: checking an address says DONE for any partial that has a file).
 
 **Claiming is atomic.** `claim.py` pushes the claim to GitHub *before* you start. If someone claimed the same batch

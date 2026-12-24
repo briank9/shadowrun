@@ -1088,3 +1088,304 @@ hard_1086	00ba2ef7	Geom_SegmentsIntersect	281	Wwise and library, under 60% by by
 hard_1087	00bd7c50	Render_CollectDrawItems	644	Wwise and library, under 60% by bytes
 hard_1088	00b17940	Havok::hk_00b17940	186	Wwise and library, under 60% by bytes
 hard_1089	00b99f33	Parse_SiuxHeaderRecords	330	Wwise and library, under 60% by bytes
+hard_1090	005017f0	std::bad_alloc::ctor_dtor	1082	99.7%, improved from 99.5, 6 tries; frame and all slots right (container without the volatile read, position in its own block); left: in the second copy loop `add eax,ecx; fld [eax+edi]` where the original adds edi first
+hard_1091	00adb4e0	Havok::Havok_SolveBatchedRows	3172	99.6%, improved from 99.4, 4 tries; improved from 99.4%: entity loop increments e and entityIndex in the for header (slots now right); left: cEnd in eax instead of ecx and one late `sub edi,eax` (other = 1 - master)
+hard_1092	00b20170	hk3AxisSweep::vf04	1041	99.6%, improved from 99.3, 2 tries; same length; left: order of two stack loads after the inner loop
+hard_1093	00b5ba00	Havok::hk_00b5ba00	2259	99.6%, improved from 98.9, 3 tries; left: load order of manifold size and userPlanes, add4 normal y and mul4 normal y x87 operand order)
+hard_1094	0046dc70	std::bad_alloc::ctor_dtor	298	99.0%, improved from 52.0, 3 tries; 4 instructions left: the second pack step uses xor/xor where the original has xor/or
+hard_1095	008cfe30	Vec_ComputeNormalize	1248	99.0%, improved from 97.5, 6 tries; left: x and y of delta are loaded and widened in the other order in both inlined Normalize copies
+hard_1096	00a08a00	Wwise::Filter_CountBlockBits	6900	98.8%, improved from 20.2, 4 tries; stereo room reverb Execute; left: operand folding in the low-pass loop, stack slot order
+hard_1097	00b1a8d0	Havok::hk_00b1a8d0	880	98.8%, improved from 10.5, 2 tries; PARTIAL
+hard_1098	00b1ca00	hkMultiThreadedSimulation::vf0C	869	98.7%, improved from 9.2, 2 tries; PARTIAL
+hard_1099	00b23f20	hk3AxisSweep::vf08	692	98.7%, improved from 0.7, 2 tries; PARTIAL
+hard_1100	0093ae50	Locked_WriteListStateToBitstream	846	98.6%, improved from 32.0, 4 tries; frame, all named slots and code equal; left: the 0x55 byte has its own stack byte (original: in the dead slot of the list parameter), one reload one compare early
+hard_1101	00661430	Bitstream_ReadBlockAndReset	451	98.4%, improved from 97.8, 6 tries; left: the store of the new data pointer goes through the sub-struct (esi+4) and stands two rows early, original edi+0x10
+hard_1102	00669dd0	Netlib_QueueOutboundFragment	376	98.4%, improved from 93.6, 3 tries; improved from 93.6%: g_ofqLog static (fixes g_log load interleave with fill fstp); volatile min store above the double conv; left: that store still lands before fild (want between fild and jge)
+hard_1103	009f5dd0	Wwise::Mesh_TransformVertexBlock	611	98.4%, improved from 87.1, 4 tries; left: the loop counter is increased three rows early, before the last state store instead of after it
+hard_1104	0085bd50	FUN_0085bd50	110	98.2%, improved from 13.6, 2 tries; load order of xmm0/xmm1 (A,B) differs: compiler loads B first
+hard_1105	004f8da0	Bsp_RaycastRecurse	1541	97.2%, improved from 29.0, 5 tries; only the order of the direction and plane loads in the first dot product differs (8 instructions)
+hard_1106	0060ba20	Havok::ClosestHitCollector::ctor_dtor	99	97.0%, improved from 35.4, 2 tries; only the register that holds -1 differs (ours eax, original ecx)
+hard_1107	00812600	sr::Bot_Purchase::vf33	1316	96.7%, improved from 95.4, 5 tries; unneeded volatile removed; option registers, iterator and market stack offsets, and instruction scheduling differ
+hard_1108	00a0a500	Wwise::FUN_00a0a500	7281	96.5%, improved from 22.4, 4 tries; 5.1 room reverb Execute; left: SIB order [ebx+ecx+4] in the all-pass copies, mix-loop pointer registers, one tail-loop fold, 1 byte long
+hard_1109	005efb10	Queue_FlushPendingItems	167	96.4%, improved from 6.6, 3 tries; 10.2% -> 96.4%)
+hard_1110	0046b3e0	FUN_0046b3e0	173	96.0%, improved from 94.8, 3 tries
+hard_1111	005f0700	Slot_ReadSeqWithLock	91	95.6%, improved from 62.6, 4 tries; 62.6% -> 95.6%)
+hard_1112	00a07020	Wwise::Filter_ComputeBlockOffsets	6617	95.6%, improved from 20.9, 4 tries; mono room reverb Execute; left: low-pass unrolled copies (xmm roles), xmm registers in the final mix, operand folding in comb 0
+hard_1113	0064a9e0	Netlib::DyconetConnectionIndex::ctor_dtor	1077	95.1%, improved from 94.3, 5 tries; left: msg/addr in ebx/ebp swapped through the function, J_ identity helpers still used for argument order
+hard_1114	00a869f0	Havok::hk_00a869f0	156	94.9%, improved from 15.8, 3 tries; push order of ebx/ebp around the onChange call (vtable in ebx, wants ebp)
+hard_1115	0042c710	CPublicLobby::vf14	167	94.6%, improved from 72.5, 3 tries; 72.5% -> 94.6%)
+hard_1116	009cf6b0	Wwise::Mix_AccumulateWeightedVectors	139	94.2%, improved from 12.1, 4 tries; thiscall, 5 parameters; only the xmm register numbering differs
+hard_1117	00679400	FUN_00679400	64	93.8%, improved from 35.9, 3 tries; only the order of mov eax,esi and pop edi differs
+hard_1118	00c1dc60	Havok::Physics_ComputeEdgeContact	1480	93.7%, improved from 18.4, 4 tries; 4 bytes longer; left: operand order of the products of two local vectors (axis, plane velocity, matrix columns)
+hard_1119	0066a0a0	Net_UpdateRollingRate	385	92.2%, improved from 91.4, 5 tries; left: loop entry and bottom test; the plain while version (matched/scratch/hard_mid2/j_03d6fe/f0066a0a0_21.cpp) has one wrong row, cmp ebp,[slot] for mov eax,[slot]; cmp ebp,eax
+hard_1120	00867510	Node_ProcessWithParent	48	91.7%, improved from 56.2, 6 tries; left: the first argument is loaded through ecx after the first push, not through eax before it)
+hard_1121	0098be50	Wwise::Audio_EnsureInitState	138	91.4%, improved from 58.7, 3 tries; only cmp bl,1 where the original has cmp bl,bl on the failure path
+hard_1122	0065c120	Netlib::ReplicationMessage::ctor_dtor	601	90.5%, improved from 85.9, 4 tries; left: scratch registers of the last sent sequence number (low half in ecx, original compares a copy of it with the first record)
+hard_1123	00b1bcb0	Havok::hk_00b1bcb0	2980	89.8%, improved from 85.5, 4 tries
+hard_1124	0048e420	FUN_0048e420	87	89.7%, improved from 0.0, 2 tries; left: the tag is stored and reloaded one instruction late, after push edi)
+hard_1125	009396c0	FUN_009396c0	38	89.5%, improved from 76.3, 3 tries; partial: _ReadWriteBarrier before the counter store fixes the xor/id order; vptr store still lands after the global store (orig: before)
+hard_1126	0093a0a0	FUN_0093a0a0	105	89.5%, improved from 74.3, 2 tries; novtable IdBase + m(id + 1) member-ctor arg (00939a20 recipe) fixes store order; left: zero/counter register swap (orig xor ecx null check, counter edx)
+hard_1127	0093a840	FUN_0093a840	38	89.5%, improved from 76.3, 3 tries; partial: _ReadWriteBarrier before the counter store fixes the xor/id order; vptr store still lands after the global store (orig: before)
+hard_1128	00528510	Mat4_MultiplyByLookup	1120	89.3%, improved from 85.0, 5 tries; same length; left: a few multiply operand orders and one float conversion order in columns 0 to 2
+hard_1129	009dbc40	Wwise::Obj_InitTwoCritSections	121	89.3%, improved from 0.0, 3 tries; partial (121/121B; order of the first vtable store and push, and of m_88 = 0 and the or)
+hard_1130	009e2c10	Wwise::Curve_BuildPowTable	121	89.3%, improved from 24.8, 3 tries; partial (121/121B; one extra movss before the divss)
+hard_1131	009e30e0	Wwise::Class_BuildPowerCurveTable	121	89.3%, improved from 0.0, 3 tries; partial (121/121B; one extra movss before the divss)
+hard_1132	00a0c180	Wwise::FUN_00a0c180	7534	88.4%, improved from 24.0, 4 tries; 7.1 room reverb Execute; left: esi/edi swapped in the all-pass filters, registers in the final mix, low-pass unrolled copies, stack slot order
+hard_1133	007c2f30	sr::humanPlayer::vf31	180	88.3%, improved from 47.0, 4 tries; length exact; left: register choice and order of the argument loads of the first call
+hard_1134	009c3230	Wwise::Obj_SetChildFlagVfCc	68	88.2%, improved from 50.0, 4 tries; only registers differ: original has the type in ecx and the vtable in eax
+hard_1135	009da5e0	Wwise_FUN_009da5e0	197	87.8%, improved from 42.9, 5 tries; 42.9% -> 87.8%)
+hard_1136	00415480	FUN_00415480	65	87.7%, improved from 47.7, 2 tries; only the order of the first field store and the vtable store differs
+hard_1137	00a721a0	hkBvTreeStreamAgent::vf07	110	87.3%, improved from 57.3, 2 tries; zeroes both vectors in one statement each, fills the context in another order; registers left (about 280 variants)
+hard_1138	00782f40	Dispatch_SelectTarget	60	86.7%, improved from 70.3, 5 tries; only register naming differs (ours c in ecx, a in eax; original c in eax, a in edx); a ? a : a join used to load a before je
+hard_1139	007d7db0	Pool_FindNearestSqrt	896	86.6%, improved from 69.0, 5 tries; same length; left: registers xmm6/xmm7 and store order in the ray length calculation, stack slot and order of the last hit stores
+hard_1140	00a912f0	hkCollisionDispatcher::ctor_dtor	250	86.0%, improved from 75.2, 2 tries
+hard_1141	00af6830	Havok_FUN_00af6830	116	85.3%, improved from 62.1, 3 tries
+hard_1142	00554760	Mat4_MultiplyTransformPair	1031	85.2%, improved from 83.8, 4 tries; 1031 bytes, frame matches; SSE2 xmm register roles/scheduling differ (accessor form per product element searched, all natural)
+hard_1143	00866d50	Map_EraseByKey	302	84.8%, improved from 72.2, 5 tries; list iterator is in esi (original edx) and the handle chain registers follow. A volatile copy of the item pointer read back through out->handle gives the original instructions with callee-saved registers rotated (50% by byte
+hard_1144	00b75b31	FUN_00b75b31	99	84.5%, improved from 60.6, 3 tries; loop end differs: the original jumps back to the shared je, ours has an extra jne
+hard_1145	008dbe90	FUN_008dbe90	90	84.4%, improved from 31.1, 3 tries; 31.1% -> 84.4%)
+hard_1146	0088a1f0	Calc_TransformAndTestCandidate	2289	83.4%, improved from 82.7, 4 tries; left: in the loop l *= n->local the values b0 and b1 of the x and y columns sit in xmm0/xmm1 the other way round, so the first two products of each row are swapped; the final l * m matches
+hard_1147	00b353f0	Havok::FUN_00b353f0	3148	80.7%, improved from 65.5, 4 tries; natural statement order in all split cases; left: byte scaled K-DOP index, temp registers in the property and key cases
+hard_1148	009c4df0	Wwise::Getter_RandomizedSum	99	80.2%, improved from 68.7, 3 tries; cl 13.10; left: the 16-bit add of the minimum (original add ax,cx and xor ecx,ecx; mov cx, ours movzx and and 0xffff)
+hard_1149	00988c43	FUN_00988c43	30	80.0%, improved from 26.7, 3 tries; n kept in memory via volatile dec; original decs before the byte store (non-volatile order)
+hard_1150	00a56380	hkTriSampledHeightFieldBvTreeShape::vf0A	1143	78.3%, improved from 35.3, 3 tries; 2 bytes longer; left: eax/ecx swapped between minX and maxZ, order of the four 16 bit limit loads
+hard_1151	00629cb0	Havok::CharacterPhantomGlue::vf24	93	77.4%, improved from 69.9, 2 tries; 69.9% -> 77.4%)
+hard_1152	00aca4f0	Havok_FUN_00aca4f0	82	76.8%, improved from 73.2, 3 tries; partial (82/82B; every instruction in place, only ecx and edx swapped)
+hard_1153	0042ef10	Netlib::PortAddress::ctor_dtor	37	75.7%, improved from 10.8, 4 tries; byte zero + vptr order ok; x param still loaded after the xor (orig: x->ecx first, zero in edx)
+hard_1154	00ba2151	Timer_StartTimedFade	89	75.3%, improved from 17.8, 4 tries; left: the constants 1 and 0xff are in each other's registers, ebx and edi)
+hard_1155	006461a0	FUN_006461a0	37	73.0%, improved from 0.0, 2 tries; edx=0x80000000 load scheduled before the m_0 stores (original after)
+hard_1156	00b24d00	hk3AxisSweep::vf13	1772	71.0%, improved from 0.0, 2 tries; layout/calls/loops right; x87 clamp stack shape differs (orig keeps fld st(0) copies of the 65532 clip vector loaded from .rdata; here a static const is folded to a literal), collect IV base +0x24 vs +0x1c, a few spill slots
+hard_1157	00adf990	Havok::hk_00adf990	305	70.5%, improved from 11.1, 3 tries
+hard_1158	009e3590	Wwise_FUN_009e3590	81	70.4%, improved from 0.0, 4 tries; partial (81/81B; only registers differ: size and end swapped)
+hard_1159	009f7f80	Wwise_FUN_009f7f80	81	70.4%, improved from 0.0, 4 tries; partial (81/81B; only registers differ: size and end swapped)
+hard_1160	00a06f70	Wwise_FUN_00a06f70	81	70.4%, improved from 0.0, 4 tries; partial (81/81B; only registers differ: size and end swapped)
+hard_1161	00b4bd90	hkSubStreamWriter::vf06	53	67.9%, improved from 10.7, 2 tries; 10.7% -> 67.9%)
+hard_1162	008feca0	Physics_ApplyPenetrationResponse	3040	66.1%, improved from 65.6, 6 tries; left: slots of the edge and angle temporaries, operand order of three flash sums, anchor load form
+hard_1163	006af7e0	PixelStorm::Component::vf1A	7401	62.8%, improved from 56.9, 5 tries; 7393 vs 7401 bytes. Loop Has(2) branch: frame slot order (world/initial, old/expanded, Step pos/vel), mulsd operand roles in relative/frame products, cross product reloads.
+hard_1164	00641860	NetUser_SetPortAddress	110	61.8%, improved from 36.9, 4 tries; this stays in ecx now (198 variants)
+hard_1165	00b21c40	hk3AxisSweep::vf10	2710	61.2%, improved from 60.6, 2 tries
+hard_1166	00989313	Unwind_ArrayCleanup	24	60.7%, improved from 38.7, 4 tries; from twin 00b800f2)
+hard_1167	00b86f12	List_ReleaseAllLocked	66	60.6%, improved from 39.4, 3 tries; only registers differ (list pointer in eax, original ecx) plus one extra lea; without the lea it scores 39.4%
+hard_1168	00a704f0	hkSampledHeightFieldShape::vf03	65	60.0%, improved from 23.3, 2 tries; one instruction differs: original stores the float of the by-value argument through esp, ours through eax (one byte shorter)
+hard_1169	009553e0	sr::srAIEntity::vf01	8060	56.6%, improved from 51.2, 5 tries; hard_065; insndiff 84 rows, frame slots all match the original). Left: c2 aligns the inner climb/leftmost loops instead of the two tree-loop tops (955860, 955990), b1e9 needs the original's out-of-line true block (sete here)
+hard_1170	00a65610	Havok::Util_FindFirstRoundedStep	71	54.9%, improved from 18.5, 4 tries; partial: cl gives fistp qword and duplicated loop tests, the original has fistp dword (inline assembly rounding in the source)
+hard_1171	00aa5370	Havok::Obj_PushChildrenSetFlag	90	53.3%, improved from 20.7, 4 tries; 46.8% -> 53.3%)
+hard_1172	00489080	Pool_TryAcquireSlot	107	51.4%, improved from 29.4, 4 tries; structure and registers match; only the reads of the slot after the exchange use other registers
+hard_1173	008b2ef0	FUN_008b2ef0	79	50.6%, improved from 12.5, 2 tries; 79/79 bytes); eax and edx are swapped for the source pointer and the first stream
+hard_1174	00ba6b7f	Image_Downsample2x2Avg	492	50.6%, improved from 42.3, 3 tries; COMPILER: RTM lifts 42.3% -> 50.6% under /O1 /Oy- /Gy; remaining diffs are CSE of (x>>2) and FP stack dv placement
+hard_1175	00ba808a	List_FindMatchAddRef	66	49.3%, improved from 13.6, 4 tries; the original tests the list head in eax before push esi; a form with two returns has only that difference but scores 13.6% because its length is off
+hard_1176	009e50b0	Wwise::Filter_ProcessDelayLine	551	49.0%, improved from 7.4, 3 tries; gains copied into a local struct array, p[5] array; xmm/gpr allocation of the 5-tap loop still differs: original spills gain 4 and keeps 4 temps)
+hard_1177	0057de50	FUN_0057de50	135	46.0%, improved from 24.5, 3 tries; only the loop head differs: the original jumps over the reload of hi (jmp; mov ebp,[esp+1c]), ours reloads at the end of the swap
+hard_1178	006adb73	Ctx_FindMatchingEntry	119	45.4%, improved from 5.0, 3 tries; from twin 004e6fa0)
+hard_1179	00a95860	Havok::hk_00a95860	971	44.6%, improved from 0.3, 2 tries; stock hkGskBaseAgent::staticGetClosestPoints; calls and structure equal, x87 load order of the inlined transforms and two stack slots left
+hard_1180	00b3f340	Havok::hk_00b3f340	136	43.4%, improved from 12.1, 2 tries; same instructions, wrong order around the mantissa mask
+hard_1181	009c5ae0	Wwise_FUN_009c5ae0	37	36.8%, improved from 0.0, 3 tries
+hard_1182	00c1f260	Havok::hk_00c1f260	597	31.3%, improved from 11.2, 2 tries; file-local register-arg static (esi/edi/edx); x87 stack copy counts in the search loop and final interpolation differ
+hard_1183	00866780	Obj_SetFieldOnAllNodes	142	30.3%, improved from 17.5, 4 tries; handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); structure righ
+hard_1184	004eafd0	FUN_004eafd0	50	26.0%, improved from 14.0, 2 tries; left: register choice of the mask, the index and the bits pointer)
+hard_1185	00a62150	Havok::MeshShape::vf06	376	24.1%, improved from 5.2, 3 tries; hkMeshShape::getAabb; register allocation differs (orig: part/t reloaded into eax/esi, zero re-made per inner loop, out kept in edx)
+hard_1186	004f5980	FUN_004f5980	75	24.0%, improved from 0.0, 2 tries; PARTIAL
+hard_1187	00bee170	Havok::hk_00bee170	3242	20.5%, improved from 17.6, 3 tries; 712 of 716 instructions, all loops and the main function line up; left: operand order of the mass products, order and base pointers of the hoisted row loads in the j loop, d.angularA and linear[3+j].angularA not kept on the 
+hard_1188	00beee20	Havok::Matrix_BuildPowerOfTwoCase	915	20.5%, improved from 20.0, 3 tries; every instruction agrees except the test of start (cmp ecx,1 / jl here, test ecx,ecx / je there; the missing byte shifts the rest); start != 0 leaves one wrong instruction but drops the test (913 of 915 bytes)
+hard_1189	00bc8b00	FUN_00bc8b00	339	18.9%, improved from 0.0, 2 tries
+hard_1190	00997e10	Wwise::Bank_Unload	468	18.6%, improved from 15.2, 3 tries; frame+spills (res=1, pcs) now match; still differs: ebp pushed late in orig (shrink-wrap), begin/end reloaded after find loop
+hard_1191	004b17a0	Anim::AnimStateEngine::vf21	723	18.3%, improved from 10.7, 3 tries; logic, calls and registers right; left: the original puts the shared tail (cur, trans, Enter, Started) right after the first path and jumps back to it from the last one, and keeps 0 in edx for the early compares
+hard_1192	00ac1bc0	hkWorldObject::ctor_dtor	152	16.4%, improved from 3.3, 2 tries; 2 parameters, inline base constructors; zero register and store order differ
+hard_1193	00c02460	Havok::Physics_BuildJacobianRow	22068	16.1%, improved from 0.1, 4 tries; all 27 schema cases written from the asm (frame layout as sister 00bf6bb0; ours 0xcd4 vs 0xcc4: the 10 Schema_GetType byte temps get their own 16-byte slot, orig packs them at esp+0x22..0x2a); case 15/16 block lands after the
+hard_1194	00c11850	Havok_FUN_00c11850	25232	14.8%, improved from 0.2, 4 tries; sister 00bfc200 body minus init check + knob J_(a.w*b.w) in setMul4 (insn ratio 0.55); diffs: x87 operand forms (case 17 pairs), pair2 cold blocks placed after case 15 in orig, frame 0xe24 vs 0xd64
+hard_1195	00ab3270	Havok::hk_00ab3270	429	14.2%, improved from 0.0, 2 tries
+hard_1196	00b1dfa0	Havok_FUN_00b1dfa0	309	13.9%, improved from 10.8, 2 tries
+hard_1197	009fd1f0	Wwise::FUN_009fd1f0	17112	13.3%, improved from 5.8, 4 tries; 6-ch roomverb draft + scalar-mix do/while + knobs joins J_(C)/J_(o)/J_(min) in comb/allpass helpers; byte score is mostly positional luck (insn ~27%); this still esi not ebx; a slow-path-first Swap with early return (scratch 
+hard_1198	00acb0f0	hkSimpleConstraintContactMgr::vf06	343	11.1%, improved from 0.0, 2 tries
+hard_1199	00a0f050	Wwise_FUN_00a0f050	19	10.5%, improved from 0.0, 3 tries
+hard_1200	00bfc200	Havok::Img_BlendPixelRows	25180	10.1%, improved from 0.3, 4 tries; hkSolveConstraints: all 27 schema cases + integration written from asm (insn ratio 0.62); diffs: pair2/case20 block layout, integration regs, x87 operand forms
+hard_1201	00acd080	Havok_FUN_00acd080	180	8.9%, improved from 0.0, 3 tries
+hard_1202	009d87c0	Wwise_FUN_009d87c0	528	7.6%, improved from 5.5, 5 tries; insn 79.3%) inline DecodeBlock returning dst; dst copy takes the dead numBlocks slot where the original puts the inner counter there and keeps dst in its own slot (523/528B)
+hard_1203	00b6e850	hkVehicleDefaultBrake::vf02	447	3.6%, improved from 1.9, 2 tries; insn 59.5%, was 1.9%) rewritten: /O2 /Gy /EHsc x87, numWheels reread per iteration, timer reset/accumulate/block-loop tail; left: orig keeps vehicle in edi and puts the handbrake flag in the dead vehicle-param slot (frame 0x10
+hard_1204	006e70c0	FUN_006e70c0	117	3.4%, improved from 3.3, 3 tries; link time code generation: register arguments, see NOTE)
+hard_1205	00a0e989	Wwise::FUN_00a0e989	139	2.2%, improved from 0.0, 2 tries; from twin 009e0ad0)
+hard_1206	00a7f180	Havok::hk_00a7f180	572	17.5%, 0 tries
+hard_1207	006eec20	w_vswprintf_s	30	0.0%, 0 tries; MATCH
+hard_1208	00a4f590	Havok::hk_00a4f590	142	96.5%, 1 tries; same length; only xor ecx,ecx (original before add esp,0xc) is placed after it
+hard_1209	00b6fef0	hkTyremarksInfo::vf02	753	80.5%, 1 tries; PARTIAL
+hard_1210	00a6a900	hkConvexListShape::vf0C	115	80.0%, 1 tries; for loop with a 16-bit key; left: order of the two key halves and of the load of this (327 variants)
+hard_1211	00a601a0	hkMoppEmbeddedShape::vf03	106	73.6%, 1 tries; the page address is added the other way round (data loaded into esi instead of edi), rest equal
+hard_1212	00ad7790	Havok::Joints_UpdateTransformsByType	1516	65.8%, 1 tries; insn-level 94.7%: ~10 x87 commutative fmul/fld operand-order rows in the two damping blocks and case-2 COM lerp, 1 store-vs-fxch order in case 7; jump table drags byte score)
+hard_1213	00b249c0	hk3AxisSweep::vf05	828	40.8%, 1 tries; 828/828 B, insn 67.4%): hk3AxisSweep::removeObjectBatch; structure right; frame uses and esp,-8 (dummy align(8); align(16) pads frame +0x10), esi/ebx/edi role swaps in prologue + bitfield loop
+hard_1214	00c1f4c0	Havok::hk_00c1f4c0	847	32.9%, 1 tries; insn 57.7%) body from Ghidra incl. pow loops; frame is 0x30 short (original keeps 3 more vec locals) and f2/f3 term order/spill temps differ
+hard_1215	00a67d20	Havok::hk_00a67d20	849	26.9%, 1 tries; 2.4% -> 26.9%)
+hard_1216	00610072	hkCdPointCollector::ctor_dtor	75	26.7%, 1 tries; from twin 00aa00e0)
+hard_1217	00aa3080	Havok::hk_00aa3080	800	23.8%, 1 tries; switch, u16 reader that advances the pointer, bit buffer through a reference; ebx/ebp choice in the loops differs
+hard_1218	00b194f0	Havok::hk_00b194f0	513	13.8%, 1 tries; 477B vs 513B reg alloc and push order diff
+hard_1219	00ac0370	hkBallSocketChainData::vf07	829	8.6%, 1 tries; insn 33.7%) structure right (x87 chain xform loop, hkIntArray, 5 callees); regalloc/this-in-ebx and 76 bytes of spills differ
+hard_1220	008cc0f0	hkCdPointCollector::ctor_dtor	848	5.9%, 1 tries; rough draft only (EH frame/collector inline arrays/real struct layouts not reconstructed; original 848 bytes vs our 427)
+hard_1221	00610100	Havok::CharacterPhantomCollector::ctor_dtor	845	NOFILE, 1 tries
+hard_1222	00615360	Havok::RigidBodyGlue::vf18	227	99.1%, 2 tries; PARTIAL
+hard_1223	00a604d0	hkMoppEmbeddedShape::vf04	86	96.5%, 2 tries; 86/86B; only final cmp/jne jump encoding differs
+hard_1224	0060bfd0	FUN_0060bfd0	182	92.9%, 2 tries; normalize-at-index (cdecl callee with elem ptr); push esi placed before index math
+hard_1225	00a3c220	Havok::hk_00a3c220	93	91.4%, 2 tries; pure ebx/ebp register swap (93 vs 93 bytes)
+hard_1226	005930c0	FUN_005930c0	59	89.8%, 2 tries; by-value P8 (user copy ctor) temp + inline Prep(); only edx/ecx/eax rotation differs (field load should be edx, temp ptr ecx)
+hard_1227	00546ed0	FUN_00546ed0	105	88.6%, 2 tries; z*s product operand order (ours s-first differs) and z loaded before the y store in the original; early-load variants did not move it
+hard_1228	00a888c0	Havok::hk_00a888c0	118	83.1%, 2 tries
+hard_1229	00819170	FUN_00819170	92	68.5%, 2 tries
+hard_1230	00b1cd70	hkMultiThreadedSimulation::vf0E	2060	39.3%, 2 tries; PARTIAL
+hard_1231	00aa7cf0	Havok::Obj_UnregisterChild	424	20.5%, 2 tries; 422 bytes vs 422; out-array stack layout, the loop/branch order and register choice still differ)
+hard_1232	008db110	sr::Biped::vf5C	799	11.7%, 2 tries; structure and float math right; original keeps 0.0f in xmm7 from right after Handle::Get (pos in xmm4-6), ours splits/rematerializes the zero; zero locals, dead vel(0,0,0) init, clamp/tail/dt forms all canonicalised (far_174)
+hard_1233	006f7e60	FUN_006f7e60	110	5.3%, 2 tries
+hard_1234	00617bf0	hkCollisionFilter::vf00	8	NOFILE, 2 tries
+hard_1235	00617c00	hkCollisionFilter::vf01	8	NOFILE, 2 tries
+hard_1236	00617c10	hkCollisionFilter::vf01	8	NOFILE, 2 tries
+hard_1237	00617c20	hkCollisionFilter::vf00	8	NOFILE, 2 tries
+hard_1238	00617ce0	hkGroupFilter::vf00	8	NOFILE, 2 tries
+hard_1239	00617cf0	hkGroupFilter::vf01	8	NOFILE, 2 tries
+hard_1240	00671a60	FUN_00671a60	29	NOFILE, 2 tries
+hard_1241	00671a80	FUN_00671a80	7	NOFILE, 2 tries
+hard_1242	0098875f	DelayLoad_?F001@@YAPAXPAUHWND__@@PB_W1KPAX22@Z	10	NOFILE, 2 tries
+hard_1243	0098876f	DelayLoad_?IsDebugged@@YA_NXZ	10	NOFILE, 2 tries
+hard_1244	0098877f	DelayLoad_?F003@@YA_NPAX000@Z	10	NOFILE, 2 tries
+hard_1245	0098878f	DelayLoad_?F004@@YAXPAX00@Z	10	NOFILE, 2 tries
+hard_1246	0098879f	DelayLoad_?F002@@YA_NPAX0HH_N1100@Z	10	NOFILE, 2 tries
+hard_1247	00b73817	FUN_00b73817	14	NOFILE, 2 tries
+hard_1248	00b73897	FUN_00b73897	14	NOFILE, 2 tries
+hard_1249	00bd8100	__allrem	178	NOFILE, 2 tries
+hard_1250	007b2e90	Havok::hk_007b2e90	788	99.5%, 3 tries; same length and instructions; left: the two negated dot products have each other's stack slot (0x10/0x14) and are reloaded in the other order
+hard_1251	006a60f0	PixelStorm::Event::vf50	1209	98.7%, 3 tries; push edi placed five instructions early in the handle lookup)
+hard_1252	00b58db0	Havok::hk_00b58db0	371	97.6%, 3 tries; only the first two products of the first unrolled copy are in the other order (orig x,y there; y,x in copies 2-4)
+hard_1253	009d3650	Wwise::Audio_ComputeRoundedPowState	107	94.4%, 3 tries
+hard_1254	00571850	Elemental::LOD::vf11	76	90.8%, 3 tries; Virtual slot loaded before stack teardown instead of after
+hard_1255	009994c0	Wwise::Str_SetOwnedWide	178	89.9%, 3 tries
+hard_1256	007c6250	Havok::hk_007c6250	5075	89.6%, 3 tries; structure, frame, calls, sin and reset blocks match; left: xmm register roles / term order of the three inlined 4x3 matrix products (canonicalised commutative adds; per-element row-pointer leaf forms picked by sink)
+hard_1257	009d21a0	Wwise::RingBuf_ComputeAvailable	137	88.3%, 3 tries
+hard_1258	00805cd0	FUN_00805cd0	92	84.8%, 3 tries
+hard_1259	0046b820	FUN_0046b820	6	83.3%, 3 tries; static __int64 getter returns high half in ecx in original, edx in ours
+hard_1260	00884ba0	hkAllCdBodyPairCollector::ctor_dtor	3081	78.2%, 3 tries
+hard_1261	0060b700	Havok_FUN_0060b700	44	77.3%, 3 tries; vptr-first ctor; constant register order and store order still differ
+hard_1262	00989724	`eh_vector_constructor_iterator'	77	76.2%, 3 tries; Object includes extra 24-byte finally funclet beyond 77-byte function boundary
+hard_1263	009892c8	`eh_vector_destructor_iterator'	75	75.8%, 3 tries; __finally funclet split off as 00989313 (24 bytes)
+hard_1264	0061a9a0	Havok_FUN_0061a9a0	97	73.2%, 3 tries; original stores the vptr then zeros; the 3 at +0x78 is kept in eax there (not reproduced)
+hard_1265	00671ab0	Timer_QueryFrequency	93	59.1%, 3 tries; x87 control-word instructions represented by external precision helpers
+hard_1266	00aef680	Havok_FUN_00aef680	16	50.0%, 3 tries; partial (see note in log)
+hard_1267	00b3f260	Havok::FUN_00b3f260	209	38.3%, 3 tries; branchless float->int floor (Havok x87); register allocation/scheduling differs, lsh spill forced via volatile (loads byte vs dword)
+hard_1268	00aa55f0	Havok_FUN_00aa55f0	104	37.5%, 3 tries
+hard_1269	00aef670	Havok_FUN_00aef670	16	37.5%, 3 tries; partial (see note in log)
+hard_1270	00b35310	Havok::Class_RegisterChildEntry	209	35.9%, 3 tries; only push edi placement differs: ours shrink-wraps edi around the rep movsd block, original pushes it in the prologue (LTCG?)
+hard_1271	00bcc1d0	Image_CopyChannelRows	443	29.8%, 3 tries; real size 443; reg alloc: orig spills i to [esp+0x10], keeps ch in ebp and makes channels+i an IV (fill-channels); ours keeps i in ebp
+hard_1272	00b60e79	Havok::FUN_00b60e79	623	23.1%, 3 tries; 629/623 bytes standalone. Split at 00b60e60 + 25 changes stack and loop alignment. Complete BuildConvexHull matches 648/648 bytes with compare.score
+hard_1273	0098a210	__get_sse2_info	96	19.7%, 3 tries; unneeded volatile removed; CPUID intrinsics differ from handwritten CRT register saves and layout
+hard_1274	009bbc20	Wwise::Snapshot_CopyAndCacheHandles	74	17.6%, 3 tries
+hard_1275	00acbd90	Havok_FUN_00acbd90	32	11.1%, 3 tries; partial (see note in log)
+hard_1276	009bdaf0	Wwise::Obj_CopySnapshotLocked	434	8.1%, 3 tries
+hard_1277	00671f90	Timer_GetPerfCounterSeconds	192	2.6%, 3 tries; baseline verified (3 variants tested: 0.0-2.6%; fnstcw/fldcw macro)
+hard_1278	00610040	hkAllCdPointCollector_Dtor	2	1.6%, 3 tries; real size > 2 (TSV 2 is just push -1); full hkAllCdPointCollector dtor from Ghidra C
+hard_1279	009899f6	Math_RoundToInt64	117	NOFILE, 3 tries
+hard_1280	00989ac0	__aullrem	117	NOFILE, 3 tries
+hard_1281	00989ba0	__aulldiv	104	NOFILE, 3 tries
+hard_1282	00989c10	__alldiv	170	NOFILE, 3 tries
+hard_1283	00989d20	___report_gsfailure	260	NOFILE, 3 tries
+hard_1284	00989e2c	__SEH_prolog4	69	NOFILE, 3 tries
+hard_1285	00a67200	Havok_FUN_00a67200	13	0.0%, 3 tries; not matched) - original is round-to-nearest x87 fistp into a dword temp (push ecx; fld; fistp dword [esp]); (int)x with /QIfist gives fistp qword + sub esp,8; no tried flag/shape gives the dword form
+hard_1286	006c38b0	PixelStorm::ProjectionComponent::vf13	1045	99.2%, 4 tries; size right, everything exact except the register choice in the 0x38 lookup and the size read after it (7 instructions)
+hard_1287	00b360b0	Havok::Spatial_InitGridBounds	235	99.1%, 4 tries; RTM match (235/235 bytes); only lea eax,[esp+0xc]/push eax vs lea edx,[esp+0xc]/push edx at Query call
+hard_1288	00bf5330	Havok::Physics_ApplyCollisionBlend	2554	98.9%, 4 tries; x87 operand order of three fadd with the zero gravity (x, y, w) in the keyframed-body branch
+hard_1289	00499d20	std::bad_alloc::ctor_dtor	930	98.8%, 4 tries; improved from 59.1%: &chunks[j] + J_(c->flags + 1), volatile item read, J_(MakeReadCommand), Insert with named head->next + key locals; left: rem imul scheduled after the chunks load (4 insns, inert to ~400 source/join variants)
+hard_1290	00b60530	Havok::Geom_ComputeTriangleNormals	1063	98.0%, 4 tries; tri.c load/shl/add scheduling differs by 1 slot at +0x76..+0x8b (3 insns), all 1063 bytes generated
+hard_1291	009c9400	Wwise::Scene_FindOwnerOfTarget	121	96.7%, 4 tries
+hard_1292	0098ba10	AK::SoundEngine::LoadBank	127	96.1%, 4 tries
+hard_1293	009b6200	Wwise::Event_PostCode69AndSetRange	179	96.1%, 4 tries
+hard_1294	007c5cc0	Render_SetupCameraMatrices	919	95.6%, 4 tries; left: register copy of the list vtable. NOTE: the original calls Resize(Count() + 1) BEFORE Add(target); that order scores only 90.5% here because one mov edx,edi is missing
+hard_1295	00581820	Param_RegisterDescriptor	732	94.4%, 4 tries; score with tools/match/ltcg.py) this/new-object esi/edi swapped; state -1 store scheduled before the WS reload
+hard_1296	00ad50d0	Havok_FUN_00ad50d0	822	93.3%, 4 tries; 9.4% -> 93.3%)
+hard_1297	004509b0	CSettings_Control_Xbox::vf03	307	93.2%, 4 tries; id/n register swap (ebx<->ebp); field offsets fixed (+0x70 member)
+hard_1298	00bd9310	Havok::Bitmap_SetBitIndex	59	93.2%, 4 tries; 59/59B; only mov ecx,edx; sub ecx,eax vs sub edx,eax; mov ecx,edx differs)
+hard_1299	008736b0	Order_FormSrEvent	364	91.5%, 4 tries; ebx/ebp swap between &target and &flags; the redundant "if (o) f = &flags" only steers register allocation)
+hard_1300	008201b0	sr::State_Evade::vf32	604	91.2%, 4 tries; 604/604 bytes. Left: one push edi sits after the local static guard instead of before Lookup
+hard_1301	00ae23c0	Havok::Math_Mat4MultiplyPair	877	90.4%, 4 tries; 79.5% -> 90.4%)
+hard_1302	00b3ab80	Havok::FUN_00b3ab80	106	89.6%, 4 tries; The first zero store precedes the EDI save and load
+hard_1303	004af900	Anim::AnimStateEngine::vf20	192	87.5%, 4 tries; Rotated scratch registers after switch, real size 192 (TSV 118)
+hard_1304	00490fe0	Generic::TextLogger::vf01	507	86.5%, 4 tries; inner pop loop rotated (Enter+size test duplicated at the bottom); unrotated forms (Next()/hkBool, scratch big_1994_tl_v6/v7) keep 0 in ebx or cache LeaveCriticalSection in ebp
+hard_1305	00aa98b0	Havok::World_UpdateFilterTree	888	83.4%, 4 tries; block layout: the original has one common tail and jumps back to it from the agents branch
+hard_1306	0048c0b0	Vec_TruncateReleaseRefs	90	82.2%, 4 tries; Same size, EBX and EDI swapped for vector and loop index
+hard_1307	005f9470	Geom_BuildBasisFromPoints	814	76.4%, 4 tries; structure, frame and branches match; xmm registers differ (original loads to.x before from.x)
+hard_1308	009cd010	Wwise::Obj_CopyMatrix12ToField	30	73.3%, 4 tries; lea edi / mov ecx order swapped before rep movsd
+hard_1309	00b1b430	Havok::Physics_BroadPhaseUpdate	2138	73.0%, 4 tries; PARTIAL
+hard_1310	0098921c	__security_check_cookie	15	66.7%, 4 tries; layout: original is jne report; rep ret (ret after the branch), ours je ret; jmp report
+hard_1311	005535c0	Mat4_TransformAndClip	1261	52.4%, 4 tries; Same column-wise double-precision product; SSE2 scheduling/operand roles differ from r10 on (a11 product first, col1+ a vs b mulsd dest).
+hard_1312	00b70e70	Basis_BuildFromVector	975	46.8%, 4 tries; SP1 uses lea for axis indices and reorders x87 loads and first line call argument pushes
+hard_1313	004b5ca0	Hash_RotateSumBytes	72	43.8%, 4 tries
+hard_1314	009899c0	Math_RoundDoubleToInt64	28	42.9%, 4 tries; the input double arrives in x87 st0 (fstp qword [esp] right after the flag test), which plain C++ cannot take as a parameter; only the first 28 bytes (flag test + cvttsd2si) are in this function
+hard_1315	009774a0	Weapon_CheckBulletBaitMode	604	36.1%, 4 tries; Real size 218 (TSV 604). All 218 bytes match with a local profile pointer. The table includes padding and part of 00977580
+hard_1316	00989771	Unwind_ArrayCleanup	24	29.0%, 4 tries; EH funclet: reads the parent frame via ebp-0x20 / ebp-0x1c / ebp+8..0x18 and has no frame of its own; plain C++ cannot express this | improved from 5.6% by flags /O1 /Gy (units.py: compilation-unit flags)
+hard_1317	00632630	NetValue_GetPairOrDefault	58	22.4%, 4 tries; g_netValueEnabled loaded into eax, original uses ecx; copy order differs)
+hard_1318	00461880	Table_FindSlotIndex	30	18.9%, 4 tries; scoring ceiling: Ghidra bounds this at 30 bytes (next fn 0046189e is its loop tail); first 30 bytes identical, full 159B body not comparable
+hard_1319	00991c00	Wwise::Audio_RemoveMatchingEvents	422	18.2%, 4 tries
+hard_1320	00671c50	std::bad_alloc::ctor_dtor	368	16.8%, 4 tries
+hard_1321	007ad6c0	Math_ComputeAngleFromVector	175	16.6%, 4 tries; logic identical; original keeps p in ecx (push ecx frame, sum in a fresh [esp] slot, cvtpd2ps), ours p in eax and packs the sum into the arg slot
+hard_1322	00989860	__allshl	31	12.9%, 4 tries; not expressible in C: VS2005 CRT helper with a register ABI (value in edx:eax, count in cl, no stack args); the original is hand-written CRT asm
+hard_1323	00989960	__aullshr	31	12.9%, 4 tries; not expressible in C: VS2005 CRT helper with a register ABI (value in edx:eax, count in cl, no stack args); the original is hand-written CRT asm
+hard_1324	00aef690	Havok_FUN_00aef690	291	12.0%, 4 tries
+hard_1325	0046189e	Table_FindEntryIndex	129	8.5%, 4 tries; function was split at 0046189e after the key check in 00461880, includes full entry
+hard_1326	00989b50	__allshr	33	6.9%, 4 tries; CRT int64 arithmetic-shift helper: its ABI (value in edx:eax, count in cl, no stack args) cannot be written as a plain C prototype | improved from 3.1% by flags /O1 /Gy (units.py: compilation-unit flags)
+hard_1327	00a0f640	Wwise_FUN_00a0f640	879	6.9%, 4 tries
+hard_1328	00a10960	Wwise_FUN_00a10960	539	99.6%, 5 tries; only the preheader constant loads differ: ours loads scale before -1.0f (original -1.0f, scale, 1.0f); an extra real use of -1.0f at the loop top gives the original order
+hard_1329	00559370	Obj_InitFromParamList	1683	99.5%, 5 tries; only the mulsd operand order of a[0][1] * b[1][2] in Project is left (3 instructions)
+hard_1330	0065b1b0	Net_UpdateBandwidthTest	1108	99.2%, 5 tries; only case 3: the restoring fldcw is scheduled before the format-string push (orig: after it)
+hard_1331	006cb0d0	FUN_006cb0d0	1241	99.2%, 5 tries; mulsd operand roles / load order differ in rows out1/4/8
+hard_1332	00933210	Connect::ParamErrorBase::ctor_dtor	3110	99.2%, 5 tries; load of the gear cost in the limits arm and one scratch register pair in the third loop differ
+hard_1333	005da810	Map_NavigateNeighborCell	198	99.0%, 5 tries; x/tx in one local struct {tx,x} + named yy/xx sums: load order now right, only x (ecx) / tx (edx) register names swapped
+hard_1334	006c30e0	PixelStorm::EffectElement::vf0D	499	98.4%, 5 tries; J_ join on the WString release ptr (InterlockedDecrement) fixed the rotation; left: Resolve handle-copy store/reload order (edi load scheduled earlier in orig)
+hard_1335	008b2900	sr::srCinema::ctor_dtor	509	98.0%, 5 tries; unneeded volatile removed; real std::set (erase 0x8b2370) + unsigned refcount compare; only stack slots differ: Erase result temp and Resolve copy swapped (orig temp 0x14, this 0x18, copy 0x1c)
+hard_1336	00a107d0	Wwise_FUN_00a107d0	400	97.5%, 5 tries; only xmm numbering left in the loop: the sample sits in xmm1 and the 2^-31 constant in xmm2 (original xmm0, xmm1)
+hard_1337	00980ca0	sr::BipedVisualUpdate::vf03	1334	97.3%, 5 tries; full length; one zero register (esi for ebx) in the second handle check and three register names after it
+hard_1338	0067dd10	PCNetwork::WrapperMessage::ctor_dtor	349	96.3%, 5 tries; registers, frame and calls equal; left: add eax,0x98 (address of the source block) is scheduled two instructions too early
+hard_1339	006080b0	AI_ProcessPathRequest	740	95.7%, 5 tries; exact length; load order of the two hashes before Init and of the holder/range before the sweep differ
+hard_1340	00ba6083	Obj_CreateCurveSampleOut	130	95.4%, 5 tries; only "push 0" vs "mov ecx,[device]" scheduled in the other order; usage spill reproduced with a volatile local
+hard_1341	004d82f0	Voice_TryPlayLine	1218	94.3%, 5 tries; volatile static cache, repeater local inside the log macro, right size; left: ebx and edi swapped between dst and its id
+hard_1342	00a1288c	_StringCopyWorkerW@12	68	94.1%, 5 tries; only movzx-vs-mov cx and cmp [cch],1 vs 0 differ (strsafe StringCopyWorkerW)
+hard_1343	0086e480	sr::TreeOfLife::vf37	516	93.6%, 5 tries; unneeded volatile removed; 516/516 bytes, second handle test branches reversed and ebx cleared before dispatcher lookup instead of in event setup
+hard_1344	00664580	Sprocket_ComputeBandwidthDelay	784	91.5%, 5 tries; hi of the pop-time diff as its own volatile local gives the 0x1c frame; VOL_(result) = 0 (on the already volatile result) places the store before fistp; left: slot order (orig from bottom cw+dlo, dhi, result, ts, now; ours cw, result, ts, dlo+d
+hard_1345	00bb31b6	Thunk_GlobalResetOnce	11	90.9%, 5 tries; call + tail-jmp pair; table size 11 is wrong, real size 10 (byte 11 is the next function push ebp)
+hard_1346	00b8774a	Config_ParseMemorySectionPath	399	90.2%, 5 tries; 3 instructions differ: obj is read from its slot twice after the last call, original keeps it in edi (naming it makes cl drop out from esi)
+hard_1347	0074f540	Netlib_ComputeUserScores	1726	89.7%, 5 tries
+hard_1348	00951e80	Net_LogSessionDetails	660	88.0%, 5 tries; length exact; left: form of the min and avg sentinel tests (original: or r,-1 in the not-equal order while max overwrites the shared -1 register) and the argument registers that follow from it
+hard_1349	00891640	Obj_UpdateAttackState	896	83.1%, 5 tries; full length; only the two-instruction block amount = 1 sits before the empty-budget branch instead of after it
+hard_1350	006eec40	Locale_IsEnUs	109	78.9%, 5 tries; unneeded volatile removed; input and output load scheduling and register allocation differ around ordinal call
+hard_1351	007a6640	Obj_InitTrackingState	52	76.9%, 5 tries; store order of f94/f98 and where -1 is loaded differ; original keeps param in esi (push esi), ours uses a plain eax copy
+hard_1352	004af890	Obj_CheckVisibilityState	112	75.0%, 5 tries; Shared false return emitted after both comparisons
+hard_1353	00603e70	std::bad_alloc::ctor_dtor	413	73.4%, 5 tries; GetCost takes (const unsigned& id, const Src* const& src) -> right length; still this/src esi<->edi swapped, id hoisted to ebp at entry (orig reloads it per call path), vcall paths merged A+B instead of B+C
+hard_1354	00a1284f	_StringCopyWorkerA@12	61	67.2%, 5 tries; original compares the count against a literal 0 after the loop (ours reuses the zero in eax)
+hard_1355	0087de90	sr::Resurrection::vf2E	1358	62.1%, 5 tries; xmm allocation and spills inside the retry loop
+hard_1356	0098a1c0	Stub_ReturnOne	80	31.2%, 5 tries; SEH __try/__except (filter: code == 0xc0000005 || 0xc000001d) returning r; the original has a junk movapd xmm0,xmm1 before the r=1 store and the scope table is a literal push
+hard_1357	006adb50	PixelStorm::Component::vf1D	35	22.7%, 5 tries; check.py only (table cuts the function at 35 bytes): the full 154-byte body byte-matches 100%
+hard_1358	00671dc0	Timer_AccumulateAndTick	214	16.8%, 5 tries; initial reconstruction from Ghidra with _control87(_PC_64, _MCW_PC))
+hard_1359	00671bd0	Math_ScaleInt64ToFloat	57	5.3%, 5 tries; x87 control word save/restore (fnstcw, fldcw) not expressible in C without asm
+hard_1360	00bd80c0	__allmul	52	4.2%, 5 tries; CRT __allmul is hand-written asm (fast path test of hi words, mul ecx, slow path 3 muls with ebx accumulator); plain C does not reproduce it
+hard_1361	00b60e60	Havok::FUN_00b60e60	25	4.0%, 5 tries; prefix (fldz/sub esp,0x40/fcomp/x87 test up to jne) matches; body after the 25 bytes unknown (batch size is cut short, real function is larger)
+hard_1362	005f006e	__break	1	0.0%, 5 tries; original is a bare int3 (1 byte, no ret); __debugbreak() emits int3 + ret
+hard_1363	0098873e	DelayLoad_?IsLicensed@@YA_NXZ	10	NOFILE, 5 tries
+hard_1364	00988748	Thunk_DelayLoadHelper	17	NOFILE, 5 tries
+hard_1365	00989350	__alloca_probe	43	NOFILE, 5 tries
+hard_1366	009898a0	__alloca_probe_16	22	NOFILE, 5 tries
+hard_1367	009898b6	__alloca_probe_8	22	NOFILE, 5 tries
+hard_1368	00989e71	__SEH_epilog4	20	NOFILE, 5 tries
+hard_1369	004d7ce0	Netlib::UserIdentifier::ctor_dtor	1550	99.7%, 6 tries; improved from 99.5% (J_(obj) join in LogChannel::Enabled); left: at the rotated loop head the original reloads this ([esp+0x18]) before i ([esp+0x28])
+hard_1370	006c87f0	PixelStorm::AreaGlowRenderer::vf13	1790	99.7%, 6 tries; The green-channel stack store and x87 control-word restore trade places.
+hard_1371	00433760	CSettings::vf12	374	99.5%, 6 tries; only diff: original cmp byte [esi+0x70],0/jne; `!f70` makes cl put the shared 0 in ebx (cmp bl); `f70 != true` gives right regs but cmp 1/je
+hard_1372	008be180	Render_DrawFrameCamera	1361	99.4%, 6 tries; fld and cvtss2sd scheduled in reverse order at +0x29a
+hard_1373	0055f3c0	Elemental::ShaderBall::vf01	1356	99.3%, 6 tries; read loop fixed by binding the element twice (ReadKey2(s, a40.data[i], a40.data[i])); both Resize loops are while (c) { --c; ... }; left: Elem Resize copy loop adds the base offset before the index (4 instructions)
+hard_1374	00659e80	Netlib::StartReplicationResponseMessage::ctor_dtor	277	99.3%, 6 tries; only q.a copy register (ecx vs edx) after the inlined msg ctor; conn/id order fixed by volatile id read + Tn(conn) + Tn(q.b)
+hard_1375	00713150	Loader_ProcessPackageList	868	99.3%, 6 tries; only the loop-top reload order of the 3 strength-reduced down-counters differs (edi/ecx/edx); real size 868 (TSV 863)
+hard_1376	00746200	Table_ResolveNamedEntry	563	99.3%, 6 tries; value is a second string type (Str2) whose dtor caches p=s-4 (fixes value/concat slot swap + final release); left: final release loads s into eax and does lea esi,[eax-4] where the original loads esi and does add esi,-4
+hard_1377	00636250	GameSession_OnPlayerJoinLeave	543	98.7%, 6 tries; left: the finished operation is reloaded into esi, original ebx (2 rows); the volatile read of player only forces that reload
+hard_1378	007048e0	Mesh_BuildGridVertices	918	98.7%, 6 tries; stream offset store scheduled before index count calculation and push
+hard_1379	00664100	Sim_EnqueuePacketWithLoss	795	98.5%, 6 tries; only the pop-time add differs: original adds now.lo from memory into edx then copies to ebx (ours mov ebx,[now]; add ebx,edx)
+hard_1380	00baf4c2	Image_BuildAlphaFromBlockSums	305	98.0%, 6 tries; only the q=p copy in the block-sum loop uses ecx (scheduled before xor cl,cl) where the original uses ebx; x loop is if+do-while (fixed mov ecx,edi placement)
+hard_1381	00805170	Actor_TryStartAction	800	97.0%, 6 tries; unneeded volatile removed; only the second o->anim load (ebp, for f178) is scheduled before the fld1 arg push instead of after the vtable load
+hard_1382	00907a10	sr::HUDTextContainer::vf0F	1304	93.9%, 6 tries; full length; only the operand order and load order of the colour blend in switch cases 1 and 3 differ
+hard_1383	008cc4e0	sr::BipedGlue::vf36	1804	93.4%, 6 tries; real VS2005 std::list<ClimbableContact*,GameAlloc> fixed the BuyNode temp store; inlined PointVelocity cross mulsd roles (ang vs d dest) and post-Normalize dot y-cvt order remain (inert to term/store order, leaf forms, casts, pins, dummy refs, 
+hard_1384	00b3d020	Havok::FUN_00b3d020	371	92.2%, 6 tries; hkTransform::setMulInverseMul; frame 0x10 short (orig keeps loop column temps apart from h, ours overlaps) so all stack offsets shift
+hard_1385	00987d80	Process_FindByNameSignature	673	87.4%, 6 tries; all code matches; the original has its own xor al,al in the append path and the epilogue after the success path, ours shares the xor and has the epilogue after the fail path
+hard_1386	0087b8a0	sr::Minion::vf2C	397	80.1%, 6 tries; length exact (397); this/node/zero registers differ (ebx/edi/esi, original edi/esi/ebx), handle reloaded through eax instead of ebp
+hard_1387	00671b90	w_QueryPerformanceCounter	56	25.0%, 6 tries; x87 control word (fnstcw/fldcw around QueryPerformanceCounter) has no C form; reads/writes the CW word, cl emits different code
+hard_1388	00610042	PixelStorm::ColorFunction::vf0B	48	20.8%, 6 tries; improved from 4.7% by adding ScopedGuard local to emit EH frame and /GS cookie
+hard_1389	00bc3110	Radix_SortIndicesByBytes	701	96.0%, 7 tries; signed radix loop k in ecx (orig eax), radix/mOffset regs edx/ecx swapped + mOffset load after cmp; tail fixed by Swap via Ranks temp
+hard_1390	00507d60	Frustum_ClipPolygon	1495	80.8%, 7 tries; ours 1493/1495B) same frame; left: iv/clipped registers in the flag loop (ecx/edi against eax/ebp), one load in each clip arm, base register of the three saved vertices
