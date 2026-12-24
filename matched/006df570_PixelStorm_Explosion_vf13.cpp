@@ -1,7 +1,5 @@
-// STATUS: 96.5% Same 2344 bytes. Frame 16 bytes too big (sub 0x94 vs 0x84); xmm roles in two Compose products and the source-transform load order differ. Source transform via sibling 006dd8d0 form Transform(out, Vec3 v) + delta -= ; knobs Pad/pin.
+// STATUS: 97.4% no filler, frame, slots and the matrix product match; left: operand order in the y and z rows of Origin(), and one addsd in the z row of Point()
 // DOES: [Effects] Starts one particle of an explosion emitter: random point on a sphere with the radius from its curve, random direction with speed from the speed curve, both turned into world space, then moved ahead by the elapsed part of the frame and by the emitter's own movement.
-__forceinline float Pad(float a) { float q = a; return q; }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 int Rand_NextWord();
 extern float g_randScale;
 
@@ -17,73 +15,56 @@ struct Angles {
 
 struct Vec3 {
     float x, y, z;
-
     Vec3() {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-    float X() const { return x; }
-    float Y() const { return y; }
-    float Z() const { return z; }
+    Vec3& operator=(const Vec3& p) { x = p.x; y = p.y; z = p.z; return *this; }
+    __forceinline float& operator[](int i) { return (&x)[i]; }
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
+    float V(int i) const { return (&x)[i]; }
     Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
-    void AddScaled(const Vec3& v, float s) {
-        x += v.X() * s;
-        y += v.Y() * s;
-        z += v.Z() * s;
-    }
+    void AddScaled(const Vec3& v, float s) { x += v.x * s; y += v.y * s; z += v.z * s; }
     __declspec(noalias) void Set(const Angles&);
-    Vec3& operator=(const Vec3& p) {
-        x = p.x; y = p.y; z = p.z;
-        return *this;
-    }
-    Vec3 operator-(const Vec3& p) const {
-        Vec3 result;
-        result.x = x - p.x;
-        result.y = y - p.y;
-        result.z = z - p.z;
-        return result;
-    }
 };
-
 struct Matrix {
-    float m[4][3];
-    __forceinline Matrix& operator=(const Matrix& other) {
-        m[0][0] = other.m[0][0];
-        { float& q = m[0][1]; q = other.m[0][1]; }
-        m[0][2] = other.m[0][2];
-        m[1][0] = other.m[1][0];
-        m[1][1] = other.m[1][1];
-        m[1][2] = other.m[1][2];
-        m[2][0] = other.m[2][0];
-        m[2][1] = other.m[2][1];
-        m[2][2] = other.m[2][2];
-        m[3][0] = other.m[3][0];
-        m[3][1] = other.m[3][1];
-        m[3][2] = other.m[3][2];
-        return *this;
+    Vec3 r[4];
+    Matrix() {}
+    __forceinline Matrix(const Matrix& o) { r[0] = o.r[0]; r[1] = o.r[1]; r[2] = o.r[2]; r[3] = o.r[3]; }
+    __forceinline Matrix& operator=(const Matrix& o) { r[0] = o.r[0]; r[1] = o.r[1]; r[2] = o.r[2]; r[3] = o.r[3]; return *this; }
+    __forceinline Vec3& operator[](int i) { return r[i]; }
+    __forceinline const Vec3& operator[](int i) const { return r[i]; }
+    __forceinline const Vec3& Row(int i) const { return r[i]; }
+    __forceinline const float& operator()(int i, int j) const { return r[i][j]; }
+    __forceinline float Get(int i, int j) const { return r[i][j]; }
+    const Vec3& Position() const { return r[3]; }
+    __forceinline void Point(Vec3& o, const Vec3& v) const {
+        o.x = v.x * r[0].x + v.y * r[1].x + v.z * r[2].x + r[3].x;
+        o.y = v.x * r[0].y + v.y * r[1].y + v.z * r[2].y + r[3].y;
+        o.z = v.x * r[0].z + v.y * r[1].z + v.z * r[2].z + r[3].z;
     }
-    __forceinline const float* operator[](int i) const { return m[i]; }
-    const Vec3& Position() const { return *(const Vec3*)m[3]; }
-    __forceinline void Transform(Vec3& out, Vec3 v) const {
-        out.x = m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z + m[3][0];
-        out.y = m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z + m[3][1];
-        out.z = m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z + m[3][2];
+    __forceinline void Origin(Vec3& o, const Vec3& v) const {
+        o.x = v.x * Row(0).x + Get(1, 0) * v.y + v.z * r[2].x + r[3].x;
+        o.y = v.x * Row(0).y + Get(1, 1) * v.y + v.z * r[2].y + r[3].y;
+        o.z = v.x * Row(0).z + Get(1, 2) * v.y + v.z * r[2].z + r[3].z;
+    }
+    __forceinline void Rotate(Vec3& o, float x, float y, float z) const {
+        o.x = x * r[0].x + y * r[1].x + z * r[2].x;
+        o.y = x * r[0].y + y * r[1].y + z * r[2].y;
+        o.z = x * r[0].z + y * r[1].z + z * r[2].z;
     }
 };
-
-__forceinline void Compose(Matrix& product, const Matrix& left, const Matrix& right) {
-    product.m[0][0] = left[0][0] * right.m[0][0] + left[0][1] * right.m[1][0] + left[0][2] * right.m[2][0];
-    product.m[1][0] = left[1][0] * right.m[0][0] + left[1][1] * right.m[1][0] + left[1][2] * right.m[2][0];
-    product.m[2][0] = left[2][0] * right.m[0][0] + left[2][1] * right.m[1][0] + left[2][2] * right.m[2][0];
-    product.m[3][0] = left[3][0] * right.m[0][0] + left[3][1] * right.m[1][0] + left[3][2] * right.m[2][0] + right.m[3][0];
-
-    product.m[0][1] = left[0][0] * right.m[0][1] + left[0][1] * right.m[1][1] + left[0][2] * right.m[2][1];
-    product.m[1][1] = left[1][0] * right.m[0][1] + left[1][1] * right.m[1][1] + left[1][2] * right.m[2][1];
-    product.m[2][1] = left[2][0] * right.m[0][1] + left[2][1] * right.m[1][1] + left[2][2] * right.m[2][1];
-    product.m[3][1] = left[3][0] * right.m[0][1] + left[3][1] * right.m[1][1] + left[3][2] * right.m[2][1] + right.m[3][1];
-
-    product.m[0][2] = left[0][0] * right.m[0][2] + left[0][1] * right.m[1][2] + left[0][2] * right.m[2][2];
-    product.m[1][2] = left[1][0] * right.m[0][2] + left[1][1] * right.m[1][2] + left[1][2] * right.m[2][2];
-    product.m[2][2] = left[2][0] * right.m[0][2] + left[2][1] * right.m[1][2] + left[2][2] * right.m[2][2];
-    product.m[3][2] = J_(left[3][0] * right.m[0][2] + left[3][1] * right.m[1][2] + left[3][2] * right.m[2][2] + right.m[3][2]);
+__forceinline void Compose(Matrix& o, const Matrix& a, const Matrix& b) {
+    o.r[0].x = a.Row(0)[0] * b.r[0].x + a.Row(0)[1] * b.r[1].x + a.Row(0)[2] * b.r[2].x;
+    o.r[1].x = a.Row(1)[0] * b.r[0].x + a.Row(1)[1] * b.r[1].x + a.Row(1)[2] * b.r[2].x;
+    o.r[2].x = a.Row(2)[0] * b.r[0].x + a.Row(2)[1] * b.r[1].x + a.Row(2)[2] * b.r[2].x;
+    o.r[3].x = a.Row(3)[0] * b.r[0].x + a.Row(3)[1] * b.r[1].x + a.Row(3)[2] * b.r[2].x + b.r[3].x;
+    o.r[0].y = a.Row(0)[0] * b(0, 1) + a.Row(0)[1] * b(1, 1) + a.Row(0)[2] * b(2, 1);
+    o.r[1].y = a.Row(1)[0] * b(0, 1) + a.Row(1)[1] * b(1, 1) + a.Row(1)[2] * b(2, 1);
+    o.r[2].y = a.Row(2)[0] * b(0, 1) + a.Row(2)[1] * b(1, 1) + a.Row(2)[2] * b(2, 1);
+    o.r[3].y = a.Row(3)[0] * b(0, 1) + a.Row(3)[1] * b(1, 1) + a.Row(3)[2] * b(2, 1) + b(3, 1);
+    o.r[0].z = a.Row(0)[0] * b(0, 2) + a.Row(0)[1] * b(1, 2) + a.Row(0)[2] * b(2, 2);
+    o.r[1].z = a.Row(1)[0] * b(0, 2) + a.Row(1)[1] * b(1, 2) + a.Row(1)[2] * b(2, 2);
+    o.r[2].z = a.Row(2)[0] * b(0, 2) + a.Row(2)[1] * b(1, 2) + a.Row(2)[2] * b(2, 2);
+    o.r[3].z = a.Row(3)[0] * b(0, 2) + a.Row(3)[1] * b(1, 2) + a.Row(3)[2] * b(2, 2) + b(3, 2);
 }
 
 struct Node {
@@ -149,32 +130,22 @@ void Explosion::vf13(void* context, Params* params, Emitter* emitter,
     angles.radius = speed->Sample(params);
     const Matrix& right = emitter->node->transform;
     if (emitter->Test(2)) dt = 0.0f;
-    __declspec(align(16)) Matrix left;
-    left = emitter->transform;
+    __declspec(align(16)) Matrix left(emitter->transform);
+    Vec3 dir;
     __declspec(align(16)) Matrix product;
     Compose(product, left, right);
-
-    particle->position.x = offset.x * product.m[0][0] + offset.y * product.m[1][0] + offset.z * product.m[2][0] + product.m[3][0];
-    particle->position.y = offset.x * product.m[0][1] + offset.y * product.m[1][1] + offset.z * product.m[2][1] + product.m[3][1];
-    particle->position.z = offset.x * product.m[0][2] + offset.y * product.m[1][2] + offset.z * product.m[2][2] + product.m[3][2];
-
+    Vec3& position = particle->position;
+    product.Point(position, offset);
     Vec3 origin;
-    right.Transform(origin, source->transform->Position()); { float q = Pad(Pad(Pad(Pad(params->x * emitter->node->transform.m[0][0])))); }
+    Vec3 at = source->transform->Position();
+    right.Origin(origin, at);
     Vec3 delta = right.Position();
     delta -= source->position;
     delta -= origin;
-    particle->position.x += delta.x * dt;
-    particle->position.y += delta.y * dt;
-    particle->position.z += delta.z * dt;
-
-    offset.Set(angles);
+    position.AddScaled(delta, dt);
+    dir.Set(angles);
     Vec3& velocity = particle->velocity;
-    velocity.x = offset.x * product.m[0][0] + offset.y * product.m[1][0] + offset.z * product.m[2][0];
-    velocity.y = offset.x * product.m[0][1] + offset.y * product.m[1][1] + offset.z * product.m[2][1];
-    velocity.z = offset.x * product.m[0][2] + offset.y * product.m[1][2] + offset.z * product.m[2][2];
-    float scale = source->scale * dt;
-    particle->position.x += velocity.x * scale;
-    particle->position.y += particle->velocity.y * scale;
-    particle->position.z += particle->velocity.z * scale;
+    product.Rotate(velocity, dir.x, dir.y, dir.z);
+    position.AddScaled(velocity, source->scale * dt);
 }
 }

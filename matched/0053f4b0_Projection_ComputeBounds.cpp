@@ -1,21 +1,33 @@
-// STATUS: 96.6% center.x evaluates its y product first (original x first; set by view-store order/pins, random+hill search plateau); one commutative mulsd role in Transform(high) row x
+// STATUS: 99.3% no filler; left: in center.x and center.y the products of sphere.x have their operands the other way round (one load one row late)
 // DOES: [Rendering] Projects a bounding sphere through the camera, projection and viewport matrices and returns the low and high corner of the screen-space box around it.
-struct Vec3 { float x, y, z; };
-struct __declspec(align(16)) Vec4 { float x, y, z, w; };
-struct __declspec(align(16)) Mat3 { Vec3 r[3], t; };
-struct Mat4 { Vec4 r[4]; };
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    float& operator[](int i) { return (&x)[i]; }
+};
+struct __declspec(align(16)) Vec4 {
+    float x, y, z, w;
+    Vec4() {}
+    const float& operator[](int i) const { return (&x)[i]; }
+};
+struct __declspec(align(16)) Mat3 {
+    Vec3 r[3], t;
+    const Vec3& operator[](int i) const { return r[i]; }
+    Vec3& operator[](int i) { return r[i]; }
+};
+struct Mat4 {
+    Vec4 r[4];
+    const Vec4& operator[](int i) const { return r[i]; }
+};
 struct Projection { Mat4 matrix; char pad[0x14]; float nearZ; };
-
-
 __forceinline Vec4 Transform(const Vec3& local, const Mat4& proj) {
-    Vec4 clip;
-    clip.x = proj.r[1].x * local.y + proj.r[0].x * local.x + proj.r[2].x * local.z + proj.r[3].x;
-    clip.y = proj.r[1].y * local.y + proj.r[0].y * local.x + proj.r[2].y * local.z + proj.r[3].y;
-    clip.z = proj.r[1].z * local.y + proj.r[0].z * local.x + proj.r[2].z * local.z + proj.r[3].z;
-    clip.w = proj.r[1].w * local.y + proj.r[0].w * local.x + proj.r[2].w * local.z + proj.r[3].w;
+    float rx = proj[1].x * local.y + proj[0].x * local.x + proj[2].x * local.z + proj[3].x;
+    float ry = proj[1].y * local.y + proj[0].y * local.x + proj[2].y * local.z + proj[3].y;
+    float rz = proj[1].z * local.y + proj[0].z * local.x + proj[2].z * local.z + proj[3].z;
+    float rw = proj[1].w * local.y + proj[0].w * local.x + proj[2].w * local.z + proj[3].w;
+    Vec4 clip; clip.x = rx; clip.y = ry; clip.z = rz; clip.w = rw;
     return clip;
 }
-
 __forceinline Vec4 Transform(const Vec4& local, const Mat4& proj) {
     Vec4 clip;
     clip.x = proj.r[1].x * local.y + proj.r[0].x * local.x + proj.r[2].x * local.z + proj.r[3].x * local.w;
@@ -24,7 +36,6 @@ __forceinline Vec4 Transform(const Vec4& local, const Mat4& proj) {
     clip.w = proj.r[1].w * local.y + proj.r[0].w * local.x + proj.r[2].w * local.z + proj.r[3].w * local.w;
     return clip;
 }
-
 namespace Elemental {
 struct Camera {
     char pad[0x90];
@@ -41,20 +52,19 @@ void Camera::ComputeBounds(const Vec4& sphere, Vec3& low, Vec3& high)
 {
     // Rotate the sphere center into camera axes.
     Mat3 view;
-    { float& q = view.r[1].x; q = world.r[0].y; }
-    { float& q = view.r[1].y; q = world.r[1].y; }
-    { float& q = view.r[0].z; q = world.r[2].x; }
-    { float& q = view.r[2].y; q = world.r[1].z; }
-    { float& q = view.r[2].z; q = world.r[2].z; }
-    { float& q = view.r[2].x; q = world.r[0].z; }
-    { float& q = view.r[0].x; q = world.r[0].x; }
-    view.r[1].z = world.r[2].y;
-    { float& q = view.r[0].y; q = world.r[1].x; }
+    view.r[0][0] = world.r[0].x;
+    view.r[0][1] = world.r[1].x;
+    view.r[0][2] = world.r[2].x;
+    view.r[1][0] = world.r[0].y;
+    view.r[1][1] = world.r[1].y;
+    view.r[1][2] = world.r[2].y;
+    view.r[2][0] = world.r[0].z;
+    view.r[2][1] = world.r[1].z;
+    view.r[2][2] = world.r[2].z;
     Vec3 center;
-    const Vec4* sp = &sphere; // unused, but it changes the SSE2 product order
-    center.x = sphere.x * view.r[0].x + sphere.y * view.r[1].x + sphere.z * view.r[2].x;
-    center.y = sphere.x * view.r[0].y + sphere.y * view.r[1].y + sphere.z * view.r[2].y;
-    center.z = sphere.x * view.r[0].z + sphere.y * view.r[1].z + sphere.z * view.r[2].z;
+    center.x = view[1].x * sphere[1] + view[0].x * sphere[0] + view[2].x * sphere[2];
+    center.y = view[1].y * sphere[1] + view[0].y * sphere[0] + view[2].y * sphere[2];
+    center.z = view[1].z * sphere[1] + view[0].z * sphere[0] + view[2].z * sphere[2];
 
     const float limit = 3.402823466e+38F;
     low.x = limit;

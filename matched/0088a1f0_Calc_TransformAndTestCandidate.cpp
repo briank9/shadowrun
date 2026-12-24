@@ -1,8 +1,7 @@
-// STATUS: 83.4% left: in the loop l *= n->local the values b0 and b1 of the x and y columns sit in xmm0/xmm1 the other way round, so the first two products of each row are swapped; the final l * m matches
+// STATUS: 99.6% one plain row product for both matrix products; left: in l *= n->local the first element of the z column adds its x and y products the other way round, and one addsd in the next element is one row late
 // DOES: [Physics] Sets a target's transform from two sites: takes the second site's local matrix up its parent chain, inverts it, multiplies it with the first site's world matrix and hands the result to the target; does nothing if any of the three is gone.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 0088a1f0
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -45,58 +44,45 @@ struct Vec3 {
   float x, y, z;
   Vec3() {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+  float& operator[](int i) { return (&x)[i]; }
+  const float& operator[](int i) const { return (&x)[i]; }
 };
 struct Mat43 {
-  Vec3 r[3];
-  Vec3 t;
+  Vec3 r[4];
   Mat43() {}
-  Mat43& operator=(const Mat43& o);                    // 0x4ceb80
-  Mat43& InvertOrtho();                                // 0x4cebd0
-  __forceinline Mat43& operator*=(const Mat43& b) {
-    Mat43 s(*this);
-    const float* sf = &s.r[0].x;
-    {
-      float b0 = b.r[0].x; float b1 = b.r[1].x; float b2 = b.r[2].x;
-      r[0].x = sf[0] * b0 + sf[1] * b1 + sf[2] * b2;
-      r[1].x = sf[3] * b0 + sf[4] * b1 + sf[5] * b2;
-      r[2].x = sf[6] * b0 + sf[7] * b1 + sf[8] * b2;
-      t.x = sf[9] * b0 + sf[10] * b1 + sf[11] * b2 + b.t.x;
-    }
-    {
-      float b0 = b.r[0].y; float b1 = b.r[1].y; float b2 = b.r[2].y;
-      { float& q = r[0].y; q = b0 * s.r[0].x + b1 * s.r[0].y + b2 * s.r[0].z; }
-      r[1].y = b0 * s.r[1].x + b1 * s.r[1].y + b2 * s.r[1].z;
-      r[2].y = b0 * s.r[2].x + b1 * s.r[2].y + b2 * s.r[2].z;
-      t.y = b0 * s.t.x + b1 * s.t.y + b2 * s.t.z + b.t.y;
-    }
-    {
-      float b1 = b.r[1].z; float b0 = b.r[0].z; float b2 = b.r[2].z;
-      { float& q = r[0].z; q = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2; }
-      r[1].z = s.r[1].x * b0 + s.r[1].y * b1 + s.r[1].z * b2;
-      r[2].z = s.r[2].x * b0 + s.r[2].y * b1 + s.r[2].z * b2;
-      t.z = s.t.x * b0 + s.t.y * b1 + s.t.z * b2 + b.t.z;
-    }
-    return *this;
+  Mat43(const Mat43& o) {
+    r[0][0] = o(0, 0); r[0][1] = o(0, 1); r[0][2] = o(0, 2);
+    r[1][0] = o(1, 0); r[1][1] = o(1, 1); r[1][2] = o(1, 2);
+    r[2][0] = o(2, 0); r[2][1] = o(2, 1); r[2][2] = o(2, 2);
+    r[3][0] = o(3, 0); r[3][1] = o(3, 1); r[3][2] = o(3, 2);
   }
+  __declspec(noalias) Mat43& operator=(const Mat43& o);                    // 0x4ceb80
+  __declspec(noalias) Mat43& InvertOrtho();                                // 0x4cebd0
+  __forceinline Vec3& operator[](int i) { return r[i]; }
+  __forceinline const Vec3& operator[](int i) const { return r[i]; }
+  __forceinline const float& operator()(int i, int j) const { return r[i][j]; }
+  static __forceinline void Mul(Mat43& o, const Mat43& a, const Mat43& b) {
+    const Vec3& a0 = a.r[0]; const Vec3& a1 = a.r[1]; const Vec3& a2 = a.r[2]; const Vec3& a3 = a.r[3];
+    Vec3& o0 = o.r[0]; Vec3& o1 = o.r[1]; Vec3& o2 = o.r[2]; Vec3& o3 = o.r[3];
+    o0[0] = b[0][0] * a0.x + b[1][0] * a0.y + b[2][0] * a0.z;
+    o1[0] = b[0][0] * a1.x + b[1][0] * a1.y + b[2][0] * a1.z;
+    o2[0] = b[0][0] * a2.x + b[1][0] * a2.y + b[2][0] * a2.z;
+    o3[0] = b[0][0] * a3.x + b[1][0] * a3.y + b[2][0] * a3.z + b[3][0];
+    o0[1] = b[0][1] * a0.x + b[1][1] * a0.y + b[2][1] * a0.z;
+    o1[1] = b[0][1] * a1.x + b[1][1] * a1.y + b[2][1] * a1.z;
+    o2[1] = b[0][1] * a2.x + b[1][1] * a2.y + b[2][1] * a2.z;
+    o3[1] = b[0][1] * a3.x + b[1][1] * a3.y + b[2][1] * a3.z + b[3][1];
+    o0[2] = b[0][2] * a0.x + b[1][2] * a0.y + b[2][2] * a0.z;
+    o1[2] = b[0][2] * a1.x + b[1][2] * a1.y + b[2][2] * a1.z;
+    o2[2] = b[0][2] * a2.x + b[1][2] * a2.y + b[2][2] * a2.z;
+    o3[2] = b[0][2] * a3.x + b[1][2] * a3.y + b[2][2] * a3.z + b[3][2];
+  }
+  __forceinline Mat43& operator*=(const Mat43& b) { const Mat43 s(*this); Mul(*this, s, b); return *this; }
 };
-
 __forceinline Mat43 operator*(const Mat43& a, const Mat43& b) {
-  Mat43 r;
-  r.r[0].x = a.r[0].x * b.r[0].x + a.r[0].y * b.r[1].x + a.r[0].z * b.r[2].x;
-  r.r[1].x = a.r[1].x * b.r[0].x + a.r[1].y * b.r[1].x + a.r[1].z * b.r[2].x;
-  r.r[2].x = a.r[2].x * b.r[0].x + a.r[2].y * b.r[1].x + a.r[2].z * b.r[2].x;
-  r.t.x = a.t.x * b.r[0].x + a.t.y * b.r[1].x + a.t.z * b.r[2].x + b.t.x;
-  r.r[0].y = a.r[0].x * b.r[0].y + a.r[0].y * b.r[1].y + a.r[0].z * b.r[2].y;
-  r.r[1].y = a.r[1].x * b.r[0].y + a.r[1].y * b.r[1].y + a.r[1].z * b.r[2].y;
-  r.r[2].y = a.r[2].x * b.r[0].y + a.r[2].y * b.r[1].y + a.r[2].z * b.r[2].y;
-  r.t.y = a.t.x * b.r[0].y + a.t.y * b.r[1].y + a.t.z * b.r[2].y + b.t.y;
-  r.r[0].z = a.r[0].x * b.r[0].z + a.r[0].y * b.r[1].z + a.r[0].z * b.r[2].z;
-  r.r[1].z = a.r[1].x * b.r[0].z + a.r[1].y * b.r[1].z + a.r[1].z * b.r[2].z;
-  r.r[2].z = a.r[2].x * b.r[0].z + a.r[2].y * b.r[1].z + a.r[2].z * b.r[2].z;
-  r.t.z = a.t.x * b.r[0].z + a.t.y * b.r[1].z + a.t.z * b.r[2].z + b.t.z;
+  Mat43 r; Mat43::Mul(r, a, b);
   return r;
 }
-
 struct TreeNode { bool IsAncestorOf(void* n); };       // 0x488ca0
 extern void* g_01279334;
 extern void* g_01279328;
@@ -153,7 +139,7 @@ void Calc::Calc_TransformAndTestCandidate(Arg* arg)
       if (!p->tree->IsAncestorOf(g_01279334)) break;
       if (p->tree->IsAncestorOf(g_01279328)) break;
       l *= n->local;
-      n = (Node*)ResolvePre(J_(&g_HandleTable[h->h & 0xffff]), h->h);
+      n = (Node*)ResolvePre(&g_HandleTable[h->h & 0xffff], h->h);
       h = &n->parent;
       p = (Node*)ResolveMid(&g_HandleTable[h->h & 0xffff], h->h);
     }

@@ -4402,3 +4402,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - One matrix class with its own 3x3 part and its own position, and one product returned by value (007c6250). A pointer from a handle call read into a named local (008e00d0).
 - The order of the factors in a product had no effect here; how the terms are grouped, the kind of accessor and inlining did.
 - Next steps and drafts with fewer wrong rows: matched/scratch/hard_matrix3/notes.md.
+
+## LESSONS: GAME FUNCTIONS WITH VECTOR MATH (Dec 24; 0088a1f0 83.4 -> 99.6%, 0053f4b0 96.6 -> 99.3%, 006df570 96.5 -> 97.4%, no filler, old pins removed)
+- noalias can need a pair: around an inlined matrix product the loads and stores came too late in 0088a1f0. `__declspec(noalias)` on both `operator=` (004ceb80) and `InvertOrtho` (004cebd0) fixed it; either one alone did nothing. Their real bodies as noinline give the same code. Test it in every function that calls these two.
+- The copy constructor can decide the operand order of a later product: `r[i][j] = o(i, j)` for each element, with named rows and `o0[j] = b[0][j] * a0.x + b[1][j] * a0.y + b[2][j] * a0.z` (0088a1f0).
+- Drop the pins and search choices for the whole matrix: one accessor for all cells, plus the form of copy, output and rows. This beat tuning single cells (0053f4b0).
+- The written side matters: `view.r[i][j] = ...` gives 99.3%, `view.r[i].x = ...` 84% (0053f4b0).
+- Frame 16 bytes too big in 006df570: gone with a copy-constructed local that copies row by row, a separate `Vec3 dir` declared before `product`, and small helpers for each transform.
+- An accessor in one product can fix a later one (006df570). Reordering terms, swapping factors and adding parentheses in the wrong element itself never helped.
+- Tools and next steps: matched/scratch/hard_vec1 (`gab.py` scores blocks of rows separately, `na2.py` tests noalias sets).
