@@ -4167,3 +4167,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Store position off in a constructor -> small structs with their own constructors, a virtual base with an empty derived constructor (00689ef0).
 - A field set in both arms -> an inline setter that takes the field by reference (008865e0). Many constant stores -> a statement-order search (climb.py in matched/scratch/hard_small3, 006680d0).
 - OPEN: 0046b9c0, 0056d5c0, 0093d100, 009444d0, 0048ae10, 00404ca0, 0075cf20, 004e0f40, 005913a0, see matched/scratch/hard_small3/notes.md.
+
+## LESSONS: SMALL FUNCTIONS 47-80% (Dec 24; 007dfec0, 007bf470, 0089c0a0, 005f19a0 -> 100%, no filler; 00990940 marked filler)
+- A forced `__declspec(align(8))` on a local or its class can stop the compiler from sharing one zero register: remove it (007bf470 together with a by-reference getter, 0089c0a0). About 24 unfinished files still have it.
+- `mov ecx, obj` above a branch in the original -> write the shared last call (such as `Unlock()`) in both arms (005f19a0).
+- OPEN: 0069d700 (keep_69d.cpp: all instructions right but one alignment nop), 00489700, 00660d60, 009d9090, 00953280, 008632d0, 008fbae0, 00421e70, 007d5a60, 00944f80, 00656750; barely tried: 0087ba80, 005786f0, 004c9bd0. See matched/scratch/hard_small4/notes.md.

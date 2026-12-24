@@ -1,4 +1,5 @@
 // STATUS: 57.9% structure right; ours CSEs &next->next (lea eax,[edi+4]) into the unlink reads, original reloads [esi+4]
+// DOES: [Core] Under the list's critical section, removes, resets and frees every entry whose time is more than 10000 behind the current time.
 // Under the critical section at +0x18: unlink and free every list entry whose time (+0x1d8) + 10000 is past.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);   // [0x198b27c]
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);   // [0x198b278]

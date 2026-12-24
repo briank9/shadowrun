@@ -1,4 +1,5 @@
 // STATUS: 60.2% one extra mov left (entry pointer loaded a second time before the notify call, 266 against 262 bytes); owner now spilled as in the original
+// DOES: [Core] Finds the registry entry whose handle resolves to the given object, notifies the owner with the entry's argument, removes and frees the entry, then removes the object by handle id.
 struct Obj {
   void ClearFourFields();
 };

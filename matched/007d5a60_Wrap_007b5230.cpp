@@ -1,4 +1,6 @@
 // STATUS: 56.6% loop shape right (Inc result kept in esi across the vcall); handle Get folds [esi+0x10] where the original uses lea eax,[esi+0x10] + xor esi,esi zero
+// DOES: [Core] Calls one virtual function on every object of one map and another on every object of a second map (both keyed by handle), then runs two update steps.
+// NAME: CallAllAndUpdate
 // Wrap_007b5230: walks the two handle maps of the object (+0x8ec then +0x8b0) calling a virtual on each
 // resolved entry, then runs two follow-up members with the argument.
 struct Obj;

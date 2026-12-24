@@ -1,4 +1,5 @@
 // STATUS: 80.4% - unneeded volatile removed; original keeps data in eax and pushes data/size/flags before the blk branch (dword load + and 0xffff); ours narrows to movzx and reloads data per branch
+// DOES: [Memory] Under the owner's lock, rewinds a stream, reports data over 0xff0000 bytes, then appends it to the existing block or allocates a new one, and copies the block's flags, position and size into the mapping.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

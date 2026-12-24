@@ -1,4 +1,5 @@
 // STATUS: 56.0% vs part matches (unsigned + byte-pointer reads); ps major compares still mov eax,ebx;shr eax,8;cmp al where orig has cmp bh,N (only the first byte-accessed value per function seems to get the high-byte form)
+// DOES: [Rendering] Checks every pass of an effect technique: true only if its vertex and pixel shader versions are supported by the graphics card.
 // Shader_CheckModelSupport: walk every pass of an effect technique and check that its shader versions fit the
 // configured vertex/pixel shader models and the device's profiles.
 struct Connect {

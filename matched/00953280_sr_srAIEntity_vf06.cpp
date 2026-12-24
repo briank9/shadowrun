@@ -1,4 +1,5 @@
 // STATUS: 78.3% register allocation: original keeps the state data in ecx, the state in edx and the index in ebx (saved around the test)
+// DOES: [AI] After the base class handler, takes the actor handle from a record of the wanted type and copies that actor state's speed and second value into the AI entity.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

@@ -1,4 +1,5 @@
 // STATUS: 57.7% hoists &tmp lea above the branch; original hoists mov ecx,esi + n load (in-branch reads, distinct temps, ++n, ref-return, forceinline member all tried)
+// DOES: [Game state] Reacts to a change of the global game state: state 2 creates the next pending entry id and switches to scene 4, state 4 goes back in the UI.
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Scene_SwitchWithTransition(Tag a, Tag b, bool flag);
 extern int g_cur, g_prev;

@@ -1,4 +1,5 @@
 // STATUS: 51.9% one extra dword of frame; the 0x450 handle copy should take the dead second argument slot
+// DOES: [Biped] Decides whether the biped reacts to a target object: checks the biped's and target's state by target type, then adds the target's id to its list or passes the target to the game world.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Biped_TryCreateProjectileChange (0x944f80): range/state checks on a target; depending on the target's class either
 // queues a BipedProjectileChange, adds the target's handle to the biped's unique list, or forwards to the net handler.

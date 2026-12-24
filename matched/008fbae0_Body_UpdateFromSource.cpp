@@ -1,4 +1,5 @@
 // STATUS: 66.2% GetPose 3rd arg pushed as edx (hi dword of the 64-bit handle compare, here r.hi); this lands in edi instead of esi, vcall regs differ
+// DOES: [Physics] Copies the source object's position and rotation into a transform, updates its entry in the manager and sets the transform on the object.
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Xform {
   float m[9];

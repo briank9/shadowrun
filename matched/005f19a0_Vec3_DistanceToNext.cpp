@@ -1,4 +1,5 @@
-// STATUS: 50.0% original keeps constant 1 in ebx (guard test/or, then idx+1) and the Elem pointer reuses ebx, ret ptr in edi; ours uses immediates, ret in ebx, shrink-wrapped edi; callee ToYawPitch defined in file gives the original's cvtss2sd tail
+// STATUS: MATCH
+// DOES: [Math] Yaw, pitch and distance from the current track element to the next one, zero for the last element or when the track cannot be locked. The track is type 6's own list or the common one.
 #include <math.h>
 struct Vec3 {
     float x, y, z;
@@ -57,13 +58,12 @@ Polar Cls::DistanceToNext()
     Polar r(z);
     Track* t = Get();
     if (t->TryLock()) {
-        // original compares idx with Size() - 1; that source is right but 2 bytes short until ebx holds 1
-        if (idx + 1 != t->Size()) {
+        if (idx != t->Size() - 1) {
             Polar p;
             Elem& nx = t->Data()[idx + 1];
             r = p.ComputeDistance(t->Data()[idx].v, nx.v);
-        }
-        t->Unlock();
+            t->Unlock();
+        } else t->Unlock();
     }
     return r;
 }

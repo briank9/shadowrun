@@ -1,4 +1,6 @@
 // STATUS: 52.4% sort+alloc+rebuild exact; block loop has b/key(ebx/ebp) swapped and found-path regs rotated
+// DOES: [Memory] Compacts a fixed-size pool: sorts the free list by address, frees the blocks whose elements are all free and rebuilds the free list.
+// NAME: Pool_Compact
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Fixed-size pool: release every block whose elements are all on the free list (sorts the free list, binary-searches
 // each block start, frees fully-free blocks), then rebuilds the free list in address order.

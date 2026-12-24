@@ -1,4 +1,6 @@
 // STATUS: 49.3% Immediate trunk 4 instead of lea and register store shifts the rest by one byte, flag stores reordered.
+// DOES: [Network] Constructor of a found game session: stores the host address with the default port, the session id and key, and clears the name and flags.
+// NAME: LiveAdvertisedGame::LiveAdvertisedGame
 struct XNADDR {
     unsigned int ina;
     unsigned int inaOnline;

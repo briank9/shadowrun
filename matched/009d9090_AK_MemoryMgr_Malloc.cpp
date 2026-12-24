@@ -1,4 +1,5 @@
 // STATUS: 78.9%
+// DOES: [Audio] Wwise pool allocator: finds a free run of blocks for the requested size under the pool lock, splits it and updates the pool's counters.
 // FUNCTION: 0x009d9090
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
