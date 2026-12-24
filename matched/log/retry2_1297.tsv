@@ -1,0 +1,2 @@
+007c9c80	100	60	7	/O2 /Gy	improved from 5.2%: MATCH; callees declared as functions instead of called through constant addresses, one condition with &&. Seconds estimated, compiles counted
+009c3230	88.2	250	246	cl 13.10 /O2 /Gy	improved from 50.0%: no-code knob on the type; only the registers of the type and of the vtable differ. Seconds estimated, compiles counted

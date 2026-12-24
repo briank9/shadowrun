@@ -1,4 +1,4 @@
-// STATUS: 47.1% - Obj(int a,int b,bool c) with an inline Sub field whose Init stores a pointer-difference byte; ours loads a/b into the other registers (edx/ecx) and orders the first two stores differently
+// STATUS: MATCH
 struct Sub {
   int a0;
   unsigned char b4;
@@ -22,17 +22,8 @@ void Sub::Init(void* owner, bool c) {
   b4 = c;
   a0 = 0;
   a8 = 0;
-  b5 = 0x7f;
+  { signed char& q = b5; q = 0x7f; }
   b5 = (signed char)((char*)owner - (char*)this);
 }
 // FUNCTION: 00504510 ??0Obj@@QAE@HH_N@Z
-Obj::Obj(int a, int b, bool c) {
-  { int& q = m8; q = b; }
-  m0 = a;
-  mc = 0;
-  m4 = -1;
-  p10 = 0;
-  sub.Init(this, c);
-  p11 = 0;
-  p12 = 0;
-}
+Obj::Obj(int a, int b, bool c) { m0 = a; m8 = b; mc = 0; m4 = -1; p10 = 0; sub.Init(this, c); p11 = 0; p12 = 0; }

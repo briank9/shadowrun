@@ -1,4 +1,5 @@
-// STATUS: 60.0% (from twin 005486f0)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 004119a0
-float Max_004119a0(float a, int i) { float b = (float)i; float r; if ((double)a < (double)b) r = b; else r = a; return r; }
+// DOES: [Math] Clamps a float between an integer lower limit and a float upper limit.
+float Clamp(float a, int i, float c) { return a < (float)i ? (float)i : (a > c ? c : a); }

@@ -1,0 +1,3 @@
+004af830	100	20	1	/O2 /Gy	improved from 44.8%: MATCH; the holder pointer is read once into a local. Seconds estimated, compiles counted
+0060d9e0	100	60	14	/O2 /Gy	improved from 31.8%: MATCH; base with a vtable at +0, member at +0x50 with its own vtable and an owner pointer, exceptions off. Seconds estimated, compiles counted
+00615100	100	20	3	/O2 /Gy	improved from 41.8%: MATCH; same form as 00615150. Seconds estimated, compiles counted

@@ -1,0 +1,2 @@
+00b7478e	100	60	30	/O1 /Gy	improved from 5%: MATCH; the loop is the wcscmp intrinsic, static noinline function with two callers. Seconds estimated, compiles counted
+00bcbb10	100	20	1	/O2 /Gy	improved from 65.7%: MATCH; call goes to slot 53 of the manager at 0127967c with seven arguments, the third parameter is not used. Seconds estimated, compiles counted

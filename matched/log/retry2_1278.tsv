@@ -1,0 +1,2 @@
+00654d00	100	60	15	/O2 /Gy	improved from 54.9%: MATCH; two list nodes of 0x48 bytes with one inline set function that uses memset. Seconds estimated, compiles counted
+009d2e00	100	40	8	cl 13.10 /O2 /Gy	improved from 18.5%: MATCH; one result variable, set to 2 in the else branch. Seconds estimated, compiles counted

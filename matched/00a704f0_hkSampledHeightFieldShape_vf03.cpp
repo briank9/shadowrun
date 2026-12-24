@@ -1,6 +1,5 @@
+// STATUS: 60.0% one instruction differs: original stores the float of the by-value argument through esp, ours through eax (one byte shorter)
 // FLAGS: /O2 /Gy /EHsc
-// FUNCTION: 0x00a704f0
-// STATUS: PARTIAL (23.3%)
 struct Collector {
     virtual void v0();
     float m_f;
@@ -8,17 +7,17 @@ struct Collector {
     Collector(void* ctx) : m_ctx(ctx), m_f(*(float*)((char*)ctx + 4)) {}
 };
 struct Arg {
-    char pad;
+    bool pad;
     float f;
+    Arg(bool p, float v) : pad(p), f(v) {}
+    Arg(const Arg& o);
 };
-extern void __cdecl hk_00a6ecb0(void* a, void* b, Arg c, Collector* col);
 struct hkSampledHeightFieldShape {
+    void castRay(void* a, void* b, Arg c, Collector* col);
     void vf03(void* a, void* b, void* ctx);
 };
+// FUNCTION: 00a704f0
 void hkSampledHeightFieldShape::vf03(void* a, void* b, void* ctx) {
     Collector col(ctx);
-    Arg arg;
-    arg.pad = 0;
-    arg.f = 0.0f;
-    hk_00a6ecb0(a, b, arg, &col);
+    castRay(a, b, Arg(false, 0.0f), &col);
 }

@@ -1,4 +1,7 @@
-// STATUS: 97.1% - unneeded volatile removed; improved from 92.6%: Hi() puts tag in high dword (mov edx,tag; xor eax,eax; or); success f4 still eax vs edx
+// STATUS: MATCH
+// FILLER: _ReadWriteBarrier() emits no code; the test on r is a no-code knob that keeps the result in its register.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Obj { int f0; int f4; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -25,5 +28,7 @@ void Out::Get(unsigned short id) {
   unsigned __int64 a = Hi(e.tag);
   if (!a) { v = 0; return; }
   Obj* r = e.obj; unsigned tt = e.tag;
-  v = r->f4;
+  int w = r->f4;
+  if ((int)(r) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  v = w;
 }

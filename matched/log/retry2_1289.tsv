@@ -1,0 +1,2 @@
+008344e0	100	100	97	/O2 /Gy	improved from 88.1%: MATCH; four plain ints, the second one stored through a local reference. Seconds estimated, compiles counted
+00751fa0	100	100	118	/O2 /Gy	improved from 73.9%: MATCH; the flag is set to its own negation, no-code knob on the pointer. Seconds estimated, compiles counted

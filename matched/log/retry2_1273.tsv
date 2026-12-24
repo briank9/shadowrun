@@ -1,0 +1,2 @@
+009c12b0	100	120	99	cl 13.10 /O2 /Gy	improved from 82.8%: MATCH; fraction in a local multiplied in place, no-code knob on the position. Seconds estimated, compiles counted
+00a99a10	100	50	4	/O2 /Gy	improved from 25.7%: MATCH; static noinline function with register argument, second parameter is the name to find. Seconds estimated, compiles counted

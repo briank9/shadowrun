@@ -1,17 +1,17 @@
-// STATUS: 31.8% (from twin 00412400)
-// FUNCTION: 0065ed60
+// STATUS: MATCH
+// DOES: [Data] Formats a string into a string object: measures it, allocates the buffer, then prints.
+// FLAGS: /O2 /Gy /MD
 #include <stdarg.h>
-extern "C" __declspec(dllimport) int __cdecl _vscwprintf(const wchar_t* fmt, va_list args);
-extern "C" __declspec(dllimport) int __cdecl _vsnwprintf_s(wchar_t* buf, unsigned int sz, unsigned int cnt, const wchar_t* fmt, va_list args);
-struct WStr {
-    wchar_t* m_ptr;
-    void alloc(unsigned int n);
-};
-void __cdecl Str_FormatAppend(WStr* s, const wchar_t* fmt, ...) {
-    va_list va;
-    va_start(va, fmt);
-    int n = _vscwprintf(fmt, va) + 1;
-    s->alloc(n);
-    _vsnwprintf_s(s->m_ptr, n, n, fmt, va);
-    va_end(va);
+#include <stdio.h>
+struct Str { unsigned short len, cap; char* data; void SetLength(unsigned short n); __forceinline void FormatV(const char* fmt, va_list args); };
+void Str::FormatV(const char* fmt, va_list args) {
+    unsigned short n = (unsigned short)_vscprintf(fmt, args);
+    SetLength(n);
+    _vsnprintf_s(data, cap, cap, fmt, args);
+}
+// FUNCTION: 0065ed60
+void __cdecl Str_Format(Str* s, const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    s->FormatV(fmt, args);
 }

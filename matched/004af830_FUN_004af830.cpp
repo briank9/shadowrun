@@ -1,5 +1,5 @@
+// STATUS: MATCH
 // FUNCTION: 0x004af830
-// STATUS: PARTIAL (44.8%)
 struct Inner {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -24,10 +24,11 @@ struct Owner {
     int GetVal();
 };
 int Owner::GetVal() {
-    if (m_h) {
-        Inner* a = m_h->GetA();
+    Holder* h = m_h;
+    if (h) {
+        Inner* a = h->GetA();
         if (a) return a->vf29();
-        Sub* b = m_h->GetB();
+        Sub* b = h->GetB();
         if (b) {
             Inner* c = b->GetInner();
             if (c) return c->vf29();

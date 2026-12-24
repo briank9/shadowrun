@@ -1,6 +1,11 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
+// NOTE: m_78 is set twice; the first store is removed by cl but loads 3 in a register.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Havok::CollidableModel::ctor_dtor (0061a920)
 inline void* operator new(unsigned int, void* p) throw() { return p; }
+struct T3 { int v; T3(int x) : v(x) {} };
 struct Base {
   Base(int a) throw();
   virtual ~Base() throw() {}
@@ -16,7 +21,7 @@ struct CollidableModel : public Base {
   int m_7c;
   unsigned char m_80;
   unsigned char m_81;
-  CollidableModel(int a) : Base(a), m_78(3), m_80(1), m_81(0) {}
+  CollidableModel(int a);
 };
 // FUNCTION: 0061a920 ??0CollidableModel@@QAE@H@Z
-CollidableModel* fn(CollidableModel* o, int a) { return new (o) CollidableModel(a); }
+CollidableModel::CollidableModel(int a) : Base(a) { { int& q = m_78; q = 3; } m_78 = 3; m_81 = 0; m_80 = 1; }

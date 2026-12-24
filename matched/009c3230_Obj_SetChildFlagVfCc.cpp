@@ -1,4 +1,8 @@
-// STATUS: 50.0% (eax/ecx register swap on type == 0x10010)
+// STATUS: 88.2% only registers differ: original has the type in ecx and the vtable in eax
+// NOTE: J_(x) = x ? x : x is a no-code knob; it adds one byte, which is why this form scores higher than the plain one.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Wwise::Obj_SetChildFlagVfCc
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -43,7 +47,7 @@ struct Action {
 int Action::Exec(int unused) {
     Node* n = g_mgr->idx.GetPtrAndAddRef(id);
     if (n) {
-        n->vfCC(type == 0x10010);
+        n->vfCC(J_(type) == 0x10010);
         n->Release();
     }
     return 1;

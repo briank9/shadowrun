@@ -1,0 +1,2 @@
+006f6990	100	40	2	/O2 /Gy	improved from 35.3%: MATCH; std::pop_heap for an 8-byte element, saves the last element and calls _Adjust_heap 006f6550. Seconds estimated, compiles counted
+0054d6f0	100	120	140	/O2 /Gy	improved from 63.2%: MATCH; member function that passes this on in ecx to a member function. Seconds estimated, compiles counted

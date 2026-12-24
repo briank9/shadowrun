@@ -1,4 +1,8 @@
-// STATUS: 73.9%
+// STATUS: MATCH
+// FILLER: J_(x) = x ? x : x is a no-code knob; it lets cl use the flags of the compare for the stored value.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct G { char pad[0x178]; bool f178; };
 extern G* g_g;
 namespace sr {
@@ -17,8 +21,7 @@ void srGameType::vf89() {
     f254 += 1;
     if (f254 == 1) {
       G* g = g_g;
-      bool want = (g->f178 == false);
-      if (want) g->f178 = want;
+      if (!(!!g->f178)) g->f178 = (J_(g)->f178 == 0); // FILLER: see the header
     }
   }
 }

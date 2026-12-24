@@ -1,4 +1,5 @@
-// STATUS: 67.2% (from twin 00bccbe0)
+// STATUS: MATCH
+// DOES: [Data] Skips a 0x20-byte header, reads a 32-bit size, then reads that many bytes into the target buffer.
 struct Stream {
     virtual void s0();
     virtual void s1();
@@ -12,8 +13,9 @@ struct Stream {
     unsigned end;
 };
 
+struct Dst { int f0; void* p; };
 // FUNCTION: 00bccba0
-void Stream_WriteBlockAdvance(Stream* s)
+void Stream_Read(Stream* s, int, Dst* d)
 {
     s->pos += 0x20;
     if (s->pos > s->end)
@@ -21,8 +23,6 @@ void Stream_WriteBlockAdvance(Stream* s)
     unsigned n;
     s->ReadRaw(&n, 4);
     if (n > 0) {
-        s->pos += n;
-        if (s->pos > s->end)
-            s->end = s->pos;
+        s->ReadRaw(d->p, n);
     }
 }

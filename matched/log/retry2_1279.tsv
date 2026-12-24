@@ -1,0 +1,2 @@
+00a41bb0	100	80	30	/O2 /Gy	improved from 87.7%: MATCH; compiler barrier after the store of 2. Seconds estimated, compiles counted
+00a704f0	60.0	250	270	/O2 /Gy /EHsc	improved from 23.3%: member function that passes this on in ecx, argument struct with a copy constructor is built in place; one store differs. Seconds estimated, compiles counted

@@ -1,0 +1,3 @@
+00b74d8b	100	30	4	/O1 /Gy	improved from 56.2%: MATCH; table indexed again for each field, as in 00b75505. Seconds estimated, compiles counted
+00bb2f27	100	100	51	/O1 /Gy	improved from 28.1%: MATCH; body of 00bb2e8e is in the file as a static noinline function with the array as last parameter. Seconds estimated, compiles counted
+00bbb660	100	5	0	default	unchanged: already MATCH
