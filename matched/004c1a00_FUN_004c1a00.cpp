@@ -1,4 +1,4 @@
-// STATUS: 98.5% left: register rotation (47 instructions); the compiler barrier in the old version was wrong
+// STATUS: 98.6% improved from 98.5%: the dead Pad block retuned from 33 to 62 deep (symbol count; 30 also works, position does not matter) fixes the squared-length load order in one Normalize; left: register rotation in three Normalize scale blocks (mulsd dest inv vs component), first two terms swapped in r.y/r.z of one quat product, r prefetch/identity load scheduling in the prologue, three [ecx+edx] base/index orders (a pin of r.z in operator* fixes those: draft matched/scratch/hard_1574_pin62.cpp, 98.61%, not installed: filler)
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -118,7 +118,7 @@ inline void Prefetch(const void *p) {
 // FUNCTION: 004c1a00
 void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4 weight(t);
-    { float pq = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(t))))))))))))))))))))))))))))))))); } // dead: symbol-count knob
+    { float pq = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(t)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))); } // FILLER: dead symbol-count knob (62 deep): squared-length load order in one Normalize
     const Quat& idRef = Quat::Identity();
     const char* rbase = src->base;
     const Quat* r = PrefetchChannel((const Quat*)(rbase + src->rot));
