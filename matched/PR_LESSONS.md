@@ -4,6 +4,28 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2621: retry2 1436-1464 (20 batches): 36 matches
+
+- Static initialisers 00ee2xxx: `new (&g) hkTypeInfo(name, finish, cleanup, getVtable())`, where an inline `getVtable()` builds the object locally.
+- A switch in a loop: write the pointer step (`c++; break;`) in each case. With the step in the `for` header, cl merged the two `add esp,8` (00ae0d80).
+- A dead first store still affects registers: `owner(0)` in the member's constructor, then `owner = this`, kept zero in eax and moved -1 to ecx (0076e790).
+- `v = first[i]` through an iterator with `operator+` that copies itself gives the extra `mov edx,esi` base copies. This is what the VS2005 library does (00488d50).
+- For three floats stored together, use an inline `Set(x,y,z)` member. Separate stores or a constructor plus copy gave the wrong order (cl 13.10, 009c2d00).
+- A frame with an unused buffer and no cookie: /GS- and an int array with one compiled-away use (006a1cb0).
+- A global defined in the file (`static int g`) instead of `extern` lets cl move its access above the vtable store (00a4fb10).
+- For Havok constructors, use small member structs with inline constructors and an initializer list. Most needed no more than 6 variants.
+
+## PR 2620: Follow-ups on five near-misses: 5 matches
+
+- If the original loads two fields before storing the first one to a local whose address is taken, put `__restrict` on the source pointer. It allows the reordering and also gave the right registers (0074d5d0).
+- `addsd` order: `{ T* th = this; th->f = x + th->f; }` flips the operands and turns `cvtpd2ps` into `cvtsd2ss`. Rewriting the sum itself did not do this (008642e0).
+- `lea [a+b]` order follows which variable the compiler sees first. A dead `unsigned n = 0;` at the top of the function flips it. Declaring `n` there without a value does nothing (00756c20).
+- The barrier knob on two variables together: on `ph` alone it moved the wrong register, on `proxy` and `ph` it matched (009438d0).
+- A barrier stops the compiler keeping member values across it. Copy those members to locals first (`float iv = play.interval;`), and put the knob in a branch that ends soon. That took 004c8f80 from 11 to 97.
+- `x ? x : x` on the operand of the floating-point add or on the count fixed the last one-position swaps in 004c8f80.
+- When the original tests the count in a register before the loop but in memory at the end, write `int n = count; if (n > 0) do { ... } while (++i < count);` (004c8f80).
+- `/fp:fast` and `/fp:strict` did not help the x87 product order in 00b061f0 or 00b40f60.
+
 ## PR 2619: retry2 1394 and 1494-1515 (19 batches): 34 matches, 2 improved
 
 - ebx/edi swapped in a string search loop: do not reach for knobs. The cause was the inline compare. `if (!a) { if (!b) return false; return true; }` on separate paths fixed three functions (00477350, 00493aa0, 0057bc50).
