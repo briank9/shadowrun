@@ -1,0 +1,1 @@
+00636250	98.7	-	393	/O2 /Gy /EHsc /arch:SSE2	unchanged: reload into esi, original ebx. Without the volatile read (delete player; on the const local) all else fits but the reload comes after Remove (92.6)

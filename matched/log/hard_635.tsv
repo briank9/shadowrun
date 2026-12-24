@@ -1,0 +1,1 @@
+008b0b20	100.0	-	267	/O2 /Gy /EHsc /arch:SSE2	improved from 99.2%: MATCH; the inlined operator= of the handle gives the order of push and lea, and a late use of this (filler, marked) after it keeps the vtable address of ErrorLog in ebp; constcheck and refcheck clean

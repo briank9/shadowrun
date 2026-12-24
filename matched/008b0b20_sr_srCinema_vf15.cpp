@@ -1,4 +1,8 @@
-// STATUS: 99.2% second AssignNodeRef still push eax before lea ecx; inline operator= there fixes the order but loses the ErrorLog vtable hoist into ebp (constant 2 hoisted instead)
+// STATUS: MATCH
+// FILLER: one spot (equal-armed branch on this in Load2); about 250 variants of Load1, Load2 and their callers gave no match without it.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // DOES: [Game] Runs the base cinema handler, marks the cinema inactive, copies the state of an existing cinema object if there is one, and loads an object from each of two stored resource ids that is set (the second replaces the first). When the game calls it is unknown.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
@@ -58,13 +62,7 @@ struct NodeHandle {
     unsigned h;
     void AssignNodeRef(Node* result);
     __forceinline NodeHandle& operator=(Node* n) { AssignNodeRef(n); return *this; }
-    __forceinline void Set(Node* n) { AssignNodeRef(n); }
-    inline void SetI(Node* n) { AssignNodeRef(n); }
 };
-__forceinline void SetH(NodeHandle* h, Node* n) { h->AssignNodeRef(n); }
-__forceinline void SetH2(Node* n, NodeHandle* h) { h->AssignNodeRef(n); }
-__forceinline void SetH3(NodeHandle& h, Node* n) { h.AssignNodeRef(n); }
-__forceinline Node* Create(IoResource* r, ErrorLog* l) { return Serial_CreateObjectFromClass(r, l, 4, g_classInfo); }
 namespace gaia {
 struct gaiaCinema {
     char pad0[0x88];
@@ -87,7 +85,9 @@ struct srCinema : gaia::gaiaCinema {
     __forceinline void Load2(unsigned __int64& id) {
         ErrorLog log;
         IoResource resource(&id, 1, 1);
-        handle.AssignNodeRef(Serial_CreateObjectFromClass(&resource, &log, 4, g_classInfo));
+handle = Serial_CreateObjectFromClass(&resource, &log, 4, g_classInfo);
+        // FILLER: keeps the vtable address of ErrorLog in ebp
+        if ((int)(this) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
     }
     void vf15();
 };

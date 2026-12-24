@@ -1,0 +1,1 @@
+00611860	99.3	-	312	/O2 /Gy /EHsc /arch:SSE2	unchanged: base and index order in five addresses; tried operator[], getters, pointers to the element, byte offsets, a dead local, loop forms and an inlined search function; RTM compiler gives the same

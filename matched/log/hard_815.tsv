@@ -1,0 +1,1 @@
+009ab6a0	96.9	-	182	C:/Program Files/Git/O2 /Gy	unchanged: the return 2 block still falls into the shared epilogue, the original has its own copy after it; tried goto, switch, nested ifs, inline helpers and the rest of the function inside the last branch

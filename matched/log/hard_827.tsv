@@ -1,0 +1,1 @@
+00a107d0	97.5	-	422	/O2 /Gy /arch:SSE	unchanged: the sample stays in xmm1 and 2^-31 in xmm2 (original xmm0, xmm1); tried compound and plain products, by-value and reference helpers, member read after ProcessEnv, division in place of the constant, loop forms

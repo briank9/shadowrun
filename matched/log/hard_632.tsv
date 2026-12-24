@@ -1,0 +1,1 @@
+00659e80	99.3	-	490	/O2 /Gy /EHsc /arch:SSE2	unchanged: q.a is copied through ecx, original edx; tried constructor, base class and pair copy forms. A by-value conn plus a named Pair reference replaces Tn(conn) at the same score
