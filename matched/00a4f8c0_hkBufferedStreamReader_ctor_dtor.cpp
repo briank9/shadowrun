@@ -1,6 +1,7 @@
-// STATUS: 87.6%
+// STATUS: MATCH
 // FUNCTION: 0x00a4f8c0
 // FLAGS: /O2 /Gy
+// NOTE: the -1 fields are set twice; the first stores are removed by cl but load -1 before the zero.
 extern "C" {
     unsigned long g_tls_a4f8c0;
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
@@ -36,10 +37,11 @@ hkBufferedStreamReader::hkBufferedStreamReader(Ref_a4f8c0* s, int bufSize)
     : m_stream(s) {
     Mem_a4f8c0* m = (Mem_a4f8c0*)TlsGetValue(g_tls_a4f8c0);
     m_buf = m->alloc(0x40, bufSize, 0x18);
-    m_cur = 0;
-    m_end = 0;
-    m_cap = bufSize;
     m_20 = -1;
-    m_1c = -1;
+    m_cur = 0;
+    m_1c = 0;
+    m_cap = bufSize;
+    { int& q = m_20; q = -1; }
+    { int& q = m_end; q = -1; }
     m_stream->addReference();
 }

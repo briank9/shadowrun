@@ -1,4 +1,4 @@
-// STATUS: 47.0% (from twin 009b3c10)
+// STATUS: MATCH
 // FUNCTION: 009b3ba0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -8,14 +8,13 @@ struct ActionParams {
     int f4;
     int f8;
     int fc;
-    int f10;
-    unsigned char f14;
+    unsigned char f10;
+    unsigned char f11;
 };
 
 struct ChildNode {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual int Execute(ActionParams& rParams);
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual int Execute(ActionParams& rParams);
 };
 
 struct Entry {
@@ -46,17 +45,15 @@ struct Node {
 
 int Node::ExecuteAction(ActionParams& rParams) {
     int eResult = 1;
-    if (rParams.f8 == 0) {
+    if (rParams.f11) {
         bool bPause = false;
         if (rParams.f0 == 2) bPause = true;
         StopAll(bPause);
     }
-    rParams.f14 = 1;
+    rParams.f10 = 1;
     for (Map::Iterator it = m_map.Begin(); it != m_map.End(); ++it) {
-        if (!IsExcluded(it.pItem->key, rParams.f4)) {
-            eResult = it.pItem->pNode->Execute(rParams);
-            if (eResult != 1) break;
-        }
+        eResult = it.pItem->pNode->Execute(rParams);
+        if (eResult != 1) break;
     }
     return eResult;
 }

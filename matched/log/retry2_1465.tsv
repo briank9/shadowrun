@@ -1,0 +1,2 @@
+00667f30	100	200	216	/O2 /Gy	improved from 37.4%: MATCH; the identifier is set in its own constructor and again by the node constructor (dead stores), first node sets the high word last. Seconds estimated, compiles counted
+00a4f8c0	100	400	393	/O2 /Gy	improved from 87.6%: MATCH; field values corrected (+0x14 is 0, +0x18 the size, +0x1c and +0x20 are -1) and a dead first store of -1. Seconds estimated, compiles counted

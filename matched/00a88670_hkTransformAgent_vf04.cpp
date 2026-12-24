@@ -1,47 +1,38 @@
-// STATUS: PARTIAL (26.5%)
-// FLAGS: /O2 /Oy /Gy /GS-
-struct __declspec(align(16)) hkTransform {
-    float data[16];
-    void __thiscall setMul(const hkTransform* a, const void* b);
+// STATUS: MATCH
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Combines the transform shape's own transform with the body's and passes the wrapped body on to the child collision agent.
+struct hkpShape { char pad0[0x0c]; int m_type; int getType() const { return m_type; } };
+struct hkTransform { float m[16]; };
+struct __declspec(align(16)) hkT16 { float m[16]; void setMul(const void* a, const hkTransform* b); };
+struct __declspec(align(16)) hkMotionState {
+    int data[48];
+    hkMotionState(const hkMotionState& m);               // 0x00a88c20
+    void setMul(const void* a, const hkTransform* b);     // 0x00b3cf00
 };
-
-struct hkShape {
-    char pad[0x14];
-    void* inner;
-    char pad2[0x18];
-    char transform[16];
+struct hkpCdBody {
+    const hkpShape* m_shape; unsigned m_shapeKey; const void* m_motion; const hkpCdBody* m_parent;
+    __forceinline hkpCdBody(const hkpCdBody* parent, const hkMotionState* ms) { m_parent = parent; m_motion = ms; }
+    __forceinline hkpCdBody(const hkpCdBody* parent, const void* ms) { m_parent = parent; m_motion = ms; }
+    __forceinline const hkpCdBody* getParent() const { return m_parent; }
+    __forceinline hkpCdBody(const hkpCdBody* parent, const hkMotionState* ms, const hkpShape* s, unsigned k) { m_shape = s; m_parent = parent; m_motion = ms; m_shapeKey = k; }
+    __forceinline void setShape(const hkpShape* s, unsigned key) { m_shapeKey = key; m_shape = s; }
 };
-
-struct hkCdBody {
-    hkShape* m_shape;
-    unsigned int m_shapeKey;
-    const void* m_motion;
-    const hkCdBody* m_parent;
+struct hkpCollisionInput;
+struct hkpTransformShape { char pad0[0x14]; hkpShape* m_childShape; char pad18[0x18]; hkTransform m_transform; };
+struct hkpCollisionAgent {
+    virtual void s0(const hkpCdBody& a, const hkpCdBody& bodyB, const hkpCollisionInput& input, void* output, void* sink);
+    virtual void s1(const hkpCdBody& a, const hkpCdBody& bodyB, const hkpCollisionInput& input, void* output, void* sink);
+    virtual void s2(const hkpCdBody& a, const hkpCdBody& bodyB, const hkpCollisionInput& input, void* output, void* sink);
+    virtual void s3(const hkpCdBody& a, const hkpCdBody& bodyB, const hkpCollisionInput& input, void* output, void* sink);
+    virtual void s4(const hkpCdBody& a, const hkpCdBody& bodyB, const hkpCollisionInput& input, void* output, void* sink);
 };
-
-struct ChildAgent {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10(const hkCdBody* a, void* b, void* c, void* d, void* e);
-};
-
-struct hkTransformAgent {
-    char pad[0xc];
-    ChildAgent* m_childAgent;
-    void vf04(const hkCdBody* bodyA, void* p2, void* p3, void* p4, void* p5);
-};
-
+struct hkpTransformAgent { char pad0[0xc]; hkpCollisionAgent* m_childAgent; void vf04(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, void* output, void* sink); };
 // FUNCTION: 00a88670
-void hkTransformAgent::vf04(const hkCdBody* bodyA, void* p2, void* p3, void* p4, void* p5)
+void hkpTransformAgent::vf04(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, void* output, void* sink)
 {
-    hkTransform t;
-    t.setMul((const hkTransform*)bodyA->m_motion, &bodyA->m_shape->transform);
-    hkCdBody local;
-    local.m_shape = (hkShape*)bodyA->m_shape->inner;
-    local.m_shapeKey = bodyA->m_shapeKey;
-    local.m_motion = &t;
-    local.m_parent = bodyA;
-    m_childAgent->vf10(&local, p2, p3, p4, p5);
+    const hkpTransformShape* ts = (const hkpTransformShape*)bodyA.m_shape;
+    hkT16 t;
+    t.setMul(bodyA.m_motion, &ts->m_transform);
+    hkpCdBody newA(&bodyA, &t); newA.setShape(ts->m_childShape, newA.getParent()->m_shapeKey);
+    m_childAgent->s4(newA, bodyB, input, output, sink);
 }

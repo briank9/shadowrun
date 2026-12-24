@@ -1,16 +1,19 @@
-// STATUS: 28.7% (from twin 00a99260)
-// FUNCTION: 00a98e10
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /MT
-extern char g_fca2e4[];
+extern char g_a[]; extern char g_b[];
 struct hkObjA9 {
     int pad0;
     int pad1;
     hkObjA9(void* p, void* info);
-    unsigned short* get(int idx);
+    int* get(int idx);
+    int getX();
 };
-void __cdecl Havok_FUN_00a98e10(void* src, void* dst) {
-    hkObjA9 b(dst, g_fca2e4);
-    hkObjA9 a(src, g_fca2e4);
-    unsigned short v = *a.get(0);
-    *b.get(0) = (unsigned short)((signed char)(v & 0x10)) >> 4;
+struct Track { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int v, int x); };
+// FUNCTION: 00a98e10
+void __cdecl Havok_FUN_00a98e10(void* src, void* dst, Track* t) {
+    hkObjA9 b(dst, g_b);
+    hkObjA9 a(src, g_a);
+    int v = *a.get(0);
+    *b.get(0) = v;
+    t->v4(v, b.getX());
 }

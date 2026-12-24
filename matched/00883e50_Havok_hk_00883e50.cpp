@@ -1,8 +1,9 @@
-// STATUS: 98.0% copied from near-twin 00bd6550, which matches
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
-typedef std::map<unsigned short, int> Map;
+struct V16 { int a, b, c, d; };
+typedef std::map<unsigned short, V16> Map;
 typedef Map::iterator (Map::*Find)(const unsigned short &);
 
 // FUNCTION: 00883e50

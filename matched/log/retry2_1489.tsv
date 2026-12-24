@@ -1,0 +1,1 @@
+0053acb0	100	120	63	/O2 /Gy /arch:SSE2	improved from 20.9%: MATCH; the first 48 bytes are copied as one struct (16-byte pieces also match, 8-byte pieces do not), the six floats one by one. Seconds estimated, compiles counted

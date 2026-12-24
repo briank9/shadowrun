@@ -1,8 +1,11 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a51ce0
-// STATUS: PARTIAL
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Computes the bounding box of a sphere shape.
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
+    float x, y, z, w; __forceinline void setAll(float a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
 };
 
 struct hkTransform {
@@ -22,13 +25,7 @@ struct hkSphereShape {
 };
 
 void hkSphereShape::vf06(const hkTransform& t, float tolerance, hkAabb& out) const {
-    float r = m_radius + tolerance;
-    out.m_min.x = t.m_translation.x - r;
-    out.m_min.y = t.m_translation.y - r;
-    out.m_min.z = t.m_translation.z - r;
-    out.m_min.w = t.m_translation.w - r;
-    out.m_max.x = t.m_translation.x + r;
-    out.m_max.y = t.m_translation.y + r;
-    out.m_max.z = t.m_translation.z + r;
-    out.m_max.w = t.m_translation.w + r;
+    hkVector4 r; r.setAll(m_radius + tolerance);
+    out.m_min.setSub4(t.m_translation, r);
+    out.m_max.setAdd4(t.m_translation, r);
 }

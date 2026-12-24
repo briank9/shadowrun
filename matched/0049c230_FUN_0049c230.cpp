@@ -1,25 +1,26 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: __declspec(noalias) on the iterator constructor and on get() only tells cl that the owner pointer does not change; it adds no code.
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
-struct Val { int get(); };
+struct Val { __declspec(noalias) int get(); };
 struct Node {
     char pad[0x18];
     Val val;
 };
+struct Lock { char cs[0x18]; long count; void Leave() { InterlockedDecrement(&count); LeaveCriticalSection(cs); } };
 struct Owner {
     int pad;
     Node* head;
     int pad2;
-    char cs[0x18];
-    long count;
+    Lock lock;
 };
 struct Iter {
     Owner* owner;
     Node* node;
-    Iter(Owner* o, int key);
+    __declspec(noalias) Iter(Owner* o, int key);
     ~Iter() {
-        LeaveCriticalSection(owner->cs);
-        InterlockedDecrement(&owner->count);
+        owner->lock.Leave();
     }
 };
 extern Owner* g_mgr;

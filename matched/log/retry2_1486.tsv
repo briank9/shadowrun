@@ -1,0 +1,1 @@
+00a552a0	100	60	24	/O2 /Oy /Gy	improved from 68.6%: MATCH; hkBool returned by value from one ?: expression, and the second test is d > row[mode]. Seconds estimated, compiles counted

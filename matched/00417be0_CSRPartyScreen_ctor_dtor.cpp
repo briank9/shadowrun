@@ -1,5 +1,6 @@
-// STATUS: 94%
+// STATUS: MATCH
 // FUNCTION: 00417be0
+// NOTE: a flag is also set in the base constructor and some fields are set through a local reference; both add no code, they only fix the store order.
 extern void* g_vftable_Member;
 struct Pair {
     int x, y;
@@ -16,9 +17,9 @@ struct ControlBase {
     int i;
     bool enabled;
     ControlBase() : a(0), b(0), c(0), d(0), e(0), f(0), g(0), h(0) {
-        count = 0;
+        { int& q = count; q = 0; }
         active = false;
-        first = false;
+        { bool& q = first; q = false; }
         second = false;
         i = 0;
         enabled = false;
@@ -38,14 +39,14 @@ struct CSRPartyScreen : ControlBase {
 };
 
 CSRPartyScreen::CSRPartyScreen() {
-    first = true;
+    { bool& q = first; q = true; }
     j = 0;
     k = 0;
     l = 0;
-    member.value = 0;
+    { int& q = member.value; q = 0; }
     member.vptr = &g_vftable_Member;
     m = 0;
-    n = 0;
+    { int& q = n; q = 0; }
     o = 0;
     p = 0;
     ready = false;

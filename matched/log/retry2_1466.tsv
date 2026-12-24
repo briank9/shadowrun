@@ -1,0 +1,2 @@
+00990710	100	40	4	/O2 /Gy (cl 13.10)	improved from 23.5%: MATCH; list iterator {item, previous} from BeginEx() and RemoveItem, both calls are member functions. Seconds estimated, compiles counted
+00a3fcd0	100	400	261	/O2 /Gy	improved from 50.0%: MATCH; body of 00a40570 visible and n = J_(n) * idx. Seconds estimated, compiles counted

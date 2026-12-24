@@ -1,4 +1,4 @@
-// STATUS: 60.6% MSVC folds page pointer into add and offsets the remaining list walk
+// STATUS: 84.5% loop end differs: the original jumps back to the shared je, ours has an extra jne
 // FLAGS: /O1 /Gy
 struct Node {
     void* value;
@@ -7,32 +7,29 @@ struct Node {
     unsigned key;
 };
 struct Entry {
-    unsigned short generation, flags;
+    unsigned short generation; unsigned char b2, b3;
     Node* head;
     unsigned reserved;
 };
 extern Entry* pages[];
 extern unsigned capacity;
 
+static __forceinline Node* Lookup(unsigned k) {
+  Node* n = 0;
+  if (k != 0) {
+    unsigned idx = k & 0xffff;
+    if (idx < capacity) {
+      if ((pages[idx >> 9][idx & 511].b2 & 1) && pages[idx >> 9][idx & 511].generation == (unsigned short)(k >> 16))
+        n = pages[idx >> 9][idx & 511].head;
+    }
+  }
+  return n;
+}
 // FUNCTION: 00b75b31
 void* __stdcall Lookup_FindByValue(unsigned handle, unsigned key) {
-    if (!key)
-        return 0;
-    Node* head = 0;
-    if (handle) {
-        unsigned index = handle & 0xffff;
-        if (index < capacity) {
-            Entry& e = pages[index >> 9][index & 511];
-            if ((e.flags & 1) && e.generation == (handle >> 16))
-                head = e.head;
-        }
-    }
-    Node* p = head;
-    for (;;) {
-        if (!p)
-            return 0;
-        if (p->key == key)
-            return p->value;
-        p = p->next;
-    }
+    if (!key) return 0;
+    Node* p = Lookup(handle);
+    while (p != 0) { if (p->key == key) break; p = p->next; }
+    if (!p) return 0;
+    return p->value;
 }

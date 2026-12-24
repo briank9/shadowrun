@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (68.6%)
+// STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
 struct Vec3 {
     float x, y, z;
@@ -10,10 +10,11 @@ struct Row {
 
 extern Row g_table[];
 
+struct hkBool { char m_bool; hkBool(bool b) { m_bool = b; } };
 // FUNCTION: 00a552a0
-void __cdecl check_dot(bool* out, int mode, const Vec3* a, const Vec3* b, int idx)
+hkBool __cdecl check_dot(int mode, const Vec3* a, const Vec3* b, int idx)
 {
     float d = a->y * b->y + a->x * b->x + a->z * b->z;
     const float* row = g_table[idx].v;
-    *out = (mode == 0) ? (d < row[0]) : (d <= row[mode]);
+    return mode == 0 ? d < row[0] : d > row[mode];
 }
