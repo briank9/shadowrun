@@ -1,4 +1,6 @@
 // STATUS: MATCH (family_3: owner read through a join `o ? o : o` takes it out of the eax/ecx/edx round robin, shifting the later vcall/lea registers by one)
+// DOES: [Objects] Starts to load what an object needs and lets the world wait for it.
+// NAME: Adept::Entity::StartLoading
 struct RefObj { int f0; int f4; };
 struct Ref {
   RefObj* p;

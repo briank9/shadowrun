@@ -1,4 +1,6 @@
 // STATUS: MATCH (built with tools/match/ltcg.py: the original is LTCG; Lookup is defined here so the register use of the callee is known)
+// DOES: [Game modes] Goes on to the next state of the round.
+// NAME: Adept::GameTypeRounds::GoToNextState
 int __stdcall Lookup_MapEnumToCode(int x) {
   switch (x) {
   case 0: return 1;

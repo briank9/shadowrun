@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates an empty cut scene.
+// NAME: Adept::Cinema::Cinema
 // Members decided from the original FuncInfo unwind map (funclets dtor this+0xc, this+0x10); list at 0x18 wrapped with an index.
 #include <list>
 namespace Adept {

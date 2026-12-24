@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Objects] Puts an object into its starting state and enters it in the world with its team.
+// NAME: Adept::Entity::Activate
 namespace Adept {
 struct Mgr;
 extern Mgr* g_mgr_1279074;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the distance between two objects.
+// NAME: Adept::Entity::DistanceTo
 #include <math.h>
 struct Vec3 {
   float x, y, z;

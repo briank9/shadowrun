@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an empty record about where a part of an object is placed, in the given heap.
+// NAME: Adept::ComponentPlacement::Create
 void* operator new(unsigned, void* heap);
 void operator delete(void*, void* heap);
 extern void* g_channelDataTypeB;

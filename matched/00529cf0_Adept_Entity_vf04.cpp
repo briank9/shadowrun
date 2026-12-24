@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Takes an object out of its map cell and out of the world.
+// NAME: Adept::Entity::Shutdown
 // Adept::Entity::vf04: notifies the owner chain, the parent and the global listener.
 struct Target;
 struct Handle {

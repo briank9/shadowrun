@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the list of rooms of an AI map.
+// NAME: Adept::AI_RoomPop::Load
 // Adept::AI_RoomPop::vf01: base load with the index looked up in the global table, then (record count <= 0)
 // reads a count, resizes the object-pointer array and creates that many child objects into it.
 struct AllocDesc { int x; };

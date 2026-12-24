@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes the starting data of an object that is made from given settings.
+// NAME: Adept::Entity::Model::WriteStartData
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();

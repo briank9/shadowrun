@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates an empty group of level objects.
+// NAME: Adept::Population::Population
 // Adept::Population ctor: base(a) (0x46e410), three lists at +0xc/+0x1c/+0x2c (inline ctor, Buynode 0x46c750),
 // two 8-byte values at +0x40/+0x48 zeroed then set from a global, ref-counted string at +0x50.
 struct Base {

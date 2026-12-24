@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Ends a cut scene when it is over and tells the mission.
+// NAME: Adept::Cinema::Update
 struct Mgr {
   void Finish(struct Cinema* c);
 };

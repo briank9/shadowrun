@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the record of a data file: package ids and sizes for each language.
+// NAME: Adept::FData::Save
 // ported from sister vf02 serializers (e.g. 00832740): the size-word writer is the BASE class vf02 (thiscall), not a stdcall
 struct Archive {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

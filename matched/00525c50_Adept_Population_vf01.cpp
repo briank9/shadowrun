@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a group of level objects from two files: those that are always loaded and those only for a new game.
+// NAME: Adept::Population::Load
 #define _SECURE_SCL 0
 #include <list>
 struct Stream {

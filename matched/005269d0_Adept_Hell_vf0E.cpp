@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Adds a drawn thing to the map cell named Hell and switches it on or off like the cell.
+// NAME: Adept::Hell::AddChild
 // Adept::Hell::vf0E: under the object lock, appends the target's handle to the owned handle list (std::list
 // push_back) and gives the target this owner's handle; then refreshes the target's mesh and switches its
 // mode (vf6C / vf68) when the stored mode (+0x10c) differs from the mesh's 0x30 flag bits.

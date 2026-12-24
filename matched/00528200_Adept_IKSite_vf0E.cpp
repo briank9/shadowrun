@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets how strongly a hand or foot is pulled to its target and notes whether the pull grows or fades.
+// NAME: Adept::IKSite::SetWeight
 namespace Adept {
 
 struct IKSite {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Destroys a group of level objects.
+// NAME: Adept::Population::~Population
 // Adept::Population::ctor_dtor: destructor. Body clears the two lists at +0xc/+0x1c; members (+0x50 ref-counted
 // string, +0x2c/+0x1c/+0xc lists) are destroyed, then the out-of-line base destructor runs.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Adds an object to a cut scene.
+// NAME: Adept::Cinema::AddObject
 // Adept::Cinema::vf10: push_back the object's id (0 for null) onto the VS2005 std::list at +0x18.
 struct Node { Node* _Next; Node* _Prev; int _Myval; };
 struct List {

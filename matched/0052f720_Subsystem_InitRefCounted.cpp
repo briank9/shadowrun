@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Starts the DirectX part of the engine for its first user and counts the users.
+// NAME: DirectXLibrary_AddUser
 extern unsigned refs;
 extern unsigned __int64 first, second, third;
 extern int state;

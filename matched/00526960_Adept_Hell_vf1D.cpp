@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws everything in the map cell named Hell.
+// NAME: Adept::Hell::Draw
 namespace Adept {
 struct Sector;
 struct Visitor { void visit(Sector*, int); };

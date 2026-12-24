@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves where a part of an object is placed.
+// NAME: Adept::ComponentPlacement::Save
 struct Archive {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();

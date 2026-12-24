@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink Avs_wsi; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves entries with a shared text and a number to a later place in memory, starting with the last one.
+// NAME: NamedEntry_MoveBackward_0052c9f0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

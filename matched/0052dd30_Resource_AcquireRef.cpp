@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Opens a data file in the present language and counts its users.
+// NAME: Adept::FData::Open
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

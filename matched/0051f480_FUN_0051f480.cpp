@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Copies an entry of the map list of a game type.
+// NAME: Adept::GameTypeMapReference::CopyFrom
 // FUNCTION: 0x0051f480
 void* __cdecl operator new[](unsigned int size, void* tag); // 0x4010e1
 

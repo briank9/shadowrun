@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Checks whether an object belongs directly to the world and not to a sector of the map.
+// NAME: Adept::Entity::IsLoose
 struct Obj;
 struct Mgr { char pad_0[0x98]; unsigned h; };
 extern Mgr* g_12790c4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH current offset named first (`int cur = pos - base; int len = cur - start - 8;`)
+// DOES: [Objects] Creates a part of an object from its settings.
+// NAME: Component_CreateFromModel
 struct DynamicStream {
     virtual void v0();
     virtual void v1();

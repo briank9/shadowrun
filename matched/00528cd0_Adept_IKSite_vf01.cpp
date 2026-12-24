@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a point to which a hand or foot is pulled.
+// NAME: Adept::IKSite::Load
 // Adept::IKSite::vf01: two chained table lookups (empty helpers in a dead arg slot: key in the first table, the
 // result in the second), then base vf01 with (stream, index, info).
 extern int g_table1;                                   // DAT_0127940c

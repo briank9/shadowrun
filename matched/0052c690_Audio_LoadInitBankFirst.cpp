@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads all sound banks of a list, the one named init.bnk first.
+// NAME: Adept::FDataAggregate::LoadBanks
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct BankEntry { const wchar_t* name; int flags; };

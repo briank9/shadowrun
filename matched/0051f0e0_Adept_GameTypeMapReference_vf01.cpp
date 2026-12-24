@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Loads an entry of the map list of a game type.
+// NAME: Adept::GameTypeMapReference::Load
 struct Table;
 extern Table* DAT_012793d8;
 

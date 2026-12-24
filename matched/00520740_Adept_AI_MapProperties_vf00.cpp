@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the AI settings of a map and frees them when asked to.
+// NAME: Adept::AI_MapProperties::DeletingDestructor
 // Adept::AI_MapProperties::vf00: scalar deleting destructor. The vptr store comes first; then the members are destroyed
 // in reverse order: the pointer member at +0x0c frees itself (game heap), then the Handle base releases its slot
 // (thiscall member); finally this is freed if flag bit 0 is set.

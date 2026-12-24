@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads an object of the level from a stream and creates it with the second create function of its class; reports errors to the log.
+// NAME: Entity_CreateUnfinishedFromStream
 struct Ctx { char pad_0[0xc]; int errors; };       // +0xc
 void __cdecl Debug_SetByteFormatted(Ctx* ctx, const wchar_t* fmt, ...);   // 0x48f100
 

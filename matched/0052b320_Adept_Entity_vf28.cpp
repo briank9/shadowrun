@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the map sector in which an object stands, or a given one when there is none.
+// NAME: Adept::Entity::FindSector
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

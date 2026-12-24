@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the squared distance between two objects, on request without height.
+// NAME: Adept::Entity::DistanceSquaredTo
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
   float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads a yes or no value from a shader effect; reports false when the value is of another type.
+// NAME: ShaderEffect_GetBool
 struct Description {
     int pad[2];
     int category, type;

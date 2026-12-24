@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the settings of an object when asked for the name "m" or "model".
+// NAME: Adept::Entity::GetReferenceByName
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

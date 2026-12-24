@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Per-frame update of all running cut scenes.
+// NAME: Adept::Mission::UpdateCinemas
 struct Cache;
 struct Target {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

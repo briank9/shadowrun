@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Turns the Direct3D number of a vertex value type into the number that the engine uses.
+// NAME: VertexType_FromDirect3D
 // FUNCTION: 00530710
 void Map_EnumToCode(int* out, int v) {
   switch (v) {

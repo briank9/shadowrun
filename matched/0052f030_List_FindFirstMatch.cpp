@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the description of a value by its number in a class or in the classes it is derived from.
+// NAME: EntityClassData_FindValue
 struct Sub {
   int x;
   int FindByIdBits(unsigned int id);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Takes the model of an object out of the map cell named Hell.
+// NAME: Adept::Hell::RemoveObject
 struct Obj;
 struct Thing { char pad_0[0x60]; unsigned h; };
 struct VB {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [AI] Creates an empty list of rooms of an AI map in the given heap.
+// NAME: Adept::AI_RoomPop::Create
 // Factory: allocate 0x14 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (2 member store(s) around the vptr store).
 extern int g_ctorArg;

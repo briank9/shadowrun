@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns a time of the match by its number, such as the time left or the time since the start.
+// NAME: Adept::GameTypeRounds::GetTimeValue
 namespace Adept {
 struct GameType {
     struct Dispatch {

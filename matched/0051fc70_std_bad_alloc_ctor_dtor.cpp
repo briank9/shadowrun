@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes a copy of a 4-byte value in new memory.
+// NAME: DwordValue_Clone
 #include <new>
 
 extern void* g_heap;

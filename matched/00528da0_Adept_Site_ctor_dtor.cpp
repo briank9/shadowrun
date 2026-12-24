@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Destroys a point to which a hand or foot is pulled.
+// NAME: Adept::IKSite::~IKSite
 // Adept::Site::ctor_dtor: destructor: empty virtual dtor; the ref-counted string member at +0x48 releases itself,
 // then the out-of-line base destructor runs.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an object from its settings at a given place.
+// NAME: Entity_CreateFromModel
 struct DynamicStream {
     virtual void v0();
     virtual void v1();

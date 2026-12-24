@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the display of the scores: checks whether the match is over.
+// NAME: Adept::GameTypeRounds::EnterScores
 void Logger_InitGlobal();
 extern unsigned char g_loggerInit;
 struct GameTypeRounds {

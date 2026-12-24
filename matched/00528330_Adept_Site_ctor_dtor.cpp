@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates an attachment point of a model.
+// NAME: Adept::Site::Site
 extern const float g_zeroF;                      // 0xf1b18c
 extern const float g_oneF;                       // 0xf1b190
 extern const wchar_t g_siteName[];               // 0xf0b108

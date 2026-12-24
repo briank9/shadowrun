@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Per-frame update of the match: runs the step of the present state.
+// NAME: Adept::GameTypeRounds::Update
 // Adept::GameTypeRounds::vf13: base vf13, then (if active) dispatch the round phase to its own virtual.
 namespace Adept {
 struct GameType {

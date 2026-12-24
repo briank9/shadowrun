@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Counts a user of the DirectX part of the engine down and closes it after the last one.
+// NAME: DirectXLibrary_ReleaseUser
 extern int g_SubsystemRefCount;
 void Fn_535b40(void);
 void Fn_535ec0(void);

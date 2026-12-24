@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Ends the match and writes it to the log.
+// NAME: Adept::GameTypeRounds::EndMatch
 struct LogObj {
   char pad_0[9];
   char f9;

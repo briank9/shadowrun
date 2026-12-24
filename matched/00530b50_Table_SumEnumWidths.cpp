@@ -1,4 +1,6 @@
 // STATUS: MATCH (defer elements load inside if (count > 0) do-while loop, 116/116B)
+// DOES: [Rendering] Returns the size in bytes of all values of one vertex in a vertex format.
+// NAME: VertexDeclaration_SumSizes
 struct VertexElement {
   unsigned short stream, offset;
   unsigned char type, method, usage, usageIndex;

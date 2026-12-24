@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Destroys a record about where a part of an object is placed.
+// NAME: Adept::ComponentPlacement::~ComponentPlacement
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

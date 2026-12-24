@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates the record that describes a class of objects.
+// NAME: Adept::EntityClassData::EntityClassData
 namespace Adept {
 struct ComponentClassData {
     virtual void vf00();

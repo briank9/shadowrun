@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Creates an empty entry for the map list of a game type.
+// NAME: Adept::GameTypeMapReference::GameTypeMapReference
 struct Base8 {
   int pad_4;
   unsigned field_8;

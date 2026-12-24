@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Adds the model of an object to the map cell named Hell.
+// NAME: Adept::Hell::AddObject
 struct Obj;
 struct Thing { char pad_0[0x60]; unsigned h; };
 struct VB {

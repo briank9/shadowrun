@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a point lies in one of the boxes of the fourth box list of an AI room.
+// NAME: AIRoom_IsPointInBoxesFourth
 #include <math.h>
 extern const float g_two;
 struct Vec3 { float x, y, z; };

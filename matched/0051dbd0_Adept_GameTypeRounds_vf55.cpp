@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] At the end of the game: stops the game type when the time is up.
+// NAME: Adept::GameTypeRounds::StepGameEnd
 struct GameTypeRoundsX {
     virtual void s0();
     virtual void s1();

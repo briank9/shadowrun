@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Reads an 8-bit number from a bit stream into new memory.
+// NAME: BitStream_ReadByteNew
 namespace std {
 class exception {
 public:

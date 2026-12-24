@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Loads a team: number, name and two colours.
+// NAME: Adept::Team::Load
 struct Table;
 extern Table* DAT_012793e0;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Sets the round counter and the times of the match back.
+// NAME: Adept::GameTypeRounds::Reset
 struct GameType {
   char pad_0[0x5b];
   char b5b;

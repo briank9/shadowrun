@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Destroys an object of the level with everything that belongs to it.
+// NAME: Adept::Entity::~Entity
 // Adept::Entity dtor: decrements the global entity count, drains the +0x48 list, calls vf 0xd4 on the object
 // behind handle +0x84 and vf 0x1c on the one behind +0x60, then members (+0x48 list, +0x34 array) and the base.
 struct Obj {

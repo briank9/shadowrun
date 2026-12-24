@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Destroys an entry of the map list of a game type.
+// NAME: Adept::GameTypeMapReference::~GameTypeMapReference
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();   // 0x466680
 extern int DAT_011e86d8;

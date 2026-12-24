@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Takes a cut scene that has ended out of the list of running ones.
+// NAME: Adept::Mission::OnCinemaFinished
 // FUNCTION: 0051bec0
 struct Node {
     char pad_0[0x29];

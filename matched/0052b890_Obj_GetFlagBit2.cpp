@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the third yes or no mark of an object: its own value or the one of its settings.
+// NAME: Adept::Entity::GetSettingBit2
 struct Object { char reserved[0x58]; unsigned flags; };
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];

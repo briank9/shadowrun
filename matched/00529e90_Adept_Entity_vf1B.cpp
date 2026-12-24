@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [Objects] Switches an object off, stops waiting for it and tells its model.
+// NAME: Adept::Entity::SwitchOff
 // Adept::Entity::vf1B: unregister from the manager (twice if owned by the local owner), clear flags 0x30, then
 // tell the parent (resolved through the handle table) if it has flag 0x300 set.
 struct Entity;

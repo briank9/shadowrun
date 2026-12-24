@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the first object of a list that answers to a given number.
+// NAME: HandleList_FindByNumber
 struct Node {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

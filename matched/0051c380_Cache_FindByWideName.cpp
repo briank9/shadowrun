@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds an object in a list by its name.
+// NAME: HandleList_FindByName
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

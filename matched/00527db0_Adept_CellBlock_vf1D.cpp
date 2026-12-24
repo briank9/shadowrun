@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the cells of a grid that lie in the field of view.
+// NAME: Adept::CellBlock::Draw
 struct Vec3 {
     float x, y, z;
     Vec3() {}

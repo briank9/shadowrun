@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads an object of the level: marks, place, state, team and model.
+// NAME: Adept::Entity::Load
 struct Table;
 extern Table* g_entityTable;     // 0x01279618
 struct ClassData;

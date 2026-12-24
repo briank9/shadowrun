@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Saves a game type with rounds: number of rounds and the length of each state.
+// NAME: Adept::GameTypeRounds::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

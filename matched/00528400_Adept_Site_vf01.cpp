@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads an attachment point with its name and place.
+// NAME: Adept::Site::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

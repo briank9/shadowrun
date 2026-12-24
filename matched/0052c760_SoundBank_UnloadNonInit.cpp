@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Unloads all sound banks of a list, the one named init.bnk last.
+// NAME: Adept::FDataAggregate::UnloadBanks
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

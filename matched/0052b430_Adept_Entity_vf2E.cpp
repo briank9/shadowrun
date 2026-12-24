@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Carries out marked changes of the place of an object, such as updating its map sector.
+// NAME: Adept::Entity::ApplyPlacementMarks
 namespace Adept {
 struct Entity;
 struct Object {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink Avs_wsi; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies one entry with a shared text and a number over a range of entries.
+// NAME: NamedEntry_AssignRange_0052cc90
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

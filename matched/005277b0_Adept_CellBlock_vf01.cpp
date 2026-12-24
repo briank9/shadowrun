@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads a grid of map cells.
+// NAME: Adept::CellBlock::Load
 struct Table;
 extern Table* DAT_012793fc;
 extern int DAT_01279210;

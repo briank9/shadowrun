@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, Rvs4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes room for a number of entries in a list of entries with a shared text and a number.
+// NAME: NamedVector_Reserve_0052d430
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

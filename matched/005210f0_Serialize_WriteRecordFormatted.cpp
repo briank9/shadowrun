@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Writes a room of an AI map as lines of text: one point and five lists of boxes.
+// NAME: AIRoom_WriteText
 struct WString { wchar_t* s; };
 
 void FormatWideStringAlloc(WString* dst, const wchar_t* fmt, ...);   // 0x412400

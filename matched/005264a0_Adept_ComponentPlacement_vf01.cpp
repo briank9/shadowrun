@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads where a part of an object is placed and the settings of that part.
+// NAME: Adept::ComponentPlacement::Load
 extern unsigned int DAT_012793f4;
 
 struct Stream {

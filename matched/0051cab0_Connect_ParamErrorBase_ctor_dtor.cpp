@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Camera] Loads all cut scenes of a map.
+// NAME: Adept::Mission::LoadCinemas
 // Connect::ParamErrorBase::ctor_dtor (0x51cab0): for each non-null 64-bit id in the owner's id vector, loads the
 // object with an ErrorLog local and appends its +4 value to the owner's list.
 #define _SECURE_SCL 0

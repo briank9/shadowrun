@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0051e1a0
+// DOES: [Game modes] Start of the pause after a round: writes the end of the round to the log.
+// NAME: Adept::GameTypeRounds::EnterRoundOver
 struct LogObj {
   char pad_0[9];
   char f9;

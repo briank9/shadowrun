@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Moves an object to a new place and updates the map sector in which it stands.
+// NAME: Adept::Entity::MoveTo
 struct Entity;
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

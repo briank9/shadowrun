@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the list of rooms of an AI map.
+// NAME: Adept::AI_RoomPop::Save
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06();

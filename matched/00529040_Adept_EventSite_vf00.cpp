@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Destroys an attachment point for effects and frees it when asked to.
+// NAME: Adept::EventSite::DeletingDestructor
 // Adept::Site::vf00: scalar deleting destructor: empty virtual dtor; the ref-counted string member at +0x48 releases itself,
 // then the out-of-line base destructor; class operator delete frees with the game heap.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

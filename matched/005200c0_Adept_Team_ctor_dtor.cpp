@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Creates an empty team.
+// NAME: Adept::Team::Team
 struct Receiver {
   char pad_4[0x18];
   Receiver(int a);                                  // 0x4f08d0

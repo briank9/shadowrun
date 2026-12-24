@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Enters a new state of the round, such as buy time, running or over.
+// NAME: Adept::GameTypeRounds::EnterState
 // Adept::GameTypeRounds::vf74: stores the state (+0xa8) and dispatches to one virtual per state (jump table);
 // case 5 is written before case 4 (its block comes first).
 namespace Adept {

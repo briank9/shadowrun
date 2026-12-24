@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Switches an object on and starts to load what it still needs.
+// NAME: Adept::Entity::SwitchOn
 namespace Adept {
 struct Entity {
   char pad_0[0x28];

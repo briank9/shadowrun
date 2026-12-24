@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys a grid of map cells.
+// NAME: Adept::CellBlock::~CellBlock
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
 

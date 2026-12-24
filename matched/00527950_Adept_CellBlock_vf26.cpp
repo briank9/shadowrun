@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Moves the viewpoint in a grid of map cells; marked by the developers as out of date.
+// NAME: Adept::CellBlock::MoveViewpoint
 struct Vec3 { float x, y, z; };
 struct Mat3 {
     Vec3 r[3];

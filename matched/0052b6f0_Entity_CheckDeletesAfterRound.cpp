@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Checks whether an object vanishes after a round, and writes this to the log.
+// NAME: Adept::Entity::DeletesAfterRound
 void __cdecl Log_Lock(void);                     // 0x471d60
 void __cdecl Log_Unlock(void);                   // 0x471d80
 

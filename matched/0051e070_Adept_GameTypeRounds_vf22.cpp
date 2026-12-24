@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Ends the match when all rounds have been played.
+// NAME: Adept::GameTypeRounds::CheckMatchWon
 typedef void (__thiscall *VFn1)(void*, int);
 
 namespace Adept {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys the data of a map with its objects and sound banks.
+// NAME: Adept::Mission::~Mission
 // Adept::Mission dtor: clears the global mission pointer, drains the +0x30 list, releases (vf07) every object behind
 // the handle array and the +0x58 handle, unloads the sound bank, then the members (buffers, list, vector, list)
 // and the Component base are destroyed (EH states 5 -> 2 -> 0 -> -1).

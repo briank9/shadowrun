@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Saves a team: number, name and two colours.
+// NAME: Adept::Team::Save
 // ported from sister vf02 serializers (00832740, 0058b550): size-word writer is a base-class thiscall member
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

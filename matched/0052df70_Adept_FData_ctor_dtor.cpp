@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Destroys the record of a data file and closes the file.
+// NAME: Adept::FData::~FData
 // Adept::FData::~FData: EH map = base (0x46dee0), member +0x10 (dtor 0x4e62d0), member +0x18 (dtor 0x4fcc40).
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

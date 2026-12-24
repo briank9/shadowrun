@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the description of an error of DirectInput or of the DirectX network and voice parts.
+// NAME: DirectX_GetInputErrorText
 // DirectInput, DirectPlay and voice HRESULT descriptions. Keep the original trailing spaces.
 static const wchar_t kVoiceBufferTooSmall[] = L"The supplied buffer is not large enough to contain the requested data. ";
 

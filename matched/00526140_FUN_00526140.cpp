@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Objects] Creates an empty record about where a part of an object is placed.
+// NAME: Adept::ComponentPlacement::ComponentPlacement
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 6 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

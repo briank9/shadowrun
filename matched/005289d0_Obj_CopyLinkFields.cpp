@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Fixes an attachment point to a joint.
+// NAME: Adept::Site::SetJoint
 // Obj_CopyLinkFields: thiscall, one stack arg (source struct). If src->link1c4 is null, this->f40 = 0; else this->f40 = link->p4; this->f44 = src->p184.
 struct Inner {
     int p0;

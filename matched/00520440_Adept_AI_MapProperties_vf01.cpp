@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the AI settings of a map: a list of pairs of numbers.
+// NAME: Adept::AI_MapProperties::Load
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

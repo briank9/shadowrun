@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Spawning] Loads a drop zone with its team and place.
+// NAME: Adept::DropZone::Load
 namespace Adept {
 struct Key {
     unsigned value;

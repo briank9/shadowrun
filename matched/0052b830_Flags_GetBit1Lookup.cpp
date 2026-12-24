@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the second yes or no mark of an object: its own value or the one of its settings.
+// NAME: Adept::Entity::GetSettingBit1
 struct Obj {
     char pad[0x58];
     unsigned flags;

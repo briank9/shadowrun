@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an empty part of an object.
+// NAME: Adept::Component::Component
 // Adept::Component ctor: base Receiver(a), a handle reference member (+0x1c, has a dtor -> EH state 1) and two
 // cleared fields, then releases whatever the handle references (InterlockedDecrement on +0xc, Destroy at zero).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

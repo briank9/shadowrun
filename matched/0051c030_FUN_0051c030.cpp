@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 0051c2f0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves 8-byte records to a later place in memory, starting with the last one.
+// NAME: Record8_MoveBackward_0051c030
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

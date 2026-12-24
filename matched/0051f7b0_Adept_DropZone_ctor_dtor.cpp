@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Spawning] Creates an empty drop zone.
+// NAME: Adept::DropZone::DropZone
 extern const float g_zero;
 extern const float g_one;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes an object from the world, puts it on the list of objects to be deleted and tells the object linked to it.
+// NAME: Adept::Entity::Condemn
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

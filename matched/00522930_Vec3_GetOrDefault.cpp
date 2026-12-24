@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the upright box around an AI room and works it out at the first use.
+// NAME: AIRoom_GetBounds
 struct Vec3 {
   float x, y, z;
   Vec3& operator=(const Vec3& other) {

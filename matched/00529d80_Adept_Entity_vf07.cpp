@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Releases an object and removes it from the world first when that has not been done yet.
+// NAME: Adept::Entity::Release
 
 struct EntityMgr {
     virtual void s0();

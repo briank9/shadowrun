@@ -1,4 +1,6 @@
 // STATUS: MATCH (forwarding tail call: int return + one stack arg gives the edx jmp)
+// DOES: [Objects] Checks whether a place may be visible from the map sector of this object.
+// NAME: Adept::Entity::CanSeeSectorAt
 struct Obj;
 struct Obj {
     virtual void d0();

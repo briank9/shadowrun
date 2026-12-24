@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Checks whether a point is within a given distance of an object, on request without height.
+// NAME: Adept::Entity::IsNearPoint
 struct Vec3 {
   float x, y, z;
   Vec3() {}

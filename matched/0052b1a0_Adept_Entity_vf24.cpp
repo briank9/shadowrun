@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Moves the model of an object to a new place and keeps the old position.
+// NAME: Adept::Entity::SetTransform
 // Adept::Entity::vf24: resolves the entity's handle (+0x60), copies its position (+0x40) to +0x78, then hands the
 // argument to it depending on the entity's flag bits (+0x28) and the type of the resolved object.
 struct Vec3 {

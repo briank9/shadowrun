@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets room for a number of entries for an empty list of 8-byte records.
+// NAME: Vector8_AllocateRoom_0051c290
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

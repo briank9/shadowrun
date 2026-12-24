@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Loads the record of a data file: package ids and sizes for each language.
+// NAME: Adept::FData::Load
 struct Table;
 struct Elem;
 extern Table* DAT_01279644;

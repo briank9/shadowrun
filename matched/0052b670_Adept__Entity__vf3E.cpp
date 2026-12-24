@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Gets a text from the object that is linked to this one, or reports that there is none.
+// NAME: Adept::Entity::GetLinkedText
 struct Obj;
 struct Str { void Set(const char* s); };
 struct Obj {

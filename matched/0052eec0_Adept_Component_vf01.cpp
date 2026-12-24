@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads a part of an object and the settings it is made from.
+// NAME: Adept::Component::Load
 extern int g_table;
 struct Finder { int find(int, int); };
 struct Stream {

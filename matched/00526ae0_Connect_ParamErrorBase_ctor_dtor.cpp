@@ -1,4 +1,6 @@
 // STATUS: MATCH (handle lookup through an inline helper taking const unsigned& (index and tag read separately); prev node in a local in push_back)
+// DOES: [Loading] Background job that loads objects from a file and adds them to the list of a map cell.
+// NAME: Adept::CellBlock::LoadObjectsJob
 // FUNCTION: 00526ae0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;

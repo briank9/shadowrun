@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Loads a cut scene with the ids of its object files.
+// NAME: Adept::Cinema::Load
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

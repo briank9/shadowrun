@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Saves a cut scene with the ids of its object files.
+// NAME: Adept::Cinema::Save
 namespace Adept {
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

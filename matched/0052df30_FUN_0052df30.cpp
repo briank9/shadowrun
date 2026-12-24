@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Files] Creates an empty record of a data file that can exist in several languages.
+// NAME: Adept::FData::FData
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 10 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Loads a game type with rounds: number of rounds and the length of each state.
+// NAME: Adept::GameTypeRounds::Load
 struct Table;
 extern Table* DAT_01279350;
 

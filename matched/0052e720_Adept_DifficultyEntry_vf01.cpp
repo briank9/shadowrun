@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Loads an entry of a difficulty level: two numbers and two marks.
+// NAME: Adept::DifficultyEntry::Load
 // Adept::DifficultyEntry::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream +0x0c (8), +0x14 (1), +0x15 (1) through slot 6.
 extern int g_table;                                    // DAT_0127964c

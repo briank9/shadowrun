@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Starts a walk through a group of level objects: all of them or only those for a new game.
+// NAME: Adept::Population::BeginWalk
 // Obj::GetNameRefByMode(out): out = {this+0x2c or this+0x1c (by global mode flag at +0x20), 0}; out->Reclaim(); return out.
 extern char* g_mode_126de9c;   // [0x126de9c]
 

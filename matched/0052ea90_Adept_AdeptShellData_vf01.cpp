@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Loads the basic data of the menus and skips values of old versions.
+// NAME: Adept::AdeptShellData::Load
 // Adept::AdeptShellData::vf01: base load with the index from the global table, then (old versions only) five
 // obsolete 8-byte values read into a scratch local and dropped.
 extern int g_shell_table;                              // DAT_01279650

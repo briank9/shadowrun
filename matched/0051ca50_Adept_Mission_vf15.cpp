@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Starts a cut scene and adds it to the list of running ones.
+// NAME: Adept::Mission::StartCinema
 struct Key { int id; Key(int v) : id(v) {} };
 struct Node { Node* next; Node* prev; int id; };
 struct List {

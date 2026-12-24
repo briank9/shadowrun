@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Closes a data file when its last user is done.
+// NAME: Adept::FData::Close
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 struct Obj { virtual void Release(int del); };
 struct Handle {

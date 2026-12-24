@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Destroys an attachment point that carries a number.
+// NAME: Adept::ScalarSite::~ScalarSite
 // Adept::Site::ctor_dtor: destructor: empty virtual dtor; the ref-counted string member at +0x48 releases itself,
 // then the out-of-line base destructor runs.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

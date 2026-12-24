@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the place and direction of an object.
+// NAME: Adept::Entity::GetTransform
 struct Vec4 {
     float x, y, z, w;
     Vec4(const Vec4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}

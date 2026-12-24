@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the list of rooms of an AI map.
+// NAME: Adept::AI_RoomPop::~AI_RoomPop
 // Adept::AI_RoomPop::~AI_RoomPop: calls vtable slot 7 on every entry of its pointer array, clears and frees the
 // array (member at +0xc), then the base destructor.
 extern void* g_heap;                                   // DAT_011e86d8

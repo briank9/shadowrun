@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the map cell in which the model of an object stands.
+// NAME: Adept::Entity::GetCell
 struct Obj {
   char pad_0[0x10];
   unsigned hParent;

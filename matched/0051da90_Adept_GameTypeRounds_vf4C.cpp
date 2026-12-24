@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the time left in the current state of the round.
+// NAME: Adept::GameTypeRounds::GetTimeLeft
 // Adept::GameTypeRounds::vf4C: remaining time of the current round state.
 #define V5(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d(); virtual void v##n##e();
 struct GameTypeRounds {

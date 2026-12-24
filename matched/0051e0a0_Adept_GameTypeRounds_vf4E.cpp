@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] While the buy time runs: goes on to the round when the time is up.
+// NAME: Adept::GameTypeRounds::StepBuyTime
 // Adept::GameTypeRounds::vf4E: if flags say active, and slot 76 (float) is <= 0, tail-jump to slot 104.
 namespace Adept {
 struct GameTypeRounds {

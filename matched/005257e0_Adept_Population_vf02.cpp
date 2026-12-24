@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Saves a group of level objects in two files: those that are always loaded and those only for a new game.
+// NAME: Adept::Population::Save
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Creates a game type that is played in rounds.
+// NAME: Adept::GameTypeRounds::GameTypeRounds
 struct GameType {
     virtual ~GameType();
     GameType(int);

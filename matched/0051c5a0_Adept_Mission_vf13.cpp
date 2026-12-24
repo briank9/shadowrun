@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Passes a last call on to all running cut scenes and empties their list.
+// NAME: Adept::Mission::ClearCinemas
 struct Node;
 struct VTable {
     void* pad[19];

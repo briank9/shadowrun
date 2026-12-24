@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Tells the world about an object that is still waited for.
+// NAME: Adept::Entity::NotifyWorldIfAwaited
 
 namespace Adept {
 struct Entity;

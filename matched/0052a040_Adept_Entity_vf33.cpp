@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Checks whether another object is within a given distance, on request without height.
+// NAME: Adept::Entity::IsNearEntity
 // Is the other entity within r of this one (flat: ignore height)? The dead ExtUse keeps `a` in stack
 // memory; a by-value inline parameter does that too but moves push esi into the prologue.
 struct Vec3 {

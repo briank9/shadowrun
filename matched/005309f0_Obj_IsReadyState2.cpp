@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads a whole number from a shader effect; reports false when the value is of another type.
+// NAME: ShaderEffect_GetInt
 struct Description {
   int fields[2];
   int flags;

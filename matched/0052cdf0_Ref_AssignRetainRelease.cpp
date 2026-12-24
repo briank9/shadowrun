@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes an entry from a shared text and a number.
+// NAME: NamedEntry_Make_0052cdf0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;

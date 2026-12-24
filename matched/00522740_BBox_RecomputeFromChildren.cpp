@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the upright box around all area boxes of an AI room.
+// NAME: AIRoom_ComputeBounds
 struct Vec3 {
   float x, y, z;
   Vec3() {}

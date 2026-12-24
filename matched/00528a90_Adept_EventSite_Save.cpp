@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an attachment point for effects.
+// NAME: Adept::EventSite::Save
 namespace Adept {
 struct Stream {
     virtual void vf0() = 0;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Loads the data of a map: cut scenes, objects and sound banks.
+// NAME: Adept::Mission::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

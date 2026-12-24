@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Creates an empty entry of a difficulty level.
+// NAME: Adept::DifficultyEntry::Create
 extern int g_0127964c;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);
 inline void* operator new(unsigned int, void* p) throw() { return p; }

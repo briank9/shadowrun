@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads an AI room.
+// NAME: Adept::AI_RoomData::Load
 struct Table;
 extern Table* DAT_012793ec;
 struct Id { unsigned v; Id(const Id& src, Table* t); };   // 0x0048dec0

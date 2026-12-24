@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Ends the present state of the round, such as buy time, running or over.
+// NAME: Adept::GameTypeRounds::LeaveState
 struct GameTypeRounds {
     virtual void v0();
     virtual void v1();

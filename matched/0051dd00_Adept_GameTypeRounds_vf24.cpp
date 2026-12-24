@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Checks whether less than two seconds of the pause after a round are left.
+// NAME: Adept::GameTypeRounds::IsRoundPauseEnding
 extern double g_f11c00;
 
 typedef double (__thiscall *RoundsRetFn)(void*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an object from its settings at a given place and reports errors.
+// NAME: Entity_CreateFromModelChecked
 // Connect::ParamErrorBase::ctor_dtor (0x52b9d0): builds a packet with an error-log local (0x6618-byte ErrorLog,
 // see 0053a000) and breaks into the debugger when errors were logged.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

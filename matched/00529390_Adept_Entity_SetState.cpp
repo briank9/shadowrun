@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Changes the state of an object; entering or leaving state 1 starts a further step.
+// NAME: Adept::Entity::SetState
 namespace Adept {
 struct Entity {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

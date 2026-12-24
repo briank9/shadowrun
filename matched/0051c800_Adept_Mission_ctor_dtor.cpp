@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates the empty data of a map.
+// NAME: Adept::Mission::Mission
 struct Node;
 struct NodeList {
   int alloc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the buy time: writes the start of the round to the log.
+// NAME: Adept::GameTypeRounds::EnterBuyTime
 struct LogObj {
   char pad_0[9];
   char f9;

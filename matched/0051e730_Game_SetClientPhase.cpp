@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Brings the round on a client into the state that the server reports and writes it to the log.
+// NAME: Adept::GameTypeRounds::SetClientState
 struct LogObj {
   char pad_0[9];
   char f9;

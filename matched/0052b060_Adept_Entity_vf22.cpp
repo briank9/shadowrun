@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Takes another object out of the list of an object, together with its model.
+// NAME: Adept::Entity::RemoveEntity
 namespace Adept {
 struct Object;
 struct HandleEntry { Object* object; unsigned tag; };

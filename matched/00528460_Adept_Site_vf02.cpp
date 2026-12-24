@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an attachment point with its name and place.
+// NAME: Adept::Site::Save
 // ported from sister vf02 serializers (e.g. 00832740): the size-word writer is the BASE class vf02 (thiscall), not a stdcall
 // Adept::Site::vf02(stream, obj): WriteSizeWord(stream, obj) (stdcall); if obj->+0xc <= 0 write the string at +0x48
 // and call the stream's virtual slot 7 with (this+0x10, 0x30).

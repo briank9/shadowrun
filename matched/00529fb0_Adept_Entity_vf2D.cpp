@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Puts an object into a map cell and updates the sector it stands in.
+// NAME: Adept::Entity::EnterCell
 namespace Adept {
 struct Entity {
     #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();

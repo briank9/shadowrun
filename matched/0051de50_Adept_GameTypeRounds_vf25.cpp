@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Starts the match and writes it to the log.
+// NAME: Adept::GameTypeRounds::StartMatch
 
 struct LogObj {
   char pad_0[9];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Sets the marks of an object back to their loaded values and enters it in the world again.
+// NAME: Adept::Entity::Restart
 void __stdcall _eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 void StrBuf_Release(void* p) throw();

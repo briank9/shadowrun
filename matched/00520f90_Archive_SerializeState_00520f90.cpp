@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Writes a room of an AI map to a stream: one point and five lists of boxes.
+// NAME: AIRoom_Write
 // Writes a 12-byte header, then five count-prefixed arrays of 0x30-byte records through Stream::Write (slot 7).
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00528460
+// DOES: [Animation] Saves a point to which a hand or foot is pulled.
+// NAME: Adept::IKSite::Save
 // ported from sister vf02 serializers (e.g. 00832740): the size-word writer is the BASE class vf02 (thiscall), not a stdcall
 // Adept::IKSite::vf02(stream, obj): WriteSizeWord(stream, obj) (stdcall); if obj->+0xc <= 0 write the string at +0x48
 // and call the stream's virtual slot 7 with (this+0x10, 0x30).

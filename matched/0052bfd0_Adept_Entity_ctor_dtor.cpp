@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an empty object of the level.
+// NAME: Adept::Entity::Entity
 // Adept::Entity ctor: base Component(a), member at +0x34 (dtor 0x485c20), list at +0x48 (dtor 0x4eaaa0),
 // handle at +0x80 (ctor 0x4e8df0). EH map FuncInfo 0x105c9e0.
 struct Receiver {

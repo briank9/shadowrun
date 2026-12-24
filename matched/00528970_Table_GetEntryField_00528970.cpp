@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the joint to which an attachment point is fixed.
+// NAME: Adept::Site::GetJoint
 struct Obj {
   char pad_0[0x238];
   int* arr;

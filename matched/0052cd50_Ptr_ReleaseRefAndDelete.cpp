@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of a shared text and frees its holder when asked to.
+// NAME: SharedText_DeletingDestructor_0052cd50
 // RefStr_ReleaseDelete: scalar deleting destructor of a ref-counted string handle (count at p-4): drop the
 // reference, free the block on the game heap at zero; class delete on the game heap.
 extern void* g_heap;                                   // DAT_011e86d8
