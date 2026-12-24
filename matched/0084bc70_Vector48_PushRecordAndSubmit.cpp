@@ -1,42 +1,14 @@
-// FUNCTION: 0x0084bc70
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
-struct Vec3 {
-    float x, y, z;
-};
-
-struct Rec48 {
-    float x, y, z;
-    unsigned char b0;
-    unsigned char b1;
-    int i10;
-    int pad14;
-    double d18;
-    double d20;
-    int i28;
-    int pad2c;
-};
-
-struct SubVec {
-    void pushBack(const Rec48* rec);
-};
-
-struct Obj_0084bc70 {
-    char m_pad[0x38c];
-    SubVec m_vec;
-    void pushRecordAndSubmit(const Vec3* v, unsigned char b);
-};
-
-void Obj_0084bc70::pushRecordAndSubmit(const Vec3* v, unsigned char b) {
-    Rec48 r;
-    r.x = v->x;
-    r.y = v->y;
-    r.z = v->z;
-    r.b0 = b;
-    r.b1 = 0;
-    r.i10 = 0;
-    r.d18 = 0.0;
-    r.d20 = 0.0;
-    r.i28 = 0;
-    m_vec.pushBack(&r);
+// NOTE: no-code knob: U(x) is a compiled-away use of x that raises its register priority
+#include <intrin.h>
+#define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+struct Vec3 { float x, y, z;  };
+struct Record { Vec3 pos; bool flag, active; int handle; double begin, end; int index;
+    __forceinline Record(const Vec3& p, bool f) { pos.x = p.x; active = false; pos.y = p.y; pos.z = p.z; handle = 0; index = 0; begin = 0; flag = f; end = 0; } };
+struct RecordVector { void push_back(const Record&); };
+struct Object { char data[0x38c]; RecordVector records; void pushRecordAndSubmit(const Vec3&, bool); };
+// FUNCTION: 0084bc70
+void Object::pushRecordAndSubmit(const Vec3& p, bool value) {
+    Record r(p, value); records.push_back(r);
 }

@@ -1,0 +1,2 @@
+0043cae0	100.0	148	22	/O2 /Gy /EHsc /arch:SSE2	improved from 86.6%: J_ on result and __restrict pointers keep the count store first
+0061a9a0	73.2	984	231	default	unchanged: only mov eax,3 / mov [esi+78],eax against one immediate store differs; a natural placement-new constructor scores the same

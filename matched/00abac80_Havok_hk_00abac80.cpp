@@ -1,38 +1,13 @@
-// FUNCTION: 0x00abac80
-// FLAGS: /O1 /Gy /MD
-struct Obj {
-    short m_0;
-    char pad2[0x8e];
-    short m_90;
-    unsigned char m_92;
-    char pad93;
-    short m_94;
-    short m_96;
-    char pad98[0xc];
-    short m_a4;
-    unsigned char m_a6;
-    char pada7;
-    unsigned char m_a8;
-    char pada9[7];
-    short m_b0;
-    unsigned char m_b2;
-    char padb3[0xd];
-    short m_c0;
-    char padc2[2];
-    short m_c4;
-    void Init();
-};
-void Obj::Init() {
-    m_0 = 2;
-    m_90 = 0x12;
-    m_92 = 1;
-    m_94 = 0;
-    m_96 = 0;
-    m_a4 = 0x11;
-    m_a6 = 1;
-    m_a8 = 1;
-    m_b0 = 0xe;
-    m_b2 = 1;
-    m_c0 = 0xc;
-    m_c4 = 5;
-}
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+typedef unsigned short u16; typedef unsigned char u8;
+struct Atom { u16 m_type; __forceinline Atom(int t) { m_type = (u16)t; } };
+struct Xf : Atom { char pad2[0x8e]; __forceinline Xf() : Atom(2) {} };
+struct Lim : Atom { u8 m_en; u8 p; u16 m_a, m_b; char pad[0xc]; __forceinline Lim() : Atom(0x12) { m_en = 1; m_a = 0; m_b = 0; } };
+struct Fr : Atom { u8 m_en; u8 p; u8 m_c; char pad[7]; __forceinline Fr() : Atom(0x11) { m_en = 1; m_c = 1; } };
+struct Mo : Atom { u8 m_en; char pad[0xd]; __forceinline Mo() : Atom(0xe) { m_en = 1; } };
+struct Li : Atom { char pad[2]; __forceinline Li() : Atom(0xc) {} };
+struct Ba : Atom { __forceinline Ba() : Atom(5) {} };
+struct Obj { Xf a; Lim b; Fr c; Mo d; Li e; Ba f; Obj(); };
+// FUNCTION: 00abac80
+Obj::Obj() {}

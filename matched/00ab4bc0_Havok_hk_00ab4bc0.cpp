@@ -1,40 +1,12 @@
-// STATUS: 38.7% field init schedule diff
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
-struct hk_00ab4bc0 {
-    unsigned short m_00;
-    char m_pad02[0x8e];
-    unsigned short m_90;
-    unsigned char m_92;
-    char m_pad93;
-    unsigned short m_94;
-    unsigned short m_96;
-    char m_pad98[0x8];
-    unsigned short m_a0;
-    unsigned char m_a2;
-    char m_pada3[0x5];
-    unsigned short m_a8;
-    char m_padaa[0x2];
-    unsigned short m_ac;
-    char m_padae[0x2];
-    unsigned short m_b0;
-    char m_padb2[0x2];
-    unsigned short m_b4;
-
-    hk_00ab4bc0();
-};
-
+// NOTE: the volatile cast is a no-code knob that keeps the store order
+typedef unsigned short u16; typedef unsigned char u8;
+struct Atom { u16 m_type; __forceinline Atom(int t) { m_type = (u16)t; } };
+struct Xf : Atom { char pad2[0x8e]; __forceinline Xf() : Atom(2) {} };
+struct Lim : Atom { u8 m_en; u8 p; u16 m_a, m_b; char pad[8]; __forceinline Lim() : Atom(0xb) { m_en = 1; *(volatile u16*)&m_a = 0; m_b = 0; } };
+struct Mo : Atom { u8 m_en; char pad[5]; __forceinline Mo() : Atom(10) { m_en = 1; } };
+struct Four : Atom { char pad[2]; __forceinline Four(int t) : Atom(t) {} };
+struct hk_00ab4bc0 { Xf a; Lim b; Mo c; Four d, e, f, g; hk_00ab4bc0(); };
 // FUNCTION: 00ab4bc0
-hk_00ab4bc0::hk_00ab4bc0() {
-    m_00 = 2;
-    m_90 = 0xb;
-    m_92 = 1;
-    m_94 = 0;
-    m_96 = 0;
-    m_a0 = 10;
-    m_a2 = 1;
-    m_a8 = 0xd;
-    m_ac = 7;
-    m_b0 = 7;
-    m_b4 = 9;
-}
+hk_00ab4bc0::hk_00ab4bc0() : d(0xd), e(7), f(7), g(9) {}

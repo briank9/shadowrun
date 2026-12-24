@@ -1,0 +1,2 @@
+00a6b200	100.0	72	3	/O2 /Gy /EHs-c-	improved from 45.8%: second base class that is not novtable gives the extra vtable store
+00abc8c0	100.0	84	6	/O2 /Gy /EHs-c-	improved from 32.3%: info struct cleared and then increased by an inline add

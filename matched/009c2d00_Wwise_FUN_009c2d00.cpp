@@ -1,30 +1,17 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Rec {
-    char pad[0x40];
-    float f40;
-    float f44;
-    int f48;
-    int f4c;
-    int Read(unsigned char*& pos, int& remaining);
-};
+// DOES: [Audio] Reads one record (an integer and three floats) from sound bank data.
+struct V3 { float x, y, z; __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; } };
+struct Rec { char pad[0x40]; V3 v; int f4c; int Read(unsigned char*& pos, unsigned long& remaining); };
+template<class T> static __forceinline T ReadBankData(unsigned char*& p, unsigned long& n) { T v = *(T*)p; p += sizeof(T); n -= sizeof(T); return v; }
 // FUNCTION: 009c2d00
-int Rec::Read(unsigned char*& pos, int& remaining) {
-    int a = *(int*)pos;
-    pos += 4;
-    remaining -= 4;
-    float f1 = *(float*)pos;
-    pos += 4;
-    remaining -= 4;
-    float f2 = *(float*)pos;
-    pos += 4;
-    remaining -= 4;
-    int b = *(int*)pos;
-    pos += 4;
-    remaining -= 4;
-    f40 = f1;
-    f48 = b;
-    f44 = f2;
+int Rec::Read(unsigned char*& pos, unsigned long& remaining) {
+    int a = ReadBankData<int>(pos, remaining);
+    float x = ReadBankData<float>(pos, remaining);
+    float y = ReadBankData<float>(pos, remaining);
+    float z = ReadBankData<float>(pos, remaining);
+    v.Set(x, y, z);
     f4c = a;
     return 1;
 }

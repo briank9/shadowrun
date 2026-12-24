@@ -1,0 +1,2 @@
+00488d50	100.0	584	131	/O2 /Gy /EHsc /arch:SSE2	improved from 56.2%: inline operator[] through an iterator object with +=; table indexed again for the result
+005f32a0	100.0	132	18	/O2 /Gy /EHsc	improved from 9.4%: std::vector<40-byte element>::erase from the VS2005 library, _SECURE_SCL 0
