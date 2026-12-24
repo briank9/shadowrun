@@ -1,0 +1,1 @@
+007ad6c0	16.6	1500	363	default	unchanged: best structure (14 raw rows wrong, 16.0%) reads b once and divides in both arms; left: sum and result in separate slots, p in ecx because eax is held for the square root bit trick, probably inline assembly in the original

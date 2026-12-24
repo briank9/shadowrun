@@ -1,4 +1,4 @@
-// STATUS: 75.0% Shared false return emitted after both comparisons
+// STATUS: MATCH
 struct Controller {
     virtual void v0();
     virtual void v1();
@@ -68,17 +68,16 @@ struct Engine {
 
 // FUNCTION: 004af890
 bool Engine::visible() {
-    if (!active || !(transition ? transition->get()->status() : active))
-        return true;
-    State* current = state;
-    if (!current || current->status())
-        return false;
-    if (state->visible)
-        return true;
-    Controller* controller = state->controller;
-    if (!controller || controller->duration() <= 0.0f)
-        return false;
-    if (controller->amount() >= 1.0f)
-        return false;
+    if (!active || !(transition ? transition->get()->status() : active)) return true;
+    bool ok = false;
+    Controller* c = 0;
+    State* s = state;
+    if (s && !s->status()) {
+        if (state->visible) return true;
+        c = state->controller;
+        if (c && !(c->duration() <= 0.0f)) ok = true;
+    }
+    if (!ok) return false;
+    if (c->amount() >= 1.0f) return false;
     return true;
 }

@@ -1,4 +1,4 @@
-// STATUS: 11.7% structure and float math right; original keeps 0.0f in xmm7 from right after Handle::Get (pos in xmm4-6), ours splits/rematerializes the zero; zero locals, dead vel(0,0,0) init, clamp/tail/dt forms all canonicalised (far_174)
+// STATUS: MATCH
 #include <math.h>
 struct Vec3 {
     float x, y, z;
@@ -7,8 +7,9 @@ struct Vec3 {
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
     Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+    Vec3 operator/(float s) const { float inv = 1.0 / s; return Vec3(x * inv, y * inv, z * inv); }
     Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
-    float LenSq() const { return y * y + x * x + z * z; }
+    float LenSq() const { double yy = (double)y * y; return yy + x * x + z * z; }
 };
 extern const float g_zero;
 inline const Vec3& ZeroVec() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
@@ -24,12 +25,8 @@ struct AudioObj {
 };
 extern AudioObj* g_audio;
 
-inline float Clamp(float v) {
-    if (v < 0.0f) return 0.0f;
-    if (v > 60.0) return 60.0f;
-    return v;
-}
-
+inline float Clamp(float v) { if (v < 0.0f) v = 0.0f; else if (v > 60.0) v = 60.0f; return v; }
+inline float Clamp2(float v) { if (v < 0.0f) return 0.0f; if (v > 60.0) return 60.0f; return v; }
 struct Biped {
     char pad0[0x60 - 4];
     Handle handle;
@@ -40,6 +37,7 @@ struct Biped {
     char pad340[0x346 - 0x340];
     char posInit;
     virtual void vf5C(float dt);
+    __forceinline Vec3 Vel(const Vec3& pos, float dt) { if (!posInit) { posInit = 1; return ZeroVec(); } if (dt != 0.0f) { return (pos - lastPos) / dt; } return *Getter_StaticVec3(); }
 };
 
 // FUNCTION: 008db110
@@ -49,17 +47,7 @@ void Biped::vf5C(float dt) {
     Obj* o = handle.Get();
     Snd* s = &o->snd;
     Vec3 pos = s->pos;
-    Vec3 vel;
-    if (!posInit) {
-        posInit = 1;
-        vel = ZeroVec();
-    } else if (dt != 0.0f) {
-        Vec3 d = pos - lastPos;
-        float inv = 1.0 / dt;
-        vel = d * inv;
-    } else {
-        vel = *Getter_StaticVec3();
-    }
+    Vec3 vel = Vel(pos, dt);
     float speed = (float)sqrt((double)vel.LenSq());
     lastPos = pos;
     float prev = maxSpeed;
@@ -68,7 +56,7 @@ void Biped::vf5C(float dt) {
         if (speed - prev > 2.0) maxSpeed = prev + 2.0;
         else maxSpeed = speed;
     }
-    float m = Clamp(maxSpeed);
+    float m = Clamp2(maxSpeed);
     maxSpeed = m;
     if (m != prev) a->SetRtpcIfEnabled(L"objMaxSpeed", m, (unsigned long)this);
     if (speed < 1.0f && maxSpeed > 0.0f) {
