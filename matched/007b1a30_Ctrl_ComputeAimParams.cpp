@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Works out how fast a character may move at this moment: walking, crouching, in the air, with a tech item or with a spell, forward or backward.
+// NAME: sr::Biped::GetMoveSpeeds
 // Five float outputs plus one unused stack argument. Mode and field names are inferred.
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

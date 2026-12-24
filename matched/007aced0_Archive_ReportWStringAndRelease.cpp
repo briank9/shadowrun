@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes the header of an object together with an empty name.
+// NAME: Archive_WriteHeaderWithEmptyName
 // Writes the state header (x) to the archive, then an empty WString (temporary).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Lets a character crouch or stand up: changes the body shape, eye height and weapon handling.
+// NAME: sr::Biped::SetCrouching
 struct Vec3 {
     float x, y, z;
     float LengthSquared();                         // 0x4a9020

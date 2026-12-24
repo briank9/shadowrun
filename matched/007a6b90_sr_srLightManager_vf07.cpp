@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Once per frame: moves the time on and marks the lights that reach the map; skipped while the sorting of the lights is still running.
+// NAME: sr::srLightManager::BeginUpdate
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

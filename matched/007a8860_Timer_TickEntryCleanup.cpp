@@ -1,5 +1,7 @@
 // STATUS: MATCH (real VS2005 set, _SECURE_SCL 0, /MD; {set*, iterator} walker with noinline Inc)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] From time to time throws away remembered line-of-sight results that are older than ten seconds and cancels their open ray tests.
+// NAME: LightRayCache_RemoveOld
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

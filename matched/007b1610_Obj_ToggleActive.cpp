@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Releases the held object, either directly or through its handle.
+// NAME: Holder_Release_007b1610
 // Obj_ReleaseSubobjectFlags: release whichever object is held: the owned interface at +4 (flag at +0 set: slot 1,
 // then cleared) or the object behind the handle at +8 (slot 7, handle cleared).
 struct Iface { virtual void v0(); virtual void Release(); };

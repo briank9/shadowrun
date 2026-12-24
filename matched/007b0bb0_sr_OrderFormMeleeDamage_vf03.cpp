@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Carries out a melee hit: does the damage to the victim.
+// NAME: sr::OrderFormMeleeDamage::Execute
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

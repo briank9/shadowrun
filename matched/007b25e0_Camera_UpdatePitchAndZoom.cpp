@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Lets the upper body follow the look up or down smoothly and corrects the stretch at steep angles.
+// NAME: sr::Biped::UpdateAimPitch
 // Camera_UpdatePitchAndZoom: ease the pitch toward the target's pitch, clamp it to +-pi/2, then derive the zoom
 // factor (1/cos(pitch) clamped for looking down, a settings curve for looking up).
 #include <math.h>

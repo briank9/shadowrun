@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the forward walking speed of a character.
+// NAME: sr::Biped::GetForwardSpeed
 struct Obj {
   char pad_0[0x4f0];
   float a;

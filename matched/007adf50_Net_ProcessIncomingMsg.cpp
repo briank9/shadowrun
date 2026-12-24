@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches a character between the views from inside and outside: shows either the first person arms or the whole body to the right user.
+// NAME: sr::Biped::ApplyViewMode
 struct Type { bool IsAncestorOf(Type* type); };
 extern Type* g_slotType;
 struct Object {

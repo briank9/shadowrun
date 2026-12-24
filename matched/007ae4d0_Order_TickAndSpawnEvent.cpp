@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // STATUS: MATCH
+// DOES: [Effects] Keeps an effect on the character alive for a certain time and then ends it.
+// NAME: sr::Biped::UpdateTimedEffect
 namespace std {
 class exception {
 public:

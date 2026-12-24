@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Deletes a part of a sorted tree with everything below it.
+// NAME: Tree24_DeleteBranch_007ac120
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

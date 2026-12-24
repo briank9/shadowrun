@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 007eb7d0)
+// DOES: [Core] Resizes an array of 28-byte records.
+// NAME: Array28_ResizeEmpty_007b4820
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

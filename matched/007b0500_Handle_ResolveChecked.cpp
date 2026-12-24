@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the animated body of the character when it has a skeleton that follows the physics.
+// NAME: sr::Biped::GetBipedGlue
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_1959e94;

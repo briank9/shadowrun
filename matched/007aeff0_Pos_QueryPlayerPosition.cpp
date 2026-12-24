@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the place of a body point in the world, which panels above the character use.
+// NAME: sr::Biped::GetMarkerPosition
 struct Vec3 {
     float x, y, z;
     Vec3() {}

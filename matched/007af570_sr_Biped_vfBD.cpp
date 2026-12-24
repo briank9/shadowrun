@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the present eye height: standing, crouching (a little higher while walking) or dead, with a smooth change between them.
+// NAME: sr::Biped::GetEyeHeight
 struct Params {
     char pad[0x5a4];
     float normal, alternate, low;

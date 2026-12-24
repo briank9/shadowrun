@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts copies of a 16-byte record into a list and makes its memory larger when needed.
+// NAME: List16_InsertCopies_007b8c60
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

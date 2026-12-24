@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Sets the length of an array of decimal numbers and keeps the old contents.
+// NAME: FloatArray_Resize_007a6e80
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern AllocDesc g_allocDesc2;

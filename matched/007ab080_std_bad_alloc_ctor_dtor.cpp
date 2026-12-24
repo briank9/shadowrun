@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts an effect that is attached to the character.
+// NAME: sr::Biped::PlayEffect
 // Member: if team != g_NoTeam, create an OrderFormsrEvent (inline TLS-heap new) and post it.
 namespace std {
 class exception {

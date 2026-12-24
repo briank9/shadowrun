@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Passes a colour with transparency on to the four things that the character carries.
+// NAME: sr::Biped::SetCarriedItemsColor
 struct Obj {
     struct Methods {
         void *pad[0x174 / 4];

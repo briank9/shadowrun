@@ -1,5 +1,6 @@
 // STATUS: MATCH
-// NAME: Havok::hk_007ac360
+// DOES: [Math] Adds up an array of points and returns the total.
+// NAME: Vec3Array_Sum
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
 struct Vec3 {

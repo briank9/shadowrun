@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the entry with a number in a sorted tree and creates it with start values when it is missing.
+// NAME: Tree40_FindOrCreate_007a8b80
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

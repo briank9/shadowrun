@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Probably: Works out how strongly physics and animation are mixed for the body of a character.
+// NAME: sr::Biped::UpdateGlueBlend
 #include <math.h>
 struct Curve {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

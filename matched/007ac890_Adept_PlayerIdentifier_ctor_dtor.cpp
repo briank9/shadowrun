@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates one entry of the damage history of a character (attacker, amount, weapon).
+// NAME: DamageHistoryEntry_Create
 struct Pair { int lo; int hi; Pair() { lo = 0; hi = 0x80000000; } };
 struct IdHead {
   virtual void v0();

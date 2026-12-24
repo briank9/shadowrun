@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Tells whether a character belongs to a human player and not to a bot.
+// NAME: sr::Biped::IsHumanPlayer
 struct Obj {
   virtual void v0();
   virtual void v1();

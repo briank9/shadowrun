@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Allocates the empty end marker of a linked list with 192-byte nodes.
+// NAME: List192_NewHead_007b3e20
 // VS2005 std::list::_Buynode() (head node) with the game allocator (Mem_AllocWithTlsHeap + throw bad_alloc).
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

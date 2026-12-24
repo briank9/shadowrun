@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Probably: Raises or lowers the skin hardening of a character (0 to 1) when he is hit; raising it costs essence and shows an effect.
+// NAME: sr::Biped::ChangeHardening
 #include <math.h>
 #pragma intrinsic(fabs)
 

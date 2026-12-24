@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns a number from the settings of the character type (+0x848).
+// NAME: sr::Biped::GetTypeValue848
 struct Obj {
   char pad_0[0x848];
   int f;

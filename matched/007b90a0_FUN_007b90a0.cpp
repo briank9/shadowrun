@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 28-byte boxes with four flags.
+// NAME: BoxArray_Assign_007b90a0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

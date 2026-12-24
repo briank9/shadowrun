@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Looks up the light with the name "flashlight" and keeps it for the character.
+// NAME: sr::Biped::FindFlashlight
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_strHeap;

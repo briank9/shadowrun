@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Base step, then sets a mode of the character: 2 for human players, 4 for bots.
+// NAME: sr::Biped::InitPlayerMode
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the colour of a character; white when he has no body.
+// NAME: sr::Biped::GetColor
 extern const float g_one;
 struct Vec4 { float x, y, z, w; Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} };
 struct Obj {

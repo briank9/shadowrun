@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Saves a character, for a match over the network with the magic and tech he owns.
+// NAME: sr::Biped::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Decides each frame whether a character crouches; with a controller, pushing the stick fully makes him stand up after a while.
+// NAME: sr::Biped::UpdateCrouching
 struct Pair;
 struct Reader {
     void ReadPairAt(int i, void* a, float* b);   // 0x797940

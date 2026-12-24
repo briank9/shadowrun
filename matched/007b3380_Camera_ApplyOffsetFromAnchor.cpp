@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Holds the flashlight of a character at the weapon in his hand and points it where he looks.
+// NAME: sr::Biped::UpdateFlashlight
 struct Vec3 {
     float x, y, z;
     Vec3() {}

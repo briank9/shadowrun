@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates an empty melee hit order.
+// NAME: sr::OrderFormMeleeDamage::OrderFormMeleeDamage
 namespace Adept {
 struct OrderForm {
   int pad_0[8];

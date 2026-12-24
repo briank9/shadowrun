@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Clears the damage history of a character with its times and attackers.
+// NAME: DamageHistory_Reset
 struct List { char pad[12]; void Reset(); };
 struct Handle {
     unsigned a, b;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Finds out which lights reach which objects, spread over several frames so that it never takes long.
+// NAME: sr::srLightManager::UpdatePairs
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

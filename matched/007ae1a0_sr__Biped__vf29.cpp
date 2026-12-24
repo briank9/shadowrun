@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Passes a change on to the four things that the character carries.
+// NAME: sr::Biped::NotifyCarriedItems
 struct Obj { void Ext(int a); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

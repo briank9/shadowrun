@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Gives a light or lit object a free record in the light manager; lights that need none are left out.
+// NAME: sr::srLightManager::AddRecord
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

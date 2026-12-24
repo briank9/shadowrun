@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Gets a new body model ready for a character: size, first pose and the solver that puts the feet on uneven ground.
+// NAME: sr::Biped::OnModelChanged
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 

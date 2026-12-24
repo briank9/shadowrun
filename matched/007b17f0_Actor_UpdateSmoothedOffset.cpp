@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Sets in which direction a character wants to walk; ignored while he is held in a fixed animation.
+// NAME: sr::Biped::SetMoveInput
 #include <math.h>
 
 struct Vec3 {

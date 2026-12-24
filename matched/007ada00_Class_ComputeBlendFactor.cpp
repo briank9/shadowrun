@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Works out the damage of a fall from the speed of the landing and reports it to the server.
+// NAME: sr::Biped::CheckFallingDamage
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Vec3 { float x, y, z; };

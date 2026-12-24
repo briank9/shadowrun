@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Makes the three lists of bounds long enough for a record and marks the new places as unknown.
+// NAME: LightBounds_Grow
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01279914
 extern void* g_heap;                                  // 0x011e86d8

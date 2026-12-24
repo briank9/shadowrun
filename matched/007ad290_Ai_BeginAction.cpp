@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets a bot jump toward a given direction.
+// NAME: sr::Biped::JumpToward
 struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Obj3 { void AdjustClamp410(); };
 struct Obj2 { Obj3* Lookup(); };

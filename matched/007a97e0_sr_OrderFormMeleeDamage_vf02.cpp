@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Hands a melee hit over to the object manager, which passes it on.
+// NAME: sr::OrderFormMeleeDamage::Send
 struct Target13 {
     virtual void m0();
     virtual void m1();

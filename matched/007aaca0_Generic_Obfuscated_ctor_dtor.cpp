@@ -1,6 +1,8 @@
 // FUNCTION: 0x007aaca0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
+// DOES: [Core] Destroys a hidden number (stored scrambled against cheating) and forgets its key.
+// NAME: ObfuscatedFloat_Destroy
 struct Bitset {
     void clearForKey(void* a, void* b);
 };

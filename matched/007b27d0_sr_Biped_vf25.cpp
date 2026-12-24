@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Puts a character at a new place, turns his look to match and takes the carried things along.
+// NAME: sr::Biped::SetTransform
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

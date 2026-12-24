@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes an array of decimal numbers long enough for a given position.
+// NAME: FloatArray_Grow_007a7e10
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

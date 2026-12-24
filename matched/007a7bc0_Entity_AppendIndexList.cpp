@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Notes for one light or object that it touches another one; pairs that never move go into a list of their own.
+// NAME: sr::srLightManager::AddNeighbour
 // Entity_AppendIndexList: per-entity 0xf0 records with two int vectors (game custom array); the index goes to
 // the second list when both entities have flag bit 2 set, otherwise to the first (reset once per stamp).
 struct AllocDesc { int x; };

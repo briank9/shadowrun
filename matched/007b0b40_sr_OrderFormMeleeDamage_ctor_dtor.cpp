@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates a melee hit order with attacker, victim and strength of the hit.
+// NAME: sr::OrderFormMeleeDamage::OrderFormMeleeDamage_WithTarget
 struct Entity { int pad; unsigned id; };
 struct Handle {
     unsigned id;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Gives the character one of the looks of his type, by number or at random.
+// NAME: sr::Biped::ChooseLook
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8
 inline float RandF() { return (float)(Rand_NextWord() & 0xffffff) * g_randScale; }

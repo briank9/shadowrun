@@ -1,4 +1,6 @@
 // STATUS: MATCH (double n = g_clock->now; then ref-form store { double& q = t9c0; q = n; } keeps cmp fdb0 after the movsd store)
+// DOES: [Player] The jump button: a character on the ground jumps, one in the air opens or closes the glider.
+// NAME: sr::Biped::Jump
 struct Pair {
   int a, b;
   bool operator!=(const Pair& o) const;           // 0x4afad0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns how many looks the character type has.
+// NAME: sr::Biped::GetLookCount
 struct Obj {
   char pad_0[0x82c];
   int f;

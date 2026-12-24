@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Starts recording the movement of a character, with room for 500 steps.
+// NAME: sr::Biped::StartRecording
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

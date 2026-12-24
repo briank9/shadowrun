@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Works out the box around a light or lit object: from its saved box, its turned box or its ball.
+// NAME: Light_GetBounds
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };   // 0x488ca0
 extern TreeNode* g_nodeA;   // 0x1279a78
 extern TreeNode* g_nodeB;   // 0x1279218

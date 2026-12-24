@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for a number of 24-byte tree nodes and throws "bad allocation" when there is none.
+// NAME: Tree24_AllocateNodes_007ac210
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

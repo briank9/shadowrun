@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the middle of the bounds of a light or lit object; a very large number when the bounds are not known.
+// NAME: sr::srLightManager::GetRecordCenter
 struct Vec3 {
     float x, y, z;
     Vec3() {}

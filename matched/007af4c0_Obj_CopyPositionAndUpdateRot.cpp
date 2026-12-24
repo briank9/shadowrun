@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the eye position and look direction of a character as one transform.
+// NAME: sr::Biped::GetEyeTransform
 struct Vec3 {
     float x, y, z;
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE
+// DOES: [Lights] Works through the pairs of lights and objects that overlap on all three axes and links them; stops when the time for this frame is used up.
+// NAME: sr::srLightManager::ProcessPairs
 struct Radix {
     void Update(unsigned* data, int count, int flags);
 };

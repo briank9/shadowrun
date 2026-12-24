@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts an effect of a given strength on the character after a hard landing.
+// NAME: sr::Biped::PlayLandingEffect
 // Member that spawns an OrderFormsrEvent for this object (OrderFormsrEvent spawner family, see 00880c00).
 namespace std {
 class exception {

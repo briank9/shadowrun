@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Tells whether the character is in animation state 51.
+// NAME: sr::Biped::IsInAnimationState51
 struct Obj {
   int GetType();
 };

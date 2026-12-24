@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Asks a human player for his flag at +0x105; always true for bots.
+// NAME: sr::Biped::GetPlayerFlag105
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Remembers the last attacker for 2.5 seconds and passes his id on to the body and to the carried magic.
+// NAME: sr::Biped::UpdateRecentAttacker
 struct Pair { unsigned __int64 v; };
 struct IdHead {
   virtual void v0();

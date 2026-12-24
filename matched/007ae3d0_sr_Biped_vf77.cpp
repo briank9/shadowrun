@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Takes a value of the character settings and lowers it by the handicap bonus of the player.
+// NAME: sr::Biped::GetValueWithHandicap
 // sr::Biped::vf77: if the handle at +0xF90 resolves and the global manager exists, returns
 // o->field_ac minus the manager's scaled value for the resolved object; otherwise the base VTV::vf77.
 struct Target;

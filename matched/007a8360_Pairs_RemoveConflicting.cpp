@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Goes through the sorted bounds along one axis and collects all pairs of lights and objects that overlap there.
+// NAME: sr::srLightManager::CollectOverlaps
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

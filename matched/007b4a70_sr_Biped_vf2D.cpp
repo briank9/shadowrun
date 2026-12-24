@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Updates everything visible about a character after movement: body, weapon, flashlight and glow; hurts him when he is outside the map for more than 5 seconds.
+// NAME: sr::Biped::UpdateVisuals
 #include <math.h>
 #include <float.h>
 struct Vec3 {

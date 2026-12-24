@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_ joins in Resolve: q = J_(p); o = J_(q->obj))
+// DOES: [Animation] Plays the reaction to a push or hit, from the front or from the back, at most twice per second.
+// NAME: sr::Biped::PlayHitReaction
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 

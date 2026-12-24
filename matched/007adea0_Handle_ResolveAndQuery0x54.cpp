@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the user number of the player who owns the character; -1 without a player.
+// NAME: sr::Biped::GetUserIndex
 struct Obj {
   virtual void v0();
   virtual void v1();

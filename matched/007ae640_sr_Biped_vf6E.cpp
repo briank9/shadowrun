@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts a long-lasting effect on the character, unless he is played by a human and the game type switches this off.
+// NAME: sr::Biped::SetLastingEffect
 // sr::Biped::vf6E: unless the handle at +0xF90 resolves to an object whose vf80 says yes and the
 // global manager's flag +0x29b is set, forwards to the base VTV::vf6E.
 struct Target {

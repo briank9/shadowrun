@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the eye height of a standing character.
+// NAME: sr::Biped::GetStandingEyeHeight
 struct Obj {
   char pad_0[0x5a4];
   float f;

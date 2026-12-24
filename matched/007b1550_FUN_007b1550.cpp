@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an array with a copy of a list of 4-byte values.
+// NAME: DwordArray_SetFrom_007b1550
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

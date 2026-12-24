@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the flashlight of the character, or nothing.
+// NAME: sr::Biped::GetFlashlight
 struct Obj {
   int dummy;
 };

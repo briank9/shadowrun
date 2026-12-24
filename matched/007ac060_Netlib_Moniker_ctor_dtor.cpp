@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Copies one entry of the damage history of a character (attacker, amount, weapon).
+// NAME: DamageHistoryEntry_Copy
 // Adept::PlayerIdentifier copy constructor (Ghidra: Netlib::Moniker::ctor_dtor).
 struct Pair { __int64 v; };
 struct IdData { int d[16]; };

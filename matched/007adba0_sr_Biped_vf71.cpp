@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Probably: Says a line when the character gets something from an object that another character used less than five seconds ago.
+// NAME: sr::Biped::OnHealedByObject
 struct RefStr {
     int p;
     RefStr(const wchar_t* s);   // 0x467320

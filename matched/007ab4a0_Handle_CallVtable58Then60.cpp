@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the skeleton of the character to a new place and refreshes it.
+// NAME: sr::Biped::UpdateSkeleton
 struct Obj {
   virtual void v0();
   virtual void v1();

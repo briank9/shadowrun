@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for a new list of 16-byte records.
+// NAME: List16_Reserve_007b3cd0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

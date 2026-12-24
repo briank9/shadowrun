@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an array with a given number of 8-byte records.
+// NAME: Array8_Create_007b12a0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

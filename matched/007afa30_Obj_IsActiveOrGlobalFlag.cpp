@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether this machine decides for a character: for humans the machine of the player, for bots the server.
+// NAME: sr::Biped::IsControlledHere
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

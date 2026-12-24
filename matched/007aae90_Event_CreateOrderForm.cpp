@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] A character jumps from the ground: starts the jump and its effect and ends gliding.
+// NAME: sr::Biped::StartJump
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

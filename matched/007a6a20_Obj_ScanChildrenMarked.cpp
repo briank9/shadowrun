@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Marks every light that reaches at least one map sector.
+// NAME: sr::srLightManager::MarkLightsReachingSectors
 struct TreeNode { bool IsAncestorOf(TreeNode* n); };
 struct Obj { char pad_0[8]; TreeNode* node; };
 struct HandleEntry { Obj* obj; unsigned tag; };

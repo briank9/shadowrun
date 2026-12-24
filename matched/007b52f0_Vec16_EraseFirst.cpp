@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 007b69a0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Combat] Removes entries that are older than a given time from a list of timed values.
+// NAME: TimedValues_RemoveOld_007b52f0
 #define _SECURE_SCL 0
 #include <vector>
 struct Clock { char pad[0x30]; double now; };

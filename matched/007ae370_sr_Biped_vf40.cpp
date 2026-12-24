@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the backward walking speed of a character.
+// NAME: sr::Biped::GetBackwardSpeed
 struct Obj {
   char pad_0[0x4f0];
   float a;

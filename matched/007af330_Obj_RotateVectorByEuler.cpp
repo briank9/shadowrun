@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the direction in which a character looks.
+// NAME: sr::Biped::GetLookDirection
 struct Vec3 {
     float x, y, z;
     Vec3() {}

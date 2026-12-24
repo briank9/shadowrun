@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the eye position of a character: his place plus the eye height for standing, crouching or dead.
+// NAME: sr::Biped::GetEyePosition
 struct Vec { float x, y, z; };
 struct Obj { char pad[0xb4]; Vec position; };
 struct Entry { Obj* obj; unsigned tag; };

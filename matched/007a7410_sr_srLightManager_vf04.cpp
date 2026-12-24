@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Gives the record of a light or lit object back and marks its bounds as unknown.
+// NAME: sr::srLightManager::RemoveRecord
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

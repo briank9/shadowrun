@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Animation] Probably: Ends a movement that the animation controls, once the animation reports its end, with a pause of 0.2 seconds.
+// NAME: sr::Biped::EndAnimationMove
 struct Target {
     char pad0[0xad];
     unsigned char m_flag;

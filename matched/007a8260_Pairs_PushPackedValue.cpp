@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Stores a pair of a light and an object as one number.
+// NAME: sr::srLightManager::AddPair
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

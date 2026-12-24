@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the place of a second body point in the world.
+// NAME: sr::Biped::GetBodyPoint
 struct Vec3 {
     float x, y, z;
     Vec3() {}

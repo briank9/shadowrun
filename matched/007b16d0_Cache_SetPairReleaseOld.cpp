@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Sets the id of the resource that a body model uses and drops the old one.
+// NAME: BipedModel_SetResourceId
 struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };

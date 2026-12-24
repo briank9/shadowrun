@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes a value from an array; the last value takes its place.
+// NAME: DwordArray_RemoveSwap_007a7130
 #include <new>
 extern void* g_allocHeap;                             // 0x01279914
 extern void* g_heap;                                  // 0x011e86d8

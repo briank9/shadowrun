@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Probably: Tells whether the body of the character is visible in the view of a given user.
+// NAME: sr::Biped::IsBodyVisibleInView
 struct ClassInfo;
 extern ClassInfo* g_1279334;
 

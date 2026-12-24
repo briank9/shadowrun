@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gives an array of 12-byte points a new size and fills it with one point.
+// NAME: Array12_Fill_007b1410
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

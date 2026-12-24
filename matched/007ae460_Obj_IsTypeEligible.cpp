@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Tells whether an animation state 6 or a setting of the character allows something.
+// NAME: sr::Biped::IsState6OrAllowed
 struct Object {
     char reserved[0x9c4];
     bool eligible;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Works out how fast a character may turn left, right, up and down; depends on crouching and on the weapon in his hand.
+// NAME: sr::Biped::GetTurnLimits
 struct Obj {
   char pad_0[0x5b8];
   float sy;          // +0x5b8

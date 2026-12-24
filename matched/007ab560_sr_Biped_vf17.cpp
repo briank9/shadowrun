@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Tells whether a character may do an action; two of the actions are not possible in the states 2 and 3.
+// NAME: sr::Biped::CanDoAction
 namespace sr {
 struct Base {
     char pad[0xf98];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Calls the same step (slot 19) for all magic and tech of a character.
+// NAME: sr::Biped::NotifyAllAbilities
 // InitRange is defined here (noinline) so cl knows the Range local does not escape and keeps the iterator in esi
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a 4-byte value to the end of an array.
+// NAME: DwordArray_Add_007a7050
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01279914
 extern void* g_heap;                                  // 0x011e86d8

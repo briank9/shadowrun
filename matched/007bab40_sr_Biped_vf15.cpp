@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Removes a character from the game: he drops what he carries, loses magic and tech, and his player is told that he has no body any more.
+// NAME: sr::Biped::Condemn
 struct LogSlot {
   int d[3];
   LogSlot(int level, const char* name);   // 0x473140

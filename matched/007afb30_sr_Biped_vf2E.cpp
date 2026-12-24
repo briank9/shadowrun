@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Updates the ball around a character that is used for lighting, from four points of his body.
+// NAME: sr::Biped::UpdateBounds
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Tells whether a character is played by a human with mouse and keyboard.
+// NAME: sr::Biped::IsMouseAndKeyboard
 struct X { bool Ext(); };
 struct S { X* Get(); };
 struct Obj {

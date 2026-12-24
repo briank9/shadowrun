@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Replaces the wanted animation when something more important applies, such as dying.
+// NAME: sr::Biped::OverrideAnimationState
 struct Target {
   char pad_0[0x69c];
   float f69c;

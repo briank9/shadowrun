@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the wanted movement of a character as a direction in the world.
+// NAME: sr::Biped::GetMoveDirection
 struct Vec3 {
   float x, y, z;
   Vec3() {}

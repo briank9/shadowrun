@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Moves a character to a new place, turns his look to match and takes the carried things along.
+// NAME: sr::Biped::MoveTo
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

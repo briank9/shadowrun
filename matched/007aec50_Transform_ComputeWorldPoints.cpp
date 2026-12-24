@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the two points and the radius that describe the body of a character as a capsule.
+// NAME: sr::Biped::GetBodyCapsule
 struct Vec3 {
     float x, y, z;
     Vec3() {}
