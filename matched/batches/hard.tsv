@@ -1448,3 +1448,6 @@ hard_1446	00a459e0	Havok::FUN_00a459e0	5928	14.1%, improved from 9.4, 2 tries; a
 hard_1447	00a9e7f0	Havok::Load_AtomsBasisPivot	3305	69.4%, 4 tries; all calls, offsets and stack slots identical; left: the RTM index constants and x87 operand order in the three inlined buildOrthonormal
 hard_1448	00b07ea0	Havok::FUN_00b07ea0	5297	19.1%, 5 tries; insn-aligned 81%; clean pre-knobs version scratch/retry2_143_v5.cpp = 10.1% bytes / 83% insns) full structure: every call, case, branch and block in place; diffs: ebx holds &m_dimB/0 instead of the ray pointer, inner switch header not duplicate
 hard_1449	00aea4c0	Havok::FUN_00aea4c0	4636	64.0%, 6 tries; size exact, one natural test() for the three culling loops, no filler. Left: spill slots of this, node, code offsets and mask permuted (0x1c-0x34), add order m_max+m_min in the first and third copy, r and moved centre slots swapped in the first
+hard_1450	00b36c30	Havok::Opcode_ProcessStream	2204	97.1%, improved from 29.1, 5 tries; exact length; left: stack slots of the temporaries and two register pairs
+hard_1451	00a543e0	hkTriangleShape::vf0D	2153	66.4%, improved from 47.3, 3 tries; whole weldContactPoint in stock Havok form, exact length
+hard_1452	00a424a0	hkDefaultAnimatedReferenceFrame::vf03	2397	66.0%, 3 tries; left: stack slots of end/ret/dot, x87 operand order in the loops<0 arm

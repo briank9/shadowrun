@@ -4,6 +4,15 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2658: Match 00a8b540, 00b36c30 from 29 to 97% (4 hard batches)
+
+- Base and index swapped in one `lea` -> find the spot with unused references as a probe, then replace them with one real named reference that is used twice (00a8b540).
+- A cached check followed by an update block -> an inlined helper that does `return`, not a result variable tested afterwards (about 70 rows in 00a8beb0, still in work).
+- `const hkReal& invDt = x.getInvDeltaTime();` instead of using the getter directly gave the exact frame size and about 95 rows (00a8beb0).
+- One field read once through a reference and once through a pointer stops the compiler from merging the reads, and that decides registers (00a8beb0).
+- Slot order of 16-byte vectors follows the reference count of the symbol: one local shared by all inlined copies moves to a lower slot (00a543e0).
+- A volatile access turns off stack slot sharing (00b36c30).
+
 ## PR 2657: hard: 00a73d70 to 80%, 00bf5d30 and 00af6b00 raised
 
 - **Mask collected in the last flag (00a73d70):** `xor eax,eax / or eax,ecx / or eax,esi / or eax,edi`, where the last-set flag collects the others, came from `int mx=..; my=..; mz=..; mw=..; m_mask = mw|mz|my|mx;`. The stock `(x<=a.x?8:0)|...` form collects into the first flag instead.
