@@ -1,12 +1,12 @@
 # Matching progress
 
-_Updated 2026-12-24 07:49 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-24 07:56 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
 | **Functions** | 70,767 | 71,468 | `████████████████████` 99.02% |
 | **Code bytes** | 6,990,761 | 8,337,827 | `█████████████████░░░` 83.84% |
-| Close (90-99.9%) | 228 | | |
+| Close (90-99.9%) | 230 | | |
 
 ## Over time
 
@@ -64,7 +64,7 @@ Recent pace: **78 functions/hour** (at this pace the remaining 701 would take ~0
 
 ## Who is working on what
 
-_As of 2026-12-24 12:58 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-24 12:57 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -77,18 +77,18 @@ _As of 2026-12-24 12:58 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [009c45c0](../matched/009c45c0_Wwise_FUN_009c45c0.cpp) | `Wwise_FUN_009c45c0` | 238 |
 | [009bca00](../matched/009bca00_Wwise_FUN_009bca00.cpp) | `Wwise_FUN_009bca00` | 246 |
+| [009c45c0](../matched/009c45c0_Wwise_FUN_009c45c0.cpp) | `Wwise_FUN_009c45c0` | 238 |
 | [0079e860](../matched/0079e860_FUN_0079e860.cpp) | `FUN_0079e860` | 52 |
 | [00a4a2c0](../matched/00a4a2c0_Str_PutOrNull.cpp) | `Havok_FUN_00a4a2c0` | 44 |
 | [00aa3500](../matched/00aa3500_Havok_Quant_ScaleFromRange.cpp) | `Havok_FUN_00aa3500` | 81 |
 | [00afc840](../matched/00afc840_Havok_FUN_00afc840.cpp) | `Havok_FUN_00afc840` | 84 |
-| [00a3c120](../matched/00a3c120_Havok_FUN_00a3c120.cpp) | `Havok_FUN_00a3c120` | 127 |
 | [00a40860](../matched/00a40860_Havok_FUN_00a40860.cpp) | `Havok_FUN_00a40860` | 127 |
+| [00a3c120](../matched/00a3c120_Havok_FUN_00a3c120.cpp) | `Havok_FUN_00a3c120` | 127 |
 | [00accfd0](../matched/00accfd0_Havok_FUN_00accfd0.cpp) | `Havok_FUN_00accfd0` | 167 |
 | [00a501f0](../matched/00a501f0_Type_AssignName.cpp) | `Havok_FUN_00a501f0` | 158 |
 | [005e8330](../matched/005e8330_FUN_005e8330.cpp) | `FUN_005e8330` | 185 |
-| [009b75c0](../matched/009b75c0_Wwise_FUN_009b75c0.cpp) | `Wwise_FUN_009b75c0` | 253 |
-| [0058fc10](../matched/0058fc10_FUN_0058fc10.cpp) | `FUN_0058fc10` | 248 |
 | [00aa1e60](../matched/00aa1e60_Havok_FUN_00aa1e60.cpp) | `Havok_FUN_00aa1e60` | 252 |
 | [00557a90](../matched/00557a90_FUN_00557a90.cpp) | `FUN_00557a90` | 249 |
+| [0058fc10](../matched/0058fc10_FUN_0058fc10.cpp) | `FUN_0058fc10` | 248 |
+| [009b75c0](../matched/009b75c0_Wwise_FUN_009b75c0.cpp) | `Wwise_FUN_009b75c0` | 253 |

@@ -4,6 +4,14 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2644: Improve 4 functions (8 hard batches)
+
+- A pointer passed to an inline helper as `T* const&` can stay in its stack slot and free a register for the zero (0083ae30, 84 -> 98).
+- An array element read through a getter, after the neighbouring load, fixed the register order (0083ae30).
+- Several "best so far" values set through one inline helper that takes references fixed the order of a final log call (00687630).
+- A member read into a local before its first use, plus the order x, y branch, z, was worth 11 points (00964f70).
+- One matrix row written through `operator()(i, j)` changes the registers of the later product; the form of the product itself hardly mattered (0082d860).
+
 ## PR 2643: Match 0079b530, improve 4 (6 hard batches)
 
 - A shared tail in the middle of a switch is not a goto: each case sets `found = true; break;` and `if (found) {...}` follows the switch. The compiler skips the test for the known cases and puts the tail in the one case that really tests the flag (0079b530).

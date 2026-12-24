@@ -1389,3 +1389,10 @@ hard_1387	00671b90	w_QueryPerformanceCounter	56	25.0%, 6 tries; x87 control word
 hard_1388	00610042	PixelStorm::ColorFunction::vf0B	48	20.8%, 6 tries; improved from 4.7% by adding ScopedGuard local to emit EH frame and /GS cookie
 hard_1389	00bc3110	Radix_SortIndicesByBytes	701	96.0%, 7 tries; signed radix loop k in ecx (orig eax), radix/mOffset regs edx/ecx swapped + mOffset load after cmp; tail fixed by Swap via Ranks temp
 hard_1390	00507d60	Frustum_ClipPolygon	1495	80.8%, 7 tries; ours 1493/1495B) same frame; left: iv/clipped registers in the flag loop (ecx/edi against eax/ebp), one load in each clip arm, base register of the three saved vertices
+hard_1391	0083ae30	sr::State_MoveToFire::vf32	2584	98.5%, improved from 84.3, 5 tries; no filler; left: the original loads pos before item->pos in the three subtractions (case 0), and candidates.begin into eax instead of edx before current is set
+hard_1392	00a3be0b	Error_ReportUnexpectedHResult	476	91.4%, improved from 88.5, 5 tries; built by a cl 13.10 with /hotpatch: only mov edi,edi, the cookie xor and one store position differ
+hard_1393	00964f70	sr::Biped::vf8D	1239	90.9%, improved from 79.4, 4 tries; left: smoothed.z is computed before the test of flat in the original; written there it moves the load of motion.z and the zero register
+hard_1394	0082d860	sr::Action_Animation::vf33	1924	70.1%, improved from 70.0, 4 tries; left: SSE registers in the matrix product (the original keeps the two loaded values of the left row in xmm5/xmm6), and the string slots are 4 bytes too high
+hard_1395	0086f3d0	sr::Hearing::vf16	1001	84.5%, 4 tries; frame and length match, no filler; left: register of the registry pointer in the guard, SSE2 scheduling of the subtraction and of ToLocal
+hard_1396	00a3bc2d	Error_ReportWithDialog	478	90.0%, 5 tries
+hard_1397	0077f3f0	sr::srPlayer::vf47	1493	90.1%, 6 tries; same length, blocks and frame size. Left: order of the spill slots (self is counted higher than a, b and state), spill of self from ecx instead of edx
