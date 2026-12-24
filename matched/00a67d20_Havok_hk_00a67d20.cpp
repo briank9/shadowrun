@@ -1,7 +1,8 @@
-// STATUS: 26.9% (2.4% -> 26.9%)
+// STATUS: 27.4% all instructions right; left the alignment padding of three loops (11 bytes, shifts the rest) and one reload order
+// COMPILER: RTM
 // FUNCTION: 00a67d20
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NOTE: hkConvexVerticesShape::copyVertexData. Only 5 instructions differ, but 860 vs 849 bytes shifts the rest: `mov edx,1` where ours has lea (sign of VS2005 RTM, not tested), two alignment jumps, one reload order.
+// NOTE: hkConvexVerticesShape::copyVertexData. With RTM every instruction is equal except the loop alignment: the original pads only the second loop.
 typedef float hkReal;
 typedef double hkSimdReal;
 
@@ -60,8 +61,8 @@ void hkConvexVerticesShape::copyVertexData(const hkReal* vertexIn, int byteStrid
     m_numVertices = numVertices;
     m_rotatedVertices.setSize(paddedSize / 4);
     const hkReal* v = vertexIn;
-    int i;
-    for (i = 0; i < numVertices; i++) {
+    int i = 0;
+    for (; i < numVertices; i++) {
         m_rotatedVertices[i / 4].m_x(i % 4) = v[0];
         m_rotatedVertices[i / 4].m_y(i % 4) = v[1];
         m_rotatedVertices[i / 4].m_z(i % 4) = v[2];
@@ -75,15 +76,8 @@ void hkConvexVerticesShape::copyVertexData(const hkReal* vertexIn, int byteStrid
     }
     hkAabb aabb;
     hkAabbUtil::calcAabb(vertexIn, numVertices, byteStriding, aabb);
-    double mx, nx, my, ny, mz, nz, mw, nw;
-    mx = aabb.m_max.x; nx = aabb.m_min.x; m_aabbCenter.x = (hkReal)(nx + mx);
-    my = aabb.m_max.y; ny = aabb.m_min.y; m_aabbCenter.y = (hkReal)(ny + my);
-    mz = aabb.m_max.z; nz = aabb.m_min.z; m_aabbCenter.z = (hkReal)(nz + mz);
-    mw = aabb.m_max.w; nw = aabb.m_min.w; m_aabbCenter.w = (hkReal)(nw + mw);
-    m_aabbCenter.mul4(0.5);
-    m_aabbHalfExtents.x = (hkReal)(mx - nx);
-    m_aabbHalfExtents.y = (hkReal)(my - ny);
-    m_aabbHalfExtents.z = (hkReal)(mz - nz);
-    m_aabbHalfExtents.w = (hkReal)(mw - nw);
-    m_aabbHalfExtents.mul4(0.5);
+    m_aabbCenter.setAdd4(aabb.m_min, aabb.m_max);
+    m_aabbCenter.mul4(0.5f);
+    m_aabbHalfExtents.setSub4(aabb.m_max, aabb.m_min);
+    m_aabbHalfExtents.mul4(0.5f);
 }

@@ -1,9 +1,8 @@
-// STATUS: PARTIAL
+// STATUS: MATCH - third loop reads the handle once through m_nodes[i] and otherwise through a reference
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkp3AxisSweep::defragment
 // DOES: [Physics] Reorders the collision broad phase nodes by their position on the first axis, so that later queries read memory in order.
 // Sorts (x end point, node index) pairs with 00b26560, moves the nodes, then remaps handles, marker lists and all three axes.
-// NOTE: open are 10 lines in the third loop; the original keeps the node address in a register next to the handle.
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -99,7 +98,7 @@ void hkp3AxisSweep::defragment()
     {
         for (int i = 1; i < m_nodes.getSize(); i++)
         {
-            hkpBpNode* node = &m_nodes[i]; hkpBroadPhaseHandle** h = &node->m_handle; if (!((hkUint32)*h & 1)) (*h)->m_id = i; else getMarker((hkUint32)*h & ~1).m_nodeIndex = (hkUint16)i;
+            hkpBpNode& node = m_nodes[i]; if (!node.isMarker()) m_nodes[i].m_handle->m_id = i; else getMarker(node.markerOffset()).m_nodeIndex = (hkUint16)i;
         }
     }
     {

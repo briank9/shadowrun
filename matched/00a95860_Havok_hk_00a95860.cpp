@@ -1,12 +1,10 @@
-// STATUS: 44.6% stock hkGskBaseAgent::staticGetClosestPoints; calls and structure equal, x87 load order of the inlined transforms and two stack slots left
-// NOTE: _ReadWriteBarrier before __rdtsc makes no code, it keeps the timer reads in order.
-// COMPILER: RTM
+// STATUS: MATCH stock hkGskBaseAgent::staticGetClosestPoints
 // FUNCTION: 00a95860
 // NAME: Havok::hk_00a95860
 // SIZE: 971
 // FLAGS: /O2 /Gy /GS-
 // hkGskBaseAgent::staticGetClosestPoints (stock Havok).
-#include <intrin.h>
+// INLINE ASM: Havok timer (rdtsc time stamp in the macro below)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsTimer_0195b8f8;
 
@@ -24,8 +22,8 @@ struct hkMonitorStream {
     if (mStream.memoryAvailable()) { \
         hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)mStream.m_end; \
         h->m_commandAndMonitor = NAME; \
-        _ReadWriteBarrier(); \
-        volatile unsigned time = (unsigned)__rdtsc(); \
+        unsigned time; \
+        __asm { __asm rdtsc __asm mov time, eax } \
         h->m_time0 = time; \
         mStream.m_end = (char*)(h + 1); \
     } }
@@ -99,9 +97,9 @@ struct hkGsk {
     __forceinline void init(const hkConvexShape* shapeA, const hkConvexShape* shapeB, const hkGskCache& cache)
     {
         m_dimA = cache.m_dimA;
+        m_z0 = 0;
         m_dimB = cache.m_dimB;
         m_maxDimA = cache.m_maxDimA;
-        m_z0 = 0;
         m_maxDimB = cache.m_maxDimB;
         m_z1 = 0;
         shapeA->convertVertexIdsToVertices(cache.m_vertices, m_dimA, m_verticesA);

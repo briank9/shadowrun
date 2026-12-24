@@ -1,8 +1,7 @@
-// STATUS: PARTIAL
+// STATUS: MATCH - the slave constraint array through a reference
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] For every body woken by a time-of-impact event, moves it to the event time, re-collides it and collects the neighbouring bodies and constraints that must be solved with it.
-// NOTE: no-code knobs: address use "if (0) ExtUse(&firstEntity)" and unused J_ helper. Left over: order of the two stores of firstConstraint/firstEntity and the cmp before the second loop. Function and type names without an address note are descriptive guesses.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// NOTE: Function and type names without an address note are descriptive guesses.
 typedef float hkReal;
 void hkArrayUtil_reserveMore(void* arr, int sizeElem);  // 0xa4dc60
 template <typename T> struct hkArray {
@@ -87,7 +86,6 @@ __forceinline void addNeighbour(hkpEntity* e, hkConstraintInternal* c, int minPr
     }
   }
 }
-void ExtUse(void*);
 // FUNCTION: 00b1a8d0
 void Toi_Expand(hkpProcessCollisionInput* in, int minPriority, hkReal time, EntityArray& activated, StateArray& states, EntityArray& newEntities, ConstraintArray& newConstraints)
 {
@@ -100,8 +98,8 @@ void Toi_Expand(hkpProcessCollisionInput* in, int minPriority, hkReal time, Enti
       addNeighbour(e, &e->m_constraintsMaster[j], minPriority, time, states, newEntities, newConstraints);
     int firstConstraint = newConstraints.getSize();
     int firstEntity = newEntities.getSize();
-    if (0) ExtUse(&firstEntity);
-    for (int j = 0; j < e->m_constraintsSlave.getSize(); j++)
+    hkArray<hkpConstraintInstance*>& slaves = e->m_constraintsSlave;
+    for (int j = 0; j < slaves.getSize(); j++)
       addNeighbour(e, e->m_constraintsSlave[j]->m_internal, minPriority, time, states, newEntities, newConstraints);
     if (newConstraints.getSize() - firstConstraint > 1)
       hkSort_Constraints(&newConstraints[firstConstraint], 0, newConstraints.getSize() - firstConstraint - 1, &ConstraintLess);
