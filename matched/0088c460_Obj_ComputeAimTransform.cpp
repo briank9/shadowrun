@@ -1,12 +1,14 @@
-// STATUS: 91.3% improved from 90.4% by bx/bz-before-a decl; remaining multiply roles
+// STATUS: MATCH
+// DOES: [Weapons] Sets the owner transform from the bone the aim info points at: takes the root site local matrix up the parent chain, inverts it and multiplies it with the bone world matrix; without a valid bone it uses the world matrix of the actor site.
 // Obj_ComputeAimTransform (0x88c460): sets the owner's transform from the bone the aim info points at: the root
 // site's local matrix is pushed up the parent chain while the parents stay inside one subtree, inverted, then
 // composed with the bone's world matrix. Falls back to the actor's own site world matrix.
-struct Vec3 { float x, y, z; };
+struct Vec3 { float x, y, z; float operator[](int i) const { return (&x)[i]; } };
 struct __declspec(align(16)) Matrix {
-  Vec3 r0, r1, r2, pos;
-  Matrix& operator=(const Matrix& o);                 // 0x4ceb80
-  Matrix& InvertOrtho();                              // 0x4cebd0
+  union { struct { Vec3 r0, r1, r2, pos; }; Vec3 r[4]; float m[4][3]; };
+  float operator()(int i, int j) const { return m[i][j]; }
+  __declspec(noalias) Matrix& operator=(const Matrix& o);                 // 0x4ceb80
+  __declspec(noalias) Matrix& InvertOrtho();                              // 0x4cebd0
 };
 
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };   // 0x488ca0
@@ -106,21 +108,18 @@ void Owner::ComputeAimTransform(Actor* a, Skel* s, AimInfo* info)
           t = m;
           const Matrix& l = n->local;
           const float* tp = &t.r0.x;
-          float bx = l.r1.x, ax = l.r0.x, cx = l.r2.x;
-          { double d0 = ax * tp[0]; double d1 = bx * tp[1]; m.r0.x = d0 + d1 + cx * tp[2]; }
-          { double d0 = ax * tp[3]; double d1 = bx * tp[4]; m.r1.x = d0 + d1 + cx * tp[5]; }
-          { double d0 = ax * tp[6]; double d1 = bx * tp[7]; m.r2.x = d0 + d1 + cx * tp[8]; }
-          { double d0 = ax * tp[9]; double d1 = bx * tp[10]; m.pos.x = d0 + d1 + cx * tp[11] + l.pos.x; }
-          float ay = l.r0.y, by = l.r1.y, cy = l.r2.y;
-          { double d0 = ay * tp[0]; double d1 = by * tp[1]; m.r0.y = d0 + d1 + cy * tp[2]; }
-          { double d0 = ay * tp[3]; double d1 = by * tp[4]; m.r1.y = d0 + d1 + cy * tp[5]; }
-          { double d0 = ay * tp[6]; double d1 = by * tp[7]; m.r2.y = d0 + d1 + cy * tp[8]; }
-          { double d0 = ay * tp[9]; double d1 = by * tp[10]; m.pos.y = d0 + d1 + cy * tp[11] + l.pos.y; }
-          float bz = l.r1.z, az = l.r0.z, cz = l.r2.z;
-          { double d0 = az * tp[0]; double d1 = bz * tp[1]; m.r0.z = d0 + d1 + cz * tp[2]; }
-          { double d0 = az * tp[3]; double d1 = bz * tp[4]; m.r1.z = d0 + d1 + cz * tp[5]; }
-          { double d0 = az * tp[6]; double d1 = bz * tp[7]; m.r2.z = d0 + d1 + cz * tp[8]; }
-          { double d0 = az * tp[9]; double d1 = bz * tp[10]; m.pos.z = d0 + d1 + cz * tp[11] + l.pos.z; }
+          m.r0.x = t.r0.y * l.r1.x + l.r0.x * t.r0.x + l.r2.x * t.r0[2];
+          m.r1.x = l.r1.x * tp[4] + l.r0.x * tp[3] + l.r2.x * tp[5];
+          { double d0 = l.r1.x * tp[7]; double d1 = l.r0.x * tp[6]; m.r2.x = d0 + d1 + l.r2.x * tp[8]; }
+          { double d0 = tp[10] * l.r1.x; double d1 = l.r0.x * tp[9]; m.pos.x = d0 + d1 + l.r2.x * tp[11] + l.pos.x; }
+          { double d0 = l.r1.y * tp[1]; double d1 = l.r0.y * tp[0]; m.r0.y = d0 + d1 + l.r2.y * t.r0[2]; }
+          { double d0 = l.r1.y * tp[4]; double d1 = l.r0.y * tp[3]; m.r1.y = d0 + d1 + l.r2.y * tp[5]; }
+          { double d0 = l.r1.y * tp[7]; double d1 = l.r0.y * tp[6]; m.r2.y = d0 + d1 + l.r2.y * tp[8]; }
+          { double d0 = l.r1.y * tp[10]; double d1 = l.r0.y * tp[9]; m.pos.y = d0 + d1 + l.r2.y * tp[11] + l.pos.y; }
+          { double d0 = l.r1.z * tp[1]; double d1 = l.r0.z * tp[0]; m.r0.z = d0 + d1 + l.r2.z * t.r0[2]; }
+          { double d0 = l.r1.z * tp[4]; double d1 = l.r0.z * tp[3]; m.r1.z = d0 + d1 + l.r2.z * tp[5]; }
+          { double d0 = l.r1.z * tp[7]; double d1 = l.r0.z * tp[6]; m.r2.z = d0 + d1 + l.r2.z * tp[8]; }
+          { double d0 = l.r1.z * t(3, 1); double d1 = l.r0.z * t(3, 0); m.pos.z = d0 + d1 + l.r2.z * t(3, 2) + l.pos.z; }
           n = n->parent.Get();
           p = n->parent.Get();
         }

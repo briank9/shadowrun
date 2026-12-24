@@ -1,4 +1,4 @@
-// STATUS: 99.7% operand/term order only: @33-40 y*y before x*x in the override direction's length, @323-326 same swap in the forward normalize (a self-assignment of forward.x fixes the second one)
+// STATUS: MATCH
 // DOES: [Physics] Climbing state of the Havok character controller for one step: a jump pushes the character off the ladder along the jump direction (or an override direction) and switches to the in-air state; without a ladder it switches to on-ground (moving in the plane of the surface) or in-air; otherwise it moves along the ladder surface from the forward and side input.
 #include <math.h>
 #include <float.h>
@@ -13,6 +13,8 @@ struct __declspec(align(16)) hkVector4 {
     const float& operator()(int i) const { return (&x)[i]; }
     const float& At(int i) const { return (&x)[i]; }
     float Get(int i) const { return (&x)[i]; }
+    __forceinline float lengthSquared3A() const { return Get(0) * Get(0) + Get(1) * Get(1) + Get(2) * Get(2); }
+    __forceinline float lengthSquared3C() const { const float* v = &x; return Get(0) * Get(0) + v[1] * v[1] + Get(2) * Get(2); }
     __forceinline void set(float a, float b, float c, float d = 0.0f) { x = a; y = b; z = c; w = d; }
     __forceinline float lengthSquared3() const { return Get(0) * Get(0) + Get(1) * Get(1) + Get(2) * Get(2); }
     __forceinline float dot3(const hkVector4& a) const { return Get(0) * a.At(0) + a.y * (*this)(1) + (*this)(2) * a.z; }
@@ -44,21 +46,12 @@ struct __declspec(align(16)) hkVector4 {
         z = a.z + amount * b.z;
         w = a.w + amount * b.w;
     }
-    __forceinline float lengthSquared3B() const { return At(0) * At(0) + At(1) * At(1) + At(2) * At(2); }
-    __forceinline void mul4B(float s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
-    __forceinline float lengthInverse3B() const {
-        float l2 = lengthSquared3B();
-        if (l2 != 0.0f) return 1.0f / sqrtf(l2);
-        return 0.0f;
-    }
-    __forceinline void normalize3B() { mul4B(lengthInverse3B()); }
     __forceinline void setCrossB(const hkVector4& a, const hkVector4& b) {
         const float nx = b.At(2) * a.y - a.At(2) * b.At(1);
         const float ny = b(0) * a.z - a.At(0) * b.At(2);
         const float nz = b.At(1) * a.x - a.At(1) * b.At(0);
         set(nx, ny, nz, 0.0f);
     }
-    __forceinline float lengthSquared3C() const { return Get(0) * Get(0) + Get(1) * Get(1) + Get(2) * Get(2); }
     __forceinline void mul4C(float s) { x *= s; y *= s; z *= s; w *= s; }
     __forceinline float lengthInverse3C() const {
         float l2 = lengthSquared3C();
@@ -84,6 +77,9 @@ struct __declspec(align(16)) hkVector4 {
         return inv;
     }
     __forceinline void normalize3D() { mul4D(lengthInverse3D()); }
+    __forceinline float lengthSquared3B() const { return Get(0) * Get(0) + At(1) * At(1) + At(2) * At(2); }
+    __forceinline void mul4B(float s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
+    __forceinline float lengthInverse3B() const { float l2 = lengthSquared3B(); if (l2 != 0.0f) return 1.0f / sqrtf(l2); return 0.0f; }
     void setRotatedDir(const hkRotation&, const hkVector4&); // 0x00b3c0c0
 };
 struct hkRotation {
@@ -137,9 +133,9 @@ void BadgerCharacterStateClimbing::vf05(hkCharacterContext& context, const hkCha
     const CharacterData* data = input.userData;
     if (input.wantJump) {
         hkVector4 direction = data->jumpDirection;
-        if (data->overrideDirection.lengthSquared3() > 0.1f) {
+        if (data->overrideDirection.lengthSquared3A() > 0.1f) {
             direction = data->overrideDirection;
-            direction.normalize3B();
+            direction.mul4B(direction.lengthInverse3B());
         }
         const hkVector4 gravity = input.characterGravity;
         float jumpSpeed = sqrtf(2.0f * gravity.length3() * fabsf(jumpHeight));
