@@ -5,11 +5,11 @@
 // FLAGS: /O2 /Gy
 namespace AK { namespace MemoryMgr { int __cdecl Free(long in_poolId, void* in_pMemAddress); } }
 
-extern void __cdecl Req_PostRecordCodeFromFlag(int arg, int flag); // 0x9c9b60
-extern void __cdecl Req_PostRecordCode5(int arg);                  // 0x9c9bc0
-extern void __cdecl Lookup_ProbeRecordCode2(int arg);              // 0x9c9c50
-extern void __cdecl Audio_PostRecordCode3(int arg);                // 0x9c9ca0
-extern void __cdecl Audio_PostRecordCode4(int arg);                // 0x9c9c00
+extern int __cdecl Req_PostRecordCodeFromFlag(int arg, bool flag); // 0x9c9b60
+extern int __cdecl Lookup_ProbeRecordCode2(int arg);               // 0x9c9bc0
+extern int __cdecl Req_PostRecordCode5(int arg);                   // 0x9c9c00
+extern int __cdecl Audio_PostRecordCode3(int arg);                 // 0x9c9c50
+extern int __cdecl Audio_PostRecordCode4(int arg);                 // 0x9c9ca0
 extern void __cdecl Counter_IncrementGlobal();                     // 0x9c8e00
 
 struct Command { unsigned int type; int arg; };
@@ -67,12 +67,12 @@ void __cdecl Sound_ProcessCommandQueue() {
     do {
         Command& cmd = *it;
         switch (cmd.type) {
-        case 0: Req_PostRecordCodeFromFlag(cmd.arg, 0); break;
-        case 1: Req_PostRecordCodeFromFlag(cmd.arg, 1); break;
-        case 3: Req_PostRecordCode5(cmd.arg); break;
-        case 4: Lookup_ProbeRecordCode2(cmd.arg); break;
-        case 5: Audio_PostRecordCode3(cmd.arg); break;
-        case 2: Audio_PostRecordCode4(cmd.arg); break;
+        case 0: Req_PostRecordCodeFromFlag(cmd.arg, false); break;
+        case 1: Req_PostRecordCodeFromFlag(cmd.arg, true); break;
+        case 3: Lookup_ProbeRecordCode2(cmd.arg); break;
+        case 4: Audio_PostRecordCode3(cmd.arg); break;
+        case 5: Audio_PostRecordCode4(cmd.arg); break;
+        case 2: Req_PostRecordCode5(cmd.arg); break;
         }
         it = g_commands.Erase(it);
     } while (it.pItem != 0);

@@ -1,4 +1,4 @@
-// STATUS: 80.4% Src::StartStream; SetPosition zero args (xor eax vs cached ebx), register rotations around swprintf/Prepare
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // CAkSrcFileBase::StartStream-like: read the source descriptor, create the auto stream by id or name,
@@ -9,7 +9,6 @@ typedef unsigned long AkUInt32;
 typedef __int64 AkInt64;
 typedef int AKRESULT;
 enum AkMoveMethod { AK_MoveBegin = 0 };
-template<class T> inline T J_(T x) { return x ? x : x; }
 typedef unsigned short wchar_t;
 
 extern "C" __declspec(dllimport) int __cdecl swprintf(wchar_t* buf, const wchar_t* fmt, ...);
@@ -129,28 +128,30 @@ AKRESULT Src::StartStream()
         r = g_pStreamMgr->CreateAutoName((const wchar_t*)d.name, &fl, h, 0, m_pStream);
     if (r != 1)
         return r;
-    const wchar_t* name = (const wchar_t*)d.name;
-    wchar_t buf[12];
-    if (name == 0) {
-        swprintf(buf, L"%u", J_(d.id));
-        name = buf;
+    if (d.name != 0) {
+        m_pStream->SetStreamName((const wchar_t*)d.name);
+    } else {
+        wchar_t buf[12];
+        swprintf(buf, L"%u", d.id);
+        m_pStream->SetStreamName(buf);
     }
-    m_pStream->SetStreamName(name);
     if (bSeek) {
         r = Prepare(uMax);
         if (r != 1)
             return r;
-        AkUInt32 pos = m_38;
         AkInt64 real;
+        AkInt64 pos = m_38;
         if (m_pStream->SetPosition(pos, 0, &real) != 1)
             return 2;
         m_50 = m_2c;
         Advance();
         if (m_50 == 0)
-            m_50 = pos - (AkUInt32)real;
+            m_50 = (AkUInt32)pos - (AkUInt32)real;
         m_pStream->Start();
         return 1;
     }
     m_pStream->Start();
     return ProcessFirst();
 }
+// NAME: StreamSource_StartStream -- opens and starts a sound file stream; the number formatting only makes a stream name.
+// DOES: [Audio] Starts a sound that is streamed from a file: opens the stream by name or by id with speed and priority hints, gives it a name, jumps to the loop start when one is set, and handles the first data block.

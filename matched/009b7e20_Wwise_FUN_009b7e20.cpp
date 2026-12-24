@@ -1,6 +1,5 @@
-// STATUS: 85.8% same length; left: block that sets res = 3 sits between the two delay calls in the original, two tests read a register instead of memory
+// STATUS: MATCH
 // DOES: [Audio] Finds the next sound of a continuously playing container: walks the list of open containers, asks the last one for its next item and creates the playing instance with its delay and event data, or posts the end event.
-// NOTE: the volatile reads of spList.p are a no-code knob that keeps the repeated null test of the smart pointer; not from the original.
 // FUNCTION: 009b7e20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -68,25 +67,13 @@ struct ContinuationList {
 };
 struct MultiList { ContinuationList* Take(void* arg); };  // 0x9b0fb0
 
-inline bool Ok(void* p) { return p != 0; }
-inline bool Ok2(void* const& p) { return p != 0; }
 struct SmartPtr {
     ContinuationList* p;
-    ContinuationList* operator->() { return p; }
-    ContinuationList* Get() { return p; }
+    ContinuationList* operator->() const { return p; }
+    ContinuationList* Get() const { return p; }
     operator ContinuationList*() const { return p; }
-    ContinuationList** Pp() { return &p; }
-    ContinuationList* Vol() const { return *(ContinuationList* const volatile*)&p; }
-    bool Valid() const { return *(volatile AkUInt32*)&p != 0; }
-    void Set(ContinuationList* n) {
-        if (n) n->AddRef();
-        if (p) p->Release();
-        p = n;
-    }
-    void Clear() {
-        if (p) p->Release();
-        p = 0;
-    }
+    void Set(ContinuationList* n) { if (n) n->AddRef(); if (p) p->Release(); p = n; }
+    void Clear() { if (p) p->Release(); p = 0; }
 };
 
 struct TransParams { AkUInt32 v[6]; };
@@ -161,16 +148,35 @@ int ContPbi::PlayNext(GameObj* pGameObj, AkUInt32 unused, PlayHistory* pInfo, Ev
     pHist->RemoveSwitches();
     SmartPtr& spList = pInfo->spContList;
     AkUInt32 uIndex = 0;
+    AkUInt32 nextId = (AkUInt32)-1; int mode = 0; int durMs = 0;
     ContinuationList* pl = spList.Get(); while (pl->m_list.pLast != pl->m_list.pItems) {
         ContinuousItem& rItem = *(spList->m_list.pLast - 1);
         if (rItem.pMulti == 0) {
             AkRefObj* pNext = rItem.pCntr->GetNextToPlay(pGameObj, uIndex, rItem.pInfo, rItem.pLoop);
             if (pNext) {
                 pHist->array.aIndex[pHist->array.uCount - 1] = (AkUInt8)uIndex;
-                AkUInt32 nextId = pNext->uID;
+                nextId = pNext->uID;
                 pNext->Release();
-                int mode = rItem.pCntr->GetMode();
-                int durMs = rItem.pCntr->GetTime();
+                mode = rItem.pCntr->GetMode();
+                durMs = rItem.pCntr->GetTime();
+                break;
+            }
+            pHist->RemoveLast();
+            pHist->RemoveSwitches();
+            spList->m_list.RemoveLast();
+        } else {
+            pl->m_list.RemoveLast();
+            ContinuationList* pNew = rItem.pMulti->Take(rItem.pMultiArg);
+            spList.Set(pNew);
+            if (!pInfo->spContList.Get()) {
+                res = 3;
+                break;
+            }
+        }
+        pl = spList.Get();
+
+    }
+
                 if (nextId != (AkUInt32)-1) {
                     ChildCtx* ctx = CreateCtx(0x5011, 0, &spList);
                     if (ctx) {
@@ -197,25 +203,7 @@ int ContPbi::PlayNext(GameObj* pGameObj, AkUInt32 unused, PlayHistory* pInfo, Ev
                         ctx->Release();
                     }
                 }
-                break;
-            }
-            pHist->RemoveLast();
-            pHist->RemoveSwitches();
-            spList->m_list.RemoveLast();
-        } else {
-            pl->m_list.RemoveLast();
-            ContinuationList* pNew = rItem.pMulti->Take(rItem.pMultiArg);
-            spList.Set(pNew);
-            if (!(*(ContinuationList* volatile*)&spList.p)) {
-                res = 3;
-                break;
-            }
-        }
-        pl = spList.Get();
-        
-    }
-
-    if (spList.Vol() != 0 && res != 1 && res != 3) spList.Clear();
+    if (spList.Get() && res != 1 && res != 3) pInfo->spContList.Clear();
     if (res != 1 && res != 3) PostEvent(pEvt->u10, pGameObj->id, pEvt->ids, 8, pHist->array, m_0c, 0);
     return res;
 }

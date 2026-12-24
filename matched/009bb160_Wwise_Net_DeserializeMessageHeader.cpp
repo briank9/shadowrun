@@ -1,10 +1,8 @@
-// STATUS: 77.0% CAkParameterNodeBase::SetNodeBaseParams; left: bitfield bits 2/3 RMW (orig one combined RMW, old byte in al, bits in cl) - J_ knob splits it into two xor RMWs; Release vtable reg in 2nd block
+// STATUS: MATCH
 // TARGET: 0x009bb160
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Net_DeserializeMessageHeader
-template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0x009bb160
 
 enum AKRESULT { AK_Success = 1, AK_Fail = 2 };
@@ -113,7 +111,8 @@ AKRESULT CAkParameterNodeBase::SetNodeBaseParams(unsigned char*& io_rpData, unsi
     if (OverrideBusId) {
         CAkBus* pBus = g_pIndex->m_idxAudioNode.GetPtrAndAddRef(OverrideBusId);
         if (pBus) {
-            eResult = pBus->AddChild(J_(m_ulID));
+            unsigned long ulID = m_ulID;
+            eResult = pBus->AddChild(ulID);
             if (eResult != AK_Success)
                 return eResult;
             pBus->Release();
@@ -124,7 +123,8 @@ AKRESULT CAkParameterNodeBase::SetNodeBaseParams(unsigned char*& io_rpData, unsi
     if (DirectParentID != (unsigned long)-1) {
         CAkBus* pParent = g_pIndex->m_idxAudioNode.GetPtrAndAddRef(DirectParentID);
         if (pParent) {
-            eResult = pParent->AddChild(m_ulID);
+            unsigned long ulID = m_ulID;
+            eResult = pParent->AddChild(ulID);
             if (eResult != AK_Success)
                 return eResult;
             pParent->Release();
@@ -135,12 +135,10 @@ AKRESULT CAkParameterNodeBase::SetNodeBaseParams(unsigned char*& io_rpData, unsi
     char bPriorityOverride = ReadBankData<char>(io_rpData, io_rulDataSize);
     char bIsGlobalLimit = ReadBankData<char>(io_rpData, io_rulDataSize);
     unsigned char ucMaxNum = ReadBankData<unsigned char>(io_rpData, io_rulDataSize);
-
-    m_bPriorityOverride = bPriorityOverride != 0;
-    m_bIsGlobalLimit = J_(bIsGlobalLimit != 0);
     m_ucPriority = ucPriority;
-    PIN_(m_ucMaxNum) = ucMaxNum;
-
+    m_bPriorityOverride = bPriorityOverride != 0;
+    m_bIsGlobalLimit = bIsGlobalLimit != 0;
+    m_ucMaxNum = ucMaxNum;
     eResult = SetInitialParams(io_rpData, io_rulDataSize);
     if (eResult != AK_Success)
         return eResult;
@@ -165,3 +163,4 @@ AKRESULT CAkParameterNodeBase::SetNodeBaseParams(unsigned char*& io_rpData, unsi
     eResult = ReadStateChunk(io_rpData, io_rulDataSize);
     return eResult;
 }
+// DOES: [Audio] Reads the base settings of a sound object from a sound bank: effects, output bus and parent, priority and limits, 3D settings, and the list of states or live parameters that change it. Stops with an error when one part fails.
