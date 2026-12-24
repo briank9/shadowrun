@@ -1,4 +1,5 @@
-// STATUS: 99.4% only the /GS shadow slots for this and the gamertag are exchanged
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] Kicks a player from the party by gamertag: tells the connected members about the kick, and asks the player to leave when this machine is the authority, otherwise sends the request to the authority.
 // NAME: PCNetwork::Party::Kick (own name)
 #include <string.h>
@@ -27,8 +28,8 @@ void __stdcall CritSect_EnterAddRef();
 void __stdcall CritSection_ReleaseRef();
 int Log_PrintFormatted(LogSlot*, const char*, ...);
 
-#define PARTY_LOG(severity, ...) do { \
-    static LogSlot* cached; \
+#define PARTY_LOG(severity, ...) { \
+    static LogSlot* volatile cached; \
     LogSlot* p = cached; \
     if (!p) { \
         CritSect_EnterAddRef(); \
@@ -45,7 +46,7 @@ int Log_PrintFormatted(LogSlot*, const char*, ...);
         int threshold = o->minimum; \
         if (p->level >= threshold) Log_PrintFormatted(p, __VA_ARGS__); \
     } \
-} while (0)
+}
 
 struct GamerTag { wchar_t s[32]; };
 struct Identifier { int id, flags; GamerTag tag; };
@@ -139,13 +140,13 @@ void Party::Kick(const GamerTag& name) {
         if (wcscmp(name.s, user->name.s) == 0) {
             if (IsAuthority()) {
                 RequestLeave(id);
-                PARTY_LOG(1, "%s has been asked to leave", name.s);
+                PARTY_LOG(1, "%s has been asked to leave", name.s)
             } else {
                 Connection* host = GetAuthority()->GetConnection();
                 if (!host->Disconnected()) {
                     PartyKickRequestMessage request(host, id);
                     host->Send(request);
-                    PARTY_LOG(1, "Kick action sent to authority; %s will be asked to leave", name.s);
+                    PARTY_LOG(1, "Kick action sent to authority; %s will be asked to leave", name.s)
                 } else {
                     PARTY_LOG(2, "Leader has no connectivity to the authority; unable to kick %s", name.s);
                 }

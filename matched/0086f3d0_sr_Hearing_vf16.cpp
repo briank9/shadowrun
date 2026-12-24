@@ -1,5 +1,6 @@
-// STATUS: 84.5% frame and length match, no filler; left: register of the registry pointer in the guard, SSE2 scheduling of the subtraction and of ToLocal
+// STATUS: MATCH (visible bodies of the map iterator increment and LengthSquared decide the registers of the guard and of the math)
 // DOES: [Gameplay] Each update of the hearing tech, looks through all registered objects for moving actors other than the owner within its radius, works out their direction from the owner, and adds them to the owner's detection table when not there yet.
+
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -31,7 +32,14 @@ __forceinline Obj* ResolvePre(HandleEntry* p, unsigned h) {
 struct MapNode { MapNode* left; MapNode* parent; MapNode* right; void* key; unsigned value; char color, isnil; };
 struct MapIter {
   MapNode* n;
-  MapIter& operator++();
+  MapIter() {}
+  MapIter(MapNode* p) : n(p) {}
+  __declspec(noinline) MapIter& operator++() {
+    if (n->isnil) return *this;
+    if (!n->right->isnil) { MapNode* p = n->right; while (!p->left->isnil) p = p->left; n = p; }
+    else { MapNode* p; while (!(p = n->parent)->isnil && n == p->right) n = p; n = p; }
+    return *this;
+  }
   bool operator!=(const MapIter& o) const { return n != o.n; }
   MapNode* operator->() const { return n; }
 };
@@ -47,33 +55,28 @@ struct Map {
 struct CS { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CS*);
-struct Registry { Map map; CS cs; };
+struct Guard;
+struct Registry { Map map; CS cs; void Lock(Guard* out); };
 extern Registry* g_registry;
 struct Guard {
     Registry* r;
     MapIter it;
-    void Start(Registry* x) {
-        r = x;
-        EnterCriticalSection(&x->cs);
-        it = x->map.begin();
-    }
+    Guard() {}
     ~Guard() { LeaveCriticalSection(&r->cs); }
 };
+inline void Registry::Lock(Guard* out) { out->r = this; EnterCriticalSection(&cs); out->it = map.begin(); }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3 operator-(const Vec3& o) const {
-        Vec3 d;
-        d.x = x - o.x;
-        d.y = y - o.y;
-        d.z = z - o.z;
-        return d;
+        Vec3 d; d.x = x - o.x; d.y = y - o.y; d.z = z - o.z; return d;
     }
+    Vec3& operator-=(const Vec3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
     float Dot(const Vec3& v) const { return x * v.x + y * v.y + z * v.z; }
     bool NearEqual(const Vec3&, const Vec3&) const;
-    float LengthSquared() const;
+    __declspec(noinline) float LengthSquared() const { return (x * x + y * y) + z * z; }
     static const Vec3& Zero();
     static const Vec3& Epsilon();
 };
@@ -81,11 +84,11 @@ inline void Sub(Vec3& r, const Vec3& a, const Vec3& b) { r.x = a.x - b.x; r.y = 
 struct Transform {
     char pad[0x90];
     Vec3 x, y, z, position;
-    Vec3 ToLocal(const Vec3& v) const { return Vec3(v.Dot(x), v.Dot(y), v.Dot(z)); }
+    Vec3 ToLocal(const Vec3& v) const { return Vec3(x.Dot(v), y.Dot(v), z.Dot(v)); }
 };
 struct Angles {
     float pitch, yaw, distance;
-    void FromVector(const Vec3&);
+    Angles& FromVector(const Vec3&);
 };
 struct Type { bool IsAncestorOf(Type*); };
 extern Type* g_actorType;
@@ -116,6 +119,7 @@ struct Obj {
     TransformRef transform;
     char pad64[0x1c];
     Table table;
+    bool IsA(Type* t) { return type->IsAncestorOf(t); }
     bool Active();
     bool BelowThreshold(void*);
     bool HasFlag(void*);
@@ -143,26 +147,23 @@ void Hearing::vf16(float dt)
     if (!self->Active() || self->BelowThreshold(self->state.Get())) return;
 
     Guard g;
-    g.Start(g_registry);
+    g_registry->Lock(&g);
     for (; g.it != g.r->map.end(); ++g.it) {
-        unsigned* h = &g.it->value;
-        Obj* other = ResolvePre(&g_HandleTable[*h & 0xffff], *h);
+        unsigned* h = &g.it->value; Obj* other = ResolvePre(&g_HandleTable[*h & 0xffff], *h);
         if (!other) continue;
-        Type* actor = g_actorType;
-        if (!other->type->IsAncestorOf(actor) || other == self) continue;
+        if (!other->IsA(g_actorType) || other == self) continue;
         void* state = other->state.Get();
         Vec3 velocity = other->GetVelocity();
         if (other->HasFlag(state) || other->BelowThreshold(state)) continue;
         if (velocity.NearEqual(Vec3::Zero(), Vec3::Epsilon())) continue;
 
+        
         Transform* local = self->transform.Get();
         const Vec3& position = other->transform.Get()->position;
-        Vec3 delta;
-        Sub(delta, position, local->position);
-        if (delta.LengthSquared() < (float)(cfg->radius * cfg->radius)) {
-            Angles angles;
-
-            angles.FromVector(local->ToLocal(delta));
+        double radius = cfg->radius;
+        Vec3 delta; Sub(delta, position, local->position);
+        if (delta.LengthSquared() <(float)(radius * radius)) {
+            Angles angles; angles.FromVector(local->ToLocal(delta));
             if (!self->table.Check(other->table))
                 self->table.Update(other->table);
         }

@@ -1,4 +1,5 @@
-// STATUS: 21.1% control flow, calls, EH and nearly all instructions rebuilt (12 of 2019 differ ignoring registers and stack offsets); frame 0x448 vs 0x478 (the original keeps the two copied owner ids in their own slots), so stack offsets and some register choices differ
+// STATUS: 24.3% exact instruction count (2019), about 100 rows differ apart from stack offsets; frame 0x468 against 0x478 (12 bytes of slots never used in the original); left: the first two reads of gun use ebx instead of scratch registers, which rotates later scratch registers
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Fires a weapon's shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 // Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 #include <math.h>
@@ -19,7 +20,7 @@ void __stdcall CritSect_EnterAddRef();                             // 471d60
 void __stdcall CritSection_ReleaseRef();                           // 471d80
 int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);        // 472900
 #define WEAPON_LOG(test, ...) { \
-    static LogSlot* slot; \
+    static LogSlot* volatile slot; \
     LogSlot* log = slot; \
     if (!log) { \
         CritSect_EnterAddRef(); \
@@ -37,7 +38,7 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);        // 472900
 struct Vec3 {
     float x, y, z;
     static __forceinline float Mul(float a, float b) { return a * b; }
-    __forceinline Vec3& Sc(float s) { for (int i = 0; i < 3; ++i) { float v = (*this)[i]; (*this)[i] = v * s; } return *this; }
+    __forceinline Vec3& Sc(float s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
     float X() const { return x; }
     float Y() const { return y; }
     float Z() const { return z; }
@@ -96,13 +97,13 @@ struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 void __cdecl ToVec4(Vec4* out, const Vec3* v);                     // 609fd0
 
 struct Object;
-struct TeamId { int v; TeamId() {} __declspec(noinline) TeamId(int n) { v = n; } bool SameAs(const TeamId&); };   // 4e8df0 4e9f90
+struct TeamId { int v; TeamId() {} __declspec(noinline) TeamId& Set(int n) { v = n; return *this; } TeamId(int n) { Set(n); } bool SameAs(const TeamId&); };   // 4e8df0 4e9f90
 struct HandleEntry { Object* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];                                // 11e8cf0
 struct Handle {
     unsigned h;
     __forceinline Object* Resolve() const {
-        volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+        HandleEntry* q = &g_HandleTable[h & 0xffff];
         Object* o = q->obj;
         unsigned t = q->tag;
         volatile HandleEntry en;
@@ -218,7 +219,7 @@ struct Object : ObjectBase {
     char pad_404[0x44c - 0x404];
     Handle h44c;
     Bone* GetBone(int i) const { return bones[i]; }
-    Id8 GetOwnerId() const { return id350; }
+    const Id8& GetOwnerId() const { return id350; }
     bool CanMiss(Object*);                                         // 8dc7e0
     void GetBlend(Object*, int, int*, float*, int*);               // 941ed0
     bool HasSmartLink();                                           // 940b20
@@ -236,9 +237,9 @@ struct __declspec(align(16)) RayCast {
     TeamId team;                                                   // 48
     int pad_4c[(0xd0 - 0x4c) / 4];
     RayCast(int mask, int part, const Vec4* from, const Vec4* to); // 60ba20
-    __forceinline void SetId(Id8 i) { ignore.lo = i.lo; ignore.hi = i.hi; }
-    __forceinline void SetTeam(TeamId u) { team.v = u.v; }
-    __forceinline void SetIgnore(Id8 id, TeamId t) { SetId(id); SetTeam(t); }
+    __forceinline void SetId(const Id8& i) { ignore = i; }
+    __forceinline void SetTeam(const TeamId& u) { team = u; }
+    __forceinline void SetIgnore(Id8 id, const TeamId& t) { SetId(id); SetTeam(t); }
     ~RayCast();                                                    // 60bae0
     void GetPoint(Vec3*);                                          // 60bbb0
     Object* GetObject();                                           // 60bdf0
@@ -386,7 +387,7 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
 {
     Object* gun = owner.Resolve();
     Object* shooter = user.Resolve();
-    Bone* part = 0;
+    unsigned part = 0;
     TeamId team(0xff);
     Mat34 frame(1);
     Vec3 hitPos = to;
@@ -399,7 +400,7 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
     if (shooter && shooter->type->IsA(g_characterType)) {
         team = shooter->team;
         Entry* entry = shooter->entry.Get();
-        if (entry) part = (Bone*)entry->part;
+        if (entry) part = entry->part;
         if (gun->b400) {
             if (shooter->CanMiss(shooter->h1c.ResolveE()) && Random() < 0.1f) {
                 WEAPON_LOG(Enabled, "Weapon allowed a simu-kill on purpose (One in Ten chance)");
@@ -422,19 +423,19 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
             Vec4 a, b;
             ToVec4(&a, &from);
             ToVec4(&b, &to);
-            RayCast ray(2, (int)part, &a, &b);
-            ray.SetIgnore(gun->GetOwnerId(), TeamId(0xfc));
+            RayCast ray(2, part, &a, &b);
+            Id8 own = gun->GetOwnerId(); TeamId none(0xfc); ray.SetIgnore(own, none);
             g_world->Cast(&ray);
         }
         Vec4 a, b;
         ToVec4(&a, &from);
         ToVec4(&b, &to);
-        RayCast ray(gun->mask, (int)part, &a, &b);
+        RayCast ray(gun->mask, part, &a, &b);
         if (ignoreOwn) {
             ray.SetIgnore(gun->GetOwnerId(), team);
         }
         if (g_world->Cast(&ray)) {
-            part = 0;
+            Bone* bone = 0;
             Vec3 point;
             ray.GetPoint(&point);
             Object* hit = ray.GetObject();
@@ -461,9 +462,9 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
                     if (hit->type->IsA(g_actorType)) {
                         Shape* shape = ray.GetShape();
                         if (shape->Contains(2).b) {
-                            part = hit->GetBone(shape->Find(2).a);
+                            bone = hit->GetBone(shape->Find(2).a);
                             Mat34 inv;
-                            InvertRigid(&inv, part->Row());
+                            InvertRigid(&inv, bone->Row());
                             local.SetProduct(frame, inv);
                         }
                         if (hit->type->IsA(g_characterType)) {
@@ -477,7 +478,7 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
                                 }
                             }
                         }
-                        if (part) goto ready;
+                        if (bone) goto ready;
                     }
                     Mat34 world, inv;
                     hit->GetMatrix(&world);
@@ -492,7 +493,7 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
                         if (locked) surface = lockSurface;
                         if (blend) surface = (surface & 0xfffc0003) | (blendSurface << 2);
                         HitEvent* ev = new HitEvent(&gunId, &surface, 3, 0, &frame, 0, 0, HitCallback);
-                        ev->SetInfo(MakeInfo(), hit, shooter, 0, part, 0, part, 1, hit ? &local : 0);
+                        ev->SetInfo(MakeInfo(), hit, shooter, 0, bone, 0, bone, 1, hit ? &local : 0);
                         ev->team = team;
                         ev->SetDirection(dir);
                         if (blend) {

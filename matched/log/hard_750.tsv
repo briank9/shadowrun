@@ -1,0 +1,1 @@
+0059b960	96.8	597	398	/O2 /Gy /EHsc /arch:SSE2	open: named string pointer from a getter gives the original scratch registers in all three loops but moves this/zero/cache pointer to other callee-saved registers; left: one register pick
