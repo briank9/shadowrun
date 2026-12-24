@@ -4,6 +4,22 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2686: Logs and lessons for 6 Havok near-misses (13 batches)
+
+- **x87 commutative operand order** (`fld a; fadd b` against `fld b; fadd a`) does not respond to source rewrites. `x += a.x`, `x = a.x + x`, `(*this)(i)`, `pq[i]` and `q.m_vec.x` all give the same code. This held for 00c09730 (500 forms), 00b45780 (81 forms) and 00be3ff0. Only the symbol count moves it.
+- **00c09730:** the dummy-reference effect repeats every 8 here (counts 8, 16, 24 and 32 equal the base), so the earlier mod-32 rule is not the whole story.
+- **00be3ff0:** one *unused* `const hkReal&` in the inlined getAngularDiag fixes 2 of 9 rows, while 63 combinations of *used* named refs change nothing, so the two kinds count differently. A knobs pin on setMul4 `.y` gives 99.05%. Both are filler, so neither is installed.
+- **00b63610:** the switch register does not change with a local `type`, a ternary, the arm order, the stock `hkEnum<hkShapeType,hkUint32>` member, or `getType()` through hkAlignedShape. The cause is elsewhere, perhaps in the scheduling of the hkMassProperties zero stores.
+- **00bed6f0:** the stack slots of compiler-made pointer IVs do not move with use-count edits of the source names.
+- **00b2ca40:** `planesOut.clear()` after `setNeg4(plane)` copies the original's load order, but the esi/edi swap stays and the score gets worse. SP1 scores 12.9%, which confirms this function is RTM.
+
+## PR 2685: 1 match (0072d680), 2 near-misses logged
+
+- **0072d680:** the original loads `this` for the last call from the `svc` slot (0x3c), not from `user`. So `svc` is that call's real receiver. Making `SetStateTransition` a `Svc` method keeps `svc` alive to the end. That fixed all four slots and the `lea` order. The old `volatile`/`svr` stand-ins and the `User* user = user_` copy were then dropped. **Rule:** when a final call's ecx comes from another variable's slot, that variable is the receiver.
+- **0072d680:** check.py reported MATCH while constcheck still flagged a wrong string (`"net"` instead of `"srm:playeradded"`). Run constcheck before installing a file.
+- **0054bab0:** the operand order of the products in `Row(0).Normalize` did not respond to any source form, copy chain, or dummy count from 0 to 13. Counts of 15 or more made it worse. Next idea to try: the store order of the matrix before it (SetQuat/Mul), not Normalize itself.
+- **008befb0:** hoisting `(float)(w*3)` out of the loop cost 2.5%, and naming the per-j x values cost about 80%. The loop's original inline `Set` form is right. The 0x2c/0x30 slot swap is decided in the x87 sequence ahead of the loop.
+
 ## PR 2684: 2 improved, 3 logged (retry2: Wwise biquad 29 to 47%)
 
 - **009f5660, cl 13.10 (Wwise):**

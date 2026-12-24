@@ -21345,7 +21345,7 @@ matched/00626070_RagDoll_dtor.cpp	705e152b017c	00626070	Havok::RagDoll::ctor_dto
 matched/006262e0_RagDoll_vf02.cpp	fd0be50271e9	006262e0	Havok::RagDoll::vf02	100.0	1062
 matched/00626710_hk_00626710.cpp	2c496369b4fe	00626710	Havok::hk_00626710	100.0	1056
 matched/00626b30_Havok_RagDoll_vf00.cpp	1c2e7a58ae37	00626b30	Havok::RagDoll::vf00	100.0	33
-matched/00626b60_Havok_hk_00626b60.cpp	41e856020f39	00626b60	Havok::hk_00626b60	57.5	5829
+matched/00626b60_Havok_hk_00626b60.cpp	d770a47e1c01	00626b60	Havok::hk_00626b60	58.7	5829
 matched/00628230_Havok_FUN_00628230.cpp	03d20dcdd3a9	00628230	Havok_FUN_00628230	100.0	14
 matched/00628240_Havok_FUN_00628240.cpp	4f95a9571dbc	00628240	Havok_FUN_00628240	100.0	14
 matched/00628250_Havok_FUN_00628250.cpp	ea88a2c2365f	00628250	Havok_FUN_00628250	100.0	14
@@ -26155,7 +26155,7 @@ matched/006ae7b0_TestNodeList_Clear.cpp	214b3b0137e4	006ae7b0	TestNodeList_Clear
 matched/006ae9b0_std_bad_alloc_ctor_dtor.cpp	71827dd021da	006ae9b0	std::bad_alloc::ctor_dtor	42.9	1773
 matched/006af0a0_std_bad_alloc_ctor_dtor.cpp	589cbf7c3c74	006af0a0	std::bad_alloc::ctor_dtor	100.0	349
 matched/006af200_PixelStorm_Component_vf19.cpp	b0b937b75ffb	006af200	PixelStorm::Component::vf19	100.0	1497
-matched/006af7e0_PixelStorm_Component_vf1A.cpp	81f2019e8516	006af7e0	PixelStorm::Component::vf1A	63.5	7401
+matched/006af7e0_PixelStorm_Component_vf1A.cpp	e4fc916dd136	006af7e0	PixelStorm::Component::vf1A	64.2	7401
 matched/006b14d0_Shutdown_ReleaseDat01941a54.cpp	128bbf12503b	006b14d0	Shutdown_ReleaseDat01941a54	100.0	29
 matched/006b14f0_FUN_006b14f0.cpp	7d91cb3b997b	006b14f0	FUN_006b14f0	100.0	1
 matched/006b1500_FUN_006b1500.cpp	da594e729d44	006b1500	FUN_006b1500	100.0	46
@@ -26905,7 +26905,7 @@ matched/006cdc10_PixelStorm_PentaTubeRenderer_vf00.cpp	fbceb0b5bad1	006cdc10	Pix
 matched/006cdc40_PixelStorm_PentaTubeRenderer_vf01.cpp	74762afcbd5e	006cdc40	PixelStorm::PentaTubeRenderer::vf01	100.0	68
 matched/006cdca0_std_bad_alloc_ctor_dtor.cpp	e7a0e4c36aa9	006cdca0	std::bad_alloc::ctor_dtor	100.0	504
 matched/006cdea0_Global_ReleaseAndClearI.cpp	6b28c539ff55	006cdea0	Global_ReleaseAndClearI	100.0	84
-matched/006cdf00_PixelStorm_PentaTubeRenderer_vf14.cpp	1fb0bc2c4b51	006cdf00	PixelStorm::PentaTubeRenderer::vf14	98.5	7311
+matched/006cdf00_PixelStorm_PentaTubeRenderer_vf14.cpp	060c28da34f3	006cdf00	PixelStorm::PentaTubeRenderer::vf14	99.5	7311
 matched/006cfb90_FUN_006cfb90.cpp	4d85b5d60d16	006cfb90	FUN_006cfb90	100.0	1
 matched/006cfba0_FUN_006cfba0.cpp	5ba18e165880	006cfba0	FUN_006cfba0	100.0	25
 matched/006cfbc0_FUN_006cfbc0.cpp	b7fce3cf54c7	006cfbc0	FUN_006cfbc0	100.0	11
@@ -29068,7 +29068,7 @@ matched/0072d530_Net_CreateUserIdentifier.cpp	4b0e34dbbc28	0072d530	Net_CreateUs
 matched/0072d5c0_Netlib_UserIdentifier_Create.cpp	67ababf5e183	0072d5c0	Netlib_UserIdentifier_Create	100.0	102
 matched/0072d630_AK_SoundEngine_CancelBankCallbackCookie_dup.cpp	158c19ad5ad9	0072d630	AK::SoundEngine::CancelBankCallbackCookie_dup	100.0	17
 matched/0072d650_Net_SendHiveTransactionRequest.cpp	8dd5954e6b26	0072d650	Net_SendHiveTransactionRequest	100.0	41
-matched/0072d680_std_bad_alloc_ctor_dtor.cpp	ea78a081afb8	0072d680	std::bad_alloc::ctor_dtor	98.8	2098
+matched/0072d680_std_bad_alloc_ctor_dtor.cpp	a0de6b250ee8	0072d680	std::bad_alloc::ctor_dtor	100.0	2098
 matched/0072dec0_Audio_RenderAndSendHiveRequest.cpp	7942bc1ca880	0072dec0	Audio_RenderAndSendHiveRequest	100.0	177
 matched/0072df80_FUN_0072df80.cpp	154efd9f76b0	0072df80	FUN_0072df80	100.0	85
 matched/0072dfe0_Sound_ProcessPendingVoice.cpp	c3f10a5f0e94	0072dfe0	Sound_ProcessPendingVoice	100.0	308
