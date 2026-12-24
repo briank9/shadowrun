@@ -167,3 +167,4 @@ void LightManager::Assign() {
          
     }
 }
+// NAME: LightManager::AssignSlots
