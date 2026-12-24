@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Returns whether a request is in a queue of file requests.
+// NAME: RequestDeque_Contains_0049a220
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

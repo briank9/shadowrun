@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Lets go of all entries of a queue of file requests.
+// NAME: RequestDeque_ReleaseAll_0049a170
 #define _SECURE_SCL 0
 #include <deque>
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Does nothing: a set of aim poses has no facial pose.
+// NAME: Anim::AnimAimPoseHolder::AddFacialPose
 namespace Anim {
 struct AnimAimPoseHolder {
   virtual void vf00(void);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Real VS2005 std::map (map<u64,Val,GameAlloc>, as 0049c630) + std::list<Obj*> push_back (_SECURE_SCL 0, /MD).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Lists another small part of the loaded resources on every call, so that the whole cache is gone through bit by bit.
+// NAME: ResourceCache_CollectSlice
 #define _SECURE_SCL 0
 #include <map>
 #include <list>

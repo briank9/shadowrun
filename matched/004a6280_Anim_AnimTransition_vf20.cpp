@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Works out at which point a transition goes over to its next phase.
+// NAME: Anim::AnimTransition::ComputeSwitchPoint
 float WrapToUnitFraction(float value);
 float ClampToRange(float value, float low, float high);
 bool IsWithinTolerance(float value, float epsilon);

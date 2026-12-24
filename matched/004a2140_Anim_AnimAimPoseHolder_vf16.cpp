@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Always answers yes for a set of aim poses.
+// NAME: Anim::AnimAimPoseHolder::ReturnTrue
 namespace Anim {
 struct AnimAimPoseHolder {
   virtual void vf00(void);

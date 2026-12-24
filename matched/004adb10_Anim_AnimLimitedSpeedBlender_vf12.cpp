@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the length of the present animation of a speed blender.
+// NAME: Anim::AnimSpeedBlender::GetLength
 // Anim::AnimLimitedSpeedBlender::vf12
 struct IChild {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

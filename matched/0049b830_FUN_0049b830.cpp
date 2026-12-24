@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an entry of a sorted tree.
+// NAME: TreeNode_Init_0049b830
 struct Pair { int x; int y; };
 struct Sub { int d[2]; void Init(const void* p); };   // 0049aff0
 struct Rec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Picks the animation that fits the present movement speed, within the limits of the blender.
+// NAME: Anim::AnimLimitedSpeedBlender::UpdateSpeed
 #include <math.h>
 
 namespace Anim {

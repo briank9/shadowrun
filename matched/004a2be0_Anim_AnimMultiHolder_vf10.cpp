@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the pose of the chosen animation of a random set to the pose of the character.
+// NAME: Anim::AnimMultiHolder::AddPose
 struct List { void Append(float f); void Advance(); };
 struct Inner {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

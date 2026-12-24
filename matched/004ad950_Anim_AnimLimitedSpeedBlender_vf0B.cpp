@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a value on to all animations of a speed blender.
+// NAME: Anim::AnimSpeedBlender::ForwardToEntries
 
 typedef void (__thiscall *VF0B)(void* self, int x);
 

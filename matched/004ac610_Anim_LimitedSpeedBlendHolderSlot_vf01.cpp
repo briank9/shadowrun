@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads an entry of a speed blender with limits from a file.
+// NAME: Anim::LimitedSpeedBlendHolderSlot::Load
 struct Table;
 extern Table* DAT_01277a18;
 extern int DAT_01277a24;

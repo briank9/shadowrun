@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the speed factor of the animations of a speed blender.
+// NAME: Anim::AnimSpeedBlender::SetSpeed
 struct AnimInner {
     void** vtbl;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Gets the memory for a piece of a package just before it is read.
+// NAME: IO::MemoryMappedFileReadCommand::Begin
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

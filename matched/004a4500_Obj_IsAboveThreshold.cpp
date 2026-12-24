@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Returns whether the clip of a transition has reached the point where the new animation takes over.
+// NAME: Anim::AnimTransition::IsClipPastSwitchPoint
 struct Source {
     virtual void vf00();
     virtual void vf01();

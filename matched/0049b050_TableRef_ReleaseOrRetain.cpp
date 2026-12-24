@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of a reference to an object and removes the object when it was the last one.
+// NAME: HandleRef_Release_0049b050
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 

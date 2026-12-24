@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes a set of aim poses.
+// NAME: Anim::AnimAimPoseHolder::~AnimAimPoseHolder
 // AnimAimPoseHolder destructor: releases each child of the pointer array member at +8 (count +0xc), then the
 // array member's inline dtor (0x4a1910) frees the buffer; base BlenderNodeBase.
 extern void* DAT_011e86d8;

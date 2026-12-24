@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Reports to the package that a piece has been read.
+// NAME: IO::MemoryMappedFileReadCommand::Finish
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

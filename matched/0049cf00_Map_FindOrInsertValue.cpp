@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the entry of a 64-bit id in a sorted tree, or creates an empty one.
+// NAME: Tree64_FindOrCreate_0049cf00
 struct Ref {
     unsigned h;
     Ref() : h(0) {}

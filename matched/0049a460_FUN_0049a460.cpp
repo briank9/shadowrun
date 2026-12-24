@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x0049a460
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Returns whether a request is in a queue of file requests and drops requests that no longer exist.
+// NAME: RequestDeque_ContainsAndClean_0049a460
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

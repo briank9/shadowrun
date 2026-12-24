@@ -1,5 +1,7 @@
 // STATUS: MATCH (bool return (xor al,al) with a bool virtual callee)
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Moves the chosen animation of a random set on.
+// NAME: Anim::AnimMultiHolder::AdvanceChosen
 struct Child {
   virtual void __stdcall S0();
   virtual void __stdcall S1();

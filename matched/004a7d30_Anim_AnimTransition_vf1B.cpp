@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Real size 1512 (TSV 225); /Od /Ob1: local names chosen for their stack slots; clamp upper bound 1.0f comes through an inline double->float helper (movss load instead of fld1).
 // FLAGS: /Od /Ob1 /arch:SSE2
+// DOES: [Animation] Probably: Adds the facial poses of the old and the new animation during a transition.
+// NAME: Anim::AnimTransition::AddFacialPose
 bool FloatNearlyEqual(float a, float b, float eps);
 float Float_ClampToRange(float v, float lo, float hi);
 extern const float kBlendEps;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the common part of an entry of an animation blender to a file.
+// NAME: Anim::BlendBaseSlot::Save
 namespace Anim {
 struct Stream {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

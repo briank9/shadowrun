@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Adds the animations of a speed blender, mixed by the progress of the change, to the pose.
+// NAME: Anim::AnimLimitedSpeedBlender::AddPose
 // /Od stack slots depend on local NAMES (hash order): pTo/a were found by trial.
 struct Node;
 struct IChild {

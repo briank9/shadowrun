@@ -1,5 +1,7 @@
 // STATUS: MATCH /Od /Ob1 + inline throwing class operator new with two named locals (n = size, h = g_heap) gives the original 6 dead temps (sister 004a8880 fix)
 // FLAGS: /Od /Ob1 /EHsc
+// DOES: [Animation] Registers the class AnimAction so that objects of it can be created by name.
+// NAME: Anim::AnimAction::RegisterClass
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

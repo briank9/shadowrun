@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy /arch:SSE2
+// DOES: [Animation] Sets up a transition between two animation states with its start values.
+// NAME: Anim::AnimTransition::AnimTransition
 // Anim::AnimTransition constructor (/Od region). Base Anim::AnimState ctor = 004a6f20.
 namespace Anim {
 struct AnimState {

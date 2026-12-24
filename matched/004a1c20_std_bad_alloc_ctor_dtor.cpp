@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates a state that shows aim poses.
+// NAME: Anim::AnimAimPoseHolderState::Create
 // Factory for Anim::AnimAimPoseHolderState: new (class op new -> Mem_AllocWithTlsHeap, bad_alloc on null),
 // base AnimHolderState(classData) ctor out of line, then derived vptr + zeroed members +0x3c..+0x48.
 #include <new>

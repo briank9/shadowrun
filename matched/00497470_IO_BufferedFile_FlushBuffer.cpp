@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes what is still in the buffer to the file and closes the file.
+// NAME: IO::BufferedFile::Close
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* h, long dist, long* high, unsigned long method);
 extern "C" __declspec(dllimport) int __stdcall WriteFile(void* h, const void* buf, unsigned long n, unsigned long* written, void* ov);
 extern void* g_heap;                                   // DAT_011e86d8

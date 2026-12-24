@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the settings of a rotation that follows another one from a file.
+// NAME: Anim::FollowRotation::Load
 struct Table;
 extern Table* DAT_01277990;
 

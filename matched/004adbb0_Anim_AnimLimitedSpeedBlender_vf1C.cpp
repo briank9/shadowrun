@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Picks the transition of a speed blender that can start soonest from the present frame and fills in its settings.
+// NAME: Anim::AnimSpeedBlender::GetTransition
 struct Tree { bool IsAncestorOf(void* other); };      // 0x488ca0
 extern void* DAT_01277a24;
 extern const float g_negOne;

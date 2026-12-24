@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // factory `return new Anim::AnimMultiHolder(g_012779cc);` (copy of 004a2430)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates a set of animations of which one is picked at random.
+// NAME: Anim::AnimMultiHolder::Create
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_01277b28;

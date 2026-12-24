@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds an entry of a sorted tree by its 64-bit id.
+// NAME: Tree64_Find_0049b8f0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

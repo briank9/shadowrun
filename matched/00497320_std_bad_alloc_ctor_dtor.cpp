@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Gives a setting its own copy of a block of settings in braces.
+// NAME: ConfigEntry::SetSubFileCopy
 // this->Set(new Item(a)) (0x2c bytes, class operator new throws bad_alloc); template 005bf150
 namespace std {
 class exception {

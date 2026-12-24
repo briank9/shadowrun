@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // /Od: local names chosen for their stack slots (brute-forced).
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Stops all animations of a transition except a given one.
+// NAME: Anim::AnimTransition::StopExcept
 namespace Anim {
 struct AnimNode {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

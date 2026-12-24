@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up an entry of a random set of transitions with its start values.
+// NAME: Anim::AnimTransitionMultiHolderSlot::AnimTransitionMultiHolderSlot
 namespace Anim {
 struct State {
     int reserved[2];

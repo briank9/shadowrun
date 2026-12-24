@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up a blender that mixes several animations with its start values.
+// NAME: Anim::AnimBlender::AnimBlender
 extern const float g_fZero;                           // 0xf1b18c
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 inline const Vec3& Zero() { static Vec3 v(g_fZero, g_fZero, g_fZero); return v; }

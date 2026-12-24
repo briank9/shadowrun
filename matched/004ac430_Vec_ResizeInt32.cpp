@@ -2,6 +2,8 @@
 // Anim library /Od build with inlining (/Ob1); Pad16 stands in for 16 bytes of inlined-helper locals
 // that the original frame reserves between the expression temps and `this` (exact helper unknown).
 // FLAGS: /Od /Ob1 /Gy
+// DOES: [Core] Resizes an array of 4-byte values and keeps the old contents.
+// NAME: DwordArray_ResizeKeep_004ac430
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1

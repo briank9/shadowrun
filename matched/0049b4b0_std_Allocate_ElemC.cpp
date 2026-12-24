@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::_Allocate<0xc-byte T>, game operator new inlined)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 12-byte list entries.
+// NAME: ListEntry12_Allocate_0049b4b0
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

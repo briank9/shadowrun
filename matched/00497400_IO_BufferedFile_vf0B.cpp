@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Reads one byte from a buffered file.
+// NAME: IO::BufferedFile::ReadByte
 struct BufferedFile {
     virtual void v0();
     virtual void v1();

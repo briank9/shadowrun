@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an entry of an animation blender to a file.
+// NAME: Anim::BlendSlot::Save
 // Anim::BlendSlot::vf02: base serialize, then (old data version) chained stream of +0x0c (12), +0x18 (4), +0x24 (4).
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

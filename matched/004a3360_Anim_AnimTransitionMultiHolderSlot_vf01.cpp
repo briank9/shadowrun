@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads an entry of a random set of transitions from a file.
+// NAME: Anim::AnimTransitionMultiHolderSlot::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

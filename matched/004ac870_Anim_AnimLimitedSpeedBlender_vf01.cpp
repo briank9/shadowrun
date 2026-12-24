@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a speed blender with limits from a file.
+// NAME: Anim::AnimLimitedSpeedBlender::Load
 // Anim::AnimLimitedSpeedBlender::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) the cdecl field serializer on +0x54.
 extern int g_table;                                    // DAT_01277a1c

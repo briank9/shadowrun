@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Tests reading and writing the registry with a few values.
+// NAME: Registry_RunTest
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

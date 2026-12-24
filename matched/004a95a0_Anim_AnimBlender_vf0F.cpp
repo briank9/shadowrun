@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves all animations of a blender to a given position.
+// NAME: Anim::AnimBlender::SetPosition
 struct Blender {
     virtual void v0();
     virtual void v1();

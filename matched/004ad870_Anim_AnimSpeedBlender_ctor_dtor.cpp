@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up a blender that mixes animations by movement speed with its start values.
+// NAME: Anim::AnimSpeedBlender::AnimSpeedBlender
 namespace Anim {
 struct BlenderNodeBase {
     BlenderNodeBase(void* context);

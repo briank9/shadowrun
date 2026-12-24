@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Lets a point follow another one smoothly instead of jumping to it.
+// NAME: Anim::FollowPoint::Follow
 #include <math.h>
 #pragma intrinsic(exp, fabs)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a value on to all aim poses.
+// NAME: Anim::AnimAimPoseHolder::ForwardToPoses
 struct AnimItem {
     virtual void s0();
     virtual void s1();

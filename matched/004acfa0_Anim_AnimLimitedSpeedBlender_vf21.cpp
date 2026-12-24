@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves a speed blender with limits on, including a change between two animations.
+// NAME: Anim::AnimLimitedSpeedBlender::Advance
 #include <math.h>
 
 namespace Anim {

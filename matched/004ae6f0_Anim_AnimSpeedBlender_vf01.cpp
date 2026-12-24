@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a blender that mixes animations by movement speed from a file.
+// NAME: Anim::AnimSpeedBlender::Load
 // Anim::AnimSpeedBlender::vf01: serialization. Base vf01 with a mapped Id temporary, then (old records) a flag
 // byte that creates an object at +0x28, the speed at +0x38, the child count (clamped to capacity) and the
 // children; tracks the smallest |x| (+0x3c) and largest |y| (+0x40) speed range over the children.

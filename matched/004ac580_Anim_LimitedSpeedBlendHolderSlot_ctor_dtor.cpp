@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes an entry of a speed blender with limits.
+// NAME: Anim::LimitedSpeedBlendHolderSlot::~LimitedSpeedBlendHolderSlot
 namespace Anim {
 
 struct BlendItem {

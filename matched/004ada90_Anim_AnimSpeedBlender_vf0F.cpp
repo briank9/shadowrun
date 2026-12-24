@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the animations of a speed blender to a given position.
+// NAME: Anim::AnimSpeedBlender::SetPosition
 struct Child {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

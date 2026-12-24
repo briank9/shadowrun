@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Registers the class of resources that can be kept in memory and creates their cache.
+// NAME: IO::Cachable::RegisterClass
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

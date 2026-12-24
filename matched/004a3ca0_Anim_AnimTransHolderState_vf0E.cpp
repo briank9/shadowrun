@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Moves the animation of a state on by the time that has passed.
+// NAME: Anim::AnimHolderState::Update
 namespace Anim {
 struct Transition {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();

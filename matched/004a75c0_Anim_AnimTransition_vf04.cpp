@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Lets go of the clip of a transition and of the two states it connects.
+// NAME: Anim::AnimTransition::Release
 namespace Anim {
 struct State {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

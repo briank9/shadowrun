@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out the blend time of a state from the animation that was chosen for it.
+// NAME: Anim::AnimTransHolderState::PrepareBlendTime
 struct Node {
     char pad_0[4];
     bool Tree_IsAncestorOf(void* other);

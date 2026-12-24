@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the position of the chosen animation of a speed blender.
+// NAME: Anim::AnimSpeedBlender::GetPosition
 namespace Anim {
 struct Child {
     virtual void vf00();

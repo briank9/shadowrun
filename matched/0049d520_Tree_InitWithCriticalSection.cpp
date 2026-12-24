@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree with a lock against use by two threads at once.
+// NAME: LockedTree_Init_0049d520
 // Tree::InitWithCriticalSection: sentinel head node from Tree::Buynode (out of line), isnil=1, the three links point
 // at the head, count=0, InitializeCriticalSection(&cs), field at +0x24 cleared, returns this.
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, ym0_0_0_3; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Frees all entries of a part of a sorted tree.
+// NAME: Tree_EraseSubtree_0049e1a0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

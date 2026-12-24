@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Starts the state that a transition leads to, or clears its finished mark when it already plays.
+// NAME: Anim::AnimTransition::StartState
 struct Obj {
     bool CheckMode();
     virtual void vf0();

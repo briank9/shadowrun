@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates a copy of a setting.
+// NAME: ConfigEntry::ConfigEntry_Copy
 namespace std {
 class exception {
 public:

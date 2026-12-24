@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the animations of a blender, each with its weight, to the pose of the character.
+// NAME: Anim::AnimBlender::AddPose
 // Anim::AnimBlender::vf10
 #include <math.h>
 struct Node {

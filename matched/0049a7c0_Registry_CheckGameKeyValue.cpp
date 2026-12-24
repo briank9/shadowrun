@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a value from the registry key of the game.
+// NAME: Registry_ReadGameValue
 struct StrHolder {
     const char* s;
     bool IsBlankWs();

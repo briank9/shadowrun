@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Locks the cache of loaded resources and goes to its first entry.
+// NAME: ResourceCacheIterator_Begin
 struct IterSrc
 {
     char pad_0[4];

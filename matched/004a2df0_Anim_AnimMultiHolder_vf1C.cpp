@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Fills in the transition settings that belong to the chosen animation of a random set.
+// NAME: Anim::AnimMultiHolder::GetTransition
 struct Flags { bool Has(int); };
 extern int g_flag;
 struct Entry {

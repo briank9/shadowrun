@@ -1,5 +1,7 @@
 // STATUS: MATCH (deque<Obj*> base; no /EHsc - no EH frame in the original)
 // FLAGS: /O2 /Gy /arch:SSE2 /MD
+// DOES: [Files] Counts the requests of a queue of file requests and drops those that no longer exist.
+// NAME: RequestDeque_CountAndClean_0049a580
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

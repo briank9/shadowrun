@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Takes the next request out of a queue of file requests.
+// NAME: RequestDeque_Pop_0049a390
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

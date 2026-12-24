@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the value of the blender entry that is nearest to the present input.
+// NAME: Anim::AnimBlender::GetNearestValue
 #include <math.h>
 extern const float g_zero, g_epsilon;
 inline float Abs(float f) {

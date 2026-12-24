@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Does nothing, because a state with aim poses has no position to set.
+// NAME: Anim::AnimAimPoseHolderState::SetPosition
 namespace Anim {
 struct AnimAimPoseHolderState {
   virtual void vf00(void);

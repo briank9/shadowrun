@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Loads an action animation, a transition that is started on purpose, from a file.
+// NAME: Anim::AnimAction::Load
 namespace Anim {
 struct Key {
     unsigned index;

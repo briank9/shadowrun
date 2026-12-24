@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a value to the registry key of the game.
+// NAME: Registry_WriteGameValue
 struct StrHolder {
     const char* s;
     bool IsBlankWs();

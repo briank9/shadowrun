@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Returns a resource from the cache, or loads it at once and puts it there.
+// NAME: ResourceCache_LoadNow
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

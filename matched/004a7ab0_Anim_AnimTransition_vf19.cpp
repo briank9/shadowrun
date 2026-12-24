@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Returns how strongly the fourth flag of the animations in a transition counts, faded between old and new.
+// NAME: Anim::AnimTransition::GetFlagStrength
 float Math_Lerp(float a, float b, float t);
 namespace Anim {
 struct AnimNode {

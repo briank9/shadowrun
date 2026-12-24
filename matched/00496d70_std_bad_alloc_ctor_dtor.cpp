@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Lazy create: obj = new T(ToNarrow(name) + owner->root->path, 0, 0); path read via inline accessor (fixes regs).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Opens the settings file that a setting names, once, and returns it.
+// NAME: ConfigEntry::OpenReferencedFile
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

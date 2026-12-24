@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Removes the object that keeps the data of a package in memory.
+// NAME: MappedFile::~MappedFile
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

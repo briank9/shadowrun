@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Deletes the global sorted tree of the file system when it shuts down.
+// NAME: FileSystemTree_Delete
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();
 struct Node { Node* next; };

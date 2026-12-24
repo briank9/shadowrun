@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Moves a state to a given position at the end of a step, and the animations mixed in it too.
+// NAME: Anim::AnimHolderState::FinishStep
 namespace Anim {
 struct Holder {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Takes a finished read command off a list and lets go of it.
+// NAME: CommandList_RemoveAndRelease
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*);
 struct Object {

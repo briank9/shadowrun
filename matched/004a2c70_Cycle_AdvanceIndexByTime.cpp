@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Picks the next animation of a random set by weight, never the same one twice in a row.
+// NAME: Anim::AnimMultiHolder::PickNext
 #include <math.h>
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8

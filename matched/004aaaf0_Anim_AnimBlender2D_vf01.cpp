@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a blender that mixes animations by two values from a file.
+// NAME: Anim::AnimBlender2D::Load
 struct Stream;
 struct Table;
 extern Table* g_blender2DTable;

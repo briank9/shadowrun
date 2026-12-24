@@ -1,5 +1,7 @@
 // STATUS: MATCH (checked at the real size 198; TSV says 12 and check.py shows 6%, table entry 0049751c is a bogus split)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Creates the buffer of a file.
+// NAME: IO::BufferedFile::InitBuffer
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void* __cdecl ArrayNewWithDesc(unsigned int size, void* desc);

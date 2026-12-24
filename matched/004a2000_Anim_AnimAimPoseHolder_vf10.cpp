@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds all aim poses of a set to the pose of the character.
+// NAME: Anim::AnimAimPoseHolder::AddPose
 struct AimItem {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();

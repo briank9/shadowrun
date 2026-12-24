@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates the common part of a resource that can be kept in the cache.
+// NAME: IO::Cachable::Cachable
 struct Base {
     int fields[3];
     Base(int type);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates the resource from its data when a background load has finished and puts it into the cache.
+// NAME: ResourceCache_OnDataLoaded
 // Connect::ParamErrorBase::ctor_dtor (0x49d250): job that loads the job's resource (ErrorLog local, see 00612130)
 // when it is not yet in the cache and publishes it (see 0049d0f0), then releases the job.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

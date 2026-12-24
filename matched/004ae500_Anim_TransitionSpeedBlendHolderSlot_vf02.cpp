@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an entry with transitions of a speed blender to a file.
+// NAME: Anim::TransitionSpeedBlendHolderSlot::Save
 // Anim::TransitionSpeedBlendHolderSlot::vf02: base serialize, then (old data version) chained stream of
 // +0x0c/+0x10/+0x14, and again (version re-read) nine separate fields from +0x1c.
 struct Stream {

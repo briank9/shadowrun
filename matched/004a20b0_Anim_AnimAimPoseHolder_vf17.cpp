@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Prepares the aim poses for a skeleton with an animation that is already loaded.
+// NAME: Anim::AnimAimPoseHolder::PrepareWithAnimation
 struct PoseItem {
     virtual void s0();
     virtual void s1();

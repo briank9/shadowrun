@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Lets go of all pieces of a package that cover a part of the file.
+// NAME: MappedFile::ReleaseRange
 // NOTE: `if (0) AssertFailed();` emits no code: a call that may throw keeps the exception frame, while the state store goes away.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);

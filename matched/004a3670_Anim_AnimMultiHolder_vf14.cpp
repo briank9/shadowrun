@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts a random set of animations back to its start and picks an animation.
+// NAME: Anim::AnimMultiHolder::Reset
 struct AnimInner {
     void** vtbl;
 };

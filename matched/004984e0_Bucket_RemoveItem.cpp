@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Compares a loaded piece of a package with its checksum and ends the game when the data is damaged.
+// NAME: MappedFile::OnChunkLoaded
 struct Item {
     int pad0, pad4;
     unsigned offset;      // +0x08

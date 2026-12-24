@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up an entry of a random set of animations with its start values.
+// NAME: Anim::AnimMultiHolderSlot::AnimMultiHolderSlot
 namespace Anim {
 struct BlendBaseSlot {
   int field_04;

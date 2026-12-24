@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Works out the blend times of a state from the length and the marked frames of its animation.
+// NAME: Anim::AnimHolderState::PrepareTimes
 struct Clip { char pad_0[0x10]; int x10; int x14; int x18; };
 
 struct AnimObj {

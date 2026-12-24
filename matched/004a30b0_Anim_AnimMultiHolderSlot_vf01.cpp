@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads an entry of a random set of animations from a file.
+// NAME: Anim::AnimMultiHolderSlot::Load
 // Anim::AnimMultiHolderSlot::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the slot fields; +0x21/+0x23 only for newer keys.
 extern int g_table;                                    // DAT_012779c4

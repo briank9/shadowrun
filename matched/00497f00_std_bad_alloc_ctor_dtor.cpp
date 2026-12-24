@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Creates the command that reads a piece of a file ahead of time.
+// NAME: MappedFile_CreatePreloadCommand
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

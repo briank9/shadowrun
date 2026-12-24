@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes an array of 4-byte values.
+// NAME: DwordArray_Resize_004a19c0
 // FUNCTION: 004a19c0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00494f10
+// DOES: [Data] Sets the value of a setting to four numbers.
+// NAME: ConfigEntry::SetVec4_00496400
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

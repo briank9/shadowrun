@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes a set of animations of which one is picked at random.
+// NAME: Anim::AnimMultiHolder::~AnimMultiHolder
 namespace Anim {
 struct Base {
   virtual ~Base();

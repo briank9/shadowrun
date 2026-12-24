@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // /Od stack slots follow local NAMES: found by a random-name brute force (matched/scratch/big_1892_names.py).
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Returns how far the change between two animations of a speed blender has come.
+// NAME: Anim::AnimLimitedSpeedBlender::GetBlendWeight
 bool Math_IsWithinTolerance(float v, float tol);      // 0x488590
 float Float_ClampToRange(float v, float lo, float hi); // 0x408bb0
 struct IChild {

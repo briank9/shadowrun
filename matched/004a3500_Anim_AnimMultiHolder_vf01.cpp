@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a set of animations of which one is picked at random from a file.
+// NAME: Anim::AnimMultiHolder::Load
 // Anim::AnimMultiHolder::vf01: serialization. Base vf01 with a mapped Id temporary, then for old records reads a
 // flag byte (newer formats), the child count (clamped to capacity) and creates each child from the archive.
 struct Table;

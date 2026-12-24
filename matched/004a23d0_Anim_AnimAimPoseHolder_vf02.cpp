@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves a set of aim poses to a file.
+// NAME: Anim::AnimAimPoseHolder::Save
 struct Stream {
     virtual void vf00();
     virtual void vf01();

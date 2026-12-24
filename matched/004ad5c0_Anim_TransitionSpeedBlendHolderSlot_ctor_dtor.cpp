@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up an entry with transitions of a speed blender with its start values.
+// NAME: Anim::TransitionSpeedBlendHolderSlot::TransitionSpeedBlendHolderSlot
 namespace Anim {
 struct BlendBaseSlot {
   virtual void v00();

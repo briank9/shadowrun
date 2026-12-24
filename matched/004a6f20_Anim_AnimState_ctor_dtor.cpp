@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up an animation state with its start values.
+// NAME: Anim::AnimState::AnimState
 // Anim::AnimState constructor. EH unwind map (FuncInfo 0x10578a8): state 0 = base dtor 0x4b8530.
 struct __declspec(novtable) AnimStateBase {
   virtual ~AnimStateBase();       // 004b8530

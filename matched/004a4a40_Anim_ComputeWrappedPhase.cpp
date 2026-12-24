@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Returns whether an animation has passed a given point, also when it has started again from the beginning.
+// NAME: Anim::AnimState::HasPassedPoint
 float Float_WrapToUnitFraction(float x);
 
 struct AnimPhase {

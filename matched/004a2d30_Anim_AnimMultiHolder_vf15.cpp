@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Stops all animations of a random set.
+// NAME: Anim::AnimMultiHolder::Stop
 struct Inner {
     virtual void s0();
     virtual void s1();

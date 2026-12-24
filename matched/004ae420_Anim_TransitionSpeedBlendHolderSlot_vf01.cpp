@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads an entry with transitions of a speed blender from a file.
+// NAME: Anim::TransitionSpeedBlendHolderSlot::Load
 // Anim::TransitionSpeedBlendHolderSlot::vf01: base vf01 with a mapped Id temporary, then (old records) reads
 // +0x1c/+0x1d bytes and +0x20..+0x38 dwords; +0x34 copies +0x30 for data older than version 3.
 struct Table;

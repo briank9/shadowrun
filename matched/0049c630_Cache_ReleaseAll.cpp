@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // IsValid reads e.obj NON-volatile ((HandleEntry&)e).obj so the next Get reuses the reloaded handle; key args via forceinline helpers loading lo before hi.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Lets go of all resources in the cache and notes the start and the end of this in the log.
+// NAME: ResourceCache_ReleaseAll
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

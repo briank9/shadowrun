@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads the value of a setting as four numbers.
+// NAME: ConfigEntry::GetVec4_00495cd0
 // Str_ParseLongFromField: copy the ref-counted string at +8 into a local (AddRef), parse it into *out through the
 // cdecl helper, release the local; returns the helper's bool.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

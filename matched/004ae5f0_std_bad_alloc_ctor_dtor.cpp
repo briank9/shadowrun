@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // std::bad_alloc::ctor_dtor (004ae5f0): factory `return new Anim::AnimSpeedBlender(g_01277a28);`
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates a blender that mixes animations by movement speed.
+// NAME: Anim::AnimSpeedBlender::Create
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_01277b28;

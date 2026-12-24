@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up an entry of a speed blender with its start values.
+// NAME: Anim::SpeedBlendHolderSlot::SpeedBlendHolderSlot
 extern char vftable_SpeedBlendHolderSlot[];
 
 struct BlendBaseSlot {

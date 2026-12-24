@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od
+// DOES: [Animation] Returns flag 4 of the animations that take part in a transition at the moment.
+// NAME: Anim::AnimTransition::GetFlag4
 extern int g_animCallbackId;
 namespace Anim {
 struct AnimNode {

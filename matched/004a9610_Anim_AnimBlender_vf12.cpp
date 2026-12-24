@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the length of a blender: the average of its animations by their weights.
+// NAME: Anim::AnimBlender::GetLength
 struct Node {
     char pad_0[4];
     bool Tree_IsAncestorOf(void* other);

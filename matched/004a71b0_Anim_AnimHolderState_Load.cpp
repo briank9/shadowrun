@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), virtual (stream, id, ctx), reads the object with a temporary Id
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Loads a state that plays an animation from a file.
+// NAME: Anim::AnimHolderState::Load
 struct Table;
 extern Table* DAT_012779d4;
 extern Table* DAT_01277a68;

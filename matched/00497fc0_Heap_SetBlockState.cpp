@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Changes the state of a 320 KB piece of a package: free, loading, loaded or checked.
+// NAME: MappedFileChunk_SetState
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* addr, unsigned long size, unsigned long type, unsigned long prot);
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* addr, unsigned long size, unsigned long type);
 

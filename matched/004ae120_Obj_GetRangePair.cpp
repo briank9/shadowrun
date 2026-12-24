@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the lowest and the highest movement speed of the chosen entry of a speed blender, or of the whole blender.
+// NAME: Anim::AnimSpeedBlender::GetSpeedRange
 // Obj_GetRangePair: copies a (x,y) float pair from either the fixed fields or the selected sub-record.
 struct RangeRec {
   int pad_0[4];

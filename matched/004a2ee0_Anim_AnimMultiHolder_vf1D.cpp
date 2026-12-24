@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Probably: Adds the facial pose of the chosen animation of a random set.
+// NAME: Anim::AnimMultiHolder::AddFacialPose
 // The id is compared in memory (cmp [eax+0x24],0x19) and then read again: only a volatile second read reproduces that
 // (plain reads get merged into one load; a volatile field makes both reads register loads).
 

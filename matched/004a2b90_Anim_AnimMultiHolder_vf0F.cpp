@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the chosen animation of a random set to a given position.
+// NAME: Anim::AnimMultiHolder::SetPosition
 struct Child {
     virtual void s0();
     virtual void s1();

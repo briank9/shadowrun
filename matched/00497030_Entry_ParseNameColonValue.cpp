@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Splits the value of a setting of the form "file:number" into its two parts.
+// NAME: ConfigEntry::GetFileAndNumber
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) wchar_t* __cdecl wcschr(const wchar_t* s, wchar_t c);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const wchar_t* s);

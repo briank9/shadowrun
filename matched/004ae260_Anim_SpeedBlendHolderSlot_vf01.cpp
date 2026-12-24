@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads an entry of a speed blender from a file.
+// NAME: Anim::SpeedBlendHolderSlot::Load
 // Anim::SpeedBlendHolderSlot::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) chained stream of +0x0c/+0x10/+0x14 (4 bytes each, slot 6).
 extern int g_table;                                    // DAT_01277a20

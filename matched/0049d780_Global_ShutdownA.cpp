@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Deletes the cache of loaded resources when the game ends.
+// NAME: ResourceCache_Shutdown
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

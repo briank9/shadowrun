@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an entry of a random set of transitions to a file.
+// NAME: Anim::AnimTransitionMultiHolderSlot::Save
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6();

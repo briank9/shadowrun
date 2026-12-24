@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Stops all animations of a speed blender.
+// NAME: Anim::AnimSpeedBlender::Stop
 namespace Anim {
 struct AnimInner;
 struct AnimSlot {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 12-byte list entries.
+// NAME: ListEntry12_Allocate_00498fa0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

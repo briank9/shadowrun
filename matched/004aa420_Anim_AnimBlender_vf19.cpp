@@ -1,4 +1,6 @@
 // STATUS: MATCH (callee is a noinline member of an anonymous-namespace class in this file: plain cl then knows it keeps ecx and xmm6 live, as the LTCG original does)
+// DOES: [Animation] Works out how strongly each animation of a blender counts for the present input and returns the strongest.
+// NAME: Anim::AnimBlender::UpdateWeights
 // Anim::AnimBlender::vf19: weight each blend item by its distance to the clamped input point, normalise, return best.
 #include <math.h>
 #pragma intrinsic(fabs)

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Loads a transition between two animation states from a file.
+// NAME: Anim::AnimTransition::Load
 struct Table;
 extern Table* g_transitionTable;
 struct Id {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of the shared text of an entry and frees the entry when asked to.
+// NAME: TextHolder_DeletingDestructor_0049de10
 // Class_ReleaseRefAndFree: scalar deleting destructor: release the ref-counted buffer at +0x10, free this with the
 // game heap when bit 0 of the flags is set; returns this.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

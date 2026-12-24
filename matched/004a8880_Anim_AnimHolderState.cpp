@@ -1,5 +1,7 @@
 // STATUS: MATCH /Od /Ob1 + inline throwing ClassData operator new with two copy locals (size, heap): its failed inline leaves the 6 dead frame temps
 // FLAGS: /Od /Ob1 /EHsc
+// DOES: [Animation] Registers the class AnimHolderState so that objects of it can be created by name.
+// NAME: Anim::AnimHolderState::RegisterClass
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

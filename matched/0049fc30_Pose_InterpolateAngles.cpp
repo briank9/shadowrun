@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Lets a rotation follow another one smoothly instead of jumping to it.
+// NAME: Anim::FollowRotation::Follow
 #include <math.h>
 #pragma intrinsic(exp, fabs)
 

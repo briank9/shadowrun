@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // VS2005 /Od assigns stack slots by local name within each scope.
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Starts a transition and decides whether it cross-fades directly or plays a clip in between.
+// NAME: Anim::AnimTransition::Play
 float ClampToRange(float, float, float);                   // 0x408bb0
 bool IsWithinTolerance(float, float);                      // 0x488590
 extern const float g_noPhase;                              // 0xf1d30c

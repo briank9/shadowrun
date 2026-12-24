@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads a whole file ahead of time in pieces of 320 KB.
+// NAME: PreloadList_AddFile
 extern char g_flag_1277929;
 void* __cdecl Block_Alloc(unsigned offset, unsigned size, int flags);   // 00497f00
 

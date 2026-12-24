@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Opens the data file of a package and sets up its list of 320 KB pieces and their checksums.
+// NAME: MappedFile::Open
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

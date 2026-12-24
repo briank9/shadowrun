@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the input values of a blender smoothly towards their target and keeps them within limits.
+// NAME: Anim::AnimBlender::UpdateInput
 struct Vec3 { float x, y, z; };
 
 struct Smoother {

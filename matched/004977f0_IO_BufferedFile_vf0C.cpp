@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Reads one line of text from a buffered file.
+// NAME: IO::BufferedFile::ReadLine
 typedef unsigned int size_t;
 extern "C" __declspec(dllimport) int __cdecl mbstowcs_s(size_t* conv, wchar_t* dst, size_t sz, const char* src, size_t count);
 

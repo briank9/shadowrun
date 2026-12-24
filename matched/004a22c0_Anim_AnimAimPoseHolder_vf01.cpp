@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a set of aim poses from a file.
+// NAME: Anim::AnimAimPoseHolder::Load
 // Anim::AnimAimPoseHolder::vf01: serialization. Base vf01 with a mapped Id, then for old records reads the
 // child count, resizes the custom child array and creates each child from the archive.
 struct Table;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees all entries of a part of a sorted tree.
+// NAME: Tree_EraseSubtree_0049bac0
 struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();

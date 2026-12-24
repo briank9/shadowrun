@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Tests reading and writing files with the file "filetest.tst".
+// NAME: File_RunTest
 #include <string.h>
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long e);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Probably: Adds the facial pose that belongs to a state, or the neutral face when it is missing.
+// NAME: Anim::AnimState::AddFacialPose
 namespace Anim {
 struct Item {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

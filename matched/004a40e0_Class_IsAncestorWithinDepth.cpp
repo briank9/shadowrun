@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Returns whether a transition is linked to another one, or whether more than three are linked in a row.
+// NAME: Anim::AnimTransition::IsLinkedTo
 struct Class {
     char pad[0x94];
     Class* parent;

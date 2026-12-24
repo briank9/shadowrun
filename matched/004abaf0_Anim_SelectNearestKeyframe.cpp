@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Picks the transition of a speed blender whose exit frame comes next.
+// NAME: Anim::AnimLimitedSpeedBlender::PickTransition
 // Under VS2005 /Od, local names and scopes control stack-slot order.
 float Float_ClampToRange(float, float, float);  // 0x408bb0
 

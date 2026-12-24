@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Animation] Sets up a state that shows aim poses with its start values.
+// NAME: Anim::AnimAimPoseHolderState::AnimAimPoseHolderState
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 4 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Lets go of a 320 KB piece of a package and gives its memory back when nobody uses it.
+// NAME: MappedFileChunk_Release
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned, unsigned);
 extern unsigned g_committed;
 struct Pool {

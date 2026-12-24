@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy /EHsc
+// DOES: [Animation] Moves the animation of a state to a given position.
+// NAME: Anim::AnimHolderState::SetPosition
 namespace Anim {
 struct Target {
     virtual void vf0() = 0;

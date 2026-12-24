@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves a set of animations of which one is picked at random to a file.
+// NAME: Anim::AnimMultiHolder::Save
 // Anim::AnimMultiHolder::vf02: calls the base vf02, then if the ctx field at +0xc is < 1 writes a byte and the child count
 // through the archive's virtual slot 7, then calls Write on each child (children at +8, count at +0x1c).
 struct Archive {

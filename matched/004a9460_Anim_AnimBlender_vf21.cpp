@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the strongest animation of a blender on and keeps the others in step with it.
+// NAME: Anim::AnimBlender::Advance
 #include <math.h>
 struct Target {
   virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

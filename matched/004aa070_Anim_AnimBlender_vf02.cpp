@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves a blender that mixes several animations to a file.
+// NAME: Anim::AnimBlender::Save
 namespace Anim {
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

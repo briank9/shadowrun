@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Sets where a transition starts: from a state or from another transition that still runs.
+// NAME: Anim::AnimTransition::SetSource
 struct Object { bool isType(int); };
 struct First : Object {};
 struct Second : Object {};

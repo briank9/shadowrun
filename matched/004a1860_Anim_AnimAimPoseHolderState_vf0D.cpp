@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the aim poses of a state, each with its weight, to the pose of the character.
+// NAME: Anim::AnimAimPoseHolderState::AddPose
 #include <math.h>
 #pragma intrinsic(fabs)
 namespace Anim {

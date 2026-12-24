@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves a state that shows aim poses to a file.
+// NAME: Anim::AnimAimPoseHolderState::Save
 namespace Anim {
 struct Archive {
     virtual void vf00() = 0;

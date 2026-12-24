@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Locks the cache of loaded resources and looks up an entry by its id.
+// NAME: ResourceCacheIterator_Find
 #define _SECURE_SCL 0
 #include <map>
 

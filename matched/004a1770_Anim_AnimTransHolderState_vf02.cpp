@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves a state that plays an animation and has its own blend time to a file.
+// NAME: Anim::AnimTransHolderState::Save
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 4-byte field at +0x3c.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

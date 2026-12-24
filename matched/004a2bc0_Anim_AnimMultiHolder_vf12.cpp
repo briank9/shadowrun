@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the length of the chosen animation of a random set.
+// NAME: Anim::AnimMultiHolder::GetLength
 struct Child {
     virtual void d0();
     virtual void d1();

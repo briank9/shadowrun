@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an empty global sorted tree when the file system starts.
+// NAME: FileSystemTree_Create
 // g_tree = new Tree(): game operator new (Mem_AllocWithTlsHeap + throw bad_alloc) + VS2005 std::_Tree::_Init().
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

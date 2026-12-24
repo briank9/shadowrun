@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the second pose of the animations of a blender, each with its weight.
+// NAME: Anim::AnimBlender::AddSecondPose
 // Anim::AnimBlender::vf10
 #include <math.h>
 struct Node {

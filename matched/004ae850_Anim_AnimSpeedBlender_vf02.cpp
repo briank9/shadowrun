@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves a blender that mixes animations by movement speed to a file.
+// NAME: Anim::AnimSpeedBlender::Save
 struct Archive {
   virtual void s0();
   virtual void s1();

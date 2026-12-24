@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Adds the poses of a transition, mixed by its progress, to the pose of the character.
+// NAME: Anim::AnimTransition::AddPose
 namespace Anim {
 struct AnimContext {
     void PushWeight(float w);

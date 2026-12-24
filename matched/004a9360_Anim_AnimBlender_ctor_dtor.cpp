@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes a blender that mixes several animations.
+// NAME: Anim::AnimBlender::~AnimBlender
 namespace Anim {
 struct Base {
   virtual ~Base();

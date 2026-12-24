@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the common part of an entry of an animation blender from a file.
+// NAME: Anim::BlendBaseSlot::Load
 extern int g_table;
 struct Finder { int find(int, int); };
 struct Stream {

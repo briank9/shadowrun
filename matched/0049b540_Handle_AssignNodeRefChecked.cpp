@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes a reference point to the same object as another one.
+// NAME: HandleRef_AssignFrom_0049b540
 struct Obj;
 struct Handle { unsigned h; };
 struct HandleEntry { Obj* obj; unsigned tag; };

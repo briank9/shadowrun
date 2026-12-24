@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Starts the change of a speed blender to another animation.
+// NAME: Anim::AnimLimitedSpeedBlender::StartTransition
 extern int g_tree;                                     // DAT_01277a18
 
 struct Node { bool IsAncestorOf(int t); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a flag on to all animations of a random set.
+// NAME: Anim::AnimMultiHolder::SetFlag
 namespace Anim {
 struct AnimInner;
 struct AnimSlot {

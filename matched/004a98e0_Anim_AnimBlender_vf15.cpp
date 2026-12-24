@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Stops the movement of the input values of a blender and all its animations.
+// NAME: Anim::AnimBlender::Stop
 extern const float g_fZero;
 
 struct Vec3 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts all animations of a speed blender back to their start.
+// NAME: Anim::AnimSpeedBlender::Reset
 // Anim::AnimSpeedBlender::vf14
 struct IChild {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

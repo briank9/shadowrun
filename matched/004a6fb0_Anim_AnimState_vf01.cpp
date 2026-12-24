@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the common settings of an animation state from a file.
+// NAME: Anim::AnimState::Load
 struct Table;
 extern Table* DAT_012779d0;
 

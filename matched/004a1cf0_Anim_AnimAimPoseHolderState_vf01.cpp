@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a state that shows aim poses from a file.
+// NAME: Anim::AnimAimPoseHolderState::Load
 struct Table;
 extern Table* DAT_012779bc;
 extern int DAT_01277a68;

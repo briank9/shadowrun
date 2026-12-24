@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Returns how far the present cross-fade of a transition has come.
+// NAME: Anim::AnimTransition::GetBlendWeight
 float ClampToRange(float value, float low, float high);
 bool IsWithinTolerance(float value, float epsilon);
 

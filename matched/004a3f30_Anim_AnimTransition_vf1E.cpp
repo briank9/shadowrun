@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Finishes a step of a transition and lets go of the earlier transition it started from when that has ended.
+// NAME: Anim::AnimTransition::FinishStep
 struct Holder {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

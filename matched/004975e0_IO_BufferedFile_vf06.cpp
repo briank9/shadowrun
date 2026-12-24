@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Reads bytes from a file through its buffer.
+// NAME: IO::BufferedFile::Read
 #include <string.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* h, long dist, long* high, unsigned long method);
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* h, void* buf, unsigned long n, unsigned long* read, void* ov);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Probably: Adds the facial pose of a state, or the one of the animation chosen in it.
+// NAME: Anim::AnimHolderState::AddFacialPose
 struct ObjectApplyCallback {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

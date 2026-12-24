@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Returns a resource at once when it is in the cache, otherwise starts to load it in the background.
+// NAME: ResourceCache_RequestLoad
 // LTCG-style register reuse of the guard's member: __declspec(noalias) on the guard ctor and callees.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

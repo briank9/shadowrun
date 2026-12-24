@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy /arch:SSE2
+// DOES: [Animation] Works out at which point a speed blender changes from one animation to the next.
+// NAME: Anim::AnimLimitedSpeedBlender::ComputeSwitchPoint
 extern const float g_float_00f0b114;   // 0.0f (00000000)
 extern const float g_float_00f0b038;   // 1.0f (3f800000)
 bool __cdecl Math_IsWithinTolerance(float a, float b);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy /arch:SSE2
+// DOES: [Animation] Sets up a state that plays an animation with its start values.
+// NAME: Anim::AnimHolderState::AnimHolderState
 namespace Anim {
 struct AnimState {
     AnimState(unsigned);

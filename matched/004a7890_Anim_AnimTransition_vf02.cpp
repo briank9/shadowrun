@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Saves a transition between two animation states to a file.
+// NAME: Anim::AnimTransition::Save
 namespace Anim {
 struct Container { bool HasEntries(); };
 struct Stream { void Write(void* ar, Container* c); };

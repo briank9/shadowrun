@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts all animations of a blender back to their start.
+// NAME: Anim::AnimBlender::Reset
 struct Target { virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
     virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();

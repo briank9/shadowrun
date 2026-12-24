@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the common settings of an animation state to a file.
+// NAME: Anim::AnimState::Save
 namespace Anim {
 struct Stream;
 struct Header {

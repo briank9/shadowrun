@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an entry of a speed blender with limits to a file.
+// NAME: Anim::LimitedSpeedBlendHolderSlot::Save
 struct Archive;
 struct Context {
     char pad[0xc];

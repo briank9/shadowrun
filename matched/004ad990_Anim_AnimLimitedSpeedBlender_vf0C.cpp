@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Prepares all animations of a speed blender for a skeleton.
+// NAME: Anim::AnimSpeedBlender::Prepare
 struct Node {
     char pad_0[4];
     bool Tree_IsAncestorOf(void* other);

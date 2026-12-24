@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up a blender that picks animations by movement speed within limits with its start values.
+// NAME: Anim::AnimLimitedSpeedBlender::AnimLimitedSpeedBlender
 extern void* g_vt_1da94[];
 extern const float g_c118;
 struct Base2 { void Init(int a); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a reference to an object and counts one more user.
+// NAME: HandleRef_Copy_0049aff0
 struct Obj { char pad_0[0xc]; long rc; };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };

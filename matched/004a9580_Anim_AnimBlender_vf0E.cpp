@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the position of the strongest animation of a blender.
+// NAME: Anim::AnimBlender::GetPosition
 struct Target {
   virtual void vf00();
   virtual void vf01();

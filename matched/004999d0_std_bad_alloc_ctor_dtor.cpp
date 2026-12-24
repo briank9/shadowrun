@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: no-code knobs: J_ value joins; volatile loop index vj with a separate plain counter o for the address; _ReadWriteBarrier() pins the item load
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a part of a package into memory and waits for it when asked to.
+// NAME: MappedFile::AcquireRange
 #include <new>
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

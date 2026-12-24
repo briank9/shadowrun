@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes a blender that mixes animations by movement speed.
+// NAME: Anim::AnimSpeedBlender::~AnimSpeedBlender
 namespace Anim {
 struct RefObj {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

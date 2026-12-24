@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the settings of a point that follows another one to a file.
+// NAME: Anim::FollowPoint::Save
 struct Archive {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();

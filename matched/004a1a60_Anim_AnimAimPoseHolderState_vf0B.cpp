@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Returns the position of a state with aim poses, which is always 0.
+// NAME: Anim::AnimAimPoseHolderState::GetPosition
 namespace Anim {
 struct AnimAimPoseHolderState {
   virtual void vf00(void);

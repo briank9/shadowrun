@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Loads the settings of a point that follows another one from a file.
+// NAME: Anim::FollowPoint::Load
 extern int g_tlsTag;
 
 struct Stream {

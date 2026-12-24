@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a blender that mixes several animations from a file.
+// NAME: Anim::AnimBlender::Load
 // Anim::AnimBlender::vf01: serialization (see sister 004ae6f0). Base vf01 with a mapped Id, then two Vec3s
 // (the second only in newer versions, else a copy), the child count (clamped) and the children; tracks the
 // per-axis min (+0x6c) and max (+0x78) of the children's positions and a flag byte at +0x34.

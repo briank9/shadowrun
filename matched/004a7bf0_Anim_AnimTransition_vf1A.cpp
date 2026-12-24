@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Probably: Returns how strong the facial pose is during a transition.
+// NAME: Anim::AnimTransition::GetFacialPoseStrength
 float Math_Lerp(float a, float b, float t);
 namespace Anim {
 struct AnimNode {

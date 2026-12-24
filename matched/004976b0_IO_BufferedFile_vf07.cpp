@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes bytes to a file through its buffer.
+// NAME: IO::BufferedFile::Write
 #include <string.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* h, long dist, long* high, unsigned long method);
 extern "C" __declspec(dllimport) int __stdcall WriteFile(void* h, const void* buf, unsigned long n, unsigned long* written, void* ov);

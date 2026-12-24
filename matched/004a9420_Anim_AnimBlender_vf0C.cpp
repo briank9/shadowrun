@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Prepares all animations of a blender for a skeleton.
+// NAME: Anim::AnimBlender::Prepare
 struct BlendSub {
     virtual void s0();
     virtual void s1();

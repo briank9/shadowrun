@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Real size 1576 (code 1556 + 5-entry jump table); the table says 189. /Od: local names are chosen for their stack slots.
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Moves a transition on: old animation, fade, clip in between, fade, new animation.
+// NAME: Anim::AnimTransition::Update
 bool Math_IsWithinTolerance(float a, float tol);
 namespace Anim {
 struct AnimNode {

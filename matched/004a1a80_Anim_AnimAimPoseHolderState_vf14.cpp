@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Returns the length of a state with aim poses, which is always 0.
+// NAME: Anim::AnimAimPoseHolderState::GetLength
 namespace Anim {
 struct AnimAimPoseHolderState {
   virtual void vf00(void);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /arch:SSE2
+// DOES: [Animation] Saves a state that plays an animation to a file.
+// NAME: Anim::AnimHolderState::Save
 namespace Anim {
 struct Container {
     bool HasEntries();

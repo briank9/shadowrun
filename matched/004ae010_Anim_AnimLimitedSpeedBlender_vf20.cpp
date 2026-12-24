@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a flag on to all animations of a speed blender.
+// NAME: Anim::AnimSpeedBlender::SetFlag
 namespace Anim {
 struct AnimInner;
 struct AnimSlot {

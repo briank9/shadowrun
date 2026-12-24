@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Passes a call on to slot 1A of the animation node of a state.
+// NAME: Anim::AnimHolderState::ForwardToNode1A
 struct Child {
     virtual void s0();
     virtual void s1();
