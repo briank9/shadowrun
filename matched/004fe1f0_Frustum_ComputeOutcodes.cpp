@@ -1,9 +1,9 @@
 // FUNCTION: 004fe1f0
-// STATUS: PARTIAL 81.9%
+// STATUS: 86.5% left: registers of the sphere x and z and of the tolerance in all plane tests, and load order in the tests of planes 3 to 5
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NAME: Frustum::TestSphere
 // DOES: [Render] Tests a sphere against the view volume with a tolerance. The first six planes must all pass, each later
 // group of five needs one passing plane, then a list of four-plane nodes with inside/outside skip links decides.
-// NOTE: 30 of 625 instructions differ, all but two in the test of the first six planes (register that holds y and z of planes 4 to 6).
 extern const float g_zero;      // 0xf1b18c
 struct Sphere {
     float x, y, z, radius;
@@ -17,6 +17,7 @@ struct Plane {
     __forceinline float Y() const { return y; }
     __forceinline float Z() const { return z; }
     __forceinline const float& operator[](int i) const { return (&x)[i]; }
+    __forceinline float DistanceG(const Sphere& s) const { return x * s.x + y * s.y + z * s.z + offset + s.radius; }
     __forceinline float DistanceA(const Sphere& s) const { const float dot = (*this)[0] * s[0] + (*this)[1] * s.y + (*this)[2] * s[2]; return dot + (*this)[3] + s[3]; }
     __forceinline float DistanceB(const Sphere& s) const { const float dot = y * s.y + x * s[0] + z * s[2]; return dot + offset + s[3]; }
     __forceinline float DistanceC(const Sphere& s) const { const float dot = Y() * s.y + X() * s[0] + Z() * s[2]; return dot + offset + s[3]; }
@@ -50,14 +51,14 @@ struct Frustum {
 bool Frustum::TestSphere(const Sphere& s, const float& tolerance) const
 {
     const float zero = g_zero;
-    Float4 a; a.x = Planes()[0].DistanceA(s) + tolerance; a.y = Planes()[1].DistanceB(s) + tolerance; a.z = Planes()[2].DistanceC(s) + tolerance; a.w = Planes()[3].DistanceB(s) + tolerance;
-    Float4 b; b.x = planes[4].DistanceD(s) + tolerance; b.y = planes[5].DistanceE(s) + tolerance;
+    Float4 a; a.x = Planes()[0].DistanceA(s) + tolerance; a.y = Planes()[1].DistanceB(s) + tolerance; a.z = Planes()[2].DistanceC(s) + tolerance; a.w = Planes()[3].DistanceG(s) + tolerance;
+    Float4 b; b.x = planes[4].DistanceE(s) + tolerance; b.y = planes[5].DistanceD(s) + tolerance;
     const int m1 = MaskGE(a, zero); if ((m1 & (MaskGE2(b, zero) | 12)) != 15) return false;
 
     // Each remaining group of five must have at least one passing plane.
     for (unsigned i = 6; i < Count(); ) {
         a.x = planes[i++].Distance(s) + tolerance; a.y = planes[i++].Distance(s) + tolerance; a.z = planes[i++].Distance(s) + tolerance; a.w = planes[i++].Distance(s) + tolerance;
-        const int m4 = MaskGE(a, zero); const float last = planes[i++].DistanceF(s) + tolerance; if ((MaskGE1(last, zero) | m4) == 0) return false;
+        const int m4 = MaskGE(a, zero); const float last = planes[i++].DistanceA(s) + tolerance; if ((MaskGE1(last, zero) | m4) == 0) return false;
     }
 
     // A zero offset terminates the corresponding branch.

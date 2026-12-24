@@ -1,0 +1,1 @@
+0088a1f0	83.4	700	399	/O2 /Gy /EHsc /arch:SSE2	improved from 82.7%: y column of operator*= written with the matrix value first; left: xmm0/xmm1 of the first two column values in the loop

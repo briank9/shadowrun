@@ -1,0 +1,1 @@
+004fe1f0	86.5	700	400	/O2 /Gy /EHsc /arch:SSE2	improved from 81.9%: plain dot helper for plane 4 and the helpers of planes 5 and 6 changed; left: registers of sphere x, z and tolerance

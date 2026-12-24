@@ -1,0 +1,1 @@
+00507d60	80.8	500	393	/O2 /Gy /EHsc /arch:SSE2	unchanged: climb over loop index, plane test, clip and split forms; without the old barrier 25 rows closer (loop registers right) but 2 bytes too long and 19%; left: clip arms and the third vertex offset

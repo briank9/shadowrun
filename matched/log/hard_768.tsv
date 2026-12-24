@@ -1,0 +1,1 @@
+0074f540	89.7	1500	359	/O2 /Gy /EHsc /arch:SSE2	unchanged: a 64-bit local for the history id gives the right loop registers (8 rows left) but an extra dead store of its high half or a multiply placed too early; left: history loop
