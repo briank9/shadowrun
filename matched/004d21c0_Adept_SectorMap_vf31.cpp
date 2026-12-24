@@ -1,4 +1,4 @@
-// STATUS: 99.9% PortalInfo copy stores use [esi+ecx] in place of [ecx+esi]. Real size 1681 (TSV 1669).
+// STATUS: MATCH
 // DOES: [Map] Draws the map as seen from the given sector: collects the sectors and portals that can be seen from it and draws each of them. A debug switch draws only the given sector.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
@@ -136,45 +136,57 @@ struct SectorMap {
     int pad17C;
     unsigned portalCount;
     void vf31(Render* r, void* arg, Sector* root);
+    void DrawFrom(Render* pr, void* arg, Sector* root);
 };
 
-// FUNCTION: 004d21c0
-void SectorMap::vf31(Render* r, void* arg, Sector* root)
+__forceinline void SectorMap::DrawFrom(Render* pr, void* arg, Sector* root)
 {
+    Render& rr = *pr;
     if (!root) return;
     Vec4 epsilon(0.0001f);
     if (g_singleSector) {
         SectorInfo info;
         info.Init(root);
-        root->Draw(r, arg, &info, &epsilon);
+        root->Draw(pr, arg, &info, &epsilon);
         return;
     }
 
     unsigned n = sectorCount;
-    r->sectors.SetCount(n);
+    rr.sectors.SetCount(n);
     for (unsigned i = 0; i < n; ++i)
-        r->sectors.arr.data[i].Reset((root->bits[i >> 5] & (1u << (i & 31))) != 0);
+    {
+        bool visible = (root->bits[i >> 5] & (1u << (i & 31))) != 0;
+        rr.sectors.arr.data[i].Reset(visible);
+    }
     unsigned m = portalCount;
-    r->portals.SetCount(m);
+    rr.portals.SetCount(m);
     for (unsigned i = 0; i < m; ++i) {
-        PortalInfo& p = r->portals.arr.data[i];
+        PortalInfo& p = rr.portals.arr.data[i];
         p.portal = 0;
         p.a = 0;
         p.b = 0;
     }
 
-    r->sectorList.Trim(n);
-    r->portalList.Trim(m);
-    root->Collect(r, root, &r->sectorList, &r->sectors, &r->portalList, &r->portals);
-    unsigned numSectors = r->sectorList.count;
+    rr.sectorList.Trim(n);
+    rr.portalList.Trim(m);
+    root->Collect(pr, root, &rr.sectorList, &rr.sectors, &rr.portalList, &rr.portals);
+    unsigned numSectors = rr.sectorList.count;
     for (unsigned i = 0; i < numSectors; ++i) {
-        SectorInfo* s = r->sectorList.arr.data[i];
-        s->sector->Draw(r, arg, s, &epsilon);
+        SectorInfo* s = rr.sectorList.arr.data[i];
+        Sector* sector = s->sector;
+        sector->Draw(pr, arg, s, &epsilon);
     }
-    unsigned numPortals = r->portalList.count;
+    unsigned numPortals = rr.portalList.count;
     for (unsigned i = 0; i < numPortals; ++i) {
-        PortalInfo* p = r->portalList.arr.data[i];
-        p->portal->Draw(r, arg, p, &epsilon);
+        PortalInfo* p = rr.portalList.arr.data[i];
+        Portal* portal = p->portal;
+        portal->Draw(pr, arg, p, &epsilon);
     }
+}
+
+// FUNCTION: 004d21c0
+void SectorMap::vf31(Render* r, void* arg, Sector* root)
+{
+    DrawFrom(r, arg, root);
 }
 }

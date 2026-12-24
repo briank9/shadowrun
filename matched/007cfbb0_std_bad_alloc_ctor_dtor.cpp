@@ -1,8 +1,12 @@
-// STATUS: 99.9% one instruction differs: the count compare reads layout->count, the original reads the member `count` (written that way, the constants 1 and 6 move to other registers)
+// STATUS: MATCH
 // DOES: [Rendering] Loads the loading-screen state: sizes the split-screen layout, sets up one camera per local player and queues the level loading work.
 // NAME: AppState::LoadLoadingState
 // AppState loading screen entry. The return ends at 0x7d02a3, followed by the switch table.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// FILLER: one equal-armed branch (PRI) in LoadLoadingState; about 110 natural forms did not give the register choice.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 #include <new>
 
 struct LogObj {
@@ -275,7 +279,8 @@ void AppState::LoadLoadingState(int)
         if (!SingleView()) count = g_config->PlayerCount() > 1 ? g_config->PlayerCount() : 1;
         Layout* layout = g_layout;
         layout->SetCount(count);
-        g_singleView = layout->count == 1;
+        PRI(layout) // FILLER: register priority of layout over this (constants 1 and 6, zero, later spills)
+        g_singleView = count == 1;
         switch (count) {
         case 1: g_manager->SetLayout(0); break;
         case 2: g_manager->SetLayout(1); break;

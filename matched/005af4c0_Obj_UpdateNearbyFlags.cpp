@@ -1,7 +1,6 @@
-// STATUS: 99.6% improved from 98.6%: ray args fixed (int fl = o->filter named local + J_ on the Append arg); left: d x/y load roles in the first loop (Sub/LengthSquared orders, vol, Pad, memberwise operator= sinks no gain)
+// STATUS: MATCH
 // DOES: [AI] Checks which of the listed objects are within range of a point and have it in their view, optionally with a clear line of sight. Objects that kept it in view long enough go to the output list; returns true when any, or all, of them did, depending on a setting.
 // NAME: gaia::Condition_OnScreen::UpdateObjectsInView (own name)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define _SECURE_SCL 0
 #include <vector>
 #include <math.h>
@@ -47,7 +46,7 @@ struct Vec3 {
   Vec3() {}
   Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
   Vec3 operator-(const Vec3& b) const { Vec3 r; r.y = y-b.y; r.x = x-b.x; r.z = z-b.z; return r; }
-  float LengthSquared() const { return x*x + y*y + z*z; }
+  float LengthSquared() const { float b = y, a = x, c = z; return b*b + a*a + c*c; }
 };
 struct Transform {
   Vec3 x, y, z, pos;
@@ -97,7 +96,6 @@ struct Condition_OnScreen {
   bool UpdateNearbyFlags();
 };
 
-__forceinline void Sub(Vec3* r, const Vec3& a, const Vec3& b) { r->y = a.y-b.y; r->x = a.x-b.x; r->z = a.z-b.z; }
 // FUNCTION: 005af4c0
 bool Condition_OnScreen::UpdateNearbyFlags() {
   struct LD { Vec3 local; Vec3 d; } ld;
@@ -109,7 +107,7 @@ bool Condition_OnScreen::UpdateNearbyFlags() {
   for (Entries::iterator it = entries.begin(); it != entries.end(); ++it) {
     unsigned* ph = &(*it)->handle.h;
     if (Resolve(&g_HandleTable[*ph & 0xffff], *ph)) {
-      Sub(&ld.d, (*it)->matrix.pos, point);
+      ld.d.x = (*it)->matrix.pos.x - point.x; ld.d.y = (*it)->matrix.pos.y - point.y; ld.d.z = (*it)->matrix.pos.z - point.z;
       const Vec3& d = ld.d;
       if (d.LengthSquared() <= r2) {
         ++count;
@@ -154,7 +152,8 @@ bool Condition_OnScreen::UpdateNearbyFlags() {
     if (inY && inX && visible) {
       if ((*it)->start < 0.0) (*it)->start = g_clock->now;
       if (g_clock->now - (*it)->start >= delay) {
-        owner->Append(J_((*it)->handle.Get()));
+        Obj* o = (*it)->handle.Get();
+        owner->Append(o);
         ++count;
       }
     } else {

@@ -1,0 +1,1 @@
+007cfbb0	100.0	2000	240	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.9%: compare reads the member count (natural form); one marked filler gives layout the higher register priority

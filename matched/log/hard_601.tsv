@@ -1,0 +1,1 @@
+005af4c0	100.0	1500	224	default	improved from 99.6%: vector difference written out per member in the loop, LengthSquared through named locals with y first, Append argument through a named local (J_ removed)

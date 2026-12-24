@@ -1,0 +1,1 @@
+004d21c0	100.0	1500	188	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.9%: whole body in a forceinline member that binds the Render pointer to a reference, plus three named locals (sector, portal, visible) for the symbol count
