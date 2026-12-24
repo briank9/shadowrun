@@ -1,0 +1,1 @@
+009427d0	89.1	-	395	/O2 /Gy /EHsc /arch:SSE2	partial, 68.8 to 89.1: the hold timer is picked by a second test of force after the if/else, which gives the original layout; left: order of the float operands in the first branch

@@ -1,0 +1,1 @@
+009e64e0	59.4	-	300	/O2 /Gy /arch:SSE	partial, 58.1 to 59.4, 40 wrong rows fewer; the third member read in the comb loop becomes the loop base; r = i + 8 inside the right half gives the original base but moves the frame

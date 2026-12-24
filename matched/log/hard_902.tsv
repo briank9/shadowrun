@@ -1,0 +1,1 @@
+00745e50	63.1	-	400	/O2 /Gy /EHsc /arch:SSE2	unchanged; a pointer accessor for the first name gives 67.4 but with more wrong rows (53 instead of 42), not installed; left: second read of the info pointer before the active test, and the player address computed before the rank read

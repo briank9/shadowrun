@@ -1,4 +1,4 @@
-// STATUS: 58.1% partial (cl 13.10 /arch:SSE; prefetches and allpasses exact, first combs nearly; in the loop over combs 1-7 the original uses &m_pCombCur[i + 8] as loop base, ours &m_pCombEnd[i])
+// STATUS: 59.4% partial (cl 13.10 /arch:SSE; in the loop over combs 1-7 the original uses &m_pCombCur[i + 8] as loop base, ours &m_fCombIn[i]; register roles in the first prefetch and the unrolled first combs differ)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -28,8 +28,7 @@ static __forceinline void CombAdd(float*& pI, float*& pO, float*& pC, unsigned l
     for (unsigned long i = 0; i < uFrames; ++i) {
         float f = *pI * fIn + *pC * fFb;
         *pC = f;
-        float fO = f;
-        *pO += fO;
+        *pO += f;
         ++pO; ++pI; ++pC;
     }
 }
@@ -164,10 +163,10 @@ void StereoCombTank::Process(float* pIn, float* pOutL, float* pOutR, unsigned lo
         {
             float* pO = pOutL;
             float* pI = pIn;
+            float fFb = m_fCombFeedback[i];
             float fIn = m_fCombIn[i];
             float* pC = m_pCombCur[i];
             float* pEnd = m_pCombEnd[i];
-            float fFb = m_fCombFeedback[i];
             unsigned long uAvail = pEnd - pC;
             unsigned long uRun = uAvail;
             if (uNumFrames <= uAvail) uRun = uNumFrames;
