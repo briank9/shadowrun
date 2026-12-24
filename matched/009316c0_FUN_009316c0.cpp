@@ -1,8 +1,8 @@
-// STATUS: 99.9% only an ebx/edi swap (constant -1 and InterlockedDecrement import) in the column headers at the end differs
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [HUD] Draws the buy screen's player list: background, texts, a row with name and icons per player, and column headers.
-// NOTE: no-code knobs: GX()/GY() getters set the SSE2 operand order; noalias on Begin(). Tried on the last swap without effect: joins, pins, pads, barriers, noalias on every callee,
-//       extra uses of -1. Only GetColor() written inside the DrawText call in 3+ headers gives ebx to -1, but it moves the argument pushes.
+// NOTE: GX()/GY() getters set the SSE2 operand order; noalias on Begin(). 00467320 is the string constructor itself: an inline
+//       constructor around it swaps ebx and edi in the column headers.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
@@ -14,7 +14,7 @@ struct WS {
     void Assign(const wchar_t*);                                   // 00467320
     void Set(const wchar_t*);                                      // 00467860
     WS() : data(0) {}
-    __forceinline WS(const wchar_t* s) { Assign(s); }
+    WS(const wchar_t* s);                              // 00467320
     WS(const WS& s) : data(s.data) { Retain(); }
     long* Count() const { return (long*)data - 1; }
     __forceinline void Retain() { if (data) InterlockedIncrement(Count()); }
@@ -79,7 +79,7 @@ struct Vec2 {
     Vec2& Set(const Vec2& a, const Pair& b);
     float GX() const { return x; }
     float GY() const { return y; }
-    Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
+    Vec2& operator+=(const Vec2& v) { x = GX() + v.GX(); y = GY() + v.GY(); return *this; }
     Vec2& operator=(const Vec2& v) { x = v.x; y = v.y; return *this; }
 };
 struct Pair {
