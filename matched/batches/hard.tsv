@@ -810,3 +810,5 @@ hard_808	007b3500	std::bad_alloc::ctor_dtor	1377	85-99.7%, second round with new
 hard_809	008de670	Node_UpdateTransformFromParams	1017	85-99.7%, second round with new lessons
 hard_810	00960f90	Angle_SmoothStepYaw	1264	85-99.7%, second round with new lessons
 hard_811	008d4590	sr::Projectile::vf2C	3840	85-99.7%, second round with new lessons
+hard_812	00884840	sr::Phenomena::ctor_dtor	229	twin or sibling of a new match
+hard_813	00aea4c0	Havok::FUN_00aea4c0	4636	twin or sibling of a new match
