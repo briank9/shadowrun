@@ -812,3 +812,17 @@ hard_810	00960f90	Angle_SmoothStepYaw	1264	85-99.7%, second round with new lesso
 hard_811	008d4590	sr::Projectile::vf2C	3840	85-99.7%, second round with new lessons
 hard_812	00884840	sr::Phenomena::ctor_dtor	229	twin or sibling of a new match
 hard_813	00aea4c0	Havok::FUN_00aea4c0	4636	twin or sibling of a new match
+hard_814	00995690	Wwise::Session_UpdateMemberStatus	633	90-99%, audio and library, registers or order
+hard_815	009ab6a0	Wwise::Msg_ParseCommand	517	90-99%, audio and library, registers or order
+hard_816	00991aa0	Wwise::List_RemoveMatching0x5011	344	90-99%, audio and library, registers or order
+hard_817	00990d80	Wwise::Sound_RemoveObjectsById	305	90-99%, audio and library, registers or order
+hard_818	00998fc0	Wwise::Bank_ParseChunkRecords	332	90-99%, audio and library, registers or order
+hard_819	009f5dd0	Wwise::Mesh_TransformVertexBlock	611	90-99%, audio and library, registers or order
+hard_820	00a4eb10	Havok::String_ReplaceAllInPlace	416	90-99%, audio and library, registers or order
+hard_821	00bc4cc0	Integrator_ExpBlend	1750	90-99%, audio and library, registers or order
+hard_822	00bc3110	Radix_SortIndicesByBytes	701	90-99%, audio and library, registers or order
+hard_823	00b92daa	Texture_QuerySize	1128	90-99%, audio and library, registers or order
+hard_824	00b86a58	Path_ResolveRelative	457	90-99%, audio and library, registers or order
+hard_825	00baf4c2	Image_BuildAlphaFromBlockSums	305	90-99%, audio and library, registers or order
+hard_826	00a95c30	Havok::Phys_ComputeContactResponseA	647	90-99%, audio and library, registers or order
+hard_827	00a107d0	Wwise_FUN_00a107d0	400	90-99%, audio and library, registers or order
