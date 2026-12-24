@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the single player hint line: no text.
 struct Vec {
     int alloc;
     void* first;

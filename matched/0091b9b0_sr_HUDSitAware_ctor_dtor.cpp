@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of the situational awareness marker: releases its background and four arrows.
 // sr::HUDSitAware destructor: calls vf 0x1c on five sub-element pointers at +0x1c0..+0x1d0, then base
 // HUDElement dtor (0x79e680). EH map: state 0 = base.
 struct SubElem {

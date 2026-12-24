@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of the hologram's distance marker: releases its icons.
 // sr::HUDHologram::~HUDHologram: calls vf7 on every element of two pointer vectors, then the vectors free.
 struct Elem7 {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

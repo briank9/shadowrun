@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%)
+// DOES: [HUD] Opens or closes the selection wheel: hides the crosshair while it is open, starts on the first level with its texts filled in, plays the open or close sound and shows the mouse pointer.
+// NAME: sr::HUDBinding::SetVisible
 struct ObfField {
     int Decode();                        // 0x4ea990
 };

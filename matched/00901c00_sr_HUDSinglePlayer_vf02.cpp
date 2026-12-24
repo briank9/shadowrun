@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves the settings of the single player hint line: place, font and colour.
+// NAME: sr::HUDSinglePlayer::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

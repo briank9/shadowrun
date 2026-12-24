@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Turns the place of a HUD part from the design layout into a place on the real screen, measured from the centre, from the nearest screen edge or from a free anchor point.
+// NAME: sr::HUDWindow::LayoutPoint
 struct Point {
   float x, y;
   Point(const Point& p) : x(p.x), y(p.y) {}

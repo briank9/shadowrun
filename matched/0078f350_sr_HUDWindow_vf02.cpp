@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Saves the whole HUD layout: panels, colours, fonts, the icon tables for magic, tech and items, and the list of text ids.
+// NAME: sr::HUDWindow::Save
 #define _SECURE_SCL 0
 #include <map>
 #include <vector>

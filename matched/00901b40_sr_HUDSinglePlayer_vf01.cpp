@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the settings of the single player hint line: place, font and colour.
+// NAME: sr::HUDSinglePlayer::Load
 struct Table;
 extern Table* g_IdTable;   // 0x0195a164
 

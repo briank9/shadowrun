@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Draws one of the three quick slots: icon and name of the magic, tech or item in it, a bar for how far it has recharged, its essence cost as a row of marks with the missing ones in another colour, or the number of items left; changes place while the selection wheel is open.
+// NAME: sr::HUDControl::Draw
 #define _SECURE_SCL 0
 #include <vector>
 // Ends at 0091494b, followed by two four-entry jump tables through 0091496b.

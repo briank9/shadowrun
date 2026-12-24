@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Pause panel, buttons: three of the buttons close the panel; while it is open it takes all other buttons away from the game.
+// NAME: sr::HUDPause::OnButton
 struct HUDBase {
     virtual void s0();
     virtual void s1();

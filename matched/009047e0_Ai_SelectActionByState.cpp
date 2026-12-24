@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows the warnings for the own character: flashing text when the connection to the server lags, bleeding out, timed messages, no ammo and low ammo; shows the name of the watched player when the own one is dead. Not used in single player.
+// NAME: sr::HUDGameType::DrawPlayerMessages
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                    // 0x11e86d8

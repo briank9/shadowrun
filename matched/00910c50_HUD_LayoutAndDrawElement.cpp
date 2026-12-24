@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the small hint panel of the selection wheel for the chosen entry: its pictures and one of three texts, depending on the state of the entry.
+// NAME: sr::HUDBinding::DrawEntryHint
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of a panel for message lines: frees all lines and its lock.
 // sr::HUDTextContainer::~HUDTextContainer: frees the text-entry pointer array (each entry holds a refcounted
 // string at +4), deletes the 0x50-byte (align 16) element array, deletes the critical section, then the base dtor.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

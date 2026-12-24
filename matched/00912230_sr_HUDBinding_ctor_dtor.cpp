@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the selection wheel for magic, tech and items: closed, first level, nothing chosen.
 struct Vec {
   int alloc;
   void* first;

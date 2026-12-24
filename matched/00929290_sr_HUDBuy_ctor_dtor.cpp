@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of the buy screen: releases the pictures of all its pages and frees the lists.
 // The buy menu owns the widgets in its display lists. Release them in menu
 // order before the vector and string destructors run in reverse field order.
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of the single player hint line: frees its text.
 // sr::HUDSinglePlayer destructor: refcounted string member at +0xb0 (inline release), vector-like member
 // with an out-of-line dtor at +0xb4, base HUDElement (0x79e680). EH map: state 0 = base, 1 = +0xb0.
 extern void* DAT_011e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves one HUD picture: texture, place and size values and colour number.
+// NAME: sr::HUDBitmap::Save
 namespace sr {
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

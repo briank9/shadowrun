@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves the pause panel: its number, place and pictures.
+// NAME: sr::HUDPause::Save
 // sr::HUDPause::vf02 - serialize: base, four fields, then a vector of child elements (count first).
 struct Archive {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

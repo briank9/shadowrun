@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the look of the weapon panel: places, ammo warning colours and blink time, the frame and the pictures for every weapon.
+// NAME: sr::HUDWeapon::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <map>

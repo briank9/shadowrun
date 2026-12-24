@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Keeps a coloured light around a character while its glow value is above zero: creates the light on first use with the radius of the character data and moves it along, one unit lower than the character.
+// NAME: sr::Biped::UpdateGlowLight
 struct Vec4 {
     float x, y, z, w;
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}

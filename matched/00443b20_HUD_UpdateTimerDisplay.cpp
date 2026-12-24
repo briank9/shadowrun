@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Scoreboard] Refreshes the header of the statistics screen: the match clock and a line with the score of both teams, or a single name instead of the score when the game type asks for it.
+// NAME: CStats::UpdateHeader
 // HUD_UpdateTimerDisplay: layout the score/timer widgets, format "%d:%02d" and build the team score string.
 #include <string.h>
 #pragma intrinsic(memset)

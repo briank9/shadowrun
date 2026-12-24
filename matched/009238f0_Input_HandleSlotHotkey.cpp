@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Tech page of the buy screen: buys the chosen tech or item if the player has enough money, or puts an owned one into the quick slot of the pressed button; signals success or failure.
+// NAME: sr::HUDBuy::BuyOrAssignTech
 // Buy or assign the selected menu entry when a slot hotkey is pressed.
 struct Pair { int lo, hi; };
 struct Actor {

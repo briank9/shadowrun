@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of a simple picture panel of the HUD: releases its pictures.
 // sr::HUDElemental destructor: calls vf 0x1c on every element of a pointer vector at +0xd4, frees the vector,
 // then base HUDElement dtor (0x79e680).
 struct SubElem {

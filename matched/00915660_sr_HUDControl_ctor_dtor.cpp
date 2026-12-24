@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Destructor of a quick slot display: releases its pictures.
 #define _SECURE_SCL 0
 #include <vector>
 

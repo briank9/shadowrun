@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] PC controls page of the settings: builds the table of the 18 key buttons, two for each command, with the command that each row changes on the movement, actions and HUD tab.
+// NAME: CSettings_Control_PC::BuildKeyTable
 struct Control {
     int button, movement, unused, actions, hud;
     int moveId, reserved, actionId, hudId, column;

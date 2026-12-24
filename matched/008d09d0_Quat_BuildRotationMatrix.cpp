@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Attaches a projectile object to the character that picks it up, or lets it go: a released one keeps its place, takes over the direction of its last holder and gets its timer value back if its data asks for one.
+// NAME: sr::Projectile::AttachTo
 extern const float g_zero, g_one, g_two;
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Turns the name of a render pass in the material data ("zfill", "decal", "shadow", "bloom", "hud" and so on) into its number, which sets when the material is drawn in the frame; returns false for an unknown name.
 struct WStr;
 bool operator!=(const WStr& s, const wchar_t* lit);   // 0x429800
 

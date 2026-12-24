@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the crosshair: start values for colours, widths and distances.
 struct Col {
   float r, g, b, a;
   Col() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Selection wheel, buttons: the select button opens a menu level, goes back or closes the wheel; the three quick slot buttons put the chosen magic, tech or item into that slot and close the wheel.
+// NAME: sr::HUDBinding::OnButton
 // player/flags edi/ebx swap was a use-count tie: the Send tail duplicated into both if/else arms (cl cross-jumps it back) adds player uses
 struct EventSink {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

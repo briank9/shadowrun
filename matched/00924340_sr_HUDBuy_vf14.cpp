@@ -1,4 +1,6 @@
 // STATUS: MATCH (store index before taking &context->table: key load moves first)
+// DOES: [HUD] Buy screen, number keys: on the main list opens the page with that number (the fifth entry leaves the screen); on the pages selects the entry, and buys it when it was already selected.
+// NAME: sr::HUDBuy::OnNumberKey
 struct Item {
     struct Dispatch {
         void* pad[0xe8 / 4];

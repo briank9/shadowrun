@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves the look of the markers for places and objects in the world: pictures per marker type, colours, fade and distance values.
+// NAME: sr::HUDNavPoint::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

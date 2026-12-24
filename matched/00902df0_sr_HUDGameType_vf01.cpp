@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the settings of the match panel: places, fonts and colours of the clock, the team counter and the watched player, its four counter texts, and how long messages stay and fade.
+// NAME: sr::HUDGameType::Load
 struct Table;
 struct Version {
     unsigned value;

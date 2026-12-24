@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Start-up: registers the class sr::HUDReticle, the crosshair, so it can be created from game data.
+// NAME: sr::HUDReticle::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

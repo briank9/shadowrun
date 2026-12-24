@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the pictures of the full screen slide show; it starts hidden until a script shows it.
+// NAME: sr::HUDCinema::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

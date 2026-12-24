@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Start-up: registers the class sr::HUDWeapon, the weapon and ammo panel, so it can be created from game data.
+// NAME: sr::HUDWeapon::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

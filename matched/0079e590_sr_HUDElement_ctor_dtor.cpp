@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the base class of all HUD panels: visible, normal size, no pictures.
 struct Vec {
   int alloc;
   void* first;

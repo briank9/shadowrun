@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the buy screen: closed, on the main list, with the standard description text.
 struct WString {
     wchar_t* data;
     WString() : data(0) {}

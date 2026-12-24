@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the look of the health bar: three colours, the two warning limits, places, pictures, and the times, colours and sounds of its flashes.
+// NAME: sr::HUDHealth::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Destructor of the world marker panel: releases all markers and their pictures.
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

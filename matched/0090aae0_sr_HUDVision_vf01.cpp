@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the look of the vision tech display: colours, fade times, places and three sets of icons.
+// NAME: sr::HUDVision::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

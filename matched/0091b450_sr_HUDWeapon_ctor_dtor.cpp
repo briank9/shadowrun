@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Destructor of the weapon and ammo panel: releases the pictures of all weapons.
 #define _SECURE_SCL 0
 #include <map>
 #include <vector>

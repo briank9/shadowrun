@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the match panel (clock, score and game mode messages): no message, red warning colours, messages stay 5 seconds and fade in 1.
 struct Col {
   float r, g, b, a;
   Col() {}

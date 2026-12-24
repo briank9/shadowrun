@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the magic page of the buy screen: title, money and button texts, up to eight rows with name and price in colours for owned, too expensive or locked, and icon, description and value marks of the selected magic.
+// NAME: sr::HUDBuy::DrawMagicPage
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680

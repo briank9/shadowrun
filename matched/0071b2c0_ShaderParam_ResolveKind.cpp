@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Turns the name of a shader parameter in the material data (matrices, lights, fog, bloom, smartlink, HUD values and so on) into its number, so the game knows which value to supply; looks up unknown names in the shader parameter map.
 struct Ustr { const wchar_t* data; };
 bool Ustr_Compare(const Ustr&, const wchar_t*);             // 0x429800
 struct ShaderParameterMap {

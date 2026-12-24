@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the whole HUD of one player: notes whether the player is dead, puts a coloured layer over the screen while the selection wheel or another menu panel is open, then draws the parts that belong to the player and all visible panels.
+// NAME: sr::HUDWindow::Draw
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

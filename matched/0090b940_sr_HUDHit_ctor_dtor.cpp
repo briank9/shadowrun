@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [HUD] Destructor of the hit display: releases its pictures and waiting texture requests.
 namespace sr {
 struct HUDElement {
     virtual ~HUDElement();

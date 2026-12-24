@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves the look of the health bar: three colours, the two warning limits, places, pictures, and the times, colours and sounds of its flashes.
+// NAME: sr::HUDHealth::Save
 // FUNCTION: 00936c20
 struct Param {
     char pad_0[0xc];

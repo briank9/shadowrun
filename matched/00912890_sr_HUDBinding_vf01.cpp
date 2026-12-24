@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the look of the selection wheel: places, colours, fonts, all picture sets and sound names.
+// NAME: sr::HUDBinding::Load
 // Actual size 3129 bytes including the final field and epilogue, 3101 listed.
 #define _SECURE_SCL 0
 #include <vector>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows or hides the health bar: starts with the current health and no flash, and stops its running sound when it is hidden.
+// NAME: sr::HUDHealth::SetVisible
 struct Prop {
     float ReadFloat284();   // 0x8dc580
     float ReadFloat29c();   // 0x8dc620

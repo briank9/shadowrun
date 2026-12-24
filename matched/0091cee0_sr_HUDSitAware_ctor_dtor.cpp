@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the situational awareness marker: puts the four direction labels 25 units above, right, left and below its centre, all in white.
 extern const float g_zero; // 0xf1b18c
 
 struct Offset {

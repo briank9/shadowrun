@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game Mode] Capture the flag: gives every active player the HUD markers that are still missing, two on the flag and one at a fixed place on the map, with texts that depend on the own team.
+// NAME: sr::srGameTypeCTF::AddNavPoints
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;

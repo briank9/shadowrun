@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Supplies the menus with a texture from the game data: when the path is "loader://" plus a name in the list of this manager, loads that texture and returns it with its size and format.
+// NAME: sr::XUIHudManager::LoadTexture
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const wchar_t*, const wchar_t*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void* ptr, void* heap) throw();

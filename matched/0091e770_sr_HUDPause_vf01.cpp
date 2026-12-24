@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the pause panel: its number, place and pictures.
+// NAME: sr::HUDPause::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

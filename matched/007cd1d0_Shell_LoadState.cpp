@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Loads the "shell" state, the main menu: tells the sound system, resets the running game type and sets the start values of the menu; shows the waiting connection error, if there is one.
+// NAME: AppState_LoadShell
 void __cdecl Log_Lock(void);                     // 0x471d60
 void __cdecl Log_Unlock(void);                   // 0x471d80
 

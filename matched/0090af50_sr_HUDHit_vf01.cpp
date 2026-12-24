@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the look of the hit display: the marker texture, up to four pictures and their sizes and times.
+// NAME: sr::HUDHit::Load
 // sr::HUDHit::vf01
 struct Stream {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

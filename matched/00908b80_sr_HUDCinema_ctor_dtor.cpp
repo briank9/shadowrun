@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the full screen slide show: no picture chosen, no colour.
 extern int g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
 

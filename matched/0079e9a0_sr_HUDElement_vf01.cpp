@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the part that all HUD panels share: visible flag, scale, place, size, layer, background pictures and the overlay for flashing; enlarges small panels by the global HUD scale.
+// NAME: sr::HUDElement::Load
 struct Table;
 struct Version {
     unsigned value;

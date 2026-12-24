@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Button handler of the advanced page of the private match setup: on the accept button reads the chosen options from the lists (one of them becomes 8, 12 or 16), stores them and passes them on; the other two buttons leave the page or only set a flag.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

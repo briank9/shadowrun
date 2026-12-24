@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // The original epilogue ends at 0x937870 (1089 bytes).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Draws the health bar, filled to the current health: green, yellow below the first limit (with a warning sound) and red below the second, with a flash when health is lost.
+// NAME: sr::HUDHealth::Draw
 #define _SECURE_SCL 0
 #include <vector>
 

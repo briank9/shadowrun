@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves the pictures of the full screen slide show.
+// NAME: sr::HUDCinema::Save
 #define _SECURE_SCL 0
 #include <vector>
 

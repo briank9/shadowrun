@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads one HUD picture from the game data: its texture, the place and size values and the number of its colour, and asks for the texture when it is not there yet.
+// NAME: sr::HUDBitmap::Load
 // sr::HUDBitmap::vf01: serialize-in: base vf01, then five 8-byte reads (last one only for version >= 0x200000),
 // queue the bitmap unless already loaded (key == g_nullKey), then read the trailing int.
 struct Table;

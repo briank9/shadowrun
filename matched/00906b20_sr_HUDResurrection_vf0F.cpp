@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] For a player with the resurrection magic: marks team mates in need of help with an icon, name and distance in metres; colour and icon depend on their state, and those who are bleeding out blink.
+// NAME: sr::HUDResurrection::Draw
 struct Vec2 {
     float x, y;
     Vec2() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the buy screen: fills its lists on first use, then draws the page that is open (main list, one of the three pages with goods, or the player list).
+// NAME: sr::HUDBuy::Draw
 // sr::HUDBuy::vf0F
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

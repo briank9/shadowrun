@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Selection wheel, control stick: picks the segment the stick points to, opens the next menu level when there is one, plays a sound and drops the choice when the stick is let go.
+// NAME: sr::HUDBinding::OnStickMove
 #include <math.h>
 #pragma intrinsic(fabs)
 

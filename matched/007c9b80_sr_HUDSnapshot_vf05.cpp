@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Hands the collected drawing work of the HUD to the renderer as one list, with the position reset to none.
+// NAME: sr::HUDSnapshot::Submit
 // sr::HUDSnapshot::vf05: allocate a draw item, init it, reset the transform at +0x60 to identity, submit.
 namespace sr { struct HUDSnapshot; }
 struct Item {

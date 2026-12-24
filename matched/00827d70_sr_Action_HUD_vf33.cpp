@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Mission script action for the HUD, runs once: shows or hides the HUD, controls the picture slide show, adds or removes map markers, shows text messages or changes one HUD part of the chosen players.
+// NAME: sr::Action_HUD::Execute
 struct Vec4 { float x, y, z, w; };
 
 struct Hud {

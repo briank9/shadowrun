@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Destructor of the buy screen data (goods, prices and texts): frees the lists and texts.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 inline void __cdecl operator delete[](void* p) throw()

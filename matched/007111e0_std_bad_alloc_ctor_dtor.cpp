@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Constructor of the main application object: creates its drawing snapshots (four for the views and one for the HUD), sets all start values, reads the computer and user name, loads the texts and registers the network messages.
+// NAME: sr::srApplication::srApplication
 // sr::srApplication::srApplication(int) (0x7111e0). Members with dtors from the unwind map (FuncInfo 0x1071128, 18 states):
 // WS at f4,104,108,114,118,120,12c,130,168, array 194, WS 1a4,1a8,1ac, CS 1f8, WS2 23c,240, Buf 4e8.
 namespace std {

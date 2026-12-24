@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Scoreboard] Refreshes the multiplayer score board: clock, team names, scores and player rows, then its two attached parts and the common menu part.
+// NAME: CSRScoreBoard::Refresh
 struct IfaceVt_0044f3e0 {
   virtual void s0();
   virtual void s1();

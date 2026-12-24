@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the health bar: green, yellow and red, with the warning limits at one half and one quarter.
 struct Vec {
   int alloc;
   void* first;

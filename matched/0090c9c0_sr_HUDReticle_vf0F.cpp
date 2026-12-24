@@ -1,4 +1,6 @@
 // STATUS: MATCH, real size 3748 including both jump tables (TSV 3122)
+// DOES: [HUD] Draws the crosshair: a ring as wide as the current aim spread, coloured for enemy, team mate or nothing, extra marks for the smartlink with a sound when it points at a team mate, and the label of the target, which fades in and out.
+// NAME: sr::HUDReticle::Draw
 // Reticle layout, queued arcs and target label. Two switch tables end at 0090d863.
 #include <math.h>
 

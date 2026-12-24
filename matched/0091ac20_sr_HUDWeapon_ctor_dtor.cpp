@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the weapon and ammo panel: start colours for the ammo text.
 // sr::HUDWeapon ctor: base HUDElement(arg), vector at +0x114, four map-like members (+0x124..+0x160),
 // three Vec4 colours copied from function-local statics.
 struct Vec {

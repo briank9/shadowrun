@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves the look of the weapon panel: places, ammo warning colours, the frame and the pictures for every weapon.
+// NAME: sr::HUDWeapon::Save
 // Loops over groupsA/B write the sentinel into the iterator (tmp.end = owner->head); counts share two block-external ints.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

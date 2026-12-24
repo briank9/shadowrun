@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of the vision tech display: releases its icons.
 // sr::HUDVision destructor: calls vf 0x1c on every element of three pointer vectors,
 // frees them (reverse order), then base HUDElement dtor (0x79e680).
 struct SubElem {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the full screen slide show: a background colour over the screen and one picture after the other, which fade in, stay, fade into the next one and fade out at the end.
+// NAME: sr::HUDCinema::Draw
 struct Vec2 { float x, y; Vec2() {} Vec2(float a, float b) : x(a), y(b) {} };
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;

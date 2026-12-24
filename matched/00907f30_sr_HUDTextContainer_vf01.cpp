@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the settings of a panel for message lines and makes room for as many lines as it can show.
+// NAME: sr::HUDTextContainer::Load
 #include <new>
 extern void* g_heap;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int, void*);

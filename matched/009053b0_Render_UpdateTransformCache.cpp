@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the line with the counter of the game mode that belongs to one team, in the colour of that team, with separate texts for own or enemy team and for one or several.
+// NAME: sr::HUDGameType::DrawTeamCounter
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* DAT_011e86d8;

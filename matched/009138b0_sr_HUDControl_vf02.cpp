@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves the look of a quick slot display: places, sizes, colours, fonts, marker pictures and its parts.
+// NAME: sr::HUDControl::Save
 // sr::HUDControl::vf02 - serialize: base, fixed fields, three vectors of children, then a vector of 0x44-byte entries.
 struct Archive {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

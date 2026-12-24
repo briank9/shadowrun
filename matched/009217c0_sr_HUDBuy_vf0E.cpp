@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Opens or closes the buy screen: plays the open or close sound, starts on the main list, hides three other HUD panels while it is open if its data asks for it, and shows the mouse pointer.
+// NAME: sr::HUDBuy::SetVisible
 struct Audio {
   void PostPlayEventName(int ev, int b);   // 0x4e1d30
 };

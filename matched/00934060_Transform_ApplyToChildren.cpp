@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws one block of the essence bar that is several points high: top piece, stretched middle and bottom piece from the same picture, or a separate picture when it is only one point.
+// NAME: sr::HUDEssence::DrawBlock
 template<class T> __forceinline T J_(T v) { return v ? v : v; }
 struct Vec2 {
     float x, y;

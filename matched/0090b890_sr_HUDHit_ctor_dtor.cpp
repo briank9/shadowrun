@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the hit display, which shows from where the player was hit.
 struct HUDElement {
     virtual void Draw();
     HUDElement(int);

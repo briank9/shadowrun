@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the pause panel while it is visible.
+// NAME: sr::HUDPause::Draw
 union F { int i; float f; };
 struct P2 { F x, y; P2() {} P2(const P2& o) { x.f = o.x.f; y.f = o.y.f; } };
 struct Base {

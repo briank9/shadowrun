@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of the HUD window: releases all panels, icon tables, texts and colours.
 extern void* g_heap;
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();  // 0x466680

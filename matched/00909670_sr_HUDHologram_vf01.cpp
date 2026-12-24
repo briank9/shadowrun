@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the look of the hologram's distance marker: text colour, places and icons.
+// NAME: sr::HUDHologram::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

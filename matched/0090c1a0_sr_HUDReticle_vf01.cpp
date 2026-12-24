@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the look of the crosshair: colours, line widths, pictures, textures, times for the target label and the two smartlink sounds.
+// NAME: sr::HUDReticle::Load
 struct Table;
 struct Version {
     unsigned value;

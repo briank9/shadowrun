@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the whole HUD layout from the game data: all panels, the fonts, the colour table, the icon tables and about 180 text ids; remembers the selection wheel, crosshair, slide show, marker and single player panels for quick access.
+// NAME: sr::HUDWindow::Load
 // Load window elements, grouped controls, and versioned HUD properties.
 #define _SECURE_SCL 0
 #include <vector>

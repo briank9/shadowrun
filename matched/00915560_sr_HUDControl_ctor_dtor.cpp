@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of a quick slot display.
 // sr::HUDControl ctor: base HUDElement(arg), four vector members (+0x12c..+0x15c, dtor 0x8ffc40),
 // EH map: state 0 = base, 1..3 = vectors at +0x12c/+0x13c/+0x14c.
 struct Vec {

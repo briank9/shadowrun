@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Selection wheel, mouse: picks the segment the pointer moved to, opens the next menu level when there is one, plays a sound and notes when an owned magic or tech is under the pointer.
+// NAME: sr::HUDBinding::OnMouseMove
 #include <math.h>
 #pragma intrinsic(fabs)
 

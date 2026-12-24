@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the look of the buy screen: colours, sounds, and places, fonts and pictures of the main list and of all pages.
+// NAME: sr::HUDBuy::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

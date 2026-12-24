@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Adds a marker to the HUD of a player: fixed at a place in the world or attached to an object, with text, marker type, colours and how long it stays; returns its number.
+// NAME: sr::HUDNavPoint::Add
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

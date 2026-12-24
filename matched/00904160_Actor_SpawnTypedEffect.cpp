@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the match clock: remaining time, overtime, or a text with a countdown in seconds, depending on the state of the match; not used in single player.
+// NAME: sr::HUDGameType::DrawClock
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_stringHeap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

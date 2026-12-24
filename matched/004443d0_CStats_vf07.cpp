@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Scoreboard] Refreshes the statistics screen: header with clock and score, then the player table, then the common menu part.
+// NAME: CStats::Refresh
 // CStats::vf07: HUD timer refresh, then the global target's virtual slot 7, then the base class's vf07.
 void HUD_UpdateTimerDisplay();
 

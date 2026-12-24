@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Constructor of the buy screen data (goods, prices and texts): empty lists.
 namespace sr {
 struct Menu {
     Menu(void* owner);

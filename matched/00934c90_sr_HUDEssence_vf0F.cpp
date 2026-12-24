@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the essence bar: one mark per point for the current essence and for the points that are taken away at both ends, blocks for the cost of the active techs, and the cost of the magic or tech chosen in the selection wheel; points that are about to be used are drawn in a changing colour.
+// NAME: sr::HUDEssence::Draw
 
 struct Ability { int Cost(); };                    // 880dc0
 struct Magic { float Cost(); };                    // 87d020

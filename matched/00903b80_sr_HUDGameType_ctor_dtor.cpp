@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of the match panel (clock, score and game mode messages): frees its texts.
 // sr::HUDGameType destructor: three refcounted strings (+0x2dc, +0x2e8, +0x2fc), an array of 4 StrBuf at +0x214
 // (out-of-line element dtor 0x40114f via eh_vector_destructor_iterator), base HUDElement (0x79e680).
 extern void* DAT_011e86d8;

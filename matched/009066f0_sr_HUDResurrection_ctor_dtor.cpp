@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destructor of the panel with the markers over dead team mates: releases its icons.
 // sr::HUDResurrection destructor: calls vf 0x1c on every element of three pointer vectors,
 // frees them (reverse order), then base HUDElement dtor (0x79e680).
 struct SubElem {

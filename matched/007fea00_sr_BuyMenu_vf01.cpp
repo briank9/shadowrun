@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Economy] Loads the data of the buy screen: its texts and three lists of goods with their prices, which are stored in scrambled form.
+// NAME: sr::BuyMenu::Load
 #include <new>
 struct Table;
 extern Table* g_buyMenuTable;   // 0x1959558

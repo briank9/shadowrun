@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the look of the markers for places and objects in the world: pictures for 21 marker types, colours, fade and distance values.
+// NAME: sr::HUDNavPoint::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

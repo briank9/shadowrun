@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the panel with the markers over dead team mates.
 struct Vec {
   int alloc;
   void* first;

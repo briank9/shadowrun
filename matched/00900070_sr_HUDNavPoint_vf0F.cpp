@@ -2,6 +2,8 @@
 // sr::HUDNavPoint::vf0F: base update, resolve the owner's target, then walk the nav-point vector: expired or
 // dead points are removed (erase), live ones get a fade alpha and are applied.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Draws the markers for places and objects in the world, after the player names; removes markers whose time is over or whose object is gone, and fades them out near the end.
+// NAME: sr::HUDNavPoint::Draw
 #define _SECURE_SCL 0
 #include <vector>
 

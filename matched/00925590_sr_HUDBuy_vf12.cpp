@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Buy screen, mouse: selects the entry under the pointer on the open page and plays a sound when the choice changes.
+// NAME: sr::HUDBuy::OnMouseMove
 struct Pos { char pad_0[0x28]; float x; float y; };
 struct HRef { Pos* Resolve(); };                  // 0x712cc0
 struct Slot2 { char pad_0[0x20]; HRef ref; };

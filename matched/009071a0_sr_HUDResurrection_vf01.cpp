@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads the look of the markers over dead team mates: places, three colours, distance limit, blink time and three sets of icons.
+// NAME: sr::HUDResurrection::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

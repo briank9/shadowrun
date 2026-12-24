@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // sr::HUDPause dtor: tell every listed item (vslot 7), then the vector member and the base are destroyed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Destructor of the pause panel: releases its pictures.
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

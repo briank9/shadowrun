@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Buy screen, buttons and mouse clicks: moves up and down, opens a page, buys the chosen entry or puts it into a quick slot, goes back to the main list or closes the screen, with sounds.
+// NAME: sr::HUDBuy::OnButton
 struct Pos;
 struct HRef { Pos* Resolve(); };
 struct Slot2 { char pad[0x20]; HRef ref; };

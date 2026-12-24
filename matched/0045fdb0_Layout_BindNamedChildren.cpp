@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] PC controls page of the settings: looks up its four tabs movement, camera, actions and HUD by name and starts on the movement tab.
+// NAME: CSettings_Control_PC::BindTabs
 // Layout_BindNamedChildren: __thiscall, binds named child elements into fields, copies a 16-byte block,
 // then propagates the checked state.
 

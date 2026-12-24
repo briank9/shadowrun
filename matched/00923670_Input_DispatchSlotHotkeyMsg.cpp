@@ -1,4 +1,6 @@
 // STATUS: MATCH handle: nonvolatile entry/copy obj read (family sweep)
+// DOES: [HUD] Magic page of the buy screen: buys the chosen magic if the player has enough money, or puts an owned one into the quick slot of the pressed button; signals success or failure.
+// NAME: sr::HUDBuy::BuyOrAssignMagic
 // The buy menu tries to purchase an unowned entry, or assign an owned one to a slot.
 struct Pair { int lo, hi; };
 struct Actor {

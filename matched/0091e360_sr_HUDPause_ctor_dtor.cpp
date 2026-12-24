@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the pause panel: hidden at first.
 struct Vec {
     int alloc;
     void* first;

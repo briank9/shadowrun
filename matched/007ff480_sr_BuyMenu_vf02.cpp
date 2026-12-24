@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Saves the data of the buy screen: its texts and the three lists of goods with their scrambled prices.
+// NAME: sr::BuyMenu::Save
 struct Stream {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();

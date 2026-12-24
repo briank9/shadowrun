@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the world marker panel: no markers, start colours and distances.
 #define _SECURE_SCL 0
 #include <vector>
 

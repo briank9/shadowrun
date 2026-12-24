@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the essence bar: start values for sizes, colours and times.
 struct Vec {
   int alloc;
   void* first;
