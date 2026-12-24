@@ -1,0 +1,3 @@
+00991060	100.0	700	240	/O2 /Gy (COMPILER 1310)	improved from 29.6%: MATCH; the walk pointer gets the lookup result first and root is a copy of it, inline Has() for both searches; the older second file 00991060_Wwise_Set_ContainsAndNotify.cpp (28.4%) is left as it was
+00a5c180	100.0	200	7	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT	improved from 86.7%: MATCH; real base constructors; _ReadWriteBarrier() after them (no code) keeps the vtable store before the first argument load
+00a61320	100.0	100	1	/O2 /Oy /Gy /GS- /EHs-c-	improved from 41.3%: MATCH; twin of 00b46bc0 with 8-byte elements instead of 4

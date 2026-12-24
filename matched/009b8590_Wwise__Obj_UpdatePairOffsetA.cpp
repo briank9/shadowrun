@@ -1,48 +1,41 @@
-// STATUS: PARTIAL 29.3%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009b8590
 // NAME: Wwise::Obj_UpdatePairOffsetA
-
-struct ShortVal {
+// NOTE: no-code knob: one volatile read of the converted value; it places the load after the flag test and keeps it 16 bits wide.
+struct Fixed16 {
     short m_val;
-    void ConvertFromFloat(float v); // 0x009b2cf0
+    Fixed16() : m_val(0) {}
+    void Set(float f);                    // 0x009b2cf0
+    float Get() const { float f = m_val; return f * 0.1f; }
 };
-
-struct ChildPair {
-    unsigned char pad[4];
-    float m_a;
-    float m_b;
-};
-
-struct ObjA {
-    unsigned char pad00[0x50];
-    short m_50;
-    unsigned char pad52[0x2e];
-    ChildPair* m_pChild; // +0x80
-
-    bool HasFlag(int flag); // 0x009b9370
-    void ApplyDelta(float delta, int a, int b); // 0x009aa660
-    bool EnsureChild(); // 0x009b8210
-    void UpdatePairOffsetA(float val, float a, float b);
-};
-
-static inline void SetShort(ObjA* pObj, short newVal) {
-    if (pObj->HasFlag(1)) {
-        pObj->ApplyDelta((float)newVal * 0.1f - (float)pObj->m_50 * 0.1f, 0, 0);
+struct ChildObj { unsigned long m_0; float m_a, m_b; };
+struct ParamObj {
+    unsigned char pad0[0x50];
+    Fixed16 m_val;
+    unsigned char pad1[0x2e];
+    ChildObj* m_80;
+    bool Mode_MapStateToValue(int flag);              // 0x009b9370
+    void ApplyDelta(float delta, int a, int b);
+    bool Obj_GetOrCreateChild();                      // 0x009b8210
+    __forceinline void SetValue(Fixed16& s) {
+        bool on = Mode_MapStateToValue(1);
+        Fixed16 v;
+        *(short*)&v = *(volatile short*)&s;
+        if (on) ApplyDelta(v.Get() - m_val.Get(), 0, 0);
+        m_val = v;
     }
-    pObj->m_50 = newVal;
-}
-
-void ObjA::UpdatePairOffsetA(float val, float a, float b) {
-    ShortVal sv;
-    sv.m_val = 0;
-    sv.ConvertFromFloat(val);
-    SetShort(this, sv.m_val);
-    if (a != 0.0f || b != 0.0f || m_pChild != 0) {
-        if (EnsureChild()) {
-            m_pChild->m_a = a;
-            m_pChild->m_b = b;
+    void Obj_UpdatePairOffsetA(float p1, float p2, float p3);
+};
+// FUNCTION: 009b8590
+void ParamObj::Obj_UpdatePairOffsetA(float p1, float p2, float p3) {
+    Fixed16 val;
+    val.Set(p1);
+    SetValue(val);
+    if (p2 != 0.0f || p3 != 0.0f || m_80 != 0) {
+        if (Obj_GetOrCreateChild()) {
+            m_80->m_a = p2;
+            m_80->m_b = p3;
         }
     }
 }

@@ -1,55 +1,40 @@
-// STATUS: 13.1% hkVersionRegistry dtor map walk and cleanup
-// FLAGS: /O2 /Gy /EHsc /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern "C" unsigned long g_tls_mem;
-struct ThreadMem {
-    void __thiscall freeBlock(void* p, int size, int tag);
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
+struct hkThreadMemory { void deallocateChunk(void* p, int nbytes, int cls);   // 0x00a49ce0
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); } };
+struct hkBool { char m; operator bool() const { return m != 0; } };
+struct hkBaseObject { virtual ~hkBaseObject() {} };
+struct hkReferencedObject : hkBaseObject {
+    unsigned short m_memSizeAndFlags; short m_referenceCount;
+    static void operator delete(void*);
+    virtual ~hkReferencedObject();
+    __forceinline void removeReference() { if (m_memSizeAndFlags != 0) { if (--m_referenceCount == 0) delete this; } }
 };
-struct RefObj {
-    virtual void* dtor(unsigned int flags);
-    short size;
-    short ref;
+template<class T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    __forceinline ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) { int cap = m_capacityAndFlags & 0x3fffffff; hkThreadMemory& m = hkThreadMemory::getInstance(); m.deallocateChunk(m_data, cap * sizeof(T), 0x15); } }
 };
-struct Map {
-    int __thiscall begin();
-    void __thiscall isValid(bool* out, int it);
-    RefObj* __thiscall getVal(int it);
-    int __thiscall next(int it);
-    void __thiscall cleanup1();
-    void __thiscall cleanup2();
+struct PointerMapBase {
+    typedef int Iterator;
+    int m_f[3];
+    Iterator getIterator() const;                // 0x00bdaea0
+    hkBool isValid(Iterator it) const;           // 0x00bdaf40
+    void isValid2(hkBool& out, Iterator it) const;
+    hkReferencedObject* getValue(Iterator it) const;   // 0x00bdaed0
+    Iterator getNext(Iterator it) const;         // 0x00bdaf10
+    void clear();                                // 0x00bdb290
+    ~PointerMapBase();                           // 0x00bdb340
 };
-struct Base {
-    virtual ~Base();
-    int ref;
-};
-struct VerReg : Base {
-    int* data;
-    int size;
-    int capAndFlags;
-    Map map;
-    ~VerReg();
+struct hkVersionRegistry : hkBaseObject { int pad4;
+    hkArray<void*> m_updaters;
+    PointerMapBase m_map;
+    virtual ~hkVersionRegistry();
 };
 // FUNCTION: 00b4eea0
-VerReg::~VerReg() {
-    int it = map.begin();
-    bool valid;
-    map.isValid(&valid, it);
-    while (valid) {
-        RefObj* o = map.getVal(it);
-        if (o->size != 0) {
-            o->ref--;
-            if (o->ref == 0) {
-                o->dtor(1);
-            }
-        }
-        it = map.next(it);
-        map.isValid(&valid, it);
-    }
-    map.cleanup1();
-    map.cleanup2();
-    if (capAndFlags >= 0) {
-        int cap = capAndFlags & 0x3fffffff;
-        ThreadMem* tm = (ThreadMem*)TlsGetValue(g_tls_mem);
-        tm->freeBlock(data, cap * 4, 0x15);
-    }
+hkVersionRegistry::~hkVersionRegistry() {
+    PointerMapBase::Iterator it = m_map.getIterator();
+    for (;;) { hkBool ok = m_map.isValid(it); if (!ok) break; m_map.getValue(it)->removeReference(); it = m_map.getNext(it); }
+    m_map.clear();
 }

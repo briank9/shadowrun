@@ -1,76 +1,37 @@
-// STATUS: PARTIAL (29.6%, improved from 28.4%)
-// FUNCTION: 00991060
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct EntryNode {
     virtual void v0(); virtual void v1();
     virtual void Release();
-    int f4;
-    int f8;
-    int val;
-    EntryNode* next;
-    EntryNode* child;
+    int f4; int f8; int id;
+    EntryNode* next; EntryNode* child;
 };
-struct HashTable {
-    char pad[0x4];
-    EntryNode* FindAndRef(int id);
+struct HashTable { EntryNode* FindAndRef(int id); };
+struct Globals { int pad0; HashTable table; };
+extern Globals* g_globals;
+struct Param1 { char pad[0x10]; int id; };
+struct IdSet { int f0; int* begin; int* end;
+  __forceinline bool Has(int id) const { for (int* it = begin; it != end; ++it) if (*it == id) return true; return false; }
 };
-extern HashTable* g_hashTable;
-
-struct Param1 {
-    char pad[0x10];
-    int id;
-};
-struct Param2 {
-    int f0;
-    int* begin;
-    int* end;
-};
-
-bool __stdcall Set_ContainsAndNotify(Param1* p1, Param2* p2) {
-    if (!p2) {
-        return false;
-    }
-    bool foundChild = false;
-    EntryNode* firstChild = 0;
-    if (p1->id != 0) {
-        EntryNode* root = g_hashTable->FindAndRef(p1->id);
-        if (root) {
-            int* begin = p2->begin;
-            int* end = p2->end;
-            EntryNode* cur = root;
+// FUNCTION: 00991060
+bool __stdcall Set_ContainsAndNotify(Param1* p1, IdSet* p2) {
+    if (!p2) return false;
+    bool found = false; EntryNode* first = 0;
+    if (p1->id) {
+        EntryNode* cur = g_globals->table.FindAndRef(p1->id); EntryNode* root = cur;
+        if (cur) {
+            
             do {
-                int* it = begin;
-                if (it != end) {
-                    int v = cur->val;
-                    do {
-                        if (*it == v) {
-                            root->Release();
-                            return true;
-                        }
-                        ++it;
-                    } while (it != end);
-                }
-                if (!foundChild) {
-                    firstChild = cur->child;
-                    if (firstChild) {
-                        foundChild = true;
-                    }
+                if (p2->Has(cur->id)) { root->Release(); return true; }
+                if (!found) {
+                    first = cur->child; if (first) found = true;
                 }
                 cur = cur->next;
             } while (cur);
-            for (EntryNode* c = firstChild; c; c = c->child) {
-                int* it = begin;
-                if (it != end) {
-                    int v = c->val;
-                    do {
-                        if (*it == v) {
-                            root->Release();
-                            return true;
-                        }
-                        ++it;
-                    } while (it != end);
-                }
+            while (first) {
+                if (p2->Has(first->id)) { root->Release(); return true; }
+                first = first->child;
             }
             root->Release();
         }

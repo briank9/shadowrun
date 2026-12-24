@@ -1,36 +1,28 @@
-// FUNCTION: 0x00a5c180
-// STATUS: 86.7% - unneeded volatile removed
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-
-struct Vec4 {
-    float x, y, z, w;
+// NOTE: _ReadWriteBarrier() after the base constructor keeps the vtable store ahead of the first argument load (no code).
+// FUNCTION: 00a5c180
+#include <intrin.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct Vec4 { float x, y, z, w;
+  __forceinline void set(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; } };
+struct Aabb { Vec4 m_min; Vec4 m_max; };
+struct hkReferencedObject {
+    unsigned short m_memSizeAndFlags; unsigned short m_referenceCount;
+    __forceinline hkReferencedObject() : m_referenceCount(1) {}
+    virtual ~hkReferencedObject();
 };
-
-struct Aabb {
-    Vec4 m_min;
-    Vec4 m_max;
+struct hkpShape : hkReferencedObject {
+    int m_userData; int m_type;
+    __forceinline hkpShape(int type) : m_userData(0), m_type(type) {}
 };
-
-extern void* g_vtbl_fcd3b0;
-
-struct Self_a5c180 {
-    void* vtbl;
-    unsigned short m_4;
-    unsigned short m_6;
-    int m_8;
-    int m_c;
-    Vec4 m_10;
-    Vec4 m_20;
-    Vec4 m_30;
-
+struct Self_a5c180 : hkpShape {
+    Vec4 m_10; Vec4 m_20; Vec4 m_30;
+    virtual ~Self_a5c180();
     Self_a5c180(const Vec4* v, const Aabb* aabb);
 };
-
-Self_a5c180::Self_a5c180(const Vec4* v, const Aabb* aabb) {
-    m_6 = 1;
-    vtbl = &g_vtbl_fcd3b0;
-    m_8 = 0;
-    m_c = 0x1a;
+Self_a5c180::Self_a5c180(const Vec4* v, const Aabb* aabb) : hkpShape(0x1a) {
+    _ReadWriteBarrier();
     m_10.x = v->x;
     m_10.y = v->y;
     m_10.z = v->z;

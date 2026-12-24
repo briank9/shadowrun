@@ -1,0 +1,2 @@
+00bc89b0	100.0	900	298	/O2 /Gy /EHsc /arch:SSE2	improved from 23.6%: MATCH; the start time is a complete if/else with both sums written out; clamp limits are -0.5 and 0.5, not 0 and 1
+0062c410	100.0	300	8	/O2 /Gy /EHsc /arch:SSE2	improved from 42.5%: MATCH; /EHsc, last pointer is a member with its own inline destructor and a free function marked throw(); signed decrement of the reference count

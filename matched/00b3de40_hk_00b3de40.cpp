@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
@@ -22,7 +23,6 @@ void Quat::GetSignedAngle(const float* axis, Quat* out, float* angle) const {
     diff.Mul(&inv, this);
     float ang = diff.AngleFromCos();
     *angle = ang;
-    if ((double)((axis[1] * diff.y + axis[0] * diff.x + axis[2] * diff.z) * diff.w) < 0.0) {
-        *angle = -ang;
-    }
+    float dot = axis[1] * diff.y + axis[0] * diff.x + axis[2] * diff.z;
+    if (dot * diff.w < 0.0f) *angle = -ang;
 }

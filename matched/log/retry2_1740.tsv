@@ -1,0 +1,3 @@
+006300b0	100.0	0	0	-	unchanged: already MATCH
+00736320	100.0	700	223	default	improved from 86.1%: MATCH; the id goes through an inline helper with a value copy; one J_() knob on g_gm
+009b8650	100.0	2400	369	/O2 /Gy (COMPILER 1310)	improved from 30.4%: MATCH; inline setter taking a reference, value read after the flag test; one volatile read as knob; float copy inside the 0.1f getter

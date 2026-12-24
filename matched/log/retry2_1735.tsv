@@ -1,0 +1,3 @@
+004af900	87.5	1500	376	default	unchanged 87.5%: every instruction is right, but the scratch registers are one step further round eax/ecx/edx from the first case on; J_(), volatile, barriers, inline setters, block order and flags do not move it
+00671f90	2.6	60	0	default	unchanged 2.6%: not tried further, the original has fstcw/fldcw macro code (wait; fnstcw [mem]; or 0x300; fldcw) that needs inline assembly
+008f07e0	100.0	100	5	/O2 /Gy /EHsc /arch:SSE2	improved from 3.1%: MATCH; the curve call is written in both branches and there is one return at the end
