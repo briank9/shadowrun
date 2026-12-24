@@ -1,0 +1,1 @@
+00b1cd70	39.3	2477	87	/O2 /Gy /GS- /EHs-c-	unchanged: 87 natural forms tried (separate solver locals, no address uses, direct parameter, other island and array forms), none scores higher; a reference to m_toiEvents taken at the start gives 163 instead of 171 wrong rows but 37.6; left: event in edi and this in esi, island kept on the stack, timer stamp slots
