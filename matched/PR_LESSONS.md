@@ -4,6 +4,13 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2690: far_385: 2 matches (005e7ff0, 006511a0)
+
+- **005e7ff0, all four callee-saved registers swapped in pairs (ebx/ebp and esi/edi):** this came from an early `return false` inside a for loop. Writing it as `bool ok = true; for (..) { if (!parse) { ok = false; break; } } return ok;` gives the original register assignment and keeps `mov al,1` / `xor al,al` on the two exits. About 110 variants of statement order, types, helpers, references and knobs did not move it. `!= true` fixed esi/edi but dropped the `mov al,1`. So the shape of the return path is what decides the registers.
+- **006511a0:** porting twin 006430e0 directly was not enough, because this message is larger (0x40 bytes) and its ctor stores 1 into a byte field.
+  - Once the layout was right, the base fields were stored in the right order: a bool at +0x10, `Hd{0,0x80000000}` at +0x18, and an intrusive list at +0x20.
+  - The empty list is a struct whose head points to its own sentinel node, and the sentinel points back to the list (`this` in the init list, warning C4355).
+
 ## PR 2688: hard: 00c0c220 to 16.1%, 008befb0 and 00b26970 logged
 
 - **00c0c220, the horizontalAdd3 sites:** the jump in instruction match from 14% to 62% comes from only two horizontalAdd3 sites, both `tau * q - v.horizontalAdd3()` (cases 9 and 12). With J_ off at those two sites the code comes out 48 B short, so the length has to be made up elsewhere. matched/scratch/hard_004_base.cpp has one `HA1`..`HA7` macro per site for per-site tests.
