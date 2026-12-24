@@ -750,3 +750,18 @@ hard_748	00741e10	Obj_ClampFieldsDefaults	1578	92%+, slots, registers, operand r
 hard_749	00692da0	PhaseChange_CreateAndLog	465	92%+, slots, registers, operand roles or instruction order
 hard_750	0059b960	Cache_RefreshRefFields	803	92%+, slots, registers, operand roles or instruction order
 hard_751	00542480	Elemental::Camera::vf25	2822	92%+, slots, registers, operand roles or instruction order
+hard_752	004ffb60	Geom_FindPlaneCrossingHit	801	85-92%, structure or registers
+hard_753	00664580	Sprocket_ComputeBandwidthDelay	784	85-92%, structure or registers
+hard_754	0066a0a0	Net_UpdateRollingRate	385	85-92%, structure or registers
+hard_755	008736b0	Order_FormSrEvent	364	85-92%, structure or registers
+hard_756	008201b0	sr::State_Evade::vf32	604	85-92%, structure or registers
+hard_757	0054d410	SH_AddDirectionalLight	726	85-92%, structure or registers
+hard_758	008cb5a0	sr::BipedGlue::vf37	337	85-92%, structure or registers
+hard_759	005e57d0	Grid_SearchNeighborHits	1221	85-92%, structure or registers
+hard_760	004ebc10	Vec_Resize12Bytes	1029	85-92%, structure or registers
+hard_761	004cd660	Connect_SetParamValue	370	85-92%, structure or registers
+hard_762	0093db00	sr::WeaponUpdate::vf03	485	85-92%, structure or registers
+hard_763	0042d010	CPrivateLobby::vf12	714	85-92%, structure or registers
+hard_764	00951e80	Net_LogSessionDetails	660	85-92%, structure or registers
+hard_765	00490fe0	Generic::TextLogger::vf01	507	85-92%, structure or registers
+hard_766	0065c120	Netlib::ReplicationMessage::ctor_dtor	601	85-92%, structure or registers
