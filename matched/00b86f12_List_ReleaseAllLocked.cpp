@@ -1,4 +1,4 @@
-// STATUS: 60.6% only registers differ (list pointer in eax, original ecx) plus one extra lea; without the lea it scores 39.4%
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 struct CS;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);
@@ -8,21 +8,23 @@ struct Item {
   virtual void v0();
   virtual void __stdcall Release();
 };
-struct List {
-  int pad0;
-  Item** data;
-  int count;
-  int Count() { return count; }
-  Item* Get(int i) { return data[i]; }
+struct Buffers {              // same class as 00b86ea2
+  void* m_elems;              // +0x00
+  Item** m_buf;               // +0x04
+  int m_count;                // +0x08
+  int m_cap;                  // +0x0c
+  int Count() const { return m_count; }
+  Item* Get(int i) const { return m_buf[i]; }
+  void ReleaseAll();          // 0xb86ea2
 };
 extern CS g_cs;
-extern List* g_list;
-void Vec_ReleaseBuffers();
+extern Buffers* g_list;
 
 // FUNCTION: 00b86f12
 void List_ReleaseAllLocked() {
   EnterCriticalSection(&g_cs);
-  for (int i = 0; i < g_list->count; i++) { List* l = g_list; Item** d = l->data; d += i; (*d)->Release(); }
-  Vec_ReleaseBuffers();
+  for (int i = 0; i < g_list->Count(); i++)
+    g_list->Get(i)->Release();
+  g_list->ReleaseAll();
   LeaveCriticalSection(&g_cs);
 }

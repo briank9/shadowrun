@@ -1,5 +1,7 @@
-// STATUS: 81.4% 542 vs 541 bytes, compare operand order and final property dispatch register allocation
+// STATUS: MATCH
+// FILLER: `volatile` on the out parameter of Lerp; without it cl makes this function one byte shorter
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Applies an animation track at a given time: finds the keyframes around it, blends each property value and sets it on the target, then sends the start and end notices.
 struct Value {
     int type;
     union { int i; float f; float v[4]; unsigned color; };
@@ -16,7 +18,7 @@ struct Target {
     virtual void Set(int id, int index, Value*);
 };
 struct Descriptor { int flags, id; };
-struct Property { Target* target; Descriptor* desc; int index; };
+struct Property { Target* target; Descriptor* desc; int index; __forceinline void Set(int h, Value* val); };
 struct Track {
     int flags;
     int first, last, loop;
@@ -48,6 +50,7 @@ static __declspec(noinline) float __stdcall Bezier(const Point* a, const Point* 
     return 3.0f * s * s * t * a->y + 3.0f * s * t * t * b->y + t * t * t;
 }
 
+// FILLER: `volatile` on the out parameter of Lerp; without it cl makes this function one byte shorter
 static __declspec(noinline) int __stdcall Lerp(Value* volatile out, const Value* a, const Value* b, float t)
 {
     float v[4];
@@ -69,6 +72,9 @@ static __declspec(noinline) int __stdcall Lerp(Value* volatile out, const Value*
     }
     return 1;
 }
+
+__forceinline void Property::Set(int h, Value* val) { if (target) target->Set(desc->id, index, val); else SetProperty(h, desc->id, index, val); }
+__forceinline void SetProp(int h, Property* p, Value* val) { if (p->target) p->target->Set(p->desc->id, p->index, val); else SetProperty(h, p->desc->id, p->index, val); }
 
 // FUNCTION: 00b7e991
 void __stdcall Anim_SelectKeyframeByTime(Track* track, unsigned time)
@@ -95,20 +101,17 @@ found:
         if ((track->props[j].desc->flags & 0x20) && time != track->keys[i].time) continue;
         Value temp;
         Init(&temp);
-        Value* val = 0;
-        if (key->kind != 1) {
-            float t;
-            if (i != next) t = (float)(time - track->keys[i].time) /
+        Value* val;
+        if (key->kind == 1) { val = &track->keys[i].values[j]; } else {
+float t;
+            if (next != i) t = (float)(time - track->keys[i].time) /
                 (float)(track->keys[next].time - track->keys[i].time);
             else t = 0.0f;
             if (key->kind == 2) t = Bezier(&key->begin, &key->end, t);
-            if (Lerp(&temp, &track->keys[i].values[j], &track->keys[next].values[j], t))
-                val = &temp;
+            if (Lerp(&temp, &track->keys[i].values[j], &track->keys[next].values[j], t)) val = &temp; else val = &track->keys[i].values[j];
         }
-        if (!val) val = &track->keys[i].values[j];
-        Property* prop = track->props + j;
-        if (prop->target) prop->target->Set(track->props[j].desc->id, prop->index, val);
-        else SetProperty(track->handle, track->props[j].desc->id, prop->index, val);
+        if (track->props[j].target) track->props[j].target->Set(track->props[j].desc->id, track->props[j].index, val);
+        else SetProperty(track->handle, track->props[j].desc->id, track->props[j].index, val);
         Reset(&temp);
     }
     if (track->flags & 2) {
@@ -117,4 +120,3 @@ found:
     }
     if (time == track->end) Notify(track, 15);
 }
-// DOES: [UI] Applies an animation track at a given time: finds the keyframes around it, blends each property value and sets it on the target, then sends the start and end notices.

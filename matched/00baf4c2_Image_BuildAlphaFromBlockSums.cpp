@@ -1,5 +1,6 @@
-// STATUS: 98.0% only the q=p copy in the block-sum loop uses ecx (scheduled before xor cl,cl) where the original uses ebx; x loop is if+do-while (fixed mov ecx,edi placement)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Turns a glyph or shape bitmap rendered at 16 by 8 samples per block into white pixels whose opacity is the number of covered samples, with empty rows above and below.
 #include <string.h>
 
 struct Image {
@@ -37,13 +38,10 @@ void Image::BuildAlphaFromBlockSums()
         do {
             unsigned char* p = row + x;
             unsigned* o = out;
-            for (int k = 16; k != 0; k--) {
-                unsigned char* q = p;
+            for (int k = 0; k < 16; k++) {
                 unsigned char s = 0;
-                for (int j = 8; j != 0; j--) {
-                    s += *q;
-                    q += stride;
-                }
+                for (int j = 0; j < 8; j++)
+                    s += p[j * stride];
                 int a = s * 4;
                 int v = 0xff;
                 if (a < 0xff)
@@ -62,4 +60,3 @@ void Image::BuildAlphaFromBlockSums()
         d += pitch;
     }
 }
-// DOES: [UI] Turns a glyph or shape bitmap rendered at 16 by 8 samples per block into white pixels whose opacity is the number of covered samples, with empty rows above and below.

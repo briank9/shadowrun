@@ -1,4 +1,4 @@
-// STATUS: 98.3% amount+total addsd role fixed: threshold-f as accumulator `double d = p->threshold; d = d - Pad(Pad(f));` + plain `total = amount + total;`. Still: id/src ebx/ebp swap (whole function), first subsd xmm0/xmm1 naming (threshold-f).
+// STATUS: 98.4% no filler. Left: id/src in each other's registers (ebx/ebp, whole function) and the operand order of the amount+total addsd
 // DOES: [Combat] Changes a character's running amount and keeps a history of who caused it. A positive amount is added to the history (merged with the last entry from the same source); a negative one uses up the oldest entries and credits their owners.
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
@@ -24,10 +24,23 @@ extern void* g_heap;                                      // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 void __stdcall Ordinal_5020(unsigned, unsigned, float*);
 
+union FU { float f; unsigned u; };
+__forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }
+__forceinline float Flt(unsigned u) { FU c; c.u = u; return c.f; }
+struct SecureFloat {
+    unsigned key;
+    bool secure;
+    char pad_5[7];
+    unsigned blobA, blobB, masked;
+    __forceinline float Get() const {
+        if (secure) { float r; Ordinal_5020(blobA, blobB, &r); return r; }
+        return Flt(Enc(key, masked));
+    }
+};
 struct Pair {
-    unsigned lo, hi;
-    Pair() : lo(0), hi(0x80000000) {}
-    bool Valid() const { return lo != 0 || hi != 0x80000000; }
+    __int64 key;
+    Pair() : key(0x8000000000000000) {}
+    bool Valid() const { return key != 0x8000000000000000; }
 };
 struct IdHead {
     virtual void Build();
@@ -42,8 +55,7 @@ struct Identifier : Pair, IdHead {
     void CopyFrom(const Identifier&);                     // 0x412680
     void Assign(const Identifier& id) {
         const Pair* p = &id;
-        lo = p->lo;
-        hi = p->hi;
+        key = p->key;
         name[0] = 0;
     }
     bool Same(const Identifier&) const;                   // 0x4eaf00
@@ -119,10 +131,7 @@ struct Biped {
     char pad_20[0x80 - 0x20];
     unsigned team;
     char pad_84[0x284 - 0x84];
-    unsigned mask284;
-    bool flag288;
-    char pad_289[7];
-    unsigned v290, v294, mask298;
+    SecureFloat current;
     char pad_29c[0xe7c - 0x29c];
     List history;
     float total;
@@ -143,23 +152,16 @@ struct Biped {
 // FUNCTION: 007bb1e0
 void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
 {
-    union { float f; unsigned bits; char flag; double upper; Tracker* owner; };
-    src = src ? src : src;
     Params* p = (Params*)Resolve(&g_HandleTable[params & 0xffff], params);
     if (!CheckThresholdActive(p)) {
-        if (flag288)
-            Ordinal_5020(v290, v294, &f);
-        else
-            { unsigned a_ = mask298; unsigned b_ = mask284; bits = (~a_ & b_) | (~b_ & a_); }
-        { double d = p->threshold; d = d - Pad(Pad(f)); total = (float)d; }
+        total = p->threshold - current.Get();
     } else {
-        upper = ReadFloat29c();
-        total = (float)(upper - ReadFloat284());
+        total = ReadFloat29c() - ReadFloat284();
     }
     if (amount == 0.0f) return;
     total = amount + total;
     Game* game = g_game;
-    flag = game->Check(this);
+    char flag = game->Check(this);
     if (amount > 0.0f) {
         last.Assign(id);
         stamp = g_clock->now;
@@ -194,7 +196,7 @@ void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
     } else if (!src) {
         Node* it = history.head->next;
         Tracker* tracker = g_pool->Find(id);
-        owner = self.Get();
+        Tracker* owner = self.Get();
         if (amount < 0.0f) do {
             if (it == history.head) break;
             bool credit = false;
