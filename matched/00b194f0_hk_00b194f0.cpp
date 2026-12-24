@@ -1,4 +1,5 @@
-// STATUS: 79.1% same length, all branches right; left: register choice while the call arguments are prepared (original computes both motion addresses early in ecx/edx and uses ebx for the rest)
+// STATUS: MATCH (entities and motions read before the input is filled; needs one marked filler)
+// FILLER: J_ on mb (no code) keeps both motion addresses as early values in ecx and edx
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] For one time-of-impact event, estimates what the collision does to both bodies and adds the bodies that must be moved to the list of activated bodies.
 // NOTE: type names are inferred; the event has the same layout as in 00b1ca00.
@@ -12,7 +13,7 @@ template <typename T> struct hkArray {
   T* m_data; int m_size; int m_capacityAndFlags;
   __forceinline void pushBackUnchecked(const T& e) { m_data[m_size] = e; m_size++; }
 };
-struct hkpMotion { int pad_0[2]; signed char m_type; };
+struct hkpMotion { int pad_0[2]; signed char m_type; __forceinline bool isFixed() const { return m_type == 7; } __forceinline bool isKey() const { return m_type == 6; } };
 struct hkpEntity {
   char pad_0[0xa0];
   hkpMotion m_motion;                                  // +0xa0, type at +0xa8
@@ -43,9 +44,13 @@ struct SimpleCollisionInput {
 };
 struct SimpleCollisionOutput { int m_0; hkReal m_velocityA, m_velocityB; };   // +4, +8
 void Collision_Estimate(const hkVector4& position, hkReal time, const SimpleCollisionInput& in, const hkpMotion& a, const hkpMotion& b, void* mgr, SimpleCollisionOutput& out);   // 0xae16a0
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b194f0
 void Toi_ActivateBodies(int, hkpToiEvent& event, hkReal deltaTime, hkArray<hkpEntity*>& activated)
 {
+  hkpEntity* a = event.m_entities[0];
+  hkpEntity* b = event.m_entities[1];
+  const hkpMotion* ma = &a->m_motion; const hkpMotion* mb = J_(&b->m_motion); // FILLER: see the header
   SimpleCollisionInput in;
   in.m_normal = event.m_contactPoint.m_separatingNormal;
   in.m_velocity = event.m_seperatingVelocity;
@@ -53,10 +58,8 @@ void Toi_ActivateBodies(int, hkpToiEvent& event, hkReal deltaTime, hkArray<hkpEn
   in.m_deltaTime = deltaTime;
   in.m_friction = event.m_properties.getFriction();
   in.m_restitution = event.m_properties.getRestitution();
-  hkpEntity* a = event.m_entities[0];
-  hkpEntity* b = event.m_entities[1];
   SimpleCollisionOutput out;
-  Collision_Estimate(event.m_contactPoint.m_position, event.m_time, in, a->m_motion, b->m_motion, event.m_properties.m_userData, out);
+  Collision_Estimate(event.m_contactPoint.m_position, event.m_time, in, *ma, *mb, event.m_properties.m_userData, out);
   if (out.m_velocityA < 0.0f && out.m_velocityB < 0.0f) {
     if (!a->isFixedOrKeyframed()) activated.pushBackUnchecked(a);
     if (!b->isFixedOrKeyframed()) activated.pushBackUnchecked(b);
@@ -67,6 +70,6 @@ void Toi_ActivateBodies(int, hkpToiEvent& event, hkReal deltaTime, hkArray<hkpEn
     if (!b->isFixedOrKeyframed()) activated.pushBackUnchecked(b);
     else activated.pushBackUnchecked(a);
   } else {
-    if (!a->isFixedOrKeyframed()) { if (!b->isFixedOrKeyframed()) { if (out.m_velocityB < out.m_velocityA) activated.pushBackUnchecked(b); else activated.pushBackUnchecked(a); } else activated.pushBackUnchecked(a); } else activated.pushBackUnchecked(b);
+    if (a->isFixedOrKeyframed() || (!b->isFixedOrKeyframed() && out.m_velocityB < out.m_velocityA)) activated.pushBackUnchecked(b); else activated.pushBackUnchecked(a);
   }
 }

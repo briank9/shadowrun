@@ -1,5 +1,8 @@
-// STATUS: 20.5% every instruction agrees except the test of start (cmp ecx,1 / jl here, test ecx,ecx / je there; the missing byte shifts the rest); start != 0 leaves one wrong instruction but drops the test (913 of 915 bytes)
+// STATUS: MATCH (needs one marked filler)
 // DOES: [Math] Processes the rows of a block matrix from the row before first up to end, starting from the result stored in the previous row or from a zero matrix at row 0.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// FILLER: the empty if/else after start keeps the test instruction of start (the compiler drops it otherwise)
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
@@ -28,9 +31,10 @@ void Matrix_BuildPowerOfTwoCase(int first, int end, const Input* in, Row* rows)
 {
     // Resume one row before first, clamping the starting index to zero.
     int start = first - 1; start = start < 0 ? 0 : start;
+    if (rows) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: keeps the test of start
     Mat6 current;
     Mat6* prev;
-    if (start >= 1) {
+    if (start != 0) {
         current = rows[start-1].matrices[4];
         prev = &rows[start-1].matrices[2];
     } else {

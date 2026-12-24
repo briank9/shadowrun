@@ -1,0 +1,1 @@
+00b26970	83.2	1800	257	/O2 /Gy	unchanged: real layout found (16-byte 3-axis sweep nodes, bits tested 1,2,4,8; 82.2%, 19 wrong rows instead of 75) but the node pointer is based at +0x1c, original +0x24, same as in 00b26bb0
