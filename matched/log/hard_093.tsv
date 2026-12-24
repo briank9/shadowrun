@@ -1,0 +1,1 @@
+00adb4e0	99.6	0	496	/O2 /Gy /GS-	improved from 99.4%: `for (; e < entitiesEnd; e++, entityIndex++)` fixes the e/entityIndex slot swap; left cEnd eax/ecx + one sub edi order; 51 combo variants + knobs (385) no gain

@@ -1,0 +1,1 @@
+007b59c0	97.9	12	default	unchanged: RTM same 97.9; +-0.1f clamp forms (81 literal/order/flip variants) and hoisted k/n decls (worse, 45%) do not move xmm5/xmm6 (orig xmm5=0.1 at f4afa4, xmm6=-0.1); filler lead: 72+8k unused ref locals at function top give 98.3% (38 rows) - not applied (filler, no MATCH)

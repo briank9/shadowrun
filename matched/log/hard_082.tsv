@@ -1,0 +1,1 @@
+00b10260	99.7	0	59	RTM /O2 /Gy	unchanged: one fld/fmul pair in last unrolled `dist2[3] * best`: operand order, named/ref locals, 1-8 dummy refs at 4 spots, declaration order of best/dist2, knobs (137) all no effect
