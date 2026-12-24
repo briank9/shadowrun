@@ -1,0 +1,1 @@
+00560770	59.3	0	374	/O2 /Gy /EHsc /arch:SSE2	unchanged: a marker on this before the matrix local puts this in edi and i in ebx (62.8, 20 wrong rows instead of 34) but it is filler and no match, not installed; left: the key pointer of the loop in eax and n - 1 in ecx, original the other way round

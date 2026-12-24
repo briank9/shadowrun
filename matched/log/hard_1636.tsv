@@ -1,0 +1,1 @@
+00603e70	73.4	0	294	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: with barriers in the call paths the id is loaded in each path but this and src keep their registers (esi and edi swapped) and k, the vtable load and the flag test move too; markers on this, src, id and k at every block change nothing
