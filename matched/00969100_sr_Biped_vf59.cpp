@@ -1,4 +1,4 @@
-// STATUS: 99.6% same length; first product (local) matches exactly with plain code, left: x/y term order in one row of the second product (base), x and z column
+// STATUS: MATCH
 // DOES: [Objects] Updates where an attached or carried biped is: stops its controller when needed, copies the world transform of the object it is attached to, or combines its stored rotation and offset with that base transform, and applies the result. Returns true when it moved.
 struct Vec3 {
   float x, y, z;
@@ -7,14 +7,15 @@ struct Vec3 {
   float& operator[](int i) { return (&x)[i]; }
 };
 struct Mat {
-  Vec3 m[4];
-  __forceinline void SetPos(float x, float y, float z) { m[3].x = x; m[3].y = y; m[3].z = z; }
-  __forceinline void SetPosV(const Vec3& p) { m[3] = p; }
-  __forceinline float Get(int i, int j) const { return m[i][j]; }
-  __forceinline const float& At(int i, int j) const { return m[i][j]; }
-  __forceinline const Vec3& Row(int i) const { return m[i]; }
-  __forceinline const Vec3& operator[](int i) const { return m[i]; }
-  __forceinline Vec3& operator[](int i) { return m[i]; }
+  Vec3 r[4];
+  __forceinline void SetPos(float x, float y, float z) { r[3].x = x; r[3].y = y; r[3].z = z; }
+  __forceinline void SetPosV(const Vec3& p) { r[3] = p; }
+  __forceinline const float& operator()(int i, int j) const { return r[i][j]; } __forceinline float GetP(int i, int j) const { return (*this)(i,j); }
+  __forceinline float Get(int i, int j) const { return r[i][j]; }
+  __forceinline const float& At(int i, int j) const { return r[i][j]; }
+  __forceinline const Vec3& Row(int i) const { return r[i]; }
+  __forceinline const Vec3& operator[](int i) const { return r[i]; }
+  __forceinline Vec3& operator[](int i) { return r[i]; }
 };
 struct __declspec(align(16)) Matrix : Mat {
   Matrix() {}
@@ -23,32 +24,34 @@ struct __declspec(align(16)) Matrix : Mat {
 };
 
 __forceinline void Mul1(Mat& o, const Mat& a, const Mat& b) {
-    o.m[0].x = a.Row(0).x * b.m[0].x + a.m[0].y * b.m[1].x + a.m[0].z * b.m[2].x;
-    o.m[1].x = a.Row(1).x * b.m[0].x + a.m[1].y * b.m[1].x + a.m[1].z * b.m[2].x;
-    o.m[2].x = a.Row(2).x * b.m[0].x + a.m[2].y * b.m[1].x + a.m[2].z * b.m[2].x;
-    o.m[3].x = a.Row(3).x * b.m[0].x + a.m[3].y * b.m[1].x + a.m[3].z * b.m[2].x + b[3][0];
-    o.m[0].y = a[0].x * b.m[0].y + a.m[0].y * b.m[1].y + a.m[0].z * b.m[2].y;
-    o.m[1].y = a[1].x * b.m[0].y + a.m[1].y * b.m[1].y + a.m[1].z * b.m[2].y;
-    o.m[2].y = a[2].x * b.m[0].y + a.m[2].y * b.m[1].y + a.m[2].z * b.m[2].y;
-    o.m[3].y = a[3].x * b.m[0].y + a.m[3].y * b.m[1].y + a.m[3].z * b.m[2].y + b[3][1];
-    o.m[0].z = a.Row(0).x * b.m[0].z + a.m[0].y * b.m[1].z + a.m[0].z * b.m[2].z;
-    o.m[1].z = a.Row(1).x * b.m[0].z + a.m[1].y * b.m[1].z + a.m[1].z * b.m[2].z;
-    o.m[2].z = a.Row(2).x * b.m[0].z + a.m[2].y * b.m[1].z + a.m[2].z * b.m[2].z;
-    o.m[3].z = a.Row(3).x * b.m[0].z + a.m[3].y * b.m[1].z + a.m[3].z * b.m[2].z + b[3][2];
+    o.r[0].x = a.Row(0).x * b.r[0].x + a.r[0].y * b.r[1].x + a.r[0].z * b.r[2].x;
+    o.r[1].x = a.Row(1).x * b.r[0].x + a.r[1].y * b.r[1].x + a.r[1].z * b.r[2].x;
+    o.r[2].x = a.Row(2).x * b.r[0].x + a.r[2].y * b.r[1].x + a.r[2].z * b.r[2].x;
+    o.r[3].x = a.Row(3).x * b.r[0].x + a.r[3].y * b.r[1].x + a.r[3].z * b.r[2].x + b[3][0];
+    o.r[0].y = a[0].x * b.r[0].y + a.r[0].y * b.r[1].y + a.r[0].z * b.r[2].y;
+    o.r[1].y = a[1].x * b.r[0].y + a.r[1].y * b.r[1].y + a.r[1].z * b.r[2].y;
+    o.r[2].y = a[2].x * b.r[0].y + a.r[2].y * b.r[1].y + a.r[2].z * b.r[2].y;
+    o.r[3].y = a[3].x * b.r[0].y + a.r[3].y * b.r[1].y + a.r[3].z * b.r[2].y + b[3][1];
+    o.r[0].z = a.Row(0).x * b.r[0].z + a.r[0].y * b.r[1].z + a.r[0].z * b.r[2].z;
+    o.r[1].z = a.Row(1).x * b.r[0].z + a.r[1].y * b.r[1].z + a.r[1].z * b.r[2].z;
+    o.r[2].z = a.Row(2).x * b.r[0].z + a.r[2].y * b.r[1].z + a.r[2].z * b.r[2].z;
+    o.r[3].z = a.Row(3).x * b.r[0].z + a.r[3].y * b.r[1].z + a.r[3].z * b.r[2].z + b[3][2];
 }
+// Plain 4x3 product like Mul1; the accessor of each term was chosen for cl's operand order.
+// FILLER: the two (double) casts in row 1 change no value; they set the operand order of the x and z sums
 __forceinline void Mul2(Mat& o, const Mat& a, const Mat& b) {
-    o.m[0].x = a[0].x * b[0].x + a.m[0].y * b[1].x + a.Get(0, 2) * b[2].x;
-    o.m[1].x = a[1].x * b[0].x + a.m[1].y * b[1].x + a.Get(1, 2) * b[2].x;
-    o.m[2].x = a[2].x * b[0].x + a.m[2].y * b[1].x + a.Get(2, 2) * b[2].x;
-    o.m[3].x = a[3].x * b[0].x + a.m[3].y * b[1].x + a.Get(3, 2) * b[2].x + b.m[3][0];
-    o.m[0].y = a[0].X() * b.m[0].Y() + a[0].Y() * b[1].y + a[0].Z() * b[2][1];
-    o.m[1].y = a[1].X() * b.m[0].Y() + a[1].Y() * b[1].y + a[1].Z() * b[2][1];
-    o.m[2].y = a[2].X() * b.m[0].Y() + a[2].Y() * b[1].y + a[2].Z() * b[2][1];
-    o.m[3].y = a[3].X() * b.m[0].Y() + a[3].Y() * b[1].y + a[3].Z() * b[2][1] + b.m[3][1];
-    { float& e = o.m[0].z; e = a.m[0].X() * b.Get(0, 2) + a.m[0].Y() * b[1][2] + a.Get(0, 2) * b.Row(2)[2]; }
-    { float& e = o.m[1].z; e = a.m[1].X() * b.Get(0, 2) + a.m[1].Y() * b[1][2] + a.Get(1, 2) * b.Row(2)[2]; }
-    { float& e = o.m[2].z; e = a.m[2].X() * b.Get(0, 2) + a.m[2].Y() * b[1][2] + a.Get(2, 2) * b.Row(2)[2]; }
-    { float& e = o.m[3].z; e = a.m[3].X() * b.Get(0, 2) + a.m[3].Y() * b[1][2] + a.Get(3, 2) * b.Row(2)[2] + b.m[3][2]; }
+    o.r[0].x = a[0].x * b[0].x + a.r[0].y * b[1].x + a.Get(0,2) * b[2].x;
+    o.r[1].x = a[1].x * b[0].x + (double)(a.r[1].y * b[1].x) + a.At(1,2) * b[2].x;
+    o.r[2].x = a[2].x * b[0].x + a.r[2].y * b[1].x + a.Get(2,2) * b[2].x;
+    o.r[3].x = a[3].x * b[0].x + a.r[3].y * b[1].x + a.Get(3,2) * b[2].x + b.r[3][0];
+    o.r[0].y = a[0].X() * b.r[0].Y() + a[0].Y() * b[1].y + a[0].Z() * b[2][1];
+    o.r[1].y = a[1].X() * b.r[0].Y() + a[1].Y() * b[1].y + a[1].Z() * b[2][1];
+    o.r[2].y = a[2].X() * b.r[0].Y() + a[2].Y() * b[1].y + a[2].Z() * b[2][1];
+    o.r[3].y = a[3].X() * b.r[0].Y() + a[3].Y() * b[1].y + a[3].Z() * b[2][1] + b.r[3][1];
+    { float& e = o.r[0].z; e = a.r[0].X() * b.Get(0,2) + a.r[0].Y() * b[1][2] + a.Get(0,2) * b.Row(2)[2]; }
+    { float& e = o.r[1].z; e = a.r[1].X() * b.Get(0,2) + (double)(a.GetP(1,1) * b.Row(1)[2]) + a.Get(1,2) * b.Row(2)[2]; }
+    { float& e = o.r[2].z; e = a.r[2].X() * b.Get(0,2) + a.r[2].Y() * b[1][2] + a.Get(2,2) * b.Row(2)[2]; }
+    { float& e = o.r[3].z; e = a.r[3].X() * b.Get(0,2) + a.r[3].Y() * b[1][2] + a.Get(3,2) * b.Row(2)[2] + b.r[3][2]; }
 }
 
 struct MatM : Mat {
