@@ -1,4 +1,4 @@
-// STATUS: 91.5% (ebx/ebp swap between &target and &flags; the redundant "if (o) f = &flags" only steers register allocation)
+// STATUS: MATCH
 // DOES: [Weapons] Gives the Smartlink a new target: resets its tracking and announces the change with an order event.
 // NAME: sr::Smartlink::SetTarget
 struct Key { int v; };
@@ -26,7 +26,10 @@ struct Owner {
     char pad_0[0x80];
     Table table;                                 // +0x80
 };
-struct Id { int a, b; bool operator==(const Id& o) const { return a == o.a && b == o.b; } bool operator!=(const Id& o) const { return a != o.a || b != o.b; } };
+struct Id { int a, b;
+    __forceinline bool operator==(const Id& o) const { return a == o.a && b == o.b; }
+    __forceinline bool operator!=(const Id& o) const { return a != o.a || b != o.b; }
+};
 extern Id g_nullId;                              // 0x1277b08
 struct Self {
     char pad_0[0x108];
@@ -40,7 +43,7 @@ struct ObjR {
     Mat mat;                                     // +0x90
 };
 struct Kind { int v; Kind(); Kind(const Kind& o); };
-struct HandleP { unsigned h; HandleP() {} explicit HandleP(unsigned x) : h(x) {} void Set(Target* t); void Zero() { h = 0; } bool Is(void* p) { return p == (void*)Resolve(); } bool operator==(void* p) { return p == (void*)Resolve(); } Owner* Resolve(); };          // 0x71ea70
+struct HandleP { unsigned h; Owner* Resolve(); bool Is(const void* p) { return p == (void*)Resolve(); } void Clear() { h = 0; } void Set(const Target* t); HandleP& operator=(const Target* t); HandleP& operator=(int) { h = 0; return *this; } };
 struct HandleG { unsigned h; Self* ResolveSelfG(); };       // 0x873050
 struct HandleO { unsigned h; ObjR* ResolveObject(); };      // 0x4ce200
 inline const Mat& MatOf(HandleO& r) { return r.ResolveObject()->mat; }
@@ -64,10 +67,12 @@ struct Event {
     Event(const Id& a, const Kind& b, int c, int d, const Mat& e, Flags* f, int g, void (*h)());
     virtual void v0(); virtual void v1(); virtual void Dispatch();
     char pad_4[0x80];
+    void SetKey(const Key& k) { m84 = k.v; }
     int m84;                                     // +0x84
     char pad_88[0x78];
 };
-inline void HandleP::Set(Target* t) { h = t ? t->h : 0; }
+inline void HandleP::Set(const Target* t) { h = t->h; }
+inline HandleP& HandleP::operator=(const Target* t) { h = t->h; return *this; }
 struct Order {
     char pad_0[0x1c];
     HandleG self;                                // +0x1c
@@ -77,30 +82,34 @@ struct Order {
     HandleP target;                              // +0x4c
     char pad_50[4];
     Flags flags;                                 // +0x54
-    void Clear() { flags.ResetStateFlags(1); target.h = 0; }
-    __forceinline void SetTarget(Target* t) { target.h = t->h; }
-    __forceinline Flags* F() { return &flags; }
-    __forceinline void Fire(Target* t, Flags* f);
+    __forceinline void Clear() { flags.ResetStateFlags(1); target.Clear(); }
     void Order_FormSrEvent(Target* t);
 };
 
 // FUNCTION: 008736b0
 void Order::Order_FormSrEvent(Target* t)
 {
-if (t) { if ((void*)t == target.Resolve()) return;
-Flags* f = &flags; f->ResetStateFlags(1); target.h = 0;
-
-target.h = t->h;
-
-Owner* o = owner.Resolve();
-
-if (o->table.CheckEntryFlag(t->key)) { VObj* v = t->entries.GetEntryIfValidB();
-if (v && v->IsReady()) { if (o) f = &flags;
-Self* sf = self.ResolveSelfG(); const Id* id = &sf->id;
-
-if (id->a != g_nullId.a || id->b != g_nullId.b) { const Mat& m = t->ho.ResolveObject()->Xf();
-
-Event* ev = new Event(*id, t->Query(), 3, 0, m, f, 0, Entity_CloneFromTemplate);
-ev->m84 = t->key.v;
-ev->Dispatch(); } } } } else { Clear(); }
+    if (t) {
+        if ((void*)t == target.Resolve()) return;
+        flags.ResetStateFlags(1);
+        target.h = 0;
+        target.h = t->h;
+        Owner* o = owner.Resolve();
+        bool ok = o->table.CheckEntryFlag(t->key);
+        if (ok) {
+            VObj* v = t->entries.GetEntryIfValidB();
+            if (v && v->IsReady()) {
+                Self* own = self.ResolveSelfG();
+                const Id& id = own->id;
+                if (id.a != g_nullId.a || id.b != g_nullId.b) {
+                    const Mat& m = t->ho.ResolveObject()->Xf();
+                    Event* ev = new Event(id, t->Query(), 3, 0, m, &flags, 0, Entity_CloneFromTemplate);
+                    ev->m84 = t->key.v;
+                    ev->Dispatch();
+                }
+            }
+        }
+    } else {
+        Clear();
+    }
 }

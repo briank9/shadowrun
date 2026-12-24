@@ -1,7 +1,24 @@
-// STATUS: 90.8% Virtual slot loaded before stack teardown instead of after
-struct Object;
-typedef int (__thiscall *Getter)(Object*);
-struct Object { Getter* vtable; };
+// STATUS: MATCH
+struct Object {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual void v0b();
+    virtual void v0c();
+    virtual void v0d();
+    virtual void v0e();
+    virtual void v0f();
+    virtual void v10();
+    virtual int GetLevel(int a);
+};
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];
 
@@ -19,17 +36,15 @@ __forceinline Object* Resolve(const unsigned* handle) {
 }
 
 namespace Elemental {
-struct Child { unsigned handle; float minDistance, maxDistance; };
+struct Child { unsigned handle; __forceinline Object* Get() const { return Resolve(&handle); } float minDistance, maxDistance; };
 struct LOD {
     char reserved[0x70];
     Child* children;
-    int vf11();
+    int vf11(int a);
 };
 
 // FUNCTION: 00571850
-int LOD::vf11() {
-    Object* object = Resolve(&children[0].handle);
-    Getter func = object->vtable[17];
-    return func(object);
+int LOD::vf11(int a) {
+    return children[0].Get()->GetLevel(a);
 }
 }
