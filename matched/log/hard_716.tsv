@@ -1,0 +1,1 @@
+005ee1e0	98.5	201	134	/O2 /Gy /EHsc /arch:SSE2 /MD	midpoint as Vec3 p(a.pos); p.Add(end * 0.5f) with by-value argument; left: operand order of the x addition, base/index of one lea

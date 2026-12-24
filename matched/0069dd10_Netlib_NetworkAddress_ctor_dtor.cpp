@@ -1,4 +1,5 @@
-// STATUS: 99.2% every instruction right; left: two stack slots swapped (the constant tag at +18h and the saved third parameter at +1Ch)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] Starts the game as a party client: fills in the endpoint from the given address and the default port, logs it, makes a random connection identifier and starts the network layer with them; always returns 0x3ec.
 // NAME: Netlib::Network::StartPartyClient
 void LogLock();
@@ -21,7 +22,7 @@ struct LogChannel {
   }
 };
 
-extern LogChannel* g_networkLog;
+extern LogChannel* volatile g_networkLog;
 void Log_PrintFormatted(LogChannel*, const char*, ...);
 
 struct Session { int key; const char* name; const char* N() const { return name; } };
@@ -105,11 +106,8 @@ struct Network {
 
 // FUNCTION: 0069dd10
 int Network::StartPartyClient(void* a, void* b, void* c, const NetworkAddress& addr, void* d, int, int, int) {
-  struct Peer {
-    DyconetIdentifier id;
-    NetworkTrunkPortAddress endpoint;
-  } peer;
-  NetworkTrunkPortAddress& endpoint = peer.endpoint;
+  DyconetIdentifier id;
+  NetworkTrunkPortAddress endpoint;
   endpoint.Set(addr, 1, g_defaultPort);
   LogChannel* log = g_networkLog;
   if (!log) {
@@ -127,8 +125,7 @@ int Network::StartPartyClient(void* a, void* b, void* c, const NetworkAddress& a
 
   DyconetConnectionIdentifier connection;
   connection.Generate();
-  int t = 1;
-  Mgr().Start(a, b, t, c, Tag(1), endpoint, d, 1, connection);
+  Mgr().Start(a, b, 1, c, Tag(1), endpoint, d, 1, connection);
   return 0x3ec;
 }
 }

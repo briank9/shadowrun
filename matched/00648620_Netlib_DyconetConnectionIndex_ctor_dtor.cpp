@@ -1,7 +1,8 @@
-// STATUS: 95.2% only two lea placements left: lea esi (loop IV) and lea edx (&key) come after the zero/key stores instead of before
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] The server works out how voice chat travels between clients that cannot reach each other: picks well connected clients as repeaters and sends every client its list of destinations.
 // NAME: Netlib::DyconetConnection::UpdateVoiceRoutes (own name)
-template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
+// NOTE: the local reference `count` and the volatile high half of `elapsed` are guesses that the code order and the dead store need.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -15,7 +16,7 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-extern LogObj *g_serverLog, *g_relayLog, *g_noRelayLog;
+extern LogObj * volatile g_serverLog, * volatile g_relayLog, * volatile g_noRelayLog;
 
 #define LAZYLOG(p, g) \
     LogObj* p = g; \
@@ -54,7 +55,7 @@ struct Id {
 };
 struct __declspec(novtable) Name {
     virtual void Format();
-    volatile char text[64];
+    char text[64];
     Name() { text[0] = 0; }
 };
 struct DyconetConnectionIndex : Id, Name {
@@ -81,7 +82,7 @@ struct Client {
     char pad[0xdc];
     unsigned index;
     char padE0[0x1c0 - 0xe0];
-    volatile unsigned connectivity;
+    unsigned connectivity;
     char pad1c4[0xb08 - 0x1c4];
     Channel* channel;
     void SetDestinations(const DyconetConnectionIndex*);   // 0x659c90
@@ -137,9 +138,9 @@ void DyconetConnection::UpdateVoiceRoutes()
     Connected clients[32];
     Candidate sorted[32];
     unsigned load[32];
-    for (int j = 0; j < 32; ++j) load[j] = 0;
     unsigned i;
     for (i = 0; i < 32; ++i) {
+        load[i] = 0;
         DyconetConnectionIndex key(i);
         List* l = manager->clients;
         if (l->Contains(key)) {
@@ -152,7 +153,8 @@ void DyconetConnection::UpdateVoiceRoutes()
             unsigned cv = c->connectivity;
             numClients++;
             s.mask = cv & ~(1u << i);
-            PIN_(s.count) = PopCount(s.mask);
+            unsigned& count = s.count;
+            count = PopCount(s.mask);
         }
     }
     qsort(sorted, 32, sizeof(Candidate), CompareCount);

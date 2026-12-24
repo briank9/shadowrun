@@ -1,8 +1,7 @@
-// STATUS: 99.7% all instructions right; left: one spilled pointer (authority name) in [esp+20] instead of [esp+1c]
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] The party leader asks the authority to move the party to a game: logs and sends the request and gives it 10 seconds, or only logs a warning if the connection is broken.
 // NAME: Party_SendDestinationRequest (own name)
-// NOTE: no-code knob: the local struct tw (two UserId buffers built with placement new, only the second one escapes) keeps the dead stores of the first UserId that the original also has; the real source is probably dest = UserId().
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -14,15 +13,12 @@ struct LogChannel {
     bool Enabled() { return (cfg->a || cfg->b || cfg->c) && level >= cfg->level; }
 };
 void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
-extern LogChannel* g_partyCh;    // 0x193f874
-extern LogChannel* g_partyCh2;   // 0x193f860
+extern LogChannel* volatile g_partyCh;    // 0x193f874
+extern LogChannel* volatile g_partyCh2;   // 0x193f860
 
 extern char NameBase_vftable;                 // 0xf0afd4
 extern char UserId_vftable;                   // 0xf0afe0
 
-inline void* operator new(unsigned, void* p) { return p; }
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 struct NameStr {
     virtual void Update();
     char buf[0x40];
@@ -71,21 +67,15 @@ struct UserIdentifier {
     bool f1608;                                  // +0x1608
     char pad_1609[0x1610 - 0x1609];
     UserId dest;                                 // +0x1610
-    void SetDest(const UserId& u) { dest = u; }
-    void SetDestV(UserId u) { dest = u; }
-    void SetDef(const UserId& u = UserId()) { dest = u; }
-    __forceinline void Reset() { dest = UserId(); f1608 = false; }
-    __forceinline void Reset2() { f1608 = false; dest = UserId(); }
-    __forceinline void Reset3(const UserId& u, bool b) { dest = u; f1608 = b; }
-    static UserId MakeId() { return UserId(); }
-    __declspec(noalias) UserId GetLeaderId();                        // 0x6912e0
+    void SetDest(UserId u) { dest = u; }
+    UserId GetLeaderId();                        // 0x6912e0
     void ctor_dtor(int a1, NameStr& key, NameStr& game, bool flag);
 };
 
 // FUNCTION: 00691400
 void UserIdentifier::ctor_dtor(int a1, NameStr& key, NameStr& game, bool flag)
 {
-    struct { char t[sizeof(UserId)]; char r[sizeof(UserId)]; } tw; dest = *new (tw.t) UserId; f1608 = false;
+    SetDest(UserId()); f1608 = false;
     Authority* au = auth; Pipe* pipe = au->pipe;
     if (!pipe->IsBroken()) {
         LogChannel* ch = g_partyCh;
@@ -102,8 +92,7 @@ void UserIdentifier::ctor_dtor(int a1, NameStr& key, NameStr& game, bool flag)
         if (ch->Enabled())
             Log_FormatMessage(ch, "Leader sending party destination request to join game at %s, key %s, to authority at %s",
                               game.CStr(), key.CStr(), auth->CStr());
-        const int kind = 1;
-        Msg m(pipe, *new (tw.r) UserId(GetLeaderId()), kind, a1, key, game, false, flag);
+        Msg m(pipe, GetLeaderId(), 1, a1, key, game, false, flag);
         pipe->Send(&m);
         waiting = true;
         deadline.lo = w_timeGetTime().lo + 10000;

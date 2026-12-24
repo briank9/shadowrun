@@ -1,4 +1,5 @@
-// STATUS: 99.2% every instruction right; left: slots of the two saved parameters and the constant 1 rotated (orig third parameter, constant, first parameter), same as 0069dd10
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] Joins as a party client by name: looks the class name up in the class table, copies its address and key, logs the start, makes a random connection identifier and starts the network layer; returns 0x3ee when already running or not found, otherwise 0x3ec.
 // NAME: Netlib::Network::StartAsPartyClient
 // Adept::Network: start up as party client: look up the named class, copy its address/key, then start the
@@ -16,15 +17,16 @@ struct LogChannel {
     bool Enabled() const { return cfg->On(level); }
 };
 void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
-extern LogChannel* g_partyCh;
+extern LogChannel* volatile g_partyCh;
 
-__forceinline LogChannel* GetPartyChannel(LogChannel* ch)
+__forceinline LogChannel* GetPartyChannel()
 {
+    LogChannel* ch = g_partyCh;
     if (!ch) {
         LogLock();
         ch = g_partyCh;
         if (!ch) {
-            static LogChannel s_ch(1, "network");
+            static LogChannel s_ch(1, "network:status");
             ch = &s_ch;
             g_partyCh = ch;
         }
@@ -96,11 +98,6 @@ struct Key : KeyData {
 };
 
 
-struct PartyAddr {
-    DyconetIdentifier id;
-    NetworkTrunkPortAddress addr;
-};
-
 struct KeyBuf {
     int f0, f4, f8, fc;
     char kp[0x1c8];
@@ -138,25 +135,26 @@ struct Network {
 // FUNCTION: 0069da20
 int Network::StartAsPartyClient(void* a1, int* a2, void* a3, const char* name)
 {
-    PartyAddr pa;
+    DyconetIdentifier pid;
+    NetworkTrunkPortAddress addr;
     Key key;
     if (*a2 == 1)
         return 0x3ee;
     {
         KeyBuf kb;
         int fr = m_classes.FindByName(name, &kb); if (fr) {
-            pa.addr = kb.Addr();
+            addr = kb.Addr();
             key = kb.K();
         } else {
             return 0x3ee;
         }
     }
-    LogChannel* ch = GetPartyChannel(g_partyCh);
+    LogChannel* ch = GetPartyChannel();
     if (ch->Enabled())
         Log_FormatMessage(ch, "%s starting up as party client", Singleton_GetLazy()->N());
     DyconetConnectionIdentifier id;
     id.m_id.GenerateNonZero(); id.m_str[0] = 0;
-    Svc().Start(a1, a2, 1, a3, Tag(1), &pa.addr, &key, 1, &id);
+    Svc().Start(a1, a2, 1, a3, Tag(1), &addr, &key, 1, &id);
     return 0x3ec;
 }
 }
