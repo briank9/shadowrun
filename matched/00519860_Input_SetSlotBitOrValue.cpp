@@ -1,25 +1,16 @@
-// STATUS: 25%
-// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
-struct Object {
-    char pad[0x168];
-    unsigned short value;
-    unsigned char flags;
-    void setSlot(unsigned short, int);
-};
-
+// STATUS: MATCH
+// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it uses the bit mask before the store, so both branches keep one shared shift
 // FUNCTION: 00519860
-void Object::setSlot(unsigned short next, int index) {
+// FLAGS: /O2 /Gy
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+typedef unsigned char u8; typedef unsigned short u16;
+struct Object { char pad[0x168]; u16 value; u8 flags; void setSlot(u16, int); };
+__forceinline void SetBit(u8& f, int i) { u8 m = 1; m <<= i; f |= m; } __forceinline void ClrBit(u8& f, int i) { u8 m = 1; m <<= i; f &= ~m; }
+void Object::setSlot(u16 next, int index) {
     if (index != -1 && index != -2) {
-        if (next == 0xFFFF)
-            flags |= 1 << index;
-        else {
-            value = next;
-            flags &= ~(1 << index);
-        }
-    } else if (next == 0xFFFF)
-        flags = 0xFF;
-    else {
-        flags = 0;
-        value = next;
+      u16 n = next;
+      if (n == 0xFFFF) { u8 m = (u8)(1 << index);  flags |= m; } else { u8 m = (u8)(1 << index); if ((int)(m) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); value = n; flags &= ~m; } return;
     }
+    if (next == 0xFFFF) flags = 0xFF; else { flags = 0; value = next; }
 }

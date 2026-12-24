@@ -1,7 +1,6 @@
-// STATUS: 99.0%
-// FLAGS: /O2 /Gy /arch:SSE2
-// BATCH: fresh_0332
+// STATUS: MATCH
 // FUNCTION: 00a49d60
+// FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tls_0195b754;
 
@@ -24,7 +23,7 @@ struct hkThreadMemory_00a49d60 {
 };
 void* hkThreadMemory_00a49d60::vf05(int nbytes) {
     int blockSize = nbytes + 0x400;
-    if (blockSize < 0x1000) {
+    if (blockSize <= 0x1000) {
         blockSize = 0x1000;
     }
     Mem_00a49d60* m = (Mem_00a49d60*)TlsGetValue(g_tls_0195b754);

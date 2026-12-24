@@ -1,0 +1,3 @@
+00a60cc0	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 14.0%: MATCH. constructor chain with the finish flag, type set in the constructor body; constcheck and refcheck OK (about 42 variants)
+00ab4420	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 54.2%: MATCH. result kept in an hkBool local before the return; constcheck and refcheck OK (about 5 variants)
+00adee20	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 10.3%: MATCH. plain list walk with two pointers; constcheck and refcheck OK (about 95 variants)

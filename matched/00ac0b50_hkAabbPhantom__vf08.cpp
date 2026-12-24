@@ -1,23 +1,9 @@
-// FLAGS: /O2 /Gy /GS-
-struct hkAabbPhantom {
-  void notify(void* obj, bool found);
-  char pad[0x90];
-  void** m_data;
-  int m_size;
-  int find(void* obj) {
-    for (int i = 0; i < m_size; ++i) {
-      if (m_data[i] == obj) return i;
-    }
-    return -1;
-  }
-  void vf08(void* obj);
-};
+// STATUS: MATCH
 // FUNCTION: 00ac0b50
-void hkAabbPhantom::vf08(void* obj) {
-  int idx = find(obj);
-  notify(obj, idx >= 0);
-  if (idx >= 0) {
-    m_size--;
-    m_data[idx] = m_data[m_size];
-  }
-}
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkBool { char m; __forceinline hkBool(bool b) : m((char)b) {} };
+template <class T> struct hkArray { T* m_data; int m_size; int m_cap;
+  __forceinline int indexOf(T t) const { for (int i = 0; i < m_size; ++i) if (m_data[i] == t) return i; return -1; }
+  __forceinline void removeAt(int i) { --m_size; m_data[i] = m_data[m_size]; } };
+struct Phantom { void fire(void* o, hkBool b); char pad[0x90]; hkArray<void*> m_o; void vf08(void* o); };
+void Phantom::vf08(void* o) { int i = m_o.indexOf(o); fire(o, i >= 0); if (i >= 0) m_o.removeAt(i); }

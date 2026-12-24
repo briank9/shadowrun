@@ -1,34 +1,7 @@
-// STATUS: 76.9%
-extern char g_00f4cefc[];
-extern float g_f2dd30_007e29d0;
-extern float g_f1e368_007e29d0;
-extern float g_f109cc_007e29d0;
-struct Base7e { void Init(int a); };
-struct Obj7e {
-  Base7e base;
-  char pad_1[0xb7];
-  float fb8;
-  float fbc;
-  float fc0;
-  float fc4;
-  float fc8;
-  float fcc;
-  float fd0;
-  Obj7e* Ctor(int a);
-};
+// STATUS: MATCH
 // FUNCTION: 007e29d0
-Obj7e* Obj7e::Ctor(int a) {
-  base.Init(a);
-  float v1 = g_f2dd30_007e29d0;
-  float v0 = 0.0f;
-  float v2 = g_f1e368_007e29d0;
-  *(void**)this = (void*)g_00f4cefc;
-  fb8 = v1;
-  fbc = v0;
-  fc0 = v2;
-  fc4 = v1;
-  fc8 = v0;
-  fcc = v2;
-  fd0 = g_f109cc_007e29d0;
-  return this;
-}
+// FLAGS: /O2 /Gy /arch:SSE2
+struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct Base { int f4[45]; Base(int a); virtual void v0(); };
+struct Obj : Base { V3 a; V3 b; float d; Obj(int a); virtual void v0(); };
+Obj::Obj(int p) : Base(p), a(2.25f, 0.0f, 3.0f), b(2.25f, 0.0f, 3.0f), d(15.0f) {}

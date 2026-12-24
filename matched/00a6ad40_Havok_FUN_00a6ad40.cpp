@@ -1,44 +1,13 @@
+// STATUS: MATCH
+// COMPILER: RTM
 // FUNCTION: 00a6ad40
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct hkShape {
-    int m_vtbl;
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    int m_pad[2];
-    float m_radius;
-    void addReference() const {
-        if (m_memSizeAndFlags != 0)
-            const_cast<hkShape*>(this)->m_referenceCount += 1;
-    }
-};
-struct hkArrayBase {
-    hkShape** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void setSize(int n);
-};
-extern void __cdecl hkArrayUtil_reserve(hkArrayBase* arr, int newCap, int elemSize);
-inline void hkArrayBase::setSize(int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int newCap = cap * 2;
-        if (n >= newCap) newCap = n;
-        hkArrayUtil_reserve(this, newCap, 4);
-    }
-    m_size = n;
-}
-struct hkCompoundShape {
-    unsigned char pad0[0x10];
-    float m_radius;
-    unsigned char pad1[0x30];
-    hkArrayBase m_shapes;
-    void SetShapes(hkShape** shapes, int numShapes);
-};
-void hkCompoundShape::SetShapes(hkShape** shapes, int numShapes) {
-    m_shapes.setSize(numShapes);
-    m_radius = shapes[0]->m_radius;
-    for (int i = 0; i < numShapes; ++i) {
-        m_shapes.m_data[i] = shapes[i];
-        shapes[i]->addReference();
-    }
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkShape { int vt; unsigned short m_mem; short m_ref; int m_pad[2]; float m_radius; __forceinline void addReference() const { if (m_mem != 0) ++const_cast<hkShape*>(this)->m_ref; } };
+void hkReserve(void* arr, int n, int sz);
+template <class T> struct hkArray { T* m_data; int m_size; int m_cap; __forceinline T& operator[](int i) { return m_data[i]; }
+  __forceinline void setSize(int n) { int c = m_cap & 0x3fffffff; if (c < n) { int d = c * 2; hkReserve(this, n < d ? d : n, sizeof(T)); } m_size = n; } };
+struct Compound { char pad0[0x10]; float m_radius; char pad1[0x30]; hkArray<const hkShape*> m_shapes; void Set(const hkShape* const* s, int n); };
+void Compound::Set(const hkShape* const* s, int n) {
+    m_shapes.setSize(n); m_radius = s[0]->m_radius;
+    for (int i = 0; i < n; ++i) { m_shapes[i] = s[i]; s[i]->addReference(); }
 }

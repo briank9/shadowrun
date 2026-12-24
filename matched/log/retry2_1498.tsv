@@ -1,0 +1,2 @@
+00aa55f0	37.5	-	-	/O2 /Gy	unchanged: 37.5%. Left: this in esi and the new object in ebx, ours edi and esi, because edi is the argument register of the static helper 00aa5560. A knob gives 38.5% with a worse structure, not installed. RTM no change (about 135 variants)
+00505c40	100.0	-	-	/O2 /Gy	improved from 88.6%: MATCH. record of three 3-float vectors with own operator=, then int and two floats; constcheck and refcheck OK (about 78 variants)

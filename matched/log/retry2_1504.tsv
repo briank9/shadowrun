@@ -1,0 +1,3 @@
+00a601a0	73.6	-	-	/O2 /Gy /EHs-c- /GS-	improved from 7.2%: same length, the rest equal; left: page address is offset + data in the original, data + offset here. RTM no change (about 417 variants)
+00a6ad40	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 61.3%: MATCH. needs the RTM compiler (COMPILER: RTM line); constcheck and refcheck OK (about 33 variants)
+00ac0b50	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 9.4%: MATCH. hkBool by value; constcheck and refcheck OK (about 7 variants)

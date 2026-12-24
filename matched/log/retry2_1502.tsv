@@ -1,0 +1,2 @@
+00ade8e0	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 52.4%: MATCH. stock constructor chain; constcheck and refcheck OK (about 33 variants)
+00b7556c	100.0	-	-	/O1 /Gy	improved from 51.4%: MATCH. handle lookup written as in 00b75505: table expression repeated at each use, no page variable; constcheck and refcheck OK (about 266 variants)

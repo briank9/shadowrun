@@ -1,42 +1,17 @@
-// FLAGS: /O2 /Gy /GS-
-struct hkVec4 { float x, y, z, w; };
-struct hkChild {
-  char pad[0x10];
-  hkVec4 m_v;
-  int m_a;
-  int m_b;
-};
-struct hkBaseObject {
-  virtual ~hkBaseObject() {}
-  unsigned short m_memSizeAndFlags;
-  short m_referenceCount;
-  int m_type;
-  int m_kind;
-  hkBaseObject() : m_referenceCount(1) {}
-};
-struct hkSub {
-  virtual ~hkSub() {}
-  hkChild* m_child;
-};
-struct hkShapeContainer : hkBaseObject {
-  hkSub m_sub;
-  int m_a;
-  int m_b;
-  char pad20[0x20];
-  hkVec4 m_v;
-  char pad50[0x24];
-  void* m_data;
-  int m_size;
-  int m_cap;
-  hkShapeContainer(int flag);
-};
+// STATUS: MATCH
 // FUNCTION: 00a60cc0
-hkShapeContainer::hkShapeContainer(int flag)
-  : m_data(0), m_size(0), m_cap(0x80000000) {
-  m_kind = 0xb;
-  if (flag == 1) {
-    m_v = m_sub.m_child->m_v;
-    m_a = m_sub.m_child->m_a;
-    m_b = m_sub.m_child->m_b;
-  }
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkVector4 { float x, y, z, w; __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; } };
+struct FinishFlag { int m_finishing; };
+struct Arr { void* d; int s, c; __forceinline Arr() : d(0), s(0), c(0x80000000) {} };
+struct hkMoppCode { char pad[0x10]; hkVector4 m_offset; int m_data; int m_size; };
+struct hkReferencedObject { virtual ~hkReferencedObject(); unsigned short m_memSize; unsigned short m_referenceCount; __forceinline hkReferencedObject(FinishFlag f) { m_referenceCount = 1; } };
+struct hkShape : hkReferencedObject { int m_userData; int m_type; __forceinline hkShape(FinishFlag f) : hkReferencedObject(f) {} };
+struct hkShapeContainer { virtual ~hkShapeContainer(); __forceinline hkShapeContainer(FinishFlag f) {} };
+struct hkMoppShape : hkShape, hkShapeContainer {
+  hkMoppCode* m_code; int m_a; int m_b; char pad20[0x20]; hkVector4 m_v; char pad50[0x24]; Arr m_arr;
+  virtual ~hkMoppShape(); hkMoppShape(FinishFlag flag); };
+hkMoppShape::hkMoppShape(FinishFlag flag) : hkShape(flag), hkShapeContainer(flag), m_arr() {
+  m_type = 0xb;
+  if (flag.m_finishing == 1) { m_v = m_code->m_offset; m_a = m_code->m_data; m_b = m_code->m_size; }
 }

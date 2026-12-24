@@ -1,0 +1,3 @@
+00a49d60	100.0	-	-	/O2 /Gy	improved from 99.0%: MATCH. <= instead of <; constcheck and refcheck OK (about 5 variants)
+00a4f3c0	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 52.4%: MATCH. stock Havok source; constcheck and refcheck OK (about 37 variants)
+00abfa70	100.0	-	-	/O2 /Gy	unchanged: already MATCH

@@ -1,0 +1,2 @@
+007e29d0	100.0	-	-	/O2 /Gy /arch:SSE2	improved from 76.9%: MATCH. base class and two 3-float members with constructors; constcheck and refcheck OK (about 10 variants)
+00858b00	100.0	-	-	/O2 /Gy /arch:SSE2	improved from 53.7%: MATCH. Vec3 with copy constructor passed by value; constcheck and refcheck OK (about 4 variants)

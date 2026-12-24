@@ -1,38 +1,15 @@
-// STATUS: 18.7%
+// STATUS: MATCH
+// FUNCTION: 009c0f60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Slot {
-    int f0;
-    int f4;
-    int target;
-    int fc;
-    int f10;
-    int f14;
-};
-struct Obj {
-    char pad_0[0x14];
-    Slot* begin;
-    Slot* end;
-    int f1c;
-    int active;
-    void Remove(Obj* self);
-    void Attach(Obj* self);
-    // FUNCTION: 009c0f60
-    void SetActive(int val);
-};
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct Obj; struct Target { void Remove(Obj* o); }; struct Sub { int Attach(Obj* o); };
+struct Ref { Target* t; __forceinline void Release(Obj* o) { if (t) { t->Remove(o); t = 0; } } };
+struct Slot { int f0; Sub sub; Ref r; int fc, f10, f14; };
+struct Obj { char pad_0[0x14]; Slot* b; Slot* e; int f1c; int active; void SetActive(int val); };
 void Obj::SetActive(int val) {
-    if (active) {
-        for (Slot* s = begin; s != end; ++s) {
-            if (s->target) {
-                Remove(this);
-                s->target = 0;
-            }
-        }
-    }
+    if (active) { Slot* s = b; if (s != e) { Ref* r = &s->r; do { r->Release(this); ++s; r = (Ref*)((char*)r + sizeof(Slot)); } while (s != e); } }
     active = val;
-    if (val) {
-        for (Slot* s = begin; s != end; ++s) {
-            Attach(this);
-        }
-    }
+    if (val) { for (Slot* s = b; s != e; ++s) s->sub.Attach(this); }
 }

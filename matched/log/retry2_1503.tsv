@@ -1,0 +1,1 @@
+005b1920	100.0	-	-	/O2 /Gy	improved from 62.3%: MATCH. vector clear with an outside copy function that takes three empty tag structs by value; only the last one is value-initialised; constcheck and refcheck OK (about 22 variants)

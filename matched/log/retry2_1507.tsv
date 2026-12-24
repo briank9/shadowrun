@@ -1,0 +1,3 @@
+00873af0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+009bdcb0	100.0	-	-	/O2 /Gy	improved from 39.3%: MATCH. parameter block as floats zeroed one by one; constcheck and refcheck OK (about 41 variants)
+009c0f60	100.0	-	-	/O2 /Gy	improved from 18.7%: MATCH. second pointer to the target member steps along with the slot pointer; constcheck and refcheck OK (about 19 variants)

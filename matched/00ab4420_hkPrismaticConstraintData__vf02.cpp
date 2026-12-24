@@ -1,17 +1,9 @@
-// STATUS: 54.2% (from twin 00abbb30)
+// STATUS: MATCH
 // FUNCTION: 00ab4420
-// FLAGS: /O2 /Gy
-struct hkBool_ab4420 { char m_b; hkBool_ab4420(bool b) : m_b(b) {} };
-struct Mat_ab4420 {
-    char pad[0x40];
-    hkBool_ab4420 isOk(float eps) const;
-};
-struct hkPrismaticConstraintData {
-    char pad[0x20];
-    Mat_ab4420 m_a;
-    Mat_ab4420 m_b;
-    hkBool_ab4420 isValid() const;
-};
-hkBool_ab4420 hkPrismaticConstraintData::isValid() const {
-    return m_a.isOk(1e-3f).m_b && m_b.isOk(1e-3f).m_b;
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkBool { char m_b; __forceinline hkBool(bool b) : m_b((char)b) {} __forceinline operator bool() const { return m_b != 0; } };
+struct Mat { char pad[0x40]; hkBool isOk(float eps) const; };
+struct Data { char pad[0x20]; Mat m_a; Mat m_b; char padA0[0x28]; float m_min; float m_max; hkBool isValid() const; };
+hkBool Data::isValid() const {
+    hkBool v = m_a.isOk(1e-3f) && m_b.isOk(1e-3f) && m_min <= m_max; return v;
 }
