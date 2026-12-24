@@ -1,9 +1,9 @@
-// STATUS: PARTIAL (61.2%)
+// STATUS: PARTIAL (75.1%)
 // NAME: hkp3AxisSweep::castRay
 // DOES: [Physics] Casts a bundle of rays from one start point through the collision broad phase to find which objects they could hit.
 // FLAGS: /O2 /Gy /GS-
-// NOTE: open: spill slots and pointer reloads of the start-position loop, creation order of the four node pointers,
-// NOTE: one extra x87 copy of the scaled direction in the axis setup, one register in the end-point walk.
+// NOTE: open: which register holds the end-point pointer in the start-position loop (the axis pointer stays in memory in the original),
+// NOTE: one extra x87 copy of the scaled direction in the axis setup, one register rotation after it.
 #include <math.h>
 typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -24,7 +24,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void mul4(const hkVector4& a) { for (int i = 0; i < 4; i++) (*this)(i) *= a(i); }
+    __forceinline void mul4(const hkVector4& a) { x = x * a.x; y = y * a.y; z = z * a.z; w = w * a.w; }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = hkMath::min2(a.x, b.x); y = hkMath::min2(a.y, b.y); z = hkMath::min2(a.z, b.z); w = hkMath::min2(a.w, b.w); }
     __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = hkMath::max2(a.x, b.x); y = hkMath::max2(a.y, b.y); z = hkMath::max2(a.z, b.z); w = hkMath::max2(a.w, b.w); }
@@ -85,7 +85,7 @@ static __forceinline int minIndex3(const hkReal* v)
 {
     int r; if (v[0] < v[1]) { r = v[0] < v[2] ? 0 : 2; } else { r = v[1] < v[2] ? 1 : 2; } return r;
 }
-#define FLIP(i) bits[i] ^= mask
+#define FLIP(i) { hkUint8& r = bits[i]; r ^= mask; }
 struct hk3AxisSweep {
     char m_pad[0x40];
     hkVector4 m_offsetLow, m_offsetHigh, m_scale;   // 0x40
@@ -98,8 +98,13 @@ struct hk3AxisSweep {
 };
 static __forceinline void addHandle(const hkNode& node, const hkpCastRayInput& input, hkBroadPhaseCastCollector* collectorBase, int collectorStriding, hkReal* earlyOuts)
 {
-    if (!node.isMarker()) { hkBroadPhaseCastCollector* collector = collectorBase; for (int i = 0; i < input.m_numCasts; i++) { earlyOuts[i] = hkMath::min2(earlyOuts[i], collector->addBroadPhaseHandle(node.m_handle, i)); collector = hkAddByteOffset(collector, collectorStriding); } }
+    if (!(node.m_handle & 1)) { hkBroadPhaseCastCollector* collector = collectorBase; for (int i = 0; i < input.m_numCasts; i++) { earlyOuts[i] = hkMath::min2(earlyOuts[i], collector->addBroadPhaseHandle(node.m_handle, i)); collector = hkAddByteOffset(collector, collectorStriding); } }
 }
+static __forceinline void addHandle(hkUint32 h, const hkpCastRayInput& input, hkBroadPhaseCastCollector* collectorBase, int collectorStriding, hkReal* earlyOuts)
+{
+    if (!(h & 1)) { hkBroadPhaseCastCollector* collector = collectorBase; for (int i = 0; i < input.m_numCasts; i++) { earlyOuts[i] = hkMath::min2(earlyOuts[i], collector->addBroadPhaseHandle(h, i)); collector = hkAddByteOffset(collector, collectorStriding); } }
+}
+struct SR { float m_real; __forceinline SR() {} __forceinline SR(float r) : m_real(r) {} __forceinline operator float() const { return m_real; } };
 typedef double hkSimd;   // off/scale are kept on the x87 stack without a float store, so they are not plain hkReal locals
 // FUNCTION: 00b21c40
 void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollector* collectorBase, int collectorStriding) const
@@ -113,16 +118,17 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
             hkVector4* block = (hkVector4*)bits;
             for (int i = m_numNodes >> 4; i >= 0; --i) (block++)->setZero4();
         }
-        const hkAxis* axis = input.m_aabbCacheInfo ? input.m_aabbCacheInfo : m_axis;
-        int mask = 0x11;
-        for (int a = 0; a < 3; a++, axis++, mask += mask)
+        const hkAxis* axis = input.m_aabbCacheInfo; if (!axis) axis = m_axis;
+        hkUint8 mask = 0x11;
+        for (int a = 0; a < 3; a++, mask += mask, axis++)
         {
-            int size = axis->m_size; const hkEndPoint* p = axis->m_data; const hkUint32& pos = start[a];
-            if (pos < p[size >> 1].m_value)
+            int size = axis->m_size; const hkEndPoint* p = axis->m_data; const hkUint32& pos0 = start[a];
+            const hkUint32 mid = p[size >> 1].m_value; if (pos0 < mid)
             {
+                const hkUint32& pos = pos0;
                 const hkEndPoint* end = p + size - 4;
                 p += 1;
-                while (p < end && p[3].m_value <= pos) {
+                while (p < end && !(p[3].m_value > pos)) {
                     FLIP(p[0].m_nodeIndex); FLIP(p[1].m_nodeIndex); FLIP(p[2].m_nodeIndex); FLIP(p[3].m_nodeIndex);
                     p += 4;
                 }
@@ -130,13 +136,14 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
             }
             else
             {
-                const hkEndPoint* end = p + 4;
+                const hkUint32 pos = pos0;
+                const hkEndPoint* const end = p + 4;
                 p += size - 2;
                 while (p >= end && p[-3].m_value > pos) {
                     FLIP(p[0].m_nodeIndex); FLIP(p[-1].m_nodeIndex); FLIP(p[-2].m_nodeIndex); FLIP(p[-3].m_nodeIndex);
                     p -= 4;
                 }
-                while (p->m_value > pos) { FLIP(p->m_nodeIndex); p--; }
+                while (!(p->m_value <= pos)) { FLIP(p->m_nodeIndex); p--; }
                 p++;
             }
             startPtr[a] = p;
@@ -148,24 +155,24 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
         for (int i = 0; i < input.m_numCasts; i++) earlyOuts[i] = 1.0f;
     }
     {
-        const hkUint32* it = (const hkUint32*)bits; const hkNode* node = m_nodes; const hkUint32* end = it + (m_numNodes >> 2) + 1;
+        const hkUint32* it = (const hkUint32*)bits; const hkNode* n0 = m_nodes; const hkNode* n1 = n0 + 1; const hkNode* n2 = n0 + 2; const hkNode* n3 = n0 + 3; const hkUint32* end = it + (m_numNodes >> 2) + 1;
         while (it < end)
         {
             if (((it[0] + 0x01010101) & 0x08080808) == 0)
             {
                 if (((it[1] + 0x01010101) & 0x08080808) == 0)
                 {
-                    if (((it[2] + 0x01010101) & 0x08080808) == 0) { node += 12; it += 3; continue; }
-                    node += 8; it += 2; continue;
+                    if (((it[2] + 0x01010101) & 0x08080808) == 0) { n0 += 12; n1 += 12; n2 += 12; n3 += 12; it += 3; continue; }
+                    n0 += 8; n1 += 8; n2 += 8; n3 += 8; it += 2; continue;
                 }
-                node += 4; it += 1; continue;
+                n0 += 4; n1 += 4; n2 += 4; n3 += 4; it += 1; continue;
             }
             const hkUint8* b = (const hkUint8*)it;
-            if (b[0] == 0x77) addHandle(node[0], input, collectorBase, collectorStriding, earlyOuts);
-            if (b[1] == 0x77) addHandle(node[1], input, collectorBase, collectorStriding, earlyOuts);
-            if (b[2] == 0x77) addHandle(node[2], input, collectorBase, collectorStriding, earlyOuts);
-            if (b[3] == 0x77) addHandle(node[3], input, collectorBase, collectorStriding, earlyOuts);
-            node += 4; it++;
+            if (b[0] == 0x77) addHandle(*n0, input, collectorBase, collectorStriding, earlyOuts);
+            if (b[1] == 0x77) addHandle(*n1, input, collectorBase, collectorStriding, earlyOuts);
+            if (b[2] == 0x77) addHandle(*n2, input, collectorBase, collectorStriding, earlyOuts);
+            if (b[3] == 0x77) addHandle(*n3, input, collectorBase, collectorStriding, earlyOuts);
+            n0 += 4; n1 += 4; n2 += 4; n3 += 4; it++;
         }
     }
 
@@ -183,7 +190,7 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
             hkVector4 dir; dir.setSub4(to, input.m_from);
             for (int i = 0; i < 3; i++)
             {
-                hkSimd d = hkReal(dir(i) * m_scale(i)); hkReal absD = hkMath::fabs(hkReal(d));
+                const hkReal e = dir(i) * m_scale(i); hkSimd d = e; SR d2 = d; hkReal absD = hkMath::fabs(d);
                 const hkSimd off = m_offsetLow(i); const hkSimd sc = m_scale(i);
                 hkReal from = hkReal((input.m_from(i) + off) * sc);
                 if (absD < from * 1.1920929e-07f || absD < hkReal((to(i) + off) * sc) * 1.1920929e-07f)
@@ -226,9 +233,9 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
                     if (!node.isMarker()) { hkReal r = collector->addBroadPhaseHandle(node.m_handle, c); earlyOut = hkMath::min2(earlyOut, r); }
                 }
                 value = p->m_value;
-                ptr[axis] = hkAddByteOffsetConst(p, step[axis]);
-            } while (value == ptr[axis]->m_value);
-            t = ptr[axis]->m_value * invDir(axis) - offset(axis);
+                const hkEndPoint* q = hkAddByteOffsetConst(p, step[axis]); ptr[axis] = q; p = q;
+            } while (value == p->m_value);
+            t = p->m_value * invDir(axis) - offset(axis);
 next:;
         }
 

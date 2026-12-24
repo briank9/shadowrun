@@ -4361,3 +4361,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - So two swapped slots often mean a wrong object size. In 008122c0 the second candidate (16 bytes) and the iterator (12 bytes) had been written as one 28-byte union; as two objects with their natural sizes the slots were right.
 - 008f23a0 (99.1 -> 100%, no filler): three work vectors sit in one 36-byte local struct and are filled through out-parameters. With `operator-` the returned temporaries get the slots and the struct has no effect.
 - Before trying declaration orders, check: is a struct too big or too small, are two objects merged into one, is one read counted twice?
+
+## LESSONS: LARGE HAVOK FUNCTIONS, OPERAND ORDER ACROSS THE WHOLE FUNCTION (Dec 24; 00b2eb10 63.7 -> 95.3%, 00b21c40 61.2 -> 75.1%, 00b09ac0 78.2 -> 80.7%, no filler)
+- In big functions the x87 operand order often ignores the order written in the line. One extra local or another helper form far earlier can flip it hundreds of rows later. Do not tune one block at a time: score every variant over the whole function, by regions (SWG.py in matched/scratch/hard_havok4 took 00b2eb10 from 75.5 to 95.3%).
+- Callees decide too: in 00b2eb10 `Entry::sortEdges` has to be visible but not inlined, with the bodies of Topo_CompareEdgePairs and Plane_BuildFromTriangle visible. Then the shared 0 stays on the x87 stack.
+- 00b09ac0: the `transformPoints` text of the matched 00a82800 makes the transform loop exact, and a local copy of `m_dimA` the loop start; both flip later rows, so they need a search over the whole function.
+- 00b353f0: case 0x29 becomes exact with a byte offset (`int n = 8 * (command - 0x29)`); the same text does not work for case 0x26.
+- Next steps for all seven (also 00b038d0, 00b69fb0, 00aff990, which got little time): matched/scratch/hard_havok4/notes.md.

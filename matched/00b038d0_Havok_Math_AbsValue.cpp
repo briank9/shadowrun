@@ -1,4 +1,5 @@
 // STATUS: 59.6% structure complete, set-up nearly exact; left: x87 order in the contact helpers of the second loop, manifold pointer in edi in the second loop, tail merge of the two normal branches
+// DOES: [Physics] After a face contact between two boxes, tries the seven neighbouring corners of each box and adds those that touch the other box as contact points.
 // FLAGS: /O2 /Gy
 // NOTE: no knobs. Built from the two sibling functions 00b02bd0 and 00b03200, inlined one after the other; helper split and names are ours.
 // Havok box-box collision: after a face contact, try the 7 neighbouring vertices of each box and add those that touch to the manifold.

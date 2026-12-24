@@ -1,4 +1,6 @@
-// STATUS: 51.8% full translation of Havok 4.5 applyAction, exact frame 0x564, 8060 of 8062 bytes; left: x87 order in the velocity clamp and the axle sums; closest structure (444 wrong rows of 2245) is matched/scratch/h3_b69fb0_structure.cpp
+// STATUS: 51.8% full translation of Havok 4.5 applyAction, exact frame 0x564, 8060 of 8062 bytes; left: x87 order in the velocity clamp and the axle sums
+// DOES: [Physics] Runs one simulation step of a vehicle: wheel contacts, steering, engine, gears, brakes, suspension, air drag and tire friction.
+// NAME: hkpVehicleInstance::applyAction
 // FUNCTION: 0x00b69fb0
 // FLAGS: /O2 /Gy /GS-
 // Havok 4.5 hkVehicleInstance::applyAction (whole vehicle step, x87).

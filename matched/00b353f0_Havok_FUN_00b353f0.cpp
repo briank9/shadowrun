@@ -1,4 +1,6 @@
 // STATUS: 81.5% split and property cases exact; left: byte scaled K-DOP index, temp registers of the keys 0x51 and 0x52
+// DOES: [Physics] Walks the compressed collision tree of a mesh and collects the bounding volume of each node and leaf, limiting the box step by step.
+// NAME: hkpMoppKDopGeometriesVirtualMachine::queryRec
 // FLAGS: /O2 /Gy /GS-
 // Notes: hkpMoppKDopGeometriesVirtualMachine::queryRec (x87, no /arch:SSE2). Every split case computes newMax and newMin
 // first and sets axis, offL, offR and commands afterwards; 0x26 and 0x29 reuse newMin and newMax. All split cases are exact.
