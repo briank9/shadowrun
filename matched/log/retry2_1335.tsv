@@ -1,0 +1,2 @@
+00476640	100.0	200	22	/O2 /Gy /MD	improved from 24.7%: MATCH; string pointer read through an inline getter, and &p[1] instead of p + 1
+004cede0	100.0	0	0	-	unchanged: already MATCH

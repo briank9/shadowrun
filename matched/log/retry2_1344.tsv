@@ -1,0 +1,2 @@
+00ba8cb6	100.0	30	5	/O1 /Gy	improved from 27.3%: MATCH; not a twin: cleans one given table, or walks a global list until a call returns a negative value; returns the last result
+004b31a0	100.0	200	27	/O2 /Gy /arch:SSE2	improved from 41.0%: MATCH; middle class sets the two floats, derived constructor body sets the rest; literal floats

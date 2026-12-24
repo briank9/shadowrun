@@ -1,0 +1,1 @@
+00979850	100.0	300	29	/O2 /Gy /arch:SSE2	improved from 12.7%: MATCH; arguments are (vec, vec, 0.0f, 0): the old source passed this as third argument; vector built from a reference by constructor

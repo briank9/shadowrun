@@ -1,0 +1,3 @@
+008396c0	100.0	30	2	/O2 /Gy /arch:SSE2	improved from 29.1%: MATCH; element is three ints, not double + int; last argument by value
+008b2ef0	50.6	900	399	/O2 /Gy /arch:SSE2	improved from 15.2%: 50.6%; the w component comes from the same offset as x, y and z (old source left the offset out for the last two); left: eax/edx swapped for the source pointer and the first stream; stopped at the 400 limit
+00914ac0	100.0	30	5	/O2 /Gy /EHsc /arch:SSE2	improved from 59.5%: MATCH; element size 0x44, limit 0x3c3c3c3, typed pointers

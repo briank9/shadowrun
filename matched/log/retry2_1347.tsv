@@ -1,0 +1,3 @@
+00a52690	100.0	30	10	/O2 /Gy /EHs-c- /GS-	improved from 94.9%: MATCH; stock setAdd4 followed by mul4(0.5f) as two inline vector functions
+00a65e20	100.0	10	10	/O2 /Gy /EHs-c- /GS-	improved from 94.9%: MATCH; stock setAdd4 followed by mul4(0.5f) as two inline vector functions
+00aaec10	100.0	300	25	/O2 /Gy /EHs-c- /GS-	improved from 26.9%: MATCH; real base classes with two hkArray members; motion pointer set through a pointer to the collidable

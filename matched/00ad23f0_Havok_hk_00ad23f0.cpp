@@ -1,23 +1,15 @@
-// FUNCTION: 0x00ad23f0
-// STATUS: PARTIAL (80.8%)
-struct Entry {
-    char* Check(char* out, void* p2);
-};
-struct Owner {
-    char pad[0x28];
-    Entry** m_data;
-    int m_size;
-    char pad30[0x70];
-    int m_a0;
-};
-extern void __cdecl Obj_RegisterIndexSlot(Owner* owner, Entry* entry);
-void __stdcall hk_00ad23f0(Owner* owner, void* p2) {
-    owner->m_a0 = 0;
-    for (int i = owner->m_size - 1; i >= 0; i--) {
-        Entry* e = owner->m_data[i];
-        char tmp;
-        if (*e->Check(&tmp, p2) != 0) {
-            Obj_RegisterIndexSlot(owner, e);
-        }
-    }
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkBool { char b; hkBool() {} operator bool() const { return b != 0; } };
+struct Entry { hkBool Check(void* p); };
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct Arr { Entry** d; int n; int cap; int getSize() const { return n; } Entry*& operator[](int i) { return d[i]; } };
+struct Owner { char pad[0x28]; Arr a; char pad30[0x6c]; int a0; void clr() { a0 = 0; } };
+void __cdecl Reg(Owner* o, Entry* e);
+// NOTE: the barrier emits no code; it only keeps the store before the size load.
+// FUNCTION: 00ad23f0
+void __stdcall f(Owner* o, void* p) {
+    o->clr(); _ReadWriteBarrier();
+    for (int i = o->a.getSize() - 1; i >= 0; i--) { Entry* e = o->a[i]; if (e->Check(p)) Reg(o, e); }
 }

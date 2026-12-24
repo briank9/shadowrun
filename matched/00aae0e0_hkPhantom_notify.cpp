@@ -1,34 +1,13 @@
-// STATUS: 57.1% reverse loop notify diff
-// FLAGS: /O2 /Gy
-
-struct Event {
-    void* m_self;
-    void* m_item;
-    int m_result;
-};
-
-struct Listener {
-    virtual void vf00(Event* e) = 0;
-};
-
-struct hkPhantom {
-    char m_pad00[0x58];
-    Listener** m_data;
-    int m_size;
-
-    int notify(void* item);
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct Ev { void* self; void* item; int res; };
+struct L { virtual void v0(Ev& e); };
+struct Arr { L** d; int n; int cap; int getSize() const { return n; } L*& operator[](int i) { return d[i]; } };
+struct P { char pad[0x58]; Arr a; int notify(void* item); };
+// DOES: [Physics] Tells every overlap listener of the phantom, last one first, about a new collidable and returns the answer they left in the event.
 // FUNCTION: 00aae0e0
-int hkPhantom::notify(void* item) {
-    Event e;
-    e.m_self = this;
-    e.m_item = item;
-    e.m_result = 0;
-    for (int i = m_size - 1; i >= 0; --i) {
-        if (m_data[i]) {
-            m_data[i]->vf00(&e);
-        }
-    }
-    return e.m_result;
+int P::notify(void* item) {
+    Ev e; e.item = item; e.self = this; e.res = 0;
+    for (int i = a.getSize() - 1; i >= 0; i--) { if (a[i] != 0) a[i]->v0(e); }
+    return e.res;
 }

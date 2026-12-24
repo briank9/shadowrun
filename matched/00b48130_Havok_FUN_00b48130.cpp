@@ -1,27 +1,10 @@
-// FUNCTION: 0x00b48130
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
 // NAME: Havok_FUN_00b48130
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy
-struct Entry {
-    char pad[0x14];
-    int offset;
-    char pad2[0x18];
-};
-struct Stream {
-    void** vtbl;
-    int seek(int off, int mode) {
-        return ((int (__thiscall*)(Stream*, int, int))vtbl[0x24 / 4])(this, off, mode);
-    }
-};
-struct Loader {
-    char pad[0x1c];
-    Entry* m_entries;
-    char pad2[0x4c];
-    int m_base;
-    int vf(Stream* s, int idx, int p3);
-};
-int Loader::vf(Stream* s, int idx, int p3) {
-    int off = m_entries[idx].offset + m_base;
-    if (s->seek(off, 0) != 0) return 1;
-    return ((int (__thiscall*)(Loader*, Stream*, int, int))0x00b47f10)(this, s, idx, p3);
+struct Entry { char pad[0x14]; int offset; char pad2[0x18]; };
+struct Stream { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int seek(int off, int mode); };
+struct Loader { char pad[0x1c]; Entry* e; char pad2[0x4c]; int base; int g(Stream* s, int i, void* p); int f(Stream* s, int i, void* p); };
+// FUNCTION: 00b48130
+int Loader::f(Stream* s, int i, void* p) {
+    if (s->seek(e[i].offset + base, 0) == 0) return g(s, i, p); return 1;
 }

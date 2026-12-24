@@ -1,29 +1,10 @@
-// FUNCTION: 0x0063a350
-// STATUS: PARTIAL (29.5%)
-extern void* g_subVtbl;
-struct Sub {
-    unsigned char f0;
-    char pad1[0xb];
-    unsigned char fc;
-    char padd[3];
-    int m_10;
-    void* m_14;
-    unsigned char m_18;
-    char pad19[0x3f];
-    unsigned char m_58;
-    char pad59[9];
-    unsigned char m_62;
-    char pad63[0x11];
-    Sub* m_74;
-    Sub* m_78;
-    Sub(Sub* next, Sub* prev)
-        : f0(1), fc(0), m_10(0), m_18(0), m_14(&g_subVtbl),
-          m_58(1), m_62(1), m_74(next), m_78(prev) {}
-};
-struct Owner {
-    Sub m_a;
-    Sub m_b;
-    int m_f8;
-    Owner();
-};
-Owner::Owner() : m_a(&m_b, 0), m_b(0, &m_a), m_f8(0) {}
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// FUNCTION: 0063a350
+struct EvB { virtual void v0(); bool set; EvB() : set(false) {} };
+struct EvD : EvB { void v0(); };
+struct Q { bool fc; int f10; EvD ev; Q() : fc(false), f10(0) {} };
+struct Sub { bool f0; char p1[0xb]; Q q; char p1c[0x3c]; bool f58; char p59[9]; bool f62; char p63[0x11]; Sub* next; Sub* prev;
+  Sub(Sub* n, Sub* p) : f0(true), f58(true), f62(true), next(n), prev(p) {} };
+struct Owner { Sub a, b; int f8; Owner(); };
+Owner::Owner() : a(&b, 0), b(0, &a), f8(0) {}

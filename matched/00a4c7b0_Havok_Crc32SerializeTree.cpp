@@ -1,30 +1,12 @@
-// STATUS: 82.9% Next node selection uses eax before updating esi
-struct Crc32StreamWriter {
-    void* vtable;
-    unsigned references;
-    unsigned crc;
-    Crc32StreamWriter(unsigned seed);
-    unsigned GetCRC() const;
-};
-
-struct Node {
-    int field0;
-    Node* next;
-    void SerializeTree(Crc32StreamWriter& stream);
-    unsigned Crc32SerializeTree(unsigned char flags);
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct W { void* vt; unsigned r, crc; W(unsigned seed); unsigned GetCRC() const; };
+struct Node { int f0; Node* next; void Ser(W& s); unsigned Crc(int flags); };
+// DOES: [Reflection] CRC32 over the serialized tree of a class; flag bit 0 stops after the first class, otherwise the parents are included.
 // FUNCTION: 00a4c7b0
-unsigned Node::Crc32SerializeTree(unsigned char flags) {
-    Crc32StreamWriter stream(0);
-    unsigned char walk = ~flags & 1;
-    Node* p = this;
-    while (p) {
-        p->SerializeTree(stream);
-        Node* successor = 0;
-        if (walk)
-            successor = p->next;
-        p = successor;
-    }
-    return stream.GetCRC();
+unsigned Node::Crc(int flags) {
+    W s(0);
+    const bool walk = (flags & 1) == 0;
+    for (Node* p = this; p != 0; ) { p->Ser(s); Node* n; if (walk) n = p->next; else n = 0; p = n; }
+    return s.GetCRC();
 }

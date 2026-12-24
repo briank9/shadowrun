@@ -1,0 +1,2 @@
+00679630	100.0	60	11	/O2 /Gy /arch:SSE2	improved from 54.1%: MATCH; needs /arch:SSE2: a double to unsigned cast then becomes the inline control word code instead of _ftol
+00989724	76.2	60	0	/O1 /Gy	unchanged 76.2%: C runtime eh vector constructor iterator; the body is right, but our object also holds the 24-byte finally funclet, which the function table lists apart; no variants tried

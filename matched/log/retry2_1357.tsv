@@ -1,0 +1,1 @@
+00b76912	100.0	60	4	/O1 /Gy	improved from 44.3%: MATCH; the twin body was wrong: compares and stores data[i].x, and sets bit 0 at +84 of an optional object

@@ -1,0 +1,2 @@
+00b49ed0	100.0	100	7	/O2 /Gy /EHs-c- /GS-	improved from 88.6%: MATCH; the last callee has a second register argument (edi), so it cannot become a tail jump; real body of 00b49c20 included as static function
+00bab883	100.0	60	5	/O1 /Gy	improved from 68.8%: MATCH; tail stored in both branches; the compiler merges the stores

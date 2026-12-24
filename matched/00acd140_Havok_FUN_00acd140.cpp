@@ -1,23 +1,14 @@
-// FUNCTION: 0x00acd140
-// STATUS: PARTIAL (4.6%)
-struct Item {
-    char pad[0x70];
-    unsigned short weight;
-};
-struct ItemArr {
-    Item** m_data;
-    int m_size;
-};
-struct IdxArr {
-    int** m_data;
-};
-void Havok_FUN_00acd140(ItemArr* arr, IdxArr* idxArr, int** flagsOut, int** countsOut) {
-    for (int i = 0; i < arr->m_size; i++) {
-        Item* item = arr->m_data[i];
-        int idx = (*idxArr->m_data)[i];
-        (*flagsOut)[idx] = 1;
-        int w = item->weight;
-        if (w < 1) w = 1;
-        (*countsOut)[idx] += w;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct Item { char pad[0x70]; unsigned short w; };
+struct A { Item** d; int n; }; struct I { int* d; int n; }; struct J { I* p; };
+// DOES: [Physics] For every item: sets the flag at its index and adds its weight, at least 1, to the counter at that index.
+// NOTE: the reference keeps the third-level pointer on the stack; Caller() exists to give the helper its register arguments.
+// FUNCTION: 00acd140
+static __declspec(noinline) void Count_acd140(A& arr, J* ix, I& flags, I& counts) {
+    J* const& r = ix;
+    for (int i = 0; i < arr.n; i++) {
+        Item* it = arr.d[i]; int k = r->p->d[i] ; flags.d[k] = 1; int w = it->w; counts.d[k] += (1 > w ? 1 : w);
     }
 }
+void Caller(A* a, J* b, I* c, I* d) { Count_acd140(*a, b, *c, *d); Count_acd140(a[1], b, *c, *d); }
