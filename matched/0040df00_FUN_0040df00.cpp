@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sends menu message 0x12 with an on or off value to an object of the statistics screen.
+// NAME: CStats_SendMessage12
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

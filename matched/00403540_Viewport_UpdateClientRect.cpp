@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Fits the display mode to the present size of the window or to a given size.
+// NAME: Window_ApplySize
 struct RECT { long left, top, right, bottom; };
 extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(unsigned, unsigned, void*, unsigned);
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, RECT* r);

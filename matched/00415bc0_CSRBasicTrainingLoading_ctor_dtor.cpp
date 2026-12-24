@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the loading screen of the basic training with all its fields empty.
+// NAME: CSRBasicTrainingLoading::CSRBasicTrainingLoading
 struct CXuiBase {
     void* controls[8];
     CXuiBase() {

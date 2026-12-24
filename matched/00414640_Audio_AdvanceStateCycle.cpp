@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Chooses the bots for a quick match: their number, skill (from the profile) and race for both teams.
+// NAME: BotSettings_ChooseForQuickMatch
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

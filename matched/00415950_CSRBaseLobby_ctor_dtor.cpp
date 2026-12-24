@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the common part of all lobbies with all its fields empty.
+// NAME: CSRBaseLobby::CSRBaseLobby
 // field_2c/field_30 = sub-struct with inline ctor (moves the lea ecx past their stores); member ctor at +0x58 is throw().
 struct CXuiBase {
     void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;

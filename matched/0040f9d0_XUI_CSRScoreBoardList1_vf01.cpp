@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Scoreboard] Passes each menu message for the first list of the scoreboard on to the function that handles it.
+// NAME: XUI::CSRScoreBoardList1::HandleMessage
 // CSRScoreBoardList1::vf01: XUI message map (XUI_BEGIN_MSG_MAP ... XUI_END_MSG_MAP) dispatching to virtual handlers.
 typedef long HRESULT;
 typedef int BOOL;

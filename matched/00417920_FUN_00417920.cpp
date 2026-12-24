@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates a message box with all its fields empty.
+// NAME: XUIMessageBox::XUIMessageBox
 struct CXuiBase {
     void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;
     void* xboxPartyButton; void* xboxXButton; void* txtHelp; void* txtHelp1;

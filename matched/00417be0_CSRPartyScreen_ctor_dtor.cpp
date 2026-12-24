@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the party screen with all its fields empty.
+// NAME: CSRPartyScreen::CSRPartyScreen
 // FUNCTION: 00417be0
 // FILLER: a flag is also set in the base constructor and some fields are set through a local reference; both add no code, they only fix the store order.
 extern void* g_vftable_Member;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Called by the menu system to create the smartlink display.
+// NAME: CSRSmartlinkHUD::CreateInstance
 // CSRSmartlinkHUD_Create: XUI class factory: *ppvObj = 0; new CSRSmartlinkHUD (0xb0 bytes, game heap, ctor may
 // throw -> EH frame);
 // E_OUTOFMEMORY on failure; else store the object handle and hand the instance out.

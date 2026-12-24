@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [HUD] Closes the smartlink display and, when asked, frees its memory.
+// NAME: CSRSmartlinkHUD::DeletingDestructor
 struct CSRInGameScene {
   void* vt;         // +0
   void* xuiScene;   // +4

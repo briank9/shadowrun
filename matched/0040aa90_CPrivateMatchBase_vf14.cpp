@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes the common part of the private match pages and, when asked, frees its memory.
+// NAME: CPrivateMatchBase::DeletingDestructor
 // FUNCTION: 0040aa90 ??_GCPrivateMatchBase@@UAEPAXI@Z
 
 extern "C" void __stdcall Registry_MarkEntryLocked(void* scene, int id) throw();

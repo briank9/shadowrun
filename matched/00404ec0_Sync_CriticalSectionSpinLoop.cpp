@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Goes through the list of threads once per frame; what it reads is no longer used.
+// NAME: Threads_VisitAll
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Entry { char pad[0x14]; Entry* volatile state; };

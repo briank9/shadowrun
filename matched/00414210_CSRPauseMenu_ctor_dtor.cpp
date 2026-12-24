@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the pause menu.
+// NAME: CSRPauseMenu::CreateInstance
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_uiHeap;                                 // DAT_011e18b8

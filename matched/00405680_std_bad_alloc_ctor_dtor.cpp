@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Runs the work of a thread with its own data record and memory for the physics.
+// NAME: Thread_RunWithPhysicsMemory
 // Thread entry: per-thread context in TLS, Havok thread memory init around the task.
 #include <new>
 

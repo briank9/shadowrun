@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes button presses and focus changes on a private match page on to the functions that handle them.
+// NAME: CPrivateMatchBase::HandleMessage
 struct Notify {
     unsigned id;
     void* source;

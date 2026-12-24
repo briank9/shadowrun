@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::_Allocate<0x4-byte T>, game operator new inlined)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates memory for a number of 4-byte values; throws an error when memory runs out.
+// NAME: Dwords_Allocate_00411cb0
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

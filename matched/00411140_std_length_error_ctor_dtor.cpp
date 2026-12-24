@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Throws the error "vector<T> too long" when an array would grow beyond its limit.
+// NAME: Vector_ThrowTooLong_00411140
 // std::vector/deque<T>::_Xlen(): throw length_error("vector<T> too long").
 struct StdString {
   int pad_0[7];

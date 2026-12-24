@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00416dc0
+// DOES: [Menus] Creates the advanced video settings page with all its fields empty.
+// NAME: CSettings_Video_Advanced::CSettings_Video_Advanced
 struct Pair {
     int x, y;
     Pair() : x(4), y(4) {}

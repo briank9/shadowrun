@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0040c8f0
+// DOES: [Menus] Passes each menu message for the list of maps on to the function that handles it.
+// NAME: CMapList::HandleMessage
 typedef long HRESULT;
 typedef int BOOL;
 struct XUIMessage {

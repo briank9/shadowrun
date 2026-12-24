@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the race selection screen with all its fields empty.
+// NAME: CRace::CRace
 struct Value {
   int v;
   Value(int value = 0) : v(value) {}

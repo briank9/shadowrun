@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Works out the largest window size that fits on the desktop, normal (4:3) or wide (16:9).
+// NAME: Window_FitToDesktop
 struct RECT { long left, top, right, bottom; };
 extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(unsigned, unsigned, void*, unsigned);
 void __cdecl Window_ComputeOuterRect(int w, int h, int* ow, int* oh);  // 0x6720b0

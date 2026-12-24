@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the page for the buttons of the Xbox controller with all its fields empty.
+// NAME: CSettings_Control_Xbox_Buttons::CSettings_Control_Xbox_Buttons
 struct CXuiBase {
     void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;
     void* xboxPartyButton; void* xboxXButton; void* txtHelp; void* txtHelp1;

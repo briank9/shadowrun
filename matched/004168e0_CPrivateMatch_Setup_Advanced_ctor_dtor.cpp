@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the advanced setup page of a private match with all its fields empty.
+// NAME: CPrivateMatch_Setup_Advanced::CPrivateMatch_Setup_Advanced
 struct Pair {
     int x, y;
     Pair() : x(4), y(4) {}

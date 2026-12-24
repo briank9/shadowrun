@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the settings of the match browser with 50 places for found matches, all switched on.
+// NAME: GameBrowserData_Construct
 extern "C" void* __cdecl memset(void* dest, int value, unsigned size);
 
 struct Slot { bool enabled; char data[9]; };

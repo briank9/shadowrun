@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares the message that tells a menu object to draw itself.
+// NAME: XuiMessage_InitRender
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes the advanced setup page of a private match and, when asked, frees its memory.
+// NAME: CPrivateMatch_Setup_Advanced::DeletingDestructor
 // FUNCTION: 0040b570 ??_GCPrivateMatch_Setup_Advanced@@UAEPAXI@Z
 
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();

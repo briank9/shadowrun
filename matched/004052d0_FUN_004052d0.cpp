@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the part of the picture a camera draws to.
+// NAME: Camera_SetScreenRect
 extern const float g_h_k;
 struct HX_Base { void Ctor(); };
 struct HX {

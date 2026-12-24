@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the object that runs the menu system.
+// NAME: CXuiModule::CXuiModule
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(void* p);
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(void* p);
 

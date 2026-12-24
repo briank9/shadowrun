@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the sound settings page with all its fields empty.
+// NAME: CSettings_Audio::CSettings_Audio
 struct CXuiBase {
   void* xuiScene;
   void* pcGuideButton;

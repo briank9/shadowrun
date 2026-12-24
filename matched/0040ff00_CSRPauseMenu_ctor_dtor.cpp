@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the pause menu with all its fields empty.
+// NAME: CSRPauseMenu::CSRPauseMenu
 struct PauseBase {
   PauseBase();
   virtual void vf0();

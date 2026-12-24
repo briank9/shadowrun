@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0040b270
+// DOES: [Menus] Passes each menu message for the list of training match types on to the function that handles it.
+// NAME: CTrainingGameList::HandleMessage
 typedef long HRESULT;
 typedef int BOOL;
 struct XUIMessage {

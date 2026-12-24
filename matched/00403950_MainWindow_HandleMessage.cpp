@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Handles the messages Windows sends to the game window: size, focus, keys, closing and devices.
+// NAME: MainWindow_HandleMessage
 struct RECT { long left, top, right, bottom; };
 typedef void* HWND;
 typedef void* HDC;

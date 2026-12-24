@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Packs the properties of a memory request, such as its kind and alignment, into one number.
+// NAME: AllocAttributes_Pack
 struct Desc {
     unsigned a : 13;
     unsigned b9 : 1;

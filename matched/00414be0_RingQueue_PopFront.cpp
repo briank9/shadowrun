@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Takes the last entry out of a ring-shaped queue and destroys it.
+// NAME: RingQueue_PopBack
 // FUNCTION: 00414be0
 struct Elem;
 typedef void (__thiscall *ElemFn)(Elem* self, int arg);

@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00412b70
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Called by the menu system to create the first team list of the lobby.
+// NAME: XuiClass_Team3ColumnList1_CreateInstance
 // COM-style factory: *out = 0; *out = new CTeam3ColumnList2(arg); return 0 (class operator new = Mem_AllocWithTlsHeap + throw bad_alloc).
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

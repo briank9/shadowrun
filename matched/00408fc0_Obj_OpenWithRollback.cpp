@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts the menu system; when one step fails, everything done so far is taken back.
+// NAME: CXuiModule::Init
 #pragma intrinsic(memset)
 #include <string.h>
 struct Params { int size; int a; int b; };

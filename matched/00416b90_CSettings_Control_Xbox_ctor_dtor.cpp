@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the Xbox controller settings page with all its fields empty.
+// NAME: CSettings_Control_Xbox::CSettings_Control_Xbox
 struct Control { int id; Control() : id(0) {} };
 struct BaseSettings {
     virtual void refresh();

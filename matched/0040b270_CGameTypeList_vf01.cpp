@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for the list of match types on to the function that handles it.
+// NAME: CGameTypeList::HandleMessage
 typedef long HRESULT;
 typedef int BOOL;
 struct XUIMessage {

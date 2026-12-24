@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Called by the menu system to create a spinner field, whose value is stepped through.
+// NAME: XuiClass_SRSpinner_CreateInstance
 #include <new>
 extern void* g_heap;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

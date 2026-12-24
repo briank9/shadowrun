@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00409e90
+// DOES: [Menus] Passes each menu message for the first team list of the lobby on to the function that handles it.
+// NAME: CTeam3ColumnList1::HandleMessage
 typedef long HRESULT;
 typedef int BOOL;
 struct XUIMessage {

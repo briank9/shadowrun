@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the command to show an alert with an optional text.
+// NAME: sr::XUIAlertCommand::XUIAlertCommand_WithText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(int p, void* heap);
 extern void* DAT_011e86d8;

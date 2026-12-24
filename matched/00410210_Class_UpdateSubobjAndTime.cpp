@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Menus] After a movie ends: closes it, lets all sounds go on and restarts the time since the last input.
+// NAME: CXUISceneManager_OnMovieFinished
 // FUNCTION: 00410210 ?UpdateSubobjAndTime@Class@@QAEXXZ
 
 struct Sub {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the stand-in for the graphics device that draws nothing.
+// NAME: PC::NullRasterizer::Create
 // Factory: new PC::NullRasterizer(x) (0x88 bytes, class operator new throws bad_alloc); NullRasterizer ctor inline.
 namespace std {
 class exception {

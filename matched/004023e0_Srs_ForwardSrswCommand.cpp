@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Steps in when a library is loaded at its first use: loads libraries named "srs_..." from the folder of the game in their "srsw_..." version.
+// NAME: DelayLoad_RedirectLibrary
 typedef unsigned int size_t;
 typedef unsigned int rsize_t;
 typedef int errno_t;

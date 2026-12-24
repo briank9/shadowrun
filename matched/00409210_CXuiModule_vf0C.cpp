@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the canvas in the size of the picture on which all menus lie.
+// NAME: CXuiModule::CreateMainCanvas
 // XUI SDK CXuiModule::CreateMainCanvas shape: back buffer size -> canvas -> SetBounds
 typedef long HRESULT;
 typedef unsigned int UINT;

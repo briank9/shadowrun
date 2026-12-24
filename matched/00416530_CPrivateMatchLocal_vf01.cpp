@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00409ff0
+// DOES: [Menus] Passes each menu message for the private match page for play on this machine on to the function that handles it.
+// NAME: CPrivateMatchLocal::HandleMessage
 // CPrivateMatchLocal::vf01: XUI message map (XUI_BEGIN_MSG_MAP ... XUI_END_MSG_MAP) chaining to the base lobby.
 typedef long HRESULT;
 typedef int BOOL;

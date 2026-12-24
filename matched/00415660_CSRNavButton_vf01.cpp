@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Menus] Passes each menu message for a menu button that opens another screen on to the function that handles it.
+// NAME: CSRNavButton::HandleMessage
 struct CSRBaseButton {
   virtual void vf0(void);
   virtual void vf1(void);

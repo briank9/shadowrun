@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts the sound "shell_test" of the menus when it is not playing yet.
+// NAME: Menu_StartShellSound
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

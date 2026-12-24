@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Switches the game between window and full screen and remembers place and size of the window.
+// NAME: Window_ToggleFullscreen
 #include <windows.h>
 
 struct Window {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the video settings page with all its fields empty.
+// NAME: CSettings_Video::CSettings_Video
 struct Pair {
     int x, y;
     Pair() : x(4), y(4) {}

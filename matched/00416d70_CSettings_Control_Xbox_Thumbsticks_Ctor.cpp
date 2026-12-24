@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00416ce0
+// DOES: [Menus] Creates the page for the sticks of the Xbox controller with all its fields empty.
+// NAME: CSettings_Control_Xbox_Thumbsticks::CSettings_Control_Xbox_Thumbsticks
 struct CXuiBase {
     void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;
     void* xboxPartyButton; void* xboxXButton; void* txtHelp; void* txtHelp1;

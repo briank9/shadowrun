@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to remove the page for the sticks of the Xbox controller.
+// NAME: CSettings_Control_Xbox_Thumbsticks::DestroyInstance
 // FUNCTION: 0x00416d30
 extern "C" void* g_singleton_416d30;
 extern "C" void* g_heap_416d30;

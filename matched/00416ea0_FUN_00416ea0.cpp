@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the training menu ("Start here") with all its fields empty.
+// NAME: CStartHere::CStartHere
 struct CXuiBase {
     void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;
     void* xboxPartyButton; void* xboxXButton; void* txtHelp; void* txtHelp1;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shuts the menu system down.
+// NAME: CXuiModule::Uninit
 void __stdcall Handle_ValidateAndFinalize(void*);
 void __stdcall Obj_ReleaseMembersAndFree(void*);
 void Xui_ShutdownAndUnregisterAll();

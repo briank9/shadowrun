@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gives up a counted reference to an object behind a handle; the object is destroyed with the last one.
+// NAME: HandleRef_Release_00402cf0
 struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };

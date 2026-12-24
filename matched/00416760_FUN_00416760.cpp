@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the private match page for the kind of connection with all its fields empty.
+// NAME: CPrivateMatch_ConnectionType::CPrivateMatch_ConnectionType
 struct CXuiBase {
     void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;
     void* xboxPartyButton; void* xboxXButton; void* txtHelp; void* txtHelp1;

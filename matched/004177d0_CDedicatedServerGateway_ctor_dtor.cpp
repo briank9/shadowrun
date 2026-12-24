@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes the welcome and password screen of a dedicated server and frees its texts.
+// NAME: CDedicatedServerGateway::~CDedicatedServerGateway
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_strHeap;                                 // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

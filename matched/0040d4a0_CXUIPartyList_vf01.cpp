@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for the list of party members on to the function that handles it.
+// NAME: CXUIPartyList::HandleMessage
 typedef long HRESULT;
 typedef int BOOL;
 struct XUIMessage {

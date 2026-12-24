@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the bug report screen with all its fields empty.
+// NAME: CBugReport::CBugReport
 struct Pair {
     int x, y;
     Pair() : x(4), y(4) {}

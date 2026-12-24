@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares menu message 0x7E5 with one on or off value.
+// NAME: XuiMessage_Init7E5
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

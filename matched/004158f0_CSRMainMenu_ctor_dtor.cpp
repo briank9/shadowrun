@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the main menu with all its fields empty.
+// NAME: CSRMainMenu::CSRMainMenu
 struct CXuiBase {
     void* controls[8];
     CXuiBase() {

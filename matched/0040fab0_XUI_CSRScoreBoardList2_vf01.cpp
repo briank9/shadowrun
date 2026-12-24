@@ -1,5 +1,7 @@
 // STATUS: MATCH 0040fab0
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Scoreboard] Passes each menu message for the second list of the scoreboard on to the function that handles it.
+// NAME: XUI::CSRScoreBoardList2::HandleMessage
 // BATCH: fresh_0435
 // FUNCTION: 0040fab0
 struct Msg_0040fab0 {

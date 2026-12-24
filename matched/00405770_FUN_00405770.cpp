@@ -1,5 +1,7 @@
 // STATUS: MATCH (natural source: deletes a context of four resources, releasing each one that is set (was modelled as a virtual destructor))
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Entry of the simulation threads: gives the thread its own data records, runs its work and frees them.
+// NAME: SimulationThread_Entry
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

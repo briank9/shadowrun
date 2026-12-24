@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Entry of the decal thread: sets up its data record and the memory for the physics, then runs its work.
+// NAME: DecalThread_Entry
 // Thread entry: per-thread context in TLS, Havok thread memory init around the task.
 #include <new>
 

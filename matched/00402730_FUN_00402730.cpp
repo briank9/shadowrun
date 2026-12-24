@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a 4x4 matrix to "no change" (identity).
+// NAME: Matrix4_SetIdentity_00402730
 extern float g_mat4_zero;
 
 struct Mat4I {

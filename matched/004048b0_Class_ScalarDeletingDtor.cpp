@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees the four data objects of a simulation thread and, when asked, the record that holds them.
+// NAME: SimulationThreadData_Delete
 struct Object {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();

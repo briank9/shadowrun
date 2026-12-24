@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Gives a scene object a new placement and marks it as moved.
+// NAME: SceneNode_SetTransform
 struct Matrix34 {
     float m[12];
 };

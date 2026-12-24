@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Passes each menu message for the smartlink display on to the function that handles it.
+// NAME: CSRSmartlinkHUD::HandleMessage
 // CSRLogo::vf01: XUI message map (XUI_BEGIN_MSG_MAP ... XUI_END_MSG_MAP) dispatching to virtual handlers.
 typedef long HRESULT;
 typedef int BOOL;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates the error object "logic_error" as a copy of another one.
+// NAME: std::logic_error::logic_error_Copy
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

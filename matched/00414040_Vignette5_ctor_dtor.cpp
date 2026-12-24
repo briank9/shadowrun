@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to remove the picture story before training chapter 5.
+// NAME: Vignette5::DestroyInstance
 // Vignette1::ctor_dtor (00413f40): destroy helper: non-virtual dtor call + UI-heap free when non-null; returns 0.
 extern void* g_uiHeap;                                 // DAT_011e18b8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

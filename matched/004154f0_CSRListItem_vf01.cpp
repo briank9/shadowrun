@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for an entry of a menu list on to the function that handles it.
+// NAME: CSRListItem::HandleMessage
 struct Message {
     int reserved, type;
     int payload[2];

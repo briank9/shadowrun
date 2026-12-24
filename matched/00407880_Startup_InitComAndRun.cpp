@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Start of the program: runs the game and afterwards starts an installer or the Windows Media Center when asked.
+// NAME: WinMain
 typedef void* HINSTANCE;
 typedef char* LPSTR;
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void*);

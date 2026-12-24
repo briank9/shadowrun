@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the empty screen with all its fields empty.
+// NAME: CSRNullScreen::CSRNullScreen
 extern "C" char VT_00415b70[];
 struct C_00415b70;
 extern C_00415b70* g_self_00415b70;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Destroys a "logic_error" object and, when asked, frees its memory.
+// NAME: std::logic_error::DeletingDestructor
 extern char LogicError_vftable[];
 extern int g_logicErrorTag;
 void __stdcall Mem_FreeOrRelease(void* p, int tag);

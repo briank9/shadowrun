@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes the list of dedicated servers and frees its texts.
+// NAME: CDedicatedServerBrowser::~CDedicatedServerBrowser
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();

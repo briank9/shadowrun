@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Reacts to the start button on the logo screen: goes on for a signed-in user, else asks him to sign in.
+// NAME: LogoScreen_OnStart
 void Net_Lock();            // 0x631550
 void Net_Unlock();          // 0x631560
 

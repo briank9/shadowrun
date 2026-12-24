@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for a menu field with a value to step through on to the function that handles it.
+// NAME: CXUIBaseSpinner::HandleMessage
 struct Event {
     int pad, type, handled, reserved;
     void* data;

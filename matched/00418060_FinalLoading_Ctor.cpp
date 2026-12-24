@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the last loading screen before a match with all its fields empty.
+// NAME: FinalLoading::FinalLoading
 struct Control { int id; Control() : id(0) {} };
 struct BaseSettings {
     virtual void refresh();

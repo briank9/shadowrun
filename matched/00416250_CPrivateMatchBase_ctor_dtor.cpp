@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the common part of the private match pages with all its fields empty.
+// NAME: CPrivateMatchBase::CPrivateMatchBase
 struct Z8 { int a[8]; Z8() { a[0]=0; a[1]=0; a[2]=0; a[3]=0; a[4]=0; a[5]=0; a[6]=0; a[7]=0; } };
 struct Pair { int a, b; Pair() : a(4), b(4) {} };
 struct Scene {

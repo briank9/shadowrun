@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Appends text to a shared wide text.
+// NAME: SharedWString_Append
 extern "C" {
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

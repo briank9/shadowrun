@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes over display options, such as wide screen, and creates the drawing surfaces in the size of the picture.
+// NAME: Display_ApplyOptions
 struct Scene;
 struct Methods {
     void* pad[10];

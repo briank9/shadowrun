@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Draws the menus: starts the picture, lets all menu objects draw themselves and shows the result.
+// NAME: CXuiModule::Render
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

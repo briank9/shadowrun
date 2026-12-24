@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the list of dedicated servers with all its fields empty.
+// NAME: CDedicatedServerBrowser::CDedicatedServerBrowser
 // CDedicatedServerBrowser ctor: inlined CXUIBaseScene ctor. The 8 XUI pointers live in a NON-polymorphic
 // base (at +4, vptr added by the polymorphic derived class); its own ctor zeroes them.
 struct CXuiBase {

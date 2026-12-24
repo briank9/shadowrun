@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: _ReadWriteBarrier emits no code, it only keeps the vtable store before the store of f24
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Menus] Creates the welcome and password screen of a dedicated server with all its fields empty.
+// NAME: CDedicatedServerGateway::CDedicatedServerGateway
 #include <string.h>
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

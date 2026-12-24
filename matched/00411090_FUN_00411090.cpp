@@ -1,5 +1,7 @@
 // STATUS: MATCH (2-arg GameAlloc::allocate overload)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates memory for a number of 12-byte records; throws an error when memory runs out.
+// NAME: Record12_Allocate_00411090
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

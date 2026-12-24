@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the bot settings screen with all its fields empty.
+// NAME: CBots::CBots
 struct Pair {
     int x, y;
     Pair() : x(4), y(4) {}

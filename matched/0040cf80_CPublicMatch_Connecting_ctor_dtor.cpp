@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes the screen shown while a public match is searched and, when asked, frees its memory.
+// NAME: CPublicMatch_Connecting::DeletingDestructor
 // FUNCTION: 0040cf80 ??_GCPrivateMatch_Setup_Advanced@@UAEPAXI@Z
 
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a "length_error" object and, when asked, frees its memory.
+// NAME: std::length_error::DeletingDestructor
 // FUNCTION: 0x00412490
 struct __declspec(dllimport) MyStr {
     char pad[0x1c];

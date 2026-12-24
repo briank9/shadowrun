@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Menus] Closes the private match page for a local network and, when asked, frees its memory.
+// NAME: CPrivateMatchSysLink::DeletingDestructor
 // Ported from sister 0040aa90 (CPrivateMatchBase deleting dtor): derived dtor clears the global, then the base
 // dtor is inlined (base vptr store + Registry_MarkEntryLocked); the derived vptr store is dead and dropped.
 extern "C" void __stdcall Registry_MarkEntryLocked(void* scene, int id) throw();

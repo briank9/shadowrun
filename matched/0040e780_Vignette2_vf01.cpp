@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for the picture story before training chapter 2 on to the function that handles it.
+// NAME: Vignette2::HandleMessage
 // CSRLogo::vf01: XUI message map (XUI_BEGIN_MSG_MAP ... XUI_END_MSG_MAP) dispatching to virtual handlers.
 typedef long HRESULT;
 typedef int BOOL;

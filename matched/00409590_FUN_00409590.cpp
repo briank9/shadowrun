@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the empty member list of the party screen with 16 places.
+// NAME: PartyMemberList_Construct
 // Ctor: count = 12 at +0; then 16 elements (0x50 bytes each, from +0x43a8) set to { +0x48 = 0, +0x4c = 0x80000000,
 // +4 byte = 0, vptr = g_vt }, the vptr store last in each element.
 extern void* g_vt_409590[];

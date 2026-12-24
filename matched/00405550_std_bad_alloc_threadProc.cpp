@@ -1,5 +1,7 @@
 // STATUS: MATCH 00405550
 // FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
+// DOES: [Core] Runs the work of a thread with its own data record, which is destroyed at the end.
+// NAME: Thread_RunWithContext_Simulation
 // BATCH: fresh_0435
 // FUNCTION: 00405550
 #include <new>

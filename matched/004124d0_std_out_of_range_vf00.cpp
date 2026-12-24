@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys an "out_of_range" object and, when asked, frees its memory.
+// NAME: std::out_of_range::DeletingDestructor
 // FUNCTION: 0x004124d0
 struct __declspec(dllimport) MyStr {
     char pad[0x1c];

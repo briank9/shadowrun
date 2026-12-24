@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for the screen to vote a player out on to the function that handles it.
+// NAME: VoteKickScene::HandleMessage
 // CSRLogo::vf01: XUI message map (XUI_BEGIN_MSG_MAP ... XUI_END_MSG_MAP) dispatching to virtual handlers.
 typedef long HRESULT;
 typedef int BOOL;

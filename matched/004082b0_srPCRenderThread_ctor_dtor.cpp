@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the thread that draws the game on the PC, with a picture of 1280 x 720.
+// NAME: srPCRenderThread::srPCRenderThread
 struct TriggeredThread {
     TriggeredThread();
     virtual void Tick();

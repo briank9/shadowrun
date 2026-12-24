@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Reads a number from the registry; when it is not there yet, the given number is stored.
+// NAME: Registry_ReadOrWriteInt
 #include <stdlib.h>
 
 struct Registry {

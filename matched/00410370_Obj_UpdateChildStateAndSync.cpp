@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives the input focus to the present screen when no object in it has it, and sets the screen up again.
+// NAME: CXUISceneManager_FocusCurrentScene
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

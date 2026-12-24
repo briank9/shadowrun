@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Works out the matrix with which a camera covers a given part of the picture.
+// NAME: Camera_UpdateScreenRectMatrix
 struct __declspec(align(16)) Matrix4 {
     float m[4][4];
     Matrix4() {}

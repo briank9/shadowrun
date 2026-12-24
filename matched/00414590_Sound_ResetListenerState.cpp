@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares a match without bots: number and race of the bots 0 for both teams, skill as in the profile.
+// NAME: BotSettings_SetNoBots
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

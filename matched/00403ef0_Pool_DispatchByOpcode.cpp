@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 556, TSV 70)
+// DOES: [Network] Takes the reports of the network library: writes them into the log or notes a case of cheating.
+// NAME: NetLibrary_OnReport
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

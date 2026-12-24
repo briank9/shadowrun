@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Work of the thread that draws the game on the PC: creates the window and the graphics device, then handles window messages and draws.
+// NAME: srPCRenderThread::Run
 #include <string.h>
 #pragma intrinsic(memset)
 typedef void* Handle;

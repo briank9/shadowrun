@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Sets a record with several short texts and numbers to empty.
+// NAME: TextRecord_Clear_00403390
 struct S {
     char pad_0[0x100];
     int f_100;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the screen shown while a public match is searched with all its fields empty.
+// NAME: CPublicMatch_Connecting::CPublicMatch_Connecting
 struct Big68 {
     Big68() throw();
     int d[(0x35124 - 0x68) / 4];

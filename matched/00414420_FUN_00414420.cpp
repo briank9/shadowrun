@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Probably: shows notice 0x39 in the main menu when no controller answers, unless the profile switched such notices off.
+// NAME: Menu_CheckControllerNotice
 struct Cls { char IsLastEqualsGlobal(); };          // 0x734be0
 extern Cls* g_cls;                                   // 0x194352c
 extern int g_mode;                                   // 0x109ac44

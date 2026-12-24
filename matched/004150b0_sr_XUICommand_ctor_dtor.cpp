@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the command to show an alert as a copy of another one.
+// NAME: sr::XUIAlertCommand::XUIAlertCommand_Copy
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
 struct RefStr {
