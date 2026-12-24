@@ -2,7 +2,7 @@
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Updates the broad phase boxes of moving bodies, swept along their motion for this step, and adds or removes the collision pairs that start or stop touching.
 // NAME: hkMultiThreadedSimulation::broadPhaseUpdate (inferred from its callers and the Havok 5.1 headers)
-// INLINE ASM: Havok timer (rdtsc time stamp in TimerBegin and TimerListBegin)
+// Havok timer (rdtsc time stamp in TimerBegin and TimerListBegin)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
@@ -21,7 +21,13 @@ __forceinline void TimerBegin(const char* n) {
     if (h < (TimerCommand*)s.end) {
         h->name = n;
         unsigned lo;
-        __asm { __asm rdtsc __asm mov lo, eax }
+        
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [lo], eax
+        }
+       
         h->time = lo;
         s.cur = (char*)(h + 1);
     }
@@ -33,7 +39,13 @@ __forceinline void TimerListBegin(const char* n, const char* first) {
         h->name = n;
         h->first = first;
         unsigned lo;
-        __asm { __asm rdtsc __asm mov lo, eax }
+        
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [lo], eax
+        }
+       
         h->time = lo;
         s.cur = (char*)(h + 1);
     }

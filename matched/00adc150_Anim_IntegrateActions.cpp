@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // NAME: Island_RunActionsAndSolve (physics job, not animation)
 // DOES: [Physics] Worker job that starts the solving step for one group of touching objects: runs its actions, decides whether the group should be split, then solves it at once when it is small or cuts it into jobs for several threads.
-// INLINE ASM: Havok timer (rdtsc time stamp in TimerCommand::setTime)
+// Havok timer (rdtsc time stamp in TimerCommand::setTime)
 // FLAGS: /O2 /Gy /EHsc
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
@@ -9,7 +9,13 @@ extern unsigned long g_tlsMonitorStream;
 struct TimerCommand {
     const char* name;
     unsigned time;
-    __forceinline void setTime() { unsigned lo; __asm { __asm rdtsc __asm mov lo, eax } time = lo; }
+    __forceinline void setTime() { unsigned lo; 
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [lo], eax
+        }
+        time = lo; }
 };
 struct TimerCommand2 : TimerCommand {
     int pad;
