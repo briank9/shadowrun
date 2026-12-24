@@ -1,0 +1,1 @@
+00a06770	100.0	-	7	/O2 /Gy /arch:SSE	improved from 7.1%: MATCH; /arch:SSE instead of SSE2, inline ramp and filter setup, cases 6 and 8 (138 variants)

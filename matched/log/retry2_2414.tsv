@@ -1,0 +1,1 @@
+009cf860	44.2	-	-	/O2 /Gy	improved from 9.4%: x87 setup part matches except xmm numbers (float pair structs by value, no /arch); left: in the loop the original spills the products of channels 1, 3 and 5 (about 707 variants)

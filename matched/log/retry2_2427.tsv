@@ -1,0 +1,1 @@
+009b7e20	85.8	-	8	/O2 /Gy	improved from 21.1%: smart pointer and list helpers inline, volatile reads of spList.p (NOTE), same length; left: place of the res = 3 block, two tests on memory instead of a register (527 variants)

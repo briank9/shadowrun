@@ -1,102 +1,131 @@
-// STATUS: 8.9% Wwise cl 13.10 NOFILE; SSE 6-channel interleave with struct copy (3 compiled variants)
-// FUNCTION: 009d0190
+// STATUS: 54.2% setup matches; in the loop the original keeps the products of channels 1, 3 and 5 on the stack, ours in xmm registers (same as 009cf860)
+// DOES: [Audio] Interleaves a six-channel sound buffer four samples at a time while each channel's volume slides to its target; reads the volumes and buffers itself.
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy
 
 #include <xmmintrin.h>
 
-struct RampSrc {
-    float* pBuf;          // +0x00
-    unsigned char pad[0x1c];
-    char curveData[4];    // +0x20
+extern float g_tmpVec[4]; // 0x0195b410
+
+struct Ramp { float v; float d; };
+struct RampSet {
+    Ramp r[6];
+    void Compute(void* pVolumes, float fScale);   // 0x9cf390
+};
+struct MixBlock { float* pData; unsigned char pad04[0x1c]; float f20; };
+struct OutHolder { float* pOut; };
+
+struct SixChannelInterleave {
+    OutHolder* m_pOut;             // +0x00
+    unsigned short m_numFrames;    // +0x04
+    __forceinline void Process(float* pIn, float* pOut, RampSet rs);
+    void Execute(MixBlock* pBlock);
 };
 
-struct OutHolder {
-    float* pOut;
-};
+__forceinline void SixChannelInterleave::Process(float* pIn, float* pOut, RampSet rs) {
+#define RR(i) rs.r[i]
 
-struct SixChanParams {
-    float v[12];
-    void ComputeDeltas(void* pCurve, float fScale);
-};
+    float e0 = RR(0).v + RR(0).d;
+    g_tmpVec[0] = RR(0).v;
+    g_tmpVec[1] = RR(0).v;
+    g_tmpVec[2] = e0;
+    g_tmpVec[3] = e0;
+    __m128 mGain0 = _mm_load_ps(g_tmpVec);
+    float e1 = RR(1).v + RR(1).d;
+    g_tmpVec[0] = RR(1).v;
+    g_tmpVec[1] = RR(1).v;
+    g_tmpVec[2] = e1;
+    g_tmpVec[3] = e1;
+    __m128 mGain1 = _mm_load_ps(g_tmpVec);
+    float e2 = RR(2).v + RR(2).d;
+    g_tmpVec[0] = RR(2).v;
+    g_tmpVec[1] = RR(2).v;
+    g_tmpVec[2] = e2;
+    g_tmpVec[3] = e2;
+    __m128 mGain2 = _mm_load_ps(g_tmpVec);
+    float e3 = RR(3).v + RR(3).d;
+    g_tmpVec[0] = RR(3).v;
+    g_tmpVec[1] = RR(3).v;
+    g_tmpVec[2] = e3;
+    g_tmpVec[3] = e3;
+    __m128 mGain3 = _mm_load_ps(g_tmpVec);
+    float e4 = RR(4).v + RR(4).d;
+    g_tmpVec[0] = RR(4).v;
+    g_tmpVec[1] = RR(4).v;
+    g_tmpVec[2] = e4;
+    g_tmpVec[3] = e4;
+    __m128 mGain4 = _mm_load_ps(g_tmpVec);
+    float e5 = RR(5).v + RR(5).d;
+    g_tmpVec[0] = RR(5).v;
+    g_tmpVec[1] = RR(5).v;
+    g_tmpVec[2] = e5;
+    g_tmpVec[3] = e5;
+    __m128 mGain5 = _mm_load_ps(g_tmpVec);
+    float t;
+    t = RR(0).d + RR(0).d;
+    __m128 mInc0 = _mm_load_ps1(&t);
+    t = RR(1).d + RR(1).d;
+    __m128 mInc1 = _mm_load_ps1(&t);
+    t = RR(2).d + RR(2).d;
+    __m128 mInc2 = _mm_load_ps1(&t);
+    t = RR(3).d + RR(3).d;
+    __m128 mInc3 = _mm_load_ps1(&t);
+    t = RR(4).d + RR(4).d;
+    __m128 mInc4 = _mm_load_ps1(&t);
+    t = RR(5).d + RR(5).d;
+    __m128 mInc5 = _mm_load_ps1(&t);
 
-struct SixChanKernel {
-    OutHolder* m_pOut;    // +0x00
-    unsigned short m_uSamples; // +0x04
+    unsigned int n = m_numFrames;
+    float* p1 = pIn + n;
+    float* p2 = p1 + n;
+    float* p3 = p2 + n;
+    float* p4 = p3 + n;
+    float* p5 = p4 + n;
+    unsigned int iters = n >> 2;
+    for (unsigned int i = 0; i < iters; ++i) {
+        __m128 s0 = _mm_mul_ps(_mm_load_ps(pIn), mGain0);
+        mGain0 = _mm_add_ps(mGain0, mInc0);
+        pIn += 4;
+        __m128 s1 = _mm_mul_ps(_mm_load_ps(p1), mGain1);
+        mGain1 = _mm_add_ps(mGain1, mInc1);
+        p1 += 4;
+        __m128 s2 = _mm_mul_ps(_mm_load_ps(p2), mGain2);
+        mGain2 = _mm_add_ps(mGain2, mInc2);
+        p2 += 4;
+        __m128 s3 = _mm_mul_ps(_mm_load_ps(p3), mGain3);
+        mGain3 = _mm_add_ps(mGain3, mInc3);
+        p3 += 4;
+        __m128 s4 = _mm_mul_ps(_mm_load_ps(p4), mGain4);
+        mGain4 = _mm_add_ps(mGain4, mInc4);
+        p4 += 4;
+        __m128 s5 = _mm_mul_ps(_mm_load_ps(p5), mGain5);
+        mGain5 = _mm_add_ps(mGain5, mInc5);
+        p5 += 4;
 
-    void Execute(RampSrc* pSrc);
-};
+        __m128 c0 = _mm_shuffle_ps(s4, s5, 0x44);
+        __m128 a0 = _mm_shuffle_ps(s0, s1, 0x44);
+        __m128 a1 = _mm_shuffle_ps(s0, s1, 0xee);
+        __m128 b1 = _mm_shuffle_ps(s2, s3, 0xee);
+        __m128 b0 = _mm_shuffle_ps(s2, s3, 0x44);
+        __m128 c1 = _mm_shuffle_ps(s4, s5, 0xee);
+        _mm_store_ps(pOut, _mm_shuffle_ps(a0, b0, 0x88));
+        pOut += 4;
+        _mm_store_ps(pOut, _mm_shuffle_ps(c0, a0, 0xd8));
+        pOut += 4;
+        _mm_store_ps(pOut, _mm_shuffle_ps(b0, c0, 0xdd));
+        pOut += 4;
+        _mm_store_ps(pOut, _mm_shuffle_ps(a1, b1, 0x88));
+        pOut += 4;
+        _mm_store_ps(pOut, _mm_shuffle_ps(c1, a1, 0xd8));
+        pOut += 4;
+        _mm_store_ps(pOut, _mm_shuffle_ps(b1, c1, 0xdd));
+        pOut += 4;
+    }
+}
 
 // FUNCTION: 009d0190
-void SixChanKernel::Execute(RampSrc* pSrc)
-{
-    SixChanParams params;
-    params.ComputeDeltas(pSrc->curveData, 1.0f / 512.0f);
-
-    float* pIn0 = pSrc->pBuf;
-    SixChanParams p = params;
-
-    float* pOut = m_pOut->pOut;
-
-    __m128 vCur0 = _mm_set_ps(p.v[0] + p.v[1], p.v[0] + p.v[1], p.v[0], p.v[0]);
-    __m128 vCur1 = _mm_set_ps(p.v[2] + p.v[3], p.v[2] + p.v[3], p.v[2], p.v[2]);
-    __m128 vCur2 = _mm_set_ps(p.v[4] + p.v[5], p.v[4] + p.v[5], p.v[4], p.v[4]);
-    __m128 vCur3 = _mm_set_ps(p.v[6] + p.v[7], p.v[6] + p.v[7], p.v[6], p.v[6]);
-    __m128 vCur4 = _mm_set_ps(p.v[8] + p.v[9], p.v[8] + p.v[9], p.v[8], p.v[8]);
-    __m128 vCur5 = _mm_set_ps(p.v[10] + p.v[11], p.v[10] + p.v[11], p.v[10], p.v[10]);
-
-    __m128 vStep0 = _mm_set1_ps(p.v[1] + p.v[1]);
-    __m128 vStep1 = _mm_set1_ps(p.v[3] + p.v[3]);
-    __m128 vStep2 = _mm_set1_ps(p.v[5] + p.v[5]);
-    __m128 vStep3 = _mm_set1_ps(p.v[7] + p.v[7]);
-    __m128 vStep4 = _mm_set1_ps(p.v[9] + p.v[9]);
-    __m128 vStep5 = _mm_set1_ps(p.v[11] + p.v[11]);
-
-    unsigned int uStride = m_uSamples;
-    float* pIn1 = pIn0 + uStride;
-    float* pIn2 = pIn1 + uStride;
-    float* pIn3 = pIn2 + uStride;
-    float* pIn4 = pIn3 + uStride;
-    float* pIn5 = pIn4 + uStride;
-    unsigned int uChunks = uStride >> 2;
-
-    if (uChunks > 0) {
-        do {
-            __m128 s0 = _mm_mul_ps(_mm_load_ps(pIn0), vCur0);
-            vCur0 = _mm_add_ps(vCur0, vStep0);
-            __m128 s1 = _mm_mul_ps(_mm_load_ps(pIn1), vCur1);
-            vCur1 = _mm_add_ps(vCur1, vStep1);
-            __m128 s2 = _mm_mul_ps(_mm_load_ps(pIn2), vCur2);
-            vCur2 = _mm_add_ps(vCur2, vStep2);
-            __m128 s3 = _mm_mul_ps(_mm_load_ps(pIn3), vCur3);
-            vCur3 = _mm_add_ps(vCur3, vStep3);
-            __m128 s4 = _mm_mul_ps(_mm_load_ps(pIn4), vCur4);
-            vCur4 = _mm_add_ps(vCur4, vStep4);
-            __m128 s5 = _mm_mul_ps(_mm_load_ps(pIn5), vCur5);
-            vCur5 = _mm_add_ps(vCur5, vStep5);
-
-            __m128 t01l = _mm_shuffle_ps(s0, s1, _MM_SHUFFLE(1, 0, 1, 0));
-            __m128 t01h = _mm_shuffle_ps(s0, s1, _MM_SHUFFLE(3, 2, 3, 2));
-            __m128 t23l = _mm_shuffle_ps(s2, s3, _MM_SHUFFLE(1, 0, 1, 0));
-            __m128 t23h = _mm_shuffle_ps(s2, s3, _MM_SHUFFLE(3, 2, 3, 2));
-            __m128 t45l = _mm_shuffle_ps(s4, s5, _MM_SHUFFLE(1, 0, 1, 0));
-            __m128 t45h = _mm_shuffle_ps(s4, s5, _MM_SHUFFLE(3, 2, 3, 2));
-
-            _mm_store_ps(pOut + 0, _mm_shuffle_ps(t01l, t23l, _MM_SHUFFLE(2, 0, 2, 0)));
-            _mm_store_ps(pOut + 4, _mm_shuffle_ps(t45l, t01l, _MM_SHUFFLE(3, 1, 2, 0)));
-            _mm_store_ps(pOut + 8, _mm_shuffle_ps(t23l, t45l, _MM_SHUFFLE(3, 1, 3, 1)));
-            _mm_store_ps(pOut + 12, _mm_shuffle_ps(t01h, t23h, _MM_SHUFFLE(2, 0, 2, 0)));
-            _mm_store_ps(pOut + 16, _mm_shuffle_ps(t45h, t01h, _MM_SHUFFLE(3, 1, 2, 0)));
-            _mm_store_ps(pOut + 20, _mm_shuffle_ps(t23h, t45h, _MM_SHUFFLE(3, 1, 3, 1)));
-
-            pIn0 += 4;
-            pIn1 += 4;
-            pIn2 += 4;
-            pIn3 += 4;
-            pIn4 += 4;
-            pIn5 += 4;
-            pOut += 24;
-            --uChunks;
-        } while (uChunks != 0);
-    }
+void SixChannelInterleave::Execute(MixBlock* pBlock) {
+    RampSet ramps;
+    ramps.Compute(&pBlock->f20, 0.001953125f);
+    Process(pBlock->pData, m_pOut->pOut, ramps);
 }

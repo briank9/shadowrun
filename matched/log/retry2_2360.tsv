@@ -1,0 +1,1 @@
+009a1160	98.5	-	7	/O2 /Gy	improved from 79.9%: hash list Begin written on a separate iterator that is copied, table at index 0 of m_table; left: frame 0x10 instead of 0x18 (596 variants)

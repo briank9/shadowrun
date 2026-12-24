@@ -1,4 +1,5 @@
-// STATUS: 54%
+// STATUS: 54.5% all blocks right; the original keeps the loop test at the top and does not merge the six results (mov esi,eax; jmp top); out pointer is loaded before the header is cleared
+// DOES: [Audio] Loads one sound bank: refuses a bank that is already loaded, opens it from memory, a file id or a prepared buffer, reads its header, hands every chunk to its reader and posts the result to the monitor.
 // FUNCTION: 0x00999680
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -124,62 +125,31 @@ AkInt32 BankMgr::Audio_SubmitEventWithDedupe(
         LeaveCriticalSection(m_cs);
     }
 
+    BankEntry*& out = rpOut;
     BankHeader hdr = { 0 };
 
     if (res == 1) {
         res = LoadBankHeader(&hdr);
         if (res == 1) {
-            rpOut = new (g_BankPoolId) BankEntry(bankId, hdr.u0, p4);
-            if (!rpOut) {
+            out = new (g_BankPoolId) BankEntry(bankId, hdr.u0, p4);
+            if (!out) {
                 res = 2;
             }
-            while (res == 1) {
-                if (m_bStop) {
-                    res = 0x35;
-                    break;
-                }
-                ChunkHeader chunk;
-                AkUInt32 uRead = 0;
-                res = m_Reader.Read(&chunk, 8, &uRead);
-                if (res != 1) {
-                    break;
-                }
-                if (uRead != 8) {
-                    if (uRead != 0) {
-                        res = 7;
-                    }
-                    break;
-                }
-                switch (chunk.tag) {
-                case 0x41544144:
-                    res = ProcessDataChunk(chunk.size, rpOut, pData);
-                    break;
-                case 0x43524948:
-                    res = ProcessHircChunk(rpOut, bankId);
-                    break;
-                case 0x44495453:
-                    res = ProcessStidChunk(chunk.size, rpOut);
-                    break;
-                case 0x474d5453:
-                    res = ProcessStmgChunk(chunk.size, rpOut);
-                    break;
-                case 0x52505846:
-                    res = ProcessFxprChunk(chunk.size);
-                    break;
-                case 0x53564e45:
-                    res = ProcessEnvsChunk(chunk.size);
-                    break;
-                default:
-                    m_Reader.Skip(chunk.size, &uRead);
-                    if (uRead != chunk.size) {
-                        res = 7;
-                    }
-                    break;
-                }
-            }
-        }
-    }
-
+while (res == 1) { if (m_bStop) { res = 0x35; break; } ChunkHeader chunk; AkUInt32 uRead = 0; res = m_Reader.Read(&chunk, 8, &uRead);
+if (res == 1 && uRead != 8) { if (uRead == 0) break; res = 7; } if (res == 1) {
+switch (chunk.tag) {
+case 0x41544144: res = ProcessDataChunk(chunk.size, out, pData); break;
+case 0x43524948: res = ProcessHircChunk(out, bankId); break;
+case 0x44495453: res = ProcessStidChunk(chunk.size, out); break;
+case 0x474d5453: res = ProcessStmgChunk(chunk.size, out); break;
+case 0x52505846: res = ProcessFxprChunk(chunk.size); break;
+case 0x53564e45: res = ProcessEnvsChunk(chunk.size); break;
+default: m_Reader.Skip(chunk.size, &uRead); if (uRead != chunk.size) res = 7;
+break;
+}
+} }
+}
+}
 done:
     m_Reader.Close();
 

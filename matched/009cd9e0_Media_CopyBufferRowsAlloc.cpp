@@ -1,257 +1,229 @@
-// STATUS: PARTIAL (5.0%)
-// FUNCTION: 0x009cd9e0
+// STATUS: MATCH
+// FUNCTION: 009cd9e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /GF
-
+// DOES: [Audio] Joins the end of one playlist sound and the start of the next in one buffer, so that the sequence plays without a gap.
 #include <string.h>
+typedef unsigned int u32;
+typedef unsigned short u16;
 
 struct AkMarker {
-    unsigned int id;
-    unsigned int pad[4];
+    void* pCtx;
+    u32 pad[4];
+};
+
+struct PositionInfo {
+    u32 uSamplePos;   // 0x10
+    float fRate;      // 0x14
+    u32 uFileEnd;     // 0x18
+    u32 uSampleRate;  // 0x1c
 };
 
 struct AkAudioBuffer {
-    void* pData;
-    unsigned short uNumChannels;
-    unsigned short uValidFrames;
-    unsigned short uMaxFrames;
-    unsigned short uNumMarkers;
-    AkMarker* pMarkers;
-    int eState;
-    float fGain;
-    int uLastBuffer;
-    int bFlag;
-};
+    float* pData;
+    u16 uNumChannels;  // 0x04
+    u16 uValidFrames;  // 0x06
+    u16 uMaxFrames;    // 0x08
+    u16 uNumMarkers;   // 0x0a
+    AkMarker* pMarkers; // 0x0c
+    PositionInfo pos;  // 0x10
 
-struct AkMediaStream {
-    void** vtbl;
-    unsigned char pad04[0x08];
-    void* pCtx;
-
-    unsigned int GetChannelMask() {
-        typedef unsigned int (__fastcall *Fn)(void*, int);
-        return ((Fn)0x009bbc10)(pCtx, 0);
-    }
-    int GetState() {
-        typedef int (__fastcall *Fn)(AkMediaStream*, int);
-        return ((Fn)vtbl[7])(this, 0);
-    }
-    void SetFormat(void* fmt) {
-        typedef void (__fastcall *Fn)(void*, int, void*);
-        ((Fn)0x009bdaf0)(pCtx, 0, fmt);
-    }
-    void Release() {
-        typedef void (__fastcall *Fn)(AkMediaStream*, int);
-        ((Fn)0x009d3650)(this, 0);
+    __forceinline float* GetChannel(u32 i) { return pData + i * uMaxFrames; }
+    __forceinline void Clear() {
+        pData = 0;
+        uValidFrames = 0;
+        uMaxFrames = 0;
+        uNumMarkers = 0;
+        pMarkers = 0;
+        pos.uSamplePos = (u32)-1;
+        pos.fRate = 1.0f;
+        pos.uFileEnd = (u32)-1;
+        pos.uSampleRate = 1;
     }
 };
 
-struct AkStreamSlot {
-    AkMediaStream* pStream;
-    unsigned char pad04[0x0c];
-    void* pPlugin;
-
-    int GetBuffer(AkAudioBuffer* buf) {
-        typedef int (__fastcall *Fn)(void*, int, AkAudioBuffer*);
-        void** v = *(void***)pPlugin;
-        return ((Fn)v[1])(pPlugin, 0, buf);
-    }
-    void ReleaseBuffer(AkAudioBuffer* buf) {
-        typedef void (__fastcall *Fn)(void*, int, AkAudioBuffer*);
-        void** v = *(void***)pPlugin;
-        ((Fn)v[2])(pPlugin, 0, buf);
-    }
+struct SoundParams;
+struct SoundCtx {
+    char pad00[0x48];
+    u32 m_playingId; // 0x48
+    int GetLooping();                    // 0x009bbc10
+    int CopyParams(SoundParams* pOut);   // 0x009bdaf0
 };
 
-struct AkMediaQueue {
-    unsigned char pad00[0x0c];
-    AkStreamSlot slots[2];
-    unsigned char pad3c[0x04];
-    unsigned short uCount;
-    unsigned short uHead;
-    void* pAllocBuf;
-    unsigned char pad48[0x04];
-    unsigned char bStarved;
-    unsigned char pad4d[0x03];
-    unsigned int uCooldown;
-    unsigned char pad54[0x30];
-    unsigned char format[0x20];
+struct SourceNode {
+    int m_f04;
+    int m_f08;
+    SoundCtx* m_pCtx; // 0x0c
+    virtual void vf00();
+    virtual void vf04();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual int vf1c();
+    void UpdateBuffering(); // 0x009d3650
+    __forceinline SoundCtx* GetContext() { return m_pCtx; }
+};
 
-    void CloseSlot(AkStreamSlot* s, int flag) {
-        typedef void (__fastcall *Fn)(AkMediaQueue*, int, AkStreamSlot*, int);
-        ((Fn)0x009ccd10)(this, 0, s, flag);
-    }
-    int PrepareSlot(AkStreamSlot* s) {
-        typedef int (__fastcall *Fn)(AkMediaQueue*, int, AkStreamSlot*);
-        return ((Fn)0x009cd150)(this, 0, s);
-    }
-    void CopyMarkers(AkAudioBuffer* src, AkAudioBuffer* dst) {
-        typedef void (__fastcall *Fn)(AkMediaQueue*, int, AkAudioBuffer*, AkAudioBuffer*);
-        ((Fn)0x009ce650)(this, 0, src, dst);
-    }
-    void OnEndA() {
-        typedef void (__fastcall *Fn)(AkMediaQueue*, int);
-        ((Fn)0x009cc8c0)(this, 0);
-    }
-    void OnEndB() {
-        typedef void (__fastcall *Fn)(AkMediaQueue*, int);
-        ((Fn)0x009cc940)(this, 0);
-    }
+struct FilterNode {
+    virtual void vf00();
+    virtual int GetBuffer(AkAudioBuffer* p);
+    virtual void ReleaseBuffer(AkAudioBuffer* p);
+};
 
+struct SourceSlot {
+    SourceNode* pSource;
+    void* p1;
+    void* p2;
+    void* p3;
+    FilterNode* pLast;   // 0x10
+    u32 bReady : 1;      // 0x14
+    __forceinline void Clear() { pSource = 0; p1 = 0; p2 = 0; p3 = 0; pLast = 0; *(u32*)((char*)this + 0x14) = 0; }
+};
+
+struct PlayingTable {
+    int UpdatePosition(u32 id, const PositionInfo* pInfo, void* pOwner); // 0x0099a420
+};
+extern PlayingTable* g_pPlayingTable; // 0x0195ae58
+extern long g_DefaultPoolId;          // 0x01106f94
+
+namespace AK { namespace MemoryMgr { void* __cdecl Malloc(long pool, unsigned long size); } }
+void __cdecl Monitor_PostCode(u32 code);  // 0x0098e790
+void __cdecl Log_PostMonitorWideMsg(const wchar_t* a, const wchar_t* b); // 0x0098df10
+
+struct CombinerNode {
+    char pad00[0x0c];
+    SourceSlot m_slots[2];   // 0x0c
+    void* m_p3c;
+    u16 m_uCount;            // 0x40
+    u16 m_uHead;             // 0x42
+    float* m_pAllocBuf;      // 0x44
+    int m_n48;
+    bool m_bStarted;         // 0x4c
+    u32 m_uStarveCount;      // 0x50
+    char pad54[0x30];
+    char m_params[0x20];     // 0x84
+
+    int ReleaseSlot(SourceSlot* p, void* pArg);     // 0x009ccd10
+    int CreateNodes(SourceSlot* p);                 // 0x009cd150
+    void MergeMarkers(AkAudioBuffer* pSrc, AkAudioBuffer* pDst); // 0x009ce650
+    void ReleaseBuffers();                          // 0x009cc8c0
+    int StopAll();                                  // 0x009cc940
+    __forceinline void RemoveSource(SourceSlot* p) {
+        if (p) {
+            ReleaseSlot(p, 0);
+            memset(p, 0, sizeof(SourceSlot));
+            if (m_uCount > 0) --m_uCount;
+        }
+    }
     int Media_CopyBufferRowsAlloc(AkAudioBuffer* buf);
 };
 
-static inline void __cdecl LogError(unsigned int code) {
-    typedef void (__cdecl *Fn)(unsigned int);
-    ((Fn)0x0098e790)(code);
-}
+int CombinerNode::Media_CopyBufferRowsAlloc(AkAudioBuffer* buf) {
+    u16 maxFrames = buf->uMaxFrames;
+    SourceSlot* slot = &m_slots[m_uHead];
+    int result = slot->pLast->GetBuffer(buf);
 
-static inline void __cdecl LogAssert(const char* a, const char* b) {
-    typedef void (__cdecl *Fn)(const char*, const char*);
-    ((Fn)0x0098df10)(a, b);
-}
+    if (buf->pos.uSamplePos != (u32)-1)
+        g_pPlayingTable->UpdatePosition(slot->pSource->GetContext()->m_playingId, &buf->pos, this);
 
-static inline void* __cdecl AkMalloc(int pool, unsigned int size) {
-    typedef void* (__cdecl *Fn)(int, unsigned int);
-    return ((Fn)0x009d9090)(pool, size);
-}
-
-static inline void NotifyStream(void* mgr, unsigned int id, int* pState, AkMediaQueue* q) {
-    typedef void (__fastcall *Fn)(void*, int, unsigned int, int*, AkMediaQueue*);
-    ((Fn)0x0099a420)(mgr, 0, id, pState, q);
-}
-
-int AkMediaQueue::Media_CopyBufferRowsAlloc(AkAudioBuffer* buf) {
-    unsigned short maxFrames = buf->uMaxFrames;
-    AkStreamSlot* slot = &slots[uHead];
-    int res = slot->GetBuffer(buf);
-
-    if (buf->eState != -1) {
-        unsigned int id = *(unsigned int*)((char*)(*(void**)((char*)slot->pStream + 0x0c)) + 0x48);
-        NotifyStream(*(void**)0x0195ae58, id, &buf->eState, this);
-    }
-
-    if (res == 0x2e) {
-        if (bStarved && uCooldown == 0) {
-            LogError(0x3f8);
-            uCooldown = 0x14;
+    switch (result) {
+    case 0x2e:
+        if (m_bStarted && m_uStarveCount == 0) {
+            Monitor_PostCode(0x3f8);
+            m_uStarveCount = 0x14;
         }
-        return res;
-    }
-    if (res == 0x2d) {
-        if (uCooldown != 0) --uCooldown;
-        bStarved = 1;
-        return res;
-    }
-    if (res != 0x11) {
-        return res;
-    }
-
-    if (uCooldown != 0) --uCooldown;
-    bStarved = 1;
-    if (uCount <= 1) {
-        return res;
-    }
-
-    unsigned int allocBytes = (unsigned int)buf->uNumChannels * (unsigned int)maxFrames * 4;
-    void* mem = AkMalloc(*(int*)0x01106f94, allocBytes);
-    pAllocBuf = mem;
-    if (!mem) return 2;
-
-    AkAudioBuffer outBuf;
-    outBuf.pData = mem;
-    outBuf.uNumChannels = buf->uNumChannels;
-    outBuf.uValidFrames = buf->uValidFrames;
-    outBuf.uMaxFrames = maxFrames;
-    outBuf.uNumMarkers = buf->uNumMarkers;
-    outBuf.pMarkers = buf->pMarkers;
-    outBuf.eState = buf->eState;
-
-    for (unsigned int ch = 0; ch < outBuf.uNumChannels; ++ch) {
-        memcpy((float*)outBuf.pData + ch * outBuf.uMaxFrames,
-               (float*)buf->pData + ch * buf->uMaxFrames,
-               (unsigned int)buf->uValidFrames * 4);
-    }
-
-    slot->ReleaseBuffer(buf);
-    unsigned int chMask = slots[uHead].pStream->GetChannelMask();
-
-    CloseSlot(&slots[uHead], 0);
-    slots[uHead].pStream = 0;
-    slots[uHead].pPlugin = 0;
-    if (uCount > 0) --uCount;
-    uHead = (unsigned short)((uHead + 1) & 1);
-
-    int finalRes = 0x11;
-    while (outBuf.uValidFrames < maxFrames) {
-        AkStreamSlot* nextSlot = &slots[uHead];
-        AkMediaStream* nextStream = nextSlot->pStream;
-        if (!(((unsigned char*)nextSlot)[0x14] & 1)) {
-            int st = nextStream->GetState();
-            if (st == 1) {
-                if (PrepareSlot(nextSlot) != 1) return 2;
-            } else if (st == 0x3f) {
-                LogError(0x11);
-                finalRes = 0x2d;
-                break;
-            } else if (st == 2) {
-                return 2;
-            }
-        }
-
-        unsigned int nextMask = nextStream->GetChannelMask();
-        if (chMask != nextMask && (chMask == 1 || nextMask == 1)) {
-            LogAssert((const char*)0x00f65274, (const char*)0x00f65288);
-            finalRes = 0x11;
+        break;
+    case 0x2d:
+        if (m_uStarveCount) --m_uStarveCount;
+        m_bStarted = true;
+        break;
+    case 0x11: {
+        if (m_uStarveCount) --m_uStarveCount;
+        m_bStarted = true;
+        if (m_uCount <= 1)
             break;
-        }
+        m_pAllocBuf = (float*)AK::MemoryMgr::Malloc(g_DefaultPoolId, maxFrames * buf->uNumChannels * sizeof(float));
+        if (!m_pAllocBuf)
+            return 2;
+        AkAudioBuffer out;
+        out.pData = m_pAllocBuf;
+        out.uNumChannels = buf->uNumChannels;
+        out.uMaxFrames = maxFrames;
+        for (u32 i = 0; i < out.uNumChannels; ++i)
+            memcpy(out.GetChannel(i), buf->GetChannel(i), buf->uValidFrames * sizeof(float));
+        out.uValidFrames = buf->uValidFrames;
+        out.uNumMarkers = buf->uNumMarkers;
+        out.pMarkers = buf->pMarkers;
+        slot->pLast->ReleaseBuffer(buf);
 
-        AkAudioBuffer tmpBuf;
-        tmpBuf.pData = 0;
-        tmpBuf.uNumChannels = outBuf.uNumChannels;
-        tmpBuf.uValidFrames = 0;
-        tmpBuf.uMaxFrames = (unsigned short)(maxFrames - outBuf.uValidFrames);
-        nextStream->SetFormat(format);
+        do {
+            int loopA = m_slots[m_uHead].pSource->GetContext()->GetLooping();
+            RemoveSource(&m_slots[m_uHead]);
+            ++m_uHead;
+            if (m_uHead >= 2) m_uHead = 0;
 
-        int r2 = nextSlot->GetBuffer(&tmpBuf);
-        finalRes = r2;
-        if (r2 != 0x2d && r2 != 0x11) return 2;
+            if (out.uValidFrames == maxFrames) {
+                result = 0x2d;
+                break;
+            }
 
-        for (unsigned int ch = 0; ch < outBuf.uNumChannels; ++ch) {
-            memcpy((float*)outBuf.pData + ch * outBuf.uMaxFrames + outBuf.uValidFrames,
-                   (float*)tmpBuf.pData + ch * tmpBuf.uMaxFrames,
-                   (unsigned int)tmpBuf.uValidFrames * 4);
-        }
-        outBuf.uValidFrames += tmpBuf.uValidFrames;
+            SourceSlot* next = &m_slots[m_uHead];
+            SourceNode* pNext = next->pSource;
+            if (!next->bReady) {
+                int r = pNext->vf1c();
+                if (r == 1) {
+                    if (CreateNodes(next) != 1)
+                        return 2;
+                } else if (r == 0x3f) {
+                    Monitor_PostCode(0x11);
+                    result = 0x2d;
+                    break;
+                } else if (r == 2)
+                    return 2;
+            }
 
-        AkMediaStream* s0 = slots[uHead].pStream;
-        unsigned int mId = s0 ? *(unsigned int*)((char*)s0 + 0x0c) : 0;
-        for (unsigned int m = 0; m < outBuf.uNumMarkers; ++m) {
-            outBuf.pMarkers[m].id = mId;
-        }
+            int loopB = pNext->GetContext()->GetLooping();
+            if (loopA != loopB && (loopA == 1 || loopB == 1)) {
+                Log_PostMonitorWideMsg(L"Warning: ", L"Cannot make a 2D sound sample accurate with a 3D sound, skipping next item in playlist");
+                result = 0x11;
+                break;
+            }
 
-        CopyMarkers(&tmpBuf, &outBuf);
-        nextSlot->ReleaseBuffer(&tmpBuf);
-        nextStream->Release();
+            AkAudioBuffer tmp;
+            tmp.pData = 0;
+            tmp.uValidFrames = 0;
+            tmp.uNumChannels = out.uNumChannels;
+            tmp.uMaxFrames = maxFrames - buf->uValidFrames;
+            pNext->GetContext()->CopyParams((SoundParams*)m_params);
+            result = next->pLast->GetBuffer(&tmp);
+            if (result != 0x2d && result != 0x11)
+                return 2;
+            for (u32 j = 0; j < out.uNumChannels; ++j)
+                memcpy(out.GetChannel(j) + out.uValidFrames, tmp.GetChannel(j), tmp.uValidFrames * sizeof(float));
+            out.uValidFrames += tmp.uValidFrames;
 
-        if (r2 != 0x11 || uCount <= 1) break;
+            SourceSlot* cur = &m_slots[m_uHead];
+            void* pCtx = cur->pSource ? cur->pSource->m_pCtx : 0;
+            for (u32 k = 0; k < out.uNumMarkers; ++k)
+                out.pMarkers[k].pCtx = pCtx;
+            MergeMarkers(&tmp, &out);
+            next->pLast->ReleaseBuffer(&tmp);
+            pNext->UpdateBuffering();
+        } while (result == 0x11 && out.uValidFrames <= maxFrames && m_uCount > 1);
+
+        *buf = out;
+        if (result != 2)
+            break;
     }
-
-    *buf = outBuf;
-    if (finalRes == 2) {
-        buf->pData = 0;
-        buf->uValidFrames = 0;
-        buf->uMaxFrames = 0;
-        buf->uNumMarkers = 0;
-        buf->pMarkers = 0;
-        buf->eState = -1;
-        buf->fGain = 1.0f;
-        buf->uLastBuffer = -1;
-        buf->bFlag = 1;
-        finalRes = 0x2e;
-        OnEndA();
-        OnEndB();
-        LogError(0x3f7);
+    default:
+        buf->Clear();
+        result = 0x2e;
+        ReleaseBuffers();
+        StopAll();
+        Monitor_PostCode(0x3f7);
+        break;
     }
-    return finalRes;
+    return result;
 }
