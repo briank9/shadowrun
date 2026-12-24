@@ -1,0 +1,1 @@
+005e2930	99.6	900	4	default	unchanged: xmm4/xmm5 reload order after the operator= call in the else arm; tried 64 delta forms (component orders of the init and the in-loop update, const ref, temp copy, braced else), knobs (124 variants), 0-16 dummy refs/self-assigned locals at top and 1-8 loop-local refs: all identical or worse
