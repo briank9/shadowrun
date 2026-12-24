@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_ (x ? x : x) in the step to the next entry is a no-code knob: it keeps cl from sharing it + 1 with the erase; not proven to be in the original.
+// FILLER: J_ (x ? x : x) in the step to the next entry is a no-code knob: it keeps cl from sharing it + 1 with the erase; not proven to be in the original.
 // DOES: [Core] Removes every occurrence of an object from the pointer list of the global owner under its lock and frees the object.
 // FLAGS: /O2 /Gy /EHsc /MD
 // FUNCTION: 004f0280 ?RemoveAndFree@@YAXPAX@Z
@@ -18,7 +18,7 @@ void __cdecl RemoveAndFree(void* key) {
     List& v = g_owner->m_list;
     EnterCriticalSection(&g_lock);
     for (void** it = v.m_first; it != v.m_last;) {
-        void* p = *it; if (p == key) { it = v.erase(it); Mem_FreeOrRelease(p, g_heap); } else it = J_(it + 1);
+        void* p = *it; if (p == key) { it = v.erase(it); Mem_FreeOrRelease(p, g_heap); } else it = J_(it + 1); // FILLER: see the header
     }
     LeaveCriticalSection(&g_lock);
 }

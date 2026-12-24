@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] Reads the achievement list of the selected user into a newly allocated buffer, if that user slot is active.
-// NOTE: J_ (x ? x : x) on the active flag makes no code; it only fixes the register order after the test.
+// FILLER: J_ (x ? x : x) on the active flag makes no code; it only fixes the register order after the test.
 // FUNCTION: 00630400
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(HANDLE h);
@@ -46,7 +46,7 @@ struct XSession {
 void XSession::RebindHandle() {
     int i = idx;
     flag = 1;
-    if (J_(IsActive(i))) {
+    if (J_(IsActive(i))) { // FILLER: see the header
         SessEntry* const& e = &entries[i];
         unsigned long size = 0;
         XUID8 xuid = e->xuid;

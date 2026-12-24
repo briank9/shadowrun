@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knobs: J_() value join, and __assume(copy.s == cs) after Load, which tells the compiler that the string pointer did not change, so it stays in a register.
+// FILLER: no-code knobs: J_() value join, and __assume(copy.s == cs) after Load, which tells the compiler that the string pointer did not change, so it stays in a register.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

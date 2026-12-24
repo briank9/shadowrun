@@ -2,9 +2,9 @@
 // FLAGS: /O2 /Gy
 // NAME: hkSimplexSolverSolve
 // DOES: [Physics] Moves the character proxy through the time step, sliding it along the surfaces that it touches.
-// NOTE: __declspec(noalias) on examineActiveConstraints is a codegen knob: it probably stands for the body being visible in the original source file.
+// FILLER: __declspec(noalias) on examineActiveConstraints is a codegen knob: it probably stands for the body being visible in the original source file.
 // FUNCTION: 00c1ea40
-// NOTE: J_ (x ? x : x) emits no code, it only fixes the x87 operand order of two products.
+// FILLER: J_ (x ? x : x) emits no code, it only fixes the x87 operand order of two products.
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define HK_REAL_EPSILON 1.192092896e-07f

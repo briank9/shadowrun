@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the volatile store to field_1a8 and Tn(x) are no-code knobs (store order; the last argument in ebx); not from the original.
+// FILLER: the volatile store to field_1a8 and Tn(x) are no-code knobs (store order; the last argument in ebx); not from the original.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -95,5 +95,5 @@ void Obj::InitFromParams(Params* p, bool b, int c) {
   field_1ac = c;
   void* a = GetData(&sub_f4);
   void* d = GetData(&sub_114);
-  Finish(a, d, Tn(p->field_68));
+  Finish(a, d, Tn(p->field_68)); // FILLER: see the header
 }

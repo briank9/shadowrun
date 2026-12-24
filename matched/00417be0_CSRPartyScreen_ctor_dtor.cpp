@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FUNCTION: 00417be0
-// NOTE: a flag is also set in the base constructor and some fields are set through a local reference; both add no code, they only fix the store order.
+// FILLER: a flag is also set in the base constructor and some fields are set through a local reference; both add no code, they only fix the store order.
 extern void* g_vftable_Member;
 struct Pair {
     int x, y;

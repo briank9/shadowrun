@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of q (kept in esi)
+// FILLER: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of q (kept in esi)
 // FUNCTION: 00b84c52
 // FLAGS: /O1 /Oy- /Gy
 extern "C" void _ReadWriteBarrier();
@@ -18,7 +18,7 @@ long __stdcall Entry_LockedUpdateChecked(Entry* a, int b, int* out, unsigned opt
   *out = 0;
   o = opts & 1; hr = Path_JoinWideStrings(a, b, &p, &parent, &flag);
   if (hr < 0) return hr;
-  Entry* q = p; if ((int)(q) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); 
+  Entry* q = p; if ((int)(q) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();  // FILLER: see the header
   if (q->flags) return 0x80300025;
   EnterCriticalSection(&g_xuiLock);
   Entry* c = parent; q->flags |= 1; if (!c) c = q; hr = Xui_CreateAndStoreHandle(q, out, 0, !o, 1, c); q->flags &= ~1u;

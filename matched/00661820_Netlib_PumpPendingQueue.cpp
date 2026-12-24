@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: BAR((char)i) (a compiler barrier in both branches) emits no code, it only steers i into ebx; not from the original.
+// FILLER: BAR((char)i) (a compiler barrier in both branches) emits no code, it only steers i into ebx; not from the original.
 // The __restrict pointers of the two address copies fix the order of loads and stores (byte and qword are both read before the first store).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <string.h>
@@ -66,7 +66,7 @@ void Queue::Pump()
                     if (!best || e->time < best->time) best = e;
                     if (e->Equals(&a)) { cur = e; break; }
                 }
-                BAR((char)i)
+                BAR((char)i) // FILLER: see the header
                 if (cur == 0) {
                     if (count == 3) {
                         cur = best;

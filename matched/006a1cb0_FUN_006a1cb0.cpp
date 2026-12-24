@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-// NOTE: the use of buf[0] is a no-code knob that keeps an otherwise unused 400-byte local on the stack; the original use of it is unknown
+// FILLER: the use of buf[0] is a no-code knob that keeps an otherwise unused 400-byte local on the stack; the original use of it is unknown
 extern bool g_flagA;
 extern bool g_flagB;
 extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount();
@@ -17,6 +17,6 @@ void Obj::Update() {
     if (now - m_lastTick >= 0x1388) {
         m_lastTick = now;
         for (int i = 0; i < 7; i++) mgr->DoSlot(i + 0x400);
-        U(buf[0])
+        U(buf[0]) // FILLER: see the header
     }
 }

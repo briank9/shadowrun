@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [AI] Selects the next watchable entry after the current one, preferring one on the owner's team, stores its handle and moves the camera to it.
-// NOTE: switch (x != 0) instead of if is a no-code knob that keeps the null tests the compiler would drop.
+// FILLER: switch (x != 0) instead of if is a no-code knob that keeps the null tests the compiler would drop.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

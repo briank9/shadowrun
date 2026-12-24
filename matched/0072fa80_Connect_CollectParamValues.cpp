@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only raises the register priority of k.
+// FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only raises the register priority of k.
 // FUNCTION: 0072fa80
 // Connect_CollectParamValues: finds the slot of id, then resolves each key of that slot into its value list.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -41,7 +41,7 @@ ValList* Connect::CollectParamValues(int id) {
     r = &valLists[i];
     for (int j = 0; j < valLists[i].count; j++) {
       Key* k = keyLists[i].keys;
-      if ((int)(k) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+      if ((int)(k) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
       Obj* o = Lookup(Key(k[j].a, k[j].b));
       int* d = &valLists[i].vals[j];
       if (o) *d = o->value;

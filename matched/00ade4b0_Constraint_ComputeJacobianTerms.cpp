@@ -1,8 +1,8 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Handles the new contact points between two bodies: reports them to the game and sets up the bounce.
-// NOTE: J_(x) = x ? x : x emits no code; it only changes the x87 operand order
-// NOTE: padU (an unused reference) is a no-code knob for the x87 operand order.
+// FILLER: J_(x) = x ? x : x emits no code; it only changes the x87 operand order
+// FILLER: padU (an unused reference) is a no-code knob for the x87 operand order.
 extern const float g_unusedPad;
 __forceinline void padU() { const float& u = g_unusedPad; }
 typedef float hkReal;

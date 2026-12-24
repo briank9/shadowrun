@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Adds a sample for a resource: loads the resource, finds or creates the segment set with its key, wakes the object that belongs to it and pushes the sample into the ring buffer of the set.
-// NOTE: `if (lk == lk)` makes no code: the last return has to be nested one level deeper, so that the compiler calls the destructor of the log there and inlines it on the early return.
+// FILLER: `if (lk == lk)` makes no code: the last return has to be nested one level deeper, so that the compiler calls the destructor of the log there and inlines it on the early return.
 // FUNCTION: 008874a0
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

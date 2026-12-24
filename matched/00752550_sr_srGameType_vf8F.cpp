@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the index and the object pointer in registers.
+// FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the index and the object pointer in registers.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
@@ -22,8 +22,8 @@ struct srGameType {
 bool sr::srGameType::vf8F()
 {
     for (int k = 0; k < Count(); ++k) {
-        sr::Node* o = (sr::Node*)this->HandleTable_ResolveIndexed(k); sr::ListLike* list = &o->list; KEEP_USE(o)
-        int n = list->ReleaseInactiveNodes(); for (int i = 0; i < n; ++i) { KEEP_USE(i) if (list->GetNthValidEntry(i)[0x239] != 0) return true; }
+        sr::Node* o = (sr::Node*)this->HandleTable_ResolveIndexed(k); sr::ListLike* list = &o->list; KEEP_USE(o) // FILLER: see the header
+        int n = list->ReleaseInactiveNodes(); for (int i = 0; i < n; ++i) { KEEP_USE(i) if (list->GetNthValidEntry(i)[0x239] != 0) return true; } // FILLER: see the header
     }
     return false;
 }

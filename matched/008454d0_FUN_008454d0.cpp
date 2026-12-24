@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knob: PRI(x) is an if/else with _ReadWriteBarrier() in both arms, it only raises the register priority of x.
+// FILLER: no-code knob: PRI(x) is an if/else with _ReadWriteBarrier() in both arms, it only raises the register priority of x.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -12,4 +12,4 @@ __forceinline Clock& C() { return *g_clock; }
 struct Ref { void* p; __forceinline Ref() : p(0) {} __forceinline void Set(void* q) { p = q; } };
 struct S { void* a; Ref r; double t; S(void* a, Src* b); };
 // FUNCTION: 008454d0
-S::S(void* x, Src* b) { a = x; void* q = 0; PRI(x) if (b) q = b->m_4; r.p = q; t = g_clock->t; }
+S::S(void* x, Src* b) { a = x; void* q = 0; PRI(x) if (b) q = b->m_4; r.p = q; t = g_clock->t; } // FILLER: see the header

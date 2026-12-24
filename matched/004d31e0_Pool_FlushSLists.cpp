@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: volatile on Pool::dirty is a no-code knob that keeps the store in place; not proven to be in the original.
+// FILLER: volatile on Pool::dirty is a no-code knob that keeps the store in place; not proven to be in the original.
 struct SLIST_HDR { unsigned long long a; };
 struct Del { virtual ~Del(); };
 extern void* g_heap;              // 0x11e86d8

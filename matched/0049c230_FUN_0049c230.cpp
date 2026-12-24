@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: __declspec(noalias) on the iterator constructor and on get() only tells cl that the owner pointer does not change; it adds no code.
+// FILLER: __declspec(noalias) on the iterator constructor and on get() only tells cl that the owner pointer does not change; it adds no code.
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct Val { __declspec(noalias) int get(); };

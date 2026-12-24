@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: __declspec(align(16)) on the local length is a no-code knob (stack alignment).
+// FILLER: __declspec(align(16)) on the local length is a no-code knob (stack alignment).
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Stream {

@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
-// NOTE: J_ (x ? x : x) makes no code; it only keeps the matrix base and the row pointer in separate registers.
+// FILLER: J_ (x ? x : x) makes no code; it only keeps the matrix base and the row pointer in separate registers.
 // FUNCTION: 00abea80
 // hkCachingShapePhantom::vf06 (00abea80)
 extern "C" void __cdecl f_a4dc60(void* arr, int elemSize);
@@ -21,7 +21,7 @@ struct Dispatch {
   typedef void* (__cdecl* CreateFn)(void* a, Collidable* b, void* env, void* c);
   char pad0[0x194];
   void* pool() { return (char*)this + 0x1b3c; }
-  CreateFn fn(int a, int b) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; } CreateFn fnr(const int& a, const int& b) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; } CreateFn fn2(int b, int a) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; }
+  CreateFn fn(int a, int b) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; } CreateFn fnr(const int& a, const int& b) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; } CreateFn fn2(int b, int a) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; } // FILLER: see the header
   unsigned char m_matrix[32][32];
   char pad1[0x400];
   struct AgentEntry {

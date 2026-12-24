@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Rendering] Makes sure the game window lies fully on a monitor: lists the monitors once, restores the window as asked and moves it onto the monitor it overlaps most.
-// NOTE: J_ (x ? x : x) on the loop start makes no code; it only keeps the loop pointer a separate variable.
+// FILLER: J_ (x ? x : x) on the loop start makes no code; it only keeps the loop pointer a separate variable.
 // FUNCTION: 006738d0
 // Window_FitToMonitor (0x6738d0, mislabelled std::bad_alloc::ctor_dtor): lazily enumerates the monitors, restores /
 // shows the window as asked, then moves it fully onto the monitor it overlaps most.
@@ -98,7 +98,7 @@ void Window_FitToMonitor(HWND h, bool minimize, bool noMove, bool noShow, bool r
   MonVec::iterator exact = end;
   MonVec::iterator best = end;
   MonVec::iterator begin = g_monitors->begin();
-  for (Mon* it = J_(&*begin); it != &*end; ++it) {
+  for (Mon* it = J_(&*begin); it != &*end; ++it) { // FILLER: see the header
     RECT i = Isect(rw, it->r);
     if (i.left == rw.left && i.top == rw.top && i.bottom == rw.bottom && i.right == rw.right) exact = MonVec::iterator(it);
     int area = (i.bottom - i.top) * (i.right - i.left);

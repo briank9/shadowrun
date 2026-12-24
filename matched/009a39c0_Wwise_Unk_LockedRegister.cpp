@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the volatile reads of p3 and p1 are a no-code knob that fixes the order of their loads; not from the original.
+// FILLER: the volatile reads of p3 and p1 are a no-code knob that fixes the order of their loads; not from the original.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a39c0

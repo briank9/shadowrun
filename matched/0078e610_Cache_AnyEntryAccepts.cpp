@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: BB(a) is an if/else of two empty barriers in the loop (no code) that keeps a in edi.
+// FILLER: BB(a) is an if/else of two empty barriers in the loop (no code) that keeps a in edi.
 struct Entry {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -39,7 +39,7 @@ bool Cache::AnyEntryAccepts(int a, float b, float c, int d)
     EntryIter it(&entries);
     it.First();
     for (Entry* e = it.Get(); e; e = it.Get()) {
-       it.Next(); BB(a)
+       it.Next(); BB(a) // FILLER: see the header
       if (r || e->Accepts(a, b, c, d))
         r = true;
     }

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: _ReadWriteBarrier() (no code) between the state test and the table read keeps the second read of m_state.
+// FILLER: _ReadWriteBarrier() (no code) between the state test and the table read keeps the second read of m_state.
 #include <intrin.h>
 void Net_LockEnter(); void Network_CheckLockHoldTime();
 struct NetGuard { __forceinline NetGuard() { Net_LockEnter(); } __forceinline ~NetGuard() { Network_CheckLockHoldTime(); } };
@@ -13,6 +13,6 @@ struct NetState {
 // FUNCTION: 00630310
 void NetState::Reset() {
     NetGuard guard; 
-    if (m_state < 4) { _ReadWriteBarrier(); unsigned i = m_state; delete g_sessions[i]; }
+    if (m_state < 4) { _ReadWriteBarrier(); unsigned i = m_state; delete g_sessions[i]; } // FILLER: see the header
     Clear();
 }

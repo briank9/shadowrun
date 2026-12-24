@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /fp:fast
 // DOES: [Physics] Asks the wrapped convex shape for its result and moves that point by the shape's translation.
-// NOTE: no-code knob: the barrier keeps the read of out[0] before the read of m_tx
+// FILLER: no-code knob: the barrier keeps the read of out[0] before the read of m_tx
 #include <intrin.h>
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -20,7 +20,7 @@ struct hkConvexTranslateShape {
 void hkConvexTranslateShape::vf0B(int a, float* out) {
     m_child->v11(a, out);
     float x = out[0];
-    _ReadWriteBarrier();
+    _ReadWriteBarrier(); // FILLER: see the header
     out[0] = x + m_tx;
     out[1] = m_ty + out[1];
     out[2] = m_tz + out[2];

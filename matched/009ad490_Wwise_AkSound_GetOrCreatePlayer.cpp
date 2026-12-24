@@ -10,7 +10,7 @@ struct CAkAudioNode;
 extern long g_DefaultPoolId;
 extern void* AkAlloc(unsigned long uSize, long lPoolId);
 inline void* operator new(unsigned int, void* p) { return p; }
-// NOTE: SameValue is a no-code knob; around one pool id it only changes the register that load uses.
+// FILLER: SameValue is a no-code knob; around one pool id it only changes the register that load uses.
 template<class T> __forceinline T SameValue(T x) { return x ? x : x; }
 
 struct AkLoop {
@@ -140,7 +140,7 @@ CAkAudioNode* CAkRanSeqCntr::GetNextToPlay(CAkRegisteredObj* in_pGameObj, unsign
                 if (m_bIsGlobal) {
                     pRandInfo = (CAkRandomInfo*)m_pGlobalContainerInfo;
                     if (pRandInfo == 0) {
-                        void* pMem = AkAlloc(sizeof(CAkRandomInfo), SameValue(g_DefaultPoolId));
+                        void* pMem = AkAlloc(sizeof(CAkRandomInfo), SameValue(g_DefaultPoolId)); // FILLER: see the header
                         m_pGlobalContainerInfo = (CAkSequenceInfo*)(pMem ? new (pMem) CAkRandomInfo((unsigned short)m_pPlayList->Length()) : 0);
                         if (m_pGlobalContainerInfo == 0) {
                             return 0;

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of this (esi instead of edi)
+// FILLER: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of this (esi instead of edi)
 // FUNCTION: 0058bb00
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier();
@@ -74,7 +74,7 @@ bool gaiaCinema::vf14()
   Item* it = l3c.Find(Resolve(&g_HandleTable[hnd.h & 0xffff], hnd.h), 10);
   if (it && (it->busy || !it->empty()))
     return false;
-  if ((int)(this) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if ((int)(this) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
   bool r = Adept::Cinema::vf14();
   if (r)
     hnd.Get()->Do();

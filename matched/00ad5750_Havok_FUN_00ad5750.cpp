@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
-// NOTE: J_(x) = x ? x : x is a no-code knob; it fixes the operand order of the first and last row.
+// FILLER: J_(x) = x ? x : x is a no-code knob; it fixes the operand order of the first and last row.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec4 {
     float x, y, z, w;

@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: The comparison with _ReadWriteBarrier() in both branches and J_ (x ? x : x) make no code; they only select registers.
+// FILLER: The comparison with _ReadWriteBarrier() in both branches and J_ (x ? x : x) make no code; they only select registers.
 // FUNCTION: 005f1630
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -83,11 +83,11 @@ void Controller::Apply(int a1) {
     sb.v = 1;
     sb.InitB(a1);
 
-    int s = m_14; int n = m_10; int c = m_c; if ((int)(c) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); WorldInner* inner = g_world->m_p3c0->m_inner;int type = m_p4->m_p1d8->m_178;
+    int s = m_14; int n = m_10; int c = m_c; if ((int)(c) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); WorldInner* inner = g_world->m_p3c0->m_inner;int type = m_p4->m_p1d8->m_178; // FILLER: see the header
     
     int which = (type == 1 || type == 4 || type == 3) ? 1 : 0;
     
     int k = inner->m_30[which].m_groups[c].m_indices[n];
-    EntryD0* e = J_(inner->m_entries + k);
+    EntryD0* e = J_(inner->m_entries + k); // FILLER: see the header
     e->slots[s].Call(sa.v, sb.v, 0, 0);
 }

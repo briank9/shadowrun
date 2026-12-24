@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the null check on the same register as the address.
+// FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the null check on the same register as the address.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -12,5 +12,5 @@ struct Blob2 : Bd, Ex { };
 struct Hold2 { void Get(Blob2* d); };
 // FUNCTION: 00640490
 void Hold2::Get(Blob2* d) {
-    Blob2* p = (Blob2*)((char*)this + 0x264); Ex* x = p; KEEP_USE(x) int e = x->extra; d->m = p->m; d->extra = e; d->vt = g_vt;
+    Blob2* p = (Blob2*)((char*)this + 0x264); Ex* x = p; KEEP_USE(x) int e = x->extra; d->m = p->m; d->extra = e; d->vt = g_vt; // FILLER: see the header
 }

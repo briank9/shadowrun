@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knobs, not from the original: Q(fs) (a compiler barrier in both branches of a test) raises the frame list in the register order, J_() (x ? x : x) on fr and fc and the locals fc, iv, n and fr steer loads and scheduling; the clamp and loop are plain.
+// FILLER: no-code knobs, not from the original: Q(fs) (a compiler barrier in both branches of a test) raises the frame list in the register order, J_() (x ? x : x) on fr and fc and the locals fc, iv, n and fr steer loads and scheduling; the clamp and loop are plain.
 // DOES: [Animation] Advances one animation track in pose steps: finds the key frame for the current time, moves to the next listed frame when it is reached, and builds the pose for it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
@@ -19,7 +19,7 @@ struct Clip {
     __forceinline int Find(unsigned frame, int current) const {
         int r = -1;
         if (current >= 0) r = current + 1;
-        else { int n = frameCount; int* fs = frames;  if (frame > (unsigned)fs[n - 1]) { r = 0; Q(fs) }
+        else { int n = frameCount; int* fs = frames;  if (frame > (unsigned)fs[n - 1]) { r = 0; Q(fs) } // FILLER: see the header
         else { int i = 0; if (n > 0) do {
             unsigned prev = i == 0 ? -1 : fs[i - 1]; 
             if (frame > prev && frame <= (unsigned)fs[i]) { r = i;  break; }
@@ -65,7 +65,7 @@ Pose* Animator::SampleSteps(Pose* out, Pose* tmp, int index, bool apply)
     int fc = play.frameCount; float iv = play.interval; float maximum = (float)fc * iv;
     if (current > maximum) current = maximum;
     float hz = play.frequency; float f = floorf(hz * current); const float& fr = f;
-    unsigned frame = (unsigned)(float)(J_(fr) + 1.0); unsigned last = J_(fc) - 1; if (frame > last) frame = last;
+    unsigned frame = (unsigned)(float)(J_(fr) + 1.0); unsigned last = J_(fc) - 1; if (frame > last) frame = last; // FILLER: see the header
     int selected = -1;
     if (!(rate > 0.0f)) {
         int next = clip->Find(frame, cursor);

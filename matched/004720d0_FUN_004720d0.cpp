@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: Tn(x) = x ? x : x is a no-code knob: it loads the string pointer into its own register.
+// FILLER: Tn(x) = x ? x : x is a no-code knob: it loads the string pointer into its own register.
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 template<class X> __forceinline X Tn(X x) { return x ? x : x; }
@@ -8,9 +8,9 @@ inline bool E1(const char* a, const char* b) { return _stricmp(a, b) == 0; }
 // FUNCTION: 004720d0
 int Fn_004720d0(const S* p) {
     int r = 0xffff;
-    if (E1(Tn(p->s), "binary")) r = 1;
-    else if (E1(Tn(p->s), "text")) r = 2;
-    else if (E1(Tn(p->s), "memory")) r = 4;
-    else if (!E1(Tn(p->s), "all")) E1(Tn(p->s), "both");
+    if (E1(Tn(p->s), "binary")) r = 1; // FILLER: see the header
+    else if (E1(Tn(p->s), "text")) r = 2; // FILLER: see the header
+    else if (E1(Tn(p->s), "memory")) r = 4; // FILLER: see the header
+    else if (!E1(Tn(p->s), "all")) E1(Tn(p->s), "both"); // FILLER: see the header
     return r;
 }

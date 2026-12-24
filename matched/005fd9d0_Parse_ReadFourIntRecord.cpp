@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // Parse_ReadFourIntRecord: reads "%d %d %d %d" from the current line into four shorts, then parses the two
 // sub-blocks at +0x8 and +0x28.
-// NOTE: the four shorts are volatile only to fix the order of the stores; it adds no code.
+// FILLER: the four shorts are volatile only to fix the order of the stores; it adds no code.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);
 
 struct TextLines {

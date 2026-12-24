@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Havok] Looks up the collision function for a pair of shape types in the dispatcher (one of two tables, chosen by a flag in the input) and calls it.
-// NOTE: no-code knobs: PRI (a barrier behind a test, no code of its own) and one _ReadWriteBarrier() that loads the function pointer before the call arguments.
+// FILLER: no-code knobs: PRI (a barrier behind a test, no code of its own) and one _ReadWriteBarrier() that loads the function pointer before the call arguments.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -21,6 +21,6 @@ struct Dispatcher {
 // FUNCTION: 00a8b220
 void DispatchFree(Body* a, Body* b, Input* in, void* out) {
     Dispatcher* d = in->disp;
-    int ta = a->shape->type; int tb = b->shape->type; unsigned char* t = in->flag ? &d->B[0][0] : &d->A[0][0]; PRI(a) Fn fn = d->f[(t + ta * 32)[tb]].fn; _ReadWriteBarrier(); 
+    int ta = a->shape->type; int tb = b->shape->type; unsigned char* t = in->flag ? &d->B[0][0] : &d->A[0][0]; PRI(a) Fn fn = d->f[(t + ta * 32)[tb]].fn; _ReadWriteBarrier(); // FILLER: see the header
     fn(a, b, in, out);
 }

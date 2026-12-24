@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Core] Reallocates a float array to a new capacity when that is smaller and keeps the values that fit.
-// NOTE: _ReadWriteBarrier() after the capacity store emits no code; it keeps that store before the pop ebx
+// FILLER: _ReadWriteBarrier() after the capacity store emits no code; it keeps that store before the pop ebx
 // FUNCTION: 0x006ee230
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void _ReadWriteBarrier();
@@ -28,7 +28,7 @@ template<class T> struct Vec6ee {
             }
             data = nd;
             capacity = n;
-            _ReadWriteBarrier();
+            _ReadWriteBarrier(); // FILLER: see the header
         } else {
             delete[] data;
             data = 0;

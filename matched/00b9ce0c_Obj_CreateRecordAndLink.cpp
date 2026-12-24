@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
-// NOTE: no-code knob: one volatile read of lo, so it is loaded into edi directly.
+// FILLER: no-code knob: one volatile read of lo, so it is loaded into edi directly.
 struct Obj;
 
 void* __stdcall Mem_AllocWithFloatConst(int size);

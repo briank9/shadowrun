@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: no-code knobs: J_(x) is x ? x : x, it stops the value being folded into its use; U(x) is a compiled-away use of x that raises its register priority
+// FILLER: no-code knobs: J_(x) is x ? x : x, it stops the value being folded into its use; U(x) is a compiled-away use of x that raises its register priority
 #include <intrin.h>
 #define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -30,5 +30,5 @@ int Obj::Get(unsigned int key) {
     unsigned int sub = key & (0xffffffffu >> m_bits);
     Bucket* b;
     if ((key & 0x80000000) == 0) b = &m_bucketsA[idx]; else b = (Bucket*)(m_bucketsB + idx * 0x70);
-    const unsigned char* d = b->m_data; if (d) { int off = b->m_stride * sub; if (b->m_type == 1) { U(d) unsigned v = J_((unsigned)d[off]); return b->m_scale * v + b->m_bias; } U(d) unsigned v = J_((unsigned)*(unsigned short*)(d + off)); return b->m_scale * v + b->m_bias; } return 0;
+    const unsigned char* d = b->m_data; if (d) { int off = b->m_stride * sub; if (b->m_type == 1) { U(d) unsigned v = J_((unsigned)d[off]); return b->m_scale * v + b->m_bias; } U(d) unsigned v = J_((unsigned)*(unsigned short*)(d + off)); return b->m_scale * v + b->m_bias; } return 0; // FILLER: see the header
 }

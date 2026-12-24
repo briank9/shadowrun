@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_ returns its value unchanged and makes no code of its own: it only sets the registers.
+// FILLER: J_ returns its value unchanged and makes no code of its own: it only sets the registers.
 // FLAGS: /O2 /Gy
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Ent { long val; int pad; };
@@ -13,7 +13,7 @@ void Holder::Set(Obj* o)
 {
     m_p = o;
     if (o) {
-        unsigned k = J_(o->idx & 0xfff);
+        unsigned k = J_(o->idx & 0xfff); // FILLER: see the header
         Add(&g_tbl[k].val);
     }
 }

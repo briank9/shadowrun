@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
 // Havok::hk_00adec80 (00adec80)
-// NOTE: the two arms of the (int)dst > 0 test hold only _ReadWriteBarrier(); they add no code and give dst its register.
+// FILLER: the two arms of the (int)dst > 0 test hold only _ReadWriteBarrier(); they add no code and give dst its register.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {
@@ -39,6 +39,6 @@ Buf* growBuf(Buf* b) {
   p[2] = 0;
   p[3] = 0;
   p[4] = 0;
-  if ((int)(dst) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if ((int)(dst) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
   return dst;
 }

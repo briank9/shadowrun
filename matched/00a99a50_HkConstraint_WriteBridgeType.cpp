@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Havok] Sets a constraint's "type" member to TYPE_BRIDGE and points its "constraintData" member at new data during asset version conversion.
-// NOTE: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
+// FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 // Havok versioning helper: sets a constraint's "type" to TYPE_BRIDGE (cached) and its "constraintData" pointer.
 // Static function: variant in eax, tracker in edi, new data on the stack.
 struct hkVariant { void* obj; const void* klass; };
@@ -29,7 +29,7 @@ extern short g_bridgeType;   // 0x1161abc, initialised to -1
 static __declspec(noinline) void HkConstraint_WriteBridgeType(hkVariant& v, hkObjectUpdateTracker& tracker, DATA data)
 {
 
-  void* d0 = J_(data.p);
+  void* d0 = J_(data.p); // FILLER: see the header
   if (g_bridgeType == -1) {
     int val;
     hkClassMemberAccessor t(v.obj, v.klass, "type");

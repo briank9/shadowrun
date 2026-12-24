@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Audio] Reads the header of a WAV file: finds the format, the cue points with their labels, the loop points, the Vorbis info and the position and size of the sound data.
-// NOTE: the volatile read of cSampleLoops is a no-code knob that keeps the load before the first test; not from the original.
+// FILLER: the volatile read of cSampleLoops is a no-code knob that keeps the load before the first test; not from the original.
 // FUNCTION: 009d82f0
 // COMPILER: 1310
 // FLAGS: /O2 /Oi /Gy

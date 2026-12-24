@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: the volatile cast is a no-code knob that keeps the store order
+// FILLER: the volatile cast is a no-code knob that keeps the store order
 typedef unsigned short u16; typedef unsigned char u8;
 struct Atom { u16 m_type; __forceinline Atom(int t) { m_type = (u16)t; } };
 struct Xf : Atom { char pad2[0x8e]; __forceinline Xf() : Atom(2) {} };

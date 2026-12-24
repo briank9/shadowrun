@@ -1,0 +1,1 @@
+00664100	98.5	1390	300	/O2 /Gy /EHsc /arch:SSE2	unchanged: time operators, union time, copy constructor, barriers; accumulating in one variable leaves 2 masked rows instead of 4 but exchanges ebx and edi (96.0%)

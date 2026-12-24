@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: Tn() (x ? x : x) emits no code; it keeps ym2 as the first factor of the product.
+// FILLER: Tn() (x ? x : x) emits no code; it keeps ym2 as the first factor of the product.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE /Op
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
@@ -65,7 +65,7 @@ unsigned int FilterObj::Filter_ProcessBlock(AudioBuf* in_pBuf) {
                     float s1 = (*pL + xm2) * fB0 + fB1 * xm1;
                     xm2 = xm1;
                     xm1 = *pL;
-                    float fOut = (Tn(ym2) * pState->m_fA2 + s1) + fA1 * ym1;
+                    float fOut = (Tn(ym2) * pState->m_fA2 + s1) + fA1 * ym1; // FILLER: see the header
                     *pL = fOut;
                     pL++;
                     ym2 = ym1;

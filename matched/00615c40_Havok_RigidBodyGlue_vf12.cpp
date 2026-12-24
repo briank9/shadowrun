@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 // DOES: [Physics] Copies the interpolated pose of a rigid body to its game object (axes made orthonormal), marks the object as moved and handles its flagged entries.
-// NOTE: no-code knobs: _ReadWriteBarrier() after the mask test (keeps the second read of the mask), and y before x in the first length (operand order).
+// FILLER: no-code knobs: _ReadWriteBarrier() after the mask test (keeps the second read of the mask), and y before x in the first length (operand order).
 #include <math.h>
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
@@ -98,7 +98,7 @@ void RigidBodyGlue::vf12(Entity* e) {
         g_entityMgr->OnMoved(e);
     }
     if (m_mask) {
-        _ReadWriteBarrier();
+        _ReadWriteBarrier(); // FILLER: see the header
         e->QueryEntries(m_mask, &m_entries);
         int i = 0;
         unsigned mask;

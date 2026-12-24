@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [AI] Constructor of the sight ray caster: resets its hit collector to "no hit yet".
-// NOTE: the volatile cast is a no-code knob that keeps the store order
+// FILLER: the volatile cast is a no-code knob that keeps the store order
 namespace Havok {
 struct BaseRayCaster { char pad[0x4c]; virtual void v00(); BaseRayCaster(int mode, int a, int b, int c); };
 struct __declspec(novtable) HitCollector {

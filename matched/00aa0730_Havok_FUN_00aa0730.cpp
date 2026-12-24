@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only raises the register priority of elems.
+// FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only raises the register priority of elems.
 // FUNCTION: 00aa0730
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -36,7 +36,7 @@ struct PairArray {
 };
 
 void __cdecl hk_00aa0730(ElemArray* elems, PairArray* map) {
-    if ((int)(elems) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    if ((int)(elems) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
     for (int i = 0; i < elems->count; ++i) {
         Elem16* e = &elems->data[i]; 
         if (e->cls() == 0) {

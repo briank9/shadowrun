@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: Tn(x) = x ? x : x is a no-code knob: it loads the page pointer into a register before the add.
+// FILLER: Tn(x) = x ? x : x is a no-code knob: it loads the page pointer into a register before the add.
 // FLAGS: /O1 /Gy /EHsc
 struct HandleEntry {
     short gen;
@@ -16,7 +16,7 @@ __forceinline void* Lookup(unsigned int handle) {
     return 0;
 }
 __forceinline void* Lookup2(unsigned int handle) {
-    void* p = 0; if (handle) { unsigned int lo = handle & 0xffff; if (lo < g_max_handles) { HandleEntry* e = Tn(g_pages[lo >> 9]) + (lo & 0x1ff); if ((e->flags & 1) && e->gen == (short)(handle >> 16)) p = e->ptr; } }
+    void* p = 0; if (handle) { unsigned int lo = handle & 0xffff; if (lo < g_max_handles) { HandleEntry* e = Tn(g_pages[lo >> 9]) + (lo & 0x1ff); if ((e->flags & 1) && e->gen == (short)(handle >> 16)) p = e->ptr; } } // FILLER: see the header
     return p;
 }
 struct Range {

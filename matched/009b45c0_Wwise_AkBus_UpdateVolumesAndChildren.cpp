@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NOTE: BB(it) is an if/else of two empty barriers in the loop (no code) that gives this the edi register.
+// FILLER: BB(it) is an if/else of two empty barriers in the loop (no code) that gives this the edi register.
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -58,5 +58,5 @@ void Bus::UpdateVolumesAndChildren() {
         if (this == g_masterBus) { SetMasterDelay(ComputeDelay()); SetMasterWeight(ComputeWeight()); }
         else { SetBusDelay(ID(), ComputeDelay()); SetBusWeight(ID(), ComputeWeight()); }
     }
-    for (Entry* it = begin; it != end; ++it) { BB(it); UpdateChild(it->child); }
+    for (Entry* it = begin; it != end; ++it) { BB(it); UpdateChild(it->child); } // FILLER: see the header
 }

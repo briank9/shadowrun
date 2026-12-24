@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: no-code knobs: J_() (x ? x : x) on the id argument and __restrict on the returned pair, for register choice and load order.
+// FILLER: no-code knobs: J_() (x ? x : x) on the id argument and __restrict on the returned pair, for register choice and load order.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -27,7 +27,7 @@ void SkeletonGlue::vf02(Stream* s, Header* h) {
     s->readWrite(&f, 4);
     for (int i = 0; i < count; ++i) {
         s->readWrite(&m_vals[i], 4);
-        Pair p; { const Pair* __restrict q = &FindPair(J_(m_elems[i]->id)); p.a = q->a; p.b = q->b; }
+        Pair p; { const Pair* __restrict q = &FindPair(J_(m_elems[i]->id)); p.a = q->a; p.b = q->b; } // FILLER: see the header
         s->readWrite(&p, 8);
     }
 }

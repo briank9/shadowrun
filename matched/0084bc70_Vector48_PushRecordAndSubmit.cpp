@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
-// NOTE: no-code knob: U(x) is a compiled-away use of x that raises its register priority
+// FILLER: no-code knob: U(x) is a compiled-away use of x that raises its register priority
 #include <intrin.h>
 #define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct Vec3 { float x, y, z;  };

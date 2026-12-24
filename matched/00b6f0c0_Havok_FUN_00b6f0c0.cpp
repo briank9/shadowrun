@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-// NOTE: m_20 is cleared through a pointer or J_(this) (no code), which fixes its place between the integer and the float stores.
+// FILLER: m_20 is cleared through a pointer or J_(this) (no code), which fixes its place between the integer and the float stores.
 #include <intrin.h>
 #include <string.h>
 template<class T> __forceinline T* J_(T* x) { return x ? x : x; }
@@ -23,7 +23,7 @@ struct Self_b6f0c0 : Base {
 };
 // FUNCTION: 00b6f0c0
 Self_b6f0c0::Self_b6f0c0() {
-    J_(this)->m_20 = 0;
+    J_(this)->m_20 = 0; // FILLER: see the header
     m_30[0] = 0.0f; m_30[1] = 0.0f; m_30[2] = 0.0f; m_30[3] = 0.0f; m_30[4] = 0.0f; m_30[5] = 0.0f; m_30[6] = 0.0f; m_30[7] = 0.0f; m_30[8] = 0.0f; m_30[9] = 0.0f; m_30[10] = 0.0f; m_30[11] = 0.0f; m_30[12] = 0.0f; m_30[13] = 0.0f;
     m_68 = 1.0f; m_6c = 0.0f; m_70 = 10.0f; m_74 = 1.0f; m_78 = 1.0f; m_7c = 1.0f; m_80 = 0.0f; m_84 = 0.1f;
     m_170.Zero();

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knobs: J_() (x ? x : x) on g_gm and an inline helper with a value copy of the parameter, for register choice.
+// FILLER: no-code knobs: J_() (x ? x : x) on g_gm and an inline helper with a value copy of the parameter, for register choice.
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Shell_TransitionToScreen(int a, Tag b, bool flag);
 extern char g_cancel, g_pending;
@@ -32,7 +32,7 @@ void Snd::Sound_CancelBankCallbacks(bool b) {
         if (g_pending && (!e || !e->f42)) return;
     }
     if (b) {
-        unsigned p = J_(g_gm)->f20;
+        unsigned p = J_(g_gm)->f20; // FILLER: see the header
         if (p < 4) {
             Prof* pr = Look3(p);
             if (pr) {

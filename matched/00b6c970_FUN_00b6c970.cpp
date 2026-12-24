@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Physics] Copies one Havok array of 192-byte elements into another and grows the storage when needed.
-// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of a (esi instead of ebx)
+// FILLER: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of a (esi instead of ebx)
 // FUNCTION: 00b6c970
 // FLAGS: /O2 /Gy
 // hkArray<0xc0-byte T>::operator=(const hkArray&)
@@ -34,7 +34,7 @@ template <typename T> struct hkArray {
   hkArray& operator=(const hkArray& a);
 };
 template <typename T> hkArray<T>& hkArray<T>::operator=(const hkArray<T>& a) {
-  if ((int)(&a) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if ((int)(&a) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: see the header
   int cap = getCapacity();
 
   if (cap < a.m_size) {

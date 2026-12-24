@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: no-code knobs: __restrict on the target pointer and on a second copy of the owner pointer (oo), to drop the dead p.z store and move the ctl load up.
+// FILLER: no-code knobs: __restrict on the target pointer and on a second copy of the owner pointer (oo), to drop the dead p.z store and move the ctl load up.
 #include <math.h>
 
 struct Vec3 {

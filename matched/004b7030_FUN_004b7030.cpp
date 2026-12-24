@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
-// NOTE: _ReadWriteBarrier() makes no code and the volatile cast only fixes the order of the two member stores.
+// FILLER: _ReadWriteBarrier() makes no code and the volatile cast only fixes the order of the two member stores.
 // FUNCTION: 004b7030
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -15,4 +15,4 @@ struct Holder {
     int val;
     Holder* Init(Mapish* o, int d);
 };
-Holder* Holder::Init(Mapish* o, int d) { Mapish* m = o; void* c = &m->cs;  _ReadWriteBarrier(); val = 0; *(Mapish* volatile*)&obj = m; EnterCriticalSection(c); val = m->Find(o, d); return this; }
+Holder* Holder::Init(Mapish* o, int d) { Mapish* m = o; void* c = &m->cs;  _ReadWriteBarrier(); val = 0; *(Mapish* volatile*)&obj = m; EnterCriticalSection(c); val = m->Find(o, d); return this; } // FILLER: see the header

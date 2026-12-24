@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
-// NOTE: the x ? x : x join on m_capacityAndFlags is a no-code knob for the order of the two last reloads
+// FILLER: the x ? x : x join on m_capacityAndFlags is a no-code knob for the order of the two last reloads
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -24,7 +24,7 @@ struct hkArrayF {
 hkArrayF& hkArrayF::operator=(const hkArrayF& o)
 {
     int flags = m_capacityAndFlags;
-    int cap = J_(flags) & 0x3fffffff;
+    int cap = J_(flags) & 0x3fffffff; // FILLER: see the header
     if (cap < o.m_size) {
         if ((flags & 0x80000000) == 0) {
             hkThreadMemory& mem = hkThreadMemory::getInstance();

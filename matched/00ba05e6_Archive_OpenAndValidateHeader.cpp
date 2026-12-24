@@ -2,7 +2,7 @@
 // FLAGS: /O1 /Oy- /Gy
 // NAME: Archive_OpenAndValidateHeader
 // DOES: [Data] Opens a XUIZ archive, checks its big-endian header, reads the name table and creates one record per entry.
-// NOTE: No-code knobs: volatile store of rec, a union for name/j/t (one stack slot), and "m_stream ? m_stream : m_stream" in the release test (register choice).
+// FILLER: No-code knobs: volatile store of rec, a union for name/j/t (one stack slot), and "m_stream ? m_stream : m_stream" in the release test (register choice).
 // FUNCTION: 00ba05e6
 // Archive_OpenAndValidateHeader: open the archive stream, read and check the 0x16-byte big-endian "XUIZ" v1 header,
 // read the name table and build one 16-byte record per entry; on failure release everything.

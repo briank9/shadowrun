@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the "m_data ? m_data : 0" in getData is a no-code knob; it only changes which register the first load uses.
+// FILLER: the "m_data ? m_data : 0" in getData is a no-code knob; it only changes which register the first load uses.
 // FUNCTION: 00ade2f0
 // FLAGS: /O2 /Gy
 

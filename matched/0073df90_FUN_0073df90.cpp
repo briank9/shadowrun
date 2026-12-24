@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the second store of the size (class type member) is dead and gives no code of its own; it only keeps the constant 4 in a register
+// FILLER: the second store of the size (class type member) is dead and gives no code of its own; it only keeps the constant 4 in a register
 // DOES: [Game] Constructor of a request object (type 0xb, version 4) with a target, five option bytes and two empty handles.
 // FLAGS: /O2 /Gy
 // FUNCTION: 0073df90 ??0Obj@@QAE@HEEEE@Z

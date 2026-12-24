@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knob: PRI(m) is an if/else with _ReadWriteBarrier() in both arms; it emits nothing and keeps the mode in a register for the compare.
+// FILLER: no-code knob: PRI(m) is an if/else with _ReadWriteBarrier() in both arms; it emits nothing and keeps the mode in a register for the compare.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -10,4 +10,4 @@ struct Obj { int mode; char pad_4[0x70]; Inner* a; Inner* b; bool F(); __forcein
 __forceinline bool Is(Inner* p, int n) { return p->val == n; }
 __forceinline bool Is2(Inner* p, int n) { PRI(p) return p->val == n; }
 // FUNCTION: 00770c00
-bool Obj::F() { int m = mode; PRI(m) return (m == 6 ? b : a)->val == 3; }
+bool Obj::F() { int m = mode; PRI(m) return (m == 6 ? b : a)->val == 3; } // FILLER: see the header

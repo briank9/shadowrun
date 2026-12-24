@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: volatile on the handle entry is a no-code knob for the store order; not proven to be in the original.
+// FILLER: volatile on the handle entry is a no-code knob for the store order; not proven to be in the original.
 // FUNCTION: 00612af0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 

@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Math] Calculates the four dot products of two vectors with two others.
-// NOTE: Pad and the written-out second product are knobs without code of their own: they only set the operand order.
+// FILLER: Pad and the written-out second product are knobs without code of their own: they only set the operand order.
 // FLAGS: /O2 /Gy
 static __forceinline float Dot3(const float* p, const float* q) { return (float)(p[0] * q[0] + p[1] * q[1] + p[2] * q[2]); }
 template<class T> struct Pad { char c[16]; T v; __forceinline Pad(T x) : v(x) {} __forceinline operator T() const { return v; } };

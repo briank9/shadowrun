@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // COMPILER: 1310
-// NOTE: highWater is volatile and _ReadWriteBarrier() is a no-code knob: they keep the reloads of allocPtr and highWater.
+// FILLER: highWater is volatile and _ReadWriteBarrier() is a no-code knob: they keep the reloads of allocPtr and highWater.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -29,7 +29,7 @@ void Buf::Advance(unsigned ptr, unsigned size) {
             *(unsigned*)&highWater = old;
         }
     } else {
-        _ReadWriteBarrier(); if (allocPtr > highWater) { _ReadWriteBarrier(); highWater = allocPtr + 4; }
+        _ReadWriteBarrier(); if (allocPtr > highWater) { _ReadWriteBarrier(); highWater = allocPtr + 4; } // FILLER: see the header
     }
     LeaveCriticalSection(&cs1);
     LeaveCriticalSection(&cs2);

@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // DOES: [Audio] Reads the head index of a queue while holding its lock.
-// NOTE: the volatile read of head is a no-code knob: it fixes the operand order of the comparison.
+// FILLER: the volatile read of head is a no-code knob: it fixes the operand order of the comparison.
 // FLAGS: /O2 /Gy
 struct CS { char pad[24]; };
 extern "C" void __declspec(dllimport) __stdcall EnterCriticalSection(CS*);

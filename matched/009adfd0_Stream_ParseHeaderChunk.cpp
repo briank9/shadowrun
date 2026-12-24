@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Audio] Reads the settings of a random or sequence sound container from bank data: loop and transition values, mode, flags, the list of children and the weight of each playlist entry.
-// NOTE: the volatile stores to m_uD8, m_uE0, m_uD4 and the _ReadWriteBarrier() after AddOne are no-code knobs (store order, no jump threading); not from the original.
+// FILLER: the volatile stores to m_uD8, m_uE0, m_uD4 and the _ReadWriteBarrier() after AddOne are no-code knobs (store order, no jump threading); not from the original.
 // FUNCTION: 009adfd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -163,7 +163,7 @@ for (AkUInt32 i = 0; i < numParams; ++i) {
             if (paramVal != '2') {
                 m_bBit0 = 1;
             }
-eResult = AddOne(paramId, paramVal); _ReadWriteBarrier();
+eResult = AddOne(paramId, paramVal); _ReadWriteBarrier(); // FILLER: see the header
 if (eResult == 0x0f) eResult = 1; else if (eResult != 1) break;
 }
 }

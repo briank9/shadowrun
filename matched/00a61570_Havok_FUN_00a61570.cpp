@@ -2,7 +2,7 @@
 // FLAGS: /O2 /Gy
 // NAME: Havok_FUN_00a61570
 // DOES: [Physics] Writes one triangle's 16-bit welding info, byte-swapped, into a MOPP code chunk.
-// NOTE: no-code knobs: J_(x) is x ? x : x, it stops the value being folded into its use; U(x) is a compiled-away use of x that raises its register priority
+// FILLER: no-code knobs: J_(x) is x ? x : x, it stops the value being folded into its use; U(x) is a compiled-away use of x that raises its register priority
 #include <intrin.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned char u8; typedef unsigned short u16;
@@ -18,10 +18,10 @@ struct Chunk {
 // FUNCTION: 00a61570
 // SIZE: 54
 void Fn_a61570(int idx, Chunk* c, u16 val) {
-    BE* d = J_((BE*)c->welding());
-    int i = J_(idx);
+    BE* d = J_((BE*)c->welding()); // FILLER: see the header
+    int i = J_(idx); // FILLER: see the header
     const u16& rv = val;
     BE t(rv);
-    U(&rv)
+    U(&rv) // FILLER: see the header
     d[i] = t;
 }

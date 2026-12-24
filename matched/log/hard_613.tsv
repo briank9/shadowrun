@@ -1,0 +1,1 @@
+0045e690	99.8	1244	274	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: blocks, named iterators, own pair types, other push_back forms, unused locals; the erase result temporary stays at ebp-20h

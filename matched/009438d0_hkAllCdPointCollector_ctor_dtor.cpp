@@ -2,7 +2,7 @@
 // DOES: [Physics] Returns the position of one of two attachment points of an actor, or the actor's own position if a shape cast from its physics proxy to that point hits something.
 // NAME: hkAllCdPointCollector::ctor_dtor
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: no-code knob: Q(x) (a compiler barrier in both branches of a test) on proxy and ph only sets the register order; not from the original.
+// FILLER: no-code knob: Q(x) (a compiler barrier in both branches of a test) on proxy and ph only sets the register order; not from the original.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define Q(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
@@ -92,9 +92,9 @@ Vec3 Biped::GetFreePosition()
 {
     Transform xf(IsBusy() ? m_siteB.Get()->GetWorldTransform() : m_siteA.Get()->GetWorldTransform());
     Proxy* proxy = Resolve(&g_HandleTable[m_controller & 0xffff], m_controller)->proxy;
-    Q(proxy) 
+    Q(proxy) // FILLER: see the header
     Phantom* ph = proxy->GetPhantom();
-    Q(ph) 
+    Q(ph) // FILLER: see the header
     if (ph->world) {
         Vec4 to;
         ToVec4(to, xf.position);

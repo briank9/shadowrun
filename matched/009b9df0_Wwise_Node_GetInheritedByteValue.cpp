@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_ returns its value unchanged and makes no code of its own: it only sets the registers.
+// FILLER: J_ returns its value unchanged and makes no code of its own: it only sets the registers.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -10,7 +10,7 @@ unsigned char Node::Get(char* out)
     Node* cur = this;
     Node* p = cur->parent;
     while (p && !(cur->has8 & 8)) {
-        cur = J_(p);
+        cur = J_(p); // FILLER: see the header
         p = cur->parent;
     }
     *out = (cur->has8 & 4) ? cur->valB : 0;

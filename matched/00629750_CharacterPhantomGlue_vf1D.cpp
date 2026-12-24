@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: AddMul takes the same scale twice (s, r); makes no code, sets the operand order of the y term.
+// FILLER: AddMul takes the same scale twice (s, r); makes no code, sets the operand order of the y term.
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
 struct Vec3 { float x, y, z; __forceinline Vec3() {} __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };

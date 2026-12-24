@@ -1,0 +1,1 @@
+0065b1b0	99.2	1320	107	/O2 /Gy /EHsc /arch:SSE2	unchanged: inline percent helpers, named values, unsigned and variadic Log, barriers after each statement; the restoring fldcw stays before the format push

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knobs: J_ value joins; volatile loop index vj with a separate plain counter o for the address; _ReadWriteBarrier() pins the item load
+// FILLER: no-code knobs: J_ value joins; volatile loop index vj with a separate plain counter o for the address; _ReadWriteBarrier() pins the item load
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" void _ReadWriteBarrier(void);
@@ -42,7 +42,7 @@ struct Item {
 
 inline Item* MakeItem(Pool* p, const unsigned& idx) { return new Item(p, idx, idx, 0x7f); }
 
-inline void EnsureItem(Item* volatile& slot, Pool* p, const unsigned& idx) { Item* it = slot; _ReadWriteBarrier(); if (it == 0) { it = new Item(p, idx, idx, 0x7f); slot = it; } }
+inline void EnsureItem(Item* volatile& slot, Pool* p, const unsigned& idx) { Item* it = slot; _ReadWriteBarrier(); if (it == 0) { it = new Item(p, idx, idx, 0x7f); slot = it; } } // FILLER: see the header
 
 inline void EnsureItemV(Item* volatile& slot, Pool* p, volatile unsigned& vj) { Item* it = slot; unsigned k; if (!J_(it)) slot = new Item(p, k, (k = vj), 0x7f); }
 
@@ -81,7 +81,7 @@ unsigned Pool::AcquireRange(unsigned addr, int size)
   volatile unsigned vj = i0;
   if (i0 <= i1) { unsigned o = i0, n; do {
     Chunk* c = At(o);
-    c->flags = J_(c->flags) + 1;
+    c->flags = J_(c->flags) + 1; // FILLER: see the header
     switch (c->flags & 0xc000) {
     case 0:
       c->flags = (c->flags & 0xffff7fff) | 0x4000;
@@ -110,7 +110,7 @@ unsigned Pool::AcquireRange(unsigned addr, int size)
           goto done;
         }
         v = r;
-        cmp = J_(cmp) ^ r;
+        cmp = J_(cmp) ^ r; // FILLER: see the header
       } while ((cmp & 0x70000) == 0);
       int prio = (int)r >> 24;
       LeaveCriticalSection(&cs);
@@ -137,6 +137,6 @@ done:
     }
   }
   unsigned rem = addr - i0 * 0x50000;
-  Chunk* e = At(J_(i0));
+  Chunk* e = At(J_(i0)); // FILLER: see the header
   return (e->flags & 0xffff0000) + rem;
 }

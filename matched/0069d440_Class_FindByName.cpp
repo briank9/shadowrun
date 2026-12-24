@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: Tn(x) = x ? x : x is a no-code knob: it keeps the second test of n.
+// FILLER: Tn(x) = x ? x : x is a no-code knob: it keeps the second test of n.
 // Class_FindByName: under the critical section at +0x18, walks the node list at +0x10 for a node whose name
 // matches the key (wildcard flag -> key's flag byte, else 8-byte id compare) and copies it into *out.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -44,7 +44,7 @@ int ClassFinder::FindByName(const ClassKey& key, ClassBuf* out) {
     EnterCriticalSection(cs);
     for (ClassNode* n = head; n; ) {
         if (n->Matches(key)) { out->ResetAndCopyAppend(n); r = 1; break; }
-        if (((int)n & (int)Tn(n)) != 0) n = n->next; else n = 0;
+        if (((int)n & (int)Tn(n)) != 0) n = n->next; else n = 0; // FILLER: see the header
     }
     LeaveCriticalSection(cs);
     return r;

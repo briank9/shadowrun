@@ -1,0 +1,1 @@
+00698540	99.4	1292	112	/O2 /Gy /EHsc /arch:SSE2	unchanged: second copies of this and name, up to 8 nested joins on this in the loop, unused locals; shadow slots stay exchanged

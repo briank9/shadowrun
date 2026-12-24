@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: the table pointer is declared volatile so that it is read before the kind (no-code knob)
+// FILLER: the table pointer is declared volatile so that it is read before the kind (no-code knob)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Event { float v[4]; int i[4]; Event(); };
 struct Entry { char pad0[0xc]; float range; char pad10[0x30]; };

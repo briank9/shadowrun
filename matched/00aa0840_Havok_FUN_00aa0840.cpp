@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
-// NOTE: no-code knob: U(x) is a compiled-away use of x that raises its register priority
+// FILLER: no-code knob: U(x) is a compiled-away use of x that raises its register priority
 #include <intrin.h>
 #define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 extern const char g_str1[];
@@ -17,7 +17,7 @@ int __cdecl Havok_FUN_00aa0840(void* a, void* b) {
   prep(a);
   if (checkVal(a, b, g_str2) == 0) {
     onFail();
-    U(a)
+    U(a) // FILLER: see the header
     return 0;
   }
   return 1;

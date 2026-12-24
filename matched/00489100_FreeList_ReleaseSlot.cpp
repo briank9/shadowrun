@@ -9,10 +9,10 @@ struct Object { virtual ~Object(); };
 struct Slot { int pad; unsigned id; Object* obj; };
 struct FreeList { Slot* slot; void ReleaseSlot(); };
 // DOES: [Memory] Marks a table entry as released with an atomic compare and swap; the caller that wins deletes the object of the slot.
-// NOTE: J_() emits no code; it only keeps the masked index in a register of its own.
+// FILLER: J_() emits no code; it only keeps the masked index in a register of its own.
 // FUNCTION: 00489100
 void FreeList::ReleaseSlot() {
     Slot* s = slot;
-    unsigned i = J_(s->id & 0xfff); Entry* e = &g_table[i];
+    unsigned i = J_(s->id & 0xfff); Entry* e = &g_table[i]; // FILLER: see the header
     if (e->Release() && s->obj) { delete s->obj; s->obj = 0; }
 }

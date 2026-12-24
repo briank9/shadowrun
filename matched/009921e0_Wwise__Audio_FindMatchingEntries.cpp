@@ -2,7 +2,7 @@
 // COMPILER: 1310
 // NAME: Wwise::Audio_FindMatchingEntries
 // DOES: [Audio] Releases, destroys and unlinks every list entry that belongs to the given set.
-// NOTE: KEEP_USE(x) is a no-code knob: both arms are the same compiler barrier, it only adds register uses inside the loop.
+// FILLER: KEEP_USE(x) is a no-code knob: both arms are the same compiler barrier, it only adds register uses inside the loop.
 // FLAGS: /O2 /Gy
 // FUNCTION: 009921e0
 
@@ -71,7 +71,7 @@ int Owner::FindMatching(int set) {
             Dispatch(e, 0xd, 0);
             g_registry->Unregister(e->m_regId);
             e->m_ref->Release();
-            KEEP_USE(this) KEEP_USE(this) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e)
+            KEEP_USE(this) KEEP_USE(this) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) // FILLER: see the header
             e->m_del.Destroy(1);
             AK::MemoryMgr::Free(g_poolId, e);
             cur = m_list.Erase2(cur, prev);

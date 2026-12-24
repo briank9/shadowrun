@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Physics] Constructs the atom list of a constraint.
-// NOTE: the do loop in Fill0 runs once and gives no code: it keeps the empty padding clear from being folded.
+// FILLER: the do loop in Fill0 runs once and gives no code: it keeps the empty padding clear from being folded.
 // FLAGS: /O2 /Gy /EHs-c-
 #include <string.h>
 typedef unsigned short W;

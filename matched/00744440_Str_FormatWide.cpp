@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knob: J_() value joins (x ? x : x) steer the register choice.
+// FILLER: no-code knob: J_() value joins (x ? x : x) steer the register choice.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -81,7 +81,7 @@ void __stdcall Str_FormatWide(EntryVec& entries, Output* out)
         done = true;
         int n = entries.GetCount();
         for (int i = 0; i < n; ++i) {
-            if (!J_(entries[i]->info->active)) continue;
+            if (!J_(entries[i]->info->active)) continue; // FILLER: see the header
             int team = entries[i]->info->team;
             if (team != out->count + 1) continue;
             bool duplicate = false;
@@ -95,9 +95,9 @@ void __stdcall Str_FormatWide(EntryVec& entries, Output* out)
 
             WString name(entries[i]->info->name.Decode());
             String label(entries[i]->info->label);
-            wcscpy_s(J_(out->names[out->count]), 260, name);
-            w_vswprintf_s(out->values[out->count], L"%d", J_(entries[i]->info->value));
-            wcscpy_s(J_(out->labels[out->count]), 60, String_AssignFromUtf8(label));
+            wcscpy_s(J_(out->names[out->count]), 260, name); // FILLER: see the header
+            w_vswprintf_s(out->values[out->count], L"%d", J_(entries[i]->info->value)); // FILLER: see the header
+            wcscpy_s(J_(out->labels[out->count]), 60, String_AssignFromUtf8(label)); // FILLER: see the header
             out->indices[out->count] = i;
             int current = entries[i]->info->team;
             out->teams[out->count] = current;

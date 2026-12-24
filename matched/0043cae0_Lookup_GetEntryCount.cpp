@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
+// FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 struct Entry { int pad; int *begin, *end; };
 struct Table { int pad[4]; int* keys; Entry* lookup(const int&); };
 struct Preferences { char pad[0x20C]; Table table; char gap[0x60]; bool ready; };
@@ -13,7 +13,7 @@ int Query::count(Result* __restrict result, int* __restrict handled) {
     int n;
     if (!current->ready) n = 0;
     else { Entry* entry = current->table.lookup(current->table.keys[index]); n = entry->begin == 0 ? 0 : entry->end - entry->begin; }
-    J_(result)->count = n;
+    J_(result)->count = n; // FILLER: see the header
     *handled = 1;
     return 0;
 }

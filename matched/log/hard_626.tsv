@@ -1,0 +1,1 @@
+00746200	99.3	1108	121	/O2 /Gy /EHsc /arch:SSE2	unchanged: destructor forms with cached, stepped, by-reference and helper-released pointers; a compiler barrier reaches 99.6% but is filler without a match, so not installed; left: final release loads eax and does lea esi,[eax-4] against esi and add esi,-4

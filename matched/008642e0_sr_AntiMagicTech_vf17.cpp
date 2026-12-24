@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Anti-magic tech update: once armed and past its start delay it spawns Data.count "amgrenade" effects at the owner, then spawns one more each time its repeat interval runs out.
-// NOTE: BAR((char)(int)this) (a compiler barrier in both branches) emits no code, it only steers this into ebx; not from the original.
+// FILLER: BAR((char)(int)this) (a compiler barrier in both branches) emits no code, it only steers this into ebx; not from the original.
 struct AntiMagicTech;
 
 struct HandleEntry {
@@ -115,7 +115,7 @@ struct AntiMagicTech {
 // FUNCTION: 008642e0
 void AntiMagicTech::vf17() {
   Data* iVar9 = ResolveHandle(hRef);
-BAR((char)(int)this)
+BAR((char)(int)this) // FILLER: see the header
   ((Ext*)this)->Reflexes_vf17();
   float dt = (float)*(double*)(g_126deec + 0x40); char* world = g_1279074;
   if (world[0x10d] != 0) {
@@ -157,7 +157,7 @@ BAR((char)(int)this)
       } else {
         field_4c = (float)((double)field_4c + (double)dt);
       }
-      BAR((char)(int)this)
+      BAR((char)(int)this) // FILLER: see the header
       if (iVar9->interval > 0.0f) {
         void* u = ((Ext*)((char*)iVar6 + 0x1c))->HandleTable_ResolveE();
         if (!((Ext*)iVar6)->Obj_IsValueBelowThreshold(u) &&
@@ -186,7 +186,7 @@ BAR((char)(int)this)
               iVar6, piVar10, *(int*)((char*)iVar7 + 0x36c), uVar4, 1);
           ((Ext*)world)->StateOfWorld_QueueApply(uVar11);
         }
-        BAR((char)(int)this)
+        BAR((char)(int)this) // FILLER: see the header
         field_48 = 0.0f;
       }
     }

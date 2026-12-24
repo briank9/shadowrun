@@ -1,0 +1,1 @@
+00499d20	98.8	1440	149	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: modulo, inline mapping helpers, barriers, joins, volatile chunks read; the multiply stays after the chunks load

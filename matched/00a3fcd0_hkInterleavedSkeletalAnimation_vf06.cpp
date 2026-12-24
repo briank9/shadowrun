@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a3fcd0
 // FLAGS: /O2 /Gy
-// NOTE: J_(x) = x ? x : x is a no-code knob; it gives the frame count its register.
+// FILLER: J_(x) = x ? x : x is a no-code knob; it gives the frame count its register.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void hk_00a40570(float t, float dur, unsigned n, int* outIdx, float* outFrac)
 {
@@ -31,7 +31,7 @@ void hkInterleavedSkeletalAnimation::vf06(float t, Info_a3fcd0* info, void* cach
     int idx; float frac;
     int n = m_numTransforms;
     hk_00a40570(t, m_duration, m_numFrames / n, &idx, &frac);
-    n = J_(n) * idx;
+    n = J_(n) * idx; // FILLER: see the header
     info->m_ptr = m_data + n * 0x30;
     info->m_stride = m_numTransforms * 0x60;
 }

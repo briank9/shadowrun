@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: J_(x) = x ? x : x emits no code (argument register); the count is read through volatile so that it is kept in a stack slot
+// FILLER: J_(x) = x ? x : x emits no code (argument register); the count is read through volatile so that it is kept in a stack slot
 template<class T> inline T Tn(T x){ return x ? x : x; }
 typedef unsigned __int64 Handle8;
 extern Handle8 g_nullHandle;
@@ -30,5 +30,5 @@ int SlotPicker::SelectSlotByThreshold(SlotArray* arr, SlotOwner* owner)
   flag = false;
   int i;
   if (o != 0 && o->Check()) { if (dist <= 650.0f) { i = 6; flag = true; } else i = 4; } else { if (dist <= 650.0f) { i = 5; flag = true; } else i = 0; }
-  return FindFrom(J_(arr), i, g_nullHandle);
+  return FindFrom(J_(arr), i, g_nullHandle); // FILLER: see the header
 }

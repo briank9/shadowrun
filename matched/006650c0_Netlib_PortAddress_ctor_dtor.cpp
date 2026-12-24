@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: no-code knobs for dead stores the original keeps: struct s (host copy next to the escaping timestamp buffer) and the volatile pv for the port
+// FILLER: no-code knobs for dead stores the original keeps: struct s (host copy next to the escaping timestamp buffer) and the volatile pv for the port
 // Incoming packet path on the manager containing the PortAddress at +0xa800.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

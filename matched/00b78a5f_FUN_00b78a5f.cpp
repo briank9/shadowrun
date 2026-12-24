@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// NOTE: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps a in its register.
+// FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps a in its register.
 // FLAGS: /O1 /Gy
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -10,5 +10,5 @@ struct A2 { int type; int v; };
 int __stdcall Callee(int v);
 // FUNCTION: 00b78a5f
 int __stdcall Fn(int unused0, A1* a, A2* b) {
-    if (a != 0 && b->type == 2) { Sub* t = a->t; if (t != 0) t->Mark(); KEEP_USE(a) return Callee(b->v); } return 0x80070057;
+    if (a != 0 && b->type == 2) { Sub* t = a->t; if (t != 0) t->Mark(); KEEP_USE(a) return Callee(b->v); } return 0x80070057; // FILLER: see the header
 }
