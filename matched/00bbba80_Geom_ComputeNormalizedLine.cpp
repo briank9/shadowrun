@@ -1,5 +1,6 @@
-// STATUS: 99.8% same length, one pair of conversions swapped before the sign test (first distance and the zero)
-// NOTE: The local copy of normal in ProjectB, the separate ProjectA/ProjectB copies and the unused z2 are no-code knobs.
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: no-code knobs: the local copy of normal in ProjectB, the separate ProjectA/ProjectB copies and da, a double copy of the first distance for the sign test.
 #include <math.h>
 #pragma intrinsic(sqrt)
 extern const float g_one, g_zero, zdum;
@@ -20,7 +21,6 @@ struct Vec3 {
     __forceinline float Dot(const Vec3& v) const { return x*v.x + y*v.y + z*v.z; }
     __forceinline float Length() const { return sqrtf(x*x + y*y + z*z); }
 };
-/*C1*/ /*=*/
 struct Plane {
     Vec3 normal;
     float w;
@@ -38,12 +38,13 @@ struct Line {
 Line& Line::ComputeNormalizedLine(const Line& line, const Plane& plane, bool positive) {
     const Vec3& lo = line.origin; Vec3 start = lo; Vec3 end = line.direction * line.length + line.origin;
     float b, a; a = plane.Distance(start); b = plane.Distance(end);
-    float zz = g_zero; float z2 = g_zero;
+    float zz = g_zero; 
+    double da = a;
     if (positive) {
-        if (zz > a) plane.ProjectA(start, a);
+        if (zz > da) plane.ProjectA(start, a);
         if (zz > b) plane.ProjectB(end, b);
     } else {
-        if (a > zz) plane.ProjectA(start, a);
+        if (da > zz) plane.ProjectA(start, a);
         if (b > zz) plane.ProjectB(end, b);
     }
     Vec3 d = end - start; float len = d.Length(); float inv = g_one / len; d *= inv; length = len; direction = d;

@@ -1,2 +1,2 @@
 009c9f10	100.0	72	6	/O2 /Gy	improved from 94.2%: the embedded sub-object got its own struct with a zeroing constructor, which moves the lea ecx behind the store. Seconds are an estimate; compiles is the counted number of variants.
-00abea80	99.5	1704	142	/O2 /Gy /GS-	improved from 6.1%: body rewritten with the shape matrix and the AABB code; left is one instruction, movzx eax,[eax+esi], with base and index swapped; RTM gives the same. Seconds are an estimate; compiles is the counted number of variants.
+00abea80	100.0	-	218	/O2 /Gy /GS-	improved from 6.1%, then 99.5%: MATCH; the two shape types are read into locals before the table lookup; constcheck and refcheck clean. compiles = 142 + 76 variants in the second round

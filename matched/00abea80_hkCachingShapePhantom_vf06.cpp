@@ -1,4 +1,4 @@
-// STATUS: 99.5% (6.1% -> 99.5%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // NOTE: J_ (x ? x : x) makes no code; it only keeps the matrix base and the row pointer in separate registers.
 // FUNCTION: 00abea80
@@ -21,7 +21,7 @@ struct Dispatch {
   typedef void* (__cdecl* CreateFn)(void* a, Collidable* b, void* env, void* c);
   char pad0[0x194];
   void* pool() { return (char*)this + 0x1b3c; }
-  CreateFn fn(int a, int b) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; }
+  CreateFn fn(int a, int b) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; } CreateFn fnr(const int& a, const int& b) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; } CreateFn fn2(int b, int a) { unsigned char* p = J_(&m_matrix[0][0]); unsigned char* q = J_(p + a * 32); return m_agents[q[b]].create; }
   unsigned char m_matrix[32][32];
   char pad1[0x400];
   struct AgentEntry {
@@ -66,7 +66,7 @@ void hkCachingShapePhantom::vf06(Collidable* other) {
   Shape* s2 = other->m_shape;
   input.m_30 = input.m_dispatcher->pool();
   input.m_10 = 0;
-  Dispatch::CreateFn f = input.m_dispatcher->fn(m_collidable.m_shape->m_type, s2->m_type);
+  int t1 = m_collidable.m_shape->m_type; int t2 = s2->m_type; Dispatch::CreateFn f = input.m_dispatcher->fn(t1, t2);
   e.agent = f(&m_collidable, other, &input, 0);
   e.body = other;
 }
