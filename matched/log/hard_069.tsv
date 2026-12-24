@@ -1,0 +1,1 @@
+00aea4c0	64.0	2700	301	/O2 /Gy /GS-	natural rewrite without filler: one test() and one LessZeroMask instead of three copies with search joins; size exact, 74 masked groups; left: permuted spill slots 0x1c-0x34, add order and two box slots per inlined copy, ecx/edx swaps in the 24-bit decodes

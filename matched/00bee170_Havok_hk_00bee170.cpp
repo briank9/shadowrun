@@ -1,16 +1,13 @@
-// STATUS: 20.5% 712 of 716 instructions, all loops and the main function line up; left: operand order of the mass products, order and base pointers of the hoisted row loads in the j loop, d.angularA and linear[3+j].angularA not kept on the x87 stack in MultiplyBlockStore (frame 0x274, original 0x294)
+// STATUS: 26.0% 712 of 716 instructions, all loops and the main function line up; left: order of the mass products, order and base pointers of the hoisted row loads in the j loop, d.angularA and linear[3+j].angularA not kept on the x87 stack in MultiplyBlockStore (frame 0x274, original 0x294)
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
-        const double ax = a.x, bx = b.x; x = (float)(ax * bx);
-        const double ay = a.y, by = b.y; y = (float)(ay * by);
-        const double az = a.z, bz = b.z; z = (float)(az * bz);
-        w = a.w * b.w;
+        const double ax = a.x, bx = b.x; x = (float)(ax * bx); const double ay = a.y, by = b.y; y = (float)(ay * by); const double az = a.z, bz = b.z; z = (float)(az * bz); w = a.w * b.w;
     }
     __forceinline void setMul4(float s, const hkVector4& b) {
-        const float r = s; x = r * b.x; y = r * b.y; z = r * b.z;
+        const double r = s; x = (float)(r * b.x); y = (float)(r * b.y); z = (float)(r * b.z);
     }
     __forceinline void mul4(const hkVector4& a) {
         x *= a.x; y *= a.y; z *= a.z; w *= a.w;
@@ -76,10 +73,7 @@ static __forceinline void AccumulateMatrixRows(int index, const float* diag, con
             hkVector4 lin; lin.setMul4(lk.linear, lx, ly, lz);
             hkVector4 angA; angA.setMul4(lk.angularA, px, py, pz);
             hkVector4 angB; angB.setMul4(lk.angularB, qx, qy, qz);
-            float mA = A->invMasses.w;
-            float mB = B->invMasses.w;
-            hkVector4 linA; linA.setMul4(mA, lin);
-            hkVector4 linB; linB.setMul4(mB, lin);
+            float mA = A->invMasses.w; float mB = B->invMasses.w; hkVector4 linA; linA.setMul4(mA, lin); hkVector4 linB; linB.setMul4(mB, lin);
             angA.mul4(A->invMasses);
             angB.mul4(B->invMasses);
             linA.add4(linB);
@@ -151,20 +145,19 @@ static __forceinline void MultiplyBlockStore(int index, const LinearJacobian* li
 {
     const int offset = index * 3;
     for (int i = 0; i < 3; ++i) {
-        const LinearJacobian& a = linear[offset + i];
-        const AngularJacobian& c = angular[offset + i];
+        const LinearJacobian& a = linear[offset + i]; const AngularJacobian& c = angular[offset + i];
+        // each product reads its own copy of the row: the original stores the row loaded before the loop twice as doubles
         const double ex = a.angularB.x;
         const double ey = a.angularB.y;
-        const double ez = a.angularB.z;
+        const double ez = a.angularB.z; const double fx = a.angularB.x, fy = a.angularB.y, fz = a.angularB.z;
         const double gx = c.angularB.x;
         const double gy = c.angularB.y;
-        const double gz = c.angularB.z;
+        const double gz = c.angularB.z; const double hx = c.angularB.x, hy = c.angularB.y, hz = c.angularB.z;
         for (int j = 0; j < 3; ++j) {
-            const AngularJacobian& d = angular[offset + 3 + j];
-            const LinearJacobian& l2 = linear[offset + 3 + j];
-            hkVector4 lin, ang, scaled;
+            const AngularJacobian& d = angular[offset + 3 + j]; const LinearJacobian& l2 = linear[offset + 3 + j];
+             hkVector4 lin, ang, scaled;
             lin.setMul4(a.linear, linear[offset + 3 + j].linear);
-            ang.setMul4(l2.angularA, a.angularB);
+            ang.setMul4(l2.angularA, fx, fy, fz);
             const Accumulator* body = (const Accumulator*)(base + offsets[index + 1]);
             scaled.setMul4(body->invMasses.w, lin);
             ang.mul4(body->invMasses);
@@ -182,7 +175,7 @@ static __forceinline void MultiplyBlockStore(int index, const LinearJacobian* li
             (&result.block[0][1].col[j].x)[i] = la.horizontalAdd3();
 
             hkVector4 al;
-            al.setMul4(l2.angularA, gx, gy, gz);
+            al.setMul4(l2.angularA, hx, hy, hz);
             al.mul4(body->invMasses);
             (&result.block[1][0].col[j].x)[i] = al.horizontalAdd3();
         }
