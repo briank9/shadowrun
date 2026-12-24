@@ -1,4 +1,5 @@
-// STATUS: 97.0% left: address order in the 0x18-byte entry copy loop (rotated registers) and one or ecx,eax in the second array allocation
+// STATUS: MATCH
+// NOTE: the array classes are those of 008b3790 (SetCount of the same list); operator new[] is an outside function, not inline.
 // DOES: [Camera] Loads a camera path: gets its two resources, sizes two entry lists and creates the two objects that the path uses.
 // sr::CameraPath::vf01: resolves two resource handles, grows two inline arrays (0x18 and 0x8 byte entries) to one
 // element, creates two objects and stores them in the camera path; SEH frame and /GS cookie from the big local.
@@ -18,7 +19,7 @@ struct Ctx {
   int field_c;
 };
 
-struct Res;
+struct Res {  };
 
 struct NodeRef {
   Res* h;
@@ -38,18 +39,14 @@ struct ParamErrorBase {
   ~ParamErrorBase();
 };
 
-struct Heap;
-extern Heap DAT_011e86e0;
-extern unsigned int DAT_011e86d8;
-void* __cdecl Heap_Alloc(unsigned int size, Heap* h);
-void __stdcall Mem_FreeOrRelease(void* p, unsigned int heap);
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;                          // 0x11e86e0
+extern void* g_heap;                                   // 0x11e86d8
+void* operator new[](unsigned int bytes, AllocDesc& d);   // 0x4010e1
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct HeapObj {
-  static void* operator new[](unsigned int size, Heap* h) { void* q = Heap_Alloc(size, h); return q; }
-  static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-};
-
-struct Entry18 : HeapObj {
+struct Entry18 {
   NodeRef r0;
   unsigned char b4;
   int c8;
@@ -58,47 +55,44 @@ struct Entry18 : HeapObj {
   int f14;
   Entry18();
   ~Entry18();
+  
 };
 
-struct Entry8 : HeapObj {
+struct Entry8 {
   void* a;
   Res* b;
 };
 
-__forceinline int Max(int a, int b) { return a > b ? a : b; }
-__forceinline int Min(int a, int b) { return a < b ? a : b; }
-template <class T>
-struct Buf {
-  T* data;
-  int cap;
-  __forceinline T& operator[](int i) { return data[i]; }
-  int Cap() const { return cap; }
-  const int& CapR() const { return cap; }
-  __forceinline bool Need(int n) const { return n > cap; }
-  __forceinline bool Need2(int n) const { int c = cap; return c < n; }
-  __forceinline void Copy(T* d, int n) { while (n) { --n; d[n] = data[n]; } }
-  static __forceinline void CopyFrom(T* d, const T* s, int n) { while (n) { --n; d[n] = s[n]; } }
-  __forceinline void Resize(int n, int used) {
-    if (n == cap) return;
-    if (n > 0) {
-      T* p = new (&DAT_011e86e0) T[n];
-      if (data) {
-        int keep = Min(used, cap); for (int i = keep; i; ) { --i; p[i] = data[i]; }
-        delete[] data;
-      }
-      data = p;
-    } else { delete[] data; data = 0; }
-    cap = n;
-  }
+template<class T> struct Buf {
+    T* data;
+    int capacity;
+    int Capacity() const { return capacity; }
+    __forceinline T& operator[](int i) { return data[i]; }
+    __forceinline void ResizeKeep(int n, int keep) {
+        if (n != capacity) {
+            if (n > 0) {
+                T* nd = new (g_allocDesc) T[n];
+                if (data) {
+                    int c = keep < capacity ? keep : capacity;
+                    while (c) { --c; nd[c] = data[c]; }
+                    delete[] data;
+                }
+                data = nd;
+            } else {
+                delete[] data;
+                data = 0;
+            }
+            capacity = n;
+        }
+    }
 };
-template <class T>
-struct Arr {
-  int size;
-  int grow;
-  Buf<T> b;
-  __forceinline T& operator[](int i) { return b[i]; }
-  __forceinline void Reserve(int n, const int& used) { if (n > grow) grow = n; if (n > b.Cap()) b.Resize(grow, used); }
-  __forceinline void SetSize(int n) { Reserve(n, size); size = n; }
+template<class T> struct Arr {
+    int count;
+    int reserved;
+    Buf<T> arr;
+    __forceinline T& operator[](int i) { return arr[i]; }
+    __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; if (n > arr.Capacity()) arr.ResizeKeep(reserved, keep); }
+    __forceinline void SetSize(int n) { Reserve(n, count); count = n; }
 };
 
 struct Obj50 {
