@@ -1,47 +1,41 @@
-// STATUS: 92.2% else-branch it->owner folds to [0x10]; single-tail form gives an eax/edx swap (86.1%)
-struct Obj;
-struct HandleEntry { Obj* obj; unsigned tag; };
+// STATUS: MATCH
+// DOES: [Object] Attaches a child object: puts its handle into the first slot of the handle array that is empty or stale, and stores this object as the owner of the child.
+// FUNCTION: 00543960
+// FLAGS: /O2 /Gy
+struct Item;
+struct HandleEntry { Item* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
+__forceinline Item* Resolve(HandleEntry* p, const unsigned& h) {
+    volatile HandleEntry* q = p;
+    Item* o = q->obj; unsigned t = q->tag;
+    unsigned hh = h;
+    volatile HandleEntry e;
+    e.obj = o; e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
 }
-
-struct Item {
-  int pad_0;
-  unsigned id;
-  int pad_8[2];
-  int owner;
+struct Handled { virtual void vf00(); unsigned h; };
+struct Handle {
+    unsigned h;
+    __forceinline Item* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
+    __forceinline Handle& operator=(const Handled* o) { if (o) h = o->h; else h = 0; return *this; }
 };
-
-__forceinline void Assign(unsigned& h, Item* it) { if (it) h = it->id; else h = 0; }
-
+struct Item : Handled { int pad8[2]; Handle owner; };
 namespace Elemental {
-struct Root {
-  void* vt;
-  int id;
-  char pad_8[0xb8];
-  unsigned* handles;
-  int count;
-  void vf0E(Item* it);
+struct Root : Handled {
+    char pad_8[0xb8];
+    Handle* slots;
+    int count;
+    void vf0E(Item* p);
 };
+void Root::vf0E(Item* p) {
+    int i;
+    for (i = 0; i < count; i++) {
+        if (!slots[i].Get()) break;
+    }
+    slots[i] = p;
+    p->owner = this;
 }
-
-// FUNCTION: 00543960 ?vf0E@Root@Elemental@@QAEXPAUItem@@@Z
-void Elemental::Root::vf0E(Item* it) {
-  int i = 0;
-  for (; i < count; i++) {
-    unsigned* p = &handles[i];
-    if (!Resolve(&g_HandleTable[*p & 0xffff], *p)) break;
-  }
-  unsigned* slot = &handles[i];
-  if (it) { *slot = it->id; it->owner = id; } else { *slot = 0; it->owner = id; }
 }

@@ -1,0 +1,3 @@
+009da950	100.0	-	0	/O2 /Gy	unchanged: already MATCH
+00a06b40	100.0	-	2	/O2 /Gy /arch:SSE	improved from 36.2%: MATCH; /arch:SSE, array of three ramps with a ctor, low-pass filter ctor (12 variants)
+00a64e80	98.7	-	8	/O2 /Gy	improved from 87.1%: real class hierarchy with novtable, type set in the ctor body; left: the first loop uses [ecx+edx], the original [edx+ecx]; RTM and SP1 give the same (289 variants)

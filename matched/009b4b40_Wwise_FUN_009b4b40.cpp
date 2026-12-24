@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b4b40
@@ -64,11 +65,10 @@ int Parent::Wwise_FUN_009b4b40(ActionArg* pArg) {
     for (MapItem* it = m_pItems; it != m_pEnd; ++it) {
         Child* pChild = it->item;
         if (!pArg->m_14 || !pChild->m_14) {
-            if (!Check(pChild->m_c, pArg->m_4)) {
+            unsigned long key = pChild->m_c;
+            if (!Check(key, pArg->m_4)) {
                 res = pChild->V20(pArg);
-                if (res != 1) {
-                    break;
-                }
+                if (res != 1) break;
             }
         }
     }

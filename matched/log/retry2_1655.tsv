@@ -1,0 +1,3 @@
+00ac12d0	100.0	-	1	/O2 /Gy /EHs-c- /GS-	improved from 9.0%: MATCH; novtable hkWorldObject and hkPhantom bases, owner offset set in the inline hkPhantom ctor, plain struct copy of the box (128 variants)
+00614540	100.0	-	1	/O2 /Gy /EHsc	improved from 88.5%: MATCH; /EHsc, real virtual destructor, one member object whose nothrow destructor frees both buffers (1 variant)
+009a39c0	100.0	-	3	/O2 /Gy	improved from 87.8%: MATCH; volatile reads of p3 and p1 into locals (NOTE) (43 variants)

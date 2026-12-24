@@ -1,4 +1,5 @@
-// STATUS: 84.1% xorps scheduled after the arg loads; p->field_68 loaded into ecx instead of ebx
+// STATUS: MATCH
+// NOTE: the volatile store to field_1a8 and Tn(x) are no-code knobs (store order; the last argument in ebx); not from the original.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -63,6 +64,7 @@ struct ElemVec {
   void clear() { erase(Begin(), End()); }
 };
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct Params { char pad_0[0x68]; int field_68; };
 struct Sub {
   char pad_0[0x20];
@@ -88,10 +90,10 @@ struct Obj {
 void Obj::InitFromParams(Params* p, bool b, int c) {
   vec_e0.clear();
   field_f0 = 0.0f;
-  field_1a8 = b;
+  *(volatile bool*)&field_1a8 = b;
   sub_f4.Init(p);
   field_1ac = c;
   void* a = GetData(&sub_f4);
   void* d = GetData(&sub_114);
-  Finish(a, d, p->field_68);
+  Finish(a, d, Tn(p->field_68));
 }

@@ -1,4 +1,6 @@
-// STATUS: 97.4% partial (cl 13.10)
+// STATUS: MATCH
+// DOES: [Audio] Pauses a delayed audio command: notes the pause time and the fade, puts the command in the list of paused commands and posts an event.
+// NOTE: the volatile stores to m_f14 and m_f30 are a no-code knob that keeps the store order; not from the original.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct NineDwords { int d[9]; };
@@ -30,9 +32,7 @@ struct ThreadMgr {
 };
 // FUNCTION: 009908a0
 int ThreadMgr::Thread_SubmitRequest(int p1, Req* req, int p3) {
-    Req* r = req;
-    r->m_f14 = m_f78;
-    r->m_f30 = p3;
+    Req* r = req; *(volatile int*)&r->m_f14 = m_f78; *(volatile int*)&r->m_f30 = p3;
     int res = m_list.Insert(p1, &req);
     NineDwords n;
     n.d[0] = 0;

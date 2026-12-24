@@ -1,0 +1,2 @@
+00519a80	100.0	-	5	/O2 /Gy	improved from 86.1%: MATCH; handle operator=(const Handled*) for slots[i] = p and p->owner = this (132 variants)
+00543960	100.0	-	1	/O2 /Gy	improved from 92.2%: MATCH; same body as 00519a80 (18 variants)

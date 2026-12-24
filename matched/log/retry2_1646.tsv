@@ -1,0 +1,3 @@
+0048be10	100.0	-	2	/O2 /Gy	improved from 40.8%: MATCH; string without destructor, unused volatile local for a dead stack store (NOTE) (85 variants)
+009908a0	100.0	-	1	/O2 /Gy	improved from 97.4%: MATCH; two volatile stores (NOTE) (8 variants)
+009d2070	100.0	-	5	/O2 /Gy	improved from 31.4%: MATCH; static 009d1fc0 in the same file (register arguments), no /G7, src advanced right after the first call (87 variants)
