@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Animation] Probably: Returns a pose number and its strength from the overlay that is playing.
+// DOES: [Animation] Probably: Returns which facial pose belongs to the overlay that is playing and how strong it is.
 // NAME: sr::WeaponAnimStateEngine::GetFacialPose
 struct Track {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

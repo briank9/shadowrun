@@ -1,5 +1,6 @@
 // STATUS: MATCH
-// DOES: [AI] Samples one animation track into a pose: advances the track time, blends the two nearest key frames of rotations, positions, scaled vectors and scalars, writes the constant tracks and collects the events passed since the last frame.
+// DOES: [Animation] Works out the pose of an animation at the present time: mixes the two nearest key frames and collects the events passed since the last picture.
+// NAME: AnimPlayer::SamplePose
 #include <xmmintrin.h>
 struct Short4 { short x,y,z,w; };
 struct Half4 { unsigned short h[4]; };

@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// DOES: [Animation] Passes a value on to all aim poses.
-// NAME: Anim::AnimAimPoseHolder::ForwardToPoses
+// DOES: [Animation] Lets go of all clips in a set of aim poses that belong to a given model, for example a weapon.
+// NAME: Anim::AnimAimPoseHolder::ReleaseClipsOf
 struct AnimItem {
     virtual void s0();
     virtual void s1();
