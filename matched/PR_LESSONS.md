@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2589: retry2 2433,2448,2449,2554,2664,2681,2691,2749: 4 matches, 4 improved
+
+- Where a merged switch tail lands depends on `break` against `return` in the case that shares it. If a shared block sits after the wrong case, change that one case first (0069f550).
+- A named object and an object in the sibling else branch may not share a slot. One raw buffer per loop pass with placement new, and the sret call written with an explicit result pointer, gave the original frame (0074d5d0).
+- `now - last` as a {lo, hi} struct leaves a lone `mov [slot], 0` for the high word, which can share its slot with a later 8-byte key (0074d5d0).
+- `cmp ecx, eax` instead of `cmp ecx, [mem]`: copy the member to a local first (`int cur = s->id; if (id != cur)`).
+- One literal such as 1.0f gets one xmm register across the whole function. If the original loads it twice, an extern constant at the same address in one place splits the range; this fixed about 20 instructions in 00903c80.
+- `cvtps2pd` on a loaded constant followed by `comisd`: the constant is an extern float, not a literal, because a literal is folded to a double.
+- Refcounted strings: declare the release function as `throw()`, otherwise an extra state = -1 store appears in the destructor.
+- Plain `bool` instead of a bool wrapper class, plus the body inside `if (ok) { ... }`, removed a function-wide 0 in ebx (00670e00). A volatile copy of a loop index puts only the index in memory (004999d0).
+
 ## PR 2588: retry2 2155,2156,2158,2164,2167,2170,2172,2177,2186: 4 matches, 4 improved
 
 - cl 13.10: loads move past stores into a local struct only if its address does not escape. Defining the callee that takes `&local` in the same file, noinline with a real body, gave the last 17% of 009f6080.
