@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// DOES: [Map] Destroys the world.
-// NAME: gaia::gaiaWorld::~gaiaWorld
+// DOES: [Map] Destroys the base part of the game world.
+// NAME: Adept::World::~World
 // Engine dtor (novtable, derived from Adept::Entity): two handle Shutdown vcalls, counted-CS lock guard, member dtors.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
