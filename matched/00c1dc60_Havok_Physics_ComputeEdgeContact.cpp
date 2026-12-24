@@ -1,38 +1,29 @@
-// STATUS: 93.7% 4 bytes longer; left: operand order of the products of two local vectors (axis, plane velocity, matrix columns)
+// STATUS: 98.9% same length; left: 4 rows, x and y terms swapped in the length of the axis and in the three matrix rows
 // FLAGS: /O2 /Gy
 // NOTE: no knobs; the caller below only shows the two call shapes that fix the register arguments.
 // Havok 4.5 hkSimplexSolver: solve against two surface constraints (solve 2d), register ABI (eax = out).
 #include <math.h>
 
 struct __declspec(align(16)) Vec {
-    float x, y, z, w;
-    __forceinline float& operator()(int i) { return (&x)[i]; }
-    __forceinline const float& operator()(int i) const { return (&x)[i]; }
-    __forceinline void addMul4(float s, const Vec& a) { x += s * a.x; y += s * a.y; z += s * a.z; w += s * a.w; }
-    __forceinline void setSub4(const Vec& a, const Vec& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
-    }
-    __forceinline void setAdd4(const Vec& a, const Vec& b) {
-        x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
-    }
-    __forceinline void setCross(const Vec& a, const Vec& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-        w = 0.0f;
-    }
-    __forceinline void setCross3(const Vec& a, const Vec& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
-    __forceinline void setAddMul4(const Vec& a, const Vec& b, float s) { x = b.x * s + a.x; y = b.y * s + a.y; z = b.z * s + a.z; w = b.w * s + a.w; }
-    __forceinline float dot3(const Vec& b) const { return x * b.x + y * b.y + z * b.z; }
-    __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline void mul4(float s) {  x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setMul4(float s, const Vec& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
-    __forceinline void subMul4(float s, const Vec& a) { x -= s * a.x; y -= s * a.y; z -= s * a.z; w -= a.w * s; }
-    __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    __forceinline void set(const Vec& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
+    float v[4];
+    __forceinline float& operator()(int i) { return v[i]; }
+    __forceinline const float& operator()(int i) const { return v[i]; }
+    __forceinline void addMul4(float s, const Vec& a) { v[0] += s * a.v[0]; v[1] += s * a.v[1]; v[2] += s * a.v[2]; v[3] += s * a.v[3]; }
+    __forceinline void setSub4(const Vec& a, const Vec& b) { v[0] = a.v[0] - b.v[0]; v[1] = a.v[1] - b.v[1]; v[2] = a.v[2] - b.v[2]; v[3] = a.v[3] - b.v[3]; }
+    __forceinline void setAdd4(const Vec& a, const Vec& b) { (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); (*this)(3) = a(3) + b(3);  }
+    __forceinline void setCross(const Vec& a, const Vec& b) { (*this)(0) = a(1) * b(2) - a(2) * b(1); (*this)(1) = a(2) * b(0) - a(0) * b(2); (*this)(2) = a(0) * b(1) - a(1) * b(0); (*this)(3) = 0.0f;  }
+    __forceinline void setCross3(const Vec& a, const Vec& b) {float nx = a(1) * b(2) - a(2) * b(1); float ny = a(2) * b(0) - a(0) * b(2); float nz = a(0) * b(1) - a(1) * b(0); (*this)(0) = nx; (*this)(1) = ny; (*this)(2) = nz; }
+    __forceinline void setAddMul4(const Vec& a, const Vec& b, float s) { v[0] = b.v[0] * s + a.v[0]; v[1] = b.v[1] * s + a.v[1]; v[2] = b.v[2] * s + a.v[2]; v[3] = b.v[3] * s + a.v[3];  }
+    __forceinline float dot3(const Vec& b) const { return (*this)(0) * b.v[0] + (*this)(1) * b.v[1] + (*this)(2) * b.v[2];  }
+    __forceinline float lengthSquared3() const { return (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2);  }
+    __forceinline void mul4(float s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s;  }
+    __forceinline void setMul4(float s, const Vec& a) { v[0] = s * a.v[0]; v[1] = s * a.v[1]; v[2] = s * a.v[2]; v[3] = s * a.v[3]; }
+    __forceinline void subMul4(float s, const Vec& a) { v[0] -= s * a.v[0]; v[1] -= s * a.v[1]; v[2] -= s * a.v[2]; v[3] -= a.v[3] * s; }
+    __forceinline void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
+    __forceinline void set(const Vec& a) { (*this)(0) = a.v[0]; (*this)(1) = a.v[1]; (*this)(2) = a.v[2]; (*this)(3) = a.v[3];  }
 };
 struct Mat { Vec c0, c1, c2;
-  __forceinline void mul(const Vec& v, Vec& o) const { float r = v(0), d0 = v(1), d1 = v(2); o(0) = c0(0) * r + c1(0) * d0 + c2(0) * d1; o(1) = c0(1) * r + c1(1) * d0 + c2(1) * d1; o(2) = c0(2) * r + c1(2) * d0 + c2(2) * d1; o.w = 0.0f; } };
+  __forceinline void mul(const Vec& v, Vec& o) const { float r = v.v[0], d0 = v.v[1], d1 = v.v[2]; o.v[0] = c0.v[0] * r + c1.v[0] * d0 + c2.v[0] * d1; o.v[1] = c0.v[1] * r + c1.v[1] * d0 + c2.v[1] * d1; o.v[2] = c0.v[2] * r + c1.v[2] * d0 + c2.v[2] * d1;  o.v[3] = 0.0f;  } };
 struct Plane {
     Vec plane;
     Vec velocity;
@@ -109,31 +100,30 @@ static __declspec(noinline) void Single(Simplex* s, Plane* c, const Vec* in, Vec
     out->setAdd4(c->velocity, rel);
 }
 
-
 __forceinline float Sq(float a) { return a * a; }
 // FUNCTION: 00c1dc60
 static __declspec(noinline) void Edge(Simplex* s, Plane* a, Plane* b, const Vec* in, Vec* out) {
      
-    Vec axis; axis.setCross(a->plane, b->plane);
-    float len2 = axis.lengthSquared3();
+    Vec pos; Vec axis; axis.setCross(a->plane, b->plane);
+    const float len2 = axis.dot3(axis);
     if (len2 <= 1.192092896e-07f) goto singles;
     {
     float inv = 1.0f / hkSqrt(len2);
     axis.mul4(inv);
-    Vec pos;
+     
     {
         Mat m; m.c0.setCross3(a->plane, b->plane); m.c1.setCross3(b->plane, axis); m.c2.setCross3(axis, a->plane);
-        Vec t; pos.setAdd4(b->velocity, a->velocity);
-        t.x = pos.dot3(axis) * 0.5; t.y = a->plane.dot3(a->velocity); t.z = b->plane.dot3(b->velocity);
-        m.mul(t, pos);
+        Vec t; pos.setAdd4(a->velocity, b->velocity);
+        t(0) = pos.dot3(axis) * 0.5; float d0 = a->plane.dot3(a->velocity); float d1 = b->plane.dot3(b->velocity); t(1) = d0; t(2) = d1;
+          m.mul(t, pos);
     }
     pos.mul4(inv);
     int mask;
     {
         Vec absVel;
-        absVel.x = hkFabs(pos.x); absVel.y = hkFabs(pos.y); absVel.z = hkFabs(pos.z); absVel.w = hkFabs(pos.w);
+        absVel(0) = hkFabs(pos(0)); absVel(1) = hkFabs(pos(1)); absVel(2) = hkFabs(pos(2)); absVel(3) = hkFabs(pos(3));
         const Vec& mx = s->input->maxSurfaceVelocity;
-        mask = ((mx.x < absVel.x) ? 8 : 0) | ((mx.y < absVel.y) ? 4 : 0) | ((mx.z < absVel.z) ? 2 : 0) | ((mx.w < absVel.w) ? 1 : 0);
+        mask = ((mx(0) < absVel(0)) ? 8 : 0) | ((mx(1) < absVel(1)) ? 4 : 0) | ((mx(2) < absVel(2)) ? 2 : 0) | ((mx(3) < absVel(3)) ? 1 : 0);
     }
     if (mask & 0xe) {
 singles:
@@ -143,7 +133,7 @@ singles:
         else { Single(s, a, in, out); Single(s, b, out, out); }
         return;
     }
-    Vec rel; rel.x = in->x - pos.x; rel.y = in->y - pos.y; rel.z = in->z - pos.z;
+    Vec rel; rel(0) = (*in)(0) - pos(0); rel(1) = (*in)(1) - pos(1); rel(2) = (*in)(2) - pos(2);
     float vel2 = rel.lengthSquared3();
     float vert = s->input->upVector.dot3(axis);
     float proj = rel.dot3(axis);

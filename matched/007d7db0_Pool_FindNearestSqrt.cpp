@@ -1,4 +1,4 @@
-// STATUS: 86.6% same length; left: registers xmm6/xmm7 and store order in the ray length calculation, stack slot and order of the last hit stores
+// STATUS: 86.6% same length, slots right; left: register pair xmm6/xmm7 and store order in the ray length calculation, order of the last hit stores
 // DOES: [AI] Finds where a line of sight between two points first touches a nearby large object's four-metre sphere, and sweeps the character to that point; returns true when the way is usable.
 // NOTE: the volatile handle copy in Item::Get is an aid from the earlier version. The sphere centre x is read inside the ray set-up (cx parameter); the helper split is a guess.
 #include <math.h>
@@ -7,6 +7,8 @@ extern const double g_done;
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    float& operator[](int i) { return (&x)[i]; }
+    const float& operator[](int i) const { return (&x)[i]; }
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
@@ -28,6 +30,7 @@ struct Ray {
     float length;
     Vec3 origin;
     Ray() {}
+    Ray(const Vec3& a, const Vec3& b) : origin(a) { Vec3 delta = b - a; length = delta.Length(); float inv = g_one / length; dir.x = delta.x * inv; dir.y = delta.y * inv; dir.z = delta.z * inv; }
     Ray(const Vec3& a, const Vec3& b, const float& ex, float& cx) : origin(a) { Vec3 delta = b - a; cx = ex; length = delta.Length(); float inv = g_one / length; dir.x = delta.x * inv; dir.y = delta.y * inv; dir.z = delta.z * inv; }
     Vec3 At(float t) const { return origin + dir * t; }
     void At(float t, Vec3& o) const { o = origin + dir * t; }
@@ -65,6 +68,7 @@ struct Iterator {
     Iterator(int* list) : ptr(list), index(0) { Init(); }
 };
 struct Actor { char pad[0x5a4]; float height; };
+
 inline void AssignLowered(Vec3& a, Vec3 b, Actor* c) { b.y -= c->height * 0.5f; a = b; }
 struct Pool {
     bool Sweep(Actor*, Vec3*, Vec3*, int, float, int);
@@ -88,7 +92,7 @@ bool Pool::Find(Actor* actor, Vec3* base, const Vec3& from, Vec3& to)
         if (t == 0.0f)
             return false;
         if (chord > 0.0f) {
-            AssignLowered(to, ray.At(t), actor);
+            Vec3 hit = ray.At(t); hit[1] -= actor->height * 0.5f; to = hit;
             if (Sweep(actor, base, &to, 1, t < g_done ? g_one : t, 1))
                 return true;
         }

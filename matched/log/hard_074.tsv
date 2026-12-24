@@ -1,0 +1,1 @@
+008f55a0	48.6	2700	307	/O2 /Gy /EHsc /arch:SSE2	natural vectors instead of one frame struct, callee effects made visible; left: slots of short-lived scalars, xmm order of blend, yaw/pitch, scaled normal and aim point

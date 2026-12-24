@@ -1,0 +1,1 @@
+00b2ae90	50.0	3300	722	/O2 /Gy /EHs-c-	all volatile aids removed, lengths rounded through named locals; left: first index should live in ebx, edge count in esi, one reload of the first length
