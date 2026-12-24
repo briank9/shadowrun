@@ -1,4 +1,4 @@
-// STATUS: 41.9% (improved from 37.9%: use f->seq directly)
+// STATUS: 55.5% exact size, calls and branches; left: frame one slot smaller, the first window test reads f->seq instead of the kept sequence number, scratch registers
 // DOES: [Network] Puts a received fragment into its slot of the inbound queue: moves the leading edge forward when needed, ignores an identical duplicate, stops the queue on a mismatch or when no fragment is free, and logs fragments outside the window.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -26,7 +26,7 @@ int __cdecl Mem_CompareBytes(const void* a, const void* b, unsigned n);   // 0x6
         } \
         GetCS()->Leave(); \
     } \
-    int lv = p->cfg->level; if (p->level >= lv) Log_FormatMessage(p, __VA_ARGS__); \
+    if (p->level >= p->cfg->level) Log_FormatMessage(p, __VA_ARGS__); \
 }
 
 #define QLOGB(s_ptr, LVL, ...) { \
@@ -86,25 +86,26 @@ struct InboundQueue {
 // FUNCTION: 00671430
 void InboundQueue::Insert(Fragment* f)
 {
-    QLOG(g_qlog1, 0, "%s: inserting fragment #%d", Name(), f->seq);
+    unsigned seq = f->seq;
+    QLOG(g_qlog1, 0, "%s: inserting fragment #%d", Name(), seq);
     if (!Contains(f->seq)) {
-        unsigned next = (f->seq + 1) & 0xfff;
+        unsigned next = (seq + 1) & 0xfff;
         if (next != head && ((next - head) & 0xfff) < 0x800) {
             tail = next;
             QLOG(g_qlog2, 0, "%s: extending leading edge to #%d", Name(), next);
         }
     }
-    if (Contains(f->seq)) {
-        Fragment* s = slots[f->seq];
+    if (Contains(seq)) {
+        Fragment* s = slots[seq];
         if (s == 0) {
-            s = PopFree();
-            slots[f->seq] = s;
-            if (s == 0) {
+            Fragment* n = PopFree();
+            slots[seq] = n;
+            if (n == 0) {
                 QLOGB(g_qlog3, 3, "%s: stopping queue: out of memory", Name());
                 Stop(4);
                 return;
             }
-            s->Copy(*f);
+            n->Copy(*f);
             return;
         }
         unsigned sb = s->bits;
@@ -117,5 +118,5 @@ void InboundQueue::Insert(Fragment* f)
         Stop(5);
         return;
     }
-    QLOGB(g_qlog6, 1, "%s: discarding fragment #%d (leading edge=%d trailing edge=%d)", Name(), f->seq, Lead(), Trail());
+    QLOGB(g_qlog6, 1, "%s: discarding fragment #%d (leading edge=%d trailing edge=%d)", Name(), seq, Lead(), Trail());
 }

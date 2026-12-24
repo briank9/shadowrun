@@ -1,0 +1,1 @@
+00771390	100.0	0	329	default	MATCH: improved from 81.7%: the squared distance is written out at both tests, (position - dynamicPos).LenSq(), instead of naming the differences once; no filler

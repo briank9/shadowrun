@@ -1,25 +1,24 @@
-// STATUS: 58.4% matrix operand scheduling, SSE2 temporaries and ray setup differ
+// STATUS: 83.5% everything from the origin subtraction on matches; left: load order and temporaries inside the two inlined point transforms
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* p);
 
 struct Vec3 {
     float x, y, z;
-    Vec3 operator-(const Vec3& v) const {
-        Vec3 d = {x-v.x, y-v.y, z-v.z};
-        return d;
-    }
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
     float LengthSq() const { return x*x + y*y + z*z; }
     float Length() const { return (float)sqrt((double)LengthSq()); }
 };
 struct Mat34 {
-    Vec3 right, up, forward, pos;
-    __forceinline Vec3 Transform(const Vec3& p) const {
-        Vec3 result;
-        result.x = right.x * p.x + up.x * p.y + forward.x * p.z + pos.x;
-        result.y = right.y * p.x + up.y * p.y + forward.y * p.z + pos.y;
-        result.z = right.z * p.x + up.z * p.y + forward.z * p.z + pos.z;
-        return result;
-    }
+    float m[4][3];
+    float At(int i, int j) const { return m[i][j]; }
+    __forceinline Vec3 Transform(Vec3 p) const { return Vec3(At(0,0) * p.x + At(1,0) * p.y + At(2,0) * p.z + At(3,0), At(0,1) * p.x + At(1,1) * p.y + At(2,1) * p.z + At(3,1), At(0,2) * p.x + At(1,2) * p.y + At(2,2) * p.z + At(3,2)); }
 };
 struct __declspec(align(16)) Ray { Vec3 dir; float len; Vec3 origin; };
 struct HitInfo { int data[7]; };  // Opaque callback output, size inferred from the frame.
@@ -54,30 +53,13 @@ void PixelStorm::AreaGlowRenderer::vf14(Particle* part, float* data, UpdateCtx* 
         *timer -= 1.0f;
         int index = ((int*)data)[slot + 6];
         Vec3* sample = &g_samples->samples[index];
-        Vec3 p;
-        p.y = sample->y;
-        p.x = sample->x;
-        p.z = sample->z;
+        Vec3 p(*sample);
         // Transform the sample into world space before building the ray.
-        Vec3 local = ((Mat34*)(data + 4))->Transform(p);
-        Vec3 point = m->Transform(local);
+        Vec3 point = m->Transform(((Mat34*)(data + 4))->Transform(p));
         Vec3* pos = ctx->holder->pos;
-        Vec3 origin = *pos;
-        Vec3 d = point - origin;
-        float len = d.Length();
-        float inv = g_one / len;
-        Vec3 n;
-        n.z = d.z * inv;
-        n.y = d.y * inv;
-        n.x = d.x * inv;
-        Ray r;
-        r.dir.x = n.x;
-        r.dir.y = n.y;
-        r.dir.z = n.z;
-        r.len = len;
-        r.origin.x = origin.x;
-        r.origin.y = origin.y;
-        r.origin.z = origin.z;
+        Vec3 origin(*pos); Vec3 d = point - *pos;
+        float len = d.Length(); float inv = g_one / len; Vec3 n = d * inv; 
+        Ray r; r.dir = n; r.len = len; r.origin = origin;
         unsigned bit = 1u << index;
         ((int*)data)[slot + 6] = (index + 1) % sampleCount;
         ((unsigned*)data)[slot + 4] &= ~bit;

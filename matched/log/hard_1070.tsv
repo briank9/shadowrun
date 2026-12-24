@@ -1,0 +1,1 @@
+007ad770	92.5	0	401	default	improved from 70.1%: both vectors copied (Vec3 n(v), c(cur)), the dot product reads the parameter v, the scaling reads the copy n, and the result is stored with SetSub(c, n * d); left: 17 rows, operand order of the dot product

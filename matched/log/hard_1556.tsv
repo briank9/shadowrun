@@ -1,0 +1,1 @@
+0066a800	60.3	0	227	default	unchanged: a log macro that calls GetCS()->Enter() directly, as in the matched 0066ac20, leaves 53 instead of 92 wrong rows but scores 41.8% (11 bytes short because two Stop calls are merged, scratch mid2/0066a800_best.cpp); left: remaining still takes ebx, so the constant 1 is not kept there; cursor structs, Min forms and loop forms do not change that

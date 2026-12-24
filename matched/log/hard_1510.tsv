@@ -1,0 +1,1 @@
+0074b650	71.5	0	374	default	unchanged: scratch mid2/0074b650_w.cpp and 0074b650_u.cpp need no >= 1 test, keep the first copy loop and the constant 1 in ebx, and leave as few wrong rows as the installed version (27), but are 3 to 6 bytes short and score 46 to 49%; left: zero in edx and capacity in ecx in the first array assignment of the loop

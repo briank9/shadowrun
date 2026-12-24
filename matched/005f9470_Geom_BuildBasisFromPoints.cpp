@@ -1,4 +1,4 @@
-// STATUS: 84.6% structure, frame and branches match; left: scheduling and xmm registers of the x product sum
+// STATUS: 87.1% structure, frame and branches match; left: which of the first two x products receives the sum (xmm3 against xmm4), which shifts the later xmm registers
 // DOES: [Math] Computes the direction between two points in world and local space and presets the yaw and pitch angles for degenerate cases.
 extern const float g_zero; // 0xf1b18c
 extern const float g_eps; // 0xf1b174
@@ -17,9 +17,12 @@ inline Vec3 operator-(const Vec3& a, const Vec3& b) { Vec3 r; r.x = a.x - b.x; r
 struct Mat3 {
     float m[9];
     Mat3() {}
+    const float& operator()(int i, int j) const { return m[i * 3 + j]; }
+    float at(int i, int j) const { return m[i * 3 + j]; }
     Mat3(const Mat3& o) { for (int i = 0; i < 9; i++) m[i] = o.m[i]; }
 };
 
+inline double RowDot(const Mat3& m, int i, const Vec3& d) { double p = m.at(i,1) * d.y; return p + m.at(i,0) * d.x + m.at(i,2) * d.z; }
 struct Basis {
     float yaw; // 0x00
     float pitch; // 0x04
@@ -52,16 +55,11 @@ void Basis::Build()
     Vec3 a = from;
     Vec3 d = to - a;
     Set(dir, d.x, d.y, d.z);
-    float rx = m.m[1] * d.y + m.m[0] * d.x + m.m[2] * d.z;
-    const double py = m.m[4] * d.y;
-    float ry = py + m.m[3] * d.x + m.m[5] * d.z;
-    const double pz = m.m[7] * d.y;
-    float rz = pz + m.m[6] * d.x + m.m[8] * d.z;
-    Set(local, rx, ry, rz);
+    const double sx = RowDot(m, 0, d); float ry = RowDot(m, 1, d); float rz = RowDot(m, 2, d); Set(local, (float)sx, ry, rz);
     dirty = true;
     float zero = g_zero;
     float xz = d.z * d.z + d.x * d.x;
-    float rr = rx * rx + rz * rz;
+    float rr = (float)sx * (float)sx + rz * rz;
     lenSq = d.y * d.y + xz;
     float diff = AbsF(lenSq - zero);
     float eps = g_eps;
