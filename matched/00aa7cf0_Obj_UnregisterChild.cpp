@@ -1,130 +1,142 @@
-// STATUS: 20.6% (422 bytes vs 422; out-array stack layout, the loop/branch order and register choice still differ)
-// Child is the object passed in (param_1, esi). Parent is this (ecx, ebx). The child exposes a virtual
-// that fills an out-array of groups; each group's list (+0x1e8, count word at +0x1ec) gets the child
-// removed by swapping in the last entry. Then the child's slot (+0xc) is cleared, a refcount drops, and the
-// slot's owner list may get the slot appended. A heap buffer from the out-array is freed through the TLS pool.
-struct Pool {
-  void FreeBlock(void* p, unsigned size, int tag);  // 0xa49ce0
+// STATUS: MATCH - classes of 00aa7b60
+// FLAGS: /O2 /Gy /arch:SSE2
+// NAME: hkpWorld::removeActionImmediately (Havok 5.1 name, inferred; callee names likewise)
+// DOES: [Physics] Takes an action out of the physics world: removes it from the action list of each of its bodies and from its island, marks the island for a check and drops the references.
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+struct hkThreadMemory {
+  void deallocateChunk(void* p, int nbytes, int cls);
+  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
 
-struct Group {
-  char pad_0[0x1e8];
-  int* list;                 // +0x1e8
-  unsigned short count;      // +0x1ec
+void hkArrayUtil_reserveMore(void* array, int elemSize);   // 0xa4dc60
+template <typename T> struct hkArray {
+  enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  int getSize() const { return m_size; }
+  T& operator[](int i) { return m_data[i]; }
+  int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+  void pushBack(const T& e) {
+    if (m_size == getCapacity()) hkArrayUtil_reserveMore(this, sizeof(T));
+    m_data[m_size] = e;
+    m_size++;
+  }
+  ~hkArray() {
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+      int n = m_capacityAndFlags & CAPACITY_MASK;
+      hkThreadMemory& mem = hkThreadMemory::getInstance();
+      mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
+    }
+  }
+};
+template <typename T, int N> struct hkInplaceArray : hkArray<T> {
+  T m_storage[N];
+  hkInplaceArray() {
+    this->m_data = m_storage;
+    this->m_size = 0;
+    this->m_capacityAndFlags = N | hkArray<T>::DONT_DEALLOCATE_FLAG;
+  }
 };
 
-struct Owner {
+template <typename T> struct hkSmallArray {
+  T* m_data;
+  unsigned short m_size;
+  unsigned short m_capacityAndFlags;
+  int indexOf(const T& t) const { for (int i = 0; i < m_size; i++) { if (m_data[i] == t) return i; } return -1; }
+  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+  int getSize() const { return m_size; }
+};
+
+struct hkpEntity;
+struct hkpSimulationIsland;
+struct hkpAction;
+struct hkpWorld;
+
+struct hkpWorldDirtyLists {
   char pad_0[0x40];
-  int* data;                 // +0x40
-  int count;                 // +0x44
-  unsigned cap_flags;        // +0x48
+  hkArray<hkpSimulationIsland*> m_islands;   // +0x40
 };
-
-struct Slot {
+struct hkpSimulationIsland {
   char pad_0[0x18];
-  Owner* owner;              // +0x18
+  hkpWorldDirtyLists* m_world;               // +0x18
   char pad_1c[0x22 - 0x1c];
-  short index;               // +0x22
-  void ClearSlot(void* child);  // 0xad1090
+  unsigned short m_dirtyListIndex;           // +0x22
+  void removeAction(hkpAction* a);           // 0xad1090
 };
 
-struct Child {
-  void* vptr;                // +0x0
-  short flags4;              // +0x4
-  short refcount6;           // +0x6
-  int field_8;               // +0x8
-  Slot* slot;                // +0xc
+struct hkpEntity {
+  char pad_0[0x90];
+  hkpSimulationIsland* m_simulationIsland;   // +0x90
+  char pad_94[0x1e8 - 0x94];
+  hkSmallArray<hkpAction*> m_actions;        // +0x1e8
+  hkpSimulationIsland* getSimulationIsland() const { return m_simulationIsland; }
 };
 
-struct OutFrame {
-  Group** items;
-  int count;
-  int cap;
-  unsigned flags;
+struct hkpAction {
+  virtual ~hkpAction();
+  virtual void v1();
+  virtual void v2();
+  virtual void getEntities(hkArray<hkpEntity*>& entitiesOut);
+  unsigned short m_memSizeAndFlags;
+  short m_referenceCount;
+  hkpWorld* m_world;
+  hkpSimulationIsland* m_island;
+  void addReference() { if (m_memSizeAndFlags != 0) m_referenceCount++; }
+  void removeReference() { if (m_memSizeAndFlags != 0) { if (--m_referenceCount == 0) delete this; } } 
+  void setWorld(hkpWorld* w) { m_world = w; }
 };
 
-struct Parent {
+struct hkpPendingOperations {
+  void executeAllPending();
+};
+void hkpWorldCallbackUtil_fireActionRemoved(hkpWorld* w, hkpAction* a);             // 0xacc550
+
+struct hkpWorld {
   char pad_0[0x78];
-  int field_78;
-  int field_7c;
-  int counter_80;
-  char pad_84[4];
-  char flag_88;
-  void Unregister(Child* child);
+  hkpPendingOperations* m_pendingOperations;
+  int m_pendingOperationsCount;
+  int m_criticalOperationsLockCount;
+  int pad_84;
+  bool m_blockExecutingPendingOperations;
+  bool areCriticalOperationsLocked() const { return m_criticalOperationsLockCount != 0; }
+  void lockCriticalOperations() { m_criticalOperationsLockCount++; }
+  void internal_executePendingOperations() {
+    m_pendingOperationsCount = 0;
+    m_pendingOperations->executeAllPending();
+  }
+  void unlockAndAttemptToExecutePendingOperations() {
+    m_criticalOperationsLockCount--;
+    if (m_criticalOperationsLockCount == 0 && m_pendingOperationsCount != 0 && !m_blockExecutingPendingOperations)
+      internal_executePendingOperations();
+  }
+  void removeActionImmediately(hkpAction* action);
 };
 
-struct ActionList {
-  void Rebuild();  // Sim_RebuildActionList
-};
-
-void List_NotifyAllChildren(void* a, void* b);
-void* TlsGetValue(unsigned idx);
-void Buffer_GrowDoubleCopy(void* p, int n);
-extern unsigned DAT_0195b754;
-
+__forceinline void addToDirtyList(hkpSimulationIsland* island) {
+  hkpWorldDirtyLists* world = island->m_world;
+  if (island->m_dirtyListIndex == 0xffff) { island->m_dirtyListIndex = (unsigned short)world->m_islands.getSize(); world->m_islands.pushBack(island); }
+}
 // FUNCTION: 00aa7cf0
-void Parent::Unregister(Child* child) {
-  int i = 0;
-  if (child->flags4 != 0) {
-    child->refcount6 = child->refcount6 + 1;
+void hkpWorld::removeActionImmediately(hkpAction* action) {
+  action->addReference();
+  lockCriticalOperations();
+  hkpWorldCallbackUtil_fireActionRemoved(this, action);
+  {
+  hkInplaceArray<hkpEntity*, 4> entities;
+  action->getEntities(entities);
+  for (int i = 0; i < entities.getSize(); i++) {
+    hkpEntity* entity = entities[i];
+    int index = entity->m_actions.indexOf(action);
+    entity->m_actions.removeAt(index);
   }
-  this->counter_80 = this->counter_80 + 1;
-  List_NotifyAllChildren(this, child);
-  Group* buf[4];
-  OutFrame out;
-  out.items = buf;
-  out.cap = 0;
-  out.flags = 0x80000004;
-  ((void (__thiscall*)(Child*, OutFrame*))((*(void***)child)[3]))(child, &out);
-  if (0 < out.count) {
-    do {
-      Group* item = out.items[i];
-      int idx = 0;
-      if (item->count != 0) {
-        do {
-          if (item->list[idx] == (int)child) goto found;
-          idx++;
-        } while (idx < (int)item->count);
-      }
-      idx = -1;
-    found:
-      item->count = item->count - 1;
-      item->list[idx] = item->list[item->count];
-      i++;
-    } while (i < out.count);
+  hkpSimulationIsland* island = action->m_island;
+  island->removeAction(action);
+  action->setWorld(0);
+  action->removeReference();
+  addToDirtyList(island);
   }
-  Slot* slot = child->slot;
-  slot->ClearSlot(child);
-  child->field_8 = 0;
-  if (child->flags4 != 0) {
-    child->refcount6 = child->refcount6 - 1;
-    if (child->refcount6 == 0) {
-      ((void (__thiscall*)(Child*, int))((*(void***)child)[0]))(child, 1);
-    }
-  }
-  Owner* owner = slot->owner;
-  if (slot->index == -1) {
-    slot->index = (short)owner->count;
-    if (owner->count == (int)(owner->cap_flags & 0x3fffffff)) {
-      Buffer_GrowDoubleCopy(&owner->data, 4);
-    }
-    owner->data[owner->count] = (int)slot;
-    owner->count = owner->count + 1;
-  }
-  int n = out.cap;
-  if (-1 < n) {
-    void* tls = TlsGetValue(DAT_0195b754);
-    ((Pool*)tls)->FreeBlock(out.items, (n & 0x3fffffff) * 4, 0x15);
-  }
-  this->counter_80 = this->counter_80 - 1;
-  if (this->counter_80 == 0 && this->field_7c != 0 && this->flag_88 == 0) {
-    this->field_7c = 0;
-    ((ActionList*)this->field_78)->Rebuild();
-  }
-  if (child->flags4 != 0) {
-    child->refcount6 = child->refcount6 - 1;
-    if (child->refcount6 == 0) {
-      ((void (__thiscall*)(Child*, int))((*(void***)child)[0]))(child, 1);
-    }
-  }
+  unlockAndAttemptToExecutePendingOperations();
+  action->removeReference();
 }

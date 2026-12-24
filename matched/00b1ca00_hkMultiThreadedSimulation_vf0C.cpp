@@ -1,28 +1,16 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Collision phase of one physics step: drops leftover time-of-impact events, stores the step times, then runs broad phase and narrow phase for every active island, stopping early when memory is critical.
 // NAME: hkpContinuousSimulation::collide (Havok 5.1 name, inferred; vf0C of the vtable)
-// NOTE: no-code knobs: address use of the timer stamps in "if (0)", barriers around them and one doubled barrier in the last timer, which stops tail merging. Left over: slot choice of four stack locals only.
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier, _ReadBarrier, _WriteBarrier)
+// INLINE ASM: Havok timer (rdtsc time stamp in TimerStamp)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsMonitorStream;               // 0x195b8f8
 typedef float hkReal;
-void ExtUse(void*);
 struct TimerCommand { const char* name; unsigned time; int pad; };
 struct MonitorStream {
   int pad0; char* cur; int pad8; char* end;
   static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerBegin(const char* n, unsigned& lo) {
-  MonitorStream& s = MonitorStream::getInstance();
-  TimerCommand* h = (TimerCommand*)s.cur;
-  if (h < (TimerCommand*)s.end) {
-    h->name = n;
-    _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
-    s.cur = (char*)(h + 1);
-  }
-}
 struct hkMemory { int m_0; int m_criticalMemoryState; };
 extern hkMemory* g_memory;                             // 0x195b8e4
 template <typename T> struct hkArray {
@@ -109,39 +97,25 @@ struct hkpContinuousSimulation {
   void broadPhaseUpdate(hkpEntity** entities, int count, hkpWorld* world, char* exportFinished);             // 0xb1b430
   void collide(const hkStepInfo& stepInfo);
 };
-__forceinline void TimerBp(const char* n, unsigned& lo) {
+__forceinline void TimerStamp(const char* n) {
   MonitorStream& s = MonitorStream::getInstance();
   TimerCommand* h = (TimerCommand*)s.cur;
   if (h < (TimerCommand*)s.end) {
     h->name = n;
-    _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); h->time = lo;
-    s.cur = (char*)(h + 1);
-  }
-}
-__forceinline void TimerKn(const char* n) {
-  MonitorStream& s = MonitorStream::getInstance();
-  TimerCommand* h = (TimerCommand*)s.cur;
-  if (h < (TimerCommand*)s.end) {
-    h->name = n;
-    unsigned lo; if (0) ExtUse(&lo);
-    _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); h->time = lo;
-    s.cur = (char*)(h + 1);
-  }
-}
-__forceinline void TimerKx(const char* n) {
-  MonitorStream& s = MonitorStream::getInstance();
-  TimerCommand* h = (TimerCommand*)s.cur;
-  if (h < (TimerCommand*)s.end) {
-    h->name = n;
-    unsigned lo; if (0) ExtUse(&lo);
-    _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); _ReadWriteBarrier(); h->time = lo;
+    unsigned lo;
+    // INLINE ASM: Havok timer
+    __asm {
+        rdtsc
+        mov dword ptr [lo], eax
+    }
+    h->time = lo;
     s.cur = (char*)(h + 1);
   }
 }
 // FUNCTION: 00b1ca00
 void hkpContinuousSimulation::collide(const hkStepInfo& stepInfo)
 {
-  TimerKn("TtCollide");
+  TimerStamp("TtCollide");
   if (m_24) {
     for (int i = m_toiEvents.getSize() - 1; i >= 0; i--) {
       hkpToiEvent& event = m_toiEvents[i];
@@ -162,7 +136,7 @@ void hkpContinuousSimulation::collide(const hkStepInfo& stepInfo)
       broadPhaseUpdate(island->m_entities.begin(), island->m_entities.getSize(), m_world, 0);
       if (g_memory->m_criticalMemoryState == 1) {
         m_world->unlockAndAttemptToExecutePendingOperations();
-        TimerKn("Et");
+        TimerStamp("Et");
         return;
       }
     }
@@ -176,16 +150,16 @@ void hkpContinuousSimulation::collide(const hkStepInfo& stepInfo)
       collideIslandNarrowPhase(island, *m_world->m_collisionInput);
       if (g_memory->m_criticalMemoryState == 1) {
         m_world->unlockAndAttemptToExecutePendingOperations();
-        TimerKn("Et");
+        TimerStamp("Et");
         return;
       }
       if (m_world->m_islandPostCollideListeners) {
-        TimerKn("TtIslandPostCollideCb");
+        TimerStamp("TtIslandPostCollideCb");
         hkpWorldCallbackUtil_fireIslandPostCollideCallback(m_world, island, stepInfo);
-        TimerKn("Et");
+        TimerStamp("Et");
       }
     }
   }
   m_world->unlockAndAttemptToExecutePendingOperations();
-  TimerKx("Et");
+  TimerStamp("Et");
 }

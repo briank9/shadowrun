@@ -1,127 +1,141 @@
-// TARGET: 0x00ab3270
-// FUNCTION: 0x00ab3270
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
+// STATUS: MATCH - the byte enums are hkEnum classes (copied with movzx)
 // NAME: Havok::hk_00ab3270
-
-struct Vec4 {
-    float x, y, z, w;
+// FLAGS: /O2 /Gy /GS-
+// NOTE: this is hkRigidBody::getCinfo (Havok 5.1 name, inferred from its caller, clone 00ab37e0).
+// DOES: [Physics] Fills a rigid body construction info with the current state of the body (used by clone).
+typedef float hkReal;
+class __declspec(align(16)) hkVector4 {
+public:
+    hkReal x, y, z, w;
+    __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
-
-struct IQuality {
-    virtual void m00() = 0;
-    virtual void m04() = 0;
-    virtual void m08() = 0;
-    virtual void m0c() = 0;
-    virtual unsigned char getQuality() = 0; // 0x10
+struct hkQuaternion { hkVector4 m_vec; };
+struct hkMatrix3 { hkVector4 m_col0, m_col1, m_col2; };
+struct hkShape;
+template <class E> struct hkEnum8 { signed char m_storage; };
+enum ResponseType { RESPONSE_SIMPLE = 1 };
+enum MotionType { MOTION_FIXED = 7 };
+enum SolverDeactivation { SOLVER_DEACTIVATION_OFF = 1 };
+enum QualityType { QUALITY_FIXED = 1 };
+enum DeactivatorType { DEACTIVATOR_NEVER = 1 };
+struct hkRigidBodyCinfo {
+    unsigned int m_collisionFilterInfo;     // 0x00
+    const hkShape* m_shape;                 // 0x04
+    hkEnum8<ResponseType> m_collisionResponse; // 0x08
+    char pad09;
+    unsigned short m_processContactCallbackDelay; // 0x0a
+    int pad0c;
+    hkVector4 m_position;                   // 0x10
+    hkQuaternion m_rotation;                // 0x20
+    hkVector4 m_linearVelocity;             // 0x30
+    hkVector4 m_angularVelocity;            // 0x40
+    hkMatrix3 m_inertiaTensor;              // 0x50
+    hkVector4 m_centerOfMass;               // 0x80
+    hkReal m_mass;                          // 0x90
+    hkReal m_linearDamping;                 // 0x94
+    hkReal m_angularDamping;                // 0x98
+    hkReal m_friction;                      // 0x9c
+    hkReal m_restitution;                   // 0xa0
+    hkReal m_maxLinearVelocity;             // 0xa4
+    hkReal m_maxAngularVelocity;            // 0xa8
+    hkReal m_allowedPenetrationDepth;       // 0xac
+    hkEnum8<MotionType> m_motionType;       // 0xb0
+    signed char m_rigidBodyDeactivatorType; // 0xb1
+    hkEnum8<SolverDeactivation> m_solverDeactivation; // 0xb2
+    hkEnum8<QualityType> m_qualityType;     // 0xb3
+    signed char m_autoRemoveLevel;          // 0xb4
+    signed char m_numUserDatasInContactPointProperties; // 0xb5
 };
-
-struct MotionBase {
-    virtual void m00() = 0;
-    virtual void m04() = 0;
-    virtual void m08() = 0;
-    virtual void m0c() = 0;
-    virtual void getInertia(Vec4* out) = 0; // 0x10
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+    unsigned short m_memSizeAndFlags;       // 0x04
+    short m_referenceCount;                 // 0x06
 };
-
-struct BodyCinfo {
-    unsigned int m_00;        // 0x00
-    unsigned int m_04;        // 0x04
-    unsigned char m_08;       // 0x08
-    unsigned char pad09;
-    unsigned short m_0a;      // 0x0a
-    unsigned int pad0c;
-    Vec4 m_10;                // 0x10 (4)
-    Vec4 m_20;                // 0x20 (8)
-    Vec4 m_30;                // 0x30 (0xc)
-    Vec4 m_40;                // 0x40 (0x10)
-    Vec4 m_50;                // 0x50 (0x14)
-    unsigned int pad60[8];
-    Vec4 m_80;                // 0x80 (0x20)
-    float m_90;               // 0x90 (0x24)
-    float m_94;               // 0x94 (0x25)
-    float m_98;               // 0x98 (0x26)
-    float m_9c;               // 0x9c (0x27)
-    float m_a0;               // 0xa0 (0x28)
-    float m_a4;               // 0xa4 (0x29)
-    float m_a8;               // 0xa8 (0x2a)
-    unsigned int m_ac;        // 0xac (0x2b)
-    unsigned char m_b0;       // 0xb0 (0x2c)
-    unsigned char m_b1;       // 0xb1
-    unsigned char m_b2;       // 0xb2
-    unsigned char m_b3;       // 0xb3
-    unsigned char m_b4;       // 0xb4 (0x2d)
-    unsigned char m_b5;       // 0xb5
+class hkMotion : public hkReferencedObject {
+public:
+    virtual ~hkMotion();
+    virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void getInertiaLocal(hkMatrix3& inertiaOut) const;   // 0x10
+    hkReal getMass() const;                 // 0xaa3900
+    __forceinline const hkVector4& getPosition() const { return m_position; }
+    hkEnum8<MotionType> m_type;             // 0x08 (0xa8)
+    char pad09[0x40 - 9];
+    hkVector4 m_position;                   // 0x40 (0xe0)
+    char pad50[0x30];
+    hkQuaternion m_rotation;                // 0x80 (0x120)
+    hkVector4 m_centerOfMassLocal;          // 0x90 (0x130)
+    char pada0[0x14];
+    hkReal m_maxLinearVelocity;             // 0xb4 (0x154)
+    hkReal m_maxAngularVelocity;            // 0xb8 (0x158)
+    hkReal m_linearDamping;                 // 0xbc (0x15c)
+    hkReal m_angularDamping;                // 0xc0 (0x160)
+    hkEnum8<SolverDeactivation> m_solverDeactivation;   // 0xc4 (0x164)
+    char padc5[0xe0 - 0xc5];
+    hkVector4 m_linearVelocity;             // 0xe0 (0x180)
+    hkVector4 m_angularVelocity;            // 0xf0 (0x190)
 };
-
-extern "C" float __cdecl Math_ReciprocalOrZero(float x);
-
-struct RigidBody {
-    unsigned char pad00[0x10];
-    unsigned int f10;         // 0x10
-    unsigned char pad14[0x0d];
-    unsigned char f21;        // 0x21
-    unsigned char pad22[0x08];
-    unsigned char f2a;        // 0x2a
-    unsigned char pad2b;
-    unsigned int f2c;         // 0x2c
-    unsigned int f30;         // 0x30
-    unsigned char pad34[0x24];
-    unsigned char f58;        // 0x58
-    unsigned char pad59[3];
-    float f5c;                // 0x5c
-    float f60;                // 0x60
-    unsigned char pad64[6];
-    unsigned short f6a;       // 0x6a
-    unsigned char pad6c[0x20];
-    IQuality* f8c;            // 0x8c
-    unsigned char pad90[4];
-    unsigned char f94;        // 0x94
-    unsigned char pad95[0x0b];
-    MotionBase* fa0;          // 0xa0
-    unsigned char pada4[4];
-    unsigned char fa8;        // 0xa8
-    unsigned char pada9[0x37];
-    Vec4 fe0;                 // 0xe0
-    unsigned char padf0[0x30];
-    Vec4 f120;                // 0x120
-    Vec4 f130;                // 0x130
-    unsigned char pad140[0x14];
-    float f154;               // 0x154
-    float f158;               // 0x158
-    float f15c;               // 0x15c
-    float f160;               // 0x160
-    unsigned char f164;       // 0x164
-    unsigned char pad165[0x1b];
-    Vec4 f180;                // 0x180
-    Vec4 f190;                // 0x190
-    float f1a0;               // 0x1a0 (invMass)
-
-    void hk_00ab3270(BodyCinfo* out);
+struct hkRigidBodyDeactivator {
+    virtual ~hkRigidBodyDeactivator();
+    virtual void v01(); virtual void v02(); virtual void v03();
+    virtual DeactivatorType getRigidBodyDeactivatorType();   // 0x10
 };
+class hkRigidBody : public hkReferencedObject {
+public:
+    virtual ~hkRigidBody();
+    void getCinfo(hkRigidBodyCinfo& info) const;
+    __forceinline const hkMotion* getMotion() const { return &m_motion; }
+    char pad08[8];
+    const hkShape* m_shape;                 // 0x10
+    char pad14[0x0d];
+    unsigned char m_forceCollideOntoPpu;    // 0x21
+    char pad22[8];
+    hkEnum8<QualityType> m_objectQualityType;   // 0x2a
+    char pad2b;
+    unsigned int m_collisionFilterInfo;     // 0x2c
+    hkReal m_allowedPenetrationDepth;       // 0x30
+    char pad34[0x24];
+    hkEnum8<ResponseType> m_responseType;   // 0x58
+    char pad59[3];
+    hkReal m_friction;                      // 0x5c
+    hkReal m_restitution;                   // 0x60
+    char pad64[6];
+    unsigned short m_processContactCallbackDelay;   // 0x6a
+    char pad6c[0x20];
+    hkRigidBodyDeactivator* m_deactivator;  // 0x8c
+    char pad90[4];
+    signed char m_autoRemoveLevel;          // 0x94
+    char pad95[0x0b];
+    hkMotion m_motion;                      // 0xa0
+};
+// FUNCTION: 00ab3270
+void hkRigidBody::getCinfo(hkRigidBodyCinfo& info) const
+{
+    info.m_numUserDatasInContactPointProperties = m_forceCollideOntoPpu & 1;
+    info.m_autoRemoveLevel = m_autoRemoveLevel;
+    info.m_processContactCallbackDelay = m_processContactCallbackDelay;
+    hkRigidBodyDeactivator* deactivator = m_deactivator;
+    info.m_rigidBodyDeactivatorType = (signed char)(deactivator ? deactivator->getRigidBodyDeactivatorType() : DEACTIVATOR_NEVER);
+    info.m_friction = m_friction;
+    info.m_collisionResponse = m_responseType;
+    info.m_restitution = m_restitution;
+    
 
-void RigidBody::hk_00ab3270(BodyCinfo* out) {
-    out->m_b5 = f21 & 1;
-    out->m_b4 = f94;
-    out->m_0a = f6a;
-    out->m_b1 = f8c ? f8c->getQuality() : 1;
-    out->m_9c = f5c;
-    out->m_08 = f58;
-    out->m_a0 = f60;
-    out->m_94 = f15c;
-    out->m_98 = f160;
-    out->m_30 = f180;
-    out->m_40 = f190;
-    out->m_90 = Math_ReciprocalOrZero(f1a0);
-    fa0->getInertia(&out->m_50);
-    out->m_b0 = fa8;
-    out->m_b2 = f164;
-    out->m_a4 = f154;
-    out->m_a8 = f158;
-    out->m_10 = fe0;
-    out->m_20 = f120;
-    out->m_80 = f130;
-    out->m_04 = f10;
-    out->m_00 = f2c;
-    out->m_ac = f30;
-    out->m_b3 = f2a;
+    info.m_linearDamping = m_motion.m_linearDamping;
+    info.m_angularDamping = m_motion.m_angularDamping;
+    info.m_linearVelocity = m_motion.m_linearVelocity;
+    info.m_angularVelocity = m_motion.m_angularVelocity;
+    info.m_mass = m_motion.getMass();
+    m_motion.getInertiaLocal(info.m_inertiaTensor);
+    info.m_motionType = m_motion.m_type;
+    info.m_solverDeactivation = m_motion.m_solverDeactivation;
+    info.m_maxLinearVelocity = m_motion.m_maxLinearVelocity;
+    info.m_maxAngularVelocity = m_motion.m_maxAngularVelocity;
+    info.m_position = m_motion.m_position;
+    info.m_rotation = m_motion.m_rotation;
+    info.m_centerOfMass = m_motion.m_centerOfMassLocal;
+    info.m_shape = m_shape;
+    info.m_collisionFilterInfo = m_collisionFilterInfo;
+    info.m_allowedPenetrationDepth = m_allowedPenetrationDepth;
+    info.m_qualityType = m_objectQualityType;
 }

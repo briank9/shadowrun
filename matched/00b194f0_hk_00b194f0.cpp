@@ -1,87 +1,72 @@
-// STATUS: 13.8% 477B vs 513B reg alloc and push order diff
+// STATUS: 79.1% same length, all branches right; left: register choice while the call arguments are prepared (original computes both motion addresses early in ecx/edx and uses ebx for the rest)
+// FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] For one time-of-impact event, estimates what the collision does to both bodies and adds the bodies that must be moved to the list of activated bodies.
+// NOTE: type names are inferred; the event has the same layout as in 00b1ca00.
+typedef float hkReal;
+class __declspec(align(16)) hkVector4 {
+public:
+  hkReal x, y, z, w;
+  __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+};
+template <typename T> struct hkArray {
+  T* m_data; int m_size; int m_capacityAndFlags;
+  __forceinline void pushBackUnchecked(const T& e) { m_data[m_size] = e; m_size++; }
+};
+struct hkpMotion { int pad_0[2]; signed char m_type; };
+struct hkpEntity {
+  char pad_0[0xa0];
+  hkpMotion m_motion;                                  // +0xa0, type at +0xa8
+  __forceinline bool isFixedOrKeyframed() const { return m_motion.m_type == 7 || m_motion.m_type == 6; }
+};
+struct hkpContactPointProperties {
+  unsigned short m_friction;                           // 8 fraction bits
+  unsigned char m_restitution;                         // 7 fraction bits
+  char m_flags;
+  void* m_userData;
+  __forceinline hkReal getFriction() const { return hkReal(m_friction * (1.0 / 256.0)); }
+  __forceinline hkReal getRestitution() const { return hkReal(m_restitution * (1.0 / 128.0)); }
+};
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; };
+struct hkpToiEvent {
+  hkReal m_time;
+  hkpEntity* m_entities[2];                            // +4
+  hkReal m_seperatingVelocity;                         // +c
+  int m_pad10;
+  hkpContactPointProperties m_properties;              // +14
+  int m_pad1c;
+  hkContactPoint m_contactPoint;                       // +20
+};
+struct SimpleCollisionInput {
+  hkVector4 m_normal;
+  hkReal m_friction, m_restitution;                    // +10, +14
+  hkReal m_velocity, m_tolerance, m_deltaTime;         // +18, +1c, +20
+};
+struct SimpleCollisionOutput { int m_0; hkReal m_velocityA, m_velocityB; };   // +4, +8
+void Collision_Estimate(const hkVector4& position, hkReal time, const SimpleCollisionInput& in, const hkpMotion& a, const hkpMotion& b, void* mgr, SimpleCollisionOutput& out);   // 0xae16a0
 // FUNCTION: 00b194f0
-// FLAGS: /O2 /Gy /EHs-c-
-struct __declspec(align(16)) B194_Vec4 {
-    float x, y, z, w;
-};
-
-struct B194_Body {
-    char pad00[0xa0];
-    char padA0[8];
-    unsigned char m_type;
-};
-
-struct B194_Constraint {
-    float m_00;
-    B194_Body* m_entities[2];
-    float m_0c;
-    int pad10;
-    unsigned short m_14;
-    unsigned char m_16;
-    char pad17;
-    void* m_18;
-    int pad1C;
-    B194_Vec4 m_20;
-    B194_Vec4 m_30;
-};
-
-struct B194_Params {
-    B194_Vec4 m_00;
-    float m_10;
-    float m_14;
-    float m_18;
-    float m_1c;
-    float m_20;
-};
-
-struct B194_Out {
-    int pad00;
-    float m_04;
-    float m_08;
-};
-
-struct B194_Array {
-    B194_Body** m_data;
-    int m_size;
-};
-
-extern "C" void __cdecl hk_00ae16a0(B194_Vec4* p0, float p1, B194_Params* p2, char* e0, char* e1, void* p5, B194_Out* out);
-
-static inline void pushBody(B194_Array* arr, B194_Body* b) {
-    arr->m_data[arr->m_size++] = b;
-}
-
-void __cdecl hk_00b194f0(int, B194_Constraint* c, float dt, B194_Array* out) {
-    B194_Params p;
-    p.m_00.x = c->m_30.x;
-    p.m_00.y = c->m_30.y;
-    p.m_00.z = c->m_30.z;
-    p.m_00.w = c->m_30.w;
-    p.m_18 = c->m_0c;
-    p.m_1c = 0.1f;
-    p.m_20 = dt;
-    p.m_10 = (float)(c->m_14 * (1.0 / 256.0));
-    p.m_14 = (float)(c->m_16 * (1.0 / 128.0));
-
-    B194_Body* b0 = c->m_entities[0];
-    B194_Body* b1 = c->m_entities[1];
-    B194_Out res;
-    hk_00ae16a0(&c->m_20, c->m_00, &p, (char*)b0 + 0xa0, (char*)b1 + 0xa0, c->m_18, &res);
-
-    bool fixed0 = (b0->m_type == 7 || b0->m_type == 6);
-    bool fixed1 = (b1->m_type == 7 || b1->m_type == 6);
-
-    if (res.m_04 < 0.0f && res.m_08 < 0.0f) {
-        if (!fixed0) pushBody(out, b0);
-        if (!fixed1) pushBody(out, b1);
-    } else if (res.m_04 < 0.0f && res.m_08 >= 0.0f) {
-        if (!fixed0) pushBody(out, b0);
-        else pushBody(out, b1);
-    } else if (res.m_04 >= 0.0f && res.m_08 < 0.0f) {
-        if (fixed1) pushBody(out, b0);
-        else pushBody(out, b1);
-    } else {
-        if (!fixed0 && (fixed1 || res.m_04 <= res.m_08)) pushBody(out, b0);
-        else pushBody(out, b1);
-    }
+void Toi_ActivateBodies(int, hkpToiEvent& event, hkReal deltaTime, hkArray<hkpEntity*>& activated)
+{
+  SimpleCollisionInput in;
+  in.m_normal = event.m_contactPoint.m_separatingNormal;
+  in.m_velocity = event.m_seperatingVelocity;
+  in.m_tolerance = 0.1f;
+  in.m_deltaTime = deltaTime;
+  in.m_friction = event.m_properties.getFriction();
+  in.m_restitution = event.m_properties.getRestitution();
+  hkpEntity* a = event.m_entities[0];
+  hkpEntity* b = event.m_entities[1];
+  SimpleCollisionOutput out;
+  Collision_Estimate(event.m_contactPoint.m_position, event.m_time, in, a->m_motion, b->m_motion, event.m_properties.m_userData, out);
+  if (out.m_velocityA < 0.0f && out.m_velocityB < 0.0f) {
+    if (!a->isFixedOrKeyframed()) activated.pushBackUnchecked(a);
+    if (!b->isFixedOrKeyframed()) activated.pushBackUnchecked(b);
+  } else if (out.m_velocityA < 0.0f && out.m_velocityB >= 0.0f) {
+    if (!a->isFixedOrKeyframed()) activated.pushBackUnchecked(a);
+    else activated.pushBackUnchecked(b);
+  } else if (out.m_velocityA >= 0.0f && out.m_velocityB < 0.0f) {
+    if (!b->isFixedOrKeyframed()) activated.pushBackUnchecked(b);
+    else activated.pushBackUnchecked(a);
+  } else {
+    if (!a->isFixedOrKeyframed()) { if (!b->isFixedOrKeyframed()) { if (out.m_velocityB < out.m_velocityA) activated.pushBackUnchecked(b); else activated.pushBackUnchecked(a); } else activated.pushBackUnchecked(a); } else activated.pushBackUnchecked(b);
+  }
 }

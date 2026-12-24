@@ -1,34 +1,30 @@
-// STATUS: 44.6% stock hkGskBaseAgent::staticGetClosestPoints; calls and structure equal, x87 load order of the inlined transforms and two stack slots left
-// NOTE: _ReadWriteBarrier before __rdtsc makes no code, it keeps the timer reads in order.
-// COMPILER: RTM
+// STATUS: MATCH stock hkGskBaseAgent::staticGetClosestPoints
 // FUNCTION: 00a95860
 // NAME: Havok::hk_00a95860
 // SIZE: 971
 // FLAGS: /O2 /Gy /GS-
 // hkGskBaseAgent::staticGetClosestPoints (stock Havok).
-#include <intrin.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsTimer_0195b8f8;
 
-struct hkMonitorStream {
-    struct TimerCommand { const char* m_commandAndMonitor; unsigned m_time0; unsigned m_time1; };
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    __forceinline bool memoryAvailable() { return m_end < m_capacityMinus16; }
-    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsTimer_0195b8f8); }
+struct TimeMark {
+    const char* label; unsigned start; unsigned unused;
+    __forceinline void Stamp() {
+        unsigned ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        start = ticks;
+    }
 };
-#define HK_TIMER_COMMAND(NAME) { \
-    hkMonitorStream& mStream = hkMonitorStream::getInstance(); \
-    if (mStream.memoryAvailable()) { \
-        hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)mStream.m_end; \
-        h->m_commandAndMonitor = NAME; \
-        _ReadWriteBarrier(); \
-        volatile unsigned time = (unsigned)__rdtsc(); \
-        h->m_time0 = time; \
-        mStream.m_end = (char*)(h + 1); \
-    } }
+struct TimeLog {
+    char* begin; char* pos; char* cap; char* limit;
+    static __forceinline TimeLog& Current() { return *(TimeLog*)TlsGetValue(g_tlsTimer_0195b8f8); }
+    __forceinline bool HasRoom() { return pos < limit; }
+};
+#define TIME_MARK(LABEL) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMark* m = (TimeMark*)log.pos; m->label = LABEL; m->Stamp(); log.pos = (char*)(m + 1); } }
 
 struct hkTransform;
 __declspec(align(16)) struct hkVector4 {
@@ -99,9 +95,9 @@ struct hkGsk {
     __forceinline void init(const hkConvexShape* shapeA, const hkConvexShape* shapeB, const hkGskCache& cache)
     {
         m_dimA = cache.m_dimA;
+        m_z0 = 0;
         m_dimB = cache.m_dimB;
         m_maxDimA = cache.m_maxDimA;
-        m_z0 = 0;
         m_maxDimB = cache.m_maxDimB;
         m_z1 = 0;
         shapeA->convertVertexIdsToVertices(cache.m_vertices, m_dimA, m_verticesA);
@@ -130,7 +126,7 @@ __forceinline int hkGetClosest(const hkConvexShape* shapeA, const hkConvexShape*
 
 void hkGskBaseAgent_staticGetClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdPointCollector& collector)
 {
-    HK_TIMER_COMMAND("TtGsk");
+    TIME_MARK("TtGsk");
     hkTransform aTb;
     hkGskCache cache;
     {
@@ -164,5 +160,5 @@ void hkGskBaseAgent_staticGetClosestPoints(const hkCdBody& bodyA, const hkCdBody
             }
         }
     }
-    HK_TIMER_COMMAND("Et");
+    TIME_MARK("Et");
 }
