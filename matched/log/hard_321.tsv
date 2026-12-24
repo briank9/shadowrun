@@ -1,0 +1,1 @@
+00a115b0	71.7	yes	1310 /O2 /Gy /arch:SSE	6.0->71.7 rewrite as CAkPeakLimiterFX::ProcessSeparate (fast log2 dB, per-channel ring); float-magic round stand-in 7.6->68.9; left tail regs, inline-asm round
