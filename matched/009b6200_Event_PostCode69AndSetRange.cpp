@@ -1,6 +1,8 @@
+// STATUS: MATCH
 // FUNCTION: 009b6200
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
+// DOES: [Audio] Reports a value change of an object to the monitor, then starts the ramp to the new value on the object's ramp target.
 
 struct GameObj {
     unsigned char pad[0xd0];
@@ -82,7 +84,7 @@ struct ParamNode {
     virtual void V68();
     virtual void V69();
     virtual void V70();
-    virtual int V71(GameObj* p1, float p3, int p2, int p4, int p5); // +0x11c
+    virtual struct PlaybackObj* V71(GameObj* p1); // +0x11c
 
     unsigned long m_4;
     unsigned long m_8;
@@ -90,7 +92,7 @@ struct ParamNode {
     unsigned char pad10[0x46];
     unsigned char m_56;
 
-    void Playback_SetRangeValue(int v);
+    void Playback_SetRangeValue(struct PlaybackObj* obj, float val, int mode, int curve, int duration);   // 0x9b9630
     void Event_PostCode69AndSetRange(GameObj* p1, int p2, float p3, int p4, int p5);
 };
 
@@ -99,5 +101,5 @@ void ParamNode::Event_PostCode69AndSetRange(GameObj* p1, int p2, float p3, int p
     if ((p2 == 2 && p3 != 0.0f) || (p2 == 1 && p3 != (float)m_56)) {
         Msg_PostEvent4(0x69, m_c, p1 ? p1->m_d0 : (unsigned long)-1);
     }
-    Playback_SetRangeValue(V71(p1, p3, p2, p4, p5));
+    Playback_SetRangeValue(V71(p1), p3, p2, p4, p5);
 }

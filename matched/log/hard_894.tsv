@@ -1,0 +1,1 @@
+0045bee0	MATCH	-	565	/O2 /Gy /EHsc /arch:SSE2	one marked filler before the first handled store; the old dead Debug_Print knob is gone; natural search used up its budget first

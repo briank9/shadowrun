@@ -1,24 +1,27 @@
-// STATUS: 80.2% cl 13.10; left: the 16-bit add of the minimum (original add ax,cx and xor ecx,ecx; mov cx, ours movzx and and 0xffff)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009c4df0
+// DOES: [Audio] Returns the base value of an object plus a random value from its minimum to maximum range.
 extern "C" __declspec(dllimport) int __cdecl rand();
 
+struct Range16 {
+    short minVal; short maxVal;
+    static __forceinline unsigned short Rand(const Range16& r) {
+        short diff = r.maxVal - r.minVal;
+        int off = 0;
+        if (diff != 0) {
+            off = (int)((rand() / 32767.0) * (double)diff + 0.5);
+        }
+        return (unsigned short)(r.minVal + off);
+    }
+};
 struct Obj {
     unsigned char pad00[0xa4];
-    short m_min;    // +0xa4
-    short m_max;    // +0xa6
+    Range16 m_range;       // +0xa4
     unsigned short m_base; // +0xa8
-
-    int Getter_RandomizedSum();
+    unsigned short Getter_RandomizedSum();
 };
-
-int Obj::Getter_RandomizedSum() {
-    short diff = (short)(m_max - m_min);
-    int jitter = 0;
-    if (diff != 0) {
-        double f = (double)rand() * (1.0 / 32767.0);
-        jitter = (int)(f * (double)diff + 0.5);
-    }
-    int a = (unsigned short)m_min; int b = m_base; return ((a + jitter) & 0xffff) + b;
+// FUNCTION: 009c4df0
+unsigned short Obj::Getter_RandomizedSum() {
+    return Range16::Rand(m_range) + m_base;
 }

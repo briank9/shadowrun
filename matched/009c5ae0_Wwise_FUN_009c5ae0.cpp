@@ -1,28 +1,28 @@
-// STATUS: 36.8%
+// STATUS: MATCH
 // FUNCTION: 009c5ae0 ?Contains@Vec@@QAE_NH@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NOTE: original keeps m_end in esi plus a copy in ecx for the loop and ends with `cmp eax,esi; setne al`
-// (no xor). An `unsigned char` return gives the bare setne al but not the esi copy (8.1%).
-struct Vec {
-    int pad0, pad1;
-    int* m_begin;
-    int* m_end;
-    int* FindIt(int key) {
-        int* cur = m_begin;
-        int* end = m_end;
-        while (cur != end) {
-            if (*cur == key)
-                break;
-            ++cur;
+// DOES: [Audio] Returns whether a value is in the array of this object.
+struct Arr {
+    int pad0;
+    int* begin;
+    int* end;
+    int* Find(int p) const {
+        int* it = begin;
+        int* e = end;
+        for (; it != e; ++it) {
+            if (*it == p) return it;
         }
-        return cur;
+        return it;
     }
+    int* End() const { return end; }
+    bool Has(int p) { int* e = End(); return Find(p) != e; }
+};
+struct Vec {
+    int id;
+    Arr arr;
     bool Contains(int val);
 };
 bool Vec::Contains(int val) {
-    bool b = false;
-    if (FindIt(val) != m_end)
-        b = true;
-    return b;
+    int* e = arr.End(); if (arr.Find(val) != e) return 1; return 0;
 }

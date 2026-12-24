@@ -1,7 +1,8 @@
-// STATUS: 17.6%
+// STATUS: MATCH
 // FUNCTION: 0x009bbc20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies the four slots of an object into a snapshot and clears the handle of every slot whose id is flagged.
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
@@ -35,7 +36,8 @@ struct Obj {
 };
 
 void Obj::Copy(Snap* out_pSnap) {
-    memcpy(out_pSnap, &m_pSub->snap, sizeof(Snap));
+    unsigned int uSize = sizeof(Snap);
+    memcpy(out_pSnap, &m_pSub->snap, uSize);
     for (int i = 0; i < 4; ++i) {
         if (out_pSnap->slots[i].id != -1 && g_pMgr->IsFlagged(out_pSnap->slots[i].id)) {
             out_pSnap->slots[i].handle = 0;

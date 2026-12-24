@@ -1,4 +1,5 @@
-// STATUS: 18.6% frame+spills (res=1, pcs) now match; still differs: ebp pushed late in orig (shrink-wrap), begin/end reloaded after find loop
+// STATUS: 74.3% (470/468B, 11 rows: list length in eax instead of edx, id loaded into eax and copied to edi, one loop-alignment nop)
+// DOES: [Audio] Unloads a sound bank by id under the lock: removes it from the bank array, releases it and posts the follow-up event. Reports an error when the id is unknown or it is the initialization bank with other banks still loaded.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -44,78 +45,97 @@ struct ExtraParams_997e10 {
     int a, b, c, d, e;
 };
 
+struct Iter_997e10 {
+    BankEntry_997e10* pItem;
+    Iter_997e10& operator++() { ++pItem; return *this; }
+    BankEntry_997e10& operator*() const { return *pItem; }
+    bool operator!=(const Iter_997e10& r) const { return pItem != r.pItem; }
+};
+
+struct Array_997e10 {
+    BankEntry_997e10* m_pItems;
+    BankEntry_997e10* m_pEnd;
+
+    Iter_997e10 Begin() { Iter_997e10 it; it.pItem = m_pItems; return it; }
+    Iter_997e10 End() { Iter_997e10 it; it.pItem = m_pEnd; return it; }
+    unsigned int Length() { return End().pItem - Begin().pItem; }
+    Iter_997e10 FindEx(int key) {
+        Iter_997e10 it = Begin();
+        Iter_997e10 itEnd = End();
+        while (it != itEnd) { if (it.pItem->id == key) break; ++it; }
+        return it;
+    }
+    void Erase(Iter_997e10& it) {
+        BankEntry_997e10* pItem = it.pItem;
+        BankEntry_997e10* pLast = m_pEnd - 1;
+        while (pItem < pLast) {
+            pItem[0] = pItem[1];
+            ++pItem;
+        }
+        --m_pEnd;
+    }
+};
+
+struct Lock_997e10 {
+    CS_997e10 cs;
+    void Lock() { EnterCriticalSection(&cs); }
+    void Unlock() { LeaveCriticalSection(&cs); }
+};
+
 struct BankMgr_997e10 {
     int pad0;
-    CS_997e10 cs;       // 0x4
+    Lock_997e10 lock;       // 0x4
     char pad1c[0x104 - 0x1c];
-    BankEntry_997e10* begin; // 0x104
-    BankEntry_997e10* end;   // 0x108
+    Array_997e10 list;      // 0x104
 
     const void* Lookup(int id);               // 0x996f20
     void Callback(int* pid, int sz);          // 0x997d20
     int Unload(int id, int p2, int p3, ExtraParams_997e10 extra);
-    BankEntry_997e10* Find(int id);
-    int DoUnload(BankEntry_997e10* it, int& id, int p2, int p3, CS_997e10* pcs, int res);
+    __forceinline void ReportFailure(int id) { Event_PostWideString_997e10(id, -1, 0x1fc, Lookup(id)); }
+    __forceinline void ReportFailureCode(int code, int id) { Event_PostWideString_997e10(id, -1, code, Lookup(id)); }
 };
-
-__forceinline BankEntry_997e10* BankMgr_997e10::Find(int id) {
-    BankEntry_997e10* it = begin;
-    if (it != end) {
-        do {
-            if (it->id == id) break;
-            ++it;
-        } while (it != end);
-    }
-    return it;
-}
-
-__forceinline int BankMgr_997e10::DoUnload(BankEntry_997e10* it, int& id, int p2, int p3, CS_997e10* pcs, int res) {
-    BankObj_997e10* b = it->obj;
-    if (b->type == 1 && (unsigned)(end - begin) > 1) {
-        LeaveCriticalSection(pcs);
-        res = 2;
-        Log_PostMonitorWideMsg_997e10(
-            (const unsigned short*)L"Impossible to unload initialization bank while others banks are still loaded",
-            g_f0d35c);
-        Event_PostWideString_997e10(id, -1, 0x1fc, Lookup(id));
-        Callback(&id, 4);
-    } else {
-        BankEntry_997e10* last = end - 1;
-        for (BankEntry_997e10* p = it; p < last; ++p)
-            *p = *(p + 1);
-        end--;
-        LeaveCriticalSection(pcs);
-        b->ServiceAndRelease();
-        b->f48 = p2;
-        b->f4c = p3;
-        SndObj_997e10* o1 = (SndObj_997e10*)AK_CreateSoundObject_997e10(0x51000, 0);
-        o1->bank = b;
-        SndObj_997e10* o2 = (SndObj_997e10*)Obj_AllocAndRegisterHashed_997e10(0);
-        if (o2) {
-            o2->ResolveStatus(o1->id);
-            AK_PostEvent_997e10(o2->id, -1, 0);
-            o2->Release();
-            res = AK_RenderAudio_997e10();
-        }
-        o1->Release();
-    }
-    return res;
-}
 
 // FUNCTION: 00997e10
 int BankMgr_997e10::Unload(int id, int p2, int p3, ExtraParams_997e10 extra) {
     int res = 1;
-    CS_997e10* pcs = &cs;
-    EnterCriticalSection(pcs);
-    BankEntry_997e10* it = Find(id);
-    if (it != end) {
-        res = DoUnload(it, id, p2, p3, pcs, res);
+    lock.Lock();
+    Iter_997e10 it = list.FindEx(id);
+    if (it != list.End()) {
+        BankObj_997e10* b = (*it).obj;
+        if (b->type == 1 && list.Length() > 1) {
+            lock.Unlock();
+            res = 2;
+            Log_PostMonitorWideMsg_997e10((const unsigned short*)L"Impossible to unload initialization bank while others banks are still loaded", g_f0d35c);
+            {
+                ReportFailureCode(0x1fc, id);
+                Callback(&id, 4);
+            }
+        } else {
+            list.Erase(it);
+            lock.Unlock();
+            b->ServiceAndRelease();
+            b->f48 = p2;
+            b->f4c = p3;
+            SndObj_997e10* o1 = (SndObj_997e10*)AK_CreateSoundObject_997e10(0x51000, 0);
+            o1->bank = b;
+            SndObj_997e10* o2 = (SndObj_997e10*)Obj_AllocAndRegisterHashed_997e10(0);
+            if (o2) {
+                o2->ResolveStatus(o1->id);
+                AK_PostEvent_997e10(o2->id, -1, 0);
+                o2->Release();
+                res = AK_RenderAudio_997e10();
+            }
+            o1->Release();
+        }
     } else {
-        LeaveCriticalSection(pcs);
+        lock.Unlock();
         res = 2;
         Cmd_QueueAndSignal_997e10(0x1fc);
-        Event_PostWideString_997e10(id, -1, 0x1fc, Lookup(id));
-        Callback(&id, 4);
+        {
+            unsigned long k = id;
+            ReportFailure(k);
+            Callback(&id, 4);
+        }
     }
     return res;
 }

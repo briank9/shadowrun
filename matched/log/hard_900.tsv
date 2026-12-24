@@ -1,0 +1,1 @@
+0074b650	71.5	-	540	/O2 /Gy /EHsc /arch:SSE2	unchanged; new: store order 2,2,50,50 first or one no-code split before the stores puts 1 in ebx with capacity > 0 (not used, no match); then the fields of b (data edi, capacity ebp) and the ecx/eax roles in the second copies are left
