@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2600: retry2 1641-1655 (12 batches): 19 matches, 4 improved
+
+- Handle members: write `slots[i] = p; p->owner = this;` with one inline `Handle::operator=(const Handled*)` that tests for null. cl 14 drops the test for `this`. This matched all three vf0E functions (00519a80, 00543960, 00570f20) without knobs; worth trying on every "attach child" function.
+- Havok constructors: real virtual classes with `__declspec(novtable)` on the intermediate bases, inline base ctors and a plain struct copy. Fake vtable stores give the wrong order (00ac12d0).
+- Destructor with EH state 1: a real virtual base plus one member object whose inline destructor calls only `throw()` functions, compiled with /EHsc (00614540).
+- cl 13.10 passes the arguments of a static function in the same file in registers (ecx, eax, esi). Put a `static __declspec(noinline)` definition with the right body in front of the caller.
+- Loading one call argument into a local first (`key = p->m_c; Check(key, ...)`) changes the scratch register of the next virtual call (009b4b40).
+- Wwise SSE code: `x = load(p2); x = x + sum; sum = x;` gives the extra movaps copies. Intrinsics also work without /arch:SSE, so try both, and never SSE2 (009e32f0, 00a06b40).
+- Wwise lists: an iterator struct {item, previous} with Erase returning a struct fixes list removal (009afbd0). A reference to the member list keeps a later `if (pOwner)` test alive (009c9830).
+- `mov eax, ecx` at the start of a math method: it returns `*this` and stores straight into the members, without temporaries (008f0b30).
+
 ## PR 2599: retry2 1697-1711 (14 batches): 24 matches, 1 improved
 
 - Array removal: `int& n = m_size; n--;` makes cl reload the data pointer and count after the decrement (00ac18d0, 00b19f00).
