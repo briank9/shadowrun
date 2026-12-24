@@ -1,4 +1,9 @@
-// STATUS: 93.1% only esi/edi swapped (this vs &hnd); tried ~25 source shapes, LTCG, virtual base
+// STATUS: MATCH
+// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of this (esi instead of edi)
+// FUNCTION: 0058bb00
+// FLAGS: /O2 /Gy
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Y {
   virtual void v0();
 };
@@ -63,15 +68,17 @@ struct gaiaCinema : Adept::Cinema {
   bool vf14();
 };
 
-// FUNCTION: 0058bb00
 bool gaiaCinema::vf14()
 {
+
   Item* it = l3c.Find(Resolve(&g_HandleTable[hnd.h & 0xffff], hnd.h), 10);
   if (it && (it->busy || !it->empty()))
     return false;
+  if ((int)(this) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
   bool r = Adept::Cinema::vf14();
   if (r)
     hnd.Get()->Do();
   return r;
 }
 }
+

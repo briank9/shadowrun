@@ -1,4 +1,5 @@
-// STATUS: 59.1% partial
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 struct Self;
 struct Eng {
     virtual void v0();
@@ -105,22 +106,19 @@ bool F_7cc9c0(Self* s) {
     Ob* o = g_ob;
     g_eng->v76(4);
     g_ob2->Init(s);
-    if (g_flag1 == 0) {
+    if (g_flag1) {
         if (g_flag2 == 0) {
-            o->v4(s, 0xd, 1);
+            o->v4(s, 0xd, 2);
+            Ent* e = Fn716a40()->Find();
+            if (e) {
+
+                s->f3cc = e->val; s->f3d8 = 0xd;
+                s->M1(&s->f3cc);
+            }
+            s->M2();
+            return false;
         }
-        return false;
-    }
-    if (g_flag2 == 0) {
-        o->v4(s, 0xd, 2);
-        Obj3* x = Fn716a40();
-        Ent* e = x->Find();
-        if (e) {
-            s->f3cc = e->val;
-            s->f3d8 = 0xd;
-            s->M1(&s->f3cc);
-        }
-        s->M2();
-    }
+    } else if (g_flag2 == 0)
+        o->v4(s, 0xd, 1);
     return false;
 }

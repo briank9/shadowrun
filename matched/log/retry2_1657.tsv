@@ -1,0 +1,1 @@
+00ad1840	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 7.7%: MATCH. stock Havok layout from ref/havok-5.1: bool :2 bit fields in the initialiser list, inline member constructors; constcheck and refcheck OK (about 61 variants)

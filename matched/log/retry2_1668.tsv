@@ -1,0 +1,3 @@
+0099bec0	100.0	-	-	/O2 /Gy	improved from 30.6%: MATCH. list erase with an iterator struct {item, prev} and an inline Destroy with a bool helper for the pool test; constcheck and refcheck OK (about 294 variants)
+009ac850	100.0	-	-	/O2 /Gy	improved from 21.2%: MATCH. inline getter for one call argument, break instead of return in the loop; constcheck and refcheck OK (about 243 variants)
+00a718f0	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 26.9% (PARTIAL): MATCH. vertex id as int, vector copied per float, id stored in w; constcheck and refcheck OK (about 73 variants)

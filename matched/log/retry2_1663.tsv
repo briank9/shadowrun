@@ -1,0 +1,2 @@
+00b3f1c0	100.0	-	-	/O2 /Gy	improved from 11.4%: MATCH. branch-free floor, not-mask kept positive and inverted again at its use; constcheck and refcheck OK (about 101 variants)
+004b99f0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2	improved from 96.9%: MATCH. _ReadWriteBarrier after the capacity store (NOTE line); constcheck and refcheck OK (about 95 variants)

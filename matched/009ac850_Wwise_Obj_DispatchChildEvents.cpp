@@ -1,29 +1,18 @@
-// STATUS: 21.2% partial (NOFILE -> 21.2%; 3 versions tested: for=21.2%, while=15.0%, do-while=16.2%)
-// FUNCTION: 0x009ac850
+// STATUS: MATCH
+// FUNCTION: 009ac850
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Evt9ac {
-    int type;
-    int id;
-    int flag8;
-    int padc;
-    int pad10;
-    unsigned char b14;
-};
+struct Evt9ac { int type; int id; int flag8; int padc; int pad10; bool b14; };
 struct Child9ac {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual int v20(Evt9ac* e);
-    int pad4;
-    int pad8;
-    int fc;
-    int pad10;
-    int f14;
+    int GetC() const { return fc; }
+    int Fwd(Evt9ac* e) { return v20(e); }
+    int pad4; int pad8; int fc; int pad10; int f14;
 };
-struct Pair9ac {
-    int k;
-    Child9ac* p;
-};
+struct Pair9ac { int k; Child9ac* p; };
+struct Iter { Pair9ac* p; Pair9ac* operator->() { return p; } Pair9ac& operator*() { return *p; } Iter& operator++() { ++p; return *this; } bool operator!=(const Iter& o) const { return p != o.p; } };
 struct Obj9ac {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -35,22 +24,23 @@ struct Obj9ac {
     virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
     virtual void v80(bool b);
     char pad[0xa4 - 4];
-    Pair9ac* begin;
-    Pair9ac* end;
+    Pair9ac* m_begin;
+    Pair9ac* m_end;
     bool Contains(int a, int b);
+    __forceinline Iter Begin() { Iter r; r.p = m_begin; return r; }
+    __forceinline Iter End() { Iter r; r.p = m_end; return r; }
+    __forceinline bool ContS(const int& a, const int& b) { return Contains(a, b); }
+    __forceinline bool Skip(Child9ac* c, Evt9ac* e) { return (e->b14 && c->f14 != 0) || Contains(c->fc, e->id); }
     int Dispatch(Evt9ac* e);
 };
 int Obj9ac::Dispatch(Evt9ac* e) {
     int res = 1;
     if (e->flag8 == 0) {
-        v80(e->type == 2);
+        bool b = false; if (e->type == 2) b = true; v80(b);
     }
-    for (Pair9ac* it = begin; it != end; ++it) {
+    for (Pair9ac* it = m_begin; it != m_end; ++it) {
         Child9ac* c = it->p;
-        if (e->b14 && c->f14 != 0) continue;
-        if (Contains(c->fc, e->id)) continue;
-        res = c->v20(e);
-        if (res != 1) break;
+        if (!(e->b14 && c->f14 != 0)) { if (!Contains(c->GetC(), e->id)) { res = c->v20(e); if (res != 1) break; } }
     }
     return res;
 }

@@ -1,0 +1,3 @@
+0042eaf0	100.0	-	-	/O2 /Gy	improved from 28.6%: MATCH. _ReadWriteBarrier after the flag test (NOTE line), keeps it an int; constcheck and refcheck OK (about 177 variants)
+006ee230	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2	improved from 97.5% (file Vec_SetSize; the older duplicate Vec_EnsureSize at 16.8% is untouched): MATCH. _ReadWriteBarrier after the capacity store (NOTE line); constcheck and refcheck OK (about 2 variants)
+00a409d0	100.0	-	-	/O2 /Gy /EHs-c- /GS- /fp:strict	improved from 9.3%: MATCH. plain source, needs /fp:strict (quotient and divisor go through memory); constcheck and refcheck OK (about 122 variants)

@@ -1,0 +1,3 @@
+00bef440	100.0	-	-	/O2 /Gy	improved from 16.7%: MATCH. count + 1 offsets and count matrices copied, size rounded up to 16; constcheck and refcheck OK (about 61 variants)
+00ba90f7	100.0	-	-	/O1 /Oy- /Gy	unchanged: already MATCH
+00c17fa0	100.0	-	-	/O2 /Gy	unchanged: already MATCH

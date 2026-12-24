@@ -1,0 +1,3 @@
+00660d60	80.2	-	-	default	unchanged: body of the inline memcmp is exact; left: result of memcmp in ecx and answer in eax (xor eax, sete al), ours the other way round (sete cl, mov eax). r + 1 == 1 gives 89.2% but by neg/sbb, not installed (about 373 variants)
+009c0c20	100.0	-	-	/O2 /Gy	improved from 45.6%: MATCH. result computed directly in one variable, then a switch on it; constcheck and refcheck OK (about 71 variants)
+00a501f0	100.0	-	-	/O2 /Gy	improved from no file: MATCH. register-argument helper as static noinline with a caller, hkString assignment inline; constcheck and refcheck OK (about 10 variants)

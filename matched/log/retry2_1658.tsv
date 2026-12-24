@@ -1,0 +1,1 @@
+00b84c52	100.0	-	-	/O1 /Oy- /Gy	improved from 38.9%: MATCH. flag as 1-bit field, copy of the pointer with a priority knob (NOTE line), parent read before the flag is set; constcheck and refcheck OK (about 150 variants)
