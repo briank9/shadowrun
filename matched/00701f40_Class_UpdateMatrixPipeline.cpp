@@ -1,7 +1,6 @@
-// STATUS: 93.6% same size (9708) and frame; left: 115 instructions, mostly which xmm register a factor gets in the first group of quaternion products, plus the angle setup order
+// STATUS: 93.6% same size (9708) and frame; left: 194 differing rows, mostly which xmm register a factor gets in some quaternion products, plus the angle setup order
 // DOES: [Lights] Picks the lighting for one object for this frame: light probe harmonics, the model's own rig lights turned towards the camera, and the strongest nearby lights
 // NAME: LightManager::UpdateObjectLighting (guess from what it does; the file name is a guess too)
-// NOTE: no-code knobs: `obj ? Block(j) : 0` is a redundant null test (obj is already checked) that makes cl spill `this`. `__declspec(noalias)` on LightId::Weight and Elem::SetVec4 stands for "does not keep the pointer": the original reloads its registers after these calls, so their bodies were not visible to it
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(sqrt, fabs)
@@ -58,6 +57,10 @@ struct __declspec(align(16)) Quat {
         y = a.w * b.y + a.y * b.w + a.x * b.z - a.z * b.x;
         z = a.w * b.z + a.z * b.w + a.y * b.x - a.x * b.y;
         w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;
+    }
+    __forceinline void Turn(const Quat& a, const Quat& v, const Quat& b, Quat& half) {     // *this = a * v * b
+        half.SetMul(a, v);
+        SetMul(half, b);
     }
 };
 
@@ -206,12 +209,14 @@ struct Matrix3x4 {
 struct Elem {
     char pad0[0x90];
     float m90[12];
-    __declspec(noalias) void SetVec4(const Vec4* v);                      // 0x555630
+    char padc0[0x180 - 0xc0];
+    float f180[4];
+    __declspec(noinline) void SetVec4(const Vec4* v) { f180[0] = v->x; f180[1] = v->y; f180[2] = v->z; f180[3] = v->w; } // 0x555630
 };
 
 NI void Matrix3x4::BuildFrame(const Vec3& v, int i, int j, int k) { m[i][0] = v.x; m[j][1] = v.y; m[k][2] = v.z; }
 struct ElemId { int id; Elem* Lookup(); };            // 0x555b70
-struct LightId { unsigned v; __declspec(noalias) float Weight(); };       // 0x6fb9f0
+struct LightId { unsigned v; __declspec(noinline) float Weight() { return ((v >> 20) & 0x3ff) / 1023.0; } };       // 0x6fb9f0
 struct View {
     char list0[0x10];
     ElemId id10, id14;
@@ -340,7 +345,7 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
         if (IsFree(index)) {
             Lock lock(&cs234);
             int j = Extract(index);
-            void* blk = obj ? Block(j) : 0;
+            void* blk = Block(j);
             k->AddBlock(s, 0x23, blk, 7);
             return false;
         }
@@ -546,14 +551,11 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         Vec3 n1;
                         {
                             Quat h, r;
-                            h.SetMul(invSun, fwd);
-                            r.SetMul(h, sun);
-                            h.SetMul(invCam, r);
-                            r.SetMul(h, cam);
+                            r.Turn(invSun, fwd, sun, h);
+                            r.Turn(invCam, r, cam, h);
                             if (!far_) {
                                 Quat q;
-                                q.SetMul(toDir, r);
-                                r.SetMul(q, fromDir);
+                                r.Turn(toDir, r, fromDir, q);
                             }
                             float l = (float)sqrt(r.y * r.y + r.x * r.x + r.z * r.z);
                             float inv = 1.0 / l;
@@ -590,14 +592,11 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         s->view->PushBack(el2, 1.0f);
                         {
                             Quat h, r;
-                            h.SetMul(invSun2, fwd);
-                            r.SetMul(h, sun2);
-                            h.SetMul(invCam, r);
-                            r.SetMul(h, cam);
+                            r.Turn(invSun2, fwd, sun2, h);
+                            r.Turn(invCam, r, cam, h);
                             if (!far_) {
                                 Quat q;
-                                q.SetMul(toDir, r);
-                                r.SetMul(q, fromDir);
+                                r.Turn(toDir, r, fromDir, q);
                             }
                             float l = (float)sqrt(r.y * r.y + r.x * r.x + r.z * r.z);
                             float inv = 1.0 / l;

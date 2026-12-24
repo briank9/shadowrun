@@ -1,7 +1,8 @@
-// STATUS: 91.9% ebx/edi swapped for the cached time and &reset, one missing mov at the last age test, constant 2000 of the timeout clamp not in eax; `remote ? remote : remote` is a stand-in
+// STATUS: 99.0% left: the upper clamp of the timeout keeps the constant 2000 in eax and stores only in the taken arm (8 instructions)
 // DOES: [Network] Per-tick update of one conduit: notices lost connections and timeouts, declares old packets lost, measures the
 // throughput, grows or cuts the bandwidth from the latency, and decides when the next packet is due.
 // NAME: Conduit::Update (guess)
+// NOTE: TimeStamp::IsDefault (0x42a820) has its real body here, noinline: the original keeps values in registers across the call, so the compiler could see it.
 typedef unsigned int UInt;
 typedef unsigned __int64 U64;
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -37,8 +38,9 @@ struct TimeStamp {
     TimeStamp& operator=(const TimeStamp& t) { value = t.value; return *this; }
     UInt Low() const { return (UInt)value; }
     bool Valid() const { return value != 0x8000000000000000ui64; }
-    __declspec(noalias) bool IsDefault() const;
+    __declspec(noinline) bool IsDefault() const { return value == 0x8000000000000000ui64; }
     TimeStamp operator+(UInt n) const { TimeStamp r; r.value = (value + n) & 0xffffffff; return r; }
+    __forceinline TimeStamp Minus(UInt n) const { return TimeStamp(Low() - n); }
     TimeStamp Elapsed(const TimeStamp& then) const { return TimeStamp((value - then.value) & 0xffffffff); }
     bool operator<(const TimeStamp& o) const { return value < o.value; }
     bool operator<=(const TimeStamp& o) const { return Low() <= o.Low(); }
@@ -147,6 +149,7 @@ struct Conduit : NamedChannel {
     char pad57c8[0x97f0-0x57c8];
     Source *secondary, *primary;
 
+    UInt Remote() const { return remote; }
     const char* Name() { if (!name[0]) BuildName(); return name; }
     const char* Description();
     void Stop(Reason);
@@ -175,7 +178,7 @@ struct Conduit : NamedChannel {
 // FUNCTION: 0066df20
 void Conduit::Net_UpdateTimedStep() {
     TimeStamp now = w_timeGetTime();
-    if (state == 2 && !session->local && ConnectStatus(Address(remote ? remote : remote)) == 3) {
+    if (state == 2 && !session->local && ConnectStatus(Address(Remote())) == 3) {
         Stop(9);
         LogObj* p = g_lost;
         ENSURE_LOG(p,g_lost,1,"conduit:status");
@@ -194,7 +197,7 @@ void Conduit::Net_UpdateTimedStep() {
         timeout = UInt(latency)*6;
         if (timeout < 1000) timeout = 1000;
         timeout = timeout > 2000 ? 2000 : timeout;
-        UInt limit = timeout; TimeStamp cutoff(now.Low() - limit);
+        TimeStamp cutoff = now.Minus(timeout);
         while (outgoing.Size() >= 1) {
             PacketId t = outgoing.Begin(); if (!(sent[t.Low() & 127] < cutoff)) break;
             PacketId id = outgoing.Begin();
@@ -247,7 +250,7 @@ void Conduit::Net_UpdateTimedStep() {
 
         const UInt ms = now.Low();
         if (mode == 1) {
-            UInt age = AgeAt(ms, changed);
+            UInt age = now.Elapsed(changed).Low();
             if (age >= 2000 && measured >= UInt(bandwidth*0.85f) &&
                 latency < low + Ref((age-2000)/100)) {
                 delay = 4000;
@@ -259,7 +262,7 @@ void Conduit::Net_UpdateTimedStep() {
                 Backoff(1,1);
                 Reduce(0.9f);
             } else if (bandwidth < ceiling) {
-                UInt age = AgeAt(ms, changed);
+                UInt age = now.Elapsed(changed).Low();
                 if (age >= delay) {
                     float current = (float)bandwidth;
                     if (measured >= UInt(current*0.95f)) {
@@ -279,7 +282,7 @@ void Conduit::Net_UpdateTimedStep() {
             if (latency > high) {
                 Backoff(1,1);
                 Reduce(0.6f);
-            } else if (reset.IsDefault() || AgeAt(ms, reset) >= 2000) {
+            } else if (reset.IsDefault() || now.Elapsed(reset).Low() >= 2000) {
                 if (measured >= UInt(bandwidth*0.95f)) {
                     if (bandwidth < ceiling) {
                         UInt rate = step + bandwidth;
@@ -303,7 +306,7 @@ void Conduit::Net_UpdateTimedStep() {
                         delay = 0;
                         Backoff(2,2);
                     }
-                } else if (!reset.IsDefault() && AgeAt(ms, reset) >= 5000) {
+                } else if (!reset.IsDefault() && now.Elapsed(reset).Low() >= 5000) {
                     delay = 2000;
                     Backoff(2,3);
                     Reduce(0.9f);
@@ -341,10 +344,11 @@ void Conduit::Net_UpdateTimedStep() {
         int lv = p->cfg->level; if (p->level >= lv)
             Log_FormatMessage(p,"%s: packet window overflow, leading edge = %u, acknowledged trailing edge = %u, connecting",
                               Name(),outgoing.End().value,acknowledged.value);
-        if (session->owner->active && session->owner->active == session) {
+        Owner* o = session->owner;
+        if (o->active && o->active == session) {
             LogObj* srm = g_srm;
             ENSURE_LOG(srm,g_srm,1,"srm:conduit");
-            if (srm->level >= srm->cfg->level)
+            int lv = srm->cfg->level; if (srm->level >= lv)
                 Log_FormatMessage(srm,"of:%u,%u",UInt(outgoing.End().value),UInt(acknowledged.value));
         }
         SetState(1);

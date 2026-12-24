@@ -1,4 +1,4 @@
-// STATUS: 97.0% left: y factor roles in the rotated move vector (its extra spill shifts the low stack slots by 4), one x * inv role in the inlined normalize, load order of two rotation x reads
+// STATUS: 97.0% left: y factor roles in the rotated move vector (its extra spill shifts the low stack slots by 4), load order of two rotation x reads
 // DOES: [Animation] Applies one evaluated animation frame to an actor: bone positions and rotations go to the output pose, attached nodes get their matrices and weights, root motion sets the actor's movement or its position and angles, and the frame's events and weight channels are passed on.
 // NAME: AnimatedActor::ApplyPose (own name)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -71,7 +71,7 @@ template<class T> struct Handle {
 };
 
 struct Quat;
-inline float Dot3(float x,float y,float z,float a,float b,float c) { return x*a+y*b+z*c; }
+inline float Dot3(float x,float y,float z,float a,float b,float c) { return x * a + y * b + z * c; }
 extern const float g_tolerance;
 extern const float g_zero, g_one, g_two;
 struct Vec3 {
@@ -128,10 +128,7 @@ Quat& Quat::NormalizeInline(float tol)
         return *this;
     }
     float inv = one / len;
-    x = x * inv;
-    y = y * inv;
-    z = z * inv;
-    w = w * inv;
+    { const double s = inv, first = x; x = first * s; y = y * inv; z = z * inv; w = w * inv; }
     return *this;
 }
 struct __declspec(align(16)) Matrix {
