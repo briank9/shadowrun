@@ -1,3 +1,3 @@
 00574070	100.0	-	1	/O2 /Gy /EHsc /arch:SSE2	improved from 68.5%: MATCH; destructor is delete[] of 0x18-byte elements with a destructor (1 variant)
 0061bbc0	100.0	-	1	/O2 /Gy /arch:SSE2 /Oi	improved from 37.1%: MATCH; one float result set in if/else, one return (6 variants)
-00662c00	88.7	-	11	default	improved from 47.6%: slot address as a byte pointer, PRI knob (NOTE); left: the flag is loaded into cl instead of cmp byte ptr [mem],0 (123 variants)
+00662c00	100.0	-	361	/O2 /Gy /EHsc /arch:SSE2	improved from 88.7%: slot test in an inline getter that also gives the slot pointer; J_ on the slot address before the test of the flag

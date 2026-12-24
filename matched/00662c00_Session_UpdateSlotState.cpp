@@ -1,8 +1,8 @@
-// STATUS: 88.7% partial (124/124B; the flag is loaded into cl instead of cmp byte ptr [mem], 0)
-// NOTE: no-code knob: PRI only puts a barrier behind a test, it makes no code of its own.
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FILLER: J_ (x ? x : x) on the slot address makes no code; it keeps the flag test and the slot address apart.
+// FUNCTION: 00662c00
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Manager { char pad[0x1c]; unsigned index; };
 extern Manager* g_manager;
 struct Data { char pad[0x450]; bool busy; };
@@ -13,6 +13,7 @@ struct Slot {
     char pad909[0xd68 - 0x909];
 };
 extern Slot g_slots[5];
+static __forceinline bool Get(unsigned i, Slot*& o) { o = &g_slots[i]; return J_(&g_slots[i])[1].enabled; }
 
 void __stdcall Begin(Data*);
 void __stdcall Update(Data*);
@@ -24,7 +25,6 @@ struct Session {
     void UpdateSlotState();
 };
 
-// FUNCTION: 00662c00
 void Session::UpdateSlotState()
 {
     if (!active) {
@@ -32,9 +32,8 @@ void Session::UpdateSlotState()
         if (slot >= 4)
             return;
         index = slot;
-        char* s = (char*)(slot * 0xd68); bool on = *(bool*)(s + (int)&g_slots[1]); s += (int)g_slots;
-        if (on) {
-            PRI(s) s += 0x4b8; Data* d = (Data*)s;
+        Slot* s; if (Get(slot, s)) {
+            Data* d = &s->data;
             if (!d->busy) {
             Begin(d);
             active = true;
@@ -42,9 +41,8 @@ void Session::UpdateSlotState()
         }
         }
     } else if (ready) {
-        char* s = (char*)(index * 0xd68); bool on = *(bool*)(s + (int)&g_slots[1]); s += (int)g_slots;
-        if (on) {
-            PRI(s) s += 0x4b8; Data* d = (Data*)s;
+        Slot* s; if (Get(index, s)) {
+            Data* d = &s->data;
             Update(d);
         } else
             active = false;

@@ -1,6 +1,9 @@
-// STATUS: 92.0% left: the last loop (Leave) keeps the counter in eax and copies it instead of reusing esi
-// NOTE: J_ emits no code; it only keeps old and current apart for the register choice.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// FILLER: J_ and the equal-armed barrier branch at the top of the Leave loop emit no code; they only keep old and current apart and place the copy of the counter after the push.
+// FUNCTION: 00490670
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dest, long exchange, long comparand);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned dstSize, const void* src, unsigned count);
 
@@ -11,21 +14,15 @@ static __forceinline bool Enter(volatile long* p, long& mine)
     long old;
     do {
         if (cur < 0) return false;
-        old = J_(cur);
+        old = J_(cur); // FILLER: see the header
         mine = cur + 1;
-        cur = InterlockedCompareExchange(p, mine, J_(cur));
+        cur = InterlockedCompareExchange(p, mine, J_(cur)); // FILLER: see the header
     } while (old != cur);
     return true;
 }
 
-static __forceinline void Leave(volatile long* p, long mine)
-{
-    long old;
-    do {
-        old = J_(mine);
-        mine = InterlockedCompareExchange(p, old - 1, old);
-    } while (old != mine);
-}
+static __forceinline void Leave(volatile long* p, long& mine)
+{ long old; do { if ((int)(mine) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); old = mine;  mine = InterlockedCompareExchange(p, mine - 1, mine); } while (old != mine); }
 
 static __forceinline bool Close(volatile long* p, long& mine)
 {
@@ -47,7 +44,6 @@ struct ByteQueue {
     int PushBytes(const void* src, unsigned n);
 };
 
-// FUNCTION: 00490670
 int ByteQueue::PushBytes(const void* src, unsigned n)
 {
     
