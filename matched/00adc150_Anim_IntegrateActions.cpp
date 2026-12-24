@@ -1,22 +1,15 @@
-// STATUS: 98.1% only stack slots differ: timer stamps, entity list, MonitorStream spills (orig packs one slot fewer); build-path "lt" marker uses its own stamp inside setTime()
+// STATUS: MATCH
 // NAME: Island_RunActionsAndSolve (physics job, not animation)
 // DOES: [Physics] Worker job that starts the solving step for one group of touching objects: runs its actions, decides whether the group should be split, then solves it at once when it is small or cuts it into jobs for several threads.
+// INLINE ASM: Havok timer (rdtsc time stamp in TimerCommand::setTime)
 // FLAGS: /O2 /Gy /EHsc
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
 struct TimerCommand {
     const char* name;
     unsigned time;
-    __forceinline void setTime() { volatile unsigned lo; _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = lo; }
-    __forceinline void setTime(volatile unsigned& lo) {
-        _ReadWriteBarrier();
-        lo = (unsigned)__rdtsc();
-        _ReadWriteBarrier();
-        time = lo;
-    }
+    __forceinline void setTime() { unsigned lo; __asm { __asm rdtsc __asm mov lo, eax } time = lo; }
 };
 struct TimerCommand2 : TimerCommand {
     int pad;
@@ -32,26 +25,6 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerBeginList(const char* n, const char* n2, volatile unsigned& lo) {
-    MonitorStream& s = MonitorStream::getInstance();
-    TimerCommand2* h = (TimerCommand2*)s.cur;
-    if (h < (TimerCommand2*)s.end) {
-        h->name = n;
-        h->name2 = n2;
-        h->setTime(lo);
-        s.cur = (char*)(h + 1);
-    }
-}
-__forceinline void TimerMarker(const char* n, volatile unsigned& lo) {
-    MonitorStream& s = MonitorStream::getInstance();
-    TimerCommand1* h = (TimerCommand1*)s.cur;
-    if (h < (TimerCommand1*)s.end) {
-        h->name = n;
-        h->setTime(lo);
-        s.cur = (char*)(h + 1);
-    }
-}
-
 __forceinline void TimerBeginList(const char* n, const char* n2) {
     MonitorStream& s = MonitorStream::getInstance();
     TimerCommand2* h = (TimerCommand2*)s.cur;
@@ -199,8 +172,7 @@ void BuildTasks(Island*, unsigned char, Header*, Tasks*, TaskList*);       // 0x
 // FUNCTION: 00adc150
 int Anim_IntegrateActions(Context* ctx, JobQueue* queue, Job* job)
 {
-    volatile unsigned stamp;
-    TimerBeginList("LtIntegrate", "StActions", stamp);
+    TimerBeginList("LtIntegrate", "StActions");
     Island* island = job->island;
     DynamicsStep& step = ctx->world->dynamics;
     if (!ctx->world->skipActions) {
@@ -212,9 +184,7 @@ int Anim_IntegrateActions(Context* ctx, JobQueue* queue, Job* job)
 
     Header* header = new Header;
     Entity** entities = island->entities;
-    // Job type 1 reloads only the low word of the saved entity count.
-    union { int count; volatile unsigned short count16; };
-    count = island->numEntities;
+    int count = island->numEntities;
     header->entities = entities;
     header->numEntities = (unsigned short)count;
     header->capacity = island->capacity;
@@ -239,7 +209,7 @@ int Anim_IntegrateActions(Context* ctx, JobQueue* queue, Job* job)
 
     int activeFrames;
     if (!island->schemaSize) {
-        TimerMarker("StSingleObj", stamp);
+        TimerMarker("StSingleObj");
         int num = island->numEntities;
         Entity** all = island->entities;
         activeFrames = IntegrateSingle(&step.solver, &step.step, step.solver.gravity,
@@ -248,10 +218,10 @@ int Anim_IntegrateActions(Context* ctx, JobQueue* queue, Job* job)
         unsigned size = island->numEntities;
         if (island->numJacobianBytes > island->numEntities) size = island->numJacobianBytes;
         if (size < ctx->settings->minParallelSize) {
-            TimerMarker("StSolver 1Cpu", stamp);
+            TimerMarker("StSolver 1Cpu");
             activeFrames = SolveIsland(&step.step, &step.solver, &ctx->input, island, entities, count);
         } else {
-            TimerMarker("StBuildJobs", stamp);
+            TimerMarker("StBuildJobs");
             int bytes = GetBufferSize(island);
             void* buffer = g_memory->Allocate(bytes, 0x2a);
             InitSolverHeader(island, buffer, bytes, header);
@@ -259,34 +229,36 @@ int Anim_IntegrateActions(Context* ctx, JobQueue* queue, Job* job)
             header->numSolverResults = island->numSolverResults;
             header->input = &ctx->input;
             unsigned additionalJobs = ((unsigned)count - 1) / 64;
-            header->split = (unsigned char)split;
             header->remaining = additionalJobs + 1 + split;
             header->singleThread = 0;
+            header->split = (unsigned char)split;
             job->type = 1;
-            job->header = header;
             job->entities = entities;
+            job->header = header;
             job->first = 0;
-            job->numEntities = count16;
+            job->numEntities = (unsigned short)count;
             header->openJobs = additionalJobs + 2;
             queue->AddJob(job, 0, 0);
 
-            Tasks tasks;
-            TaskList list;
-            BuildTasks(island, step.solver.deactivation, header, &tasks, &list);
-            TimerMarker("lt");
-            header->tasks = tasks;
-            header->list = list;
-            Job next;
-            next.type = 2;
-            next.index = job->index;
-            next.island = job->island;
-            next.header = header;
-            return queue->FinishAndGetNext(ctx->thread, &next, job, ctx, 0);
+            {
+                Tasks tasks;
+                TaskList list;
+                BuildTasks(island, step.solver.deactivation, header, &tasks, &list);
+                TimerMarker("lt");
+                header->tasks = tasks;
+                header->list = list;
+                Job next;
+                next.type = 2;
+                next.index = job->index;
+                next.island = job->island;
+                next.header = header;
+                return queue->FinishAndGetNext(ctx->thread, &next, job, ctx, 0);
+            }
         }
     }
     if (activeFrames <= 5) header->active = 0;
     if (split) SplitIsland(island, &header->islands);
-    TimerMarker("lt", stamp);
+    TimerMarker("lt");
     header->singleThread = 1;
     job->type = 12;
     job->header = header;

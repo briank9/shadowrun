@@ -1,0 +1,1 @@
+00b5ba00	99.6	1032	344	RTM /O2 /Gy /GS- /EHs-c-	unchanged; left 4 operand or load order pairs; real hkLocalArray objects fix the load order but swap other x87 operands (99.0). Before: 99.6. Seconds estimated, compiles counted
