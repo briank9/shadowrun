@@ -1,11 +1,15 @@
-// STATUS: 91.2% same instructions but the first frame number (eax, then copied) and one or/fadd order; the original has it in ebx at once
-// NOTE: the const reference fr to the floor result and the separate first frame number n0 emit no code; they steer the inlined floor and a register.
+// STATUS: MATCH
+// NOTE: no-code knobs, not from the original: Q(fs) (a compiler barrier in both branches of a test) raises the frame list in the register order, J_() (x ? x : x) on fr and fc and the locals fc, iv, n and fr steer loads and scheduling; the clamp and loop are plain.
 // DOES: [Animation] Advances one animation track in pose steps: finds the key frame for the current time, moves to the next listed frame when it is reached, and builds the pose for it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define Q(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 extern const float zdum;
 extern const float g_one;                            // 0xf1b18c
 extern bool g_stepAlways;                            // 0x1277b5c
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Pose;
 struct Params;
 struct Clip {
@@ -15,24 +19,18 @@ struct Clip {
     __forceinline int Find(unsigned frame, int current) const {
         int r = -1;
         if (current >= 0) r = current + 1;
-        else if (frame > (unsigned)frames[frameCount - 1]) r = 0;
-        else for (int i = 0; i < frameCount; ++i) {
-            unsigned prev = i == 0 ? -1 : frames[i - 1];
-            if (frame > prev && frame <= (unsigned)frames[i]) { r = i; break; }
-        }
+        else { int n = frameCount; int* fs = frames;  if (frame > (unsigned)fs[n - 1]) { r = 0; Q(fs) }
+        else { int i = 0; if (n > 0) do {
+            unsigned prev = i == 0 ? -1 : fs[i - 1]; 
+            if (frame > prev && frame <= (unsigned)fs[i]) { r = i;  break; }
+        } while (++i < frameCount);  } }
         return r;
     }
 };
 struct Track { Clip* clip; Params* params; };
 __forceinline float Select(float a, float b, float c) { return a >= g_one ? b : c; }
-inline float w_floor(float x) { return floorf(x); }
 inline float w_floor2(const float& x) { return floorf(x); }
 template<class T> __forceinline T Min(T a, T b) { if (a > b) a = b; return a; }
-__forceinline unsigned ToUInt(float x) { return (unsigned)x; }
-__forceinline unsigned NextFrame(const float& f) { return (unsigned)(float)(f + 1.0); }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-__forceinline unsigned MinR(const unsigned& a, const unsigned& b) { return b < a ? b : a; }
-__forceinline unsigned MinI(unsigned a, unsigned b) { unsigned r = a; if (a > b) r = b; return r; }
 struct Playback {
     float interval;                                  // +0x40
     float frequency;                                 // +0x44
@@ -64,10 +62,10 @@ Pose* Animator::SampleSteps(Pose* out, Pose* tmp, int index, bool apply)
 {
     Clip* clip = tracks[index].clip;
     float current = Select(rate, duration - time, time);
-    float maximum = (float)play.frameCount * play.interval;
+    int fc = play.frameCount; float iv = play.interval; float maximum = (float)fc * iv;
     if (current > maximum) current = maximum;
     float hz = play.frequency; float f = floorf(hz * current); const float& fr = f;
-    unsigned n0 = (unsigned)(float)(fr + 1.0); unsigned last = play.frameCount - 1; unsigned frame = n0; if (n0 > last) frame = last;
+    unsigned frame = (unsigned)(float)(J_(fr) + 1.0); unsigned last = J_(fc) - 1; if (frame > last) frame = last;
     int selected = -1;
     if (!(rate > 0.0f)) {
         int next = clip->Find(frame, cursor);
@@ -85,11 +83,11 @@ Pose* Animator::SampleSteps(Pose* out, Pose* tmp, int index, bool apply)
         } }
     }
     if (g_stepAlways) {
-        int key = clip->frames[cursor]; unsigned prev = Min((unsigned)w_floor2((float)(previous[index] * hz)), last); previous[index] = (float)key * play.interval;
+        int key = clip->frames[cursor]; unsigned prev = Min((unsigned)w_floor2((float)(previous[index] * hz)), last); previous[index] = (float)key * iv;
         return SampleFrame(out, tmp, key, index, apply, true, prev);
     }
     if (selected >= 0) {
-        unsigned prev = (unsigned)w_floor2((float)(previous[index] * hz)); if (prev > last) prev = last; previous[index] = (float)selected * play.interval;
+        unsigned prev = (unsigned)w_floor2((float)(previous[index] * hz)); if (prev > last) prev = last; previous[index] = (float)selected * iv;
         time = Select(rate, duration - previous[index], previous[index]);
         return SampleFrame(out, tmp, selected, index, apply, true, prev);
     }

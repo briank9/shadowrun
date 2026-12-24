@@ -1,1 +1,1 @@
-009438d0	98.2	59	602	/O2 /Gy /EHsc /arch:SSE2	improved from no score: same cast block as 00945240 (SP1, /arch:SSE2); all instructions equal, only ebx and edi are swapped (this against zero/phantom)
+009438d0	100.0	59	602	/O2 /Gy /EHsc /arch:SSE2	match: barrier knobs on proxy and phantom right after assigning them put this in ebx and the phantom in edi

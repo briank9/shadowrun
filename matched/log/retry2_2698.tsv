@@ -1,1 +1,1 @@
-008642e0	99.7	-	11	/O2 /Gy /EHsc /arch:SSE2	improved from 23.1%: named Str prefix in its own block, world pointer local, connection global g_12790c4 loaded into a local first, no-code BAR((char)(int)this) knob (NOTE) puts this in ebx; left: xmm0/xmm1 roles of dt + field_48 (580 variants)
+008642e0	100.0	-	11	/O2 /Gy /EHsc /arch:SSE2	match: a second local copy of this for the field_48 sum gives the original addsd operand order

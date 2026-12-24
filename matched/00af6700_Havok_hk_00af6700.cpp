@@ -1,5 +1,6 @@
 // STATUS: MATCH - solver-constraint dispatch loop, case 0 and case 1 written last
 // FLAGS: /O2 /Gy
+// SIZE: 304
 typedef unsigned char u8;
 struct Cmd { u8 m_type; u8 m_op; u8 m_pad; u8 m_size; int pad[2]; float m_val; };
 struct Chunk { int m_len; int pad[3]; char m_data[1]; Cmd* begin() { return (Cmd*)m_data; } Cmd* end() { return (Cmd*)(m_data + m_len); } };

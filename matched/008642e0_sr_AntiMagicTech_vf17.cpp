@@ -1,4 +1,5 @@
-// STATUS: 99.7% left: operand order of dt + field_48 in the second half (xmm0/xmm1 swapped, cvtpd2ps for cvtsd2ss)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Anti-magic tech update: once armed and past its start delay it spawns Data.count "amgrenade" effects at the owner, then spawns one more each time its repeat interval runs out.
 // NOTE: BAR((char)(int)this) (a compiler barrier in both branches) emits no code, it only steers this into ebx; not from the original.
 struct AntiMagicTech;
@@ -110,6 +111,7 @@ struct AntiMagicTech {
   char field_54[0x20];    // 0x54
 };
 
+// NOTE: no-code knob: th, a second copy of this, only sets the operand order of the field_48 sum
 // FUNCTION: 008642e0
 void AntiMagicTech::vf17() {
   Data* iVar9 = ResolveHandle(hRef);
@@ -160,7 +162,7 @@ BAR((char)(int)this)
         void* u = ((Ext*)((char*)iVar6 + 0x1c))->HandleTable_ResolveE();
         if (!((Ext*)iVar6)->Obj_IsValueBelowThreshold(u) &&
             ((Ext*)iVar6)->Wrap_ResultNotEquals7(*(int*)((char*)iVar7 + 0x36c))) {
-          field_48 = dt + field_48;
+          { AntiMagicTech* th = this; th->field_48 = dt + th->field_48; }
           if (!(field_48 >= iVar9->interval)) {
             return;
           }
