@@ -4293,3 +4293,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A lower byte score can be the better draft: 004fe1f0 has 56 instead of 179 wrong rows but is 2 bytes short, so the byte score is only 19%. Compare rows, and keep such drafts (paths in matched/scratch/hard_big2/notes.md).
 - Plane mask ORed in the order 8, 4, 2, 1: build the mask in a struct of four ints (004fe1f0, seen in a test).
 - Tried without success: 00569740 (about 800 variants), 0056e4c0 (more than 1,000 of the matrix product), one shared helper in 0096ba50 and 0096c5f0. 00542480 and 007b97d0 were hardly tried.
+
+## LESSONS: MID-SIZE GAME FUNCTIONS (Dec 24; 0074f540 -> 100%, no filler; 00664580 91.5 -> 94.3%)
+- A switch whose cases end in the same update: write the full update in every case through a small inline function and let the compiler merge the ends; read the id as a by-value `__int64` (0074f540).
+- An else block that sits after the epilogue (0042d010, 00891640): put both arms in a `__forceinline bool` function. Something must still stand between the second arm and the rest; so far only a filler did that, the natural source is OPEN.
+- Array copy: `capacity != o.capacity` in that order removes an extra test (0074b650).
+- Close drafts with fillers, not installed (paths in matched/scratch/hard_mid7/notes.md): 0042d010 99.2% with one filler; 0074b650 and 00891640 have every instruction right when registers and slots are ignored.
+- Tried without success: 00951e80 (about 1,300 forms; `max` and `min` together, never `avg`), 004ffb60 (`g_one` is always loaded into a register first), 00554760 (accessor style of 006cb0d0 is worse, 62%). 0087de90 needs a new reading of the loop, not register work. 00507d60 and 0082d860 are still untried.

@@ -1,5 +1,6 @@
-// STATUS: 91.5% hi of the pop-time diff as its own volatile local gives the 0x1c frame; VOL_(result) = 0 (on the already volatile result) places the store before fistp; left: slot order (orig from bottom cw+dlo, dhi, result, ts, now; ours cw, result, ts, dlo+dhi): dlo/dhi need more uses than result, 8-byte d never moves
+// STATUS: 94.3% all instructions and the length right; left: stack slots (frame 0x28 against 0x1c, the volatile time parts do not share slots) and one fldcw two rows late
 // DOES: [Networking] Works out how long a simulated send or receive queue must wait before the next packet, from the bandwidth limit and the packet's own release time.
+#define VV volatile
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -13,9 +14,9 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-extern LogObj* g_simLogA;                        // 0x1540300
-extern LogObj* g_simLogB;                        // 0x15402ec
-extern LogObj* g_simLogC;                        // 0x15402dc
+extern LogObj* VV g_simLogA;                        // 0x1540300
+extern LogObj* VV g_simLogB;                        // 0x15402ec
+extern LogObj* VV g_simLogC;                        // 0x15402dc
 
 struct TimeStamp {
     unsigned time;
@@ -55,46 +56,61 @@ template<class T> inline const T& Max(const T& a, const T& b) { return a > b ? a
     }
 
 template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
+inline const QTime& J(const QTime& a) { return a; }
+inline unsigned Conv(double d) { return (unsigned)d; }
+inline unsigned MaxV(unsigned a, unsigned b) { return a > b ? a : b; }
+inline void MaxTo(unsigned& a, const unsigned& b) { a = Max(a, b); }
+struct Tm { unsigned lo, hi; Tm() {} explicit Tm(unsigned a) : lo(a), hi(0) {} Tm operator-(const Tm& o) const { return Tm(lo - o.lo); } const unsigned& L() const { return lo; } unsigned* P() { return &lo; } };
+inline Tm Sub(const Tm& a, const Tm& b) { Tm r; r.hi = 0; r.lo = a.lo - b.lo; return r; }
+union U64 { unsigned __int64 v; struct { unsigned lo, hi; }; };
+inline unsigned MaxT(const unsigned& a, const Tm& b) { return a > b.lo ? a : b.lo; }
+struct One { unsigned v; };
+inline One One_(unsigned a) { One o; o.v = a; return o; }
+inline void Set(unsigned& a, unsigned b) { a = b; }
+inline TimeStamp Mk(unsigned a) { TimeStamp t; t.time = a; t.hi = 0; return t; }
+struct TT { unsigned v; TT() {} void Set(unsigned a) { v = a; } unsigned Get() const { return v; } };
+inline TT MkT(unsigned a) { TT o; o.v = a; return o; }
+
+inline unsigned Next1(const SimQueue* s, Packet*& p) {
+    volatile unsigned hi; struct { unsigned time; } ts; ts.time = 0;
+    p = 0;
+    hi = 0x80000000;
+    int c = s->count;
+    if (c != 0) {
+        int o = c * 16; const QEntry& q = *(QEntry*)((char*)s + o + 0x20); p = q.pkt; const QTime& r = q.ts;
+        ts.time = r.time; hi = r.hi;
+    }
+    return ts.time;
+}
 // FUNCTION: 00664580
 unsigned SimQueue::ComputeBandwidthDelay()
 {
-    TimeStamp now;
-    QTime ts;
-    volatile unsigned result = 0xffffffff;
     LogObj* l;
+    QTime d; unsigned result = 0xffffffff; unsigned t; volatile unsigned hi; TimeStamp now;
     if (count != 0) {
-        ts.time = 0;
+        
+        unsigned due = 0;
         Packet* pkt = 0;
-        ts.hi = 0x80000000;
+        hi = 0x80000000;
         int c = count;
         if (c != 0) {
-            int off = c * 16;
-            QEntry& q = *(QEntry*)((char*)this + off + 0x20);
-            pkt = q.pkt;
-            const QTime& r = q.ts;
-            ts.time = r.time;
-            ts.hi = r.hi;
+            int o = c * 16; const QEntry& q = *(QEntry*)((char*)this + o + 0x20); pkt = q.pkt; const QTime& r = q.ts;
+            due = r.time; hi = r.hi;
         }
         w_timeGetTime(&now);
         unsigned n = (unsigned)(pkt->bits + 7) >> 3;
+        result = 0;
         unsigned have = (unsigned)bytesF;
-        VOL_(result) = 0;
         if (n > have) {
-            unsigned tt = (unsigned)((float)(n - have) / rate * 1000.0);
-            volatile unsigned t = tt;
-            result = tt;
+            t = (unsigned)((float)(n - have) / rate * 1000.0); result = Max(result, t);
             LAZYLOG(g_simLogA, l)
             int lv = l->cfg->level;
             if (l->level >= lv)
                 Log_FormatMessage(l, "simulation %s queue bandwidth time needed = %d", receive == 0 ? "send" : "receive", t);
         }
-        if (ts.time > now.time) {
-            unsigned dt = ts.time - now.time;
-            {
-                volatile unsigned dhi = 0;
-                unsigned dlo = dt;
-                result = Max(*(unsigned*)&result, dlo);
-            }
+        if (due > now.time) {
+            
+            unsigned dt = due - now.time; d.hi = 0; d.time = dt; result = Max(result, d.time);
             LAZYLOG(g_simLogB, l)
             int lv = l->cfg->level;
             if (l->level >= lv)
@@ -104,9 +120,7 @@ unsigned SimQueue::ComputeBandwidthDelay()
     LAZYLOG(g_simLogC, l)
     if (l->level >= l->cfg->level) {
         const char* dir = receive == 0 ? "send" : "receive";
-        unsigned r = result;
-        Log_FormatMessage(l, "simulation %s queue bandwidth interval = %d", dir, r);
-        return r;
+        Log_FormatMessage(l, "simulation %s queue bandwidth interval = %d", dir, result);
     }
     return result;
 }
