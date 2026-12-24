@@ -1,0 +1,1 @@
+00b68180	80.2	564	486	-	improved from 1.2%: stock hkCharacterMovementUtil::calculateMovement; left: x87 operand order of the cross products; same score with both compilers

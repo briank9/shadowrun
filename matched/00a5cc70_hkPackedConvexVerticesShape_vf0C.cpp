@@ -1,33 +1,48 @@
+// STATUS: MATCH
+// NOTE: J_(id & 3) is a no-code knob (x ? x : x); it keeps the byte offset in its own register.
+// COMPILER: RTM
 // FUNCTION: 00a5cc70
 // NAME: hkPackedConvexVerticesShape::vf0C
 // SIZE: 955
-// COMPILER: RTM
 // FLAGS: /O2 /Gy
+// hkPackedConvexVerticesShape::convertVertexIdsToVertices (stock Havok).
+typedef float hkReal;
+typedef unsigned char hkUint8;
+typedef unsigned short hkVertexId;
 
-struct hkVector4 {
-    float x, y, z, w;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setInt24W(int i) { *(int*)&w = i | 0x3f000000; }
 };
-
 struct hkPackedConvexVerticesShape {
-    char pad0[0x20];
-    hkVector4 m_min;        // 0x20
-    hkVector4 m_scale;      // 0x30
-    unsigned char m_data[1];// 0x40
-    void unpackVertices(unsigned short* ids, int count, hkVector4* out);
+    struct FourVectors { hkUint8 m_x[4]; hkUint8 m_y[4]; hkUint8 m_z[4]; };
+    char pad_0[0x20];
+    hkVector4 m_aabbMin;            // 0x20
+    hkVector4 m_aabbExtents;        // 0x30
+    FourVectors m_vertices[1];      // 0x40
+    void convertVertexIdsToVertices(const hkVertexId* ids, int numIds, hkVector4* verticesOut) const;
 };
 
-void hkPackedConvexVerticesShape::unpackVertices(unsigned short* ids, int count, hkVector4* out) {
-    float sx = m_scale.x * 0.003921569f;
-    float sy = m_scale.y * 0.003921569f;
-    float sz = m_scale.z * 0.003921569f;
-    for (int i = 0; i < count; i++) {
-        unsigned short id = ids[i];
-        int off = (id & 3) + ((unsigned int)(id >> 2)) * 12;
-        unsigned char* p = m_data + off;
-        out[i].x = (float)p[0] * sx + m_min.x;
-        out[i].y = (float)p[4] * sy + m_min.y;
-        out[i].z = (float)p[8] * sz + m_min.z;
-        unsigned int bits = id | 0x3f000000;
-        out[i].w = *(float*)&bits;
+void hkPackedConvexVerticesShape::convertVertexIdsToVertices(const hkVertexId* ids, int numIds, hkVector4* verticesOut) const
+{
+    hkVector4 scale;
+    scale.x = m_aabbExtents.x * (double)(1.0f / 255.0f);
+    scale.y = m_aabbExtents.y * (double)(1.0f / 255.0f);
+    scale.z = m_aabbExtents.z * (double)(1.0f / 255.0f);
+    for (int i = 0; i < numIds; i++) {
+        unsigned int id = ids[i];
+        const hkUint8* p = &m_vertices[id >> 2].m_x[J_(id & 3)];
+        hkVector4 v;
+        v.x = (hkReal)p[0];
+        v.y = (hkReal)p[4];
+        v.z = (hkReal)p[8];
+        v.setInt24W(id);
+        v.x = v.x * scale.x + m_aabbMin.x;
+        v.y = v.y * scale.y + m_aabbMin.y;
+        v.z = v.z * scale.z + m_aabbMin.z;
+        verticesOut[i] = v;
     }
 }

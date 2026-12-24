@@ -1,0 +1,1 @@
+00a95860	44.6	630	438	-	improved from 0.3%: stock hkGskBaseAgent::staticGetClosestPoints; left: x87 load order of the inlined transforms and two registers; RTM better than SP1 (31.8)
