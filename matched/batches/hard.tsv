@@ -796,3 +796,17 @@ hard_794	00a6a1d0	hkConvexPieceMeshShape::vf05	623	88-98%, x87 order, registers 
 hard_795	00a62400	Havok::MeshShape::vf05	377	88-98%, x87 order, registers or slots
 hard_796	00b0d030	Havok::Table_FindAndMoveToFront	370	88-98%, x87 order, registers or slots
 hard_797	00b40600	Havok::Math_QuatIntegrateNormalize	949	88-98%, x87 order, registers or slots
+hard_798	006db8a0	PixelStorm::Beam::vf13	2439	85-99.7%, second round with new lessons
+hard_799	007bacb0	sr::Biped::vf75	1325	85-99.7%, second round with new lessons
+hard_800	00741e10	Obj_ClampFieldsDefaults	1578	85-99.7%, second round with new lessons
+hard_801	00692da0	PhaseChange_CreateAndLog	465	85-99.7%, second round with new lessons
+hard_802	008cc4e0	sr::BipedGlue::vf36	1804	85-99.7%, second round with new lessons
+hard_803	00907a10	sr::HUDTextContainer::vf0F	1304	85-99.7%, second round with new lessons
+hard_804	0062baa0	Havok::BadgerCharacterStateClimbing::vf05	2321	85-99.7%, second round with new lessons
+hard_805	0061e9c0	Havok::hk_0061e9c0	2061	85-99.7%, second round with new lessons
+hard_806	0088c460	Obj_ComputeAimTransform	2119	85-99.7%, second round with new lessons
+hard_807	008f4c90	Havok::hk_008f4c90	1969	85-99.7%, second round with new lessons
+hard_808	007b3500	std::bad_alloc::ctor_dtor	1377	85-99.7%, second round with new lessons
+hard_809	008de670	Node_UpdateTransformFromParams	1017	85-99.7%, second round with new lessons
+hard_810	00960f90	Angle_SmoothStepYaw	1264	85-99.7%, second round with new lessons
+hard_811	008d4590	sr::Projectile::vf2C	3840	85-99.7%, second round with new lessons
