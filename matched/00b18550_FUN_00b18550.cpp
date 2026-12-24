@@ -1,9 +1,9 @@
-// STATUS: 99.6% shares its force-inlined body with 00b17dd0 (offset 0, dummy counter); left: fld st(0)/fmul mem in the w of case 2 addMul4
+// STATUS: MATCH
 // DOES: [Physics] Runs the collision agent of one pair of bodies: works out their relative transform, skips the pair while the stored separating distance is still large enough, otherwise calls the agent that belongs to the pair type.
-// NOTE: the unused references zf0..zf3 to g_unusedReal are no-code knobs for the x87 load order, probably not original source.
+// NAME: hkAgentNnMachine_ProcessAgent (Havok name)
+// NOTE: same body as 00b17dd0. The contact manager is passed on to the inline helper although the helper does not use it; the number of helper parameters sets the last x87 operand order.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
-extern const float g_unusedReal; // only bound to unused references: no code, x87 load order
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
@@ -13,10 +13,10 @@ struct __declspec(align(16)) hkVector4 {
     }
     __forceinline hkReal dot4xyz1(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z) + w; }
     __forceinline void setZero4() { hkVector4& d = *this; d(0) = d(1) = d(2) = d(3) = 0; }
-    __forceinline void setMul4(hkReal r, const hkVector4& a) {
+    __forceinline void setMul4(hkReal rs, const hkVector4& a) { hkReal r = rs;
         x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w;
     }
-    __forceinline void addMul4(hkReal r, const hkVector4& a) {
+    __forceinline void addMul4(hkReal rs, const hkVector4& a) { hkReal r = rs;
         x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w;
     }
 };
@@ -140,9 +140,8 @@ namespace hkSweptTransformUtil {
     }
 }
 
-static __forceinline void hkAgentNnMachine_ProcessAgentTim(hkpAgentNnEntry* entry, int offsetPpuMinusSpu, const hkpProcessCollisionInput& input, int& numSkipped, hkpProcessCollisionOutput& output)
+static __forceinline void hkAgentNnMachine_ProcessAgentTim(hkpAgentNnEntry* entry, int offsetPpuMinusSpu, const hkpProcessCollisionInput& input, int& numSkipped, hkpProcessCollisionOutput& output, hkpContactMgr* mgr)
 {
-    const float& zf0 = g_unusedReal; const float& zf1 = g_unusedReal; const float& zf2 = g_unusedReal; const float& zf3 = g_unusedReal; 
     switch (entry->m_streamCommand) {
     case 2: {   // STREAM_CALL
         hkpAgent3ProcessInput in;
@@ -212,5 +211,5 @@ PROCESS:
 void hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& output, hkpContactMgr* mgr)
 {
     int n = 0;
-    hkAgentNnMachine_ProcessAgentTim(entry, 0, input, n, output);
+    hkAgentNnMachine_ProcessAgentTim(entry, 0, input, n, output, mgr);
 }
