@@ -1,0 +1,2 @@
+00aa39c0	100.0	10	0	/O2 /Gy	unchanged: already MATCH
+00ab3ed0	100.0	72	6	/O2 /Gy /EHsc	improved from 87.0%: the short constant member is a one-field struct with its own constructor. Seconds are an estimate; compiles is the counted number of variants.

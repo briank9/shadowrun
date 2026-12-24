@@ -1,7 +1,7 @@
-// STATUS: 97.8% (stack slot reuse k2 vs k1)
-// COMPILER: 1310
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
+// FUNCTION: 009b5180
+// COMPILER: 1310
 struct Entry12 {
     int k1;
     int k2;
@@ -23,24 +23,19 @@ struct Table12 {
     Iter End() { Iter it; it.pItem = m_pEnd; return it; }
     Iter FindEx(int k1, int k2);
     Entry12* AddLast();
-    unsigned char* Exists(int k1, int k2) {
-        Iter it = FindEx(k1, k2);
-        return (it != End()) ? &it.pItem->flag : 0;
-    }
+    struct Key { int k1; int k2; }; Iter FindEx(Key k); unsigned char* Exists(Key k) { Iter it = FindEx(k); return (it != End()) ? &it.pItem->flag : 0; }
 
-    unsigned char* Table_SetOrPushFlagEntry(int k1, int k2, unsigned char flag);
+    unsigned char* Table_SetOrPushFlagEntry(Key k, unsigned char flag);
 };
 
-// FUNCTION: 009b5180
-unsigned char* Table12::Table_SetOrPushFlagEntry(int k1, int k2, unsigned char flag) {
-    unsigned char* p = Exists(k1, k2);
+unsigned char* Table12::Table_SetOrPushFlagEntry(Table12::Key k, unsigned char flag) {
+    unsigned char* p = Exists(k);
     if (p) {
         *p = flag;
     } else {
         Entry12* pItem = AddLast();
         if (pItem) {
-            pItem->k1 = k1;
-            pItem->k2 = k2;
+            *(Key*)pItem = k;
             pItem->flag = flag;
             p = &pItem->flag;
         }

@@ -1,7 +1,9 @@
-// STATUS: 66.7% Slot index calculation and register allocation differ
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FUNCTION: 00584e10
 struct Lock { char pad[24]; };
-__declspec(dllimport) void __stdcall EnterCriticalSection(Lock*);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(Lock*);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(Lock*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(Lock*);
 struct Large { unsigned id; char pad[124]; };
 struct Small { unsigned id; char pad[12]; };
 struct Slots {
@@ -12,15 +14,4 @@ struct Slots {
     Small* small() { return (Small*)((char*)this + 0x804C); }
 };
 
-// FUNCTION: 00584e10
-void Slots::clear(unsigned id) {
-    EnterCriticalSection(&lock);
-    unsigned index = id & 511;
-    Large& a = large()[(unsigned char)index];
-    if (a.id == id)
-        a.id = -1;
-    Small& b = small()[index];
-    if (b.id == id)
-        b.id = -1;
-    LeaveCriticalSection(&lock);
-}
+void Slots::clear(unsigned id) { EnterCriticalSection(&lock); { unsigned i = id & 0xff; if (large()[i].id == id) large()[i].id = -1; } { unsigned i = id & 511; if (small()[i].id == id) small()[i].id = -1; } LeaveCriticalSection(&lock); }

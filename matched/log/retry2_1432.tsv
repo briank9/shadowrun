@@ -1,0 +1,1 @@
+00629cb0	77.4	1860	155	/O2 /Gy /EHsc /MD	improved from 69.9%: an empty comparison (no code) on two locals; left is only the choice of registers, another variant differs only in eax and edx but scores lower. Seconds are an estimate; compiles is the counted number of variants.

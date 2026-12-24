@@ -1,0 +1,2 @@
+0048c0b0	82.2	720	60	/O2 /Gy /EHsc /arch:SSE2	unchanged: pure swap of ebx and edi for the new size and this. Seconds are an estimate; compiles is the counted number of variants.
+00584e10	100.0	60	3	/O2 /Gy /EHsc /arch:SSE2	improved from 66.7%: test and store both written with the full index expression. Seconds are an estimate; compiles is the counted number of variants.

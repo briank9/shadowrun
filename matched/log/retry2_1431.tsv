@@ -1,0 +1,1 @@
+004442f0	100.0	204	17	/O2 /Gy /EHsc	improved from 48.4%: std::pop_heap helper; J_ (x ? x : x, no code) keeps the second last - 1 as its own lea. Seconds are an estimate; compiles is the counted number of variants.

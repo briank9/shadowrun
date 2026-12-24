@@ -1,4 +1,6 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FUNCTION: 00b1f430
 // Havok::hk_00b1f430 (00b1f430)
 struct hkArray {
   int* m_data;
@@ -10,14 +12,11 @@ struct hkArray {
       *p = *(p + 1);
       ++p;
     }
-    int newSize = m_size - 2;
-    int* end2 = m_data + newSize;
-    m_size = newSize;
+    int* end2 = m_data + (m_size - 2); m_size = m_size - 2;
     while (p < end2) {
       *p = *(p + 2);
       ++p;
     }
   }
 };
-// FUNCTION: 00b1f430 ?removeTwo@hkArray@@QAEXHH@Z
 void fn(hkArray* arr, int a, int b) { arr->removeTwo(a, b); }

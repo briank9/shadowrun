@@ -1,18 +1,7 @@
-// STATUS: PARTIAL
-// Havok_FUN_00a6bff0 (00a6bff0)
-struct hkVector4 {
-  float x, y, z, w;
-};
-struct Obj {
-  char pad[0x20];
-  hkVector4 m_v;
-  void setVec(const hkVector4& v) {
-    m_v = v;
-    float m = m_v.x < m_v.y ? m_v.x : m_v.y;
-    m_v.w = m;
-    if (m_v.z < m) m = m_v.z;
-    m_v.w = m;
-  }
-};
-// FUNCTION: 00a6bff0 ?setVec@Obj@@QAEXABUhkVector4@@@Z
-void fn(Obj* o, const hkVector4& v) { o->setVec(v); }
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// FUNCTION: 00a6bff0
+struct hkVector4 { float x, y, z, w; __forceinline hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+static __forceinline float Min1(const float& a, const float& b) { return a < b ? a : b; }
+struct Obj { char pad[0x20]; hkVector4 m_v; void setVec(const hkVector4& v); };
+void Obj::setVec(const hkVector4& v) { m_v = v; float m = Min1(m_v.x, m_v.y); m_v.w = m; m_v.w = Min1(m_v.z, m); }

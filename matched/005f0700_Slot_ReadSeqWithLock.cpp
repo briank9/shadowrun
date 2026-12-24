@@ -1,4 +1,10 @@
-// STATUS: 62.6% MSVC folds the slot address into its load and allocates different registers
+// STATUS: 95.6% (62.6% -> 95.6%)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: Not matched, registers only. J_ (x ? x : x) and _ReadWriteBarrier() make no code; they steer order and registers.
+// FUNCTION: 005f0700
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Sequence {
     unsigned value : 4;
     unsigned other : 28;
@@ -25,7 +31,6 @@ struct Slot {
     Sequence* ReadSeqWithLock(Sequence*);
 };
 
-// FUNCTION: 005f0700
 Sequence* Slot::ReadSeqWithLock(Sequence* result) {
     Sequence value = initial;
     int kind = type;
@@ -33,8 +38,7 @@ Sequence* Slot::ReadSeqWithLock(Sequence* result) {
     State* state = kind == 6 ? special : normal;
     if (state->Available()) {
         state->Lock();
-        Sequence seq = state->slots[index].seq;
-        result->value = seq.value;
+        int i = index; unsigned o = *(unsigned*)result; _ReadWriteBarrier(); int m = i * 9; if ((int)(i) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); unsigned q = *(unsigned*)J_((char*)state->slots + m * 4 + 0x20); *(unsigned*)result ^= (o ^ q) & 0xf;
         state->Unlock();
     }
     return result;

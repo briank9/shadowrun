@@ -1,0 +1,1 @@
+00499910	100.0	120	10	/O2 /Gy	improved from 17.6%: std::list insert; iterators as one-pointer structs with constructors, passed by value. Seconds are an estimate; compiles is the counted number of variants.

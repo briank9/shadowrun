@@ -1,22 +1,22 @@
-// STATUS: 87.0% MatSub member ctor puts vptr and w10 before float stores; only w40=0x14 sits 2 fst slots lower (92/92B)
-// FUNCTION: 00ab3ed0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// FUNCTION: 00ab3ed0
 struct Hdr00ab3ed0 {
     short a4;
     short w6;
     int f8;
     Hdr00ab3ed0() { w6 = 1; f8 = 0; }
 };
+struct M { short v; M() : v(0x14) {} };
 struct MatSub {
     float f20, f24, f28, f2c;
     float f30, f34, f38, f3c;
-    short w40;
+    M w40;
     char pad42[0x50 - 0x42];
     float f50, f54, f58, f5c;
     float f60, f64, f68, f6c;
     float f70, f74;
     MatSub() {
-        w40 = 0x14;
         float z = 0.0f;
         f2c = z; f28 = z; f24 = z; f20 = z;
         f3c = z; f38 = z; f34 = z; f30 = z;

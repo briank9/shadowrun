@@ -1,17 +1,12 @@
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+// NOTE: The _ReadWriteBarrier() makes no code; it keeps the header address in a register.
 // FUNCTION: 009895ac
-int __cdecl PeHas64bitOptional(void) {
-    if (*(unsigned short*)0x400000 != 0x5a4d) return 0;
-    unsigned char* pe = (unsigned char*)(0x400000 + *(int*)0x40003c);
-    if (*(unsigned int*)pe != 0x4550) return 0;
-    unsigned short magic = *(unsigned short*)(pe + 0x18);
-    int r;
-    if (magic == 0x10b) {
-        if (*(unsigned int*)(pe + 0x74) <= 0xe) return 0;
-        r = *(int*)(pe + 0xe8) != 0;
-    } else {
-        if (magic != 0x20b) return 0;
-        if (*(unsigned int*)(pe + 0x84) <= 0xe) return 0;
-        r = *(int*)(pe + 0xf8) != 0;
-    }
-    return r;
-}
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct DOS { unsigned short e_magic; char p[0x3a]; int e_lfanew; }; struct DD { unsigned va, sz; };
+struct H32 { unsigned sig; char f[20]; unsigned short Magic; char p[0x5a]; unsigned num; DD dir[16]; };
+struct H64 { unsigned sig; char f[20]; unsigned short Magic; char p[0x6a]; unsigned num; DD dir[16]; };
+extern "C" const DOS __ImageBase;
+#define BASE ((const char*)&__ImageBase)
+int __cdecl check_managed_app(void) { if (__ImageBase.e_magic != 0x5a4d) return 0; const H32* pe = (const H32*)(BASE + __ImageBase.e_lfanew); _ReadWriteBarrier(); if (pe->sig != 0x4550) return 0; switch (pe->Magic) { case 0x10b: if (pe->num <= 14) return 0; return pe->dir[14].va != 0; case 0x20b: if (((const H64*)pe)->num <= 14) return 0; return ((const H64*)pe)->dir[14].va != 0; default: return 0; } }
