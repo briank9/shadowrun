@@ -1,4 +1,6 @@
-// STATUS: 75.3% - unneeded memory barrier removed; baseline verified (unchanged)
+// STATUS: 97.1% scratch register rotation (edx/ecx swapped) while copying the Pair argument and one add order in the last items[index]
+// NOTE: the pair is read once through byte arithmetic and once through begin()[index]; items[index] for both gives a materialised pointer.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #define _SECURE_SCL 0
 #include <vector>
 #define V1(p) virtual void p();
@@ -6,9 +8,11 @@
 #define V16(p) V4(p##0) V4(p##1) V4(p##2) V4(p##3)
 #define V64(p) V16(p##0) V16(p##1) V16(p##2) V16(p##3)
 
+struct Item; struct Menu;
 struct Pair {
     int lo, hi;
-    Pair(int l, int h) : lo(l), hi(h) {}
+    Pair(const Item& i); Pair(const int* p) : lo(p[0]), hi(p[1]) {} Pair(std::vector<Item>& v, int k); Pair(Menu& m);
+    Pair(const int& l, const int& h) : lo(l), hi(h) {}
     Pair(const Pair& p) : lo(p.lo), hi(p.hi) {}
 };
 struct Item {
@@ -19,6 +23,8 @@ struct Item {
     char pad1c[0xc];
     bool disabled;
     char pad29[7];
+    bool Off() const { return disabled; }
+    Pair Id() const { return id; }
 };
 struct Actor {
     V64(a) V64(b) V16(c) V16(d) V4(e) V1(f0) V1(f1) V1(f2)
@@ -89,9 +95,21 @@ struct Menu {
     double next;
     char padf8[0x184 - 0xf8];
     std::vector<Item> items;
+    Pair GetId() { return items[index].id; }
+    Pair GetId2() { return Pair(items[index].id.lo, items[index].id.hi); }
+    int Idx() const { return index; }
+    const Item& Con_() const { return items[index]; }
+    Item& Con() { return (Item&)Con_(); }
+    Item* Data() { return &*items.begin(); }
+    Item* Ptr() { int i = index; Item* d = Data(); return d + i; }
+    Item& Raw() { Item* d = Data(); int i = index; return d[i]; }
+    Item& Cur() { return items[index]; }
     void Class_HandleEvent0x51(int event);
 };
 
+inline Pair::Pair(const Item& i) : lo(i.id.lo), hi(i.id.hi) {}
+inline Pair::Pair(std::vector<Item>& v, int k) : lo(v[k].id.lo), hi(v[k].id.hi) {}
+inline Pair::Pair(Menu& m) : lo(m.items[m.index].id.lo), hi(m.items[m.index].id.hi) {}
 // FUNCTION: 009233f0
 void Menu::Class_HandleEvent0x51(int event)
 {
@@ -116,17 +134,17 @@ void Menu::Class_HandleEvent0x51(int event)
             actor->Notify(feedback->failed);
         }
     } else {
-        Item* item;
         int price = items[index].altPrice;
-        if (player->Balance() >= price && price >= 0 &&
-            actor->Obj_FindSlotByPair(Pair(items[index].id.lo, items[index].id.hi)) &&
-            !(item = &items[index])->disabled) {
-            player->Upgrade(item, static_cast<volatile int&>(price));
+        if (!(player->Balance() < price) && !(price < 0) &&
+            actor->Obj_FindSlotByPair(Pair((*(Item*)((char*)&items[0] + index * 48)).id.lo, (*Ptr()).id.hi)) &&
+            !items[index].disabled) {
+            player->Upgrade(&items[index], price);
             if (g_clock->time > next) {
                 actor->Notify(feedback->upgraded);
                 next = feedback->delay + g_clock->time;
             }
         } else {
+        fail:
             actor->Notify(feedback->failed);
         }
     }

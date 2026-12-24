@@ -1,0 +1,1 @@
+007bb910	73.6	-	-	default	unchanged: without the volatile the copy loop is almost right (7 places, 641 of 640 bytes) but check gives 40.1%, so not installed; matched/scratch/r1859_7bb_near.cpp (about 985 variants)

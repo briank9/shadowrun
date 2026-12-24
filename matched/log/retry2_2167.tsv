@@ -1,0 +1,1 @@
+0094ee70	99.4	-	-	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 69.1%: left: only two stack slots (world, EntityRef temporary); wrong free pointer (-0x40 instead of -4) fixed (about 939 variants)

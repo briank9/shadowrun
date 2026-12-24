@@ -1,0 +1,1 @@
+009f6080	100.0	-	-	/O2 /Gy /arch:SSE	improved from 79.7%: MATCH. callee UpdateBand (0x009f5660) defined noinline with its draft body, so the local structs do not escape; NOTE line; constcheck and refcheck OK (about 227 variants)
