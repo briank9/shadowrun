@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2623: retry2 1202-1232 (20 batches): 24 matches, 3 improved
+
+- pop_heap for pointers: `O** d = J_(b) - 1; O* v = b[-1]; *d = *a; Adjust(a, 0, d - a, v, f);` with `J_(x)` = `x ? x : x` gives `lea eax,[edx-4]; mov edx,[edx-4]` (00975020, 005b40f0, 005c33e0).
+- If the callee takes a pointer in esi, ebx or eax, it is a file-static function. Copy its matched source into the caller's file with `__declspec(noinline)` (00b7676b, 00b98cb5). If the registers are still wrong, change the order of the static function's parameters (00bb2ee7).
+- `sete cl; xor eax,eax; test cl,cl; sete al` is an inline bool or byte helper negated by an outer function that returns int (00453110, 00453060).
+- If a parameter seems to be reloaded from the stack, check the offset. It may be a third parameter (00bcf610).
+- Float code that returns through the first parameter's slot: `const float& x = a; a = x + (b - x) * t; return a;` (008014f0, 004b2600).
+- Two loads from the function's own argument slot, pushed as arguments, are uninitialised empty tag structs passed by value (std algorithm helpers). `mov byte ptr [..],0` is a value-initialised `Tag()` (008a0590).
+- If cl hoists argument loads above an `if` with two similar calls, put an empty comparison (`_ReadWriteBarrier()` in both branches) on one argument before the second call (00744940).
+- A score of 85% where only relocations differ meant vtable addresses written as plain numbers: use real classes with virtual destructors (00bc4540). For Wwise, bit fields as a struct with its own constructor put the vtable store first (009aab00).
+
 ## PR 2622: retry2 1233-1266 (25 batches): 39 matches
 
 - A `movq xmm0` copy or clear of 8 bytes under /arch:SSE2 comes from a 12-byte struct: one struct assignment for a copy, intrinsic `memset(&q, 0, 12)` for a clear. An 8-byte struct gives two dword moves (006acdf0, 00667dc0).
