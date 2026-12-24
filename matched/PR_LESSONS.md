@@ -4,6 +4,23 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2636: Match 3 functions, improve 1 (16 hard batches)
+
+- `mov ecx,this` between two pushes, cl 13.10 -> the original has the same call in two branches and the compiler merged them; write it out in each branch (009d9f00). Untested idea for 009c9cf0, 009ce350 and 00996100.
+- `rep movsd` setup with ecx loaded before edi -> a plain loop `d[i] = s[i]` with `__restrict` on the source, not `__movsd` (00aa1f60).
+- `[a+b]` swapped in a table lookup -> read both indices into int locals before the call (00abea80).
+- A virtual call loads its size argument before the vtable -> size and data in a small struct, used through a reference (00661430).
+- `push eax` before `lea ecx,[member]` -> an inlined `operator=` on the member instead of the direct call (008b0b20).
+- A `const` local whose address is passed on reloads without `volatile`; in 00636250 plain `delete player;` fits everything except where the reload stands.
+- `if (!flag)` in front of code with many zeros makes the compiler share one zero from before the branch; about 85 spellings did not avoid it (00433760).
+
+## PR 2635: Match 0065c770, improve 008cfe30 (11 hard batches)
+
+- A single wrong scratch register can be a rotation (eax, ecx, edx) that is off by one because of an earlier statement -> pick the form that gives the right pattern in shifted registers, even if it scores lower, then vary the code before it. Here `bits |= 1u << index;` instead of a named `bit` (0065c770).
+- Repeated blocks usually have the same source: the first log needed `int threshold = p->cfg->level;`, exactly like the second (0065c770).
+- Normalize: reading only `x` through a const `operator[]` changes which component is loaded first; doing it for all three changes nothing (008cfe30).
+- No effect: helpers, named products and statement order on the fld/cvtss2sd order in 008be180; reusing other vectors on the slots of d and e in 008f23a0; uniform matrix accessors in 006cb0d0 (92.0% at most).
+
 ## PR 2634: Mark filler in 195 matched files (comments only), 14 hard logs
 
 - `mov eax,[s]; lea esi,[eax-4]` against `mov esi,[s]; add esi,-4` in a string release: one local, a barrier inside the `if`, then `--p` loads esi directly but gives `sub esi,4`; the real destructor is probably written differently (00746200).
