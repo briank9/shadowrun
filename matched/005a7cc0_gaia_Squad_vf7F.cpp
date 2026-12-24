@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [AI] Orders a new character for a squad at a place in its area; the leader can be of another kind.
+// DOES: [AI] Orders a new character for a squad at a place in its area; one member of each squad can be of another kind.
 // NAME: gaia::Squad::SpawnMember
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
