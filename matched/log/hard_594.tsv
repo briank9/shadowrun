@@ -1,0 +1,1 @@
+008e7790	99.3	174	67	/O2 /Gy /EHsc /arch:SSE2	unchanged: natural notice helpers (Arg struct, __int64, const refs, chained zero) never put the zero into ebp; a late-folded zero in both blocks always swaps hit/config (ebx/ebp), whatever the number of uses of either

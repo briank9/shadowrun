@@ -1,20 +1,32 @@
-// STATUS: 49.3% the original tests the list head in eax before push esi; a form with two returns has only that difference but scores 13.6% because its length is off
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
 struct Node {
   char pad0[0xc];
-  long ref;
+  long ref;                              // +0x0c
   char pad1[8];
-  Node* next;
-  bool Matches(int a, float b, int c);
+  Node* next;                            // +0x18
+  bool Matches(int a, float b, int c);   // 0xba7756
+  void AddRef() { InterlockedIncrement(&ref); }
 };
-struct Lst { Node* head; Node* First() { return head; } bool Empty() const { return head == 0; } };
+struct Lst {
+  Node* head;
+  bool Empty() const { return head == 0; }
+};
 extern Lst g_l;
 
 // FUNCTION: 00ba808a
 Node* __stdcall List_FindMatchAddRef(int a, float b, int c) {
-  Node* r = 0;
-  for (Node* n = g_l.head; n; n = n->next) if (n->Matches(a, b, c)) { InterlockedIncrement(&n->ref); r = n; break; }
-  return r;
+  Node* n = g_l.head;
+  if (!g_l.Empty()) {
+    do {
+      if (n->Matches(a, b, c)) {
+        n->AddRef();
+        return n;
+      }
+      n = n->next;
+    } while (n);
+  }
+  return 0;
 }

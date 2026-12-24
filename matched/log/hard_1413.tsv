@@ -1,0 +1,1 @@
+00ad43a0	54.8	428	214	/O2 /Gy /GS-	unchanged in score; draft without any filler in matched/scratch/hard_close/00ad43a0_natural.cpp (156 wrong rows against 237, 24.6% bytes): numBodies * 0x80 + 0x90 written in the loop, hkMath::max2(int,int) for the overlap, no ExtUse, no equal arms. Left: resultsSize/results take edi/esi in the retry loop, original keeps schemasEnd in edi

@@ -1,0 +1,1 @@
+005fa400	99.1	122	292	/O2 /Gy /arch:SSE2 /EHsc /MD	unchanged: 157 more combinations of LengthSq, Length, operator-, constructor and call forms, none under 2 wrong rows. Left: first length, original does addsd xmm6,xmm1 two places earlier (row 256)

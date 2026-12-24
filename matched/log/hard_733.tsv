@@ -1,0 +1,1 @@
+00812de0	98.1	446	214	/O2 /Gy /EHsc /arch:SSE2	unchanged: noalias on ALL FOUR functions that take &target (FindContaining, Find, ScaleIfActive, Dist_WeightedSquared) makes the else branch exact, but then the 6 reads of target fold into cvtss2sd (2308 bytes, 15 rows); restrict copy of actor gives 99.3 (last target store one spot early, filler, not installed)

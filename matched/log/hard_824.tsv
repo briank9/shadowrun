@@ -1,0 +1,1 @@
+00b86a58	99.1	0	300	/O1 /Oy- /Gy	unchanged: moving ups++ before wcslen gives the right registers but the inc comes too early. Seconds not recorded
