@@ -1,5 +1,5 @@
-// STATUS: 89.6% structure, frame, calls, sin and reset blocks match; left: xmm register roles / term order of the three inlined 4x3 matrix products (canonicalised commutative adds; per-element row-pointer leaf forms picked by sink)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 95.4% third product, identity, copies, calls and frame exact; left: which of two sums is the running one in elements [2][0], [3][0] and a few loads of the first two matrix products (shake offset times shake matrix)
+// DOES: [Animation] Adds up to two sine-wave shakes (position and rotation) to an attached object's offset, places the object and its component with the result, then resets all shake values.
 #include <math.h>
 extern const float g_initValue;                       // 0xf1b18c (0.0f)
 extern const float g_one;                             // 0xf1b190 (1.0f)
@@ -7,8 +7,10 @@ extern const float g_one;                             // 0xf1b190 (1.0f)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    __forceinline float& operator[](int i) { return (&x)[i]; }
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
+    __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
 
@@ -21,86 +23,48 @@ struct Mat3 {
 };
 
 struct __declspec(align(16)) Mat4 {
-    float m[4][3];
+    Vec3 r[4];
+    __forceinline Vec3& operator[](int i) { return r[i]; }
+    __forceinline const Vec3& operator[](int i) const { return r[i]; }
+    __forceinline const Vec3& Row(int i) const { return r[i]; }
+    __forceinline const float& operator()(int i, int j) const { return r[i][j]; }
+    __forceinline float& at(int i, int j) { return r[i][j]; }
+    __forceinline const float& at(int i, int j) const { return r[i][j]; }
+    __forceinline float Get(int i, int j) const { return r[i][j]; }
     Mat4() {}
-    __forceinline Mat4(const Mat4& o) {
-        m[0][0] = o.m[0][0]; J_(m)[0][1] = o.m[0][1]; m[0][2] = o.m[0][2];
-        m[1][0] = o.m[1][0]; m[1][1] = o.m[1][1]; m[1][2] = o.m[1][2];
-        m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
-        m[3][0] = o.m[3][0]; m[3][1] = o.m[3][1]; m[3][2] = o.m[3][2];
-    }
+    __forceinline Mat4(const Mat4& o) { (*this)[0][0] = o(0,0); (*this)[0][1] = o(0,1); (*this)[0][2] = o(0,2);
+        (*this)[1][0] = o(1,0); (*this)[1][1] = o(1,1); (*this)[1][2] = o(1,2);
+        (*this)[2][0] = o(2,0); (*this)[2][1] = o(2,1); (*this)[2][2] = o(2,2);
+        (*this)[3][0] = o(3,0); (*this)[3][1] = o(3,1); (*this)[3][2] = o(3,2); }
     __forceinline Mat4(const Vec3& pos) {
-        float zero = g_initValue, one = g_one;
-        { float& q = m[0][0]; q = one; }  m[0][1] = zero; m[0][2] = zero;
-        m[1][0] = zero; m[1][1] = one;  m[1][2] = zero;
-        m[2][0] = zero; m[2][1] = zero; m[2][2] = one;
-        m[3][0] = pos.x; m[3][1] = pos.y; m[3][2] = pos.z;
+        (*this)[0][0] = g_one; (*this)[0][1] = g_initValue; (*this)[0][2] = g_initValue;
+        (*this)[1][0] = g_initValue; (*this)[1][1] = g_one; (*this)[1][2] = g_initValue;
+        (*this)[2][0] = g_initValue; (*this)[2][1] = g_initValue; (*this)[2][2] = g_one;
+        (*this)[3][0] = pos.x; (*this)[3][1] = pos.y; (*this)[3][2] = pos.z;
     }
     __forceinline void SetIdentity() {
-        float zero = g_initValue, one = g_one;
-        m[0][0] = one;  m[0][1] = zero; m[0][2] = zero;
-        { float& q = m[1][0]; q = zero; } m[1][1] = one;  m[1][2] = zero;
-        { float& q = m[2][0]; q = zero; } m[2][1] = zero; { float& q = m[2][2]; q = one; }
-        m[3][0] = zero; m[3][1] = zero; m[3][2] = zero;
+        float zero = g_initValue; float one = g_one; r[0].Set(one, zero, zero); r[1].Set(zero, one, zero); r[2].Set(zero, zero, one); r[3].Set(zero, zero, zero);
     }
     Mat3& Rot() { return *(Mat3*)this; }
     Mat4& operator=(const Mat4& src);                 // 0x4010f0
 };
 
-// R = A * B (affine 4x3, row 3 = translation), evaluated column by column
-__forceinline Mat4 Mul1(const Mat4& a, const Mat4& b) {
-    Mat4 r;
-    const float* ar0 = a.m[0]; const float* ar1 = a.m[1]; const float* ar2 = a.m[2]; const float* ar3 = a.m[3];
-    const float* bc0 = &b.m[0][0]; const float* bc1 = &b.m[0][1]; const float* bc2 = &b.m[0][2];
-    J_(r.m)[0][0] = ar0[0] * b.m[0][0] + ar0[1] * b.m[1][0] + ar0[2] * bc0[6];
-    r.m[1][0] = ar1[0] * b.m[0][0] + ar1[1] * b.m[1][0] + ar1[2] * bc0[6];
-    r.m[2][0] = ar2[0] * b.m[0][0] + ar2[1] * b.m[1][0] + ar2[2] * bc0[6];
-    r.m[3][0] = a.m[3][0] * b.m[0][0] + ar3[1] * b.m[1][0] + ar3[2] * bc0[6] + b.m[3][0];
-    r.m[0][1] = ar0[0] * b.m[0][1] + ar0[1] * b.m[1][1] + ar0[2] * bc1[6];
-    r.m[1][1] = ar1[0] * b.m[0][1] + ar1[1] * b.m[1][1] + ar1[2] * bc1[6];
-    r.m[2][1] = a.m[2][0] * b.m[0][1] + a.m[2][1] * b.m[1][1] + ar2[2] * bc1[6];
-    r.m[3][1] = ar3[0] * b.m[0][1] + ar3[1] * b.m[1][1] + ar3[2] * bc1[6] + b.m[3][1];
-    r.m[0][2] = ar0[0] * b.m[0][2] + ar0[1] * b.m[1][2] + ar0[2] * bc2[6];
-    r.m[1][2] = ar1[0] * b.m[0][2] + ar1[1] * b.m[1][2] + a.m[1][2] * bc2[6];
-    r.m[2][2] = ar2[0] * b.m[0][2] + ar2[1] * b.m[1][2] + a.m[2][2] * bc2[6];
-    J_(r.m)[3][2] = ar3[0] * b.m[0][2] + a.m[3][1] * b.m[1][2] + ar3[2] * bc2[6] + b.m[3][2];
-    return r;
+__forceinline Mat4 Mul(const Mat4& a, const Mat4& b) {
+    Mat4 o;
+    (&o.r[0].x)[0] = a.r[0].x * b(0,0) + a.r[0].y * b(1,0) + a.r[0].z * b(2,0);
+    (&o.r[1].x)[0] = a.r[1].x * b(0,0) + a.r[1].y * b(1,0) + a.r[1].z * b(2,0);
+    (&o.r[2].x)[0] = a.r[2].x * b(0,0) + a.r[2].y * b(1,0) + a.r[2].z * b(2,0);
+    (&o.r[3].x)[0] = a.r[3].x * b(0,0) + a.r[3].y * b(1,0) + a.r[3].z * b(2,0) + b(3,0);
+    (&o.r[0].x)[1] = a.r[0].x * b(0,1) + a.r[0].y * b(1,1) + a.r[0].z * b(2,1);
+    (&o.r[1].x)[1] = a.r[1].x * b(0,1) + a.r[1].y * b(1,1) + a.r[1].z * b(2,1);
+    (&o.r[2].x)[1] = a.r[2].x * b(0,1) + a.r[2].y * b(1,1) + a.r[2].z * b(2,1);
+    (&o.r[3].x)[1] = a.r[3].x * b(0,1) + a.r[3].y * b(1,1) + a.r[3].z * b(2,1) + b(3,1);
+    (&o.r[0].x)[2] = a.r[0].x * b(0,2) + a.r[0].y * b(1,2) + a.r[0].z * b(2,2);
+    (&o.r[1].x)[2] = a.r[1].x * b(0,2) + a.r[1].y * b(1,2) + a.r[1].z * b(2,2);
+    (&o.r[2].x)[2] = a.r[2].x * b(0,2) + a.r[2].y * b(1,2) + a.r[2].z * b(2,2);
+    (&o.r[3].x)[2] = a.r[3].x * b(0,2) + a.r[3].y * b(1,2) + a.r[3].z * b(2,2) + b(3,2);
+    return o;
 }
-
-__forceinline Mat4 Mul2(const Mat4& a, const Mat4& b) {
-    Mat4 r;
-    r.m[0][0] = a.m[0][0] * b.m[0][0] + a.m[0][1] * b.m[1][0] + a.m[0][2] * b.m[2][0];
-    r.m[1][0] = a.m[1][0] * b.m[0][0] + a.m[1][1] * b.m[1][0] + a.m[1][2] * b.m[2][0];
-    r.m[2][0] = a.m[2][0] * b.m[0][0] + a.m[2][1] * b.m[1][0] + a.m[2][2] * b.m[2][0];
-    r.m[3][0] = a.m[3][0] * b.m[0][0] + a.m[3][1] * b.m[1][0] + a.m[3][2] * b.m[2][0] + b.m[3][0];
-    r.m[0][1] = a.m[0][0] * b.m[0][1] + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.m[2][1];
-    r.m[1][1] = a.m[1][0] * b.m[0][1] + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1];
-    r.m[2][1] = a.m[2][0] * b.m[0][1] + a.m[2][1] * b.m[1][1] + a.m[2][2] * b.m[2][1];
-    r.m[3][1] = a.m[3][0] * b.m[0][1] + a.m[3][1] * b.m[1][1] + a.m[3][2] * b.m[2][1] + b.m[3][1];
-    r.m[0][2] = a.m[0][0] * b.m[0][2] + a.m[0][1] * b.m[1][2] + a.m[0][2] * b.m[2][2];
-    r.m[1][2] = a.m[1][0] * b.m[0][2] + a.m[1][1] * b.m[1][2] + a.m[1][2] * b.m[2][2];
-    r.m[2][2] = a.m[2][0] * b.m[0][2] + a.m[2][1] * b.m[1][2] + a.m[2][2] * b.m[2][2];
-    r.m[3][2] = a.m[3][0] * b.m[0][2] + a.m[3][1] * b.m[1][2] + a.m[3][2] * b.m[2][2] + b.m[3][2];
-    return r;
-}
-
-__forceinline Mat4 Mul3(const Mat4& a, const Mat4& b) {
-    Mat4 r;
-    r.m[0][0] = a.m[0][0] * b.m[0][0] + a.m[0][1] * b.m[1][0] + a.m[0][2] * b.m[2][0];
-    r.m[1][0] = a.m[1][0] * b.m[0][0] + a.m[1][1] * b.m[1][0] + a.m[1][2] * b.m[2][0];
-    r.m[2][0] = a.m[2][0] * b.m[0][0] + a.m[2][1] * b.m[1][0] + a.m[2][2] * b.m[2][0];
-    r.m[3][0] = a.m[3][0] * b.m[0][0] + a.m[3][1] * b.m[1][0] + a.m[3][2] * b.m[2][0] + b.m[3][0];
-    r.m[0][1] = a.m[0][0] * b.m[0][1] + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.m[2][1];
-    r.m[1][1] = a.m[1][0] * b.m[0][1] + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1];
-    r.m[2][1] = a.m[2][0] * b.m[0][1] + a.m[2][1] * b.m[1][1] + a.m[2][2] * b.m[2][1];
-    r.m[3][1] = a.m[3][0] * b.m[0][1] + a.m[3][1] * b.m[1][1] + a.m[3][2] * b.m[2][1] + b.m[3][1];
-    r.m[0][2] = a.m[0][0] * b.m[0][2] + a.m[0][1] * b.m[1][2] + a.m[0][2] * b.m[2][2];
-    r.m[1][2] = a.m[1][0] * b.m[0][2] + a.m[1][1] * b.m[1][2] + a.m[1][2] * b.m[2][2];
-    r.m[2][2] = a.m[2][0] * b.m[0][2] + a.m[2][1] * b.m[1][2] + a.m[2][2] * b.m[2][2];
-    r.m[3][2] = a.m[3][0] * b.m[0][2] + a.m[3][1] * b.m[1][2] + a.m[3][2] * b.m[2][2] + b.m[3][2];
-    return r;
-}
-
 struct Ent {
     char pad_0[0xc0];
     Mat4 mat;                                         // +0xc0
@@ -164,7 +128,7 @@ void hkHelper007c6250::hk_007c6250(int unused) {
             if (UseLocal())
                 c->SetTransform(&local);
             else
-                c->SetTransform(J_(c->GetTransform()));
+                { const Mat4* m = c->GetTransform(); c->SetTransform(m); }
         }
     } else {
         if (shake1) {
@@ -176,7 +140,7 @@ void hkHelper007c6250::hk_007c6250(int unused) {
             amp1Rot.z *= sinf(time1Rot.z * freq1Rot.z * TWO_PI);
             Mat4 a(amp1Pos);
             a.Rot().SetFromEulerAngles(amp1Rot);
-            offset = Mul1(offset, a);
+            offset = Mul(offset, a);
         }
         if (shake2) {
             amp2Pos.x *= sinf(time2Pos.x * freq2Pos.x * TWO_PI);
@@ -187,10 +151,10 @@ void hkHelper007c6250::hk_007c6250(int unused) {
             amp2Rot.z *= sinf(time2Rot.z * freq2Rot.z * TWO_PI);
             Mat4 a(amp2Pos);
             a.Rot().SetFromEulerAngles(amp2Rot);
-            offset = Mul2(offset, a);
+            offset = Mul(offset, a);
         }
         {
-            Mat4 r = Mul3(offset, local);
+            Mat4 r = Mul(offset, local);
             e->SetTransform(&r);
             if (c != 0)
                 c->SetTransform(&r);

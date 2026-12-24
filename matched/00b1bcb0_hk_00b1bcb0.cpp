@@ -1,7 +1,7 @@
-// STATUS: PARTIAL (89.8%)
+// STATUS: PARTIAL (90.5%)
 // DOES: [Physics] Resolves one time-of-impact event: applies the collision response, re-solves the bodies it wakes up, and spreads to their neighbours until the constraints hold or the resources run out.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NOTE: no-code knobs used: two empty "{ int q = 0; if (q) {} }" blocks, which only change the compiler symbol count and with it the x87 operand order. Left over: the numSolved = 0 store comes two instructions early, ebx is loaded before instead of after the 00b1a510 call, one cmp is scheduled late. Function and type names without an address note are descriptive guesses.
+// NOTE: no-code knobs used: two empty "{ int q = 0; if (q) {} }" blocks, which only change the compiler symbol count and with it the x87 operand order. Left over: the numSolved = 0 store comes two instructions early, ebx is loaded before instead of after the 00b1a510 call. Function and type names without an address note are descriptive guesses.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {
@@ -61,7 +61,7 @@ template <typename T> struct hkArray {
     int cap = getCapacity();
     if (cap < n) { int cap2 = 2 * cap; int newSize = (n < cap2) ? cap2 : n; hkArrayUtil_reserve(this, newSize, sizeof(T)); }
   }
-  void insertAt(int i, const T* p, int numtoinsert);   // 0xb1dc30
+  __declspec(noalias) void insertAt(int i, const T* p, int numtoinsert);   // 0xb1dc30
 };
 template <typename T, int N> struct hkInplaceArray : public hkArray<T> {
   T m_storage[N];

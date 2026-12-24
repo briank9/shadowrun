@@ -4284,3 +4284,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Visible `noinline` body of the list's Remove plus a plain `delete object` fixed the registers in 00636250; the pending pointer is simply the first node of the list.
 - `volatile` on a member is plausible only with evidence from another function: a matched function that reads the field from memory several times in a row (0x5f0500 for 0083ae30), or the same field in other matches (settings pointer at +4 of the log object: 00662ff0, 0065c770). Test old `volatile` casts again when the rest matches; one in 0083ae30 was no longer needed.
 - Tried without success, so do not repeat: 008d6c80 (about 4,600 forms of the last handle test; always one of the two compares has swapped operands), 00713150 (about 3,300; order of three stack reloads), 007048e0 (about 4,700; one store too early), 00875820 (1,568), 00896190 and 00933210 (helper forms). 00664100: `rand() % (max - min + 1) + minDelay + now.lo` gives the memory add, but ebx/edi are swapped.
+
+## LESSONS: LARGE FUNCTIONS AT 86-96% (Dec 24; 00acf250 -> 100%, 007c6250 89.6 -> 95.4%, 00b1bcb0 89.8 -> 90.5%)
+- Sizes of a small info struct rotate through ecx/edx/ebx and the stores are delayed past a compare: pass the struct by `const&` to an inline helper, and put `__declspec(noalias)` on the callee that later takes its address (00acf250; the old filler was no longer needed).
+- One `cmp` scheduled late around an array insert: noalias on `hkArray::insertAt` (00b1bcb0).
+- The "one" stores of an inlined SetIdentity are interleaved with the zeros: `rows[i].Set(one, zero, zero)` per row, with `float zero, one` as locals (007c6250).
+- 4x3 matrix product: one helper that returns by value, `a.r[i].x * b(i,j) + ...`, where `operator()` returns `const float&`. It replaced the hand-made `J_` helpers and pinned stores in 007c6250 and gained 6%.
+- A lower byte score can be the better draft: 004fe1f0 has 56 instead of 179 wrong rows but is 2 bytes short, so the byte score is only 19%. Compare rows, and keep such drafts (paths in matched/scratch/hard_big2/notes.md).
+- Plane mask ORed in the order 8, 4, 2, 1: build the mask in a struct of four ints (004fe1f0, seen in a test).
+- Tried without success: 00569740 (about 800 variants), 0056e4c0 (more than 1,000 of the matrix product), one shared helper in 0096ba50 and 0096c5f0. 00542480 and 007b97d0 were hardly tried.
