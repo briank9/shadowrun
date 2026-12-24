@@ -4,6 +4,41 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2580: 5 near-misses improved, 4 logged (PixelStorm vf13 family, hard queue)
+
+- **PixelStorm emitter vf13 family, wrong frame and slots around the source transform and velocity:** copy the tail of the matched sibling 006dd8d0. That raised three siblings by 3 to 7 points each and gave all three the exact frame:
+  - write the position rows straight into `out->pos`;
+  - compute the delta as `Vec3 delta = right.pos; delta -= ctx->offset; delta -= origin;`;
+  - write the velocity rows through `Vec3& velocity = out->velocity`;
+  - then call `out->pos.AddScaled(velocity, ctx->dt * t)`.
+- **006de760, frame 0x10 too big (`and esp,-8`):** use a new `Vec3 direction` for the second `SetAngles` instead of reusing `point`, and add `align(16)` on the product. That gives the exact `and esp,-16; sub 0x54`.
+- **006dcbc0:** the old score-hack term pairings were not needed. The correct math plus the sibling tail scored higher before any term-order search.
+- **006dcbc0 and 006de760:** after the tail rewrite, swapping the last two terms of the velocity z row (`right.z*dx + forward.z*dz + up.z*dy`) gave +0.5 in both.
+- **006df570 (lead, not yet used):** a separate `Vec3 dir; dir.Set(angles)` for the velocity gives the exact frame 0x84. It scores lower (93.6%) until the velocity rows are fixed. It is saved as `matched/scratch/hard_492_kbest3.cpp`.
+- **006b2ba0, list walk with an inlined `Vec::PushBack(const T&)`:** the walk reloaded the spilled node before the spilled value. `System* sys = J_(n->sys);` swaps the two reloads to the original order. knobs.py found it in round 2, where hand edits had changed nothing.
+- **Forms that compile byte-identical, so skip them:**
+  - Swapping the factors of a float product (`a*b` to `b*a`) gives the same code (00969100): the compiler normalizes commutative factors, so only term order in sums matters.
+  - Every way of writing `x = cond ? 1.0f : 0.0f;` gives the same code (008929a0): a bool local, if/else, an inline helper, a negated condition, or J_ on an arm.
+- **RTM:** `// COMPILER: RTM` scored the same as SP1 on all three unchanged sr functions (seven sr functions in all now).
+
+All changed files were re-checked with `check.py`. No inline asm.
+
+## PR 2579: hard: 00adb4e0 to 99.6%, 12 Havok near-misses logged with lessons
+
+- **Slot swap fix (00adb4e0):** a pointer and a counter that both step once per loop came out in swapped stack slots. Put both increments in the for header, `for (; e < end; e++, idx++)`, instead of `idx++;` at the end of the body. Neither `idx++, e++` nor a while loop helps.
+- **Memory-memory products don't move:** the operand order of `fld [a]; fmul [b]` with both operands in memory does not follow source order, declaration order or 1-8 dummy references (00b10260, 00aeb6e0).
+- **Strength-reduced loop slots don't move:** the stack slots of temporaries the compiler makes for strength-reduced loops (3*i, 64*i, a pointer step) don't follow any reference, pointer or index form of the accesses that feed them (00bed6f0).
+- **Spotting RTM code:** `// COMPILER: RTM` scored exactly the same as SP1 on seven SSE2/x87 character and MOPP functions, so those are SP1 code. 00b2ca40 really is RTM: with SP1 it drops to 12.9%.
+- **Dummy locals and symbol count:** unused `int d;` locals are dropped and change nothing. Unused references (`int& d = s_static;`) do count as symbols, so use those to test symbol-count effects.
+  - 00b15a80: any 8 extra references before the split interpolations flip `fld [v.y]; fmul st,st(2)` into `fld st(1); fmul [v.y]` in the second branch only.
+  - 007b59c0: the gain repeats every 8 references (72, 80, ... 144 give 98.3%).
+  - 0062baa0: it needs 56-59 references, which suggests inlined helper temporaries missing from the source.
+  - Filler was not committed. These are leads to find the real missing locals.
+- **SSE2 factor order is normalized:** in SSE2 /O2 code, the factor order inside `a*b - c*d` is normalized away. 192 setCross orders gave identical bytes (0062baa0).
+- **Constant registers are fixed (007b59c0):** the original puts 0.1f in xmm5 and -0.1f in xmm6. No literal, declaration or branch form moves them, and hoisting the constants drops the score to 45%.
+- **knobs.py found nothing:** 137 to 385 variants each on these near-misses. The cheap wins here are gone.
+- A reusable symbol-count scan is in matched/scratch/hard_h7_symscan.py.
+
 ## PR 2578: 2 near-misses improved, 5 logged (hard queue)
 
 - **008e7790, inlined message builder store order:** a ref-form pin on one store, `{ int& q = m->a; q = a; }`, fixed the order of `m->type; m->id; m->a; m->b`. knobs.py found it in its first round after many hand-written variants failed, so run knobs once on every near-miss.
