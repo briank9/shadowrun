@@ -1,14 +1,13 @@
-// STATUS: 71.6% clamp/lerp-style float step; compare operand order differs
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Seg { float a; float p; float q; void Step(float v, float b); };
-
 // FUNCTION: 00bc2840
-void Seg::Step(float v, float b) {
-    float t = (float)((double)p * (double)b + (double)q);
+void Seg::Step(float v, float b)
+{
     float mq = q;
-    if (v > q) mq = v;
-    float mt = t;
-    if (t < v) mt = v;
-    p = (float)(((double)mt - (double)mq) / (double)b);
+    float t = p * b + q;
+    if (mq < v) mq = v;
+    if (t < v) t = v;
+    p = (t - mq) / b;
     q = mq;
 }

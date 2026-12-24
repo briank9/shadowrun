@@ -1,4 +1,6 @@
-// STATUS: 75.5% ESI and EDI swapped for state and engine, different opening schedule
+// STATUS: MATCH
+// DOES: [Animation] Reads the four state flags from the current state, or from the fallback state when there is none, and updates that state.
+// FLAGS: /O2 /Gy
 struct State {
     virtual void v0();
     virtual void v1();
@@ -29,22 +31,30 @@ struct State {
 struct AnimStateEngine {
     char pad[0x60];
     State *fallback, *current;
-    volatile bool a, b, c, d;
+    bool a, b, c, d;
     void vf1E(int, float);
 };
-
 // FUNCTION: 004af5b0
 void AnimStateEngine::vf1E(int arg, float time) {
     a = false;
     b = false;
     c = false;
     d = true;
-    State* state = current ? current : fallback;
-    if (state) {
-        a = state->first();
-        b = state->second();
-        c = state->third();
-        d = state->fourth();
-        state->update(arg, time, true);
+    State* s = current;
+    if (s) {
+        a = s->first();
+        b = s->second();
+        c = s->third();
+        d = s->fourth();
+        s->update(arg, time, true);
+        return;
+    }
+    s = fallback;
+    if (s) {
+        a = s->first();
+        b = s->second();
+        c = s->third();
+        d = s->fourth();
+        s->update(arg, time, true);
     }
 }

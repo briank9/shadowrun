@@ -1,41 +1,24 @@
-// STATUS: 8.0% PointerMap iterate/clear diff
+// STATUS: MATCH
+// DOES: [Data] Calls the finish function of the class of every loaded object in the map, then empties the map.
 // FLAGS: /O2 /Gy
-
-struct TypeInfo {
-    char m_pad00[8];
-    void (__cdecl *m_finish)(void* obj);
-};
-
+struct hkClassLite { int a, b; void (__cdecl *m_finish)(void* obj); };
 struct PointerMap {
-    void** m_elem;
-    int m_numElems;
-    int m_hashMod;
-
-    void clear();
+    int* m_elem; int m_numElems; int m_hashMod;
+    void clear();                                           // 0xa4ca00
+    __forceinline int getIterator() const { int i = 0; for (; i <= m_hashMod; ++i) if (m_elem[i] != 0) break; return i; }
+    __forceinline int getNext(int it) const { int i = it + 1; for (; i <= m_hashMod; ++i) if (m_elem[i] != 0) break; return i; }
+    __forceinline bool isValid(int it) const { return it <= m_hashMod; }
+    __forceinline int getKey(int it) const { return m_elem[it]; }
+    __forceinline int getValue(int it) const { return m_elem[m_hashMod + 1 + it]; }
 };
-
-struct BinaryPackfileData {
-    char m_pad00[0x0c];
-    PointerMap m_map;
-
-    void vf03();
-};
-
+struct BinaryPackfileData { char m_pad00[0x0c]; PointerMap m_map; void vf03(); };
 // FUNCTION: 00b4e6e0
-void BinaryPackfileData::vf03() {
-    int i = 0;
-    while (i <= m_map.m_hashMod && m_map.m_elem[i] == 0) {
-        ++i;
-    }
-    while (i <= m_map.m_hashMod) {
-        TypeInfo* ti = (TypeInfo*)m_map.m_elem[m_map.m_hashMod + 1 + i];
-        if (ti->m_finish) {
-            ti->m_finish(m_map.m_elem[i]);
-        }
-        ++i;
-        while (i <= m_map.m_hashMod && m_map.m_elem[i] == 0) {
-            ++i;
-        }
+void BinaryPackfileData::vf03()
+{
+    for (int it = m_map.getIterator(); m_map.isValid(it); it = m_map.getNext(it)) {
+        void* obj = (void*)m_map.getKey(it);
+        void (__cdecl *f)(void*) = ((const hkClassLite*)m_map.getValue(it))->m_finish;
+        if (f) f(obj);
     }
     m_map.clear();
 }

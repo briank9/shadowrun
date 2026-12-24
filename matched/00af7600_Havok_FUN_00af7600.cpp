@@ -1,51 +1,20 @@
-// FUNCTION: 0x00af7600
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-struct Vtbl0 {
-    char* (__stdcall *fn0)(char* out, void* a, int p0, int p1, int p2, int p3);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct hkBool { char m_bool; hkBool(bool); hkBool(const hkBool&); operator bool() const { return m_bool != 0; } };
+struct Filter { virtual hkBool isCollisionEnabled(const void* in, int a, int b, int c, int key) const;
+  __forceinline bool enabled(const void* in, const int& a, const int& b, const int& c, int key) const { return isCollisionEnabled(in, a, b, c, key); }
 };
-
-struct Inner8 {
-    Vtbl0* m_vt;
-};
-
-struct Table {
-    char m_pad[0x16a4];
-    void (__cdecl *m_fns[1])(void*, int, int, int, void*);
-};
-
-struct Owner {
-    Table* m_tbl;
-    int m_pad4;
-    Inner8* m_inner;
-};
-
-struct Ctx {
-    int m_f0;
-    int m_f4;
-    int m_f8;
-    Owner* m_owner;
-    int m_f10;
-    int m_f14;
-};
-
-struct Item {
-    unsigned char m_b0;
-    unsigned char m_b1;
-    unsigned char m_b2;
-    unsigned char m_b3;
-    int m_pad4;
-    int m_f8;
-};
-
-void* Havok_FUN_00af7600(Ctx* ctx, Item* item) {
-    char out;
-    if (*ctx->m_owner->m_inner->m_vt->fn0(&out, ctx->m_owner, ctx->m_f0, ctx->m_f4, ctx->m_f8, item->m_f8)) {
-        return (char*)item + item->m_b3;
-    }
-    if (item->m_b0 != 0) {
-        ctx->m_owner->m_tbl->m_fns[item->m_b1 * 16](item, item->m_f8, ctx->m_f10, ctx->m_f14, ctx->m_owner->m_tbl);
-        return item;
-    }
-    return (char*)item + item->m_b3;
+struct Table { char m_pad[0x16a4]; struct { void (__cdecl *m_fn)(void*, void*, int, int, Table*); char pad[0x3c]; } m_agents[1]; };
+struct Input { Table* m_dispatcher; int m_pad4; Filter* m_filter; };
+struct Ctx { int m_f0, m_f4, m_f8; Input* m_input; int m_mgr; int m_sink; };
+struct Item { unsigned char m_command; unsigned char m_agentType; unsigned char m_b2; unsigned char m_size; int m_pad4; int m_key; };
+static __forceinline void* next(Item* i) { return (char*)i + i->m_size; }
+// FUNCTION: 00af7600
+void* __cdecl hk_00af7600(Ctx* ctx, Item* item, void* x)
+{
+    if (ctx->m_input->m_filter->enabled(ctx->m_input, ctx->m_f0, ctx->m_f4, ctx->m_f8, item->m_key)) return next(item);
+    if (item->m_command == 0) return next(item);
+    Table* t = ctx->m_input->m_dispatcher;
+    t->m_agents[item->m_agentType].m_fn(item, x, ctx->m_mgr, ctx->m_sink, t);
+    return item;
 }

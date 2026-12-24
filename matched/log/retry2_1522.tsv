@@ -1,0 +1,3 @@
+00a4f250	100	1	6	/O2 /Gy	improved from 29.1%: compiled with the 2005 release version (RTM)
+00a721a0	87.3	20	277	/O2 /Gy	improved from 57.3%: zeroes both vectors in one statement each, fills the context in another order; registers left (about 280 variants)
+00aad740	100	0	5	/O2 /Gy	improved from 40.0%: hkBool parameter by value with its own copy constructor

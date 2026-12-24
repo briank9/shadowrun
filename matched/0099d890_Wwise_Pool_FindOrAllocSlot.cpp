@@ -1,43 +1,28 @@
-// STATUS: 18.8% single int* ret return pointer; register schedule differs
+// STATUS: MATCH
+// DOES: [Audio] Finds the entry with the given key in a list, or adds a new entry with this key, and returns its value.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Entry {
-    int key;
-    int val[3];
-};
+struct Val { int v[3]; };
+struct Entry { int key; Val val; };
 struct Pool {
-    unsigned int m_cap;
-    Entry* m_begin;
-    Entry* m_end;
-    char Grow(int n);
-    int* Pool_FindOrAllocSlot(int key);
+    unsigned int m_uReserved; Entry* m_pItems; Entry* m_pEnd;
+    bool Grow(unsigned int n);                               // 0x99cbd0
+    Entry* Find(int key) const { Entry* it = m_pItems; Entry* e = m_pEnd; while (it != e && it->key != key) ++it; return it; } Val* Exists(int key) const { Entry* it = Find(key); return (it != m_pEnd) ? &it->val : 0; }
+    Entry* AddLast() {
+        unsigned int n = (unsigned int)(m_pEnd - m_pItems); if (n >= m_uReserved) { if (!Grow(4)) return 0; } if (n < m_uReserved) return m_pEnd++; return 0;
+    }
+    Val* Set(int key);
 };
-
 // FUNCTION: 0099d890
-int* Pool::Pool_FindOrAllocSlot(int key) {
-    Entry* p = m_begin;
-    Entry* e = m_end;
-    int* ret = 0;
-    if (p != e) {
-        do {
-            if (p->key == key) break;
-            ++p;
-        } while (p != e);
-        if (p != e) {
-            ret = p->val;
-            if (ret != 0) return ret;
+Val* Pool::Set(int key)
+{
+    Val* p = Exists(key);
+    if (!p) {
+        Entry* e = AddLast();
+        if (e) {
+            e->key = key;
+            p = &e->val;
         }
     }
-    unsigned int sz = (unsigned int)(m_end - m_begin);
-    if (sz >= m_cap) {
-        if (!Grow(4)) return ret;
-        if (sz >= m_cap) return ret;
-    }
-    Entry* n = m_end;
-    m_end = n + 1;
-    if (n != 0) {
-        n->key = key;
-        ret = n->val;
-    }
-    return ret;
+    return p;
 }

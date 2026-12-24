@@ -1,4 +1,5 @@
-// STATUS: 46.5% (from twin 00778540)
+// STATUS: MATCH
+// DOES: [Data] Returns true when an entry with the two given keys exists in the table and its value is above 0.
 struct Entry {
     float value;
     char pad[12];
@@ -11,20 +12,19 @@ struct Data { char pad[0x18]; Table table; };
 struct Owner {
     char pad[0x340];
     Data* data;
-    float Lookup_FloatPairEntry(int, int);
+    bool Lookup_FloatPairEntry(int, int);
 };
-
 // FUNCTION: 007785e0
-float Owner::Lookup_FloatPairEntry(int a, int b)
+bool Owner::Lookup_FloatPairEntry(int a, int b)
 {
     Data* p = data;
     if (!p)
-        return 0.0f;
+    return false;
     Range range;
     p->table.GetRange(&range);
     for (Entry* it = range.first, *last = range.last; it != last; ++it) {
-        if (it->keyA == a && it->keyB == b)
-            return it->value;
+        if (it->keyA == a && it->keyB == b && it->value > 0.0f)
+        return true;
     }
-    return 0.0f;
+    return false;
 }

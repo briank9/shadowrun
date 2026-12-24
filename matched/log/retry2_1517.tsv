@@ -1,0 +1,3 @@
+00831570	100	1	16	/O2 /Gy	improved from 86.2%: field58 is an int; reference to the pair for the copy and the call
+0098bb00	100	24	355	/O2 /Gy	improved from 82.6%: order of the stores into the command
+009cb600	100	4	45	/O2 /Gy	improved from 51.4%: Find returns the end when nothing is found, Exists tests it again

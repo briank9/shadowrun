@@ -1,24 +1,19 @@
-// STATUS: 84.5% Sentinel arrays match but reset stores and memset arguments are scheduled differently
+// STATUS: MATCH
+// NOTE: J_(this) is this unchanged and makes no code of its own: it only sets the order of the stores.
+// FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern void* w_memset(void*, int, unsigned);
-
-struct Tick {
-  __int64 value;
-  Tick() : value(0x8000000000000000ui64) {}
-};
+struct Tick { __int64 value; Tick() : value(0x8000000000000000ui64) {} };
 struct Obj {
-  int first, last;
-  Tick current;
-  int count;
-  char flags[128];
-  Tick min[128], max[128];
+  int first, last; Tick current; int count; char flags[128]; Tick min[128], max[128];
   Obj();
 };
-
 // FUNCTION: 0066c3c0
-Obj::Obj() {
-  last = 0;
-  first = 0;
-  current.value = 0;
-  w_memset(flags, 0, sizeof flags);
-  count = 0;
+Obj::Obj()
+{
+    first = 0;
+    last = 0;
+    J_(this)->current.value = 0;
+    w_memset(flags, 0, 128);
+    count = 0;
 }

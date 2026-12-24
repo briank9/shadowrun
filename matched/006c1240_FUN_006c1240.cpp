@@ -1,45 +1,25 @@
-// FUNCTION: 0x006c1240
-// STATUS: PARTIAL
+// STATUS: MATCH
+// NOTE: J_ returns its value unchanged and makes no code of its own.
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);
-
-struct EntryVal {
-    void* lookup();
-};
-
-struct MapNode {
-    char m_pad[0x18];
-    EntryVal m_val;
-};
-
-struct MapContainer {
-    int m_pad0;
-    MapNode* m_end;
-    int m_pad8;
-    char m_cs[0x18];
-    void* m_event;
-};
-
-extern MapContainer* g_map0127795c;
-
-struct MapGuard {
-    MapContainer* m_map;
-    MapNode* m_node;
-    MapGuard(MapContainer* m, const void* key);
-    ~MapGuard() {
-        SetEvent(&m_map->m_event);
-        LeaveCriticalSection(m_map->m_cs);
-    }
-};
-
-void* FUN_006c1240(const void* key) {
-    MapGuard g(g_map0127795c, key);
-    if (g.m_node != g.m_map->m_end) {
-        void* res = g.m_node->m_val.lookup();
-        if (res != 0) {
-            return res;
-        }
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
+struct Handle { void* Get(); };
+struct Lock { char cs[0x18]; long count; __forceinline void Unlock() { InterlockedDecrement(&count); LeaveCriticalSection(cs); } };
+struct Node { char pad[0x18]; Handle handle; };
+struct Cache { int pad0; Node* end; int pad8; Lock lock; };
+extern Cache* g_cache;
+struct Pos { Cache* cache; Node* node; Pos(Cache* c, const void* key); };
+struct Unlocker { Cache* c; __forceinline Unlocker(Cache* x) : c(x) {} __forceinline ~Unlocker() { c->lock.Unlock(); } };
+// FUNCTION: 006c1240
+void* FUN_006c1240(const void* key)
+{
+    Pos p(g_cache, key);
+    Node* n = J_(p.node);
+    Unlocker u(p.cache);
+    if (n != u.c->end) {
+        void* r = n->handle.Get();
+        if (r) return r;
     }
     return 0;
 }
