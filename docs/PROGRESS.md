@@ -68,7 +68,7 @@ _As of 2026-12-24 12:02 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| Bryman360 | 120: hard_078, hard_086, hard_099, hard_105, hard_107, hard_108, hard_109, hard_112, hard_128, hard_133, hard_134, hard_148 ... | 1,823 |
+| Bryman360 | 127: hard_057, hard_058, hard_066, hard_078, hard_086, hard_099, hard_100, hard_105, hard_107, hard_108, hard_109, hard_112 ... | 1,823 |
 | Steve | 5: hard_218, hard_224, hard_241, hard_264, hard_268 | 201 |
 | briank9 | 72: hard_909, hard_914, hard_915, hard_916, hard_917, hard_918, hard_919, hard_920, hard_921, hard_924, hard_925, hard_926 ... | 0 |
 | BumJamas2 | 10: hard_195, hard_262, hard_358, hard_362, hard_363, hard_376, hard_378, hard_402, hard_430, hard_438 | 31 |
