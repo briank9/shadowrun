@@ -1,5 +1,6 @@
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Oy- /Gy
+// FLAGS: /O2 /Gy
 
 struct CRITICAL_SECTION {
     void* DebugInfo;
@@ -67,7 +68,7 @@ struct ResetCurrentObj {
 void ResetCurrentObj::LockedReset(unsigned long arg) {
     AutoLock lock(m_cs);
     if (m_pCurrent) {
-        if ((m_pCurrent->m_flags >> 1) & 1) {
+        if ((unsigned char)(m_pCurrent->m_flags >> 1) & 1) {
             AncestorSlot* pSlot = m_pAncestor->FindSlot();
             pSlot->b = 0;
             pSlot->a = 0;

@@ -1,12 +1,14 @@
-// STATUS: 65.1%
+// STATUS: MATCH
 // FUNCTION: 0x00b50900
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// FLAGS: /O2 /Gy
 
 extern char g_0195b754[];
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
 
+extern DWORD g_tls;
 struct hkThreadMemory {
+    static inline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_tls); }
     void freeChunk(void* p);
 };
 
@@ -19,7 +21,7 @@ struct hkPointerMap {
 };
 
 struct hkBaseObject {
-    virtual ~hkBaseObject();
+    virtual ~hkBaseObject() {}
 };
 
 struct hkStringPool : hkBaseObject {
@@ -34,9 +36,8 @@ hkStringPool::~hkStringPool() {
     m_map.isValid(&valid, it);
     while (valid) {
         void* val = m_map.getValue(it);
-        DWORD idx = *(DWORD*)g_0195b754;
-        hkThreadMemory* tm = (hkThreadMemory*)TlsGetValue(idx);
-        tm->freeChunk(val);
+        hkThreadMemory& mem = hkThreadMemory::getInstance();
+        mem.freeChunk(val);
         it = m_map.getNext(it);
         m_map.isValid(&valid, it);
     }

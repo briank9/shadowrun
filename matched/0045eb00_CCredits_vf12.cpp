@@ -1,4 +1,4 @@
-// STATUS: 80.3% code/structure identical; only register choice differs (original reloads h into eax each time, ours rotates ecx/edx; f6c block edx/ecx swapped). Tried: param rotation, inline wrappers, volatile, HXUIOBJ ptr, LTCG, flags
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -65,11 +65,11 @@ struct Entry { int a; int b; Vec v; };
 struct Ctx { void Ctx_FlushEntry(Vec* v); };
 extern Ctx* g_ctx;
 struct EVec { int al; Entry* first; Entry* last; Entry* end; Entry& operator[](unsigned int i) { return first[i]; } };
-struct XElem { int h;
+struct XElem { int h; int H() const { return h; }
   bool HasFocus() { return XuiGetFocus() == h; }
-  int GetA(int* o) { return Query_ReadPairFirstValue(h, o); }
-  int GetB() { return Xui_ReadIntOrZeroB(h); }
-  int SetB(int v) { return Wrap_ResetSetValueInvokeB(v, h); }
+  int GetA(int* o) { return Query_ReadPairFirstValue(H(), o); }
+  int GetB() { return Xui_ReadIntOrZeroB(H()); }
+  int SetB(int v) { return Wrap_ResetSetValueInvokeB(v, H()); }
 };
 struct CCredits { int f0; int f4; char pad8[0x54 - 8]; XElem f54; EVec f58; unsigned int f68; char f6c; void vf12(); };
 // FUNCTION: 0045eb00

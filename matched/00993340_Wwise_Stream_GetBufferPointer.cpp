@@ -1,7 +1,8 @@
-// STATUS: 28.6%
+// STATUS: MATCH
 // FUNCTION: 0x00993340
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy
+// DOES: [Audio] Returns a pointer to the next bytes of a sound bank, either from memory or by reading them from the stream.
 
 extern long g_streamPool;
 
@@ -27,27 +28,26 @@ struct StreamReader {
 };
 
 void* StreamReader::Stream_GetBufferPointer(unsigned int in_uSize) {
-    if (m_bUseStream1c != 0) {
-        if (in_uSize <= m_uAvail08) {
+    if (m_bUseStream1c) {
+        unsigned int n = in_uSize;
+        unsigned int o;
+        if (n <= m_uAvail08) {
             char* p = m_pCur04;
-            m_pCur04 = p + in_uSize;
-            m_uAvail08 -= in_uSize;
+            m_pCur04 = p + n;
+            m_uAvail08 -= n;
             return p;
         }
-        unsigned int uReq = in_uSize;
-        void* pBuf = AK::MemoryMgr::Malloc(g_streamPool, uReq);
+        void* pBuf = AK::MemoryMgr::Malloc(g_streamPool, n);
         m_pAlloc14 = pBuf;
-        if (ReadBytes(pBuf, uReq, &in_uSize) == 1 && in_uSize == uReq) {
-            return m_pAlloc14;
-        }
+        if (ReadBytes(pBuf, n, &o) == 1 && o == n) return m_pAlloc14;
         AK::MemoryMgr::Free(g_streamPool, m_pAlloc14);
         return 0;
     }
-    if (in_uSize >= m_uAvail08) {
-        in_uSize = m_uAvail08;
-    }
-    m_uAvail08 -= in_uSize;
-    char* p = m_pMem18;
-    m_pMem18 = p + in_uSize;
-    return p;
+    unsigned int avail = m_uAvail08;
+    unsigned int k = in_uSize;
+    if (k >= avail) k = avail;
+    m_uAvail08 = avail - k;
+        char* p = m_pMem18;
+        m_pMem18 = p + k;
+        return p;
 }

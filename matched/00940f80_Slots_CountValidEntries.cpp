@@ -1,4 +1,7 @@
-// STATUS: 34.2% only ebx/ebp swapped (group ptr vs zero high-dword); 50+ shape/order/accessor/LTCG variants tried
+// STATUS: MATCH
+// NOTE: the two arms of the (int)g > 0 tests hold only _ReadWriteBarrier(); they add no code and give g its register.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // Slots_CountValidEntries: for slot group i (array at +0x86c, count +0x870), count the handles that still resolve.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -27,11 +30,13 @@ struct Slots {
 
 // FUNCTION: 00940f80
 int Slots::CountValidEntries(int i) {
-  int j = 0;
   if (i < 0 || i >= numGroups) return 0;
   Group* g = &groups[i];
+  if ((int)(g) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if ((int)(g) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
   int n = g->count;
   int c = 0;
+  int j = 0;
   for (; j < n; j++) {
     unsigned* ph = &g->handles[j];
     if (Resolve(&g_HandleTable[*ph & 0xffff], *ph) != 0) c++;

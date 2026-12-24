@@ -1,0 +1,3 @@
+005fd9d0	100	150	47	default	improved from 89.7%: MATCH; the four short fields are volatile (store order only, no extra code). Seconds estimated, compiles counted
+007c0210	91.1	900	275	/O2 /Gy /arch:SSE2	improved from 46.6%: real constants instead of externs, a small class for the three zero words, volatile fields for the store order; only the store to +8 is one step early. Seconds estimated, compiles counted
+004c6fc0	100	400	21	default	improved from 32.7%: MATCH; the body of 004bf5e0 and the inline array destructor are visible, and the two pairs are cleared by a do/while (--i >= 0) loop in the constructor of a small array class. Seconds estimated, compiles counted

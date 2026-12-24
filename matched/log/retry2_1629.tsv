@@ -1,0 +1,3 @@
+009e3640	100	500	365	/O2 /Gy /arch:SSE (cl 13.10)	improved from 4.1%: MATCH; the same form as 009e36e0 with eight entries and size << 2. Seconds estimated, compiles counted
+009a5690	100	100	30	/O2 /Gy (cl 13.10)	improved from 17.0%: MATCH; the listener is compared through the node, the item pointer is only used inside, and the critical section is an AutoLock. Seconds estimated, compiles counted
+00940f80	100	260	199	/O2 /Gy	improved from 34.2%: MATCH; index declared after the counter and a no-code _ReadWriteBarrier test on the group pointer. Seconds estimated, compiles counted

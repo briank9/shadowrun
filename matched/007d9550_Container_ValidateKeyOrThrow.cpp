@@ -1,4 +1,7 @@
-// STATUS: 62.0% structure/stack/calls identical; register allocation rotated (orig this=ebx, map=esi, node=edi, obj=ebp)
+// STATUS: MATCH
+// NOTE: the two arms of the (int)m > 0 test hold only _ReadWriteBarrier(); they add no code and give m its register.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Obj {
   virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
   virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -58,6 +61,7 @@ void Container::ValidateKeyOrThrow(int a, int key)
     if (l) l->OnRemove(key);
     Handle* h = &n->value;
     Obj* o = h->Get();
+  if ((int)(m) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
     h->h = 0;
     m->erase(iterator(n));
     o->Release();

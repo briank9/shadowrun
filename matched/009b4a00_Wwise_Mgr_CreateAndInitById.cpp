@@ -1,4 +1,4 @@
-// STATUS: 55.0% (from twin 009b4740)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b4a00
@@ -16,6 +16,7 @@ struct ChildObj {
     virtual void vfn1c();
     virtual void vfn20();
     virtual void vfn24();
+    virtual void vfn28();
     virtual void SetParent(HostObj* p);
 };
 
@@ -71,10 +72,12 @@ int HostObj::AddChildById(unsigned int id) {
         return 0xf;
     int res = CanAddChild(p);
     if (res == 1) {
-        p->SetParent(this);
-        AddRef();
         if (!m_map.Set(id, p))
             res = 2;
+        else {
+        p->SetParent(this);
+        AddRef();
+        }
     }
     p->Release();
     return res;

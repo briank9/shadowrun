@@ -1,0 +1,2 @@
+009b4a00	100	40	3	/O2 /Gy (cl 13.10)	improved from 55.0%: MATCH; SetParent is one vtable slot later than in the twin and is only called after the map insert worked. Seconds estimated, compiles counted
+009bb670	100	200	72	/O2 /Gy (cl 13.10)	improved from 19.9%: MATCH; the lookup is the matched twin 0098ca80 (separate Find with while (n && key differs), and an unlock on each path). Seconds estimated, compiles counted

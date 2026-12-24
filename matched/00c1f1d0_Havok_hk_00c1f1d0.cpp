@@ -1,10 +1,11 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // FUNCTION: 00c1f1d0
-void hk_00c1f1d0(bool* ok, const float* m, float* out, float eps) {
+struct R { bool b; R(bool x) : b(x) {} };
+R hk_00c1f1d0(const float* m, float* out, float eps) {
     float det = m[0] * m[3] - m[2] * m[1];
     if (det * det < eps * eps) {
-        *ok = false;
-        return;
+        return R(false);
     }
     float inv = 1.0f / det;
     float a0 = -m[1] * inv;
@@ -14,5 +15,5 @@ void hk_00c1f1d0(bool* ok, const float* m, float* out, float eps) {
     out[2] = a0;
     out[1] = a1;
     out[3] = a2;
-    *ok = true;
+    return R(true);
 }

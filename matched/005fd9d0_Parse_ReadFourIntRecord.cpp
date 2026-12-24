@@ -1,6 +1,7 @@
-// STATUS: 89.7% only scheduling: stores to +2/+4 should come before 'push edi' (ours sinks them past the pushes)
+// STATUS: MATCH
 // Parse_ReadFourIntRecord: reads "%d %d %d %d" from the current line into four shorts, then parses the two
 // sub-blocks at +0x8 and +0x28.
+// NOTE: the four shorts are volatile only to fix the order of the stores; it adds no code.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);
 
 struct TextLines {
@@ -11,7 +12,7 @@ struct Block08 { char pad[0x20]; char Parse(TextLines* text, int* line); };
 struct Block28 { char Parse(TextLines* text, int* line); };
 
 struct Record {
-  short a, b, c, d;
+  volatile short a, b, c, d;
   Block08 blk08;
   Block28 blk28;
   bool Parse(TextLines* text, int* line);

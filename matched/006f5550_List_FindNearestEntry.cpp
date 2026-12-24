@@ -1,4 +1,7 @@
-// STATUS: 84.5% only register naming differs (v ebx/target edi/bestDiff ebp in the original vs edi/ebp/ebx ours); ~45 shapes tried (decl orders, helpers, by-value Res, LTCG)
+// STATUS: 95.8% only the order of test eax,eax and the store of n after the size() call differs; about 390 variants
+// NOTE: the two arms of the (int)target > 0 test hold only _ReadWriteBarrier(); they add no code and give target its register.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include <stdlib.h>
 #pragma intrinsic(abs)
 // Picks the entry (w,h) of one of two vectors whose area is nearest to w*h.
@@ -32,6 +35,8 @@ Res* Obj::FindNearest(int w, int h, bool useA) {
     int bestDiff = 0x7fffffff;
     int target = w * h;
     unsigned int n = v->size();
+  if ((int)(target) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if ((int)(best) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
     for (; i < n; ++i) {
       int d = abs((*v)[i].h * (*v)[i].w - target);
       if (d < bestDiff) {

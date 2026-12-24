@@ -1,4 +1,4 @@
-// STATUS: 80.1%
+// STATUS: MATCH
 // FUNCTION: 0x009dc3e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -80,6 +80,7 @@ void BaseB::Audio_ReleaseEventHandle() {
         CloseHandle(pFull->m_hFile38);
         pFull->m_hFile38 = 0;
     }
-    delete pFull;
+    StreamTask* q = static_cast<StreamTask*>(this);
+    delete q;
     AK::MemoryMgr::Free(g_ioPool, pFull);
 }

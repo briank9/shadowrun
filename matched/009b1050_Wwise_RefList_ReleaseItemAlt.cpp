@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -50,11 +51,7 @@ struct RefOwner {
 int RefOwner::ReleaseItem(RefObj* pObj) {
     unsigned long* pCount = m_list.Exists(pObj);
     if (pCount) {
-        if (*pCount > 1) {
-            (*pCount)--;
-        } else {
-            m_list.Unset(pObj);
-        }
+        if (*pCount <= 1) m_list.Unset(pObj); else (*pCount)--;
     }
     return 1;
 }

@@ -1,0 +1,2 @@
+007fd020	100	60	3	default	improved from 41.1%: MATCH; the destructor is inline: an owned object is closed through its vtable, else the reference is released. Seconds estimated, compiles counted
+009dc3e0	100	100	10	/O2 /Gy (cl 13.10)	improved from 80.1%: MATCH; the object is cast from this a second time for the delete, which keeps the null test. Seconds estimated, compiles counted

@@ -1,12 +1,14 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // hkSimpleConstraintContactMgr::ctor_dtor (00acbbd0)
 struct Data {
   char pad[4];
   short m_4;
-  char pad2[0x12];
+  char pad2[6];
+  void* m_c;
+  int m_10;
+  void* m_14;
   void* m_18;
-  void* m_1c;
   Data(int x);
   void setFlag(unsigned short f);
 };
@@ -40,8 +42,11 @@ public:
   unsigned short m_memSizeAndFlags;
   short m_referenceCount;
 };
-struct hkSimpleConstraintContactMgr : public hkReferencedObject {
+struct __declspec(novtable) MidMgr : public hkReferencedObject {
   int m_8;
+  MidMgr() : m_8(0) {}
+};
+struct hkSimpleConstraintContactMgr : public MidMgr {
   World* m_c;
   short m_10;
   short m_12;
@@ -51,7 +56,10 @@ struct hkSimpleConstraintContactMgr : public hkReferencedObject {
 };
 // FUNCTION: 00acbbd0 ??0hkSimpleConstraintContactMgr@@QAE@PAUWorld@@PAUBody@@1@Z
 hkSimpleConstraintContactMgr::hkSimpleConstraintContactMgr(World* w, Body* a, Body* b)
-    : m_8(0), m_14(&m_44), m_44(1) {
+    : m_14(&m_44), m_44(1) {
+  m_44.m_14 = a;
+  m_44.m_18 = b;
+  m_44.m_c = &m_14;
   m_c = w;
   m_12 = 0;
   m_10 = 0;

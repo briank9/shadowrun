@@ -1,10 +1,30 @@
-// STATUS: 41.1% (from twin 008df5d0)
+// STATUS: MATCH
 extern "C" void __stdcall FUN_007fd020_Free(void* p, void* heap);
 extern "C" void __stdcall FUN_007fd020_VecDel(void* p, unsigned int size, unsigned int count, void* dtor);
 extern "C" void FUN_007fd020_ElemDtor();
 extern void* g_heap_007fd020;
+struct Closer { virtual void v0(); virtual void Close(); };
+struct Released { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void Release(); };
+struct Ref {
+    Released* p;
+    Released* Get();   // 0x6a4f30
+    void Clear() { Released* r = Get(); if (r) { r->Release(); p = 0; } }
+};
 struct Obj8d8220 {
-    void Dtor();
+    bool owns;
+    Closer* closer;
+    Ref ref;
+    void Dtor() {
+        if (owns) {
+            owns = false;
+            if (closer) {
+                closer->Close();
+                closer = 0;
+            }
+        } else {
+            ref.Clear();
+        }
+    }
     Obj8d8220* DelFn(unsigned char flags);
 };
 // FUNCTION: 007fd020
