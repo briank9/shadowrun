@@ -1,6 +1,7 @@
-// STATUS: 87.1% id load order in else branch + eax/edx in vcall (140/140B)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// NOTE: BB(it) is an if/else of two empty barriers in the loop (no code) that gives this the edi register.
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -19,7 +20,15 @@ struct Entry {
         }
     }
 };
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define BB(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+__forceinline void UpdateChild(Child* c);
+struct Bus;
+void SetBusDelay(int id, float v);
+void SetBusWeight(int id, float v);
 struct Bus {
+    __forceinline int ID() const { return id; }
     char pad_0[0xc];
     int id; // +0xc
     char pad_10[0x38];
@@ -29,7 +38,6 @@ struct Bus {
     Entry* end;   // +0x6c
     float ComputeDelay();
     float ComputeWeight();
-    // FUNCTION: 009b45c0
     void UpdateVolumesAndChildren();
 };
 extern Bus* g_masterBus;
@@ -44,17 +52,11 @@ __forceinline void UpdateChild(Child* c) {
     }
 }
 
+// FUNCTION: 009b45c0
 void Bus::UpdateVolumesAndChildren() {
     if (state != -1) {
-        if (this == g_masterBus) {
-            SetMasterDelay(ComputeDelay());
-            SetMasterWeight(ComputeWeight());
-        } else {
-            SetBusDelay(id, ComputeDelay());
-            SetBusWeight(id, ComputeWeight());
-        }
+        if (this == g_masterBus) { SetMasterDelay(ComputeDelay()); SetMasterWeight(ComputeWeight()); }
+        else { SetBusDelay(ID(), ComputeDelay()); SetBusWeight(ID(), ComputeWeight()); }
     }
-    for (Entry* it = begin; it != end; ++it) {
-        UpdateChild(it->child);
-    }
+    for (Entry* it = begin; it != end; ++it) { BB(it); UpdateChild(it->child); }
 }

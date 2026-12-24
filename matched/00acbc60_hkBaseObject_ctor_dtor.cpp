@@ -1,57 +1,28 @@
-// STATUS: 19.3%
-// FLAGS: /O2 /Gy /arch:SSE2
-// BATCH: fresh_0387
-// FUNCTION: 00acbc60 ??1hkSimpleMgr_00acbc60@@UAE@XZ
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_tls_0195b754;
-struct Mem_00acbc60 {
-    void freeBlock(void* p, int size, int align);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
+struct hkThreadMemory { void deallocateChunk(void* p, int nbytes, int cls);   // 0x00a49ce0
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); } };
+struct hkBaseObject { virtual ~hkBaseObject() {} };
+struct hkByteArray {
+    char* m_data; int m_size; int m_capacityAndFlags;
+    __forceinline ~hkByteArray() { if ((m_capacityAndFlags & 0x80000000) == 0) { int cap = m_capacityAndFlags & 0x3fffffff; hkThreadMemory& m = hkThreadMemory::getInstance(); m.deallocateChunk(m_data, cap, 0x15); } }
 };
-struct Base_00acbc60 {
-    virtual ~Base_00acbc60() {}
+struct Atoms { int f0; short f4; };
+void freeAtoms(Atoms* a);                              // 0x00adeb70
+struct Entry { int f0, f4, f8, fc, f10, f14, f18; ~Entry(); };    // 0x00abda10
+void removeEntry(void* world, Entry* e, int flag);     // 0x00accf30
+struct Data : hkBaseObject { int f4, f8;
+    hkByteArray m_buf; int f18, f1c, f20, f24; Atoms* m_atoms; int f2c;
+    __forceinline ~Data() { if (m_atoms) freeAtoms(m_atoms); }
 };
-struct Entry_00acbc60 {
-    int f0, f4, f8, fc, f10, f14;
-    ~Entry_00acbc60();
+struct Constraint : hkBaseObject {
+    int f4, f8; void* m_world; int f10; Data m_data; Entry m_entry;
+    virtual ~Constraint();
 };
-struct Atom_00acbc60 {
-    int f0;
-    short f4;
-};
-void __cdecl freeAtom_00adeb70(Atom_00acbc60* a);
-void __cdecl removeEntry_00accf30(void* a, Entry_00acbc60* b, int flag);
-
-struct DataBase_00acbc60 : Base_00acbc60 {
-    int f4, f8, fc;
-    void* m_buf;
-    int m_size;
-    int m_cap;
-    int f1c, f20, f24;
-    Atom_00acbc60* m_atom;
-    int f2c;
-    virtual ~DataBase_00acbc60() {
-        if (m_atom) {
-            freeAtom_00adeb70(m_atom);
-        }
-        if (m_cap >= 0) {
-            Mem_00acbc60* m = (Mem_00acbc60*)TlsGetValue(g_tls_0195b754);
-            m->freeBlock(m_buf, m_cap & 0x3fffffff, 0x15);
-        }
-    }
-};
-struct hkSimpleMgr_00acbc60 : Base_00acbc60 {
-    int f4, f8;
-    void* m_world;
-    int f10;
-    DataBase_00acbc60 m_data;
-    Entry_00acbc60 m_entry;
-    ~hkSimpleMgr_00acbc60();
-};
-hkSimpleMgr_00acbc60::~hkSimpleMgr_00acbc60() {
-    if (m_data.m_atom->f4 != 0) {
-        removeEntry_00accf30(m_world, &m_entry, 1);
-    }
-    m_entry.f14 = 0;
-    m_entry.f10 = 0;
-    m_entry.fc = 0;
+// FUNCTION: 00acbc60
+Constraint::~Constraint() {
+    if (m_data.m_atoms->f4 != 0) removeEntry(m_world, &m_entry, 1);
+    m_entry.f14 = 0; m_entry.f18 = 0; m_entry.fc = 0;
 }

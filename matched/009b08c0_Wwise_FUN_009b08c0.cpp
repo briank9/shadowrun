@@ -1,56 +1,21 @@
-// FUNCTION: 009b08c0
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-struct MapVal {
-    unsigned char b0;
-    unsigned char b1;
-    unsigned char pad[2];
-    int m_4;
-    int m_8;
-    int m_c;
-};
-
-struct Node {
-    Node* pNext;
-    int key;
-    MapVal val;
-};
-
-struct Map {
-    Node* pHead;
-
-    MapVal* Exists(int key) {
-        Node* n = pHead;
-        while (n) {
-            if (n->key == key)
-                return &n->val;
-            n = n->pNext;
-        }
-        return 0;
+struct MapVal { unsigned char b0; unsigned char b1; int m_4; int m_8; int m_c; };
+struct MapNode { MapNode* pNext; unsigned long key; MapVal val; };
+struct MapList {
+    MapNode* m_pFirst;
+    MapVal* Exists(unsigned long key) {
+        for (MapNode* p = m_pFirst; p != 0; p = p->pNext) { if (p->key == key) return &p->val; } return 0;
     }
-
-    MapVal* Set(int key, MapVal val);
+    MapVal* Set(unsigned long key, MapVal val);   // 0x009affd0
 };
-
-struct Container {
-    unsigned char pad[0xe0];
-    Map m_map;
-
-    int SetValue(int key, int val);
-};
-
-int Container::SetValue(int key, int val) {
-    MapVal* existing = m_map.Exists(key);
-    if (existing) {
-        existing->m_4 = val;
-        return 1;
-    }
-    MapVal mv;
-    mv.b1 = 0;
-    mv.b0 = 0;
-    mv.m_4 = val;
-    mv.m_8 = 0;
-    mv.m_c = 0;
-    return m_map.Set(key, mv) ? 1 : 2;
+struct MapOwner { char pad[0xe0]; MapList m_list; int SetField(unsigned long key, int val); };
+// FUNCTION: 009b08c0
+int MapOwner::SetField(unsigned long key, int val) {
+    MapVal* p = m_list.Exists(key);
+    if (p) { p->m_4 = val; }
+    else { MapVal v; v.b1 = 0; v.b0 = 0; v.m_4 = val; v.m_c = 0; v.m_8 = 0;
+    if (!m_list.Set(key, v)) return 2; }
+    return 1;
 }

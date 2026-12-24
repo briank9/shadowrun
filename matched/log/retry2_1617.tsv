@@ -1,0 +1,2 @@
+00a0e989	2.2	400	2	/O2 /Gy (COMPILER 1310) /arch:SSE	unchanged 2.2%: the address is 9 bytes inside the function; the real start is 00a0e980 (148 bytes), and matched/scratch/r1747/a0e989.cpp gives those bytes 100%; needs a corrected function table
+00a4e740	100.0	200	13	/O2 /Gy /EHsc /MD	improved from 88.5%: MATCH; intrinsic strlen, capacity as int cap = total; if (cap < 0x33) cap = 0x33;

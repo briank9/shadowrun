@@ -1,38 +1,18 @@
-// STATUS: 90.4%
-// FUNCTION: 007e2a40
-extern "C" void* __cdecl Mem_Alloc_46dc70(unsigned int size, int tag);
-extern int g_base_1957ca4;
-extern const float c_f2dd30;
-extern const float c_f1e368;
-extern const float c_f109cc;
-extern char vt_f4cefc[];
-struct Obj {
-  int base_0;
-  char pad_4[0xb4];
-  float a;
-  float b;
-  float c;
-  float d;
-  float g;
-  float e;
-  float f;
-  void Init(int x);
+// STATUS: MATCH
+#pragma warning(disable: 4291)
+void* Mem_Alloc_46dc70(unsigned size, int tag);       // 0x0046dc70
+extern int g_1957ca4;
+struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} void Set(float a, float b, float c) { x = a; y = b; z = c; } };
+struct V4 { float x, y, z, w; V4() {} void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
+struct V2 { float x, y; void Set(float a, float b) { x = a; y = b; } };
+struct Rng { float d, lo, hi; Rng() {} void Set(float a, float b, float c) { d = a; lo = b; hi = c; } };
+struct Base { Base(int x); virtual void vf(); char pad4[0xb4]; };   // 0x007e4500
+struct Obj : Base {
+  V3 u; float d; V3 v;
+  static __forceinline void* operator new(unsigned size, int tag) { return Mem_Alloc_46dc70(size, tag); }
+  Obj(int x) : Base(x) { u.Set(2.25f, 0.0f, 3.0f); d = 2.25f; v.Set(0.0f, 3.0f, 15.0f); }
+  virtual void vf();
+  int pad_d4;
 };
-Obj* __cdecl New_7e2a40(int tag) {
-  Obj* p = (Obj*)Mem_Alloc_46dc70(0xd8, tag);
-  if (p != 0) {
-    p->Init(g_base_1957ca4);
-    float k0 = c_f2dd30;
-    *(void**)p = vt_f4cefc;
-    float k1 = c_f1e368;
-    p->a = k0;
-    p->b = 0.0f;
-    p->c = k1;
-    p->d = k0;
-    p->g = c_f109cc;
-    p->e = 0.0f;
-    p->f = k1;
-    return p;
-  }
-  return 0;
-}
+// FUNCTION: 007e2a40
+Obj* New_7e2a40(int tag) { return new (tag) Obj(g_1957ca4); }

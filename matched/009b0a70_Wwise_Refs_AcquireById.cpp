@@ -1,7 +1,7 @@
-// STATUS: 73.1%
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7
-struct RefObj { void AddRef(); void Release(); };
+// FLAGS: /O2 /Gy
+struct RefObj { void AddRef(); void Release(); };   // 0x009a9980, 0x009a9b10
 struct SmartRef {
     RefObj* p;
     SmartRef(RefObj* o) : p(o) { if (p) p->AddRef(); }
@@ -12,18 +12,14 @@ struct Node { Node* next; RefObj* key; int val; };
 struct Map {
     Node* head;
     int* Find(SmartRef key) {
-        for (Node* n = head; n; n = n->next) {
-            if (n->key == key.p) return &n->val;
-        }
+        for (Node* n = head; n; n = n->next) { if (n->key == key.p) return &n->val; }
         return 0;
     }
-    int Insert(SmartRef key, int val);
+    int* Set(SmartRef key, int val);   // 0x009b0110
 };
 struct Owner { char pad[0x120]; Map m_map; int Refs_AcquireById(RefObj* obj); };
 // FUNCTION: 009b0a70
 int Owner::Refs_AcquireById(RefObj* obj) {
     int* p = m_map.Find(obj);
-    if (p) { ++(*p); return 1; }
-    if (m_map.Insert(obj, 1) == 1) return 1;
-    return 2;
+    if (p) { ++(*p); } else { if (!m_map.Set(obj, 1)) return 2; } return 1;
 }
