@@ -1,12 +1,11 @@
-// STATUS: 93.3% (9.4% -> 93.3%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Builds the solver jacobians for all constraints of the given islands, leaving high priority constraints until the end.
-// NOTE: Havok constraint solver setup; names are ours. if (0) ExtUse(...) is a no-code knob that keeps the end pointer of the island loop in memory.
+// NOTE: Havok constraint solver setup; names are ours.
 // FUNCTION: 00ad50d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_hkThreadMemoryTls; // 0x195b754
 typedef float hkReal;
-void ExtUse(void*);
 class hkBool { public: __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = (char)b; } char m_bool; };
 struct hkThreadMemory { void deallocateChunk(void* p, int nbytes, int cl); static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); } }; // 00a49ce0
 struct hkArrayUtil { static void __cdecl _reserveMore(void* array, int sizeElem); }; // 00a4dc60
@@ -31,7 +30,7 @@ struct hkpConstraintData { virtual void v0(); virtual void v1(); virtual void v2
   virtual void buildJacobianCallback(const hkpConstraintQueryIn& in); char pad_4[0x24]; void* m_callbackArg; };
 struct hkpConstraintInstance { char pad_0[0xc]; hkpConstraintData* m_data; int pad_10; hkpEntity* m_entities[2]; };
 struct hkpConstraintInternal { hkpConstraintInstance* m_constraint; hkpEntity* m_entities[2]; hkpConstraintAtom* m_atoms; unsigned short m_atomsSize; unsigned char m_callbackRequest; unsigned char m_priority; int pad_14[2]; void* m_runtime; int pad_20[4]; };
-struct hkpSimulationIsland { char pad_0[0x6c]; hkpConstraintInternal* m_constraints; unsigned short m_numConstraints; };
+struct hkpSimulationIsland { char pad_0[0x6c]; hkpConstraintInternal* m_constraints; unsigned short m_numConstraints; __forceinline hkpConstraintInternal* getConstraints() const { return m_constraints; } __forceinline hkpConstraintInternal* end() const { return m_constraints + m_numConstraints; } };
 struct hkpConstraintQueryIn { char pad_0[0x30]; hkpVelocityAccumulator* m_bodyA; hkpVelocityAccumulator* m_bodyB; const void* m_transformA; const void* m_transformB; char pad_40[8]; hkpConstraintInstance* m_constraintInstance; void* m_constraintRuntime; unsigned m_accumulatorAIndex; unsigned m_accumulatorBIndex; void* m_constraintRuntimeInMainMemory; };
 struct hkpJacobianElement { union { hkReal m_value; unsigned char m_type; }; int m_offset; };
 void hkpBeginCallback(hkpConstraintData* data, hkpConstraintQueryIn& in, void* arg); // 00ade4b0
@@ -58,11 +57,10 @@ void hkpBuildJacobians(hkpConstraintQueryIn& in, hkpSimulationIsland** islands, 
   hkpSimulationIsland** is = islands;
   hkpSimulationIsland** islandEnd = islands + numIslands;
   hkInplaceArray<hkpConstraintInternal*, 256> deferred;
-  if (0) ExtUse(&islandEnd);
   for (; is < islandEnd; is++)
   {
-    hkpConstraintInternal* ci = (*is)->m_constraints;
-    hkpConstraintInternal* end = ci + (*is)->m_numConstraints;
+    hkpConstraintInternal* ci = (*is)->getConstraints();
+    hkpConstraintInternal* end = (*is)->end();
     for (; ci < end; ci++)
     {
       if (ci->m_callbackRequest & 5)
@@ -78,5 +76,6 @@ void hkpBuildJacobians(hkpConstraintQueryIn& in, hkpSimulationIsland** islands, 
     }
   }
   for (int i = 0; i < deferred.getSize(); i++) buildOne(in, deferred[i], base, jac, limit, next);
+
   *(int*)jac = 0;
 }
