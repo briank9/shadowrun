@@ -1,7 +1,9 @@
-// STATUS: 46.6% EH guard and register allocation differ; holder/iterator slots match, g lives in esi instead of edi
+// STATUS: MATCH
+// DOES: [Engine] Walks a global locked map of handled objects and removes every entry whose key is not in the given set (all entries when no set is given), telling each removed object first through its virtual slot 7.
 // FLAGS: /O2 /Gy /EHsc
-// List_ForEachFilteredRemove: lock a global set owner and walk its nodes. Entries that fail the map check are
-// skipped; the others get their virtual slot 7 called and are erased (0x560be0 is std::_Tree::erase, 0x560110 is _Inc).
+#define _SECURE_SCL 0
+#include <map>
+
 struct Obj {
   virtual void f0();
   virtual void f1();
@@ -13,63 +15,55 @@ struct Obj {
   virtual void f7();
 };
 
-struct Node {
-  Node* next;
-  Node* prev;
-  char pad_8[8];
-  int key_lo;   // +0x10
-  int key_hi;   // +0x14
-  Obj* obj;     // +0x18
+struct IdSet_561990 {
+  int Find(int lo, int hi, int zero);   // 0x485d10      // 0x485d10
 };
 
-struct Map {
-  int Find(int lo, int hi, int zero);   // 0x485d10
-};
-
-struct NodeRef {
-  Node* cur;                            // local at esp+0x1c
-  void Erase();                         // 0x560110
-};
-
-struct Lock {
+__forceinline int Has(IdSet_561990* m, const __int64& k) { int lo = ((const int*)&k)[0]; int hi = ((const int*)&k)[1]; return m->Find(lo, hi, 0); }
+struct WalkLock_561990 {
   void Enter();                         // 0xbbb660
   void Leave();                         // 0xbbb6a0
 };
 
+typedef std::map<__int64, Obj*> ObjMap;
+typedef std::_Tree<std::_Tmap_traits<__int64, Obj*, std::less<__int64>, std::allocator<std::pair<const __int64, Obj*> >, false> > ObjTree;
+template<> __declspec(noinline) void ObjTree::const_iterator::_Inc() {
+  if (_Isnil(_Ptr))
+    ;
+  else if (!_Isnil(_Right(_Ptr)))
+    _Ptr = _Min(_Right(_Ptr));
+  else {
+    _Nodeptr p;
+    while (!_Isnil(p = _Parent(_Ptr)) && _Ptr == _Right(p))
+      _Ptr = p;
+    _Ptr = p;
+  }
+}
+
 struct ListOwner {
-  char pad_0[4];
-  Node* head;                           // +4, sentinel
-  char pad_8[4];
-  Lock lock;                            // +0xc
-  Node** Next(Node** out, Node* n);     // 0x560be0
+  ObjMap items;
+  WalkLock_561990 lock;                            // +0xc
 };
 
-struct Guard {
-  Lock* l;
-  Guard(Lock* x) : l(x) { l->Enter(); }
-  ~Guard() { l->Leave(); }
+struct LockedWalk {
+  ListOwner* o;
+  ObjMap::iterator it;
+  LockedWalk(ListOwner* g) : o(g) { g->lock.Enter(); it = g->items.begin(); }
+  ~LockedWalk() { o->lock.Leave(); }
 };
 
 extern ListOwner* g_list_owner;         // DAT_01279b0c
 
-
-
 // FUNCTION: 00561990
-void List_ForEachFilteredRemove(Map* m) {
-  ListOwner* g = g_list_owner;
-  Guard guard(&g->lock);
-  Node* holder = (Node*)g;
-  NodeRef it;
-  it.cur = g->head->next;
-  while (it.cur != g->head) {
-    Node* n = it.cur;
-    if (m != 0 && m->Find(n->key_lo, n->key_hi, 0) == 0) {
-      it.Erase();
+void List_ForEachFilteredRemove(IdSet_561990* m) {
+  LockedWalk w(g_list_owner);
+  while (w.it != w.o->items.end()) {
+    Obj* o = w.it->second;
+    if (m != 0 && Has(m, w.it->first) == 0) {
+      ++w.it;
     } else {
-      if (n->obj != 0) {
-        n->obj->f7();
-      }
-      it.cur = *g->Next(&holder, n);
+      if (o != 0) o->f7();
+      w.it = w.o->items.erase(w.it);
     }
   }
 }

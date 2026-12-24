@@ -1,4 +1,5 @@
-// STATUS: 30.7% only diff: original reuses the handle in ecx (mov eax,ecx) in the first SetState(0x13,1) inline path so it is not tail-merged with the !b path; rest shifted
+// STATUS: MATCH
+// DOES: [Animation] Chooses the next weapon animation state after a fire event from the owner type and shot count, and lets the new action continue at the time the old one had reached.
 struct Ent {
   char pad_0[0x78];
   int type;
@@ -11,15 +12,13 @@ struct HandleEntry { Ent* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Ent* Resolve(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
-  Ent* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+volatile HandleEntry* q = p; Ent* o = q->obj; unsigned t = q->tag; HandleEntry e;
+const unsigned& hh = h;
+((volatile HandleEntry&)e).obj = o;
+*(volatile unsigned*)&e.tag = t;
+unsigned __int64 a = *(unsigned __int64*)&e >> 32;
+ unsigned __int64 b = hh;
+ if (a == b) return e.obj;
   return 0;
 }
 
