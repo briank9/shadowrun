@@ -1,0 +1,1 @@
+0072d680	100.0	1500	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.8%: MATCH - receiver of the final SetStateTransition is svc (method moved from User to Svc, keeps svc alive to the end), dropped the volatile user copy and the svr reference, log string 'srm:playeradded'

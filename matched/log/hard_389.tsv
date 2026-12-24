@@ -1,0 +1,1 @@
+008befb0	98.0	900	7	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: knobs (135 variants), hoisted w*3/h*2, named x/y, unrolled x0..x2 in 3 orders, __restrict on v, operand order forms; x87 fstp slots 2c/30 and xmm roles of the offset loop stay swapped
