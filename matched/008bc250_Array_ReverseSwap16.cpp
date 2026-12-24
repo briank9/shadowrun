@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vs_vi1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves a range of lists towards the end by swapping, to make room among them.
+// NAME: VectorOfVectors_MoveBackward
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

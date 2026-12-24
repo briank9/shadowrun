@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00506320)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Copies a range of waiting spoken lines into fresh memory.
+// NAME: QueuedLine_CopyToNew
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

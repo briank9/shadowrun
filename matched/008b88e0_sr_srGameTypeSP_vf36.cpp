@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Orders the start weapons of a player in single player and refreshes them when that fails.
+// NAME: sr::srGameTypeSP::OrderStartWeapons
 struct TreeNode { bool IsAncestorOf(TreeNode*); };
 extern TreeNode* g_type;
 struct Target {

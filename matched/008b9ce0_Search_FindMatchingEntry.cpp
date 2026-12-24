@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0%
 // FUNCTION: 008b9ce0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [HUD] Tells whether a human player of this machine is an enemy of a team, second version.
+// NAME: sr::sitAware::IsLocalPlayerEnemyOfB
 
 struct Item {
     virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0C();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Tells whether enough time has passed to report the same kind of thing about somebody again.
+// NAME: sr::sitAware::CanCallOut
 #define _SECURE_SCL 0
 #include <vector>
 

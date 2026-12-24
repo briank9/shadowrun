@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates the table with all 246 lines of a voice.
+// NAME: sr::VocalizationTable::VocalizationTable
 struct Entry;
 struct Vec {
     int alloc;

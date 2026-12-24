@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Step of sorting: sorts a short range of 16-byte entries of the wishes of a bot, sorted with the heaviest weight first.
+// NAME: LoadOutEntry16_InsertionSort
 struct E { float f; int a, b, c; };
 struct ByFloatDesc {
   bool operator()(const E& x, const E& y) const { return x.f > y.f; }

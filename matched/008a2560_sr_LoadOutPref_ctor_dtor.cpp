@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Creates the list of what a bot likes to buy.
+// NAME: sr::LoadOutPref::LoadOutPref
 // Note: grouping p10/v18/p28/v30 into Blk1 and the declared ~PairD only place the single EH state-0 store
 // after +0x2c and keep the state count at 3; the real layout (EH map: vectors at +0x18/+0x30/+0x48) is likely flat.
 struct Base {

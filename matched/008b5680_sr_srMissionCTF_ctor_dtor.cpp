@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates the data of a map for the capture the flag mode.
+// NAME: sr::srMissionCTF::srMissionCTF
 struct Vec3 {
   float x, y, z;
   Vec3() {}

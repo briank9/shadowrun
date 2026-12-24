@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL vector<E24,GameAlloc>::_Insert_n; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a number of equal 24-byte records into an array and gets more memory when needed.
+// NAME: Record24_InsertN_008a6940
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

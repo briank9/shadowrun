@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates the data of a map for the deathmatch mode.
+// NAME: sr::srMissionDeathMatch::srMissionDeathMatch
 struct Vec3 {
   float x, y, z;
   Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Ends a cut scene: stops the shots and restores the view angle and the players.
+// NAME: sr::srCinema::End
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct Timer { void Stop(); void Reset(); };     // 0x9787a0, 0x978780

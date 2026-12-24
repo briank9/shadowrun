@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns how a character stands to the player of this machine: own side or enemy.
+// NAME: sr::sitAware::GetRelationOfCharacter
 struct Map {
     unsigned int LookupTwoByteKey(unsigned int key);
 };

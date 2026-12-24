@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Sets the number of wishes in a list of what a bot likes to buy; new ones start empty.
+// NAME: LoadOutEntries_SetCount_008a28b0
 struct Pair {
     int a, b;
     Pair() : a(0), b(0) {}

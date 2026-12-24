@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the command lists that characters have to obey in a mission script and adds them under their names.
+// NAME: sr::srMissCineCoreAI::LoadObeyCommandLists
 // Connect::ParamErrorBase::ctor_dtor (0x89e3e0): builds the "missionai\" path prefix, then loads every non-null id
 // of the owner's id vector with an ErrorLog local (see 0051cab0), re-registers named objects with the map and
 // pushes the object's +4 value onto the owner's vector at +0x370.

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Notes the place of a strangle crystal for the bots.
+// NAME: sr::srMission::NoteCrystalPlace
 #include <new>
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

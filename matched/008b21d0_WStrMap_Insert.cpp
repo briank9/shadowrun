@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mW8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Camera] Inserts an entry near a given place, for camera shots sorted by name.
+// NAME: CameraShotTree_InsertHint
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

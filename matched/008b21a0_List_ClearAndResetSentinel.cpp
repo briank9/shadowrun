@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Removes all entries, for camera shots sorted by name.
+// NAME: CameraShotTree_Clear
 
 struct ListNode {
     ListNode* link0;

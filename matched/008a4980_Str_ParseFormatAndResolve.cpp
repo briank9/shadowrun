@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Finds the map area that a placeholder in a spoken line means, such as that of the speaker or of the artifact.
+// NAME: sr::Dialogue::FindAreaForPlaceholder
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl isdigit(int);
 

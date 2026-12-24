@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates a cut scene.
+// NAME: sr::srCinema::srCinema
 struct Node {
   Node* left;
   Node* parent;

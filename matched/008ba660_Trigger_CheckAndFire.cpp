@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Notes the present time in panel 6 of the HUD of a character, unless somebody he knows of is near.
+// NAME: sr::sitAware::StampPanel6IfAlone
 // Trigger check: resolve the target's handle; if it is active, nothing is near within the radius,
 // it is ready and has a table entry, fire the trigger and stamp the time.
 struct Fired { void StampNow(); };                 // 0x902940

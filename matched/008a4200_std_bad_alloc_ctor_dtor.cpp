@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates memory for a number of 24-byte records; throws an error when memory runs out.
+// NAME: Record24_Allocate_008a4200
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

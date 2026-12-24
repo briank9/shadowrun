@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows a message in the standard look to the players of this machine who are not enemies of a team.
+// NAME: sr::sitAware::ShowSimpleMessageToTeam
 // Loop over World groups (virtual count at slot 0xd0), per group release/count nodes, per entity check
 // virtual flag (slot 0x4c), tree ancestor, sound exclusive, handle table; then notify with the double arg.
 struct NodeList {

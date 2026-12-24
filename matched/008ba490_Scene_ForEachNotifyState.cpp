@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows a message with colour, time and size to the players of this machine who are not enemies of a team.
+// NAME: sr::sitAware::ShowMessageToTeam
 struct Node {
   bool IsAncestorOf(void* other);                        // 0x488ca0
 };

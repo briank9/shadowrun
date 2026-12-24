@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Destroys the object that reports the situation around the player.
+// NAME: sr::sitAware::~sitAware
 #define _SECURE_SCL 0
 #include <vector>
 // sr::sitAware virtual dtor body: clears the static instance pointer, then the member vectors and buffers are

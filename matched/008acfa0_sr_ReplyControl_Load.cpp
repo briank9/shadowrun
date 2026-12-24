@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Loads the rules for answers to a spoken line.
+// NAME: sr::ReplyControl::Load
 #define _SECURE_SCL 0
 #include <vector>
 // sr::ReplyControl::Load: base load with the index looked up in the global table, then (record count <= 0)

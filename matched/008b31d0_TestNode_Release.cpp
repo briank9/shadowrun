@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates an empty 24-byte entry of a camera path.
+// NAME: CameraPathEntry_Construct
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct TestNode {

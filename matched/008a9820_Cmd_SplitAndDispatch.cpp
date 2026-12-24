@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Splits the sound names of a spoken line at the blanks.
+// NAME: Vocalization_SplitSoundNames
 extern void* g_heap;                                   // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

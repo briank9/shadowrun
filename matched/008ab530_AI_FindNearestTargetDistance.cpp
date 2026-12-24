@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] After a kill, lets the nearest characters who saw the killer or the victim comment on it, with a special line for head shots.
+// NAME: sr::Dialogue::CommentOnKill
 #include <float.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;

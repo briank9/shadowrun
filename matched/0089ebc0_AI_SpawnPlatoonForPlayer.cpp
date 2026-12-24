@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives a human player an AI object and puts it into the squad of the players, so that the AI knows him.
+// NAME: sr::srPlayerAI::AttachToPlayer
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_11e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Starts to load the objects of a cut scene in the background.
+// NAME: sr::srCinema::LoadObjects
 struct Ref {
   void* p;
   ~Ref();   // 0x489250

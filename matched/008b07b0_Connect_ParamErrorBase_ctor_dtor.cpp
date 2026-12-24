@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_(job->Info()->stream) identity join on the Serial_CreateObjectFromClass arg)
+// DOES: [Camera] Background job that loads the objects of a cut scene and adds them under the name of the scene.
+// NAME: CinemaObjects_LoadJob
 // Load the object list, qualify child names with the owner name, and attach matching entities.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

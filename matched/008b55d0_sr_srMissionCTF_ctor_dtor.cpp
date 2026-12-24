@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys the data of a map for the capture the flag mode.
+// NAME: sr::srMissionCTF::~srMissionCTF
 namespace sr {
 struct Part {
   virtual void v0();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads the rules for spoken lines and the voice of the announcer for the game mode.
+// NAME: sr::Dialogue::LoadForGameType
 // Connect::ParamErrorBase::ctor_dtor (0x8a7ad0): if the given 64-bit id is set and nothing is loaded yet, loads it
 // with an ErrorLog local (see 0058bc20), sizes the entry arrays and resolves the settings id (pass-by-value helper).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

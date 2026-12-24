@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Destroys the settings that shape how a stick turns the view and releases their three curves.
+// NAME: sr::AIControlsManager::~AIControlsManager
 struct Control {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

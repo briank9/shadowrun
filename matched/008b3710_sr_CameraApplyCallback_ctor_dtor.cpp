@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates a camera path.
+// NAME: sr::CameraPath::CameraPath
 namespace sr {
 struct CameraPath;
 struct CameraApplyCallback {

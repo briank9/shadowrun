@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates an entry in given memory, for camera shots sorted by name.
+// NAME: CameraShotTree_ConstructNode
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct WS {
     char* s;

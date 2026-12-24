@@ -1,4 +1,6 @@
 // STATUS: MATCH (sizeof 0x30 with float f20, f24 and int i28 matches allocation size and xorps/movss stores)
+// DOES: [Audio] Creates a new object with the rule for one possible answer to a spoken line.
+// NAME: sr::ReplyControlEntry::Create
 void* operator new(unsigned, void* heap);
 void operator delete(void*, void* heap);
 extern void* g_channelDataClass;

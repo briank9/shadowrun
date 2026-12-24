@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Per-frame update of the spoken lines: speaks those that wait and removes the finished ones.
+// NAME: sr::Dialogue::Update
 #define _SECURE_SCL 0
 #include <vector>
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Finds the human player of this machine; none when players of different teams share it.
+// NAME: sr::sitAware::FindLocalPlayer
 struct Node;
 struct Entry {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

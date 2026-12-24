@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Saves the rules for all kinds of spoken lines.
+// NAME: sr::DialogueControl::Save
 struct Rec {
   char pad_0[0xc];
   int count;                                           // +0x0c

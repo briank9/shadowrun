@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates the rules for all kinds of spoken lines.
+// NAME: sr::DialogueControl::DialogueControl
 struct Base {
   Base(int a);            // 0x46e410
   virtual ~Base();        // 0x46dee0

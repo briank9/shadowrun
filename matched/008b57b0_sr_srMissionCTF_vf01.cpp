@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads the data of a map for the capture the flag mode.
+// NAME: sr::srMissionCTF::Load
 // sr::srMissionCTF::vf01: serialization. Maps the type id through the binary table, runs srMission::vf01,
 // then for old records reads fields and creates two serial objects (the second depends on the id version).
 struct Stream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys the data of a map.
+// NAME: sr::srMission::~srMission
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

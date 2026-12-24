@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Creates an entry of the weapon wishes of a bot (32 bytes) as a copy of another.
+// NAME: LoadOutEntry32_CopyConstruct
 // Copies the 0x20-byte record fields (the word at +0xc is not copied) when the destination is non-null.
 struct Rec20 {
   float f0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates the data of a map.
+// NAME: sr::srMission::srMission
 struct gaiaMission {
     int pad04[(0x178 - 4) / 4];
     gaiaMission(int a);                 // 0x0058fa90

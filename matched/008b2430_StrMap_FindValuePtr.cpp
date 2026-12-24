@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Camera] Returns the entry with a given name and adds it when it is missing, for camera shots sorted by name.
+// NAME: CameraShotTree_FindOrAdd
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

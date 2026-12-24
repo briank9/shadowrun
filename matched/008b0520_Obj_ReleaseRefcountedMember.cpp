@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mWx8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Camera] Destroys an entry and releases its name, for camera shots sorted by name.
+// NAME: CameraShotTree_DestroyValue
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

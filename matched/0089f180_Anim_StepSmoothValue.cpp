@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Makes turning faster the longer the stick is held far in one direction; the factor comes from a curve.
+// NAME: TurnAcceleration_Update
 #include <math.h>
 #pragma intrinsic(fabs)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the rules for all kinds of spoken lines.
+// NAME: sr::DialogueControl::~DialogueControl
 // DialogueControl releases the entries before destroying its 28 individual fields.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

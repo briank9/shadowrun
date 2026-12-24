@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Removes one waiting spoken line from a list and moves the rest up.
+// NAME: QueuedLine_EraseOne
 struct Record {
     unsigned data[13];
     Record& operator=(const Record&);

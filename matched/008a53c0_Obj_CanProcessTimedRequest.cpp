@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Tells whether a character may speak now: after a pause that depends on the importance, and not over a more important line.
+// NAME: sr::Dialogue::CanSpeak
 // Obj_CanProcessTimedRequest: a request of level 8 always passes; otherwise its per-level delay (double table)
 // must have elapsed since the object's last time stamp, and no higher-level holder may already own the object.
 struct Tree { bool IsAncestorOf(void* other); };      // 0x488ca0

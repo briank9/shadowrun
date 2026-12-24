@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shows the effect at the exit of the team that carries the artifact and the neutral one at the other.
+// NAME: sr::srMissionExtraction::ShowArtifactCarried
 // sr::srMissionExtraction::vf1B(team): sister of 008b4fd0 (vf1C) with the field layout of this class.
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Mat34 { float r[9]; Vec3 pos; };

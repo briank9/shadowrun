@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys a range of lists.
+// NAME: VectorOfVectors_DestroyRange
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

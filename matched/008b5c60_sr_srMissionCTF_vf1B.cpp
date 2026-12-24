@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shows the effect at the goal while somebody carries the artifact.
+// NAME: sr::srMissionCTF::ShowArtifactCarried
 // sr::srMissionCTF::vf1B: when the object (+0x218) is gone, no order event is pending and the team id pair is
 // set, creates an OrderFormsrEvent at the flag spawn position and registers it; then clears the +0x21c / +0x220
 // handles whose objects reached state 6 (after notifying them).

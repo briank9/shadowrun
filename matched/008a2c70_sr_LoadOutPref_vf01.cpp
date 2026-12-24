@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Loads what a bot likes to buy (weapons, tech and magic with weights) and sorts it by weight.
+// NAME: sr::LoadOutPref::Load
 #define _SECURE_SCL 0
 #include <vector>
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Saves the data of a map for the capture the flag mode.
+// NAME: sr::srMissionCTF::Save
 // sr::srMissionCTF::vf02 (Save): base save, then (unless the record has errors) the team/flag fields.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Moves a camera path on by a fraction of its length and starts again at the end if asked to.
+// NAME: sr::CameraPath::AdvanceByFraction
 // Timer_AdvanceAndWrap: advances the timer by period*dt; at/after the period (and when wrap is set) keeps only the
 // fractional part.
 struct TimerData {

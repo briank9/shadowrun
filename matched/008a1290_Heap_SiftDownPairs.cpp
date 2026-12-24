@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Step of heap sorting: moves a 16-byte entry to its place in the heap of the wishes of a bot, sorted with the heaviest weight first.
+// NAME: LoadOutEntry16_AdjustHeap
 // std::_Adjust_heap for a 16-byte element keyed by a float (VS2005 STL shape)
 struct Elem {
     float key;

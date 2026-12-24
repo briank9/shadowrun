@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Finds the nearest place where a bot may plant strangle crystals.
+// NAME: sr::srMission::FindCrystalPlace
 struct Vec3 {
   float x, y, z;
   Vec3() {}

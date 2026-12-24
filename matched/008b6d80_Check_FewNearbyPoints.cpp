@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Tells whether a place still has room for a strangle crystal: at most two within 3 m.
+// NAME: sr::srMission::HasRoomForCrystal
 struct Vec3 {
   float x, y, z;
   Vec3() {}

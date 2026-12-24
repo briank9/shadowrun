@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the manager of all spoken lines with the waiting lines and voice tables.
+// NAME: sr::Dialogue::~Dialogue
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

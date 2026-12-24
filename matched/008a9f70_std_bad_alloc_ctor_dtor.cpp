@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Lets the announcer say a line: plays the sounds and shows the message and the marker.
+// NAME: sr::Dialogue::SpeakAnnouncerLine
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

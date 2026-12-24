@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Passes a yes or no question on to the character of the player; yes when there is none.
+// NAME: sr::srPlayerAI::AskCharacter
 struct Obj {
   virtual void v0();
   virtual void v1();

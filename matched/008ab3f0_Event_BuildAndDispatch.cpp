@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Triggers a spoken line for an event, given by players instead of characters.
+// NAME: sr::Dialogue::TriggerLineForPlayers
 struct IdField { int Get(); };                   // 0x71ea70
 struct Entity {
   char pad_0[0x11c];

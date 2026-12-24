@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the table with all 246 lines of a voice.
+// NAME: sr::VocalizationTable::~VocalizationTable
 // sr::VocalizationTable destructor: deletes every entry of the vector at +0xc, then the inline member
 // dtors (+0x1c buffer state 2, vector state 1) and the out-of-line base dtor 0x46dee0 (state 0).
 extern void* g_heap;                                   // DAT_011e86d8

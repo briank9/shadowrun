@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Returns the camera shot with a given name and creates it at the first use.
+// NAME: sr::srCinema::GetShot
 // Cache_GetOrCreateLargeObject: returns the object cached for a (non-blank) key, creating the 0x340-byte
 // object on first use (ctor 0x9795d0, then its InitOnce 0x978960).
 struct Key {

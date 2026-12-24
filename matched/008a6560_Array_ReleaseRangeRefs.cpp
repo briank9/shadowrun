@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00420280)
+// DOES: [Core] Releases a range of shared texts.
+// NAME: WStringRange_Destroy_008a6560
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

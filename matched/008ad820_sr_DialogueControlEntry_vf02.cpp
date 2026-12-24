@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Saves the rules for one kind of spoken line.
+// NAME: sr::DialogueControlEntry::Save
 struct Stream {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();

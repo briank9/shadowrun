@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Camera] Creates an empty tree for the camera shots of a cut scene.
+// NAME: CameraShotTree_ConstructEmpty_008b2710
 struct ListNodeB {
     ListNodeB* link0;
     ListNodeB* link4;

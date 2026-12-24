@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads the rule for one possible answer to a spoken line.
+// NAME: sr::ReplyControlEntry::Load
 // sr::ReplyControlEntry::Load: serialization. Maps the type id through the binary table, runs the base
 // loader (0x46d8a0), then for old records (h->version <= 0) reads eight dwords.
 struct Stream {

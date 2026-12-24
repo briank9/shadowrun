@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Removes a range of 32-byte entries from the wishes of a bot and moves the rest up.
+// NAME: LoadOutEntry32_EraseRange
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

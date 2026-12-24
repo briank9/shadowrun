@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the view of a shadow camera when its light wants it, with a flag of the drawing switched off meanwhile.
+// NAME: sr::ShadowCamera::Render
 struct X { char pad_0[0x2c0]; bool busy; };
 struct Obj {
   char pad_0[0x350];

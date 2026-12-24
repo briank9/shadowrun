@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Destroys a name with its camera shot and frees the memory if asked to, for camera shots sorted by name.
+// NAME: CameraShotTree_DeleteValue
 // Class_ReleaseRefAndFree: scalar deleting destructor: release the ref-counted buffer at +0xc, free this with the
 // game heap when bit 0 of the flags is set; returns this.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

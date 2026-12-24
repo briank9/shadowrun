@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Loads the data of a map and creates the store of ready-made projectiles.
+// NAME: sr::srMission::Load
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

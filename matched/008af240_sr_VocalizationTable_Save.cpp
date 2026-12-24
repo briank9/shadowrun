@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Saves the table with all 246 lines of a voice.
+// NAME: sr::VocalizationTable::Save
 namespace sr {
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

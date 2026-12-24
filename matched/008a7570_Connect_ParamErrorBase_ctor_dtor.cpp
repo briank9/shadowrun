@@ -1,4 +1,6 @@
 // STATUS: MATCH (whole body in __forceinline FindOrLoad(ParamErrorBase* ps, ...) with a local ref self = *ps; this flipped the SIB order of the count store)
+// DOES: [Audio] Finds or loads the table with all lines of a voice, counts its users and returns its number.
+// NAME: sr::Dialogue::AcquireVoiceTable
 // Connect::ParamErrorBase::ctor_dtor (0x8a7570): find-or-load a resource by 64-bit id in the owner's 24-byte entry
 // vector; found -> bump its refcount and return the index; new -> push an entry, load the object with an ErrorLog
 // local (see 0058e2a0) and store it with count 1.

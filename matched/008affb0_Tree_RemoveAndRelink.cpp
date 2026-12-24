@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Camera] Turns a branch of the tree to the right, for camera shots sorted by name.
+// NAME: CameraShotTree_RotateRight
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

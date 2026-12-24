@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Step of sorting: sorts a short range of 32-byte entries of the wishes of a bot, sorted with the heaviest weight first.
+// NAME: LoadOutEntry32_InsertionSort
 struct C {
   __int64 d;
   C() {}

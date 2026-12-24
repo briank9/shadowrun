@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Loads one entry of the list of all game modes.
+// NAME: sr::srGameTypeMasterEntry::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

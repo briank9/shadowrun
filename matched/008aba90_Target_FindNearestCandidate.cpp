@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Lets the nearest character who sees a given character comment on it.
+// NAME: sr::Dialogue::CommentOnSighting
 #include <float.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;

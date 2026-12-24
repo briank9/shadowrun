@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the AI script of a mission or cut scene with the ids of its command lists.
+// NAME: sr::srMissCineCoreAI::Load
 struct Table;
 extern Table* g_IdTable;   // 0x01959dd8
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // real VS2005 std::vector<Vocalization*,GameAlloc> (_SECURE_SCL 0, /MD): push_back(const T&) temp now shares the new-temp slot
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Loads the table with all 246 lines of a voice.
+// NAME: sr::VocalizationTable::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

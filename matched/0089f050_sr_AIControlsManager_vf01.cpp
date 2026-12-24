@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Loads the settings that shape how a stick turns the view.
+// NAME: sr::AIControlsManager::Load
 // sr::AIControlsManager::vf01: base load, then three object refs and four dwords from the stream
 extern int DAT_01959de0;
 extern int DAT_01941a2c;

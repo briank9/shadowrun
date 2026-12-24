@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns how a team stands to the player of this machine: own side or enemy.
+// NAME: sr::sitAware::GetRelationOfTeam
 struct S128 { int d; };
 struct P { int Do(S128* s); };
 struct Obj {

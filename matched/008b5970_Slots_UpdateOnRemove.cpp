@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Notes that an effect of the map that was asked for is now running.
+// NAME: sr::srMissionCTF::OnEffectStarted
 struct Node { int a; Node* next; };
 struct Slot3 { Node* v[3]; };
 struct Owner {

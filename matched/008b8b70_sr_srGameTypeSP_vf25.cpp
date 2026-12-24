@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Starts a match in single player; takes all players off their teams first.
+// NAME: sr::srGameTypeSP::StartMatch
 struct Tree { bool Tree_IsAncestorOf(Tree* other); };
 struct Hnd { unsigned h; void Class_SetHandle(int v); };
 struct Item {

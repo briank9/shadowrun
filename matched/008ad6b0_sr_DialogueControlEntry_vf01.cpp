@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads the rules for one kind of spoken line.
+// NAME: sr::DialogueControlEntry::Load
 extern int g_table;                                    // DAT_01959df8
 struct Finder { int Find(unsigned* key, int table); };
 struct Stream {

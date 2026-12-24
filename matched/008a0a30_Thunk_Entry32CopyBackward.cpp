@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Copies a range of 32-byte entries of the wishes of a bot starting from the end, to make room in an array.
+// NAME: LoadOutEntry32_CopyBackward_008a0a30
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

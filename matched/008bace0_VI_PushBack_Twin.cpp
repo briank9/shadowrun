@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Appends a 4-byte value to an array.
+// NAME: DwordArray_Append_008bace0
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

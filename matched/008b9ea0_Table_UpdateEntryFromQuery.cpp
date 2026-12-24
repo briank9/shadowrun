@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Notes the time of a report that a bot has made.
+// NAME: sr::sitAware::NoteCallOut
 // NOTE: J_ (x ? x : x) is a no-code knob that keeps the address of the slot value in a register.
 // OLD: 75.0% only diff: original stores Slot.value via `lea eax,[eax+ebx+8]; mov [eax],ecx` (ours folds the address into the mov; 2-byte shift after)
 extern "C" void _ReadWriteBarrier();

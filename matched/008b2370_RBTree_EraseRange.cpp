@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::_Tree::erase(first,last), value = refcounted string from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Camera] Removes a range of entries, for camera shots sorted by name.
+// NAME: CameraShotTree_EraseRange
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

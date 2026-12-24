@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads the rules for all kinds of spoken lines.
+// NAME: sr::DialogueControl::Load
 #define _SECURE_SCL 0
 #include <vector>
 struct Table;

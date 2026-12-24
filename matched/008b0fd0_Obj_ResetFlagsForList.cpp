@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Ends the camera shot of a cut scene and lets human players act again.
+// NAME: sr::srCinema::EndShot
 struct Cache;
 struct Obj;
 struct HandleEntry { void* obj; unsigned tag; };

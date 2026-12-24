@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Bots] Copies a range of 32-byte entries of the wishes of a bot starting from the end, to make room in an array.
+// NAME: LoadOutEntry32_CopyBackward_0089ff50
 struct Record {
     float value;
     unsigned a, b;

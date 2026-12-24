@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Saves the rule for one possible answer to a spoken line.
+// NAME: sr::ReplyControlEntry::Save
 // sr::ReplyControlEntry::Save: base part (0x46df80), then (if the version's +0xc <= 0) eight dwords +0xc..+0x28
 // through the stream's virtual Write (slot 7).
 struct Stream {

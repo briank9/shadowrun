@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Appends a 24-byte record to an array.
+// NAME: Record24_PushBack_008a7100
 // Vec24_PushBack (24-byte elements): VS2005 vector::push_back: room -> _Mylast = _Ufill(_Mylast, 1, val); else insert(end(), val).
 struct Ty { int v[6]; };
 struct _Nonscalar_ptr_iterator_tag {};

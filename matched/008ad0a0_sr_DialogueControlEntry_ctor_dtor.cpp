@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates the rules for one kind of spoken line.
+// NAME: sr::DialogueControlEntry::DialogueControlEntry
 namespace sr {
 struct Base {
     virtual void vf00();

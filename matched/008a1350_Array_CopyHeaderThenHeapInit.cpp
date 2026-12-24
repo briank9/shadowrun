@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Step of heap sorting: takes the first 32-byte entry out of the heap of the wishes of a bot, sorted with the heaviest weight first.
+// NAME: LoadOutEntry32_PopHeap
 struct A {
     float a; int b; int c;
     A(const A& o) : a(o.a), b(o.b), c(o.c) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Shows the names of the players who are speaking in the voice chat on the HUD, the latest first.
+// NAME: sr::sitAware::UpdateSpeakerNames
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

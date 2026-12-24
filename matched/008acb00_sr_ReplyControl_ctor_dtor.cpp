@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the rules for answers to a spoken line.
+// NAME: sr::ReplyControl::~ReplyControl
 // sr::ReplyControl destructor: releases every entry (vcall slot 7), then the inline vector dtor at +0xc
 // (state 1, out-of-line copy 0x8aca00), then the out-of-line base dtor 0x46dee0 (state 0).
 extern void* g_heap;                                   // DAT_011e86d8

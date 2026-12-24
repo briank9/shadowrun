@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Finds the nearest known place for the minion of a bot, at least 30 m away from all characters.
+// NAME: sr::srMission::FindMinionPlace
 struct Vec3 {
   float x, y, z;
   Vec3() {}

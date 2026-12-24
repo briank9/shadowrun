@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Appends the handle of an object to a list.
+// NAME: HandleList_Append_008d9c60
 // Map_InsertNode: list push_back of (p ? p->value : 0) (VS2005 std::list::_Insert at end()); returns *this.
 struct Node {
   Node* _Next;                                         // +0x00

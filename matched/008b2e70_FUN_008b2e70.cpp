@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Returns the position and rotation of the camera at the present time of its path.
+// NAME: sr::CameraPath::GetTransform
 struct Controller {
     void setWeight(float);
     void setTarget(float, int);

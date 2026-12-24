@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a new shadow camera.
+// NAME: sr::ShadowCamera::Create
 struct Camera;
 struct ShadowCamera;
 extern char sr_ShadowCamera_vftable;

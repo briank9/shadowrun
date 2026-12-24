@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a yes or no value of the character of the player; yes when there is none.
+// NAME: sr::srPlayerAI::GetCharacterFlag
 struct Obj {
   char pad_0[0x29a];
   bool f;

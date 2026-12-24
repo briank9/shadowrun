@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates the data of a map for the extraction mode.
+// NAME: sr::srMissionExtraction::srMissionExtraction
 struct Vec3 {
   float x, y, z;
   Vec3() {}

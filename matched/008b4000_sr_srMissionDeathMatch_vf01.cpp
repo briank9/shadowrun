@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads the data of a map for the deathmatch mode.
+// NAME: sr::srMissionDeathMatch::Load
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5();

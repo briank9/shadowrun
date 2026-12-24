@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows a marker in the world to the players of this machine who are not enemies of a team.
+// NAME: sr::sitAware::ShowMarkerToTeam
 struct Vec4 {
     float x, y, z, w;
     Vec4() : x(0), y(0), z(0), w(0) {}

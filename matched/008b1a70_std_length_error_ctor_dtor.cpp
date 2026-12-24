@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Inserts an entry at a given place and balances the tree, for camera shots sorted by name.
+// NAME: CameraShotTree_InsertAt
 // std::_Tree<T>::_Insert(addleft, wherenode, val) (VS2005 STL): throws length_error("map/set<T> too long").
 struct StdString {
   int pad_0[7];

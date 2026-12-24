@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Per-frame update of a cut scene: moves the shots on and sets the camera.
+// NAME: sr::srCinema::Update
 struct Timer { void Advance(); };                // 0x979dd0
 struct Node { Node* left; Node* parent; Node* right; int key; Timer* val; char color; char isnil; };
 struct Tree;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Looks up a camera shot by name and returns the place found together with the end of the list.
+// NAME: CameraShotLookup_Find
 // Pair_ConstructFromLookup: Map member returning a (map, find(key), end) lookup holder by value (inline ctor).
 struct Node;
 struct iterator {

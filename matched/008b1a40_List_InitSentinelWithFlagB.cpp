@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm0_6; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Camera] Creates an empty tree, for camera shots sorted by name.
+// NAME: CameraShotTree_Construct
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

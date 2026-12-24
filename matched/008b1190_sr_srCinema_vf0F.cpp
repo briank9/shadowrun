@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Unloads the objects of a cut scene and puts the player at the noted place.
+// NAME: sr::srCinema::UnloadObjects
 struct Tree { bool IsAncestorOf(void* t); };   // 0x488ca0
 extern void* g_tA;   // 0x1957a30
 extern void* g_t1;   // 0x1279618

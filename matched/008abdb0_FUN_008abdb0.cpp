@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates the rule for one possible answer to a spoken line.
+// NAME: sr::ReplyControlEntry::ReplyControlEntry
 struct Base8a { Base8a(int a); virtual void vf0(); int pad_4; };
 struct Mid8a : Base8a {
   char pad_8[4];

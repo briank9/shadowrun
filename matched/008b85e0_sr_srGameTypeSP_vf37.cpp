@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Gives a player his start weapon in single player.
+// NAME: sr::srGameTypeSP::GiveStartWeapon
 struct Tree { char IsAncestorOf(int x); };
 extern int DAT_019541c4;
 struct Owner { char pad_0[8]; Tree* tree; };

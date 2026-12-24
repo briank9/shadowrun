@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Saves the rules for answers to a spoken line.
+// NAME: sr::ReplyControl::Save
 #define _SECURE_SCL 0
 #include <vector>
 

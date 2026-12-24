@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Saves the AI script of a mission or cut scene with the ids of its command lists.
+// NAME: sr::srMissCineCoreAI::Save
 #define _SECURE_SCL 0
 #include <vector>
 namespace sr {

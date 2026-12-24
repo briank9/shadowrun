@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Forgets the place of a strangle crystal, so that bots may plant one there again.
+// NAME: sr::srMission::ForgetCrystalPlace
 #include <math.h>
 #pragma intrinsic(fabs)
 

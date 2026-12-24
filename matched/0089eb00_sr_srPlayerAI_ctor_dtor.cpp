@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the AI object for one human player, under a name made from the number of the player.
+// NAME: sr::srPlayerAI::CreateNamed
 // sr::srPlayerAI factory: create the AI player (aligned new 0x46dc70, base ctor 0x778be0) unless given one,
 // copy the 8-byte id from the identifier, look up its entry, format its name and register it.
 void* operator new(unsigned int size, int align);

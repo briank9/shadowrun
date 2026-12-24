@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Notes the present time in panel 6 of the HUD of a player.
+// NAME: sr::sitAware::StampPanel6
 struct Timer { void InitTimestamp(); };            // 0x902950
 struct Finder { Timer* FindByKey(int k); };         // 0x78e260
 struct IdTable { Finder* LookupValue(); };          // 0x441f30

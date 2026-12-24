@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Notes the place and direction that the player gets after the cut scene.
+// NAME: sr::srCinema::SetPlayerPlaceAfter
 namespace sr {
 struct Vec3 {
     float x, y, z;

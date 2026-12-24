@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [HUD] Notes the time of a report for a whole team.
+// NAME: sr::sitAware::NoteTeamCallOut
 #include <iso646.h>
 #define _SECURE_SCL 0
 #include <vector>

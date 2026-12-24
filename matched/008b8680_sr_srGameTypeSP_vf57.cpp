@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Starts the buy time in single player and writes the start of the round to the log.
+// NAME: sr::srGameTypeSP::EnterBuyTime
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
 struct LogChannel {
   LogCfg* cfg;

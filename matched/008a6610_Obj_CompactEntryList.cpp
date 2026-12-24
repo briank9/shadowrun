@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Stops the line that a character is speaking.
+// NAME: sr::Dialogue::StopSpeaker
 // Obj_CompactEntryList: walks the 20-byte entry vector at +0x48; entries with no refs whose second handle is dead
 // are erased; if both handles are alive and the second resolves to p, notify the first, stamp p and erase.
 #define _SECURE_SCL 0

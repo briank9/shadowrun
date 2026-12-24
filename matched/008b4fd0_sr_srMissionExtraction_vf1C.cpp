@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shows the effect at the exit when the carrier of the artifact stands in it.
+// NAME: sr::srMissionExtraction::ShowCarrierInGoal
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Mat34 { float r[9]; Vec3 pos; };
 struct Pair {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [HUD] Creates the object that reports the situation around the player.
+// NAME: sr::sitAware::sitAware
 struct Base {
   virtual ~Base();
   char pad_4[0xc];

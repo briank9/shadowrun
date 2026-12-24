@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Destroys one entry of the list of all game modes.
+// NAME: sr::srGameTypeMasterEntry::~srGameTypeMasterEntry
 // srGameTypeMasterEntry destructor: calls obj_18->vf7(), refcounted string at +0x1c, base dtor 0x46dee0.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

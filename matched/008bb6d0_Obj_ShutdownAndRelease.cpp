@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Per-frame update of the messages about the situation; loads the spoken lines the first time.
+// NAME: sr::sitAware::Update
 struct Settings {
     char pad[0x5b];
     bool release;

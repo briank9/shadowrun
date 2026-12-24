@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Bots] Creates an empty entry of the weapon wishes of a bot.
+// NAME: LoadOutEntry32_Construct
 extern int g_1277b08;
 extern int g_1277b0c;
 struct S89f7 {

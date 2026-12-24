@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Creates the manager of all spoken lines.
+// NAME: sr::Dialogue::Dialogue
 #define _SECURE_SCL 0
 #include <vector>
 #include <string.h>

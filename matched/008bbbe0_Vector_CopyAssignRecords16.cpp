@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Replaces the content of an array of 16-byte records with that of another one.
+// NAME: Record16Array_Assign_008bbbe0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

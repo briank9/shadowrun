@@ -1,4 +1,6 @@
 // STATUS: MATCH - standard handle resolver; the second (redundant) size test decides ebx/ebp
+// DOES: [Audio] Puts a spoken line on the waiting list, unless the speaker already has a more important one; less important ones are dropped.
+// NAME: sr::Dialogue::QueueLine
 struct Obj { int pad[4]; int size; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

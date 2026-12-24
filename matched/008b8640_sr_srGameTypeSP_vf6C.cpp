@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Works out whether a round in single player is over: only when nobody of the first team is left.
+// NAME: sr::srGameTypeSP::GetRoundResult
 #define VG(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
   virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7();
 

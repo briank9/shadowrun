@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Camera] Finds the first entry that is not before a given name, for camera shots sorted by name.
+// NAME: CameraShotTree_LowerBound
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

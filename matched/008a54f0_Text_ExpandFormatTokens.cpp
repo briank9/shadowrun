@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Fills the placeholders in a sound name, such as the map area, the number of players or the race.
+// NAME: sr::Dialogue::ExpandSoundName
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t*, unsigned int);
 
 struct WS {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Inserts a number of equal 32-byte entries into the wishes of a bot and gets more memory when needed.
+// NAME: LoadOutEntry32_InsertN
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

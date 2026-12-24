@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Creates a small object with six empty values at start-up; its use is not known.
+// NAME: StartUpState_Create_008bd940
 #include <new>
 
 extern void* g_heap;

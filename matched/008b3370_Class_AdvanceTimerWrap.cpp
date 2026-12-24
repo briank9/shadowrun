@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Moves a camera path on or back by a time and starts again at the end if asked to.
+// NAME: sr::CameraPath::AdvanceByTime
 // NOTE: the _ReadWriteBarrier before the flag test emits no code; it keeps the flag in al.
 #include <math.h>
 extern "C" void _ReadWriteBarrier();

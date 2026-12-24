@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches a cut scene to another camera shot, hides the HUD and stops human players from acting.
+// NAME: sr::srCinema::StartShot
 struct Cache;
 struct Obj;
 struct HandleEntry { void* obj; unsigned tag; };

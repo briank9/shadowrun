@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Makes the announcer say something about an event of the match, picked at random by weight.
+// NAME: sr::Dialogue::Announce
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

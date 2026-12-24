@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Probably: Notes the started sound effect of a spoken line in the lines that wait for it.
+// NAME: sr::Dialogue::NoteLineEffect
 struct Entry {
   int v0;
   int v1;

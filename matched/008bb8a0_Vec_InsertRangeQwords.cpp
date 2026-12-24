@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, pvs5; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a number of equal 8-byte numbers into an array and gets more memory when needed.
+// NAME: Doubles_InsertN_008bb8a0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

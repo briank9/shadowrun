@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shows the effect for an artifact that nobody carries, at home or away from it.
+// NAME: sr::srMissionCTF::ShowArtifactFree
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Mat34 { float r[9]; Vec3 pos; };
 struct Pair {

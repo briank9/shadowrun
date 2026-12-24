@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Shows the neutral effects at both exits while nobody carries the artifact.
+// NAME: sr::srMissionExtraction::ShowArtifactFree
 #include <new>
 // sr::srMissionExtraction::vf1A: for both teams, when the team's extraction object is gone, no order is pending
 // and the team id pair is set, creates an OrderFormsrEvent at the team's extraction point; then clears the

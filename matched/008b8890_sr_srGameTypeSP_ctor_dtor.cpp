@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Creates the single player mode.
+// NAME: sr::srGameTypeSP::srGameTypeSP
 struct Pair {
     unsigned a, b;
     Pair() : a(0), b(0) {}

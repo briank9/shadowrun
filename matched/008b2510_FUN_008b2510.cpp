@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00422b10)
+// DOES: [Camera] Destroys the tree of camera shots of a cut scene.
+// NAME: CameraShotTree_Destroy_008b2510
 // FUN_008b2510: VS2005 std::_Tree::_Tidy(): erase(begin(), end()), free the head node, reset.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

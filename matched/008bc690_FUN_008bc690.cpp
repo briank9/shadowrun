@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys all entries of an array and frees its memory.
+// NAME: Vector_Destroy_008bc690
 // Class_ReleaseHandles: VS2005 vector::_Tidy() with non-trivial elements: _Destroy_range then free the buffer
 // (game heap), clear the three pointers.
 extern void* g_heap;                                   // DAT_011e86d8
