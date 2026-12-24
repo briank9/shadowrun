@@ -1,0 +1,1 @@
+006ae9b0	28.0	630	210	default	unchanged: left views pointer live in the viewer loop, zero not kept in edi, one extra store of the handle. Seconds estimated, compiles counted
