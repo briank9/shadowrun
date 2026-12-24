@@ -1,10 +1,7 @@
-// STATUS: 95.9% island2 storageIndex load is placed after the active/inactive array select (original: before, in edx); all else matches
-// NAME: hkWorldOperationUtil_internalMergeTwoIslands
-// DOES: [Physics] Merges two simulation islands: moves bodies, actions and constraints of the smaller one into the larger one, wakes it when one of them is awake and deletes the empty one.
+// STATUS: MATCH
 // Havok hkpWorldOperationUtil::internalMergeTwoIslands(hkpWorld*, hkpSimulationIsland*, hkpSimulationIsland*).
 void hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
 void hkArrayUtil_reserveMore(void* arr, int elemSize);      // 0xa4dc60
-
 template <typename T> struct hkArray {
   T* m_data; int m_size; int m_capacityAndFlags;
   int getSize() const { return m_size; }
@@ -23,20 +20,16 @@ template <typename T> struct hkArray {
     m_data[m_size++] = e;
   }
 };
-
 struct hkBool {
   char m_bool;
   hkBool(bool b) : m_bool(b) {}
   operator bool() const { return m_bool != 0; }
 };
-
 typedef unsigned short hkObjectIndex;
 template <class T> __forceinline T min2(T a, T b) { return a < b ? a : b; }
 struct hkpSimulationIsland;
-
 struct hkpConstraintInstance { char pad_0[8]; hkpSimulationIsland* m_owner; };
 struct hkConstraintInternal { hkpConstraintInstance* m_constraint; char pad_4[0x2c]; };
-
 struct hkpEntity {
   char pad_0[0x68];
   hkObjectIndex m_storageIndex;                // +0x68
@@ -46,12 +39,9 @@ struct hkpEntity {
   char pad_72[0x90 - 0x72];
   hkpSimulationIsland* m_simulationIsland;     // +0x90
 };
-
 struct hkpAction { char pad_0[0xc]; hkpSimulationIsland* m_island; };
-
 struct hkpAgentNnTrack { int d; };
 void hkAgentNnMachine_appendTrack(hkpAgentNnTrack* a, hkpAgentNnTrack* b);   // 0xb18420
-
 struct hkpSimulationIsland {
   virtual void deleteThis(int flags);
   char pad_4[0x1c - 4];
@@ -78,7 +68,6 @@ struct hkpSimulationIsland {
   bool isActive() const { return m_isInActiveIslandsArray != 0; }
   void mergeConstraintInfo(hkpSimulationIsland* other);   // 0xad1250
 };
-
 struct hkpWorld {
   char pad_0[0x28];
   hkArray<hkpSimulationIsland*> m_activeSimulationIslands;    // +0x28
@@ -97,7 +86,6 @@ struct hkpWorld {
       internal_executePendingOperations();
   }
 };
-
 static __forceinline void removeFromList(hkObjectIndex idx, hkArray<hkpSimulationIsland*>& islands) {
   if (idx < islands.getSize() - 1) {
     islands[idx] = islands[islands.getSize() - 1];
@@ -105,19 +93,20 @@ static __forceinline void removeFromList(hkObjectIndex idx, hkArray<hkpSimulatio
   }
   islands.popBack();
 }
-
+static __forceinline void removeRef(hkArray<hkpSimulationIsland*>& a, hkObjectIndex idx) { removeFromList(idx, a); }
+static __forceinline void removeRef(hkArray<hkpSimulationIsland*>& a, hkpSimulationIsland* isl) { removeFromList(isl->m_storageIndex, a); }
+static __forceinline void removeInt(int idx, hkArray<hkpSimulationIsland*>& islands) { if (idx < islands.getSize() - 1) { islands[idx] = islands[islands.getSize() - 1]; islands[idx]->m_storageIndex = (hkObjectIndex)idx; } islands.popBack(); }
 void internalActivateIsland(hkpWorld* world, hkpSimulationIsland* island);   // 0xacd760
-
 // FUNCTION: 00ace3d0
 hkpSimulationIsland* internalMergeTwoIslands(hkpWorld* world, hkpSimulationIsland* island1, hkpSimulationIsland* island2)
 {
   if (island1->m_entities.getSize() <= island2->m_entities.getSize() &&
-      (island1->m_entities.getSize() < island2->m_entities.getSize() || island1->m_storageIndex > island2->m_storageIndex)) {
-    hkpSimulationIsland* t = island1; island1 = island2; island2 = t;
+  (island1->m_entities.getSize() < island2->m_entities.getSize() || island1->m_storageIndex > island2->m_storageIndex)) {
+    hkpSimulationIsland* t = island1;
+    island1 = island2;
+    island2 = t;
   }
-
   world->lockCriticalOperations();
-
   hkBool isActive = island1->isActive() || island2->isActive();
   hkBool activeMark = island1->m_activeMark || island2->m_activeMark;
   if (isActive) {
@@ -126,18 +115,18 @@ hkpSimulationIsland* internalMergeTwoIslands(hkpWorld* world, hkpSimulationIslan
       internalActivateIsland(world, island1);
       island1->m_highFrequencyDeactivationCounter = island2->m_highFrequencyDeactivationCounter;
       island1->m_lowFrequencyDeactivationCounter = island2->m_lowFrequencyDeactivationCounter;
-    } else if (!island2->isActive()) {
+    }
+    else if (!island2->isActive()) {
       island2->m_activeMark = 1;
       internalActivateIsland(world, island2);
-    } else {
+    }
+    else {
       island1->m_highFrequencyDeactivationCounter = min2(island1->m_highFrequencyDeactivationCounter, island2->m_highFrequencyDeactivationCounter);
       island1->m_lowFrequencyDeactivationCounter = min2(island1->m_lowFrequencyDeactivationCounter, island2->m_lowFrequencyDeactivationCounter);
     }
   }
   island1->m_sparseEnabled |= island2->m_sparseEnabled;
-
   hkAgentNnMachine_appendTrack(&island1->m_agentTrack, &island2->m_agentTrack);
-
   {
     int newSize = island1->m_entities.getSize() + island2->m_entities.getSize();
     hkObjectIndex idx = (hkObjectIndex)island1->m_entities.getSize();
@@ -171,15 +160,22 @@ hkpSimulationIsland* internalMergeTwoIslands(hkpWorld* world, hkpSimulationIslan
   island1->mergeConstraintInfo(island2);
   island1->m_numConstraints += island2->m_numConstraints;
   island2->m_numConstraints = 0;
-
   {
-    removeFromList(island2->m_storageIndex, island2->isActive() ? world->m_activeSimulationIslands : world->m_inactiveSimulationIslands);
+    hkObjectIndex idx;
+    hkArray<hkpSimulationIsland*>* a;
+    if (island2->isActive()) {
+      a = &world->m_activeSimulationIslands;
+      idx = island2->m_storageIndex;
+    }
+    else {
+      a = &world->m_inactiveSimulationIslands;
+      idx = island2->m_storageIndex;
+    }
+    removeFromList(idx, *a);
   }
-
   island1->m_splitCheckRequested = island1->m_splitCheckRequested || island2->m_splitCheckRequested;
   island1->m_actionListCleanupNeeded = island1->m_actionListCleanupNeeded || island2->m_actionListCleanupNeeded;
   island1->m_activeMark = activeMark;
-
   if (island2->m_dirtyListIndex != 0xffff && island1->m_dirtyListIndex == 0xffff) {
     island1->m_dirtyListIndex = (hkObjectIndex)world->m_dirtySimulationIslands.getSize();
     world->m_dirtySimulationIslands.pushBack(island1);
@@ -188,9 +184,7 @@ hkpSimulationIsland* internalMergeTwoIslands(hkpWorld* world, hkpSimulationIslan
     world->m_dirtySimulationIslands[island2->m_dirtyListIndex] = 0;
     island2->m_dirtyListIndex = 0xffff;
   }
-
   island2->deleteThis(1);
-
   if (island1->isActive()) {
     int idx = island1->m_storageIndex;
     if (idx != 0) {
@@ -203,7 +197,8 @@ hkpSimulationIsland* internalMergeTwoIslands(hkpWorld* world, hkpSimulationIslan
       }
     }
   }
-
   world->unlockAndAttemptToExecutePendingOperations();
   return island1;
 }
+// NAME: hkWorldOperationUtil_internalMergeTwoIslands
+// DOES: [Physics] Merges two simulation islands: moves bodies, actions and constraints of the smaller one into the larger one, wakes it when one of them is awake and deletes the empty one.
