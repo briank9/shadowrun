@@ -1,0 +1,1 @@
+00a0f320	60.3	60	562	/O2 /Gy /arch:SSE	improved from 0.8%: tone generator with linear sweep, rewritten on the shape of the neighbour 00a0f640; the original rounds with fistp (inline assembly), written here as a magic number addition; scheduling around it open
