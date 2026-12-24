@@ -1,4 +1,6 @@
-// STATUS: 99.8% record.AssignNodeRef(J_(r)) join fixed the rotation; left: movzx eax/ecx swap near the end (+ tail past table size)
+// STATUS: MATCH
+// DOES: [Particles] Sets up a component from its data record: size, flags, transforms, handles and the element buffer, then initialises every element.
+// FILLER: J_(r) (x ? x : x, emits nothing) fixes the registers of the second AssignNodeRef call
 extern const float g_zero;    // 0xf1b18c
 extern const float g_one;     // 0xf1b190
 struct AllocDesc;
@@ -161,7 +163,8 @@ void Component::InitFromRecord(Record* r, int) {
   time = -1.0;
   a = Mat34();
   b = Mat34();
-  first = last = capacity;
+  last = capacity;
+  first = capacity;
   id = *r->id;
 
   Listener* listener = r->listener.Resolve<Listener>();

@@ -1,6 +1,5 @@
-// STATUS: 99.9% one instruction: test eax,eax where the original has test ebp,ebp at the end of the second loop
+// STATUS: MATCH
 // DOES: [Map] Draws or builds the sector and all its nodes for the given context, honouring the debug selection of a single node.
-// NOTE: the _WriteBarrier() calls emit no instruction; they swap the registers of entry and node in the second loop.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <iso646.h>
 struct _CRITICAL_SECTION { int d[6]; };
@@ -81,8 +80,6 @@ struct CacheIter {
     void Release(); // 0x480d20
 };
 
-extern "C" void _WriteBarrier();
-#pragma intrinsic(_WriteBarrier)
 namespace Adept {
 struct SectorMap {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -148,38 +145,47 @@ void srSectorMap::vf33(P* p, int a)
         if (g_1102258) p->busy = 0;
     }
     if (g_1102255) {
-
-        int idx = 0; CacheIter ia(&cacheA); ia.Reset();
+        int idx = 0;
+        CacheIter ia(&cacheA);
+        ia.Reset();
         CacheIter ib(&cacheB);
         ib.Reset();
-        Node* n = (Node*)ib.Next(); while (n) {
+        for (Node* n = (Node*)ib.Next(); n; n = (Node*)ib.Next()) {
             ib.Release();
             Entry* e = (Entry*)ia.Next();
             ia.Release();
-            if (g_1102500 == -1 or g_1102500 == idx) {
-                if (g_1102258) {
-                    mgr->Dispatch(p, e->f30); p->f2c4 = e->f30; p->f2c8 = -1; p->SetSel(idx, e->pos);
-                }
-                if (g_10f1bc8 == -1 or g_1278c78 or e->f30 == g_10f1bc8) {
-                    R* q = n->Make(p, r, 1); if (q) {
-                        q->InitOnce(p);
-                        if (g_10f1bc8 == -1) {
-                            p->Release(n, q);
-                            g_195794c++;
-                        } else {
-                            n->Apply(p, q, 0);
-                            g_195794c++;
-                        }
+            if (g_1102500 != -1 && g_1102500 != idx) {
+                idx++;
+                continue;
+            }
+            if (g_1102258) {
+                mgr->Dispatch(p, e->f30);
+                p->f2c4 = e->f30;
+                p->f2c8 = -1;
+                p->SetSel(idx, e->pos);
+            }
+            if (g_10f1bc8 == -1 || g_1278c78 || e->f30 == g_10f1bc8) {
+                R* q = n->Make(p, r, 1);
+                if (q) {
+                    q->InitOnce(p);
+                    if (g_10f1bc8 == -1) {
+                        p->Release(n, q);
+                        g_195794c++;
                     } else {
-                        g_1957950++;
+                        n->Apply(p, q, 0);
+                        g_195794c++;
                     }
+                } else {
+                    g_1957950++;
                 }
             }
             idx++;
-        Node* m = (Node*)ib.Next(); _WriteBarrier(); n = m; _WriteBarrier(); }
-
-        if (g_1102258)
-            { p->f2d0 = -1; p->pos.a = 0; p->pos.b = 0; }
+        }
+        if (g_1102258) {
+            p->f2d0 = -1;
+            p->pos.a = 0;
+            p->pos.b = 0;
+        }
         mgr->SetMode(p);
     }
     if (g_1102258) {

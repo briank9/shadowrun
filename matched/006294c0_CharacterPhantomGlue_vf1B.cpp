@@ -1,4 +1,5 @@
-// STATUS: 99.7% one operand order (first component of the clamp scaling)
+// STATUS: MATCH
+// DOES: [Physics] Adds a push to the character's velocity, scaled by inverse mass and optionally limited to a maximum speed; an active grapple takes over instead.
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
 struct Vec3 { float x, y, z; __forceinline Vec3() {} __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
@@ -8,10 +9,10 @@ struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     __forceinline Vec4() {}
     __forceinline Vec4(const Vec4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
-    __forceinline void Mul(double s) { x = (float)(x * s); y = (float)(y * s); z = (float)(z * s); w = (float)(w * s); }
+    float Y() const { return y; }
+    float Z() const { return z; }
     __forceinline void MulF(float s) { x = x * s; y = y * s; z = z * s; w = w * s; }
     __forceinline void AddMul(float s, const Vec4& v) { x = s * v.x + x; y = s * v.y + y; z = s * v.z + z; w = s * v.w + w; }
-    __forceinline float LenSq() const { return x * x + y * y + z * z; }
 };
 void __cdecl Vec3ToVec4(Vec4* out, const Vec3* in);        // 0x609fd0
 void __cdecl Vec4ToVec3(Vec3* out, const Vec4* in);        // 0x609fb0
@@ -43,11 +44,16 @@ void CharacterPhantomGlue::vf1B(const Vec3& v, bool clamp, float maxSpeed) {
     if (!active) {
         Vec4 add;
         Vec3ToVec4(&add, &v);
-        add.Mul(0.9f);
+        add.x *= 0.9f;
+        float& y = add.y;
+        y = y * 0.9f;
+        add.z *= 0.9f;
+        float& w = add.w;
+        w = w * 0.9f;
         Vec4 vel(m_proxy->getLinearVelocity());
         vel.AddMul(m_invMass, add);
         if (clamp) {
-            float lenSq = vel.LenSq();
+            float lenSq = vel.x * vel.x + vel.Y() * vel.Y() + vel.Z() * vel.Z();
             if (!IsZero(lenSq)) {
                 float len = sqrtf(lenSq);
                 if (len > maxSpeed) { float k = maxSpeed / len; vel.MulF(k); }
@@ -56,6 +62,6 @@ void CharacterPhantomGlue::vf1B(const Vec3& v, bool clamp, float maxSpeed) {
         m_proxy->setLinearVelocity(vel);
         Vec4ToVec3(&m_velocity, &vel);
     } else {
-    m_grapple->SetVelocity(v, clamp, maxSpeed);
+        m_grapple->SetVelocity(v, clamp, maxSpeed);
     }
 }

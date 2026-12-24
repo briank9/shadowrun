@@ -3933,3 +3933,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `mulsd` with the wrong destination in Normalize -> write the fallback arm as `Set(...)`, not as three stores (0088d7f0).
 - Scratch registers are handed out in turn eax, ecx, edx: all of them rotated by one -> one hidden pick is missing or extra earlier in the function (00659e80, 006c38b0).
 - OPEN, matched/scratch/hard_regs2/notes.md: 00441d20, 00433760, 00659e80, 00611860, 008b0b20, 008720a0, 006c38b0, 0065b1b0.
+
+## LESSONS: LOAD ORDER IN GAME CODE (Dec 23; 006add80, 00780150, 00648240 99.8, 006294c0 99.7, 007bf580 99.9, 0066d1f0 99.4 -> all 100%)
+- A global log pointer loaded before member stores that come earlier in the source -> a function-local `static LogObj* cached` whose address is never taken (00648240).
+- Loads through a returned pointer move past stores to a local -> `__restrict` on that pointer, or `__declspec(restrict)` on the function (0066d1f0).
+- `test` with the wrong register at the end of a loop with a skip -> repeat the increment before `continue`, `if (skip) { idx++; continue; }` (007bf580).
+- `movzx` registers swapped in a later loop -> split a chained assignment and change its order (006add80).
+- One component with the wrong `mulsd` order -> read that one directly and the others through getters; look at earlier scales of the same vector too (006294c0). xmm registers swapped at the start of a normalize -> by-value getter plus a copy constructor `{ *this = v; }` (00780150).
+- OPEN, matched/scratch/hard_regs1/notes.md: 008d6c80, 004d21c0, 006a5c30, 00559370, 004d7ce0, 008be180, 00746200, 00713150.

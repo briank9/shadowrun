@@ -1,18 +1,17 @@
-// STATUS: 99.8% XMM2 and XMM3 are exchanged on two conversions before the first normalized component multiply.
+// STATUS: MATCH
+// DOES: [Camera] Casts a ray along the target object's view direction (range from its current item) and stores the index that the lookup service gives for the hit point (or for the object position).
 #include <math.h>
 
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3(const Vec3& v) { *this = v; }
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     __forceinline void Normalize() {
         float sq = x*x + y*y + z*z;
         float inv = 1.0f / (float)sqrt((double)sq);
-        x *= inv;
-        y *= inv;
-        z *= inv;
+        x *= inv; y *= inv; z *= inv;
     }
     __forceinline Vec3 operator*(float f) const { return Vec3(x*f, y*f, z*f); }
     __forceinline Vec3 operator+(const Vec3& v) const { Vec3 r; r.x = x+v.x; r.y = y+v.y; r.z = z+v.z; return r; }
@@ -64,6 +63,7 @@ struct Obj {
     int result;
     char padB90[0xbd0 - 0xb90];
     Vec3 direction;
+    Vec3 GetDirection() const { return direction; }
     void GetPosition(Vec3* out);                 // 0x7ab420
     Slots* GetCurrentPtr();                      // 0x93f060
 };
@@ -119,7 +119,7 @@ void Camera::ComputeOffsetPosition()
     Vec3 fallback;
     fallback = t->translation;
     float distance = 100.0f;
-    Vec3 dir = o->direction;
+    Vec3 dir(o->GetDirection());
     if (o->GetCurrentPtr()) {
         Config* cfg = o->GetCurrentPtr()->Lookup();
         if (cfg) {

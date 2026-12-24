@@ -1,4 +1,6 @@
-// STATUS: 99.8% family_3: slow-path reload `log = g_statusLog ? g_statusLog : g_statusLog` (join) fixed the src/status-log edi/ebp swap; left: identity.hi load reuses eax (orig edx)
+// STATUS: MATCH
+// DOES: [Network] Starts joining a session: drops an old connection, stores the host address and identity, resets the counters and builds the "DYC#" name.
+// FILLER: `g_statusLog ? g_statusLog : g_statusLog` (emits nothing) fixes the edi/ebp choice of src and the log pointer
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -12,18 +14,18 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
 
-extern LogObj* g_warningLog;                       // 0x153d200
 extern LogObj* g_statusLog;                       // 0x153d1ec
 
-#define LAZY_LOG(var, g, lvl, name) \
-    LogObj* var = g; \
+#define LAZY_LOG(var, lvl, name) \
+    static LogObj* cached; \
+    LogObj* var = cached; \
     if (var == 0) { \
         GetCS()->Enter(); \
-        var = g; \
+        var = cached; \
         if (var == 0) { \
             static LogObj s(lvl, name); \
             var = &s; \
-            g = var; \
+            cached = var; \
         } \
         GetCS()->Leave(); \
     }
@@ -35,7 +37,6 @@ struct TimeStamp {
     TimeStamp(const TimeStamp& o) : lo(o.lo), hi(o.hi) {}
 };
 TimeStamp __cdecl w_timeGetTime();               // 0x6325a0
-extern LogObj* g_joinLog;                 // 0x153d1dc
 extern const char* g_trunkNames[];         // 0x10f5594
 inline const char* TrunkName(int i) { return g_trunkNames[i]; }
 
@@ -121,7 +122,7 @@ void DyconetConnection::vf00(int* a, int* b, int* c, int mode, int trunk,
                              const Name* hostName, Source* src, int value, Identity* id, bool registerAddress)
 {
     if (state) {
-        LAZY_LOG(log, g_warningLog, 2, "dyconet:status")
+        LAZY_LOG(log, 2, "dyconet:status")
         int threshold = log->cfg->level;
         if (log->level >= threshold)
             Log_FormatMessage(log, "%s: having to force disconnection before joining", GetName());
@@ -158,29 +159,14 @@ void DyconetConnection::vf00(int* a, int* b, int* c, int mode, int trunk,
     host.Assign(hostName);
     remote.Assign(src->address);
     f14 = value;
-    const Pair* pair = id;
-    int lo = pair->lo;
-    LogObj* joinLog = g_joinLog;
-    identity.lo = lo;
-    int hi = pair->hi;
-    identity.hi = hi;
+    identity = *id;
     f1c = false;
     for (int i = 0; i < 5; ++i) countersB[i] = 0;
     for (int i = 0; i < 5; ++i) countersA[i] = 0;
     factorA = 1.0;
     factorB = 1.0;
     {
-        LogObj*& log = joinLog;
-        if (!log) {
-            GetCS()->Enter();
-            log = g_joinLog;
-            if (!log) {
-                static LogObj s(1, "srm:join");
-                log = &s;
-                g_joinLog = log;
-            }
-            GetCS()->Leave();
-        }
+        LAZY_LOG(log, 1, "srm:join")
         if (log->level >= log->cfg->level)
             Log_FormatMessage(log, "%d", 1);
     }

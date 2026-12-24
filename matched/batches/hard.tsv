@@ -645,3 +645,17 @@ hard_643	00b15a80	Havok::FUN_00b15a80	4776	near match: start again with one plai
 hard_644	00b10260	Havok::Dist_ComputeMinMaxSquared	3311	near match: start again with one plain vector class (Dec 23 lesson)
 hard_645	00b18ab0	Havok::hk_00b18ab0	1721	near match: start again with one plain vector class (Dec 23 lesson)
 hard_646	00a5d940	Havok::Mesh_ComputeBoundsAndCopyVerts	1809	near match: start again with one plain vector class (Dec 23 lesson)
+hard_647	0068dea0	Party_UpdateLeaveGame	1064	97.6%+, slots, registers or instruction order
+hard_648	0074a570	Session_BuildPlayerRoster	1174	97.6%+, slots, registers or instruction order
+hard_649	007048e0	Mesh_BuildGridVertices	918	97.6%+, slots, registers or instruction order
+hard_650	00499d20	std::bad_alloc::ctor_dtor	930	97.6%+, slots, registers or instruction order
+hard_651	008122c0	Adept::PlayerIdentifier::ctor_dtor	831	97.6%+, slots, registers or instruction order
+hard_652	0071fa10	std::bad_alloc::ctor_dtor	1570	97.6%+, slots, registers or instruction order
+hard_653	00889d20	Geom_ComputeEllipsePoint	1128	97.6%+, slots, registers or instruction order
+hard_654	00664100	Sim_EnqueuePacketWithLoss	795	97.6%+, slots, registers or instruction order
+hard_655	007b07c0	sr::Biped::vf88	795	97.6%+, slots, registers or instruction order
+hard_656	00466740	MemoryTestThread::vf01	992	97.6%+, slots, registers or instruction order
+hard_657	0066d790	Conduit_SetConnectionState	1119	97.6%+, slots, registers or instruction order
+hard_658	0064f0b0	Netlib::DyconetConnection::vf18	1241	97.6%+, slots, registers or instruction order
+hard_659	00661430	Bitstream_ReadBlockAndReset	451	97.6%+, slots, registers or instruction order
+hard_660	007254e0	Biped_AdjustInventoryWeapon	1154	97.6%+, slots, registers or instruction order

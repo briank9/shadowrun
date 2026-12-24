@@ -1,4 +1,7 @@
-// STATUS: 99.4% now.lo/now.hi stack stores swapped; PortAddress addrB/addrC load registers (edx/eax) swapped
+// STATUS: MATCH
+// DOES: [Network] Writes one outgoing packet: the opening handshake, or sequence number, acknowledgements and payload, and records it as in flight.
+// FILLER: J_() (x ? x : x, emits nothing) in Ring::Size and the byte rounding fixes registers
+// NOTE: the volatile write of c.hi keeps a store that the compiler would drop
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -13,21 +16,20 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-extern LogObj *g_connectionLog, *g_sendLog;
-
-#define LAZYLOG(p, g) \
-    LogObj* p = g; \
-    if (p == 0) { \
+#define LAZY_LOG(var, lvl, name) \
+    static LogObj* cached; \
+    LogObj* var = cached; \
+    if (var == 0) { \
         GetCS()->Enter(); \
-        p = g; \
-        if (p == 0) { \
-            static LogObj s(0, "conduit:status"); \
-            p = &s; \
-            g = p; \
+        var = cached; \
+        if (var == 0) { \
+            static LogObj s(lvl, name); \
+            cached = var = &s; \
         } \
         GetCS()->Leave(); \
     }
 
+struct Triple { int b, c, a; };
 struct NameBuf {
     int name[0x10];
     NameBuf() { *(char*)name = 0; }
@@ -35,13 +37,16 @@ struct NameBuf {
 struct PortAddress : NameBuf {
     virtual void v0();
     int a, b, c;
-    PortAddress(int x, int y, int z) { a = x; b = y; c = z; }
+    PortAddress() {}
+    void Set(const Triple& t) { a = t.a; b = t.b; c = t.c; }
 };
 
+#pragma pack(push, 4)
 struct Pair {
     unsigned lo, hi;
     bool Empty() const { return lo == 0 && hi == 0x80000000; }
 };
+#pragma pack(pop)
 extern Pair* w_timeGetTime(Pair*);
 
 struct Occupancy {
@@ -100,7 +105,7 @@ struct Conduit {
     virtual void BuildName();
     char name[64];
     char pad44[0x158-0x44];
-    unsigned addrB, addrC, addrA;
+    Triple address;
     char pad164[0x170-0x164];
     unsigned mode, f174, count;
     bool opening;
@@ -152,11 +157,11 @@ struct Slots {
 void Conduit::WritePacket(Writer* w)
 {
     Pair time;
-    Pair* current = w_timeGetTime(&time);
+    Pair* __restrict current = w_timeGetTime(&time);
     unsigned stamp = current->lo;
     Pair now;
-    now.hi = current->hi;
     now.lo = stamp;
+    now.hi = current->hi;
     Bools b;
     Slots L;
     if (opening) {
@@ -169,7 +174,8 @@ void Conduit::WritePacket(Writer* w)
         w->OptionalSeq(&seqB, b.seqB);
         b.flag = mode != 2;
         w->AppendBit(&b.flag);
-        PortAddress addr(J_(addrA), addrB, J_(addrC));
+        PortAddress addr;
+        addr.Set(address);
         w->WriteAddress(&addr);
         lastOpen.lo = stamp;
         lastOpen.hi = now.hi;
@@ -177,18 +183,8 @@ void Conduit::WritePacket(Writer* w)
             firstOpen.lo = stamp;
             firstOpen.hi = now.hi;
         }
-        LogObj* p = g_connectionLog;
         opening = false;
-        if (p == 0) {
-            GetCS()->Enter();
-            p = g_connectionLog;
-            if (p == 0) {
-                static LogObj s(0, "conduit:status");
-                p = &s;
-                g_connectionLog = p;
-            }
-            GetCS()->Leave();
-        }
+        LAZY_LOG(p, 0, "conduit:status")
         if (p->level >= p->cfg->level)
             Log_FormatMessage(p, "%s : connection packet sent", Name());
     } else {
@@ -205,9 +201,11 @@ void Conduit::WritePacket(Writer* w)
         w->AppendBit(&b.start0);
         Pair seq;
         seq = outbound.Front();
-        { Pair& q = w->sequence; q.hi = seq.hi; q.lo = seq.lo; }
+        Pair& sequence = w->sequence;
+        sequence.hi = seq.hi;
+        sequence.lo = seq.lo;
         L.span.hi = 0;
-        L.span.lo = J_(outbound.Size() + 1);
+        L.span.lo = outbound.Size() + 1;
         unsigned low = seq.lo;
         w->WriteBits(w->context, &low, 32);
         w->WriteCount(&L.span);
@@ -244,7 +242,7 @@ void Conduit::WritePacket(Writer* w)
         unsigned bits = w->GetAlignedBytes() * 8;
         outbound.PushRecord(&now, bits);
         stats.AddBits(bits);
-        LAZYLOG(p, g_sendLog)
+        LAZY_LOG(p, 0, "conduit:status")
         if (p->level >= p->cfg->level) {
             Pair edge = outbound.Front();
             Log_FormatMessage(p, "%s : packet #%d sent, outbound leading edge=%d", Name(), seq.lo, edge);
