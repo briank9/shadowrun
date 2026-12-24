@@ -1,0 +1,3 @@
+009dd780	100	363	177	/O2 /Gy (1310)	improved from 40.9%: MATCH; without /G7, and the flag is set through a second read of the iterator
+0098b1b0	23.7	402	0	default	unchanged: the original is inline assembly (cpuid used directly in eax/edx, xorps without a result, both under __try); no variants spent
+00acd080	8.9	3756	341	file flags	unchanged: all but the selector pointer agrees in the best variant (same score, 8.9%): the original loads it into ebx before the loop test and again at the loop end

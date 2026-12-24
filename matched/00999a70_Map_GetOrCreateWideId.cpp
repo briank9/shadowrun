@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// NOTE: the stored id is read back through volatile to fix the instruction order (no-code knob)
 // FUNCTION: 00999a70
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -48,21 +50,13 @@ struct NameMgr {
 };
 
 int NameMgr::Map_GetOrCreateWideId(const unsigned short* pszStr, unsigned long& out_id) {
-    int eResult = 1;
-    out_id = 0;
-    EnterCriticalSection(&m_cs);
-    for (StrNode* p = m_map.m_pFirst; p != 0; p = p->pNext) {
-        if (wcscmp(p->val, pszStr) == 0) {
-            out_id = p->key;
-            LeaveCriticalSection(&m_cs);
-            return eResult;
-        }
-    }
-    out_id = g_nextId++;
-    eResult = SetName(out_id, pszStr, &m_map);
-    if (eResult != 1) {
-        out_id = 0;
-    }
-    LeaveCriticalSection(&m_cs);
-    return eResult;
+    int eResult = 1; out_id = 0; EnterCriticalSection(&m_cs);
+    StrNode* p; p = m_map.m_pFirst;
+    for (; p; p = p->pNext) if (wcscmp(p->val, pszStr) == 0) goto found;
+    const unsigned long n = g_nextId; out_id = n; const unsigned long id = *(volatile unsigned long*)&out_id; g_nextId = n + 1;
+    eResult = SetName(id, pszStr, &m_map); if (eResult != 1) out_id = 0;
+    goto end;
+found: out_id = p->key;
+end:
+    LeaveCriticalSection(&m_cs); return eResult;
 }

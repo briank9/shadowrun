@@ -1,7 +1,7 @@
-// STATUS: 40.9%
+// STATUS: MATCH
 // FUNCTION: 0x009dd780
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7
+// FLAGS: /O2 /Gy
 
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
@@ -52,7 +52,7 @@ int Scheduler::CollectActiveCount() {
     for (TaskItem** it = m_pBegin44; it != m_pEnd48; ++it) {
         TaskItem* pItem = *it;
         if (pItem->IsBit5() && !pItem->IsBit6()) {
-            pItem->SetBit7();
+            (*it)->SetBit7();
         } else {
             TaskItem** ppSlot = vec.AddLast();
             if (ppSlot != 0) {

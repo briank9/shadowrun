@@ -1,0 +1,2 @@
+0047b980	100	206	252	/O2 /Gy /EHsc /arch:SSE2	improved from 91.3%: MATCH; size and flags read through volatile give the load order and the dword load before the byte store
+00ac4a40	100	28	0	default	unchanged: already MATCH

@@ -1,4 +1,4 @@
-// STATUS: 39.9% (from twin 0051fce0)
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -16,15 +16,21 @@ public:
 };
 }
 extern void* g_heap;
-extern void* __stdcall allocate(unsigned, void*);
-struct Stream { void read(int*, int); };
+void* __stdcall Mem_AllocWithTlsHeap(unsigned n, void* heap);
+extern "C" { __declspec(dllimport) void __stdcall EnterCriticalSection(void*); __declspec(dllimport) void __stdcall LeaveCriticalSection(void*); }
+typedef unsigned __int64 KT;
+struct TypeInfo { int pad0; short tracked; short refs; };
+struct Res { TypeInfo* t; int b; int c; int n; Res(TypeInfo* x) { t = x; b = 0; n = 0; c = 0; }  static __forceinline void* operator new(unsigned n) { void* p = Mem_AllocWithTlsHeap(n, g_heap); if (!p) throw std::bad_alloc(); return p; } void AddRef() { if (t->tracked) t->refs++; n++; } };
+struct State { void SetKey(const KT& k); };
+State* __cdecl GetState(TypeInfo* t);
+struct Mgr { char map[0xc]; char cs[0x18]; Res*& Slot(const KT& k); 
+  __forceinline void Add(const KT& k, Res* p) { EnterCriticalSection(cs); Slot(k) = p; LeaveCriticalSection(cs); } };
+extern Mgr* g_mgr;
 
 // FUNCTION: 0061a050
-int* ReadSignedByte(Stream* input) {
-    int* value = (int*)allocate(sizeof(int), g_heap);
-    if (!value)
-        throw std::bad_alloc();
-    *value = 4;
-    input->read(value, 8);
-    return value;
+void __cdecl Register(const KT& key, TypeInfo* type) {
+    Res* p = new Res(type);
+    g_mgr->Add(key, p);
+    p->AddRef();
+    State* s = GetState(type); s->SetKey(key);
 }

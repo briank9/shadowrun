@@ -1,4 +1,4 @@
-// STATUS: 50.3% in.col(i).setMul4(m_inertiaAndMassInv(i), rot.col(i)) + outlined setMulInverse(in, rot); orig spills the 3 diag scalars to [esp+4..c] first and col0 loads the scalar first (locals/vector/struct-hkSimdReal/setDiagonal forms all lower)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // hkpBoxMotion::getInertiaInvWorld (00abfb30)
 typedef float hkReal;
@@ -62,10 +62,9 @@ struct hkBoxMotion {
   hkVector4 m_linearVelocity;
   hkVector4 m_angularVelocity;
   void getInertiaInvWorld(hkMatrix3& inertiaInv) const {
-    hkMatrix3 in;
-    in.getColumn(0).setMul4(m_inertiaAndMassInv(0), m_rotation.getColumn(0));
-    in.getColumn(1).setMul4(m_inertiaAndMassInv(1), m_rotation.getColumn(1));
-    in.getColumn(2).setMul4(m_inertiaAndMassInv(2), m_rotation.getColumn(2));
+    const hkVector4& m = m_inertiaAndMassInv; hkMatrix3 in;
+    struct { hkReal d[3]; } q; hkReal* d = q.d; d[0] = m(0); d[1] = m(1); d[2] = m(2);
+    in.getColumn(0).setMul4(d[0], m_rotation.m_col0); in.getColumn(1).setMul4(d[1], m_rotation.m_col1); in.getColumn(2).setMul4(d[2], m_rotation.m_col2);
     inertiaInv.setMulInverse(in, m_rotation);
   }
 };

@@ -1,0 +1,2 @@
+005e8050	100	139	10	/O2 /Gy	improved from 38.3%: MATCH; sister of 005e8330: kind passed by value to the inline table lookup, volatile table pointer
+00637ef0	100	155	8	/O2 /Gy /arch:SSE2	improved from 34.0%: MATCH; implicit assignment operator; two address bases as in 00442310, then a 10 byte and an 18 byte array of short

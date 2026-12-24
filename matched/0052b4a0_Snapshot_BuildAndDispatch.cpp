@@ -1,11 +1,6 @@
-// STATUS: 38.6% logic/calls/frame right; original hoists the loads of m[10]/m[11] into xmm1/xmm2 before the copy (scheduling), ours copies in order
-struct __declspec(align(16)) Frame {
-    float m[12];
-    Frame(){}
-    Frame(const Frame& o){ m[11]=o.m[11]; m[10]=o.m[10]; m[9]=o.m[9]; m[8]=o.m[8]; m[7]=o.m[7]; m[6]=o.m[6]; m[5]=o.m[5]; m[4]=o.m[4]; m[3]=o.m[3]; m[2]=o.m[2]; m[1]=o.m[1]; m[0]=o.m[0]; }
-    void BuildOrthonormalFrame(const void* axis, int a, int b, int c);
-};
-
+// STATUS: MATCH
+struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3& o) : x(o.x), y(o.y), z(o.z) {} V3& operator=(const V3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct __declspec(align(16)) Frame { float m[12]; Frame() {} V3 GetPos() const { return V3(m[9], m[10], m[11]); } void SetPos(const V3& p) { m[9]=p.x; m[10]=p.y; m[11]=p.z; } Frame(const Frame& o) { m[0]=o.m[0]; m[1]=o.m[1]; m[2]=o.m[2]; m[3]=o.m[3]; m[4]=o.m[4]; m[5]=o.m[5]; m[6]=o.m[6]; m[7]=o.m[7]; m[8]=o.m[8]; SetPos(o.GetPos()); } void BuildOrthonormalFrame(const void* axis, int a, int b, int c); };
 struct Snapshot {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

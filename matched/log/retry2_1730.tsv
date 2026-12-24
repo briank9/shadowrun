@@ -1,0 +1,2 @@
+00443a60	100	243	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 29.5%: MATCH; real std::_Pop_heap over vector<Rec>::iterator, sister of 00443910 and 004435e0
+0052b4a0	100	1746	82	default	improved from 38.6%: MATCH; nine rotation floats copied one by one, the position through a getter that returns a vector by value (three loads before three stores)

@@ -1,4 +1,4 @@
-// STATUS: 45.4% forward copy loop + else-if delete[]
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
@@ -10,6 +10,7 @@ struct Record {
     int data[16];
     Record& operator=(const Record& other);
 };
+static inline int Min(int a, int b) { return b < a ? b : a; }
 struct RecVec {
     Record* data;
     int size;
@@ -23,14 +24,13 @@ void RecVec::Ensure(int i) {
         if (n > 0) {
             Record* nd = new (g_allocDesc) Record[n];
             if (data) {
-                int k = size < n ? size : n;
-                for (int j = 0; j < k; ++j)
-                    nd[j] = data[j];
-                delete[] data;
+                int k = n < size ? n : size;
+                while (k) { --k; nd[k] = data[k]; }
+                Mem_FreeOrRelease(data, g_heap);
             }
             data = nd;
-        } else if (data) {
-            delete[] data;
+        } else {
+            Mem_FreeOrRelease(data, g_heap);
             data = 0;
         }
         size = n;

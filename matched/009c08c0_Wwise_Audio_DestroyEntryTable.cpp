@@ -1,4 +1,4 @@
-// STATUS: 46.1%
+// STATUS: MATCH
 // FUNCTION: 0x009c08c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -38,10 +38,10 @@ struct InnerArr {
     }
 };
 
+struct Key { unsigned f04; EntrySub* s; void Reset(EntryTable* t) { if (s != 0) { s->RemoveAndNotify(t); s = 0; } s = 0; f04 = 0; } };
 struct TableEntry {
     unsigned int f00;
-    unsigned int f04;
-    EntrySub* pSub08;
+    Key k;
     InnerArr arr;
 };
 
@@ -70,13 +70,7 @@ EntryTable::~EntryTable() {
         }
     }
     for (TableEntry* p = m_pBegin14; p != m_pEnd18; ++p) {
-        EntrySub** ppSub = &p->pSub08;
-        if (*ppSub != 0) {
-            (*ppSub)->RemoveAndNotify(this);
-            *ppSub = 0;
-        }
-        *ppSub = 0;
-        p->f04 = 0;
+        p->k.Reset(this);
         p->arr.Term();
     }
     if (m_pBegin14 != 0) {

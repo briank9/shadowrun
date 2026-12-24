@@ -1,7 +1,8 @@
-// STATUS: 94.4% 179/179B; last 2 insns cmp [esi+0xc],edi; mov eax,0x17; je epilogue; mov eax,ebp
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
+enum RES { RES_1 = 1, RES_4 = 4, RES_5 = 5, RES_9 = 9, RES_15 = 0x15, RES_17 = 0x17 };
 struct Child
 {
     virtual void Vf00();
@@ -55,33 +56,18 @@ struct PackObj : Base
     Entry* m_begin; // 0xa4
     Entry* m_end;   // 0xa8
 
+    __forceinline Entry* Find(int k) const { Entry* p = m_begin; Entry* e = m_end; for (; p != e; ++p) if (p->key == k) break; return p; }
+    __forceinline int* Exists(int k) const { Entry* p = Find(k); return p != m_end ? &p->val : 0; }
     // FUNCTION: 009c5e00
-    int ValidateHeader(Child* child)
+    RES ValidateHeader(Child* child)
     {
-        int type = child->GetType();
-        int ret = 1;
-        unsigned short count = GetCount();
-        if (count >= 0x80)
-            return 9;
-        if (type != 3 && type != 2 && type != 4 && type != 5)
-            return 4;
-        if (child->m_parent != 0)
-            return 0x15;
-        int id = child->m_id;
-        Entry* cur = m_begin;
-        while (cur != m_end)
-        {
-            if (cur->key == id)
-                break;
-            cur++;
-        }
-        int* res = (cur != m_end) ? &cur->val : 0;
-        if (res != 0)
-            return 5;
-        if (m_id == id)
-            ret = 0x17;
-        return ret;
+        int type = child->GetType(); RES ret = RES_1; int id;
+        if (GetCount() >= 0x80) ret = RES_9;
+        else if (type != 3 && type != 2 && type != 4 && type != 5) ret = RES_4;
+        else if (child->m_parent != 0) ret = RES_15;
+        else if (Exists(id = child->m_id)) ret = RES_5;
+        else if (m_id == id) ret = RES_17; return ret;
     }
 };
 
-int (PackObj::*pVal)(Child*) = &PackObj::ValidateHeader;
+RES (PackObj::*pVal)(Child*) = &PackObj::ValidateHeader;
