@@ -1,0 +1,1 @@
+00bf5d30	43.1	yes	RTM /O2 /Gy /GS-	improved from 42.8%: hkMatrix6_mulVector temps as two hkVector4 (insn 64.9->67.6%); SP1 24.2, RTM+/arch:SSE 8.2, /EHsc no change, knobs pin/join/vol 273 variants no gain; left: final-loop register/slot assignment (frame 0x1e4 vs 0x1c4)

@@ -1,4 +1,5 @@
-// STATUS: 98.0% Havok contact manager, process potential contacts; same size, 21 instruction rows differ; left: stack slot order (ids/buf1 swapped), push order of the addContactPoint call
+// STATUS: 98.1% Havok contact manager, process potential contacts; same size, 21 instruction rows differ; left: stack slot order (ids/buf1 swapped), push order of the addContactPoint call
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Processes new contact points: drops duplicates, welds conflicting pairs, then commits or discards each contact.
@@ -50,7 +51,7 @@ struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = b; } __forc
 struct hkShape { void* vt; int m_refs; int m_userData; int m_type; hkReal m_radius; };
 struct hkCdBody {
     const hkShape* m_shape; unsigned int m_shapeKey; const void* m_motion; const hkCdBody* m_parent;
-    __forceinline hkCdBody(const hkCdBody* parent) { m_parent = parent; m_motion = parent->m_motion; }
+    __forceinline hkCdBody(const hkCdBody* parent) { m_parent = parent; m_motion = J_(parent->m_motion); }
     __forceinline hkCdBody(const hkCdBody* parent, const hkShape* s, unsigned int key) { m_parent = parent; m_motion = parent->m_motion; m_shape = s; m_shapeKey = key; }
     __forceinline void setShape(const hkShape* s, unsigned int key) { m_shape = s; m_shapeKey = key; }
 };
