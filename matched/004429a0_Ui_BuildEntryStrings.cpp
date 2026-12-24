@@ -1,4 +1,5 @@
-// STATUS: 99.8% three 3-term sums (cases 3, 2, 1, summary arm): last two adds swapped (orig cc,c4,c8; ours cc,c8,c4), everything else identical
+// STATUS: MATCH
+// DOES: [Scoreboard] Adds one player to the results table: fills the text columns for the current game mode (summary or detailed), the race icon and the row style (alive, dead, local, lobby), and switches between the short and the scrolling name.
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned, const wchar_t*);
 #pragma intrinsic(memset)
@@ -139,8 +140,6 @@ struct Record {
     bool dead, local, pad14a, other, lobby;
     void CopyFrom(Record*);
 };
-extern "C" void _ReadBarrier();
-#pragma intrinsic(_ReadBarrier)
 struct Stats {
     char pad[0xa0];
     Record entries[16];
@@ -156,8 +155,6 @@ struct Stats {
 #define SUM(col, value) { int v = value; Format(&text, L"%d", v); Copy(row->cols[col], text.text); }
 
 
-// the read barrier keeps cl from hoisting the whole sum out of both detail arms
-#define SUM3(col, value) { _ReadBarrier(); int v = value; Format(&text, L"%d", v); Copy(row->cols[col], text.text); }
 
 // FUNCTION: 004429a0
 void Stats::BuildEntryStrings(Record* rec, int team) {
@@ -173,6 +170,7 @@ void Stats::BuildEntryStrings(Record* rec, int team) {
         Row* row = &g_panel->rows[index];
         wcscpy_s(row->cols[0], 260, rec->name);
         int c = 1;
+        Record* r = rec;  // second name for the same record: it decides the order of the three-term sums below
         switch (QueryMode(mode, 0)) {
         case 0:
             NUMBER(c++, rec->b4);
@@ -183,12 +181,12 @@ void Stats::BuildEntryStrings(Record* rec, int team) {
             break;
         case 3:
             if (!detailed) {
-                SUM3(c++, rec->cc + rec->c4 + rec->c8);
+                SUM(c++, r->c4 + r->c8 + r->cc);
                 NUMBER(c++, rec->c4);
                 NUMBER(c++, rec->c8);
                 NUMBER(c++, rec->cc);
             } else {
-                SUM3(c++, rec->cc + rec->c8 + rec->c4);
+                SUM(c++, r->c4 + r->c8 + r->cc);
                 TIME(c++, rec->f114);
                 DECIMAL(c++, (float)(rec->f118 / 100.0));
                 TIME(c++, rec->f11c);
@@ -222,12 +220,12 @@ void Stats::BuildEntryStrings(Record* rec, int team) {
             break;
         case 2:
             if (!detailed) {
-                SUM3(c++, rec->ec + rec->e4 + rec->e8);
+                SUM(c++, rec->e4 + r->e8 + r->ec);
                 NUMBER(c++, rec->e4);
                 SUM(c++, rec->ec + rec->e8);
                 NUMBER(c++, rec->ec);
             } else {
-                SUM3(c++, rec->e8 + rec->e4 + rec->ec);
+                SUM(c++, r->e4 + r->e8 + r->ec);
                 DECIMAL(c++, rec->f134);
                 NUMBER(c++, rec->f138);
                 NUMBER(c++, rec->ec);
@@ -241,12 +239,12 @@ void Stats::BuildEntryStrings(Record* rec, int team) {
             break;
         case 1:
             if (!detailed) {
-                SUM3(c++, rec->f0 + rec->b8 + rec->bc);
+                SUM(c++, r->b8 + r->bc + r->f0);
                 NUMBER(c++, rec->b8);
                 NUMBER(c++, rec->bc);
                 NUMBER(c++, rec->f0);
             } else {
-                SUM3(c++, rec->f0 + rec->bc + rec->b8);
+                SUM(c++, r->b8 + r->bc + r->f0);
                 TIME(c++, rec->f4);
                 DECIMAL(c++, rec->fc);
                 DECIMAL(c++, rec->f144);

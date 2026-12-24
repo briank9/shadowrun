@@ -1,4 +1,5 @@
 // STATUS: 97.1% same length and frame; left: ebx (InterlockedDecrement pointer) loaded before instead of inside the found branch, ebp reload one row late
+// DOES: [Particles] Looks up or loads a PixelStorm specification and publishes its handle in the cache.
 // FLAGS: /O2 /Gy /EHsc
 // Lookup or create a PixelStorm specification and publish its handle before releasing the cache guard.
 extern "C" void _ReadWriteBarrier(); 

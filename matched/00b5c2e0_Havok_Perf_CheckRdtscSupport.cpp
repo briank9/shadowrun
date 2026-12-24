@@ -1,34 +1,39 @@
 // COMPILER: RTM
-// STATUS: 77.0% with VS2005 RTM (was 55.5% with SP1); the solver input and output objects have swapped stack slots, x87 order
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
 // DOES: [Physics] Checks what a character is standing on: runs the movement solver with a small downward speed and averages the normals and speeds of the surfaces it touches.
 // NAME: hkCharacterProxy::checkSupport
-// NOTE: self-assigned output members, extra references and dead default values are no-code knobs.
+// NOTE: hkVector4 helpers and the timer are written like Havok's (stream getters, setTime member with a small assembly block).
+// Two self-assigned members are filler, marked below; they only set the operand order of single x87 multiplies.
 #include <math.h>
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;                                    // 0x195b8f8
 extern unsigned long g_hkThreadMemoryTls;                                   // 0x195b754
-struct TimerCommand { const char* name; unsigned time; int pad; };
-struct MonitorStream {
-  int pad0;
-  char* cur;
-  int pad8;
-  char* end;
-  static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
-};
-__forceinline void timerCommand(const char* n) {
-  MonitorStream& s = MonitorStream::getInstance();
-  TimerCommand* h = (TimerCommand*)s.cur;
-  if (h < (TimerCommand*)s.end) {
-    unsigned lo;
-    h->name = n;
-    _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
-    s.cur = (char*)(h + 1);
+// one named, timed entry of the per-thread profiling buffer
+struct TimerCommand {
+  const char* m_name;
+  unsigned int m_time0;
+  unsigned int m_time1;
+  __forceinline void setTime() {
+    unsigned int ticks;
+    // INLINE ASM: Havok timer
+    __asm {
+      rdtsc
+      mov dword ptr [ticks], eax
+    }
+    m_time0 = ticks;
   }
-}
+};
+struct hkMonitorStream {
+  char* m_start; char* m_end; char* m_capacity; char* m_limit;
+  static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+  __forceinline char* getEnd() { return m_end; }
+  __forceinline char* getLimit() { return m_limit; }
+  __forceinline bool memoryAvailable() { return getEnd() < getLimit(); }
+  __forceinline void setEnd(char* p) { m_end = p; }
+};
+#define timerCommand(NAME) { hkMonitorStream& stream = hkMonitorStream::getInstance(); if (stream.memoryAvailable()) { \
+  TimerCommand* h = reinterpret_cast<TimerCommand*>(stream.getEnd()); h->m_name = NAME; h->setTime(); stream.setEnd((char*)(h + 1)); } }
 struct hkThreadMemory {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
   virtual void* onStackOverflow(int nbytes);                                // +0x14
@@ -112,11 +117,13 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
   __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
   __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
-  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a(1) + (*this)(2) * a(2); }
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
   __forceinline void addMul4(hkReal rs, const hkVector4& a) { hkReal r = rs; x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal rs) { hkReal r = rs; x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
-  __forceinline void mul4(hkReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void mul4(hkReal rs) { hkReal s = rs; (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
   __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
   __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
@@ -197,7 +204,6 @@ struct hkCharacterProxy : hkCharacterProxyBase {
   }
   void checkSupport(const hkVector4& direction, hkSurfaceInfo& ground);
 };
-void ExtUse(const void*);
 // FUNCTION: 00b5c2e0
 void hkCharacterProxy::checkSupport(const hkVector4& direction, hkSurfaceInfo& ground)
 {
@@ -215,22 +221,21 @@ void hkCharacterProxy::checkSupport(const hkVector4& direction, hkSurfaceInfo& g
     hkLocalArray<hkSurfaceConstraintInteraction> interactions(constraints.getSize() + m_userPlanes);
     interactions.setSize(constraints.getSize() + m_userPlanes);
     hkSimplexSolverInput input;
-    input.m_velocity.setAdd4(m_velocity, direction);
+    input.m_velocity.setAdd4(direction, m_velocity);
     input.m_deltaTime = 1.0f / 60.0f;
     input.m_minDeltaTime = 1.0f / 60.0f;
     hkVector4& iu = input.m_upVector; iu = m_up;
-    hkVector4& ms = input.m_maxSurfaceVelocity;
-    ms.setAll(m_maxCharacterSpeedForSolver);
+    input.m_maxSurfaceVelocity.setAll(m_maxCharacterSpeedForSolver);
     input.m_constraints = constraints.begin();
     input.m_numConstraints = m_manifold.getSize();
     hkSimplexSolverOutput output;
     output.m_planeInteractions = interactions.begin();
     fireConstraintsProcessed(m_manifold, input);
-    hkSimplexSolverInput& ri = input; hkSimplexSolverSolve(ri, output);
-    output.m_velocity.w = output.m_velocity.w; output.m_velocity.z = output.m_velocity.z;
+    hkSimplexSolverSolve(input, output);
+    output.m_velocity.z = output.m_velocity.z; // FILLER: x87 operand order
     output.m_velocity.sub4(m_velocity);
     const hkReal d = output.m_velocity.dot3(direction);
-    ground.m_supported = d < 0.99;
+    ground.m_supported = d < 0.99f;
     hkVector4 slide;
     slide.setAddMul4(output.m_velocity, direction, -d);
     ground.m_surfaceIsDynamic = slide.lengthSquared3() > 0.01f;
@@ -242,6 +247,7 @@ void hkCharacterProxy::checkSupport(const hkVector4& direction, hkSurfaceInfo& g
         numTouching++;
         ground.m_surfaceNormal.add4(constraints[i].m_plane);
         ground.m_surfaceVelocity.add4(constraints[i].m_velocity);
+        ground.m_surfaceNormal.z = ground.m_surfaceNormal.z; // FILLER: x87 operand order in normalize3
       }
     }
     if (numTouching > 0) {

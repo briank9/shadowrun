@@ -3861,3 +3861,18 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `fld [m]; fmul st,st(n)` against `fld st(n); fmul [m]` in several spots -> number of named symbols, here with period 8: find it with unused references, then replace them by real named locals (00b03200).
 - Tail merges wrong in one big body -> split it into inline helpers modelled on the functions that also exist out of line (00b04fb0). An RTM function with a matched SP1 mirror -> copy the mirror's structure and drop its `J_` hacks (00b03200 from 00b02bd0).
 - OPEN, matched/scratch/hard_near_d/notes.md: 00b20630 reload order at 0xb20c93; 00a9def0 loads dir.z, y, x, then fldz after the sqrt.
+
+## LESSONS: RTM LEFTOVERS (Dec 23; 00a7f3e0 51.6, 00b434c0 96.6, 00b6f190 98.1, 00b5c2e0 77.0, 00b3b800 93.7, 00abb700 97.2 -> all 100%)
+- Wrong register spilled, plus one x87 pair that nothing moves -> make the function a thin wrapper around a `__forceinline` body (00a7f3e0).
+- Values kept on the x87 stack across a call only with `noalias`/`__restrict` -> make the callee's real body visible instead (`hkQuaternion::setMul`, noinline) and drop the knobs (00b434c0).
+- Knobs written against SP1 are the first suspects under RTM: remove them all, then rescore (00b434c0, 00b5c2e0).
+- `fld [m]; fmul st,st(1)` where the original has `fld st(0); fmul [m]` -> `hkReal& r = z; r *= s;` flips exactly that component (00abb700). `fld a; fadd [b]` order wrong in sums -> depends on which components are assigned to themselves, not where (filler, 00b3b800).
+- Many scattered x87 flips that change with the number of names -> search for the variant whose FIRST wrong row comes latest, not the one with the fewest wrong rows (00abb700; hard_rtm2/seq.py).
+- A 100% byte score can hide a wrong constant: 0.99 against 0.99f in 00b5c2e0, found only by constcheck.py. Always run it.
+- refcheck.py baseline is 911: 00b434c0 adds one more row of the known hkQuaternion::setMul clash.
+
+## LESSONS: SCOREBOARD TEXT AND LIGHT CONSTANTS (Dec 23; 004429a0 99.8, 007066b0 96.6 -> 100%, no filler)
+- Terms of a sum in the wrong order, or a common sum hoisted -> read some terms through a plain second name, `Record* r = rec;` (004429a0).
+- Several stack slots in the wrong order at once -> look for a forced local struct and split it into separate locals; reworking single temporaries did not help (007066b0).
+- `lea edx,[base+4*i]; mov esi,[edx]` where ours folds it -> the inlined lookup result in its own local, then `if (found) x = found;`. Zero stores from `bl` instead of immediate 0 -> declare the array before the bool that owns `bl` (007066b0).
+- OPEN, matched/scratch/hard_near_f/notes.md: 0055f3c0 add order, 00933210 gear cost loaded early, 006851c0 (4 wrong rows but 1 byte too long: 006851c0.cpp there), 006c1570 position of the import load.

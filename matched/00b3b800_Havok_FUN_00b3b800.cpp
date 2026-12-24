@@ -1,5 +1,7 @@
 // COMPILER: RTM
-// STATUS: 93.7% with VS2005 RTM (was 26.3% with SP1); the index constants are right now, left: x87 load order of four additions
+// STATUS: MATCH
+// NOTE: four self-assigned components are filler (marked); they only set the x87 load order of four additions.
+// DOES: [Physics] Finds the direction in which two convex shapes overlap least: tries three fixed axes, then tilts the best one in ever smaller steps, and gives back the contact points, plane and depth.
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -91,7 +93,8 @@ struct ContactPoint { hkVector4 plane; hkVector4 position; hkReal distance; };
 // FUNCTION: 00b3b800
 void collide(const Shape* A, const Shape* B, const hkTransform& T, hkVector4& pointA, hkVector4& pointB, ContactPoint& cp)
 {
-    Result out; out.plane.w = -3.40282e+38f;
+    Result out;
+    hkReal& best = out.plane.w; best = -3.40282e+38f;
     const hkVector4* p = g_dirs; for (int i = 0; i < 3; i++) {
         hkVector4 n = *p++;
         updateBest(A, n, T, B, out);
@@ -107,7 +110,12 @@ void collide(const Shape* A, const Shape* B, const hkTransform& T, hkVector4& po
         v.setCross(out.plane, u);
         u.mul4(angle); v.mul4(angle);
         hkVector4 d0, d1, d2, d3;
-        d0.setAdd4(out.plane, u); d1.setSub4(out.plane, u); d2.setAdd4(out.plane, v); d3.setSub4(out.plane, v);
+        // FILLER: x87 load order in the four sums below
+        v.y = v.y; v.z = v.z; v.w = v.w; u.w = u.w;
+        d0.setAdd4(out.plane, u);
+        d1.setSub4(out.plane, u);
+        d2.setAdd4(out.plane, v);
+        d3.setSub4(out.plane, v);
         const hkReal inv = d0.lengthInverse3();
         d0.mul4(inv); d1.mul4(inv); d2.mul4(inv); d3.mul4(inv);
         updateBest(A, d0, T, B, out);

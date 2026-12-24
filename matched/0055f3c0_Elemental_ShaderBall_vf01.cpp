@@ -1,4 +1,5 @@
 // STATUS: 99.3% read loop fixed by binding the element twice (ReadKey2(s, a40.data[i], a40.data[i])); both Resize loops are while (c) { --c; ... }; left: Elem Resize copy loop adds the base offset before the index (4 instructions)
+// DOES: [Rendering] Loads the ShaderBall element from a stream, resolves its cached resources and removes entry 0x2e.
 // NOTE: The volatile reference to data in Array::Resize is a no-code knob that only steers the address form.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

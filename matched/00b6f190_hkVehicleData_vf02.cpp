@@ -1,11 +1,11 @@
 // COMPILER: RTM
-// STATUS: 98.1% with VS2005 RTM (was 71.2% with SP1); 5 instructions differ
+// STATUS: MATCH
+// NOTE: one filler is left (J_ on the array pointer when counting the wheels per axle); it only sets base/index order.
 // DOES: [Physics] Sets up the vehicle data once: counts the wheels per axle and works out how the inertia and the wheel loads are shared.
 // FLAGS: /O2 /Gy
 #include <math.h>
-#include <intrin.h>
+// FILLER helper: gives its argument back, emits nothing
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
-__forceinline float Pad(float a) { float q = a; return q; }
 
 struct hkSimdReal {
     float m_real;
@@ -35,7 +35,7 @@ struct __declspec(align(16)) hkVector4 {
         q[2] = s * v(2);
         q[3] = s * v.q[3];
     }
-    void setMul3(float s, const hkVector4& v) {
+    void setMul3(const float& s, const hkVector4& v) {
         q[0] = s * v(0);
         q[1] = s * v(1);
         q[2] = s * v(2);
@@ -155,7 +155,8 @@ void hkVehicleData::vf02(const hkArray<SuspensionParams>& suspension, const hkRi
     }
     if (numAxles > wheelsPerAxle.size) wheelsPerAxle.setSize(numAxles);
     for (int i = 0; i < wheelsPerAxle.size; ++i) wheelsPerAxle[i] = 0;
-    for (int i = 0; i < numWheels; ++i) ++wheelsPerAxle[wheelParams[i].axle];
+    // FILLER: [edx+eax] base/index order of the axle read
+    for (int i = 0; i < numWheels; ++i) ++wheelsPerAxle[J_(wheelParams.data)[i].axle];
 
     // Project the yaw, roll and pitch factors onto the chassis axes.
     hkVector4 up, forward, right;
@@ -167,9 +168,9 @@ void hkVehicleData::vf02(const hkArray<SuspensionParams>& suspension, const hkRi
     inertia.setMul3(torqueYawFactor / unitInertiaYaw, up);
     inertia.addMul3(torqueRollFactor / unitInertiaRoll, forward);
     inertia.addMul3(torquePitchFactor / unitInertiaPitch, right);
-    hkSimdReal invMass = 1.0f / chassis->motion.getMass();
-    chassisFrictionInvInertia.setMul3(invMass, inertia);
-    chassisFrictionInvInertia.q[3] = invMass;
+    const float mass = chassis->motion.getMass();
+    hkSimdReal invMass(1.0f / mass);
+    inertia.q[3] = 1.0f; { const float im = invMass; chassisFrictionInvInertia.setMul4(im, inertia); }
 
     FrictionInput input;
     input.centerOfMass.set4(chassis->motion.centerOfMass);
@@ -188,11 +189,11 @@ void hkVehicleData::vf02(const hkArray<SuspensionParams>& suspension, const hkRi
     input.wheelSurfaceInertia[1] = 0.0f;
     for (int i = 0, wheelCount = numWheels; i < wheelCount; ++i) {
         const WheelParams& wheel = wheelParams[i];
-        int axle = wheel.axle;
+        const int axle = wheel.axle;
         input.wheelRadius[axle] = wheelParams[i].radius;
         input.wheelPosition[axle].setAddMul4(
             suspension[i].hardpoint, suspension[i].direction, suspension[i].length);
-        input.wheelSurfaceInertia[axle] += wheelParams[i].mass * wheelParams[i].radius;
+        const float mass = wheelParams[i].mass; input.wheelSurfaceInertia[axle] += mass * wheelParams[i].radius;
     }
     InitFriction(input, friction);
 }
