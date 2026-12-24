@@ -35,7 +35,7 @@ struct Cfg {
 
 struct Ty { int v; Ty(int x) : v(x) {} };
 struct TwoZeros { int a, b; TwoZeros() : a(0), b(0) {} };
-struct UserIdentifier {
+struct NetUserRecord {
   Ty p0; Ty p4;
   int pad8[2];
   TwoZeros z10;                // +0x10
@@ -53,12 +53,12 @@ struct UserIdentifier {
   int padc8[2];
   Netlib::IdB id1;             // +0xd0
   Netlib::IdB id2;             // +0x120
-  UserIdentifier();
+  NetUserRecord();
   void InitDefaultFields();    // 0x69faa0
 };
 
 // FUNCTION: 00689ef0
-UserIdentifier::UserIdentifier()
+NetUserRecord::NetUserRecord()
   : p0(4), p4(4), f80(0xff), f84(0xff) {
   InitDefaultFields();
 }
