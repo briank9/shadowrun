@@ -1,0 +1,1 @@
+0086e480	93.6	400	237	default	unchanged: with a == b first in the second handle lookup only one xor ebx,ebx is missing before the event fields (1 row, 514 bytes, 58.1%); no form of the zero fields brings it back

@@ -1,0 +1,1 @@
+00656750	49.3	400	144	default	unchanged: two spots; a no-code use of this after the key copies moves the +0xD8 store to the right place (2 rows left, no match); trunk value 4 comes from lea edi,[ebx+4] in the original, 30 constructor forms all store an immediate

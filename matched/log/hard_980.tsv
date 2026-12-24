@@ -1,0 +1,1 @@
+0046b9c0	98.1	400	188	default	unchanged: high half of the first read goes to eax instead of edi, next pointer load to edx instead of eax; 12 read forms and 86 knobs tried

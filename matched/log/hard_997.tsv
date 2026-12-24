@@ -1,0 +1,1 @@
+005913a0	88.2	400	175	/O2 /Gy /EHsc /arch:SSE2	unchanged: only the scratch registers in the two delete[] blocks (edx,eax / ecx,edx in the original); operator delete forms and knobs do not move them

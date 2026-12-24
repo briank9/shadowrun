@@ -1,0 +1,1 @@
+008fbae0	66.2	400	65	default	unchanged: third GetPose argument is the zero left in edx; a normal resolver with literal 0 gives this/object in the right registers but pushes an immediate and is 1 byte longer

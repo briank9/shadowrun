@@ -1,0 +1,1 @@
+00603e70	73.4	400	74	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: original loads the id from the stack in each Cost branch (ebp free until then); every form here keeps it in ebp from the start, which swaps esi/edi

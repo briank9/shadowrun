@@ -1,0 +1,1 @@
+007a6640	76.9	400	166	default	unchanged: original order is xor edx, load p into esi, or eax; ours loads -1 first; volatile f98 with f94 first gives 3 wrong rows but 61.5%

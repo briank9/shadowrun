@@ -1,8 +1,9 @@
-// STATUS: 96.6% one instruction left: mov ebp,ecx (this) sits before the two argument loads in the original, between them here
-// NOTE: the unused comparison on p and _ReadWriteBarrier are no-code knobs that give this=ebp, p=edi.
+// STATUS: MATCH
+// FILLER: a compiler barrier before the loop and one no-code comparison on p at its end (this in ebp, p in edi)
 // DOES: [Network] Reads or writes a list of connection entries, each preceded by a flag that says whether one more follows.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct Stream {
     int x; int mode;
     void Read(char* v);            // 0x65cca0
@@ -25,23 +26,25 @@ struct DyconetConnectionIdentifier {
 };
 }
 
+// small by-value handle class around the stream pointer
+struct StreamRef { Stream* p; operator Stream*() const { return p; } };
 namespace sr {
 struct WeaponUpdate {
     void ReadEntry(Stream* s, Netlib::DyconetConnectionIdentifier* id, int p); // 0x93cd60
-    void vf0D(Stream* s, int p);
+    void vf0D(StreamRef s, int p);
 };
 
 // FUNCTION: 0093d100
-void WeaponUpdate::vf0D(Stream* s, int p)
+void WeaponUpdate::vf0D(StreamRef s, int p)
 {
-    _ReadWriteBarrier();
+    _ReadWriteBarrier();   // FILLER: this is copied before the two parameters are loaded
     for (;;) {
         char more = 0;
         Ser(s, &more);
         if (!more) break;
         Netlib::DyconetConnectionIdentifier id;
         ReadEntry(s, &id, p);
- if ((int)p > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+        PRI(p)   // FILLER: this in ebp, p in edi
     }
 }
 }

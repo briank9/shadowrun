@@ -1,0 +1,1 @@
+004e0f40	89.6	400	194	default	unchanged: ebx must be saved in the prologue but loaded only at the obj test; a knob on material gives 3 register rows (99.0%), material in ebx instead of eax, no match

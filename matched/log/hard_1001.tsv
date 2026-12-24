@@ -1,0 +1,1 @@
+00660d60	80.2	400	172	default	unchanged: memcmp result belongs in ecx with xor eax,eax before the test in both exits; a bool result gives the right shape with eax (6 wrong rows, 79.1%)

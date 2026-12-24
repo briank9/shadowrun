@@ -1,0 +1,1 @@
+007d5a60	56.6	400	102	default	unchanged: original keeps lea eax,[node+10] and reads the handle again after the table entry; a by-value handle copy gives all registers right but loses that second read
