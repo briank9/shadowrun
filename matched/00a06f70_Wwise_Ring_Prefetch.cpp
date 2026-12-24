@@ -1,8 +1,8 @@
-// STATUS: 70.7% partial (82/81B; one instruction differs: the last minimum uses a jump and a move, the original a cmovae)
+// STATUS: MATCH
 // DOES: [Audio] Prefetches up to 1024 bytes of a ring buffer from the read position, in two parts when the buffer end comes first.
 // NOTE: the caller Ring::Go is made up, it only keeps the static function alive.
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7 /arch:SSE
+// FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
 struct Ring { char* start; char* end; char* cur; unsigned size; void Go(); };
 // FUNCTION: 00a06f70

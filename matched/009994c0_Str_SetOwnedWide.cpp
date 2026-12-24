@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// NOTE: two separate tests of pszStr, not if/else: that puts the return of the success path behind the Unset block.
 // FUNCTION: 009994c0
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -58,9 +60,10 @@ int StrOwner::Str_SetOwnedWide(unsigned long key, const unsigned short* pszStr, 
             AK::MemoryMgr::Free(g_poolId, pBuf);
             return 2;
         }
-        return 1;
-    } else {
+    }
+    if (!pszStr) {
         pMap->Unset(key);
         return 1;
     }
+    return 1;
 }

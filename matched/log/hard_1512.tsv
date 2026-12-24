@@ -1,0 +1,1 @@
+009c9400	100.0	0	98	/O2 /Gy	MATCH: improved from 96.7%; the object at +0x14 is a second base class, the cast to it adds a null test that is removed after the loop alignment was chosen

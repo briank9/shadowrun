@@ -1,0 +1,1 @@
+009d1250	100.0	0	57	/O2 /Gy	MATCH: improved from 97.5%; the interpolation helper works in steps on a local (r = b - a; r *= t; return r + a) instead of one expression

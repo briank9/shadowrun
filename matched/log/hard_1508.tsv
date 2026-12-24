@@ -1,0 +1,1 @@
+009d21a0	100.0	0	188	/O2 /Gy	MATCH: improved from 88.3%; the empty buffer case is an early return with its own division, the compiler merges the two ends

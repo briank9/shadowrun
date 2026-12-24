@@ -1,9 +1,8 @@
-// STATUS: 94.4%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-extern "C" double __cdecl pow(double, double);
-#pragma intrinsic(pow)
+#include <math.h>
 
 struct Sub0c {
     int GetPitch();
@@ -32,8 +31,7 @@ struct AudioNode {
 
 // FUNCTION: 009d3650
 void AudioNode::Audio_ComputeRoundedPowState() {
-    float pitchRatio = (float)pow(2.0, (float)m_p0c->GetPitch() * (1.0f / 1200.0f));
-    m_p0c->SetSamples((int)((float)vf24() / pitchRatio));
+    m_p0c->SetSamples((int)((float)vf24() / powf(2.0f, (float)m_p0c->GetPitch() * (1.0f / 1200.0f))));
     if (m_p0c->CheckState() == 1) {
         m_f04 = 1;
     }

@@ -1,4 +1,4 @@
-// STATUS: 88.3%
+// STATUS: MATCH
 // FUNCTION: 0x009d21a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -31,21 +31,20 @@ int RingBuf::RingBuf_ComputeAvailable(unsigned int* out_puFrames) {
     if (m_pBuf20->GetCurrentPosition(&m_uPlay3c, &m_uWrite40) != 0) {
         return 2;
     }
-    unsigned int uAvail;
     if (m_uWrite40 + m_uPlay3c == 0) {
-        uAvail = m_uBufSize24;
+        *out_puFrames = m_uBufSize24 / m_uBlockAlign44;
+        return 1;
+    }
+    unsigned int uAvail = 0;
+    m_uRemain34 = m_uBufSize24 - m_uCur30;
+    if (m_uCur30 > m_uPlay3c && m_uCur30 >= m_uWrite40) {
+        uAvail = (m_uBufSize24 - m_uCur30) + m_uPlay3c;
+    } else if (m_uCur30 >= m_uWrite40 && m_uCur30 < m_uPlay3c) {
+        uAvail = m_uPlay3c - m_uCur30;
+    } else if (m_uCur30 <= m_uPlay3c && m_uCur30 < m_uWrite40) {
+        uAvail = m_uPlay3c - m_uCur30;
     } else {
-        uAvail = 0;
-        m_uRemain34 = m_uBufSize24 - m_uCur30;
-        if (m_uCur30 > m_uPlay3c && m_uCur30 >= m_uWrite40) {
-            uAvail = (m_uBufSize24 - m_uCur30) + m_uPlay3c;
-        } else if (m_uCur30 >= m_uWrite40 && m_uCur30 < m_uPlay3c) {
-            uAvail = m_uPlay3c - m_uCur30;
-        } else if (m_uCur30 <= m_uPlay3c && m_uCur30 < m_uWrite40) {
-            uAvail = m_uPlay3c - m_uCur30;
-        } else {
-            m_bUnderrun46 = 1;
-        }
+        m_bUnderrun46 = 1;
     }
     *out_puFrames = uAvail / m_uBlockAlign44;
     return 1;
