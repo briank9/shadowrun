@@ -1,7 +1,6 @@
-// STATUS: 98.0% tri.c load/shl/add scheduling differs by 1 slot at +0x76..+0x8b (3 insns), all 1063 bytes generated
+// STATUS: 98.0% no filler, exact size; left: load, shift and add of the third vertex index sit one slot later than in the original (3 instructions)
 // FLAGS: /O2 /Gy
 #include <math.h>
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 
 struct __declspec(align(16)) hkVector4 {
@@ -45,16 +44,14 @@ void MassAccum::integrate(const Geometry& geom, const hkVector4& offset) {
         products[0] = products[1] = products[2] = 0.0f;
 
     for (int i = 0; i < count; ++i) {
-        const Triangle& tri = geom.triangles[i];
-        const int ia = J_(tri.a);
-        const int ib = J_(tri.b);
-        const hkVector4& a = geom.vertices[ia];
-        const hkVector4& b = geom.vertices[ib];
+        const Triangle& tr = geom.triangles[i];
+        struct { int a, b; const int& c; } tri = { tr.a, tr.b, tr.c };
+        const hkVector4& a = geom.vertices[tri.a];
+        const hkVector4& b = geom.vertices[tri.b];
         hkVector4 vertices[3];
         const double dx = offset(0);
         vertices[0](0) = float(a(0) + dx);
-        const int ic = tri.c;
-        const hkVector4& c = geom.vertices[ic];
+        const hkVector4& c = geom.vertices[tri.c];
         const double dy = offset(1);
         vertices[0](1) = float(a(1) + dy);
         const double dz = offset(2);
