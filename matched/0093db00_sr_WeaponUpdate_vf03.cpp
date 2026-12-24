@@ -1,23 +1,16 @@
-// STATUS: 88.5% dropping explicit // FLAGS line improved 87.5% -> 88.5%
+// STATUS: MATCH
+// DOES: [Network] Per-frame update of the weapon updates waiting to be sent: takes the target id from the local player, or from the player entry of its own object's owner, then goes through the pending list, deletes entries that are finished or more than a second old, and sends the ones not sent yet.
+// FLAGS line improved 87.5% -> 88.5%
 // sr::WeaponUpdate::vf03: refresh the target id from the local player / its owner's entry, update, then walk the
 // pending item vector: drop stale ones (destroy + free + erase), serialize the rest.
-#include <string.h>
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// FILLER: Tn (x ? x : x) on it + 1 stops cl from keeping it + 1 as a second loop variable for the erase (as in 0093dda0, 0093dcf0)
+#define _SECURE_SCL 0
+#include <vector>
+template<class T> inline T Tn(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 struct Item;
-struct PVec {
-  int al;
-  Item** first;
-  Item** last;
-  Item** cap;
-  __forceinline Item** Erase(Item** w) {
-    int n = (int)(last - (w + 1));
-    if (n > 0) memmove_s(w, n * 4, w + 1, n * 4);
-    --last;
-    return w;
-  }
-};
-
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -82,7 +75,7 @@ struct WeaponUpdate {
   char pad_60[0x190 - 0x60];
   unsigned hSelf;
   char pad_194[0x278 - 0x194];
-  PVec items;
+  std::vector<Item*> items;
   inline void SetTarget(Wrap* w) {
     IdHolder* h = w ? &w->h : 0;
     target.a = h->id.a;
@@ -107,14 +100,15 @@ void WeaponUpdate::vf03(int) {
   }
   Update();
   double now = g_clock->now;
-  for (Item** it = items.first; it != items.last; ) {
+  Item** it = &*items.begin();
+  while (it != &*items.end()) {
     Item* p = *it;
     if (p->active == 0 || now - p->time > 1.0) {
       delete p;
-      it = items.Erase(it);
+      items.erase(std::vector<Item*>::iterator(it));
     } else {
       if (!p->sent) Serialize(p);
-      ++it;
+      it = Tn(it + 1);
     }
   }
 }

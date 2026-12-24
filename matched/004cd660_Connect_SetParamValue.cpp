@@ -1,4 +1,6 @@
-// STATUS: 89.2% only this/map pointer edi<->esi swap and frame 4 bytes too big (orig shares one 4-byte slot between the two find() temporaries; bool form of the compare gives the right registers but adds sete/test)
+// STATUS: MATCH
+// DOES: [Data] Looks up a numbered parameter of a data file by the file's 64-bit id and writes the value to the output. Loads the file and adds it to the set's map the first time; stores 0 if the id or the parameter number is empty, and does nothing if the set is switched off.
+// NAME: ParamSet::GetParamValue (it reads, it does not set)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct ResId { unsigned __int64 v; bool operator==(const ResId& o) const { return v == o.v; } };
 extern ResId g_nullResId;              // 0x1277b08
@@ -13,8 +15,7 @@ struct ErrorLog {
 struct Rec { int f0; int f4; };
 Rec* IO_ConstructStreamAndCall(ResId* id, ErrorLog* log, int n, int ctx);   // 0x46e420
 
-struct Target { int Value(); };
-struct Key { int v; };        // 0x4b89f0
+struct Target { int Value(); };        // 0x4b89f0
 struct ParamHandle {
   int h;
   int count;
@@ -32,8 +33,8 @@ struct Node {
 };
 struct iterator {
   Node* _Ptr;
+  iterator() {}
   iterator(Node* p) : _Ptr(p) {}
-  iterator(const iterator& o) : _Ptr(o._Ptr) {}
   bool operator==(const iterator& o) const { return _Ptr == o._Ptr; }
   Node* operator->() const { return _Ptr; }
 };
@@ -41,7 +42,7 @@ struct ParamMap {
   int comp;
   Node* head;
   int size;
-  iterator find(const ResId& k);       // 0x4cc9c0
+  __declspec(noalias) iterator find(const ResId& k);       // 0x4cc9c0
   ParamHandle& operator[](const ResId& k);   // 0x4cd4c0
   iterator end() { return iterator(head); }
 };
@@ -56,9 +57,6 @@ struct ParamSet {
   void SetParamValue(ResId id, int key, ValueOut* out);
 };
 
-__forceinline Node* Fst(const iterator& i) { return i._Ptr; }
-__forceinline bool Cmp(const iterator& a, const iterator& b, Node*& n) { n = a._Ptr; return a == b; }
-__forceinline bool Cmp2(iterator a, iterator b, Node*& n) { n = a._Ptr; return a == b; }
 // FUNCTION: 004cd660
 void ParamSet::SetParamValue(ResId id, int key, ValueOut* out)
 {
@@ -66,17 +64,15 @@ void ParamSet::SetParamValue(ResId id, int key, ValueOut* out)
     if (key == -1 || id == g_nullResId) {
       out->Store(0);
     } else {
-      ParamMap& m = map;
-      Node* n; Node* h;
-      { iterator t = m.find(id); h = map.head; n = t._Ptr; }
-      if (n == h) {
+      iterator i = map.find(id);
+      if (i == map.end()) {
         ErrorLog log;
         Rec* r = IO_ConstructStreamAndCall(&id, &log, 4, g_serCtx);
-        int x = r ? r->f4 : 0; ParamHandle& ph = m[id]; ph.h = x; ph.count = 0;
-        n = m.find(id)._Ptr;
+        int x = r ? r->f4 : 0; map[id].Set(x);
+        i = map.find(id);
       }
-      n->val.count++;
-      out->Store(n->val.Get(key)->Value());
+      i->val.AddRef();
+      out->Store(i->val.Get(key)->Value());
     }
   }
 }
