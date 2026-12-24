@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Sets how far a magic is recharged.
+// NAME: sr::Magic::SetRechargeFraction
 struct Parameters { char pad[0x8c]; float scale; };
 struct Handle { Parameters* get(); };
 extern void __stdcall apply(int, int, unsigned);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the first entry of a search tree whose key is not smaller than the wanted one.
+// NAME: Tree_LowerBound_008833d0
 struct TNode {
   TNode* left;
   TNode* parent;

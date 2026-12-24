@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Gives the essence cost of a magic back to the character.
+// NAME: sr::Magic::RefundEssence
 struct Target;
 struct TargetVtable {
   void* pad[0x2b8 / 4];

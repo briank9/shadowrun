@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Replaces the content of a list with the entries of a range.
+// NAME: List_Assign_0087c400
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Starts the next numbered world update and drops the oldest one when 32 are stored.
+// NAME: sr::WorldUpdateVersionManager::CreateVersion
 // Pool of up to 0x20 objects in a list<T*,GameAlloc>: drop the oldest when full, create a new one with the next id.
 #define _SECURE_SCL 0
 #include <list>

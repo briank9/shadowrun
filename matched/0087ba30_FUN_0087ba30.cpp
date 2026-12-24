@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Magic] Makes a minion vanish.
+// NAME: sr::Minion::VanishMinion
 // FUNCTION: 0087ba30
 struct Object {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

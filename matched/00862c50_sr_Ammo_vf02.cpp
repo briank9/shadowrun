@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Saves the ammunition of a weapon: rounds in the clip and in reserve.
+// NAME: sr::Ammo::Save
 extern "C" int __stdcall Ordinal_5020(int a, int b, unsigned* out);
 
 struct Stream {

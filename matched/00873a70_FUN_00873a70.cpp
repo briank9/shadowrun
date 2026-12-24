@@ -1,4 +1,6 @@
 // STATUS: MATCH (members inited in ctor body; ref-form on first two stores pins xor before vptr)
+// DOES: [Tech] Creates the smartlink tech with its standard values.
+// NAME: sr::Smartlink::Smartlink
 // FUNCTION: 00873a70 ??0Tr@@QAE@H@Z
 #include <new>
 struct Base { virtual void BDummy(); char pad[0x44]; Base(int x); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Handles that a strangle crystal was lost.
+// NAME: sr::Strangle::OnObjectLost
 struct Obj {
     char pad_0[0x10d];
     char flag_10d;

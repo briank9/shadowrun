@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Passes a value from the settings of the grappling hook on to the character.
+// NAME: sr::Grapple::ApplySettingToCharacter
 // Resolves the handles at +0x1c and +0x28; calls slot 0x51 (+0x144) of the second with (first + 0xdc).
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];   // 0x11e8cf0

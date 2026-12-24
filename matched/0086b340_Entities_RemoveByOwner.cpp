@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Removes a strangle crystal and gives the held essence back when it was the last of its cast.
+// NAME: sr::Strangle::RemoveCrystal
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

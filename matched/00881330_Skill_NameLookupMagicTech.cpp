@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns the name of a magic or tech for its number.
+// NAME: Equipment_GetNameByNumber
 struct WString {
     wchar_t* p;
     WString& operator=(const wchar_t* s);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Adds a new minion, holds back essence of the caster and shows its marker to him.
+// NAME: sr::Minion::AddObject
 namespace std {
 class exception {
 public:

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Removes a tree of life from the list and gives the held essence back.
+// NAME: sr::TreeOfLife::RemoveTree
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

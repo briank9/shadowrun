@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells all resurrected characters who attacked the caster last.
+// NAME: sr::Resurrection::SetAttackerOnAll
 struct Pair { int a; int b; };
 struct Obj { char pad_0[0xf44]; bool flag_f44; char pad_f45[0xf88 - 0xf45]; Pair key; void Set(const Pair& v) { key = v; flag_f44 = false; } };
 struct HandleEntry { Obj* obj; unsigned tag; };

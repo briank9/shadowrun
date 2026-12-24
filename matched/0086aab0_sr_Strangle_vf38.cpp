@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Makes a crystal of the strangle magic vanish.
+// NAME: sr::Strangle::VanishObject
 struct Obj;
 struct P { char pad_0[0x1c]; unsigned h; };
 struct HandleEntry { Obj* obj; unsigned tag; };

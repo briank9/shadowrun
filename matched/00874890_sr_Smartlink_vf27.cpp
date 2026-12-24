@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Plays the end effect of the smartlink.
+// NAME: sr::Smartlink::PlayEndEffect
 // sr::Smartlink::vf27
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

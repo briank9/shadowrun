@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the box that notes which objects are in an area.
+// NAME: CustomAabbPhantom::~CustomAabbPhantom
 // hkCollisionFilter scalar deleting destructor: out-of-line virtual dtor, then the class operator delete
 // (HK_DECLARE_CLASS_ALLOCATOR) returns the block to the thread's hkThreadMemory with memory class 0x25.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

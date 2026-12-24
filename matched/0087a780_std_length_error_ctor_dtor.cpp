@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Raises the entry count of a list and reports an error when the list would get too long.
+// NAME: List_IncreaseSize_0087a780
 // std::list/_Tree<T>::_Incsize-style size check: throws length_error("list<T> too long") on overflow, else size += count.
 struct StdString {
   int pad_0[7];

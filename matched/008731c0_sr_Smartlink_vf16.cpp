@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Updates the smartlink: the beam grows quickly on a target and shrinks without one.
+// NAME: sr::Smartlink::Update
 // sr::Smartlink::vf16: base update, ramp level up (x5) when the target handle resolves else down, clamp 0..1,
 // accumulate charge by lerp of owner range, and mirror both into the link object.
 struct Owner { char pad_0[0xf8]; float lo, hi; };

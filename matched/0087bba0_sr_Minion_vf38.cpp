@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Makes a minion of this magic vanish.
+// NAME: sr::Minion::VanishObject
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

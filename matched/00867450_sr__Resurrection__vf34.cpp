@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Removes a character from the list of those the caster resurrected.
+// NAME: sr::Resurrection::RemoveObject
 struct Obj;
 struct P { char pad_0[0x1c]; unsigned h; };
 struct HandleEntry { Obj* obj; unsigned tag; };

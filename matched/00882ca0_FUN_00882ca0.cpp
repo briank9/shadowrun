@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be1500)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns where the colour mark of a search tree entry is stored.
+// NAME: TreeNode_Color_00882ca0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches a tech on when it is off and off when it is on.
+// NAME: sr::Tech::Toggle
 namespace sr {
 struct Reflexes {
     virtual void vf00() = 0;

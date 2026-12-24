@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Takes the running essence of a magic while it is active.
+// NAME: sr::Magic::TakeActiveEssence
 #include <math.h>
 static __forceinline int Sec(int k, int v) { return (~k & v) | (~v & k); }
 struct Entry {

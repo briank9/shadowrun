@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Updates the enhanced reflexes and ends them when their time is up.
+// NAME: sr::Reflexes::Update
 struct HObj { char pad_0[0xbb8]; bool flag; bool Check(); };
 struct HandleEntry { HObj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

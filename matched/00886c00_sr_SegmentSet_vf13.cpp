@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the triangles of all tracer and beam lines.
+// NAME: sr::SegmentSet::DrawTriangles
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

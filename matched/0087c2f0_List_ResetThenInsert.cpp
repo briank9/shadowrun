@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, l4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Replaces the content of a list with the entries of a range.
+// NAME: List_Assign_0087c2f0
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

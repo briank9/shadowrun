@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Uses teleport: remembers direction and target and ends the grappling hook.
+// NAME: sr::Teleport::Use
 #define V1(p) virtual void p();
 #define V4(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3)
 #define V16(p) V4(p##0) V4(p##1) V4(p##2) V4(p##3)

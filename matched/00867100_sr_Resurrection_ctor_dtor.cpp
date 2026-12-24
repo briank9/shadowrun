@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the resurrection magic.
+// NAME: sr::Resurrection::~Resurrection
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();
 struct Node { Node* next; Node* prev; void* data; };

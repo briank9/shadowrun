@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Hands all groups of tracer and beam lines to the renderer.
+// NAME: sr::SegmentManager::SubmitDraw
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

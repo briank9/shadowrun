@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells all listeners of a magic that something happened to it.
+// NAME: sr::Magic::NotifyListeners
 struct Owner;
 struct Listener {
     void Forward(Owner* src, int arg);

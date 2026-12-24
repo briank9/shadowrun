@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Stops a magic and its effects.
+// NAME: sr::Magic::Stop
 struct GustVT {
   virtual void s0();
   virtual void s1();

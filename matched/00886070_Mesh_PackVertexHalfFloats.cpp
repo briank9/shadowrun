@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Writes the corner points of a new tracer or beam line: ends, start time, duration and width.
+// NAME: sr::SegmentSet::WriteVertices
 struct D3DXFLOAT16;
 extern "C" D3DXFLOAT16* __stdcall D3DXFloat32To16Array(D3DXFLOAT16* pOut, const float* pIn, unsigned int n);
 

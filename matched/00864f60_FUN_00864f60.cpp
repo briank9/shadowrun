@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates a new hologram tech.
+// NAME: sr::Hologram::Create
 extern "C" void* __cdecl Mem_New90(unsigned int size, void* heap);
 extern "C" char Mgr_vftable[];
 extern int g_mgr_base_arg;

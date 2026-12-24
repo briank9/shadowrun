@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Tech] Plays an effect of the grappling hook at the character.
+// NAME: sr::Grapple::PlayEffect
 namespace std {
 class exception {
 public:

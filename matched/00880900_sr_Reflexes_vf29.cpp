@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches a tech off, starts its recharge time and plays its end effect.
+// NAME: sr::Tech::SwitchOff
 struct Target { bool Ready(); };
 struct Info { char reserved[0x98]; float value; };
 struct TargetRef { Target* Get(); };

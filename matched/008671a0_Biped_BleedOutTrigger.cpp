@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Ends the bond of a resurrected character with the caster; if he is alive he starts to bleed out.
+// NAME: sr::Resurrection::Unbind
 struct Biped;
 
 struct P8 {

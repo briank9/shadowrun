@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Fires the projectile of a magic.
+// NAME: sr::Magic::FireProjectile
 namespace std {
 class exception {
 public:

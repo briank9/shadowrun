@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns how strongly the smoke shows from the time that is left.
+// NAME: sr::Ghost::GetFade
 struct Obj {
     char pad[0x8c];
     float current;

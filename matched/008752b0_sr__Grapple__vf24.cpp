@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Tells whether the grappling hook can be fired because its recharge time is over.
+// NAME: sr::Grapple::CanSwitchOn
 struct Obj {
   char pad_0[0xc0];
   float f;

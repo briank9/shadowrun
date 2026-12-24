@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Looks up a key in a search tree and returns the entry, or the end when it is missing.
+// NAME: Tree_Find_00884090
 // Havok::hk_00884090_dup: constructor of a (map, found, end) lookup holder: iterators default to 0, then
 // found = map->find(key), end = map->end(); returns this.
 struct Node;

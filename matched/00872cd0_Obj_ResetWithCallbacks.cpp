@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Gives the smartlink beam its model and its look.
+// NAME: sr::SmartlinkElement::SetModel
 struct Pair { int a, b; Pair(const Pair& p) : a(p.a), b(p.b) {} };
 struct P { char pad_0[0xd0]; Pair pr; };
 struct S { void Reset(P* p); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Adds rounds to the reserve up to its limit and returns how many were taken.
+// NAME: sr::Ammo::AddReserve
 // NOTE: Tn(x) = x ? x : x emits no code; the second mask is read back as volatile so that it stays on the stack, as in the original.
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 int __stdcall Ordinal_5020(int a, int b, unsigned* out);   // 0xbbb572

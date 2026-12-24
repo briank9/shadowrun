@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Finds the number of a magic or tech by its name.
+// NAME: Equipment_ParseName
 struct WS;
 bool operator!=(const WS& a, const wchar_t* b);   // 0x429800
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates a new glider tech.
+// NAME: sr::Glider::Create
 extern char Obj58_vftable[];
 extern int g_obj58_arg;
 extern "C" void* __cdecl Obj58_Mem_Alloc(unsigned int size, int tag);

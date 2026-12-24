@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Applies damage and effects of an area to an object in it, less with distance, and passes a part back to the owner.
+// NAME: sr::TransferPhenomena::Apply
 #include <math.h>
 extern const float g_zero;      // 0xf1b18c, 0.0
 extern const float g_epsilon;   // 0xf1b174, 0.0001

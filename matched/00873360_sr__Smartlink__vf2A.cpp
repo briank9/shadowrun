@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Ends the smartlink and stops its effects.
+// NAME: sr::Smartlink::End
 struct Obj {
   bool A();
   void B();

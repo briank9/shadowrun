@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Gives a group of tracer lines its key and material.
+// NAME: sr::SegmentSet::SetMaterial
 struct Pair {
     int a;
     int b;

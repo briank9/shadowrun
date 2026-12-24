@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches the enhanced reflexes on for the time given in the settings.
+// NAME: sr::Reflexes::SwitchOn
 struct HObj { char pad_0[0xbc]; float val; bool Check(); };
 struct HandleEntry { HObj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

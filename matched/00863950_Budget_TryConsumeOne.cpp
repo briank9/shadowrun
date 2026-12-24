@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Adds one clip of rounds to the reserve and tells whether any were taken.
+// NAME: sr::Ammo::AddClip
 static __forceinline int Sec(const int& k, const int& v) { return (~v & k) | (~k & v); }
 struct Obj {
   char pad_0[0x10];

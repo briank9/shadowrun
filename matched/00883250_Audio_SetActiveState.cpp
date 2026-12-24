@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Puts an effect area into the physics world or takes it out.
+// NAME: sr::Phenomena::SetEnabled
 struct Listener;
 struct Registry {
   void RegisterChild(Listener* child);

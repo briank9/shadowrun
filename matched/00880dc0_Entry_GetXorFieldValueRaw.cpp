@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns the essence cost of a tech.
+// NAME: sr::Tech::GetEssenceCost
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

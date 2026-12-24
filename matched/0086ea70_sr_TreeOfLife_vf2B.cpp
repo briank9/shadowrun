@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Handles that a tree of life was removed.
+// NAME: sr::TreeOfLife::OnObjectRemoved
 namespace sr {
 struct Object;
 struct Handle {

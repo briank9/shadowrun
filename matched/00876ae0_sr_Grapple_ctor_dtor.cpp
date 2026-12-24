@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Destroys the grappling hook tech.
+// NAME: sr::Grapple::~Grapple
 namespace sr {
 struct Target {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

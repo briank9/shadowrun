@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Updates the resurrection magic.
+// NAME: sr::Resurrection::Update
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

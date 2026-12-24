@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Carries out the pending cast of a magic.
+// NAME: sr::Magic::LateUpdate
 // sr::Gust::vf18: if the pending flag is set, clear it, resolve the target handle and, when the target's
 // check passes, call vslot 47 under the global sync lock.
 struct Sync { void Enter(); void Leave(); };

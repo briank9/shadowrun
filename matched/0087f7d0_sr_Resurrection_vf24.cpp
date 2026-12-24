@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Plays the end effect of a magic.
+// NAME: sr::Magic::PlayEndEffect
 namespace std {
 class exception {
 public:

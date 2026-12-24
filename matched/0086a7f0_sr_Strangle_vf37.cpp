@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates one strangle crystal with a random model, up to a limit for each team.
+// NAME: sr::Strangle::CreateObject
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;

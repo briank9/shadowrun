@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Loads an effect area and creates the box that notes which objects are in it.
+// NAME: sr::Phenomena::Load
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_memorySlot;
 struct hkMemory {

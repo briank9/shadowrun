@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a network update and enters it in the shared list of updates.
+// NAME: sr::NetUpdate::NetUpdate
 // sr::NetUpdate constructor (mislabelled DyconetConnectionIdentifier); dtor is 0085ead0
 
 struct AllocDesc { int x; };

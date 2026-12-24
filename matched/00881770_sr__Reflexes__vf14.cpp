@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns the number of a magic or tech from its settings.
+// NAME: sr::Equipment::GetNumber
 struct Obj {
   virtual void v0();
   virtual void v1();

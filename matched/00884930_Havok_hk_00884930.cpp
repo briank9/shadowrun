@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Core] Returns the value for a key in a map and adds an empty one when the key is missing.
+// NAME: Map_FindOrAdd_00884930
 // FILLER: BB(key) is an if/else of two empty barriers (no code) that raises the register priority of key.
 struct Val {
     int a;

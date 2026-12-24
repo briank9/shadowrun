@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Creates the ammunition object of a weapon without rounds.
+// NAME: sr::Ammo::Ammo
 void __stdcall Obf_Release(int a, int b, int* out) throw();   // 0xbbb56c
 
 struct ObfInner {

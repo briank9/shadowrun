@@ -1,5 +1,7 @@
 // STATUS: MATCH (real VS2005 list push_back, /MD)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Tech] Plays the start effect of the enhanced vision and starts a new wave.
+// NAME: sr::Vision::PlayStartEffect
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

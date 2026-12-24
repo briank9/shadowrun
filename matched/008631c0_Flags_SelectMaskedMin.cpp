@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells how many of the wanted rounds the clip can give; on demand none when they are not all there.
+// NAME: sr::Ammo::GetAvailable
 void __stdcall Ordinal_5020(unsigned first, unsigned second, unsigned* output);
 struct Flags {
     char pad[0x44];

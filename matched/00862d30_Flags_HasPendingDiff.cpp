@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether a weapon can be reloaded: its clip is not full and there are rounds in reserve.
+// NAME: sr::Ammo::CanReload
 // Flags_HasPendingDiff: two changed-bit counters (via the library call when the flag is set, else the
 // xor of the two masks); if the first is non-zero, returns min(first, entryDiff - second) != 0.
 int __stdcall Ordinal_5020(int a, int b, unsigned* out);

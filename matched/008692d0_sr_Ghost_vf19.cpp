@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Stops the smoke magic at once.
+// NAME: sr::Ghost::Stop
 struct Obj270 {
   char pad_0[0x270];
   bool b270;

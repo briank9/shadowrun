@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Updates a magic: casting, active and recharge times, running essence cost and effects.
+// NAME: sr::Magic::Update
 template<class T> inline T Tn(T x){ return x ? x : x; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

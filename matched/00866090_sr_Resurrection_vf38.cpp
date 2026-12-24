@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Ends the bond between the caster and one resurrected character.
+// NAME: sr::Resurrection::VanishObject
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Clears one corner point of a tracer or beam line.
+// NAME: sr::SegmentSet::ClearVertex
 struct D3DXFLOAT16;
 D3DXFLOAT16* __stdcall D3DXFloat32To16Array(D3DXFLOAT16* pOut, const float* pIn, unsigned int n);   // 0xa3c06c
 

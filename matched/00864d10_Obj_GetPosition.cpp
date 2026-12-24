@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns the place of the hologram.
+// NAME: sr::Hologram::GetPosition
 // Obj_GetPosition: resolves the handle at +0x4c; if live, returns the position (+0xb4) of the object behind its
 // +0x60 handle ref, else a static zero vector.
 struct Vec3 {

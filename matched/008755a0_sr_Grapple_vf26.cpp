@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Plays the start effect of the grappling hook and creates its rope.
+// NAME: sr::Grapple::PlayStartEffect
 // sr::Grapple::vf26: Reflexes::vf26, resolve the +0x1c owner; if its +0xb8 team is set, build an orthonormal frame
 // from +0x50, turn it into a quaternion, look up +0x70 via the team registry and call Setup5 with +0x120.
 struct Reflexes {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Breaks the smoke magic off and resets the character.
+// NAME: sr::Ghost::Abort
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

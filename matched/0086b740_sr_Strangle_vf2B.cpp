@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Handles that a strangle crystal was removed.
+// NAME: sr::Strangle::OnObjectRemoved
 namespace sr {
 struct Object;
 struct Handle {

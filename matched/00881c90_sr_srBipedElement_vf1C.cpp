@@ -1,4 +1,6 @@
 // STATUS: MATCH (callee is a thiscall member on field_0c (mov ecx,[esi+0xc]; test ecx,ecx))
+// DOES: [Rendering] Probably: tells the renderer how a part of a character is drawn.
+// NAME: sr::srBipedElement::GetDrawInfo
 // FUNCTION: 00881c90
 namespace Adept {
 struct SectorMap {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Stops a tech and its effects.
+// NAME: sr::Tech::Stop
 struct Reflexes {
   char pad_0[0x28];
   unsigned char field_2c;

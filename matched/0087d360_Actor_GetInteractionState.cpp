@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether a magic can be used now, or what is in the way: too little essence, recharging or in use.
+// NAME: sr::Magic::GetUseState
 static __forceinline int Sec(const int& k, const int& v) { return (~k & v) | (~v & k); }
 struct Obj {
   char pad_0[0x10];

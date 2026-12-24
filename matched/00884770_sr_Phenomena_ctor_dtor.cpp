@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Combat] Creates an effect area with its standard values.
+// NAME: sr::Phenomena::Phenomena
 #define _SECURE_SCL 0
 #include <map>
 

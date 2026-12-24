@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Loads the smartlink beam.
+// NAME: sr::SmartlinkPrimitive::Load
 extern int g_table;
 struct Finder { int Find(int, int); };
 struct Info { int reserved[3]; int version; };

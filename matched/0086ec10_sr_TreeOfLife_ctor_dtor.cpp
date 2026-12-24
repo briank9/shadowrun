@@ -2,6 +2,8 @@
 // sr::TreeOfLife destructor: frees every pointer held in the std::list at +0xd8, then the list member's dtor
 // (clear + free head) runs inline, then the out-of-line base dtor 0x87e530.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Destroys the tree of life magic.
+// NAME: sr::TreeOfLife::~TreeOfLife
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

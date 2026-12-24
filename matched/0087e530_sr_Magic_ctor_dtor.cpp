@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys a magic.
+// NAME: sr::Magic::~Magic
 namespace sr {
 struct Target {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

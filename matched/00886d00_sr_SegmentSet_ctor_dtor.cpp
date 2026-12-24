@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates a group of tracer and beam lines.
+// NAME: sr::SegmentSet::SegmentSet
 struct Base {
   Base(int a);
   virtual ~Base();

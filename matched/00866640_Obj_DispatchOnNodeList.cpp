@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Frees all resurrected characters from the caster.
+// NAME: sr::Resurrection::ReleaseAll
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

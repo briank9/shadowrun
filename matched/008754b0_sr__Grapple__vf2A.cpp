@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Ends the grappling hook.
+// NAME: sr::Grapple::End
 struct Obj {
   bool Check();
 };

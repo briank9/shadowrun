@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches a tech on or off as asked.
+// NAME: sr::Tech::SetOn
 // FUNCTION: 00880230
 struct Reflexes {
     virtual void d00();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes all entries of a list and frees their memory.
+// NAME: List_Clear_00866430
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

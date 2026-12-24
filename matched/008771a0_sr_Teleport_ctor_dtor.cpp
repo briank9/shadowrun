@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the teleport magic with its standard values.
+// NAME: sr::Teleport::Teleport
 namespace IO {
 struct DynamicStream {
   DynamicStream(unsigned int n);   // 0x490070

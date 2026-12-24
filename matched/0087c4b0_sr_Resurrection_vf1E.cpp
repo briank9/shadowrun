@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Breaks off the casting of a magic.
+// NAME: sr::Magic::Cancel
 // FUNCTION: 0087c4b0
 namespace sr {
 struct Resurrection {

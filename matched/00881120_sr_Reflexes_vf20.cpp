@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Compares the objects made by a tech with an earlier list, then adds new ones and removes missing ones.
+// NAME: sr::Tech::SyncObjects
 struct Obj;
 struct Cache;
 struct List {

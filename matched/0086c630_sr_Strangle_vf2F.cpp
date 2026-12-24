@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Places a group of strangle crystals on the surfaces around the hit point on the server.
+// NAME: sr::Strangle::CastAt
 #define _SECURE_SCL 0
 #include <math.h>
 #include <vector>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Lists the crystals of the strangle magic.
+// NAME: sr::Strangle::ListObjects
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

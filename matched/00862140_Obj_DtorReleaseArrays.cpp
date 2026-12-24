@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a new world update and frees its lists.
+// NAME: sr::NewWorldUpdate::~NewWorldUpdate
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

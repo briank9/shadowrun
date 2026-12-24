@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Stops the strangle magic and makes all its crystals vanish.
+// NAME: sr::Strangle::Stop
 #define _SECURE_SCL 0
 #include <list>
 #include <vector>

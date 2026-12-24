@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Updates a tech: lasting effect, recharge time and running essence cost.
+// NAME: sr::Tech::Update
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

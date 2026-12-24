@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns how many rounds fit into the clip.
+// NAME: sr::Ammo::GetClipSize
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

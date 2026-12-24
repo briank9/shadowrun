@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches the hologram on.
+// NAME: sr::Hologram::SwitchOn
 struct Obj {
   bool A();
 };

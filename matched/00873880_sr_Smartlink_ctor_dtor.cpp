@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Destroys the smartlink tech.
+// NAME: sr::Smartlink::~Smartlink
 namespace sr {
 struct Target {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

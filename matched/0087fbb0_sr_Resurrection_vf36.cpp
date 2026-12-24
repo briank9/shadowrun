@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Compares the objects made by a magic with an earlier list, then adds new ones and removes missing ones.
+// NAME: sr::Magic::SyncObjects
 struct Obj;
 struct Cache;
 struct List {

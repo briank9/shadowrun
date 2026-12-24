@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the characters that enhanced vision shows through walls, coloured for friend or enemy and fainter with distance.
+// NAME: sr::Vision::DrawSeenCharacters
 #include <math.h>
 #pragma intrinsic(fmod)
 

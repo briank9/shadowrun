@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells how far a magic is recharged, for the display.
+// NAME: sr::Magic::GetRechargeFraction
 struct Info {
     char reserved[0x8c];
     float duration;

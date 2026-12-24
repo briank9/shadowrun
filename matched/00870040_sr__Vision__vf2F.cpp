@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Hides the screen effect of the enhanced vision.
+// NAME: sr::Vision::HideScreenEffect
 struct Obj {
   void Ext();
 };

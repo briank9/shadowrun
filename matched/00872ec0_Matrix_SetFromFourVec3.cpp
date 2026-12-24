@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns this)
+// DOES: [Math] Builds a transformation from three axes and a position.
+// NAME: Matrix_FromAxesAndPosition
 struct Vec3 {
   float x, y, z;
 };

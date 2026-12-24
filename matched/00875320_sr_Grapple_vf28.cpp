@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Fires the grappling hook.
+// NAME: sr::Grapple::SwitchOn
 // sr::Grapple::vf28: handle-table lookup (8-byte entries: ptr, check), AntiMagicTech::vf28, sets the grapple fields,
 // entity helpers, then Ai_UpdateAlertState(0) on the entity.
 

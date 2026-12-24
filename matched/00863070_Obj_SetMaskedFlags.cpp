@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the rounds in the clip and in reserve and notes whether they are empty.
+// NAME: sr::Ammo::SetRounds
 extern void __stdcall SetRemote(int, int, unsigned);
 struct Masked {
     unsigned mask;

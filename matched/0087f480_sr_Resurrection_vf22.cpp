@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Plays the effect of a magic that takes effect and reports that magic was used.
+// NAME: sr::Magic::PlayActiveEffect
 namespace std {
 class exception {
 public:

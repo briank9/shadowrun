@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Uses the smoke magic; the character stops zooming and shooting.
+// NAME: sr::Ghost::Use
 struct Obj {
   void A();
   void B();

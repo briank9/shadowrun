@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates, shows or hides the wing model of the glider.
+// NAME: sr::Glider::LateUpdate
 struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Notes an object that enters an area, but only once.
+// NAME: CustomAabbPhantom::AddOverlapping
 struct hkAabbPhantom {
     char pad_0[4];
     void vf06(int x);

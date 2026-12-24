@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Turns a branch of a search tree to the left to keep the tree balanced.
+// NAME: Tree_RotateLeft_00883340
 // List_RelinkNodeToFront: VS2005 std::_Tree::_Lrotate (promote right node to root of subtree).
 struct Node {
   Node* _Left;                                         // +0x00

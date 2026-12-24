@@ -1,4 +1,6 @@
 // STATUS: MATCH (the id local is 8 bytes so it shares the dead handle-entry slot instead of the dead arg slot)
+// DOES: [Magic] Lets the gust magic take effect.
+// NAME: sr::Gust::Activate
 // sr::Gust::vf1F: forwards to Ghost::vf1F, resolves the handle at +0x38 through the handle table, notifies the
 // object, calls virtual slot 0x50, then broadcasts a 24-byte receiver message carrying the object's 16-bit id.
 namespace sr {

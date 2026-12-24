@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Plays the casting effect of a magic.
+// NAME: sr::Magic::PlayCastEffect
 namespace std {
 class exception {
 public:

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Looks up to 60 metres ahead of the weapon for a target and places the smartlink beam.
+// NAME: sr::Smartlink::LateUpdate
 // sr::Smartlink::vf17: per-frame update. Creates the link object on first use, aims from the source or owner node, raycasts
 // 60 units, reports a biped hit or resets the tracker, and orients the link along the ray (up/right basis from world axes).
 #include <math.h>

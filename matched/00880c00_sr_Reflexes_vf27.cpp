@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Plays the end effect of a tech at the character.
+// NAME: sr::Tech::PlayEndEffect
 namespace std {
 class exception {
 public:

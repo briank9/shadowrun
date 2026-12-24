@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Gives the enhanced vision to a character and moves its screen effect along.
+// NAME: sr::Vision::BindCharacter
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

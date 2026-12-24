@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x008844c0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Core] Inserts an entry into a search tree unless its key is already there.
+// NAME: Tree_Insert_008844c0
 
 struct TreeNode {
     TreeNode* left;     // +0x0

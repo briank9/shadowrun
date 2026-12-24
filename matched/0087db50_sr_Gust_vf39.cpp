@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Starts casting a magic: essence, animation and effect.
+// NAME: sr::Magic::StartCast
 #define V8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); \
   virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
 #define V64(n) V8(n##a) V8(n##b) V8(n##c) V8(n##d) V8(n##e) V8(n##f) V8(n##g) V8(n##h)

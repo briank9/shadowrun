@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Makes one strangle crystal vanish and frees its place.
+// NAME: sr::Strangle::VanishCrystal
 struct Vec3 { float x, y, z; };
 struct Node {
     char pad_0[0x24];

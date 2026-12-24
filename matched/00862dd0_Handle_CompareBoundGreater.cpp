@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether more ammunition can be taken because the reserve is not full.
+// NAME: sr::Ammo::CanTakeMore
 // Compares this object's secure/obfuscated value (+0x2c) against a bound kept obfuscated in the
 // handle-resolved object (key +0x10, masked +0x5c): returns this < bound.
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);

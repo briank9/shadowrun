@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Updates the teleport: after a short delay the character is moved.
+// NAME: sr::Teleport::Update
 namespace sr {
 struct Ability {
     char pad[0x13f];

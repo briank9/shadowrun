@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns how many rounds one reload step puts into the clip.
+// NAME: sr::Ammo::GetRoundsPerReload
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Updates the smoke magic: fades in and out and ends other abilities of the character.
+// NAME: sr::Ghost::Update
 // sr::Ghost::vf17(float dt): per-mode ghost fade update (jump table over mode 0..6), then pushes the fade to the
 // target, updates the linked effect (clamped ratio + position), and calls the base Resurrection::vf17.
 struct HandleEntry { void* obj; unsigned tag; };

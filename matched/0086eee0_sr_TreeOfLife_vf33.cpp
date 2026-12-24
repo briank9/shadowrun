@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Adds a new tree of life, holds back essence of the caster and reports it.
+// NAME: sr::TreeOfLife::AddObject
 #define _SECURE_SCL 0
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

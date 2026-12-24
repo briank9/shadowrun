@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Handles that a minion was removed.
+// NAME: sr::Minion::OnObjectRemoved
 namespace sr {
 struct Object;
 struct Handle {

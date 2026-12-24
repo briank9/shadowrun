@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Starts casting the resurrection: takes the essence and plays the animation.
+// NAME: sr::Resurrection::StartCast
 // sr::Resurrection::vf39: base call, then resolves two handles (+0x38 target, +0x1c owner) and forwards to vslot 32.
 struct Ent {
   char pad_0[0x88]; float f88; char pad_8c[0xa0 - 0x8c]; int a0; int a4;

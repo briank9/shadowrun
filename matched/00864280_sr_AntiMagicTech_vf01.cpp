@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Loads the anti-magic tech and the grenade it throws.
+// NAME: sr::AntiMagicTech::Load
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05();

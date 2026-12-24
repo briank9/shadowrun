@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Aims the gust magic.
+// NAME: sr::Gust::Aim
 struct Obj { char pad_0[0xbb8]; bool flag; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

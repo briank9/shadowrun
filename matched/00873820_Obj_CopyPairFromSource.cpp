@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Tech] Probably: takes over the smartlink target from a network update.
+// NAME: sr::Smartlink::SetTargetFromUpdate
 struct ObjSource {
   char pad_0[0x4];
   int field_4;

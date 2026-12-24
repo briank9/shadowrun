@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Tells whether the enhanced reflexes can be switched on now.
+// NAME: sr::Reflexes::CanSwitchOn
 struct Obj {
   char pad_0[0xb8];
   bool f;

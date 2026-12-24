@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Plays the end effect of the grappling hook and removes its rope.
+// NAME: sr::Grapple::PlayEndEffect
 // sr::Grapple::vf27: Reflexes::vf27, release the +0x70 handle object (vf21), clear it, resolve the +0x28 entity and
 // the +0x1c owner, then Setup5 with the owner's +0x138 (state 4) or +0x118 data.
 struct Reflexes {

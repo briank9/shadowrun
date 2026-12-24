@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Starts the resurrection on the server.
+// NAME: sr::Resurrection::StartOnServer
 struct Config {
     char pad[0x10d];
     bool enabled;

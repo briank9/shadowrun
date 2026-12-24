@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Sets the point the teleport is aimed at.
+// NAME: sr::Teleport::AimAt
 // sr::Teleport::vf31: resolves the caster, takes its position; the destination is the given point, or (when the
 // point is the "unset" sentinel) a spot in front of the caster. Then runs the two teleport steps.
 struct Vec3 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates the manager of tracer and beam lines.
+// NAME: sr::SegmentManager::SegmentManager
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 

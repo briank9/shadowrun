@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Writes the start point of a tracer or beam line into its corner points.
+// NAME: sr::SegmentSet::WriteStartPoint
 // Mesh: fill vertex half-float positions (D3DXFLOAT16 per component) for a range of vertices.
 struct D3DXFLOAT16;
 extern "C" D3DXFLOAT16* __stdcall D3DXFloat32To16Array(D3DXFLOAT16* pOut, const float* pIn, unsigned int n);

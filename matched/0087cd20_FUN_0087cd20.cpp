@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the display name of a magic.
+// NAME: sr::Magic::GetDisplayName
 struct Sub { void Ext(); };
 struct Obj {
   char pad_0[0x50];

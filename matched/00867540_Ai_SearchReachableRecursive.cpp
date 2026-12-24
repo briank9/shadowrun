@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether a character was brought back by another one, also through several others.
+// NAME: sr::Resurrection::IsResurrectedBy
 // Ai_SearchReachableRecursive: depth-limited (20) recursive reachability search over linked objects
 // (category 6); collects neighbours into a local list and recurses through resolved handles.
 struct Obj;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates a tech with its standard values.
+// NAME: sr::Tech::Tech
 extern char Tech_vftable[];
 struct Equip { void ctor_dtor(int a); };
 struct Tech {

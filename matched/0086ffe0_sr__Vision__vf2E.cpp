@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Shows the screen effect of the enhanced vision.
+// NAME: sr::Vision::ShowScreenEffect
 struct Obj {
   void Ext();
 };

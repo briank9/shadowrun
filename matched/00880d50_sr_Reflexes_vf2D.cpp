@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Sets a tech to on or off and plays the start or end effect when another machine controls the character.
+// NAME: sr::Tech::SetOnRemote
 struct Owner { bool skip(); };
 struct Handle { int id; Owner* get(); };
 

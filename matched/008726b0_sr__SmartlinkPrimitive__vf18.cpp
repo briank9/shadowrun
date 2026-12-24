@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Passes a call on to the material of the smartlink beam.
+// NAME: sr::SmartlinkPrimitive::CallMaterial
 struct X {
   virtual void v0();
   virtual void v1();

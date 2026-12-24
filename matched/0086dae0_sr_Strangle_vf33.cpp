@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Adds a new crystal to the strangle magic.
+// NAME: sr::Strangle::AddObject
 #define _SECURE_SCL 0
 #include <list>
 #include <vector>

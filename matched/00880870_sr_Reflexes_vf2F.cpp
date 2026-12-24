@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Hides the screen effect of a tech.
+// NAME: sr::Tech::HideScreenEffect
 // sr::Reflexes::vf2F
 struct Pool;
 struct Obj {

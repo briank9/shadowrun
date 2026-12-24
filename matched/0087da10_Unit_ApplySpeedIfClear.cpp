@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Takes the running essence cost of a magic that lies in a quick slot.
+// NAME: sr::Magic::TakeSlotEssence
 #include <math.h>
 #pragma intrinsic(fabs)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Moves an effect area along with its owner.
+// NAME: sr::Phenomena::UpdatePosition
 struct Vec3 { float x, y, z; };
 struct Aabb {
   Vec3 min, max;

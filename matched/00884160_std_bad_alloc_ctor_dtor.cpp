@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an entry of a search tree with its key and value.
+// NAME: Tree_CreateNode_00884160
 // std::bad_alloc::ctor_dtor (Ghidra name): __stdcall factory, allocates a 0x24-byte node from the TLS heap
 // (throws bad_alloc on failure) and fills it from three dwords, a 0x14-byte record and a flag.
 namespace std {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Sets which objects an effect area ignores, from the number of its owner.
+// NAME: sr::Phenomena::SetCollisionFilter
 struct Target { char pad_0[0x2c]; unsigned v2c; char pad_1[0x40]; unsigned v70; };
 struct Rec { char pad_0[4]; unsigned short id; };
 struct Inner {

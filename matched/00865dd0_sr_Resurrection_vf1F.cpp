@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Asks the server to bring dead team mates in reach back to life.
+// NAME: sr::Resurrection::Activate
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

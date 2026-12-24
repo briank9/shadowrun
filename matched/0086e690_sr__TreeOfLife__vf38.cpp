@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Makes a tree of life vanish.
+// NAME: sr::TreeOfLife::VanishObject
 struct Obj;
 struct X {
   virtual void v0();

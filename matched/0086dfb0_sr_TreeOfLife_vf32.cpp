@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Fires the seed of the tree of life on the server.
+// NAME: sr::TreeOfLife::FireProjectile
 namespace std {
 class exception {
 public:

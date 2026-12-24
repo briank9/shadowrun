@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Starts the second lasting effect of a magic at the character.
+// NAME: sr::Magic::StartLastingEffectB
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

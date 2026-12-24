@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Uses the minion magic and allows two seconds for the summoning.
+// NAME: sr::Minion::Use
 typedef unsigned __int64 Pair;
 extern Pair g_nullPair;
 

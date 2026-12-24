@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates a new smoke magic.
+// NAME: sr::Ghost::Create
 extern "C" char FUN_00868de0_vftable[];
 extern int g_00868de0_arg;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

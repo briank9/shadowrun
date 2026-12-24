@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Brings all dead or bleeding team mates in reach back to life on the server and holds back essence of the caster.
+// NAME: sr::Resurrection::ReviveInReach
 #include <math.h>
 #include <intrin.h>
 template<class T> inline T J_(T x){ return x ? x : x; }

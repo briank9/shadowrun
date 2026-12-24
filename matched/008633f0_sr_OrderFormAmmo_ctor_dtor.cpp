@@ -2,6 +2,8 @@
 // sr::OrderFormAmmo::ctor_dtor: calls Adept::OrderForm::ctor_dtor with 7 args (order 2,4,5,6,3,7,8), writes the
 // OrderFormAmmo vtable 0x00f57358 at +0 and clears the field at +0x60; returns this.
 // FLAGS: /O2 /Gy
+// DOES: [Weapons] Creates the order to make the ammunition of a weapon.
+// NAME: sr::OrderFormAmmo::OrderFormAmmo
 struct OrderForm {
   void* vftable;                     // +0x00
   char pad_4[0x5c];

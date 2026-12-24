@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Takes the running essence cost of a lasting magic and tells whether there was enough.
+// NAME: sr::Magic::TakeRunningEssence
 #include <math.h>
 #define V8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); \
   virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();

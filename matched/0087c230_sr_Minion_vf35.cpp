@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Lists the minions of the minion magic.
+// NAME: sr::Minion::ListObjects
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

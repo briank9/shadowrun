@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes all entries with a given value from a list.
+// NAME: List_RemoveValue_0087b540
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

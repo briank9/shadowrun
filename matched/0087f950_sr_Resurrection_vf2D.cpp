@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Plays the effect when an object made by a magic is gone.
+// NAME: sr::Magic::PlayObjectGoneEffect
 namespace std {
 class exception {
 public:

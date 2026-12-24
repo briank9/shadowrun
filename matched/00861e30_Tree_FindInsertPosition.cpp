@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mW20; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts an entry into a search tree sorted by text and tries a suggested place first.
+// NAME: StringTree_InsertHint_00861e30
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

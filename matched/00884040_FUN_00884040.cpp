@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a new entry of a search tree with its neighbours, key and value.
+// NAME: TreeNode_Construct_00884040
 struct Src5 { short s0; int i4; int i8; unsigned char c12; float f16; };
 struct Q5 {
     int a0, a4, a8;

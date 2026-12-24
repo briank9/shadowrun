@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Destroys a tech.
+// NAME: sr::Tech::~Tech
 struct Obj {
   virtual void v00(); virtual void Release(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06();

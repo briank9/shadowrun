@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the smoke magic and makes the character solid again.
+// NAME: sr::Ghost::~Ghost
 // sr::Ghost::ctor_dtor (destructor)
 struct Obj { void SetValue(float v); };
 struct HandleEntry { Obj* obj; unsigned tag; };

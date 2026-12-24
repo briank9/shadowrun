@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Takes the essence cost of a magic from the character.
+// NAME: sr::Magic::SpendEssence
 struct Target {
     struct Table {
         void* pad[0x2c0 / 4];

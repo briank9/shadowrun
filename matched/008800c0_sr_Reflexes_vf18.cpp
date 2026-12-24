@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Takes the running essence cost of a tech from the character.
+// NAME: sr::Tech::TakeEssence
 // sr::Reflexes::vf18
 struct Actor {
   virtual void v0();

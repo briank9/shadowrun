@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Writes the end point of a tracer or beam line into its corner points.
+// NAME: sr::SegmentSet::WriteEndPoint
 // Vtx_PackHalfFloatRecords: writes the same float3 as three D3DXFLOAT16 into each 32-byte record [start, start+count).
 struct D3DXFLOAT16;
 extern "C" D3DXFLOAT16* __stdcall D3DXFloat32To16Array(D3DXFLOAT16* pOut, const float* pIn, unsigned int n);

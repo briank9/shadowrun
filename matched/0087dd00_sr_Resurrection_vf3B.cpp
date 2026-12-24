@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Breaks a magic off and resets the animation of the character.
+// NAME: sr::Magic::Abort
 struct Anim {
     void StateTransition(int a);
 };

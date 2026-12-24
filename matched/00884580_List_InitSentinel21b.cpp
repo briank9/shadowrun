@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an object that holds an empty search tree.
+// NAME: TreeHolder_Construct_00884580
 // Map_InitHeadNode: constructor of an object holding a VS2005 std::_Tree (head node buy + _Init) followed by
 // three zeroed fields; returns this.
 struct Node {

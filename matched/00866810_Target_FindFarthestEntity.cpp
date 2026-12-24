@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Frees the resurrected characters that are farthest from the caster when there are too many.
+// NAME: sr::Resurrection::ReleaseFarthest
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

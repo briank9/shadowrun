@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys the manager of tracer and beam lines.
+// NAME: sr::SegmentManager::~SegmentManager
 struct CriticalSection;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CriticalSection*) throw();
 struct CriticalSection {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates a magic with its standard values.
+// NAME: sr::Magic::Magic
 namespace sr {
 struct Equipment {
   Equipment(int id);

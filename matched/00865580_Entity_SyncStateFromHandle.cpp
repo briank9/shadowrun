@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Starts the hologram: sets how long it lasts and remembers the pose of the character.
+// NAME: sr::Hologram::Start
 struct Obj {
   char pad_0[0x90];
   char m_90[0x34];

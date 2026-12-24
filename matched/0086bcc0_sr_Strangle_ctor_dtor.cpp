@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the strangle magic with its standard values.
+// NAME: sr::Strangle::Strangle
 // sr::Strangle ctor: Magic base, std::list at +0xd8 (EH state 1 per FuncInfo), plain fields +0xe8..+0xf8 zeroed.
 #include <list>
 namespace sr {

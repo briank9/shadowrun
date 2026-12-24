@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Ends the smoke magic and brings the weapon of the character back.
+// NAME: sr::Ghost::Finish
 struct Form { void Order_DispatchFormEvent(int ev); };
 struct HRef { int h; Form* Handle_LookupEntry(); };
 struct Slot { void* HandleTable_Lookup(); };

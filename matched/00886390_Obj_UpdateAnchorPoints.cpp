@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Moves the ends of tracer and beam lines along with the body parts they are fixed to.
+// NAME: sr::SegmentSet::UpdateAttachedEnds
 struct Vec3 {
     float x, y, z;
     Vec3() {}

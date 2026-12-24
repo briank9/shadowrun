@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Plays the start effect of the smartlink.
+// NAME: sr::Smartlink::PlayStartEffect
 // sr::Smartlink::vf26
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

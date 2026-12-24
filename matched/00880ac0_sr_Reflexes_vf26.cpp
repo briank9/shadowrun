@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Plays the start effect of a tech at the character.
+// NAME: sr::Tech::PlayStartEffect
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Registers the names of twelve kinds of world updates and creates the list of updates they share.
+// NAME: NetUpdate_InitShared
 // Static init (0x861fd0): init float consts, register 12 named entries (ids 0x400+i) with the global registry,
 // then create the global map (VS2005 _Tree head init with the game allocator).
 #include <new>

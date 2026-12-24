@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Casts a ray through the world and returns the closest hit.
+// NAME: Physics_CastRayClosest_0087c860
 // Physics_RaycastClosestHit: Havok closest-hit ray cast; returns whether the cast ran, *hit = collector has a hit.
 struct __declspec(align(16)) Vec16 { float v[4]; };
 

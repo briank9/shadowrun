@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Notes a character that enhanced vision shows, with friend or enemy mark and strength.
+// NAME: sr::Vision::AddSeenCharacter
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

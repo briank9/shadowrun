@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the resurrection magic with its standard values.
+// NAME: sr::Resurrection::Resurrection
 namespace sr {
 struct Base {
     Base(int);

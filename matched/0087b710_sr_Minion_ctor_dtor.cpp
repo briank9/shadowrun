@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the minion magic with its standard values.
+// NAME: sr::Minion::Minion
 struct NodeA;
 struct NodeB;
 struct ListA {

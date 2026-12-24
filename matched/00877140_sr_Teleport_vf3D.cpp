@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Magic] Carries out the pending teleport at once.
+// NAME: sr::Teleport::CastNow
 // sr::Teleport::vf3D: __thiscall, no args. Tail-jumps through vtable slot 0x60 (mov eax,[ecx]; mov edx,[eax+0x60]; jmp edx).
 
 struct Teleport {

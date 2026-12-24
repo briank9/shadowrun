@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches a tech on: effects, recharge time and the message that it was used.
+// NAME: sr::Tech::SwitchOn
 // sr::AntiMagicTech::vf28: resolve the owner handle; if it is active, notify through virtuals, latch two
 // floats from the sub-object at +0x1c and broadcast a 24-byte receiver message carrying the owner's 16-bit id.
 struct HandleObj {

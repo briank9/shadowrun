@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Probably: tells the bots when a dead team mate who can be resurrected is in reach of the caster.
+// NAME: sr::Resurrection::NotifyBots
 struct Obj;
 struct Cache;
 struct Vec3 {

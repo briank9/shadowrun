@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0087e730
+// DOES: [Magic] Calls one function of all listeners of a magic, for its network updates.
+// NAME: sr::Magic::NotifyListenersUse
 struct Owner;
 struct Listener {
     void Forward(Owner* src, int arg);

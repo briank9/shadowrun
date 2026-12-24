@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gives an empty array room for a number of 4-byte values.
+// NAME: Vector_Buy_0087e430
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

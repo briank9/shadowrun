@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Updates the glider: after a jump from the ground it opens with a short delay.
+// NAME: sr::Glider::Update
 struct Entity {
   void TryStartAnimState(int s);
 };

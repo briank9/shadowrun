@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a part of a character, changed by magic or tech, for example when he dissolves in a teleport.
+// NAME: sr::srBipedElement::SubmitDraw
 // sr::srBipedElement::vf1D: unless disabled (+0x270), lets the state handler object (+0xc) replace the element/value;
 // with a replacement, calls the base with it while temporarily swapping the target's +0x1f4.
 struct Target { char pad_0[0x1f4]; int field_1f4; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00602b10)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes one entry from a list and frees its memory.
+// NAME: List_EraseNode_00870570
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

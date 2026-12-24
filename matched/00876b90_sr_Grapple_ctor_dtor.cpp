@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates the grappling hook tech with its standard values.
+// NAME: sr::Grapple::Grapple
 extern const float g_vmax;
 struct Vec3 {
     float x, y, z;

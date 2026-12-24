@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Destroys the strangle magic.
+// NAME: sr::Strangle::~Strangle
 #define _SECURE_SCL 0
 #include <list>
 #include <vector>

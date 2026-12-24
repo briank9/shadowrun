@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the smartlink beam.
+// NAME: sr::SmartlinkPrimitive::Draw
 struct Seg { int Compute(int a, int b); };
 struct Src {
     Seg* Refresh(int a, int b);

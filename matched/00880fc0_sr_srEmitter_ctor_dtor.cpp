@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates a new tech object.
+// NAME: sr::Tech::Create
 namespace sr {
 extern int g_emitterType;
 struct Object {

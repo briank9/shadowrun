@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns the display name of a tech.
+// NAME: sr::Tech::GetDisplayName
 struct Sub { void Ext(); };
 struct Obj {
   char pad_0[0x50];

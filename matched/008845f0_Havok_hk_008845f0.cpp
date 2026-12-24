@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<ushort, 16-byte value> insert(hint, val) from the real <xtree>, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts an entry into a search tree and tries a suggested place first.
+// NAME: Tree_InsertHint_008845f0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

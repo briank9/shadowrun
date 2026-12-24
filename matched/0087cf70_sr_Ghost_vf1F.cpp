@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Lets a cast magic take effect.
+// NAME: sr::Magic::Activate
 // sr::Ghost::vf1F: resolve own handle, decode the xor-protected value, call an Xbox ordinal, set flags,
 // then virtual calls (slot 0x88 with the arg, 0x58 test, 0xa4).
 static __forceinline unsigned Sec(unsigned k, unsigned v) { return (~k & v) | (~v & k); }

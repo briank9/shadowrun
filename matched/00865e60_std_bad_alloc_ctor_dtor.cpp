@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Plays the resurrection effect on a revived body in the colour of the caster.
+// NAME: sr::Resurrection::PlayReviveEffect
 namespace std {
 class exception {
 public:

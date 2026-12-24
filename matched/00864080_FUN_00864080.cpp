@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates a new anti-magic tech.
+// NAME: sr::AntiMagicTech::Create
 extern int g_arg864080;
 extern char g_vt864080[];
 void* __cdecl Alloc864080(unsigned int size, unsigned int tag);

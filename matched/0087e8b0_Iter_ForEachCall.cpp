@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells all listeners of a magic that it has ended, for its network updates.
+// NAME: sr::Magic::NotifyListenersFinish
 struct Iter {
   void* pad;
   unsigned* cur;

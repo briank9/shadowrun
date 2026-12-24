@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Uses a magic when its button is pressed: checks essence and starts the cast.
+// NAME: sr::Magic::Use
 #define V1(p) virtual void p();
 #define V4(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3)
 #define V16(p) V4(p##0) V4(p##1) V4(p##2) V4(p##3)

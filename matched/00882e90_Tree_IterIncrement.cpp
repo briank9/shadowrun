@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Moves on to the next entry of a search tree.
+// NAME: Tree_Next_00882e90
 // RbTree_IncrementIter: VS2005 std::_Tree::const_iterator::_Inc.
 struct Node {
   Node* _Left;                                         // +0x00

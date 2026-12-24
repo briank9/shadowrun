@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Carries out the pending cast of the smoke magic.
+// NAME: sr::Ghost::LateUpdate
 // FUNCTION: 00869490
 struct HandleEntry {
     unsigned int obj;

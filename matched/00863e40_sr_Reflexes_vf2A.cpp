@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Probably: ends the enhanced reflexes and sets a display value of the character back.
+// NAME: sr::Reflexes::End
 struct Vec { float x, y, z; };
 struct Obj {
     virtual void vf0();

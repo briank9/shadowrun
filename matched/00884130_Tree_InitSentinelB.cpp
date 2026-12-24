@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an empty search tree.
+// NAME: Tree_Construct_00884130
 struct Node {
   Node* next;       // +0
   Node* prev;       // +4

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Updates the minion magic: a summoning that fails after two seconds is paid back, and at round end the minions vanish.
+// NAME: sr::Minion::Update
 struct FArg { float f; };
 extern const float g_fadeTime;
 int __stdcall Ordinal_5021(int a, int b, FArg f);

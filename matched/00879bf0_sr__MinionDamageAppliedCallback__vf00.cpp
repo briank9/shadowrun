@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Remembers whether a hit of the minion did damage.
+// NAME: sr::MinionDamageAppliedCallback::Call
 struct Obj {
   char pad_0[0x905];
   bool f;

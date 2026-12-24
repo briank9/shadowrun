@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Sets the point a magic is aimed at, straight ahead when none is given.
+// NAME: sr::Magic::AimAt
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 
 struct Vec3 {

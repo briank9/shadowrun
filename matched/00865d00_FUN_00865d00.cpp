@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the length of an array of 16-bit numbers.
+// NAME: WordArray_SetSize_00865d00
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern AllocDesc g_allocDesc2;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches the grappling hook off.
+// NAME: sr::Grapple::SwitchOff
 struct Obj {
   bool Check();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells all listeners of a magic where it is aimed, for its network updates.
+// NAME: sr::Magic::NotifyListenersAim
 struct List;
 struct Item {
     void SetSlotRangeAndFlags(List* list, const void* a, const void* b);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Frees a resurrected character from the caster on the server when he is removed.
+// NAME: sr::Resurrection::OnObjectRemoved
 struct Obj;
 struct Handle { unsigned h; Obj* Get(); };            // 0x71ea70
 struct Settings {

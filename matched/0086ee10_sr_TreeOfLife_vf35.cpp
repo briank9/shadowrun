@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 0086bea0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Lists the trees of the tree of life magic.
+// NAME: sr::TreeOfLife::ListObjects
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

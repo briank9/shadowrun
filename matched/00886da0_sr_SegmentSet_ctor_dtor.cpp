@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys a group of tracer and beam lines.
+// NAME: sr::SegmentSet::~SegmentSet
 // sr::SegmentSet destructor: clears, frees the two member buffers (+0xf8, +0xf0), then the base dtor.
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();   // 0x466680
 extern int g_memTag;                                           // 0x11e86d8

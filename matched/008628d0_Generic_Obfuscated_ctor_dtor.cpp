@@ -1,6 +1,8 @@
 // FUNCTION: 0x008628d0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
+// DOES: [Core] Destroys a number that is kept hidden in memory against cheating.
+// NAME: Generic::Obfuscated::~Obfuscated_008628d0
 struct Bitset {
     void clearForKey(void* a, void* b);
 };

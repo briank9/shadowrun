@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Takes fired rounds from the clip and notes when the clip or everything is empty.
+// NAME: sr::Ammo::SpendRounds
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 struct Obf {
     unsigned int key;

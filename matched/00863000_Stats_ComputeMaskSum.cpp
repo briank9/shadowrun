@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns all rounds left, clip and reserve together.
+// NAME: sr::Ammo::GetTotalRounds
 extern void __stdcall readValue(unsigned, unsigned, unsigned*);
 struct Statistic {
     unsigned value;

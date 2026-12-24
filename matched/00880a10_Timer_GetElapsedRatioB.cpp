@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Tells how far a tech is recharged, for the display.
+// NAME: sr::Tech::GetRechargeFraction
 struct Obj {
   char pad_0[0x98];
   float duration;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Updates the hologram and ends it when its time is up.
+// NAME: sr::Hologram::Update
 struct Owner { char pad_0[0xc8]; bool active; };
 struct HandleEntry { Owner* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

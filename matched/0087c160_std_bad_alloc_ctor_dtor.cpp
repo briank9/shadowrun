@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Remembers which minion is sealed by whom and to which target.
+// NAME: sr::Minion::AddSeal
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

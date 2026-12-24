@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Removes all stored world updates.
+// NAME: sr::WorldUpdateVersionManager::Clear
 extern void *g_heap;
 void __stdcall Mem_FreeOrRelease(void *, void *) throw();
 struct Item {

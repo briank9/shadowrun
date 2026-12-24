@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an empty search tree.
+// NAME: Tree_Construct_00884490
 
 struct ListNode {
     ListNode* link0;

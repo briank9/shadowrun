@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Carries out the resurrection and breaks it off when the caster is dead, down or turned to smoke.
+// NAME: sr::Resurrection::LateUpdate
 namespace sr {
 struct Ref {
   unsigned key;

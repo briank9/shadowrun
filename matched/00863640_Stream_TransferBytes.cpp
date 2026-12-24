@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Moves rounds from the reserve into the clip when a weapon is reloaded.
+// NAME: sr::Ammo::Reload
 int __stdcall Ordinal_5020(int a, int b, unsigned* out);
 struct Entry {
     char pad_0[0x10];

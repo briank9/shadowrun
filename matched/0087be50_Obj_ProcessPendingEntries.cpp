@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Makes all minions of the caster vanish when the round ends.
+// NAME: sr::Minion::VanishAll
 // Obj_ProcessPendingEntries: if the world flag is set, walk the pending list at +0xdc; for every live object
 // check its threshold against its owner handle, fire vf 0x1d4(0) if our own handle at +0x1c is live, then remove it.
 struct Obj;

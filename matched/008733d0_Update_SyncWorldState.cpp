@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Starts the smartlink beam at the weapon of the character.
+// NAME: sr::Smartlink::StartBeam
 struct Vec3 { float x, y, z; };
 struct Mat {
     float m[12];

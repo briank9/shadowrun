@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether the rounds in clip and reserve together reach the limit from the settings.
+// NAME: sr::Ammo::IsFull
 int __stdcall Ordinal_5020(int a, int b, unsigned* out);   // 0xbbb572
 
 struct Masked {

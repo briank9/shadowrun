@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Hands the smartlink beam to the renderer with its length, width and texture movement.
+// NAME: sr::SmartlinkElement::SubmitDraw
 #include <math.h>
 
 struct Model {

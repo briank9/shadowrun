@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates the visible smartlink beam with its standard values.
+// NAME: sr::SmartlinkElement::SmartlinkElement
 struct TestNode;
 TestNode* SmartlinkPrimitive_Create(int kind);   // 0x871d90 (cdecl)
 

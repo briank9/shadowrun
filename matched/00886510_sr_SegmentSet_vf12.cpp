@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Updates all tracer and beam lines and hands them to the renderer.
+// NAME: sr::SegmentSet::SubmitDraw
 struct Seg { int Compute(int a, int b); };
 struct Obj {
   int Refresh(int a, int b);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Gives a magic to a character and moves its screen effect along.
+// NAME: sr::Magic::BindCharacter
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 
 struct Id { int lo, hi; };

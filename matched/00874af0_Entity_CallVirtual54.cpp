@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Removes the wing model of the glider.
+// NAME: sr::Glider::RemoveWings
 struct Obj {
   virtual void v0();
   virtual void v1();

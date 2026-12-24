@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Seals a minion to its caster and target for a limited time.
+// NAME: sr::Minion::SealMinion
 namespace std {
 class exception {
 public:

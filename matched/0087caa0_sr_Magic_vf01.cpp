@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads a magic.
+// NAME: sr::Magic::Load
 struct Key { int a, b; };
 extern Key g_empty;
 struct Data { char pad[0xe0]; Key key; };

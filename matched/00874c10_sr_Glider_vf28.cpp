@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches the glider on: in the air it opens, on the ground the character jumps first.
+// NAME: sr::Glider::SwitchOn
 // sr::Glider::vf28: resolve the owner; if it is ready, either latch the target state or fall back.
 struct Target { char pad_0[0xe8]; float fe8; };
 struct Sub1c { Target* Get(); };       // 0x874a20

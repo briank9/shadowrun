@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Tech] Creates the enhanced vision tech with its standard values.
+// NAME: sr::Vision::Vision
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

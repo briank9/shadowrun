@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Throws effect pieces from random points of the body during a teleport.
+// NAME: sr::Teleport::SpawnBodyPieces
 struct Pair { int a; int b; };
 struct Vec3 {
   float x, y, z;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Frees the shared list of world updates at shutdown.
+// NAME: NetUpdate_FreeShared
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

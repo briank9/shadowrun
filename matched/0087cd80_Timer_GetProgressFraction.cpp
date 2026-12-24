@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells how far the casting of a magic is, for the display.
+// NAME: sr::Magic::GetCastFraction
 void __stdcall Ordinal_5020(unsigned, unsigned, float*);
 struct Config {
     char pad[0x88];

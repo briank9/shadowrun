@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches the hologram off.
+// NAME: sr::Hologram::SwitchOff
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Shows the screen effect of a tech to its player.
+// NAME: sr::Tech::ShowScreenEffect
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 
 struct Id { int lo, hi; };

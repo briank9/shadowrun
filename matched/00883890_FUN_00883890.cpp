@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 00883890
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Finds the first entry of a search tree whose key is not smaller than the wanted one.
+// NAME: Tree_LowerBound_00883890
 struct Node883890 {
     Node883890* left;
     Node883890* parent;

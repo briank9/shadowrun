@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Gives the smartlink to a character and finds the body part where its beam starts.
+// NAME: sr::Smartlink::BindCharacter
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();

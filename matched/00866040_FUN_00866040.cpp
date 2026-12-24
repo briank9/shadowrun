@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Magic] Frees a living resurrected character from the caster.
+// NAME: sr::Resurrection::ReleaseIfAlive
 struct Param {
     bool __thiscall check(int flag);
 };

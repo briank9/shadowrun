@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the essence cost of a magic.
+// NAME: sr::Magic::GetEssenceCost
 static __forceinline int Sec(int k, int v) { return (~k & v) | (~v & k); }
 struct Obj {
   char pad_0[0x10];

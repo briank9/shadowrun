@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Uses the tree of life magic.
+// NAME: sr::TreeOfLife::Use
 struct ID { int low, high; };
 extern ID g_empty;
 struct Obj { char pad[0xf8]; ID id; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Probably: ends the time of the hologram and marks its character for it.
+// NAME: sr::Hologram::EndTime
 struct Obj {
     char pad[0xd8];
     bool enabled;

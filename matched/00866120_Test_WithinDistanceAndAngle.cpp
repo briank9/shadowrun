@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether a place is within reach and in front of the caster.
+// NAME: sr::Resurrection::IsInReach
 #include <math.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline float Pad(float x) { return x; }

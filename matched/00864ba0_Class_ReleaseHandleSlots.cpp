@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Removes the two objects that show the hologram.
+// NAME: sr::Hologram::ReleaseObjects
 struct HandleObj {
   virtual void h00(); virtual void h01(); virtual void h02(); virtual void h03();
   virtual void h04(); virtual void h05(); virtual void h06(); virtual void h07();

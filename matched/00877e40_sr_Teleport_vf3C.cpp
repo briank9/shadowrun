@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Gives the display values while the body dissolves and appears again in a teleport.
+// NAME: sr::Teleport::GetShaderValues
 // sr::Teleport::vf3C
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

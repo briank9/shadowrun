@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Creates the decoy model that stands where the character is.
+// NAME: sr::Hologram::CreateDecoy
 // sr::Hologram helper: when the target's +0xd0 key differs from the global "none" key, raises a ParamError
 // with the looked-up object's position and orientation (quaternion from its 3x3 matrix).
 struct Obj;
