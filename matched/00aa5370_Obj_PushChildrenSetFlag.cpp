@@ -1,6 +1,6 @@
-// STATUS: 53.3% (46.8% -> 53.3%)
+// STATUS: MATCH
+// DOES: [Physics] Adds the contents of the lists of all children to a collector and tells whether there were any children.
 // FLAGS: /O2 /Gy
-// FUNCTION: 00aa5370
 template <class T> struct hkArray {
     T* m_data;
     int m_size;
@@ -18,9 +18,20 @@ struct RefCollector {
 struct Child {
     char pad_0[0x4c];
     hkArray<void*> m_refs;       
-    __forceinline void Push(RefCollector* c) { for (int i = 0; i < m_refs.getSize(); i++) c->add(m_refs[i]); }
 };
 
 struct hkBool { char v; hkBool(bool b) : v(b) {} };
 struct Owner { char pad_0[0x28]; hkArray<Child*> m_a; };
-hkBool Push(Owner* o, RefCollector* c) { for (Child** it = o->m_a.begin(); it != o->m_a.end(); ++it) (*it)->Push(c); return o->m_a.getSize() > 0; }
+// FUNCTION: 00aa5370
+static __declspec(noinline) hkBool Push(Owner* o, RefCollector* c)
+{
+    for (Child** it = o->m_a.m_data; it != o->m_a.m_data + o->m_a.m_size; ++it) {
+        hkArray<void*>& refs = (*it)->m_refs;
+        for (int i = 0; i < refs.getSize(); i++)
+            c->add(refs[i]);
+    }
+    return o->m_a.getSize() > 0;
+}
+
+// a caller, so that the static body is emitted
+hkBool PushCaller(Owner* o, RefCollector* c) { return Push(o, c); }

@@ -1,0 +1,1 @@
+00ae16a0	94.7	0	362	RTM /O2 /Gy /GS-	improved from 69.6%: one helper set for both bodies, hkSimdReal scale arguments; left x87 load order of three first components. Seconds not recorded (PC crash)

@@ -1,6 +1,6 @@
-// STATUS: 79.8% (insn 96.0%, 8 differ) rewrite from asm; left: g_world reload uses mov ecx/add instead of mov eax/lea at both unlock sites (+2 bytes), linear-cast input 0.01f stores scheduled early
+// STATUS: MATCH
+// FILLER: __assume in ~WorldLock makes no code; it sets the address form of the lock (lea ecx,[eax+0x130])
 // DOES: [Physics] Switches the character's phantom to another collision shape; if the new shape starts penetrating, restores the old shape and position.
-// NOTE: the -0.01f penetration limit is a guess (.rdata 0xf5c988 not checked)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
 struct hkCriticalSection {
@@ -17,7 +17,8 @@ extern World* g_world;
 
 struct WorldLock {
     __forceinline WorldLock() { g_world->lock.enter(); }
-    __forceinline ~WorldLock() { g_world->lock.leave(); }
+    // FILLER: the assume gives lea ecx,[eax+0x130] instead of add
+    __forceinline ~WorldLock() { World* w = g_world; __assume(w != 0); w->lock.leave(); }
 };
 
 __declspec(align(16)) struct hkVector4 {
@@ -62,6 +63,8 @@ struct hkLinearCastInput {
     hkVector4 m_to;
     float m_maxExtraPenetration;
     float m_startPointTolerance;
+    __forceinline hkLinearCastInput() {}
+    __forceinline hkLinearCastInput(const hkVector4& p, float a, float b) { m_to = p; m_startPointTolerance = b; m_maxExtraPenetration = a; }
 };
 
 struct hkShape;
@@ -131,15 +134,10 @@ bool Chr::Switch(int idx)
     char blocked = 0;
     hkClosestCdPointCollector castCollector;
     hkAllCdPointCollector startCollector;
-    hkLinearCastInput input;
-    input.m_to = pos;
-    input.m_maxExtraPenetration = 0.01f;
-    input.m_startPointTolerance = 0.01f;
-    ph->setPositionAndLinearCast(pos, input, castCollector, &startCollector);
+    ph->setPositionAndLinearCast(pos, hkLinearCastInput(pos, 0.01f, 0.01f), castCollector, &startCollector);
     for (int i = 0; i < startCollector.m_size; i++) {
         float d = startCollector.m_data[i].m_contact.m_separatingNormal.w;
-        int hit = d < -0.01f ? 1 : 0;
-        blocked = (blocked != 0) | hit;
+        int hit = d < -0.01f ? 1 : 0; blocked = (blocked != 0) | hit;
     }
     if (blocked) {
         ph->markForWrite();

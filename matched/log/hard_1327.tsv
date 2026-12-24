@@ -1,0 +1,1 @@
+00a0f640	31.4	0	298	1310 /O2 /Gy /arch:SSE /d2QIfist	improved from no score: the original rounds the phase step with an inline fistp dword, /d2QIfist gives fistp qword. Seconds not recorded (PC crash)

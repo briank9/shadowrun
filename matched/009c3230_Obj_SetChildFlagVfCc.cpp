@@ -1,9 +1,5 @@
-// STATUS: 88.2% only registers differ: original has the type in ecx and the vtable in eax
+// STATUS: MATCH
 // DOES: [Audio] Looks up a sound object by id and calls one of its functions with a flag that tells whether the action type is 0x10010, then releases the object; always returns 1.
-// NOTE: J_(x) = x ? x : x is a no-code knob; it adds one byte, which is why this form scores higher than the plain one.
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Wwise::Obj_SetChildFlagVfCc
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -46,9 +42,10 @@ struct Action {
 
 // FUNCTION: 009c3230
 int Action::Exec(int unused) {
-    Node* n = g_mgr->idx.GetPtrAndAddRef(id);
+    int ulID = id;
+    Node* n = g_mgr->idx.GetPtrAndAddRef(ulID);
     if (n) {
-        n->vfCC(J_(type) == 0x10010);
+        n->vfCC(type == 0x10010);
         n->Release();
     }
     return 1;
