@@ -3893,3 +3893,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Member reloaded where the original keeps it in a register -> named local pointer (00aa4fa0). Pointer reloaded after a compare -> `hkMemory& mem = *g_hkMemory;` before the call instead of a barrier (00ada320).
 - Timer strings can be wrong at 100%: constcheck.py found two ("LtBvTree", "Et"), refcheck.py two more (00a93340: extern names must carry the address the exe uses). Baseline of refcheck.py is 913: 00a88440 adds two rows of the known setMul clash.
 - OPEN, matched/scratch/hard_timer2/notes.md: 00a41d60 99.7%, 00ada320 98.7%, 00adc150 98.1%, 00ad9c60 92.3%, 00aa98b0 83.4%.
+
+## LESSONS: CONSTRAINT SOLVER (Dec 23; 00bec940 98.9, 00aaf5b0 99.1, 00bf35d0 99.6 -> all 100%)
+- One x87 operand pair that nothing moves -> permute the declaration order of the named references in the inline helper (00bf35d0: jl, ja, jb, imA, imB, linA, linB, angA, angB).
+- Loop counters in swapped stack slots -> walking row pointers (`linI = linJ; ... linJ += 3;`) together with offsets read by index; test loop and index forms jointly (00bec940).
+- Several swaps that change with the number of names -> fix them in row order and keep the variant whose first wrong row comes latest. An unused name inside a per-call helper copy shifts only the code after that call (00aaf5b0, RTM; 00aaf130 and 00aba6c0 have the same leftover).
+- OPEN, matched/scratch/hard_near_c/notes.md: 00b18550 one w pair in case 2; 00b45780 integer load one slot late.

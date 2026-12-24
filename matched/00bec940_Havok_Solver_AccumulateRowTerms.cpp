@@ -1,4 +1,4 @@
-// STATUS: 98.9% (exact size; left: the stack slots of the two loop counters are swapped, and two instruction pairs at the loop ends)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Powered (motorised) joint chain, e.g. ragdolls: computes the right hand side of every row, three linear and three motor rows per joint, from the current body velocities.
 // NAME: hkPoweredChain_calcRhs
@@ -93,9 +93,10 @@ void calcRhs(const ChainSolver* s, hkVector8* rhs)
     const hk2AngJacobian* angJ = s->m_angJacobians;
     for (int i = 0; i < s->m_numConstraints; ++i)
     {
-        const hk1Lin2AngJacobian* linI = &linJ[3 * i]; const hk2AngJacobian* angI = &angJ[3 * i];
-        const int* offsets = s->m_accumulatorOffsets + i;
-        int offsetA = offsets[0], offsetB = offsets[1];
+        const hk1Lin2AngJacobian* linI = linJ;
+        const hk2AngJacobian* angI = angJ;
+        hkVector8& r = rhs[i];
+        int offsetA = s->m_accumulatorOffsets[i], offsetB = s->m_accumulatorOffsets[i + 1];
         const hkVelocityAccumulator* A = (const hkVelocityAccumulator*)(s->m_accumulators + offsetA);
         const hkVelocityAccumulator* B = (const hkVelocityAccumulator*)(s->m_accumulators + offsetB);
         hkVector4 vlA = A->m_linearVelStart;
@@ -104,7 +105,6 @@ void calcRhs(const ChainSolver* s, hkVector8* rhs)
         hkVector4 vB = B->m_angularVelStart;
         hkVector4 vA2 = A->m_angularVelStart;
         hkVector4 vB2 = B->m_angularVelStart;
-        hkVector8& r = rhs[i];
         const MotorInfo& motor = s->m_motors[i];
         for (int j = 0; j < 3; ++j)
         {
@@ -113,5 +113,7 @@ void calcRhs(const ChainSolver* s, hkVector8* rhs)
         }
         r.m_lin.w = 0.0f;
         r.m_ang.w = 0.0f;
+        linJ += 3;
+        angJ += 3;
     }
 }

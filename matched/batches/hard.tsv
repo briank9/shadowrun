@@ -590,3 +590,11 @@ hard_588	00b3a670	Havok::Mesh_WalkNeighborTriangles	359	95%+, x87 operand order:
 hard_589	00a69c80	hkConvexTransformShape::vf09	367	95%+, x87 operand order: see the Dec 23 lessons
 hard_590	00be1a40	Havok::Math_TransformFourVec3AddOffset	278	95%+, x87 operand order: see the Dec 23 lessons
 hard_591	00b58db0	Havok::hk_00b58db0	371	95%+, x87 operand order: see the Dec 23 lessons
+hard_592	00875820	sr::Grapple::vf16	4785	98.5%+, last registers or stack slots
+hard_593	006a7550	Math_TransformVecBlock	4708	98.5%+, last registers or stack slots
+hard_594	008e7790	sr::VTV::vf6F	2369	98.5%+, last registers or stack slots
+hard_595	00523600	std::bad_alloc::ctor_dtor	1943	98.5%+, last registers or stack slots
+hard_596	006c87f0	PixelStorm::AreaGlowRenderer::vf13	1790	98.5%+, last registers or stack slots
+hard_597	0095a9f0	Skeleton_UpdateBoneTransforms	1770	98.5%+, last registers or stack slots
+hard_598	0080f130	sr::Bot_TakeCover::vf3B	1760	98.5%+, last registers or stack slots
+hard_599	0043f410	Msg_ShowLiveSignInPrompt	1751	98.5%+, last registers or stack slots

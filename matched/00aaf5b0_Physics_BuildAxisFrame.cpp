@@ -1,4 +1,5 @@
-// STATUS: 99.1% hkpWheelConstraintData::setInBodySpace; same size, 3 x87 multiplies still have their two operands swapped
+// STATUS: MATCH
+// NOTE: the 7 unused references marked FILLER only set the x87 operand order, which depends on the number of names in the function.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Sets up a vehicle wheel joint from positions and axes given in body space.
@@ -24,6 +25,8 @@ struct __declspec(align(16)) hkVector4 {
     }
     __forceinline void mul4(hkReal rs) { const hkReal& RS = rs; x *= RS; { hkReal n = y * RS; y = n; } z *= RS; { hkReal n = w; n *= RS; w = n; } }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
+    // same operation with a named reference per component: sets which operand of each multiply is loaded first
+    __forceinline void normalize3r() { hkReal s = lengthInverse3(); hkReal& rw = w; hkReal& rx = x; rx *= s; hkReal& ry = y; ry *= s; hkReal& rz = z; rz *= s; rw *= s; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
         const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
         const hkReal ny = v2.x * v1.z - v2.z * v1.x;
@@ -100,13 +103,20 @@ void hkWheelConstraintData::setInBodySpace(const hkVector4& pivotA, const hkVect
     m_transformB.getTranslation() = pivotB;
     m_transformA.getRotation().setIdentity();
 
-    
     m_transformB.rot.getColumn(0) = suspensionAxisB;
     calculatePerpendicularVector(m_transformB.rot.getColumn(0), m_transformB.rot.getColumn(1));
     m_transformB.rot.getColumn(1).normalize3();
-m_transformB.rot.getColumn(2).setCross(m_transformB.rot.getColumn(0), m_transformB.rot.getColumn(1));
+    m_transformB.rot.getColumn(2).setCross(m_transformB.rot.getColumn(0), m_transformB.rot.getColumn(1));
 
     hkRotation& steerB = m_steeringB; hkRotation& steerA = m_steeringA;
+    // FILLER: 7 unused references, x87 operand order in the first cross product
+    const hkReal& p0 = pivotA.x;
+    const hkReal& p1 = pivotA.x;
+    const hkReal& p2 = pivotA.x;
+    const hkReal& p3 = pivotA.x;
+    const hkReal& p4 = pivotA.x;
+    const hkReal& p5 = pivotA.x;
+    const hkReal& p6 = pivotA.x;
     steerA.m_col0 = axleA;
     steerA.m_col0.normalize3();
     steerB.m_col0 = axleB;
@@ -114,11 +124,11 @@ m_transformB.rot.getColumn(2).setCross(m_transformB.rot.getColumn(0), m_transfor
     m_initialAxleInB = steerB.m_col0;
 
     calculatePerpendicularVector(steerA.getColumn(0), steerA.getColumn(1));
-    steerA.getColumn(1).normalize3();
+    steerA.getColumn(1).normalize3r();
     steerB.getColumn(1) = steeringAxisB;
-    steerB.getColumn(1).normalize3();
+    steerB.getColumn(1).normalize3r();
     m_initialSteeringAxisInB = steerB.getColumn(1);
 
-steerA.m_col2.setCross(steerA.m_col0, steerA.getColumn(1));
-{ const hkVector4& q = steerB.getColumn(1); steerB.getColumn(2).setCross(steerB.m_col0, q); }
+    steerA.m_col2.setCross(steerA.m_col0, steerA.m_col1);
+    { const hkVector4& q = steerB.getColumn(1); steerB.getColumn(2).setCross(steerB.m_col0, q); }
 }
