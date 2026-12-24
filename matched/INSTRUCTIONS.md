@@ -4061,3 +4061,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Load and `addsd` one row off in a compare -> `a + step < b`, not `b > a + step`; direction setup `Vec3 dir(target); dir -= pos; dir.y = 0;` (005e57d0).
 - `lea ecx,[ebx+4]; sub eax,ecx; sar; memmove_s` -> a real `std::vector::erase` (0093db00). Plain iterators and noalias on the find function (004cd660). Three 9-float arrays 4 bytes off -> one `float sh[3][9]` (0054d410).
 - OPEN, with a more correct but lower-scoring source each: 004ffb60 (the y formula in the file is wrong), 004ebc10 (items are 20 bytes, not 28), 0066a0a0; see matched/scratch/hard_mid2/notes.md.
+
+## LESSONS: hkSimdReal AS A STRUCT (Dec 24; 00b18550, 00b10260, 00c1cf20, 00ab92e0 -> 100%, no filler)
+- One x87 pair left that only moves around -> make `hkSimdReal` a struct instead of a typedef (or the other way round), or pass an unused parameter on to the inline helper; unused references alone did not fix it (00b18550, 00c1cf20, 00b10260).
+- `[eax+ecx]` against `[ecx+eax]` -> `int p2 = p1 + 1;` between two separate `if (...) break;` lines (00ab92e0).
+- `add edi,7` between two 16-bit reads -> `a = ...; commands += 7; b = commands[-2]...`; shape pointer loaded in another order than the key -> named `const hkpShape* shape` before `getContainer()` (00b15a80).
+- OPEN: 00c09730, 00bef750, 00b18ab0, 00b45780, 00c09dc0, 00bbe940, 00b15a80, see matched/scratch/hard_x87d/notes.md.

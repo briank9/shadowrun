@@ -1,4 +1,4 @@
-// STATUS: 96.6% left: x87 fld st(N)/fmul [mem] operand forms in split interps (y,z) and scale mul4; 0x23 add edi,7 placement; 0x29/0x53 byte-read register choice; terminal this-load order
+// STATUS: 97.6% left: x87 operand order in the split interpolations (y,z) and scale mul4 (y,z,w); byte-read register choice in 0x29 and 0x53; this-load order in terminal; one filler
 // DOES: [Physics] Follows a ray through the compact MOPP bounding tree of a collision mesh, cutting the ray at each split, and reports the triangles that the ray may hit.
 // NAME: hkpMoppLongRayVirtualMachine::queryRayOnTree (Havok name)
 // FLAGS: /O2 /Gy /GS-
@@ -12,8 +12,7 @@ struct __declspec(align(16)) hkVector4 {
     inline const float& operator()(int i) const { return (&x)[i]; }
     inline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     inline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, float rt) {
-        float t = float(rt);
-        float s = 1.0f - t;
+        const float t = rt; const float s = 1.0f - t;
         hkVector4& d = *this;
         d(0) = s * v0(0) + t * v1(0);
         d(1) = s * v0(1) + t * v1(1);
@@ -27,7 +26,7 @@ struct __declspec(align(16)) hkVector4 {
         x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w;
     }
     inline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
-    inline void mul4(float rs) { float s = J_(float(rs)); x *= s; y *= s; z *= s; w *= s; }
+    inline void mul4(float rs) { float s = rs; x *= s; y *= s; z *= s; w *= s; }
     inline void setMul4(float rs, const hkVector4& a) { float r = float(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
 };
 
@@ -165,7 +164,7 @@ void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* c
         switch (command) {
         case 0x13: {
             float rad = (query->m_radius(1) + query->m_radius(2)) * 2.0f;
-            rightMin = float(commands[2] * 2) - rad; { float q = Pad(Pad(Pad(Pad(leftMax * fromA)))); }
+            rightMin = float(commands[2] * 2) - rad; { float q = Pad(Pad(Pad(Pad(leftMax * fromA)))); } // FILLER: fixes the x87 operand order of the first interpolations
             leftMax = rad + float(commands[1] * 2);
             fromA = fQuery->m_point[0](1) + fQuery->m_point[0](2);
             toA = fQuery->m_point[1](1) + fQuery->m_point[1](2);
@@ -257,13 +256,13 @@ void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* c
             goto splitCommon;
         }
         case 0x23: case 0x24: case 0x25: {
-            commands += 7;
             axis = command - 0x23;
-            rightMin = float(commands[-5]) - query->m_radius(axis);
-            leftMax = float(commands[-6]) + query->m_radius(axis);
+            rightMin = float(commands[2]) - query->m_radius(axis);
+            leftMax = float(commands[1]) + query->m_radius(axis);
             fromA = fQuery->m_point[0](axis);
             toA = fQuery->m_point[1](axis);
-            leftOff = (commands[-4] << 8) + commands[-3];
+leftOff = (commands[3] << 8) + commands[4];
+            commands += 7;
             rightOff = (commands[-2] << 8) + commands[-1];
             goto splitCommon;
         }
@@ -505,9 +504,9 @@ void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* c
         case 0x48: case 0x49: case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f:
             offset = command - 0x30;
         terminal: {
-            const RayInput* in = m_input;
             unsigned int key = (query->m_primitiveOffset + offset) | (chunkId << 8);
-            const hkpShapeContainer* container = in->m_body->m_shape->getContainer();
+            const hkpShape* shape = m_input->m_body->m_shape;
+            const hkpShapeContainer* container = shape->getContainer();
             if (!m_input->m_input->m_filter->isCollisionEnabled(*m_input->m_input, m_input->m_p34, *m_input->m_body, *container, key).m_bool) {
                 return;
             }
