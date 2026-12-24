@@ -1,4 +1,4 @@
-// STATUS: 47.8% Resize in sister 0057e2d0 form, align(16) Elem80 with vdtor + vec ctor/dtor, count-cookie delete, correct vdtor vtable slot; left: copy loop IV/register choice, out-of-line delete[] on one path. A variant with the WRONG vtable slot scores 62.0% by alignment luck (not installed).
+// STATUS: MATCH
 // DOES: [Physics] Constructor of the group ray caster: runs the base constructor, sizes the array of casters to the count the base set up and makes every element point back to this object.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -13,12 +13,12 @@ struct Sub60 {
 };
 
 struct GroupRayCaster;
+struct Part { Sub60 sub; int i60; __forceinline Part& operator=(const Part& o) { sub = o.sub; i60 = o.i60; return *this; } };
 
 struct __declspec(align(16)) Elem80 {
     float f04;                 // 0x04
     char pad08[0x08];
-    Sub60 sub;                 // 0x10
-    int i60;                   // 0x60
+    Part part;                 // 0x10, int at 0x60
     char pad64[0x0c];
     GroupRayCaster* owner;     // 0x70
     char pad74[0x0c];
@@ -28,8 +28,7 @@ struct __declspec(align(16)) Elem80 {
     virtual ~Elem80();         // 0x60b920
     Elem80& operator=(const Elem80& o) {
         f04 = o.f04;
-        sub = o.sub;
-        i60 = o.i60;
+        part = o.part;
         owner = o.owner;
         return *this;
     }
@@ -48,17 +47,19 @@ __forceinline void DeleteElems2(Elem80* p) {
     }
 }
 
+template<class T> inline T Min(T a, T b) { return a < b ? a : b; }
 struct Array80 {
     Elem80* data;
     int capacity;
     Array80() : data(0), capacity(0) {}
     ~Array80() { DeleteElems(data); }
+    Elem80& operator[](int i) { return data[i]; }
     __forceinline void Resize(int n) {
         if (n == capacity) return;
         if (n > 0) {
             Elem80* nd = new (g_allocDesc) Elem80[n];
             if (data) {
-                int c = n < capacity ? n : capacity;
+                int c = Min(n, capacity);
                 while (c) { --c; nd[c] = data[c]; }
                 DeleteElems(data);
             }
@@ -87,6 +88,6 @@ struct GroupRayCaster : Base_60d640 {
 GroupRayCaster::GroupRayCaster(int a1) : Base_60d640(a1) {
     arr.Resize(count);
     for (int i = 0; i < count; ++i) {
-        arr.data[i].owner = this;
+        arr[i].owner = this;
     }
 }

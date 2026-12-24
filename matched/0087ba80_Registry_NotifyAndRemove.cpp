@@ -1,9 +1,68 @@
-// STATUS: 60.2% one extra mov left (entry pointer loaded a second time before the notify call, 266 against 262 bytes); owner now spilled as in the original
+// STATUS: MATCH
 // DOES: [Core] Finds the registry entry whose handle resolves to the given object, notifies the owner with the entry's argument, removes and frees the entry, then removes the object by handle id.
-struct Obj {
-  void ClearFourFields();
-};
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <list>
+#include <new>
+#include <new>
 
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
+struct Obj;
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag; unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+template<class T> struct Ref {
+  T* p;
+  Ref(T* x) : p(x) {}
+  T* operator->() const { return p; }
+  bool operator==(const Ref& o) const { return p == o.p; }
+};
+template<class T> __forceinline Obj* ResolveItem(const Ref<T>& v) {
+  volatile HandleEntry* q = &g_HandleTable[v->h & 0xffff];
+  Obj* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
+  const unsigned& hh = v.p->h; ((volatile HandleEntry&)e).obj = o; *(volatile unsigned*)&e.tag = t;
+  unsigned __int64 a = *(unsigned __int64*)&e >> 32; unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+struct Item { unsigned h; int v; };
+struct Obj { void ClearFourFields(); };
 struct Owner {
   virtual void s000();
   virtual void s001();
@@ -189,55 +248,13 @@ struct Owner {
   virtual void Notify(int a);   // +0x2d4
 };
 
-struct HandleEntry { void* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
 
-// NOTE: Tn and the empty barrier tests emit no code; the entry pointer is read again as volatile so that the owner is kept on the stack, as in the original.
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> __forceinline T Tn(T x) { return x ? x : x; }
-__forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
-  void* o = p->obj; unsigned t = p->tag;
-  HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 b = hh; unsigned __int64 a = e.tag; if (a == b) return e.obj;
-  return 0;
-}
-__forceinline void ResolveTo(Owner*& out, HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) { out = (Owner*)e.obj; return; }
-  out = 0;
-}
-struct Entry {
-  unsigned h;   // +0
-  int arg;      // +4
-};
-
-struct Node {
-  Node* next;
-  Node* prev;
-  Entry* val;   // +8
-};
-
-struct EntryList {
-  int alloc;    // +0xd8
-  Node* head;   // +0xdc
-  void RemoveByKey(Entry** key);
-};
-
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-extern void* g_heap;
-
-typedef void (__thiscall* NotifyFn)(void*, int);
-
+typedef std::list<Ref<Item>, GameAlloc<Ref<Item> > > ItemList;
 struct Registry {
   char pad_0[0x38];
-  unsigned h;         // +0x38
+  unsigned h38;
   char pad_3c[0xd8 - 0x3c];
-  EntryList list;     // +0xd8
+  ItemList list;
   void RemoveByHandleId(Obj* p);
   void NotifyAndRemove(Obj* p);
 };
@@ -246,10 +263,15 @@ struct Registry {
 void Registry::NotifyAndRemove(Obj* p)
 {
   p->ClearFourFields();
-  Owner* owner; ResolveTo(owner, &g_HandleTable[h & 0xffff], h);
-  for (Node* n = list.head->next; n != list.head; n = n->next) {
-    Entry* e = n->val; volatile HandleEntry v; volatile HandleEntry* q = &g_HandleTable[e->h & 0xffff]; void* ob = q->obj; unsigned t = q->tag; v.obj = ob; unsigned hh = e->h; unsigned* c = *(unsigned* volatile*)&e; v.tag = t;
-    unsigned __int64 a = v.tag; unsigned __int64 b = hh; Obj* f; if (a == b) f = (Obj*)v.obj; else f = 0; if (f == p) { if (n) _ReadWriteBarrier(); else _ReadWriteBarrier(); owner->Notify((int)c[1]); list.RemoveByKey(&e); Mem_FreeOrRelease(e, g_heap); break; }
+  Owner* owner = (Owner*)Resolve(&g_HandleTable[h38 & 0xffff], h38);
+  for (ItemList::iterator i = list.begin(); i != list.end(); ++i) {
+    Ref<Item> v = *i;
+    if (ResolveItem(v) == p) {
+      owner->Notify(v->v);
+      list.remove(v);
+      Mem_FreeOrRelease(v.p, DAT_011e86d8);
+      break;
+    }
   }
   RemoveByHandleId(p);
 }

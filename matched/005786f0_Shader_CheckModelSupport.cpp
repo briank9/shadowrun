@@ -1,4 +1,4 @@
-// STATUS: 56.0% vs part matches (unsigned + byte-pointer reads); ps major compares still mov eax,ebx;shr eax,8;cmp al where orig has cmp bh,N (only the first byte-accessed value per function seems to get the high-byte form)
+// STATUS: MATCH
 // DOES: [Rendering] Checks every pass of an effect technique: true only if its vertex and pixel shader versions are supported by the graphics card.
 // Shader_CheckModelSupport: walk every pass of an effect technique and check that its shader versions fit the
 // configured vertex/pixel shader models and the device's profiles.
@@ -94,9 +94,11 @@ struct Device {
     virtual const char* GetPSProfile(int a);
 };
 extern Device* g_device;
-union Ver { unsigned d; struct { unsigned char lo, hi; } b; };
-#define HI(w) (w.b.hi)
-#define LO(w) (w.b.lo)
+// the version is kept in memory and read byte by byte: [1] major, [0] minor
+#define VsMajor(v) (((unsigned char*)&(v))[1])
+#define VsMinor(v) (((unsigned char*)&(v))[0])
+__forceinline unsigned char PsMajor(const unsigned& v){return (unsigned char)((unsigned short)v>>8);}
+__forceinline unsigned char PsMinor(const unsigned& v){return (unsigned char)v;}
 
 // FUNCTION: 005786f0
 bool Shader_CheckModelSupport(Effect* effect, void* tech)
@@ -113,34 +115,53 @@ bool Shader_CheckModelSupport(Effect* effect, void* tech)
         unsigned ps = (unsigned short)D3DXGetShaderVersion(pd.ps);
         switch (vsModel) {
         case 0:
-            if (((unsigned char*)&vs)[1] > 1) return false; if (((unsigned char*)&vs)[1] == 1) { if (((unsigned char*)&vs)[0] > 1) return false; }
+            if (VsMajor(vs) > 1) return false;
+            if (VsMajor(vs) == 1) { if (VsMinor(vs) > 1) return false; }
             break;
         case 1:
-            if (((unsigned char*)&vs)[1] > 2) return false; if (((unsigned char*)&vs)[1] == 2) { if (((unsigned char*)&vs)[0] > 0) return false; }
+            if (VsMajor(vs) > 2) return false;
+            if (VsMajor(vs) == 2) { if (VsMinor(vs) > 0) return false; }
             break;
         case 2:
-            if (((unsigned char*)&vs)[1] > 3) return false; if (((unsigned char*)&vs)[1] == 3) { if (((unsigned char*)&vs)[0] > 0) return false; }
+            if (VsMajor(vs) > 3) return false;
+            if (VsMajor(vs) == 3) { if (VsMinor(vs) > 0) return false; }
             break;
         }
         switch (psModel) {
         case 4:
-            if (((unsigned char*)&ps)[1] > 3) return false; if (((unsigned char*)&ps)[1] == 3) { if (((unsigned char*)&ps)[0] > 0) return false; }
+            {
+                unsigned char major = PsMajor(ps);
+                if (major > 3) return false;
+                if (major == 3) { if (PsMinor(ps) > 0) return false; }
+            }
             break;
         case 2:
         case 3:
-            if (((unsigned char*)&ps)[1] > 2) return false; if (((unsigned char*)&ps)[1] == 2) { if (((unsigned char*)&ps)[0] > 1) return false; }
+            {
+                unsigned char major = PsMajor(ps);
+                if (major > 2) return false;
+                if (major == 2) { if (PsMinor(ps) > 1) return false; }
+            }
             break;
         case 1:
-            if (((unsigned char*)&ps)[1] > 2) return false; if (((unsigned char*)&ps)[1] == 2) { if (((unsigned char*)&ps)[0] > 0) return false; }
+            {
+                unsigned char major = PsMajor(ps);
+                if (major > 2) return false;
+                if (major == 2) { if (PsMinor(ps) > 0) return false; }
+            }
             break;
         case 0:
-            if (((unsigned char*)&ps)[1] > 1) return false; if (((unsigned char*)&ps)[1] == 1) { if (((unsigned char*)&ps)[0] > 1) return false; }
+            {
+                unsigned char major = PsMajor(ps);
+                if (major > 1) return false;
+                if (major == 1) { if (PsMinor(ps) > 1) return false; }
+            }
             break;
         }
         const char* vp = g_device->GetVSProfile(0);
         const char* pp = g_device->GetPSProfile(0);
-        if (vp && (int)((unsigned char*)&vs)[1] > vp[3] - '0') return false;
-        if (pp && (int)((unsigned char*)&ps)[1] > pp[3] - '0') return false;
+        if (vp && (int)VsMajor(vs) > vp[3] - '0') return false;
+        if (pp && (int)PsMajor(ps) > pp[3] - '0') return false;
     }
     return true;
 }
