@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Creates a curve that always has the same value, by class number.
+// NAME: PixelStorm::ConstantCurve::Create
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_01941a28;

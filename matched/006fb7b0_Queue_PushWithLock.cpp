@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Notes a HUD picture whose texture is still to be loaded.
+// NAME: HudRenderer::AddPendingPicture
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

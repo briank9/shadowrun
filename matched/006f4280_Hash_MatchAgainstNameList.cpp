@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Dedicated server: prints in the server console that a known player has joined or left and brings the server list up to date.
+// NAME: sr::DSManager::OnPlayerJoinedOrLeft
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned);
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);

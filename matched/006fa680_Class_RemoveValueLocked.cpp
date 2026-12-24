@@ -2,6 +2,8 @@
 // FUNCTION: 006fa680
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [HUD] Takes a picture that is destroyed off the list of HUD pictures whose texture is still to be loaded.
+// NAME: HudRenderer::RemovePendingPicture
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

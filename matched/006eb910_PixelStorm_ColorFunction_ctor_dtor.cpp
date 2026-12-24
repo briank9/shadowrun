@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys a colour that changes over time, with its four curves and its table.
+// NAME: PixelStorm::ColorFunction::~ColorFunction
 namespace PixelStorm {
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

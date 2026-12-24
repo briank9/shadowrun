@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf7; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Part of sorting the list of screen resolutions: moves an entry to a place further ahead.
+// NAME: Resolutions_Rotate
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

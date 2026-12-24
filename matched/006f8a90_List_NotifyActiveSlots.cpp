@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows a message in the HUD of all players.
+// NAME: HudRenderer::AddMessage
 struct Obj {
     void notify(int, int, int, double);
 };

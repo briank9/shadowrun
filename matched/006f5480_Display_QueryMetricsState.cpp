@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Resets the video settings: either the advanced ones to the best quality, or all of them to values that fit the computer.
+// NAME: VideoSettings::Reset
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 
 extern int g_110128c;

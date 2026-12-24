@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006e8740
+// DOES: [Particles] Loads the settings of a shift of particles away from their path.
+// NAME: PixelStorm::Offset::Load
 extern int g_table;
 struct Finder { int Find(int key, int table); };
 struct Stream;

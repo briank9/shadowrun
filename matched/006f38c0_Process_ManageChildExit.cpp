@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Dedicated server: once its entry in the server list is made, prints this in the server console and goes on to wait for players or to the match.
+// NAME: sr::DSManager::FinishAdvertising
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);

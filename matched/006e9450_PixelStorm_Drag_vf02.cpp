@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of a movement in which the air slows particles down or carries them along.
+// NAME: PixelStorm::Drag::Save
 struct Stream;
 struct SerCtx {
     int pad_0[3];

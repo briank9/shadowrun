@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a movement in which the air slows particles down or carries them along.
+// NAME: PixelStorm::Drag::Load
 extern int DAT_019427b8;
 extern int DAT_01941a54;
 struct Stream;

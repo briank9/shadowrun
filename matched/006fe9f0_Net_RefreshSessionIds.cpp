@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Per-frame update of all lights: moving lights go on, and projectors find out in which map sector they are.
+// NAME: sr::srLightManager::UpdateLights
 struct Vec3 { float x, y, z; };
 
 struct TreeNode { bool IsAncestorOf(void* other); };   // 0x488ca0

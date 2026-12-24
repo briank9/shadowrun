@@ -1,5 +1,6 @@
 // FUNCTION: 0x006eb800
-// NAME: FUN_006eb800
+// DOES: [Effects] Returns the curve of one part of a colour that changes over time: red, green, blue or opacity.
+// NAME: PixelStorm::ColorFunction::GetChannel
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
 extern "C" int __cdecl AssertCheck(const char* msg);

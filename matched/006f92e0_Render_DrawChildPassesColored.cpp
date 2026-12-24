@@ -1,4 +1,6 @@
 // STATUS: MATCH (Pack as ONE expression + color packed into a named local before the pos store fixed the vertex-1 x87 fld st(0); fmul [mem] scheduling)
+// DOES: [HUD] Draws a picture or a coloured area of the HUD with four corners.
+// NAME: HudRenderer::DrawQuad
 // Render_DrawChildPassesColored
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

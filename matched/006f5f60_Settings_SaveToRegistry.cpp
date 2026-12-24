@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Saves the video settings in the Windows registry.
+// NAME: VideoSettings::SaveToRegistry
 struct RegKey {
     int d[7];
     RegKey(const char* path, unsigned hive, int create, int flags);   // 0x674140

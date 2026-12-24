@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the HUD of a player in the version that fits the screen and the controls.
+// NAME: HudRenderer::LoadWindow
 // Connect::ParamErrorBase::ctor_dtor (0x6f9e40): loads a table object from the given resource, picks an entry
 // (slot 0 when the global flag is set, else by threshold), releases the table, then loads the entry's resource
 // (reopening it once if the first open is empty) and returns the created object.

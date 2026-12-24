@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of the way particles move.
+// NAME: PixelStorm::Physics::Load
 extern int DAT_01942bc8;
 extern int DAT_01941a54;
 struct Stream {

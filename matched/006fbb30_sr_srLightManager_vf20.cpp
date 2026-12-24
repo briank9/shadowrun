@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds a surroundings picture for reflections, or a copy of it, to the level.
+// NAME: sr::srLightManager::AddEnvMapOrCopy
 namespace sr {
 struct Light {
     void CopyFrom(Light* other);

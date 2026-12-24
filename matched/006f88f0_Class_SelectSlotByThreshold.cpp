@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Chooses which version of a HUD part fits the screen width and the use of mouse or controller; takes the next one when it is missing.
+// NAME: HudRenderer::ChooseVariant
 // FILLER: J_(x) = x ? x : x emits no code (argument register); the count is read through volatile so that it is kept in a stack slot
 template<class T> inline T Tn(T x){ return x ? x : x; }
 typedef unsigned __int64 Handle8;

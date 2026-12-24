@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Dedicated server: picks the next map in the map order that has room for all players.
+// NAME: sr::DSManager::SelectNextMap
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates empty settings of a movement in which particles speed up in a direction, by class number.
+// NAME: PixelStorm::Accelerated::Create
 extern "C" char Ent70_vftable[];
 extern int g_ent70_arg;
 extern "C" void* __cdecl Ent70_Alloc(unsigned int size, int tag);

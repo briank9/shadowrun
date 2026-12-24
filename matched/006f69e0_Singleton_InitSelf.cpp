@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the video settings: standard values first, then the saved ones.
+// NAME: VideoSettings::VideoSettings
 struct Vector {
     int reserved;
     int* first;

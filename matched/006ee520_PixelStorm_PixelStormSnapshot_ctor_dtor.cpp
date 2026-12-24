@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys the store with the drawing data of the effects.
+// NAME: PixelStorm::PixelStormSnapshot::~PixelStormSnapshot
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                          // 0x011e86e0
 extern void* DAT_011e86d8;

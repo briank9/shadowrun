@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves a curve that is made from two values.
+// NAME: PixelStorm::BinaryCurve::Save
 namespace PixelStorm {
 
 struct Hdr {

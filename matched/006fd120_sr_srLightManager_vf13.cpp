@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds a given light, or a copy of it, to the level; some are turned into the light class of the game first.
+// NAME: sr::srLightManager::AddLightOrCopy
 namespace sr {
 struct Type { bool IsA(int); };
 extern int g_type;

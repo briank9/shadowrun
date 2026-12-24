@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Finds the piece of a curve that belongs to a moment.
+// NAME: PixelStorm::KeyedCurve::FindKey
 struct Key {
     float t;
     float a;

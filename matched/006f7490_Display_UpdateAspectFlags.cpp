@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes over the size of the window after a change of the picture and passes the quality settings on to the renderer.
+// NAME: VideoSettings::OnDisplayChanged
 #include <math.h>
 #pragma intrinsic(fabs)
 #include <intrin.h>

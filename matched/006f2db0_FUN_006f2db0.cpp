@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Changes the size of the list of dedicated servers.
+// NAME: DedicatedServerInfoArray_Resize_006f2db0
 // FUNCTION: 0x006f2db0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

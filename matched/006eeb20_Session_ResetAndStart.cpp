@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks LIVE for the next entries of the list of dedicated servers.
+// NAME: sr::DSManager::RequestServerEntries
 #include <string.h>
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

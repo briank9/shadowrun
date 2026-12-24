@@ -1,5 +1,7 @@
 // STATUS: MATCH (ResizeKeep body wrapped in if (n != capacity) instead of early return)
 // FLAGS: /O2 /Gy
+// DOES: [Core] Sets the number of entries in a list of decimal numbers and makes room for them.
+// NAME: FloatArray_SetCount_006ee170
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern AllocDesc g_allocDesc2;                        // 0x01279918

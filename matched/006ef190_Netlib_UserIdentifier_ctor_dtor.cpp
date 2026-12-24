@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the map order of a dedicated server and prints its name, players, message of the day and maps in the server console.
+// NAME: sr::DSManager::PrintServerInfo
 // Unpack the one-based entry IDs and print the selected entry or the full list.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

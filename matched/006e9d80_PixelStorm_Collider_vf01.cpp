@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a movement in which particles hit walls and objects.
+// NAME: PixelStorm::Collider::Load
 extern int DAT_019427c0;
 extern int DAT_01941a54;
 

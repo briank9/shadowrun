@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of a movement in which particles hit walls and objects.
+// NAME: PixelStorm::Collider::Collider
 namespace PixelStorm {
 struct Ballistic {
     virtual void Update();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Releases the HUD of all players.
+// NAME: HudRenderer::ReleaseWindows
 struct Obj {
   virtual void v0();
   virtual void v1();

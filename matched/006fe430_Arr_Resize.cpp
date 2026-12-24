@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the size of a list of 72-byte entries without keeping what was in it.
+// NAME: Array72_Allocate_006fe430
 // FUNCTION: 006fe430
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

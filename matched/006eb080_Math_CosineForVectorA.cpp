@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Returns a smooth random value from several layers of noise, for irregular particles.
+// NAME: PixelStorm::Physics::GetNoise
 #include <math.h>
 
 extern float g_noiseTable[];

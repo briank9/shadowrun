@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr6; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Reads a list of 12-byte entries, such as the points of a curve, from a stream.
+// NAME: Array12_Read_006ec8f0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

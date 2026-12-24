@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Lights] Takes a light out of the list at +0x310 of the light manager, chosen by its kind and marks.
+// NAME: sr::srLightManager::RemoveConditionalLight
 struct IdxList2 {
   char pad0[0x310];
   int count;

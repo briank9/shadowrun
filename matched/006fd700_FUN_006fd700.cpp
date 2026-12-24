@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Lights] Probably: sets the first light of the level to a fixed colour.
+// NAME: sr::srLightManager::SetFirstLightColor
 extern int g_unlisted_1942c1c;
 extern const float g_unlisted_f42bb0;
 extern const float g_unlisted_f0b038;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the dedicated server out of the server list of LIVE.
+// NAME: sr::DSManager::StopAdvertising
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

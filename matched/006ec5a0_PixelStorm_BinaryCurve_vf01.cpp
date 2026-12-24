@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads a curve that is made from two values.
+// NAME: PixelStorm::BinaryCurve::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

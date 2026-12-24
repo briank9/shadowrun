@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Shrinks a rectangle to a given ratio of width to height and keeps it in the middle.
+// NAME: Rect_FitAspect
 #include <math.h>
 
 struct Rect {

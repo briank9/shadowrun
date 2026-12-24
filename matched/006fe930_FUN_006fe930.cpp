@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Lights] Takes a surroundings picture for reflections out of the list of the light manager.
+// NAME: sr::srLightManager::RemoveEnvMapFromList
 struct IdxList3 {
   char pad0[0x320];
   int count;

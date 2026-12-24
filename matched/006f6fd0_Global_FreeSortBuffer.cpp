@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Saves the video settings at the end of the game and destroys them.
+// NAME: VideoSettings_SaveAndDestroy
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 struct Vector {

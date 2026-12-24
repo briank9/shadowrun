@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Empties the store with the drawing data of the effects for the next frame and enlarges it when it was too small.
+// NAME: PixelStorm::PixelStormSnapshot::Reset
 // PixelStormSnapshot::vf01: base reset, then clear a Vec<float> and reserve 2*n+2 entries.
 struct AllocDesc { int x; };
 extern AllocDesc g_floatDesc;                         // 0x01279918

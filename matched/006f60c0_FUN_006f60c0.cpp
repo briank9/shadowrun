@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Saves the video settings, passes them on to the renderer and has the window changed when needed.
+// NAME: VideoSettings::SaveAndApply
 #include <math.h>
 #pragma intrinsic(fabs)
 #include <intrin.h>

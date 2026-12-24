@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Adds the HUD of a further player, gives it its part of the screen and has its fonts loaded.
+// NAME: HudRenderer::AddWindow
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

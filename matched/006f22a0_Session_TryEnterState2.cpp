@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Waits for a user who is signed in to LIVE and then starts the LIVE service for dedicated servers.
+// NAME: sr::DSManager::StartService
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);

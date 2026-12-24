@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of the way particles move.
+// NAME: PixelStorm::Physics::Physics
 struct Obj {
     char pad_0[0x40];
     int f40;

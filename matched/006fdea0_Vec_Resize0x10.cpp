@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Makes a list of 16-byte entries longer when an index lies behind its end.
+// NAME: Array16_GrowTo_006fdea0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

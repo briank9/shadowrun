@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a movement with speeding up and air resistance.
+// NAME: PixelStorm::Ballistic::Load
 extern int DAT_019427c4;
 extern int DAT_01941a54;
 struct Stream;

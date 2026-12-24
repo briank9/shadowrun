@@ -1,4 +1,6 @@
 // STATUS: MATCH (loop keeps the key array base in `unsigned k = (unsigned)keys`, assigned AFTER reading keys[i].t / keys[i+1].t: the integer-typed copy is not CSEd with &keys[i], giving mov edi,edx + late lea ecx,[edi+ebp])
+// DOES: [Effects] Stretches the values of a curve made of straight pieces by a factor and shifts them.
+// NAME: PixelStorm::KeyedCurve::ScaleAndOffset
 struct KeyEntry {
     float t;
     float slope;

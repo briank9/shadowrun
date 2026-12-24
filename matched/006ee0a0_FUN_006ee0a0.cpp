@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of a list of decimal numbers and keeps only as many as asked for.
+// NAME: FloatArray_ResizeKeep_006ee0a0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern AllocDesc g_desc1279918;                   // 0x01279918

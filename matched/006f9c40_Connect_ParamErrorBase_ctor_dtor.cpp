@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads a part of the HUD, such as the screen effect of a magic or tech, in the version that fits the screen and the controls.
+// NAME: HudRenderer::LoadElement
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_mem_tag_0x11e86d8;   // DAT_011e86d8
 struct StrBuf {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns an unused piece of drawing work for the HUD, or a new one when all are in use.
+// NAME: HudRenderer::AcquireItem
 // Pool::Acquire: lock; if the free vector is non-empty pop its back, else new T (0xa0 bytes).
 namespace std {
 class exception {

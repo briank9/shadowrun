@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets all video settings to standard values that fit the monitor.
+// NAME: VideoSettings::SetDefaults
 #include <math.h>
 #pragma intrinsic(fabs)
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int nIndex);

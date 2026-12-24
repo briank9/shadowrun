@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Dedicated server: tells whether a player is banned and prints it in the server console.
+// NAME: sr::DSManager::IsPlayerBanned
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned);
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);

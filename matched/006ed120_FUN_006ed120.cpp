@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Takes a point out of a curve made of straight pieces and joins its neighbours.
+// NAME: PixelStorm::KeyedCurve::RemoveKey
 #include <new>
 struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc;                                        // 0x11e86e0

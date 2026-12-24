@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Prints the data of all dedicated servers in the list in the server console.
+// NAME: sr::DSManager::PrintAllServers
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);

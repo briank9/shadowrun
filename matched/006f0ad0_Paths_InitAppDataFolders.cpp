@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Dedicated server: writes a DedicatedServer.ini with standard settings and the list of maps.
+// NAME: sr::DSManager::WriteDefaultConfig
 extern "C" {
 __declspec(dllimport) long __stdcall SHGetFolderPathW(void*, int, void*, unsigned, wchar_t*);
 __declspec(dllimport) int __stdcall CreateDirectoryW(const wchar_t*, void*);

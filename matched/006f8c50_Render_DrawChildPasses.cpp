@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a ring on the screen, such as the one of the crosshair.
+// NAME: HudRenderer::DrawRing
 // Render_DrawChildPasses
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

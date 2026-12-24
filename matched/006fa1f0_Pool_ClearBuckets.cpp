@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Releases the HUD of all players and drops all collected drawing work.
+// NAME: HudRenderer::Clear
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

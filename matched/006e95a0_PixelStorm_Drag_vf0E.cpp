@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Moves a particle that is slowed down, or carried along, until it is as fast as the air around it.
+// NAME: PixelStorm::Drag::MoveParticle
 namespace PixelStorm {
 struct Vec3 {
     float x, y, z;

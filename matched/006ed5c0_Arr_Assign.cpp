@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a list of 12-byte entries.
+// NAME: Array12_CopyFrom_006ed5c0
 // FUNCTION: 006ed5c0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

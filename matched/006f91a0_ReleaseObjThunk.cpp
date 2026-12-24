@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Destroys a piece of drawing work of the HUD.
+// NAME: HudDrawItem::~HudDrawItem
 // Non-virtual dtor: TableRef members at +0x80/+0x84, refcounted string at +0x88 (inline release).
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00775290)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 8-byte records.
+// NAME: Record8_CopyRange_006f56e0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

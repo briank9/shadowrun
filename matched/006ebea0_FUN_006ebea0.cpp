@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Works out a single part of a colour that changes over time and leaves the other parts at zero.
+// NAME: PixelStorm::ColorFunction::EvaluateChannel
 extern "C" int __cdecl AssertFail_4811e0(const char* msg); // 0x4811e0
 extern "C" const char g_assertMsg_f41b60[];
 

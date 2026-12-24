@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads the video settings from the Windows registry; picks fitting ones when there are none.
+// NAME: VideoSettings::LoadFromRegistry
 struct RegKey {
     void* handle;
     int error;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Rendering] Destroys the video settings and frees their memory when asked to.
+// NAME: VideoSettings::DeletingDestructor
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern int g_sbInUse;

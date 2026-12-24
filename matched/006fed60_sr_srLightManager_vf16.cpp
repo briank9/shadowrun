@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Finds a light by its name.
+// NAME: sr::srLightManager::FindLightByName
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct WString {

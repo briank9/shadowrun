@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Destroys the renderer of the HUD.
+// NAME: HudRenderer::~HudRenderer
 struct CRITSEC_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITSEC_* cs);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();   // 0x466680

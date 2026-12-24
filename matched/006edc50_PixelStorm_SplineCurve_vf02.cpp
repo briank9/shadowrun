@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves a smooth curve with four factors.
+// NAME: PixelStorm::SplineCurve::Save
 namespace PixelStorm {
 struct Stream {
     virtual void v0();

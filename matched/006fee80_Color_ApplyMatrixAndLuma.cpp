@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Works out the colour and brightness of the surrounding light from one direction.
+// NAME: SphericalHarmonics_Evaluate
 template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 struct Vec3 { float x,y,z; };
 struct __declspec(align(16)) Vec4 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the texture of a light map page, or when asked a substitute if it has none.
+// NAME: sr::srLightManager::GetLightmapTexture
 struct Sub {
     int Resolve();
 };

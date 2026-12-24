@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Corrects video settings that are not allowed: brightness, resolution and smoothing of edges.
+// NAME: VideoSettings::Validate
 struct Pair { int a, b; };
 struct Anim {
     char pad[0x24];

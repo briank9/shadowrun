@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks LIVE for a new list of dedicated servers, at most every 30 seconds or at once when forced.
+// NAME: sr::DSManager::RefreshServerList
 // Console stats refresh (sister of 006f3010 Console::Shutdown): rate-limited to every 30 s (force resets the
 // timer and drops the line array), then under the lock issues Ordinal_5234 with 12 property ids and reallocates
 // the result buffer.

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Sets the number of players on the screen and gives each HUD its part of the screen.
+// NAME: HudRenderer::SetPlayerCount
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

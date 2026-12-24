@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the size of a list of 108-byte entries without keeping what was in it.
+// NAME: Array108_Allocate_006fe510
 // FUNCTION: 006fe510
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

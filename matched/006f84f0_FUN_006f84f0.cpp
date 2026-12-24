@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 0059a7c0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves 4-byte values towards the end, last one first.
+// NAME: Dwords_CopyBackward_006f84f0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

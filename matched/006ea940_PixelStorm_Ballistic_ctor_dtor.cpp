@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of a movement with speeding up and air resistance.
+// NAME: PixelStorm::Ballistic::Ballistic
 namespace PixelStorm {
 struct BallisticBase {
     virtual void f0() throw();

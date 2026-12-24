@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Opens the package with the HUD files that fit the screen width and the use of mouse or controller.
+// NAME: HudRenderer::OpenPackage
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

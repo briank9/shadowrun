@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the video settings with the lists of screen resolutions.
+// NAME: VideoSettings::~VideoSettings
 extern void* g_heap;                                   // DAT_011e86d8
 extern int g_flag1942c14;                              // DAT_01942c14
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

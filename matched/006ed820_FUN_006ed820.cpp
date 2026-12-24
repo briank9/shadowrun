@@ -1,5 +1,7 @@
 // STATUS: MATCH (Base_6ed820 operator= no-op eliminates p0/p1 copy before Array<P3> at +0x8)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Probably: copies the points of one curve to another curve.
+// NAME: PixelStorm::KeyedCurve::CopyFrom
 // FUNCTION: 006ed820
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

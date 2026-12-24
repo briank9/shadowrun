@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Enters a light into the table of the map sectors that it reaches, for each light map page with a shadow mask of it.
+// NAME: sr::srLightManager::EnterLightIntoPages
 // sr::srLightManager::vf2E: __thiscall, one arg (ret 4). Resolves the handle at +0xd0 through the handle table;
 // if valid, walks its 0..count-1 indices, and for each indexed value found in the argument copies it into the scene.
 struct Indexed { int pad_0; int value; };

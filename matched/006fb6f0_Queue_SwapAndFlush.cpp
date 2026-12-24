@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // scoped CS lock, flip volatile buffer index, push all ints of vector<int,GameAlloc>, then if(!empty()) clear() (real VS2005 <vector>)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Changes over to the other of the two lists of HUD drawing work and frees the pieces that were drawn already.
+// NAME: HudRenderer::SwapLists
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

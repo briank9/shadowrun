@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Dedicated server: writes the names of all maps and match types into MapList.ini, as help for whoever sets up the server.
+// NAME: sr::DSManager::WriteMapList
 extern "C" {
 __declspec(dllimport) long __stdcall SHGetFolderPathW(void*, int, void*, unsigned, wchar_t*);
 __declspec(dllimport) int __stdcall CreateDirectoryW(const wchar_t*, void*);

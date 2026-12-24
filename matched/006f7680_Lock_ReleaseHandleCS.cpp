@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Closes the package with the HUD files for the present resolution.
+// NAME: HudRenderer::ClosePackage
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

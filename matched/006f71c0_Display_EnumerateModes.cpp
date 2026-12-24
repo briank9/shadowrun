@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Makes the list of screen resolutions that the graphics card and monitor can show, sorted and without doubles.
+// NAME: VideoSettings::ListResolutions
 #define _SECURE_SCL 0
 #include <vector>
 #include <algorithm>

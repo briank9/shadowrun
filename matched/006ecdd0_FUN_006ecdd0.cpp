@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Puts a new point into a curve made of straight pieces without changing its shape.
+// NAME: PixelStorm::KeyedCurve::InsertKey
 #include <math.h>
 
 struct AllocDesc { int x; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of a movement in which particles speed up in a direction.
+// NAME: PixelStorm::Accelerated::Save
 namespace PixelStorm {
 
 struct Hdr {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the data of one dedicated server.
+// NAME: sr::DedicatedServerInfo::~DedicatedServerInfo
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

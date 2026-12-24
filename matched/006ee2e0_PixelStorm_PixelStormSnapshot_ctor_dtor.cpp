@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Effects] Creates the store that collects everything to be drawn for the effects of one frame.
+// NAME: PixelStorm::PixelStormSnapshot::PixelStormSnapshot
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

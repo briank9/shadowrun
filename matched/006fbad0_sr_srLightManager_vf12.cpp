@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates a light of a given kind and adds it to the level.
+// NAME: sr::srLightManager::CreateAndAddLight
 namespace sr {
 struct srLightManager {
     virtual void v0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Dedicated server: reads its settings from DedicatedServer.ini, such as name, password, number of players, message of the day, banned players and map order.
+// NAME: sr::DSManager::LoadConfig
 #include <new>
 #include <wchar.h>
 #include <string.h>

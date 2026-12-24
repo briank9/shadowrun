@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Gives a new particle its random number, its starting value and the time that it lives.
+// NAME: PixelStorm::Physics::InitParticle
 extern const float g_randScale;   // 0x126e4b8
 int __cdecl Rand_NextWord(void);
 

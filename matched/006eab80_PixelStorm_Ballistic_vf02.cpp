@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of a movement with speeding up and air resistance.
+// NAME: PixelStorm::Ballistic::Save
 namespace PixelStorm {
 struct Context { int reserved[3], depth; };
 struct Base {

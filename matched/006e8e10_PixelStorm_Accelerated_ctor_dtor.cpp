@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of a movement in which particles speed up in a direction.
+// NAME: PixelStorm::Accelerated::~Accelerated
 struct Effect {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

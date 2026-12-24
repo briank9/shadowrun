@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Writes a list of 12-byte entries, such as the points of a curve, to a stream.
+// NAME: Array12_Write_006ec9d0
 struct Archive {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

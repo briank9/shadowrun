@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Gives the HUD of a player its part of the screen; a divided screen has several parts.
+// NAME: HudRenderer::PlaceWindow
 struct Vec2 { float x, y; };
 
 struct Inner {

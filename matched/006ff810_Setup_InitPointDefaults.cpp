@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates the three standard lights "point0", "point1" and "ambient" with the colours and places from the settings.
+// NAME: sr::srLightManager::CreateStandardLights
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct CritSec { int data[6]; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Receives the answer of LIVE with dedicated servers and puts new and changed ones into the list.
+// NAME: sr::DSManager::ReceiveServerEntries
 #include <new>
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

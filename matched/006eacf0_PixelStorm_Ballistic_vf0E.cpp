@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Moves a particle with speeding up, wind and air resistance.
+// NAME: PixelStorm::Ballistic::MoveParticle
 struct Vec3 {
     float x, y, z;
     Vec3() {}

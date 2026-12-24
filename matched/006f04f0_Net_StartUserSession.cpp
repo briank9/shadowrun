@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts the dedicated server into the server list of LIVE or brings its entry up to date.
+// NAME: sr::DSManager::Advertise
 #include <string.h>
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

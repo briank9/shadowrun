@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Creates the renderer of the HUD at the start of the game.
+// NAME: HudRenderer_CreateInstance
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
 extern void* g_heap;

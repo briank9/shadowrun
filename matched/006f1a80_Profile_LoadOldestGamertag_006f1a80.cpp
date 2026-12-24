@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Dedicated server: reads the gamertags and ids of the known players from Players.ini.
+// NAME: sr::DSManager::LoadKnownPlayers
 extern "C" {
 __declspec(dllimport) long __stdcall SHGetFolderPathW(void*, int, void*, unsigned, wchar_t*);
 __declspec(dllimport) int __stdcall CreateDirectoryW(const wchar_t*, void*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Finds the surroundings picture for reflections that is nearest to a point and loads its texture when it is missing.
+// NAME: sr::srLightManager::FindNearestEnvMap
 #include <float.h>
 struct Vec3 { float x, y, z; };
 struct Target {

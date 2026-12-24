@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds the screen resolution in the list that is closest to a wanted one.
+// NAME: VideoSettings::FindNearestResolution
 // FILLER: PRI (an if with an empty barrier in both branches) is a no-code knob that gives target its register; not from the original.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

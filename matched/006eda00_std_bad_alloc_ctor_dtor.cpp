@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Creates a smooth curve with four factors, by class number.
+// NAME: PixelStorm::SplineCurve::Create
 // return new D(g): class operator new (Mem_AllocWithTlsHeap + throw bad_alloc), out-of-line
 // PixelStorm::ConstantCurve ctor (0x6edcd0), then vptr 0xf41cfc and three zero floats.
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Clears the messages in the HUD of all players.
+// NAME: HudRenderer::ClearMessages
 struct Obj { void Ext(int a); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

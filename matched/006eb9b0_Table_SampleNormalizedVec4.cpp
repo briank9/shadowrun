@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Works out a colour that changes over time at a given moment, from its four curves or from a prepared table.
+// NAME: PixelStorm::ColorFunction::Evaluate
 struct Vec4 { float x, y, z, w; };
 
 struct Track {

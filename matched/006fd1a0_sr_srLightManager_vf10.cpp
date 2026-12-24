@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates a light of a given kind with standard reach.
+// NAME: sr::srLightManager::CreateLight
 struct Color { float r, g, b, a;
     Color& operator=(const Color& o) { r = o.r; g = o.g; b = o.b; a = o.a; return *this; } };
 extern Color g_white;

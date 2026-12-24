@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a movement in which particles speed up in a direction.
+// NAME: PixelStorm::Accelerated::Load
 namespace PixelStorm {
 struct Archive;
 struct Context { int reserved[3], depth; };

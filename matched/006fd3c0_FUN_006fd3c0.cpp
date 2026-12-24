@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Collects the lights that use the four channels in the shadow mask of a light map page.
+// NAME: sr::srLightManager::GetMaskLights
 struct Hit { int a; int idx; };
 struct Elem {
     Hit* Find(int key, int flag);

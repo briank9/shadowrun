@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Dedicated server: reads the settings and the known players, from the usual files or from the file given at the start.
+// NAME: sr::DSManager::LoadFiles
 // FILLER: no-code knobs: J_() value join, and __assume(copy.s == cs) after Load, which tells the compiler that the string pointer did not change, so it stays in a register.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

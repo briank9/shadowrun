@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf7; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Part of sorting the list of screen resolutions: picks a middle entry to compare the others with.
+// NAME: Resolutions_PickMedian
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

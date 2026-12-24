@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Effects] Reserves room for numbers in the store with the drawing data of the effects, or notes how much was missing.
+// NAME: PixelStorm::PixelStormSnapshot::ReserveNumbers
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

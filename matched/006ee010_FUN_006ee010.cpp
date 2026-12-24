@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the size of a list of decimal numbers.
+// NAME: FloatArray_Resize_006ee010
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern AllocDesc g_allocDesc2;

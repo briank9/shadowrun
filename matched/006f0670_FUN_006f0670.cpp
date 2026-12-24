@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates empty data of one dedicated server.
+// NAME: sr::DedicatedServerInfo::DedicatedServerInfo
 extern void* vt_f0cc38;
 
 struct Obj {

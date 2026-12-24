@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills in what the server list shows about this dedicated server: name, message of the day, maps and team scores; texts with bad words are left empty.
+// NAME: sr::DSManager::FillAdvertisement
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);

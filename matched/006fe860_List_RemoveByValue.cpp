@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Takes a light out of the list of lights that have one of the two extra shadow slots.
+// NAME: sr::srLightManager::RemoveSlotLight
 struct ListObj {
     char pad_0[0x2f0];
     int count;

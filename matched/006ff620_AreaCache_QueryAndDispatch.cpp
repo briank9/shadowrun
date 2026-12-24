@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Gives an object the reflections of the nearest surroundings picture before it is drawn.
+// NAME: sr::srLightManager::SetReflectionTexture
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads a colour that changes over time: four curves and a prepared table of colours.
+// NAME: PixelStorm::ColorFunction::Load
 // PixelStorm::ColorFunction::vf01 (load): base load, 4 sub-objects via ClassFactory, then (ver >= 3) w/h/f14, half=w*0.5, w*h*4 byte buffer read byte by byte.
 struct Table;
 extern Table* DAT_01942bd0;

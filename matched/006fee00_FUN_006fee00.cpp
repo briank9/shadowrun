@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Lights] Returns the picture that a projector light throws, or a substitute texture when there is none.
+// NAME: Light_GetProjectedTexture
 struct Sub {
   int Check();
 };

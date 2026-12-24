@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the manager for dedicated servers with its starting values.
+// NAME: sr::DSManager::DSManager
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 extern void* vt_006f25e0_a;  // 0xf421a4
 extern void* vt_006f25e0_b;  // 0xf0cc38

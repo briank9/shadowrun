@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates the renderer of the HUD and prepares the points for drawing rings.
+// NAME: HudRenderer::HudRenderer
 struct CRITSEC_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITSEC_* cs);
 

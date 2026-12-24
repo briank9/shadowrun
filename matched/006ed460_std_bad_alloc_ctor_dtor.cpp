@@ -2,6 +2,8 @@
 // std::bad_alloc::ctor_dtor (006ed460): factory `return new Anim::AnimAimPoseHolder(g_1942bfc);` with a
 // class-level operator new (game heap, throw bad_alloc) and an out-of-line operator delete (EH funclet).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Creates a curve made of straight pieces, by class number.
+// NAME: PixelStorm::KeyedCurve::Create
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_01941a28;

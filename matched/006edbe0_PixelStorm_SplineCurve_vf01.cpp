@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads a smooth curve with four factors.
+// NAME: PixelStorm::SplineCurve::Load
 extern int DAT_01942c00;
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();

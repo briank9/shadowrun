@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Takes over a new screen size for the HUD.
+// NAME: HudRenderer::UpdateScreenSize
 struct Source { char pad[0x64]; unsigned width, height; };
 struct Manager { int pad[2]; Source* source; };
 extern Manager* g_manager;

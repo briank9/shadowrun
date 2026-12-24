@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Loads missing textures of the HUD and then draws all collected pictures, areas, texts and rings.
+// NAME: HudRenderer::Render
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Effects] Creates an empty colour that changes over time, by class number.
+// NAME: PixelStorm::ColorFunction::Create
 // FUNCTION: 006eb850
 #include <new>
 

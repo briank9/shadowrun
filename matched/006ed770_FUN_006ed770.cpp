@@ -1,5 +1,7 @@
 // STATUS: MATCH (if (this != &o) guard + local n/src inside branch, 174/174B)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies a list of 12-byte entries.
+// NAME: Array12_CopyFrom_006ed770
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

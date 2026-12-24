@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Removes a light from the level together with its name in the baked lighting.
+// NAME: sr::srLightManager::RemoveLightAndName
 namespace sr {
 struct srLightManager {
     virtual void p0();

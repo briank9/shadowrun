@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Moves a particle that speeds up in a direction.
+// NAME: PixelStorm::Accelerated::MoveParticle
 struct Vec3 {
     float x, y, z;
     Vec3() {}

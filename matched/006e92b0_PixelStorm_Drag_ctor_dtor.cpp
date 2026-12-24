@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of a movement in which the air slows particles down or carries them along.
+// NAME: PixelStorm::Drag::~Drag
 namespace PixelStorm {
 struct Component {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

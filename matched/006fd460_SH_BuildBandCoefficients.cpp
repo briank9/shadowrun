@@ -1,4 +1,6 @@
 // STATUS: MATCH four unused const float& refs to n2 before int i = 0 fix the xmm5/xmm6 roles of the 2nd store
+// DOES: [Lights] Prepares the light from all directions around a point (spherical harmonics) for the shaders.
+// NAME: SphericalHarmonics_PackForShader
 #include <math.h>
 
 // FUNCTION: 006fd460

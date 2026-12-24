@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of a movement with speeding up and air resistance.
+// NAME: PixelStorm::Ballistic::~Ballistic
 namespace PixelStorm {
 
 struct Func {

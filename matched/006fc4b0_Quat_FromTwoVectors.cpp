@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the rotation that turns one direction into another.
+// NAME: Quaternion_FromTwoVectors
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 extern const float g_zero;    // 0xf1b18c

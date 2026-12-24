@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the data of one dedicated server from an answer of LIVE: address, places, name, message of the day and map order.
+// NAME: sr::DSManager::ReadServerEntry
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Regular update of the manager for dedicated servers: carries out the next step of the server or of the server list.
+// NAME: sr::DSManager::Update
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Ends the LIVE service for dedicated servers, takes the own server out of the list and closes the server console.
+// NAME: sr::DSManager::Shutdown
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

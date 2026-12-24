@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink sdt240; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Destroys the list of players that a dedicated server knows.
+// NAME: sr::KnownPlayers::~KnownPlayers
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

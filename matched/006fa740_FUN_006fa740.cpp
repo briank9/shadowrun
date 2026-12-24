@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a reference to an object at the end of a linked list.
+// NAME: HandleLinkedList_PushBack_006fa740
 // Map_InsertNode: list push_back of (p ? p->value : 0) (VS2005 std::list::_Insert at end()); returns *this.
 struct Node {
   Node* _Next;                                         // +0x00
