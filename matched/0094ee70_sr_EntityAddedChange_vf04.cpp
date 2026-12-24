@@ -1,4 +1,4 @@
-// STATUS: 99.4% two stack slots only (world 0x20 instead of 0x24, EntityRef temporary 0x18 instead of 0x20)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -163,13 +163,15 @@ void EntityAddedChange::vf04()
         }
     }
 
-    Entity* added = EntityRef().Get(Id());
+    EntityRef none; Entity* added = none.Get(Id());
     std::list<EntityRef, GameAlloc<EntityRef> >& l = world->entities; l.push_back(added);
     added->added = true;
-    CacheIter it(&g_world->cache); it.Reset();
-    while (Observer* observer = it.Next()) {
-        it.Release();
-        observer->OnAdded(added);
+    {
+        CacheIter it(&g_world->cache); it.Reset();
+        while (Observer* observer = it.Next()) {
+            it.Release();
+            observer->OnAdded(added);
+        }
     }
 }
 }

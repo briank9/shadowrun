@@ -1,6 +1,7 @@
-// STATUS: 98.5% all instructions right; the original gives the two copies of the end iterator separate stack slots (frame 0x18, ours 0x10)
+// STATUS: MATCH
 // DOES: [Audio] Sends the Wwise authoring tool the state of the eight listeners and the listener mask of every registered game object, then signals the monitor event.
 // FUNCTION: 009a1160
+// NOTE: the packet size is the second field of an 8 byte local struct; its first field is never used here, it only shows in the frame layout.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -115,12 +116,12 @@ extern ListenerState g_Listeners[8];
 
 void RegistryObj::Audio_WriteStateRecord() {
     AkUInt32 uCount = m_uCount;
-    AkUInt32 uSize = uCount * 8 + 0xec;
+    struct { AkUInt32 uUnused, uSize; } s; s.uSize = uCount * 8 + 0xec;
 
     if (!g_pMonitor->bConnected) {
         return;
     }
-    ListenerPacket* pPkt = (ListenerPacket*)g_pMonitor->ringBuf.TryReserve(uSize);
+    ListenerPacket* pPkt = (ListenerPacket*)g_pMonitor->ringBuf.TryReserve(s.uSize);
     if (!pPkt) {
         return;
     }
@@ -145,6 +146,6 @@ void RegistryObj::Audio_WriteStateRecord() {
     }
 
     MonitorData* pMon = g_pMonitor;
-    pMon->ringBuf.AdvanceAlloc(pPkt, uSize);
+    pMon->ringBuf.AdvanceAlloc(pPkt, s.uSize);
     SetEvent(pMon->hEvent);
 }

@@ -1,1 +1,1 @@
-0077f3f0	87.1	-	9	/O2 /Gy /EHsc /arch:SSE2	improved from 24.7%: same length and blocks, volatile self knob (NOTE); left: spill slot order, vtable of Query loaded before the three zero stores in the original, one add/lea order (526 variants)
+0077f3f0	90.1	-	9	/O2 /Gy /EHsc /arch:SSE2	improved from 87.1%: 8 byte aligned handle copy explains the hole in the frame, Query through explicit vtable read (NOTE); left: order of the spill slots, spill of self from ecx instead of edx (225 more variants)

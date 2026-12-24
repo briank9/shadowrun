@@ -1,1 +1,1 @@
-00ae7cf0	73.6	1531	468	-	improved from 8.4%: own copies of the four static helpers give the register arguments; all instructions equal; left: stack slots of one vector, the temporary transform and a spilled pointer
+00ae7cf0	99.3	1531	468	-	improved from 73.6%: covariance is a plain hkMatrix3, centre goes to c2, vertex pointer a plain local; left: two stack slots swapped (vertex count, second volume) (214 more variants)

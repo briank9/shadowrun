@@ -1,4 +1,4 @@
-// STATUS: 73.6% own copies of the four static helpers give the register arguments; all instructions equal, only stack slots of one vector, the temporary transform and a spilled pointer differ
+// STATUS: 99.3% all instructions equal; left: two stack slots swapped (count of vertices, second volume)
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -514,15 +514,15 @@ void Physics_QueryBoundsTrace(const hkShape* shape, hkVector4& halfExtents, hkTr
     }
     if (hkGeometryUtil_isBox(geom.m_vertices, halfExtents, boxTransform, 0.01f)) return;
     {
-        hkVector4 svv; const hkReal*& vv = *(const hkReal**)&svv.w; vv = &tris[0].x; int num = tris.getSize();
+        const hkReal* vv = &tris[0].x; int num = tris.getSize();
         hkVector4 e1; hkMatrix3 r1; hkMatrix3 r2; hkVector4 c1, c2, e2;
         r1.m_col0.set(1.0f, 0.0f, 0.0f, 0.0f); r1.m_col1.set(0.0f, 1.0f, 0.0f, 0.0f); r1.m_col2.set(0.0f, 0.0f, 1.0f, 0.0f);
         fitAabb(vv, num, r1, c1, e1);
         hkReal v1 = e1.x * e1.y * e1.z;
         {
-            hkTransform covT; hkMatrix3& cov = covT.m_rotation;
+            hkMatrix3 cov;
             hkBool jitter; jitter.m_bool = 0;
-            computeCentreAndCovariance(vv, num, 16, covT.m_rotation, covT.m_translation, jitter);
+            computeCentreAndCovariance(vv, num, 16, cov, c2, jitter);
             extractAxes(cov, r2.m_col0, r2.m_col1, r2.m_col2);
         }
         fitAabb(vv, num, r2, c2, e2);
