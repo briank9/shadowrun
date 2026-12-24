@@ -1,4 +1,5 @@
-// STATUS: 20.9% (insn 79.8%) init order now right (VarBlob ctor, 2-bit B58 bitfield ctor, FLAGS /O2 /Gy not /G7); left: param loads hoisted to body start in orig (ecx/edx/eax), m_bAD and-to-memory, or ecx,-1
+// STATUS: MATCH
+// DOES: [Audio] Constructor of a Wwise playing instance: stores the sound, game object, user and play-history parameters, resets all state, creates its two locks and links the instance into the sound's list of active instances.
 // FUNCTION: 009bd310
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -38,7 +39,7 @@ struct NineDwords {
     unsigned int d[9];
 };
 
-struct B58 { unsigned char a : 1; unsigned char b : 1; unsigned char c : 6; B58() { a = 0; b = 0; } };
+struct PathInfo { unsigned int x, y; unsigned char a : 1; unsigned char b : 1; PathInfo() { x = 0; y = 0; a = 0; b = 0; } };
 struct VarBlob {
     VarBlob() : uSize(0) {}
     unsigned int uSize;
@@ -72,10 +73,7 @@ struct VoiceObj : public VoiceBase, public IBase1, public IBase2 {
     unsigned int m_u30;
     unsigned int m_u34;
     SixDwords m_six38;
-    unsigned int m_u50;
-    unsigned int m_u54;
-    B58 m_b58;
-    unsigned char pad59[3];
+    PathInfo m_path;
     unsigned int m_u5c;
     SoundNode* m_pSound60;
     unsigned int m_u64;
@@ -89,7 +87,11 @@ struct VoiceObj : public VoiceBase, public IBase1, public IBase2 {
     VarBlob m_blob84;
     unsigned int m_uA8;
     unsigned char m_bAC;
-    unsigned char m_bAD;
+    unsigned char m_fa : 1;
+    unsigned char m_fb : 1;
+    unsigned char m_fc : 1;
+    unsigned char m_fd : 1;
+    unsigned char m_fe : 1;
     unsigned char m_bAE;
     unsigned char m_bAF;
     unsigned char m_bB0;
@@ -122,23 +124,22 @@ struct VoiceObj : public VoiceBase, public IBase1, public IBase2 {
 
 VoiceObj::VoiceObj(SoundNode* in_pSound, unsigned int in_u64, GameObj* in_pGameObj,
                    SixDwords* in_pSix, VarBlob* in_pBlob, unsigned int in_u5c, unsigned char in_bB0)
-    : m_u18(0), m_u1c(0), m_u20(0), m_u24(0), m_u28(0), m_u2c(0), m_u30(0),
-      m_u50(0), m_u54(0)
+    : m_u18(0), m_u1c(0), m_u20(0), m_u24(0), m_u28(0), m_u2c(0), m_u30(0)
 {
 
-    m_bAD &= ~0x1f;
+    m_pGameObj80 = in_pGameObj;
+    m_pSound60 = in_pSound;
     m_u64 = in_u64;
     m_bAE = 0xff;
+    m_fa = 0; m_fb = 0; m_fc = 0; m_fd = 0; m_fe = 0;
     m_bAF = 0xff;
     m_bB0 = in_bB0;
     m_u5c = in_u5c;
-    m_u114 = 0xffffffff;
-    m_uB4 = 0xffffffff;
-    m_uBC = 0xffffffff;
-    m_uC4 = 0xffffffff;
-    m_u108 = 0xffffffff;
-    m_pGameObj80 = in_pGameObj;
-    m_pSound60 = in_pSound;
+    m_u114 = -1;
+    m_uB4 = -1;
+    m_uBC = -1;
+    m_uC4 = -1;
+    m_u108 = -1;
     m_u34 = 0;
     m_u68 = 0;
     m_u6c = 0;

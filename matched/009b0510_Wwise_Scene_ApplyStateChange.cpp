@@ -1,95 +1,124 @@
-// STATUS: 47.1% callee conventions fixed (thiscall on g_pStateMgr / this); register allocation differs (orig p1=ebp, newV=ebx, e spilled; ours p1=ebx, e in ebx)
+// STATUS: MATCH
+// DOES: [Audio] Switches a continuously playing switch container to another sound list when its switch value changes for a game object: stops sounds that are not in the new list, then starts the new list for every queued play of that object.
+// NAME: Wwise::SwitchContainer_OnSwitchValueChanged
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-struct Pair {
-    int first;
-    int second;
-    Pair() {}
+struct SwGameObj;
+struct SwQueuedPlay { int d[6]; SwGameObj* m_pGameObj; };
+struct SwIdList {
+    unsigned int m_cap;
+    unsigned int* m_begin;
+    unsigned int* m_end;
+
+    struct Iterator {
+        unsigned int* m_pItem;
+        __forceinline Iterator& operator++() { ++m_pItem; return *this; }
+        __forceinline unsigned int& operator*() const { return *m_pItem; }
+        __forceinline bool operator!=(const Iterator& o) const { return m_pItem != o.m_pItem; }
+    };
+    __forceinline Iterator Begin() const { Iterator r; r.m_pItem = m_begin; return r; }
+    __forceinline Iterator End() const { Iterator r; r.m_pItem = m_end; return r; }
+    __forceinline bool Contains(unsigned int id) const {
+        for (Iterator it = Begin(); it != End(); ++it) if (*it == id) return true;
+        return false;
+    }
 };
-struct Vec { int f0; int* begin; int* end; };
-struct Node { Node* next; int key; Vec v; };
-struct Entry16 { unsigned char m_0; unsigned char m_1; unsigned char pad[14]; };
-struct Node2 { Node2* next; int key; Entry16 data; };
-struct EvNode { EvNode* next; int a1; int p2[6]; int key; };
-struct StateMgr {
-    Pair GetState(int obj, int key);
-    void Remove(int key, int obj);
-    int Check(int obj, int key, Pair* p);
+struct SwSwitchNode { SwSwitchNode* next; unsigned int key; SwIdList item; };
+struct SwSwitchMap {
+    SwSwitchNode* m_head;
+    __forceinline SwIdList* Exists(unsigned int key) {
+        for (SwSwitchNode* p = m_head; p; p = p->next) if (p->key == key) return &p->item;
+        return 0;
+    }
 };
-extern StateMgr* g_pStateMgr;
-void Cmd_QueueAndSignal(int code);
-struct Scene {
-    char pad00[0x0c];
-    int m_0c;
+struct SwNodeParams { unsigned char m_bFirstOnly; unsigned char m_bContinue; short pad; int f4, f8, fc; };
+struct SwParamNode { SwParamNode* next; unsigned int key; SwNodeParams item; };
+struct SwParamMap {
+    SwParamNode* m_head;
+    __forceinline SwNodeParams* Exists(unsigned int key) {
+        for (SwParamNode* p = m_head; p; p = p->next) if (p->key == key) return &p->item;
+        return 0;
+    }
+};
+struct SwSwitchHist { unsigned int m_switch; int m_count; };
+struct SwHistMgr {
+    SwSwitchHist GetHist(SwGameObj* p, int id);
+    int SetHist(SwGameObj* p, int id, SwSwitchHist* h);
+    void RemoveHist(int id, SwGameObj* p);
+};
+extern SwHistMgr* g_pSwHistMgr;
+void __cdecl Sw_MonitorError(int code);
+struct SwQueueNode { SwQueueNode* next; int id; SwQueuedPlay item; };
+struct SwQueue {
+    SwQueueNode* m_first;
+    struct Iterator {
+        SwQueueNode* m_pItem;
+        __forceinline Iterator& operator++() { m_pItem = m_pItem->next; return *this; }
+        __forceinline Iterator operator++(int) { Iterator r = *this; m_pItem = m_pItem->next; return r; }
+        __forceinline SwQueuedPlay& operator*() const { return m_pItem->item; }
+        __forceinline bool operator!=(const Iterator& o) const { return m_pItem != o.m_pItem; }
+    };
+    __forceinline Iterator Begin() const { Iterator r; r.m_pItem = m_first; return r; }
+    __forceinline Iterator End() const { Iterator r; r.m_pItem = 0; return r; }
+};
+struct SwContainer {
+    char pad00[0xc];
+    int m_id;               // +0x0c
     char pad10[0xa8];
-    int m_b8;
-    int m_bc;
-    Node* m_c0;
+    unsigned int m_defaultSwitch; // +0xb8
+    bool m_bContinuous;     // +0xbc
+    SwSwitchMap m_map;      // +0xc0
     char padc4[0x1c];
-    Node2* m_e0;
+    SwParamMap m_params;    // +0xe0
     char pade4[0x1c];
-    EvNode* m_100;
-    __forceinline Vec* FindVec(int key) {
-        Node* n = m_c0;
-        while (n) {
-            if (n->key == key) break;
-            n = J_(n->next);
-        }
-        return n ? &n->v : 0;
+    SwQueue m_queue;        // +0x100
+
+    __forceinline void GetNodeParams(unsigned int id, SwNodeParams& out) {
+        SwNodeParams* p = m_params.Exists(id);
+        if (p) out = *p;
+        else { out.m_bContinue = 0; out.m_bFirstOnly = 0; out.f4 = 0; out.fc = 0; out.f8 = 0; }
     }
-    __forceinline Entry16* FindEntry(int key) {
-        Node2* n = m_e0;
-        while (n) {
-            if (n->key == key) break;
-            n = n->next;
-        }
-        return n ? &n->data : 0;
-    }
-    int Process(Vec* a, Vec* b, int p2);
-    int Dispatch(int id, int* p);
-    int ApplyStateChange(int p1, int p2);
+    int StopPrevious(SwIdList* pPrev, SwIdList* pList, SwGameObj* p);
+    int PlayQueued(unsigned int id, SwQueuedPlay* q);
+    int OnSwitchValueChanged(unsigned int sw, SwGameObj* p);
 };
+
 // FUNCTION: 009b0510
-int Scene::ApplyStateChange(int p1, int p2) {
+int SwContainer::OnSwitchValueChanged(unsigned int sw, SwGameObj* p) {
     int res = 1;
-    Pair cur = g_pStateMgr->GetState(*(volatile int*)&p2, m_0c);
-    if (p1 != cur.first) {
-    Vec* oldV = FindVec(cur.first);
-    Vec* newV = J_(FindVec(p1));
-    if (!newV) {
-        p1 = m_b8;
-        newV = J_(FindVec(p1));
-        if (!newV) Cmd_QueueAndSignal(0x3ed);
-    }
-    res = Process(oldV, newV, *(volatile int*)&p2);
-    g_pStateMgr->Remove(m_0c, p2);
-    Pair lk;
-    lk.second = 0;
-    lk.first = -1;
-    for (EvNode* e = J_(m_100); e; e = e->next) {
-        if (lk.first == p1) ++lk.second;
-        else { lk.first = p1; lk.second = 1; }
-        if (e->key == p2 && newV) {
-            for (int* it = newV->begin; it != newV->end; ++it) {
-                int id = *it;
-                Entry16* d = FindEntry(id);
-                if (d) {
-                    Entry16 entry = *d;
-                    if (entry.m_1 && oldV) {
-                        int* s = oldV->begin;
-                        int* se = oldV->end;
-                        for (; s != se; ++s) {
-                            if (*s == id) break;
-                        }
-                        if (s != se) continue;
-                    }
+    SwSwitchHist hist = g_pSwHistMgr->GetHist(p, m_id);
+    if (sw != hist.m_switch) {
+        SwIdList* pPrev = m_map.Exists(hist.m_switch);
+        SwIdList* pList = m_map.Exists(sw);
+        if (!pList) {
+            sw = m_defaultSwitch;
+            pList = m_map.Exists(sw);
+            if (!pList) Sw_MonitorError(0x3ed);
+        }
+        res = StopPrevious(pPrev, pList, p);
+        g_pSwHistMgr->RemoveHist(m_id, p);
+        SwSwitchHist cur;
+        cur.m_count = 0;
+        cur.m_switch = (unsigned int)-1;
+        for (SwQueue::Iterator q = m_queue.Begin(); q != m_queue.End(); q++) {
+            if (cur.m_switch == sw) {
+                ++cur.m_count;
+            } else {
+                cur.m_switch = sw;
+                cur.m_count = 1;
+            }
+            SwQueuedPlay* pi = &*q;
+            if (pi->m_pGameObj == p && pList) {
+                for (SwIdList::Iterator it = pList->Begin(); it != pList->End(); ++it) {
+                    unsigned int id = *it;
+                    SwNodeParams np;
+                    GetNodeParams(id, np);
+                    if (np.m_bContinue && pPrev && pPrev->Contains(id)) continue;
+                    res = PlayQueued(id, pi);
                 }
-                res = Dispatch(id, e->p2);
             }
         }
-    }
-    g_pStateMgr->Check(p2, J_(m_0c), &lk);
+        g_pSwHistMgr->SetHist(p, m_id, &cur);
     }
     return res;
 }
