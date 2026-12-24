@@ -1,0 +1,2 @@
+009e2c10	89.3	-	10	/O2 /Gy /arch:SSE	improved from 24.8%: /arch:SSE, volatile reads and writes of the parameter (NOTE); left: one extra movss before the divss, loop alignment (192 variants)
+009e30e0	89.3	-	3	/O2 /Gy /arch:SSE	improved from 25.6%: same source as 009e2c10 with 16 elements (NOTE); left: the same movss and alignment (33 variants)

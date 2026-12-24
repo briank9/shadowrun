@@ -1,4 +1,5 @@
-// STATUS: PARTIAL 34.9% (improved from 27.8%; factored 0.7071f avoids folding 0.001953125f*0.7071f)
+// STATUS: MATCH
+// DOES: [Audio] Mixes half a block of the filter: the source is added twice into the output with a gain that moves from the old to the new volume, scaled by 0.7071.
 // FUNCTION: 0x009cfc20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -20,11 +21,13 @@ struct FilterObj {
 
 void FilterObj::Filter_ProcessHalfBlock(FilterParam* pParam) {
     float* pDst = *m_ppDst;
-    const float k = 0.7071f;
-    float fGain = pParam->f38;
-    float fStep = (pParam->f20 - pParam->f38) * 0.001953125f;
     float* pSrc = pParam->pSrc00;
-    Mix_AccumulateWeightedBlock(&pSrc, &pDst, fGain * k, fStep * k);
+    float z[2][2];
+    z[1][0] = pParam->f38;
+    z[1][1] = (pParam->f20 - pParam->f38) * 0.001953125f;
+    z[0][0] = z[1][0] * 0.7071f;
+    z[0][1] = z[1][1] * 0.7071f;
+    Mix_AccumulateWeightedBlock(&pSrc, &pDst, z[0][0], z[0][1]);
     pSrc = pParam->pSrc00;
-    Mix_AccumulateWeightedBlock(&pSrc, &pDst, fGain * k, fStep * k);
+    Mix_AccumulateWeightedBlock(&pSrc, &pDst, z[0][0], z[0][1]);
 }

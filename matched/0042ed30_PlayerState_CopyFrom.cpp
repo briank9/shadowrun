@@ -1,15 +1,14 @@
-// STATUS: 85.6% Source pointer advances by 0x56 instead of 0x46 during the 36-byte payload copy
-struct Chunk { char data[16]; };
-struct Tail { char data[20]; };
-struct Payload {
-    Chunk a;
-    Tail b;
-    Payload& operator=(const Payload& src) { a = src.a; b = src.b; return *this; }
+// STATUS: MATCH
+// DOES: [Player] Copies a 38-byte block of state from the source, stores two more values and clears the ready and dirty flags.
+struct Payload { char data[36]; };
+struct Block {
+    char a, b;
+    Payload payload;
+    Block& operator=(const Block& o) { a = o.a; b = o.b; payload = o.payload; return *this; }
 };
 struct Source {
     char pad[0x44];
-    char a, b;
-    Payload payload;
+    Block block;
 };
 struct PlayerState {
     int id;
@@ -17,8 +16,7 @@ struct PlayerState {
     char gap[0x48 - 5];
     bool dirty;
     char pad[0x88 - 0x49];
-    char a, b;
-    Payload payload;
+    Block block;
     int x, y;
     void copy(const Source&, const int&, const int&);
 };
@@ -26,9 +24,7 @@ struct PlayerState {
 // FUNCTION: 0042ed30
 void PlayerState::copy(const Source& src, const int& first, const int& second) {
     dirty = false;
-    a = src.a;
-    b = src.b;
-    payload = src.payload;
+    block = src.block;
     x = first;
     y = second;
     ready = false;

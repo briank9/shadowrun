@@ -1,0 +1,2 @@
+0098ba10	96.1	-	3	/O2 /Gy	unchanged: left: pop edi and mov eax,2 swapped at the 'return 2' exit; result variable, exit shapes, barriers and flags do not move it (51 variants)
+009b8160	100.0	-	1	/O2 /Gy	improved from 65.5%: MATCH; bool bitfields, FindEx/End iterator Exists, direct returns (48 variants)

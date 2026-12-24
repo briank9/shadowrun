@@ -1,7 +1,12 @@
-// STATUS: 98.4% Height store uses cached parameter pointer rather than display base
+// STATUS: MATCH
+// DOES: [Render] Resets a lost Direct3D device to the current screen size, trying up to three times with half a second between; clears the lost flag on success.
+// NOTE: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
 // FLAGS: /O1 /Oy- /Gy
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct Params { int width, height; };
 struct Device {
     virtual void f0(); virtual void f1(); virtual void f2();
@@ -29,10 +34,11 @@ void Display::retry()
             break;
         if (device->TestCooperativeLevel() == 0x88760869) {
             Sleep(500);
-            Params* current = &params;
-            current->width = GetSystemMetrics(0);
-            current->height = GetSystemMetrics(1);
-            if (device->Reset(current) >= 0) {
+            Params* c = &params;
+            c->width = GetSystemMetrics(0);
+            params.height = GetSystemMetrics(1);
+            PRI(c)
+            if (device->Reset(c) >= 0) {
                 lost = 0;
                 break;
             }

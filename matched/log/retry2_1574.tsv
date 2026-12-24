@@ -1,0 +1,2 @@
+00b52a10	100.0	-	5	/O2 /Gy	improved from 30.1%: MATCH; real hkPointerMap wrapper with hkBool isValid (162 variants)
+00bcfc50	100.0	-	3	/O2 /Gy	improved from 22.8%: MATCH; row pointers computed as base + z*pitch inside the loop (46 variants)

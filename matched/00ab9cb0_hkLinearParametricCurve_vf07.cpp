@@ -1,26 +1,30 @@
-// STATUS: 29.5% x87 curve eval branch/spill diff
-// FLAGS: /O2 /Gy /EHsc
-extern "C" int __cdecl hk_floor_i(float x);
-struct Curve {
-    char pad0[0x24];
-    int m_size;
-    int pad28;
-    float* m_vals;
-    float __thiscall eval(float x);
-};
+// STATUS: MATCH
+// DOES: [Physics] Returns the length of a piecewise linear curve from its start to parameter t, interpolated between the stored distances of the points.
 // FUNCTION: 00ab9cb0
-float __thiscall Curve::eval(float x) {
-    int idx = hk_floor_i(x);
-    int last = m_size - 1;
-    float slope;
-    if (idx < last) {
-        if (idx < 0) {
-            idx = 0;
-        }
-        slope = m_vals[idx + 1] - m_vals[idx];
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+typedef float hkReal;
+template<class T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
+    __forceinline int getSize() const { return m_size; }
+};
+struct hkVector4 { float x, y, z, w; };
+int __cdecl hkToInt(hkReal t); // 00b3f340
+struct hkLinearParametricCurve {
+    char pad[0x20];
+    hkArray<hkVector4> m_points;   // 0x20
+    hkArray<hkReal> m_distance;    // 0x2c
+    hkReal getLengthFromStart(hkReal t) const;
+};
+hkReal hkLinearParametricCurve::getLengthFromStart(hkReal t) const {
+    int p0 = hkToInt(t);
+    hkReal length;
+    if (p0 >= m_points.getSize() - 1) {
+        p0 = m_points.getSize() - 1;
+        length = m_distance[p0] - m_distance[p0 - 1];
     } else {
-        slope = m_vals[last] - m_vals[last - 1];
-        idx = last;
+        if (p0 < 0) p0 = 0;
+        length = m_distance[p0 + 1] - m_distance[p0];
     }
-    return (x - (float)idx) * slope + m_vals[idx];
+    return m_distance[p0] + (t - p0) * length;
 }

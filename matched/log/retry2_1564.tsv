@@ -1,0 +1,2 @@
+009c9400	96.7	-	2	/O2 /Gy	unchanged: with the Ref member at +0x14 all rows agree except one alignment nop, but that scores 55.7% (12 variants)
+009dbc40	89.3	-	7	/O2 /Gy	improved from 28.1%: novtable bases, middle class ctor, _ReadWriteBarrier (NOTE); left: first vtable store against push eax, m_88 = 0 against the or (192 variants)

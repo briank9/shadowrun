@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// DOES: [Audio] Tells whether the first id is the second one itself, one of its parents, or a bus above it in the sound hierarchy.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -30,21 +32,22 @@ bool __stdcall Set_ContainsEntry(unsigned long id1, unsigned long id2) {
         if (id1 == id2) {
             return true;
         }
-        AudioNode* pNode = g_pIndex->m_index.GetNodePtrAndAddRef(id2);
-        if (pNode) {
-            AudioNode* pBus = pNode->m_pBus;
-            AudioNode* pParent = pNode->m_pParent;
-            while (pParent) {
-                if (id1 == pParent->m_id) {
+        AudioNode* p = g_pIndex->m_index.GetNodePtrAndAddRef(id2);
+        if (p) {
+            AudioNode* pBus = p->m_pBus;
+            AudioNode* pNode = p;
+            p = p->m_pParent;
+            while (p) {
+                if (id1 == p->m_id) {
                     found = true;
                     break;
                 }
                 if (!pBus) {
-                    pBus = pParent->m_pBus;
+                    pBus = p->m_pBus;
                 }
-                pParent = pParent->m_pParent;
+                p = p->m_pParent;
             }
-            if (!found && pBus) {
+            if (!found) {
                 while (pBus) {
                     if (id1 == pBus->m_id) {
                         found = true;

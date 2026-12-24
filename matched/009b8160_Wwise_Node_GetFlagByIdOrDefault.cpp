@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// DOES: [Audio] Returns a yes/no setting of the sound node for a game object: from the game parameter if it is driven by one, else the value set for that object, else the default.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -9,7 +11,7 @@ extern RtpcMgr* g_pRtpcMgr;
 
 struct StateItem {
     char pad[0x35];
-    unsigned char m_flag35;
+    bool m_flag35;
 };
 
 struct MapStruct {
@@ -22,17 +24,11 @@ struct KeyArray {
     MapStruct* m_pItems;
     MapStruct* m_pEnd;
 
-    StateItem** Exists(unsigned long key) {
-        MapStruct* p = m_pItems;
-        MapStruct* pEnd = m_pEnd;
-        while (p != pEnd) {
-            if (p->key == key)
-                break;
-            ++p;
-        }
-        if (p != pEnd)
-            return &p->item;
-        return 0;
+    struct It { MapStruct* p; bool operator!=(const It& o) const { return p != o.p; } };
+    It Begin() { It i; i.p = m_pItems; return i; }
+    It End() { It i; i.p = m_pEnd; return i; }
+    It FindEx(unsigned long key) { It i = Begin(); It e = End(); for (; i != e; ++i.p) { if (i.p->key == key) break; } return i; }
+    StateItem** Exists(unsigned long key) { It i = FindEx(key); return (i != End()) ? &i.p->item : 0;
     }
 };
 
@@ -48,21 +44,21 @@ struct Node {
     char pad2[0x0c];
     KeyArray m_map;
 
-    char GetFlag(unsigned long id);
+    bool GetFlag(unsigned long id);
 };
 
 // FUNCTION: 009b8160
-char Node::GetFlag(unsigned long id) {
-    char res = m_bFlag5 != 0;
+bool Node::GetFlag(unsigned long id) {
+    bool res = m_bFlag5 != 0;
     if (m_48 != 0xffffffff && (m_60 & 0x100)) {
-        return g_pRtpcMgr->GetFloat(this, 8, id) != 1.0f;
+        return g_pRtpcMgr->GetFloat(this, 8, id) != 0.0f ? true : false;
     }
     StateItem** pp = m_map.Exists(id);
     if (pp) {
-        return (*pp)->m_flag35 != 0;
+        return (*pp)->m_flag35;
     }
     if (m_pDefault) {
-        return m_pDefault->m_flag35 != 0;
+        return m_pDefault->m_flag35;
     }
     return res;
 }

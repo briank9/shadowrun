@@ -1,6 +1,8 @@
-// STATUS: 24.8% partial (107B vs 121B; orig uses divss xmm0)
+// STATUS: 89.3% partial (121/121B; one extra movss before the divss)
+// DOES: [Audio] Builds two tables from integer times: 0.001 to the power of time / (count * scale), and one minus that value.
+// NOTE: no-code knob: volatile reads and writes of the parameter 'scale' keep it in memory, as in the original.
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE2
+// FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
 struct Curve {
     unsigned int m_count;
@@ -13,10 +15,11 @@ struct Curve {
 
 // FUNCTION: 009e2c10
 void Curve::Curve_BuildPowTable(float scale) {
-    float inv = 1.0f / ((float)m_count * scale);
+    scale = (float)m_count * scale;
+    { float one = 1.0f; one /= *(volatile float*)&scale; *(volatile float*)&scale = one; }
     for (int i = 0; i < 8; ++i) {
-        double p = pow((double)0.001, (double)((float)(unsigned int)m_in[i] * inv));
-        m_out1[i] = (float)(1.0 - p);
-        m_out2[i] = (float)p;
+        float p = (float)pow((double)0.001f, (double)((float)(unsigned int)m_in[i] * *(volatile float*)&scale));
+        m_out1[i] = 1.0f - p;
+        m_out2[i] = p;
     }
 }

@@ -1,6 +1,12 @@
+// STATUS: MATCH
+// DOES: [Audio] Makes sure the node has its child object: creates it on first use, gives it the node's id and returns 0x34 when memory runs out.
+// NOTE: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 extern long g_poolId;
 extern void* AkMalloc(unsigned int size, long poolId);
 
@@ -8,6 +14,7 @@ inline void* operator new(unsigned int size, long poolId) {
     return AkMalloc(size, poolId);
 }
 
+inline void* operator new(unsigned int, void* p) { return p; }
 struct ChildBase {
     unsigned long m_id;
     char pad[0x74];
@@ -49,7 +56,7 @@ int Parent::EnsureChild() {
         m_flags88 |= 1;
         Child* p = new (g_poolId) Child();
         if (p) {
-            p->m_id = m_id;
+            PRI(this) p->m_id = m_id;
             m_pChild = p;
         } else {
             res = 0x34;

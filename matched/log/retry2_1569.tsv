@@ -1,0 +1,1 @@
+009ba5a0	100.0	-	6	/O2 /Gy	improved from 28.7%: MATCH; members set in the ctor body, flag byte through a local, three _ReadWriteBarrier (NOTE) (60 variants)

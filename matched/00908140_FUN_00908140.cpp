@@ -1,9 +1,9 @@
-// STATUS: 98.4% (from twin 00740730)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void* g_alloc;
 extern "C" void __stdcall free_node(void* p, void* alloc);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* addend);
-struct Obj {
+struct __declspec(align(16)) Obj {
     char npad0[4]; int* p;
     char pad4[0x48];
     ~Obj() {

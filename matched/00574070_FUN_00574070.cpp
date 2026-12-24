@@ -1,15 +1,14 @@
-// STATUS: 68.5% (from twin 00710b20)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void* g_alloc;
 extern "C" void __stdcall free_node(void* p, void* alloc);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* addend);
+struct Elem { char d[0x18]; ~Elem(); void operator delete[](void* ptr) { free_node(ptr, g_alloc); } };
 struct Obj {
-    int* p;
+    Elem* p;
     char pad4[0x1c];
     ~Obj() {
-        if (p && InterlockedDecrement((long*)(p - 1)) == 0) {
-            free_node(p - 1, g_alloc);
-        }
+        delete[] p;
     }
     void operator delete(void* ptr) { free_node(ptr, g_alloc); }
     void operator delete[](void* ptr) { free_node(ptr, g_alloc); }
