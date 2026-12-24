@@ -4,6 +4,29 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2585: retry2 2302-2400 and 2675-2776 (15 batches): 6 matches, 7 improved
+
+- Id classes with a range check: `Valid() { return v >= 0 && v < 4; }` on an unsigned member, also as the loop condition. The always-true half folds late, so constants stay in registers and loops keep their test at the top (0074e2c0).
+- Constant 1 kept in a saved register depends on how often 1 is used. One extra use (`n >= 1` for `n > 0`, or `i + 1 <= n` for `i < n`) moves 1 into ebx for the whole function.
+- Bits 1, 2, 4 on one guard dword, each with its own EH state, are function-local statics (`static LogSlot s(3, "voice")`) in a log macro. The bit order gives the source order of the branches (004d8d80, 17.5% to 95.8%).
+- A slot used by several loops, or by an out parameter and a later value, means one function-level variable, not one per scope. If two scoped objects share a slot only in ours, one volatile access anywhere in the function turns that packing off.
+- Class offsets 4 bytes too high: a class with virtuals that also holds a double. Put the virtuals in a base class and the data in the derived class.
+- Load order before a member call: name one operand, `Level& lv = (*p)->level; lv.IsTypeTwo(&it->level.id)` (007634d0).
+- Inlined handle lookup before float code: a named `Obj* o = Resolve(...)`, then `const Matrix& current = o->transform`, fixed most of the xmm order (006a60f0).
+- Copying small float structs: a loop over the floats gives mov/add/add; one-float members with their own inline operator= give `lea eax,[edi+ecx]; add eax,[esi]`.
+- movq copies of 8-byte data mean /arch:SSE2: check the FLAGS line first.
+
+## PR 2584: retry2 2222,2258,2379,2403,2499,2737: 4 matches, 2 improved
+
+- A value read in two inlined tests stays in a register only if the caller binds it to a reference before the first test and passes it in (`const V4& mn = box.min;`). This took 0060e760 from 58.8% to a match.
+- A constant defined as `static const float k = 1200.0f;` lets its load move above earlier stores; `extern const float` does not (00981780).
+- Static noinline helper: the parameter order decides which arguments go in ecx/edx and the slot order. Try rotating the parameter list (00507630).
+- `if (n > 0) { int i = 0; do {...} while (++i < n); }` puts the test before `i = 0`; a `for` puts it after.
+- Give a loop that carries on with an earlier counter its own variable (`for (int s = slot; ...)`). That alone moved 007286d0 from 30.8% to 89.9%.
+- Handle resolver: if the original compares the object in memory (`cmp [esp+N],reg`) and reads it from there again later, make only the tag read volatile and read the object normally.
+- An inline setter's store order decides which value is reloaded: storing w first computes x, y, z, w and reloads only w.
+- Take the element pointer (`q = tri->verts`) before a call that sits between it and the loop: it frees the register that held the object.
+
 ## PR 2583: wwise: 3 room reverbs to 88-96.5%, ToneSource::SineFixed to 88.7%
 
 - **Low-pass registers depend on local count:** the xmm roles in the low-pass depend on how many locals the whole function has, inlined helpers included, and the pattern repeats every 8.
