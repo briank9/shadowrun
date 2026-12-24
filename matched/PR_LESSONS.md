@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2680: Improve 3 Havok functions, clean 00b6fef0 (5 hard batches and follow-ups)
+
+- Let the Havok math helpers take and return `hkSimdReal` by value (`setMul4`, `lengthInverse3`, `lengthSquared3`, `dot3`, the parameter of `sqrtInverse`), and `set` take const references: 00b2eb10 from 50 to 64, and no filler needed in 00b6fef0.
+- `fst qword [slot]` through a whole Havok function -> RTM together with at least one real `for` loop (00a6ecb0).
+- An "axis setup" block that appears three times can be one inlined function called in `for (i < 3)`; the compiler unrolls it.
+- `x = c ? -MAX : a - b` makes `-MAX` a double constant (`fld qword`), `if`/`else` gives `fld dword` (about 100 rows in 00a6ecb0).
+- Two early branches into the same code -> one shared block with a `dist` variable; two tests with one exit block -> one `if (a || b)`.
+- A flag as `hkBool f = (x >= 0) != bool(flip);` against a cast and xor: 274 -> 236 wrong rows (00c18080, not installed because it scores lower).
+- An accessor that returns a small enum wrapper by value stops the compiler from replacing the read by the case constant in a switch.
+- 00624010: local objects of 16 bytes or less got their own low slots; only larger ones shared slots with the big local buffers.
+
 ## PR 2679: Match 009719f0, 0066df20 to 99% (5 hard batches)
 
 - A value stays in a register across a small call -> the compiler could see the callee: give it its real body with `__declspec(noinline)` (0066df20, 71.9 -> 98.9 in one step). In 00701f40 a real body did the same as `noalias` on the declaration.

@@ -27,6 +27,7 @@ matched/00a84690_hkHeightFieldAgent_vf05.cpp	0ab730983b29	00a84690	hkHeightField
 matched/00a858a0_hkConvexListAgent_vf05.cpp	e68739333532	00a858a0	hkConvexListAgent::vf05	100.0	1525
 matched/00a88440_hkTransformAgent_vf05.cpp	81e1a583064a	00a88440	hkTransformAgent::vf05	100.0	546
 matched/00a8a840_Havok_hk_00a8a840.cpp	b9048498ccbc	00a8a840	Havok::hk_00a8a840	100.0	494
+matched/00a8beb0_hkBvTreeAgent_vf05.cpp	4f17c6431322	00a8beb0	hkBvTreeAgent::vf05	100.0	5323
 matched/00a8d380_hk_00a8d380.cpp	a448750cd0f9	00a8d380	Havok::hk_00a8d380	100.0	472
 matched/00a8d560_hk_00a8d560.cpp	48f9f65eb337	00a8d560	Havok::hk_00a8d560	100.0	520
 matched/00a8d770_Havok_hk_00a8d770.cpp	58374f5aff0e	00a8d770	Havok::hk_00a8d770	100.0	536
