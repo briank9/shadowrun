@@ -4267,3 +4267,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Point transform where m(3,j) is spilled as a double: `Vec4(p)` with `w(1.0f)`, the last term written `m(3,j)*p.w`.
 - Divide by w: `Vec3 To3() const { Vec3 r(*this); float inv = g_one / w; r *= inv; return r; }`, called through `TransformCoord(const Vec4&, const Mat44&)` that returns a Vec3 (006d2cc0).
 - OPEN: 006cb9b0, 006db8a0, 00565c60, 00559370, 00969100, 004c4340, 0092f040. In 00565c60 and 00559370 row 0 of each column is ordered differently from rows 1-3. Worth a try with these forms: 006d1920; 006dcbc0 and 006de760 (to drop their fillers). See matched/scratch/hard_matrix2/notes.md.
+
+## LESSONS: DIRECTX TRACE FUNCTIONS (Dec 24; 00a3bc2d, 00a3be0b -> 100%)
+- The last two functions built with cl 13.10.4035 (`mov edi,edi`, a cookie xor under /GS): `// COMPILER: 4035`, `// FLAGS: /O1 /Oy- /Gy /GS /hotpatch`. All 26 are matched now. This compiler has no `__declspec(noalias)` and no built-in wchar_t (`typedef unsigned short wchar_t;`).
+- Two parameters in each other's registers: give the file the body of a small called function (noinline) instead of only its declaration (00a3be0b, 96.6 -> 100).

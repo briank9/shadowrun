@@ -1,5 +1,7 @@
-// STATUS: 90.0%
-// FLAGS: /O1 /Gy /MD
+// STATUS: MATCH
+// COMPILER: 4035
+// FLAGS: /O1 /Oy- /Gy /GS /hotpatch
+typedef unsigned short wchar_t;
 typedef unsigned long DWORD;
 typedef long HRESULT;
 typedef int BOOL;

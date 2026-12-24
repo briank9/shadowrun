@@ -1,5 +1,6 @@
-// STATUS: 91.4% built by a cl 13.10 with /hotpatch: only mov edi,edi, the cookie xor and one store position differ
-// FLAGS: /O1 /Gy /MD
+// STATUS: MATCH
+// COMPILER: 4035
+// FLAGS: /O1 /Oy- /Gy /GS /hotpatch
 typedef unsigned long DWORD;
 typedef long HRESULT;
 typedef int BOOL;
@@ -11,7 +12,13 @@ extern "C" __declspec(dllimport) int __stdcall MessageBoxA(HWND, const char*, co
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 
 HRESULT __cdecl StringCchPrintfA(char* dst, unsigned cch, const char* fmt, ...);
-__declspec(noalias) HRESULT __stdcall StringCchLengthA(const char* psz, unsigned cchMax, unsigned* pcch);
+// 0xa12969, visible here as in the original file: the caller then knows that it does not change its arguments
+__declspec(noinline) HRESULT __stdcall StringCchLengthA(const char* psz, unsigned cchMax, unsigned* pcch) {
+    unsigned prev = cchMax; HRESULT hr = 0;
+    while (cchMax && (*psz != 0)) { psz++; cchMax--; }
+    if (cchMax == 0) hr = 0x80070057; else if (pcch) *pcch = prev - cchMax;
+    return hr;
+}
 HRESULT __stdcall StringCchCopyA(char* dst, unsigned cch, const char* src);
 const char* __stdcall DXGetErrorStringA(HRESULT hr);
 
