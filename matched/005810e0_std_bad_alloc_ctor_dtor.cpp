@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Notes one texture sampler of a shader with its notes for the artists, such as the standard file and the texture coordinates.
+// NAME: ShaderDescription::AddSampler
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

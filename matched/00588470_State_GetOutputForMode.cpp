@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns the object that a script value stands for; for a group of players the first one.
+// NAME: gaia::ScriptValue::GetObject
 // State_GetOutputForMode: lazily starts the component, resolves its handle at +4, then picks the output entity
 // by type (resolved handle, first filtered pool entry, or a tree command).
 struct Obj;

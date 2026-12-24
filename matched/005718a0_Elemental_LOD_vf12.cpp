@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the detail version of a shape that fits its distance to the camera and the zoom.
+// NAME: Elemental::LOD::Draw
 struct Vec3 { float x, y, z; float LenSq() const { float a = y; float b = x; float c = z; return a * a + b * b + c * c; } };
 struct __declspec(align(16)) Mat43 { float m[9]; Vec3 t; };
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Destroys a shader; the graphics object is deleted later.
+// NAME: Elemental::Shader::~Shader
 // Elemental::Shader destructor: returns the handle at +0x18 to a lock-free free list, then destroys five
 // array members, then the base destructor 0x46dee0.
 #include <new>

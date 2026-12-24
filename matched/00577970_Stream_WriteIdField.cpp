@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the common part of everything that can be drawn.
+// NAME: Elemental::Atom::Load
 struct Stream {
     virtual void vf0() = 0;
     virtual void vf1() = 0;

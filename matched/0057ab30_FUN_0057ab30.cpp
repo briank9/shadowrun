@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes the list of techniques of a shader longer so that a given place exists.
+// NAME: ShaderTechniqueArray_Grow_0057ab30
 // FUNCTION: 0x0057ab30
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

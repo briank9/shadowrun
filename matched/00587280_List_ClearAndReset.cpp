@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all entries from a sorted tree with text keys.
+// NAME: TextTree_Clear_00587280
 
 struct ListNode {
     ListNode* link0;

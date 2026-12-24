@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all objects from a group and lets each of them forget the group.
+// NAME: Elemental::Group::RemoveAll
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

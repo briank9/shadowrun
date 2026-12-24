@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies a light that is tied to map sectors, into a new light or into a given one.
+// NAME: Elemental::SectorMarkerLight::Clone
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

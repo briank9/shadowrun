@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, Rvs4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Lets go of the shared texts of a range of entries.
+// NAME: NamedEntry_DestroyRange_005897f0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

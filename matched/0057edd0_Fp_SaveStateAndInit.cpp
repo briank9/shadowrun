@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Chooses the shader and corner point format for drawing only the depth of things.
+// NAME: Elemental::RasterizerElemental::BeginDepthPass
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];   // 0x011e8cf0
 

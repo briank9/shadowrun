@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Collects the players and objects that a script value stands for.
+// NAME: gaia::ScriptValue::CollectObjects
 struct Obj;
 struct Pool {
   int state[4];

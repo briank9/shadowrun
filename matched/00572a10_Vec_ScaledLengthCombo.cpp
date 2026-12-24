@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Works out how finely a curved surface is divided, from its distance to the camera.
+// NAME: Elemental::PatchPrimitive::GetDivision
 // Distance falloff: transform the looked-up node's position by the object's 4x3 matrix, then
 // clamp((radius - |p|) * scale, 0, 1) * range + base.
 #include <math.h>

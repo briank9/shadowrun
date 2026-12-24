@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Background job that creates the buffers for the corner points of a shape from the loaded data.
+// NAME: IndexedPrimitive_CreateBuffersJob
 struct Buffer {
     void Init(void*, unsigned, bool);
 };

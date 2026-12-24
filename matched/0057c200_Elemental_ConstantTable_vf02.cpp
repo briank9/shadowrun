@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Saves the table with the names and numbers of additional shader parameters.
+// NAME: Elemental::ConstantTable::Save
 #define _SECURE_SCL 0
 #include <map>
 

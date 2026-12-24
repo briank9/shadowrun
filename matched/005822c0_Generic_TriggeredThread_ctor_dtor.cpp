@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Stops and destroys the thread that thinks for the computer-controlled characters.
+// NAME: gaia::gaiaThread::~gaiaThread
 // gaia::gaiaThread dtor (vptr 0xf29d24): stops the thread, closes its handle, clears a global, then the +0x24 buffer
 // member (dtor 0x5822a0) and the inlined Generic::TriggeredThread dtor (0x4905e0) run; EH states 1 -> 0 -> -1.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the description of a visible shaft of light and asks for its material.
+// NAME: Elemental::LightShaft::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

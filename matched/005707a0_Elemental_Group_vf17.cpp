@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Updates the place of a group and, when asked to, the places of all its parts.
+// NAME: Elemental::Group::UpdatePlace
 // Elemental::Group::vf17: if flags (+0x84) have both 0x18 bits, clear bit 1 and stop; otherwise call the base
 // ChoppedElement::vf17 and, with bit 4 in the argument, forward the call to every child in the cache at +0x150.
 struct Cache;

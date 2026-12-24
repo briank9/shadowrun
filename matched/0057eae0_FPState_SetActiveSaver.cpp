@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Makes a shader pass the active one, unless it already is, and ends the one before.
+// NAME: Shader_SetActivePass
 struct Saver;
 struct State {
   int field0, flags, field8, mode;

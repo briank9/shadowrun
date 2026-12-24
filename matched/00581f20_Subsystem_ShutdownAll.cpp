@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Shuts the gaia part of the engine down when its last user has gone.
+// NAME: GaiaLibrary_RemoveUser
 void Sub_00();
 void Sub_01();
 void Sub_02();

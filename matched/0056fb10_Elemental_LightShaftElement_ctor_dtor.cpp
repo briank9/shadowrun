@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Destroys the object that places a visible shaft of light in the world.
+// NAME: Elemental::LightShaftElement::~LightShaftElement
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
 struct TestNode {

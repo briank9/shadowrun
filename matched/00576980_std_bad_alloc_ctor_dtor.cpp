@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Destroys a shape and lets go of its buffers on the graphics card.
+// NAME: Elemental::IndexedPrimitive::~IndexedPrimitive
 #include <new>
 
 typedef void (__stdcall *PushFn)(void* head, void* entry);

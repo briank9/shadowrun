@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates a light that is tied to map sectors, with an empty list of names.
+// NAME: Elemental::SectorMarkerLight::Create
 void* Pool_Alloc(unsigned size, void* pool);
 extern void* g_context;  // 0x01279b68
 

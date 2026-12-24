@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 24-byte records with an object reference.
+// NAME: Array24_CopyFrom_005740f0
 // FUNCTION: 005740f0
 
 typedef unsigned int size_t;

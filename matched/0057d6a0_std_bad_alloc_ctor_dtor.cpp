@@ -1,5 +1,7 @@
 // STATUS: MATCH (volatile param a turns off stack packing: each bad_alloc temp gets its own slot)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates an empty table for additional shader parameters.
+// NAME: Elemental::ConstantTable::ConstantTable
 // Elemental::ConstantTable::ConstantTable(arg): base ctor 0x49bb60, Vec member +0x44 (StrArray at +0x4c, EH state 1),
 // two `new Map` (0x14 bytes: tree head + 3 ints) at +0x40/+0x54. Dtor = 0x57d960.
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an object that places a shape in the world, still without a shape.
+// NAME: Elemental::Instance::Instance
 // Elemental::Instance ctor: base (0x565850, arg), a handle reference member at +0x150 (dtor 0x4d2f30), released at once.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 

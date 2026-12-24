@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives a shader pass all of its parameters that a drawing step has values for.
+// NAME: ShaderPass_ApplyParameters
 struct Entry {
     unsigned short id;
     char pad[10];

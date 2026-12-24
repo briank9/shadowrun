@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds the numbers of the most detailed version of a shape to the statistics.
+// NAME: Elemental::LOD::AddStatistics
 struct Object {
     virtual void v00();
     virtual void v01();

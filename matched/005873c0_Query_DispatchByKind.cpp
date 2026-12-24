@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Turns the name of a property into its number, asking the object, player or game type that a script value stands for.
+// NAME: gaia::ScriptValue::FindProperty
 struct Node;
 struct NodeAlloc { int d; Node* Buynode(); };      // 0x46c750
 

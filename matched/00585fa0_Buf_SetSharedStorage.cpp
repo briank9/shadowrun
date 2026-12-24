@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Makes a script value stand for a given text.
+// NAME: gaia::ScriptValue::SetText
 extern void* g_heap;
 extern const char g_label[];
 extern void __stdcall release(void*, void*);

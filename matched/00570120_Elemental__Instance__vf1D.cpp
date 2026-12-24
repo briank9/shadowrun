@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the shape of a placed object at its present place.
+// NAME: Elemental::Instance::Draw
 struct Ctx;
 struct Item {
   bool Check(Ctx* c, void* key, int flags);   // 0x5530a0

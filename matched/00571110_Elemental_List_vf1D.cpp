@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets all parts of a list add themselves to the drawing of a frame.
+// NAME: Elemental::List::Draw
 struct Obj;
 struct Target { void Release(Obj* o, int a); };
 struct HandleEntry { Obj* obj; unsigned tag; };

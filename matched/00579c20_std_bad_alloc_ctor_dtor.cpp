@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads all parameters, textures and techniques of a loaded shader into a description.
+// NAME: Elemental::Shader::CreateDescription
 extern int g_TlsHeap;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);
 extern const char* const g_BadAllocMsg;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Starts the gaia part of the engine: registers its classes; counts its users and does it only for the first.
+// NAME: GaiaLibrary_AddUser
 extern int g_initCount;
 void Init00();
 void Init01();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an array of 12-byte records from a block of memory.
+// NAME: Array12_AssignBlock_00579560
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

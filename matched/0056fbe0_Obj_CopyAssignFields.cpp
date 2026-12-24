@@ -1,4 +1,6 @@
 // STATUS: MATCH (int* pin on f74 store stops lea [edi+0x90] hoist)
+// DOES: [Core] Copies the common part of a placed object, such as its place and what it hangs on; used when a light is copied.
+// NAME: Elemental::Element::CopyFrom
 // Obj_CopyAssignFields
 struct NodeRef { void Assign(const NodeRef& o); int h; };
 struct Mat3x4 { void CopyFrom(const Mat3x4& o); float m[12];

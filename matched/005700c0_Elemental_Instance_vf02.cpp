@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves an object that places a shape in the world, together with the shape.
+// NAME: Elemental::Instance::Save
 struct Stream {
     virtual void vf00();
     virtual void vf01();

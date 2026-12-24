@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a shape made of corner points and a list of triangles, and asks for its buffers and its material.
+// NAME: Elemental::IndexedPrimitive::Load
 #include <new>
 struct Table;
 extern Table* g_indexedTable;   // 0x01279bac

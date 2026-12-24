@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a new tree entry with its neighbours, a text key and a value.
+// NAME: TextTreeNode_Init_00586db0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct WS {
     char* s;

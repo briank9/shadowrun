@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an array of 24-byte records with an object reference from a block of memory.
+// NAME: Array24_AssignBlock_00573d50
 // FUNCTION: 0x00573d50
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

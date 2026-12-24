@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the list of values of a drawing step and keeps only those that its shader needs.
+// NAME: Elemental::DrawPrimitiveCommand::FilterParameters
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

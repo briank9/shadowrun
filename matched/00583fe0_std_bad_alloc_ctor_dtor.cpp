@@ -1,5 +1,7 @@
 // STATUS: MATCH (one volatile store turns off stack packing: each of the 4 bad_alloc temps gets its own slot)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates the thread that searches paths and places for characters ("Path Manager").
+// NAME: gaia::PathManager::PathManager
 // gaia::PathManager constructor: TriggeredThread("Path Manager") base, singleton store, two critical sections,
 // four heap-allocated vector<void*> members, two flag bytes.
 #define _SECURE_SCL 0

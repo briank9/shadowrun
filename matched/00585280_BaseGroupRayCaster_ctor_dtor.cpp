@@ -1,5 +1,7 @@
 // FUNCTION: 00585280
 // STATUS: MATCH
+// DOES: [Physics] Destroys a group of rays.
+// NAME: Havok::GroupRayCaster::~GroupRayCaster
 
 extern char g_00f29d64[];
 extern "C" void __stdcall Mem_Free(void* p, void* heap);

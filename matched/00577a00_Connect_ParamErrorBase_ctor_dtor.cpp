@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Background job that loads a drawable shape, or takes it from the cache when it is already there.
+// NAME: Atom_LoadJob
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

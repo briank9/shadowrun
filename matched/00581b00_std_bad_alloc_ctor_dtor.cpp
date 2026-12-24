@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Notes one technique of a shader with its passes and whether it is marked "burn".
+// NAME: ShaderDescription::AddTechnique
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Notes for every kind of drawing pass the first technique of a shader that the graphics card can run.
+// NAME: Elemental::Shader::CollectTechniques
 #include <new>
 
 struct AllocDesc { void* heap; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds out once whether the graphics card can run shaders of version 2 or 3; the settings can switch them off.
+// NAME: Elemental::RasterizerElemental::IsShaderKindSupported
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

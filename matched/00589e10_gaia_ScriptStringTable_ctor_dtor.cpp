@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [UI] Destroys the table with the named texts of a game mode.
+// NAME: gaia::ScriptStringTable::~ScriptStringTable
 // gaia::ScriptStringTable::~ScriptStringTable: deletes the objects held in the entry vector, destroys the
 // vector (real VS2005 STL, refcounted-string entries) and the array at +0xc, then runs the base dtor.
 #define _SECURE_SCL 0

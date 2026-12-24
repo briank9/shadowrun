@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Destroys the description of a shader.
+// NAME: ShaderDescription::~ShaderDescription
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

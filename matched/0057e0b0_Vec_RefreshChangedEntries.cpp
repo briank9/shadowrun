@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Prepares the drawing steps of a group for the frame and keeps only what their shaders need.
+// NAME: Elemental::DrawBucket::PrepareCommands
 struct Ent { char pad_0[0x3c]; int key; };
 struct Ctx {
   Ent* Query(Ent* e);        // 0x55c930

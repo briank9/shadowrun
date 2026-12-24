@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates an empty description of a visible shaft of light.
+// NAME: Elemental::LightShaft::Create
 extern "C" char Ent56_vftable[];
 extern int g_ent56_arg;
 extern "C" void* __cdecl Ent56_Alloc(unsigned int size, int tag);

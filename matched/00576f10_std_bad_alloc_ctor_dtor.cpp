@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates one index buffer from several strips of triangles.
+// NAME: IndexBuffer_FromStrips
 namespace std {
 class exception {
 public:

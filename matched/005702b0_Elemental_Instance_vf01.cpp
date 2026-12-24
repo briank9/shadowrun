@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads an object that places a shape in the world, together with the shape.
+// NAME: Elemental::Instance::Load
 // Elemental::Instance::vf01: serialization. Maps the type id, runs the base vf01, then for old records
 // releases the node ref at +0x150, reads a flag and, if set, creates the referenced object.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

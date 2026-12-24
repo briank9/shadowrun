@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a picture frame that can be moved or stretched in one direction.
+// NAME: Elemental::ScrollFramePrimitive::Load
 // Elemental::ScrollFramePrimitive::vf01: serialization. Maps the type id through the binary table, runs the base
 // FramePrimitive::vf01, then for old records (h->version <= 0) reads the scroll fields.
 struct Stream {

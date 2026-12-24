@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Draws a visible shaft of light, cut off by six planes, with the shape that the light manager holds.
+// NAME: Elemental::LightShaftPrimitive::DrawStep
 struct Keys { char pad[0x44]; int f44; };
 struct Owner { char pad[0x40]; unsigned h40; };
 struct HandleEntry { void* obj; unsigned tag; };

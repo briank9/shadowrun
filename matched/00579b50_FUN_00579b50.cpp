@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00517010
+// DOES: [Core] Copies an array of 16-byte records.
+// NAME: Array16_CopyFrom_00579b50
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

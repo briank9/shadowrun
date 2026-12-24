@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Notes one pass of a shader technique: its name and whether it draws a full screen rectangle or needs no pixel shader.
+// NAME: ShaderTechniqueDescription_AddPass
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* p);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns the number that a script value stands for, such as a property of a player or the difficulty.
+// NAME: gaia::ScriptValue::GetNumber
 struct Name;
 struct Key;
 struct Entity {

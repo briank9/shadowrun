@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns which kind of object a script value stands for: character, group of characters, area, trigger, locator and so on.
+// NAME: gaia::ScriptValue::GetObjectKind
 struct ClassData;
 struct ClassNode { bool IsAncestorOf(ClassData* c); };
 struct Unit { int pad_0[2]; ClassNode* cls; };

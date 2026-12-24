@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stops the ray thread from taking new tests and drops all waiting tests and results.
+// NAME: gaia::HavokManager::CancelAll
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Slot { char data[0x78]; int id; int flags; };

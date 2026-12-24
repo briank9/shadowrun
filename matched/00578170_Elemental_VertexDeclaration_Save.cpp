@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the description of a corner point format, as read back from the graphics card.
+// NAME: Elemental::VertexDeclaration::Save
 // NOTE: J_ and the barrier branches on d and s are no-code knobs: they add uses that decide the registers.
 // OLD: 86.2% decl ptr lands in eax instead of edi (reuses dead this); n=0x100 store scheduled before EH state store
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

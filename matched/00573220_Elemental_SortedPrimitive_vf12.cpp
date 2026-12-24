@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the drawing step for a shape that is kept in memory, when its material is ready.
+// NAME: Elemental::SortedPrimitive::Draw
 struct Seg { int Compute(int a, int b); };
 struct Src {
     Seg* Refresh(int a, int b);

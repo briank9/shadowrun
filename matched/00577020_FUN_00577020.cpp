@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an array of 16-byte records with a given size.
+// NAME: Array16_InitSized_00577020
 extern void __stdcall Free(void*, unsigned);
 struct Pool;
 extern Pool pool;

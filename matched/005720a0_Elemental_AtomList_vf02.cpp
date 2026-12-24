@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a shape made of several parts.
+// NAME: Elemental::AtomList::Save
 // Elemental::AtomList::vf02 (serialize): base serialize, then when writing (ctx->mode <= 0) the atom count and
 // each atom resolved through the global 8-byte handle table, serialized with (ar, ctx); stops on error.
 struct Ctx {

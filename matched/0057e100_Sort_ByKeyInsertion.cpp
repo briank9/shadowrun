@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sorts drawing steps by shader and then by material, so that equal ones are drawn together.
+// NAME: DrawBucket_SortByShader
 struct DrawElem {
     char pad_0[0x3c];
     unsigned int key;    // +0x3c

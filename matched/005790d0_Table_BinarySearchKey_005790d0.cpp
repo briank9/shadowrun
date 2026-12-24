@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds a parameter that a shader needs for one kind of drawing pass, by its number.
+// NAME: Elemental::Shader::FindPassParameter
 struct Record {
   int key;
   int data[2];

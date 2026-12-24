@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a flat picture frame when it has any triangles.
+// NAME: Elemental::FramePrimitive::DrawStep
 // Elemental::ScrollFramePrimitive::vf13
 struct Obj;
 struct Keys {

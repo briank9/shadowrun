@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a shape that is kept in memory and frees it when asked to.
+// NAME: Elemental::SortedPrimitive::DeletingDestructor
 // FUNCTION: 00573580
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

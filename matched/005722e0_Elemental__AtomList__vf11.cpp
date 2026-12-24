@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds the numbers of all parts of a shape to the statistics.
+// NAME: Elemental::AtomList::AddStatistics
 struct Obj {
   virtual void v0();
   virtual void v1();

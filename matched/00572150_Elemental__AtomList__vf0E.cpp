@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds up a number that is stored with each part of a shape.
+// NAME: Elemental::AtomList::GetValueSum
 struct Obj {
   virtual void v0();
   virtual void v1();

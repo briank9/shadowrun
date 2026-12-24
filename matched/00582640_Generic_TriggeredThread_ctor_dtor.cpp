@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the thread that thinks for the computer-controlled characters ("AI Thread").
+// NAME: gaia::gaiaThread::gaiaThread
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* sa, int manual, int initial, const char* name);
 

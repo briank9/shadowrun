@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads the table with the named texts of a game mode.
+// NAME: gaia::ScriptStringTable::Load
 #include <new>
 
 struct AllocDesc { int x; };

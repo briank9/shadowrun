@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Stops the path thread from taking new searches and empties its waiting lists.
+// NAME: gaia::PathManager::CancelAll
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

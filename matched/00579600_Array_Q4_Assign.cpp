@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00514d60
+// DOES: [Core] Fills an array of 16-byte records from a block of memory.
+// NAME: Array16_AssignBlock_00579600
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

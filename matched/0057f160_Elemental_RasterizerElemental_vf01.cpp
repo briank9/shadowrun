@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Shuts the drawing layer of the engine down and lets go of its standard textures.
+// NAME: Elemental::RasterizerElemental::Shutdown
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct TestNode { char pad_0[0xc]; long refs; void Destroy(); };

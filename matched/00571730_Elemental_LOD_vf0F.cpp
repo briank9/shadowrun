@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the memory of all detail versions of a shape and adds up their corner points and indices.
+// NAME: Elemental::LOD::GetMemory
 
 // Elemental::LOD::vf0F: sums child->vf0F(a,b) over all child handles.
 struct Obj {

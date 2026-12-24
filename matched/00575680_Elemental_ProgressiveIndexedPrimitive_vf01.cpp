@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Loading] Loads a shape with detail steps, each with its own list of triangles.
+// NAME: Elemental::ProgressiveIndexedPrimitive::Load
 extern unsigned int DAT_01279ba0;
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the values of a shape to a group of shader parameters, with its own bones and blend shape weights if it has any.
+// NAME: Elemental::IndexedPrimitive::AddParameters
 namespace Elemental {
 struct Primitive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

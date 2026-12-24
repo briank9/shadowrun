@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Fills the placeholders of a text: %1 with a number or text, %t1 with a time in hours, minutes and seconds.
+// NAME: Text_FillPlaceholders
 extern "C" {
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);

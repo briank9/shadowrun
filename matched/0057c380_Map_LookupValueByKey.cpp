@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Looks up the number of an additional shader parameter by its name.
+// NAME: Elemental::ConstantTable::FindNumber
 // Map_LookupValueByKey: copies the key into a refcounted wide string, finds it in the map at +0x40,
 // writes the node value (+0x10) to *out and returns true if found.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

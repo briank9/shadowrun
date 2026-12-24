@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Changes a property of all players that a script value stands for.
+// NAME: gaia::ScriptValue::SetForPlayers
 // Components_ForEachCall0x168: builds a local handle pool filtered by this->type, then calls virtual slot 0x168
 // on every live entry with (*p1, f, n).
 struct Node;

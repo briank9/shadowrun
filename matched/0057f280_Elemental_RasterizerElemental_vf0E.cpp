@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates the three standard textures of the engine: white, black and grey.
+// NAME: Elemental::RasterizerElemental::CreateStandardTextures
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_texHeap;                                 // 0x0127968c

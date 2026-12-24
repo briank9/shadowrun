@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a shape now: chooses its shader, its corner points and the wanted list of triangles.
+// NAME: Elemental::IndexedPrimitive::DrawWithIndices
 struct Obj { char pad[0x40]; unsigned h40; int f44; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

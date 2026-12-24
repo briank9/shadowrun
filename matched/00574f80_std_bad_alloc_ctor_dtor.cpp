@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Destroys a shape with detail steps and lets go of the index buffers of the steps.
+// NAME: Elemental::ProgressiveIndexedPrimitive::~ProgressiveIndexedPrimitive
 // Elemental::ProgressiveIndexedPrimitive destructor: releases the refcounted object of every 0x1c-byte level
 // (pushing the dead ones onto the lock-free free list), frees the level array (member at +0x128, dtor 0x574db0),
 // then the IndexedPrimitive base destructor 0x576980.

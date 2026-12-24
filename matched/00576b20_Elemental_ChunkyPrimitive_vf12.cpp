@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the drawing steps for a shape: for its depth, for its shadow and for the picture itself.
+// NAME: Elemental::IndexedPrimitive::Draw
 struct B;
 struct Seg {
     char pad_0[0x28];

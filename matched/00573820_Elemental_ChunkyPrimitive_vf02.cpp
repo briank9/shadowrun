@@ -1,4 +1,6 @@
 // STATUS: MATCH (item bound twice: SerItem(s, c->items[j], c->items[j]) -> CSE temp lea edi,[eax+ebp] + esi/edi roles fixed)
+// DOES: [Files] Saves a shape made of pieces, with the textures of each piece.
+// NAME: Elemental::ChunkyPrimitive::Save
 struct Stream {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4(); virtual void s5(); virtual void s6();

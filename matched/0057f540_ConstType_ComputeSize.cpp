@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns how much room a shader parameter needs in the store of a frame, from its kind and number of entries.
+// NAME: ShaderParameter_GetSize
 extern int ReportError(const wchar_t*);
 extern "C" void __debugbreak();
 #pragma intrinsic(__debugbreak)

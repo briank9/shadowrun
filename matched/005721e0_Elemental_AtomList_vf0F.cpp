@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the memory of all parts of a shape and adds up their corner points and indices.
+// NAME: Elemental::AtomList::GetMemory
 namespace Elemental {
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

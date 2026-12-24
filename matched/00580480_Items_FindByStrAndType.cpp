@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds the texture parameter of a shader with a given name.
+// NAME: ShaderEffect_FindTexture
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <string.h>
 #pragma intrinsic(wcscmp)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates the drawing step for a visible shaft of light when its material is ready.
+// NAME: Elemental::LightShaftPrimitive::Draw
 struct Seg { int Compute(int a, int b); };
 struct Src {
     Seg* Refresh(int a, int b);

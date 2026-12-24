@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the textures of all parts of a shape to a list.
+// NAME: Elemental::AtomList::CollectTextures
 namespace Elemental {
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

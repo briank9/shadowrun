@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Chooses the shader for drawing shadows with a mask texture and hands it the texture.
+// NAME: Elemental::RasterizerElemental::BeginShadowCookiePass
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];   // 0x011e8cf0
 

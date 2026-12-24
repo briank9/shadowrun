@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds an object to a group and lets it know the group.
+// NAME: Elemental::Group::Add
 namespace Elemental {
 struct Node {
   Node *next, *prev;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns the timer that a script value names, from a mission script, a cut scene or the shared ones.
+// NAME: gaia::ScriptValue::GetTimer
 struct TreeNode {
     bool IsAncestorOf(TreeNode* other);
 };

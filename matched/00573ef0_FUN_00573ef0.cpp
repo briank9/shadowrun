@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 24-byte records with an object reference.
+// NAME: Array24_CopyFrom_00573ef0
 // FUNCTION: 0x00573ef0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

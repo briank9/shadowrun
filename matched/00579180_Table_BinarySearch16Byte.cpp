@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds a texture place of a shader by its number.
+// NAME: Elemental::Shader::FindTexture
 struct Entry {
     int key;
     int data[3];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the description of a corner point format and creates it on the graphics card.
+// NAME: Elemental::VertexDeclaration::Load
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty shape made of corner points and a list of triangles.
+// NAME: Elemental::IndexedPrimitive::IndexedPrimitive
 namespace Elemental {
 struct Primitive {
     Primitive(unsigned);

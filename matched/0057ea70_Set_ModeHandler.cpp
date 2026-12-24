@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Chooses how the drawing steps of a group are sorted: by shader, far to near, near to far or not at all.
+// NAME: Elemental::DrawBucket::SetOrder
 extern void Sort_ByKeyInsertion();
 extern void Array_SortByKey();
 extern void Sort_ByDistanceKeys();

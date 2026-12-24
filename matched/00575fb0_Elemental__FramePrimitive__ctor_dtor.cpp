@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a flat picture frame that is neither moved nor turned.
+// NAME: Elemental::FramePrimitive::FramePrimitive
 // Elemental::FramePrimitive constructor: IndexedPrimitive base, vptr, identity rotation + zero translation (3x4) at +0x120.
 extern const float g_zero;   // 0xf1b18c
 extern const float g_one;    // 0xf1b190

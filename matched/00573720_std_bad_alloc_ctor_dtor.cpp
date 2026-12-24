@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Background job that creates the buffer on the graphics card for one piece of a shape from the loaded data.
+// NAME: ChunkyPrimitive_CreateBufferJob
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_011e86d8;

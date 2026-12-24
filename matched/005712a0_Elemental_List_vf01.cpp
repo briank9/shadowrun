@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00543d30
+// DOES: [Loading] Loads a list of placed objects and lets every part know the list.
+// NAME: Elemental::List::Load
 struct Table;
 extern Table* DAT_01279b88;
 extern void* DAT_012799bc;

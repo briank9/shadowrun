@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm0_6; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sets up an empty sorted tree with text keys.
+// NAME: TextTree_InitEmpty_0057c540
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

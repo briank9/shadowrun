@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Notes which textures a shader needs and sorts them by their numbers.
+// NAME: Elemental::Shader::CollectTextures
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

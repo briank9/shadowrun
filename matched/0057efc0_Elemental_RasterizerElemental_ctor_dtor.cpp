@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the drawing layer of the engine.
+// NAME: Elemental::RasterizerElemental::RasterizerElemental
 // Elemental::RasterizerElemental ctor: base DirectX::Rasterizer (0x534900, 2 args), four handle refs at
 // +0x24..+0x30 zeroed, then +0x2c, +0x24, +0x28 released; sets the global instance pointer.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

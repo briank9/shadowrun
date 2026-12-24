@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Destroys a light that is tied to map sectors.
+// NAME: Elemental::SectorMarkerLight::~SectorMarkerLight
 // Elemental::SectorMarkerLight destructor: frees the string array at +0x570 (vector dtor iterator over
 // 4-byte elements, cookie at p-4, game heap), then runs the Light base destructor.
 extern void* g_heap;                                   // DAT_011e86d8

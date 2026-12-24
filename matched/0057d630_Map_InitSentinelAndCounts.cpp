@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree with text keys.
+// NAME: TextTree_InitEmpty_0057d630
 struct Node {
   Node* f0;
   Node* f4;

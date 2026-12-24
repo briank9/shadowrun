@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies one piece of a shape with its list of textures.
+// NAME: ChunkyPrimitive_CopyChunk
 // Outer struct operator= with a game Array<E> (0x18-byte elements holding a handle NodeRef) member.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

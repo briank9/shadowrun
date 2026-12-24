@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Takes a place search out of the waiting list.
+// NAME: gaia::PathManager::CancelSearch
 #define _SECURE_SCL 0
 #include <vector>
 

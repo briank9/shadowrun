@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the memory of a shape with detail steps, including the indices of all steps.
+// NAME: Elemental::ProgressiveIndexedPrimitive::GetMemory
 namespace Elemental {
 struct Primitive {
     int Measure(int, int*);

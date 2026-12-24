@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00543ec0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Changes the number of places in a list of placed objects and lets go of the parts that no longer fit.
+// NAME: Elemental::List::Resize
 #include <new>
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

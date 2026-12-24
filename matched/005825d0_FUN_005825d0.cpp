@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the last part of an AI step for the game type and then for every character that thinks in this step.
+// NAME: gaia::gaiaThread::FinishStep
 // Calls cdecl F(3) once, then the global object's virtual slot 118; then arr[i]->virtual slot 50 for each i < count.
 void __cdecl F_005cd330(int v);
 struct Elem5d0 {

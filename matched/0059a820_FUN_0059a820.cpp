@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 006031f0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes a range of 4-byte values from an array and moves the rest up.
+// NAME: DwordVector_EraseRange_0059a820
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns whether a name is known as an additional shader parameter or is in the second list of names.
+// NAME: Elemental::ConstantTable::Contains
 // Table_ContainsWStringKey: true if the key is in the map at +0x40 (0057c380) or in the WString array at +0x4c
 // (count +0x44); the array search is an inline index-of (-1 when missing) with a null-aware wcscmp equality.
 #include <string.h>

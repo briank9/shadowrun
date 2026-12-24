@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a group of placed objects and adds every part to the group.
+// NAME: Elemental::Group::Load
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void v4(); virtual void v5();

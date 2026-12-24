@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Notes which game values a shader needs for each kind of drawing pass, and whether it uses replaced texture coordinates or a mix of two shaders.
+// NAME: Elemental::Shader::CollectParameters
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a shape with several detail versions and the distances at which each one is used.
+// NAME: Elemental::LOD::Load
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Changes the property that a script value stands for.
+// NAME: gaia::ScriptValue::SetNumber
 // State_Dispatch: thiscall (float dt, int arg). Starts the state when idle, then forwards the update by state.
 struct Name;
 struct Key;

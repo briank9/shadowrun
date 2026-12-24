@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Writes an array of 8-byte records to a file.
+// NAME: Array8_Save_00577e90
 struct Archive {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

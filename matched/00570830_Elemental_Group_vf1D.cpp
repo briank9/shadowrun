@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets all parts of a group add themselves to the drawing of a frame.
+// NAME: Elemental::Group::Draw
 struct Cache {};
 struct Entry;
 struct Iterator {

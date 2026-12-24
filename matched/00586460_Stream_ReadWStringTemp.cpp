@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Reads the text of a script value from a file.
+// NAME: gaia::ScriptValue::Load
 // Stream_ReadWStringTemp: reads a refcounted wide string from the stream into a temp, assigns it to obj, returns the stream.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Main loop of the AI thread: waits for the start of a step, lets paths be searched and updates the characters.
+// NAME: gaia::gaiaThread::Run
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);
 struct VObj { void** vt; };

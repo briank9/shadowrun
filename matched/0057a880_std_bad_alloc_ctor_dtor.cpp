@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates an empty shader with a place for every kind of drawing pass.
+// NAME: Elemental::Shader::Shader
 // Elemental::Shader construction, with per-slot arrays at +0x24 and +0x44.
 #include <new>
 

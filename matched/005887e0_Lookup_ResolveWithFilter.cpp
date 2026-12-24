@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns the object that a script value stands for when it is of a wanted kind.
+// NAME: gaia::ScriptValue::GetObjectOfKind
 struct Unit;
 struct Type {
   bool IsAncestorOf(Type *type);

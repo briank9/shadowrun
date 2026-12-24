@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts copies of an entry into a list of entries with a shared text and a number.
+// NAME: NamedVector_InsertCopies_00589af0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

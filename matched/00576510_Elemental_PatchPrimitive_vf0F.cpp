@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the memory of a shape and adds up its corner points and indices.
+// NAME: Elemental::IndexedPrimitive::GetMemory
 namespace Elemental {
 struct Data {
     char pad[16];

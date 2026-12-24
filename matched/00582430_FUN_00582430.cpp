@@ -1,4 +1,6 @@
 // STATUS: MATCH (capacity stored through a reference: int& cr = capacity; cr = n;)
+// DOES: [Core] Sets how many entries a list of 4-byte values may hold and gives back memory that is no longer needed.
+// NAME: DwordList_SetLimit_00582430
 struct AllocDesc { int x; };
 extern AllocDesc k_desc_11e86e0;
 void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1

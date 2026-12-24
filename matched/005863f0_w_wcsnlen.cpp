@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Counts how often a character appears in a text.
+// NAME: SharedWString_CountChar
 __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t* s, unsigned maxlen);
 
 struct WStrHolder {

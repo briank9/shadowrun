@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the thread for ray tests ("Havok Manager") with room for 256 waiting tests and 512 results.
+// NAME: gaia::HavokManager::HavokManager
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* sa, int manual, int initial, const char* name);
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 

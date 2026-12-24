@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Works out one number from a property of several players: the sum, the average, the largest or the smallest.
+// NAME: gaia::ScriptValue::GetFromPlayers
 struct Node;
 struct NodeAlloc { int d; Node* Buynode(); };      // 0x46c750
 

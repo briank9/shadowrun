@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Loading] Loads a shape made of pieces, with the textures of each piece.
+// NAME: Elemental::ChunkyPrimitive::Load
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);   // 0x4665d0
 struct AllocDesc { void* heap; };

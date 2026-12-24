@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00543a00
+// DOES: [Core] Takes an object out of a list of placed objects; its place in the list stays empty.
+// NAME: Elemental::List::Remove
 struct Item {
   int pad_0;
   unsigned handle;   // +0x04

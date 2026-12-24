@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the drawing layer of the engine and lets go of its standard textures.
+// NAME: Elemental::RasterizerElemental::~RasterizerElemental
 // Elemental::RasterizerElemental::~RasterizerElemental (virtual dtor body): clears the global instance
 // pointer, then the four handle references at +0x24..+0x30 are released (TableRef dtor 0x40155f, reverse
 // order), then the base DirectX::Rasterizer dtor 0x534f50.

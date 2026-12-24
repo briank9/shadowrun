@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Collects the characters that a script value stands for, such as all members of a group or all players.
+// NAME: gaia::ScriptValue::CollectCharacters
 struct Obj;
 struct Cache {
   int alloc;

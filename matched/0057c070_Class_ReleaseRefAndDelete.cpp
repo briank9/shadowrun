@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of the text key of a tree entry and frees the entry when asked to.
+// NAME: TextTreeNode_Delete_0057c070
 // Class_ReleaseRefAndFree: scalar deleting destructor: release the ref-counted buffer at +0xc, free this with the
 // game heap when bit 0 of the flags is set; returns this.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

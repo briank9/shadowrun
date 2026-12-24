@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a curved surface that the graphics card divides more finely when it is near.
+// NAME: Elemental::PatchPrimitive::PatchPrimitive
 struct Base {
   Base(int a);
   virtual ~Base();

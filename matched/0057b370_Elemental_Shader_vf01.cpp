@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a compiled shader, creates it on the graphics card and notes its techniques, textures and parameters.
+// NAME: Elemental::Shader::Load
 struct Table;
 extern Table* DAT_01279bdc;
 

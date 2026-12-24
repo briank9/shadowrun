@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of 28-byte records and keeps the old entries.
+// NAME: Array28_ResizeKeep_00575440
 // FUNCTION: 0x00575440
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

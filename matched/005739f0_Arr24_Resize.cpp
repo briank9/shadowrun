@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of 24-byte records with an object reference; the old entries are lost.
+// NAME: Array24_Resize_005739f0
 // FUNCTION: 005739f0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

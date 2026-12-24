@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Picks the bones that a shape uses out of all bones of a model and hands their matrices to the shader.
+// NAME: Elemental::IndexedPrimitive::AddBoneMatrices
 struct Mat3x4 {
   int m[12];
   Mat3x4* CopyFromBlock(const Mat3x4* o);

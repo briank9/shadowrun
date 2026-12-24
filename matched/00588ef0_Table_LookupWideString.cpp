@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [UI] Finds a text of the game mode by its name, in the present language.
+// NAME: gaia::ScriptStringTable::Find
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

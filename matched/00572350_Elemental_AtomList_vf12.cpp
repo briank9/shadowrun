@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws all parts of a shape.
+// NAME: Elemental::AtomList::Draw
 namespace Elemental {
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

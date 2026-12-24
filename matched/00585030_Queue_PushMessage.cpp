@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks for a test with one ray between two points and returns its number; the ray thread works on it later.
+// NAME: gaia::HavokManager::QueueRay
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

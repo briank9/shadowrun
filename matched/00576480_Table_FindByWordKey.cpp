@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Chooses the buffers with corner points that a shader asks for; returns false when one is missing.
+// NAME: Elemental::IndexedPrimitive::BindVertexBuffers
 // Table_FindByWordKey
 struct Item {
     char pad_0[4];

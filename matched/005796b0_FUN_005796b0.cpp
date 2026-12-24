@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Rendering] Creates an empty description of a shader.
+// NAME: ShaderDescription::ShaderDescription
 struct S {
     int f_0;
     int f_4;

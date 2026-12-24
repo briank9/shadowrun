@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Main loop of the ray thread: shoots the waiting rays through the world and notes what they hit.
+// NAME: gaia::HavokManager::Run
 struct CriticalSection { unsigned data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

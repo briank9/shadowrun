@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds an entry to the end of an array of 16-byte records.
+// NAME: Array16_PushBack_005798b0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

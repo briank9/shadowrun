@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds a parameter of a shader by its number.
+// NAME: Elemental::Shader::FindParameter
 struct Entry {
     int key;
     int data[2];

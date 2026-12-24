@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Works out what the text of a script value stands for and keeps the result.
+// NAME: gaia::ScriptValue::Resolve
 extern "C" __declspec(dllimport) double __cdecl _wtof(const wchar_t* s);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

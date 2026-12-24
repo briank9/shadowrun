@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Hands the weights of up to eight blend shapes that a shape uses to the shader.
+// NAME: Elemental::IndexedPrimitive::AddBlendShapeWeights
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

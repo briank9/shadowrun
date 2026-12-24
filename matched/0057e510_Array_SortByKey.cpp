@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sorts drawing steps from far to near, as needed for things one can see through.
+// NAME: DrawBucket_SortFarToNear
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) V4 { float x, y, z, w; V4() {} V4(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Mat34 { float m[12]; };

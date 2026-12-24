@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a curved surface with the limits for its division and the distances for them.
+// NAME: Elemental::PatchPrimitive::Load
 extern unsigned int DAT_01279b94;
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

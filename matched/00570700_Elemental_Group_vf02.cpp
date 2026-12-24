@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a group of placed objects with all of its parts.
+// NAME: Elemental::Group::Save
 // Elemental::Group::vf02 (Save): base save, then (record count <= 0) writes the child count of the cache at
 // +0x150 and saves every child (0x46e150), stopping when the record reports an error.
 struct Stream {

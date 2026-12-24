@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the table with the names and numbers of additional shader parameters.
+// NAME: Elemental::ConstantTable::Load
 template<class T> inline T Tn(T x){ return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

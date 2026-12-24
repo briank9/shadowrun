@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds an entry to the end of an array of 4-byte values.
+// NAME: DwordArray_PushBack_00580b20
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

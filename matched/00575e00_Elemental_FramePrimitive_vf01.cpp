@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a flat picture frame and asks for its material.
+// NAME: Elemental::FramePrimitive::Load
 struct Stream;
 struct Info;
 struct Finder { int Find(int key, void* table); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a shape whose corner points are kept in memory and handed to the graphics card at each drawing.
+// NAME: Elemental::SortedPrimitive::DrawStep
 typedef unsigned int size_t;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, size_t n, const void* src, size_t c);
 

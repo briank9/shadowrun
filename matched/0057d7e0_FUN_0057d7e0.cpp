@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a sorted tree with text keys and frees the tree object itself when asked to.
+// NAME: TextTree_Delete_0057d7e0
 // Tree scalar deleting dtor: erase(begin(), end()), free head, reset, free this if flags & 1, return this.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

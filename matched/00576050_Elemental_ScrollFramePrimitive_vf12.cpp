@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the drawing step for a flat picture frame when its material is ready.
+// NAME: Elemental::FramePrimitive::Draw
 struct Seg { int Compute(int a, int b); };
 struct Src {
     Seg* Refresh(int a, int b);

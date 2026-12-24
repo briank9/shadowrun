@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates an empty script value.
+// NAME: gaia::ScriptValue::ScriptValue
 // Constructor. EH unwind map (FuncInfo 0x105fb50): state 0 = String at +0, state 1 = String at +0x20
 // (both dtor thunk 0x40114f). The temporary String has no state: SetName (0x585c70) is nothrow.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

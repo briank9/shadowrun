@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Works out size and place of a picture frame that is stretched in one direction by its present value.
+// NAME: Elemental::ScrollFramePrimitive::GetPlace
 extern const float g_zero;
 extern const float g_one;
 

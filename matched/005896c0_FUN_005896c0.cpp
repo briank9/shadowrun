@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00924170)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Lets go of the shared text of one entry.
+// NAME: NamedEntry_Destroy_005896c0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a shape that is kept in memory, with its corner points.
+// NAME: Elemental::SortedPrimitive::Save
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

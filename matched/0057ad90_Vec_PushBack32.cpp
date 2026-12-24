@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a technique to the list of a shader.
+// NAME: ShaderTechniqueArray_PushBack_0057ad90
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

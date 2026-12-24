@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds the corner points and indices of a shape to the statistics and lets the material do the same.
+// NAME: Elemental::IndexedPrimitive::AddDrawStatistics_00576e00
 struct Pt { int x, y; };
 struct X {
   virtual void v0();

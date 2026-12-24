@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sorts the parameters that a shader needs by their numbers, for the shader as a whole and for each kind of drawing pass.
+// NAME: Elemental::Shader::SortParameters
 struct Entry { int key; int a; int b; };
 struct EVec { int count; int cap; Entry* data; int pad; };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the textures of all detail versions of a shape to a list.
+// NAME: Elemental::LOD::CollectTextures
 // Elemental::LOD::vf10: sums child->vf16(arg) over all child handles (12-byte entries, handle at +0).
 struct Obj {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

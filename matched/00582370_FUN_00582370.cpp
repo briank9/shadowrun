@@ -1,5 +1,7 @@
 // STATUS: MATCH (wrap_resizekeep_early_return, Gemini helper)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Sets the number of entries of an array of 4-byte values, making room when needed.
+// NAME: DwordArray_SetCount_00582370
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

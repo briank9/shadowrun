@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Deletes all objects of a table that is sorted by name and empties the table.
+// NAME: NamedObjectTable_DeleteAll
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

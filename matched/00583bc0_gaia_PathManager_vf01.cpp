@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Main loop of the path thread: deletes finished searches and works on the next search for a place or a path.
+// NAME: gaia::PathManager::Run
 #include <windows.h>
 #include <stddef.h>
 #include <string.h>

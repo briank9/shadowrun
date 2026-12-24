@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Counts the techniques of a shader that use a given parameter.
+// NAME: ShaderDescription_CountUsers
 struct Child {
     int reserved;
     int id;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stops and destroys the thread for ray tests.
+// NAME: gaia::HavokManager::~HavokManager
 // Destructor of a TriggeredThread-derived singleton (vtable 0xf29d58, gaia::HavokManager per Ghidra).
 // EH state 0 = the TriggeredThread base (inline dtor: CloseHandle(hEvent), then out-of-line Thread::~Thread 0x47acc0).
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);

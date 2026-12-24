@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Splits the text of a script value at the first dot into the object and the name of its property.
+// NAME: ScriptValue_SplitProperty
 extern "C" __declspec(dllimport) int iswdigit(wchar_t c);
 extern const wchar_t g_empty[];                  // 0xf0d35c
 struct WStr {

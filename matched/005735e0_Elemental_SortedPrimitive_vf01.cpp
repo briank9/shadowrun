@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a shape that is kept in memory, with its corner points.
+// NAME: Elemental::SortedPrimitive::Load
 // Elemental::SortedPrimitive::vf01 (Load): base load with the class index looked up in the global table,
 // then (record count <= 0) reads two shorts and two bytes, then the sort buffer at +0xe0 (0x573350).
 extern int DAT_01279b98;

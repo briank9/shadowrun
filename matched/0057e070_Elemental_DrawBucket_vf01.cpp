@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws all drawing steps of a group in their order.
+// NAME: Elemental::DrawBucket::Draw
 namespace Elemental {
 struct DrawElem {
     char pad_0[0x38];

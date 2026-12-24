@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Destroys the description of a corner point format; the graphics object is deleted later.
+// NAME: Elemental::VertexDeclaration::~VertexDeclaration
 // Elemental::VertexDeclaration destructor: hands the buffer at +0x44 back to a lock-free free list (a game-heap
 // node pushed with InterlockedPushEntrySList), then the base destructor 0x49bbb0.
 #include <new>

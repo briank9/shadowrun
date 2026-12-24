@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns the text that a script value stands for, or an empty text.
+// NAME: gaia::ScriptValue::GetText
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct Ref {
     char* data;

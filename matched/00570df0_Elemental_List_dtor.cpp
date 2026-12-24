@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00543830
+// DOES: [Core] Destroys a list of placed objects and lets go of all its parts.
+// NAME: Elemental::List::~List
 // Elemental::List destructor: notify every live handle in the slot array (vtable slot 7), free the array
 // (member dtor), then the out-of-line base destructor (0x5455d0).
 struct Item {

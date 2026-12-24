@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks for a test with up to five rays from one point and returns its number; the ray thread works on it later.
+// NAME: gaia::HavokManager::QueueRays
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_*);

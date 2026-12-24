@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty shape with detail steps.
+// NAME: Elemental::ProgressiveIndexedPrimitive::Create
 extern "C" void* __cdecl FUN_00575070_Alloc(unsigned int size, int tag);
 extern void* vt_00575070;
 extern int g_00575070_tag;

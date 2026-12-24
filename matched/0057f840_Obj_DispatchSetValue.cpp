@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives the value of one shader parameter to the shader.
+// NAME: ShaderParameter_Apply
 
 struct IObjSlots {
     virtual void __stdcall s0(); virtual void __stdcall s1(); virtual void __stdcall s2(); virtual void __stdcall s3();

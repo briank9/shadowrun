@@ -1,4 +1,6 @@
 // STATUS: MATCH improved from 98.8% by knobs: J_(nd) L35
+// DOES: [Core] Changes the size of an array of 12-byte records with an object reference and keeps the old entries.
+// NAME: RefArray12_ResizeKeep_00571ab0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

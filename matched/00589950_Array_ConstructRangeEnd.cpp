@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills new memory with copies of an entry with a shared text and a number and returns the end.
+// NAME: NamedEntry_FillReturnEnd_00589950
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>
