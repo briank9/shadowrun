@@ -100,3 +100,4 @@ void CAkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
 
     m_uTotalSamples += in_uNumFrames;
 }
+// DOES: [Audio] Fills a buffer with white noise shaped by a volume envelope and a smooth ramp to the current gain setting.

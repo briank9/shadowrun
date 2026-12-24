@@ -76,3 +76,4 @@ void Integrator_ExpBlend(float dt, Matrix& result, Motion& velocity, const Matri
   result.m[8] = rotation.Get(6) * base.m[2] + rotation.Get(7) * base.m[5] + rotation.Get(8) * base.m[8];
   result.m[11] = offset.Get(0) * base.m[2] + offset.Get(1) * base.m[5] + offset.Get(2) * base.m[8] + base.m[11];
 }
+// DOES: [Physics] Moves a body forward by one time step: position and rotation from velocity, acceleration and drag (exponential decay when there is drag), then combines the result with the start matrix.

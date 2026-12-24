@@ -4080,3 +4080,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Late zero in the wrong register -> nested `if`s instead of `&&` in the smart pointer destructor (00741e10). Object and its string swapped in ebx/ebp -> one string getter with an early return (00692da0).
 - Inner `test; jle` kept after an identical outer test -> outer `if (used > 0)`, inner `if (0 < n)` (007b3500). Matrix copy scheduled wrongly -> `operator=` that copies rows through `Vec3*` (0061e9c0).
 - OPEN: 006db8a0 (x row), 008d4590, 00907a10, 008cc4e0, see matched/scratch/hard_round2/notes.md.
+
+## LESSONS: WWISE AND LIBRARY, SECOND GROUP (Dec 24; 00990d80, 00a95c30 -> 100%, 009f5dd0 87.1 -> 94.9, 00b86a58 97.8 -> 99.1, 00aea4c0 25.7 -> 63.6%)
+- `__declspec(noalias)` does not exist in cl 13.10: skip the sweep on `// COMPILER: 1310` files.
+- ebx/edi swapped in a Wwise list loop -> increment through a node copy, `p = pItem; pItem = p->pNext; pPrev = p;` (00990d80).
+- `m_dimA` stored before the vptr load in an inlined `gsk.init` -> `__restrict` on shapeA (00a95c30, as 00a962e0).
+- `lea` of a member array after the loop guard -> set the pointer after `if (n <= 0) return;` and use do-while.
+- A twin with several inlined copies of one helper -> give each call site its own helper set first (00aea4c0).

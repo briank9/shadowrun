@@ -74,3 +74,4 @@ RadixSort& RadixSort::Sort(const float* input2, udword nb, bool unused)
   }
   return *this;
 }
+// DOES: [Physics] Sorts float values by a byte-wise radix sort and leaves the order in the index table; negative values are handled in the last pass.

@@ -97,3 +97,4 @@ int EvtMgr::List_RemoveMatching0x5011(void* pArg1, void* pArg2) {
 
     return 1;
 }
+// DOES: [Audio] Goes through the two lists of delayed sound actions and drops the play-and-continue actions that belong to the given sound object and game object, after telling the listeners.

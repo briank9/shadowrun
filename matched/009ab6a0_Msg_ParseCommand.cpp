@@ -107,3 +107,4 @@ int CAkSound::SetInitialValues(unsigned char* in_pData, unsigned long in_ulDataS
     }
     return eRes;
 }
+// DOES: [Audio] Reads the settings of one sound from a sound bank: source plugin, streaming type, media id and size, then sets up its source and its base parameters. Returns an error for an unknown source or streaming type and for left-over data.

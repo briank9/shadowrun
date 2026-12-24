@@ -147,3 +147,4 @@ HRESULT XuiList::QuerySize() {
     UpdateSequence();
     return 0;
 }
+// DOES: [UI] Measures the item template of a menu list, works out how many rows and columns fit into the list, and creates that many items.

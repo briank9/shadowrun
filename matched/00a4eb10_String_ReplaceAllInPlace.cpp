@@ -109,3 +109,4 @@ hkString hkString::replace(const hkString& from, const hkString& to, ReplaceType
   }
   struct G { char* p; __forceinline G(char* q) : p(q) {} __forceinline ~G() { hkStringHeader* h = (hkStringHeader*)p; if (--h->m_references < 0) { int sz = h->m_capacity + 0xd; hkThreadMemory& m = hkThreadMemory::getInstance(); m.deallocateChunk(h, sz, 0x14); } } } g(result.m_str - 12); return *this;
 }
+// DOES: [Core] Returns a copy of a string in which the first or every occurrence of one piece of text is replaced by another.

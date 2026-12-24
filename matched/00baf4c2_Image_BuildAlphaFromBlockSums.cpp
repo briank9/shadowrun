@@ -62,3 +62,4 @@ void Image::BuildAlphaFromBlockSums()
         d += pitch;
     }
 }
+// DOES: [UI] Turns a glyph or shape bitmap rendered at 16 by 8 samples per block into white pixels whose opacity is the number of covered samples, with empty rows above and below.

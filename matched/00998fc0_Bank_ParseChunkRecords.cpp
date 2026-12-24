@@ -38,3 +38,4 @@ int BankParser::Bank_ParseChunkRecords(unsigned long in_u, BankTarget* pTarget) 
     }
     return eRes;
 }
+// DOES: [Audio] Reads the records of one chunk of a sound bank into newly allocated memory and stores each block where its type says: the bank itself or one of the global sound tables.
