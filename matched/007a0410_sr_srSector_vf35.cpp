@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Takes a part or a piece of debris out of the lists of a map sector and out of the light manager.
+// NAME: sr::srSector::RemovePart
 struct Obj;
 struct Tree { bool IsAncestorOf(void* t); };   // 0x488ca0
 extern void* g_195a0dc;

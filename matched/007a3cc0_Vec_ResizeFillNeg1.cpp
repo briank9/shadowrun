@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Makes a list of light map places long enough for a given number and marks the new places as unset (-1).
+// NAME: LightmapPlacements_Grow
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

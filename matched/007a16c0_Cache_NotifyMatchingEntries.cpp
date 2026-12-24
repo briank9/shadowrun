@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Tells every static mesh among the parts that something has changed.
+// NAME: StaticMeshes_NotifyAll
 struct Cache {};
 struct Entry;
 struct Iterator {

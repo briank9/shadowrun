@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Works out how far each map sector is away when walking through the openings between them, up to 100 metres.
+// NAME: sr::srSector::SpreadPortalDistance
 struct Sector;
 struct HandleEntry { Sector* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

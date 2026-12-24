@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Resizes an array of 8-byte records and keeps the old contents.
+// NAME: Array8_Resize_00797e80
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

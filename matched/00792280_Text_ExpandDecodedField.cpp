@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Writes the message about an item that the player has just picked up, with its name.
+// NAME: sr::HUDWindow::FormatPickedUpMessage
 #define _SECURE_SCL 0
 #include <vector>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

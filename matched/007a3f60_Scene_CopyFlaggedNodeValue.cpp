@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Enters the number of a map light into the table of the map sectors it reaches.
+// NAME: LightRecords_SetSectorLight
 struct Value { int value; };
 struct Node {
     int pad;

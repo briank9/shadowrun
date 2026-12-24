@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::_Allocate<0x14-byte T>, game operator new inlined)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for a number of 20-byte records and throws "bad allocation" when there is none.
+// NAME: Array20_Allocate_0079d3e0
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

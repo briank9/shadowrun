@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr18; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Data] Reads an array of 32-byte records from a file.
+// NAME: Array32_Read_00798020
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

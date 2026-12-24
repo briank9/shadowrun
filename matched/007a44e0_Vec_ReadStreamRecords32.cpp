@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads an array of 32-byte records (turn and place of light probes) from a file.
+// NAME: Array32_Read_007a44e0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

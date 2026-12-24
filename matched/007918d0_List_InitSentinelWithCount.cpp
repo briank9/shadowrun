@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an empty sorted tree with its end marker and sets two more counters to zero.
+// NAME: Tree24_InitCounted_007918d0
 struct Node {
   Node* f0;
   Node* f4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Loads the names of all control layouts for the options menu.
+// NAME: sr::ControlsManager::LoadLayoutNames
 // Connect::ParamErrorBase::ctor_dtor (0x79b040): resizes the name array to the id count, then loads each id with an
 // ErrorLog local and stores the decoded name into the array.
 struct AllocDesc { int x; };

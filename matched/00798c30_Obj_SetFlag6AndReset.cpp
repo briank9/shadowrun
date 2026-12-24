@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Opens the selection wheel (magic, tech and items) and tells the character and the controls about it.
+// NAME: sr::ControlsManager::OpenSelectionWheel
 struct Obj { void Ext(int a); };
 struct X { void Set(int a, int b); };
 struct Y { void Do(int a); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Takes the time since the last frame for the map sectors and then does the standard update.
+// NAME: sr::srSector::Update
 struct Clock {
     char pad[0x30];
     double time;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches to the next mode of the free debug camera: off, first mode, second mode, off again.
+// NAME: sr::ControlsManager::NextFreeCameraMode
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4();           // +0x10

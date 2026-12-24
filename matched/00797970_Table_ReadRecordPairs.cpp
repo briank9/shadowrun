@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reads the settings of one control command: its number, its stick values for the chosen setting of the player and one more value.
+// NAME: sr::ControlsManager::GetCommandSettings
 struct Rec {
     int k;
     float f4;

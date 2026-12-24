@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finishes loading a map sector and starts the other sectors that are needed from it.
+// NAME: sr::srSector::Activate
 struct Param { bool Check(); };   // 0x7a1040
 
 struct Target {

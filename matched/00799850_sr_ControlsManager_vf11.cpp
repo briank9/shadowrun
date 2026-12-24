@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Moves the character with the stick or the movement keys; does nothing while the game is paused or the controls are blocked.
+// NAME: sr::ControlsManager::Move
 // sr::ControlsManager::vf11: movement-stick input. Zeroes the input when blocked, resolves the controlled actor
 // and its target through the handle table, scales/offsets and clamps the stick, applies it as a movement vector,
 // then tracks whether the stick is past the dead zone.

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Updates the character shadows for this frame: which characters throw one, which light slots they get and which map sectors they reach; only while a match runs.
+// NAME: sr::srLightManager::UpdateCharacterShadows
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

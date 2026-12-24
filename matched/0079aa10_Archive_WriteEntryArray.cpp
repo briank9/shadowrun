@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes an array of 32-byte records to a file.
+// NAME: Array32_Write_0079aa10
 struct Archive {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

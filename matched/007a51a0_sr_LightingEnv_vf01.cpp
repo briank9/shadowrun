@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] Loads the baked lighting data of a level: light map pages, places of the map pieces and light probes.
+// NAME: sr::LightingEnv::Load
 #include <new>
 struct AllocDesc { void* heap; };
 void* __stdcall Mem_AllocWithTlsHeap(unsigned bytes, void* heap); // 004665d0

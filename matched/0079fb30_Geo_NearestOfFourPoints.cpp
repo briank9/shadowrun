@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finds which of the four corners of an opening between two map sectors is nearest to a point, seen from above.
+// NAME: Portal_FindNearestCorner
 #include <math.h>
 
 struct Vec3 {

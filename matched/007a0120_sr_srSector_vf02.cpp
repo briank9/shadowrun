@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Saves a map sector with the ids of its three collision files.
+// NAME: sr::srSector::Save
 namespace sr {
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

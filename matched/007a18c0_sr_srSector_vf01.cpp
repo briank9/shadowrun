@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads a map sector with its three collision files and starts loading its data in the background.
+// NAME: sr::srSector::Load
 // sr::srSector::vf01 (load): base load with the index from the global table, then (when reading) refresh the
 // registry count under the lock, read 8-byte ids, and register the cache entry.
 extern unsigned int DAT_01957964;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, Rvs12; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes room for a number of 16-byte records in a list and keeps the old contents.
+// NAME: List16_ReserveKeep_00792720
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

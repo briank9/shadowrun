@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
+// DOES: [HUD] Adds a panel to the HUD window and remembers the movie bars, the marker panel and the single player panel for quick access.
+// NAME: sr::HUDWindow::AddPanel
 // FUNCTION: 00791280
 struct Name_79b {
     bool __thiscall Match(void* other);

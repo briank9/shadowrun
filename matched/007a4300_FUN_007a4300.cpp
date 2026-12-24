@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes an array of 24-byte records and keeps the old contents.
+// NAME: Array24_Resize_007a4300
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

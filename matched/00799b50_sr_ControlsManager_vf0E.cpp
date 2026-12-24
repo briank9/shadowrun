@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reads the input of a player for this frame: the F keys, Escape for the pause menu, the button that shows the match statistics while held, and all buttons of the control layout.
+// NAME: sr::ControlsManager::Update
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

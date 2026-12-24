@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates a light and hands it to its owner.
+// NAME: sr::srLight::Create
 void* Pool_Alloc(unsigned size, int pool);
 extern void* g_context;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH (normal virtual Query(void* a) for virtual tail jmp)
+// DOES: [Map] Passes a question on to the map that all sectors belong to (slot 2C).
+// NAME: sr::srSector::QueryMap2C
 namespace sr {
 struct Obj {
     virtual void v0();

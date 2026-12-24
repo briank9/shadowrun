@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Uses the button assignments that belong to a set of game data, for a controller or for mouse and keyboard; falls back to a standard layout when the list is empty.
+// NAME: sr::ControlsManager::UseCustomBindings
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

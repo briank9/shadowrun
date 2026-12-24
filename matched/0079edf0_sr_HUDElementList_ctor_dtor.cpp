@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the list of HUD layouts for single panels, with room for seven.
+// NAME: sr::HUDElementList::HUDElementList
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

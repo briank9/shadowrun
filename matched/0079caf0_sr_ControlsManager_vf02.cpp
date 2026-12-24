@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Saves the control settings.
+// NAME: sr::ControlsManager::Save
 struct Archive {
     virtual void vf00(); virtual void vf01(); virtual void vf02();
     virtual void vf03(); virtual void vf04(); virtual void vf05();

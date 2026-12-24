@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Walks down a tree of map objects and hands every object that is in view on to the drawing code.
+// NAME: sr::srSector::DrawTreeInView
 struct Node;
 struct HandleEntry { Node* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the present and the wanted position to the same point and stops the movement between them.
+// NAME: View_SnapToPosition
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& src) {

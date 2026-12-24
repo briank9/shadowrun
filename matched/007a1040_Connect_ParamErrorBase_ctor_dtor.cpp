@@ -1,4 +1,6 @@
 // STATUS: MATCH (refs += 1 before res store; J_(entry) identity join on the res store pointer picks eax/ecx for the reload)
+// DOES: [Map] Loads one collision file of a map sector and reports an error when that fails.
+// NAME: SectorCollision_Load
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;

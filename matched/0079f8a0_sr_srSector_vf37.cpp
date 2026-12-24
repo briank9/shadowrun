@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Passes a call on to another function of the map sector (slot 38).
+// NAME: sr::srSector::ForwardToSlot38
 namespace sr {
 struct srSector {
     virtual void v00();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Empties a list: destroys its entries and frees the memory.
+// NAME: List_DestroyEntries_00790c50
 // Class_ReleaseHandles: VS2005 vector::_Tidy() with non-trivial elements: _Destroy_range then free the buffer
 // (game heap), clear the three pointers.
 extern void* g_heap;                                   // DAT_011e86d8

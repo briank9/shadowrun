@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Tells whether a light may shine on an object, judged by the flags of the two records.
+// NAME: sr::srLightManager::CanLightReach
 struct Entry { unsigned flags; char pad[0xf0 - 4]; };
 
 struct Self {

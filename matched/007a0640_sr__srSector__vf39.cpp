@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Passes a request with one value on to the loaded data object of the sector (+0x208).
+// NAME: sr::srSector::QueryData1
 struct Obj {
   virtual void v0();
   virtual void v1();

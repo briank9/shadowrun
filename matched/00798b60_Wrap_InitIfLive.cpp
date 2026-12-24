@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Tells the control layout in use that the controls of the player were switched on or off.
+// NAME: sr::ControlsManager::NotifyEnabledChanged
 struct Obj {
   void Ext();
 };

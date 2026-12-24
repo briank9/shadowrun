@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns the large icon of an item from the item table (grenades and the like).
+// NAME: sr::HUDWindow::GetItemIconLarge
 // Map_FindValueByByte: find the byte key in the map member at +0x40c (12-byte iterator {cont, node, ...}); 0 when not
 // found, else the node's value at +0x10.
 struct Node { Node* _Left; Node* _Parent; Node* _Right; int key; int value; };

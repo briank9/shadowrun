@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates the three fixed collision bodies of a map sector in the physics world, once.
+// NAME: sr::srSector::CreateCollisionBodies
 struct Body {
     char data[0x18];
     void Create(int, unsigned);

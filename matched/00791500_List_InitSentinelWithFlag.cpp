@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Creates an empty sorted tree with its end marker.
+// NAME: Tree24_Init_00791500
 struct ListNodeB {
     ListNodeB* link0;
     ListNodeB* link4;

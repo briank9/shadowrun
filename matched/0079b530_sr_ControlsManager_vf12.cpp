@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
+// DOES: [Input] Carries out a control command of the player, such as shoot, reload, jump, zoom, pick up, open the selection wheel or the pause menu.
+// NAME: sr::ControlsManager::HandleCommand
 // sr::ControlsManager::vf12: input command dispatcher (real size 3470 bytes, TSV 698)
 
 struct Pawn;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL vector<handle>::reserve, sink form; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes room for a number of 4-byte values in a list and keeps the old contents.
+// NAME: DwordList_ReserveKeep_00791740
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

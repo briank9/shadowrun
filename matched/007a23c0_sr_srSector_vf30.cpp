@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Merges the parts and the debris of a map sector into a few combined pieces, so that they are drawn faster, and puts the single parts aside.
+// NAME: sr::srSector::BuildAggregates
 struct Cache;
 struct Target {
     virtual void v00();

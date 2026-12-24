@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the place of a map piece in the light map: from the shared list, the list of its area or the list of its sector.
+// NAME: sr::LightingEnv::GetLightmapPlacement
 struct Entry {
     float x, y, z, w;
     Entry& operator=(const Entry& o) {

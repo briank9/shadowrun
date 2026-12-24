@@ -1,4 +1,6 @@
 // STATUS: MATCH param registers swapped: original keeps obj in edi and the loop pointer in esi (ours the reverse)
+// DOES: [Data] Writes the light values of one light probe (3 colours of 9 numbers) to a file.
+// NAME: SphericalHarmonics_Write
 struct MatrixVF {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gives an array of 4-byte values a new size and drops the old contents.
+// NAME: DwordArray_Recreate_0079fdd0
 // FUNCTION: 0079fdd0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

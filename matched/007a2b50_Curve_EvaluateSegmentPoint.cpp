@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Works out the baked ambient light at a point by blending the eight light probes around it.
+// NAME: LightProbeTree_Evaluate
 #include <math.h>
 
 struct Vec3 {

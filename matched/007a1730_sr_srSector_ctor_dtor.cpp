@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destructor of a map sector: releases its parts, debris, collision files and data.
+// NAME: sr::srSector::~srSector
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Switches to the next zoom level of the weapon and lowers the sensitivity to match; after the last level the view is normal again.
+// NAME: sr::ControlsManager::NextZoomLevel
 // Audio_UpdateChannelFade: resolve owner + its target, step the setting index to the next value that is not
 // 0/1, set the fade on the channel and notify; then reset when the value is 0 or 1.
 struct Activ {

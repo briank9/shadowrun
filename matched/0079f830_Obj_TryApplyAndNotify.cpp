@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Draws one combined piece of a map sector with its material when it can be seen.
+// NAME: sr::srSector::DrawAggregate
 struct Key;
 struct Entry { void Notify(Key *); };
 struct Owner;

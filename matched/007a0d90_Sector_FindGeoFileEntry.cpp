@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Returns the folder of the map sector in the game files, taken from the path of its file sector.geo.
+// NAME: sr::srSector::GetFolderName
 #include <string.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

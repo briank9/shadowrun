@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Lights] Creates empty light probe data: four empty lists.
+// NAME: LightProbeTree_Init
 struct S {
     int f_0;
     int f_4;

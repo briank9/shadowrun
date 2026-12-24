@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Input] Sets up the fixed keys F1 to F12 and Escape, which work in every control layout.
+// NAME: sr::ControlsManager::InitFixedKeys
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned n, void* heap);

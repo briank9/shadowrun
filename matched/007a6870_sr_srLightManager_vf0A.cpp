@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies changed flags of a light into its record and asks for a new sorting when needed.
+// NAME: sr::srLightManager::UpdateFlags
 // sr::srLightManager::vf0A: under the manager lock, copy three light flags into the light's record and mark the
 // manager dirty when bit 2 was or is set.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

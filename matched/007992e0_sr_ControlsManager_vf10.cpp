@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Turns the view with the mouse: sensitivity, optional smoothing, and the limits of the character for up and down.
+// NAME: sr::ControlsManager::LookWithMouse
 #include <math.h>
 #pragma intrinsic(fabs)
 

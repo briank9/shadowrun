@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Probably: Writes the text that offers an item to the player, with one inserted name, or with two when a second name is given.
+// NAME: sr::HUDWindow::FormatPickupPrompt
 #define _SECURE_SCL 0
 #include <vector>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

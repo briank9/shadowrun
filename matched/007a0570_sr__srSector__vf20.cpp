@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Asks the loaded data object of the sector (+0x208) for a number; zero when there is none.
+// NAME: sr::srSector::QueryDataValue
 struct Obj {
   virtual void v0();
   virtual void v1();

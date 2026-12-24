@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Adds a piece of debris to a map sector.
+// NAME: sr::srSector::AddDebris
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

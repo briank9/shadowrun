@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Turns the view with the stick: dead zone, sensitivity, speed-up, and the limits of the character for up and down.
+// NAME: sr::ControlsManager::LookWithStick
 // Apply stick and accumulated look input to the controlled view.
 #include <math.h>
 #pragma intrinsic(fabs)

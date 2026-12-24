@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs20; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 20-byte records from the back to the front.
+// NAME: Array20_CopyBackward_0079e0e0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Fills one record of the light manager from a light or a lit object: its kind, its flags and, for sunlight, a place 1000 metres away.
+// NAME: LightRecord_Set
 struct TreeNode { bool IsAncestorOf(void* other); };  // 0x488ca0
 extern void* g_01279a78;
 extern const float g_zero;   // 0xf1b18c

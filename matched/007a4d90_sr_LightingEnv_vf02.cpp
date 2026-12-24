@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Saves the baked lighting data of a level: light map pages, places of the map pieces and light probes.
+// NAME: sr::LightingEnv::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void Reserve(int bytes);

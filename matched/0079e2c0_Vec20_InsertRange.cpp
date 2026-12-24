@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts copies of a 20-byte record into a list and makes its memory larger when needed.
+// NAME: List20_InsertCopies_0079e2c0
 // std::vector<Rec20>::_Insert_n (VS2005 STL shape) with try/catch-rethrow around the reallocating copy.
 struct Rec20 {
   int a, b, c, d, e;

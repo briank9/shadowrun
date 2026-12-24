@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr102; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Data] Reads an array of 72-byte records (cells of the light probe tree) from a file.
+// NAME: Array72_Read_007a3940
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

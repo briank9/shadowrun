@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts copies of a 4-byte value into a list and makes its memory larger when needed.
+// NAME: DwordList_InsertCopies_00791960
 #define _SECURE_SCL 0
 #include <vector>
 

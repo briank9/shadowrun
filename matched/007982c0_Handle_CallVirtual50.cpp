@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Tells whether the player is using mouse and keyboard instead of a controller.
+// NAME: sr::ControlsManager::IsMouseAndKeyboard
 struct Obj {
   virtual void v0();
   virtual void v1();

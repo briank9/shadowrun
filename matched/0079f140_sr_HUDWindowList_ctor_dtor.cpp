@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Constructor of the list of HUD windows, with room for seven.
+// NAME: sr::HUDWindowList::HUDWindowList
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

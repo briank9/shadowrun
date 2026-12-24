@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Finds the cell of the light probe tree that contains a point.
+// NAME: LightProbeTree_FindCell
 struct Vec3 { float x, y, z;
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

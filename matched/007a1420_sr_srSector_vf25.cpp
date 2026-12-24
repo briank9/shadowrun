@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_ identity joins on &g_world->h and count: family 3 round-robin rule)
+// DOES: [Map] Changes the state of a map sector: creates its collision bodies when it becomes active and informs the sectors next to it.
+// NAME: sr::srSector::SetState
 struct Obj {
   void AdjustCounterAndNotify(unsigned short k, int a);
 };

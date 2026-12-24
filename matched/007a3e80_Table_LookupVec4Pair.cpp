@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Looks up a saved light map place by its id; zeros when there is none.
+// NAME: sr::LightingEnv::FindSavedPlacement
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

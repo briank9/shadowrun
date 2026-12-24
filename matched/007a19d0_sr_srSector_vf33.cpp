@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Draws a map sector: moving objects, map parts and combined pieces that are in view, then its extra effect; counts what was drawn.
+// NAME: sr::srSector::Draw
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

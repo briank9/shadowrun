@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes an array of 24-byte records long enough for a given position.
+// NAME: Array24_Grow_007a43d0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

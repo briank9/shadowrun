@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Destructor of the controls of a player.
+// NAME: sr::ControlsManager::~ControlsManager
 extern void* g_heap;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

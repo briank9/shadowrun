@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Passes a value on to the player; used when the free debug camera is switched on or off.
+// NAME: sr::ControlsManager::NotifyPlayer
 struct Obj {
   void Ext();
 };

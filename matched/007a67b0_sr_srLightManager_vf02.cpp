@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Notes which map sector a light or lit object lies in and marks its bounds as unknown until the next update.
+// NAME: sr::srLightManager::SetSector
 // sr::srLightManager::vf02: under the manager lock, mark the light's record dirty, store the new value and reset
 // its three float pairs.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

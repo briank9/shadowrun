@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Destructor of the baked lighting data of a level.
+// NAME: sr::LightingEnv::~LightingEnv
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_heap;                                   // 0x11e86d8
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }

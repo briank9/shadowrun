@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Waits until all background loading for a map sector is done and then loads its collision files.
+// NAME: sr::srSector::FinishLoading
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

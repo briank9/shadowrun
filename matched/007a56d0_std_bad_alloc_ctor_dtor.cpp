@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Lights] Stores the place of a map piece in the light map and remembers it under its id.
+// NAME: sr::LightingEnv::AddPlacement
 #include <new>
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

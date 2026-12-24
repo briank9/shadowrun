@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Closes the selection wheel and gives the controls back to the character.
+// NAME: sr::ControlsManager::CloseSelectionWheel
 struct Obj { void Ext(int a); };
 struct X { void Set(int a, int b); };
 struct Y { void Do(int a); };

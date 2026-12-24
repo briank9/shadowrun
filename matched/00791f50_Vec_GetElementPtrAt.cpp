@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts copies of a 4-byte value into a list and makes its memory larger when needed.
+// NAME: DwordList_InsertCopies_00791f50
 // Vector_IndexToIterator: VS2005 vector<T*>::insert(iterator where, const T& val):
 // off = size()==0 ? 0 : where-begin(); _Insert_n(where, 1, val); return begin()+off.
 typedef int Ty;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes an array of 32-byte records (turn and place of light probes) to a file.
+// NAME: Array32_Write_007a4820
 // Archive_WriteEntryArray: write the count, reserve count*0x20 bytes, then per entry 16 + 12 bytes and a zero float.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

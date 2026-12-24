@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Notes everything that can be seen from the sectors within 100 metres of this one.
+// NAME: sr::srSector::CollectNearbyVisibility
 #include <math.h>
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

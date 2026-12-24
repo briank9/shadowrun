@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns the large icon of a tech item.
+// NAME: sr::HUDWindow::GetTechIconLarge
 // Map_FindValueByByte: find the byte key in the map member at +0x394 (12-byte iterator {cont, node, ...}); 0 when not
 // found, else the node's value at +0x10.
 struct Node { Node* _Left; Node* _Parent; Node* _Right; int key; int value; };

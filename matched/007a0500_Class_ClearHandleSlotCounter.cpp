@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Takes a piece of debris out of the lists of a map sector.
+// NAME: sr::srSector::RemoveDebris
 struct Obj {
   char pad_0[0x10];
   int f10;

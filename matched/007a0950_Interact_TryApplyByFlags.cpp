@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Draws one object of a map sector when its box or ball is in view; some objects are always drawn.
+// NAME: sr::srSector::DrawObjectInView
 struct __declspec(align(16)) Sphere {
     float x, y, z, r;
     Sphere() {}

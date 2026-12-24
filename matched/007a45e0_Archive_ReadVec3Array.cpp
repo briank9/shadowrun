@@ -1,6 +1,8 @@
 // FUNCTION: 0x007a45e0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Data] Writes an array of 12-byte points to a file.
+// NAME: Array12_Write_007a45e0
 struct Stream {
     virtual void v0();
     virtual void v1();

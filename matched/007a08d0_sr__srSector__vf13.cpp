@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Unloads a map sector: empties its waiting list and releases its loaded data.
+// NAME: sr::srSector::Unload
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 struct Obj { char pad_0[0xc]; long rc; void Destroy(); };

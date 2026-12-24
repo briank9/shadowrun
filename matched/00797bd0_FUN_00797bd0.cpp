@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Camera] Copies the camera speed of these controls to the free debug camera.
+// NAME: sr::ControlsManager::ApplyFreeCameraSpeed
 struct Target {
     char pad0[0x84];
     float f84;

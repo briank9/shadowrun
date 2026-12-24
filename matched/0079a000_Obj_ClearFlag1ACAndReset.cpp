@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Ends zooming: the view and the sensitivity go back to normal.
+// NAME: sr::ControlsManager::EndZoom
 struct Target { void activate(float, bool); };
 struct Blend { void init(float); void setState(int); };
 template<class T> struct Handle { unsigned id; T* get(); };

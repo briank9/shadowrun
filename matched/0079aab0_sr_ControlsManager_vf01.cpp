@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Loads the control settings from the game data: sensitivities, speed-up, command table and the list of control layouts.
+// NAME: sr::ControlsManager::Load
 struct Table;
 struct Version {
     unsigned value;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Chooses one of the control layouts for the player, loads its button assignments and uses them at once.
+// NAME: sr::ControlsManager::SelectLayout
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

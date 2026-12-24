@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads the light values of one light probe (3 colours of 9 numbers) from a file.
+// NAME: SphericalHarmonics_Read
 struct MatrixVF {
   virtual void v0();
   virtual void v1();

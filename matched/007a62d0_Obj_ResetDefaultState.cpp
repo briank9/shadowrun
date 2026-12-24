@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Clears one record of the light manager.
+// NAME: LightRecord_Reset
 struct Vec3 {
   float x, y, z;
   Vec3() {}

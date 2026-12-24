@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Forgets which map sector a light or lit object lies in.
+// NAME: sr::srLightManager::ClearSector
 #include <windows.h>
 namespace sr {
 struct Lock {

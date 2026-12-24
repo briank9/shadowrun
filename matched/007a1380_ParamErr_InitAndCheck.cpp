@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Marks a map sector as loaded and loads its collision files.
+// NAME: sr::srSector::LoadCollisionNow
 namespace Connect {
 struct ParamErrorBase {
   bool ctor_dtor();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, fvs20; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Changes the length of a list of 20-byte records and fills new places with copies of a given record.
+// NAME: List20_Resize_0079e760
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

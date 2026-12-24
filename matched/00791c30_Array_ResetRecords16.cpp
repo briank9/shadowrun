@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xvvn3; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys a range of lists.
+// NAME: List16_DestroyRange_00791c30
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

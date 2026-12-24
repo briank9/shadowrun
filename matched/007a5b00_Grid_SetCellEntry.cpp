@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the place of a map piece in the light map; fills it in from the places saved by id when it is not set yet.
+// NAME: sr::LightingEnv::GetOrRestorePlacement
 // Grid_SetCellEntry: picks the Vec4 table for (a, b) (b == -2: shared table, b < 0: per-a entry table, else
 // per-b table), grows it to hold slot k (new slots = -1), fills an unset slot from the lookup table and copies it out.
 struct AllocDesc { void* h; };

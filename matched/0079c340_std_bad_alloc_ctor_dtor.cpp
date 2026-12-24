@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Input] Constructor of the controls of a player: standard sensitivities, speed-up and zoom values.
+// NAME: sr::ControlsManager::ControlsManager
 // sr::ControlsManager constructor (0x79c340): base ctor, zeroed members, two Pair members, then default tuning values
 // (aim angle tables, sensitivity curves) and three game Array resizes.
 #include <new>

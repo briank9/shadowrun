@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Leaves the free debug camera and gives the view back to the character of the player.
+// NAME: sr::ControlsManager::LeaveFreeCamera
 struct Thing;
 struct Hnd {
     unsigned h;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Constructor of a map sector: empty lists of parts, no collision, no data.
+// NAME: sr::srSector::srSector
 struct TestNode { char pad_0[0xc]; long rc; void vf07(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { TestNode* obj; unsigned tag; };

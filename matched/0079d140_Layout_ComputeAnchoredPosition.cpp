@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Works out the place of a point inside a HUD panel from its anchor and its alignment (centre, start or end).
+// NAME: sr::HUDElement::ComputeAnchoredPosition
 struct Vec2 { float x; float y; };
 struct LayoutCalc {
   void Calc(void* rect, int a, int b, Vec2* outPos, Vec2* outSize);   // 0x78bb50

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Speeds up turning while the stick is held to the side; starts again from zero when the stick is let go or changes direction.
+// NAME: sr::ControlsManager::GetStickAcceleration
 #include <math.h>
 #pragma intrinsic(fabs)
 

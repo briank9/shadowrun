@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Adds a part to a map sector and enters it into the light manager, so that it is lit.
+// NAME: sr::srSector::AddPart
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

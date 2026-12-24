@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads the three collision files of a map sector, one after the other.
+// NAME: sr::srSector::LoadCollision
 namespace Connect {
 struct ParamErrorBase {
     bool ctor_dtor();

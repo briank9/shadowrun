@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns true when the flag at +0x59 is set and the own check of the object says no.
+// NAME: Object_IsFlag59SetAndCheckFails
 struct Obj {
     virtual void d0();
     virtual void d1();
