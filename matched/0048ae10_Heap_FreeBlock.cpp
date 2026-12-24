@@ -1,6 +1,10 @@
-// STATUS: 95.8% small path exact; flags byte is volatile (original keeps it in al and reloads only on the report path) and big path addresses the header via hdr (ebx-4) instead of p (edi-5); non-volatile c makes c take bl (p-5) or this/hdr swap ebx/ebp (hdr-4); J_(h->prev) knob
+// STATUS: MATCH (three marked fillers)
 // DOES: [Core] Frees a memory block: checks the marker bytes before and after it and reports corruption, then returns it to its pool (releasing the pool's page when empty) or unlinks and frees a large block.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// FILLER: PRI() on hdr (twice) and on n2 emits no code; it fixes the registers ebx and eax
+// NOTE: the volatile copy of the marker byte is a guess; it puts the byte on the stack, where the original keeps it over the report call
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long* dst, long val);
@@ -57,15 +61,16 @@ void Heap::FreeBlock(char* p, int unused)
     unsigned char* hdr = (unsigned char*)p - 1; unsigned char c = *hdr; volatile unsigned char flags = c;
     if (!(c & 0x7f)) {
         if (Debug_Report(L"Attempted to free invalid memory, or memory corrupted before block at address 0x%x", p))
-            __debugbreak();
+            __debugbreak(); PRI(hdr) // FILLER: keeps hdr in ebx
+        c = flags; // read again from the stack copy after the call, as in the original
     }
-    if (!(flags & 0x80)) {
+    if (!(c & 0x80)) {
         Pool* pool = (Pool*)((unsigned)p & 0xffff0000);
         if (((unsigned)pool->data & 0xffff0000) == ((unsigned)pool->slots & 0xffff0000)
             && ((unsigned)pool->data & 0xffff0000) == ((unsigned)pool & 0xffff0000))
             pool->next;
         unsigned short idx = (unsigned short)((unsigned short)((unsigned short)(unsigned)p - (unsigned short)(unsigned)pool->data - 1) / (int)pool->stride);
-        unsigned size = pool->slots[idx].size;
+        unsigned size = pool->slots[idx].size; PRI(hdr) // FILLER: keeps hdr in ebx
         if (*(int*)(p + size) != 0x50414548) {
             if (Debug_Report(L"Memory block corrupted after end of block at address 0x%x (%d %s)", p, size, size == 1 ? L"byte" : L"bytes"))
                 __debugbreak();
@@ -79,34 +84,35 @@ void Heap::FreeBlock(char* p, int unused)
             VirtualFree(pool, 0x10000, 0x4000);
             VirtualFree(pool, 0, 0x8000);
             InterlockedExchangeAdd(&g_pageBytes, -0x10000);
-            LeaveCriticalSection(c);
-            return;
+        } else {
+            if (cur[cls] != pool && RemoveNode(cls, pool))
+                CasSlot(cls, pool);
         }
-        if (cur[cls] != pool && RemoveNode(cls, pool))
-            CasSlot(cls, pool);
         LeaveCriticalSection(c);
         return;
     }
-    BigHdr* b = *(BigHdr**)(hdr - 4);
+    BigHdr* b = *(BigHdr**)(p - 5);
     int size = b->size;
     if (*(int*)(p + size) != 0x50414548) {
         if (Debug_Report(L"Memory block corrupted after end of block at address 0x%x (%d %s)", p, size, size == 1 ? L"byte" : L"bytes"))
             __debugbreak();
     }
-    EnterCriticalSection(&bigCs);
-    BigHdr** prev = (*(BigHdr**)(hdr - 4))->prev;
-    BigHdr** next = (*(BigHdr**)(hdr - 4))->next;
+    int* cs = bigCs; EnterCriticalSection(cs);
+BigHdr** prev = (*(BigHdr**)(p - 5))->prev; BigHdr** next = (*(BigHdr**)(p - 5))->next;
     if (prev) {
         (*prev)->next = next;
-        BigHdr* h = *(BigHdr**)(hdr - 4);
-        if (h->next)
-            (*h->next)->prev = J_(h->prev);
+        BigHdr* h = *(BigHdr**)(p - 5);
+        BigHdr** n2 = h->next;
+        if (n2) {
+            (*n2)->prev = h->prev;
+            PRI(n2) // FILLER: keeps n2 in eax past the load
+        }
     } else {
         g_bigHead = next;
         if (next)
             (*next)->prev = 0;
     }
-    LeaveCriticalSection(&bigCs);
+    LeaveCriticalSection(cs);
     InterlockedExchangeAdd(&g_bigBytes, -b->size);
     InterlockedDecrement(&g_bigCount);
     free(b);

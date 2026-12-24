@@ -1,0 +1,1 @@
+00490fe0	86.5	0	292	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: loops on an end flag keep the test at the top (no copy at the bottom) but then 0 is kept in ebx and the lock address moves to ebp; 40 loop forms, lock helpers and zero-test forms do not free ebx

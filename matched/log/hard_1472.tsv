@@ -1,0 +1,1 @@
+00671c50	16.8	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: FPU control word guard (wait, fnstcw, or 0x300, fldcw) is inline assembly in the original; the rest agrees

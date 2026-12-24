@@ -1,0 +1,1 @@
+00657ba0	100.0	0	338	default	MATCH: improved from 94.2%: cur is read a second time through a pointer local (unsigned* pc = &cur), no fillers

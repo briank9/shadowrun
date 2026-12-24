@@ -1,0 +1,1 @@
+00987d80	87.4	0	256	/O2 /Gy /EHsc /arch:SSE2	unchanged: plain returns, one result variable, a lock object and mixed exits all join the unlock and xor of two paths (best without knobs 78.9%); left: own xor al,al in the append path and the place of the shared epilogue

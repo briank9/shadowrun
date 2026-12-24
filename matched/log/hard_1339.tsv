@@ -1,0 +1,1 @@
+006080b0	95.7	0	390	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: reading the grid holder before range and type gives the right order before the sweep (2 rows left), but then holder and type swap ebx/ebp (742 bytes, 76.6%); left: load order of the two hashes before Init

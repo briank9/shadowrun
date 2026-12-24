@@ -1,0 +1,1 @@
+007d7db0	86.6	0	195	/O2 /Gy /EHsc /arch:SSE2	unchanged: other forms of ray length, vector operators, hit copy and sphere centre order all stay at or below 86.6%; a memory barrier after the hit height change gives 87.2% but is filler; left: xmm6/xmm7 and store order in the ray length, order of the last hit stores

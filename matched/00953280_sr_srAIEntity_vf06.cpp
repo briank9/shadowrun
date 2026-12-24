@@ -1,6 +1,9 @@
-// STATUS: 78.3% register allocation: original keeps the state data in ecx, the state in edx and the index in ebx (saved around the test)
+// STATUS: MATCH (marked fillers)
+// FILLER: PRI() emits no code; it only sets which registers the pointers and the state value get
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 // DOES: [AI] After the base class handler, takes the actor handle from a record of the wanted type and copies that actor state's speed and second value into the AI entity.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -52,9 +55,20 @@ void srAIEntity::vf06(Record* r)
     handle.h = r->h;
     Actor* a = handle.Get()->GetActor();
     StateHolder* hp = g_01279d80->states;
-    if (hp && hp->Has(a->state)) {
-        f1c = f20 = hp->Get(a->state)->speed;
-        f24 = g_01279d80->states->Get(a->state)->f10;
+    if (hp) {
+      int st = a->state;
+      if (hp->Has(st)) {
+        StateData* d = hp->p;
+        PRI(hp) // FILLER: keeps hp in eax during the test
+        StateInfo* s1 = d->GetState(st);
+        f1c = f20 = s1->speed;
+        Globals* gg = g_01279d80;
+        int s2 = a->state;
+        PRI(s1) // FILLER: keeps s1 in eax past the two loads
+        StateHolder* h2 = gg->states;
+        PRI(s2) PRI(s2) PRI(gg) // FILLER: gg in edx, s2 in ecx, h2 in eax
+        f24 = h2->Get(s2)->f10;
+      }
     }
   }
 }

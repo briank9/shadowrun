@@ -1,0 +1,1 @@
+00891640	83.2	0	200	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 60 forms of the payment test (nested ifs, gotos with every label order, inline helpers, positive test with the main path inside); left: the amount = 1 block comes before the empty-budget block, original after it

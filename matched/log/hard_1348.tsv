@@ -1,0 +1,1 @@
+00951e80	88.0	0	390	/O2 /Gy /EHsc	unchanged: min as "if (v == none) return -1; return v" gives the right branch form for min together with avg as a preset -1 (14 rows, but 37% bytes); left: the avg test and the argument registers after it

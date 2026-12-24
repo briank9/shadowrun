@@ -1,0 +1,1 @@
+00664580	94.3	0	310	/O2 /Gy /EHsc /arch:SSE2	unchanged: without volatile the frame is right (0x1c) but the bandwidth time goes to ebp instead of the stack; with volatile the 8-byte difference struct does not share its slot with the control word (0x20)
