@@ -1,4 +1,4 @@
-// STATUS: 95.6% exact size; left: order of the spill slots (this and nA, nB, bestSkill, diff per pair), and the last jump of the choice test
+// STATUS: 95.9% exact size; left: order of the spill slots (this and nA, nB, bestSkill, diff per pair), and a few scratch registers
 // DOES: [Network] Team balance: while the teams differ by more than one player, moves the best-fitting player (by skill, keeping parties together) from the bigger team to the smaller one and logs each move.
 #include <math.h>
 #include <cmath>
@@ -101,6 +101,18 @@ struct TeamIdentifier {
 };
 }
 
+// A lower score wins unless it splits a party that the best candidate keeps; a higher one only when it avoids that.
+inline bool IsBetter(float score, bool inParty, float bestScore, bool bestInParty)
+{
+    if (score < bestScore) {
+        if (!inParty) return true;
+        if (bestInParty) return true;
+        return false;
+    }
+    if (!bestInParty) return false;
+    if (inParty) return false;
+    return true;
+}
 inline void Take(GameUser*& best, float& bestScore, unsigned& bestSkill, bool& bestOk,
                  GameUser* u, float score, unsigned skill, bool ok)
 {
@@ -115,8 +127,8 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
 {
     ListOwner* o = GetNested();
     if (state == 7 && o != 0 && busy == 0) {
-        unsigned nA = 0;
         unsigned nB = 0;
+        unsigned nA = 0;
         float sA = 0.0f;
         float sB = 0.0f;
         CollectUserStats(&nA, &nB, &sA, &sB);
@@ -155,7 +167,7 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
                         float score = fabsf(d / (float)(diff >> 1) - (float)(skill * 2));
                         IdLocal* t2 = new (w.buf) IdLocal(0x80000000);
                         bool ok = GetTeam(u, t2) && u->team.v == t2->v;
-                        if (!best || (score < bestScore ? (!ok || bestOk) : (bestOk && !ok))) {
+                        if (!best || IsBetter(score, ok, bestScore, bestOk)) {
                             Take(best, bestScore, bestSkill, bestOk, u, score, skill, ok);
                         }
                     }

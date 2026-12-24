@@ -1,1 +1,1 @@
-00687630	95.6	615	398	/O2 /Gy /EHsc /arch:SSE2	the four best values set through one helper that takes references; no filler; left: spill slot order, one jump
+00687630	95.9	1168	756	/O2 /Gy /EHsc /arch:SSE2	candidate comparison moved to an inline function with separate returns (fixes the last jump), nB declared before nA; no filler; left: spill slot order, a few scratch registers

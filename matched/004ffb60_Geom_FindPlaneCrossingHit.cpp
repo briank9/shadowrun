@@ -1,4 +1,4 @@
-// STATUS: 91.8% NOTE: the crossing point's y here is by * ay + t * u, which gives the best score but is wrong; the original computes by * t + ay * u (that version: 91.1%, matched/scratch/hard_mid2/j_79c18d/f004ffb60_7.cpp). Left: load of 1.0 and scratch registers in the z lerp
+// STATUS: 91.1% NOTE: the crossing point is computed with the original's formula (an earlier version had a wrong y and scored 91.8%). Left: scratch registers of the lerp; the original reads its 1.0 from the shared constant at 0xf1b190 (g_one), which costs 3 bytes here
 // DOES: [World] Finds which cell plane the line from point a to point b crosses, and returns the object that owns the cell when the crossing point lies inside it.
 // Table::FindPlaneCrossingHit(a, b): for each slot whose plane the segment a-b crosses, compute the crossing
 // point; if it lies inside the slot's tetra, resolve the owning player and return the object handled by the
@@ -21,8 +21,12 @@ __forceinline T* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-struct Vec3 { float x, y, z; };
-extern const float g_One;                          // 0xf1b190
+struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
+__forceinline Vec3 operator*(const Vec3& a, float f) { return Vec3(a.x * f, a.y * f, a.z * f); }
+__forceinline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
+__forceinline float Lerp(float a, float b, float t) { return b * t + a * (1.0f - t); }
+__forceinline float Mix(float b, float t, float a, float u) { return b * t + a * u; }
+
 inline float Absf(float x) { return (float)fabs(x); }
 
 struct Player { char pad_0[0x124]; unsigned short id; };
@@ -68,10 +72,7 @@ void* Table::FindPlaneCrossingHit(const Vec3& a, const Vec3& b) {
     if ((da <= 0.0f && db > 0.0f) || (db <= 0.0f && da > 0.0f)) {
       float t = Absf(da) / Absf(da - db);
       float u = 1.0f - t;
-      Vec3 p;
-      p.x = bx * t + ax * u;
-      p.y = by * ay + t * u;
-      p.z = bz * t + az * u;
+      Vec3 p; p.x = bx * t + ax * u; p.y = by * t + ay * u; p.z = bz * t + az * u;
       if (PointInSlot(p, s)) {
         unsigned* pe = &own->handles[s->idx];
         Player* pl = Resolve<Player>(&g_HandleTable[*pe & 0xffff], *pe);
