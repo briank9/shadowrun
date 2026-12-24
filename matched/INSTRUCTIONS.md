@@ -4072,3 +4072,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Low score with the right shape -> check field offsets first (0048a0c0: the owner id is at 0x1c, not 0x18). Swapped load order of call arguments -> read one argument through an inline getter; `throw()` on the String constructor.
 - A folded stack-slot address -> construct the vector with placement new inside the call argument (00822a00).
 - OPEN: 00866d50 and 0087b8a0 share one problem (handle taken through a copy or through the original variable), see matched/scratch/hard_mid3/notes.md.
+
+## LESSONS: SECOND ROUND ON GAME FUNCTIONS (Dec 24; 00960f90 85.0, 0088c460 91.3, 00692da0, 00741e10 92.3, 007b3500 93.7, 0061e9c0 94.8, 0062baa0 99.7 -> 100%, no filler)
+- Float limits loaded once and reused, but widened with `cvtps2pd` at each use -> `static float g_x = 0.785f;`, file-local, never written, NOT const; `static const` folds them, `extern const` loads them too early (00960f90).
+- Matrix elements stay in registers across stores to a local matrix that is passed to calls -> `__declspec(noalias)` on the out-of-line member functions (0088c460).
+- One wrong factor, or y*y before x*x -> spell just that element differently from its neighbours, `t.r0[2]`, or `v[1]*v[1]` with `const float* v = &x` (0088c460, 0062baa0).
+- Late zero in the wrong register -> nested `if`s instead of `&&` in the smart pointer destructor (00741e10). Object and its string swapped in ebx/ebp -> one string getter with an early return (00692da0).
+- Inner `test; jle` kept after an identical outer test -> outer `if (used > 0)`, inner `if (0 < n)` (007b3500). Matrix copy scheduled wrongly -> `operator=` that copies rows through `Vec3*` (0061e9c0).
+- OPEN: 006db8a0 (x row), 008d4590, 00907a10, 008cc4e0, see matched/scratch/hard_round2/notes.md.

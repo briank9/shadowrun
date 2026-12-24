@@ -1,4 +1,4 @@
-// STATUS: 92.6% - full length; only the operand order and load order of the colour blend in switch cases 1 and 3 differ.
+// STATUS: 93.9% full length; only the operand order and load order of the colour blend in switch cases 1 and 3 differ
 // FUNCTION: 00907a10
 // DOES: [HUD] Draws the text lines of a HUD container: copies the queued lines under the lock, pulses or fades each colour by age and stacks the lines downwards.
 // NAME: sr::HUDTextContainer::Draw
@@ -8,7 +8,14 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CritSec* cs
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CritSec* cs);
 
 struct Vec2 { float x, y; };
-struct __declspec(align(16)) Vec4 { float x, y, z, w; };
+struct __declspec(align(16)) Vec4 { float x, y, z, w;
+  Vec4() {}
+  Vec4(const Vec4& c) : x(c.x), y(c.y), z(c.z), w(c.w) {}
+  Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+  Vec4& operator=(const Vec4& c) { x = c.x; y = c.y; z = c.z; w = c.w; return *this; }
+  __forceinline static void Blend1(Vec4& r, const Vec4& F, const Vec4& T, const float& t) { float inv = 1.0f - t; r.x = F.x * inv + T.x * t; r.y = t * T.y + inv * F.y; r.z = inv * F.z + t * T.z; r.w = F.w * inv + T.w * t; }
+  __forceinline void Blend3(const Vec4& F, const Vec4& T, float t) { float inv = 1.0f - t; x = F.x * inv + T.x * t; y = t * T.y + inv * F.y; z = t * T.z + inv * F.z; w = t * T.w + inv * F.w; }
+};
 struct Clock { char pad_0[0x30]; double now; };
 extern Clock* g_clock;
 
@@ -81,41 +88,17 @@ void HUDTextContainer::vf0F()
         }
         double age = g_clock->now - e->t0;
         if (e->period > 0.0) {
-            Vec4 b;
-            b.x = e->b.x; b.y = e->b.y; b.z = e->b.z; b.w = e->b.w;
-            Vec4 a;
-            a.x = e->a.x; a.y = e->a.y; a.z = e->a.z; a.w = e->a.w;
+            Vec4 b = e->b; Vec4 a = e->a;
             float f = (float)((g_clock->now - e->t1) / e->period);
             float fr = f - (float)(int)f;
             float frac = fr * 4.0;
-            float t, s;
             switch ((int)frac) {
-            case 0:
-                color.x = a.x; color.y = a.y; color.z = a.z; color.w = a.w;
-                break;
-            case 1:
-                t = frac - 1.0;
-                s = 1.0 - t;
-                color.x = s * a.x + t * b.x;
-                color.y = s * a.y + t * b.y;
-                color.z = s * a.z + t * b.z;
-                { double w = t * b.w; w += s * a.w; color.w = (float)w; }
-                break;
-            case 2:
-                color.x = b.x; color.y = b.y; color.z = b.z; color.w = b.w;
-                break;
-            case 3:
-                t = (3.0 - frac) + 1.0;
-                s = 1.0 - t;
-                color.x = s * a.x + t * b.x;
-                color.y = s * a.y + t * b.y;
-                color.z = s * a.z + t * b.z;
-                color.w = s * a.w + t * b.w;
-                break;
+            case 0: color = a; break;
+            case 1: Vec4::Blend1(color, a, b, frac - 1.0f); break;
+            case 2: color = b; break;
+            case 3: color.Blend3(a, b, (3.0f - frac) + 1.0f); break;
             }
-        } else {
-            color.x = e->a.x; color.y = e->a.y; color.z = e->a.z; color.w = e->a.w;
-        }
+        } else { color.x = e->a.x; color.y = e->a.y; color.z = e->a.z; color.w = e->a.w; }
         if (e->type == 2 || mode == 2) {
             double t2 = e->t2;
             if (age > fade + t2)
