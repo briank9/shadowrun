@@ -1,0 +1,1 @@
+00a424a0	81.6	3000	347	RTM /O2 /Gy /EHs-c- /GS-	improved from 66.0%: hkSimdReal as a small struct in the stock helpers, and the second arm works on the two held values as double without a qreal vector; natural forms never hold end.z and end.w across the loop; left: stack slots of ret and dot in the loops < 0 arm, x87 order of the cross product

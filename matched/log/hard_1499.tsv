@@ -1,0 +1,1 @@
+00a62150	24.1	900	200	RTM and SP1, /O2 /Gy	unchanged: 27 rows left when registers are ignored, all register choice; RTM is the same as SP1, no change from statement order, pointer or reference forms, loop forms or operand order; the original keeps the box pointer in edx and makes a new zero for the inner loop

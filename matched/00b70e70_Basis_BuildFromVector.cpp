@@ -1,4 +1,4 @@
-// STATUS: 49.5% stock hkDebugDisplay::displayArrow under the RTM compiler (30 of 344 rows left, 46.8% with SP1); left: x87 operand order of the first product in the scale and the cross product, one store/reload after the length, schedule before the first line call
+// STATUS: MATCH
 // DOES: [Havok] Draws a debug arrow: the shaft from start to start + direction, and four head lines that span the last 15 percent of the shaft in two perpendicular planes. Draws nothing for a zero direction.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
@@ -6,36 +6,43 @@
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {
-    inline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
-    inline hkReal fabs(hkReal r) { return fabsf(r); }
+  __forceinline hkReal sqrt(const hkReal r) { return sqrtf(r); }
+  __forceinline hkReal sqrtInverse(const hkReal r) { return 1.0f / hkReal(::sqrt(r)); }
+  __forceinline hkReal fabs(hkReal r) { return fabsf(r); }
 }
-
+typedef hkReal hkSimdReal;
+typedef hkSimdReal hkSimdRealParameter;
+struct hkQuadReal { hkReal x, y, z, w; };
+struct hkQuaternion; struct hkMatrix3; struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
-    union { struct { hkReal x, y, z, w; }; hkReal v[4]; };
-    hkReal& operator()(int i) { return v[i]; }
-    const hkReal& operator()(int i) const { return v[i]; }
-    void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    void setZero4() { x = y = z = w = 0.0f; }
-    hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    void mul4(double s) { x = float(x * s); y = float(y * s); z = float(z * s); w = float(w * s); }
-    __forceinline void normalize3() {
-        hkReal l2 = lengthSquared3(); hkReal inv; if (l2 != 0.0f) inv = 1.0f / (hkReal)sqrt((double)l2); else inv = 0.0f; mul4(inv);
-    }
-    void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const double bz = v2(2), by = v2(1); x = float(bz * v1(1) - by * v1(2)); const double bx = v2(0); y = float(bx * v1(2) - bz * v1(0)); z = float(by * v1(0) - bx * v1(1)); w = 0.0f;
-    }
-    __forceinline hkReal length3() const { const hkReal l2 = lengthSquared3(); const hkReal l = hkMath::sqrt(l2); return l; }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {
-        (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); (*this)(3) = a(3) + b(3);
-    }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
-        hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
-    }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal t) {
-        x = a.x + t * b.x; y = a.y + t * b.y; z = a.z + t * b.z; w = a.w + t * b.w;
-    }
-};
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setZero4() { x = y = z = w = 0; }
+  __forceinline void setAdd4(const hkVector4& v0, const hkVector4& v1) { x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w; }
+  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+  __forceinline void mul4(hkSimdRealParameter rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkSimdRealParameter r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+    set(nx, ny, nz, 0.0f);
+  }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this;
+    d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
 
+  }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkSimdReal lengthSquared3() const { return this->dot3(*this); }
+  __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
+  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 != 0.0f ? hkMath::sqrtInverse(l2) : 0.0f; }
+  __forceinline void normalize3() { this->mul4(this->lengthInverse3()); }
+};
 __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
 {
     int min = 0; int ok1 = 1; int ok2 = 2;

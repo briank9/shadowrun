@@ -1,0 +1,1 @@
+00c1f260	100.0	4200	383	RTM /O2 /Gy	MATCH: improved from 36.3%, no filler: the file needed COMPILER: RTM; all plain float scalars (no vector struct), blend weights written back into the two lengths, one weight as double

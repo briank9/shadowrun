@@ -1,0 +1,1 @@
+00b12630	56.5	3500	326	RTM /O2 /Gy /GS-	improved from 50.9%: stock vector helpers, both motion states read again into two locals before the shape block, weld id held as int; exact length 4298; left: stack slot assignment, x87 operand order in the velocity and rotation math, register choice at the end
