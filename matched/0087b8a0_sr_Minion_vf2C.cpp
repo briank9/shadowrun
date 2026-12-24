@@ -1,48 +1,68 @@
-// STATUS: 80.1% length exact (397); this/node/zero registers differ (ebx/edi/esi, original edi/esi/ebx), handle reloaded through eax instead of ebp
+// STATUS: MATCH
 // DOES: [Gameplay] After the base class handling, removes and frees the entries of the minion's two lists whose handle resolves to the given object; the first list also reports the entry's id to the owner.
-// p is a volatile re-read of the address-taken key k: that keeps p in ebp and spills self as in the original.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <list>
+#include <new>
+#include <new>
+
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 extern void* DAT_011e86d8;
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
+  volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag; unsigned __int64 b = hh;
   if (a == b) return e.obj;
   return 0;
 }
-
+template<class T> struct Ref {
+  T* p;
+  Ref(T* x) : p(x) {}
+  T* operator->() const { return p; }
+  bool operator==(const Ref& o) const { return p == o.p; }
+};
+template<class T> __forceinline Obj* ResolveItem(const Ref<T>& v) {
+  volatile HandleEntry* q = &g_HandleTable[v->h & 0xffff];
+  Obj* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
+  const unsigned& hh = v.p->h; ((volatile HandleEntry&)e).obj = o; *(volatile unsigned*)&e.tag = t;
+  unsigned __int64 a = *(unsigned __int64*)&e >> 32; unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 struct Item { unsigned h; int v; };
 struct Other { unsigned h; };
-__forceinline Obj* ResolveR(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
-template<typename T> __forceinline Obj* ResolveK(HandleEntry* p, T* const& k, T*& out) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; out = *(T* const volatile*)&k; unsigned hh = k->h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
   virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
@@ -69,19 +89,6 @@ struct Obj {
   virtual void vb0(); virtual void vb1(); virtual void vb2(); virtual void vb3(); virtual void vb4();
   virtual void vb5(int a);   // +0x2d4
 };
-
-template<typename T> struct Node { Node* next; Node* prev; T* val; };
-template<typename T> struct List {
-  int al;
-  Node<T>* head;
-  int size;
-  void remove(T* const& v);
-};
-
-void List_RemoveValue(void* list, void* v);
-// Defined in this file so that cl sees the by-reference key is only read.
-
-
 namespace sr {
 struct Gust {
   char pad_0[0x38];
@@ -89,38 +96,36 @@ struct Gust {
   void vf2C(Obj* a);
   void vf2B(Obj* a);
 };
-
+typedef std::list<Ref<Item>, GameAlloc<Ref<Item> > > L1;
+typedef std::list<Ref<Other>, GameAlloc<Ref<Other> > > L2;
 struct Minion : Gust {
   char pad_3c[0xd8 - 0x3c];
-  List<Item> l1;   // +0xd8, remove at 0087b540
-  List<Other> l2;  // +0xe4, remove at 0087a880
+  L1 l1;
+  L2 l2;
   void vf2C(Obj* a);
 };
-
 // FUNCTION: 0087b8a0
 void Minion::vf2C(Obj* a)
 {
   Gust::vf2C(a);
   Gust::vf2B(a);
   Obj* self = Resolve(&g_HandleTable[h38 & 0xffff], h38);
-  for (Node<Item>* n = l1.head->next; n != l1.head; n = n->next) {
-    Item* v = n->val;
-    Item* k = v;
-    Item* p;
-    if (ResolveK<Item>(&g_HandleTable[v->h & 0xffff], k, p) == a) {
-      self->vb5(J_(p)->v);
-      l1.remove(k);
-      Mem_FreeOrRelease(J_(p), DAT_011e86d8);
+  for (L1::iterator i = l1.begin(); i != l1.end(); ++i) {
+    Ref<Item> v = *i;
+    if (ResolveItem(v) == a) {
+      Item* p = v.p;
+      self->vb5(p->v);
+      l1.remove(v);
+      Mem_FreeOrRelease(p, DAT_011e86d8);
       break;
     }
   }
-  for (Node<Other>* m = l2.head->next; m != l2.head; m = m->next) {
-    Other* v = m->val;
-    Other* k = v;
-    Other* p;
-    if (ResolveK<Other>(&g_HandleTable[v->h & 0xffff], k, p) == a) {
-      l2.remove(k);
-      Mem_FreeOrRelease(J_(p), DAT_011e86d8);
+  for (L2::iterator j = l2.begin(); j != l2.end(); ++j) {
+    Ref<Other> v = *j;
+    if (ResolveItem(v) == a) {
+      Other* p = v.p;
+      l2.remove(v);
+      Mem_FreeOrRelease(p, DAT_011e86d8);
       return;
     }
   }

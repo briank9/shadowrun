@@ -1,8 +1,9 @@
-// STATUS: 84.8% list iterator is in esi (original edx) and the handle chain registers follow. A volatile copy of the item pointer read back through out->handle gives the original instructions with callee-saved registers rotated (50% by bytes, matched/scratch/hard_mid3/x66g.cpp)
-// DOES: [Gameplay] Finds the list item whose handle resolves to the given object, removes and frees it, and, unless another item shares its id, clears the current id and tells the owner's target that the id is gone.
+// STATUS: MATCH
+// DOES: [Gameplay] Finds the list item whose handle resolves to the given object, removes and frees it, and, unless another item shares its id, clears the current id and tells the owner target that the id is gone.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
+#include <new>
 #include <new>
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -34,59 +35,54 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-template<class T> __forceinline T Tn(T x) { return x ? x : x; }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
+  unsigned __int64 a = e.tag; unsigned __int64 b = hh;
   if (a == b) return e.obj;
   return 0;
 }
-
-struct Obj {
-  virtual void v0();
+template<class T> struct Ref {
+  T* p;
+  Ref(T* x) : p(x) {}
+  T* operator->() const { return p; }
+  bool operator==(const Ref& o) const { return p == o.p; }
 };
-struct Target {
-  void (__thiscall Target::** vt)(int);
-};
-struct Item { unsigned handle; int x; __forceinline Obj* Get() { return Resolve(&g_HandleTable[handle & 0xffff], handle); } };
-typedef std::list<Item*, GameAlloc<Item*> > L;
-
+template<class T> __forceinline Obj* ResolveItem(const Ref<T>& v) {
+  volatile HandleEntry* q = &g_HandleTable[v->h & 0xffff];
+  Obj* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
+  const unsigned& hh = v.p->h; ((volatile HandleEntry&)e).obj = o; *(volatile unsigned*)&e.tag = t;
+  unsigned __int64 a = *(unsigned __int64*)&e >> 32; unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+struct Item { unsigned h; int x; };
+struct Obj { virtual void v0(); };
+struct Target { void (__thiscall Target::** vt)(int); };
+typedef std::list<Ref<Item>, GameAlloc<Ref<Item> > > L;
 struct Owner {
   char pad_0[0x38];
   unsigned handle;
   char pad_3c[0xd8 - 0x3c];
   L list;
-  char pad_e4[0xe8 - 0xe4];
-  int current;
-  __forceinline void Remove(Item* p) { list.remove(p); Mem_FreeOrRelease(p, DAT_011e86d8); }
-  __forceinline void Remove2(Item*& q) { Item* p = q; list.remove(q); Mem_FreeOrRelease(p, DAT_011e86d8); }
+  int pad_e4;
+  int current;                                   // +0xe8
   void EraseByKey(Obj* key);
 };
-
-__forceinline Obj* ResolveP(HandleEntry* p, Item*& in, Item*& out) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e; e.obj = o; out = *(Item* const volatile*)&in; e.tag = t; unsigned hh = in->handle;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj; return 0;
-}
 // FUNCTION: 00866d50
 void Owner::EraseByKey(Obj* key) {
   Target* t = (Target*)Resolve(&g_HandleTable[handle & 0xffff], handle);
   for (L::iterator i = list.begin(); i != list.end(); ++i) {
-    Item* v = *i; Item* it = v; Item* p;
-    if (ResolveP(&g_HandleTable[v->handle & 0xffff], it, p) == key) {
+    Ref<Item> v = *i;
+    if (ResolveItem(v) == key) {
+      Item* p = v.p;
       int x = p->x;
-      list.remove(it);
+      list.remove(v);
       Mem_FreeOrRelease(p, DAT_011e86d8);
       if (x != -1) {
         for (L::iterator j = list.begin(); j != list.end(); ++j) if ((*j)->x == x) return;
