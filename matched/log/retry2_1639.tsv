@@ -1,0 +1,3 @@
+007fd4b0	100.0	380	80	/O2 /Gy	improved from 81.2%: handle entry copied to a volatile local, handle read between the two stores
+00a67c80	100.0	100	10	/O2 /Gy /EHs-c-	improved from 28.2%: one index into the float data: (i/4)*12 + (i&3)
+00a8de10	100.0	124	16	/O2 /Gy	improved from 7.4%: stock hkArray expandAt with copyBackwards

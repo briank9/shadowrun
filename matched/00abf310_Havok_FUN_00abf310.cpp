@@ -1,60 +1,51 @@
-// STATUS: PARTIAL (10.9%)
-// FLAGS: /O2 /Oy /Gy
+// STATUS: MATCH
+// NOTE: volatile here only steers the order of loads and stores; not proven to be in the original.
+// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+#include <intrin.h>
+struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline hkBool(const hkBool& o) { m_bool = o.m_bool; } };
+struct ConstraintInfo { int m_maxSizeOfSchema; int m_sizeOfSolverResults; };
 struct hkReferencedObject {
-    virtual ~hkReferencedObject() {}
+    virtual ~hkReferencedObject();
     unsigned short m_memSizeAndFlags;
     unsigned short m_referenceCount;
-
-    hkReferencedObject() : m_referenceCount(1) {}
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            const_cast<hkReferencedObject*>(this)->m_referenceCount++;
-        }
-    }
+    __forceinline hkReferencedObject() : m_referenceCount(1) {}
+    __forceinline void addReference() const { if (m_memSizeAndFlags != 0) const_cast<hkReferencedObject*>(this)->m_referenceCount++; }
 };
-
-struct hkShape : public hkReferencedObject {
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10(bool flag, unsigned short* out1, unsigned short* out2);
+struct ConstraintData : hkReferencedObject {
+    virtual void vf04(); virtual void vf08(); virtual void vf0c();
+    virtual void getConstraintInfo(hkBool wantRuntime, ConstraintInfo& info);
 };
-
 struct SubBase {
-    unsigned short m_f;
+    unsigned short m_type;
     char pad[0xa];
-    hkShape* m_shape;
+    ConstraintData* m_data;
     unsigned short m_v1;
     unsigned short m_v2;
     float m_r;
     unsigned char m_b1;
     unsigned char m_b2;
     int m_i;
-
-    void __thiscall init(void* owner);
+    __forceinline void addRef() { _ReadWriteBarrier(); m_data->addReference(); }
+    __forceinline SubBase() { m_type = 1; }
+    void init(void* owner);   // 0xad3210
 };
-
-struct hkMyObj : public hkReferencedObject {
-    void* m_owner;
+extern const float g_one;   // 0xf0df2c
+struct __declspec(novtable) hkConstraintDataB : hkReferencedObject { int m_userData; __forceinline hkConstraintDataB() : m_userData(0) {} virtual void w1(); };
+struct hkMyObj : hkConstraintDataB {
     SubBase m_sub;
-    hkMyObj(hkShape* shape);
+    hkMyObj(ConstraintData* data);
 };
-
+static __forceinline void addRef(SubBase& b) { b.m_data->addReference(); }
 // FUNCTION: 00abf310
-hkMyObj::hkMyObj(hkShape* shape)
-    : m_owner(0)
+hkMyObj::hkMyObj(ConstraintData* data)
 {
-    m_sub.m_f = 1;
-    m_sub.m_r = 1.0f;
-    m_sub.m_shape = shape;
+     *(volatile float*)&m_sub.m_r = 10.0f; m_sub.m_data = data;
     m_sub.m_b1 = 0;
     m_sub.m_i = 0;
-    m_sub.m_b2 = 0;
-    m_sub.m_shape->addReference();
-    unsigned short a, b;
-    m_sub.m_shape->vf10(true, &a, &b);
-    m_sub.m_v1 = a;
-    m_sub.m_v2 = b;
+    *(volatile unsigned char*)&m_sub.m_b2 = 0;
+    (*(volatile SubBase*)&m_sub).m_data->addReference();
+    ConstraintInfo info;
+    m_sub.m_data->getConstraintInfo(hkBool(true), info);
+    m_sub.m_v1 = (unsigned short)info.m_maxSizeOfSchema; m_sub.m_v2 = (unsigned short)info.m_sizeOfSolverResults;
     m_sub.init(this);
 }

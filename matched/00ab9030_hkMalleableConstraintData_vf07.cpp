@@ -1,41 +1,32 @@
-// STATUS: 13.3%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-// BATCH: fresh_0387
-// FUNCTION: 00ab9030
-struct Out_00ab9030 {
-    short* m_ptr;
-    void* m_04;
-    int m_08[4];
+// DOES: [Physics] Builds the solver data of a malleable constraint: scales the solver tau by its strength and then uses the wrapped constraint.
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
+struct ConstraintInfo { int m_max; int m_size; int m_pad[2]; unsigned short* m_atoms; int m_sizeOfAllAtoms; };
+struct hkConstraintData {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void getConstraintInfo(ConstraintInfo& out);
 };
-struct Child_00ab9030 {
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8();
-    virtual void v9();
-    virtual void getInfo(Out_00ab9030& out);
-};
-struct __declspec(align(16)) Data_00ab9030 {
-    int d[8];
-    float f20;
-    int rest[15];
-};
-void __cdecl evalA_00bf06c0(short* s, void* p, int flag, void* arg);
-void __cdecl evalB_00be6010(short* s, void* a, void* p, void* arg);
-struct hkMalleable_00ab9030 {
+struct __declspec(align(16)) hkConstraintQueryIn { int d[8]; float m_tau; int rest[15]; };
+void __cdecl buildSimple_bf06c0(const unsigned short* atoms, const hkConstraintQueryIn& in, hkBool flag, void* out);
+void __cdecl build_be6010(const unsigned short* atoms, int size, const hkConstraintQueryIn& in, void* out);
+struct hkMalleable {
     unsigned char pad0[0xc];
-    Child_00ab9030* m_child;
+    hkConstraintData* m_child;
     unsigned char pad10[0xc];
     float m_strength;
-    void vf07(const Data_00ab9030& in, void* arg);
+    void vf07(const hkConstraintQueryIn& in, void* out);
 };
-void hkMalleable_00ab9030::vf07(const Data_00ab9030& in, void* arg) {
-    Data_00ab9030 local = in;
-    local.f20 = m_strength * local.f20;
-    Out_00ab9030 out;
-    m_child->getInfo(out);
-    if (*out.m_ptr == 0x16) {
-        evalA_00bf06c0(out.m_ptr, &local, 1, arg);
+// FUNCTION: 00ab9030
+void hkMalleable::vf07(const hkConstraintQueryIn& in, void* out) {
+    hkConstraintQueryIn local = in;
+    local.m_tau = m_strength * local.m_tau;
+    ConstraintInfo info;
+    m_child->getConstraintInfo(info);
+    if (*info.m_atoms == 0x16) {
+        buildSimple_bf06c0(info.m_atoms, local, hkBool(true), out);
     } else {
-        evalB_00be6010(out.m_ptr, out.m_04, &local, arg);
+        build_be6010(info.m_atoms, info.m_sizeOfAllAtoms, local, out);
     }
 }

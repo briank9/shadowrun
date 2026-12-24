@@ -1,8 +1,7 @@
-// STATUS: 85.8%
-// FUNCTION: 00b64ca0
-// COMPILER: 1400
-// FLAGS: /O2 /Gy
-
+// STATUS: MATCH
+// NOTE: the reading order of the float and int copies only steers the order of loads and stores; not proven to be in the original.
+// FLAGS: /O2 /Gy /fp:fast
+struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct HavokObj {
     unsigned short f0;
     unsigned char f2;
@@ -10,28 +9,18 @@ struct HavokObj {
     unsigned short f4;
     unsigned short f6;
     unsigned char pad8[8];
-    float f10, f14, f18, f1c;
-    float f20, f24, f28, f2c;
-    float f30, f34, f38, f3c;
+    V4 a, b, c;
     int f40;
     int f44;
     int f48;
-
     HavokObj& operator=(const HavokObj& o);
 };
-
+// FUNCTION: 00b64ca0
 HavokObj& HavokObj::operator=(const HavokObj& o) {
     f0 = o.f0;
     f2 = o.f2;
     f4 = o.f4;
     f6 = o.f6;
-    f40 = o.f40;
-    f10 = o.f10;
-    f44 = o.f44;
-    f14 = o.f14;
-    f18 = o.f18; f1c = o.f1c;
-    f20 = o.f20; f24 = o.f24; f28 = o.f28; f2c = o.f2c;
-    f30 = o.f30; f34 = o.f34; f38 = o.f38; f3c = o.f3c;
-    f48 = o.f48;
+    { int t = o.f40; a.x = o.a.x; f40 = t; t = o.f44; a.y = o.a.y; f44 = t; a.z = o.a.z; a.w = o.a.w; b = o.b; c.x = o.c.x; c.y = o.c.y; c.z = o.c.z; float f = *(volatile float*)&o.c.w; int u = *(volatile int*)&o.f48; c.w = f; f48 = u; }
     return *this;
 }

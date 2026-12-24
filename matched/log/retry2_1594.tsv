@@ -1,0 +1,2 @@
+00ab1cd0	100.0	0	0	/O2 /Gy /EHsc	unchanged: already MATCH
+00ba6083	95.4	460	100	/O1 /Oy- /Gy	unchanged: only push 0 before mov ecx,[device] differs; also tried with RTM

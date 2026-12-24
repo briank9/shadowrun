@@ -1,11 +1,8 @@
-// STATUS: 25.8%
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// DOES: [Math] Replaces every value of a float array by the running sum up to it.
+typedef unsigned int TY;
 // FUNCTION: 00aa3740
-void prefixSum_00aa3740(float* arr, int count) {
-    float sum = arr[0];
-    int i = 1;
-    for (; i < count; ++i) {
-        sum += arr[i];
-        arr[i] = sum;
-    }
+void __cdecl prefixSum_00aa3740(float* arr, unsigned int count) {
+    float sum = *arr++; for (TY i = 1; i < count; i++) { *arr += sum; sum = *arr; arr++; }
 }
