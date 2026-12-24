@@ -1,4 +1,5 @@
-// STATUS: PARTIAL (99.9%), exact length and frame - left: one x87 load pair, the y term of the first addMul4 (fld st(0); fmul [mem] against fld [mem]; fmul st(1))
+// STATUS: MATCH
+// DOES: [Physics] Queries the bounding tree of a mesh shape with the moving box of the other shape and updates the list of child agents to fit the hits: agents of lost triangles are cleaned up, new ones are created.
 // FLAGS: /O2 /Gy /GS-
 // NOTE: no knobs. Same update and aabb code as 00a8beb0; helper names are ours.
 // Havok 4.5 hkBvTreeAgent: query the bv tree with the swept (cached) aabb of A, then update the child agents like 00a8b540.
@@ -135,18 +136,20 @@ struct hkVector4Comparison {
 };
 struct hkRotation;
 struct hkTransform;
+struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal() {} __forceinline hkSimdReal(hkReal r) : m_real(r) {} __forceinline operator hkReal&() { return m_real; } __forceinline operator hkReal() const { return m_real; } };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setAll(hkSimdReal a) { x = a; y = a; z = a; w = a; }
     __forceinline void setZero4() { x = y = z = w = 0; }
     __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
     __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setSub4At(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; (*this)(1) = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
     __forceinline void addMul4(hkReal r, const hkVector4& a) { (*this)(0) += r * a(0); y += r * a(1); (*this)(2) += r * a(2); (*this)(3) += r * a(3);    }
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
@@ -225,7 +228,7 @@ namespace hkSweptTransformUtil {
         const hkSweptTransform& st0 = ms0.getSweptTransform();
         const hkSweptTransform& st1 = ms1.getSweptTransform();
         hkVector4 diff0; diff0.setSub4(st0.m_centerOfMass0, st0.m_centerOfMass1);
-        hkVector4 diff1; diff1.setSub4(st1.m_centerOfMass1, st1.m_centerOfMass0);
+        hkVector4 diff1; diff1.setSub4At(st1.m_centerOfMass1, st1.m_centerOfMass0);
         timOut.setMul4(deltaTime * st0.getInvDeltaTime(), diff0);
         timOut.addMul4(deltaTime * st1.getInvDeltaTime(), diff1);
     }
@@ -335,11 +338,11 @@ next:;
     }
   }
   const hkpShapeContainer* container = modB.m_container;
-  if (hitList.getSize() != partners.getSize()) {
+  if (hitList.m_size != partners.m_size) {
     hkpBvAgentEntryInfo* itr = partners.begin();
     hkpBvAgentEntryInfo* end = partners.end();
     const hkpShapeKey* keyIt = hitList.begin();
-    const hkpShapeKey* keyEnd = hitList.end();
+    const hkpShapeKey* keyEnd = keyIt + hitList.getSize();
     for (; keyIt != keyEnd; keyIt++, itr++) {
       if (itr != end && itr->m_key == *keyIt) continue;
       int index = int(keyIt - hitList.begin());
@@ -497,14 +500,14 @@ void hkBvTreeAgent::calcPartnersContinuous(const hkpCdBody& bodyA, const hkpCdBo
   }
   {
     ChildBody modB;
-    const hkpShape* bvTree = bodyB.m_shape; const hkpShapeContainer* shapeContainer = bvTree->getContainer();
+    const hkpShapeContainer* shapeContainer = bodyB.m_shape->getContainer();
     modB.m_body.m_parent = &bodyB;
     modB.m_body.m_motion = bodyB.m_motion;
     modB.m_container = shapeContainer;
     if (m_useFastUpdate) {
       fastUpdate(m_collisionPartners, hitList, bodyA, bodyB, input, m_contactMgr, constraintOwner, modB);
     } else {
-      hkSort(hitList.begin(), hitList.getSize());
+      hkSort(hitList.m_data, hitList.getSize());
       sortedUpdate(m_collisionPartners, hitList, bodyA, bodyB, input, m_contactMgr, constraintOwner, modB);
     }
   }
