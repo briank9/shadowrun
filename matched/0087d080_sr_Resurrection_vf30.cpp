@@ -1,10 +1,20 @@
-// STATUS: 98.3% improved from 94.2% by J_(-d.z) (two-definition join on the z negation). Left: y/z negation subss order, y*inv dest role (inv vs y), x cvtpd2ps/cvtps2pd order. J_ on all three negations fixes y role + subss order but flips x role (96.7%); J_ on y,z only matches the whole normalize but computes y negation before x (92.5%).
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: MATCH
+// DOES: [Magic] Runs the Resurrection effect: turns a placement matrix along the line between two points and places the effect, then, if the linked character is active, pushes it back along that line with the strength from the effect data.
 static __forceinline unsigned Sec(unsigned k, unsigned v) { return (~k & v) | (~v & k); }
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-struct Vec3 { float x, y, z; };
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    Vec3& operator*=(const float& s) { x *= s; y *= s; z *= s; return *this; }
+    float LengthSq() const { return x * x + y * y + z * z; }
+    float Length() const { return (float)sqrt(LengthSq()); }
+    void Normalize() { float len = Length(); *this *= (float)(1.0 / len); }
+};
 struct Mat {
     float m[12];
     void BuildFrame(const Vec3* v, int a, int b, int c);        // 0x5294e0
@@ -119,14 +129,9 @@ void Resurrection::vf30(const Vec3* a, const Vec3* b)
     if (o->IsActive()) {
         float s = o->IsAlt() ? own->f9c : own->f98;
         if (s != 0.0f) {
-            Vec3 v;
-            v.x = -d.x; v.y = -d.y; v.z = J_(-d.z);
-            float sq = v.x * v.x + v.y * v.y + v.z * v.z;
-            float len = (float)sqrt(sq);
-            float inv = (float)(1.0 / len);
-            v.x *= inv; v.y *= inv; v.z *= inv;
-            Vec3 r;
-            r.x = v.x * s; r.y = v.y * s; r.z = v.z * s;
+            Vec3 v(-d.x, -d.y, -d.z);
+            v.Normalize();
+            Vec3 r = v * s;
             o->Push(&r, s);
         }
     }

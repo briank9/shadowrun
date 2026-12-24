@@ -1,12 +1,23 @@
-// STATUS: 98.4% rotation results rx/rz written through ref-form pins ({ float& q = rx; q = ...; }) - fixes the e/value/aux slot packing; left: dir/rx/rz slots (original keeps rx in dir.x and rz in dir.z slots, writing into dir gives right slots but the x store sinks after the z dot), y/z normalize mulsd dest, threshold cvtps2pd order
+// STATUS: MATCH
+// DOES: [Combat] Reacts to damage taken: updates the alert value, works out from the hit direction whether the hit came from the front or the back, starts the matching flinch, stagger or knock-down animation, reports heavy hits to the message dispatcher and queues the bleed-out change.
 #include <math.h>
 extern const float g_minLengthSq;                         // 0x00f1b174, 0.0001f
 
 struct Vec3 {
     float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    Vec3 operator-() const { Vec3 r; r.x = -x; r.y = -y; r.z = -z; return r; }
+    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    Vec3& operator*=(const float& s) { *this = *this * s; return *this; }
+    float LengthSq() const { return x * x + y * y + z * z; }
 };
-struct Matrix3 { float m[9]; };
+struct Matrix3 { float m[9];
+    __forceinline void ToLocal(Vec3& r, const Vec3& v) const { r.x = m[0] * v.x + m[1] * v.y + m[2] * v.z; r.y = m[3] * v.x + m[4] * v.y + m[5] * v.z; r.z = m[6] * v.x + m[7] * v.y + m[8] * v.z; }
+    __forceinline void ToLocalCopy(Vec3& r, Vec3 v) const { ToLocal(r, v); }
+};
 struct Clock { char pad[0x30]; double now; };
 extern Clock* g_clock;
 struct Timer { double start; float value; };
@@ -14,7 +25,7 @@ struct Timers {
     char data[0x10];
     void PushBack(const Timer&);                           // 0x7bbe00
 };
-struct State { void CopyFrom(const State&); };           // 0x412680
+struct State { void CopyStateFrom(const State&); };           // 0x412680
 #pragma pack(push,4)
 struct Obj {
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
@@ -138,6 +149,7 @@ struct Rules {
     char pad[0x38];
     Range first, second;
     float threshold;
+    float Threshold() const { return threshold; }
 };
 extern Rules* g_rules;
 
@@ -241,7 +253,7 @@ bool Biped::vf6F(Params* p, Event* e)
     }
     if (actor || (aux && aux->Suppress())) react = false;
 
-    Vec3 dir = e->direction;
+    Vec3 dir; dir = e->direction;
     bool disabled = p->disabled;
     if (!disabled && CheckThreshold(p) && (!p->alternate || e->type != 20)) {
         int stateId = 1;
@@ -252,23 +264,16 @@ bool Biped::vf6F(Params* p, Event* e)
         case 7: stateId = 39; break;
         case 6: stateId = 8; break;
         }
-        float rx, rz;
-        float sq = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
+        Vec3 local;
+        float sq = dir.LengthSq();
         if (sq < g_minLengthSq) {
-            rx = rz = 0.0f;
+            local.x = local.y = local.z = 0.0f;
         } else {
             float inv = 1.0f / sqrtf(sq);
-            dir.x *= inv;
-            dir.y *= inv;
-            dir.z *= inv;
-            dir.x = -dir.x;
-            dir.y = -dir.y;
-            dir.z = -dir.z;
-            const float* m = Rotation(reference.ResolveObject()).m;
-            { float& q = rx; q = m[0] * dir.x + m[1] * dir.y + m[2] * dir.z; }
-            { float& q = rz; q = m[6] * dir.x + m[7] * dir.y + m[8] * dir.z; }
+            dir *= inv;
+            dir = -dir;
+            Rotation(reference.ResolveObject()).ToLocalCopy(local, dir);
         }
-
         AnimState* a = primary[index].Get();
         AnimState* b = secondary[index].Get();
         AnimState* root = base[index].GetBase();
@@ -287,7 +292,7 @@ bool Biped::vf6F(Params* p, Event* e)
                     } else if (e->special) {
                         if (a) a->Order(68);
                         if (b) b->Order(68);
-                    } else if (rz >= 0.0f) {
+                    } else if (local.z >= 0.0f) {
                         if (now - lastTransition < 1.0) {
                             if (a) a->Order(32);
                             if (b) b->Order(32);
@@ -298,7 +303,7 @@ bool Biped::vf6F(Params* p, Event* e)
                         } else if ((e->category == 10 || e->category == 1) && p->allowTransition) {
                             lastTransition = now;
                             root->Transition(67, stateId);
-                        } else if (e->value >= p->minimum && flag989 && fabsf(rx) < 0.5f) {
+                        } else if (e->value >= p->minimum && flag989 && fabsf(local.x) < 0.5f) {
                             lastTransition = now;
                             root->Transition(23, stateId);
                         } else if (total >= p->totalThreshold && (flag989 || p->alternate)) {
@@ -319,7 +324,7 @@ bool Biped::vf6F(Params* p, Event* e)
                         } else if ((e->category == 10 || e->category == 1) && p->allowTransition) {
                             lastTransition = now;
                             root->Transition(68, stateId);
-                        } else if (e->value >= p->minimum && flag989 && fabsf(rx) < 0.5f) {
+                        } else if (e->value >= p->minimum && flag989 && fabsf(local.x) < 0.5f) {
                             lastTransition = now;
                             root->Transition(24, stateId);
                         } else if (total >= p->totalThreshold && (flag989 || p->alternate)) {
@@ -340,7 +345,7 @@ bool Biped::vf6F(Params* p, Event* e)
                     } else if (e->special) {
                         if (a) a->Order(68);
                         if (b) b->Order(68);
-                    } else if (rz >= 0.0f) {
+                    } else if (local.z >= 0.0f) {
                         if (total >= p->totalThreshold && (e->category == 10 || e->category == 1) &&
                             p->allowTransition && !actor && now - lastTransition > 1.0) {
                             lastTransition = now;
@@ -371,7 +376,7 @@ bool Biped::vf6F(Params* p, Event* e)
                     } else if (e->special) {
                         if (a) a->Order(68);
                         if (b) b->Order(68);
-                    } else if (rz >= 0.0f) {
+                    } else if (local.z >= 0.0f) {
                         if (a) a->Order(32);
                         if (b) b->Order(32);
                     } else {
@@ -398,7 +403,7 @@ dispatch:
                 dispatcher->Forward(119, this, source, -1, 0, -1, 0, 0, 0, L"", 0);
             if (rules->second.Contains(e->value))
                 dispatcher->Forward(120, this, source, -1, 0, -1, 0, 0, 0, L"", 0);
-            if (source && source != this && rules->threshold <= e->value)
+            if (source && source != this && e->value >= rules->Threshold())
                 dispatcher->Forward(121, this, source, -1, 0, -1, 0, 0, 0, L"", 0);
             if (e->type == 20)
                 dispatcher->Forward(126, this, 0, -1, 0, 0, 0, 20, 0, L"", 0);
@@ -408,7 +413,7 @@ dispatch:
     if (w->active && !Bit3() && (e->first != g_empty || e->second != g_empty)) {
         if (other && other->info->IsAncestorOf(g_bipedClass)) {
             Obj* who = other->owner.Get();
-            if (who) state.CopyFrom(who->state);
+            if (who) state.CopyStateFrom(who->state);
         }
         w->QueueApply(new BipedBleedOutChange(this, 1, false, e->second, e->first, 2));
     }

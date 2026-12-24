@@ -1,4 +1,5 @@
-// STATUS: 98.3% (was 91.3%): y/z load order fixed via early (double)v.y; only base/h xmm1<->xmm2 left
+// STATUS: MATCH
+// DOES: [Physics] Compares two positions: if they are equal within 0.0001 it sets the flag and returns -1; otherwise it shifts the second point by one of two body heights and puts a request with both points into the physics queue, returning its number (what the request is for is unknown).
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -47,11 +48,7 @@ int Mover::Compare(const Vec3* a, const Vec3* b, bool high, bool* same)
   }
   Vec3 v(bx, b->y, b->z);
   Body* bd = body;
-  float base = bd->base;
-  double dy = (double)v.y;
-  double db = (double)base;
-  float h = high ? bd->h1 : bd->h0;
-  v.y = (float)(((double)h - db) + dy);
+  if (high) v.y += bd->h1 - bd->base; else v.y += bd->h0 - bd->base;
   Vec4 w0;
   Struct_CopyWithZeroTail(&w0, &v);
   Vec4 w1;

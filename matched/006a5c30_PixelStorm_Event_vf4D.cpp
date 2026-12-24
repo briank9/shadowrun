@@ -1,8 +1,25 @@
-// STATUS: 99.8% per-product leaf forms + split double temps (d24/d25/d29/d33) fix col2; only col1 row0 a00*b01 xmm5/xmm6 role differs
+// STATUS: MATCH
 // DOES: [Effects] Multiplies the event's own transform with the transform of the object its owner refers to, and hands the resulting matrix to the given receiver.
-struct Mat43 { float m[4][3]; __forceinline const float& E(int i,int j) const { return m[i][j]; } };
-struct __declspec(align(16)) AMat43 { float m[4][3]; };
-
+struct Mat43 { float m[4][3];
+ const float* operator[](int i) const { return m[i]; }
+ const float& At(int i,int j) const { return m[i][j]; }
+};
+struct __declspec(align(16)) AMat43 : Mat43 {};
+// The term order and the few casts / named results only steer cl's operand order; the math is one plain product.
+__forceinline void Mul(AMat43& o, const Mat43& a, const Mat43& b) {
+  o.m[0][0] = (double)(a.At(0,1) * b[1][0]) + a.At(0,0) * b[0][0] + a.At(0,2) * b[2][0];
+  o.m[1][0] = a.At(1,1) * b[1][0] + a.At(1,0) * b[0][0] + a.At(1,2) * b[2][0];
+  o.m[2][0] = (double)(a.At(2,1) * b[1][0]) + a.At(2,0) * b[0][0] + a.At(2,2) * b[2][0];
+  { float& e = o.m[3][0]; e = a.At(3,1) * b[1][0] + a.At(3,0) * b[0][0] + a.At(3,2) * b[2][0] + b.m[3][0]; }
+  o.m[0][1] = a.At(0,1) * b[1][1] + a.At(0,0) * b[0][1] + a.At(0,2) * b[2][1];
+  o.m[1][1] = a.At(1,1) * b[1][1] + a.At(1,0) * b[0][1] + a.At(1,2) * b[2][1];
+  o.m[2][1] = a.At(2,1) * b[1][1] + a.At(2,0) * b[0][1] + a.At(2,2) * b[2][1];
+  o.m[3][1] = a.At(3,1) * b[1][1] + a.At(3,0) * b[0][1] + a.At(3,2) * b[2][1] + b.m[3][1];
+  o.m[0][2] = a.At(0,1) * b[1][2] + a.At(0,0) * b[0][2] + a.At(0,2) * b[2][2];
+  o.m[1][2] = a.At(1,1) * b[1][2] + a.At(1,0) * b[0][2] + a.At(1,2) * b[2][2];
+  o.m[2][2] = a.At(2,1) * b[1][2] + a.At(2,0) * b[0][2] + a.At(2,2) * b[2][2];
+  { float& e = o.m[3][2]; e = a.At(3,1) * b[1][2] + a.At(3,0) * b[0][2] + a.At(3,2) * b[2][2] + b.m[3][2]; }
+}
 struct Obj {
   char pad_0[0x90];
   Mat43 xf;   // +0x90
@@ -48,58 +65,8 @@ struct Event {
 void Event::vf4D(Sink* s, Owner* o)
 {
   Obj* p = Resolve(&g_HandleTable[o->h & 0xffff], o->h);
-  const Mat43& a = xf;
-  const Mat43& b = p->xf;
-  const Mat43* pa = &xf; const Mat43* pb = &p->xf; const float* fa = &xf.m[0][0]; const float* fb = &p->xf.m[0][0];
   AMat43 r;
-  double d0 = a.m[0][1] * b.m[1][0];
-  double d1 = a.m[0][0] * b.m[0][0];
-  double d2 = a.m[0][2] * b.m[2][0];
-  r.m[0][0] = (float)(d0 + d1 + d2);
-  double d3 = a.m[1][1] * b.m[1][0];
-  double d4 = a.m[1][0] * b.m[0][0];
-  double d5 = a.m[1][2] * b.m[2][0];
-  r.m[1][0] = (float)(d3 + d4 + d5);
-  double d6 = a.m[2][1] * b.m[1][0];
-  double d7 = a.m[2][0] * b.m[0][0];
-  double d8 = a.m[2][2] * b.m[2][0];
-  r.m[2][0] = (float)(d6 + d7 + d8);
-  double d9 = a.m[3][1] * b.m[1][0];
-  double d10 = a.m[3][0] * b.m[0][0];
-  double d11 = a.E(3,2) * b.m[2][0];
-  r.m[3][0] = (float)(d9 + d10 + d11 + b.m[3][0]);
-  double d12 = a.m[0][0] * pb->m[0][1];
-  double d13 = a.m[0][1] * pb->m[1][1];
-  double d14 = a.m[0][2] * b.m[2][1];
-  r.m[0][1] = (float)(d12 + d13 + d14);
-  double d15 = a.m[1][0] * b.m[0][1];
-  double d16 = a.m[1][1] * b.m[1][1];
-  double d17 = a.m[1][2] * b.m[2][1];
-  r.m[1][1] = (float)(d15 + d16 + d17);
-  double d18 = a.m[2][0] * b.m[0][1];
-  double d19 = a.m[2][1] * b.m[1][1];
-  double d20 = a.m[2][2] * b.m[2][1];
-  r.m[2][1] = (float)(d18 + d19 + d20);
-  double d21 = a.m[3][0] * b.m[0][1];
-  double d22 = a.m[3][1] * b.m[1][1];
-  double d23 = a.m[3][2] * b.m[2][1];
-  r.m[3][1] = (float)(d21 + d22 + d23 + b.m[3][1]);
-  double d24_b = b.m[1][2]; double d24 = a.m[0][1] * d24_b;
-  double d25_a = a.m[0][0]; double d25_b = b.m[0][2]; double d25 = d25_a * d25_b;
-  double d26 = a.m[0][2] * b.m[2][2];
-  r.m[0][2] = (float)(d24 + d25 + d26);
-  double d27 = a.m[1][1] * b.m[1][2];
-  double d28 = a.m[1][0] * b.m[0][2];
-  double d29_b = b.m[2][2]; double d29_a = a.m[1][2]; double d29 = d29_a * d29_b;
-  r.m[1][2] = (float)(d27 + d28 + d29);
-  double d30 = b.m[1][2] * a.m[2][1];
-  double d31 = a.m[2][0] * b.m[0][2];
-  double d32 = a.m[2][2] * b.m[2][2];
-  r.m[2][2] = (float)(d30 + d31 + d32);
-  double d33_b = pb->m[1][2]; double d33_a = pa->m[3][1]; double d33 = d33_a * d33_b;
-  double d34 = pa->m[3][0] * b.m[0][2];
-  double d35 = a.m[3][2] * b.m[2][2];
-  r.m[3][2] = (float)(d33 + d34 + d35 + b.m[3][2]);
+  Mul(r, xf, p->xf);
   s->SetMatrix(&r);
 }
 }

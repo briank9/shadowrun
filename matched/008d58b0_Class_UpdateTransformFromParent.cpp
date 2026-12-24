@@ -1,8 +1,10 @@
-// STATUS: 97.3% SSE2 load order left in World1 rows y/z and World2 row x (leaf-form joins fixed Local), += x addsd dest, movzx edx vs eax
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: MATCH
+// DOES: [Objects] Attaches this object to a source and a target: stores their ids and the active flag, takes the two local points from its owner (shifted by the target position if the owner is set to scale), turns them into world space, passes them to its physics body and remembers the start position.
+// The accessors, the y-first terms and the (double) casts only steer cl's operand order; the math is plain row-vector * matrix.
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    const float& operator[](int i) const { return (&x)[i]; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& p) { x = p.x; y = p.y; z = p.z; return *this; }
     Vec3& operator+=(const Vec3& p) { x += p.x; y += p.y; z += p.z; return *this; }
@@ -23,21 +25,22 @@ struct Owner {
 struct Transform {
     char pad0[0x90];
     Vec3 r0, r1, r2, position;
-    __forceinline Vec3 Local(const Vec3& p) const {
-        return Vec3(r0.x * p.x + J_(this)->r0.y * p.y + r0.z * p.z,
-                    (r1.y * p.y + r1.x * p.x) + r1.z * p.z,
-                    r2.x * p.x + r2.y * p.y + r2.z * p.z);
-    }
-    __forceinline void World2(Vec3& d, const Vec3& v) const {
-        d.x = r0.x * v.y + r1.x * J_(&v)->x + r2.x * v.z;
-        d.y = r0.y * v.x + r1.y * v.y + r2.y * v.z;
-        d.z = r0.z * v.x + r1.z * v.y + r2.z * v.z;
-    }
+    __forceinline const Vec3& Row(int i) const { return (&r0)[i]; }
 };
-static __forceinline void World1(Vec3& d, const Vec3& v, const Transform* t) {
-        d.x = t->r0.x * (&v.x)[0] + t->r1.x * v.y + t->r2.x * v.z;
-        d.y = t->r0.y * v.x + J_(&t->r1)->y * v.y + t->r2.y * J_(&v)->z;
-        d.z = t->r0.z * v.x + t->r1.z * (&v.x)[1] + t->r2.z * (&v.x)[2];
+static __forceinline void Local(Vec3& d, const Vec3& p, const Transform& t) {
+  d.x = (double)(t.r0[1] * p[1]) + t.r0[0] * p[0] + t.r0[2] * p[2];
+  d.y = t.r1[1] * p[1] + t.r1[0] * p[0] + t.r1[2] * p[2];
+  d.z = t.r2[1] * p[1] + t.r2[0] * p[0] + t.r2[2] * p[2];
+}
+static __forceinline void World1(Vec3& d, const Vec3& v, const Transform& t) {
+  d.x = (double)(v.y * t.Row(1)[0]) + v[0] * t.Row(0)[0] + v[2] * t.Row(2)[0];
+  d.y = (double)(v.y * t.Row(1)[1]) + v[0] * t.Row(0)[1] + v[2] * t.r2[1];
+  d.z = v[1] * t.r1[2] + v[0] * t.Row(0)[2] + v[2] * t.Row(2)[2];
+}
+static __forceinline void World2(Vec3& d, const Vec3& v, const Transform& t) {
+  d.x = (double)(v.x * t.r0[0]) + v.y * t.r1[0] + v.z * t.r2[0];
+  d.y = (double)(v.y * t.r1[1]) + v.x * t.r0[1] + v.z * t.r2[1];
+  d.z = (double)(v.y * t.r1[2]) + v.x * t.r0[2] + v.z * t.r2[2];
 }
 struct Source {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -57,7 +60,7 @@ struct Source {
   virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
   virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
   virtual void v64(); virtual void v65(); virtual const Vec3& GetPosition();
-    unsigned id;
+    unsigned id; unsigned short Id() const { return (unsigned short)id; }
 };
 struct Body {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -122,24 +125,24 @@ void Object::UpdateTransformFromParent(Source* a, Source* b, bool flag)
     active = flag;
     local = o->local;
     other = o->other;
-    const float& d0_0 = o->scale.x;
     Transform* t = transform.Get();
     Vec3& worldA = world.a;
     Vec3& worldB = world.b;
     if (b) {
         const Vec3& p = b->GetPosition();
-        Vec3 v = t->Local(p);
+        Vec3 v; Local(v, p, *t);
         if (o->scaled)
-            local.a += o->scale * v;
-        Update((unsigned short)b->id);
+            local.a += v * o->scale;
+        { unsigned short id = (unsigned short)b->id; Update(id); }
     }
-    World1(worldA, local.a, t);
-    t->World2(worldB, local.b);
+    World1(world.a, local.a, *t);
+    World2(worldB, local.b, *t);
     Body* target = body.Get();
     if (target) {
         Guard guard;
         target->Set(worldA, worldB);
     }
-    current = t->position;
+    const Vec3& p = t->position;
+    current = p;
     previous = current;
 }

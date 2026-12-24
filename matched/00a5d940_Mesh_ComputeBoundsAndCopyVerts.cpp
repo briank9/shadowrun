@@ -1,9 +1,10 @@
-// STATUS: 97.2% x87 loop-invariant load order of offset/scale is reversed (offset/scale stack slots swapped)
+// STATUS: MATCH (100%)
+// COMPILER: RTM
 // FLAGS: /O2 /Gy /EHsc
-// hkpPackedConvexVerticesShape::compressVertexData (Havok 4.5)
+// DOES: [Physics] Packs the corner points of a convex collision shape into one byte per coordinate, relative to the bounding box of the shape, four points at a time.
+// NAME: hkpPackedConvexVerticesShape::compressVertexData
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
-typedef float hkReal;
 typedef unsigned char hkUint8;
 
 struct hkThreadMemory {
@@ -38,14 +39,16 @@ template <typename T> inline void hkDeallocateStack(T* p) {
   hkThreadMemory::getInstance().deallocateStack(p);
 }
 
+typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
-  hkReal x, y, z, w;
-  hkReal& operator()(int i) { return (&x)[i]; }
-  const hkReal& operator()(int i) const { return (&x)[i]; }
-  void load3(const float* p) { x = p[0]; y = p[1]; z = p[2]; }
-  void set3(hkReal a, hkReal b, hkReal c) { x = a; y = b; z = c; }
-  void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-  void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a(0) - b.x; y = a(1) - b.y; z = a(2) - b.z; w = a(3) - b.w; }
+    __forceinline void load3(const float* p) { x = p[0]; y = p[1]; z = p[2]; }
+    __forceinline void setAdd3(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
+    __forceinline void mul3(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; }
 };
 struct hkAabb { hkVector4 m_min; hkVector4 m_max; };
 
@@ -65,14 +68,7 @@ struct hkpPackedConvexVerticesShape {
   void compressVertexData(const float* vertexIn, int byteStriding, int numVertices);
 };
 
-inline void T(hkVector4& t, const hkVector4& v, const hkVector4& offset, const hkVector4& scale) {
-  t.x = v.x + offset.x;
-  t.y = v.y + offset.y;
-  t.z = v.z + offset.z;
-  t.x = t.x * scale.x;
-  t.y = t.y * scale.y;
-  t.z = t.z * scale.z;
-}
+__forceinline void transformVertex(hkVector4& t, const hkVector4& v, const hkVector4& offset, const hkVector4& scale) { t.setAdd3(v, offset); t.mul3(scale); }
 
 template<class T> inline const T* hkAddByteOffsetConst(const T* p, int off) { return (const T*)((const char*)p + off); }
 #define HK_TRANSPOSE4_SWAP(a,b) t = a; a = b; b = t
@@ -107,30 +103,21 @@ void hkpPackedConvexVerticesShape::compressVertexData(const float* vertexIn, int
   }
 
   hkVector4 scale;
-  scale.x = 1.0f / m_aabbExtents.x;
-  scale.y = 1.0f / m_aabbExtents.y;
-  scale.z = 1.0f / m_aabbExtents.z;
-  scale.x = scale.x * 255.0;
-  scale.y = scale.y * 255.0;
-  scale.z = scale.z * 255.0;
+  scale.x = 1.0f / m_aabbExtents.x; scale.y = 1.0f / m_aabbExtents.y; scale.z = 1.0f / m_aabbExtents.z;
+  scale.x = scale.x * 255.0; scale.y = scale.y * 255.0; scale.z = scale.z * 255.0;
   hkVector4 offset;
-  offset.x = m_aabbExtents.x * (double)(0.5f / 255.0f);
-  offset.y = m_aabbExtents.y * (double)(0.5f / 255.0f);
-  offset.z = m_aabbExtents.z * (double)(0.5f / 255.0f);
-  offset.x = offset.x - m_aabbMin.x;
-  offset.y = offset.y - m_aabbMin.y;
-  offset.z = offset.z - m_aabbMin.z;
+  offset(0) = m_aabbExtents(0) * (double)(0.5f / 255.0f); offset(1) = m_aabbExtents(1) * (double)(0.5f / 255.0f); offset(2) = m_aabbExtents(2) * (double)(0.5f / 255.0f);
+  offset.x = offset.x - m_aabbMin.x; offset.y = offset.y - m_aabbMin.y; offset.z = offset.z - m_aabbMin.z;
 
   FourVectors* packed = hkAllocateStack<FourVectors>(paddedSize / 4);
   int j = 0;
   {
-    for (int i = 0; i < paddedSize; i += 4, j++) {
-      FourVectors* fv = packed + j;
+    for (int i = 0; i < paddedSize; i += 4, j++) { FourVectors* fv = packed + j;
       hkVector4 t0, t1, t2, t3;
-      T(t0, verts[i], offset, scale);
-      T(t1, verts[i + 1], offset, scale);
-      T(t2, verts[i + 2], offset, scale);
-      T(t3, verts[i + 3], offset, scale);
+      transformVertex(t0, verts[i], offset, scale);
+      transformVertex(t1, verts[i + 1], offset, scale);
+      transformVertex(t2, verts[i + 2], offset, scale);
+      transformVertex(t3, verts[i + 3], offset, scale);
       HK_TRANSPOSE4(t0, t1, t2, t3);
       fv->m_x[0] = (hkUint8)hkMath::hkToIntFast(t0(0)); fv->m_x[1] = (hkUint8)hkMath::hkToIntFast(t0(1)); fv->m_x[2] = (hkUint8)hkMath::hkToIntFast(t0(2)); fv->m_x[3] = (hkUint8)hkMath::hkToIntFast(t0(3));
       fv->m_y[0] = (hkUint8)hkMath::hkToIntFast(t1(0)); fv->m_y[1] = (hkUint8)hkMath::hkToIntFast(t1(1)); fv->m_y[2] = (hkUint8)hkMath::hkToIntFast(t1(2)); fv->m_y[3] = (hkUint8)hkMath::hkToIntFast(t1(3));
