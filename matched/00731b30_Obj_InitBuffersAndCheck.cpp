@@ -1,30 +1,29 @@
-// STATUS: 96.5% only the store of buf2 and the address load of buf1 are swapped
-// NOTE: Tn (a no-code value join) on the last clear only steers the order of the address loads.
-typedef unsigned __int64 u64;
-template<class T> inline T Tn(T x) { return x ? x : x; }
-
+// STATUS: MATCH
+// DOES: [Core] Clears and creates the four buffers of the third output slot; the fourth only when its input entry is in use. Returns false when one fails.
+struct Desc { int a, b; };
+struct OutSlot { void* p[4]; void* q[4]; };
+struct InEntry { int used; int a; int b; };
+struct InSlot { InEntry e[4]; };
 struct Obj {
-  char pad_0[0x6c];
-  int buf0, buf1, buf2, buf3;    // 0x6c
-  int res0, res1, res2, res3;    // 0x7c
-  int pad_8c;
-  u64 d0;                        // 0x90
-  u64 d1;                        // 0x98
-  char pad_a0[0x28];
-  int hasExtra;                  // 0xc8
-  bool Create(u64 d, int n, int z0, int* out, int z1, int z2, int* res);
-  bool InitBuffers();
+    char pad_0[0x2c];
+    OutSlot outs[3];        // 0x2c
+    int count;              // 0x8c
+    Desc descA;             // 0x90
+    Desc descB;             // 0x98
+    char pad_a0[4];
+    InSlot ins[3];          // 0xa4
+    bool Create(Desc d, int size, int kind, void** out, int* a, int* b, void** q);  // 0x731a00
+    bool InitBuffers();     // 0x731b30
 };
-
 // FUNCTION: 00731b30
-bool Obj::InitBuffers() {
-  buf0 = 0;
-  buf2 = 0;
-  buf1 = 0;
-  *Tn(&buf3) = 0;
-  if (!Create(d0, 0x32, 0, &buf0, 0, 0, &res0)) return false;
-  if (!Create(d1, 0x32, 0, &buf1, 0, 0, &res1)) return false;
-  if (!Create(d1, 0x32, 0, &buf2, 0, 0, &res2)) return false;
-  if (hasExtra && !Create(d0, 0x32, 0, &buf3, 0, 0, &res3)) return false;
-  return true;
+bool Obj::InitBuffers()
+{
+ int i = 2;
+    outs[i].p[0] = 0; outs[i].p[2] = 0; outs[i].p[1] = 0; outs[i].p[3] = 0;
+    if (!Create(descA, 0x32, 0, &outs[i].p[0], 0, 0, &outs[i].q[0])) return false;
+    if (!Create(descB, 0x32, 0, &outs[i].p[1], 0, 0, &outs[i].q[1])) return false;
+    if (!Create(descB, 0x32, 0, &outs[i].p[2], 0, 0, &outs[i].q[2])) return false;
+    if (ins[0].e[3].used && !Create(descA, 0x32, 0, &outs[i].p[3], 0, 0, &outs[i].q[3])) return false;
+
+    return true;
 }

@@ -1,4 +1,5 @@
-// STATUS: 86.7%
+// STATUS: MATCH
+// DOES: [Core] Claims the next slot of a ring buffer without a lock, stores a timed sample with two points and two ids in it, and passes its group of six entries on for packing.
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long xchg, long cmp);
 
 struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
@@ -6,6 +7,8 @@ struct Clock { char pad[0x30]; double time; };
 extern Clock* g_clock;                       // DAT_0126deec
 struct Src { int pad; int v; };
 struct Params { char pad[0x40]; float a; float b; };
+
+inline void SetId(int& d, Src* s) { if (s) d = s->v; else d = 0; }
 
 struct Sample {
   float t;          // +0x00
@@ -39,14 +42,12 @@ void Ring::Push(Params* prm, Src* s1, int v3, const Vec3* a, Src* s2, int v6, co
     s = &buf[old];
     start = old * 6;
   } while (InterlockedCompareExchange(&idx, (old + 1) % n, old) != old);
-  int w = 0;
-  if (s1) s->s1 = s1->v; else s->s1 = w;
+  SetId(s->s1, s1);
   s->v3 = v3;
   s->a = *a;
-  if (s2) w = s2->v;
+  SetId(s->s2, s2);
   s->v6 = v6;
   s->b = *b;
-  s->s2 = w;
   s->t = t + d;
   Pack(start, 6, a, b, t, d, prm->a, prm->b);
 }

@@ -1,4 +1,5 @@
-// STATUS: 95.7% handle/b store order (b before handle; orig handle then b into edx); lea edx vs eax for Add
+// STATUS: MATCH
+// DOES: [Network] Builds a message with the peer's user id and four properties (two integers from the caller and the constants 3.0 and 0.025) and adds it to the owner's message list.
 struct UserId { unsigned lo; unsigned hi; };
 struct PadBase { int pad[0x12]; };
 struct Peer : PadBase, UserId {};
@@ -17,6 +18,7 @@ struct PayloadBase {
     int count;
     int pad58[2];
     PayloadBase() {}
+    void SetUid(UserId* u) { uid = *u; }
     virtual void f0();
 };
 struct Payload : PayloadBase {
@@ -36,31 +38,27 @@ struct Owner {
     MonikerList list;
     void Send(Peer* peer, int a, int b);
 };
-__forceinline void FillRest(Owner* self, Msg& m, Peer* peer, int a, int b) {
-    m.handle = 0xffff0000;
-    UserId* u = peer;
-    m.p.uid = *u;
-    m.p.props[0].type = 1;
-    m.p.props[1].type = 1;
-    m.p.props[0].v.i = b;
-    m.p.handle = 0xffff0000;
-    m.p.props[2].type = 3;
-    m.p.props[3].type = 3;
-    m.p.props[2].v.d = 3.0;
-    m.p.flag = 0;
-    m.p.count = 4;
-    m.p.props[0].id = 0x1000800a;
-    m.p.props[1].id = 0x1000800b;
-    m.p.props[1].v.i = a;
-    m.p.props[2].id = 0x3000800e;
-    m.p.props[3].id = 0x3000800f;
-    m.p.props[3].v.d = 0.025;
-    self->list.Add(&m);
-}
 // FUNCTION: 006680d0
 void Owner::Send(Peer* peer, int a, int b)
 {
     Msg m;
     m.key = key;
-    FillRest(this, m, peer, a, b);
+    m.handle = 0xffff0000;
+m.p.SetUid(peer);
+    m.p.handle = 0xffff0000;
+    m.p.flag = 0;
+    m.p.count = 4;
+    m.p.props[0].type = 1;
+    m.p.props[0].id = 0x1000800a;
+    m.p.props[0].v.i = b;
+    m.p.props[1].id = 0x1000800b;
+    m.p.props[1].v.i = a;
+    m.p.props[1].type = 1;
+    m.p.props[2].type = 3;
+    m.p.props[2].id = 0x3000800e;
+    m.p.props[2].v.d = 3.0;
+    m.p.props[3].type = 3;
+    m.p.props[3].id = 0x3000800f;
+    m.p.props[3].v.d = 0.025;
+    list.Add(&m);
 }
