@@ -3976,3 +3976,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `do {} while (--i >= 0)` where a `for` gets unrolled (00be1a40).
 - A pair that survives several thousand variants does not react to its own expression: change something else. After a mutation run remove unused helpers and read the rest, since the bytes do not check them all.
 - OPEN, matched/scratch/hard_x87b/notes.md: 00b3fb80, 00b3fef0 and 00b3f820 share one leftover (y and z products of the two interpolations); solving one should solve all three.
+
+## LESSONS: HAVOK, PLAIN FORM FIRST (Dec 24; 14 of hard_560-575 and 7 of 10 larger timer functions -> 100%)
+- Drop all old knobs, write the function in plain Havok form, vary the helpers' component forms jointly, then simplify the match. Hand-made frame structs gave wrong frames; natural locals, `hkLocalArray` and constructors gave the exact one (00b5a910 70.7 -> 100%).
+- One x87 pair flipped far from any cause -> only the total number of local symbols may matter, not where they stand; vary the count both ways (00b2b8c0).
+- z/y multiply flipped in normalize -> `(x*x)+(y*y)+(z*z)`, mul4 with a const local copy (00aba6c0, 00aaf130). x/y load order in the squares -> `x*x + (y*y) + z*z`, setSub4 by index, `const hkReal s = lengthInverse3(); mul4(s);` (00b2c3e0).
+- z of an interpolation flipped -> plain structure without barriers, const local copy of the blend amount (00b3f500).
+- Apparent volatile reload plus index loop -> an inlined row builder in a pointer loop (00be3070, as 00be2290). Two inlined setRotatedDir copies that differ -> one with named b0/b1/b2 locals, the other reads v directly (00be0c60, 00be2600).
+- Copy temporaries of an inlined transform in the wrong register -> fetch both shape pointers before the first transform (00a78230, 00a77af0). Rotated-inverse rows -> `a*v0 + (b*v1) + (c*v2)`; pointer spilled inside a branch -> no named local, call the getter in both branches (00af5a70).
+- Later registers swapped though rows look equal -> check the jump targets (00a858a0). Normal dot product in the wrong order -> named vertex references, cross product into a temporary that is copied (00a54c50). Unused out-ints below an aligned object -> `int planes[2]` inside an inline helper (00b29a60).
+- OPEN: 00a52e30 (a version with filler has 2 rows left), 00a66730, 00af6b00, see matched/scratch/hard_timer3/notes.md; 00b061f0, 00b2b8c0, see hard_x87/notes.md.

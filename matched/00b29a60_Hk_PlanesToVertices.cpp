@@ -1,10 +1,9 @@
-// STATUS: 54.5% every call, branch and expression agrees (1 masked difference); left: stack slots, the frame is 16 bytes too large
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NAME: hkGeometryUtil planesToVertices
 // DOES: [Physics] Computes the corner points of a convex hull from its planes: finds a first edge, follows the edges, drops points outside the planes and duplicates.
-// NOTE: with one function-scope `ticks` for all timer marks and planeI/planeJ in their own block, the frame size is exact and no masked difference is left, but the slot order lowers the byte score
-// NOTE: `if (0) ExtUse(&ticks)` emits no code; it only marks the timer stamp as address-taken
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -93,25 +92,29 @@ template <typename T, int N> struct hkInplaceArray : public hkArray<T> {
 };
 extern unsigned long g_tlsMonitorStream;               // 0x195b8f8
 extern "C" const char g_endMarker[];                   // 0xf2f250 "Et"
-void ExtUse(unsigned*); // never called: only marks the timer stamp as address-taken
-struct TimerCommand { const char* name; unsigned time; int pad; };
-struct MonitorStream { int pad0; char* cur; int pad8; char* end; };
-#define TICKS_DECL unsigned ticks;
-#define TICKS_FUNC
-#define TIMER_MARK(label) TIMER_MARKV(label, ticks)
-#define TIMER_MARKV(label, ticks) do {                                            \
-    MonitorStream& stream = *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); \
-    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
-    if (cmd < (TimerCommand*)stream.end) {                                \
-        TICKS_DECL if (0) ExtUse(&ticks);                            \
-        cmd->name = (label);                                              \
-        _ReadWriteBarrier();                                              \
-        ticks = (unsigned)__rdtsc();                                      \
-        _ReadWriteBarrier();                                              \
-        cmd->time = ticks;                                                \
-        stream.cur = (char*)(cmd + 1);                                    \
-    }                                                                     \
-} while (0)
+struct hkMonitorBool { char m_bool; __forceinline hkMonitorBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkMonitorBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
@@ -139,20 +142,20 @@ struct HullEdgeC : public HullEdge { __forceinline HullEdgeC(int a, int b, const
 __forceinline void traceEdge(const hkArray<hkVector4>& planes, const HullVertex& v, int a, int b, int other, hkArray<HullEdge>& edges, hkArray<hkVector4>& verts)
 { HullEdgeC edge(a, b, &v.m_point); computeEdgeDirection(planes, a, b, other, edge.m_dir); addEdgeRecursive(edge, planes, edges, verts); }
 
+// a first edge of the hull; its two planes are not needed here
+__forceinline int findFirstEdge(const hkArray<hkVector4>& planes, HullVertex& v0, HullVertex& v1) { int edgePlanes[2]; return findFirstEdge(planes, edgePlanes[0], edgePlanes[1], v0, v1); }
 // FUNCTION: 00b29a60
 int hkGeometryUtil_planesToVertices(const hkArray<hkVector4>& planesIn, hkArray<hkVector4>& verts)
 {
-  TICKS_FUNC
-  TIMER_MARK("TtplanesToVerts");
+  HK_TIMER("TtplanesToVerts");
   hkLocalArray<hkVector4> planes(planesIn.getSize());
   planes.setSizeUnchecked(planesIn.getSize());
   for (int i = 0; i < planes.getSize(); i++) planes[i] = planesIn[i];
   hkSort(planes.begin(), planes.getSize(), lessXyz);
 
-  int planeI, planeJ;
   HullVertex v0, v1;
-  if (findFirstEdge(planes, planeI, planeJ, v0, v1) == 1) {
-    TIMER_MARK(g_endMarker);
+  if (findFirstEdge(planes, v0, v1) == 1) {
+    HK_TIMER(g_endMarker);
     return 1;
   }
 
@@ -184,6 +187,6 @@ next:;
   hkSort(verts.begin(), verts.getSize(), lessXyz);
   { int numOut;
   removeDuplicates(2e-5f, verts, numOut); }
-  TIMER_MARK(g_endMarker);
+  HK_TIMER(g_endMarker);
   return 0;
 }

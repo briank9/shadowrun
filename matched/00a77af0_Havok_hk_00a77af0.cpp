@@ -1,26 +1,36 @@
-// STATUS: 65.0% (4.9% -> 65.0%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkpMultiSphereTriangleAgent::staticGetClosestPoints
 // DOES: [Physics] Static version that sets up its own triangle cache, then reports the closest point for each sphere within the collision tolerance.
-// NOTE: J_ is a no-code value join. Left: triB sits in another register (original esi) and the order around the cache setup call.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm. Both shapes are fetched before the triangle is transformed.
+// FILLER: J_(x) = x ? x : x (one use, on the sphere array) emits no code; it fixes the x87 operand order of the transform.
 // FUNCTION: 00a77af0
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
-static __forceinline void timerPush(const char* name, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    e->name = name;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    e->time = *(volatile unsigned int*)&lo;
-    tb->cur = e + 1;
-  }
-}
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_timerTlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;
 struct hkMatrix3;
@@ -119,25 +129,24 @@ struct hkMultiSphereTriangleAgent {
 
 void hkMultiSphereTriangleAgent::staticGetClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdPointCollector& collector)
 {
-  union { unsigned int lo; hkReal f; } u;
-  timerPush("TtMultiSphereTriangle", u.lo);
+  HK_TIMER("TtMultiSphereTriangle");
   const hkTriangleShape* triB = static_cast<const hkTriangleShape*>(bodyB.getShape());
+  const hkMultiSphereShape* multiA = static_cast<const hkMultiSphereShape*>(bodyA.getShape());
   hkVector4 triVertices[3];
   const hkVector4* verts = triB->getVertices(); transformPoints(bodyB.getTransform(), verts, 3, triVertices);
-  const hkMultiSphereShape* multiA = static_cast<const hkMultiSphereShape*>(bodyA.getShape());
-  const hkVector4* spheresA = J_(multiA->getSpheres());
+  const hkVector4* spheresA = J_(multiA->getSpheres()); // FILLER: x87 operand order of the transform
   int numSpheres = multiA->getNumSpheres();
   hkVector4 positionsA[8];
   transformPoints(bodyA.getTransform(), spheresA, numSpheres, positionsA);
   hkCdPoint event(bodyA, bodyB);
   PointTriangleCache cache;
-  setupClosestPointTriangleCache(J_(triB)->getVertices(), cache);
+  setupClosestPointTriangleCache(triB->getVertices(), cache);
   for (int i = 0; i < numSpheres; i++) {
     const hkVector4& posA = positionsA[i];
     hkReal radius = spheresA[i](3) + triB->getRadius();
     ClosestPointTriangleResult result;
     closestPointTriangle(posA, triVertices, cache, result);
-    const hkReal& rr = radius; hkReal maxDist = rr + input.getTolerance();
+    hkReal maxDist = radius + input.getTolerance();
     if (result.distance < maxDist) {
       event.m_contact.m_position.setAddMul4(posA, result.hitDirection, triB->getRadius() - result.distance);
       event.m_contact.setSeparatingNormal(result.hitDirection);
@@ -145,5 +154,5 @@ void hkMultiSphereTriangleAgent::staticGetClosestPoints(const hkCdBody& bodyA, c
       collector.addCdPoint(event);
     }
   }
-  timerPush("Et", u.lo);
+  HK_TIMER("Et");
 }

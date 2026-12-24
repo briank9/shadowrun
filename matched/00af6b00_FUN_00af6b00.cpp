@@ -1,27 +1,35 @@
-// STATUS: 95.4% Havok contact manager, process potential contacts; same size, left: stack slot order (ids/buf0 swapped), push order of the addContactPoint call
+// STATUS: 98.0% Havok contact manager, process potential contacts; same size, 21 instruction rows differ; left: stack slot order (ids/buf1 swapped), push order of the addContactPoint call
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Processes new contact points: drops duplicates, welds conflicting pairs, then commits or discards each contact.
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 typedef float hkReal;
 typedef unsigned short hkUint16;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx;   // 0x195b8f8
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
-static __forceinline void timerPush(const char* name, unsigned int& lo) {
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-    TimerEntry* e = tb->cur;
-    if (e < tb->end) {
-        e->name = name;
-        _ReadWriteBarrier();
-        lo = (unsigned int)__rdtsc();
-        e->time = *(volatile unsigned int*)&lo;
-        tb->cur = e + 1;
+struct hkMonitorBool { char m_bool; __forceinline hkMonitorBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
     }
-}
-
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_timerTlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkMonitorBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
@@ -38,7 +46,6 @@ struct hkContactPoint {
     __forceinline hkReal getDistance() const { return m_separatingNormal.w; }
 };
 struct hkProcessCdPoint { hkContactPoint m_contact; int m_contactPointId; };
-
 struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = b; } __forceinline operator bool() const { return m_bool != 0; } };
 struct hkShape { void* vt; int m_refs; int m_userData; int m_type; hkReal m_radius; };
 struct hkCdBody {
@@ -53,7 +60,6 @@ struct hkAgentFuncs { hkContactFunc m_createZombie, m_commitPotential, m_removeP
 struct hkDispatcher {
     char m_pad0[0x110];
     unsigned int m_alternateTypes[1383];
-
     hkAgentFuncs m_agents[1];
     __forceinline bool hasAlternateType(int type) const { return (m_alternateTypes[type] & 2) != 0; }
 };
@@ -91,17 +97,14 @@ struct hkAgentInput {
     int m_materials[1];
 };
 void processConflict(const void* motionA, const hkShape* shapeA, const hkShape** shapes, int n, void* mats, hkProcessCdPoint** cps);   // 0xb38ed0
-
 // FUNCTION: 00af6b00
 void processPotentialContacts(hkAgentInput& in, hkShapeContainer* container, hkCollisionOutput& output)
 {
     hkPotentialInfo* info = output.m_potentialContacts;
-
     hkUint16 conflicts[256]; ShapeBuffer buf0; hkUint16 ids[256]; ShapeBuffer buf1;
     int numConflicts = 0;
     const hkShape* shapeA = in.m_bodyA->m_shape;
     hkContactRef* it = &info->m_potentials[0];
-
     for (int idx = 0; it < info->m_firstFreePotential; it++, idx++)
     {
         ids[idx] = 0xffff; hkProcessCdPoint* cp = it->m_contactPoint;
@@ -117,7 +120,6 @@ void processPotentialContacts(hkAgentInput& in, hkShapeContainer* container, hkC
             hkVector4 dots; dots.x = cp->m_contact.getNormal().dot3(d);
             dots.y = other->m_contact.getNormal().dot3(d);
             const hkReal nd = cp->m_contact.getNormal().dot3(other->m_contact.getNormal());
-
             const double m1 = -dots.y; const hkReal a1 = m1 + (nd - 1.0f) * radius;
             const hkReal a0 = dots.x + (nd - 1.0f) * radius;
             const hkReal tol = radius + 0.0f;
@@ -140,28 +142,24 @@ void processPotentialContacts(hkAgentInput& in, hkShapeContainer* container, hkC
             const hkShape* child = container->getChildShape(entry->m_key, buf0);
             hkCdBody body(in.m_bodyB);
             body.setShape(child, entry->m_key);
-
-            hkUint16 id = in.m_contactMgr->addContactPoint(*in.m_bodyA, body, *in.m_input, output, 0, ref.m_contactPoint->m_contact);
-            ids[idx] = id;
-            if (ids[idx] != 0xffff) in.m_contactMgr->reserveContactPoints(-1);
+            hkContactPoint& cpt = ref.m_contactPoint->m_contact;
+            hkUint16 nid = in.m_contactMgr->addContactPoint(*in.m_bodyA, body, *in.m_input, output, 0, cpt);
+            hkUint16& id = ids[idx]; id = nid;
+            if (id != 0xffff) in.m_contactMgr->reserveContactPoints(-1);
         }
 next:;
     }
-
     {
         hkDispatcher* dispatcher = in.m_input->m_dispatcher;
         for (int i = 0; i < numConflicts; i++)
         {
             hkContactRef& ref = info->m_potentials[conflicts[i]];
-
             dispatcher->m_agents[ref.m_agentEntry->m_agentType].m_removePoint(ref.m_agentEntry, ref.m_agentData, 0xffff);
         }
     }
-
     while (numConflicts >= 2)
     {
-
-        { unsigned int lo; timerPush("TtConflicts", lo); }
+        HK_TIMER("TtConflicts")
         int bestI = 0;
         int bestJ = 1;
         hkReal best = 2.0f;
@@ -187,9 +185,8 @@ next:;
         processConflict(in.m_bodyA->m_motion, sA, shapes, 2, in.m_materials, cps);
         conflicts[bestJ] = conflicts[--numConflicts];
         conflicts[bestI] = conflicts[--numConflicts];
-        { unsigned int lo; timerPush("Et", lo); }
+        HK_TIMER("Et")
     }
-
     if (numConflicts)
     {
         hkUint16& id = ids[conflicts[0]];
@@ -200,7 +197,6 @@ next:;
             in.m_contactMgr->reserveContactPoints(1);
         }
     }
-
     {
         hkDispatcher* dispatcher = in.m_input->m_dispatcher;
         hkContactRef* ref = info->m_firstFreePotential;
@@ -208,7 +204,6 @@ next:;
         {
             ref--;
             hkUint16 id = ids[i];
-
             if (id != 0xffff)
             {
                 dispatcher->m_agents[ref->m_agentEntry->m_agentType].m_commitPotential(ref->m_agentEntry, ref->m_agentData, id);

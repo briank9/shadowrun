@@ -1,74 +1,60 @@
-// STATUS: 99.1% else-branch interpolate z row: fld st2; fmul [b.z] where the original has fld [b.z]; fmul st,st3
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// FILLER: named reference r in scale: x87 operand order
+// DOES: [Physics] Works out the rotation of a moving body at a point in time between its two stored rotations.
 #include <math.h>
-#include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
-typedef float hkReal;
-struct hkMath {
-    static __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
-    static __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
-};
-__forceinline float Pad(float a) { float q = a; return q; }
+__forceinline float inverseRoot(float v) { return 1.0f / (float)sqrt(v); }
 struct __declspec(align(16)) Vec4 {
-    float x, y, z, w;
-    __forceinline float lengthSquared() const { return Pad(x)*Pad(x) + y*y + z*z + w*w; }
-    __forceinline void mul4(float s) {
-        /*MUL*/x *= s;
-        y *= s;
-        z *= s;
-        w *= s;/*MULEND*/
-    }
-    __forceinline void interpolate(const Vec4& a, const Vec4& b, float t) {
-        float u = 1.0f - t;
-        x = u * a.x + t * b.x;
-        y = u * a.y + t * b.y;
-        z = u * a.z + t * b.z;
-        w = u * a.w + t * b.w;
-    }
-    __forceinline void interpolate2(const Vec4& a, const Vec4& b, float t) {
-        float u = 1.0f - t;
-        x = u * a.x + t * b.x;
-        y = u * a.y + t * b.y;
-        z = u * a.z + t * b.z;
-        w = u * a.w + t * b.w;
-    }
-    __forceinline hkReal lengthInverse4() const {
-        hkReal l2 = lengthSquared();
-        return l2 ? hkMath::sqrtInverse(l2) : 0;
-    }
-    __forceinline void normalize() {
-        /*NORM*/mul4(lengthInverse4());/*NORMEND*/
-    }
+  float x, y, z, w;
+  __forceinline float& operator[](int i) { return (&x)[i]; }
+  __forceinline const float& operator[](int i) const { return (&x)[i]; }
+  __forceinline void setSum(const Vec4& a, const Vec4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void scale(float f) { { const float& r = f; x *= r; } y *= f; z *= f; w *= f; }  // FILLER: emits nothing, steers x87 operand order
+  __forceinline void scaleBy(float f) { x *= f; y *= f; z *= f; w *= f; }
+  __forceinline float lengthSquared() const { return x * x + y * y + z * z + w * w; }
+  __forceinline void blend(const Vec4& from, const Vec4& to, float amount) {
+    const float share = amount;
+    float keep = 1.0f - share;
+    (*this)[0] = keep * from[0] + share * to[0];
+    (*this)[1] = keep * from[1] + share * to[1];
+    (*this)[2] = keep * from[2] + share * to[2];
+    (*this)[3] = keep * from[3] + share * to[3];
+  }
+  __forceinline float inverseLength() const {
+    float lengthSq = x * x + y * y + z * z + w * w;
+    return lengthSq != 0.0f ? inverseRoot(lengthSq) : 0.0f;
+  }
+  __forceinline void normalize() {
+    scaleBy(inverseLength());
+  }
 };
-struct Motion {
-    Vec4 pos0, pos1;
-    Vec4 rotation0, rotation1;
+// A body moving through one physics step: where it was and where it ends up.
+struct BodySweep {
+  Vec4 startPosition;   // +0x00
+  Vec4 endPosition;     // +0x10
+  Vec4 startRotation;   // +0x20
+  Vec4 endRotation;     // +0x30
+  Vec4 localCenter;     // +0x40
 };
 
 // FUNCTION: 00b3f500
-void Math_SlerpQuaternion(const Motion* motion, float t, Vec4& result)
+void Math_SlerpQuaternion(const BodySweep& sweep, float t, Vec4& result)
 {
-    const Motion& m = *motion;
-    _ReadWriteBarrier();
-    Vec4 a = m.rotation0;
-    Vec4 b = m.rotation1;
-    float x = a.x + b.x;
-    float y = b.y + a.y;
-    _ReadWriteBarrier();
-    float z = a.z + b.z;
-    float w = a.w + b.w;
-    float len2 = x*x + y*y + z*z + w*w;
-    float inv = J_(0.75f - 0.125f * len2);
-    inv = inv * (1.5f - 0.5f * len2 * inv * inv);
-    volatile Vec4& dest = result;
-    dest.x = inv * x;
-    dest.y = inv * y;
-    dest.z = inv * z;
-    dest.w = inv * w;
-    if (t < 0.5f)
-        result.interpolate(a, result, t + t);
-    else
-        result.interpolate2(result, b, t + t - 1.0f);
-    result.normalize();
+  Vec4 start = sweep.startRotation;
+  Vec4 end = sweep.endRotation;
+
+  // Halfway rotation: the sum of both, brought back to about unit length
+  // with one estimate and one Newton step instead of a square root.
+  result.setSum(start, end);
+  float lengthSq = result.lengthSquared();
+  float scale = 0.75f - 0.125f * lengthSq;
+  scale = scale * (1.5f - 0.5f * lengthSq * scale * scale);
+  result.scale(scale);
+
+  // Blend within the half of the step that t falls in.
+  if (t < 0.5f)
+    result.blend(start, result, 2.0f * t);
+  else
+    result.blend(result, end, 2.0f * t - 1.0f);
+  result.normalize();
 }

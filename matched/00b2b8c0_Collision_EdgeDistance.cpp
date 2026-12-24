@@ -2,10 +2,11 @@
 // FLAGS: /O2 /Gy
 // NOTE: J_() self-joins emit no code
 // NOTE: padU() only declares an unused reference and emits no code; number and place of the calls set the x87 load order
+// FILLER: padU() and J_() emit nothing (not a full match, kept from the earlier version): x87 operand order
 // DOES: [Physics] Returns an angle-like measure (0 to 8) of a point around a hull edge, used to sort points while wrapping the hull.
 // FUNCTION: 00b2b8c0
 extern float g_unusedReal;
-__forceinline void padU() { const float& u = g_unusedReal; }
+__forceinline void padU() { const float& u = g_unusedReal; }  // FILLER: emits nothing, steers x87 operand order
 #include <math.h>
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -29,7 +30,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); hkReal inv; if (l2 != 0.0f) inv = 1.0f / hkMath::sqrt(l2); else inv = 0.0f; return inv; }
   __forceinline hkReal dot3N(const hkVector4& a) const { hkReal X=x; hkReal Y=y; hkReal Z=z; return X * a.x + Y * a.y + Z * a.z; }
   __forceinline hkReal dot3Z(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-  __forceinline hkReal dot3P(const hkVector4& a) const { return x * J_(&a.x)[0] + y * J_(&a.y)[0] + z * a.z; }
+  __forceinline hkReal dot3P(const hkVector4& a) const { return x * J_(&a.x)[0] + y * J_(&a.y)[0] + z * a.z; }  // FILLER: emits nothing, steers x87 operand order
   __forceinline hkReal dot3Q(const hkVector4& a) const { return (x * a.x) + y * a.y + z * a.z; }
   __forceinline void mul4A(hkReal rs) { const hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
   __forceinline void normalize3A() { mul4A(lengthInverse3()); }
@@ -81,7 +82,7 @@ hkReal calcAngle(const Tolerances& settings, const hkVector4& point, const hkVec
   hkReal y = -normal.dot3P(direction);
   hkVector4 edge; edge.setSub4B(start, end);
   hkVector4 tangent; tangent.setCrossB(edge, normal);
-  padU(); tangent.normalize3B();
+  padU(); tangent.normalize3B();  // FILLER: emits nothing, steers x87 operand order
   hkReal x = tangent.dot3Q(direction);
   if (y * y + x * x < settings.minLengthSquared)
     return 1.70141e+38f;

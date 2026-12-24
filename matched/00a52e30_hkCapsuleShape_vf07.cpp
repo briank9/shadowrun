@@ -1,133 +1,61 @@
-// STATUS: 10.7% stock castRay, control flow and order of the calculations match (55 masked differences, 1987 of 1960 bytes); left: frame 0xd4 (original 0x94, vectors do not share stack slots), some x87 operand orders, tail merging of the end timers
+// STATUS: 74.3% stock castRay, same size and stack frame, 53 instruction rows differ, no filler; left: x87 operand order only
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NAME: hkCapsuleShape::vf07
-// NOTE: J_() self-joins and volatile reads of t and distSq are matching aids; unions share stack slots with the timer stamps
+// NAME: hkCapsuleShape::castRay
 // DOES: [Physics] Casts a ray against a capsule: tests the cylinder part first, then the sphere at the nearer end, and reports the hit fraction and normal.
-// FUNCTION: 00a52e30
 #include <math.h>
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 typedef float hkReal;
 namespace hkMath {
-  __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
-  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+  __forceinline hkReal sqrt(const hkReal r) { return hkReal(::sqrtf(r)); }
+  __forceinline hkReal sqrtInverse(hkReal r) { return hkReal(1.0f) / ::sqrtf(r); }
   __forceinline hkReal fabs(hkReal r) { return hkReal(::fabs(r)); }
 }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-struct hkVector4Comparison {
-  enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14, MASK_XYZW = 15 };
-  int m_mask;
-  __forceinline bool allAreSet() const { return m_mask == MASK_XYZW; }
-  __forceinline bool allAreSet(Mask m) const { return (m_mask & m) == m; }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = (a.y * b.z) - (a.z * b.y); const hkReal ny = (a.z * b.x) - (a.x * b.z); const hkReal nz = (a.x * b.y) - (a.y * b.x); set(nx, ny, nz, 0.0f); }
+    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = a.x * s; y = a.y * s; z = a.z * s; w = a.w * s; }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, const hkReal& s) { x = a.x + (s * b.x); y = a.y + (s * b.y); z = a.z + (s * b.z); w = a.w + (s * b.w); }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, const hkReal& t) { const hkReal s = 1.0f - t; x = a.x * s + b.x * t; y = a.y * s + b.y * t; z = a.z * s + b.z * t; w = a.w * s + b.w * t; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal lengthSquared3() const { return dot3(*this); }
+    __forceinline hkReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
-struct hkMatrix3;
-struct hkTransform;
-__declspec(align(16)) struct hkVector4 {
-  hkReal x, y, z, w;
-  __forceinline hkVector4() {}
-  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-  inline hkReal& operator()(int i) { return (&x)[i]; }
-  inline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
-  __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; }
-  __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = a.x > b.x ? a.x : b.x; y = a.y > b.y ? a.y : b.y; z = a.z > b.z ? a.z : b.z; w = a.w > b.w ? a.w : b.w; }
-  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
-  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
-  __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
-  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-  __forceinline void mul4(hkReal a) { x *= a; y *= a; z *= a; w *= a; }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-  __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-  __forceinline void normalize3() { mul4(lengthInverse3()); }
-  __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
-  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
-  __forceinline hkReal length3() const { return hkMath::sqrt(x * x + y * y + z * z); }
-  __forceinline void setInterpolate4H(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = J_(&a.z)[0] * s + t * b.z; w = s * a.w + t * b.w; }
-  __forceinline void setInterpolate4C(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = J_(&a.y)[0] * s + J_(&b.y)[0] * t; z = J_(&a.z)[0] * s + J_(&b.z)[0] * t; w = s * a.w + t * b.w; }
-  __forceinline void setInterpolate4F(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = J_(&a.x)[0] * s + t * b.x; y = J_(&a.y)[0] * s + J_(&b.y)[0] * t; z = s * a.z + t * b.z; w = s * a.w + t * b.w; }
-  __forceinline hkReal dot3A(const hkVector4& a) const { return x * J_(&a.x)[0] + y * a.y + z * a.z; }
-  __forceinline hkReal dot3F(const hkVector4& a) const { return x * a.x + J_(&y)[0] * a.y + z * a.z; }
-  __forceinline void setAddMul4P(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * J_(&b.x)[0]; y = a.y + r * J_(&b.y)[0]; z = a.z + r * J_(&b.z)[0]; w = a.w + r * b.w; }
-  __forceinline void setZero4() { x = y = z = w = 0; }
-  __forceinline void setAbs4(const hkVector4& v) { x = hkMath::fabs(v.x); y = hkMath::fabs(v.y); z = hkMath::fabs(v.z); w = hkMath::fabs(v.w); }
-  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w; }
-  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-  __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-  __forceinline hkReal dot4xyz1(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z) + (w); }
-  __forceinline hkVector4Comparison compareLessThanEqual4(const hkVector4& a) const {
-    hkVector4Comparison ret;
-    ret.m_mask = ((x <= a.x) ? hkVector4Comparison::MASK_X : hkVector4Comparison::MASK_NONE) |
-                 ((y <= a.y) ? hkVector4Comparison::MASK_Y : hkVector4Comparison::MASK_NONE) |
-                 ((z <= a.z) ? hkVector4Comparison::MASK_Z : hkVector4Comparison::MASK_NONE) |
-                 ((w <= a.w) ? hkVector4Comparison::MASK_W : hkVector4Comparison::MASK_NONE);
-    return ret;
-  }
-};
-struct hkMatrix3 {
-  hkVector4 m_col0, m_col1, m_col2;
-  __forceinline hkMatrix3() {}
-  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
-  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
-  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
-  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
-  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
-};
-struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
-struct hkTransform {
-  hkRotation m_rotation;
-  hkVector4 m_translation;
-  inline hkTransform() {}
-  __forceinline hkTransform(const hkTransform& t) {
-    const hkVector4 r0 = t.m_rotation.getColumn(0);
-    const hkVector4 r1 = t.m_rotation.getColumn(1);
-    const hkVector4 r2 = t.m_rotation.getColumn(2);
-    const hkVector4 r3 = t.m_rotation.getColumn(3);
-    m_rotation.getColumn(0) = r0;
-    m_rotation.getColumn(1) = r1;
-    m_rotation.getColumn(2) = r2;
-    m_translation = r3;
-  }
-  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
-  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
-  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
-  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
-};
-__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
-  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
-  hkVector4& d = *this;
-  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
-  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
-  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
-  d(3) = 0;
-}
-__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
-{
-  hkTransform unaliased = t;
-  int i = numVectors - 1;
-  do
-  {
-    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
-  } while (--i >= 0);
-}
-struct hkAabb { hkVector4 m_min; hkVector4 m_max; };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b8f8;
-void ExtUse(unsigned*);
-struct hkTimerStream { int pad0; unsigned* m_cur; int pad8; unsigned* m_end; };
-static __forceinline void hkTimerEvent(const char* name, unsigned& lo) {
-  hkTimerStream* s = (hkTimerStream*)TlsGetValue(DAT_0195b8f8);
-  unsigned* cur = s->m_cur;
-  if (cur < s->m_end) {
-    cur[0] = (unsigned)name;
-    _ReadWriteBarrier();
-    lo = (unsigned)__rdtsc();
-    _ReadWriteBarrier();
-    cur[1] = *(volatile unsigned*)&lo;
-    s->m_cur = cur + 3;
-  }
-}
+struct hkMonitorBool { char m_bool; __forceinline hkMonitorBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(DAT_0195b8f8); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkMonitorBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct hkBool {
   char m_bool;
   __forceinline hkBool() {}
@@ -142,7 +70,6 @@ void closestPointLineSeg(const hkVector4& A, const hkVector4& B, const hkVector4
 void infiniteLineClosestPoints(const hkVector4& A, const hkVector4& dA, const hkVector4& B, const hkVector4& dB,
   hkReal& distSquared, hkReal& t, hkReal& u, hkVector4& p, hkVector4& q);
 hkBool castRaySphere(hkReal radius, const hkShapeRayCastInput& input, hkShapeRayCastOutput& results);
-
 struct hkCapsuleShape {
   char pad00[0x10];
   hkReal m_radius;
@@ -152,94 +79,81 @@ struct hkCapsuleShape {
   __forceinline const hkVector4& getVertex(int i) const { return getVertices()[i]; }
   hkBool castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& results) const;
 };
-
+// FUNCTION: 00a52e30
 hkBool hkCapsuleShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& results) const
 {
-  union { unsigned lo; unsigned lo2; } w; union { unsigned lo; hkReal length; } v;
-  hkTimerEvent("TtrcCaps", v.lo);
-  hkBool hit;
-  const hkVector4& vertexA = m_vertexA; const hkVector4& vertexB = m_vertexB;
-  {
-    hkVector4 closest; closestPointLineSeg(input.m_from, vertexA, vertexB, closest);
-    hkVector4 diff; diff.setSub4(input.m_from, closest);
-    if (diff.length3() < m_radius) goto noHit;
-  }
-  {
-  hkVector4 n;
-  hkReal& length = v.length;
-  hkReal t; hkReal distSq = 3.40282e+38f;
-  hkReal hitT;
-
-  {
-    hkVector4 dir; dir.setSub4(input.m_to, input.m_from);
-    hkVector4 axis; axis.setSub4(vertexB, vertexA);
+    hkBool hit;
+    HK_TIMER("TtrcCaps");
     {
-      hkReal u;
-      hkVector4 p, q;
-      infiniteLineClosestPoints(input.m_from, dir, vertexA, axis, distSq, t, u, p, q);
-      if (distSq > m_radius * m_radius) goto noHit;
+        hkVector4 closest;
+        closestPointLineSeg(input.m_from, m_vertexA, (&m_vertexA)[1], closest);
+        hkVector4 diff; const hkVector4& c0 = closest; diff.setSub4(input.m_from, c0);
+        const hkReal len = diff.length3();
+        if (len < m_radius) goto noHit;
     }
     {
-      const hkReal len2 = axis.lengthSquared3();
-      if (len2 > 1.1920929e-07f)
-      {
-        const hkReal len = hkMath::sqrt(len2); const hkReal inv = 1.0f / len; n.setMul4(inv, axis); length = len;
-      }
-      else
-      {
-        length = 0.0f; n.setZero4();
-      }
+        hkReal hitT;
+        hkVector4 n;
+        hkReal length;
+        {
+            hkReal u, t;
+            hkReal distSq; distSq = 3.40282e+38f;
+            hkVector4 dir; dir.setSub4(input.m_to, input.m_from);
+            hkVector4 axis; axis.setSub4((&m_vertexA)[1], m_vertexA);
+            hkVector4 q, p;
+                infiniteLineClosestPoints(input.m_from, dir, m_vertexA, axis, distSq, t, u, p, q);
+            if (distSq > m_radius * m_radius) goto noHit;
+            {
+                hkReal len2 = axis.lengthSquared3();
+                if (len2 > 1.1920929e-07f)
+                {
+                    const hkReal len = hkMath::sqrt(len2); n.setMul4(1.0f / len, axis); length = len;
+                }
+                else
+                {
+                    length = 0.0f;
+                    n.setZero4();
+                }
+            }
+                        hkVector4 flat; flat.setAddMul4(dir, n, -(n.dot3(dir)));
+            distSq = hkMath::sqrt((m_radius * m_radius) - distSq);
+            if (flat.lengthSquared3()) { const hkReal& li = flat.lengthInverse3(); hitT = t - hkReal(li * distSq); } else hitT = -1.0f;
+        }
+        if (hitT >= results.m_hitFraction) goto noHit;
+        const hkReal projA = n.dot3(m_vertexA);
+        hkVector4 hitPoint; hitPoint.setInterpolate4(input.m_from, input.m_to, hitT);
+        const hkReal projHit = n.dot3(hitPoint) - projA;
+        if (hitT >= 0.0f && projHit > 0.0f && projHit < length)
+        {
+            hkVector4 center; center.setInterpolate4(m_vertexA, (&m_vertexA)[1], projHit / length);
+            hkVector4 normal; normal.setSub4(hitPoint, center);
+            normal.normalize3();
+            results.m_normal = normal;
+            results.m_hitFraction = hitT;
+            results.m_extraInfo = 2;
+            const int idx = results.m_shapeKeyIndex; results.m_shapeKeys[idx] = 0xffffffff;
+            hit.m_bool = 1; { HK_TIMER("Et"); } return hit;
+        }
+        {
+            hkReal projFrom = n.dot3(input.m_from); projFrom -= projA;
+            const hkReal fr = projFrom / length; hkVector4 pt; pt.setInterpolate4(m_vertexA, (&m_vertexA)[1], fr);
+            hkVector4 diff; diff.setSub4(input.m_from, pt);
+            const hkReal len = diff.length3();
+            if (len > m_radius && hitT < 0.0f) goto noHit;
+        }
+        {
+            hkShapeRayCastInput localInput;
+            const int index = (projHit <= 0.0f) ? 0 : 1;
+            localInput.m_from.setSub4(input.m_from, getVertex(index));
+            localInput.m_to.setSub4(input.m_to, getVertex(index));
+            if ((castRaySphere(m_radius, localInput, results)).m_bool != 0)
+            {
+                results.m_extraInfo = index;
+                hit.m_bool = 1; { HK_TIMER("Et"); } return hit;
+            }
+            hit.m_bool = 0; HK_TIMER("Et"); return hit;
+        }
     }
-    const hkReal component = -n.dot3(dir);
-    hkVector4 perp; perp.setAddMul4P(dir, n, component);
-    distSq = hkMath::sqrt(m_radius * m_radius - *(volatile hkReal*)&distSq); const hkReal& c = distSq;
-    const hkReal perp2 = perp.lengthSquared3();
-    if (perp2 != 0.0f)
-    {
-      const hkReal inv = hkMath::sqrtInverse(perp2); hitT = *(volatile hkReal*)&t - hkReal(inv * c);
-    }
-    else
-    {
-      hitT = -1.0f;
-    }
-  }
-  if (hitT >= results.m_hitFraction) goto noHit;
-
-  const hkReal projA = vertexA.dot3A(n);
-  hkVector4 hitPoint; hitPoint.setInterpolate4H(input.m_from, input.m_to, hitT);
-  hkReal projHit = hitPoint.dot3(n) - projA;
-
-  if (hitT >= 0.0f && projHit > 0.0f && projHit < length)
-  {
-    hkVector4 center; center.setInterpolate4C(vertexA, vertexB, projHit / length);
-    hkVector4 normal; normal.setSub4(hitPoint, center);
-    normal.normalize3();
-    results.m_normal = normal;
-    results.m_hitFraction = hitT;
-    results.m_extraInfo = 2;
-    results.setKey(0xffffffff);
-    hit.m_bool = 1; hkTimerEvent("Et", v.lo); return hit;
-  }
-  {
-    const hkReal projFrom = input.m_from.dot3F(n) - projA;
-    hkVector4 pt; pt.setInterpolate4F(vertexA, vertexB, projFrom / length);
-    hkVector4 diff; diff.setSub4(input.m_from, pt);
-    if (diff.length3() > m_radius && hitT < 0.0f) goto noHit;
-  }
-  {
-    hkShapeRayCastInput localInput;
-    const int index = projHit <= 0.0f ? 0 : 1;
-    const hkVector4& vertex = getVertex(index);
-    localInput.m_from.setSub4(input.m_from, vertex);
-    localInput.m_to.setSub4(input.m_to, vertex);
-    if (castRaySphere(m_radius, localInput, results))
-    {
-      results.m_extraInfo = index;
-      hit.m_bool = 1; hkTimerEvent("Et", w.lo); return hit;
-    }
-    hit.m_bool = 0; hkTimerEvent("Et", w.lo); return hit;
-  }
-  }
 noHit:
-  hit.m_bool = 0; hkTimerEvent("Et", w.lo); return hit;
+    hit.m_bool = 0; HK_TIMER("Et"); return hit;
 }

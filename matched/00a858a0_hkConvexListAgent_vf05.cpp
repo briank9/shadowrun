@@ -1,78 +1,43 @@
-// STATUS: 85.3% - stock hkConvexListAgent::processCollision, all stack slots right; bodyA/bodyB register pair swapped (edi/ebx)
-// NOTE: no-code knobs: the ?: with identical arms in the timer helpers (stamp slot weight), one J_ join on the manifold pointer
-// and one if/else with two identical arms at in3.m_input (register order only). None changes the logic.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// NAME: hkpConvexListAgent::processCollision
+// DOES: [Physics] Collides a shape with a list of convex shapes: treats the list as one convex shape while that works, and switches to one agent per child shape (and back) when it does not.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm. The GSK exits also set m_processFunctionCalled (label before the store).
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_timerTlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" double sqrt(double);
-#pragma intrinsic(sqrt)
 extern "C" unsigned long g_hkThreadMemoryTls; // 0x195b754
 inline void* operator new(unsigned int, void* p) { return p; }
 typedef float hkReal;
-template <class T> static __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned int hkpShapeKey;
 static __forceinline hkReal hkMath_sqrt(hkReal r) { return (hkReal)sqrt((double)r); }
 template <typename T> static __forceinline T min2(T a, T b) { return a < b ? a : b; }
 #define HK_REAL_MAX 3.40282e+38f
-void ExtUse(unsigned int*); // never called: only marks the timer stamp as address-taken
-static __forceinline void timerPush0(const char* name, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    e->name = name;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    e = lo ? e + 1 : e + 1;
-    tb->cur = e;
-  }
-}
-static __forceinline void timerPush1(const char* name, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    e->name = name;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    e = lo ? e + 1 : e + 1;
-    tb->cur = e;
-  }
-}
-static __forceinline void timerPush2(const char* name, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    e->name = name;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    e = lo ? e + 1 : e + 1;
-    tb->cur = e;
-  }
-}
-static __forceinline void timerList(const char* name, const char* second, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    e->name = name;
-    (e + 1)->name = second;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    e = lo ? (TimerEntry*)((char*)e + 0x10) : (TimerEntry*)((char*)e + 0x10);
-    tb->cur = e;
-  }
-}
 struct hkThreadMemory {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void* onStackOverflow(int nbytes);
@@ -247,10 +212,10 @@ struct hkpConvexListAgent : hkpPredGskfAgent {
   __forceinline void switchToGskMode(hkpConstraintOwner* owner) {
     hkAgent1nMachine_Destroy(getStream().m_agentTrack, m_dispatcher, m_contactMgr, owner);
     m_manifold.init();
-    m_inGskMode = true;
+    *(char*)&m_inGskMode = 1;
   }
   __forceinline void switchToStreamMode(hkpConstraintOwner* owner) {
-    hkGskManifold_cleanup(*J_(&m_manifold), m_contactMgr, owner);
+    hkGskManifold_cleanup(m_manifold, m_contactMgr, owner);
     m_inGskMode = false;
     new (&getStream().m_agentTrack) hkpAgent1nTrack;
     hkAgent1nMachine_Create(getStream().m_agentTrack);
@@ -263,51 +228,13 @@ struct hkpConvexListAgent : hkpPredGskfAgent {
 // FUNCTION: 00a858a0
 void hkpConvexListAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result)
 {
-  { unsigned int lo; if (0) ExtUse(&lo); timerList("LtCvxLst", "StTim", lo); }
+  HK_TIMER_BEGIN_LIST("LtCvxLst", "StTim")
   const hkpConvexListShape* listShape = static_cast<const hkpConvexListShape*>(bodyB.getShape());
-  hkVector4 linearTimInfo;
-  hkSweptTransformUtil::calcTimInfo(*bodyA.getMotionState(), *bodyB.getMotionState(), input.m_stepInfo.m_deltaTime, linearTimInfo);
+  hkVector4 linearTimInfo; hkpAgent3ProcessInput in3;
+  hkSweptTransformUtil::calcTimInfo(*(const hkMotionState*)bodyA.m_motion, *(const hkMotionState*)bodyB.m_motion, input.m_stepInfo.m_deltaTime, linearTimInfo);
   hkpProcessCollisionOutputBackup backup(result);
-  hkTransform aTb;
-  if (m_inGskMode) goto processGsk;
-
-processStream:
-  { unsigned int lo; if (0) ExtUse(&lo); timerPush0("StStream", lo); }
-  if (m_inStreamModeCounter-- < 0) {
-    m_inStreamModeCounter = 25;
-    aTb.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
-    hkpGskClosestInput in;
-    in.m_aTb = &aTb;
-    in.m_transformA = &bodyA.getTransform();
-    in.m_shapeA = bodyA.getShape();
-    in.m_shapeB = bodyB.getShape();
-    in.m_tolerance = input.getTolerance();
-    hkVector4 point;
-    if (hkGsk_getClosestPoint(in, m_cache, m_separatingNormal, point)) {
-      switchToGskMode(result.m_constraintOwner);
-      backup.rollbackOutput(bodyA, bodyB, result, m_contactMgr);
-      goto processGsk;
-    }
-    getStream().m_inStreamModeTimDist = -m_separatingNormal(3);
-  }
+  if (m_inGskMode)
   {
-    getStream().m_inStreamModeTimDist -= linearTimInfo.length3();
-    hkpAgent3ProcessInput in3;
-    in3.m_bodyA = &bodyA;
-    in3.m_bodyB = &bodyB;
-{ if (bodyA.m_shapeKey) { in3.m_input = &input; } else { in3.m_input = &input; } }
-    in3.m_contactMgr = m_contactMgr;
-    in3.m_linearTimInfo = linearTimInfo;
-    in3.m_aTb.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
-    int size = listShape->m_numChildShapes;
-    hkLocalBuffer<hkpShapeKey> hitList(size + 1);
-    for (int i = 0; i < size; i++) { hitList[i] = i; }
-    hitList[size] = (hkpShapeKey)-1;
-    hkAgent1nMachine_Process(getStream().m_agentTrack, 0, in3, listShape, &hitList[0], size, result);
-  }
-  m_processFunctionCalled = true;
-  goto END;
-
 processGsk:
   if (m_separatingNormal(3) > input.getTolerance()) {
     m_separatingNormal(3) -= linearTimInfo.dot4xyz1(m_separatingNormal);
@@ -318,15 +245,14 @@ processGsk:
       goto END;
     }
   }
-  { unsigned int lo; if (0) ExtUse(&lo); timerPush1("StGsk", lo); }
+  HK_TIMER("StGsk")
   {
     hkpMapPointsToSubShapeContactMgr mgr(m_contactMgr);
     m_contactMgr = &mgr;
     hkpPredGskfAgent::processCollision(bodyA, bodyB, input, result);
     m_contactMgr = mgr.m_contactMgr;
     if (!mgr.m_invalidPointHit) {
-      if (!m_manifold.m_numContactPoints) goto END;
-      if (m_processFunctionCalled) goto END;
+      if (!m_manifold.m_numContactPoints || m_processFunctionCalled) goto END;
       hkReal allowed = 2.0f * min2(bodyA.getRootCollidable()->getAllowedPenetrationDepth(), bodyB.getRootCollidable()->getAllowedPenetrationDepth());
       if (!(m_separatingNormal(3) < -allowed)) goto END;
     }
@@ -334,6 +260,45 @@ processGsk:
     switchToStreamMode(result.m_constraintOwner);
     goto processStream;
   }
+  }
+  else
+  {
+processStream:
+  HK_TIMER("StStream")
+  if (m_inStreamModeCounter-- < 0) {
+    m_inStreamModeCounter = 25;
+    hkTransform aTb; aTb.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
+    hkVector4 point;
+    hkpGskClosestInput in;
+    in.m_shapeA = bodyA.getShape();
+    in.m_shapeB = bodyB.getShape();
+    in.m_aTb = &aTb;
+    in.m_transformA = &bodyA.getTransform();
+    in.m_tolerance = input.getTolerance();
+    if (hkGsk_getClosestPoint(in, m_cache, m_separatingNormal, point)) {
+      switchToGskMode(result.m_constraintOwner);
+      { hkpContactMgr*& cm = m_contactMgr; backup.rollbackOutput(bodyA, bodyB, result, cm); }
+      goto processGsk;
+    }
+    { StreamData& sd = getStream(); sd.m_inStreamModeTimDist = -m_separatingNormal(3); }
+  }
+  {
+    getStream().m_inStreamModeTimDist -= linearTimInfo.length3();
+    in3.m_bodyA = &bodyA;
+    in3.m_contactMgr = m_contactMgr;
+    in3.m_bodyB = &bodyB;
+    in3.m_input = &input;
+    in3.m_linearTimInfo = linearTimInfo;
+    in3.m_aTb.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
+    const int size = listShape->m_numChildShapes;
+    hkLocalBuffer<hkpShapeKey> hitList(size + 1);
+    for (int i = 0; i < size; i++) { hitList[i] = i; }
+    hitList[size] = (hkpShapeKey)-1;
+    hkAgent1nMachine_Process(getStream().m_agentTrack, 0, in3, listShape, &hitList[0], size, result);
+  }
+
+  }
 END:
-  { unsigned int lo; if (0) ExtUse(&lo); timerPush2("lt", lo); }
+  m_processFunctionCalled = true;
+  { HK_TIMER("lt") }
 }

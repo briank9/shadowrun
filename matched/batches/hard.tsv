@@ -712,3 +712,15 @@ hard_710	00b95504	Obj_DispatchMessageType	895	98%+, a few instructions left
 hard_711	00b96112	Table_SyncThreeLists	396	98%+, a few instructions left
 hard_712	00b63d90	Havok::Calc_SubtreeBoundsRecursive	770	98%+, a few instructions left
 hard_713	00b2b3f0	Havok::Vec3_BuildOrthoBasis	726	98%+, a few instructions left
+hard_714	0062baa0	Havok::BadgerCharacterStateClimbing::vf05	2321	94%+, SSE2 operand roles, matrix products
+hard_715	0053f4b0	Projection_ComputeBounds	1989	94%+, SSE2 operand roles, matrix products
+hard_716	005ee1e0	AIMap_EvaluateCandidates	1647	94%+, SSE2 operand roles, matrix products
+hard_717	008929a0	sr::Weapon::vf2C	3142	94%+, SSE2 operand roles, matrix products
+hard_718	0077eef0	Timer_UpdateSpawnProbe	607	94%+, SSE2 operand roles, matrix products
+hard_719	006c6b60	PixelStorm::TubeComponent::vf13	941	94%+, SSE2 operand roles, matrix products
+hard_720	0061bff0	Quat_Multiply	475	94%+, SSE2 operand roles, matrix products
+hard_721	006df570	PixelStorm::Explosion::vf13	2344	94%+, SSE2 operand roles, matrix products
+hard_722	006db8a0	PixelStorm::Beam::vf13	2439	94%+, SSE2 operand roles, matrix products
+hard_723	006de760	PixelStorm::Fountain::vf13	2439	94%+, SSE2 operand roles, matrix products
+hard_724	006dcbc0	PixelStorm::EmitterCube::vf13	2445	94%+, SSE2 operand roles, matrix products
+hard_725	00941ac0	sr::Biped::vfA9	1026	94%+, SSE2 operand roles, matrix products

@@ -1,90 +1,80 @@
-// STATUS: 99.1% improved from 98.6% by knobs pin dots.w + setSub3 x; left: mul4 y/z x87 fld st(0)/fmul [mem] operand forms
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// FILLER: J_() join on t->i2 and the alias m of n: x87 operand order of the dot products
+// DOES: [Physics] Projects a point onto the plane of a triangle and tells on which side of each edge it lies.
 #include <math.h>
-
-template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
-struct __declspec(align(16)) Vec4 {
-    union { struct { float x, y, z, w; }; float v[4]; };
-    void operator=(const Vec4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
-    void setSub4(const Vec4& a, const Vec4& b) {
-        for (int i = 0; i < 4; ++i) v[i] = a.v[i] - b.v[i];
-    }
-    __forceinline void setSub3(const Vec4& a, const Vec4& b) { PIN_(x) = a.x-b.x; y = a.y-b.y; z = a.z-b.z; }
-    __forceinline void setCross(const Vec4& a, const Vec4& b) {
-        float i = a.y * b.z - a.z * b.y;
-        float j = a.z * b.x - a.x * b.z;
-        float k = a.x * b.y - a.y * b.x;
-        x = i; y = j; z = k; w = 0.0f;
-    }
-    __forceinline float dot(const Vec4& v) const { return x*v.x + y*v.y + z*v.z; }
-    void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline float lengthInverse3() const {
-        float l2 = dot(*this);
-        float inv;
-        if (l2 != 0.0f) inv = 1.0f / (float)sqrt(l2);
-        else inv = 0.0f;
-        return inv;
-    }
-    __forceinline void normalize3() { mul4(lengthInverse3()); }
-    __forceinline void setAddMul4(const Vec4& p, float d, const Vec4& n) { x = p.x + d*n.x; y = p.y + d*n.y; z = p.z + d*n.z; w = p.w + d*n.w; }
-    void setNeg4(const Vec4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline int negativeMask() const {
-        return (x < 0.0f ? 8 : 0) | (y < 0.0f ? 4 : 0) | (z < 0.0f ? 2 : 0) | (w < 0.0f ? 1 : 0);
-    }
+typedef float hkReal;
+__forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { for (int i = 0; i < 4; ++i) (&x)[i] = a(i) - b(i); }
+  __forceinline void setSub3(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+  __forceinline void setSub3_B(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); y = a.y - b.y; z = a.z - b.z; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
+  __forceinline void setCross_B(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); (*this)(0) = nx; (*this)(1) = ny; (*this)(2) = nz; (*this)(3) = 0.0f; }
+  __forceinline void setCross_C(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a.z * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); x = nx; y = ny; z = nz; w = 0.0f; }
+  __forceinline hkReal lengthSquared3() const { return x * x + (*this)(1) * y + z * z; }
+  __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 != 0.0f ? sqrtInverse(l2) : 0.0f; }
+  __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
+  __forceinline hkReal dot3(const hkVector4& a) const { return x * a(0) + y * a.y + z * a.z; }
+  __forceinline hkReal dot3_B(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
+  __forceinline void setAddMul4(const hkVector4& p, float d, const hkVector4& n) { x = p.x + d*n.x; y = p.y + d*n.y; z = p.z + d*n.z; w = p.w + d*n.w; }
+  __forceinline int negativeMask() const { return (x < 0.0f ? 8 : 0) | (y < 0.0f ? 4 : 0) | (z < 0.0f ? 2 : 0) | (w < 0.0f ? 1 : 0); }
 };
 struct Triangle { int pad0; unsigned char i0, i1, i2, point; };
 struct Shape {
-    char pad_0[0x100];
-    Vec4 direction;
-    const Vec4& vertex(unsigned char i) const { return *(const Vec4*)((const char*)this + i); }
+  char pad_0[0x100];
+  hkVector4 direction;
+  const hkVector4& vertex(unsigned char i) const { return *(const hkVector4*)((const char*)this + i); }
 };
-struct Result { Vec4 position, difference, normal; };
+struct Result { hkVector4 position, difference, normal; };
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b0c840
 static __declspec(noinline) int Tri_ProjectPoint(const Shape* s, const Triangle* t, Result* out) {
-    const Vec4& a = s->vertex(J_(t->i0));
-    const Vec4& b = s->vertex(J_(t->i1));
-    const Vec4& c = s->vertex(J_(t->i2));
-    const Vec4& p = s->vertex(t->point);
-    out->position = p;
-    out->difference.setSub4(a, p);
-
-    Vec4 cb;
-    Vec4 ac;
-    Vec4 ba;
-    Vec4 n;
-    cb.setSub3(c, b);
-    ac.setSub3(a, c);
-    ba.setSub3(b, a);
-    n.setCross(cb, ac);
-    n.normalize3();
-
-    Vec4 pb;
-    Vec4 pc;
-    Vec4 pa;
-    pb.setSub3(p, b);
-    pc.setSub3(p, c);
-    pa.setSub3(p, a);
-    Vec4 sideB;
-    Vec4 sideC;
-    Vec4 sideA;
-    sideB.setCross(pb, cb);
-    sideC.setCross(pc, ac);
-    sideA.setCross(pa, ba);
-    Vec4 dots;
-    dots.x = n.dot(sideB);
-    dots.y = n.dot(sideC);
-    dots.z = n.dot(sideA);
-    PIN_(dots.w) = n.dot(s->direction);
-    float dist = n.dot(out->difference);
-    out->position.setAddMul4(p, dist, n);
-    out->normal = n;
-    int mask = dots.negativeMask();
-    if (mask & 1) out->normal.setNeg4(n);
-    return ~mask & 14;
+  const hkVector4& a = s->vertex(t->i0);
+  const hkVector4& b = s->vertex(t->i1);
+  const hkVector4& c = s->vertex(J_(t->i2));  // FILLER: J_ emits nothing, fixes x87 operand order
+  const hkVector4& p = s->vertex(t->point);
+  out->position = p;
+  out->difference.setSub4(a, p);
+  hkVector4 cb;
+  hkVector4 ac;
+  hkVector4 ba;
+  hkVector4 n;
+  cb.setSub3(c, b);
+  ac.setSub3(a, c);
+  ba.setSub3(b, a);
+  n.setCross(cb, ac);
+  n.normalize3();
+  hkVector4 pb;
+  hkVector4 pc;
+  hkVector4 pa;
+  pb.setSub3_B(p, b);
+  pc.setSub3(p, c);
+  pa.setSub3(p, a);
+  hkVector4 sideB;
+  hkVector4 sideC;
+  hkVector4 sideA;
+  sideB.setCross_B(pb, cb);
+  sideC.setCross(pc, ac);
+  sideA.setCross_C(pa, ba);
+  hkVector4 dots;
+  dots.x = n.dot3(sideB); dots.y = n.dot3_B(sideC); dots.z = n.dot3(sideA);
+  { const hkVector4& m = n; dots.w = m.dot3(s->direction); }  // FILLER: alias of n, fixes the last operand flip
+  float dist = n.dot3_B(out->difference);
+  out->position.setAddMul4(p, dist, n);
+  out->normal = n;
+  int mask = dots.negativeMask();
+  if (mask & 1) out->normal.setNeg4(n);
+  return ~mask & 14;
 }
-
 int Tri_ProjectPair(const Shape* s, const Triangle* t, Result* out) {
-    return Tri_ProjectPoint(s, t, out) + Tri_ProjectPoint(s, t + 1, out + 1);
+  return Tri_ProjectPoint(s, t, out) + Tri_ProjectPoint(s, t + 1, out + 1);
 }
