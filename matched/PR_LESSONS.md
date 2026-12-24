@@ -4,6 +4,50 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2610: retry2 1604-1619 (14 batches): 26 matches, 3 improved
+
+- Wwise id-lookup family (009b0710, 009b07a0, 009b0830, 009b08c0, 009b0950, 009b0a70): `if (p) { p->x = val; } else { fill record; if (!Set(key, v)) return 2; } return 1;`. Fill the record in the order +4, +c, +8.
+- `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` emits no code and raises the register priority of x. It fixed whole-function swaps in 00884930, 0078e610 and 00b559d0 (VS2005), and in 009b45c0 (cl 13.10, inside the loop).
+- String compare helper: `if (a == 0) { if (b == 0) return false; return true; }` instead of `return b != 0` moves one jump target and can change the registers of the whole function (008e3870, 0096e2c0).
+- Static functions with register arguments: a one-pointer struct passed by value, or a parameter read through a reference, stays on the stack. Plain pointers go into registers.
+- Constants loaded before the vtable store: one plain constructor that sets vectors through an inline `Set()`, with no middle class or novtable (006e4580, 007e2a40).
+- cl 13.10 bit fields: two neighbouring bit fields set in a nested struct's own constructor give `and dword [x], 0xffff0000`. A single 16-bit field gives a word store (009ab0b0).
+- cl 13.10 iterators: a stack slot copied onto itself comes from comparing with `End()`, whose other fields are not set (009a1810).
+- Two `movq` copies in a row are one 16-byte struct assignment (00579040). Two separate `if (...) return key;` lines put the shared return block in the middle (00a64230).
+
+## PR 2609: retry2 1562-1583 (15 batches): 22 matches, 4 improved
+
+- Use the real container: `std::set` with `_SECURE_SCL 0` (007ecc80), or `hkPointerMap` with `hkBool isValid` (00b52a10). Hand-written loops did not match.
+- Copy the class from a matched neighbour first. For 009a0c40 the hash list of 009a0b70 was the key; its iterator holds the bucket array, not the owner.
+- A stack frame larger than the visible locals can come from a small array. `float z[2][2]` (scaled row first) gave the missing slots and their order; separate floats or two arrays did not (009cfc20).
+- An array of two unions gives two separate stack slots where two single unions do not. Without /arch:SSE, floats are then copied through integer registers, which looks like hand-written assembly but is plain C++ (009c79d0).
+- Compute a row pointer inside the loop as `base + z*pitch` instead of advancing the parameter. This keeps the parameters in place (00bcfc50).
+- For twins, compare the arithmetic first: add or multiply, 2D or 4D, 8 or 16 elements. One changed operator was often the whole difference (004be440, 00569620).
+- An array cookie of 16 bytes means the class is `__declspec(align(16))` (00908140). A block copy with a re-based address means a plain struct inside a memberwise `operator=` (0042ed30).
+- In Wwise constructors, a vtable store that is dropped or doubled means novtable is wrong on a base. If only the store order is off, set the members in the constructor body and change the flag byte through a local (009ba5a0).
+
+## PR 2608: retry2 1584-1603 (14 batches): 30 matches
+
+- If an else-call sits after the `ret` and jumps back (`call X; jmp`), write the result test in both branches: `if (f) { hr = A(); if (hr < 0) return hr; } else { hr = B(); if (hr < 0) return hr; }` (00baabd1).
+- `pop edi` before `mov eax,2` in an early-fail block: move the null check and the fail return into an inline helper, `inline R Conv(..) { if (g) return g->F(..); return Fail; }` (0098bb70).
+- cl 13.10 loops over begin/end pointers: a one-pointer iterator struct with Begin()/End()/!=/++. A plain pointer loop gives the wrong registers (009aa1e0, 0099eff0; 0099e4c0 with current and previous node).
+- cl 13.10 constructors: when the vtable store must come before the member zero stores, put those members in a nested struct with its own zeroing constructor (009c0d80, 009a8c20). If the base-phase vtable pointers are not next to the final ones, they belong to the interfaces, so put `__declspec(novtable)` on the base class (009dc170).
+- Constants loaded in xmm1 while xmm0 = 0 is live from the start: a member struct's default constructor writes a 0.0f that is overwritten later. Look in sibling classes for the member (00818070, Range from 0080ee20).
+- `addsd xmm0, xmm1` instead of `addsd xmm1, xmm0` plus `movapd`: write the sum out in both branches, `if (f) s = a + b + c; else s = a + b;` (00bc8a80).
+- Real STL first: std::map iterator and vector<vector<T>> with `_SECURE_SCL 0` matched at once where hand-written walks stayed below 20%. Copy the index to a local before `size()` so it is read early (004de0e0, 008b9f90).
+- Three stores in the wrong order around a push: one inline `Set(a, b, c)` on a small struct fixes it (009c1b30).
+
+## PR 2607: retry2 1675-1689 (13 batches): 25 matches, 4 improved
+
+- `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` right after assigning x solved most pure register differences. It can also stop cl from keeping 0 in a register (0042c710). Try each local in turn.
+- `x ? x : x` on a loop iterator stops cl from turning `it + 1` into a second loop register (008e5680). On a loaded value it moves that value to eax.
+- If a constant or register seems to stay alive to the end of a "void" function, check for a missing `return 1;` (009d3830).
+- cl 13.10: a difference like `end - start` in its own named local before the MIN sets the register order. Passing `m_pEnd[i]` directly instead of a local copy matters as well (009e44a0 family).
+- cl 13.10: put all validity tests in one inline bool helper, `if (Bad(f)) return false;`. That places the shared `return false` block right after the tests (009d8c20).
+- Constructors: members that are lists or arrays need their own struct with a zeroing constructor. Zeroing everything in one flat initialiser list gives a different store order (009ac720, 33 to 100%).
+- Before writing a Wwise function from scratch, look for a matched function that could be inlined in it. 009b3e40 is 009b2f00 inlined with constant arguments (7 to 100% in 4 variants).
+- An 8-byte struct local in a loop can give an `and esp,-8` frame, a 12-byte struct does not. For `call reg` to memmove_s or std::exception imports, use /MD (0096b0c0, 008e5680).
+
 ## PR 2606: retry2 1216 and 1585-1665 (13 batches): 30 matches, 1 improved
 
 - The use-count knob `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` needs `#pragma intrinsic(_ReadWriteBarrier)` at /O1. Without it the barrier becomes a real call (+5 bytes), so older /O1 "did not flip" results are worth retrying (00b9547f).
