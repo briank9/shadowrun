@@ -1,0 +1,1 @@
+009d2b90	100	2	30	/O2 /Gy	improved from 74.5%: no break after res = 0x11 inside the do while loop; the loop condition ends it, which puts the two early return blocks behind the epilogue

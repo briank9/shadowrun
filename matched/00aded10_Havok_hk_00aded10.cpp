@@ -1,18 +1,17 @@
-// STATUS: 50.3%
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // FUNCTION: 00aded10
-struct FloatElem32d {
-    float a, b, c, d, e, f, g, h;
-    void copyFrom(const FloatElem32d& o) {
-        a = o.a; b = o.b; c = o.c; d = o.d;
-        e = o.e; f = o.f; g = o.g; h = o.h;
-    }
-};
+struct V4 { float x, y, z, w; __forceinline void operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
+struct FloatElem32d { V4 p, n; __forceinline void copyFrom(const FloatElem32d& o) { p = o.p; n = o.n; } };
 
 struct IntElem20d {
     int a, b, c, d, e;
     void copyFrom(const IntElem20d& o) {
-        a = o.a; b = o.b; c = o.c; d = o.d; e = o.e;
+        a = o.a;
+        b = o.b;
+        c = o.c;
+        d = o.d;
+        e = o.e;
     }
 };
 
@@ -29,12 +28,10 @@ void __cdecl Havok_hk_00aded10(ContainerADEd* c, int idx)
     c->m_count--;
     FloatElem32d* f = &c->m_floats[idx];
     IntElem20d* arr = (IntElem20d*)((char*)c + 0x30 + (unsigned int)c->m_cap * 0x20) + idx;
-    if (idx < (int)c->m_count) {
-        for (int i = idx; i < (int)c->m_count; i++) {
-            f[0].copyFrom(f[1]);
-            arr[0].copyFrom(arr[1]);
-            f++;
-            arr++;
-        }
+    for (int i = idx; i < (int)c->m_count; i++) {
+        f[0].copyFrom(f[1]);
+        arr[0] = arr[1];
+        f++;
+        arr++;
     }
 }

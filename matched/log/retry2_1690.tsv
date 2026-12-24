@@ -1,0 +1,2 @@
+009e0e70	69.8	21	210	/O2 /Gy /arch:SSE	improved from 29.6%: only the fistp rounding differs (inline assembly in the original, magic number addition here); solved for all four copies
+009bd8c0	100	0	0	/O2 /Gy	unchanged: already MATCH

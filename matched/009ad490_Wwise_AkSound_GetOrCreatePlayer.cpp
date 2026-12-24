@@ -1,5 +1,6 @@
-// STATUS: 11.6% (from twin 009ad700)
+// STATUS: MATCH
 // FUNCTION: 009ad490
+// DOES: CAkRanSeqCntr::GetNextToPlay: picks the next playlist position (sequence or random, per object or global state) and returns that node with a reference.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -9,6 +10,8 @@ struct CAkAudioNode;
 extern long g_DefaultPoolId;
 extern void* AkAlloc(unsigned long uSize, long lPoolId);
 inline void* operator new(unsigned int, void* p) { return p; }
+// NOTE: SameValue is a no-code knob; around one pool id it only changes the register that load uses.
+template<class T> __forceinline T SameValue(T x) { return x ? x : x; }
 
 struct AkLoop {
     short lLoopCount;          // +0x00
@@ -89,27 +92,19 @@ public:
     unsigned short SelectRandomly(CAkRandomInfo* pRandInfo, bool& rbIsValid, AkLoop* pLoopInfo);
     void UpdateResetPlayListSetup(CAkSequenceInfo* pSeqInfo, CAkRegisteredObj* pGameObj);
 
-    CAkAudioNode* GetNextToPlayContinuous(
-        CAkRegisteredObj* in_pGameObj,
-        unsigned short& out_rwPositionSelected,
-        CAkContainerBaseInfo** io_pContainerInfo,
-        AkLoop& io_rLoopInfo);
+    CAkAudioNode* GetNextToPlay(CAkRegisteredObj* in_pGameObj, unsigned short& out_rwPositionSelected);
 };
 
-CAkAudioNode* CAkRanSeqCntr::GetNextToPlayContinuous(
-    CAkRegisteredObj* in_pGameObj,
-    unsigned short& out_rwPositionSelected,
-    CAkContainerBaseInfo** io_pContainerInfo,
-    AkLoop& io_rLoopInfo)
+CAkAudioNode* CAkRanSeqCntr::GetNextToPlay(CAkRegisteredObj* in_pGameObj, unsigned short& out_rwPositionSelected)
 {
     CAkAudioNode* pAudioNode = 0;
+    out_rwPositionSelected = 0;
     if (m_pPlayList->Length() != 0) {
         if (m_pPlayList->Length() != 1) {
-            bool bIsValid = true;
-            unsigned short wPosition = 0;
-
-            if (!m_bIsContinuous && *io_pContainerInfo == 0 && m_eMode == 1) {
-                CAkSequenceInfo* pSeqInfo = 0;
+            unsigned short wPosition;
+            bool bIsValid;
+            if (m_eMode == 1) {
+                CAkSequenceInfo* pSeqInfo;
                 if (m_bIsGlobal) {
                     if (m_pGlobalContainerInfo == 0) {
                         void* pMem = AkAlloc(sizeof(CAkSequenceInfo), g_DefaultPoolId);
@@ -138,69 +133,62 @@ CAkAudioNode* CAkRanSeqCntr::GetNextToPlayContinuous(
                         pSeqInfo = *ppInfo;
                     }
                 }
-
-                void* pMem = AkAlloc(sizeof(CAkSequenceInfo), g_DefaultPoolId);
-                if (pMem == 0) {
-                    return 0;
-                }
-                CAkSequenceInfo* pCopy = new (pMem) CAkSequenceInfo();
-                if (pCopy == 0) {
-                    return 0;
-                }
-                pCopy->m_bIsForward = pSeqInfo->m_bIsForward;
-                pCopy->m_i16LastPosition = pSeqInfo->m_i16LastPosition;
-                wPosition = SelectSequentially(pCopy, bIsValid, &io_rLoopInfo);
-                *io_pContainerInfo = pCopy;
-            } else if (m_eMode == 1) {
-                if (*io_pContainerInfo == 0) {
-                    void* pMem = AkAlloc(sizeof(CAkSequenceInfo), g_DefaultPoolId);
-                    *io_pContainerInfo = pMem ? new (pMem) CAkSequenceInfo() : 0;
-                    if (*io_pContainerInfo == 0) {
-                        return 0;
-                    }
-                    CAkSequenceInfo* pGlobal = m_pGlobalContainerInfo;
-                    if (pGlobal != 0) {
-                        ((CAkSequenceInfo*)*io_pContainerInfo)->m_i16LastPosition = pGlobal->m_i16LastPosition;
-                        pGlobal->m_i16LastPosition = -1;
-                    }
-                }
-                CAkSequenceInfo* pSeqInfo = (CAkSequenceInfo*)*io_pContainerInfo;
-                wPosition = SelectSequentially(pSeqInfo, bIsValid, &io_rLoopInfo);
-                if (!m_bIsContinuous) {
-                    UpdateResetPlayListSetup(pSeqInfo, in_pGameObj);
-                }
+                bIsValid = true;
+                wPosition = SelectSequentially(pSeqInfo, bIsValid, 0);
             } else {
-                CAkRandomInfo* pRandInfo = (CAkRandomInfo*)*io_pContainerInfo;
-                if (pRandInfo == 0) {
-                    void* pMem = AkAlloc(sizeof(CAkRandomInfo), g_DefaultPoolId);
-                    pRandInfo = (CAkRandomInfo*)(*io_pContainerInfo = pMem ? new (pMem) CAkRandomInfo((unsigned short)m_pPlayList->Length()) : 0);
+                CAkRandomInfo* pRandInfo;
+                if (m_bIsGlobal) {
+                    pRandInfo = (CAkRandomInfo*)m_pGlobalContainerInfo;
                     if (pRandInfo == 0) {
-                        return 0;
+                        void* pMem = AkAlloc(sizeof(CAkRandomInfo), SameValue(g_DefaultPoolId));
+                        m_pGlobalContainerInfo = (CAkSequenceInfo*)(pMem ? new (pMem) CAkRandomInfo((unsigned short)m_pPlayList->Length()) : 0);
+                        if (m_pGlobalContainerInfo == 0) {
+                            return 0;
+                        }
+                        pRandInfo = (CAkRandomInfo*)m_pGlobalContainerInfo;
+                        if (pRandInfo->Init() != 1) {
+                            m_pGlobalContainerInfo->Destroy();
+                            m_pGlobalContainerInfo = 0;
+                            return 0;
+                        }
+                        if (m_bIsUsingWeight) {
+                            pRandInfo->m_ulRemainingWeight = m_pPlayList->CalculateTotalWeight();
+                            pRandInfo->m_ulTotalWeight = pRandInfo->m_ulRemainingWeight;
+                        }
                     }
-                    if (pRandInfo->Init() != 1) {
-                        pRandInfo->Destroy();
-                        return 0;
-                    }
-                    if (m_bIsUsingWeight) {
-                        unsigned long uTotal = m_pPlayList->CalculateTotalWeight();
-                        pRandInfo->m_ulRemainingWeight = uTotal;
-                        pRandInfo->m_ulTotalWeight = uTotal;
+                } else {
+                    CAkRandomInfo** ppInfo = (CAkRandomInfo**)m_mapObjectCntrInfo.Exists(in_pGameObj);
+                    if (ppInfo == 0) {
+                        void* pMem = AkAlloc(sizeof(CAkRandomInfo), g_DefaultPoolId);
+                        if (pMem == 0) {
+                            return 0;
+                        }
+                        pRandInfo = new (pMem) CAkRandomInfo((unsigned short)m_pPlayList->Length());
+                        if (pRandInfo == 0) {
+                            return 0;
+                        }
+                        if (pRandInfo->Init() != 1) {
+                            pRandInfo->Destroy();
+                            return 0;
+                        }
+                        m_mapObjectCntrInfo.Set(in_pGameObj, (CAkSequenceInfo*)pRandInfo);
+                        if (m_bIsUsingWeight) {
+                            pRandInfo->m_ulRemainingWeight = m_pPlayList->CalculateTotalWeight();
+                            pRandInfo->m_ulTotalWeight = pRandInfo->m_ulRemainingWeight;
+                        }
+                    } else {
+                        pRandInfo = *ppInfo;
                     }
                 }
-                wPosition = SelectRandomly(pRandInfo, bIsValid, &io_rLoopInfo);
+                bIsValid = true;
+                wPosition = SelectRandomly(pRandInfo, bIsValid, 0);
             }
-
             if (bIsValid) {
                 out_rwPositionSelected = wPosition;
                 pAudioNode = g_pIndex->m_idxAudioNode.GetPtrAndAddRef(m_pPlayList->ID(wPosition));
             }
         } else {
-            if (io_rLoopInfo.lLoopCount > 0) {
-                if (!io_rLoopInfo.bIsEnabled) {
-                    --io_rLoopInfo.lLoopCount;
-                }
-                pAudioNode = g_pIndex->m_idxAudioNode.GetPtrAndAddRef(m_pPlayList->ID(0));
-            }
+            pAudioNode = g_pIndex->m_idxAudioNode.GetPtrAndAddRef(m_pPlayList->ID(0));
         }
     }
     return pAudioNode;

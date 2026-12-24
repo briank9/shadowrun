@@ -1,0 +1,1 @@
+00991460	100	40	390	/O2 /Gy	improved from 21.4%: rewritten with typed messages and classes; list iterator returned by value fixes ebx/ebp, unsigned char parameters give xor/mov cl; /O2 /Gy without /Oy-

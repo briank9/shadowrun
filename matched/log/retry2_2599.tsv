@@ -1,0 +1,1 @@
+00a0f9b0	31.8	50	524	/O2 /Gy /arch:SSE	improved from 2.0%: tone generator with fixed frequency, 4 times oversampled through three biquads, rewritten on 00a0f320; original rounds with fistp (inline assembly), written as a magic number addition; order around it open

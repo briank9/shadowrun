@@ -1,4 +1,5 @@
-// STATUS: 75.9% type ternary branches instead of movzx-before-jne; struct loop init 1 comes out as lea ebx,[eax-0x18] (orig mov ebx,1) shifting alignment
+// STATUS: MATCH
+// COMPILER: RTM
 // Type_ComputeSizeRecursive: hkClassMember::getAlignment (struct alignment = max over the class's members,
 // plus the ALIGN_8/ALIGN_16 flags).
 struct TypeProps { short size; short align; int a; int b; };
@@ -36,7 +37,7 @@ struct hkClassMember {
 int hkClassMember::getAlignment() const
 {
   int align;
-  Type type = (m_type == 0x13) ? getSubType() : getType();
+  Type type = (m_type != 0x13) ? getType() : getSubType();
   if (type == 0x18) {
     align = (m_flags >> 3) & 7;
   } else if (type == 0x19) {

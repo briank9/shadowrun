@@ -1,0 +1,1 @@
+0057dee0	25.9	15	153	default	improved from 14.1%: returns j (int), which fixes all registers; only the place where hi is reloaded in the outer loop differs
