@@ -1,6 +1,10 @@
-// STATUS: 97.4% only the stick-moved flag has the opposite polarity (ours starts at 1 and is cleared when cur == prev, original starts at 0 and is set)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Steers the target with the controller stick: aims relative to the handle's screen position with a dead zone, then sends the stick values on.
-// NOTE: with bool same = false; if (...) same = true; the four instructions of the flag are right, but t is loaded and ebp pushed at other places (79.9%)
+// FILLER: U(o) makes no code; it only raises the use count of o, so that t is loaded and ebp pushed at the original places
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+#define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 #include <math.h>
 #pragma intrinsic(sqrt)
 
@@ -85,11 +89,12 @@ __forceinline void ControllerProfile::Steer(Target* t)
     if (b && (o = t->h.Table_LookupByHandle_C()) != 0 && o->tbl11c.HandleTable_ResolvePtr()) {
       float lx = x;
       float ly = y;
-      bool moved = true;
+      bool same = false;
       if ((double)cur.x == (double)prev.x && (double)cur.y == (double)prev.y)
-        moved = false;
+        same = true;
       prev.x = cur.x;
       prev.y = cur.y;
+      U(o) // FILLER: places the load of t and the push of ebp
       if (o->count108 > 0 && o->res110->HandleTable_Resolve()) {
         Selfy* s = o->ids690.IdTable_LookupValue();
         if (s) {
@@ -101,7 +106,7 @@ __forceinline void ControllerProfile::Steer(Target* t)
             m->Calc_ScreenPosFromOffset(&pos);
             d.SetSub(Vec3(cur.x, cur.y, 0.0f), Vec3(pos.x, pos.y, 0.0f));
           }
-          if (!moved) m->Obj_SetByteAt0xC3(0); else m->Obj_SetByteAt0xC3(1);
+          if (same) m->Obj_SetByteAt0xC3(0); else m->Obj_SetByteAt0xC3(1);
           if (d.LengthSquared() > Sq(r)) {
             d.Normalize();
             lx = d.x;

@@ -1,1 +1,1 @@
-009233f0	97.1	-	-	/O2 /Gy /EHsc /arch:SSE2	improved from 75.3%: left: edx/ecx swapped while the Pair argument is copied, one add order; NOTE line (about 997 variants)
+009233f0	100.0	1200	147	/O2 /Gy /EHsc /arch:SSE2	improved from 97.1%: Pair copy constructor written as { *this = p; } and the argument passed as plain items[index].id; no filler. Seconds estimated

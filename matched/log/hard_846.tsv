@@ -1,0 +1,1 @@
+006851c0	97.2	-	214	/O2 /Gy /EHsc /arch:SSE2	unchanged: a natural version has only 3 wrong rows but is 1 byte too long (54.8%); left: register swap at gc->name and the store of r = false

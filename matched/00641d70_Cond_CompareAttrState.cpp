@@ -1,4 +1,9 @@
-// STATUS: 97.3% ebx and ebp swapped for the two key addresses
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FILLER: U(p) makes no code; it only raises the use count of p so that ebx and ebp hold the two key addresses as in the original
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+#define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct SessRec { int x; };
 struct Key18 { bool CompareSessionRecords(const SessRec& r) const; };
 struct Key98 { bool CompareField44(const void* o) const; };
@@ -32,6 +37,7 @@ struct Cond {
 bool Cond::Compare(P* p)
 {
     Mgr* m = m_holder->mgr; CA8* c = m_ca8; R& r = m->GetByKey(p->k18);
+    U(p) // FILLER: puts the two key addresses in ebx and ebp
     bool has = GetMgr()->Contains(p->kd8);
     if (p->fd0 == 0) {
         if (!has) {
