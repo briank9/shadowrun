@@ -1,4 +1,4 @@
-// STATUS: 30.1% same instructions but for 21 of 228: the original keeps the short of the address in si and m in ebp, ours m in esi, so stack slots and scratch registers move
+// STATUS: 44.4% same instructions but for 34 rows: the original keeps the short of the address in si and m in ebp, ours m in esi, so stack slots and scratch registers move
 // DOES: [Network] Fills a member record with its name, address and the current match info; without a match it only stores the address.
 // NOTE: the dead call Debug_Print(&mode) is a no-code knob that keeps the test of mode. Pair8 q = g_pair1940c3c as one copy is closer (17 of 228 instructions differ, no volatile) but scores 17.6% because its length is off
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -10,7 +10,8 @@ inline void HeapFree(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 
 struct NString {
     char* s;
-    NString(const char* p);   // 0x467360
+    NString(const char* p) { Init(p); }
+    void Init(const char* p);   // 0x467360
     long* Rc() const { return (long*)(s - 4); }
     ~NString() { if (s) { if (InterlockedDecrement(Rc()) == 0) HeapFree(Rc()); } }
 };

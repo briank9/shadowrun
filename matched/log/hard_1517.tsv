@@ -1,0 +1,1 @@
+004b5ca0	43.8	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: inline assembly in the original (mov ecx, var; ror var, cl on two stack locals inside a loop that keeps everything else in registers); not possible without __asm

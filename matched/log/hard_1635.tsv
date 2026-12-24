@@ -1,0 +1,1 @@
+005d9f20	100.0	0	183	/O2 /Gy /arch:SSE2	MATCH: improved from 39.2%, no filler: two size structs (height first, then width) filled from the grid, the x range reads the grid itself

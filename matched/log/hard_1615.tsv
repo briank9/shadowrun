@@ -1,0 +1,1 @@
+006ae9b0	42.9	0	89	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: a volatile positions pointer or a barrier in the viewer loop also stops the world position and the limits from leaving the loop (75 wrong rows with registers ignored instead of 21), so the original reload of views->positions in the loop is a register decision, not a source one

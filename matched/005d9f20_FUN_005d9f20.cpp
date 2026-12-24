@@ -1,7 +1,7 @@
-// STATUS: 39.2% (insn ~64%) third arg is an oriented box -> AABB ctor 0x4e5c50 (mn/mx), GetOrDefault(&hi,&lo) on arr[g->id]; left: original loads g->sy then g->sxz once with movaps copies + cvtss2sd, ours reloads/cvtps2pd (13 bytes short)
-// DOES: [AI] Prepares a walk through all areas of an AI map grid that a box touches.
+// STATUS: MATCH (cell height and width are copied into two size structs, one per corner)
 // NAME: gaia::AIMap::Grid::BeginAreaWalkInBox
-template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
+// DOES: [AI] Prepares a walk through all areas of an AI map grid that a box touches.
+// FUNCTION: 005d9f20
 // FLAGS: /O2 /Gy /arch:SSE2
 
 struct Vec3_5d9f20 {
@@ -16,11 +16,13 @@ struct AABB_5d9f20 {
     AABB_5d9f20(const OBox_5d9f20& o); // 0x4e5c50
 };
 
+struct Size { float h, w; Size() {} };
+__forceinline int CX(float v, float lo, float s) { return (int)((v - lo) / s) / 16; }
+__forceinline int CY(float v, float lo, float s) { return (int)((v - lo) / s) / 4; }
 struct GridInfo_5d9f20 {
     int id;      // 0x00
     int pad4;
-    float sy;    // 0x08
-    float sxz;   // 0x0c
+    Size size;   // 0x08
     int pad10;
     int nx;      // 0x14
     int pad18;
@@ -53,7 +55,6 @@ struct Obj_5d9f20 {
     void Init(GridInfo_5d9f20* g, int idx, const OBox_5d9f20& box);
 };
 
-// FUNCTION: 005d9f20
 void Obj_5d9f20::Init(GridInfo_5d9f20* g, int idx, const OBox_5d9f20& box) {
     AABB_5d9f20 bb(box);
     grid = g;
@@ -62,19 +63,12 @@ void Obj_5d9f20::Init(GridInfo_5d9f20* g, int idx, const OBox_5d9f20& box) {
     iz = (idx % (g->nz * g->nx)) / g->nx;
     Vec3_5d9f20 hi, lo;
     (*g_root_5d9f20->world)->arr[g->id].GetOrDefault(&hi, &lo);
-    float sy = g->sy;
-    float sxz = g->sxz;
-    int x0 = (int)(((double)bb.mn.x - (double)lo.x) / (double)sxz) / 16;
-    int x1 = (int)(((double)bb.mx.x - (double)lo.x) / (double)sxz) / 16;
-    rx = ((x1 - x0) + 1) / 2 + 1;
-    int y0 = (int)(((double)bb.mn.y - (double)lo.y) / (double)sy) / 4;
-    int y1 = (int)(((double)bb.mx.y - (double)lo.y) / (double)sy) / 4;
-    ry = ((y1 - y0) + 1) / 2 + 1;
-    int z0 = (int)(((double)bb.mn.z - (double)lo.z) / (double)sxz) / 16;
-    int z1 = (int)(((double)bb.mx.z - (double)lo.z) / (double)sxz) / 16;
-    rz = ((z1 - z0) + 1) / 2 + 1;
-
-    sx = ix - rx;
-    PIN_(this->sy) = iy - ry;
-    sz = iz - rz;
+    const Size& r = g->size; Size s0; s0.h = r.h; Size s1; s1.h = r.h; s0.w = r.w; s1.w = r.w;
+    int ax = CX(bb.mn.x, lo.x, r.w); int bx = CX(bb.mx.x, lo.x, r.w);
+    rx = (bx - ax + 1) / 2 + 1;
+    int ay = CY(bb.mn.y, lo.y, s0.h); int by = CY(bb.mx.y, lo.y, s1.h);
+    int lry = (by - ay + 1) / 2 + 1; ry = lry;
+    int az = CX(bb.mn.z, lo.z, s0.w); int bz = CX(bb.mx.z, lo.z, s1.w);
+    int lrz = (bz - az + 1) / 2 + 1; rz = lrz;
+    sx = ix - rx; sy = iy - ry; sz = iz - rz;
 }
