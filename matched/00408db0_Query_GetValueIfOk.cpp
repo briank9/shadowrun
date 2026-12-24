@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// DOES: [Menus] Sends menu message 0x7E5 to a menu object and returns its answer, or 0 on an error.
-// NAME: Xui_SendMessage7E5
+// DOES: [Menus] Presses a menu button as if the player had done it.
+// NAME: XuiObject_Press_00408db0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

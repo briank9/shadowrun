@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// DOES: [Menus] Sends menu message 0x12 with an on or off value to the statistics screen when it is the active screen.
-// NAME: CXUISceneManager_SendMessage12ToStats
+// DOES: [Menus] Shows or hides one object of the statistics screen when that is the active screen.
+// NAME: CXUISceneManager_SetStatsObjectVisible
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

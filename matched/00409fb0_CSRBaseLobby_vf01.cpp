@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Menus] Passes button presses in a lobby on to the function that handles them.
+// DOES: [Menus] Tells a lobby when one of its objects gets the focus.
 // NAME: CSRBaseLobby::HandleMessage
 // Only the MIDDLE vcall argument is a named local (`int b = p->b;`); p->a stays inline in the call. That makes cl
 // load both args into edx/eax first, then the vptr into edi, and load the slot between the pushes.

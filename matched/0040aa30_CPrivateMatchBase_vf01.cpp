@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Menus] Passes button presses and focus changes on a private match page on to the functions that handle them.
+// DOES: [Menus] Tells a private match page when one of its objects gets the focus or another list entry is chosen.
 // NAME: CPrivateMatchBase::HandleMessage
 struct Notify {
     unsigned id;
