@@ -4,6 +4,23 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2643: Match 0079b530, improve 4 (6 hard batches)
+
+- A shared tail in the middle of a switch is not a goto: each case sets `found = true; break;` and `if (found) {...}` follows the switch. The compiler skips the test for the known cases and puts the tail in the one case that really tests the flag (0079b530).
+- `fld m32; fstp qword` before a loop -> named `const double` locals for the row components; `float` locals spill as dwords (00bee170).
+- An inner loop unrolled by mistake -> compute the body pointers inside that loop; it stops the unrolling and they are still hoisted (00bee170).
+- `test esi,esi; setne` with a counter that starts at n-1 -> `n - 1 - i != 0`, not `i != n - 1` (00bee170).
+- Decode cases -> compute the values first and assign the plain variables (axis, offsets, `commands += n`) after them (00b353f0).
+- A flag tested again after success -> one merged test, `if (!stop && !hit && !Find()) return false; hit = true; if (stop) break;`; where the bool is declared decides memory or register (007d75c0).
+- The implicit copy constructor copies with movq pairs, a member-wise user one with movss (008feca0).
+
+## PR 2642: Improve 00b1bcb0 and 00b21c40 (5 hard batches)
+
+- Optional second element -> `x[1] = 0; if (n > 1) x[1] = a[1];` instead of `?:` (00b1bcb0).
+- `mov al,[eax]; mov cl,al; mov [m],al` (an hkBool stored and returned) -> give hkBool its own `operator=(const hkBool&)`, put the key in a named local, assign the member, then return the member.
+- 005535c0: a uniform matrix form has 142 wrong rows instead of 221 but scores only 28.8.
+- 00b1b430 and 00b1cd70: natural forms and removing the old knobs gave nothing; what is left is mostly the timer stamp slots.
+
 ## PR 2641: Match 3 functions, improve 4 (9 hard batches)
 
 - A loop limit such as `size - 1` is sometimes written out at every compare, not kept in a local; the order in which the limits are read decides the rest (00a56380, 35 -> 78).
