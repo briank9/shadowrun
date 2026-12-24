@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the description of a projected particle effect.
+// NAME: sr::ProjectedParticleSystem::Load
 struct Stream;
 struct Info { char pad_0[0xc]; int version; };
 struct Table;

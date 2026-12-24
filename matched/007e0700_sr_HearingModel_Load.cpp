@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the hearing tech (number 15) from the game data.
+// NAME: sr::Hearing::Model::Load
 namespace sr {
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

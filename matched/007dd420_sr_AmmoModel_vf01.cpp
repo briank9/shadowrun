@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Loads the settings of ammunition from the game data.
+// NAME: sr::Ammo::Model::Load
 struct Table;
 extern Table* DAT_01957c68;
 

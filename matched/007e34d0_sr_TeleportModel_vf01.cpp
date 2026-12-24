@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the Teleport magic (number 1) from the game data.
+// NAME: sr::Teleport::Model::Load
 struct Table;
 extern Table* DAT_01957ca8;
 

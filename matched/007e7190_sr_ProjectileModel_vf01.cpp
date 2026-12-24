@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Loads the settings of a projectile from the game data.
+// NAME: sr::Projectile::Model::Load
 struct Table;
 extern Table* g_1957cd0;
 struct Id {

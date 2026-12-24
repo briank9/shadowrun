@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the settings of any part of an object with their standard values.
+// NAME: sr::Component::Model::Model
 namespace Adept {
 struct ComponentModel {
     virtual void Update();

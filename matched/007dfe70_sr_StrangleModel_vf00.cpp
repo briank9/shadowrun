@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the settings of the Strangle magic (number 3) and frees their memory.
+// NAME: sr::Strangle::Model::DeletingDtor
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

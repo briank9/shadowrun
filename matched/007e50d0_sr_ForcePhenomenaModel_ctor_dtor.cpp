@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the settings of an area that pushes what is in it.
+// NAME: sr::ForcePhenomena::Model::~Model
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

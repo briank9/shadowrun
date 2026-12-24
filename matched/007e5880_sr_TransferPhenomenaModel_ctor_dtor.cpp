@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the settings of an area that acts on what is in it with their standard values.
+// NAME: sr::TransferPhenomena::Model::Model
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

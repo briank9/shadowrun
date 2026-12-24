@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Saves the settings of the Teleport magic (number 1).
+// NAME: sr::Teleport::Model::Save
 struct Stream {
   virtual void s00();
   virtual void s01();

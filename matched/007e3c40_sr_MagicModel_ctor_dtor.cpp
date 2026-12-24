@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of any magic with their standard values.
+// NAME: sr::Magic::Model::Model
 struct Pair {
     int a, b;
     Pair() : a(0), b(0) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of the Teleport magic (number 1) with their standard values.
+// NAME: sr::Teleport::Model::Model
 struct Pair {
     int a, b;
     Pair() : a(0), b(0) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Saves the settings of the Summon magic (number 0).
+// NAME: sr::Minion::Model::Save
 struct Stream {
   virtual void s00();
   virtual void s01();

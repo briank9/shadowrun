@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the settings of the smartlink tech (number 16).
+// NAME: sr::Smartlink::Model::~Model
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap_11e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of the hologram tech (number 13) with their standard values.
+// NAME: sr::Hologram::Model::Model
 namespace sr {
 struct Model {
     char reserved[0xb4];

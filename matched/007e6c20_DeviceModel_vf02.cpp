@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves the settings of a device.
+// NAME: sr::Device::Model::Save
 // DeviceModel::vf02: calls the base ObjectModel::vf02, then if param_3->level <= 0 writes four fields through
 // the virtual at slot 7 (+0x1c) of the second argument.
 struct Cfg { char pad_0[0xc]; int level; };

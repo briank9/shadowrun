@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of the glider tech (number 11) with their standard values.
+// NAME: sr::Glider::Model::Model
 struct Range;
 extern Range g_01277b08;
 struct Range {

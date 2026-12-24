@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of the Resurrection magic (number 6) with their standard values.
+// NAME: sr::Resurrection::Model::Model
 struct Pair {
     int a, b;
     Pair() : a(0), b(0) {}

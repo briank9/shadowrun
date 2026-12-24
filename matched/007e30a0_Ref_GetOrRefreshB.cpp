@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the second resource that the Teleport magic uses; asks for it to be loaded when it is missing.
+// NAME: sr::Teleport::Model::GetResourceB
 struct Queue { bool ProcessPending(); };
 struct Item;
 struct Handle { Item *Lookup(); };

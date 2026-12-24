@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads the settings of an area that acts on what is in it from the game data.
+// NAME: sr::TransferPhenomena::Model::Load
 struct Table;
 extern Table* DAT_01957cc0;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of any magic from the game data.
+// NAME: sr::Magic::Model::Load
 struct Table;
 extern Table* DAT_01957cb0;
 

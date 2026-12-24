@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the first resource of the vision tech for one of three kinds of marks.
+// NAME: sr::Vision::Model::GetMarkResourceA
 struct Pair2 {
     int a;
     int b;

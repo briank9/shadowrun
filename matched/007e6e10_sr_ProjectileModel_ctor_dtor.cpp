@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Creates the settings of a projectile with their standard values.
+// NAME: sr::Projectile::Model::Model
 struct Hd {
     unsigned lo, hi;
     Hd() : lo(0), hi(0) {}

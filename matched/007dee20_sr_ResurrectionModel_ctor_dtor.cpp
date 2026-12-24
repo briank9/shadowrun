@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the settings of the Resurrection magic (number 6).
+// NAME: sr::Resurrection::Model::~Model
 // sr::ResurrectionModel destructor: member at +0x194 (dtor 0x40155f), refcounted strings at +0x134/+0x130,
 // then the out-of-line base dtor sr::MagicModel 0x7e3c00.
 extern void* DAT_011e86d8;

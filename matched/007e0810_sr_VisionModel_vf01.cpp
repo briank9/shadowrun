@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the enhanced vision tech (number 14) from the game data.
+// NAME: sr::Vision::Model::Load
 struct Table;
 extern Table* DAT_01957c90;
 struct Id {

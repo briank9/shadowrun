@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Creates the settings of the reflexes tech (number 19) with their standard values.
+// NAME: sr::Reflexes::Model::Model
 #include <new>
 
 // The base constructor and installed vtable identify sr::ReflexesModel.

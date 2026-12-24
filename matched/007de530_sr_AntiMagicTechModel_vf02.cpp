@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Saves the settings of the anti-magic tech (number 18).
+// NAME: sr::AntiMagicTech::Model::Save
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6();

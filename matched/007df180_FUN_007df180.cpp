@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the resource that the Resurrection magic uses; asks for it to be loaded when it is missing.
+// NAME: sr::Resurrection::Model::GetResource
 struct Queue { bool ProcessPending(); };
 struct Item;
 struct Handle { Item *Lookup(); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of any magic or tech with their standard values.
+// NAME: sr::Equipment::Model::Model
 struct Model {
     virtual void update();
     char pad[0x58 - 4];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Saves the settings of a weapon.
+// NAME: sr::Weapon::Model::Save
 namespace sr {
 struct Version {
     unsigned fields[3];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the settings of an effect from the game data.
+// NAME: sr::srEvent::Model::Load
 struct Table;
 extern Table* DAT_01957c64;
 

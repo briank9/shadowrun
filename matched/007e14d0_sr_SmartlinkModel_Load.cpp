@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the smartlink tech (number 16) from the game data.
+// NAME: sr::Smartlink::Model::Load
 struct Table;
 extern Table* DAT_01957c98;
 

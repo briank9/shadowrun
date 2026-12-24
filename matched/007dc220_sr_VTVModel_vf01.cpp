@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads the settings of the VTV vehicle from the game data.
+// NAME: sr::VTV::Model::Load
 struct Table;
 extern Table* g_vtvTable;
 

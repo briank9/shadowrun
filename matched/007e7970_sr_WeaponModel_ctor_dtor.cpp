@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Destroys the settings of a weapon.
+// NAME: sr::Weapon::Model::~Model
 // sr::WeaponModel dtor (sister of 007e6d40 ProjectileModel): releases six ref objects, then the member
 // buffers / poison block are destroyed and the ObjectModel base dtor runs.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680

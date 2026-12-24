@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves the description of a projected particle effect.
+// NAME: sr::ProjectedParticleSystem::Save
 // FUNCTION: 007dba40
 struct Param {
     char pad_0[0xc];

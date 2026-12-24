@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns a resource of the vision tech; asks for it to be loaded when it is missing.
+// NAME: sr::Vision::Model::GetOrLoadResource
 // Table_GetOrLoadEntry: resolves the handle *p through the global handle table; when stale and the 64-bit key is
 // non-zero and the loader queue (this+0x2c) is ready, pushes a cache request and re-resolves.
 struct Obj;

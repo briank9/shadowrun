@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the anti-magic tech (number 18) from the game data.
+// NAME: sr::AntiMagicTech::Model::Load
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5();

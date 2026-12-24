@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the settings of the Teleport magic (number 1).
+// NAME: sr::Teleport::Model::~Model
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;
 namespace sr {

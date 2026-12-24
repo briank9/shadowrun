@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of the anti-magic tech (number 18) with their standard values.
+// NAME: sr::AntiMagicTech::Model::Model
 struct Pair {
   int first, second;
   Pair() : first(0), second(0) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a list of 24-byte records of an effect to the game data.
+// NAME: Stream_WriteRecords24_007dcd80
 struct Archive {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();

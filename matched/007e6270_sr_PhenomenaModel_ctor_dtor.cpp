@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the settings of any area effect with their standard values.
+// NAME: sr::Phenomena::Model::Model
 extern const float g_zero;   // 0x00f1b18c
 struct Vec3 {
     float x, y, z;

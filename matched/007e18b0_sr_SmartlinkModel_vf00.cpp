@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the settings of the smartlink tech (number 16) and frees their memory.
+// NAME: sr::Smartlink::Model::DeletingDtor
 extern void* g_heap;
 extern void __stdcall Free(void*, void*) throw();
 

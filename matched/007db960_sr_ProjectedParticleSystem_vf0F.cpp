@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates and starts a running copy of a projected particle effect.
+// NAME: sr::ProjectedParticleSystem::CreateInstance
 struct ProjectedParticleSystem;
 
 int* __cdecl ProjectedParticle_Create(int n);

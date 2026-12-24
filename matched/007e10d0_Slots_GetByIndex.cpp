@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the third resource of the vision tech for one of three kinds of marks.
+// NAME: sr::Vision::Model::GetMarkResourceC
 // Picks one of three tables (this+0x140/0x14c/0x158) and its key pair (this+0xf8/0x110/0x128) by index.
 // Table_GetOrLoadEntry (0x7e0ef0) is a thiscall member (ecx stays this, so the pointer arg goes via lea eax).
 struct Pair2 {

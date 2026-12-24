@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Weapons] Saves the settings of ammunition.
+// NAME: sr::Ammo::Model::Save
 // sr::AmmoModel::vf02: calls the base ComponentModel::vf02 (direct, thiscall, 2 args), then if the int at arg2+0xc is
 // < 1, performs five virtual calls (slot 7 = +0x1c) on arg1 and on the returned objects, with this+0x58..+0x68.
 struct IObj {

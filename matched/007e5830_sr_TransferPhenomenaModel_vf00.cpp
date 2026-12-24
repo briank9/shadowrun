@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Destroys the settings of an area that acts on what is in it and frees their memory.
+// NAME: sr::TransferPhenomena::Model::DeletingDtor
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

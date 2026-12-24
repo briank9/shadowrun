@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Goes through the contacts found at a place and tells whether none of them blocks a character that wants to stand there.
+// NAME: ContactList_IsFree
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* cs);

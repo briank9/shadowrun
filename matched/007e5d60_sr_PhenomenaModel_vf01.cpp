@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads the settings of any area effect from the game data.
+// NAME: sr::Phenomena::Model::Load
 struct Finder { unsigned id; int Find(unsigned* key, int table); };
 extern int g_table;                       // 0x01957cc4
 struct Stream {

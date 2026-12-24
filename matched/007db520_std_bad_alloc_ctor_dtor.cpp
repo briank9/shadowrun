@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Reads the areas that characters must not enter from the settings file.
+// NAME: BlockedAreas::Load
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the Tree of Life magic (number 2) from the game data.
+// NAME: sr::TreeOfLife::Model::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

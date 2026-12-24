@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // TARGET: 0x007ca540
-// NAME: FUN_007ca540
+// DOES: [Rendering] Sets the sample points of a blur filter with seven samples.
+// NAME: Filter_SetSevenTapOffsets
 #include <string.h>
 
 struct V4 { float x, y, z, w; V4() {} };

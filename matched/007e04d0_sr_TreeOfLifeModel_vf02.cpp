@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Saves the settings of the Tree of Life magic (number 2).
+// NAME: sr::TreeOfLife::Model::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

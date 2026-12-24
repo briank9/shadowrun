@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Magic] Loads the settings of the Resurrection magic (number 6) from the game data.
+// NAME: sr::Resurrection::Model::Load
 // sr::ResurrectionModel::vf01: base vf01 then version-gated field Xfer (stream vtable slot 6).
 struct Stream {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();

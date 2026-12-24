@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the settings of a device with their standard values.
+// NAME: sr::Device::Model::Model
 struct Vec3 {
     float x, y, z;
     Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of the enhanced vision tech (number 14) with their standard values.
+// NAME: sr::Vision::Model::Model
 struct Pair {
     int a, b;
     Pair() : a(0), b(0) {}

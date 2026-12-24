@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Destroys the list of areas that characters must not enter.
+// NAME: BlockedAreas::~BlockedAreas
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of the Summon magic (number 0) with their standard values.
+// NAME: sr::Minion::Model::Model
 struct Pair {
     int a, b;
     Pair() : a(0), b(0) {}

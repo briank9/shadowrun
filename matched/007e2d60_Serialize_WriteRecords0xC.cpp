@@ -1,6 +1,8 @@
 // FUNCTION: 0x007e2d60
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Data] Writes a list of 12-byte records to the game data.
+// NAME: Stream_WriteRecords12_007e2d60
 struct Stream {
     virtual void v0();
     virtual void v1();

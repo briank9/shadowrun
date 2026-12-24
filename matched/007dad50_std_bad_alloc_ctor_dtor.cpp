@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Fills in the built-in areas that characters must not enter on the maps zigdig, maelstrom and nerve_center.
+// NAME: BlockedAreas::LoadDefaults
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);

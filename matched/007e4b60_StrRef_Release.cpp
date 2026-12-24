@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm0_0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Lets go of a shared text of a table entry.
+// NAME: TextPair_Destroy_007e4b60
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

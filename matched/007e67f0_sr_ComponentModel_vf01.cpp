@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads the settings of any part of an object from the game data.
+// NAME: sr::Component::Model::Load
 struct Table;
 extern Table* DAT_01957cc8;
 

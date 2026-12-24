@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the Strangle magic (number 3) from the game data.
+// NAME: sr::Strangle::Model::Load
 struct Stream {
   virtual void s0();
   virtual void s1();

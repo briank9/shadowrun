@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Magic] Loads the settings of the Smoke magic (number 4) from the game data.
+// NAME: sr::Ghost::Model::Load
 // sr::GhostModel::vf01: calls the base class vf01, then streams per-field data through the stream object's
 // virtual Xfer (slot 6), gated on bits of *param_3 (mask 0xfff00000) and creating cache entries at the end.
 // FUNCTION: 007df580

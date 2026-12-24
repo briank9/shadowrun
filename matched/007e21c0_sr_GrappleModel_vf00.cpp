@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the settings of the grapple tech (number 17) and frees their memory.
+// NAME: sr::Grapple::Model::DeletingDtor
 extern void* g_heap;
 extern void __stdcall Free(void*, void*) throw();
 

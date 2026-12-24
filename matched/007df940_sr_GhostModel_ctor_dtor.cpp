@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the settings of the Smoke magic (number 4).
+// NAME: sr::Ghost::Model::~Model
 namespace sr {
 struct TableRef {
     int h;

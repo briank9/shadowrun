@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the settings of the VTV vehicle with their standard values.
+// NAME: sr::VTV::Model::Model
 struct Range;
 extern Range g_01277b08;
 struct Range {

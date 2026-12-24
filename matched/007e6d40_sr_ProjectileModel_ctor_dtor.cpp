@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Destroys the settings of a projectile.
+// NAME: sr::Projectile::Model::~Model
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;
 

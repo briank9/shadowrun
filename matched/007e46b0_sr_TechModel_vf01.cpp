@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of any tech from the game data.
+// NAME: sr::Tech::Model::Load
 struct Table;
 extern Table* DAT_01957cb4;
 

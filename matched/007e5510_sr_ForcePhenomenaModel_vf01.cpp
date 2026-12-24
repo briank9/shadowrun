@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Loads the settings of an area that pushes what is in it from the game data.
+// NAME: sr::ForcePhenomena::Model::Load
 struct Table;
 extern Table* g_1957cbc;
 

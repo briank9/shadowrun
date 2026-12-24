@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of the Smoke magic (number 4) with their standard values.
+// NAME: sr::Ghost::Model::Model
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct Pair {
     int a, b;

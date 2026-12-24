@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the Summon magic (number 0) from the game data.
+// NAME: sr::Minion::Model::Load
 struct Stream {
   virtual void s0();
   virtual void s1();

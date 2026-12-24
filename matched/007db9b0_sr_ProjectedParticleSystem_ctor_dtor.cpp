@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys the description of a projected particle effect.
+// NAME: sr::ProjectedParticleSystem::~ProjectedParticleSystem
 // PixelStorm::ParticleSystem::ctor_dtor: destructor. Writes the vtable, destroys the handle reference member at +0x48
 // (copies the table entry, then TableRef_ReleaseEntry), then runs the Layer base destructor.
 struct HandleEntry { void* obj; unsigned tag; };

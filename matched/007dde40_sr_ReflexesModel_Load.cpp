@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the reflexes tech (number 19) from the game data.
+// NAME: sr::Reflexes::Model::Load
 // Including the trailing ret 0xc, the original function is 570 bytes.
 struct Table;
 extern Table* g_techModelTable;

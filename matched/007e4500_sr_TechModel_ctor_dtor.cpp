@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates the settings of any tech with their standard values.
+// NAME: sr::Tech::Model::Model
 namespace sr {
 struct Model {
     char pad[0x74];

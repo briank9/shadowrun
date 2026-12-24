@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts a value into a list of 4-byte values and returns its place.
+// NAME: Array4_Insert_007daba0
 // Vector_IndexToIterator: VS2005 vector<T*>::insert(iterator where, const T& val):
 // off = size()==0 ? 0 : where-begin(); _Insert_n(where, 1, val); return begin()+off.
 typedef int Ty;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the glider tech (number 11) from the game data.
+// NAME: sr::Glider::Model::Load
 struct Table;
 extern Table* DAT_01957c9c;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the settings of the reflexes tech (number 19) and frees their memory.
+// NAME: sr::Reflexes::Model::DeletingDtor
 extern void* g_heap;
 extern void __stdcall Free(void*, void*) throw();
 

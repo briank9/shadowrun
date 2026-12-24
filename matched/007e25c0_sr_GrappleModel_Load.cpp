@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the grapple tech (number 17) from the game data.
+// NAME: sr::Grapple::Model::Load
 struct Table;
 extern Table* g_1957ca0;
 
