@@ -1,6 +1,6 @@
-// STATUS: 92.7% all registers right; left: two stores of the free list and the count are later in the original
+// STATUS: MATCH
+// FILLER: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
 // DOES: [Audio] Empties the audio manager's list at 0x58: reports each entry, releases what it refers to, frees it and moves the list node to the free list.
-// NOTE: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
 // FUNCTION: 009909e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -105,16 +105,15 @@ void AudioMgr::Audio_ReleaseNode() {
         AkList::IteratorEx it = m_list.BeginEx();
         while (it != m_list.End()) {
             AudioObj* pObj = *it;
-            
+            PRI(pObj) // FILLER: see the header
             Dispatch(pObj, 0xd, 1);
             g_pReg->Unregister(pObj->m_28);
             pObj->m_8->Release();
             pObj->m_sub4.V0(1);
-            PRI(pObj)
+            PRI(pObj) // FILLER: see the header
             AK::MemoryMgr::Free(g_poolId, pObj);
             
             it = m_list.Erase(it);
-            PRI(this)
         }
     }
 }

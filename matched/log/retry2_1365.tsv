@@ -1,2 +1,2 @@
-00ac1fa0	96.3	-	9	/O2 /Gy /EHsc /arch:SSE2	improved from 70.4%: volatile store and PRI (NOTE); left: the store of m_8 comes one place later (299 variants)
+00ac1fa0	100	1	34	/O2 /Gy /EHsc /arch:SSE2	improved from 96.3%: base stores through one local J_(this) instead of the volatile store and the barrier
 00b6cdb0	100.0	-	1	/O2 /Gy	improved from 13.6%: MATCH; the flag is copied into a local hkBool first (10 variants)

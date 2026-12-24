@@ -1,5 +1,5 @@
-// STATUS: 95.7% length exact; left: eax and ecx swapped in the copy loop (18 instructions) and one scratch register in the first log block
-// NOTE: J_ value joins on two log arguments are a no-code knob (the original loads them before the inline Name() call)
+// STATUS: MATCH
+// FILLER: J_ value joins on two log arguments are a no-code knob (the original loads them before the inline Name() call)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -87,6 +87,8 @@ struct InboundQueue {
     __forceinline void ClearSlot(unsigned h) { slots[h] = 0; }
 };
 
+__forceinline void Advance(unsigned& v) { v = (v + 1) & 0xfff; }
+
 // FUNCTION: 00670e00
 int InboundQueue::FlushPackedMessages()
 {
@@ -111,18 +113,17 @@ int InboundQueue::FlushPackedMessages()
     for (unsigned h = head; h != tail && offset != total; ) {
         Fragment* f = slots[h];
         Mem_Move(bs.data + offset, f->data, (f->bits + 7) >> 3);
-        unsigned bits = (f->bits + 7) >> 3;
+        offset += (f->bits + 7) >> 3;
         f->queued = false;
         g_inFragPool.items[--g_inFragPool.count] = f;
         ClearSlot(head);
-        unsigned nh = (head + 1) & 0xfff; h = nh;
-        offset += bits;
-        head = nh;
+        Advance(head);
+        h = head;
     }
     {
-        LAZY_LOG(p, g_log1, 0, "netqueue");
+        LAZY_LOG(p, g_log1, 0, "inbound-fragment-queue");
         int level = p->cfg->level; if (p->level >= level)
-            Log_FormatMessage(p, "%s: packed message reassembled, head %d", owner->Name(), J_(head));
+            Log_FormatMessage(p, "%s: trailing edge moved to #%d", owner->Name(), J_(head)); // FILLER: see the header
     }
     unsigned classId = 0x80000000;
     bs.BeginRead();
@@ -131,25 +132,25 @@ int InboundQueue::FlushPackedMessages()
         MessageClass* cls = GetRegistry()->Find(classId);
         result = (int)cls;
         {
-            LAZY_LOG(p, g_log2, 0, "netqueue");
+            LAZY_LOG(p, g_log2, 0, "inbound-fragment-queue");
             int level = p->cfg->level; if (p->level >= level)
-                Log_FormatMessage(p, "%s: dispatching packed message %s (%d bytes)", owner->Name(), J_(cls->name), total);
+                Log_FormatMessage(p, "%s: read message '%s' of size %u", owner->Name(), J_(cls->name), total); // FILLER: see the header
         }
         result = cls->Dispatch(&bs, owner);
         if (result) {
-            LAZY_LOG(p, g_log3, 0, "netqueue");
+            LAZY_LOG(p, g_log3, 0, "inbound-fragment-queue");
             int level = p->cfg->level; if (p->level >= level)
-                Log_FormatMessage(p, "%s: packed message %s dispatched", owner->Name(), J_(cls->name));
+                Log_FormatMessage(p, "%s: removed pipe message '%s' inbound queue", owner->Name(), J_(cls->name)); // FILLER: see the header
         } else {
-            LAZY_LOG(p, g_log4, 3, "netqueue");
+            LAZY_LOG(p, g_log4, 3, "inbound-fragment-queue");
             int level = p->cfg->level; if (p->level >= level)
-                Log_FormatMessage(p, "%s: packed message %s failed", owner->Name(), J_(cls->name));
+                Log_FormatMessage(p, "%s: failed to build pipe message '%s' from stream", owner->Name(), J_(cls->name)); // FILLER: see the header
         }
         bs.EndRead();
     } else {
-        LAZY_LOG(p, g_log5, 3, "netqueue");
+        LAZY_LOG(p, g_log5, 3, "inbound-fragment-queue");
         int level = p->cfg->level; if (p->level >= level)
-            Log_FormatMessage(p, "%s: packed message has bad class", owner->Name());
+            Log_FormatMessage(p, "%s: failed to read message class identifier, message was too small", owner->Name());
     }
     }
     return result;
