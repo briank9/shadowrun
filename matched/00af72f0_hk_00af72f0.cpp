@@ -1,5 +1,6 @@
-// STATUS: 55.5% length exact, control flow and calls identical; left: which register holds the track (esi against edi/ecx), one extra spill slot (frame 0x38 against 0x34) and the strength-reduced form of the 16-byte copy loop
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// NAME: hkAgent1nMachine_UpdateTrack
 // DOES: [Physics] Rebuilds a track of collision agents: copies each entry into new memory sectors, runs the given fix-up function on it, and frees the old sectors.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;  // 0x195b754
@@ -38,7 +39,6 @@ struct hkThreadMemory {
         m_free_list[row].put(p);
     }
 };
-
 void hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
 template <class T> struct hkArray {
     T* m_data; int m_size; int m_capacityAndFlags;
@@ -56,18 +56,18 @@ template <class T> struct hkArray {
     }
     __forceinline void setSize(int n) { reserve(n); m_size = n; }
     __forceinline T* expandAt(int index, int numtoinsert) {
-        const int numtomove = m_size - index;
         const int newsize = numtoinsert + m_size;
-        reserve(newsize);
+        const int numtomove = m_size - index;
+        if (newsize > getCapacity()) reserve(newsize);
         copyBackwards(m_data + index + numtoinsert, m_data + index, numtomove);
         m_size = newsize;
         return m_data + index;
     }
 };
-
-
 struct hkpAgent1nMachineEntry { unsigned char m_streamCommand; unsigned char m_agentType; unsigned char m_numContactPoints; unsigned char m_size; int m_pad[3]; };
-struct Quad { int m[4]; };
+typedef unsigned int hkUint32;
+struct Elem { hkUint32 a, b, c, d; };
+__forceinline void hkMemCpy16(void* dst, const void* src, int n) { const Elem* s = (const Elem*)src; Elem* d = (Elem*)dst; for (int i = 0; i < n; ++i, ++s, ++d) { d->a = s->a; d->b = s->b; d->c = s->c; d->d = s->d; } }
 struct hkpAgent1nSector {
     enum { SECTOR_SIZE = 0x1b0, HEADER = 16 };
     int m_bytesAllocated;
@@ -89,43 +89,45 @@ void hkAgent1nMachine_UpdateTrack(hkpAgent1nTrack& track, const hkpAgentNmUpdate
     hkpAgent1nSector* in = track.m_sectors[0];
     hkpAgent1nMachineEntry* src = in->getBegin();
     hkpAgent1nMachineEntry* srcEnd = in->getEnd();
-    int nextIn = 1;
-    int nextOut = 0;
-    hkpAgent1nSector* spare = 0;
+    int nextIn = 1; int nextOut = 0; hkpAgent1nSector* spare = 0;
     hkpAgent1nSector* out = new hkpAgent1nSector;
-    hkpAgent1nMachineEntry* dst;
+    hkpAgent1nMachineEntry* dst = out->getBegin();
     for (;;) {
-        dst = out->getBegin();
-        int used; do {
-            { const int n = src->m_size >> 4; const Quad* s = (const Quad*)src; int* d = (int*)dst; for (int i = 0; i < n; i++) { d[0] = s[i].m[0]; d[1] = s[i].m[1]; d[2] = s[i].m[2]; d[3] = s[i].m[3]; d += 4; } }
-            src = addOffset(src, src->m_size);
-            hkpAgentNmUpdateInput in2 = input;
-            int offset = 16;
-            switch (dst->m_streamCommand) {
-            case 4: case 5: offset = 32;
-            case 2: case 3: case 6: dst = func(in2, dst, addOffset(dst, offset)); break;
-            case 1: dst = addOffset(dst, offset); break;
-            }
-            if (src == srcEnd) {
-                delete spare;
-                spare = in;
-                if (nextIn >= track.m_sectors.getSize()) goto done;
-                in = track.m_sectors[nextIn];
-                src = in->getBegin();
-                srcEnd = in->getEnd();
+        hkMemCpy16(dst, src, src->m_size >> 4);
+        src = addOffset(src, src->m_size);
+        {
+        hkpAgentNmUpdateInput in2 = input;
+        int offset = 16;
+        switch (dst->m_streamCommand) {
+        case 4: case 5: offset = 32;
+        case 2: case 3: case 6: dst = func(in2, dst, addOffset(dst, offset)); break;
+        case 1: dst = addOffset(dst, offset); break;
+        }
+        }
+        if (src == srcEnd) {
+            delete spare;
+            spare = in;
+            if (nextIn >= track.m_sectors.getSize()) goto done;
+            in = track.m_sectors[nextIn];
+            src = in->getBegin();
+            srcEnd = in->getEnd();
+            nextIn++;
+        }
+        int used = (char*)dst - (char*)out->getBegin();
+        if (used + src->m_size > 0x1a0) {
+            out->m_bytesAllocated = used;
+            if (nextOut >= nextIn) {
+                track.m_sectors.expandAt(nextIn, 1);
                 nextIn++;
             }
-            used = (char*)dst - out->m_data;
-        } while (used + src->m_size <= 0x1a0);
-        out->m_bytesAllocated = used;
-        if (nextOut >= nextIn) { track.m_sectors.expandAt(nextIn, 1); nextIn++; }
-        track.m_sectors[nextOut] = out;
-        nextOut++;
-        if (spare) { out = spare; spare = 0; }
-        else out = new hkpAgent1nSector;
+            track.m_sectors[nextOut++] = out;
+            if (spare) { out = spare; spare = 0; }
+            else out = new hkpAgent1nSector;
+            dst = out->getBegin();
+        }
     }
 done:
-    out->m_bytesAllocated = (char*)dst - out->m_data;
+    out->m_bytesAllocated = (char*)dst - (char*)out->getBegin();
     track.m_sectors.setSize(nextOut + 1);
     track.m_sectors[nextOut] = out;
     delete in;

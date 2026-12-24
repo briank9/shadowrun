@@ -1,25 +1,31 @@
-// STATUS: 87.2% length exact; left: x87 load order in the inverse rotation loop (only place)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef float hkReal;
-struct hkRotation;
-struct hkTransform;
-struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
-    hkVector4() {}
-    hkReal& operator()(int i) { return (&x)[i]; }
-    const hkReal& operator()(int i) const { return (&x)[i]; }
-    hkVector4(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    void setCross(const hkVector4& a, const hkVector4& b) { hkReal nx = a.y * b.z - a.z * b.y; hkReal ny = a.z * b.x - a.x * b.z; hkReal nz = a.x * b.y - a.y * b.x; set(nx, ny, nz, 0.0f); }
-    void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
-    void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    void setRotatedDir(const hkRotation& r, const hkVector4& d);
-    void setTransformedPos(const hkTransform& t, const hkVector4& p);
-    void setRotatedDir2(const hkTransform& t, const hkVector4& d);
+struct hkMatrix3; struct hkRotation; struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { hkReal nx = a.y * b.z - a.z * b.y; hkReal ny = a.z * b.x - a.x * b.z; hkReal nz = a.x * b.y - a.y * b.x; set(nx, ny, nz, 0.0f); }
+  __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  void setRotatedDir(const hkRotation& r, const hkVector4& d);
+  void setTransformedPos(const hkTransform& t, const hkVector4& p);
+  void setRotatedDir2(const hkTransform& t, const hkVector4& d);
 };
-struct hkRotation { hkVector4 c0, c1, c2; const hkReal& operator()(int r, int c) const { return (&c0)[c](r); } };
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkRotation : public hkMatrix3 { };
 struct hkTransform {
     hkRotation r;
     hkVector4 t;
@@ -27,7 +33,6 @@ struct hkTransform {
 };
 struct hkSweptTransform { int d; };
 void lerp2Ha(const hkSweptTransform& st, hkReal t, hkReal tAddOn, hkTransform& out);
-
 struct Motion {
     char pad0[0x40];
     hkSweptTransform swept;
@@ -58,19 +63,20 @@ struct Output {
     hkVector4 f0;
     hkVector4 p100;
 };
-
-__forceinline void setRotatedInverse(hkVector4& t, const hkRotation& r, const hkVector4& v) {
-    hkReal v1 = v(1); hkReal v0 = v(0); hkReal v2 = v(2);
-    t(0) = (r(0,0)*v0) + r(1,0)*v1 + r(2,0)*v2;
-    t(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
-    t(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
-    t(3) = 0;
+__forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(1,0)*v1 + r(2,0)*v2;
+  t(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+  t(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+  t(3) = 0;
 }
+#undef t
 __forceinline void rotateInversePoints(const hkRotation& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut) {
     hkRotation unaliased = t;
     int i = numVectors - 1;
     do {
-        setRotatedInverse(vectorsOut[i], unaliased, vectorsIn[i]);
+        vectorsOut[i]._setRotatedInverseDir(unaliased, vectorsIn[i]);
     } while (--i >= 0);
 }
 // FUNCTION: 00b11a30

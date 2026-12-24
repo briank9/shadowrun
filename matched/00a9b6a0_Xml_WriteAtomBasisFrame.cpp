@@ -1,12 +1,28 @@
-// STATUS: 54.3% (insn 97.6%, 12 differ) only the basisB setCross x87 schedule differs (y products order + 1 fxch, 4 bytes longer), shifting the rest; layout/calls match
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Upgrades a saved constraint that has a basis in each body: builds both rotation frames from the twist and plane axes and writes them, with the twist, cone and plane limits, as atoms of the new object.
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { (*this)(0) = v(0); (*this)(1) = v(1); (*this)(2) = v(2); (*this)(3) = v(3); }
+  hkReal& operator()(int i) { return (&x)[i]; }
+  const hkReal& operator()(int i) const { return (&x)[i]; }
+  void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { hkReal nx = a.y * b.z - a.z * b.y; hkReal ny = b(0) * a.z - a.x * b.z; hkReal nz = a.x * b.y - b(0) * a(1); set(nx, ny, nz, 0.0f); }
+};
+struct hkRotation {
+  hkVector4 col[3];
+  __forceinline void setCols(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2) { col[0] = c0; col[1] = c1; col[2] = c2; }
+};
+struct hkTransform { hkRotation rot; hkVector4 trans; };
 struct hkClassMember;
 struct hkClassEnum { int getValueOfName(const char* name, int* val) const; };      // 0xa511c0
 struct hkClass {
+  const hkClassEnum* getEnumByName(const char* name) const;                        // 0xa4c400
   int getNumMembers() const;                                                       // 0xa4c480
   const hkClassMember& getMember(int i) const;                                     // 0xa4c4a0
   int getObjectSize() const;                                                       // 0xa4c5a0
-  const hkClassEnum* getEnumByName(const char* name) const;                        // 0xa4c400
 };
 struct hkClassMember {
   const char* name; int pad[3]; short pad2; unsigned short offset;
@@ -14,19 +30,7 @@ struct hkClassMember {
   const hkClass& getStructClass() const;                                           // 0xa50040
 };
 struct hkVariant { void* obj; const hkClass* klass; hkVariant() {} };
-__declspec(align(16)) struct hkVector4 {
-  float x, y, z, w;
-  hkVector4() {}
-  hkVector4(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
-  hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
-  void setCross(const hkVector4& a, const hkVector4& b) {
-    x = a.y * b.z - a.z * b.y;
-    y = a.z * b.x - a.x * b.z;
-    z = a.x * b.y - a.y * b.x;
-    w = 0.0f;
-  }
-};
-struct hkRotation { hkVector4 a, b, c; };
+struct hkConstraintMotor;
 struct hkClassMemberAccessor {
   void* addr; const hkClassMember* m_member;
   hkClassMemberAccessor(hkVariant& v, const char* name);                          // 0xbd9080
@@ -35,14 +39,22 @@ struct hkClassMemberAccessor {
   hkClassMemberAccessor member(const char* name);                                  // 0xbd9220
   hkVariant object();                                                              // 0xbd92a0
   float& asReal(int i);                                                            // 0xbd9150
+  short& asInt16(int i);                                                           // 0xbd9170
+  char& asInt8(int i);                                                             // 0xbd91a0
   hkVector4& asVector4(int i);                                                     // 0xbd91b0
 };
 struct hkClassAccessor {
   hkVariant v;
   hkClassAccessor(const hkVariant& o);                                             // 0xbd9280
+  hkClassMemberAccessor member(const char* n) { return hkClassMemberAccessor(v.obj, v.klass, n); }
 };
-extern short g_atomsSize;               // 0x1161b30
-
+struct hkObjectUpdateTracker;
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
+extern short g_atomsSize;         // 0x1161b48
+extern short g_twistLimitType;   // 0x1161af4, initialised to -1
+extern short g_coneLimitType;     // 0x1161af8
+extern short g_angFrictionType;   // 0x1161afc
+extern short g_ballSocketType;    // 0x1161acc
 static __declspec(noinline) short getAtomsSize(hkClassMemberAccessor& a)
 {
   const hkClass* k = a.object().klass;
@@ -50,8 +62,6 @@ static __declspec(noinline) short getAtomsSize(hkClassMemberAccessor& a)
   unsigned short off = a.member(m.name).getClassMember().offset;
   return (short)(m.getStructClass().getObjectSize() + off);
 }
-
-extern short g_twistLimitType;   // 0x1161af4
 static __declspec(noinline) void Physics_WriteTwistLimitAttrs(hkVariant& v, char enabled, char twistAxis, char refAxis, float minAngle, float maxAngle, float tau)
 {
   if (g_twistLimitType == -1) {
@@ -60,15 +70,35 @@ static __declspec(noinline) void Physics_WriteTwistLimitAttrs(hkVariant& v, char
     t.getClassMember().getEnumType().getValueOfName("TYPE_TWIST_LIMIT", &val);
     g_twistLimitType = (short)val;
   }
-  { hkClassMemberAccessor l(v.obj, v.klass, "isEnabled"); *(char*)l.addr = enabled; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "twistAxis"); *(char*)l.addr = twistAxis; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "refAxis"); *(char*)l.addr = refAxis; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "minAngle"); l.asReal(0) = minAngle; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "maxAngle"); l.asReal(0) = maxAngle; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "angularLimitsTauFactor"); l.asReal(0) = tau; }
+  {
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.asInt16(0) = g_twistLimitType;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "isEnabled");
+    l.asInt8(0) = enabled;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "twistAxis");
+    l.asInt8(0) = twistAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "refAxis");
+    l.asInt8(0) = refAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "minAngle");
+    l.asReal(0) = minAngle;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "maxAngle");
+    l.asReal(0) = maxAngle;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "angularLimitsTauFactor");
+    l.asReal(0) = tau;
+  }
 }
-
-extern short g_coneLimitType;
 static __declspec(noinline) void Physics_WriteConeLimitAttrs(hkVariant& v, char enabled, char twistAxis, char refAxis, char mode, float minAngle, float maxAngle, float tau)
 {
   if (g_coneLimitType == -1) {
@@ -77,45 +107,43 @@ static __declspec(noinline) void Physics_WriteConeLimitAttrs(hkVariant& v, char 
     t.getClassMember().getEnumType().getValueOfName("TYPE_CONE_LIMIT", &val);
     g_coneLimitType = (short)val;
   }
-  { hkClassMemberAccessor l(v.obj, v.klass, "isEnabled"); *(char*)l.addr = enabled; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "twistAxis"); *(char*)l.addr = twistAxis; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "refAxis"); *(char*)l.addr = refAxis; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "angleMeasurementMode"); *(char*)l.addr = mode; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "minAngle"); l.asReal(0) = minAngle; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "maxAngle"); l.asReal(0) = maxAngle; }
-  { hkClassMemberAccessor l(v.obj, v.klass, "angularLimitsTauFactor"); l.asReal(0) = tau; }
+  {
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.asInt16(0) = g_coneLimitType;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "isEnabled");
+    l.asInt8(0) = enabled;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "twistAxisInA");
+    l.asInt8(0) = twistAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "refAxisInB");
+    l.asInt8(0) = refAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "angleMeasurementMode");
+    l.asInt8(0) = mode;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "minAngle");
+    l.asReal(0) = minAngle;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "maxAngle");
+    l.asReal(0) = maxAngle;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "angularLimitsTauFactor");
+    l.asReal(0) = tau;
+  }
 }
-
 void Serialize_WriteRotationsAction(hkVariant& v, const hkRotation& a, const hkRotation& b);  // 0xa99ce0
-
-inline hkVariant GetMemberObject(const hkVariant& v, const char* name) {
-  hkClassMemberAccessor member(v.obj, v.klass, name);
-  return member.object();
-}
-
-__forceinline void GetBasis(hkClassAccessor& old, const char* name, hkRotation& r)
-{
-  hkVariant basis = GetMemberObject(old.v, name);
-  hkVector4 twist, plane, cross;
-  { hkClassMemberAccessor m(basis.obj, basis.klass, "twistAxis"); twist = m.asVector4(0); }
-  { hkClassMemberAccessor m(basis.obj, basis.klass, "planeAxis"); plane = m.asVector4(0); }
-  cross.setCross(twist, plane);
-  r.a = twist;
-  r.b = plane;
-  r.c = cross;
-}
-
-inline void GetEnumValue(const hkClass* k, const char* enumName, const char* valueName, int* val)
-{
-  k->getEnumByName(enumName)->getValueOfName(valueName, val);
-}
-
-inline void GetMemberEnumValue(const hkVariant& v, const char* member, const char* enumName, const char* valueName, int* val)
-{
-  hkClassMemberAccessor m(v.obj, v.klass, member);
-  GetEnumValue(m.object().klass, enumName, valueName, val);
-}
-
+inline hkClassMemberAccessor memberOf(const hkVariant& v, const char* n) { return hkClassMemberAccessor(v.obj, v.klass, n); }
+inline const hkClass* classOf(const hkVariant& v) { return v.klass; }
+inline void enumValue(const hkClass* k, const char* e, const char* n, int* val) { k->getEnumByName(e)->getValueOfName(n, val); }
 // FUNCTION: 00a9b6a0
 void Xml_WriteAtomBasisFrame(hkVariant& oldObj, hkVariant& newObj)
 {
@@ -123,37 +151,49 @@ void Xml_WriteAtomBasisFrame(hkVariant& oldObj, hkVariant& newObj)
   hkClassAccessor old(oldObj);
   if (g_atomsSize == -1)
     g_atomsSize = getAtomsSize(atoms);
-
-  hkRotation rotA, rotB;
-  GetBasis(old, "basisA", rotA);
-  GetBasis(old, "basisB", rotB);
-  Serialize_WriteRotationsAction(atoms.member("rotations").object(), rotA, rotB);
-
-  int twistAxis, planeAxis;
-  GetEnumValue(atoms.object().klass, "Axis", "AXIS_TWIST", &twistAxis);
-  GetEnumValue(atoms.object().klass, "Axis", "AXIS_PLANES", &planeAxis);
   {
-  int aligned, perpendicular;
-  GetMemberEnumValue(atoms.object(), "coneLimit", "MeasurementMode", "ZERO_WHEN_VECTORS_ALIGNED", &aligned);
-  GetMemberEnumValue(atoms.object(), "coneLimit", "MeasurementMode", "ZERO_WHEN_VECTORS_PERPENDICULAR", &perpendicular);
+    hkVector4 twist, plane, cross;
+    hkRotation a, b;
+    {
+      hkVariant basis = old.member("basisA").object();
+      twist = memberOf(basis, "twistAxis").asVector4(0);
+      plane = memberOf(basis, "planeAxis").asVector4(0);
+      cross.setCross(twist, plane);
+      a.setCols(twist, plane, cross);
+    }
+    {
+      hkVariant basis = old.member("basisB").object();
+      twist = memberOf(basis, "twistAxis").asVector4(0);
+      plane = memberOf(basis, "planeAxis").asVector4(0);
+      cross.setCross(twist, plane);
+      b.setCols(twist, plane, cross);
+    }
+    Serialize_WriteRotationsAction(atoms.member("rotations").object(), a, b);
+  }
   {
-    hkClassMemberAccessor tau(old.v.obj, old.v.klass, "angularLimitsTauFactor");
-    hkClassMemberAccessor maxAngle(old.v.obj, old.v.klass, "twistMaxAngle");
-    hkClassMemberAccessor minAngle(old.v.obj, old.v.klass, "twistMinAngle");
-    Physics_WriteTwistLimitAttrs(atoms.member("twistLimit").object(), 1, (char)twistAxis, (char)planeAxis,
+  int twistAxis, planeAxis, aligned, perpendicular;
+  enumValue(atoms.object().klass, "Axis", "AXIS_TWIST", &twistAxis);
+  enumValue(atoms.object().klass, "Axis", "AXIS_PLANES", &planeAxis);
+  enumValue(memberOf(atoms.object(), "coneLimit").object().klass, "MeasurementMode", "ZERO_WHEN_VECTORS_ALIGNED", &aligned);
+  enumValue(memberOf(atoms.object(), "coneLimit").object().klass, "MeasurementMode", "ZERO_WHEN_VECTORS_PERPENDICULAR", &perpendicular);
+  {
+    hkClassMemberAccessor tau = old.member("angularLimitsTauFactor");
+    hkClassMemberAccessor maxAngle = old.member("twistMaxAngle");
+    hkClassMemberAccessor minAngle = old.member("twistMinAngle");
+    Physics_WriteTwistLimitAttrs(atoms.member("twistLimit").object(), 1, twistAxis, planeAxis,
                                  minAngle.asReal(0), maxAngle.asReal(0), tau.asReal(0));
   }
   {
-    hkClassMemberAccessor tau(old.v.obj, old.v.klass, "angularLimitsTauFactor");
-    hkClassMemberAccessor coneMin(old.v.obj, old.v.klass, "coneMinAngle");
-    Physics_WriteConeLimitAttrs(atoms.member("coneLimit").object(), 1, (char)twistAxis, (char)twistAxis, (char)aligned,
-                                -100.0f, coneMin.asReal(0), tau.asReal(0));
+    hkClassMemberAccessor tau = old.member("angularLimitsTauFactor");
+    hkClassMemberAccessor maxAngle = old.member("coneMinAngle");
+    Physics_WriteConeLimitAttrs(atoms.member("coneLimit").object(), 1, twistAxis, twistAxis, aligned,
+                                -100.0f, maxAngle.asReal(0), tau.asReal(0));
   }
   {
-    hkClassMemberAccessor tau(old.v.obj, old.v.klass, "angularLimitsTauFactor");
-    hkClassMemberAccessor maxAngle(old.v.obj, old.v.klass, "planeMaxAngle");
-    hkClassMemberAccessor minAngle(old.v.obj, old.v.klass, "planeMinAngle");
-    Physics_WriteConeLimitAttrs(atoms.member("planesLimit").object(), 1, (char)twistAxis, (char)planeAxis, (char)perpendicular,
+    hkClassMemberAccessor tau = old.member("angularLimitsTauFactor");
+    hkClassMemberAccessor maxAngle = old.member("planeMaxAngle");
+    hkClassMemberAccessor minAngle = old.member("planeMinAngle");
+    Physics_WriteConeLimitAttrs(atoms.member("planesLimit").object(), 1, twistAxis, planeAxis, perpendicular,
                                 minAngle.asReal(0), maxAngle.asReal(0), tau.asReal(0));
   }
   }
