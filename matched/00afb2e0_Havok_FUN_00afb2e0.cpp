@@ -1,4 +1,4 @@
-// STATUS: 25.9% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): structure, frame size and vector slots match (insn ~82%); x87 operand/register choices, 0x20/0x2c scalar slot swap (loop e/bit, swap temps) differ
+// STATUS: 26.4% hkCollideCapsuleUtilCapsVsTri (Havok 4.5): structure, frame size and vector slots match; x87 operand/register choices, 0x20/0x2c scalar slot swap (loop e/bit, swap temps) differ
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline float Pad(float a) { float q = a; return q; }
@@ -199,7 +199,7 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, float capsARadi
                             points[1].m_position.setAddMul4(capsAPoints[i], normal, d);
                         } else {
                             points[1].m_separatingNormal.setNeg4(normal);
-                            float d = J_(-triBRadius - dots[i].w);
+                            float d = -triBRadius - dots[i].w;
                             points[1].m_position.setAddMul4(capsAPoints[i], normal, d);
                         }
                         points[1].setDistance(dist);
@@ -273,15 +273,14 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, float capsARadi
         goto EDGES;
     }
 
-    while (pointIdx < 2) {
+    for (; pointIdx < 2; pointIdx++, points++) {
         if ((inside[pointIdx] & 0xe) == 0xe) {
+            
             if (inside[pointIdx] & 1) {
                 float d = -triBRadius - dots[pointIdx].w;
                 points[0].m_position.setAddMul4(capsAPoints[pointIdx], normal, d);
                 points[0].m_separatingNormal.setNeg4(normal);
                 points[0].setDistance(-dots[pointIdx].w - radiusSum);
-                points++;
-                pointIdx++;
                 continue;
             } else {
                 float d = triBRadius - dots[pointIdx].w;
@@ -289,28 +288,18 @@ void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, float capsARadi
                 points[0].m_separatingNormal.assign(normal);
                 points[0].setDistance(dots[pointIdx].w - radiusSum);
             }
-            points++;
-            pointIdx++;
             continue;
         }
 EDGES:
         {
-            int bit = 8;
-            for (int e = 0; e < 3; e++, bit >>= 1) {
-                int m;
-                if (!edgesOnly) {
-                    m = inside[pointIdx] & bit;
-                } else {
-                    m = bit & inside[1] & inside[0];
-                }
-                if (m == 0) {
+            int bit = 8; for (int e = 0; e < 3; e++, bit >>= 1) {
+                int m; if (!edgesOnly) m = inside[pointIdx] & bit; else m = bit & inside[1] & inside[0]; if (m == 0) {
                     const hkVector4& B = triVertices[vertexToEdgeLut[e + 2]];
                     hkVector4 dB; dB.setSub4(triVertices[vertexToEdgeLut[e]], B);
                     
                     int r = closestLineSegLineSeg(capsAPoints[0], dA, B, dB, result);
                     float maxD = radiusSum + points[0].getDistance();
-                    float maxD2 = maxD * maxD;
-                    if (maxD2 > result.m_distanceSquared) {
+                    float maxD2 = maxD * maxD; if (maxD2 > result.m_distanceSquared) {
                         if (r & (1 << pointIdx)) {
                             if (!edgesOnly) {
                                 continue;
@@ -346,7 +335,5 @@ EDGES:
         if (edgesOnly) {
             return;
         }
-        points++;
-        pointIdx++;
     }
 }

@@ -1,0 +1,1 @@
+00b2eb10	36.8	1500	361	/O2 /Gy	unchanged: a plain hkVector4 rewrite lowers the row difference (258 to 222 rows) but scores 10; the first loop keeps the vertex index, not the planes and entries arrays, in callee-saved registers and moves every later offset; RTM scores the same

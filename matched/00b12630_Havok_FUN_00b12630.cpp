@@ -1,4 +1,4 @@
-// STATUS: 50.2% x87 operand order in cp/velocity/refinement math, stack slot assignment, register choice; 31 bytes short
+// STATUS: 50.9% x87 operand order in cp/velocity/refinement math, stack slot assignment, register choice; 18 bytes short; reading both motion states of the bodies again into two locals before the shape gives the exact length and the original stack allocator code, but a lower score until the x87 order in front of it is right
 // FLAGS: /O2 /Gy /GS-
 // Havok predictive GSK agent: TOI search between two convex bodies (secant iterations on the distance, then a
 // conservative-advancement refinement through FUN_00b12170) and addToi on the contact manager. x87 code.
@@ -406,8 +406,9 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             hkSphere* buf = (hkSphere*)hkThreadMemory::getInstance().allocateStack(ns * sizeof(hkSphere));
             mo.pts = buf;
             sh->getCollisionSpheres(buf);
-            hkReal qA = mo.angA.w * mo.angA.w * mo.mA->objectRadius;
-            mo.f18 = mo.angB.w * mo.angB.w * mo.mB->objectRadius + qA;
+            hkReal qB = mo.mB->objectRadius * mo.angB.w * mo.angB.w;
+            hkReal qA = mo.mA->objectRadius * mo.angA.w * mo.angA.w;
+            mo.f18 = qA + qB;
             mo.f1c = 1.0f / (mo.f18 + 1.1920928955078125e-07);
             mo.normalB.setRotatedInverseDir(transB, cp.normal);
             mo.vertB.x = gsk->vertsB[0].x;

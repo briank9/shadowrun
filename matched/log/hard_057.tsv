@@ -1,0 +1,1 @@
+00a3d7a0	97.3	1500	385	/O2 /Gy /GS-	new file, natural Havok form; exact length and frame; only the operand order of 41 x87 rows in the inlined rotations is left; timers need inline asm rdtsc (barrier intrinsics add 0x20 to the frame)
