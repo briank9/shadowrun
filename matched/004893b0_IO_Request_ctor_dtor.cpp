@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Removes a file request.
+// NAME: IO::Request::~Request
 extern "C" {
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

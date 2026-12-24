@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Works out the checksum of a data block together with a table of checksums.
+// NAME: ResourcePackage_HashWithTable
 #include <malloc.h>
 #include <string.h>
 

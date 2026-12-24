@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes an array of shared texts large enough for a given place.
+// NAME: SharedStringArray_GrowTo_0048ed20
 // FUNCTION: 0x0048ed20
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

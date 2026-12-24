@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Registers the classes FasaAnim::ChannelData, Rig, CachableAnim and RedirectionTable.
+// NAME: FasaAnim_RegisterClasses
 extern int g_StaticRefCount;
 void Fn_4715a0(void);
 void Fn_47cc60(void);

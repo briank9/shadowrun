@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 004778d0
+// DOES: [Core] Sets the number of entries in a list of named items.
+// NAME: NamedList_SetCount_00493ce0
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };

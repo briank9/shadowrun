@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a resource name and three numbers as an entry of kind 0x68 to the binary log.
+// NAME: BinaryLog_WriteResource68
 struct LogConfig {
     char pad[9];
     bool a, b, c;

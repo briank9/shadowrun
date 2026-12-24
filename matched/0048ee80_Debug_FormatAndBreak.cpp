@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds an error text to the list of collected errors.
+// NAME: ErrorList::Add
 struct AllocDesc;
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

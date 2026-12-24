@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Creates a global stream in memory with room for 16 MB.
+// NAME: ResourceBuffer_Create
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes values to a stream with their bytes in reverse order.
+// NAME: IO::Stream::WriteSwapped
 struct Stream {
     virtual void s0();
     virtual void s1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Ends the connection to the version control program Source Depot.
+// NAME: SourceDepot_Disconnect
 // Havok: releases two global interface pointers (stdcall virtual slots 8 then 2 on the first, slot 2 on the second).
 // FUNCTION: 0048b440
 struct IRelA {

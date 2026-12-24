@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Lists the files, and if wanted the subfolders, that fit a pattern like "*.blog".
+// NAME: FolderListing::FolderListing
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

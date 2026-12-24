@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates a copy of a stream in memory with its content.
+// NAME: IO::DynamicStream::DynamicStream_Copy
 // IO::DynamicStream copy constructor: Stream base copy (size), allocate cap bytes from the global heap
 // (throws bad_alloc), copy the data and keep the read/write position.
 namespace std {

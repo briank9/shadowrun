@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Removes an error report about wrong parameters and frees its memory when asked to.
+// NAME: Connect::ParamErrorBase::DeletingDestructor
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 

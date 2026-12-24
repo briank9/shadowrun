@@ -1,5 +1,7 @@
 // STATUS: MATCH (capacity stored through a reference: int& cr = capacity; cr = n;)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Makes an array of 4-byte values smaller and gives back the memory that is no longer needed.
+// NAME: DwordArray_Shrink_00483b90
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

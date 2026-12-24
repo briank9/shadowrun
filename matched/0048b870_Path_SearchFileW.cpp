@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Replaces the path of a file by the place where Windows finds it.
+// NAME: IO::File::SearchPath
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) unsigned long __stdcall SearchPathW(const wchar_t*, const wchar_t*, const wchar_t*,

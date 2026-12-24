@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes data to a stream in memory.
+// NAME: IO::DynamicStream::Write
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 struct DynamicStream {
     virtual void v0();

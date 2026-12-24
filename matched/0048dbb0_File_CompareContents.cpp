@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Returns whether two files have the same content.
+// NAME: File_IsSameContent
 #include <string.h>
 #pragma intrinsic(memcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

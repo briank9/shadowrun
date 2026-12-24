@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Takes a free block from a memory page.
+// NAME: HeapPage::AllocSlot
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dst, long xchg, long cmp);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long* dst, long val);
 

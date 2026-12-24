@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates an empty resource package.
+// NAME: ResourcePackage_Construct
 // Constructor: member sub-objects (EH states 0..5 at +0xb0,+0xb4,+0x118,+0x120,+0x128,+0x130), a std::map-style
 // tree at +0x138 (_Init inline, _Buynode out of line), then the body (CS init, magic 'rsr1'/'erab', memset).
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);

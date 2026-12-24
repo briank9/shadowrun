@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the data of a resource at once and gives it to the resource object.
+// NAME: ResourcePackage_LoadNow
 struct Parent {
     int pad_0[6];
     int v18;

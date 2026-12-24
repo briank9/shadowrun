@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a text with two-byte characters to a stream.
+// NAME: Stream_WriteWideString_004904b0
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 
 struct Archive {

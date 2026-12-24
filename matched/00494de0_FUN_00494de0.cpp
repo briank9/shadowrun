@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 // STATUS: MATCH
+// DOES: [Data] Sets the value of a setting from a text with one-byte characters.
+// NAME: ConfigEntry::SetTextUtf8
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

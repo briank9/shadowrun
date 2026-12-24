@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates a stream in memory that grows when needed.
+// NAME: IO::DynamicStream::DynamicStream
 // IO::DynamicStream::DynamicStream(unsigned n): growable memory stream, initial capacity max(n, 0x80) bytes from the
 // stream heap (throws bad_alloc); Stream base dtor (out of line) is EH state 0.
 namespace std {

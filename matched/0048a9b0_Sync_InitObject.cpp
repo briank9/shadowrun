@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Creates the memory manager of the game with its sixteen block sizes.
+// NAME: Heap::Heap
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" void* __cdecl memset(void*, int, unsigned int);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Queue_ContainsEntry: deque<Obj*> member at +0x1c; RefPtr temp per element (template 0049a220).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Returns whether a queue contains a file request.
+// NAME: RequestDeque_Contains
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

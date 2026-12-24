@@ -1,5 +1,6 @@
 // FUNCTION: 0x0048b300
-// NAME: IO::File::vf06
+// DOES: [Files] Reads data from a file.
+// NAME: IO::File::Read
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef unsigned long DWORD;

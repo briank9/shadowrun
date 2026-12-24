@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Deletes a given setting from its section.
+// NAME: ConfigPage::RemoveEntry
 // Mgr::Foo(Obj* o): index lookup in sub-table at +8 (with &o->x), zero the slot, close and free o if non-null, set flag byte.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

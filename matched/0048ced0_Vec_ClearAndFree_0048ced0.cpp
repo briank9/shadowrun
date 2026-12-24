@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees an array of lists of text pairs.
+// NAME: TextPairLists_Free_0048ced0
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*);
 

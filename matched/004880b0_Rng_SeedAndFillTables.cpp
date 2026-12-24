@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Math] Fills the table of the random number generator from a start number.
+// NAME: Random_Seed
 #include <stdlib.h>
 #include <time.h>
 

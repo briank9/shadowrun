@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a reference to the object at a place of the global object table.
+// NAME: HandleRef_FromIndex
 // FILLER: _ReadWriteBarrier() emits no code; the test on r is a no-code knob that keeps the result in its register.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

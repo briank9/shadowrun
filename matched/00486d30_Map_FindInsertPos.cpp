@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mq16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted tree with 64-bit keys, trying a suggested place first.
+// NAME: Tree64_InsertHint_00486d30
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

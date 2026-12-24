@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Closes a resource package and takes it off the list of open packages.
+// NAME: IO::ResourceManager::RemovePackage
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(unsigned long dwTlsIndex);
 extern unsigned long g_cbTls;
 extern int g_heap;

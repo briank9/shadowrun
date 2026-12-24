@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00482e30
+// DOES: [Loading] Frees a list of package names and, when asked to, the object itself.
+// NAME: PackageBlockList_DeletingDestructor
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 struct Entry { int fields[4]; };

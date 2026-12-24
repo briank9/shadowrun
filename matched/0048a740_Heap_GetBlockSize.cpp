@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Returns the size of a memory block and reports damaged memory.
+// NAME: Heap::GetBlockSize
 extern "C" void __cdecl __debugbreak();
 int Report(const wchar_t*, ...);
 struct Page {

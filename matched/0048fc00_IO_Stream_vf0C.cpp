@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads one line of text from a stream.
+// NAME: IO::Stream::ReadLine
 typedef unsigned int size_t;
 extern "C" __declspec(dllimport) int __cdecl mbstowcs_s(size_t* conv, wchar_t* dst, size_t n, const char* src, size_t cnt);
 struct Stream {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (game WS-vector Reserve; real size 251, TSV 242; n's address taken keeps it in the arg slot)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets room for more shared texts in an array.
+// NAME: SharedStringArray_Reserve_0048c170
 #include <new>
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

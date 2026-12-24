@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Removes a section of a settings file with all its entries.
+// NAME: ConfigPage::~ConfigPage
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void __stdcall Free(void*, void*) throw();
 extern void* g_heap;

@@ -1,6 +1,8 @@
 // STATUS: MATCH (goto_fail_tmp_new)
 // FUNCTION: 0x0048d0b0
 // FLAGS: /O2 /EHs-c-
+// DOES: [Files] Connects to the version control program Source Depot.
+// NAME: SourceDepot_Connect
 struct IUnk {
     virtual void v0();
     virtual unsigned long __stdcall AddRef();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Forgets all collected answers of Source Depot.
+// NAME: IO::ClientUser::Clear
 template<class T>
 struct Channel {
   T* data;

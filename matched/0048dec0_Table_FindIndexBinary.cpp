@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Turns the class number of a saved object into the number that fits this version of the game.
+// NAME: ClassKey_FromVersion
 struct Table {
   char pad_0[8];
   unsigned id;

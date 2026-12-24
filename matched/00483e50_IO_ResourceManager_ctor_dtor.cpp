@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Closes all resource packages and removes their manager.
+// NAME: IO::ResourceManager::~ResourceManager
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

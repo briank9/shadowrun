@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Test thread that writes many entries through the background writer.
+// NAME: SpoolerTestThread::Run
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 unsigned __int64 w_QueryPerformanceCounter();
 double Math_ScaleInt64ToFloat(unsigned __int64* t);

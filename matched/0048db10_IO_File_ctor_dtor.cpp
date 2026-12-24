@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Creates a file object and opens the file.
+// NAME: IO::File::File_Open
 namespace IO {
 struct Stream {
     virtual ~Stream();

@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 0048b620
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Creates a copy of a path in small letters.
+// NAME: GlobalPath_CreateLower
 #include <new>
 extern void* g_heap;
 extern void* __stdcall allocate(unsigned, void*);

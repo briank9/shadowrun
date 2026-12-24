@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Takes one user away from a file request and deletes it after the last one.
+// NAME: IO::Request::Release
 struct Object {
     virtual void v0();
     virtual void release();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Adds a resource with its data to a package.
+// NAME: ResourcePackage_AddResource
 struct Block {
     char pad[0x30];
     int tag;

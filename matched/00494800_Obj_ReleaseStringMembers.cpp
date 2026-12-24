@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Removes a setting.
+// NAME: ConfigEntry::~ConfigEntry
 // Non-virtual dtor of {int; WS; WS; Owned<T>}: empty body, members destroyed in reverse (EH states 1,0 = the WSs).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

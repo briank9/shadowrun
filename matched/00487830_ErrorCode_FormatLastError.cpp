@@ -1,4 +1,6 @@
 // STATUS: MATCH (also with tools/match/ltcg.py; Format/App_TerminateSelf are defined here (noinline) so the compiler knows &s does not escape and keeps s.p in esi across the call)
+// DOES: [Core] Shows an error code together with the Windows error and ends the game.
+// NAME: Crypto_FailAndExit
 // ErrorCode_FormatLastError: formats "<code> <GetLastError()>" into a refcounted wide string and terminates with it.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

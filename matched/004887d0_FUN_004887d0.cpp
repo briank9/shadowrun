@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Reads a curve at a value from -1 to 1; negative values give the mirrored result.
+// NAME: Curve_EvaluateMirrored
 #include <math.h>
 #pragma intrinsic(fabs)
 extern const float g_eps;      // 0x00f1e3fc = 0.0001f

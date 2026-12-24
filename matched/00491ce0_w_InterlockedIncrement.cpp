@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the name of the current file of a folder listing.
+// NAME: FolderListing::CurrentFile
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 

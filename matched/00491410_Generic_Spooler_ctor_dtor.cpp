@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Writes the remaining data and removes the background writer.
+// NAME: Generic::Spooler::~Spooler
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

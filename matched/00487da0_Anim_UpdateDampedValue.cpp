@@ -1,4 +1,6 @@
 // STATUS: MATCH (hoisted local s = g_timeScale and t = total before delta = delta * s; total = t + delta)
+// DOES: [Core] Moves a clock on by the time since the last frame, within limits and at the speed of the game.
+// NAME: FrameClock_Update
 extern double getTime();
 extern void queryFrequency();
 extern double g_timeScale;

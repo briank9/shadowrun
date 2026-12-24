@@ -1,5 +1,7 @@
 // STATUS: MATCH (game WSPair-vector Reserve, copy of 0048c170)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets room for more pairs of shared texts in an array.
+// NAME: TextPairArray_Reserve_0048cac0
 #include <new>
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

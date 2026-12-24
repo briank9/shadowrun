@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Opens a file; when it is write-protected, asks whether to check it out or make it writable.
+// NAME: IO::File::Open
 typedef unsigned long DWORD;
 typedef void* HANDLE;
 extern "C" {

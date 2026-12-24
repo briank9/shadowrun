@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Holder::Find: deque<Obj*> at +0x1c, RefPtr temp per element, erases dead entries (sister of 00492e50).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Returns whether a queue contains a file request and drops dead ones on the way.
+// NAME: RequestDeque_ContainsAndClean
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

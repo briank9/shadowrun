@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Sets the date and time of the last change of a file.
+// NAME: File_SetWriteTime
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 typedef void* HANDLE;
 struct FILETIME { unsigned long lo; unsigned long hi; };

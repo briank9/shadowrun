@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Hands data to the background writer and begins a new page when the current one is full.
+// NAME: Generic::Spooler::Write
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

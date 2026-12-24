@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a section of a settings file with its name and all entries.
+// NAME: ConfigPage::Write
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 extern "C" __declspec(dllimport) int __cdecl wcstombs_s(unsigned*, char*, unsigned, const wchar_t*, unsigned);
 

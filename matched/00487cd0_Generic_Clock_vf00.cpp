@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes a clock and frees its memory when asked to.
+// NAME: Generic::Clock::DeletingDestructor
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 

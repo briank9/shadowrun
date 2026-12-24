@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes the registration data of a class and frees its memory when asked to.
+// NAME: Connect::ClassData::DeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();

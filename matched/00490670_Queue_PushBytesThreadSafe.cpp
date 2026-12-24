@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Adds data to a page of the background writer; tells when the page is full or closed.
+// NAME: SpoolerPage::Append
 // FILLER: J_ and the equal-armed barrier branch at the top of the Leave loop emit no code; they only keep old and current apart and place the copy of the counter after the push.
 // FUNCTION: 00490670
 extern "C" void _ReadWriteBarrier();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Returns whether a file exists; a part of the path in braces is ignored.
+// NAME: File_Exists_0048bb00
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern int g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();

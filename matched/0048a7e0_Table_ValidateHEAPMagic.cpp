@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy
+// DOES: [Memory] Checks whether the blocks of a memory page are undamaged.
+// NAME: HeapPage::Validate
 struct Slot { unsigned short a; unsigned short b; };
 
 struct Table {

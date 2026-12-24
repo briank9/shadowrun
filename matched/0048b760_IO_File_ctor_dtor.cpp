@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Creates a file object that has no open file yet.
+// NAME: IO::File::File
 namespace IO {
 struct WString {
     wchar_t* value;

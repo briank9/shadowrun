@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Creates a background writer: a thread that writes log data to a file.
+// NAME: Generic::Spooler::Spooler
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Takes the first entry out of a linked list and returns its value.
+// NAME: List_PopFront_00490f60
 void __stdcall Mem_FreeOrRelease_00490f60(void* p, void* heap);
 extern void* g_00490f60_heap;
 struct Node_00490f60 {

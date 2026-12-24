@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees an array of 12-byte records with shared texts.
+// NAME: MessageArray_Free_0048cc00
 extern void* g_heap;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

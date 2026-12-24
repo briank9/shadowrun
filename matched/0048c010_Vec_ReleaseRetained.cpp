@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees an array of shared texts.
+// NAME: SharedStringArray_Free_0048c010
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*) throw();
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();

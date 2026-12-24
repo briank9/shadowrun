@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Asks a package for a resource, protected against other threads.
+// NAME: ResourcePackage_Request
 struct CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);

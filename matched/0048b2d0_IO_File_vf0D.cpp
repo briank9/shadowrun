@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Closes a file.
+// NAME: IO::File::Close
 // IO::File::vf0D: close the file handle (IAT CloseHandle) if set, clear the flag byte, then release the buffer member if it has one.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);   // [0x198b244]
 

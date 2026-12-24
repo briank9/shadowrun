@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates the manager of the resource packages.
+// NAME: IO::ResourceManager::ResourceManager
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0

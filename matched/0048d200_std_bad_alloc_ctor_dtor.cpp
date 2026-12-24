@@ -1,5 +1,7 @@
 // STATUS: MATCH (Vec<Vec16>::Reserve; real size 301, TSV 298; nd copied to a loop local)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets room for more lists of text pairs in an array.
+// NAME: TextPairLists_Reserve_0048d200
 #include <new>
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

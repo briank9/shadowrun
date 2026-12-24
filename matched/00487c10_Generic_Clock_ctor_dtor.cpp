@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes a clock and takes it out of the clock that it depends on.
+// NAME: Generic::Clock::~Clock
 extern char g_Generic_Clock_vftable[];
 
 namespace Generic {

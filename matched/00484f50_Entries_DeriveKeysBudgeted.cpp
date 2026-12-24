@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Works out the checksums of all loaded blocks of a package, but does not use the results.
+// NAME: ResourcePackage_HashLoadedBlocks
 struct Entry { volatile unsigned flags; char rest[0x28 - 4]; };
 struct Result { int words[8]; };
 extern void Derive(unsigned, unsigned, Result *);

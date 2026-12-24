@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Returns whether a queue has no living file request left; dead ones at the front are dropped.
+// NAME: RequestDeque_IsEmpty
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

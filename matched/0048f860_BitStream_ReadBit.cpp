@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a single bit from a stream.
+// NAME: IO::Stream::ReadBit
 struct BitStream {
     virtual void v0(); virtual void v1();
     virtual int available();

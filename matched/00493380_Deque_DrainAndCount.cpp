@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Counts the file requests of a queue that still exist and drops the dead ones.
+// NAME: RequestDeque_CountAndClean
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

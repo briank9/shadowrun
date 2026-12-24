@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Opens a resource by its name and searches all packages, the newest first.
+// NAME: IO::Resource::Resource_FromName
 // IO::Resource ctor: look the hashed path up in every resource manager, last one first.
 // Count() accessor in the loop start gives `add eax,-1; cmp; jl`; Key's user copy ctor orders the state-0 store;
 // the two Tn joins are no-code register-rotation knobs.

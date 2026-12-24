@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes data to a file.
+// NAME: IO::File::Write
 extern "C" {
 __declspec(dllimport) unsigned __stdcall SetFilePointer(void*, long, long*, unsigned);
 __declspec(dllimport) int __stdcall WriteFile(void*, const void*, unsigned, unsigned*, void*);

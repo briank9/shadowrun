@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Opens a resource by its name in one given package.
+// NAME: IO::Resource::Resource_FromPackage
 // IO::Resource ctor for a given manager (sister of 00489e20, which searches all managers).
 // The 64-bit key passed as one joined value plus the ref-form f18 store are no-code register-rotation knobs.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

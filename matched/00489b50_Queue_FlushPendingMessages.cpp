@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes the list of open resource packages to the log.
+// NAME: ResourceLog_WritePackages
 struct LogObj {
     char pad_0[9];
     bool f9;

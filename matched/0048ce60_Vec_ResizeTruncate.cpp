@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes lists of text pairs from the end of an array.
+// NAME: TextPairLists_Shrink_0048ce60
 struct Elem16 {
   void Release();
 };

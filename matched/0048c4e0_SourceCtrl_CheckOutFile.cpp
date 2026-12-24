@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Checks a file out from the version control program SourceSafe.
+// NAME: SourceSafe_CheckOutFile
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) int __stdcall SetFileAttributesA(const char* name, unsigned long attr);
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void* hwnd, const char* text, const char* caption, unsigned type);

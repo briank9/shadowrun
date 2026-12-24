@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Changes the text of a setting and marks the settings file as changed.
+// NAME: ConfigEntry::SetText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_heap;

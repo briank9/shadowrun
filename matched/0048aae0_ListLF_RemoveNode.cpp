@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Takes a memory page out of the list for its block size.
+// NAME: Heap::RemovePage
 struct Node { Node* next; };
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 inline Node* Replace(Node** slot, Node* value, Node* expected) {

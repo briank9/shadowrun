@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of queue entries to a later place, starting with the last one.
+// NAME: Deque_CopyBackward_004930c0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

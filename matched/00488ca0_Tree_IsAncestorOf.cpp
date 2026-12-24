@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether a class is the same as another class or derived from it.
+// NAME: Connect::ClassData::IsDerivedFrom
 struct TreeNode {
     char pad_0[0x14];
     TreeNode* parent;

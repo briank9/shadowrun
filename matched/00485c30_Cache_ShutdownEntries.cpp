@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Releases all resource records of a package.
+// NAME: ResourcePackage_ReleaseRecords
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Shuts down the system of classes and objects.
+// NAME: ObjectSystem_Shutdown
 struct Subsystem {
     ~Subsystem();
     static void operator delete(void*);

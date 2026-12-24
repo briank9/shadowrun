@@ -1,4 +1,6 @@
 // STATUS: MATCH - old hacks removed, natural source form
+// DOES: [Memory] Gives a block back to its memory page.
+// NAME: HeapPage::FreeSlot
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dst, long xchg, long cmp);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long* dst, long val);
 

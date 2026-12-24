@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes an array of 12-byte records with shared texts larger.
+// NAME: MessageArray_Resize_0048cca0
 struct Vec12 {
     char* data;
     int count;

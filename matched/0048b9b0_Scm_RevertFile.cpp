@@ -1,4 +1,6 @@
 // STATUS: MATCH (rescored Dec 16 by current check.py; old note: 87.0% (tools/match/ltcg.py; check.py 58.8%) only the EH state-0 store is placed before the format args instead of after the pushes)
+// DOES: [Files] Takes back the check-out of an unchanged file in Source Depot.
+// NAME: SourceDepot_RevertUnchanged
 // Needs LTCG: the original reuses cmd.p (edi) from the Run arg in the dtor, which only happens when LTCG sees Format does not capture &cmd.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();

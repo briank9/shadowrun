@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Writes a setting as "name=value"; a block in braces is written with its own sections.
+// NAME: ConfigEntry::Write
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned bytes, void* heap); // 0x4665d0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);           // 0x466680

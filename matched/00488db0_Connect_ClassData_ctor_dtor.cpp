@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Registers a class of the game with its name, number and parent class.
+// NAME: Connect::ClassData::ClassData
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a number of bits from a stream.
+// NAME: IO::Stream::ReadBits
 #include <string.h>
 
 struct Stream {

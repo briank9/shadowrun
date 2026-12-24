@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Checks a file out from Source Depot and shows its errors and warnings.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void*, const char*, const char*, unsigned);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

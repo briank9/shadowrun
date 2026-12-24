@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes the registration data of a class.
+// NAME: Connect::ClassData::~ClassData
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes pairs of shared texts from the end of an array.
+// NAME: TextPairArray_Shrink_0048ca40
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();

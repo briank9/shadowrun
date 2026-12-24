@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mq16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the value of a 64-bit key in a sorted tree, or creates an empty entry for it.
+// NAME: Tree64_FindOrCreate_00487400
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

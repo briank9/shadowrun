@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Makes a stream in memory large enough for more data.
+// NAME: IO::DynamicStream::Reserve
 // IO::DynamicStream::vf04: make room for n more bytes past the cursor (grow to 2x, copy, free the old buffer).
 #include <new>
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned int dstSize, const void* src, unsigned int count);

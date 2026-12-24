@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Closes the file and removes the file object.
+// NAME: IO::File::~File
 // IO::File::~File: inline Close() (CloseHandle, clear flag, release buffer), then the refcounted buffer
 // member's dtor (+0x1c), then the inline base IO::Stream dtor (vptr store). EH map: state 0 = base dtor,
 // state 1 = member +0x1c.

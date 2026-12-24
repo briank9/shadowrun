@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Opens a resource package; shows "Obsolete resource files!" or the Windows error when that fails.
+// NAME: IO::ResourceManager::OpenPackage
 #include <new>
 extern "C" {
     __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

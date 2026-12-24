@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Finishes a loaded resource request: notes it in the log and tells the one who asked.
+// NAME: ResourcePackage_FinishRequest
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                 // 0x011e86d8

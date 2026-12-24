@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::_Tree::erase(first,last), value = refcounted string from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes a range of entries from a sorted tree with 64-bit keys.
+// NAME: Tree64_EraseRange_00485d70
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

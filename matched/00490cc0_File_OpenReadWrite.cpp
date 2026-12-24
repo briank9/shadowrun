@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Creates the output file of the background writer.
+// NAME: Generic::Spooler::CreateFile
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long e);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

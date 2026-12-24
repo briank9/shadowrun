@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a reference to the object at a place of one of the object tables.
+// NAME: HandleRef_FromTable
 struct Obj {
     int field_0;
     unsigned value;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Removes a folder listing.
+// NAME: FolderListing::~FolderListing
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

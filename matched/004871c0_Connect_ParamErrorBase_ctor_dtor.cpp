@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads all resources of a package that are marked for loading in advance and waits until they are there.
+// NAME: ResourcePackage_LoadPreloads
 // Load flagged entries in tree order and wait for all queued handles.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00482f60
+// DOES: [Loading] Deletes the global list of packages that must not be opened.
+// NAME: PackageBlockList_Shutdown
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();
 struct Tag { Tag() {} };

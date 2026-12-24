@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Searches a class and all classes below it for the one that fits.
+// NAME: Connect::ClassData::FindRecursive
 // Node_FindRecursive: thiscall, virtual predicate in slot 1, then recursive walk over the child list.
 struct Node {
   virtual void v0();

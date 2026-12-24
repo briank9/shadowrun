@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Finds the next setting with a given name, so that names can appear several times.
+// NAME: ConfigPage::NextEntry
 struct Table {
     int count, pad;
     void** values;

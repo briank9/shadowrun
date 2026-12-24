@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the data of an opened resource and notes it in the log.
+// NAME: IO::Resource::Load
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

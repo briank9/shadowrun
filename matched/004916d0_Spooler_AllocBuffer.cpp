@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Closes the current page of the background writer; can also begin a new file.
+// NAME: Generic::Spooler::ClosePage
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

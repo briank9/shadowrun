@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Creates the empty global list of packages that must not be opened.
+// NAME: PackageBlockList_Init
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);

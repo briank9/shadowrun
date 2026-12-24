@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates a copy of a section of a settings file with all its entries.
+// NAME: ConfigPage::ConfigPage_Copy
 // Owner copy ctor: copies name WS and deep-copies the Node*/WS arrays (Node ctor 0x4971f0).
 namespace std {
 class exception {

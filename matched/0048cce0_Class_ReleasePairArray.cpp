@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees an array of pairs of shared texts.
+// NAME: TextPairArray_Free_0048cce0
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(int p, void* heap);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

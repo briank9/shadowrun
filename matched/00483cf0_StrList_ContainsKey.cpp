@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Returns whether a package name is on the global list of packages that must not be opened.
+// NAME: PackageBlockList_Contains
 #include <string.h>
 struct String {
     const char* data;

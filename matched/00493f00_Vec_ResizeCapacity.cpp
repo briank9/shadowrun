@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00477af0
+// DOES: [Core] Changes the room of a list of named items and keeps its contents.
+// NAME: NamedList_SetCapacity_00493f00
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define ARR_DTOR

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes the files that are being loaded right now to a stream for error reports.
+// NAME: ContentStack::Print
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);

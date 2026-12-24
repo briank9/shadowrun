@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes all collected errors to a stream.
+// NAME: ErrorList::Print
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char*, unsigned int);
 extern void* g_heap;                                  // 0x011e86d8

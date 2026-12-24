@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Opens the encryption service of Windows and loads the public key for checking files.
+// NAME: Crypto_Init
 typedef unsigned long ULONG_PTR;
 extern "C" __declspec(dllimport) int __stdcall CryptAcquireContextA(ULONG_PTR* ph, const char* c, const char* p, unsigned long t, unsigned long f);
 extern "C" __declspec(dllimport) int __stdcall CryptImportKey(ULONG_PTR h, const unsigned char* d, unsigned long n, ULONG_PTR k, unsigned long f, ULONG_PTR* out);

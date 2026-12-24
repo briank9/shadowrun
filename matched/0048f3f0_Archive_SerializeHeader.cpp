@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a 64-byte animation record to a stream.
+// NAME: Stream_WriteRecord64
 // Archive_SerializeHeader: streams the header fields through the archive's Serialize(ptr, size) (vtable slot 7),
 // then two padding dwords from a zeroed local.
 struct Archive {

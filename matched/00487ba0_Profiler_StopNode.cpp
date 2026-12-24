@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Core] Stops a timer and all timers that it belongs to.
+// NAME: TimerChain_Stop
 struct Profiler {
   char pad_0[0x10];
   Profiler* next;     // +0x10

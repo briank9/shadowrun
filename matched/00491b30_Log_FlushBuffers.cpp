@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Waits until the background writer has written everything to the file.
+// NAME: Generic::Spooler::Flush
 extern "C" {
   __declspec(dllimport) int __stdcall SetEvent(void*);
   __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, dq4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of queue entries to a later place, starting with the last one.
+// NAME: Deque_CopyBackward_00492d10
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

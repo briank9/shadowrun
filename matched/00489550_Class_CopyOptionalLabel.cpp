@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes an entry of kind 0x66 with a resource name to the binary log.
+// NAME: BinaryLog_WriteResource66
 // Msg_GetStringIfEnabled: when any of the three config flags is set and the level reaches the threshold, fetch
 // resource 0x66 and hand it the argument; always release (null when skipped).
 struct Cfg {

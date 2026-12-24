@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Prepares a memory page for blocks of one size.
+// NAME: HeapPage::Init
 struct PoolCfg { int a; unsigned short size; unsigned short align; };
 struct PoolEntry { short next; short pad; };
 struct Pool {

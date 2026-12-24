@@ -1,5 +1,7 @@
 // STATUS: MATCH (game Vec<{int,WS,bool}> Reserve; allocation through a forceinline helper fixes the post-loop reload order)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets room for more shared texts in an array.
+// NAME: SharedStringArray_Reserve_0048c930
 #include <new>
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

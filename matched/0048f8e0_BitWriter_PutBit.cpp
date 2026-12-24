@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a single bit to a stream.
+// NAME: IO::Stream::WriteBit
 struct BitWriter {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
     virtual void vf04(); virtual void vf05(); virtual void vf06();

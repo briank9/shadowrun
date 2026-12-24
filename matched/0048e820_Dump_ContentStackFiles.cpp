@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Gives the files that are being loaded right now as a text for error reports.
+// NAME: ContentStack::ToText
 // Real size 382 (TSV 379). WS ctor 0x467320 called directly (not via inline Assign) to get the temp-slot order.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern void* g_heap;                                  // 0x011e86d8

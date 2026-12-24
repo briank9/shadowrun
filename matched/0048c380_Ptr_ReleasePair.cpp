@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Frees the global paths and the connection to the version control program SourceSafe.
+// NAME: GlobalPaths_Shutdown
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

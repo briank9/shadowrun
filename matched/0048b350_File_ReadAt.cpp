@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Reads data from a file, in the background when a function to call afterwards is given.
+// NAME: IO::File::ReadAsync
 struct Overlapped;
 typedef void (__stdcall *Callback)(unsigned, unsigned, Overlapped*);
 extern "C" {

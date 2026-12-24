@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates a resource record with room for its name.
+// NAME: ResourceRecord_Create
 // Create a string-carrying object: n = strnlen(s, 0x200); mem = alloc(n + 0x38) (throws bad_alloc);
 // return new (mem) T(a, b, s, n). Class placement new + out-of-line placement delete (EH unwind).
 namespace std {

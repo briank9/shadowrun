@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Returns whether a file exists; a part of the path in braces is ignored.
+// NAME: File_Exists_0048ba60
 #include <wchar.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) int __stdcall GetFileAttributesExW(const wchar_t*, int, void*);

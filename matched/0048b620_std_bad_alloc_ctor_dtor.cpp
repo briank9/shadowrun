@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Creates a copy of a path in capital letters.
+// NAME: GlobalPath_CreateUpper
 #include <new>
 extern void* g_heap;
 extern void* __stdcall allocate(unsigned, void*);

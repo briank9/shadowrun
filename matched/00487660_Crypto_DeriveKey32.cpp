@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Works out the checksum (SHA-1) of a data block with a secret addition.
+// NAME: Crypto_HashData
 typedef unsigned long DWORD;
 typedef unsigned long ULONG_PTR;
 typedef ULONG_PTR HCRYPTPROV;

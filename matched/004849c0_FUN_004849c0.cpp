@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be1500)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the place where a tree entry keeps its colour mark, used for balancing the tree.
+// NAME: Tree_ColorMark_004849c0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

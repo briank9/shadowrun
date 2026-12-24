@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Tests the background writer with several threads.
+// NAME: Spooler_RunTest
 // Spooler self-test: start a spooler, start 4 SpoolerTestThreads writing into it, wait for them, delete them.
 namespace std {
 class exception {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Deletes the setting with a given name.
+// NAME: ConfigPage::RemoveByName
 // FUN_00493c20 (00493c20)
 extern "C" void __stdcall f_466680(void* p, void* g);
 extern void* g_011e86d8;

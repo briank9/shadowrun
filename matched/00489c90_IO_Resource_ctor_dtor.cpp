@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Opens a resource by its number.
+// NAME: IO::Resource::Resource_FromKey
 // IO::Resource ctor from a hashed key: look it up in every resource manager, last one first. Sister of 00489e20.
 // The three Tn joins are no-code register-rotation knobs.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

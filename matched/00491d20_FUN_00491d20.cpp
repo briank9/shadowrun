@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00491ce0)
+// DOES: [Files] Returns the name of the current subfolder of a folder listing.
+// NAME: FolderListing::CurrentFolder
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 

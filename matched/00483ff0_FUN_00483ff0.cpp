@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), Vec::InsertAt(index, value)
+// DOES: [Core] Inserts a value at a given place of an array of 4-byte values.
+// NAME: DwordArray_InsertAt_00483ff0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

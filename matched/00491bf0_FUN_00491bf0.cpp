@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), method that returns its string by value (hidden pointer), not a free function
+// DOES: [Debug] Writes everything, closes the file of the background writer and returns its name.
+// NAME: Generic::Spooler::CloseFile
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;

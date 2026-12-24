@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Removes the object that collects the answers of Source Depot.
+// NAME: IO::ClientUser::~ClientUser
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

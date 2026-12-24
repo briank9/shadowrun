@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Sets the value of a setting to a 64-bit whole number.
+// NAME: ConfigEntry::SetInt64
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

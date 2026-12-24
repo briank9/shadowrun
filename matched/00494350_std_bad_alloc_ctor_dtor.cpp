@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Adds a new setting to a section of a settings file.
+// NAME: ConfigPage::AddEntry
 namespace std {
 class exception {
 public:

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the number of entries in an array of shared texts.
+// NAME: SharedStringArray_SetCount_00492030
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

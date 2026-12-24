@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Goes to the previous entry of a sorted tree.
+// NAME: Tree_Previous_00484af0
 // Tree_IteratorIncrement: VS2005 std::_Tree::const_iterator::_Dec.
 struct Node {
   Node* _Left;                                         // +0x00

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Fills a section with a number of empty settings, numbered or without names.
+// NAME: ConfigPage::CreateEntries
 #include <new>
 extern void* g_heap;                                   // 0x011e86d8
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Reserves random amounts of memory so that the addresses in the game differ on every start.
+// NAME: Mem_RandomizeLayout
 typedef unsigned long SIZE_T;
 typedef unsigned long DWORD;
 typedef int BOOL;

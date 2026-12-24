@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Gets a memory block: small ones from shared pages, large ones on their own.
+// NAME: Heap::Alloc
 #include <stdlib.h>
 
 struct CriticalSection { char data[24]; };
