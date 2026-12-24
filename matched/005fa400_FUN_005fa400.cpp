@@ -1,4 +1,4 @@
-// STATUS: 97.1% all instructions present; left: the spilled z of the second difference sits in the slot of pos in the original, here in its own 12 bytes (frame 0x49c instead of 0x490)
+// STATUS: 99.1% frame and all slots equal; left: one addsd two places early (schedule order in the first length)
 // DOES: [AI] Rates an AI map area as a position on the way from a start cell to a target: cover of the target cell and the distances to target and start.
 // FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
 #pragma warning(disable:4291)
@@ -85,6 +85,8 @@ float Score_AreaReach(Grid* grid, int index, const CellRef& start, const CellRef
     Area area(g_world->maps->map->areas[m]);
     CoverRating cover(grid->GetCover(to.area));
     if (area.ResolveDamageCode(id, criteria) != -1) {
+        int a, b, side; Vec3 p;
+        {
         Vec3 pos;
         grid->Pos2(index, &pos);
         Angles angles(to.pos, pos);
@@ -92,10 +94,12 @@ float Score_AreaReach(Grid* grid, int index, const CellRef& start, const CellRef
         main.ToOctant(angles, &alt);
         Phase phase;
         phase.FromAngles(angles);
-        int side;
-        int a = cover.Rate(main.index, phase.index, &side, 0);
-        int b = cover.Rate(alt.index, phase.index, 0, 0);
-        float d1 = (pos - to.pos).Length(); float d2 = (start.pos - pos).Length(); return Score_ComputeTileCost(a, b, d2, d1, side);
+        
+        a = cover.Rate(main.index, phase.index, &side, 0);
+        b = cover.Rate(alt.index, phase.index, 0, 0);
+        p = pos;
+        }
+        float d1 = (p - to.pos).Length(); float d2 = (start.pos - p).Length(); return Score_ComputeTileCost(a, b, d2, d1, side);
     }
     }
     return -1.0f;

@@ -1,4 +1,4 @@
-// STATUS: 98.4% helpers and transform loop from 00a838b0; only stack slots of a few scalar temporaries differ
+// STATUS: 98.6% all instructions equal; left: stack slots of the timer stamps (original: first two share with spheres, last two with numSpheres), shapeB, v2
 // NAME: hkpHeightFieldAgent::getPenetrations
 // DOES: checks whether a shape made of spheres touches a height field: moves the spheres into the height field's space, asks the height field for all distances and reports the pair to the collector when one is negative.
 // NOTE: if (0) ExtUse makes no code; it only marks the timer stamp as address-taken (same helpers as 00a838b0).
@@ -161,33 +161,34 @@ struct hkCdBodyPairCollector { virtual ~hkCdBodyPairCollector() {} virtual void 
 // FUNCTION: 00a83540
 void getPenetrations(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdBodyPairCollector& collector)
 {
-  unsigned int loa, lob; if (0) ExtUse(&loa); if (0) ExtUse(&lob);
-  timerList("LtHeightField", "StGetSpheres", loa);
+  unsigned int la; if (0) ExtUse(&la);
+  {  timerList("LtHeightField", "StGetSpheres", la); }
   const hkConvexShape* shapeA = static_cast<const hkConvexShape*>(bodyA.getShape());
   const hkHeightFieldShape* shapeB = static_cast<const hkHeightFieldShape*>(bodyB.getShape());
-  {
   hkTransform bTa;
   bTa.setMulInverseMul(bodyB.getTransform(), bodyA.getTransform());
   int numSpheres = shapeA->getNumCollisionSpheres();
-  hkLocalBuffer<hkVector4> sphereBuffer(numSpheres);
-  const hkVector4* spheres = shapeA->getCollisionSpheres(sphereBuffer.m_data);
-  transformSpheres(bTa, spheres, numSpheres, sphereBuffer.m_data);
-  timerPush("StCollide", loa);
-  hkLocalBuffer<hkVector4> planes(numSpheres);
+  hkVector4* buffer = hkAllocateStack<hkVector4>(numSpheres);
+  { const hkVector4* spheres = shapeA->getCollisionSpheres(buffer);
+  transformSpheres(bTa, spheres, numSpheres, buffer); }
+  { unsigned int lo; if (0) ExtUse(&lo); timerPush("StCollide", lo); }
+  hkVector4* planes = hkAllocateStack<hkVector4>(numSpheres);
   {
     hkCollideSpheresInput in;
-    in.m_spheres = sphereBuffer.m_data;
+    in.m_spheres = buffer;
     in.m_numSpheres = numSpheres;
     in.m_tolerance = input.getTolerance();
-    shapeB->collideSpheres(in, planes.m_data);
+    shapeB->collideSpheres(in, planes);
   }
-  timerPush("StExamine", loa);
+  
+  {  timerPush("StExamine", la); }
   {
-    const hkVector4* plane = planes.m_data;
+    const hkVector4* plane = planes;
     for (int i = numSpheres - 1; i >= 0; plane++, i--) {
       if ((*plane)(3) < 0.0f) { collector.addCdBodyPair(bodyA, bodyB); break; }
     }
   }
-  }
-  timerPush("lt", loa);
+  hkDeallocateStack(planes);
+  hkDeallocateStack(buffer);
+  {  timerPush("lt", la); }
 }

@@ -1,4 +1,6 @@
-// STATUS: 87.1% same length and blocks. Left: order of the spill slots, vtable of Query loaded after the three zero stores (original before), add ecx before lea edx
+// STATUS: 90.1% same length, blocks and frame size. Left: order of the spill slots (self is counted higher than a, b and state), spill of self from ecx instead of edx
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: more knobs: the first field pair of Resolve is copied to an 8 byte aligned local (gives the hole in the frame), and Query is called through an explicit vtable pointer read (load before the zero stores).
 // NOTE: the volatile accesses to self are a no-code knob: they keep this in its stack slot (the original spills it by itself); not from the original.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -7,7 +9,7 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+  volatile struct __declspec(align(8)) HandleEntry3 { Obj* obj; unsigned tag; } e;
   e.obj = o;
   unsigned hh = h;
   e.tag = t;
@@ -21,7 +23,7 @@ __forceinline Obj* ResolveR(const unsigned& h) { return Resolve(&g_HandleTable[h
 __forceinline Obj* ResolveM(volatile unsigned* h) { return Resolve(&g_HandleTable[*h & 0xffff], *h); }
 __forceinline Obj* ResolveH(HandleEntry* p, unsigned h) {
   HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
+  volatile struct __declspec(align(8)) HandleEntry3 { Obj* obj; unsigned tag; } e; e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag; unsigned __int64 b = hh;
   if (a == b) return e.obj; return 0;
 }
@@ -148,8 +150,7 @@ struct srPlayer {
 // FUNCTION: 0077f3f0
 void srPlayer::vf47()
 {
-  srPlayer* self = this; *(srPlayer* volatile*)&self = this;
-  Obj* actor = Resolve(&g_HandleTable[self->h & 0xffff], self->h);
+  srPlayer* self = this; *(srPlayer* volatile*)&self = self; Obj* actor = Resolve(&g_HandleTable[self->h & 0xffff], self->h);
   if (!actor) return;
   __declspec(align(16)) State* found = actor->state.Get();
   State* state = 0;
@@ -174,7 +175,7 @@ void srPlayer::vf47()
     if (!t) return;
     if (director->CheckPlayer(&self->id)) special = true;
     if (director->tree->IsAncestorOf(g_nodeA)) {
-      Id& playerRel = self->rel;
+      Id& playerRel = ((srPlayer* volatile&)self)->rel;
       if (t->rel.IsTypeTwo(playerRel)) typeTwo = true;
       else if (t->rel.TestFlag(playerRel)) flagged = true;
     } else if (director->tree->IsAncestorOf(g_nodeB)) {
@@ -191,7 +192,7 @@ void srPlayer::vf47()
       flagged = false;
     }
   }
-  srPlayer* player = self; Tn3 z; int& a = z.a; int& b = z.b; bool& alt = z.alt; Obj* target = player->Query(pos, a, b, alt);
+  srPlayer* player = self; int a; int b; bool alt; void** vt = *(void***)player; typedef Obj* (__thiscall *FN)(srPlayer*, const Vec3&, int&, int&, bool&); FN fn = (FN)vt[0x108 / 4]; a = 0; b = 0; alt = false; Obj* target = fn(player, pos, a, b, alt);
   if (state) {
     if (alt) state->status = 1;
     else if (special) state->status = 3;

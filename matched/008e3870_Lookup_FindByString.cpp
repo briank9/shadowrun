@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// NOTE: the volatile member only steers the order of loads; not proven to be in the original.
 // FLAGS: /O2 /Gy
 // FUNCTION: 008e3870
 #include <string.h>

@@ -1,1 +1,1 @@
-00a83540	98.4	382	162	-	improved from 5.4%: helpers and loop from 00a838b0; left: stack slots of a few scalars; no-code if (0) ExtUse; same score with both compilers
+00a83540	98.6	382	162	-	improved from 98.4%: stamp of the second timer in its own block; left: stack slots of the timer stamps, shapeB, one float (116 more variants)

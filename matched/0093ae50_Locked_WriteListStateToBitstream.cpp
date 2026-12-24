@@ -1,5 +1,5 @@
-// STATUS: 89.0% length and frame size exact; left: slot of the first lock object ([esp+18] instead of [esp+30]) and of the tag byte, one push/store order, one reload placed one compare early
-// NOTE: no-code knobs: volatile local cv keeps the entry in memory as the original does, volatile fields of FLock keep its dead stores, J_ joins
+// STATUS: 98.6% frame, all named slots and code equal; left: the 0x55 byte has its own stack byte (original: in the dead slot of the list parameter), one reload one compare early
+// NOTE: no-code knobs: volatile local cv keeps the entry in memory as the original does, J_ joins
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -71,14 +71,13 @@ struct LockedList {
 struct Lock {
   LockedList* o;
   L::iterator cur;
-  Lock(LockedList* p) : o(p) { EnterCriticalSection(&o->cs); }
+  Lock(LockedList* p) : o(p) { EnterCriticalSection(&o->cs); cur = o->l.begin(); }
   ~Lock() { LeaveCriticalSection(&o->cs); }
   void First() { cur = o->l.begin(); }
   bool More() { return cur != o->l.end(); }
   void Erase() { cur = o->l.erase(cur); }
 };
-struct FLock { LockedList* volatile o; void* volatile cur; };
-inline Change* Front(LockedList* list) { FLock lk; lk.o = list; EnterCriticalSection(&list->cs); L::iterator it = list->l.begin(); Change* r = *it; lk.cur = it._Mynode(); LeaveCriticalSection(&list->cs); return r; }
+inline Change* Front(LockedList* list) { Lock lk(list); return *lk.cur; }
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -109,7 +108,7 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 bool __cdecl Locked_WriteListStateToBitstream(LockedList* list, Stream* m, char apply, char* done)
 {
   *done = 1;
-  if (J_(list)->Empty()) return false;
+  if (list->Empty()) return false;
   Change* first = Front(J_(list));
   int seq = first->seq;
   m->WriteBits(&seq, 0x20);
@@ -118,7 +117,6 @@ bool __cdecl Locked_WriteListStateToBitstream(LockedList* list, Stream* m, char 
     L tmp;
     {
       Lock lk(list);
-      lk.cur = list->l.begin();
       while (lk.cur != list->l.end() && count < 10) {
         cv = *lk.cur;
         tmp.push_back((Change* const&)cv);
@@ -127,7 +125,7 @@ bool __cdecl Locked_WriteListStateToBitstream(LockedList* list, Stream* m, char 
       }
     }
     for (L::iterator it = tmp.begin(); it != tmp.end(); ) {
-      WriteTag(m, (char)0x55);
+      { char t = (char)0x55; m->WriteBytes(&t, 8); }
       Change* c = *it; cv = c;
       int type = c->GetType();
       m->WriteBits(&type, 0x20);
