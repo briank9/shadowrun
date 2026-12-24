@@ -4307,3 +4307,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Search the accessor forms of all products in a file together; one at a time gets stuck.
 - When block lengths differ, score by code region; the score of the whole function misleads the search.
 - Tried without success: 006cdf00 (about 5,000 variants; 7 rows left, all in row 3 of the scale product), 004fb030 (about 3,500 accessor variants), 006af7e0 (about 200 variants of scopes and declaration order; the slots of world, sphere and initial do not move). 004c1a00 without its Pad and barrier has only 37 wrong rows (draft in matched/scratch/hard_render3).
+
+## LESSONS: LARGE HAVOK COLLISION FUNCTIONS (Dec 24; 00a8beb0, 00a8ea10, 00a73d70 -> 100%, no filler; 00ad60d0 58.2 -> 79.9%, 00a3d7a0 97.4 -> 98.2%)
+- Give every call site its own copy of the math helper, search the forms, then merge the copies back: 00a73d70 went from 41 wrong rows to 0 in under 600 variants.
+- The destination form counts too: `x = ...` against `(*this)(0) = ...` in a set or sub helper can decide the operand order in a LATER function that reads the vector (00a8beb0: `(*this)(1) = a.y - b.y` in one setSub4).
+- `hkSimdReal` as a struct passed by value, with `const hkReal& r = rs` inside the helper (00a8beb0).
+- A row that never moves with helper forms: change which arguments are reference locals and which are passed directly (00a3d7a0, 00a73d70: `v0/v1/v2` locals in `_setRotatedInverseDir` with element access `t(r,c)`).
+- The marked rdtsc block has to stand in the function body. Inside a helper or a macro it shifts the operand order (00a3d7a0, about 70% instead of 98%).
+- Big switch: score each case separately but search the cases together, because earlier cases influence later ones.
+- Correction for 00af0870: how the 4-byte id is grouped changes nothing.

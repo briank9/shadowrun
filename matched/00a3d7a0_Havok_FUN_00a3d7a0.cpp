@@ -1,4 +1,4 @@
-// STATUS: 97.4% natural form, exact length and frame; left: operand order of about 40 x87 rows in the inlined rotations
+// STATUS: 98.2% natural form, exact length and frame; left: operand order of 17 x87 pairs in the inlined rotations
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
 #include <intrin.h>
@@ -8,44 +8,35 @@ extern "C" unsigned long g_tlsIdx;          // 0x195b8f8
 extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
 struct hkBool { char m; __forceinline hkBool() {}  };
 typedef float hkReal;
-typedef hkReal hkSimdReal;
-typedef hkReal hkSimdRealParameter;
 __forceinline hkReal hkMath_sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
 struct hkQuadReal { __declspec(align(16)) hkReal x; hkReal y; hkReal z; hkReal w; };
+typedef float hkSimdReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
+    __forceinline void mul4(float rs) { const float r = rs; x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline float dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline void addMul4(float rs, const hkVector4& a) { const float r = rs; (*this)(0) += r * a.x; (*this)(1) += r * a.y; (*this)(2) += r * a.z; (*this)(3) += r * a.w; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const float n0 = a(1) * b(2) - a(2) * b(1); const float n1 = a(2) * b(0) - a(0) * b(2); const float n2 = a(0) * b(1) - a(1) * b(0); (*this)(0) = n0; (*this)(1) = n1; (*this)(2) = n2; (*this)(3) = 0.0f; }
+    __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
+    __forceinline void setAdd4B(const hkVector4& a, const hkVector4& b) { x = a(0) + b.x; y = a(1) + b.y; z = a(2) + b.z; w = a(3) + b.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
   hkReal& operator()(int i) { return (&x)[i]; }
   const hkReal& operator()(int i) const { return (&x)[i]; }
   hkQuadReal& getQuad() { return *(hkQuadReal*)&x; }
+  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
   __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
-  __forceinline void setAdd4(const hkVector4& v0, const hkVector4& v1) {
-    x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w; }
-  __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) {
-    x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
-  __forceinline void mul4(hkSimdRealParameter rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkSimdReal lengthSquared3() const { return (x*x) + (y*y) + (z*z); }
   __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x*x) + (y*y) + (z*z); return l2 ? hkMath_sqrtInverse(l2) : 0; }
   __forceinline void normalize3() { this->mul4( this->lengthInverse3() ); }
   void setTransformedPos(const struct hkQsTransform& t, const hkVector4& v);
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
-    x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-  __forceinline void addMul4(hkSimdRealParameter rs, const hkVector4& a) {
-    x += rs * a.x; y += rs * a.y; z += rs * a.z; w += rs * a.w; }
-  __forceinline void addMul4(const hkVector4& a, const hkVector4& b) {
-    x += b.x * a.x; y += b.y * a.y; z += b.z * a.z; w += b.w * a.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) {
-    x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+    (*this)(0) = a(0) + m0(0) * m1(0); (*this)(1) = a(1) + m0(1) * m1(1); (*this)(2) = a(2) + m0(2) * m1(2); (*this)(3) = a(3) + m0(3) * m1(3); }
   __forceinline void setBroadcast(const hkVector4& v, int i) {
     hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
-  __forceinline hkSimdReal dot3(const hkVector4& a) const { return ((*this)(0) * a.x) + ( y * a.y ) + ( z * a.z ); }
-  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-    
-    const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
-    const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
-    const hkReal nz = v1.x*v2.y - v1.y*v2(0);
-    this->set( nx, ny, nz , 0.0f );
-  }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
 struct hkQuaternion {
@@ -75,7 +66,7 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   hkVector4 imagCrossDir;
   imagCrossDir.setCross( quat.getImag(), direction );
   ret.addMul4( imagCrossDir, qreal );
-  this->setAdd4( ret, ret );
+  this->setAdd4B( ret, ret );
 }
 
 __forceinline void hkQsTransform::setMul(const hkQsTransform& aTb, const hkQsTransform& bTc)
@@ -164,21 +155,38 @@ hkBool getBoneChain(const hkaSkeleton& skeleton, short startBone, short endBone,
 void enforceTranslations(const hkaSkeleton* skeleton, hkQsTransform* pose);                                  // 0xa48c60
 void enforceTranslations(const hkaSkeleton* skeleton, const hkQsTransform* reference, hkQsTransform* pose);  // 0xa48e90
 
-struct TimerEntry { const char* name; unsigned tsc; unsigned pad; };
-struct TimerListEntry { const char* name; unsigned tsc; unsigned pad; const char* first; };
-struct TimerBuf { int pad; TimerEntry* cur; int pad8; TimerEntry* end; };
-// INLINE ASM: Havok timer (rdtsc time stamp in the two macros below)
-// the time stamp is stored to a local first, as Havok's timer macros do
-#define TIMER(label) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { \
-  e->name = (label); unsigned tsc; __asm { __asm rdtsc __asm mov tsc, eax } e->tsc = tsc; tb->cur = e + 1; } } while (0)
-#define TIMER_LIST(label, split) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerListEntry* e = (TimerListEntry*)tb->cur; if ((TimerEntry*)e < tb->end) { \
-  e->name = (label); e->first = (split); unsigned tsc; __asm { __asm rdtsc __asm mov tsc, eax } e->tsc = tsc; tb->cur = (TimerEntry*)(e + 1); } } while (0)
+// Times are written as records into a per-thread log buffer.
+struct TimeMark {
+    const char* label; unsigned start; unsigned unused;
+};
+struct TimeMarkList : TimeMark { const char* firstPart; };
+struct TimeLog {
+    char* begin; char* pos; char* cap; char* limit;
+    static __forceinline TimeLog& Current() { return *(TimeLog*)TlsGetValue(g_tlsIdx); }
+    __forceinline bool HasRoom() { return pos < limit; }
+};
+// The time stamp itself stands in the function body, between the two halves of the macros.
+#define TIME_LIST_BEGIN(LABEL, FIRST) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMarkList* m = (TimeMarkList*)log.pos; m->label = LABEL; m->firstPart = FIRST; unsigned ticks;
+#define TIME_MARK_BEGIN(LABEL) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMark* m = (TimeMark*)log.pos; m->label = LABEL; unsigned ticks;
+#define TIME_END m->start = ticks; log.pos = (char*)(m + 1); } }
 
 // FUNCTION: 00a3d7a0
 void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsTransform* poseAIn, const hkQsTransform* originalPoseB, hkQsTransform* poseBInOut, int source)
 {
-  TIMER_LIST("LtMapPose", "Stinit");
-  TIMER("StsimpleMappings");
+  TIME_LIST_BEGIN("LtMapPose", "Stinit")
+  // INLINE ASM: Havok timer
+  __asm {
+    rdtsc
+    mov dword ptr [ticks], eax
+  }
+  TIME_END
+  TIME_MARK_BEGIN("StsimpleMappings")
+  // INLINE ASM: Havok timer
+  __asm {
+    rdtsc
+    mov dword ptr [ticks], eax
+  }
+  TIME_END
   {
     const int numSimpleMappings = mapping.m_numSimpleMappings;
     for (int i = 0; i < numSimpleMappings; i++) {
@@ -189,7 +197,13 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       out.setMul(aTb, bTc);
     }
   }
-  TIMER("StchainMappings");
+  TIME_MARK_BEGIN("StchainMappings")
+  // INLINE ASM: Havok timer
+  __asm {
+    rdtsc
+    mov dword ptr [ticks], eax
+  }
+  TIME_END
   {
     const int numChainMappings = mapping.m_numChainMappings;
     for (int c = 0; c < numChainMappings; c++) {
@@ -233,11 +247,17 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       for (int k = 1; k < bones.getSize() - 1; k++) {
         const short parent = bones[k - 1];
         const short bone = bones[k];
-        poseBInOut[bone].setMul(poseBInOut[parent], originalPoseB[bone]);
+        const hkQsTransform& bTc = originalPoseB[bone]; poseBInOut[bone].setMul(poseBInOut[parent], bTc);
       }
     }
   }
-  TIMER("StunmappedBones");
+  TIME_MARK_BEGIN("StunmappedBones")
+  // INLINE ASM: Havok timer
+  __asm {
+    rdtsc
+    mov dword ptr [ticks], eax
+  }
+  TIME_END
   {
     const int numUnmapped = mapping.m_numUnmappedBones;
     if (mapping.m_keepUnmappedLocal.m) {
@@ -252,10 +272,22 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       }
     }
   }
-  TIMER("StenforceConstraints");
+  TIME_MARK_BEGIN("StenforceConstraints")
+  // INLINE ASM: Havok timer
+  __asm {
+    rdtsc
+    mov dword ptr [ticks], eax
+  }
+  TIME_END
   switch (source) {
     case 1: enforceTranslations(mapping.m_skeletonB, poseBInOut); break;
     case 2: enforceTranslations(mapping.m_skeletonB, originalPoseB, poseBInOut); break;
   }
-  TIMER("lt");
+  TIME_MARK_BEGIN("lt")
+  // INLINE ASM: Havok timer
+  __asm {
+    rdtsc
+    mov dword ptr [ticks], eax
+  }
+  TIME_END
 }

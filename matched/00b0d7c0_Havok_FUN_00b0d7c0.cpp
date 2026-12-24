@@ -1,5 +1,6 @@
 // STATUS: 58.8% GSK simplex closest point switch on dimA*4+dimB (6 cases, sister 00b0c840 = case 13), plain Havok vector class, no fillers; structure, regs, frame and case offsets match; left: x87 operand order in dots/interpolations and the edi slot of the 4-part mask
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest points of two convex shapes from the corners they share at the moment (point, edge or triangle on each side): writes position, distance vector and normal, or says that the corner set is no good.
 #include <math.h>
 __forceinline float sqrtInverse(float r) { return 1.0f / (float)sqrt(r); }
 struct __declspec(align(16)) Vec4 {

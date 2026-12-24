@@ -1,5 +1,6 @@
 // STATUS: 79.2% plain Havok vector helpers; structure, frame, switch, calls and most x87 code match; left: operand loads in the scale mul4 and two interpolations, the grouping of the 4-byte id sum, hkBool filter test via [eax] (4476 vs 4472 B)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Runs the bytecode of a mesh bounding tree (MOPP) for a long ray: cuts the ray at each split plane, follows the parts that can be hit, and casts the ray against every shape it reaches.
 // hkpMoppLongRayVirtualMachine::queryRayOnTree (MOPP ray virtual machine, x87 Havok)
 
 typedef float hkReal;
