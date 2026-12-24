@@ -1,0 +1,1 @@
+00559370	99.5	700	391	default	unchanged: all accessor pairs for a[0][1]*b[1][2] and a random climb over the accessors of the y and z columns; left: mulsd operand order of that product (3 instructions)

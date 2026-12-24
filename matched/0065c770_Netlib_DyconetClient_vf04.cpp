@@ -1,14 +1,18 @@
-// STATUS: 99.8% left: one scratch register pick (log settings pointer in eax, original ecx) in the first log block
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] Once a second checks this client's peer connectivity, outbound bandwidth and hosting reliability, and sends change requests to the server when a value moved.
 // NOTE: the volatile log settings pointer keeps the reload order of the log blocks; type3 (pointer read) keeps the second load of the connection type.
+// FUNCTION: 0065c770
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
-struct LogCfg { char pad_0[0x20c]; int level; };
+struct LogCfg { char pad_0[0x20c]; int level; int Level() const { return level; } };
 struct LogObj {
     int pad_0;
     LogCfg* volatile cfg;                        // +4
     int level;                                   // +8
+    bool Enabled() const { return level >= cfg->level; } bool Enabled2() const { int t = cfg->level; return level >= t; } bool Enabled3() const { LogCfg* c = cfg; int t = c->level; return level >= t; }
+    int Threshold() const { return cfg->level; } LogCfg* Cfg() const { return cfg; }
     void Assign(int, const char*);               // 0x633920
     LogObj(int a, const char* n) { Assign(a, n); }
 };
@@ -28,6 +32,7 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
     }
 
 extern LogObj *g_connectLog, *g_rateLog, *g_reliabilityLog;
+inline bool Enabled(const LogObj* p) { return p->level >= p->cfg->level; } inline bool Enabled(const LogObj& p) { return p.level >= p.cfg->level; }
 struct Time {
     union { unsigned __int64 value; struct { unsigned lo, hi; }; float f; };
     Time() {}
@@ -97,7 +102,6 @@ struct DyconetClient {
     void vf04(const Time& now);
 };
 
-// FUNCTION: 0065c770
 void DyconetClient::vf04(const Time& now)
 {
     bool requested = pending;
@@ -116,9 +120,8 @@ void DyconetClient::vf04(const Time& now)
             Link* link = peer->link;
             n = n->next;
             if (link->state == 2) {
-                const unsigned bit = 1u << peer->Index();
+                bits |= 1u << peer->Index();
                 ++count;
-                bits |= bit;
                 total += link->Ping();
             }
         }
@@ -133,8 +136,7 @@ void DyconetClient::vf04(const Time& now)
         if (nc->type < 3) kind.lo = *type3;
         if (bits != mask || (diff < 0 ? -diff : diff) > 20 || kind.lo != type.lo) {
             LAZY_LOG(p, g_connectLog, 1, "network:status")
-            LogCfg* c = p->cfg; int threshold = c->level;
-            if (p->level >= threshold)
+            int threshold = p->cfg->level; if (p->level >= threshold)
                 Log_FormatMessage(p, "Requesting connectivity change, new=(0x%x,%dms, %s), old=(0x%x, %dms, %s)",
                                   bits, average, g_typeNames[kind.lo], mask, latency, g_typeNames[kind.lo]);
             client->Send(MakeConnection(address, bits, average, &kind));
