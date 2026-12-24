@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2708: Improve 6 large Havok functions (10 hard batches)
+
+- 00b13700, 00bf5d30: two address-taken locals share a stack slot only if neither one's block encloses the other's; declaration order made no difference. Scopes took 00bf5d30 from frame 0x1e4 to the exact 0x1c4.
+- 00b13700, 00b1cd70: to find a frame error, list for every 16-byte slot which rows use it, on both sides; the odd slot points to the variable with the wrong scope.
+- 00a543e0, 00b0d7c0: setCross has two useful forms, named members (`v1.y * v2.z`) and `set(const float&...)`; try both.
+- 00b0d7c0 (open): the sign mask in stock x, y, z, w order plus the stock vector class removes a third of the wrong rows.
+- 00bf5d30: a reference to the linear row plus one pointer to the angular rows gave the exact length.
+- 00bee170: matrix rows used in two products, held in `const double` locals, stay on the x87 stack.
+- 00b13700: a pointer loaded before the `TlsGetValue` call means a `hkDeallocateStack(p)` wrapper, not a direct `getInstance().deallocateStack(p)`.
+- 00aea4c0: exact length with a low byte score: map the wrong byte offsets first. One long run means a single early decision, not many errors.
+
 ## PR 2707: Match 4 game functions (20 hard batches)
 
 - 007c5cc0: `int n = 1; list->Resize(list->Count() + n);` gives an extra copy of the vtable pointer (`mov edx,edi`); a literal `+ 1` does not.
