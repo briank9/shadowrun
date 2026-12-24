@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2637: Match 4 functions (13 hard batches and a follow-up)
+
+- `lea reg,[ecx+N]; push` and the arguments loaded separately in each branch -> the callee is a thiscall member function that gets the member's address (007449a0, 00744940).
+- The subtrahend is loaded first (`p->x` before `position.x`) -> copy the vector first, `Vec3 q(p->x, p->y, p->z);`, then subtract; `Vec3 q = *p` gives different code (0054d410).
+- The order of two squares in a length can depend on how the vector was filled, not on the order in the sum: write only x through a `float&` helper (0054d410).
+- A byte load hoisted above a branch -> store the value inside both arms, not before the `if`; `x ? 0 : 1` instead of `!x` fixed an al/cl swap (005274a0).
+- Branches of a 64-bit handle test reversed -> `if (a == b) return e.obj; return 0;`, not the `!=` form (0086e480).
+- An iterator in the wrong register after `list.remove` -> the real `std::list::remove` body in the file as noinline, so cl knows the key is only read (0087b8a0, 00866d50, both still open; they share one problem).
+- 004509b0, 004d82f0, 0064a9e0: the original gives a parameter the register that ours gives to a local; 13 flag sets and extra uses did not help. Probably one shared cause.
+- 007c5cc0: `Resize` before `Add` is the right order, although it scores lower (90.5).
+
 ## PR 2636: Match 3 functions, improve 1 (16 hard batches)
 
 - `mov ecx,this` between two pushes, cl 13.10 -> the original has the same call in two branches and the compiler merged them; write it out in each branch (009d9f00). Untested idea for 009c9cf0, 009ce350 and 00996100.

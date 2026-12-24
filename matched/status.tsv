@@ -11983,7 +11983,7 @@ matched/00527270_Adept_CellBlock_ctor_dtor.cpp	e13ff67189ca	00527270	Adept::Cell
 matched/00527350_Adept_CellBlock_vf00.cpp	8642aa9d6cdd	00527350	Adept::CellBlock::vf00	100.0	33
 matched/00527380_Adept_CellBlock_vf25.cpp	145bf4416431	00527380	Adept::CellBlock::vf25	100.0	141
 matched/00527410_Adept_CellBlock_vf17.cpp	3dcc73ff6d8b	00527410	Adept::CellBlock::vf17	100.0	132
-matched/005274a0_Quad_RecursiveSplitTest.cpp	0387b0d4a18e	005274a0	Quad_RecursiveSplitTest	95.2	599
+matched/005274a0_Quad_RecursiveSplitTest.cpp	9219650c9c9f	005274a0	Quad_RecursiveSplitTest	100.0	599
 matched/00527700_FUN_00527700.cpp	b78efbbcf6eb	00527700	FUN_00527700	100.0	164
 matched/005277b0_Adept_CellBlock_vf01.cpp	a49d8913b924	005277b0	Adept::CellBlock::vf01	100.0	408
 matched/00527950_Adept_CellBlock_vf26.cpp	52e34dd54754	00527950	Adept::CellBlock::vf26	100.0	1110
@@ -13383,7 +13383,7 @@ matched/0054cb60_Elemental_LightShaft_Reinit.cpp	2416392014fa	0054cb60	Elemental
 matched/0054cc70_Vec_DistanceToTarget.cpp	26c396efd267	0054cc70	Vec_DistanceToTarget	100.0	562
 matched/0054ceb0_Light_ComputeFalloff.cpp	9382a1776b53	0054ceb0	Light_ComputeFalloff	100.0	562
 matched/0054d0f0_Light_ComputeFalloff.cpp	365b34370d93	0054d0f0	Light_ComputeFalloff	97.5	789
-matched/0054d410_SH_AddDirectionalLight.cpp	240040ec455a	0054d410	SH_AddDirectionalLight	92.3	726
+matched/0054d410_SH_AddDirectionalLight.cpp	1a4ab9afec31	0054d410	SH_AddDirectionalLight	100.0	726
 matched/0054d6f0_Wrap_SH_AddDirectionalLight.cpp	553a78133a7b	0054d6f0	Wrap_SH_AddDirectionalLight	100.0	68
 matched/0054d740_Matrix_ConcatTransform4x4.cpp	f0e8a7384ca8	0054d740	Matrix_ConcatTransform4x4	100.0	1667
 matched/0054ddd0_Vec_DestroyAndFree.cpp	199a6e1b92b0	0054ddd0	Vec_DestroyAndFree	100.0	42
@@ -29767,9 +29767,9 @@ matched/007443c0_List_FindIndexByFlags.cpp	416daaf2a5fa	007443c0	List_FindIndexB
 matched/00744440_Str_FormatWide.cpp	1b49e2e6d304	00744440	Str_FormatWide	100.0	642
 matched/007446d0_Save_CollectNamedEntries.cpp	5f51c4558ec7	007446d0	Save_CollectNamedEntries	100.0	188
 matched/00744790_Players_CollectEligibleNames.cpp	6e3aa217421f	00744790	Players_CollectEligibleNames	100.0	426
-matched/00744940_Wrap_Fwd_00744790.cpp	f05c73119514	00744940	Wrap_Fwd_00744790	89.3	56
+matched/00744940_Wrap_Fwd_00744790.cpp	1aac1cd45d82	00744940	Wrap_Fwd_00744790	100.0	56
 matched/00744980_Obj_DispatchByFlag.cpp	5c6f58042591	00744980	Obj_DispatchByFlag	100.0	32
-matched/007449a0_Class_ForwardToSubobject.cpp	da27fdb071fa	007449a0	Class_ForwardToSubobject	89.3	56
+matched/007449a0_Class_ForwardToSubobject.cpp	b1819ed17f38	007449a0	Class_ForwardToSubobject	100.0	56
 matched/007449e0_Wrap_SelectSubobjectAndCall.cpp	3213a4c11e9c	007449e0	Wrap_SelectSubobjectAndCall	100.0	69
 matched/00744a30_List_FindFreeIndex.cpp	008d128d3e6f	00744a30	List_FindFreeIndex	100.0	547
 matched/00744c60_RefPtr_AssignFromTable.cpp	213f9076a7a3	00744c60	RefPtr_AssignFromTable	100.0	128
@@ -51221,7 +51221,7 @@ matched/00a43320_Havok_FUN_00a43320.cpp	0ea87db776b0	00a43320	Havok_FUN_00a43320
 matched/00a43350_Havok_FUN_00a43350.cpp	ed9a03725e70	00a43350	Havok_FUN_00a43350	100.0	117
 matched/00a433d0_Table_CopyAndMarkDirty.cpp	1f29878ac63e	00a433d0	Table_CopyAndMarkDirty	100.0	74
 matched/00a43420_Skel_UpdateFlaggedBones.cpp	21c323d16a24	00a43420	Havok::Skel_UpdateFlaggedBones	100.0	716
-matched/00a436f0_Anim_ApplyBonePoseBlend.cpp	d96456e54171	00a436f0	Havok::Anim_ApplyBonePoseBlend	98.9	806
+matched/00a436f0_Anim_ApplyBonePoseBlend.cpp	fc27d472125d	00a436f0	Havok::Anim_ApplyBonePoseBlend	98.9	806
 matched/00a43a20_Anim_CopyBoneSet.cpp	1c78247ccfe4	00a43a20	Havok::Anim_CopyBoneSet	100.0	713
 matched/00a43cf0_Skel_InitStateArray.cpp	9dd7eddfe355	00a43cf0	Skel_InitStateArray	100.0	46
 matched/00a43d20_Havok__hk_00a43d20.cpp	06a4f5b8d401	00a43d20	Havok::hk_00a43d20	100.0	46
@@ -53288,7 +53288,7 @@ matched/00a83400_Havok_FUN_00a83400.cpp	a532e9edd404	00a83400	Havok_FUN_00a83400
 matched/00a83410_hkHeightFieldAgent_vf06.cpp	8f83c9fb70f1	00a83410	hkHeightFieldAgent::vf06	100.0	81
 matched/00a83470_hkHeightFieldAgent_ctor.cpp	63e33cf13f85	00a83470	hkHeightFieldAgent::ctor_dtor	100.0	139
 matched/00a83500_Havok_FUN_00a83500.cpp	fe1ad8ea7da1	00a83500	Havok_FUN_00a83500	100.0	57
-matched/00a83540_hk_00a83540.cpp	2ec022634c5a	00a83540	Havok::hk_00a83540	98.6	878
+matched/00a83540_hk_00a83540.cpp	488d6e5e0a54	00a83540	Havok::hk_00a83540	0.0	878
 matched/00a838b0_Havok_hk_00a838b0.cpp	44f75822f9d8	00a838b0	Havok::hk_00a838b0	0.0	1334
 matched/00a83df0_hkHeightFieldRayForwardingCollector_ctor.cpp	26583922f2e3	00a83df0	hkHeightFieldRayForwardingCollector::ctor_dtor	0.0	1057
 matched/00a84220_hkHeightFieldAgent_vf04.cpp	b7a1d9b98580	00a84220	hkHeightFieldAgent::vf04	100.0	36
@@ -56466,7 +56466,7 @@ matched/00ada1d0_Havok_FUN_00ada1d0.cpp	9449c6b8f09d	00ada1d0	Havok_FUN_00ada1d0
 matched/00ada210_Havok_FUN_00ada210.cpp	43a49e648456	00ada210	Havok_FUN_00ada210	100.0	37
 matched/00ada240_Havok_FUN_00ada240.cpp	077c69ca97c2	00ada240	Havok_FUN_00ada240	100.0	103
 matched/00ada2b0_Havok_FUN_00ada2b0.cpp	318b73cb8dce	00ada2b0	Havok_FUN_00ada2b0	100.0	110
-matched/00ada320_Havok_FUN_00ada320.cpp	156d9e5370df	00ada320	Havok_FUN_00ada320	0.0	630
+matched/00ada320_Havok_FUN_00ada320.cpp	d9125e787fa8	00ada320	Havok_FUN_00ada320	0.0	630
 matched/00ada5a0_Havok_FUN_00ada5a0.cpp	27108f12a09d	00ada5a0	Havok_FUN_00ada5a0	100.0	5
 matched/00ada5b0_Obj_ClearFlagsAndSortContacts.cpp	f3ca2b17a7f2	00ada5b0	Obj_ClearFlagsAndSortContacts	100.0	65
 matched/00ada600_Havok_FUN_00ada600.cpp	4c295a099d1e	00ada600	Havok_FUN_00ada600	100.0	191
@@ -63654,7 +63654,7 @@ matched/00bd3820_FUN_00bd3820.cpp	610b2ee3f9db	00bd3820	FUN_00bd3820	100.0	157
 matched/00bd38c0_Havok_hk_00bd38c0.cpp	2d0cd7d8f89b	00bd38c0	Havok::hk_00bd38c0	100.0	187
 matched/00bd3980_Params_InitDefaults.cpp	67ddc5ee0387	00bd3980	Params_InitDefaults	100.0	328
 matched/00bd3ad0_Params_SetDefaultFloats.cpp	cae64c8d98eb	00bd3ad0	Params_SetDefaultFloats	100.0	55
-matched/00bd3b10_Physics_SweepHitTest.cpp	cf88265121d1	00bd3b10	Physics_SweepHitTest	98.9	1899
+matched/00bd3b10_Physics_SweepHitTest.cpp	baebbcdab590	00bd3b10	Physics_SweepHitTest	98.9	1899
 matched/00bd4280_hkFootPlacementIkSolver_ctor.cpp	5723c81f69fb	00bd4280	Havok::hkFootPlacementIkSolver::ctor_dtor	100.0	99
 matched/00bd42f0_Havok_FUN_00bd42f0.cpp	0b272a5c1f8c	00bd42f0	Havok_FUN_00bd42f0	100.0	7
 matched/00bd4300_Havok_hkFootPlacementIkSolver_vf00.cpp	361db479d5a2	00bd4300	Havok::hkFootPlacementIkSolver::vf00	100.0	49

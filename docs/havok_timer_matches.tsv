@@ -19,6 +19,7 @@ matched/00a7f7b0_hkSphereCapsuleAgent_vf03.cpp	6fcbd1f13f1d	00a7f7b0	hkSphereCap
 matched/00a7fc40_Havok_hk_00a7fc40.cpp	b1347209cfee	00a7fc40	Havok::hk_00a7fc40	100.0	1155
 matched/00a80780_hkSphereCapsuleAgent_vf05.cpp	9560f43f8808	00a80780	hkSphereCapsuleAgent::vf05	100.0	1181
 matched/00a82bd0_hkPredGskfAgent_vf05.cpp	9173268d261f	00a82bd0	hkPredGskfAgent::vf05	100.0	1997
+matched/00a83540_hk_00a83540.cpp	488d6e5e0a54	00a83540	Havok::hk_00a83540	100.0	878
 matched/00a838b0_Havok_hk_00a838b0.cpp	44f75822f9d8	00a838b0	Havok::hk_00a838b0	100.0	1334
 matched/00a83df0_hkHeightFieldRayForwardingCollector_ctor.cpp	26583922f2e3	00a83df0	hkHeightFieldRayForwardingCollector::ctor_dtor	100.0	1057
 matched/00a84690_hkHeightFieldAgent_vf05.cpp	0ab730983b29	00a84690	hkHeightFieldAgent::vf05	100.0	1283
@@ -34,7 +35,7 @@ matched/00aa4fa0_Havok_FUN_00aa4fa0.cpp	6defde2d5e95	00aa4fa0	Havok_FUN_00aa4fa0
 matched/00aa94f0_LthkWorld_getClosestPoints.cpp	53da1e8b965e	00aa94f0	Havok::LthkWorld::getClosestPoints	100.0	471
 matched/00aa96d0_LthkWorld_getPenetrations.cpp	1696cae7d3f2	00aa96d0	Havok::LthkWorld::getPenetrations	100.0	480
 matched/00ad9c60_hkDeferredConstraintOwner_ctor.cpp	07915983f048	00ad9c60	hkDeferredConstraintOwner::ctor_dtor	92.3	1129
-matched/00ada320_Havok_FUN_00ada320.cpp	156d9e5370df	00ada320	Havok_FUN_00ada320	100.0	630
+matched/00ada320_Havok_FUN_00ada320.cpp	d9125e787fa8	00ada320	Havok_FUN_00ada320	100.0	630
 matched/00af3680_Havok_FUN_00af3680.cpp	a28456e374f5	00af3680	Havok::FUN_00af3680	100.0	2970
 matched/00af4c80_Tt_SortList3Profiled.cpp	d53ea766d905	00af4c80	Havok::Tt_SortList3Profiled	100.0	615
 matched/00af5a70_Phys_BvTreeQuery.cpp	52b0bada41fb	00af5a70	Havok::Phys_BvTreeQuery	100.0	2027
