@@ -1,6 +1,5 @@
-// STATUS: 99.5% left: after the lazy log's Leave() the original reloads sent.lo before the log pointer, ours after
+// STATUS: MATCH
 // DOES: [Network] Uses the send and receive times of a message exchange to estimate latency and the clock difference to the other machine, and updates the clock and counter rates.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -88,6 +87,7 @@ struct Peer {
     int skew;
     int pad720;
     int instant;
+    const char* Name() const { return name; }
     Stats skewStats;
     double counterRate, clockRate;
     Sample previous, current;
@@ -149,13 +149,13 @@ void Peer::Net_UpdateClockSkew(Time sent, Time received, Time requestSent, Time 
     int process = sent.Since(requestReceived).lo;
     int half = (flight - process) / 2;
     int lat = half < 0 ? 0 : half; latency = lat;
-    instant = sent.lo - received.lo + latency;
+    instant = sent.Lo() - received.Lo() + latency;
 
     LL_A(p, g_skewLog1, 1, "dyconet:skew")
     int lv = p->cfg->level;
     if (p->level >= lv)
         Log_FormatMessage(p, "%s: receiveTimestamp=%d, requestSentTimestamp=%d, sendTimestamp=%d, requestReceiveTimestamp=%d, timeInFlight=%d, remoteProcessTime=%d, instantaneousLatency=%d, instantaneousClockSkew=%d",
-            J_(name), received.lo, requestSent.lo, sent.lo, requestReceived.lo, flight, process, latency, instant);
+            Name(), received.lo, requestSent.lo, sent.lo, requestReceived.lo, flight, process, latency, instant);
     latencyStats.Add(latency);
     skewStats.Add(instant);
 
@@ -164,7 +164,7 @@ void Peer::Net_UpdateClockSkew(Time sent, Time received, Time requestSent, Time 
     if (q->level >= lv2) {
         Time now = ReadTime();
         Log_FormatMessage(q, "%s: time:%d:instantaneous clock skew:%d:instantaneous latency:%d",
-            J_(name), now.lo, instant, latency);
+            Name(), now.lo, instant, latency);
     }
     if (state == 7) {
         LL_C(r, g_skewLog3, 1, "dyconet:skew")

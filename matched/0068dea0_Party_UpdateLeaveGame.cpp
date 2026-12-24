@@ -1,6 +1,5 @@
-// STATUS: 98.9% user arg (+0x1340) loaded one slot early into eax (orig ecx after the flags push)
+// STATUS: MATCH
 // DOES: [Network] Makes a party member follow the party's shared state: leaves the current game when the party says so or is in a different one, and joins the party's game when idle.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
     char pad[9];
     char f9, fa, fb;
@@ -126,7 +125,8 @@ __forceinline void Party::Update(SharedState& s)
         if (g_netState == 7) {
             if (g_mode != 0 && g_mode != 1) return;
             if (migrating) {
-                if (s.key.Differs(previousKey)) {
+                bool changed = s.key.Differs(previousKey);
+                if (changed) {
                     GET_PARTY_LOG();
                     if (log->Enabled())
                         Log_PrintFormatted(log, "Party leader updated shared state keypair to %s after a migration",
@@ -148,7 +148,7 @@ __forceinline void Party::Update(SharedState& s)
                 Log_PrintFormatted(log, "Joining game at %s, key %s, because party state says that we should join",
                                    s.address.Name(), s.key.Name());
             type = 1;
-            g_network->NetworkInit(client, &type, &s.game, J_(user), &s.address, &s.key, 1, &extra, s.flags);
+            g_network->NetworkInit(client, &type, &s.game, user, &s.address, &s.key, 1, &extra, s.flags);
             joining = true;
             flag14ae = true;
             flag1548 = true;

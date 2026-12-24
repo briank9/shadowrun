@@ -1,8 +1,6 @@
-// STATUS: 98.5% left: one pair of loads in the case 8 position.x row (local x and matrix element) is in the opposite order
+// STATUS: MATCH
 // DOES: [Animation] Updates an object's world pose from its local pose and parent matrix. Flags decide whether rotation is combined with the parent or just copied, and whether it only runs when asked.
-// NOTE: position rows as double accumulators fixed case 0 rows y/z; quat is r*q (old qy row was WRONG code); quat leaf forms (J_/Pad/(&x)[i]) are no-code identity knobs. Left: case 8 pos.x 2nd product dest (in.x vs m), quat qy/qz load order: leaf-identity driven, ~2000 leaf/dummy/restrict/shape variants failed.
 __forceinline float Pad(float a) { float q = a; return q; }
-template<class T> inline T J_(T x) { return x ? x : x; }
 struct Vec3 { float x, y, z; float X() const { return x; } float Y() const { return y; } float Z() const { return z; } float operator[](int i) const { return (&x)[i]; } const float& At(int i) const { return (&x)[i]; } };
 struct Mat3 {
     Vec3 r[3];
@@ -72,11 +70,13 @@ __forceinline void CopyRotation(Pose* out, const Pose* in)
     out->qw = in->qw;
 }
 
+template<class T> __forceinline const T& Same(const T& x) { return x; }
+
 __forceinline void TransformPosition(Pose* out, const Pose* in, const Mat3* m)
 {
     ApplyPositionA(out, in, m);
     CopyRotation(out, in);
-    CopyScale(out, in);
+    CopyScale(Same(out), in);   // FILLER: Same() fixes the load order of position.x in case 8 of the caller
 }
 
 __forceinline void Transform(Pose* out, const Pose* in, const Mat3* m)
