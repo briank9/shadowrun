@@ -1,14 +1,16 @@
-// STATUS: PARTIAL
+// STATUS: 99.6% same length; left: order of two stack loads after the inner loop
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkp3AxisSweep::removeObject
 // DOES: [Physics] Removes an object from the collision broad phase and lists every pair that ends with it.
+// NAME: hkp3AxisSweep::removeObject
+// DOES: [Physics] Removes an object from the collision broad phase and lists every pair that ends with it.
 // The pair search is the bit field query of 00b26730; the last node then moves into the freed slot and every index to it is patched.
-// NOTE: the _ReadWriteBarrier pair in indexOf emits no code (extra use of i, as in 00b26730). Open: 3 lines, the order of two
-// stack loads at the end of the bit field loop, and the zero extension of minx, which the original does before that of shift.
+// NOTE: one filler, the _ReadWriteBarrier pair in indexOf (marked, from the earlier version; no code). Open: 2 lines, the order of the two
+// stack loads (loop end, bit field pointer) after the inner loop, the same open place as in the sibling 00b20630.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 typedef unsigned short hkUint16;
-typedef unsigned int hkUint32;
+typedef unsigned int hkUint32; typedef unsigned char hkUint8;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
 struct hkThreadMemory {
@@ -53,6 +55,7 @@ template <class T> struct hkArray {
         int i = 0;
         if (m_size > 0) {
             const T* p = m_data;
+            // FILLER: extra use of i, for its register
             for (; i < m_size; i++, p++) { if (*p == t) { if (i > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); return i; } }
         }
         return -1;
@@ -93,6 +96,7 @@ struct hkp3AxisSweep {
     int m_ld2NumMarkers;                // 0xa4
     hkpBpMarker* m_markers;             // 0xa8
     __forceinline hkpBpMarker& getMarker(hkUint32 offset) const { return *(hkpBpMarker*)((char*)m_markers + offset); }
+    __forceinline hkUint16 shiftOf() const { return hkUint16(16 - m_ld2NumMarkers); }
     void updateNodesAfterInsert(hkpBpNode* nodes, int numNodes, const hkpBpNode& node) const;   // 0xb1ecf0
     void updateNodesAfterDelete(hkpBpNode* nodes, int numNodes, const hkpBpNode& node) const;   // 0xb1eea0
     void setBitsBasedOnXInterval(int numNodes, int x, const hkpBpNode& query, hkUint32 skip, hkUint32* bitField) const;   // 0xb1f490
@@ -161,14 +165,13 @@ void hkp3AxisSweep::removeObject(hkpBroadPhaseHandle* object, hkArray<hkpBroadPh
         {
             hkUint16 minx = node.min_x;
             const hkpBpEndPoint* eps = m_axis[0].m_endPoints.m_data;
-            struct { hkUint16 shift; } s; s.shift = hkUint16(16 - m_ld2NumMarkers);
-            int minIdx = eps[minx].m_value; minIdx >>= s.shift;
+            int minIdx = eps[minx].m_value >> shiftOf();
             if (minIdx > 0)
             {
                 const hkpBpMarker& marker = m_markers[minIdx - 1];
                 if (m_nodes[marker.m_nodeIndex].max_x > minx) minIdx--;
             }
-            int maxIdx = (eps[node.max_x].m_value >> s.shift) - 1;
+            int maxIdx = (eps[node.max_x].m_value >> shiftOf()) - 1;
             for (int i = minIdx; i <= maxIdx; i++)
             {
                 hkpBpMarker& marker = m_markers[i];

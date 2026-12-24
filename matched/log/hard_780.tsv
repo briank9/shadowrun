@@ -1,0 +1,1 @@
+00603e70	73.4	1500	168	/O2 /Gy /EHsc /arch:SSE2 /MD	this and parent swapped between esi and edi, id kept in ebp, call paths merged differently; file unchanged

@@ -1,7 +1,7 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
+// COMPILER: RTM
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Sets up the collision broad phase: stores the world box, computes the scaling to 16-bit coordinates, and creates the border node, the axis lists and the marker nodes.
-// NOTE: same size, 15 instructions differ, all x87 operand choice (second clamp in the search loop, the three divisions, one add against a lea). Untested guess: VS2005 RTM instead of SP1. Names partly guessed; o0, s0, q0 are doubles so that they are loaded once before the loop.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -36,11 +36,11 @@ public:
   __forceinline hkVector4(const hkVector4& a) { *this = a; }
   __forceinline void setAll(hkReal x) { m_quad.v[0] = x; m_quad.v[1] = x; m_quad.v[2] = x; m_quad.v[3] = x; }
   __forceinline void setZero4() { m_quad.v[0] = m_quad.v[1] = m_quad.v[2] = m_quad.v[3] = 0.0f; }
-  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { m_quad.v[0] = a.m_quad.v[0] - b.m_quad.v[0]; m_quad.v[1] = a.m_quad.v[1] - b.m_quad.v[1]; m_quad.v[2] = a.m_quad.v[2] - b.m_quad.v[2]; m_quad.v[3] = a.m_quad.v[3] - b.m_quad.v[3]; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { for (int i = 0; i < 4; i++) m_quad.v[i] = a.m_quad.v[i] - b.m_quad.v[i];  }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { m_quad.v[0] = a.m_quad.v[0] + b.m_quad.v[0]; m_quad.v[1] = a.m_quad.v[1] + b.m_quad.v[1]; m_quad.v[2] = a.m_quad.v[2] + b.m_quad.v[2]; m_quad.v[3] = a.m_quad.v[3] + b.m_quad.v[3]; }
-  __forceinline void mul4(const hkVector4& a) { m_quad.v[0] *= a.m_quad.v[0]; m_quad.v[1] *= a.m_quad.v[1]; m_quad.v[2] *= a.m_quad.v[2]; m_quad.v[3] *= a.m_quad.v[3]; }
+  __forceinline void mul4(const hkVector4& a) { m_quad.v[0] = m_quad.v[0] * a.m_quad.v[0]; m_quad.v[1] = m_quad.v[1] * a.m_quad.v[1]; m_quad.v[2] = m_quad.v[2] * a.m_quad.v[2]; m_quad.v[3] = m_quad.v[3] * a.m_quad.v[3]; }
   __forceinline void mul4(hkReal r) { m_quad.v[0] *= r; m_quad.v[1] *= r; m_quad.v[2] *= r; m_quad.v[3] *= r; }
-  __forceinline void setMul4(hkReal r, const hkVector4& a) { m_quad.v[0] = r * a.m_quad.v[0]; m_quad.v[1] = r * a.m_quad.v[1]; m_quad.v[2] = r * a.m_quad.v[2]; m_quad.v[3] = r * a.m_quad.v[3]; }
+  __forceinline void setMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) m_quad.v[i] = r * a.m_quad.v[i];  }
   __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
     m_quad.v[0] = a.m_quad.v[0] < b.m_quad.v[0] ? a.m_quad.v[0] : b.m_quad.v[0];
     m_quad.v[1] = a.m_quad.v[1] < b.m_quad.v[1] ? a.m_quad.v[1] : b.m_quad.v[1];
@@ -53,11 +53,11 @@ public:
     m_quad.v[2] = a.m_quad.v[2] > b.m_quad.v[2] ? a.m_quad.v[2] : b.m_quad.v[2];
     m_quad.v[3] = a.m_quad.v[3] > b.m_quad.v[3] ? a.m_quad.v[3] : b.m_quad.v[3];
   }
-  __forceinline void setNeg4(const hkVector4& a) { m_quad.v[0] = -a.m_quad.v[0]; m_quad.v[1] = -a.m_quad.v[1]; m_quad.v[2] = -a.m_quad.v[2]; m_quad.v[3] = -a.m_quad.v[3]; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0.0f) { m_quad.v[0] = a; m_quad.v[1] = b; m_quad.v[2] = c; m_quad.v[3] = d; }
+  __forceinline void setNeg4(const hkVector4& a) { for (int i = 0; i < 4; i++) m_quad.v[i] = -a.m_quad.v[i];  }
 };
 union hkIntUnion64 { hkUint16 u16[4]; hkUint32 u32[2]; };
 extern const hkVector4 g_quantMax;                     // 0x1164150
-void ExtUse(void*);
 struct hkpBroadPhaseHandle { hkUint32 m_id; };
 struct hkpBroadPhase {
   virtual ~hkpBroadPhase();
@@ -96,38 +96,19 @@ hkp3AxisSweep::hkp3AxisSweep(const hkVector4& aabbMin, const hkVector4& aabbMax,
   m_scale.setAll(1.0f);
   {
     hkReal lo = 10.0f, hi = 11.0f;
-    double o0 = m_offsetHigh(0); double s0 = m_scale(0); double q0 = g_quantMax(0);
+    hkVector4 zero; zero.setZero4();
     for (int i = 0; i < 23; i++) {
       hkReal mid = (hi + lo) * 0.5f;
-      hkReal in = mid + 1.0f;
-      hkVector4 x;
-      x(0) = in + o0;
-      x(1) = in + m_offsetHigh(1);
-      x(2) = in + m_offsetHigh(2);
-      x(3) = in + m_offsetHigh(3);
-      x(0) *= s0;
-      x(1) *= m_scale(1);
-      x(2) *= m_scale(2);
-      x(3) *= m_scale(3);
-      if (!(x(0) < q0)) x(0) = g_quantMax(0);
-      if (!(x(1) < g_quantMax(1))) x(1) = g_quantMax(1);
-      if (!(x(2) < g_quantMax(2))) x(2) = g_quantMax(2);
-      if (!(x(3) < g_quantMax(3))) x(3) = g_quantMax(3);
-      if (!(o0 < x(0))) x(0) = m_offsetHigh(0);
-      if (!(m_offsetHigh(1) < x(1))) x(1) = m_offsetHigh(1);
-      if (!(m_offsetHigh(2) < x(2))) x(2) = m_offsetHigh(2);
-      if (!(m_offsetHigh(3) < x(3))) x(3) = m_offsetHigh(3);
-      x(0) += 65536.0f;
-      x(1) += 65536.0f;
-      x(2) += 65536.0f;
-      x(3) += 65536.0f;
+      hkVector4 in; in.setAll(mid + 1.0f);
+      hkVector4 x; x.setAdd4(in, m_offsetHigh); x.mul4(m_scale); x.setMin4(x, g_quantMax); x.setMax4(x, zero);
+      x(0) += 65536.0f; x(1) += 65536.0f; x(2) += 65536.0f; x(3) += 65536.0f;
       hkUint16 v = hkUint16(*(hkUint32*)&x(0) >> 7) | 1;
       if (v < 12) lo = mid; else hi = mid;
     }
     m_intToFloatFloorCorrection = (hi + lo) * 0.5f - 11.0f;
   }
   hkVector4 diff; diff.setSub4(aabbMax, aabbMin);
-  hkVector4 inv; { hkReal o = 1.0f; inv(0) = o / diff(0); inv(1) = o / diff(1); inv(2) = o / diff(2); } inv(3) = 0.0f;
+  hkVector4 inv; inv.set(1.0f / diff(0), 1.0f / diff(1), 1.0f / diff(2));
   m_scale.setAll(65532.0f);
   m_scale.mul4(inv);
   m_offsetLow.setNeg4(aabbMin);
