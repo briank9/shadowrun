@@ -1,17 +1,26 @@
-// STATUS: 47.0% 182/183B; 64-bit handle compare matches, only shr edx,8/test dl,1 vs test ecx,0x100
+// STATUS: MATCH
+// NOTE: volatile on the handle entry is a no-code knob for the store order; not proven to be in the original.
 // FUNCTION: 00612af0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
-struct HandleEntry {
-    void* ptr;
-    unsigned int handle;
-};
-
-extern HandleEntry g_handleTable_011e8cf0[];
-
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct HandleEntry { void* ptr; unsigned tag; };
+extern HandleEntry g_handleTable[];
+__forceinline void* Resolve(volatile HandleEntry* q, const unsigned& h) {
+    void* o = q->ptr;
+    unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.ptr = o;
+    unsigned hh = h;
+    e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.ptr;
+    return 0;
+}
 struct TargetObj {
     char pad[0x28];
-    volatile unsigned int flags28;
+    unsigned int flags28; bool Is8() const { return (flags28 >> 8) & 1; }
 };
 
 struct ShapeInner {
@@ -55,14 +64,8 @@ struct SkeletonGlue {
 // FUNCTION: 00612af0
 void __thiscall SkeletonGlue::vf10(Arg0* a, int b, int c) {
     base_00618730(a, b, c);
-    HandleEntry* ep = &g_handleTable_011e8cf0[handle14 & 0xffff];
-    volatile HandleEntry e;
-    e.ptr = ep->ptr;
-    e.handle = ep->handle;
-    unsigned __int64 h1 = e.handle;
-    unsigned __int64 h2 = handle14;
-    TargetObj* obj = (h1 == h2) ? (TargetObj*)e.ptr : 0;
-    if (((obj->flags28 >> 8) & 1) && flag20 != 0 && count24 > 0) {
+    TargetObj* obj = (TargetObj*)Resolve(&g_handleTable[handle14 & 0xffff], handle14);
+    if (obj->Is8() && flag20 != 0 && count24 > 0) {
         unsigned int newFilter = ((unsigned int)filter10 << 16) | filter0c;
         for (int i = 0; i < count24; i++) {
             ShapeInner* si = &shapes2c[i]->inner;

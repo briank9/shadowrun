@@ -1,0 +1,3 @@
+0061a050	100	1071	45	default	improved from 39.9%: MATCH; allocates a counted record, stores it in a locked map, bumps the type's count, then sets the key on the type's state
+00612af0	100	2087	179	/O2 /Gy /EHsc /arch:SSE2	improved from 47.0%: MATCH; handle lookup with the volatile entry form of 00613580 (own handle read between the two stores), without the 8 byte alignment
+009a7430	100	26	0	default	unchanged: already MATCH

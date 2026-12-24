@@ -1,4 +1,6 @@
-// STATUS: PARTIAL 91.3% (183/183 bytes; operand scheduling in header align + flags30 byte vs dword load)
+// STATUS: MATCH
+// NOTE: size and flags are read through volatile (no-code knob: it fixes the load order and the dword load)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0047b980
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
@@ -37,7 +39,7 @@ struct Obj_0047b980 {
 void __thiscall Obj_0047b980::serialize(Stream* hdr, Stream* data, int baseOffset) {
     if (data != 0) {
         offset20 = baseOffset + (int)(data->cur - data->start);
-        data->write(ptr18, size1c);
+        data->write(ptr18, *(volatile int*)&size1c);
         unsigned int pad = (unsigned int)(-size1c) & 0xf;
         data->cur += pad;
         if (data->cur > data->end) {
@@ -46,7 +48,7 @@ void __thiscall Obj_0047b980::serialize(Stream* hdr, Stream* data, int baseOffse
     }
     hdr->write(&size1c, 4)
        .write(&offset20, 4);
-    unsigned char flag = (unsigned char)flags30;
+    unsigned char flag = (unsigned char)*(volatile int*)&flags30;
     hdr->write(&data28, 8)
        .write(&tailSize34, 2)
        .write(&flag, 1);

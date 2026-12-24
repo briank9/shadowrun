@@ -1,4 +1,4 @@
-// STATUS: 78.9%
+// STATUS: MATCH
 // FUNCTION: 0x009ddbe0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -12,9 +12,9 @@ namespace MemoryMgr {
 extern long g_pool;
 
 struct FileDevice {
-    virtual void Close(void* pFile);
     virtual void Vf00();
     virtual void Vf04();
+    virtual void Close(void* pFile);   // +8
 };
 
 extern FileDevice* g_pDevice;
@@ -52,23 +52,25 @@ struct StreamMgr {
 
 int StreamMgr::CreateStream(void* a0, void* a1, StreamObj** out_ppStream) {
     *out_ppStream = 0;
-    int eResult = 0x34;
+    int eResult;
+    bool bOk = false;
     StreamObj* pStream = new (g_pool) StreamObj();
-    if (pStream != 0) {
+    if (pStream) {
         eResult = pStream->Init(this, a0, a1);
-        if (eResult == 1) {
+        if (eResult == 1)
             eResult = AddStream(&pStream->sub08);
-        }
-        if (eResult != 1) {
+        if (eResult == 1) {
+            bOk = true;
+        } else {
             pStream->Cleanup();
             pStream->sub08.Vf10(1);
             AK::MemoryMgr::Free(g_pool, pStream);
-            return eResult;
         }
     } else {
+        eResult = 0x34;
         g_pDevice->Close(a0);
-        return eResult;
     }
-    *out_ppStream = pStream;
+    if (bOk)
+        *out_ppStream = pStream;
     return eResult;
 }

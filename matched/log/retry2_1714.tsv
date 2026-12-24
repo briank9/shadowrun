@@ -1,0 +1,3 @@
+009c08c0	100	173	10	/O2 /Gy (1310)	improved from 46.1%: MATCH; id and pointer of an entry form a key struct with its own inline Reset, which gives the second loop pointer
+009ddbe0	100	494	64	/O2 /Gy (1310)	improved from 78.9%: MATCH; a success flag instead of early returns gives the block order; the close call is the third virtual
+00953280	78.3	3723	400	default	improved from 76.1%: holder with inline Has and Get; left: registers of state data, state and index, and the load order before the second GetState

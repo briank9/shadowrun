@@ -1,0 +1,3 @@
+00bdb120	100	149	16	file flags	improved from 10.8%: MATCH; three parallel arrays in one block; the key is read from the array again instead of being kept in a local
+00708380	100	166	48	/O2 /Gy /EHsc /arch:SSE2	improved from 45.4%: MATCH; copy loop counts down with while (k), data freed without a null check
+009d9090	78.9	2392	298	/O2 /Gy (1310)	unchanged: pure rotation of three registers (size, pool, block count); pool copies, inline members, inlined body, other flags and J_ at every use change nothing

@@ -1,4 +1,5 @@
-// STATUS: 76.1% register allocation: original keeps d in ecx/st in edx and idx in ebx (push ebx shrink-wrapped); 2nd call loads g before st
+// STATUS: 78.3% register allocation: original keeps the state data in ecx, the state in edx and the index in ebx (saved around the test)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -22,7 +23,7 @@ struct StateData {
   __forceinline bool Has(int st) { int idx; if (st == 1 || st == 4 || st == 3) idx = 1; else idx = 0; return flags[idx] != 0; }
   StateInfo* GetState(int st);                // 0x5be950
 };
-struct StateHolder { StateData* p; };
+struct StateHolder { StateData* p; __forceinline bool Has(int st) { return p && p->Has(st); } __forceinline StateInfo* Get(int st) { return p->GetState(st); } };
 struct Globals { char pad_0[0x3c0]; StateHolder* states; };
 extern Globals* g_01279d80;
 
@@ -50,13 +51,9 @@ void srAIEntity::vf06(Record* r)
     handle.h = r->h;
     Actor* a = handle.Get()->GetActor();
     StateHolder* hp = g_01279d80->states;
-    if (hp) {
-      StateData* d = hp->p;
-      int st = a->state;
-      if (d && d->Has(st)) {
-        f1c = f20 = d->GetState(st)->speed;
-        f24 = g_01279d80->states->p->GetState(a->state)->f10;
-      }
+    if (hp && hp->Has(a->state)) {
+        f1c = f20 = hp->Get(a->state)->speed;
+        f24 = g_01279d80->states->Get(a->state)->f10;
     }
   }
 }

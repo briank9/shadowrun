@@ -1,48 +1,32 @@
-// STATUS: 36.0% (from twin 005b1360)
-// PCNetwork::PartyConnection destructor: empty body; members destroyed in reverse: list at +0xb0 (0x480fc0),
-// dword vector at +0xa0 (inline tidy, EH funclet 0x5b11f0), string pair at +0x74 (0x5865e0), then base PCNetwork::Condition.
-// EH map (FuncInfo 0x10624f0): state 0 base, 1 +0x74, 2 +0xa0.
+// STATUS: MATCH
+// PCNetwork::PartyConnection destructor: the body empties the first of two arrays (Resize(0)); then the second array,
+// the first array, the member at +0xf88 and the Condition base are destroyed (EH map: 4 states).
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+struct Rec { int data[4];  };
+struct AllocDesc { };
+extern AllocDesc g_allocDesc;
+void* operator new[](unsigned int bytes, AllocDesc& d);
+struct Arr { Rec* data; int size; int cap; int pad;
+  void Resize(int n) {
+    if (n != size) {
+      if (n > 0) {
+        Rec* nd = new (g_allocDesc) Rec[n];
+        if (data) { int k = size; if (n < k) k = n; while (k) { --k; nd[k] = data[k]; } Mem_FreeOrRelease(data, DAT_011e86d8); }
+        data = nd;
+      } else { delete[] data; data = 0; }
+      size = n;
+    }
+  }
+  void Clear() { Resize(0); }
+  ~Arr() { if (data != 0) Mem_FreeOrRelease(data, DAT_011e86d8); } };
+struct Inner { char pad[0x33c]; ~Inner(); };
 
 namespace PCNetwork {
-struct Condition {
-  virtual ~Condition();
-  char pad_4[0x64];
-};
-
-struct StrPair {
-  int d[2];
-  ~StrPair();          // 0x5865e0
-};
-
-struct VecD {
-  int al;
-  void* first;   // +0xa4
-  void* last;
-  void* end;
-  ~VecD() {
-    if (first != 0) Mem_FreeOrRelease(first, DAT_011e86d8);
-    first = 0; last = 0; end = 0;
-  }
-};
-
-struct List {
-  char pad_0[0x10];
-  ~List();             // 0x480fc0
-};
-
-struct PartyConnection : Condition {
-  char pad_68[0xc];
-  StrPair f74;        // +0x74
-  char pad_7c[0x24];
-  VecD fa0;           // +0xa0
-  List fb0;           // +0xb0
-  virtual ~PartyConnection();
-};
-
+struct Condition { virtual ~Condition(); char pad_4[0xf84]; };
+struct PartyConnection : Condition { Inner in; Arr a; Arr b; virtual ~PartyConnection(); };
 // FUNCTION: 00693650
-PartyConnection::~PartyConnection()
-{
-}
+PartyConnection::~PartyConnection() { a.Clear(); }
 }

@@ -1,4 +1,5 @@
-// STATUS: 47.0% structure right (Identifier by value: IdHead 0x44 + 8-aligned Pair at 0x48); arg-load scheduling/temp registers differ
+// STATUS: 88.3% length exact; left: register choice and order of the argument loads of the first call
+// NOTE: J_ value joins on arguments are a no-code knob
 struct Pair { __int64 v; };
 struct IdHead {
   virtual void v0();
@@ -12,6 +13,7 @@ struct AllocDesc;
 extern AllocDesc g_humanDesc;
 void* operator new(unsigned int size, AllocDesc& d);   // 0x401401
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 namespace sr { struct humanPlayer; }
 
 struct HumanExtra {
@@ -42,8 +44,8 @@ struct humanPlayer : srPlayer {
 // FUNCTION: 007c2f30
 void sr::humanPlayer::vf31(Identifier id, int a, int b, int c, int d, int e, int f, int g, int h)
 {
-  srPlayer::vf31(id, a, b, c, d, e, f, g, h);
-  if (v13() && g_settings->mode < 4) {
+  srPlayer::vf31(id, J_(a), b, c, J_(d), J_(e), f, J_(g), h);
+  if (v13() && J_(g_settings)->mode < 4) {
     extra = new (g_humanDesc) HumanExtra(this);
   }
 }

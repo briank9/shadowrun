@@ -1,0 +1,3 @@
+006284e0	100	234	16	default	improved from 38.7%: MATCH; no zero guard; the function returns the length (float in st0)
+00693650	100	1319	112	/O2 /Gy /EHsc /arch:SSE2	improved from 36.0%: MATCH; body calls Resize(0) of an inline array (the dead new[] branch explains the second state store); layout differs from 005b1360
+005e8eb0	100	27	0	default	unchanged: already MATCH

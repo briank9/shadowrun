@@ -1,0 +1,2 @@
+007c2f30	88.3	442	281	default	improved from 47.0%: J_ on four arguments and on the settings pointer; left: order and registers of the argument loads
+006f88f0	100	4119	352	default	improved from 95.6%: MATCH; start index passed by reference to the inline search, loop left with break and one return, count read through volatile

@@ -1,19 +1,9 @@
-// STATUS: 42.5% logic right; original spills this (h loaded into ecx), ours spills the resolved ptr
+// STATUS: 70.5% same instructions; left: the masked value and the loaded limit sit in ecx/eax instead of eax/ecx
+// NOTE: J_(x) = x ? x : x emits no code; self0 is volatile so that this is kept on the stack, as in the original
 struct Obj;
-struct HandleEntry { Obj* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
-
-__forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = h;
-  if (a == b) return e.obj;
-  return 0;
-}
-
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct HandleEntry { Obj* ptr; unsigned tag; };
+extern HandleEntry g_handleTable[];
 struct Range {
   char pad_0[0x10];
   unsigned key;     // +0x10
@@ -30,23 +20,25 @@ struct Self {
   unsigned h;
   char pad_20[0x44];
   int f64;
-  void SetLink(RefSrc* p) { if (p) f64 = p->v4; else f64 = 0; }
   void SetMasked(unsigned v, unsigned n);
   void Bits_ComputeRangeSet(RefSrc* p);
 };
 
-static __forceinline unsigned Dec(unsigned x, unsigned k) { return (~x & k) | (~k & x); }
-
+__forceinline Obj* Resolve(volatile HandleEntry* q, Self* s, Self* volatile& out) {
+    Obj* o = q->ptr;
+    unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.ptr = o;
+    e.tag = t;
+    out = s; unsigned hh = s->h;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.ptr;
+    return 0;
+}
 // FUNCTION: 008632d0
 void Self::Bits_ComputeRangeSet(RefSrc* p)
 {
-  Range* r = (Range*)Resolve(&g_HandleTable[h & 0xffff], h);
-  unsigned k = r->key;
-  unsigned nk = ~k;
-  unsigned v = r->hi;
-  if (((~v & k) | (nk & v)) >= ((~r->lo & k) | (nk & r->lo)))
-    v = r->lo;
-  unsigned lo = (~v & k) | (nk & v);
-  SetLink(p);
-  SetMasked(lo, ((~r->hi & k) | (nk & r->hi)) - lo);
+  Self* volatile self0; Range* r = (Range*)Resolve(&g_handleTable[h & 0xffff], this, self0);
+  unsigned k = r->key; unsigned nk = ~k; unsigned v = r->hi; if (((~v & k) | (nk & v)) >= ((~r->lo & k) | (nk & r->lo))) v = r->lo; unsigned lo = J_(~v & k) | (nk & v); if (p) { int x = p->v4; self0->f64 = x; } else self0->f64 = 0; unsigned hv = r->hi; unsigned n = ((~hv & k) | (nk & hv)) - lo; self0->SetMasked(lo, n);
 }

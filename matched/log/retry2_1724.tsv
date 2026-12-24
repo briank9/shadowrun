@@ -1,0 +1,3 @@
+009ac040	100	156	126	/O2 /Gy (1310)	improved from 30.6%: MATCH; nested ifs with two separate else branches for the two mode bits, no /G7
+00b17940	49.5	416	372	file flags	improved from 33.3%: dispatcher layout with two 32x32 type tables; left: ebx is saved in the prologue instead of around the flip code, and result registers
+008632d0	70.5	1501	372	default	improved from 42.5%: this kept in a volatile stack slot written inside the handle lookup, mask temporaries grouped; left: two registers of the masked compare swapped
