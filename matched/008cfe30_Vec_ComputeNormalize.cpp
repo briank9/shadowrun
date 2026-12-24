@@ -1,7 +1,6 @@
-// STATUS: 97.5% 1248 bytes, site 2 point-first loads fixed by _ReadWriteBarrier + double accumulator in TransformPoint2; still differ: site-2 r0.x xmm4/xmm5 + v.x/r0.x product roles, site-1 cvtpd2ps xmm3 placement, XMM3/XMM4 x/y swap in normalization
+// STATUS: 98.8% left: x and y of delta in xmm4/xmm3 (original xmm3/xmm4) in both inlined Normalize copies
+// DOES: [Effects] Gives the unit direction from a frame's position to its attachment point, which sits on an actor's bone or on another object. Without a usable target it returns the frame's third axis.
 #include <math.h>
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern const float g_eps;      // 0xf1b174
 extern const float g_zero;     // 0xf1b18c
 
@@ -11,7 +10,7 @@ struct Vec3 {
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    bool Close(const Vec3& p, const Vec3& eps) const; // 0x4a8f40
+    __declspec(noalias) bool Close(const Vec3& p, const Vec3& eps) const; // 0x4a8f40
     static const Vec3& Epsilon() {
         static Vec3 e(g_eps, g_eps, g_eps);
         return e;
@@ -40,14 +39,12 @@ __forceinline Vec3 TransformPoint(const Vec3& v, const Mat3x4& a)
                 a.r0.y * v.x + a.r1.y * v.y + a.r2.y * v.z + a.pos.y,
                 a.r0.z * v.x + a.r1.z * v.y + a.r2.z * v.z + a.pos.z);
 }
-__forceinline Vec3 TransformPoint2(const Vec3& v, const Mat3x4& a)
+__forceinline Vec3 TransformPoint(const Mat3x4& a, const Vec3& v)
 {
-    float vy = v.y; float vx = v.x; float m1 = a.r1.x; float m0 = a.r0.x; float vz = v.z; _ReadWriteBarrier();
-    double dx = m1 * vy; dx += vx * m0; dx += a.r2.x * vz; dx += a.pos.x; float fx = (float)dx;
-    return Vec3(fx, a.r0.y * vx + a.r1.y * vy + a.r2.y * vz + a.pos.y,
-                a.r0.z * vx + a.r1.z * vy + a.r2.z * vz + a.pos.z);
+    return Vec3(a.r1.x * v.y + v.x * a.r0.x + a.r2.x * v.z + a.pos.x,
+                a.r0.y * v.x + a.r1.y * v.y + a.r2.y * v.z + a.pos.y,
+                a.r0.z * v.x + a.r1.z * v.y + a.r2.z * v.z + a.pos.z);
 }
-
 struct Skel {
   char pad[0x238];
   int* boneIds;                                           // +0x238
@@ -103,7 +100,7 @@ Vec3 Attach::Vec_ComputeNormalize(const Mat3x4& frame)
     } else if (onThing) {
         Thing2* t = thing.Table_LookupByKeyWord3();
         if (t) {
-            Vec3 delta = TransformPoint2(local, t->node.Get()->world) - origin;
+            Vec3 delta = TransformPoint(t->node.Get()->world, local) - origin;
             if (!delta.Close(Vec3::Zero(), Vec3::Epsilon()))
                 return delta.Normalize();
         }

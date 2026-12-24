@@ -1,4 +1,6 @@
 // STATUS: 98.6% Small-local stack slot order (dev/pool/effect handles vs QPC temp) and the movzx count register (ecx vs eax) before the pass test differ.
+// DOES: [Effects] Draws all visible particle systems of one render pass: updates the time-step scale in pass 0, sets the shader values of each system and copies its particles into the draw buffer. Returns true when something was drawn.
+// NAME: ParticleManager::Render (guess)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01941a14

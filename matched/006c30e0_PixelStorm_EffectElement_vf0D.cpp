@@ -1,4 +1,5 @@
 // STATUS: 98.4% J_ join on the WString release ptr (InterlockedDecrement) fixed the rotation; left: Resolve handle-copy store/reload order (edi load scheduled earlier in orig)
+// DOES: [Effects] Finds the shape with the given name among this element's handles. Only the token at index 1 of the name is compared, and the handle's own target shape is returned, or null.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680

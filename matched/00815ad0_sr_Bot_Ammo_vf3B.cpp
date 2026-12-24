@@ -1,4 +1,5 @@
 // STATUS: 97.6% registers match (w-scale tail duplicated into both arms + barriers, pin on best). w align(8) + plain slots array kept in memory by a dead ExtUseS. Left: frame slots (best/l0/sel, o spill, IV, e and slots packed differently).
+// DOES: [Bots] Scores the bot's wish to fetch ammo: a cheap usable ammo entry if the bot carries less than its maximum, otherwise the nearest ammo for its two weapons, weighted by how empty each one is. Remembers the chosen target.
 #include <intrin.h>
 
 // Keep the time in an XMM register for the comparison.

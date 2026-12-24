@@ -1,4 +1,5 @@
 // STATUS: 98.1% Same size, frame slots match. Left: else-branch actor vptr load (mov edx,[esi]) not hoisted above the target stores (noalias, restrict, barriers, copy forms, joins all tried).
+// DOES: [Bots] Scores how much a bot wants to go for the flag or artifact: gives 0 when its own team has it safely or a leader is elsewhere, more when the flag is close to the bot or to a base, and more in the last 50 seconds.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Vec3 {

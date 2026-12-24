@@ -1,4 +1,6 @@
 // STATUS: 98.0% improved from 97.6%: operator* copies its operand first (Quat p; p = q;) and a dead 33-deep Pad(t) block after weight shifts the symbol count; left: prefetch r scheduled late as [ecx], normalize mulsd roles (dest inv vs component), identity copy order. Real size 9085 (TSV 9056).
+// DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
+// NAME: Pose_AddWeighted (guess)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline float Pad(float a) { float q = a; return q; }
 #include <xmmintrin.h>

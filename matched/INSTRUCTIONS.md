@@ -4020,3 +4020,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - esi/edi swapped between this and out -> inline setter with two parameters, `SetScale(a,b)`; early load before stores -> `__restrict` on the returned pointer (0078ce90).
 - Store/vptr order around a call -> `__declspec(noalias)` on the callee (00691400). `lea ecx,[result]` hoisted out of branches -> flat `if (!winner) { ...; continue; }` before the object (0068bc90).
 - OPEN: nine functions, matched/scratch/hard_near_j/notes.md. 007c5cc0: the right statement order is in 007c5cc0a.cpp (lower score).
+
+## LESSONS: SMALL SOURCE FORMS (Dec 24; 008cfe30 97.5 -> 98.8%, hard_726-737)
+- `mov edx,[h]; cmp edx,[g]; jne; mov edx,[h+4]; cmp edx,[g+4]` -> a plain 64-bit `!=` on an `unsigned __int64` global. `lea eax,[edx+edi]; mov edx,[eax]` instead of a folded address -> `T* h = &items[k];` while the test reads `items[k]` again (00781d90).
+- Load order differs at one of two inlined transforms -> swap the helper's argument order at that site, `(mat, vec)` against `(vec, mat)` (008cfe30).
+- OPEN: 007bb1e0 (cleaner source 7b_2.cpp), 004c1a00 (4c_2.cpp has fewer wrong rows), 0064b600, 006b2ba0, 006c30e0, 00812de0, 00815ad0, 0054d0f0, see matched/scratch/hard_near_k/notes.md.

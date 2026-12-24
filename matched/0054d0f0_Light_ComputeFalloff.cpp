@@ -1,4 +1,5 @@
 // STATUS: 97.5% only the reload order of the spilled center/radius xmm regs after the SmoothFalloff call differs (cz,cy,cx,r vs cx,cy,..)
+// DOES: [Rendering] Works out how strongly a light affects a sphere: brightness times squared distance falloff (and the smooth falloff for type 3), plus a bonus for spheres close to the given point.
 #include <math.h>
 struct Vec3 {
     float x, y, z;

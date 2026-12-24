@@ -1,4 +1,5 @@
 // STATUS: 98.3% amount+total addsd role fixed: threshold-f as accumulator `double d = p->threshold; d = d - Pad(Pad(f));` + plain `total = amount + total;`. Still: id/src ebx/ebp swap (whole function), first subsd xmm0/xmm1 naming (threshold-f).
+// DOES: [Combat] Changes a character's running amount and keeps a history of who caused it. A positive amount is added to the history (merged with the last entry from the same source); a negative one uses up the oldest entries and credits their owners.
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
