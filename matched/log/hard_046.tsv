@@ -1,0 +1,1 @@
+00b09ac0	78.2	4500	382	/O2 /Gy	rewritten without the artificial stack structs from the bodies of 00b09360 and 00b070f0; left: x87 operand order in the point transform loop, the rotated direction and the last transform

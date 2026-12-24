@@ -1,8 +1,8 @@
-// STATUS: 20.4% code is the same line by line except the place of one add (8396 against 8404 bytes); left: stack slots, the frame is 0xe4 against 0xf4 because the original keeps fcpB in its own 16-byte block at +0xbc, which moves most scalar slots by 4 bytes
+// STATUS: 66.9% same length to 6 bytes, frame size right; left: slot of fcpA (ours has its own at +0xcc, the original shares +0x34 and keeps fcpB alone at +0xbc), register of the copied point in the second corner loop
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Refreshes the contact points between two boxes, then looks for a new closest point and adds the corners around it.
 // NOTE: hkpBoxBoxCollisionDetection::calcManifold (class of 00b02bd0, 00b026b0); numbered helpers are one copy per call site and emit no extra code.
-// NOTE: calcContact (00afdda0) and findClosestPoint (00afe920) must be defined in this file: only then does the compiler know that contact does not escape. Namespace closest holds the types of the 00afe920 source. padU, J_ and STORE_FIRST emit no code; they only change operand order or keep a rounding store.
+// NOTE: calcContact (00afdda0) and findClosestPoint (00afe920) must be defined in this file: only then does the compiler know that contact does not escape. Namespace closest holds the types of the 00afe920 source. J_ and STORE_FIRST emit no code; they only change operand order or keep a rounding store.
 typedef float hkReal;
 typedef unsigned int hkUint32;
 typedef unsigned char hkUint8;
@@ -27,7 +27,6 @@ struct hkBool {
 };
 struct hkTransform; struct hkRotation;
 extern const hkReal g_unusedReal;
-__forceinline void padU() { const hkReal& u = g_unusedReal; }
 enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8 };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
@@ -782,7 +781,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
     __forceinline void setAbs4(const hkVector4& v) { x = hkMath::fabs(v.x); y = hkMath::fabs(v.y); z = hkMath::fabs(v.z); w = hkMath::fabs(v.w); }
     __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
-    __forceinline void mul4(hkReal rs) { hkReal r = rs; 
+    __forceinline void mul4(hkReal rs) { hkReal r = rs;
         STORE_FIRST(r);
         const double s = r;
         x *= s; y *= s; z *= s; w *= s; }
@@ -908,19 +907,19 @@ __forceinline void flipSigns(hkVector4& v, const hkVector4& s) {
 }
 struct hkpBoxBoxCollisionDetection {
     char pad00[0x20];
-    hkTransform m_aTb;         
-    hkVector4 m_radiusA;       
-    hkVector4 m_radiusB;       
-    hkVector4 m_tolerance4;    
-    hkVector4 m_keepRadiusA;   
-    hkVector4 m_keepRadiusB;   
-    hkReal m_tolerance;        
+    hkTransform m_aTb;
+    hkVector4 m_radiusA;
+    hkVector4 m_radiusB;
+    hkVector4 m_tolerance4;
+    hkVector4 m_keepRadiusA;
+    hkVector4 m_keepRadiusB;
+    hkReal m_tolerance;
     int padb4[3];
-    hkVector4 m_tinA;          
-    hkVector4 m_tinB;          
-    hkVector4 m_dist[5];       
+    hkVector4 m_tinA;
+    hkVector4 m_tinB;
+    hkVector4 m_dist[5];
     enum ContactType { CONTACT_NONE = 0, CONTACT_OLD = 1, CONTACT_NEW = 2 };
-    hkBool calcContact(Contact& c) const;  
+    hkBool calcContact(Contact& c) const;
     ContactType findClosestPoint(const hkpBoxBoxManifold& manifold, hkpFeatureContactPoint& fcp, Contact& contact);
 };
 hkpBoxBoxCollisionDetection::ContactType hkpBoxBoxCollisionDetection::findClosestPoint(
@@ -1043,11 +1042,13 @@ __declspec(noinline) int hkpBoxBoxCollisionDetection::findClosestPoint(hkpBoxBox
 {
     return ((closest::hkpBoxBoxCollisionDetection*)this)->findClosestPoint((const closest::hkpBoxBoxManifold&)m, (closest::hkpFeatureContactPoint&)fcp, (closest::Contact&)c);
 }
+__forceinline hkUint8 makeFid(const hkVector4& v, const hkReal& sign) { const int m = signsOf(v).getMask(~1); return (hkUint8)((m * 16) | topBit8(sign)); }
+__forceinline const hkReal& hkMinR(const hkReal& a, const hkReal& b) { return a < b ? a : b; }
 // FUNCTION: 00aff990
 void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
 {
-    const hkReal& zu1 = g_unusedReal; const hkReal& zu2 = g_unusedReal; 
-    initWorkVariables();
+    const hkReal& zu1 = g_unusedReal; const hkReal& zu2 = g_unusedReal;
+        initWorkVariables();
     hkpProcessCdPoint* firstPoint = m_result->m_firstFreeContactPoint;
     Contact contact;
     hkBool normalChanged;
@@ -1111,7 +1112,7 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
         v.x = (hkReal)(((int)(n & 0xff) - 0x80) * 0.008593750186264515);
         v.y = (hkReal)(((int)((n >> 8) & 0xff) - 0x80) * 0.008593750186264515);
         v.z = ((int)((n / 65536) & 0xff) - 0x80) * 0.00859375f;
-        v.setRotatedDir_6(m_aTb.m_rotation, v);
+        hkVector4 vr; vr.setRotatedDir_6(m_aTb.m_rotation, v); v = vr;
         const hkReal dot = manifold.m_manifoldNormalA.dot3Z_3(v);
         normalChanged = dot < 0.95f;
         if (!normalChanged && manifold.m_isComplete) return;
@@ -1136,7 +1137,7 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
     hkpFeatureContactPoint fcp;
     fcp.m_contactPointId = 0;
     const int res = findClosestPoint(manifold, fcp, contact);
-    const hkReal csg = contact.sign; const int cfa = contact.featureA;
+    const hkReal& csg = contact.sign; const int cfa = contact.featureA;
     if (normalChanged && res)
     {
         const hkUint8 fa = fcp.m_featureIdA;
@@ -1154,7 +1155,7 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
         {
             hkVector4 wN; wN.setMul3Transpose(m_wTa->getRotation(), nA);
             const int numPoints = manifold.getNumPoints();
-            const int base = (int)(m_result->m_firstFreeContactPoint - m_result->m_contactPoints) - numPoints;
+            const int numContacts = (int)(m_result->m_firstFreeContactPoint - m_result->m_contactPoints); const int base = numContacts - numPoints;
             for (int i = 0; i < manifold.getNumPoints(); )
             {
                 const hkpProcessCdPoint& ct = m_result->m_contactPoints[base + i];
@@ -1187,8 +1188,7 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
     hkpFeatureContactPoint fcpB = fcp;
     if (manifold.getNumPoints() < 1) return;
     hkpFeatureContactPoint fcpA;
-    const int numPoints = manifold.getNumPoints();
-    const int base = (int)(m_result->m_firstFreeContactPoint - m_result->m_contactPoints) - numPoints;
+    const int numContacts = (int)(m_result->m_firstFreeContactPoint - m_result->m_contactPoints); const int base = numContacts - manifold.getNumPoints();
     int ia, maskA, ib, maskB;
     {
         const hkVector4& wn = m_result->m_contactPoints[base].m_contact.m_separatingNormal;
@@ -1197,17 +1197,16 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
         nA.setNeg4(nA);
         hkVector4 absA; absA.setAbs4(nA);
         hkVector4 absB; absB.setAbs4(nB);
-        if (absA.x > absA.y) { ia = 0; maskA = 0x80; } else { ia = 1; maskA = 0x40; }
-        if (absA.z > absA(ia)) { ia = 2; maskA = 0x20; }
+        if (absA(0) > absA(1)) { ia = 0; maskA = 0x80; } else { ia = 1; maskA = 0x40; }
+        if (absA(2) > absA(ia)) { ia = 2; maskA = 0x20; }
         if (absB.x > absB.y) { ib = 0; maskB = 0x80; } else { ib = 1; maskB = 0x40; }
         if (absB.z > absB(ib)) { ib = 2; maskB = 0x20; }
         if (absA(ia) < 0.98f) return;
-        if (absB(ib) < 0.98f) return;
+        { const hkReal& mb = absB(ib); if (mb < 0.98f) return; }
         const hkReal dB = m_dinB(ib);
         fcpA.m_contactPointId = 0;
         const hkReal dA = m_dinA(ia);
-        fcpB.m_featureIdB = vertexFeature2(nB, dA);
-        fcpA.m_featureIdB = vertexFeature2(nA, dB);
+fcpB.m_featureIdB = makeFid(nB, dA); fcpA.m_featureIdB = makeFid(nA, dB);
         fcpB.m_featureIdA = (hkUint8)ia;
         fcpA.m_featureIdA = (hkUint8)(ib + 4);
     }
@@ -1220,11 +1219,11 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
     for (int i = 0; i < 7; i++)
     {
         const hkUint32 bits = g_vertexMasks[i];
-        padU(); if ((hkUint16)(bits & maskB)) continue;
-        hkpFeatureContactPoint f = fcpB; const hkUint8 idB = (hkUint8)((f.m_featureIdB & 0xf) | (fcpB.m_featureIdB ^ bits)); f.m_featureIdB = idB;
+        if ((hkUint16)(bits & maskB)) continue;
+        hkpFeatureContactPoint f = fcpB; f.m_featureIdB &= 0xf; f.m_featureIdB |= (hkUint8)(fcpB.m_featureIdB ^ bits); const hkUint8 idB = f.m_featureIdB;
         if (manifold.findInManifold(f)) continue;
         contact.featureA = f.m_featureIdA;
-        double b0, b1, b2; const hkReal sgn = getVertexOfBW(contact, idB, b0, b1, b2);
+        double b0, b1, b2; const hkReal sgn = getVertexOfBW(contact, f.m_featureIdB, b0, b1, b2);
         if (insideA(contact))
         {
             const int c = contact.featureA; contact.distance = contact.pointA(c) * sgn - m_radiusA(c);
@@ -1234,11 +1233,11 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
     for (int i = 0; i < 7; i++)
     {
         const hkUint32 bits = g_vertexMasks[i];
-        padU(); padU(); padU(); padU(); padU(); padU(); if ((hkUint16)(J_(bits) & maskA)) continue;
-        hkpFeatureContactPoint f = fcpA; const hkUint8 idB = (hkUint8)((f.m_featureIdB & 0xf) | (fcpA.m_featureIdB ^ bits)); f.m_featureIdB = idB;
+        if ((hkUint16)(bits & maskA)) continue;
+        hkpFeatureContactPoint f = fcpA; const hkUint8 idB = (hkUint8)((f.m_featureIdB & 0xf) | (f.m_featureIdB ^ bits)); f.m_featureIdB = idB;
         if (manifold.findInManifold(f)) continue;
         contact.featureA = f.m_featureIdA;
-        double b0, b1, b2; const hkReal sgn = getVertexOfAW(contact, idB, b0, b1, b2);
+        double b0, b1, b2; const hkReal sgn = getVertexOfAW(contact, f.m_featureIdB, b0, b1, b2);
         if (insideB(contact))
         {
             const hkReal s = -sgn;

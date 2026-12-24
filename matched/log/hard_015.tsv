@@ -1,0 +1,1 @@
+00aff990	66.9	5400	379	/O2 /Gy	frame size now right through a second vector for the rotated normal; left: stack slot of the second corner feature, copied point register in the second corner loop
