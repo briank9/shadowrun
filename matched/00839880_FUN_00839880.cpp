@@ -1,12 +1,10 @@
-// FUNCTION: 0x00839880
+// STATUS: MATCH
 // NAME: FUN_00839880
-// STATUS: PARTIAL
+// DOES: [Core] pop_heap step for 12-byte elements: moves the first element to the end and sifts the old last one down.
 // FLAGS: /O2 /Gy /arch:SSE2
-struct Elem12 { int a, b, c; };
-extern void __cdecl AdjustHeap12(Elem12* first, int hole, int bottom, Elem12 val);
-
-void __cdecl FUN_00839880(Elem12* first, Elem12* last) {
-    Elem12 val = last[-1];
-    last[-1] = first[0];
-    AdjustHeap12(first, 0, (int)(last - 1 - first), val);
-}
+struct Item { int key; float score; int extra; };
+void Adjust(Item* first, int hole, int bottom, Item val);
+inline void Pop1(Item* first, Item* last, Item* dest, Item val) { *dest = *first; Adjust(first, 0, (int)(last - first), val); }
+inline void Pop2(Item* first, Item* last, Item* dest, const Item& val) { *dest = *first; Adjust(first, 0, (int)(last - first), val); }
+// FUNCTION: 00839880
+void Fn(Item* a, Item* b) { { Item v = b[-1]; --b; *b = *a; Adjust(a, 0, b - a, v); } }

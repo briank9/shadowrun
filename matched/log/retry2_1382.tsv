@@ -1,0 +1,3 @@
+00b4caa0	100.0	-	1	/O2 /Gy /GS- /EHs-c-	improved from 15.7%: MATCH; real local objects with destructors, the base one has an inline virtual destructor (2 variants)
+0049d720	100.0	-	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 53.6%: MATCH; real std::set with the game allocator and _SECURE_SCL 0 (1 variant)
+004f6d90	100.0	-	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 56.0%: MATCH; real std::list push_back(this) (3 variants)

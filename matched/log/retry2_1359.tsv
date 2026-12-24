@@ -1,0 +1,3 @@
+00628b60	100.0	-	1	/O2 /Gy	improved from 41.2%: MATCH; /O2 instead of /O1, address from an inline member function of the collidable (5 variants)
+00628bb0	100.0	-	1	/O2 /Gy	improved from 41.2%: MATCH; same as 00628b60 (5 variants)
+0063a1a0	100.0	-	8	/O2 /Gy	improved from 72.5%: MATCH; /O2 instead of /O1, returns an iterator by value (77 variants)

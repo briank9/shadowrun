@@ -1,6 +1,6 @@
-// STATUS: 58.3% (from twin 0084f490)
-// Factory: allocate 0x44 bytes with the caller's tag and construct the object in place: base ctor out of line
-// (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
+// STATUS: MATCH
+// Factory: allocate 0x58 bytes with the caller's tag and construct the object in place: base ctor out of line
+// (argument from a global), then the inline derived ctor (four member stores around the vptr store).
 extern int g_ctorArg;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);
 inline void* operator new(unsigned, void* p) { return p; }
@@ -10,10 +10,9 @@ struct Base {
     virtual ~Base();
 };
 struct Obj : Base {
-    char pad_4[0x28];
-    float f_2c;                              // +0x2c
+    char pad_4[0x20]; int n24; int n28; float f_2c; int n30; int n34; int n38, n3c; int n40; int p44[5];
     Obj(int x) : Base(x) {
-        { float& q = f_2c; q = 1000.0f; }
+        n24 = 2; n34 = 4; f_2c = 1500.0f; n40 = 0;
     }
     virtual ~Obj();
 };

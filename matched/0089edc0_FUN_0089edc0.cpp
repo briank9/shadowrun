@@ -1,7 +1,6 @@
-// STATUS: 28.8% (from twin 0084f440)
-// derived ctor `D(int x) : B(x) { f = 1000.0f; }`, polymorphic base out of line (vptr at +0), float at +0x2c.
-struct B { int pad[10]; virtual void v0(); B(int x); };
-struct D : B { float f; D(int x); };
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE2
+struct B { int p[2]; virtual void v0(); B(int x); };
+struct D : B { int n0c, n10, n14; float f18, f1c, f20, f24; D(int x); };
 // FUNCTION: 0089edc0
-D::D(int x) : B(x) { f = 1000.0f; }
+D::D(int x) : B(x) { n14 = 0; n0c = 0; n10 = 0; f18 = 3.0f; f1c = 2.0f; f20 = 3.0f; f24 = 1.0f; }

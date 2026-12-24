@@ -1,0 +1,1 @@
+00815140	100.0	-	1	default	improved from 58.3%: MATCH; four member stores in the ctor body, the float through a reference; the float is 1500, not 1000 (6 variants)

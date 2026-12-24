@@ -1,0 +1,2 @@
+00a8b220	100.0	-	7	/O2 /Gy	improved from 55.4%: MATCH; flat table pointer, PRI(a) and one _ReadWriteBarrier (NOTE) (201 variants)
+00abfa10	100.0	-	0	/O2 /Gy	unchanged: already MATCH

@@ -1,33 +1,29 @@
-// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
-// STATUS: 72.5% (80/80B); only add eax,2 vs inc eax x2, test+sete vs neg+sbb+inc, and ecx/edx vs eax remain
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // List_FindByName: walks the list (head at +0x74, sentinel at +0x7c) for a node whose name matches
-struct Node { char data[0x74]; Node* next; };
 int __cdecl Mem_CompareBytesN_00636b90(const char* a, const char* b, unsigned n);
-
+struct Name { bool b0; char b1; char d[8]; bool Eq(const Name& o) const { return Mem_CompareBytesN_00636b90(d, o.d, 8) == 0; } };
+struct Node { Name name; char pad[0x74 - sizeof(Name)]; Node* next; };
+__forceinline bool Same(const Name& a, const Name& b) { if (a.b0) return b.b0; return a.Eq(b); }
+struct It {
+  Node* p;
+  It(Node* q) : p(q) {}
+  
+  It& operator++() { p = p->next; return *this; }
+  bool operator==(const It& o) const { return p == o.p; }
+  bool operator!=(const It& o) const { return p != o.p; }
+  Node* operator->() const { return p; }
+  Node& operator*() const { return *p; }
+};
 struct NameList {
   char pad_0[0x74];
-  Node* head;   // +0x74; sentinel node address is this+0x7c
-  Node** FindByName(Node** out, const char* name);
+  Node* head;   // +0x74; the sentinel node starts at +0x7c
+  It begin() { return It(head); }
+  It end() { return It((Node*)((char*)this + 0x7c)); }
+  It FindByName(const Name& name);
 };
 
 // FUNCTION: 0063a1a0
-Node** NameList::FindByName(Node** out, const char* name) {
-  Node* first = head;
-  Node* sentinel = (Node*)((char*)this + 0x7c);
-  *out = first;
-  if (first == sentinel) return out;
-  Node* nx;
-  do {
-    char c;
-    if (*name != 0) {
-      c = (*out)->data[0];
-    } else {
-      int r = Mem_CompareBytesN_00636b90(name + 2, (const char*)*out + 2, 8);
-      c = (r == 0);
-    }
-    if (c != 0) break;
-    nx = (*out)->next;
-    *out = nx;
-  } while (nx != sentinel);
-  return out;
+It NameList::FindByName(const Name& name) {
+  It it = begin(); It e = end(); while (it != e && !Same(name, it->name)) ++it; return it;
 }

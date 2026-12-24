@@ -1,0 +1,3 @@
+00839880	100.0	-	2	/O2 /Gy /arch:SSE2	improved from 19.8%: MATCH; pop_heap step written out as in 008a2080, /arch:SSE2 (10 variants)
+0089edc0	100.0	-	1	/O2 /Gy /arch:SSE2	improved from 28.8%: MATCH; seven member stores, integers first, floats 3, 2, 3, 1 (16 variants)
+0098a1c0	31.2	-	0	/O1 /Gy /GS-	unchanged: C runtime SSE2 test, the movapd inside __try is inline assembly; no variants

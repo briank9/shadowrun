@@ -1,4 +1,8 @@
-// STATUS: 90.5% 84-byte length matches but depth stencil update uses different registers
+// STATUS: MATCH
+// NOTE: no-code knob: PRI only puts a barrier behind a test; it makes no code of its own and only settles the registers.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct Surface;
 struct Device {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -27,9 +31,6 @@ struct NullRasterizer {
 
 // FUNCTION: 00535a00
 void NullRasterizer::vf59(Surface* target, Surface* depth, unsigned index, unsigned unused) {
-  if (device->SetRenderTarget(index, target) >= 0 && index == 0)
-    g_target = target;
-  if (index == 0 && device->SetDepthStencilSurface(depth) >= 0)
-    g_depth = depth;
+  if (device->SetRenderTarget(index, target) >= 0 && index == 0) g_target = target; if (index == 0) { Device* v = device; PRI(v) Surface* d = depth; PRI(d) if (v->SetDepthStencilSurface(d) >= 0) g_depth = d; }
 }
 }
