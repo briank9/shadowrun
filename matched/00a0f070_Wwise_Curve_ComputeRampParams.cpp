@@ -1,138 +1,168 @@
-// STATUS: 7.5%
+// STATUS: 88.7% the original rounds the phase step with an inline-asm fld/fsub/fistp (not allowed here); stand-in: x87 magic round
+// NAME: Wwise::ToneSource::SineFixed
+// DOES: [Audio] Renders the test tone as a sine at a fixed frequency: reads the start offset and gain, then per sample steps the sine table and applies the envelope and gain ramp.
 // FUNCTION: 0x00a0f070
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-
 #include <math.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
-typedef unsigned int AkUInt32;
-typedef int AkInt32;
-typedef unsigned short AkUInt16;
-typedef unsigned char AkUInt8;
-
-struct IParams {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void Lock() = 0;
-    virtual void Unlock() = 0;
-    AkUInt8 pad[0x18];
-    float fGain;   // +0x1c
-    float fFreq;   // +0x20
+struct IToneParams {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void Lock();
+    virtual void Unlock();
+    unsigned char pad04[0x18];
+    float m_fGainDb;             // +0x1c
+    float m_fStartOffset;        // +0x20
+    float m_fStopOffset;         // +0x24
+    __forceinline float GetStartOffset() { Lock(); float f = m_fStartOffset; Unlock(); return f; }
+    __forceinline float GetStopOffset() { Lock(); float f = m_fStopOffset; Unlock(); return f; }
+    __forceinline float GetGain() { Lock(); float f = m_fGainDb; Unlock(); return powf(10.0f, f * 0.05f); }
 };
 
-struct ToneGen {
-    AkUInt32 m_00;
-    AkUInt32 m_uSampleRate; // +0x04
-    AkUInt32 m_08;
-    AkUInt32 m_uTotalCount; // +0x0c
-    AkUInt32 m_uEnvSample;  // +0x10
-    AkUInt32 m_14;
-    AkUInt32 m_uEnvDur;     // +0x18
-    AkUInt32 m_uPhaseInt;   // +0x1c
-    float m_fPhaseFrac;     // +0x20
-    float m_fPhaseInc;      // +0x24
-    float m_fBaseFreq;      // +0x28
-    float m_fMaxFreq;       // +0x2c
-    AkUInt8 pad0[0x24];
-    float m_afEnvSlope[4];  // +0x54
-    AkUInt16 m_uEnvStage;   // +0x64
-    AkUInt16 m_66;
-    AkUInt32 m_auEnvDur[4]; // +0x68
-    AkUInt32 m_uStageSample;// +0x78
-    float m_fEnvCur;        // +0x7c
-    AkUInt32 m_80;
-    float* m_pfWaveTable;   // +0x84
-    AkUInt8 pad1[0xa8];
-    IParams* m_pParams;     // +0x130
-    AkUInt32 m_134;
-    float m_fRampStepAbs;   // +0x138
-    float m_fRampInc;       // +0x13c
-    float m_fTargetGain;    // +0x140
-    float m_fCurGain;       // +0x144
-    AkUInt32 m_uRampCount;  // +0x148
-    AkUInt32 m_uRampLen;    // +0x14c
-
-    void Curve_ComputeRampParams(float* pfOut, AkUInt32 uNumSamples);
+struct ToneBiquad {
+    float b0, b1, b2, a1, a2;
+    float x1, x2, y1, y2;
+    __forceinline float Process(float in) {
+        float y = b0 * in + b1 * x1 + b2 * x2 - (a1 * y1 + a2 * y2);
+        x2 = x1; x1 = in;
+        y2 = y1; y1 = y;
+        return y;
+    }
 };
 
-void ToneGen::Curve_ComputeRampParams(float* pfOut, AkUInt32 uNumSamples) {
-    m_pParams->Lock();
-    float fFreq = m_pParams->fFreq;
-    m_pParams->Unlock();
+struct ToneRamp {
+    float m_fRate;       // +0x00
+    float m_fInc;        // +0x04
+    float m_fTarget;     // +0x08
+    float m_fCurrent;    // +0x0c
+    unsigned int m_uStep;      // +0x10
+    unsigned int m_uNumSteps;  // +0x14
+    __forceinline void SetTarget(float fTarget) {
+        m_fTarget = fTarget;
+        float fDiff = fTarget - m_fCurrent;
+        m_uStep = 0;
+        m_uNumSteps = (unsigned int)(fabsf(fDiff) / m_fRate);
+        m_fInc = (fDiff > 0.0f) ? m_fRate : -m_fRate;
+    }
+    __forceinline float Tick() {
+        if (m_uStep >= m_uNumSteps) {
+            m_fCurrent = m_fTarget;
+        } else {
+            m_uStep++;
+            m_fCurrent += m_fInc;
+        }
+        return m_fCurrent;
+    }
+};
 
-    m_pParams->Lock();
-    m_pParams->Unlock();
+static __forceinline int ToneRound(const float& f) { double t = ((double)*(volatile float*)&f - 0.5f) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
 
-    m_pParams->Lock();
-    float fGainDb = m_pParams->fGain;
-    m_pParams->Unlock();
+struct ToneSource {
+    void* m_vtbl;
+    unsigned int m_uSampleRate;     // +0x04
+    short m_sNumLoops;              // +0x08
+    unsigned char pad0a[0x02];
+    unsigned int m_uFramesDone;     // +0x0c
+    unsigned int m_uSamplePos;      // +0x10
+    unsigned int m_uTotalSamples;   // +0x14
+    unsigned int m_uIterSamples;    // +0x18
+    unsigned int m_uPhase;          // +0x1c
+    float m_fFrac;                  // +0x20
+    float m_fPhaseInc;              // +0x24
+    float m_fStartFreq;             // +0x28
+    float m_fMaxFreq;               // +0x2c
+    float m_fStopFreq;              // +0x30
+    float m_fSweepK;                // +0x34
+    bool m_bFinite;                 // +0x38
+    unsigned int m_uPinkMask;       // +0x3c
+    unsigned int m_uPinkIndex;      // +0x40
+    float m_fPinkSum;               // +0x44
+    unsigned int m_uPinkSeed;       // +0x48
+    float m_fPinkScale;             // +0x4c
+    float m_fOverSampleRate;        // +0x50
+    float m_fEnvInc[4];             // +0x54
+    unsigned short m_uEnvStage;     // +0x64
+    unsigned int m_uEnvDur[4];      // +0x68
+    unsigned int m_uEnvCount;       // +0x78
+    float m_fEnvCurrent;            // +0x7c
+    void* m_fpExecute;              // +0x80
+    float* m_pWaveTable;            // +0x84
+    float* m_pPinkRows;             // +0x88
+    unsigned char m_Params[0x38];   // +0x8c
+    ToneBiquad m_Filters[3];        // +0xc4
+    IToneParams* m_pParams;         // +0x130
+    void* m_pContext;               // +0x134
+    ToneRamp m_GainRamp;            // +0x138
 
-    float fTarget = (float)pow(10.0, (double)(fGainDb * 0.05f));
-    m_fTargetGain = fTarget;
-    float fDiff = fTarget - m_fCurGain;
-    m_uRampCount = 0;
-    m_uRampLen = (AkUInt32)(fabs(fDiff) / m_fRampStepAbs);
-    if (fDiff > 0.0f) {
-        m_fRampInc = m_fRampStepAbs;
-    } else {
-        m_fRampInc = -m_fRampStepAbs;
+    __forceinline float ProcessEnv() {
+        if (m_uEnvCount >= m_uEnvDur[m_uEnvStage]) {
+            m_uEnvCount = 0;
+            m_uEnvStage++;
+        }
+        m_fEnvCurrent += m_fEnvInc[m_uEnvStage];
+        m_uEnvCount++;
+        return m_fEnvCurrent;
+    }
+    __forceinline float ClampFreq(float f) {
+        if (f < 20.0f) f = 20.0f;
+        else if (f >= m_fMaxFreq) f = m_fMaxFreq - 1.0f;
+        return f;
+    }
+    __forceinline float ReadTable(unsigned int uInt, float fFracInc) {
+        unsigned int idx = m_uPhase;
+        unsigned int i = idx & 0x1ff;
+        float s0 = m_pWaveTable[i];
+        ++i;
+        i &= 0x1ff;
+        float s1 = m_pWaveTable[i];
+        float s = (s1 - s0) * m_fFrac + s0;
+        float fr = m_fFrac + fFracInc;
+        m_uPhase = idx + uInt;
+        m_fFrac = fr;
+        if (fr > 1.0f) {
+            m_uPhase++;
+            m_fFrac = fr - 1.0f;
+        }
+        m_uPhase &= 0x1ff;
+        return s;
     }
 
-    float fTotalFreq = m_fBaseFreq + fFreq;
-    if (fTotalFreq < 20.0f) {
-        fTotalFreq = 20.0f;
-    } else if (fTotalFreq >= m_fMaxFreq) {
-        fTotalFreq = m_fMaxFreq - 1.0f;
-    }
+    void SineSweepLog(float* pBuf, unsigned int uFrames);  // 00a0f640
+    void WaveFixed(float* pBuf, unsigned int uFrames);     // 00a0f9b0
+    void SineFixed(float* pBuf, unsigned int uFrames);     // 00a0f070
+    void WaveSweepLin(float* pBuf, unsigned int uFrames);  // 00a0fde0
+    void WaveSweepLog(float* pBuf, unsigned int uFrames);  // 00a102a0
+};
 
-    float fInc = (fTotalFreq * 512.0f) / (float)m_uSampleRate;
-    m_fPhaseInc = fInc;
-    AkUInt32 uIncInt = (AkUInt32)(AkInt32)(fInc - 0.5f);
-    float fIncFrac = m_fPhaseInc - (float)uIncInt;
-
-    if (uNumSamples != 0) {
-        AkUInt32 uCount = uNumSamples;
+void ToneSource::SineFixed(float* pBuf, unsigned int uFrames) {
+    float fStart = m_pParams->GetStartOffset();
+    m_pParams->GetStopOffset();
+    m_GainRamp.SetTarget(m_pParams->GetGain());
+    fStart += m_fStartFreq;
+    if (fStart < 20.0f) fStart = 20.0f;
+    else if (fStart >= m_fMaxFreq) fStart = m_fMaxFreq - 1.0f;
+    m_fPhaseInc = (fStart * 512.0f) / (float)m_uSampleRate;
+    unsigned int uInt = ToneRound(m_fPhaseInc);
+    float fFracInc = m_fPhaseInc - (float)uInt;
+    if (uFrames != 0) {
+        unsigned int n = uFrames;
         do {
-            AkUInt32 uIdx = m_uPhaseInt & 0x1ff;
-            float fVal0 = m_pfWaveTable[uIdx];
-            float fVal1 = m_pfWaveTable[(uIdx + 1) & 0x1ff];
-            float fSample = (fVal1 - fVal0) * m_fPhaseFrac + fVal0;
-
-            m_fPhaseFrac += fIncFrac;
-            m_uPhaseInt += uIncInt;
-            if (m_fPhaseFrac > 1.0f) {
-                m_uPhaseInt++;
-                m_fPhaseFrac -= 1.0f;
-            }
-            m_uPhaseInt &= 0x1ff;
-
-            if (m_uStageSample >= m_auEnvDur[m_uEnvStage]) {
-                m_uStageSample = 0;
-                m_uEnvStage++;
-            }
-            m_fEnvCur += m_afEnvSlope[m_uEnvStage];
-            m_uStageSample++;
-
-            if (m_uRampCount < m_uRampLen) {
-                m_uRampCount++;
-                m_fCurGain += m_fRampInc;
-            } else {
-                m_fCurGain = m_fTargetGain;
-            }
-
-            *pfOut++ = m_fCurGain * (m_fEnvCur * fSample);
-
-            m_uEnvSample++;
-            if (m_uEnvSample >= m_uEnvDur) {
-                m_uEnvSample = 0;
+            float s = ReadTable(uInt, fFracInc);
+            float e = ProcessEnv();
+            e *= s;
+            *pBuf++ = m_GainRamp.Tick() * e;
+            if (++m_uSamplePos >= m_uIterSamples) {
+                m_uSamplePos = 0;
                 m_uEnvStage = 0;
-                m_uStageSample = 0;
+                m_uEnvCount = 0;
             }
-        } while (--uCount != 0);
+        } while (--n);
     }
-
-    m_uTotalCount += uNumSamples;
+    m_uFramesDone += uFrames;
 }

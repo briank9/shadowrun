@@ -1,0 +1,1 @@
+00a0c180	88.4	170	1310 /O2 /Gy /arch:SSE	improved from 85.0%: all-pass prefetch bytes inline + low-pass `float b = fB0 * *pLp; *pLp = fA1 * fMem + b; fMem = *pLp;` + 2 named temps -> exact size 7534; left: esi/edi swap in all-pass, final mix registers, slot order

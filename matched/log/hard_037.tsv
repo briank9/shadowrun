@@ -1,0 +1,1 @@
+00a08a00	98.8	600	1310 /O2 /Gy /arch:SSE	unchanged: low-pass fixed only together with a slot-order loss (inl/noIn+wd variant 94.0%, insn 98.3%, scratch/hard_037_v48.cpp); local count shifts low-pass xmm roles with period 8, separate all-pass prefetch bytes (orig slot 0x50) breaks the low-pass again
