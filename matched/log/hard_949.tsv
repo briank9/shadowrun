@@ -1,0 +1,1 @@
+00996100	97.4	0	172	/O2 /Gy	unchanged: only pop edi / mov esi,7 swapped; every form without the _ReadWriteBarrier knob gives 95.8%; a constant copied into the result at the end of an inlined scope gives the right order but moves dataSize to esi

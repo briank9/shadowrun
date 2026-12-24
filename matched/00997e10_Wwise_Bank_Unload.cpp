@@ -1,4 +1,5 @@
-// STATUS: 74.3% (470/468B, 11 rows: list length in eax instead of edx, id loaded into eax and copied to edi, one loop-alignment nop)
+// STATUS: 97.0% (468/468B, only left: in the two error branches the result sits in edi and the bank id in esi, original the other way round)
+// NOTE: the bank id parameter is volatile because the original reads it from the stack again in every round of the search loop.
 // DOES: [Audio] Unloads a sound bank by id under the lock: removes it from the bank array, releases it and posts the follow-up event. Reports an error when the id is unknown or it is the initialization bank with other banks still loaded.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -27,6 +28,9 @@ struct BankObj_997e10 {
     int pad14[13];
     int f48;        // 0x48
     int f4c;        // 0x4c
+    bool IsInit() { return type == 1; }
+    int Type() { return type; }
+    void Set(int a, int b) { f48 = a; f4c = b; }
     void ServiceAndRelease(); // 0x997600
 };
 
@@ -38,6 +42,7 @@ struct SndObj_997e10 {
     int id;         // 0xc
     int pad10[5];
     BankObj_997e10* bank; // 0x24
+    int Id() { return id; }
     void ResolveStatus(int); // 0x9a82d0
 };
 
@@ -58,8 +63,8 @@ struct Array_997e10 {
 
     Iter_997e10 Begin() { Iter_997e10 it; it.pItem = m_pItems; return it; }
     Iter_997e10 End() { Iter_997e10 it; it.pItem = m_pEnd; return it; }
-    unsigned int Length() { return End().pItem - Begin().pItem; }
-    Iter_997e10 FindEx(int key) {
+    unsigned int Length() { return m_pEnd - m_pItems; }
+    Iter_997e10 FindEx(const volatile int& key) {
         Iter_997e10 it = Begin();
         Iter_997e10 itEnd = End();
         while (it != itEnd) { if (it.pItem->id == key) break; ++it; }
@@ -89,14 +94,14 @@ struct BankMgr_997e10 {
     Array_997e10 list;      // 0x104
 
     const void* Lookup(int id);               // 0x996f20
-    void Callback(int* pid, int sz);          // 0x997d20
-    int Unload(int id, int p2, int p3, ExtraParams_997e10 extra);
+    void Callback(volatile int* pid, int sz);          // 0x997d20
+    int Unload(volatile int id, int p2, int p3, ExtraParams_997e10 extra);
     __forceinline void ReportFailure(int id) { Event_PostWideString_997e10(id, -1, 0x1fc, Lookup(id)); }
     __forceinline void ReportFailureCode(int code, int id) { Event_PostWideString_997e10(id, -1, code, Lookup(id)); }
 };
 
 // FUNCTION: 00997e10
-int BankMgr_997e10::Unload(int id, int p2, int p3, ExtraParams_997e10 extra) {
+int BankMgr_997e10::Unload(volatile int id, int p2, int p3, ExtraParams_997e10 extra) {
     int res = 1;
     lock.Lock();
     Iter_997e10 it = list.FindEx(id);
@@ -107,7 +112,7 @@ int BankMgr_997e10::Unload(int id, int p2, int p3, ExtraParams_997e10 extra) {
             res = 2;
             Log_PostMonitorWideMsg_997e10((const unsigned short*)L"Impossible to unload initialization bank while others banks are still loaded", g_f0d35c);
             {
-                ReportFailureCode(0x1fc, id);
+int k = id; Event_PostWideString_997e10(k, -1, 0x1fc, Lookup(k));
                 Callback(&id, 4);
             }
         } else {
@@ -132,8 +137,7 @@ int BankMgr_997e10::Unload(int id, int p2, int p3, ExtraParams_997e10 extra) {
         res = 2;
         Cmd_QueueAndSignal_997e10(0x1fc);
         {
-            unsigned long k = id;
-            ReportFailure(k);
+int k = id; Event_PostWideString_997e10(k, -1, 0x1fc, Lookup(k));
             Callback(&id, 4);
         }
     }

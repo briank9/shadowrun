@@ -1,0 +1,1 @@
+009ce350	97.3	0	198	/O2 /Gy /Oa	unchanged: only the flag store and the bArg load sit before push edi / xor eax; the copy into the queue needs /Oa; natural code gives 92.6% with memset of the four pointers

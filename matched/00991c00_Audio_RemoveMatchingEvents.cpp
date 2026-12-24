@@ -1,4 +1,4 @@
-// STATUS: 97.6% (same size and instructions; in both loops the id passed to Unreg goes through ecx, the original uses eax)
+// STATUS: MATCH
 // DOES: [Audio] Walks the two event lists at 0x38 and 0x58, and removes and frees every event that passes the two optional filters.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -14,6 +14,8 @@ struct Sub991 {
     int pad0[3];
     int id10;
     int i14;
+    int Id() { return id10; }
+    int Type() { return i14; }
     virtual void vf00();
     virtual void vf04();
     virtual void vf08();
@@ -97,6 +99,31 @@ struct AudioMgr991 {
 };
 
 int AudioMgr991::Audio_RemoveMatchingEvents(int a1, int a2) {
-    Iter991 it = list1.Begin(); while (it.pItem) { Item991Real* item = it.pItem->item; Sub991* sub = item->sub; if ((!a1 || Match(a1, sub->id10)) && (!a2 || item->i34 == a2) && sub->i14 != 0x50100) { Notify(item, 0xd, 0); g_reg_195ae54->Unreg(item->i28); it = RemoveAndFree(item, &list1, it); } else { it.pPrev = it.pItem; it.pItem = it.pItem->next; } } it = list2.Begin(); while (it.pItem) { Item991Real* item = it.pItem->item; Sub991* sub = item->sub; if ((!a1 || Match(a1, sub->id10)) && (!a2 || item->i34 == a2) && sub->i14 != 0x50100) { Notify(item, 0xd, 1); g_reg_195ae54->Unreg(item->i28); it = RemoveAndFree(item, &list2, it); } else { it.pPrev = it.pItem; it.pItem = it.pItem->next; } }
+    Iter991 it = list1.Begin();
+    while (it.pItem) {
+        Item991Real* item = it.pItem->item;
+        Sub991* sub = item->sub;
+        if ((!a1 || Match(a1, sub->Id())) && (!a2 || item->i34 == a2) && sub->Type() != 0x50100) {
+            Notify(item, 0xd, 0);
+            g_reg_195ae54->Unreg(item->i28);
+            it = RemoveAndFree(item, &list1, it);
+        } else {
+            it.pPrev = it.pItem;
+            it.pItem = it.pItem->next;
+        }
+    }
+    it = list2.Begin();
+    while (it.pItem) {
+        Item991Real* item = it.pItem->item;
+        Sub991* sub = item->sub;
+        if ((!a1 || Match(a1, sub->Id())) && (!a2 || item->i34 == a2) && sub->Type() != 0x50100) {
+            Notify(item, 0xd, 1);
+            g_reg_195ae54->Unreg(item->i28);
+            it = RemoveAndFree(item, &list2, it);
+        } else {
+            it.pPrev = it.pItem;
+            it.pItem = it.pItem->next;
+        }
+    }
     return 1;
 }

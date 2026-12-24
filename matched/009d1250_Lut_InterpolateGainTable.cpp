@@ -1,4 +1,4 @@
-// STATUS: 97.5% one instruction moved: the load of g_pTableRL is 4 instructions too late; indices need uX2/uZ2 locals
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -10,7 +10,7 @@ extern float* g_pTableC;  // 0x195b428
 extern float* g_pTableRL; // 0x195b42c
 extern float* g_pTableRR; // 0x195b430
 __forceinline float Lerp(float a, float b, float t) { return a + (b - a) * t; }
-__forceinline float Interp(float x, float x1, float x2, float a, float b) { return a + (b - a) * ((x - x1) / (x2 - x1)); }
+__forceinline float Interp(float x, float x1, float x2, float a, float b) { float r = b - a; r *= (x - x1) / (x2 - x1); return r + a; }
 
 #define At(T,i) T[i]
 

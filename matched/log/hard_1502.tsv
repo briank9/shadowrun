@@ -1,0 +1,1 @@
+00997e10	97.0	0	154	/O2 /Gy	improved from 74.3%: bank id read from the stack in every loop round (volatile), Length() as plain pointer difference; left: result and id swapped between esi and edi in the error branches
