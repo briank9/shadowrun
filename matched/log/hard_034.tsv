@@ -1,0 +1,1 @@
+00a0a500	96.5	1000	1310 /O2 /Gy /arch:SSE	improved from 88.6%: all-pass prefetch bytes inline (no shared uBytes) + low-pass `float a = fA1 * fMem; *pLp = a + fB0 * *pLp;` + 2 named temps (fMix, v0) -> low-pass exact; left: SIB [ebx+ecx+4] in CombFirst (increment/store order tried), mix-loop pointer registers, 1 byte long

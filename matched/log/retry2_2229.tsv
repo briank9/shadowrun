@@ -1,0 +1,1 @@
+00a0f070	88.7	yes	/O2 /Gy /arch:SSE	SineFixed rewritten on shared ToneSource class (was 7.5%); same size 674B; left: inline-asm fld/fsub/fistp round (cannot reach 100%), 1 extra frame slot, fabs order

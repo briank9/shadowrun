@@ -1,4 +1,4 @@
-// STATUS: 92.6% mono room reverb Execute; left: operand folding in comb 0 and the low-pass loop, xmm registers in the final mix, stack slot order
+// STATUS: 95.6% mono room reverb Execute; left: low-pass unrolled copies (xmm roles), xmm registers in the final mix, operand folding in comb 0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_ExecuteMono
@@ -381,10 +381,8 @@ long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
             float fA1 = m_LowPass.m_fA1;
             float* pEnd = pLp + n;
             while (pLp < pEnd) {
-                float a = fA1 * fMem;
                 float b = fB0 * *pLp;
-                float f = a + b;
-                *pLp = f;
+                *pLp = fA1 * fMem + b;
                 fMem = *pLp;
                 ++pLp;
             }
@@ -392,7 +390,8 @@ long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
         }
 
         float fGain = m_GainRamp.Tick();
-        float fDry = (100.0f - m_WetDryRamp.Tick()) * 0.01f;
+        float fMix = m_WetDryRamp.Tick();
+        float fDry = (100.0f - fMix) * 0.01f;
         float fWet = 1.0f - fDry;
         unsigned long uVec = n >> 2;
         unsigned long uRest = n - uVec * 4;
@@ -408,7 +407,8 @@ long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
             pWet += 4; pIO += 4;
         }
         for (; uRest != 0; --uRest) {
-            *pIO = *pIO * fDry * fGain + *pWet * fWet;
+            float fW = *pWet * fWet;
+            *pIO = *pIO * fDry * fGain + fW;
             ++pIO; ++pWet;
         }
     }

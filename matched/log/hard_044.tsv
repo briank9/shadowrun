@@ -1,0 +1,1 @@
+00a07020	95.6	960	1310 /O2 /Gy /arch:SSE	improved from 92.6%: low-pass body `float b = fB0 * *pLp; *pLp = fA1 * fMem + b;` plus two named temps (fMix, fW); left: low-pass unrolled copies, final-mix xmm, comb-0 SIB order; separate all-pass bytes did not help here

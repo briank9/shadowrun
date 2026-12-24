@@ -1,4 +1,4 @@
-// STATUS: 88.6% 5.1 room reverb Execute; left: operand folding in the low-pass loop, registers in the final mix, stack slot order
+// STATUS: 96.5% 5.1 room reverb Execute; left: SIB order [ebx+ecx+4] in the all-pass copies, mix-loop pointer registers, one tail-loop fold, 1 byte long
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_Execute51
@@ -285,11 +285,10 @@ struct FiveVerbTank {
         CombFirst(pIn, pOut, uFrames, 0);
         for (i = 1; i < 8; ++i) CombAdd(pIn, pOut, uFrames, i);
         if (!bLast) {
-            uBytes = m_uBlock * 2 * sizeof(float);
             for (i = 0; i < 4; ++i) {
-                const char* p = (const char*)m_pAllPassCur[i] + uBytes;
+                const char* p = (const char*)m_pAllPassCur[i] + (m_uBlock * 2 * sizeof(float));
                 if (p >= (const char*)m_pAllPassEnd[i]) p = (const char*)m_pAllPassStart[i];
-                PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], uBytes);
+                PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], (m_uBlock * 2 * sizeof(float)));
             }
         }
         AllPass(pOut, uFrames, 0);
@@ -394,9 +393,7 @@ long FiveVerbFX::Execute51(FiveVerbBuffer* pBuf, bool bEOF) {
             float* pEnd = pLp + n;
             while (pLp < pEnd) {
                 float a = fA1 * fMem;
-                float b = fB0 * *pLp;
-                float f = a + b;
-                *pLp = f;
+                *pLp = a + fB0 * *pLp;
                 fMem = *pLp;
                 ++pLp;
             }
@@ -404,7 +401,8 @@ long FiveVerbFX::Execute51(FiveVerbBuffer* pBuf, bool bEOF) {
         }
 
         float fGain = m_GainRamp.Tick();
-        float fDry = (100.0f - m_WetDryRamp.Tick()) * 0.01f;
+        float fMix = m_WetDryRamp.Tick();
+        float fDry = (100.0f - fMix) * 0.01f;
         float fWet = 1.0f - fDry;
         unsigned long uRest = n - uVec * 4;
         float* pWet = pOut;
@@ -413,7 +411,8 @@ long FiveVerbFX::Execute51(FiveVerbBuffer* pBuf, bool bEOF) {
         __m128 vGain = _mm_load1_ps(&fGain);
         for (; uVec != 0; --uVec) {
             __m128 vW = _mm_mul_ps(_mm_load_ps(pWet), vWet);
-            _mm_store_ps(p0, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(_mm_load_ps(p0), vDry)), vGain));
+            __m128 v0 = _mm_load_ps(p0);
+            _mm_store_ps(p0, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(v0, vDry)), vGain));
             p0 += 4;
             _mm_store_ps(p1, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(_mm_load_ps(p1), vDry)), vGain));
             p1 += 4;
