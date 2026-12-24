@@ -1,0 +1,1 @@
+008befb0	98.0%	yes	default	unchanged; no gain from 0-8 extra named float/int/ref locals at 5 positions (112), 13 loop-body forms (named dx/dy, field stores, hoisted y, x table, row ptr), named w*3/h*2 temps (24), knobs.py 135 variants; j0/j1 x-offset slots 0x2c/0x30 and loop xmm roles never move
