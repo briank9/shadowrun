@@ -1,4 +1,5 @@
-// STATUS: 46.6% frame/resolve/tail shape right; original stores *it to the remove() slot at loop top and keeps p in ebp loaded from it (no reload after remove, id not cached), and no loop-head alignment
+// STATUS: MATCH
+// DOES: [Engine] Finds the list entry whose handle resolves to the given object, takes it out of the list, cleans up and destroys the object it holds and frees the entry.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -46,37 +47,42 @@ struct Obj {
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
 struct Handle { unsigned h; Obj* Get(); };
 struct Item { unsigned h; short w4; Handle h8; };
 struct Pool { void Cleanup(Obj* o); };
 extern Pool* g_pool;
 
-typedef std::list<Item*, GameAlloc<Item*> > L;
+struct ItemRef {
+  Item* p;
+  ItemRef(Item* x) : p(x) {}
+  Item* operator->() const { return p; }
+  Item* Get() const { return p; }
+  bool operator==(const ItemRef& o) const { return p == o.p; }
+};
+typedef std::list<ItemRef, GameAlloc<ItemRef> > L;
 
+__forceinline Obj* ResolveItem(const ItemRef& v) {
+  volatile HandleEntry* q = &g_HandleTable[v->h & 0xffff];
+  Obj* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
+  const unsigned& hh = v.p->h; ((volatile HandleEntry&)e).obj = o; *(volatile unsigned*)&e.tag = t;
+  unsigned __int64 a = *(unsigned __int64*)&e >> 32; unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 struct Owner {
   char pad[0xe4];
   L items;                                       // +0xe4, head at +0xe8
   void RemoveById(Obj* id);
-  __forceinline void RemoveItem(Item* x) { items.remove(x); }
 };
 
 // FUNCTION: 0087aad0
 void Owner::RemoveById(Obj* id) {
   for (L::iterator it = items.begin(); it != items.end(); ++it) {
-    Item* p = *it;
-    if (Resolve(&g_HandleTable[p->h & 0xffff], p->h) == id) {
-      RemoveItem(p);
+    ItemRef v = *it;
+    if (ResolveItem(v) == id) {
+      Item* p = v.p;
+      items.remove(v);
       Obj* o = p->h8.Get();
       if (o) {
         if (p->w4 == 0) g_pool->Cleanup(o);
