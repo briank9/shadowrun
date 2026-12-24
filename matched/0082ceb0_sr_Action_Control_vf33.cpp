@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Mission script action that allows or blocks one kind of action, by number, for the characters of the chosen players.
+// NAME: sr::Action_Control::Execute
 struct List {
   int al;
   void* head;

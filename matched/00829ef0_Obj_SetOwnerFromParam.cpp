@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Notes the effect that a mission script action has started, also under its name so that scripts can find it again.
+// NAME: sr::Action_Effect::SetEffect
 struct Owner { int reserved; int id; };
 struct Key {
     int fields[2];

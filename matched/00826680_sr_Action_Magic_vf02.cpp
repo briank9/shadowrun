@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Saves the settings of the mission script action for magic.
+// NAME: sr::Action_Magic::Save
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6();

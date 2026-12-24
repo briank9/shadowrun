@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves the settings of the mission script action for effects.
+// NAME: sr::Action_Effect::Save
 struct Stream {
   virtual void s00();
   virtual void s01();

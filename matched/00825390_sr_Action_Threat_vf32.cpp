@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Mission script action that tells the chosen AI characters whom to fight: sets or clears a fixed target and adds or removes characters on a list of theirs.
+// NAME: sr::Action_Threat::Execute
 // sr::Action_Threat::vf32: unless the base action is done, resolves the named target (if set), collects the
 // affected actors and applies the threat mode (+0x84) to every actor under the global tree node.
 struct Obj;

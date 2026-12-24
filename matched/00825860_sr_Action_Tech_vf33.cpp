@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Mission script action for tech: switches a tech of the chosen characters on or off, or changes which slot it is bound to.
+// NAME: sr::Action_Tech::Execute
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the mission script action for the model of an object with its standard values.
+// NAME: sr::Action_Model::Action_Model
 struct Base {
     char pad_4[0x58];
     Base(int a);

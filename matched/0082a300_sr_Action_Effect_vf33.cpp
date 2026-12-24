@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Mission script action for effects: starts an effect on the chosen characters or at a place, stops one with a given name, or switches an emitter on or off.
+// NAME: sr::Action_Effect::Execute
 struct Tree { bool IsAncestorOf(Tree*); };
 extern Tree* g_targetType;
 extern Tree* g_effectType;

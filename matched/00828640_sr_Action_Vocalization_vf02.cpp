@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Saves the settings of the mission script action that makes a character speak.
+// NAME: sr::Action_Vocalization::Save
 struct Hdr {
     char pad_0[0xc];
     int f0c;

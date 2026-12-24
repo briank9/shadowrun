@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts the effect of a mission script action on an object, on a named part of it if there is one.
+// NAME: sr::Action_Effect::StartOnObject
 // Member that builds an OrderFormsrEvent for this object (sister of 007fc890), stores it at +0x9c.
 namespace std {
 class exception {

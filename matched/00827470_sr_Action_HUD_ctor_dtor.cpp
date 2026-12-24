@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Destroys the mission script action for the HUD.
+// NAME: sr::Action_HUD::~Action_HUD
 struct Field2C {
     int d[11];
     ~Field2C();          // 0x5865e0

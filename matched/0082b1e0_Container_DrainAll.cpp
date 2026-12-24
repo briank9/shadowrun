@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Probably: stops all sounds that mission scripts have put on the list of sounds to end together.
+// NAME: ScriptSounds_StopAll
 extern int g_195964c;
 
 struct Node {

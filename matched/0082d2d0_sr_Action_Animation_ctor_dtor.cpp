@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the mission script action for animations with its standard values.
+// NAME: sr::Action_Animation::Action_Animation
 struct Range {
     int a, b;
     Range() : a(0), b(0) {}

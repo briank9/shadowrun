@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Removes a marker that a mission script action has put into the world from the HUD of the chosen players.
+// NAME: sr::Action_HUD::RemoveNavPoint
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

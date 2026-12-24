@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 00823840
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Creates a new behaviour that lets a character follow orders.
+// NAME: sr::State_Obey::Create
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 void* Alloc(unsigned sz, int tag);

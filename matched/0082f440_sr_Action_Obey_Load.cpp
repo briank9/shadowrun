@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the mission script action that gives orders.
+// NAME: sr::Action_Obey::Load
 extern int g_table;
 struct Finder { int find(const unsigned*, int); };
 struct Stream {

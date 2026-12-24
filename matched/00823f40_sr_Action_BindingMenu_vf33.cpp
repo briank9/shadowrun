@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Mission script action that allows or forbids the selection wheel for the chosen players.
+// NAME: sr::Action_BindingMenu::Execute
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Mission script action that brings a device, such as a door or a lift, into one of its two end states and waits until it is there.
+// NAME: sr::Action_Device::Execute
 struct Device {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

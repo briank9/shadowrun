@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Mission script action for training bots: makes the chosen bots run a given behaviour, gives them a place to go to, or takes both back.
+// NAME: sr::Action_Training::Execute
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

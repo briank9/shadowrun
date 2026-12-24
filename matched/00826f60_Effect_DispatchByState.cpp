@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows the text of a mission script action: as the single player hint line or as a message in a message area.
+// NAME: sr::Action_HUD::ShowText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern int g_heap;
 extern void __stdcall release(void*, int) throw();

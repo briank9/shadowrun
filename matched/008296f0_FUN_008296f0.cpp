@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills in an entry of a sorted tree that holds a text and a number.
+// NAME: TreeNode_InitText_008296f0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct WS {
     char* s;

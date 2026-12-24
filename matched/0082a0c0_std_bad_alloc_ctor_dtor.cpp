@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts the effect of a mission script action at a place in the world.
+// NAME: sr::Action_Effect::StartAtPlace
 namespace std {
 class exception {
 public:

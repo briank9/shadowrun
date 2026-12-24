@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys the mission script action for effects.
+// NAME: sr::Action_Effect::~Action_Effect
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_strHeap;

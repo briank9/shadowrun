@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Probably: blends the view of the first game camera to a given one over the time set in the mission script action.
+// NAME: sr::Action_Cinema::BlendCamera
 struct Type { bool Matches(unsigned); };
 struct Target {
     #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();

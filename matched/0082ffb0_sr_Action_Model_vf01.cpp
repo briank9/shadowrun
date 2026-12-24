@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads the settings of the mission script action for the model of an object.
+// NAME: sr::Action_Model::Load
 // sr::Action_Model::vf01: base gaia::Action::vf01, then (non-skipped) serializes the model fields by version.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

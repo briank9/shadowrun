@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Destroys the mission script action for the camera.
+// NAME: sr::Action_Camera::~Action_Camera
 // sr::Action_Camera destructor: smart ptr at +0x98 (slot 7 release), StrPair at +0x60, refcounted string at +0x5c,
 // then the out-of-line gaia::Action dtor (0x5b2260).
 extern void* DAT_011e86d8;

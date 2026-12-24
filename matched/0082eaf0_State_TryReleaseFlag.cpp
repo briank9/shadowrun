@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Tells all running cut scenes to end and lets the mission script go on when none is left.
+// NAME: sr::Action_Cinema::WaitForEnd
 struct Pool { int Pool_ReleaseInactiveNodes(); };
 struct Mgr {
   char pad_0[0x10];

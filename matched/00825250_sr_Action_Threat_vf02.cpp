@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 005abed0
+// DOES: [AI] Saves the settings of the mission script action that tells AI characters whom to fight.
+// NAME: sr::Action_Threat::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

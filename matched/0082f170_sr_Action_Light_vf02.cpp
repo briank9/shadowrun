@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Saves the settings of the mission script action for lights.
+// NAME: sr::Action_Light::Save
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates a new mission script action that makes a character speak.
+// NAME: sr::Action_Vocalization::Create
 extern "C" char Ent90_vftable[];
 extern int g_Ent90_arg;
 extern "C" void* __cdecl Ent90_Alloc(unsigned int size, int tag);

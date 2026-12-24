@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Creates the mission script action for players and characters with its standard values.
+// NAME: sr::Action_Player::Action_Player
 struct Action {
     virtual void update();
     char pad[0x58 - 4];

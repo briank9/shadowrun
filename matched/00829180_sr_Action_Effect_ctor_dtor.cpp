@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates the mission script action for effects with its standard values.
+// NAME: sr::Action_Effect::Action_Effect
 struct Range;
 extern Range g_01277b08;
 struct Range {

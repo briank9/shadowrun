@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the mission script action for sounds.
+// NAME: sr::Action_Sound::~Action_Sound
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

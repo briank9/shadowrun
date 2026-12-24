@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Mission script action for cut scenes: starts or ends one by its name, changes over to one of its cameras, or ends all and waits until they are over.
+// NAME: sr::Action_Cinema::Execute
 struct AIBase { virtual void vf33(); };
 extern void* g_cinemaSvc;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the settings of the mission script action for animations.
+// NAME: sr::Action_Animation::Save
 struct Hdr {
     char pad_0[0xc];
     int f0c;

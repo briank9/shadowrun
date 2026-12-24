@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Saves the settings of the mission script action for the HUD.
+// NAME: sr::Action_HUD::Save
 struct Hdr {
     char pad_0[0xc];
     int f0c;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Mission script action for magic: lets the chosen characters use a magic, if needed at a given place, or changes which slot it is bound to.
+// NAME: sr::Action_Magic::Execute
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00470e50)
+// DOES: [Core] Creates an empty sorted tree.
+// NAME: Tree_InitEmpty_0082c1c0
 struct Node {
   Node* f0;
   Node* f4;

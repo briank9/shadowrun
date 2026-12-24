@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Saves the settings of the mission script action for the camera.
+// NAME: sr::Action_Camera::Save
 // sr::Action_Camera::vf02: calls the base Action::vf02, then (when param_3->field_c < 1) writes the camera fields
 // through the archive's virtual slot 7, with two cdecl helpers (WString and the Wrap at 0x585c50) in between.
 struct Archive {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [Game mode] Creates a new mission script action for a match.
+// NAME: sr::Action_Multiplayer::Create
 // Factory: allocate 0x5c bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
 extern int g_ctorArg;

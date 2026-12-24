@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates the mission script action for lights with its standard values.
+// NAME: sr::Action_Light::Action_Light
 namespace sr {
 extern const char g_name[];
 struct Action {

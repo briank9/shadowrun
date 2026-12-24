@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves the settings of the mission script action that moves a device.
+// NAME: sr::Action_Device::Save
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 1-byte field at +0x3c.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

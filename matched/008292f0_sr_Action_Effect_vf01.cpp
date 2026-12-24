@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the settings of the mission script action for effects.
+// NAME: sr::Action_Effect::Load
 // sr::Action_Effect::vf01: base load with the effect-table index, then (old data version) read the effect fields.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

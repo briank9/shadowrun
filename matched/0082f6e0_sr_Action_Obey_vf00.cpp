@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the mission script action that gives orders and frees its memory if asked to.
+// NAME: sr::Action_Obey::DeletingDtor
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* p);

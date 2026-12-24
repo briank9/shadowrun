@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives a character that follows orders two new behaviours to run, one for the lower and one for the upper body, and ends the old ones.
+// NAME: sr::State_Obey::SetBehaviours
 #define V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 

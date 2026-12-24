@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the mission script action that gives orders.
+// NAME: sr::Action_Obey::Save
 struct Archive {
     virtual void vf00();
     virtual void vf01();

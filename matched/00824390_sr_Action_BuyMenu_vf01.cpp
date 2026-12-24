@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Loads the settings of the mission script action for the buy screen.
+// NAME: sr::Action_BuyMenu::Load
 extern int DAT_01959614;
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();

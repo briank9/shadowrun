@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Frees the lists of sounds started by mission scripts when the game shuts down.
+// NAME: ScriptSounds_Shutdown
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

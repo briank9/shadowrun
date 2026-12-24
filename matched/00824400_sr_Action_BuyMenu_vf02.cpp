@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Saves the settings of the mission script action for the buy screen.
+// NAME: sr::Action_BuyMenu::Save
 namespace sr {
 struct Stream {
     virtual void v0();

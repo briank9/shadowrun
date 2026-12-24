@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Sets the mission script action for the model of an object back to nothing chosen.
+// NAME: sr::Action_Model::Reset
 struct Vec3 {
   float x, y, z;
   Vec3() {}

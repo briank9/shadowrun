@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Carries out the animation action of a mission script on one character: prepares an animation, plays it or passes a number to the running one.
+// NAME: sr::Action_Animation::ApplyTo
 struct Pair { int a; int b; Pair() {} Pair(const Pair& o) : a(o.a), b(o.b) {} };
 
 struct Target {

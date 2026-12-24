@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game mode] Mission script action for a match: takes the artifact back to its place, goes on to the next stage of the round or opens a menu.
+// NAME: sr::Action_Multiplayer::Execute
 struct Service;
 struct ServiceVtable {
     void* pad[104];

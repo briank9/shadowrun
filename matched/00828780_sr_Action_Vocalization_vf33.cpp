@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Mission script action that makes the chosen characters say a given line.
+// NAME: sr::Action_Vocalization::Execute
 struct List {
   int al;
   void* head;

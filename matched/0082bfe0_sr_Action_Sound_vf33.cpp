@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Mission script action for sounds: plays a sound, or the alternative one if there is one, and remembers it under a name, or stops the sound with that name.
+// NAME: sr::Action_Sound::Execute
 // player/audio esi-ebx swap was a use-count tie: the PostPlayEventName call duplicated into both arms of the name if/else (cl cross-jumps it back) gives audio one more use per case
 struct WString {
     const wchar_t* s;

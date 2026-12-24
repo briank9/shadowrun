@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Mission script action for the buy screen of the chosen players: switches the whole screen or one kind of goods on or off.
+// NAME: sr::Action_BuyMenu::Execute
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

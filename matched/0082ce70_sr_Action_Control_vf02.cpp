@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Saves the settings of the mission script action that blocks what a player may do.
+// NAME: sr::Action_Control::Save
 // Anim::PoseHolder::vf02: base serialize, then (old data version) stream the fields at +0x58 (1) and +0x5c (4).
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

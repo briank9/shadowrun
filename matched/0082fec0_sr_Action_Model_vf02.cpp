@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves the settings of the mission script action for the model of an object.
+// NAME: sr::Action_Model::Save
 struct Hdr {
     char pad_0[0xc];
     int f0c;

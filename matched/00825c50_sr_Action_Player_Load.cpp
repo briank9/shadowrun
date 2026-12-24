@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Loads the settings of the mission script action for players and characters.
+// NAME: sr::Action_Player::Load
 // sr::Action_Player::Load: serialization. Maps the type id through the binary table, runs gaia::Action::vf01,
 // then for old records reads the fields; resolves the slot key into a Ref and assigns it.
 struct Stream {

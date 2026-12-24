@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows or hides one HUD panel of the chosen players for a mission script action.
+// NAME: sr::Action_HUD::SetPanelVisible
 struct Obj;
 struct Cache;
 struct List {

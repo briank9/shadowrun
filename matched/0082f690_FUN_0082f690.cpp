@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new mission script action that gives orders.
+// NAME: sr::Action_Obey::Create
 #include <new>
 extern int g_01959678;
 void* __cdecl Mem_New100(unsigned int size, int align);   // 0046dc70

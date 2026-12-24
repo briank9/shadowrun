@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (77/77b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00825810
 // FLAGS: /O2 /Gy
+// DOES: [Magic] Saves the settings of the mission script action for tech.
+// NAME: sr::Action_Tech::Save
 struct Stream_825810 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();

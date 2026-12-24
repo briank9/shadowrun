@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the list of orders that a mission script action names, also with the name of the script put in front of it, and remembers it.
+// NAME: sr::Action_Obey::GetCommandList
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_11e86d8;

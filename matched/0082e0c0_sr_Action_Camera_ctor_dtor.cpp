@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates the mission script action for the camera with its standard values.
+// NAME: sr::Action_Camera::Action_Camera
 struct StrDesc;
 extern StrDesc g_cameraStr;
 

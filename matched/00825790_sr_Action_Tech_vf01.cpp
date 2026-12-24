@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Loads the settings of the mission script action for tech.
+// NAME: sr::Action_Tech::Load
 extern int g_table;
 struct Finder { int find(const unsigned*, int); };
 struct Stream {

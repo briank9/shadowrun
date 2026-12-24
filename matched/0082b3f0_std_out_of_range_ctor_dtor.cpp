@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::_Tree::erase(iterator), value = refcounted string from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes one entry with its text from a sorted tree and keeps the tree balanced.
+// NAME: Tree_EraseTextEntry_0082b3f0
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

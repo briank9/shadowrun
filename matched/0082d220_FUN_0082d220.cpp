@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_4699)
+// DOES: [Animation] Passes the number set in the mission script action to the animation of a character.
+// NAME: sr::Action_Animation::SendNumber
 // thiscall(Tgt* t): tail-calls t->Vf(this->f5c) through vtable slot 100 (+0x190); the arg slot is reused.
 struct Tgt {
   virtual void d00();

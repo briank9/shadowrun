@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Creates a new mission script action for the buy screen.
+// NAME: sr::Action_BuyMenu::Create
 // FUNCTION: 00824210
 extern "C" char R_vftable[];
 extern int g_R_arg;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the mission script action for training bots.
+// NAME: sr::Action_Training::Load
 // sr::Action_Training::Load: base load with the table index, then (old data version) read the training fields;
 // very old records carry a dummy string object / two strings that are read and dropped.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

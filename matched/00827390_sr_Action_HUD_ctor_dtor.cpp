@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates the mission script action for the HUD with its standard values.
+// NAME: sr::Action_HUD::Action_HUD
 // sr::Action_HUD ctor: gaia::Action base, five string members (ctor 0x586510 / dtor 0x5865e0), three zeroed words.
 struct Str {                   // ctor 0x586510, dtor 0x5865e0
     char d[0x2c];

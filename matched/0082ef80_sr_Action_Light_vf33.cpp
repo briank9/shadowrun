@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Mission script action for the light with a given name: switches it on or off, changes its colour or sets one of its values.
+// NAME: sr::Action_Light::Execute
 struct R { void Set(int f); void Clear(int f); void Init(); void G(void* v); };
 struct Svc {
   virtual void d0();

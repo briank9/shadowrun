@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the number stored for a text in a sorted tree and adds it when it is missing.
+// NAME: Tree_FindOrAddText_0082be30
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

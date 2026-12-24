@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Gets memory for a number of 24-byte records.
+// NAME: Array24_Allocate_00829540
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

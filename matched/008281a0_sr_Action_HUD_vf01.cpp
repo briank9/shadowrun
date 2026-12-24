@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Loads the settings of the mission script action for the HUD.
+// NAME: sr::Action_HUD::Load
 // sr::Action_HUD::vf01: base load with the table index, then versioned field reads; version >= 5 reads a
 // counted list of string objects into the vector at +0x160.
 struct Stream {

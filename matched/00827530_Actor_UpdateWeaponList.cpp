@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Adds a marker in the world for the target of a mission script action to the HUD of the chosen players and notes its number.
+// NAME: sr::Action_HUD::AddNavPoint
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_wsHeap;

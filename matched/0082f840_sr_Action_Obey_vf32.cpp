@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Mission script action that gives the chosen AI characters a list of orders to follow, takes it away again or sets a mark in their AI.
+// NAME: sr::Action_Obey::Execute
 // sr::Action_Obey::vf32: unless the base action is done, gets the obey target and, for every collected
 // entity, either sets its byte flag (+0x61), or hands it the target (clearing it when it already obeys it).
 struct Obj;

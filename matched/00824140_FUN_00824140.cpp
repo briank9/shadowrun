@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Creates the mission script action for the buy screen with its standard values.
+// NAME: sr::Action_BuyMenu::Action_BuyMenu
 // Placement-constructs a derived object over this: out-of-line base ctor (arg), two middle stores before the vptr, f60 = 0; returns this.
 inline void* operator new(unsigned int, void* p) { return p; }
 

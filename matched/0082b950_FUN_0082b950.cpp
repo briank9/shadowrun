@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Adds a sound to the list of sounds that mission scripts have started.
+// NAME: ScriptSounds_Add
 // Map_InsertNode: list push_back of (p ? p->value : 0) (VS2005 std::list::_Insert at end()); returns *this.
 struct Node {
   Node* _Next;                                         // +0x00

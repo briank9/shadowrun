@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Mission script action for the camera: places it, moves it to a point, lets it follow or look at something, plays a camera path, sets the view angle or gives the view back to the player.
+// NAME: sr::Action_Camera::Execute
 // sr::Action_Camera::vf33: base update; loads the referenced object once (ErrorLog + IoResource), then applies
 // the camera action selected by mode (+0x58) to the camera looked up through the registry listener.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

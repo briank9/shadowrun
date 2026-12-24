@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Probably: moves one HUD panel of the chosen players to a new place over a given time, for a mission script action.
+// NAME: sr::Action_HUD::MovePanel
 struct Obj;
 struct Cache;
 struct List {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Mission script action for the chosen characters: gives or takes tech, magic and weapons, puts a player into another body or changes settings of his profile.
+// NAME: sr::Action_Player::Execute
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

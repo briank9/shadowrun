@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a sorted tree with all its entries and frees its memory if asked to.
+// NAME: Tree_DeletingDtor_0082c3f0
 // Tree scalar deleting dtor: erase(begin(), end()), free head, reset, free this if flags & 1, return this.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

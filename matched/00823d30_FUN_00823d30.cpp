@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [HUD] Creates a new mission script action that allows or forbids the selection wheel.
+// NAME: sr::Action_BindingMenu::Create
 // Factory: allocate 0x60 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (2 member store(s) around the vptr store).
 extern int g_ctorArg;

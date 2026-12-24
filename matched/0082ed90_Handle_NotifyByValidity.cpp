@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Probably: blends the view of the game camera to the one behind a handle, if that still exists.
+// NAME: sr::Action_Cinema::BlendCameraToHandle
 struct Obj;
 struct Handle { int a, b; unsigned h; };
 struct HandleEntry { Obj* obj; unsigned tag; };

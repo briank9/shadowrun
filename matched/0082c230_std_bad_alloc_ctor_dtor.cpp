@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Init_sr_Action_Sound_ClassData: ClassData + Registry (std::map) + Pool (std::list). The volatile store of the last pointer turns stack packing off (orig gives each bad_alloc temp its own slot and keeps the dead flag reset).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Registers the class sr::Action_Sound so that objects of it can be created by name.
+// NAME: sr::Action_Sound::RegisterClass
 #define _SECURE_SCL 0
 #include <map>
 #include <list>

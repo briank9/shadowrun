@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Plays an animation on a character with the times and switches set in the mission script action, if it can be prepared.
+// NAME: sr::Action_Animation::PlayWithSettings
 // Obj_SetFieldsFromArgs: if target->Check(&key, a4) succeeds, pass this object's settings to target->Apply.
 
 struct Key {

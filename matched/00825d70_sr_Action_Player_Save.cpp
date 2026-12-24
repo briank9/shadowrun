@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Saves the settings of the mission script action for players and characters.
+// NAME: sr::Action_Player::Save
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

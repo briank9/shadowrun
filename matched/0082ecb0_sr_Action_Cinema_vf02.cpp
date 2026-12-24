@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Saves the settings of the mission script action for cut scenes.
+// NAME: sr::Action_Cinema::Save
 namespace sr {
 struct Stream {
     virtual void v0();

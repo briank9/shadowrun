@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes for the debug display which behaviours the lower and the upper body run while a character follows orders.
+// NAME: sr::State_Obey::GetDebugText
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

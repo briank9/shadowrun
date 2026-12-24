@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Loads the settings of the mission script action that blocks what a player may do.
+// NAME: sr::Action_Control::Load
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();
