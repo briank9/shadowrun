@@ -1,4 +1,5 @@
 // STATUS: 98.9% Same size. Only the n2.Dot(top) in `distance` differs: original makes n2.x/n2.z the mulsd dest
+// DOES: [Physics] Casts a shape along the up axis at two positions, picks the nearer hit and returns the contact point and normal; false when neither cast hits.
 // (dead Pad x8 block from knobs fixed the second sweep; Pad/leaf/swap sinks on that Dot did not help).
 __forceinline float Pad(float a) { float q = a; return q; }
 #include <math.h>

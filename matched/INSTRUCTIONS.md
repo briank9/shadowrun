@@ -4153,3 +4153,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Scratch registers rotated around string calls -> check which string function is really called; 0x45cc40 is `operator+=(const char*)` (00710580).
 - A value and `&temp` swap eax/ecx in a call -> an inline member that holds the named temp, `Send(p) { WString w(p); Post(f4, .., &w); }` (0043e1d0). Two float slots exchanged -> swap which one receives the call result, `maxDist = f(); bestDist = maxDist;` (009dd460).
 - OPEN: 0045e690, 005e2930, 00698540, 00611860, 006f3be0, 008f23a0, 009a4e30, 005da6c0 (with 005da810), 004d1ef0, 008f6910, see matched/scratch/hard_last2/notes.md.
+
+## LESSONS: PHYSICS FLOAT ORDER (Dec 24; 00b2b8c0, 00b40f60, 00b061f0, 00a83540 -> 100%, no filler)
+- `fld st(0); fmul [m]` when scaling a vector -> a `double` scalar parameter and a loop through a reference: `for (int i = 0; i < 4; i++) { float& c = v(i); c *= rs; }` (00b061f0).
+- One scale site differs from the others -> give that call its own helper with a `double` local or parameter (00a41d60, down to one row).
+- Wrong timer stamp slots with `__rdtsc` -> the marked asm timer (allowed only for the Havok timer) plus a natural body (00a83540). Copy the timer helpers TimeMark / TimeLog from that file, not the Havok macros.
+- Many x87 rows wrong at once -> drop the old pads, one plain vector class, search the accessor forms of all helpers together: about 12 batches (00b2b8c0, 00b40f60). The same search stalled on the five solver functions 00bf2ff0, 00c09730, 00bef750, 00bef4e0, 00c09dc0.
+- OPEN: 00a41d60 first (r_a41d.t.k.cpp, r_a41b.t.best.cpp), see matched/scratch/hard_x87f/notes.md.

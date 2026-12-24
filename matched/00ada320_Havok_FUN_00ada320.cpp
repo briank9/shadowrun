@@ -7,28 +7,27 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long vola
 extern unsigned long g_hkThreadMemoryTls;  // 0x195b754
 extern unsigned long g_tlsMonitorStream;   // 0x195b8f8
 struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
-struct TimerCommand {
-    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
-    __forceinline void setTime() {
-        unsigned int ticks;
+// Times are written as records into a per-thread log buffer.
+struct TimeMark {
+    const char* label; unsigned start; unsigned unused;
+    __forceinline void Stamp() {
+        unsigned ticks;
         // INLINE ASM: Havok timer
         __asm {
             rdtsc
             mov dword ptr [ticks], eax
         }
-        m_time0 = ticks;
+        start = ticks;
     }
 };
-struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
-struct hkMonitorStream {
-    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
-    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
-    __forceinline char* getEnd() { return m_end; }
-    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
-    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+struct TimeMarkList : TimeMark { const char* firstPart; };
+struct TimeLog {
+    char* begin; char* pos; char* cap; char* limit;
+    static __forceinline TimeLog& Current() { return *(TimeLog*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline hkBool HasRoom() { return pos < limit; }
 };
-#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
-#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define TIME_LIST(LABEL, FIRST) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMarkList* m = (TimeMarkList*)log.pos; m->label = LABEL; m->firstPart = FIRST; m->Stamp(); log.pos = (char*)(m + 1); } }
+#define TIME_MARK(LABEL) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMark* m = (TimeMark*)log.pos; m->label = LABEL; m->Stamp(); log.pos = (char*)(m + 1); } }
 extern const char g_timerBegin[];   // 0xfe9f10
 extern const char g_timerEnd[];     // 0xf2f250
 struct hkThreadMemory {
@@ -135,16 +134,16 @@ __forceinline void init(Job& j, const StepInfo& s, int e, int n, int p) {
 int broadPhaseJob(Context& ctx, Queue& queue, Job& job)
 {
     Island* island = job.m_island;
-    HK_TIMER(g_timerBegin)
+    TIME_MARK(g_timerBegin)
     if (job.m_shared->m_mode && ctx.m_world->m_cd && (island->m_flags28 & 0xc) && !(island->m_flags27 & 0xc)) splitIsland(ctx.m_world, island);
     ctx.m_broadphase->update(island->m_data, island->m_size, ctx.m_world, job.m_shared ? &job.m_shared->pad_14 : 0);
     SharedInfo* shared = job.m_shared;
     if (InterlockedExchangeAdd(&shared->m_refCount, -1) == 1) { shared->freeAll(); shared->destroy(1); }
     if (island->m_64 > 0) {
         init(job, ctx.m_world->m_step, island->m_5c, island->m_64, island->m_60);
-        HK_TIMER(g_timerEnd)
+        TIME_MARK(g_timerEnd)
         return queue.finishAdd(0, 1, ctx.m_8, &job, 0);
     }
-    HK_TIMER(g_timerEnd)
+    TIME_MARK(g_timerEnd)
     return queue.finishNext(ctx.m_8, &job, &job, &ctx, 0);
 }

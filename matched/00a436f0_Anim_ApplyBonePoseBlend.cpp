@@ -1,4 +1,6 @@
 // STATUS: PARTIAL (98.9%) hkaPose::syncLocalSpace - left: only the root branch adds [esi+edi] where the original has [edi+esi]
+// NAME: hkaPose::syncLocalSpace (Havok name)
+// DOES: [Animation] Recomputes the local transform of every bone marked dirty from the model-space transforms of the bone and its parent.
 // FLAGS: /O2 /Gy
 // hkaPose::syncLocalSpace: local[b] = inverse(model[parent]) * model[b] for every dirty bone.
 #include <math.h>
