@@ -1,11 +1,8 @@
-// STATUS: 99.3% exact length; left: the stack slot of the last output point and the load order of the first product of dirProj
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkCylinderShape::castRay
 // DOES: [Physics] Casts a ray against a cylinder collision shape and reports the hit fraction and surface normal of the nearest hit.
 #include <math.h>
-#define BK back
-#define DB db
-#define FR f
 typedef float hkReal;
 typedef hkReal hkSimdReal;
 namespace hkMath {
@@ -27,8 +24,8 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { hkReal s = hkReal(rs); x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
   __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
   __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkSimdReal rt) { hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this; d(0) = s * a(0) + t * b(0); d(1) = s * a(1) + t * b(1); d(2) = s * a(2) + t * b(2); d(3) = s * a(3) + t * b(3); }
-  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
-  __forceinline hkSimdReal lengthSquared3() const { return this->dot3(*this); }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkSimdReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
   __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
   __forceinline void normalize3() { this->mul4(this->lengthInverse3()); }
   __forceinline hkSimdReal normalizeWithLength3() { hkReal len = this->length3(); this->mul4((1.0f) / len); return len; }
@@ -111,7 +108,7 @@ struct hkCylinderShape {
 hkBool hkCylinderShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& results) const
 {
   HK_TIMER("TtrcCylinder");
-  hkVector4 vertexA, vertexB;
+  hkVector4 vertexA; hkVector4 vertexB;
   hkVector4 dir; 
   hkVector4 padding; { padding.setCross(m_perpendicular2, m_perpendicular1); padding.mul4(m_radius); vertexA.setAdd4(m_vertexA, padding); vertexB.setSub4(m_vertexB, padding); }
   hkReal radius = m_cylRadius + m_radius;
@@ -122,10 +119,9 @@ hkBool hkCylinderShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCast
     {
       hkVector4 axis; axis.setSub4(vertexB, vertexA);
       hkVector4 da; da.setSub4(input.m_from, vertexA);
-      if (da.dot3(axis) > 0.0f) { hkVector4 db; db.setSub4(input.m_from, vertexB); if (axis.dot3(DB) < 0.0f) { goto noHit; } }
+      if (da.dot3(axis) > 0.0f) { hkVector4 db; db.setSub4(input.m_from, vertexB); if (axis.dot3(db) < 0.0f) { goto noHit; } }
     }
-  }
-  {
+  
     hkReal distSq = HK_REAL_MAX; hkReal t, u; hkVector4 p, q;
     dir.setSub4(input.m_to, input.m_from);
     hkVector4 axis; axis.setSub4(vertexB, vertexA);
@@ -140,7 +136,7 @@ hkBool hkCylinderShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCast
       {
         hkVector4 flat; flat.setAddMul4(dir, n, -dirProj);
         const hkReal& back = hkMath::sqrt(radius * radius - distSq);
-        if (flat.lengthSquared3()) { const hkReal& li = flat.lengthInverse3(); fraction = t - hkReal(BK * li); } else fraction = -1.0f;
+        if (flat.lengthSquared3()) { const hkReal& li = flat.lengthInverse3(); fraction = t - hkReal(back * li); } else fraction = -1.0f;
       }
       if (fraction >= results.m_hitFraction) goto noHit;
       const hkReal aProj = vertexA.dot3(n);
@@ -153,7 +149,7 @@ hkBool hkCylinderShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCast
         results.m_hitFraction = fraction; results.setKey(0xffffffff); HK_TIMER("Et"); return true;
       }
       const hkReal fromProj = input.m_from.dot3(n);
-      hkVector4 cap; hkReal sign;
+      hkReal sign; hkVector4 cap;
       if (fromProj < aProj) { sign = -1.0f; cap = vertexA; }
       else { const hkReal bProj = aProj + height; if (fromProj > bProj) { sign = 1.0f; cap = vertexB; } else goto noHit; }
       hkVector4 d; d.setSub4(cap, input.m_from);
@@ -162,13 +158,13 @@ hkBool hkCylinderShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCast
       const hkReal& den = sign * -1.0f * dirProj;
       if (num >= results.m_hitFraction * den) goto noHit;
       num /= den; hkReal& f = num;
-      hkVector4 e; e.setInterpolate4(input.m_from, input.m_to, FR);
+      hkVector4 e; e.setInterpolate4(input.m_from, input.m_to, f);
       hkVector4 r; r.setSub4(e, cap);
       if (r.lengthSquared3() > radius * radius) goto noHit;
       results.m_normal.setMul4(sign, n);
-      results.m_hitFraction = FR; results.setKey(0xffffffff); HK_TIMER("Et"); return true;
+      results.m_hitFraction = f; results.setKey(0xffffffff); HK_TIMER("Et"); return true;
     }
-  }
+    }
 noHit:
   HK_TIMER("Et"); return false;
 }
