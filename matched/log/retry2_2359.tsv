@@ -1,0 +1,1 @@
+00709ef0	100	400	176	/O2 /Gy /EHsc /arch:SSE2	improved from 65.3%: MATCH; the four floats of V4 are copied by their own inline operator= (small one-float struct members with an implicit V4 operator=) instead of plain x = o.x statements; the extra inline level gives lea eax,[edi+ecx]; add eax,[esi]. Seconds estimated, compiles counted

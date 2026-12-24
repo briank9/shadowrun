@@ -1,5 +1,6 @@
-// STATUS: 24.9% - unneeded volatile removed
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 30.1% same instructions but for 21 of 228: the original keeps the short of the address in si and m in ebp, ours m in esi, so stack slots and scratch registers move
+// DOES: [Network] Fills a member record with its name, address and the current match info; without a match it only stores the address.
+// NOTE: the dead call Debug_Print(&mode) is a no-code knob that keeps the test of mode. Pair8 q = g_pair1940c3c as one copy is closer (17 of 228 instructions differ, no volatile) but scores 17.6% because its length is off
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -24,7 +25,8 @@ struct WString {
 
 WString String_AssignFromUtf8(const NString& src);   // 0x469880
 
-struct Pair8 { char d[10]; };
+struct Addr8 { char d[8]; };
+struct Pair8 { Addr8 a; short c;  };
 extern Pair8 g_pair1940c3c;
 
 struct Member {
@@ -47,7 +49,9 @@ Lazy* Singleton_GetLazy();   // 0x632250
 struct Checksum { short XorFourShorts(); };   // 0x679e10
 extern Checksum* g_checksum;
 
-struct SubObj { char pad[0x20]; int f20; int f24; };
+struct Pair2 { int a, b; };
+void Debug_Print(void*);
+struct SubObj { char pad[0x20]; Pair2 f20; };
 struct Session {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
@@ -77,16 +81,17 @@ struct World {
 extern World* g_world;
 
 struct SlotEntry { char pad[0x40]; };
+struct SlotId { unsigned v; unsigned Get() const { return v; } bool Valid() const { return v >= 0 && v < 4; } };
 struct Slots {
     char pad[0x178];
     wchar_t text[4][0x20];
     char pad2[0x2d0 - 0x278];
-    unsigned cur;
+    SlotId cur;
     bool QuerySlotActive(int* i);   // 0x6303a0
 };
 extern Slots* g_slots;
 
-static __forceinline void Gather(short id, volatile unsigned char& mode, volatile unsigned char& ready, int& i1,
+static __forceinline void Gather(short id, unsigned char& mode, unsigned char& ready, int& i1,
     unsigned char& c0, unsigned char& c1, unsigned char& c2, unsigned char& c3, unsigned char& c4, WString& name)
 {
     Session* s = (Session*)g_session;
@@ -98,15 +103,16 @@ static __forceinline void Gather(short id, volatile unsigned char& mode, volatil
             ready = g_state->IsReadyOrFinished();
         else
             ready = s->GetFlagAF8();
-        i1 = o->f20;
-        c0 = (unsigned char)w->fc8;
-        c1 = (unsigned char)w->HandleTable_ResolveIndexed(0)->f54;
-        c2 = (unsigned char)w->HandleTable_ResolveIndexed(1)->f54;
+        { Pair2 t = o->f20; i1 = t.a; }
+        { int v = w->fc8; c0 = (unsigned char)v; }
+        { int v = w->HandleTable_ResolveIndexed(0)->f54; c1 = (unsigned char)v; }
+        { int v = w->HandleTable_ResolveIndexed(1)->f54; c2 = (unsigned char)v; }
         c3 = s->GetNested200();
         c4 = s->vf1c();
         Slots* p = g_slots;
-        if (p->cur < 4) {
-            name = p->text[p->cur];
+        Slots* p0 = g_slots;
+        if (p->cur.Valid()) {
+            name = p0->text[p->cur.Get()];
         } else {
             int i = 0;
             do {
@@ -130,8 +136,8 @@ struct srApplication {
 bool srApplication::vf2C(short id, Member* m)
 {
     bool handled = false;
-    volatile unsigned char mode = 0;
-    volatile unsigned char ready = 0;
+    unsigned char mode = 0;
+    unsigned char ready = 0;
     int i1 = 0;
     unsigned char c0 = 0;
     unsigned char c1 = 0;
@@ -139,9 +145,12 @@ bool srApplication::vf2C(short id, Member* m)
     unsigned char c3 = 0;
     unsigned char c4 = 0;
     WString name = String_AssignFromUtf8(NString(Singleton_GetLazy()->name));
-    Pair8 q = g_pair1940c3c;
+    Pair8 q;
+    q.a = g_pair1940c3c.a;
+    q.c = g_pair1940c3c.c;
     if (m) {
         Gather(id, mode, ready, i1, c0, c1, c2, c3, c4, name);
+        if (false) Debug_Print(&mode);
         if (mode) {
             m->Set(ready, mode, name, q, i1, 0, c0, c1, c2, c3, c4);
         } else {

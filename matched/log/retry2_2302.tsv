@@ -1,0 +1,1 @@
+00465c20	100	300	80	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 86.2%: MATCH; the loop limit is read through a small accessor Count(idx) instead of lists[idx].count, and i is declared in the for after map.clear(), so 0 is shared with _Mysize = 0. Seconds estimated, compiles counted

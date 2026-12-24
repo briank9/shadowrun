@@ -1,0 +1,1 @@
+0074b650	71.5	2400	786	default	improved from 17.2%: first list copy has its source in a local, the later copies read o.data[i] field by field with the capacity read from the object; capacity >= 1 in the first copy keeps constant 1 in ebx. Left: one extra compare in the first copy, order of the field stores, ecx/edx roles. Seconds estimated, compiles counted

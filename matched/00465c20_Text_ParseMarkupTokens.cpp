@@ -1,5 +1,6 @@
-// STATUS: 86.2% structure/EH/layout match; i=0 lives in callee-saved reg across _Erase (orig: xor ecx after it, shared with _Mysize=0), so idx/map regs rotate (ebp/ebx vs ebx/edi)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Rebuilds a map from code to list of values out of the token list of the current profile, remapping a few codes, then copies that profile's settings.
 #define _SECURE_SCL 0
 #include <map>
 #include <vector>
@@ -72,6 +73,7 @@ struct Text {
   bool b1e6;                   // +0x1e6
   bool b1e7;                   // +0x1e7
   char b1e8;                   // +0x1e8
+  int Count(int i) const { return lists[i].count; }
   void Parse(bool generic);
 };
 
@@ -87,9 +89,8 @@ void Text::Parse(bool generic) {
   b1e4 = false;
   bool t7 = false;
   bool t8 = false;
-  int i = 0;
   map.clear();
-  for (; i < lists[idx].count; i++) {
+  for (int i = 0; i < Count(idx); i++) {
     Tok& t = lists[idx].data[i];
     int code = t.code;
     int val = t.value;

@@ -1,0 +1,1 @@
+007634d0	100.0	-	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 25.0%: MATCH; one variable per child cast, Level& local before IsTypeTwo, local static Zero() evaluated at the call (330 variants)

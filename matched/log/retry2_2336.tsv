@@ -1,0 +1,1 @@
+00541e10	100	400	60	default	improved from 82.0%: MATCH; the element operator= copies its eight floats with a loop (for i < 8, unrolled by the compiler) instead of eight written statements; the source address is then built with mov, add, add. Seconds estimated, compiles counted

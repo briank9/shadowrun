@@ -1,5 +1,6 @@
-// STATUS: 25.0% - unneeded volatile removed
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NOTE: the volatile table entry pointer in the inlined handle lookup is a no-code knob; not known to be in the original.
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>
@@ -38,11 +39,11 @@ struct Obj;
 struct Child;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-__declspec(noinline) Obj* Resolve(const unsigned& h) {
-  HandleEntry* q = &g_HandleTable[h & 0xffff];
+__forceinline Obj* Resolve(const unsigned& h) {
+  volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
   Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
   unsigned hh = h;
-  HandleEntry e;
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
@@ -61,7 +62,7 @@ struct WS {
 
 struct Vec3 { float x, y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern const float g_zero;
-__declspec(noinline) const Vec3& Zero() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
+__forceinline const Vec3& Zero() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
 struct __declspec(align(16)) Color {
   float r, g, b, a;
   Color(float r_, float g_, float b_, float a_) : r(r_), g(g_), b(b_), a(a_) {}
@@ -74,12 +75,14 @@ struct Maker {
   int Make(Obj* f, const WS& name, const void* a, int b, const void* c, const void* d, const void* e, const void* g,
            double x0, double x1, double x2, double x3, int f0, int f1);   // 0x901870
 };
-__declspec(noinline) int MakeW(Maker* m, Obj* f, const WS& n, int b, const void* p)
+__forceinline int MakeW(Maker* m, Obj* f, const WS& n, int b, const void* p)
 {
   return m->Make(f, n, &Zero(), b, p, p, p, p, -1.0, 0.0, -1.0, -1.0, 1, 1);
 }
 
-struct Level { unsigned id; bool IsTypeTwo(const unsigned* arg); };   // 0x4e9f90
+struct Level { unsigned id; __forceinline bool Is(const Level& o) { return IsTypeTwo(&o.id); } bool IsTypeTwo(const unsigned* arg); };   // 0x4e9f90
+__forceinline bool Same(Level& a, const Level& b) { return a.IsTypeTwo(&b.id); }
+__forceinline bool Same2(const Level& b, Level& a) { return a.IsTypeTwo(&b.id); }
 struct Item {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -98,6 +101,13 @@ struct Item {
   WS name;                                    // +0x224
   char pad_228[0x564 - 0x228];
   int key;                                    // +0x564
+  __forceinline const WS& GetName() const { return name; }
+  __forceinline bool SameTeam(Item* o) { return level.IsTypeTwo(&o->level.id); }
+  __forceinline bool SameTeam2(const Item& o) const { return ((Level&)level).IsTypeTwo(&o.level.id); }
+  __forceinline Level& GetLevel() { return level; }
+  __forceinline bool SameL(Item* o) { return o->level.IsTypeTwo(&level.id); }
+  __forceinline bool SameL2(Level& o) { return o.IsTypeTwo(&level.id); }
+  __forceinline bool SameL3(const Level& o) { return level.IsTypeTwo(&o.id); }
   Maker* Lookup();                            // 0x7c5550
   void InsertAtIndex(int i, int r);           // 0x7c7630
 };
@@ -163,8 +173,8 @@ void Scene::CollectChildren()
         int key = it->key;
         Maker* mk = it->Lookup();
         if (mk && !mk->Find(key)) {
-          Color col(1.0f, 1.0f, 1.0f, 0.8f);
-          int r = MakeW(mk, t, WS(obf.Decode()), 2, &col);
+          int r; { WS nm(obf.Decode()); Color col(1.0f, 1.0f, 1.0f, 0.8f);
+          r = mk->Make(t, nm, &Zero(), 2, &col, &col, &col, &col, -1.0, 0.0, -1.0, -1.0, 1, 1); }
           mk->Find(r)->flag = true;
           it->InsertAtIndex(0, r);
         }
@@ -182,16 +192,16 @@ void Scene::CollectChildren()
         if (mk) {
           for (Items::iterator p = items.begin(); p != items.end(); ++p) {
             if (*p == it) continue;
-            if ((*p)->level.IsTypeTwo(&it->level.id)) continue;
+            Level& lv = (*p)->level; if (lv.IsTypeTwo(&it->level.id)) continue;
             Obj* o = Resolve((*p)->h);
             if (!o) continue;
-            int r = mk->FindEntry(o);
-            if (!r) {
+            int e = mk->FindEntry(o);
+            if (!e) {
               FindLevelEntry(&(*p)->level.id);
-              r = MakeW(mk, o, (*p)->name, 0x14, &c1->color);
+              int r = mk->Make(o, (*p)->GetName(), &Zero(), 0x14, &c1->color, &c1->color, &c1->color, &c1->color, -1.0, 0.0, -1.0, -1.0, 1, 1);
               mk->Find(r)->flag = true;
-            }
-            it->InsertAtIndex(-1, r);
+              it->InsertAtIndex(-1, r);
+            } else it->InsertAtIndex(-1, e);
           }
         }
       }

@@ -1,4 +1,6 @@
-// STATUS: 17.2% calls/EH states/frame/loop structure match (sister 00741570 Array op=); register allocation differs: original keeps constant 1 in ebx and a byte pointer in ebp, ours keeps 0 in ebp
+// STATUS: 71.5% same calls, frame and loops, constant 1 in ebx as in the original; left: one extra compare in the first array copy, order of the field stores, ecx/edx roles
+// DOES: [Data] Fills the four slots of a profile with default values and copies of two parameter lists, one of them from the "generic" record.
+// NOTE: capacity >= 1 in Assign is what keeps 1 in ebx (the original tests > 0). Writing the twelve int fields in struct order is closer to the original (12 instead of 22 of 240 instructions differ) but scores 30.8% because its length is off
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -13,17 +15,33 @@ template<class T> struct Array {
     Array() : data(0), capacity(0) {}
     Array(const Array& o);                            // 0x00737f60
     ~Array() throw() { if (data) delete[] data; }
-    __forceinline Array& operator=(const Array& o) {
+    __forceinline Array& Assign(const Array& o) {
         if (this != &o) {
-            int n = o.capacity;
-            if (n > 0) {
+            if (o.capacity >= 1) {
                 const T* src = o.data;
-                if (n != capacity) {
+                if (o.capacity != capacity) {
                     if (data) delete[] data;
-                    capacity = n;
-                    data = new (g_allocDesc) T[n];
+                    capacity = o.capacity;
+                    data = new (g_allocDesc) T[o.capacity];
                 }
                 for (int i = 0; i < capacity; i++) data[i] = src[i];
+            } else if (data) {
+                delete[] data;
+                capacity = 0;
+                data = 0;
+            }
+        }
+        return *this;
+    }
+    __forceinline Array& operator=(const Array& o) {
+        if (this != &o) {
+            if (o.capacity > 0) {
+                if (o.capacity != capacity) {
+                    if (data) delete[] data;
+                    capacity = o.capacity;
+                    data = new (g_allocDesc) T[o.capacity];
+                }
+                for (int i = 0; i < capacity; i++) { T* d = data; d[i].a = o.data[i].a; d[i].b = o.data[i].b; }
             } else if (data) {
                 delete[] data;
                 capacity = 0;
@@ -89,20 +107,20 @@ void Profile_InitGenericDefaults(Profile* p) {
     Array<Param> a(e->arr);
     Rec* r = g_paramMgr.Find(WString(L"generic"));
     if (r)
-        b = r->arr;
+        b.Assign(r->arr);
     for (int i = 0; i < 4; i++) {
-        p->a04[i] = 1;
-        p->a14[i] = 1;
-        p->a24[i] = 0;
-        p->a34[i] = 2;
-        p->a44[i] = 2;
-        p->a54[i] = 50;
-        p->a64[i] = 50;
-        p->a74[i] = 1;
         p->a84[i] = 1;
         p->a94[i] = 0;
-        p->ae4[i] = 0;
+        p->a24[i] = 0;
         p->af4[i] = 0;
+        p->a04[i] = 1;
+        p->a34[i] = 2;
+        p->a14[i] = 1;
+        p->a64[i] = 50;
+        p->a44[i] = 2;
+        p->ae4[i] = 0;
+        p->a74[i] = 1;
+        p->a54[i] = 50;
         p->arrA[i] = a;
         p->arrB[i] = b;
         p->b104[i] = 1;

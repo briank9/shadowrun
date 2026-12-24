@@ -1,4 +1,5 @@
-// STATUS: 38.7%
+// STATUS: MATCH
+// DOES: [Network] Runs one party update: asks for a party when none is active, sends connection data to the members and local clients, and completes a pending party change.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {
@@ -6,6 +7,11 @@ struct NetLock {
   ~NetLock() { NetLock_Leave(); }
 };
 
+
+inline bool IsSlotValid(const unsigned& v) { return v >= 0 && v < 4; }
+struct Bool8 { char v; Bool8(bool b) : v(b) {} Bool8(int b) : v((char)b) {} operator bool() const { return v != 0; } };
+struct SlotId { unsigned v; unsigned Get() const { return v; } SlotId(unsigned x) : v(x) {} SlotId(const SlotId& o) : v(o.v) {} bool Valid() const { return v >= 0 && v < 4; } };
+struct ModeId { unsigned v; ModeId(unsigned x) : v(x) {} ModeId(const ModeId& o) : v(o.v) {} bool Valid() const { return v >= 0 && v < 3; } bool operator!=(const ModeId& o) const { return v != o.v; } };
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 
 namespace Netlib { struct User { virtual void f0(); }; }
@@ -40,7 +46,7 @@ extern NetMgr* g_netMgr;  // 0x1940e08
 struct Party {
   void SetA(const void* p);                                   // 0x68cdb0
   void SetB(const void* p);                                   // 0x68cdc0
-  void Request(const int& a, const int& b, const void* c, Tag t);  // 0x68dc90
+  void Request(const Tag& a, const Tag& b, const void* c, Tag t);  // 0x68dc90
   UserList* GetUsers();                                       // 0x63d950
   void SendHive(int r);                                       // 0x64edf0
   bool HasClient(void* id);                                   // 0x68ced0
@@ -52,12 +58,12 @@ extern char* g_partyUser; // 0x1940f60
 extern char g_partyA[];   // 0x1101d18
 extern char g_partyB[];   // 0x1101d1c
 
-struct Gate { bool CheckPlayerState(const int& p); };
+struct Gate { bool CheckPlayerState(const Tag& p); };
 extern Gate g_gate;       // 0x127a040
 
 struct Cfg {
   char pad_0[0xc];
-  volatile unsigned mode; // +0xc
+  ModeId mode; // +0xc
   bool pending;           // +0x10
   char pad_11[7];
   char f18[4];            // +0x18
@@ -67,10 +73,10 @@ extern Cfg* g_cfg;        // 0x153cb1c
 
 struct Slots {
   char pad_0[0x1c];
-  volatile unsigned cur;  // +0x1c
+  SlotId cur;  // +0x1c
   char pad_20[0x2b0];
-  unsigned sel;           // +0x2d0
-  bool Flag(unsigned i) { return ((char*)this)[i + 5] != 0; }
+  SlotId sel;           // +0x2d0
+  bool Flag(const SlotId& i) { return At(i.Get()) != 0; } char& At(unsigned i) { return pad_0[i + 5]; }
 };
 extern Slots* g_slots;    // 0x1279fd8
 
@@ -109,23 +115,24 @@ struct Hive {
   void TickAndSendHive();
 };
 
-struct Bool8 { char v; Bool8(bool b) : v(b) {} operator bool() const { return v != 0; } };
-__declspec(noinline) Bool8 IsMode1() { return g_193e52c == 1; }
+
+inline int IsMode1() { int r = g_193e52c == 1; return r; }
 
 // FUNCTION: 0074e2c0 ?TickAndSendHive@Hive@@QAEXXZ
 void Hive::TickAndSendHive()
 {
   NetLock lock;
   Slots* s = g_slots;
-  if (s->sel < 4) {
+  if (s->sel.Valid()) {
     Msg m;
     g_party.SetA(g_partyA);
     g_party.SetB(g_partyB);
     if (g_partyState == 0) {
       Cfg* c;
-      if (g_gate.CheckPlayerState(1) && (c = g_cfg)->mode < 3 && c->mode != 2 && s->cur < 4 &&
+      if (g_gate.CheckPlayerState(Tag(1)) && (c = g_cfg)->mode.Valid() && c->mode.v != 2 && s->cur.Valid() &&
           s->Flag(s->cur) && !c->pending) {
-        g_party.Request(s->cur, 1, g_partyB, Tag(1));
+        Tag one(1);
+        g_party.Request(Tag(s->cur.v), one, g_partyB, one);
       }
     }
     if (g_partyState == 7 && g_partyUser != 0) {
@@ -139,7 +146,7 @@ void Hive::TickAndSendHive()
           g_party.SendHive(UserIdentifier_Create(pu->ident));
       }
       if (!f1e8) {
-        for (unsigned i = 0; i < 4; i++) {
+        for (unsigned i = 0; IsSlotValid(i); i++) {
           Client* c = g_clients[i];
           if (c) {
             if (!g_party.HasClient(c->id)) {
@@ -164,7 +171,9 @@ void Hive::TickAndSendHive()
       g_11b63ea = 0;
     }
     if (g_193e588 == 7 && !g_193f324 && fd4 == g_1942de0 && fd8 == fd4) {
-      f1cc = IsMode1();
+      Bool8 m8 = IsMode1();
+      int md = m8;
+      f1cc = md;
       Notify(g_1942da0);
     }
   }

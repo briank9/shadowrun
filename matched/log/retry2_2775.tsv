@@ -1,0 +1,1 @@
+004d8d80	100.0	-	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 17.5%: MATCH; log macro with local statics, one function-level i and now, volatile static log pointer knob (NOTE) (83 variants)

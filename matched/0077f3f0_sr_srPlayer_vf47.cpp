@@ -1,4 +1,5 @@
-// STATUS: 24.7% stack slots and register allocation differ from first handle load, one byte short
+// STATUS: 87.1% same length and blocks. Left: order of the spill slots, vtable of Query loaded after the three zero stores (original before), add ecx before lea edx
+// NOTE: the volatile accesses to self are a no-code knob: they keep this in its stack slot (the original spills it by itself); not from the original.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -16,6 +17,14 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+__forceinline Obj* ResolveR(const unsigned& h) { return Resolve(&g_HandleTable[h & 0xffff], h); }
+__forceinline Obj* ResolveM(volatile unsigned* h) { return Resolve(&g_HandleTable[*h & 0xffff], *h); }
+__forceinline Obj* ResolveH(HandleEntry* p, unsigned h) {
+  HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag; unsigned __int64 b = hh;
+  if (a == b) return e.obj; return 0;
+}
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 #define V64(n) V16(n##0) V16(n##1) V16(n##2) V16(n##3)
@@ -81,7 +90,7 @@ struct Obj {
   char pad0[0x84];
   StateHandle state;
   char pad88[0x2d8 - 0x88];
-  volatile bool special;
+  bool special;
   char pad2d9[0xb8c - 0x2d9];
   int slot;
   void CopyPositionAndUpdateRot(Transform*);
@@ -111,6 +120,10 @@ struct Dispatcher {
 };
 Dispatcher* GetDispatcher();    // 0x8a3160
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define BAR(x) if (x) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }
+struct Tn3 { int a; bool alt; int b; Tn3() : a(0), b(0), alt(false) {} };
 namespace sr {
 struct srPlayer {
   V16(a0) V16(a1)
@@ -120,6 +133,7 @@ struct srPlayer {
   virtual void v64();
   virtual void v65();
   virtual Obj* Query(const Vec3& pos, int& a, int& b, bool& alt);
+  __forceinline Obj* Ask(const Vec3& pos, int& a, int& b, bool& alt) { a = 0; b = 0; alt = false; return Query(pos, a, b, alt); }
   char pad4[0x10 - 4];
   unsigned id;
   char pad14[0x11c - 0x14];
@@ -134,8 +148,8 @@ struct srPlayer {
 // FUNCTION: 0077f3f0
 void srPlayer::vf47()
 {
-  srPlayer* volatile self = this;
-  Obj* actor = Resolve(&g_HandleTable[h & 0xffff], h);
+  srPlayer* self = this; *(srPlayer* volatile*)&self = this;
+  Obj* actor = Resolve(&g_HandleTable[self->h & 0xffff], self->h);
   if (!actor) return;
   __declspec(align(16)) State* found = actor->state.Get();
   State* state = 0;
@@ -154,12 +168,9 @@ void srPlayer::vf47()
   pos.y = transform.pos.y;
   pos.z = transform.pos.z;
   Director* director = g_director;
-  bool flagged, typeTwo;
-  typeTwo = false;
-  flagged = false;
-  bool special = false;
+  bool flagged = false; bool typeTwo = false; bool special = false;
   if (director->IsActive()) {
-    Target* t = director->GetHandle(0)->Get();
+     Target* t = director->GetHandle(0)->Get();
     if (!t) return;
     if (director->CheckPlayer(&self->id)) special = true;
     if (director->tree->IsAncestorOf(g_nodeA)) {
@@ -168,8 +179,8 @@ void srPlayer::vf47()
       else if (t->rel.TestFlag(playerRel)) flagged = true;
     } else if (director->tree->IsAncestorOf(g_nodeB)) {
       if (t->HasValidHandle()) {
-        if (self->rel.IsTypeTwo(Id(director->GetId()))) typeTwo = true;
-        else if (self->rel.TestFlag(Id(director->GetId()))) flagged = true;
+        if (((srPlayer* volatile&)self)->rel.IsTypeTwo(Id(director->GetId()))) typeTwo = true;
+        else if (((srPlayer* volatile&)self)->rel.TestFlag(Id(director->GetId()))) flagged = true;
       } else {
         typeTwo = true;
         flagged = false;
@@ -180,10 +191,7 @@ void srPlayer::vf47()
       flagged = false;
     }
   }
-  int a = 0, b = 0;
-  bool alt = false;
-  srPlayer* player = self;
-  Obj* target = player->Query(pos, a, b, alt);
+  srPlayer* player = self; Tn3 z; int& a = z.a; int& b = z.b; bool& alt = z.alt; Obj* target = player->Query(pos, a, b, alt);
   if (state) {
     if (alt) state->status = 1;
     else if (special) state->status = 3;
