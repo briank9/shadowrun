@@ -1,0 +1,1 @@
+00897f20	81.0	1182	770	/Ox /Gy /EHsc /arch:SSE2 /MD	contact loop writes its own Kind; left: contacts zero stores, scratch registers, slots; closest rows in matched/scratch/retry2_1199_00897f20_best.cpp (10 masked) and _round2.cpp (right order of the contact loop tests)

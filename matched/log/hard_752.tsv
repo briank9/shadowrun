@@ -1,0 +1,1 @@
+004ffb60	91.1	892	678	/O2 /Gy /EHsc /arch:SSE2	installed the true y formula (by * t + ay * u): 91.1 instead of 91.8 with the wrong one, correct behaviour preferred; left: xmm registers of the lerp, 1.0 comes from g_one at 0xf1b190 in the original (3 bytes more here)

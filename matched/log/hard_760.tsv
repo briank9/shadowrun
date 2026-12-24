@@ -1,0 +1,1 @@
+004ebc10	89.5	685	641	/O2 /Gy /EHsc /arch:SSE2	open: matched/scratch/retry2_1199_004ebc10_round2.cpp has the right 20-byte items and exact size (83.5, 10 masked rows) but scores below the installed 28-byte one; left: records.data kept in esi, index spilled, second loop counter in eax; a reference to a local records pointer keeps it in a register but adds a spill (1045 bytes)

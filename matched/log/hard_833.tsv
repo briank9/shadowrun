@@ -1,1 +1,1 @@
-00964f70	90.9	430	346	/O2 /Gy /EHsc /arch:SSE2	x, then flat test and y, then z; motion.x in a local; no filler; left: z belongs before the flat test
+00964f70	99.3	927	746	/O2 /Gy /EHsc /arch:SSE2	motion.x and motion.z read directly in the blends and taken into locals afterwards; no filler; left: one swapped pair after atan2f

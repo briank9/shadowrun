@@ -1,4 +1,4 @@
-// STATUS: 80.9% same instructions except: contacts dtor's 3 zero stores are dropped (dead), scratch regs of the last team pair rotated, scalar stack slots permuted
+// STATUS: 81.0% the contact loop now keeps its own Kind (it no longer overwrites the one of the hits loop). Same instructions except: contacts dtor's 3 zero stores are dropped (dead), scratch regs of the last team pair rotated, scalar stack slots permuted
 // FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -263,8 +263,8 @@ probe:
         Contact* it = contacts.begin;
         while (it != contacts.end && !found) {
             unsigned v = *it->p;
-            first = Wrap_CallWithValue(v, it->index);
-            unsigned code = (first.value >> 2) & 0xffff;
+            Kind k; k = Wrap_CallWithValue(v, it->index);
+            unsigned code = (k.value >> 2) & 0xffff;
             if (code != 14 && code != 13) found = true;
             ++it;
         }

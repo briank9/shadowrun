@@ -1,1 +1,1 @@
-0083ae30	98.5	730	392	/O2 /Gy /EHsc /arch:SSE2	path passed to PathRef::Set by const reference, slot read by a getter after the ground; no filler; left: load order pos/item in three subtractions, eax/edx once
+0083ae30	98.5	940	505	/O2 /Gy /EHsc /arch:SSE2	no filler; about 25 subtraction forms compile to the same code; left: load order pos/item in three subtractions, eax/edx once

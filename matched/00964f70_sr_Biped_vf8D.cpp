@@ -1,4 +1,4 @@
-// STATUS: 90.9% left: smoothed.z is computed before the test of flat in the original; written there it moves the load of motion.z and the zero register
+// STATUS: 99.3% one swapped pair left: after atan2f the original clears xmm3 before it reloads mx
 // DOES: [Animation] Updates a character's animation values each frame: movement amount, time spent moving or still, smoothed direction, turn and aim angles, and flags for the held item.
 #include <math.h>
 extern const float g_threshold; // 0xf4afa4, 0.1f
@@ -126,12 +126,13 @@ void Biped::vf8D()
   }
   magnitude = scale;
   smoothed.x = smoothed.x * 0.5f + motion.x * 0.5f;
+  smoothed.z = smoothed.z * 0.5f + motion.z * 0.5f;
+  float mz = motion.z;
   if (flat) {
     smoothed.y = 0.0f;
   } else {
     smoothed.y = motion.y * 0.5f + smoothed.y * 0.5f;
   }
-  smoothed.z = smoothed.z * 0.5f + motion.z * 0.5f;
 
   // Use the axis values directly near zero to avoid a degenerate atan2.
   float mx = motion.x;
@@ -140,7 +141,7 @@ void Biped::vf8D()
   if (dx <= g_epsilon) {
     angle = 0.0f;
   } else {
-    float dz = fabsf(motion.z);
+    float dz = fabsf(mz);
     if (!(dz <= g_epsilon))
       angle = atan2f(dx, dz);
   }
