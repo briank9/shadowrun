@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the current bot settings in the fields of the screen when they changed.
+// NAME: CBots::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Keeps the list of private matches up to date while it is drawn.
+// NAME: CPrivateMatchBase::OnRender
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

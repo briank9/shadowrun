@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether the video settings differ from the ones in use.
+// NAME: CSettings_Video::IsChanged
 struct Snapshot {
     float value;
     int a, b;

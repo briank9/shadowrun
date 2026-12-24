@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows each frame how many players are still missing for a public match and goes on to the next screen when it is ready.
+// NAME: CPublicMatch_Connecting::Update
 #include <string.h>
 #pragma intrinsic(memset)
 // Keep the local XUI wrapper from 00437660 so the state travels in eax.

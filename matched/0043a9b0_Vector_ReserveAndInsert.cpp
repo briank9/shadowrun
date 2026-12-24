@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts copies of a 4-byte value into an array.
+// NAME: DwordArray_InsertN_0043a9b0
 // Vector_ReserveAndInsert: VS2005 SP1 std::vector<T>::_Insert_n(where, count, val) for a 4-byte scalar T with the
 // game allocator. The game is LTCG-built: the helpers cannot throw, so the try/catch around the moves vanishes.
 extern void* g_heap;                                   // DAT_011e86d8

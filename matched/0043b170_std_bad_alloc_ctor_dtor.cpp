@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink 4mw_vi1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates a tree entry with a shared text and a list of numbers.
+// NAME: TextNumbersTree_NewNode_0043b170
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

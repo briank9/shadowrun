@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the list of private matches: back, refresh, create and join a match.
+// NAME: CPrivateMatchBase::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

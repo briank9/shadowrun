@@ -3,6 +3,8 @@
 // base CSRLogo::vf12 (non-virtual call). The global pointer is at 0x01279fd8.
 // The sbb/add/test al/sete shape = an inline int helper with if/return 1/return 0, narrowed to unsigned char, then negated.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Menus] Updates the screen that asks for the kind of connection of a private match each frame.
+// NAME: CPrivateMatch_ConnectionType::Update
 struct SomeConfig {
   char pad_0[0x1c];
   unsigned field_1c;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the screen shown while a public match is searched.
+// NAME: CPublicMatch_Connecting::OnPress
 struct Code { int value; Code(int v) : value(v) {} };
 extern void setStatus(int, int, Code);
 extern void enable(int);

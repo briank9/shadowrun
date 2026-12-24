@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the map that is under the mouse or chosen in the map list.
+// NAME: CMapList::ShowMapOfItem
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

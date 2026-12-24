@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the list of private matches.
+// NAME: CPrivateMatchBase::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

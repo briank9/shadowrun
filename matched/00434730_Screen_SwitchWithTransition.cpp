@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the advanced video settings; when it is already open, only its forward or backward animation is played.
+// NAME: AdvancedVideoSettingsScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

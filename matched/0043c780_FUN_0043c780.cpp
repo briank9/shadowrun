@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns how many match types a map has.
+// NAME: CPublicMatch_Preferences::GetGameTypeCount
 struct Node43 {
   int a0;
   int begin;                                           // +0x04

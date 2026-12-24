@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the training menu.
+// NAME: CStartHere::OnPress
 struct Tag { int v; Tag(int x) : v(x) {} };
 int __cdecl Shell_LoadSceneWithTransition(Tag a, Tag b, bool flag);
 int __cdecl Xui_ReadUintProperty2(int h);

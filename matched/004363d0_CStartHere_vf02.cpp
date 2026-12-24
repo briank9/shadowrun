@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the training menu.
+// NAME: CStartHere::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

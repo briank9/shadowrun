@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Groups the match types by map and marks the ones that the profile of the player prefers.
+// NAME: CPublicMatch_Preferences::BuildMapTable
 #define _SECURE_SCL 0
 #include <map>
 #include <vector>

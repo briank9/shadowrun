@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: _ReadWriteBarrier() after the flag test emits no code; it keeps the test as an int (xor eax,eax first)
 // FLAGS: /O2 /Gy
+// DOES: [Menus] Updates the list of private matches over LIVE each frame.
+// NAME: CPrivateMatchXboxLive::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

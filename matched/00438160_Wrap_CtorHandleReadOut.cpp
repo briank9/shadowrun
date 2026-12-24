@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the check mark of a list entry.
+// NAME: XuiList_GetItemCheck_00438160
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

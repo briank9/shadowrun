@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the race screen each frame and asks the server for the chosen race again after a short time.
+// NAME: CRace::Update
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 void __cdecl Audio_RenderFrame();          // 0x631550? (0x631550 is lock; this is 0x631550 caller)

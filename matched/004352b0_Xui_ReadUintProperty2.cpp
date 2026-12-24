@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether a menu object is visible.
+// NAME: XuiObject_IsVisible_004352b0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

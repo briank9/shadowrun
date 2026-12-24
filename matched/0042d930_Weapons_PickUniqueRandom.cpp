@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Picks a random hint for the loading screen of the training that was not among the last 10.
+// NAME: CSRBasicTrainingLoading::PickHint
 struct Timer { double GetPerfCounterSeconds(); };
 extern Timer* g_Timer;
 int Rand_NextWord();

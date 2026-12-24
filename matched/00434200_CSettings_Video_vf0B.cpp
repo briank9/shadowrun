@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Changes the brightness when its slider in the video settings is moved.
+// NAME: CSettings_Video::OnSliderChanged
 // CSettings_Video::vf0B: when the message comes from the slider control (+0x54), read its value, store the
 // resulting scale (value*4+256)/256 at +0x70 and post update message 0x15; otherwise pass to CSRLogo.
 long __stdcall Xui_GetSliderValue(int hObj, int* out);

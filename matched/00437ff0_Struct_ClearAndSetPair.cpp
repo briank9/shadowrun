@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares the menu message that sets the check mark of a list entry.
+// NAME: XuiMsg_InitSetItemCheck_00437ff0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

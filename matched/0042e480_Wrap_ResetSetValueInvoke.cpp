@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Makes a menu object usable or grey (enabled or not).
+// NAME: XuiObject_SetEnabled_0042e480
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

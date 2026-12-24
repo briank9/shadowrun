@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the details of the match that is chosen in the list.
+// NAME: CPrivateMatchBase::ShowMatchDetails
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

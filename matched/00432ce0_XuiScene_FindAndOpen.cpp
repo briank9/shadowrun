@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the help text of a race when the mouse moves over its button.
+// NAME: CRaceButton::OnMouseOver
 typedef void* HXUIOBJ;
 typedef void* HXUICLASS;
 long __stdcall XuiElementGetFirstChild(HXUIOBJ h, HXUIOBJ* out);   // 0xb81065

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns how many entries of a menu list are visible at once.
+// NAME: XuiList_GetVisibleCount_0042e3d0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

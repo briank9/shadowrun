@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the map that the player clicked in the preferences and shows its match types.
+// NAME: CMapListPref::OnItemClicked
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

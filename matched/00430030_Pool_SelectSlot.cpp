@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives a row of the map list its picture and name.
+// NAME: CMapList::OnGetItemData
 struct LargeSlot { char data[0x418]; };
 struct SmallSlot { char data[0x78]; };
 extern LargeSlot g_large[];

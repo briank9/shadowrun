@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Switches a match type on or off when the player clicks it in the public match preferences.
+// NAME: CGameTypeListPref::OnItemClicked
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <string.h>
 #pragma intrinsic(memset)

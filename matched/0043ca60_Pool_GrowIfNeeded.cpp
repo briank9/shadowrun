@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives a row of the preferred match types its text.
+// NAME: CGameTypeListPref::OnGetItemText
 struct Row {
     int tag;
     int *first, *end;

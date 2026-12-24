@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes over the chosen map and goes on to the match types.
+// NAME: PrivateMatchSetup_AcceptMap
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

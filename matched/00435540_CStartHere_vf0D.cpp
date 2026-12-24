@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Probably: Shows the chosen training chapter when the training menu has come into view.
+// NAME: CStartHere::ShowChosenChapter
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Keeps the public match preferences up to date while they are drawn.
+// NAME: CPublicMatch_Preferences::OnRender
 struct CSRMainMenu
 {
     void vf07(int a, int b);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Menus] Sets up the public match preferences.
+// NAME: CPublicMatch_Preferences::OnInit
 // CPublicMatch_Preferences::vf02: __thiscall, two int args (ret 8). Stores this into a global, switches the
 // scene view, resolves named XUI entries into the object's fields, reads XUI values, propagates checked
 // state to children, then calls the base class vf02 and clears txtHelp.

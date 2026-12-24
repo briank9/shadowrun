@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the map that is chosen in the preferences and its match types.
+// NAME: CMapListPref::OnSelectionChanged
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

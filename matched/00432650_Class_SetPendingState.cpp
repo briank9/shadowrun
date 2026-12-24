@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes over a chosen race: directly for bots, by a request to the server for a player.
+// NAME: CRace::ChooseRace
 extern bool g_immediate, g_disabled, g_changed;
 extern void apply(int, int);
 extern void queue(int, int);

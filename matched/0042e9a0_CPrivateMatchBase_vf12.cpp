@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the list of private matches each frame.
+// NAME: CPrivateMatchBase::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

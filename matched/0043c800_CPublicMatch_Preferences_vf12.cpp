@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the preferences of the profile in the screen as soon as the player is known.
+// NAME: CPublicMatch_Preferences::Update
 struct State { int pad[8]; unsigned index; };
 extern State* state;
 extern void setup(void*);

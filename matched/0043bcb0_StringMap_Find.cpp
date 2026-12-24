@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mW20; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted tree unless its text is already there.
+// NAME: TextNumbersTree_Insert_0043bcb0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

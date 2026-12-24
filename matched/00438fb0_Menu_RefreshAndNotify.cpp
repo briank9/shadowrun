@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Fills the list of preferred match types again.
+// NAME: CGameTypeListPref::Refill
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

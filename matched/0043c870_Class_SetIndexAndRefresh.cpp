@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the match types of a given map in the list of preferred match types.
+// NAME: CGameTypeListPref::SetMap
 struct Msg { int v[6]; };
 void BuildA(Msg* m, int a, int b);
 void BuildB(Msg* m, int a);

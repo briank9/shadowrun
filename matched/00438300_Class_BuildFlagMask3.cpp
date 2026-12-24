@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Turns the check boxes for the number of players into the value kept in the profile.
+// NAME: CPublicMatch_Preferences::GetPlayerCountMask
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

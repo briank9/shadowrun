@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the public match screen.
+// NAME: CPublicMatch::OnInit
 struct CXUIBaseScene {
   char pad[0x48];
   void *focus;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes over a value that was chosen in the video settings.
+// NAME: CSettings_Video::OnSelectionChanged
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

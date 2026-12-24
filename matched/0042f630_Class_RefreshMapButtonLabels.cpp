@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Refreshes the list of found matches and uses the small text in rows where the normal one is too long.
+// NAME: CXUIMultiplayerSessionList::Refresh
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

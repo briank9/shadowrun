@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the chosen training chapter and its match types.
+// NAME: CTrainingMapList::OnSelectionChanged
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the audio settings.
+// NAME: CSettings_Audio::OnPress
 typedef struct _XUIOBJ* HXUIOBJ;
 void XuiSound_LoadBack();
 void Xui_PlaySoundAccept();

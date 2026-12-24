@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the number of entries of a menu list.
+// NAME: XuiList_GetItemCount_0042e390
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

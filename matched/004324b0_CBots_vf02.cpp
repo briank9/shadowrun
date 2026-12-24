@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the bot settings.
+// NAME: CBots::OnInit
 // CBots::vf02: stores this in a global, switches the scene view, resolves the six spinners, focuses the RNA
 // number spinner, then calls the base vf02.
 

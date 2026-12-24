@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the settings for mouse and keyboard; when it is already open, only its forward or backward animation is played.
+// NAME: PCControlsScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

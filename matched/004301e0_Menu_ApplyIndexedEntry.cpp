@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes over the chosen match type and goes back.
+// NAME: PrivateMatchSetup_AcceptGameType
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves a position in an array of on/off values by a number of places.
+// NAME: BitArrayPos_Advance_004386d0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

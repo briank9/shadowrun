@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Chooses the same match again after the list of found matches was refreshed.
+// NAME: CXUIMultiplayerSessionList::RestoreSelection
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

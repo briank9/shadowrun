@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Tells the list of preferred match types how many rows it has and sets their check marks.
+// NAME: CGameTypeListPref::OnGetItemCount
 #define _SECURE_SCL 0
 #include <vector>
 struct Table {

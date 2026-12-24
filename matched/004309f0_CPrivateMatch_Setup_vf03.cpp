@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the setup screen of a private match.
+// NAME: CPrivateMatch_Setup::OnPress
 int __cdecl Xui_ReadUintProperty(int h);
 void __cdecl XuiSound_LoadBack();
 void __cdecl Xui_PlaySoundAccept();

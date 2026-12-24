@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the advanced video settings when they changed and makes a field grey when it has no effect.
+// NAME: CSettings_Video_Advanced::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Fills the list of maps again.
+// NAME: CMapList::Refill
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

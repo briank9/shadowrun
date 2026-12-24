@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the settings menu.
+// NAME: CSettings::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

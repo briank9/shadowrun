@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink Avg_ws; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes a shared text refer to the text of another one.
+// NAME: SharedString_Assign_00438c00
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

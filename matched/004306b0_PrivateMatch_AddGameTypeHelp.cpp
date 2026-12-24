@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the help text of a match type.
+// NAME: CPrivateMatch_Setup::ShowGameTypeHelp
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

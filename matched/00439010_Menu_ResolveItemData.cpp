@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives a row of the preferred maps its name and picture.
+// NAME: CMapListPref::OnGetItemData
 // List data callback: resolves item text/data for row index from the global menu's two tables.
 struct MenuData {
   char pad_0[0x214];

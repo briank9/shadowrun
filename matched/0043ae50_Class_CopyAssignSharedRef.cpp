@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm2_1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a pair of a shared text and a list of numbers.
+// NAME: TextNumbersPair_Copy_0043ae50
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

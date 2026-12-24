@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Remembers which match is chosen in the list of found matches.
+// NAME: CXUIMultiplayerSessionList::RememberSelection
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* dst, unsigned int n, const wchar_t* src);
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 

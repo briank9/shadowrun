@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: BAR (a compiler barrier in both branches, on the low byte of r) emits no code; it only makes the compiler keep r in a register with a byte part (ebx). Not from the original.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Menus] Handles the buttons of the screen that asks for the kind of connection of a private match.
+// NAME: CPrivateMatch_ConnectionType::OnPress
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define BAR(x) if (x) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }

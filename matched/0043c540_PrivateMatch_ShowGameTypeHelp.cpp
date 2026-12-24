@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the picture and text that belong to a match type in the public match preferences.
+// NAME: CPublicMatch_Preferences::ShowGameTypeHelp
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

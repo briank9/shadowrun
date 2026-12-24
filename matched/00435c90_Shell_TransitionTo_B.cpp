@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens picture story 4; when it is already open, only its forward or backward animation is played.
+// NAME: Vignette4Screen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

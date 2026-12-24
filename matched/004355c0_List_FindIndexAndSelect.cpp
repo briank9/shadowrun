@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the chapter that the player clicked and shows its match types.
+// NAME: CTrainingMapList::OnItemClicked
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

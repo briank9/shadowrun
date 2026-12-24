@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Menus] Sets up the screen shown while a log is sent.
+// NAME: CSRUploadingLog::OnInit
 
 struct SceneMgr {
     void SetActiveView(void* v, int a, int b);

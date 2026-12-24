@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the match type that the player clicked and takes it over.
+// NAME: CGameTypeList::OnItemClicked
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

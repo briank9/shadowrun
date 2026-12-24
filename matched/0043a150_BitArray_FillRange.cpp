@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sets a range of on/off values to one value.
+// NAME: Bits_Fill_0043a150
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

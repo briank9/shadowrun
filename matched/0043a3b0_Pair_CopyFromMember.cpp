@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the position of a given entry in an array of on/off values.
+// NAME: BitArray_PosAt_0043a3b0
 struct Pair
 {
     int a;

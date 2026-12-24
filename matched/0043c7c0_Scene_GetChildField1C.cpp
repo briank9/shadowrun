@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the text of one match type of a map for the list.
+// NAME: CPublicMatch_Preferences::GetGameTypeText
 struct Node2 {
   int pad_0;
   int* arr;

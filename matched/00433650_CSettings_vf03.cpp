@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the settings menu.
+// NAME: CSettings::OnPress
 int Shell_TransitionToScreen(int a, int b, bool flag);
 int Scene_TransitionTo(int a, int b, bool flag);
 int Shell_LoadAndTransition(int a, int b, bool flag);

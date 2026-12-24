@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the saved or default values in the advanced setup of a private match when they changed.
+// NAME: CPrivateMatch_Setup_Advanced::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the setup screen of a private match.
+// NAME: CPrivateMatch_Setup::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

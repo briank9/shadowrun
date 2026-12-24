@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts copies of a shared text into an array.
+// NAME: SharedStringArray_InsertN_0043b500
 #define _SECURE_SCL 0
 #include <vector>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts the training chapter that the player chose: first its picture story, or the question how good the bots should be.
+// NAME: CTrainingGameList::OnItemClicked
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

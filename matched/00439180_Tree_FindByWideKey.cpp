@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the first entry of a sorted tree whose text is not before the given one.
+// NAME: TextTree_LowerBound_00439180
 // Tree_FindByWideKey: VS2005 std::_Tree::_Lbound for wide-string keys (wcscmp intrinsic).
 #include <string.h>
 #pragma intrinsic(wcscmp)

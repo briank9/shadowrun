@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows picture and text of the training chapter under the mouse.
+// NAME: CTrainingMapList::ShowChapter
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

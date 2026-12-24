@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Fills the value fields of the advanced match setup with texts in the language of the game.
+// NAME: CPrivateMatch_Setup_Advanced::InitSpinners
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

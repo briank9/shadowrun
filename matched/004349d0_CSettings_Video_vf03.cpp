@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the video settings.
+// NAME: CSettings_Video::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

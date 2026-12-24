@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Fills the list of screen resolutions and chooses the one nearest to the current one.
+// NAME: CSettings_Video::FillResolutionList
 #include <string.h>
 #include <stdlib.h>
 #pragma intrinsic(memset)

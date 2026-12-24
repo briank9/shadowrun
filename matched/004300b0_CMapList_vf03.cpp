@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the map that is chosen in the map list and remembers it.
+// NAME: CMapList::OnSelectionChanged
 struct Map { char data[0x78]; };
 struct Controls { char reserved[0x74]; void* range; };
 struct Selection { void Set(int, void*); };

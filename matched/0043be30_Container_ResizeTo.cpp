@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Changes the number of values in an array of on/off values.
+// NAME: BitArray_Resize_0043be30
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

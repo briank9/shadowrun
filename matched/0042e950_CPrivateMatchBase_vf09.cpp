@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Chooses the first or last found match when the focus moves from the buttons into the list of private matches.
+// NAME: CPrivateMatchBase::OnNavigate
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

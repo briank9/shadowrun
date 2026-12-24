@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Probably: Shows the text of the chosen map when the setup screen of a private match has come into view.
+// NAME: CPrivateMatch_Setup::ShowChosenMapText
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

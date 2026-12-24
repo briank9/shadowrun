@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the bot settings.
+// NAME: CBots::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

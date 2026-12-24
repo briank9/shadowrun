@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Removes the texts about the search for a public match.
+// NAME: CPublicMatch_Connecting::DestroySearchTexts
 typedef void* HXUIOBJ;
 int __stdcall Handle_IsLiveEntry(HXUIOBJ h);
 int __stdcall Api_ResolveAndUnlink(HXUIOBJ h);

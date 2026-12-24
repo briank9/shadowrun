@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the number of rows in the list of training chapters.
+// NAME: CTrainingMapList::Refill
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (handled flag: notify arm falls to the shared *h=1 tail, case arms return; else-arm tail as "if (*h == 0) return OnNotifyPress")
+// DOES: [Menus] Handles the buttons of the screen for choosing a race.
+// NAME: CRace::OnPress
 struct Base {
   virtual void v0(); virtual void v1(); virtual void v2();
   virtual void Notify(int obj, char* code, int* arg);   // slot 3 (+0xc)

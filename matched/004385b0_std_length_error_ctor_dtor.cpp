@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Throws the error "vector<bool> too long" when an array of on/off values would grow beyond its limit.
+// NAME: BitArray_ThrowTooLong_004385b0
 // std::vector/deque<T>::_Xlen(): throw length_error("vector<bool> too long").
 struct StdString {
   int pad_0[7];

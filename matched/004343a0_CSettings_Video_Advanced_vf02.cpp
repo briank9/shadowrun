@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the advanced video settings.
+// NAME: CSettings_Video_Advanced::OnInit
 struct CSettings_Video_Advanced;
 struct Mgr { void SetActiveView(CSettings_Video_Advanced* s, int a, int b); };
 extern Mgr* g_mgr;

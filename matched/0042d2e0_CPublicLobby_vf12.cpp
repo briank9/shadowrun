@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the public lobby each frame: opens the race screen once the team is known, or goes back to the search when too many players are missing.
+// NAME: CPublicLobby::Update
 void __cdecl Network_EnterLock();                     // 0x631550
 void __cdecl Network_CheckLockHoldTime();             // 0x631560
 struct LockGuard {

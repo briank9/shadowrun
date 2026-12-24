@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Shortens an array of on/off values to a given number and clears the unused rest.
+// NAME: BitArray_Trim_0043a3f0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

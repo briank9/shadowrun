@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the screen for choosing a race.
+// NAME: CRace::OnInit
 // CRace::vf02: stores this in a global, switches the scene view, reads XUI values and resolves the race
 // buttons (from the RNA or lineage sub-scene), focuses the button of the current race, then calls the base vf02.
 

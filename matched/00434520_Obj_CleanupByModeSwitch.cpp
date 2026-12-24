@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the current values in the lists of the advanced video settings.
+// NAME: CSettings_Video_Advanced::ShowSettings
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

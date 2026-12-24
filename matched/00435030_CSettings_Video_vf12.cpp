@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the video settings when they changed and makes the field for the aspect ratio grey when it has no effect.
+// NAME: CSettings_Video::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the loading screen of the training.
+// NAME: CSRBasicTrainingLoading::~CSRBasicTrainingLoading
 void __stdcall Xui_ApplyFlagsInit(int h, unsigned flags);
 void __stdcall Handle_ValidateAndFinalize(int h);
 void __stdcall Registry_MarkEntryLocked(int scene, int id);

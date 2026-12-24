@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Clears the choice in the list of matches when a button gets the focus and chooses the first match when the list gets it.
+// NAME: CPrivateMatchBase::OnSetFocus
 // CPrivateMatchBase::vf04: button press handler; helpers 0x42e330 (value in eax) and 0x42e2f0 (out ptr in esi).
 void __cdecl Xui_SendNotify(int h, int* data);
 int __cdecl Xui_Query(int h, int* data);

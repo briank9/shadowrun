@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the public match screen.
+// NAME: CPublicMatch::OnPress
 struct Tag { int v; };
 void Err_Report(int code, int x, Tag t);
 inline Tag T4() { Tag t; t.v = 4; return t; }

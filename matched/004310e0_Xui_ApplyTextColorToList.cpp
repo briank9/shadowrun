@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives the help text of the advanced match setup the text colour of the menu look.
+// NAME: CPrivateMatch_Setup_Advanced::SetHelpTextColor
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

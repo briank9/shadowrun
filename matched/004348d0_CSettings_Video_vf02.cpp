@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the video settings.
+// NAME: CSettings_Video::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

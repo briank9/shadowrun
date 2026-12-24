@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the saved volumes on the sliders of the audio settings when they changed.
+// NAME: CSettings_Audio::Update
 struct VolEntry { int value; int pad[3]; };
 struct VolTable { int count; VolEntry e[5]; };
 void Init_TableStride8(VolTable* t);

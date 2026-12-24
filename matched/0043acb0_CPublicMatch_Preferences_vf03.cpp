@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the public match preferences.
+// NAME: CPublicMatch_Preferences::OnPress
 int __stdcall Handle_FindSlotForValue(int h);
 void __cdecl XuiSound_LoadBack();
 extern int g_mode;

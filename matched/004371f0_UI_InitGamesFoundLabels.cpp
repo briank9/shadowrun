@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the texts that count the matches found, contacted and rejected during the search.
+// NAME: CPublicMatch_Connecting::CreateSearchTexts
 typedef void* HXUIOBJ;
 #include <string.h>
 #pragma intrinsic(memset)

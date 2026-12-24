@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the text that says that more options make it faster to get into a match.
+// NAME: CPublicMatch_Preferences::CreateSearchTimeHelp
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

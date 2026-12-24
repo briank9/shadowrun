@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes a range from an array of on/off values.
+// NAME: BitArray_EraseRange_0043a800
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

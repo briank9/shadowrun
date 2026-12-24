@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the screen that asks for the kind of connection of a private match.
+// NAME: CPrivateMatch_ConnectionType::OnInit
 // CPrivateMatch_ConnectionType::vf02: stores this in a global, switches the scene view, resolves the three
 // connection-type buttons, picks the default focus button (Xbox Live or System Link), then calls the base vf02.
 

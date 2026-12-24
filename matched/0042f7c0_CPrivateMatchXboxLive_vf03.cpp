@@ -1,4 +1,6 @@
 // STATUS: MATCH (the constant 4 arg is a 4-byte struct passed by value (mov eax,4; push eax))
+// DOES: [Menus] Handles the buttons of the list of private matches over LIVE.
+// NAME: CPrivateMatchXboxLive::OnPress
 struct CPrivateMatchBase
 {
     void vf03(void* a, int b, int c);

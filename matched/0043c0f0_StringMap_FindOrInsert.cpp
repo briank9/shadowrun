@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm2_1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the list of numbers that belongs to a text and creates an empty one when there is none.
+// NAME: TextNumbersTree_GetOrCreate_0043c0f0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the numbers of matches found, contacted and rejected during the search.
+// NAME: CPublicMatch_Connecting::UpdateSearchTexts
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

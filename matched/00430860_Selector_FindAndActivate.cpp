@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the map that the player clicked and takes it over.
+// NAME: CMapList::OnItemClicked
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

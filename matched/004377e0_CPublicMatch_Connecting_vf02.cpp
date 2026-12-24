@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the screen shown while a public match is searched.
+// NAME: CPublicMatch_Connecting::OnInit
 extern long __stdcall Xui_GetValueByName(void*, const wchar_t*, int*);
 extern long __stdcall Xui_PropagateToChildrenChecked(void*, int, int, int, int, int);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares the menu message that sets the number of entries of a list.
+// NAME: XuiMsg_InitSetItemCount_0042e1e0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

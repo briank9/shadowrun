@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the audio settings.
+// NAME: CSettings_Audio::OnInit
 // CSettings_Audio::vf02 (init): register as current, activate the view, look up five child controls, store the
 // first as the default focus (+0x48), set flags and chain to the base init.
 struct CSettings_Audio;
