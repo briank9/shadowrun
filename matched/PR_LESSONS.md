@@ -4,6 +4,47 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2679: Match 009719f0, 0066df20 to 99% (5 hard batches)
+
+- A value stays in a register across a small call -> the compiler could see the callee: give it its real body with `__declspec(noinline)` (0066df20, 71.9 -> 98.9 in one step). In 00701f40 a real body did the same as `noalias` on the declaration.
+- A copy loop with the base and offset loads swapped -> another instance of the same loop in the function changes the operand order, even one that never runs (009719f0).
+- Element copies of byte flags -> plain `a.flag = b.flag`; copies through an `unsigned` local rotate the scratch registers afterwards.
+- Inlined normalize: `const double s = inv, first = x; x = first * s;` fixes the factor roles of the first product (0096eca0).
+- A helper `Turn(a, v, b, half)` for `a * v * b` fixed the scratch registers of a later call sequence that separate multiply calls left wrong (00701f40).
+- Handle lookups: one helper form everywhere, read the object, read the tag, store the object, copy the handle, store the tag, compare in 64 bits; this replaced most special helpers of 0088aaf0.
+
+## PR 2678: Match 6 functions, improve 1 (17 hard batches)
+
+- The volatile lazy log pointer (`static T* volatile`) again: it finished 0069dd10, 0069da20, 00691400 and 00648620. A struct that only groups locals to keep dead stores or fix the frame is a stand-in for it. Once it is in, retest every older volatile on fields and buffers.
+- Two /GS shadow slots (`this` and a parameter) swapped -> write the log macro as a plain `{ }` block, not `do { } while (0)` (00698540).
+- Dead stores of a temporary object that is copied into a member -> a setter that takes it by value, `SetDest(UserId())` (00691400).
+- A loop pointer `lea` before an unrolled block of zero stores -> the zeroing is inside the following loop (`load[i] = 0`), the compiler splits it out (00648620).
+- Rotated registers in an element copy loop -> the canonical Array/Vec helpers from 00492030/00458450: a global `operator new[](bytes, AllocDesc&)`, a count-down copy loop, `int& r = reserved; if (n > r) r = n;` (008b3970).
+- Wrong guard registers or float order around a call -> visible noinline bodies for the small callees, here the map iterator's `operator++` and `Vec3::LengthSquared`; the last register came from an inline member `other->IsA(type)` (0086f3d0).
+- One variable used for two unrelated values changes the slot order: splitting it into an id and a pointer fixed most low slots of 008d1820.
+- 00bf06c0: a natural version (no slot struct, no joins) has 256 instead of 1305 wrong rows with registers and stack masked, but scores 8.5 because its frame is 0x10 too big; we go on from that one.
+
+## PR 2677: Improve 4 large Havok functions (3 hard batches and follow-ups)
+
+- A type getter that returns `unsigned char` for table bytes fixes the register and spill of the table pointer; its `operator bool` also needs `? true : false` (00a8ea10, 82.8 -> 99.9).
+- Look for matched functions in the same source file first: the helpers of 00b09360 and 00b070f0 gave 00b09ac0 its exact prologue at once.
+- `switch (f())` gives `sub eax,1; je; sub eax,1`; two `if` tests on the result give `cmp`.
+- Index the member arrays directly with a local `n` (`m_a[n]`, `m_a[2]`); a helper that takes the array pointer changes the base register and the offsets.
+- Rotating a vector into a second local and copying it back (`vr = R*v; v = vr;`) gave the missing 16-byte block (00aff990, 20.4 -> 47.0).
+- How often a small struct copy is read decides whether its stack slot is shared: reading the merged byte from the local copy moved the frame from 0xe4 to 0xf4 (00aff990).
+- x87 operand order depends on how many inlined value locals come before the spot: `v.x` or `v(0)`, or one named local, can flip code far below.
+
+## PR 2676: Match 00adc150, 00b1b430 to 99% (8 hard batches)
+
+- The asm timer in a `__forceinline` helper replaced the old rdtsc tricks in 00adc150 and 00b1b430; in 00a7e430 and 00b5ba00 it did not improve the score.
+- The order of independent assignments decides register pressure: reordering stores fixed `add eax,-1` and a word reload (00adc150).
+- A nested `{ }` around late address-taken locals lets them share slots with earlier temporaries (00adc150, 96.7 -> 100).
+- Accessors that return a value (`getRadius()`, `getW()`) compared with direct members, and `operator()(i)` compared with `.x/.y`, change x87 operand order in code far away (00b5ba00).
+- A real `hkLocalArray(n)` constructor evaluates its argument before the member stores; a separate `init(n)` does not (00b5ba00).
+- Two identical tails with inline asm merge only from the instruction after the asm block, so a jump back to the start of a tail means one common tail in the source (00aa98b0).
+- `__declspec(align(16))` on a local struct type can add 16 bytes of frame (hkStepInfo in 00b1cd70).
+- 00a7e430: with the asm timer and no tricks every instruction is right but the slots are rotated (97.4); the installed 99.0 has one product reversed.
+
 ## PR 2675: Match 4 small functions (19 hard batches)
 
 - How a product is grouped decides which fields are cached: `x + sx*sy*z + sx*y` reads `sx` from memory twice and frees a register, `(sy*z + y)*sx + x` keeps it in one (005d9920).
