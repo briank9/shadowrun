@@ -1,5 +1,4 @@
-// STATUS: 84.3% Ground offsets fixed; left: path takes ebx in the if-body where the original keeps a zero register (union{Path*,yaw} / volatile path read gives the zero reg + right slots, insn 88%, but 16 bytes short: see matched/scratch/retry2_2972_w5.cpp)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 98.5% no filler; left: the original loads pos before item->pos in the three subtractions (case 0), and candidates.begin into eax instead of edx before current is set
 #define V1(n) virtual void v##n();
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
 
@@ -49,13 +48,14 @@ struct Path {
     unsigned handle;
     char pad_8[0x204 - 8];
     Slot** slots;
+    Slot* GetSlot(int i) const { return slots[i]; }
     int Find(Actor*);                              // 0x5a5030
     void Collect(Actor*, IndexList&);              // 0x5a7e00
 };
 struct PathRef {
     unsigned handle;
     Path* Get();                                   // 0x586010
-    void Set(Path* p) { if (p) handle = p->handle; else handle = 0; }
+    void Set(Path* const& p) { if (p) handle = p->handle; else handle = 0; }
 };
 struct ActiveTarget {
     bool TestRadius(const Vec3&, float);           // 0x59fd60
@@ -201,11 +201,9 @@ bool State_MoveToFire::vf32()
         case 5: {
             speedMode = 4;
             if (pending == -1) {
-                Path* currentPath = path;
-                int index = slot;
-                Slot* item = currentPath->slots[index];
                 Ground* g = actor->ground;
                 bool raised = g->raised;
+                Slot* item = path->GetSlot(slot);
                 Vec3 point;
                 point.x = item->pos.x;
                 point.y = item->pos.y;
@@ -214,7 +212,8 @@ bool State_MoveToFire::vf32()
                 Vec3 dest(pos);
                 bool valid;
                 pending = actor->CheckPos(dest, target->offset, point, raised, valid);
-                if (pending != -1 || valid) break;
+                if (pending != -1) break;
+                if (valid) break;
             } else {
                 int result = actor->ValidateSlot(pending);
                 if (result != 0 && result != 3) break;
@@ -247,7 +246,7 @@ bool State_MoveToFire::vf32()
                 if (c->distance < lo || c->distance > hi)
                     { float& d = c->distance; d = d * -1.0f; }
             }
-            Sort(candidates.begin, J_(candidates.end));
+            Sort(candidates.begin, candidates.end);
             if (!candidates.Size()) {
                 mode = 4;
                 break;
@@ -258,7 +257,7 @@ bool State_MoveToFire::vf32()
         }
         case 1: {
             int i = FindTarget();
-            if (J_(i) >= 0) {
+            if (i >= 0) {
                 SelectSlot(i);
             } else if (i == -1) {
                 for (Candidate* c = candidates.begin; c != candidates.end; ++c)

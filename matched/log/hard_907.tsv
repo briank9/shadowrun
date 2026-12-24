@@ -1,0 +1,1 @@
+0082d860	70.1	686	375	/O2 /Gy /EHsc /arch:SSE2	offset row stored through operator()(3, i); left: SSE registers of the product, string slots 4 bytes too high
