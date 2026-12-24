@@ -684,3 +684,17 @@ hard_682	008fb780	sr::botPlayer::vf38	860	95%+, slots, registers or instruction 
 hard_683	00765180	Class_SyncEntityStates	1816	95%+, slots, registers or instruction order
 hard_684	004bdd70	Queue_TryDequeueLocked	594	95%+, slots, registers or instruction order
 hard_685	00636250	GameSession_OnPlayerJoinLeave	543	95%+, slots, registers or instruction order
+hard_686	005156a0	Xform_UpdateWorldMatrix	1148	93%+, slots, registers or instruction order
+hard_687	007c5cc0	Render_SetupCameraMatrices	919	93%+, slots, registers or instruction order
+hard_688	00607850	gaia::AIMap_GridPath::vf01	2139	93%+, slots, registers or instruction order
+hard_689	004af130	Anim::AnimSpeedBlender::vf21	602	93%+, slots, registers or instruction order
+hard_690	0067dd10	PCNetwork::WrapperMessage::ctor_dtor	349	93%+, slots, registers or instruction order
+hard_691	005274a0	Quad_RecursiveSplitTest	599	93%+, slots, registers or instruction order
+hard_692	00691400	Netlib::UserIdentifier::ctor_dtor	745	93%+, slots, registers or instruction order
+hard_693	0064a9e0	Netlib::DyconetConnectionIndex::ctor_dtor	1077	93%+, slots, registers or instruction order
+hard_694	005dfee0	Path_FindNearestCell	706	93%+, slots, registers or instruction order
+hard_695	0086e480	sr::TreeOfLife::vf37	516	93%+, slots, registers or instruction order
+hard_696	0078ce90	Motion_GetScaledVelocity	360	93%+, slots, registers or instruction order
+hard_697	0068bc90	Netlib::UserIdentifier::ctor_dtor	1385	93%+, slots, registers or instruction order
+hard_698	00649b90	Net_UpdateClockSkew	1162	93%+, slots, registers or instruction order
+hard_699	004509b0	CSettings_Control_Xbox::vf03	307	93%+, slots, registers or instruction order

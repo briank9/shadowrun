@@ -1,4 +1,6 @@
 // STATUS: 95.2% only two lea placements left: lea esi (loop IV) and lea edx (&key) come after the zero/key stores instead of before
+// DOES: [Network] The server works out how voice chat travels between clients that cannot reach each other: picks well connected clients as repeaters and sends every client its list of destinations.
+// NAME: Netlib::DyconetConnection::UpdateVoiceRoutes (own name)
 template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280

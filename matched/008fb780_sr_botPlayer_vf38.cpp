@@ -1,4 +1,5 @@
-// STATUS: 95.5% only the GetPose vcall (0x12c) loads e's vptr before its arg pushes; original pushes args first
+// STATUS: MATCH
+// DOES: [Bots] Spawns the body of a bot player at its start pose, attaches it to an existing object when there is one, and tells the game that the player now controls it.
 namespace std {
 class exception {
 public:
@@ -90,13 +91,13 @@ struct Ent {
   S16(d) S4(e0) S1(e1) S1(e2)
   virtual void SetKey(Key* k);                          // 0xf0
   S4(f0) S4(f1) S4(f2) S1(f3) S1(f4)
-  virtual int GetPose(Vec3* pos, Vec3* euler, int f);   // 0x12c
+  virtual int GetPoseId();   // 0x12c
   char pad_4[0x84 - 4];
   unsigned h;
 };
 struct Reg {
   S16(a) S16(b) S16(c) S16(d) S4(e)
-  virtual void Set(Key* k, int v);                      // 0x110
+  virtual void GetPose(Key* k, int id, Vec3* pos, Vec3* euler, int f);   // 0x110
 };
 extern Reg* g_reg;                                      // 0x127905c
 
@@ -152,9 +153,9 @@ Ent* botPlayer::vf38(bool spawn)
   }
   Ent* e;
   {
-    RefStr a(L"x");
-    RefStr b(L"x");
-    e = Spawn(&f548, Vec3(0.0f, 2.0f, 0.0f), Vec3(0.0f, 1.0f, 0.0f), !flag560, &key, 1, &id550, 0,
+    RefStr a(L"");
+    RefStr b(L"");
+    e = Spawn(&f548, Vec3(0.0f, 2.0f, 0.0f), Vec3(0.0f, 3.14159265f, 0.0f), !flag560, &key, 1, &id550, 0,
               b, a, BF(flag560));
   }
   Obj* o = Resolve(&g_HandleTable[e->h & 0xffff], e->h);
@@ -170,7 +171,7 @@ Ent* botPlayer::vf38(bool spawn)
     e->SetKey(&key);
     Vec3 pos;
     Vec3 eul;
-    g->Set(&key, e->GetPose(&pos, &eul, 0));
+    g->GetPose(&key, e->GetPoseId(), &pos, &eul, 0);
     Mat34 m;
     m.SetFromEuler(&eul);
     m.t.x = pos.x;

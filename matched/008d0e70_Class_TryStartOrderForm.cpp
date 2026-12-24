@@ -1,4 +1,5 @@
-// STATUS: 96.7% 2nd type test = inlined SetIf (sister 008cf5c0 IsState shape); only the GetId bool arg (int param gives movzx, bool param rotates vcall regs) and this/ev vptr load order differ
+// STATUS: MATCH
+// DOES: [Interaction] Tries to start an order form: posts its event with a callback, then sets the state and timer from its settings. Returns true when a timed form was started.
 struct Pair {
     int a, b;
     bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
@@ -23,7 +24,7 @@ struct OrderFormsrEvent {
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual void SetId(int id);
+    virtual void SetId(int id, bool flag, int n);
     char pad4[0xfc];
     OrderFormsrEvent(const Pair& type, const int& kind, int n, int a,
                      const Mat34& transform, const void* data, int c, void (__cdecl* callback)());
@@ -53,7 +54,7 @@ struct Obj {
     virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25();
-    virtual int GetId(Obj* a, Obj* b, int c, int d, int e, int f, int g, int h);
+    virtual int GetId(Obj* a, Obj* b, int c, int d, int e, int f);
     unsigned short flags;
     char pad6[0x1c - 6];
     ModelRef model;
@@ -114,7 +115,7 @@ bool Obj::Class_TryStartOrderForm(bool force)
         const Mat34& transform = ref.Get()->Transform();
         OrderFormsrEvent* ev = new OrderFormsrEvent(
             m->event, 0x3b, 3, 0, transform, data, 0, Order_Callback);
-        ev->SetId(GetId(this, this, 0, 0, 0, 0, (m->flag402 && m->flag400) ? false : true, 0));
+        ev->SetId(GetId(this, this, 0, 0, 0, 0), !(m->flag402 && m->flag400), 0);
         ev->Post();
     }
     SetIf(m->value3e8);

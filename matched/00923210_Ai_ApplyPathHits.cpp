@@ -1,23 +1,12 @@
-// STATUS: 97.9% J_(hits.begin) on the FindSlotByPair arg removes the base+off CSE; left: eax/ecx/edx rotation in the Pair copy (orig begin ecx, esp copy eax) and later begin reg (orig edx)
+// STATUS: MATCH
+// DOES: [AI] Goes through the hits found along a path: those that belong to this AI's own record and are allowed are applied through the owner, the others are rejected.
 // Ai_ApplyPathHits: resolves the owner handle, looks up the entity and its slot record, then walks the 0x30-byte
 // path-hit array: matching ids are applied through the owner (vf 0x13c) or rejected (0x7ab080 with +0xf8).
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
-struct Pair { int a, b; Pair(const int& x, const int& y) : a(x), b(y) {} Pair(const Pair& o) : a(o.a), b(o.b) {} };
+struct Hit;
+struct Pair { int a, b; Pair(const int& x, const int& y) : a(x), b(y) {} Pair(Hit* v, int i); Pair(const Pair& o) { *this = o; } };
 struct SlotIdx { unsigned char i; };
 
 struct Hit {
@@ -67,6 +56,7 @@ struct Owner {
 
 struct HitVec { int pad; Hit* begin; Hit* end; int Count() const; };  // 0x91f370
 
+__forceinline Pair::Pair(Hit* v, int i) { Hit* p = v; a = p[i].id.a; b = p[i].id.b; }
 struct Self { char pad_0[0x460]; unsigned h; };
 
 struct Ai {
@@ -82,10 +72,6 @@ struct Ai {
 struct OwnerV {
   virtual void v0();
 };
-
-static __forceinline void CallApply(Owner* o, int v, Hit* hp) {
-  ((void (__thiscall*)(Owner*, Hit*, int))(*(void***)o)[0x13c / 4])(o, hp, v);
-}
 
 // FUNCTION: 00923210
 void Ai::ApplyPathHits() {
@@ -114,7 +100,7 @@ void Ai::ApplyPathHits() {
     if (hits.begin[i].id.a == rec->a && hits.begin[i].id.b == rec->b) {
       int v = hits.begin[i].v;
       if (((Owner*)e.obj)->Limit() >= v && v >= 0 &&
-          ent->FindSlotByPair(J_(hits.begin)[i].id) &&
+          ent->FindSlotByPair(Pair(hits.begin, i)) &&
           hits.begin[i].flag == 0) {
         Owner* oo = *(Owner**)&e.obj;
         ((void (__thiscall*)(Owner*, Hit*, int))(*(void***)oo)[0x13c / 4])(oo, &hits.begin[i], v);

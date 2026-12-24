@@ -1,4 +1,5 @@
-// STATUS: 96.1% Same 594 bytes with stack slot ordering and one unlock register difference. Also tried /MD, /GS-, /Ob1, no SSE2
+// STATUS: MATCH
+// DOES: [File IO] Takes the next ready read request from the queue and joins the following requests that fit onto it into one big read.
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -105,7 +106,7 @@ ReadCommand* Queue::TryDequeueLocked()
                     Activate(next);
                     if (!next->Begin()) {
                         next->Release(1);
-                        return result;
+                        break;
                     }
                     batch->commands.Append(next);
                     batch->size += next->size;

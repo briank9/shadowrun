@@ -1,4 +1,6 @@
-// STATUS: 97.2% Only the 4 lazy-log cache loads in the response branches are scheduled after the counter store (orig loads cached first). Whole body in __forceinline HandleImpl(Party*, m) with Party& s = *ps fixed the ebx/ebp/edi roles; user name read before the response name.
+// STATUS: MATCH
+// DOES: [Party] Handles a party member's answer to a move request: logs it, counts the answers and stops the move when it cannot go on.
+// NAME: Party::HandleMemberResponse (own name, from the logged PartyMemberResponseMessage)
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -74,11 +76,11 @@ struct PortAddress {
   char alternate[18];
   PortAddress() { text[0] = 0; vtable = g_portVtable; address[0] = 1; alternate[0] = 1; }
 };
-struct NetworkAddress {
+struct NetworkTrunkAddress {
   char buf[0xb8];
-  NetworkAddress();                       // 0x412620
+  NetworkTrunkAddress();                       // 0x412620
 };
-void* PhaseChange_CreateAndLog(int, PortAddress*, NetworkAddress*, int*, bool);
+void* PhaseChange_CreateAndLog(int, PortAddress*, NetworkTrunkAddress*, int*, bool);
 extern const char* g_responseNames[];
 extern const char* g_phaseNames[];
 
@@ -170,7 +172,7 @@ __forceinline void HandleImpl(Party* ps, ResponseMessage* m) {
           PARTY_LOG_WITH_STMT(1, CheckEnabled, ++s.responded, "Received positive response for party connectivity; %u of %u have responded", s.responded, s.expected);
         } else if (result == 1) {
           PortAddress port;
-          NetworkAddress addr;
+          NetworkTrunkAddress addr;
           partyVisibility = 3;
           s.AuthorizeTransaction(PhaseChange_CreateAndLog(0, &port, &addr, &partyVisibility, false));
           PARTY_LOG(1, CheckEnabled, "Received negative response for party connectivity, stopping the move; %u of %u have responded", s.responded, s.expected);
@@ -182,7 +184,7 @@ __forceinline void HandleImpl(Party* ps, ResponseMessage* m) {
           PARTY_LOG_WITH_STMT(1, CheckEnabled, ++s.responded, "Received positive response for game connectivity; %u of %u have responded", s.responded, s.expected);
         } else if (result == 3) {
           PortAddress port;
-          NetworkAddress addr;
+          NetworkTrunkAddress addr;
           gameVisibility = 3;
           s.AuthorizeTransaction(PhaseChange_CreateAndLog(0, &port, &addr, &gameVisibility, false));
           PARTY_LOG(1, CheckEnabled, "Received negative response for game connectivity, stopping the move; %u of %u have responded", s.responded, s.expected);

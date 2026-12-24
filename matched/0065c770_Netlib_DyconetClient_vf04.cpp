@@ -1,13 +1,13 @@
-// STATUS: 95.0% one extra stack slot (the peer list end pointer does not share the slot of the connectivity type), which also moves the slots of the later locals; the type compare sits two instructions later
+// STATUS: 99.8% left: one scratch register pick (log settings pointer in eax, original ecx) in the first log block
 // DOES: [Network] Once a second checks this client's peer connectivity, outbound bandwidth and hosting reliability, and sends change requests to the server when a value moved.
-// NOTE: the volatile reads of the log pointers and of the connection type are no-code knobs for register choice.
+// NOTE: the volatile log settings pointer keeps the reload order of the log blocks; type3 (pointer read) keeps the second load of the connection type.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
 struct LogCfg { char pad_0[0x20c]; int level; };
 struct LogObj {
     int pad_0;
-    LogCfg* cfg;                                 // +4
+    LogCfg* volatile cfg;                        // +4
     int level;                                   // +8
     void Assign(int, const char*);               // 0x633920
     LogObj(int a, const char* n) { Assign(a, n); }
@@ -15,7 +15,7 @@ struct LogObj {
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
 
 #define LAZY_LOG(var, g, lvl, name) \
-    LogObj* var = *(LogObj* volatile*)&g; \
+    LogObj* var = g; \
     if (var == 0) { \
         GetCS()->Enter(); \
         var = g; \
@@ -29,14 +29,11 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
 
 extern LogObj *g_connectLog, *g_rateLog, *g_reliabilityLog;
 struct Time {
-    unsigned lo, hi;
-    bool Invalid() const { return lo == 0 && hi == 0x80000000u; }
-    unsigned Since(const Time& old) const {
-        struct Duration { unsigned lo; volatile unsigned hi; } d;
-        d.lo = lo - old.lo;
-        d.hi = 0;
-        return d.lo;
-    }
+    union { unsigned __int64 value; struct { unsigned lo, hi; }; float f; };
+    Time() {}
+    Time(const Time& t) : lo(t.lo), hi(t.hi) {}
+    bool Invalid() const { return value == 0x8000000000000000ui64; }
+    Time Diff(const Time& t) const { Time d; d.value = (unsigned)(value - t.value); return d; } unsigned Since(const Time& t) const { return Diff(t).lo; }
 };
 struct Link {
     char pad[0x170];
@@ -75,7 +72,7 @@ struct Rate { bool enabled; unsigned Get(); };
 extern Rate g_rate;
 extern bool g_useReliability;
 extern float g_reliability;
-Request* MakeConnection(void*, unsigned, unsigned, const Time*);
+__declspec(noalias) Request* MakeConnection(void*, unsigned, unsigned, const Time*);
 Request* MakeBandwidth(void*, unsigned, unsigned);
 Request* MakeReliability(void*, float);
 
@@ -130,22 +127,23 @@ void DyconetClient::vf04(const Time& now)
         int diff = average - latency.lo;
         Time kind;
         const NetConfig* nc = g_network;
-        kind.lo = 2;
         kind.hi = 0;
-        if (nc->type < 3) kind.lo = *(const volatile unsigned*)&nc->type;
+        kind.lo = 2;
+        const unsigned* type3 = &nc->type;
+        if (nc->type < 3) kind.lo = *type3;
         if (bits != mask || (diff < 0 ? -diff : diff) > 20 || kind.lo != type.lo) {
             LAZY_LOG(p, g_connectLog, 1, "network:status")
-            int threshold = p->cfg->level;
+            LogCfg* c = p->cfg; int threshold = c->level;
             if (p->level >= threshold)
                 Log_FormatMessage(p, "Requesting connectivity change, new=(0x%x,%dms, %s), old=(0x%x, %dms, %s)",
                                   bits, average, g_typeNames[kind.lo], mask, latency, g_typeNames[kind.lo]);
             client->Send(MakeConnection(address, bits, average, &kind));
         }
     }
+    Time rate;
     Time rateTime = rateTick;
-    if (rateTime.Invalid() || now.Since(rateTime) > 1000) {
+    if (rateTime.Invalid() || (rate = now.Diff(rateTime)).lo > 1000) {
         rateTick = now;
-        Time rate;
         rate.lo = 0;
         rate.hi = 0x80000000u;
         if (g_rate.enabled) {
@@ -160,17 +158,18 @@ void DyconetClient::vf04(const Time& now)
             client->Send(MakeBandwidth(address, rate.lo, rate.hi));
         }
     }
+    Time b;
     Time reliabilityTime = reliabilityTick;
-    if (reliabilityTime.Invalid() || now.Since(reliabilityTime) > 1000) {
+    if (reliabilityTime.Invalid() || (b = now.Diff(reliabilityTime)).lo > 1000) {
         reliabilityTick = now;
-        float value = 0;
-        if (g_useReliability) value = g_reliability;
-        if (value != reliability) {
+        b.f = 0;
+        if (g_useReliability) b.f = g_reliability;
+        if (b.f != reliability) {
             LAZY_LOG(p, g_reliabilityLog, 1, "network:status")
             if (p->level >= p->cfg->level)
                 Log_FormatMessage(p, "Requesting hosting reliability change, new=%d%%, old=%d%%",
-                                  (unsigned)(value * 100.0f), (unsigned)(reliability * 100.0f));
-            client->Send(MakeReliability(address, value));
+                                  (unsigned)(b.f * 100.0f), (unsigned)(reliability * 100.0f));
+            client->Send(MakeReliability(address, b.f));
         }
     }
 }

@@ -3958,3 +3958,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - All slots 4 off because a spill reuses a dead parameter home -> `Roster*& p = dst; Roster& out = *p;`; no volatile on the global; noalias on the callee that gets the string's address (0074a570).
 - Late slots shifted after loops -> declare by-address temporaries before the outer loop, one per loop, and pass them by reference to the helper (00466740).
 - OPEN, matched/scratch/hard_near_h/notes.md: nine functions; 007254e0 has a version with 3 wrong rows but 2 bytes too short.
+
+## LESSONS: ARGUMENT SPLIT AND EARLY EXITS (Dec 23; 004bdd70, 00891090 96.1, 008d0e70 96.7, 008fb780 95.5, 00662ff0 97.1, 00923210 97.9 -> all 100%, no filler; 0065c770 95.0 -> 99.8%)
+- An inner call's vptr is loaded after some pushes -> those pushes are arguments of the OUTER call; the esp offset after the inner call shows how many arguments it pops (008d0e70, 008fb780).
+- Several slots permuted, code otherwise equal, early exits in a loop -> `break` to the shared return instead of `return x` (004bdd70, all 17 slots).
+- A local shares its slot with an earlier handle entry, the original keeps them apart -> `Vec3 v_; Vec3& v = v_;` (00891090).
+- Value reloaded right after `cmp level,[cfg+20Ch]`, before `jl` -> `LogCfg* volatile cfg` in the log object, plus noalias on the callee that takes the local's address (00662ff0).
+- Dead `mov [slot],0` after a time subtraction -> Time as a union of a 64-bit value and lo/hi, `d.value = (unsigned)(value - t.value)`; declare that variable before the test and reuse it (0065c770, from 0064f5d0).
+- An argument pair copied through esp before the array base -> copy constructor `{ *this = o; }` (00923210).
+- constcheck.py found L"x" for L"" and 1.0f for pi in 008fb780 at 100%. A stale STATUS line hides reference errors, since refcheck.py reads only files marked MATCH (00696ee0).

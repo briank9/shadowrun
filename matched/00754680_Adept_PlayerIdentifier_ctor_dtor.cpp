@@ -1,4 +1,6 @@
 // STATUS: 96.7% LOG_MONEY as plain block (not do-while) fixed all slots and size; left: pure register swap, this in edi and amount in ebx
+// DOES: [Economy] Gives a player money. When the payment is to be split, a share rounded to the smallest money step goes to the linked other player (found by id or through the owner) and the rest to this one. Each change is logged.
+// NAME: Srm::ReceiveMoney (own name)
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };

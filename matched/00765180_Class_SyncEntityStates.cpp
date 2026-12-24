@@ -1,4 +1,5 @@
 // STATUS: 95.9% Inner loop uses different item and HUD registers and reloads this after the loop.
+// DOES: [Game Mode] Extraction mode: puts the missing markers on the HUD of every active team member, two on a tracked object and one each at the positions of the own and the other team's marker.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap; // 0x11e86d8
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

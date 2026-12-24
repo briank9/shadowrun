@@ -1,4 +1,5 @@
-// STATUS: 95.0% __declspec(noalias) on Remove + success-branch Operation* pl = *pending (count uses pl) gives this=edi; player held in ebx from the top instead of reloaded, log args via eax, completed esi vs ebx
+// STATUS: 98.7% left: the finished operation is reloaded into esi, original ebx (2 rows); the volatile read of player only forces that reload
+// DOES: [Session] Finishes adding or removing a player: logs success or the error, adjusts the player count, and frees the finished operation.
 struct CS {
     void Enter();
     void Leave();
@@ -7,11 +8,11 @@ CS* GetCS();
 
 struct LogCfg {
     char pad[0x20c];
-    volatile int level;
+    int level;
 };
 struct LogObj {
     int unused;
-    LogCfg* cfg;
+    LogCfg* volatile cfg;
     int level;
     void Assign(int, const char*);
     LogObj(int n, const char* name) { Assign(n, name); }
@@ -70,33 +71,35 @@ struct GameSession {
     char pad21[0x50 - 0x21];
     int* playerCount;
     __declspec(noalias) void Remove(Operation* const&);
+    Operation*& Pending() { return *pending; }
     void OnPlayerJoinLeave();
 };
 
 // FUNCTION: 00636250
 void GameSession::OnPlayerJoinLeave() {
     int err = op.GetResult();
-    Operation* player = *pending;
+    Operation* const player = Pending();
     if (err == 0) {
-        Operation* pl = *pending;
         SESSION_LOG(p, g_successLog);
-        if (p->level >= p->cfg->level)
+        int threshold = p->cfg->level;
+        if (p->level >= threshold)
             Log_FormatMessage(p, "Successfully %s %s player", player->action == 0 ? "added" : "removed",
                               player->slot < 4 ? "local" : "remote");
-        if (playerCount && pl) {
-            if (pl->action == 0)
+        if (playerCount && player) {
+            if (player->action == 0)
                 ++*playerCount;
-            else if (pl->action == 1)
+            else if (player->action == 1)
                 --*playerCount;
         }
     } else {
         SESSION_LOG(p, g_errorLog);
-        if (p->level >= p->cfg->level)
+        int threshold = p->cfg->level;
+        if (p->level >= threshold)
             Log_FormatMessage(p, "Failed to %s %s player, error code %08x, extended error %08x",
                               player->action == 0 ? "added" : "removed", player->slot < 4 ? "local" : "remote",
                               err, op.GetExtendedError());
     }
-    Operation* completed = player;
+    Operation* completed = *(Operation* const volatile*)&player;
     op.Reset();
     Remove(player);
     delete completed;
