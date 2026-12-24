@@ -1,48 +1,31 @@
-// STATUS: 93.2% x87 operand order of some fld/fadd pairs in the unrolled loop
+// STATUS: MATCH
 // DOES: [Physics] Gets supporting vertices of the child shape and adds the translation to each.
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-// FUNCTION: 0x00a68c10
-
-struct Vec4 {
-    float x, y, z, w;
-    __forceinline void addA(const Vec4& b) { x += b.x; y += b.y; z += b.z; }
-    __forceinline void add3(const Vec4& a, const Vec4& b) {
-        x = a.x + b.x;
-        y = a.y + b.y;
-        z = a.z + b.z;
-    }
+// NAME: hkpConvexTranslateShape::convertVertexIdsToVertices
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void add(const hkVector4& a) { x += a.x; y += a.y; hkReal& t = z; t = t + a.z; }
 };
-
-struct ChildShape {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void getSupportingVertexOrBatch(const void* dirs, int numDirs, Vec4* out); // 0x30
+struct hkpChildShape { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void va(); virtual void vb();
+  virtual void convertVertexIdsToVertices(const void* ids, int numIds, hkVector4* verticesOut) const; };
+struct hkpConvexTranslateShape {
+  int pad[6];
+  hkpChildShape* m_childShape;     // +0x18
+  int m_1c;
+  hkVector4 m_translation;         // +0x20
+  void convertVertexIdsToVertices(const void* ids, int numIds, hkVector4* verticesOut) const;
 };
-
-struct hkConvexTranslateShape {
-    int pad[0x18 / 4];
-    ChildShape* m_childShape;
-    int m_1c;
-    Vec4 m_translation;
-
-    void vf0C(const void* dirs, int numDirs, Vec4* out) {
-        m_childShape->getSupportingVertexOrBatch(dirs, numDirs, out);
-        for (int i = 0; i < numDirs; i++) {
-            Vec4& o = out[i]; o.addA(m_translation);
-        }
-    }
-};
-
-void anchor(hkConvexTranslateShape* s, const void* dirs, int numDirs, Vec4* out) {
-    s->vf0C(dirs, numDirs, out);
+// FUNCTION: 00a68c10
+void hkpConvexTranslateShape::convertVertexIdsToVertices(const void* ids, int numIds, hkVector4* verticesOut) const
+{
+  m_childShape->convertVertexIdsToVertices(ids, numIds, verticesOut);
+  const int n = numIds;
+  hkVector4* out = verticesOut;
+  for (int i = 0; i < n; i++) {
+    hkVector4& o = out[i];
+    o.add(m_translation);
+  }
 }

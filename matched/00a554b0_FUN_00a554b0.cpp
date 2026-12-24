@@ -1,79 +1,52 @@
-// STATUS: 66.0% structure matches; left: x87 order of the two projection dot3 products and the reads that follow from it
-// FLAGS: /O2 /Gy
-// NOTE: J_() self-joins emit no code
+// STATUS: MATCH
 // DOES: [Physics] Rotates an axis by a table angle around a second axis, then removes the part of a vector outside the plane of both and normalizes it.
+// FLAGS: /O2 /Gy
 #include <math.h>
-
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+typedef float hkReal;
+typedef hkReal hkSimdReal;
+namespace hkMath {
+  __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
 struct __declspec(align(16)) hkVector4 {
-  float x, y, z, w;
-  void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-  void setAdd4(const hkVector4& a, const hkVector4& b) {
-    x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
-  }
-  void setMul4(float r, const hkVector4& a) {
-    x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w;
-  }
-  void setCross(const hkVector4& v1, const hkVector4& v2) {
-    const float nx = v1.y * v2.z - v1.z * v2.y;
-    const float ny = v2.x * v1.z - v1.x * v2.z;
-    const float nz = v2.y * v1.x - v2.x * v1.y;
-    set(nx, ny, nz, 0.0f);
-  }
-  float lengthSquared3() const { return x * x + y * y + z * z; }
-  void mul4(float r) { x *= r; y *= r; z *= r; w *= r; }
-  __forceinline void normalize3() {
-    float lsq = lengthSquared3();
-    float inv;
-    if (lsq != 0.0f) inv = 1.0f / (float)sqrt((double)lsq);
-    else inv = 0.0f;
-    mul4(inv);
-  }
-  float dot3R(const hkVector4& o) const { return (x * J_(&o.x)[0]) + (y * o.y) + (z * o.z); }
-  float dot3B(const hkVector4& o) const { return x * o.x + (y * o.y) + z * o.z; }
-  float lengthSquared4() const { return x * x + y * y + z * z + w * w; }
-  __forceinline void normalize4() {
-    float lsq = lengthSquared4();
-    float inv;
-    if (lsq != 0.0f) inv = 1.0f / (float)sqrt((double)lsq);
-    else inv = 0.0f;
-    mul4(inv);
-  }
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a(0) + b(0); y = a(1) + b(1); z = a(2) + b(2); w = a(3) + b(3); }
+  __forceinline void setMulS(hkSimdReal rs, const hkVector4& a) { hkReal s = hkReal(rs); x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+  __forceinline void mulS(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); (*this)(0) = nx; y = ny; (*this)(2) = nz; (*this)(3) = 0.0f; }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return x * a(0) + y * a(1) + z * a(2); }
+  __forceinline void normalize3() { this->mulS(this->lengthInverse3()); }
+  __forceinline void normalize4() { this->mulS(this->lengthInverse4()); }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline hkSimdReal lengthInverse4() const { hkReal l2 = (x * x) + (y * y) + (z * z) + (w * w); return l2 ? hkMath::sqrtInverse(l2) : 0; }
 };
-
-extern float g_table[][6];
-
-__forceinline void Quat_Rot(const hkVector4& a, const hkVector4& b, int i, int j, hkVector4& out) {
-  hkVector4 cross;
-  cross.setCross(b, a);
-  const float* row = g_table[i];
-  const float& c = row[j];
-  hkVector4 t1;
-  t1.setMul4(c, a);
-  const float& s = row[j + 1];
-  hkVector4 t2;
-  t2.setMul4(s, cross);
+extern hkReal g_table[][6];
+__forceinline void rotateAxis(const hkVector4& a, const hkVector4& b, int i, int j, hkVector4& out)
+{
+  hkVector4 cross; cross.setCross(b, a);
+  const hkReal* row = g_table[i]; const hkReal& c = row[j]; const hkReal& s = row[j + 1];
+  hkVector4 t1; t1.setMulS(c, a);
+  hkVector4 t2; t2.setMulS(s, cross);
+  // FILLER: no code, puts t1.x before t2.x in the sum below
   t2.x = t2.x;
-  t1.x = t1.x;
   out.setAdd4(t1, t2);
   out.normalize3();
 }
-
-__forceinline void Proj(const hkVector4& r, const hkVector4& b, hkVector4& v) {
-  hkVector4 p2;
-  p2.setMul4(r.dot3R(v), r);
-  hkVector4 p1;
-  p1.setMul4(b.dot3B(v), b);
+__forceinline void project(const hkVector4& r, const hkVector4& b, hkVector4& v)
+{
+  hkVector4 p2; p2.setMulS(r.dot3(v), r);
+  hkVector4 p1; p1.setMulS(b.dot3(v), b);
   v.setAdd4(p1, p2);
   v.normalize4();
 }
-
-// FUNCTION: 00a554b0 ?FUN_00a554b0@@YAXABUhkVector4@@0HHAAU1@@Z
-void FUN_00a554b0(const hkVector4& a, const hkVector4& b, int i, int j, hkVector4& v) {
+// FUNCTION: 00a554b0
+void projectOnRotatedPlane(const hkVector4& a, const hkVector4& b, int i, int j, hkVector4& v)
+{
   hkVector4 r;
-  Quat_Rot(a, b, i, j, r);
-  r.x = r.x;
-  r.y = r.y;
-  r.z = r.z;
-  Proj(r, b, v);
+  hkVector4 r0; rotateAxis(a, b, i, j, r0);
+  r = r0;
+  project(r, b, v);
 }

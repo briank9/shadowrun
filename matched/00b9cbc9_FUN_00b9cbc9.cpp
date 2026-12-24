@@ -1,4 +1,4 @@
-// STATUS: 70.5% loop 3: original caches i<<3 in edi across GetEntry (no scaled index), i/offset slot roles differ | improved from 68.8% by loop counter int -> unsigned (family sweep)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 typedef void* HXUIOBJ;
 typedef long HRESULT;
@@ -108,12 +108,12 @@ HRESULT EditCtl::OnGetSourceText(XUIMessage* pMsg)
   }
   if (m_multi) {
     if (m_cntC > 0) {
-      int boff = 0;
-      for (unsigned j = 0; j < m_cntC; j++) {
-        ((Run*)((char*)m_runsB + boff))->d = GetEntry(m_src[j].a);
-        Run* r = (Run*)((char*)m_runsB + boff);
-        r->c = GetSizeByKind(m_src[j].b);
-        boff += 0x10;
+      for (int j = 0; j < m_cntC; j++) {
+        int o = j * 8;  // byte offset of source entry j
+        m_runsB[j].d = GetEntry(*(int*)(o + (char*)m_src));
+        Src* q = (Src*)((char*)m_src + o);
+        Run* r = &m_runsB[j];
+        r->c = GetSizeByKind(q->b);
       }
       d->nRuns = m_cntC;
       d->pRuns = m_runsB;
@@ -129,3 +129,4 @@ HRESULT EditCtl::OnGetSourceText(XUIMessage* pMsg)
   d->fWidth = (float)m_n * m_scale;
   return 0;
 }
+// DOES: [UI] Answers an edit control's "get source text" message: hands out the text or locale name, moves the style runs by the scroll offset and fills in the run list and width.
