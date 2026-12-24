@@ -4253,3 +4253,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Scratch register one step off before a call: try equal arms on the last store before it, with a loaded member as the condition (00b360b0). Both are fillers: mark them and use them only for a full MATCH.
 - `[index + data]` where the original has `[data + index]`: read the array pointer through a volatile reference in `operator[]`, then choose per use (00611860).
 - OPEN: 008720a0, 005e2930 (same leftover row as 005e3f10), 009ce650, 00659e80, 0045e690, 006c87f0, 0065b1b0, 006c38b0, 0055f3c0, 00a10960, 009dd460; hardly tried: 00bef750, 00a66730. See matched/scratch/hard_last1/notes.md.
+
+## LESSONS: WWISE REVERBS (Dec 24; 00a08a00 -> 100%, 00a0a500 -> 99.9%, 00a0c180 -> 95.7%, no filler)
+- Wrong register or operand forms in the combs: the number of locals declared before them matters, mod 8. Reading `pBuf->ppData[i]` directly, without a `ppData` local, gave the right count in stereo, 5.1 and 7.1, not in mono.
+- `[ebx+ecx+4]` against `[ecx+ebx+4]` in the combs flips with the number of locals in the all-pass.
+- Scalar mix that loads the 4th channel before multiplying: one shared `float fS;` for all channels, and one shared `__m128 vS;` in the vector loop.
+- esi/edi swapped over a long stretch: check where a pointer copy that is used much later is declared.
+- OPEN: 00a0a500 (three channel pointers reloaded in the wrong order), 00a0c180, 00a07020, 009f07d0 (19 KB, rebuilt source, not tuned). See matched/scratch/hard_reverb2/notes.md.

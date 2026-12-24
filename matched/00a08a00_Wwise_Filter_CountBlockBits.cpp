@@ -1,4 +1,4 @@
-// STATUS: 98.8% stereo room reverb Execute; left: operand folding in the low-pass loop, stack slot order
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_ExecuteStereo
@@ -78,7 +78,8 @@ struct RoomVerbLowPass {
     __forceinline void SetCutoff(float fCutoff) {
         float fSR = (float)m_uSampleRate;
         if (fCutoff < fSR * 0.5f) {
-            float fTmp = 1.0f - (fCutoff * 2.0f) / fSR;
+            float fRatio = (fCutoff * 2.0f) / fSR;
+            float fTmp = 1.0f - fRatio;
             float fSq = fTmp * fTmp;
             m_fB0 = 1.0f - fSq;
             m_fA1 = fSq;
@@ -95,8 +96,10 @@ struct RoomVerbLowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uFrames;
         while (pBuf < pEnd) {
-            float f = fB0 * *pBuf;
-            f += fA1 * fMem;
+            float f = *pBuf;
+            f *= fB0;
+            fMem *= fA1;
+            f = f + fMem;
             *pBuf++ = f;
             fMem = f;
         }
@@ -165,36 +168,31 @@ struct RoomVerbTank {
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float fA = *pIn * fIn;
-                float f = fFb * *pC;
-                f += fA;
+                float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
                 *pOut = f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float fA = *pIn * fIn;
-                float f = fFb * *pC;
-                f += fA;
+                float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
                 *pOut = f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
-            uRun = pEnd - pC;
-            if (uRun >= uLeft) uRun = uLeft;
-            for (unsigned long i = 0; i < uRun; ++i) {
-                float fA = *pIn * fIn;
-                float f = fFb * *pC;
-                f += fA;
+            unsigned long uRun2 = pEnd - pC;
+            if (uRun2 >= uLeft) uRun2 = uLeft;
+            for (unsigned long i = 0; i < uRun2; ++i) {
+                float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
                 *pOut = f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         }
-        m_pCombCur[c] = pC;
     }
     __forceinline void CombAdd(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
         float fIn = m_fCombIn[c];
@@ -205,30 +203,37 @@ struct RoomVerbTank {
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+                float fA = *pIn * fIn;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+                float fA = *pIn * fIn;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
-            uRun = pEnd - pC;
-            if (uRun >= uLeft) uRun = uLeft;
-            for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+            unsigned long uRun2 = pEnd - pC;
+            if (uRun2 >= uLeft) uRun2 = uLeft;
+            for (unsigned long i = 0; i < uRun2; ++i) {
+                float fA = *pIn * fIn;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         }
-        m_pCombCur[c] = pC;
     }
     __forceinline void AllPass(float* pBuf, unsigned long uFrames, unsigned long c) {
         float* pC = m_pAllPassCur[c];
@@ -237,8 +242,10 @@ struct RoomVerbTank {
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
+                float fG = 0.7f;
                 float fX = *pBuf;
-                float fY = (fX - pC[1]) * 0.7f + pC[0];
+                float fD = pC[1];
+                float fY = (fX - fD) * fG + pC[0];
                 pC[0] = fX;
                 pC[1] = fY;
                 *pBuf++ = fY;
@@ -248,8 +255,10 @@ struct RoomVerbTank {
         } else {
             for (unsigned long uDone = 0; uDone < uFrames; ) {
                 for (unsigned long i = 0; i < uRun; ++i) {
+                    float fG = 0.7f;
                     float fX = *pBuf;
-                    float fY = (fX - pC[1]) * 0.7f + pC[0];
+                    float fD = pC[1];
+                    float fY = (fX - fD) * fG + pC[0];
                     pC[0] = fX;
                     pC[1] = fY;
                     *pBuf++ = fY;
@@ -285,11 +294,10 @@ struct RoomVerbTank {
         CombFirst(pIn, pOut, uFrames, 0);
         for (i = 1; i < 8; ++i) CombAdd(pIn, pOut, uFrames, i);
         if (!bLast) {
-            uBytes = m_uBlock * 2 * sizeof(float);
             for (i = 0; i < 4; ++i) {
-                const char* p = (const char*)m_pAllPassCur[i] + uBytes;
+                const char* p = (const char*)m_pAllPassCur[i] + (m_uBlock * 2 * sizeof(float));
                 if (p >= (const char*)m_pAllPassEnd[i]) p = (const char*)m_pAllPassStart[i];
-                PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], uBytes);
+                PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], (m_uBlock * 2 * sizeof(float)));
             }
         }
         AllPass(pOut, uFrames, 0);
@@ -323,11 +331,12 @@ struct RoomVerbFX {
 static __forceinline void Downmix(float* pL, float* pR, float* pMono, unsigned long uFrames) {
     float fScale = 0.7071067f;
     __m128 vScale = _mm_load1_ps(&fScale);
-    for (unsigned long i = uFrames >> 2; i != 0; --i) {
+    unsigned long i;
+    for (i = uFrames >> 2; i != 0; --i) {
         _mm_store_ps(pMono, _mm_mul_ps(_mm_add_ps(_mm_load_ps(pR), _mm_load_ps(pL)), vScale));
         pL += 4; pR += 4; pMono += 4;
     }
-    for (unsigned long j = uFrames & 3; j != 0; --j) {
+    for (i = uFrames & 3; i != 0; --i) {
         *pMono++ = (*pL++ + *pR++) * 0.7071067f;
     }
 }
@@ -342,7 +351,8 @@ long RoomVerbFX::ExecuteStereo(RoomVerbBuffer* pBuf, bool bEOF) {
 
     m_GainRamp.SetTarget(m_pParams->GetOutputGain());
     m_WetDryRamp.SetTarget(m_pParams->GetWetDryMix());
-    m_CutoffRamp.SetTarget(m_pParams->GetCutoff());
+    float fNewCutoff = m_pParams->GetCutoff();
+    m_CutoffRamp.SetTarget(fNewCutoff);
 
     unsigned long uFrames = pBuf->uValidFrames;
     long eResult = 0x2d;
@@ -376,25 +386,11 @@ long RoomVerbFX::ExecuteStereo(RoomVerbBuffer* pBuf, bool bEOF) {
             m_LowPass.SetCutoff(fCutoff);
             m_fPrevCutoff = fCutoff;
         }
-        {
-            float* pLp = pOut;
-            float fMem = m_LowPass.m_fMem;
-            float fB0 = m_LowPass.m_fB0;
-            float fA1 = m_LowPass.m_fA1;
-            float* pEnd = pLp + n;
-            while (pLp < pEnd) {
-                float fIn = *pLp;
-                float fA = fA1 * fMem;
-                float fB = fB0 * fIn;
-                *pLp = fA + fB;
-                fMem = *pLp;
-                ++pLp;
-            }
-            m_LowPass.m_fMem = fMem;
-        }
+        m_LowPass.Process(pOut, n);
 
         float fGain = m_GainRamp.Tick();
-        float fDry = (100.0f - m_WetDryRamp.Tick()) * 0.01f;
+        float fMix = m_WetDryRamp.Tick();
+        float fDry = (100.0f - fMix) * 0.01f;
         float fWet = 1.0f - fDry;
         unsigned long uVec = n >> 2;
         unsigned long uRest = n - uVec * 4;

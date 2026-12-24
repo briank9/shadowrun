@@ -591,3 +591,7 @@ unsigned CAkRoomVerbFx::Execute(RvIo* io, bool bTail) {
     m_prevTail = bTail;
     return ret;
 }
+// DOES: [Audio] One buffer of the big 7.1 reverb effect: runs seven channels (all but the bass one) through a delay,
+// DOES: FIR filter and second delay, mixes them to mono, removes DC, feeds two banks of eight comb filters and the
+// DOES: all-pass filters for a left/right echo, and blends it back using gain, level, width and low-pass values that ramp.
+// DOES: After the sound ends it renders silence until the echo is gone. Returns 0x2d (more data) or 0x11 (tail finished).

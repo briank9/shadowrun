@@ -1,4 +1,4 @@
-// STATUS: 96.5% 5.1 room reverb Execute; left: SIB order [ebx+ecx+4] in the all-pass copies, mix-loop pointer registers, one tail-loop fold, 1 byte long
+// STATUS: 99.9% 5.1 room reverb Execute; all 7281 bytes in place, 4 instructions differ: the order in which the scalar and vector mix loops reload three channel pointers from the stack
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_Execute51
@@ -95,10 +95,11 @@ struct FiveVerbLowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uFrames;
         while (pBuf < pEnd) {
-            float f = fB0 * *pBuf;
-            f += fA1 * fMem;
-            *pBuf++ = f;
-            fMem = f;
+            float a = fA1 * fMem;
+            float f = a + fB0 * *pBuf;
+            *pBuf = f;
+            fMem = *pBuf;
+            ++pBuf;
         }
         m_fMem = fMem;
     }
@@ -170,6 +171,7 @@ struct FiveVerbTank {
                 *pOut = f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
@@ -179,16 +181,15 @@ struct FiveVerbTank {
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
-            uRun = pEnd - pC;
-            if (uRun >= uLeft) uRun = uLeft;
+            uRun = ((unsigned long)(pEnd - pC) < uLeft ? (unsigned long)(pEnd - pC) : uLeft);
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
                 *pC = f;
                 *pOut = f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         }
-        m_pCombCur[c] = pC;
     }
     __forceinline void CombAdd(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
         float fIn = m_fCombIn[c];
@@ -200,35 +201,35 @@ struct FiveVerbTank {
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fA = *pIn * fIn;
-                float f = fFb * *pC;
-                f += fA;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fA = *pIn * fIn;
-                float f = fFb * *pC;
-                f += fA;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
-            uRun = pEnd - pC;
-            if (uRun >= uLeft) uRun = uLeft;
+            uRun = ((unsigned long)(pEnd - pC) < uLeft ? (unsigned long)(pEnd - pC) : uLeft);
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fA = *pIn * fIn;
-                float f = fFb * *pC;
-                f += fA;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         }
-        m_pCombCur[c] = pC;
     }
     __forceinline void AllPass(float* pBuf, unsigned long uFrames, unsigned long c) {
         float* pC = m_pAllPassCur[c];
@@ -238,7 +239,11 @@ struct FiveVerbTank {
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fX = *pBuf;
-                float fY = (fX - pC[1]) * 0.7f + pC[0];
+                float fD0 = pC[0];
+                float fD1 = pC[1];
+                float fS = fX - fD1;
+                float fT = fS * 0.7f;
+                float fY = fT + fD0;
                 pC[0] = fX;
                 pC[1] = fY;
                 *pBuf++ = fY;
@@ -249,7 +254,11 @@ struct FiveVerbTank {
             for (unsigned long uDone = 0; uDone < uFrames; ) {
                 for (unsigned long i = 0; i < uRun; ++i) {
                     float fX = *pBuf;
-                    float fY = (fX - pC[1]) * 0.7f + pC[0];
+                    float fD0 = pC[0];
+                    float fD1 = pC[1];
+                    float fS = fX - fD1;
+                    float fT = fS * 0.7f;
+                    float fY = fT + fD0;
                     pC[0] = fX;
                     pC[1] = fY;
                     *pBuf++ = fY;
@@ -330,13 +339,12 @@ static __forceinline void DownmixN(float* p0, float* p1, float* p2, float* p4, f
 
 // FUNCTION: 00a0a500
 long FiveVerbFX::Execute51(FiveVerbBuffer* pBuf, bool bEOF) {
-    float** ppData = pBuf->ppData;
-    float* p0 = ppData[0];
-    float* p1 = ppData[1];
-    float* p2 = ppData[2];
-    float* p3 = ppData[3];
-    float* p4 = ppData[4];
-    float* p5 = ppData[5];
+    float* p0 = pBuf->ppData[0];
+    float* p1 = pBuf->ppData[1];
+    float* p2 = pBuf->ppData[2];
+    float* p3 = pBuf->ppData[3];
+    float* p4 = pBuf->ppData[4];
+    float* p5 = pBuf->ppData[5];
     float* pMono = m_apScratch[0];
     float* pOut = m_apScratch[1];
     m_Tank.Prefetch(m_Tank.m_uSampleRate);
@@ -385,24 +393,10 @@ long FiveVerbFX::Execute51(FiveVerbBuffer* pBuf, bool bEOF) {
             m_LowPass.SetCutoff(fCutoff);
             m_fPrevCutoff = fCutoff;
         }
-        {
-            float* pLp = pOut;
-            float fMem = m_LowPass.m_fMem;
-            float fB0 = m_LowPass.m_fB0;
-            float fA1 = m_LowPass.m_fA1;
-            float* pEnd = pLp + n;
-            while (pLp < pEnd) {
-                float a = fA1 * fMem;
-                *pLp = a + fB0 * *pLp;
-                fMem = *pLp;
-                ++pLp;
-            }
-            m_LowPass.m_fMem = fMem;
-        }
+        m_LowPass.Process(pOut, n);
 
         float fGain = m_GainRamp.Tick();
-        float fMix = m_WetDryRamp.Tick();
-        float fDry = (100.0f - fMix) * 0.01f;
+        float fDry = (100.0f - m_WetDryRamp.Tick()) * 0.01f;
         float fWet = 1.0f - fDry;
         unsigned long uRest = n - uVec * 4;
         float* pWet = pOut;
@@ -411,30 +405,41 @@ long FiveVerbFX::Execute51(FiveVerbBuffer* pBuf, bool bEOF) {
         __m128 vGain = _mm_load1_ps(&fGain);
         for (; uVec != 0; --uVec) {
             __m128 vW = _mm_mul_ps(_mm_load_ps(pWet), vWet);
-            __m128 v0 = _mm_load_ps(p0);
-            _mm_store_ps(p0, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(v0, vDry)), vGain));
+            __m128 vS;
+            vS = _mm_mul_ps(_mm_load_ps(p0), vDry);
+            _mm_store_ps(p0, _mm_mul_ps(_mm_add_ps(vW, vS), vGain));
             p0 += 4;
-            _mm_store_ps(p1, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(_mm_load_ps(p1), vDry)), vGain));
+            vS = _mm_mul_ps(_mm_load_ps(p1), vDry);
+            _mm_store_ps(p1, _mm_mul_ps(_mm_add_ps(vW, vS), vGain));
             p1 += 4;
-            _mm_store_ps(p2, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(_mm_load_ps(p2), vDry)), vGain));
+            vS = _mm_mul_ps(_mm_load_ps(p2), vDry);
+            _mm_store_ps(p2, _mm_mul_ps(_mm_add_ps(vW, vS), vGain));
             p2 += 4;
-            _mm_store_ps(p4, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(_mm_load_ps(p4), vDry)), vGain));
+            vS = _mm_mul_ps(_mm_load_ps(p4), vDry);
+            _mm_store_ps(p4, _mm_mul_ps(_mm_add_ps(vW, vS), vGain));
             p4 += 4;
-            _mm_store_ps(p5, _mm_mul_ps(_mm_add_ps(vW, _mm_mul_ps(_mm_load_ps(p5), vDry)), vGain));
+            vS = _mm_mul_ps(_mm_load_ps(p5), vDry);
+            _mm_store_ps(p5, _mm_mul_ps(_mm_add_ps(vW, vS), vGain));
             p5 += 4;
             pWet += 4;
         }
         for (; uRest != 0; --uRest) {
             float fW = *pWet * fWet;
-            *p0 = *p0 * fDry * fGain + fW;
+            float fS;
+            fS = *p0 * fDry;
+            *p0 = fS * fGain + fW;
             ++p0;
-            *p1 = *p1 * fDry * fGain + fW;
+            fS = *p1 * fDry;
+            *p1 = fS * fGain + fW;
             ++p1;
-            *p2 = *p2 * fDry * fGain + fW;
+            fS = *p2 * fDry;
+            *p2 = fS * fGain + fW;
             ++p2;
-            *p4 = *p4 * fDry * fGain + fW;
+            fS = *p4 * fDry;
+            *p4 = fS * fGain + fW;
             ++p4;
-            *p5 = *p5 * fDry * fGain + fW;
+            fS = *p5 * fDry;
+            *p5 = fS * fGain + fW;
             ++p5;
             ++pWet;
         }
