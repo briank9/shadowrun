@@ -1,0 +1,2 @@
+007ecc80	100.0	-	1	/O2 /Gy /EHsc /MD	improved from 78.0%: MATCH; real std::set with _SECURE_SCL 0 (24 variants)
+009d3a10	100.0	-	2	/O2 /Gy /arch:SSE	improved from 23.6%: MATCH; /arch:SSE, byte flag instead of a bitfield, one shared store after the if (19 variants)

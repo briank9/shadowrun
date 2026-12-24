@@ -1,0 +1,3 @@
+009b82a0	100.0	-	1	/O2 /Gy	improved from 32.5%: MATCH; same source as 009bac70 with a short value (6 variants)
+009c7950	47.1	-	0	/O2 /Gy /G7	unchanged: inline assembly fistp rounding, no variants tried
+009cfc20	100.0	-	4	/O2 /Gy	improved from 34.9%: MATCH; gain and step kept in a float[2][2], the scaled row before the raw one (57 variants)

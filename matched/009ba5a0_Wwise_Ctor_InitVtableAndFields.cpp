@@ -1,6 +1,11 @@
+// STATUS: MATCH
+// DOES: [Audio] Constructor: calls the base constructor with the id and clears the members; the index at +0x48 starts at -1 and the byte at +0x5a at 50.
+// NOTE: no-code knobs: three _ReadWriteBarrier() fix the order of the member stores; the flag byte at +0x5c is changed through a local byte.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Base1 {
     char pad[0x18];
     Base1(unsigned long id);
@@ -51,31 +56,30 @@ struct Derived : public Base1, public Base2 {
 // FUNCTION: 009ba5a0
 Derived::Derived(unsigned long id)
     : Base1(id)
-    , m_24(0)
-    , m_28(0)
-    , m_2c(0)
-    , m_30(0)
-    , m_34(0)
-    , m_38(0)
-    , m_3c(0)
-    , m_40(0)
-    , m_44(0)
-    , m_4c(0)
-    , m_48(0xffffffff)
-    , m_50(0)
-    , m_52(0)
-    , m_54(0)
-    , m_56(0)
-    , m_58(0)
-    , m_5b(0)
-    , m_5a(0x32)
-    , m_b0(0)
-    , m_b1(0)
-    , m_b2(0)
-    , m_b3(0)
-    , m_b4(1)
-    , m_b5(0)
-    , m_b6(0)
-    , m_60(0)
 {
+    m_24 = 0;
+    m_28 = 0;
+    m_2c = 0;
+    m_30 = 0;
+    m_34 = 0;
+    m_38 = 0;
+    m_3c = 0;
+    m_40 = 0;
+    m_44 = 0;
+    m_4c = 0;
+    m_48 = 0xffffffff;
+    m_50 = 0;
+    m_52 = 0;
+    _ReadWriteBarrier();
+    unsigned char c = *((unsigned char*)this + 0x5c) & 0x90;
+    m_54 = 0;
+    m_56 = 0;
+    m_58 = 0;
+    m_5b = 0;
+    _ReadWriteBarrier();
+    c |= 0x10;
+    m_5a = 0x32;
+    *((unsigned char*)this + 0x5c) = c;
+    _ReadWriteBarrier();
+    m_60 = 0;
 }

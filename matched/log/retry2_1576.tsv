@@ -1,0 +1,2 @@
+009a0c40	100.0	-	2	/O2 /Gy	improved from 28.2%: MATCH; hash list class of the neighbour 009a0b70: iterator holds the bucket array, not the owner (52 variants)
+0042ed30	100.0	-	4	default	improved from 85.6%: MATCH; 38-byte block with memberwise operator= around a plain 36-byte struct (97 variants)

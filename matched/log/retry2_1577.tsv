@@ -1,0 +1,2 @@
+00908140	100.0	-	1	/O2 /Gy /EHsc /arch:SSE2	improved from 98.4%: MATCH; __declspec(align(16)) class gives the 16-byte array cookie (1 variant)
+00991130	100.0	-	1	/O2 /Gy	improved from 55.7%: MATCH; one pointer variable reused, the original node kept in a second one (8 variants)

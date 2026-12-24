@@ -1,0 +1,1 @@
+009c79d0	100.0	-	1	/O2 /Gy	improved from 11.1%: MATCH; plain C++, not assembly: array of two float/int unions, no /arch:SSE (8 variants)

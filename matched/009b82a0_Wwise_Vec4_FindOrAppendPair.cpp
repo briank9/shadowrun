@@ -1,53 +1,36 @@
-// STATUS: 32.5%
+// STATUS: MATCH
+// DOES: [Audio] Stores a 16-bit value under its key in a growing array: overwrites the value when the key exists, otherwise adds a new entry at the end.
+// FUNCTION: 009b82a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-struct MapStruct {
-    int key;
-    short item;
+typedef short Val;
+struct Entry { int key; Val val; };
+struct Table {
+    unsigned int m_cap;
+    Entry* m_begin;
+    Entry* m_end;
+    char Grow(int n);
+    struct Iterator { Entry* pItem; bool operator!=(const Iterator& o) const { return pItem != o.pItem; } Iterator& operator++() { ++pItem; return *this; } Entry& operator*() { return *pItem; } };
+    Iterator Begin() { Iterator it; it.pItem = m_begin; return it; }
+    Iterator End() { Iterator it; it.pItem = m_end; return it; }
+    unsigned int Length() const { return (unsigned int)(m_end - m_begin); }
+    Iterator FindEx(int key) {
+        Iterator it = Begin();
+        Iterator e = End(); for (; it != e; ++it) { if ((*it).key == key) break; }
+        return it;
+    }
+    Val* Exists(int key) { Iterator it = FindEx(key); return (it != End()) ? &(*it).val : 0; }
+    Entry* AddLast() {
+        unsigned int n = Length();
+        if (n >= m_cap) { if (!Grow(8) || n >= m_cap) return 0; }
+        return m_end++;
+    }
+    Val* Set(int key, Val val);
 };
 
-struct KeyArray {
-    unsigned long m_uReserved;
-    MapStruct* m_pItems;
-    MapStruct* m_pEnd;
-
-    bool GrowArray(unsigned long ulGrowBy);
-
-    short* Exists(int key) {
-        MapStruct* p = m_pItems;
-        MapStruct* pEnd = m_pEnd;
-        for (; p != pEnd; ++p) {
-            if (p->key == key)
-                return &p->item;
-        }
-        return 0;
-    }
-
-    MapStruct* AddLast() {
-        unsigned long len = m_pEnd - m_pItems;
-        if (len >= m_uReserved) {
-            if (!GrowArray(8) || len >= m_uReserved)
-                return 0;
-        }
-        return m_pEnd++;
-    }
-
-    short* Set(int key, short item);
-};
-
-// FUNCTION: 009b82a0
-short* KeyArray::Set(int key, short item) {
-    short* pSearched = Exists(key);
-    if (pSearched) {
-        *pSearched = item;
-        return pSearched;
-    }
-    MapStruct* pStruct = AddLast();
-    if (pStruct) {
-        pStruct->key = key;
-        pStruct->item = item;
-        pSearched = &pStruct->item;
-    }
-    return pSearched;
+Val* Table::Set(int key, Val val) {
+    Val* v = Exists(key);
+    if (v) { *v = val; }
+    else { Entry* p = AddLast(); if (p) { p->key = key; p->val = val; return &p->val; } }
+    return v;
 }

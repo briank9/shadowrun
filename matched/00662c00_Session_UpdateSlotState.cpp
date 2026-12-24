@@ -1,4 +1,8 @@
-// STATUS: 47.6% removing local Data* data in the !active branch improved 45.2% -> 47.6% (124/124B)
+// STATUS: 88.7% partial (124/124B; the flag is loaded into cl instead of cmp byte ptr [mem], 0)
+// NOTE: no-code knob: PRI only puts a barrier behind a test, it makes no code of its own.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct Manager { char pad[0x1c]; unsigned index; };
 extern Manager* g_manager;
 struct Data { char pad[0x450]; bool busy; };
@@ -10,13 +14,13 @@ struct Slot {
 };
 extern Slot g_slots[5];
 
+void __stdcall Begin(Data*);
+void __stdcall Update(Data*);
 struct Session {
     bool active;
     unsigned index;
     bool ready;
-    void Begin(Data*);
     void Start();
-    void Update(Data*);
     void UpdateSlotState();
 };
 
@@ -28,18 +32,21 @@ void Session::UpdateSlotState()
         if (slot >= 4)
             return;
         index = slot;
-        Slot* s = &g_slots[slot];
-        if (s[1].enabled && !s->data.busy) {
-            Begin(&s->data);
+        char* s = (char*)(slot * 0xd68); bool on = *(bool*)(s + (int)&g_slots[1]); s += (int)g_slots;
+        if (on) {
+            PRI(s) s += 0x4b8; Data* d = (Data*)s;
+            if (!d->busy) {
+            Begin(d);
             active = true;
             Start();
         }
+        }
     } else if (ready) {
-        Slot* s = &g_slots[index];
-        Data* data = s[1].enabled ? &s->data : 0;
-        if (data)
-            Update(data);
-        else
+        char* s = (char*)(index * 0xd68); bool on = *(bool*)(s + (int)&g_slots[1]); s += (int)g_slots;
+        if (on) {
+            PRI(s) s += 0x4b8; Data* d = (Data*)s;
+            Update(d);
+        } else
             active = false;
     }
 }

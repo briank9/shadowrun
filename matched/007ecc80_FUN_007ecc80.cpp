@@ -1,44 +1,19 @@
-// STATUS: 78.0% exact instruction match (123/123B); eax/ecx register swap
-// FLAGS: /O2 /Gy
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    int pad0c;
-    int val;
-    int pad14;
-    unsigned __int64 key;
-    char color;
-    char isNil;
-};
-
+// STATUS: MATCH
+// DOES: [Container] Searches a std::set from start to end for the entry with this 64-bit key and returns its value, or -1 when there is none.
+// FUNCTION: 007ecc80
+// FLAGS: /O2 /Gy /EHsc /MD
+#define _SECURE_SCL 0
+#include <set>
+struct Item { int val; unsigned __int64 key; bool operator<(const Item& o) const { return key < o.key; } };
+typedef std::set<Item> Set;
 struct Owner_007ecc80 {
-    char pad[0x840];
-    TreeNode* head;
+    char pad[0x83c];
+    Set m_set;
     int find(const unsigned __int64& key);
 };
-
-// FUNCTION: 007ecc80
 int Owner_007ecc80::find(const unsigned __int64& key) {
-    TreeNode* node = head->left;
-    while (node != head) {
-        if (node->key == key) {
-            return node->val;
-        }
-        if (!node->isNil) {
-            TreeNode* r = node->right;
-            if (!r->isNil) {
-                for (node = r; !node->left->isNil; node = node->left) {
-                }
-            } else {
-                TreeNode* p = node->parent;
-                while (!p->isNil && node == p->right) {
-                    node = p;
-                    p = p->parent;
-                }
-                node = p;
-            }
-        }
+    for (Set::iterator it = m_set.begin(); it != m_set.end(); ++it) {
+        if (it->key == key) return it->val;
     }
     return -1;
 }
