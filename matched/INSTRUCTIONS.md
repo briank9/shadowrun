@@ -3996,3 +3996,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSON: GETTERS AS REAL MEMBER FUNCTIONS (Dec 24; 00ab4100, 00b3fef0, 00b3f820, 00b3fb80 97.6-99.7 -> 100%, no filler)
 - Havok near-miss with x87 pairs left -> one plain vector class (sqrtf, __forceinline, no copy constructor) plus getters written as real member functions of their classes; it solved three siblings that thousands of variants had not.
+
+## LESSON: NESTED DIVIDE HELPER (Dec 24; 00879d80, 008f1410 97.4, 00781d90 98.8 -> 100%, no filler)
+- First product of a normalize has the other `mulsd` operand order than y and z -> nested inline helpers, `DivideBy(len) { Scale(1/len); }`.
+- The null id at 01277b08 is one `unsigned __int64`, not two ints.

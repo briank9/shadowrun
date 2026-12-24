@@ -1,4 +1,6 @@
-// STATUS: 97.4% XMM operand choices in vector scaling and loop, load order in final angle calculation
+// STATUS: MATCH
+// DOES: [Magic] Casts the minion summon at a position. When online it steps back from the target toward the caster's position until the navigation
+// data gives a usable spot, then sends the spell with that position and the facing angles; without a usable spot the cast is cancelled.
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
@@ -7,6 +9,10 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    float LenSq() const { return x * x + y * y + z * z; }
+    void SetAlong(const Vec3& a, float s, const Vec3& b) { x = a.x * s + b.x; y = a.y * s + b.y; z = a.z * s + b.z; }
+    void Scale(float s) { x *= s; y *= s; z *= s; }
+    void DivideBy(float len) { Scale((float)(1.0 / len)); }
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 inline Vec3 operator-(const Vec3& a, const Vec3& b) {
@@ -31,7 +37,7 @@ struct SearchResult {
 };
 struct YawPitch {
     float pitch, yaw, distance;
-    YawPitch& FromVector(const Vec3& v);                        // 0x598270
+    __declspec(noalias) YawPitch& FromVector(const Vec3& v);                        // 0x598270
 };
 
 struct Nav {
@@ -137,11 +143,10 @@ void Minion::vf2F(const Vec3* pos, int b)
         NavSys* sys = g_world->sys;
         if (sys->nav && sys->nav->active) {
             Vec3 d = Vec3(u->h60.Get()->pos) - *pos;
-            float sq = d.x * d.x + d.y * d.y + d.z * d.z;
+            float sq = d.LenSq();
             float len = (float)sqrt(sq);
             float dist = len;
-            float inv = (float)(1.0 / len);
-            d.x *= inv; d.y *= inv; d.z *= inv;
+            d.DivideBy(len);
             Vec3 p = *pos;
             SearchResult res;
             GetNav()->SearchRank(&p, 4, &res, 1, 0);
@@ -149,10 +154,7 @@ void Minion::vf2F(const Vec3* pos, int b)
             for (n = 10; (res.idx == -1 || !GetNav()->Check(&res, 0xff3, &g_navFilter) || GetNav()->GetIndex(&res) == 0xff1)
                    && dist > 2.0f && n > 0; n--) {
                 dist = (float)(dist - 2.0);
-                float f = dist / len;
-                p.x = f * d.x + pos->x;
-                p.y = d.y * f + pos->y;
-                p.z = d.z * f + pos->z;
+                p.SetAlong(d, dist / len, *pos);
                 SearchResult res2;
                 if (!GetNav()->SlotClaim(&p, 4, &res2, 0, 1)) {
                     if (res2.idx == -1) continue;
