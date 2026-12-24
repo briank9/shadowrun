@@ -1,4 +1,4 @@
-// STATUS: 68.4% (insn 66.3%) rewrite with hkVector4 helpers (setSub4/addMul4/setCross/setRotatedDir/dot3), SP1; left: float mass[2] sits at 0x28 instead of 0x38 (an hkVector4-sized slot there gives 75.1%), 2nd loop keeps t as double and counts the inner loop in memory, separate pointer for table[15]
+// STATUS: 77.7% (insn 81.3%) SP1; float mass[4], setRotatedDir with const float& v0..v2, hoisted e = 1.0f / t plus an unused double td = t; left: mass slot 0x4c vs 0x34, k kept in memory (orig ebx) and no qword spill of t, separate pointer for table[15], rows y/z of setRotatedDir fld st(2); fmul [col0] form
 // DOES: [Physics] Precomputes per-wheel suspension constants and a 16-entry falloff table for a two-wheel axle from its hardpoints, inertia and suspension lengths.
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -21,9 +21,9 @@ struct hkMatrix3 {
 };
 __forceinline void hkVector4::setRotatedDir(const hkMatrix3& m, const hkVector4& v)
 {
-    float v0 = v.x;
-    float v1 = v.y;
-    float v2 = v.z;
+    const float& v0 = v.x;
+    const float& v1 = v.y;
+    const float& v2 = v.z;
     hkVector4& d = *this;
     d.x = m.m_col0.x*v0 + m.m_col1.x*v1 + m.m_col2.x*v2;
     d.y = m.m_col0.y*v0 + m.m_col1.y*v1 + m.m_col2.y*v2;
@@ -92,7 +92,7 @@ void __cdecl hk_00c1f4c0(const VehicleSetup* p, Out* q)
     q->m_wheel[1].m_f60 = 1.0f - p->m_ratio;
     q->m_tail = hkMath::fabs(inv * d0) * p->m_ratio;
 
-    float mass[2];
+    float mass[4];
     for (int i = 0; i < 2; i++) {
         hkVector4 arm;
         arm.setSub4(p->m_hardPoint[i], p->m_center);
@@ -108,13 +108,15 @@ void __cdecl hk_00c1f4c0(const VehicleSetup* p, Out* q)
         WheelOut& wo = q->m_wheel[k];
         float t = mass[k] * wo.m_f4c;
         wo.m_t = t;
+        double td = t;
         float step = t * 0.0625f;
         wo.m_step = step;
         float kk = hkMath::pow(1.0f / step, 1.0f / 15.0f);
         wo.m_kk = kk;
         float acc = step;
+        float e = 1.0f / t;
         for (int n = 0; n < 15; n++) {
-            wo.m_table[n] = 1.0f - hkMath::pow(1.0f - acc, 1.0f / t);
+            wo.m_table[n] = 1.0f - hkMath::pow(1.0f - acc, e);
             acc = kk * acc;
         }
         wo.m_table[15] = 1.0f;
