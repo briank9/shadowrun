@@ -4,6 +4,32 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2713: Match 1 function, improve 1 (9 hard batches)
+
+- 005d9f20: `movaps` copies plus `cvtss2sd` came from two size structs filled member by member (both heights, then both widths), while the x range reads the source directly.
+- 00787c40: a `lea` of a temporary right after its constructor call means the constructor is inline and calls an init function; a direct constructor call reuses eax.
+- 00745e50 (open): `*(begin() + i)` instead of `first[i]` hides a repeated member read from the early optimizer: it gives the second real load, and the third read becomes a register copy.
+
+## PR 2712: Improve 1 game function (9 hard batches)
+
+- 005f55a0: loads are kept over a static-guard branch only when a helper's returned copy is assigned straight to a member.
+- 006512c0 (open): the number of real stores of 0 decides, region by region, whether 0 gets a register.
+- 006654a0 (open): `static LogObj* volatile` in the log macro gives the exact frame, so no stand-ins are needed for it.
+- 006654a0 (open): an inline getter and a direct member read are not equal for register allocation. Changing one `packet->Number()` log argument to `packet->id` took 178 wrong rows to 91; changing all of them gave 200. Test such places one at a time.
+- 0077e310 (open): the frame has `and esp,-8`, which only a double with a real stack slot gives.
+
+## PR 2711: 004c1a00 to 98.6%, 008befb0 logged (requeued hard)
+
+- **004c1a00, symbol count:** equal-rank commutative terms (`a+b`, `x*x+y*y`) are ordered by symbol count. main's dead Pad block, already marked `// FILLER:`, only changes that count.
+  - Depth 62 (or 30) fixes the squared-length load order in one Normalize, and it gives the same result at every statement position.
+  - The best depth moved from 33 to 62 once the barrier was removed, so re-sweep the depth whenever the base changes.
+- **004c1a00, `[ecx+edx]` order:** a pin `{ float& q = r.z; q = ...; }` in operator*, plus depth 62, also flips the `[ecx+edx]` base/index order (98.61%). That makes it a symbol-numbering effect too. It is not installed because it is new filler; the draft is in scratch as `hard_1574_pin62.cpp`.
+- **004c1a00, what is left:** mulsd destination roles in three Normalize scale blocks. This is a register-allocator choice, not operand order: `x *= inv` and `inv * x` compile identically. Also left: the first two terms of r.y and r.z in one quat product, and the scheduling of the prologue prefetch.
+- **008befb0, exact difference:** the original reloads x0 from 0x2c at the loop head and keeps only x1 in a register for the whole loop. Ours keeps x0 and x1 and reloads x2.
+  - Putting the offsets in a local struct over 16 bytes gives them their own slots but keeps all three in xmm (33.8%).
+  - Naming x0 to x2 with a loop scope lets the constants fold (29.9%).
+  - Assigning a constructed `Vec4` temporary adds 6 instructions, and RTM scores 85.4%.
+
 ## PR 2710: 00b0eb80 hkGskManifold verifyAndGetPoints 8.5% to 71.3%
 
 - **Frame 0x10 too big, and three hkVector4 slots permuted:** declare the vectors as one local struct, `struct { hkVector4 pointA, diff, normal; } r;`, and bind references to it.

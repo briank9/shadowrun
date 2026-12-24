@@ -7963,7 +7963,7 @@ matched/004c01c0_FUN_004c01c0.cpp	83ad54cd612a	004c01c0	FUN_004c01c0	100.0	90
 matched/004c0220_Mat4_LoadFourVec4.cpp	3ddce32a65a3	004c0220	Mat4_LoadFourVec4	100.0	306
 matched/004c0360_Quat_LerpNormalize.cpp	72b02f07ec6c	004c0360	Quat_LerpNormalize	100.0	1970
 matched/004c0b20_FUN_004c0b20.cpp	5494618fd33b	004c0b20	FUN_004c0b20	100.0	3799
-matched/004c1a00_FUN_004c1a00.cpp	2f86d32a1fbe	004c1a00	FUN_004c1a00	98.5	9085
+matched/004c1a00_FUN_004c1a00.cpp	cf45b662cffe	004c1a00	FUN_004c1a00	98.6	9085
 matched/004c3d80_Mesh_CopyVertexBlocks.cpp	c1b0f205b7bd	004c3d80	Mesh_CopyVertexBlocks	100.0	1468
 matched/004c4340_Mat4_MultiplyTransforms.cpp	aab588ef846f	004c4340	Mat4_MultiplyTransforms	99.5	6271
 matched/004c5bc0_FUN_004c5bc0.cpp	59869bc23fa8	004c5bc0	FUN_004c5bc0	100.0	42
@@ -19287,7 +19287,7 @@ matched/005d9e70_Arr_Resize.cpp	539b54070aa8	005d9e70	FUN_005d9e70	100.0	103
 matched/005d9ee0_FUN_005d9ee0.cpp	c4f7ffe42eac	005d9ee0	FUN_005d9ee0	100.0	19
 matched/005d9f00_FUN_005d9f00.cpp	0669ba135acb	005d9f00	FUN_005d9f00	100.0	4
 matched/005d9f10_FUN_005d9f10.cpp	0eb138c6a9a6	005d9f10	FUN_005d9f10	100.0	14
-matched/005d9f20_FUN_005d9f20.cpp	c6a69f6dd50e	005d9f20	FUN_005d9f20	39.2	469
+matched/005d9f20_FUN_005d9f20.cpp	1983cb1df40e	005d9f20	FUN_005d9f20	100.0	469
 matched/005da100_FUN_005da100.cpp	45c4c7b36db7	005da100	FUN_005da100	100.0	237
 matched/005da1f0_FUN_005da1f0.cpp	ebdfdcad7c4d	005da1f0	FUN_005da1f0	100.0	209
 matched/005da2d0_Mesh_RefreshSection.cpp	a808a59b63c3	005da2d0	Mesh_RefreshSection	100.0	196
@@ -19742,7 +19742,7 @@ matched/005f4da0_Record44_CopyFrom.cpp	87d42ec92456	005f4da0	Record44_CopyFrom	1
 matched/005f4df0_gaia_AIEntity_ctor_dtor.cpp	ab7464635a5a	005f4df0	gaia::AIEntity::ctor_dtor	100.0	1620
 matched/005f5450_gaia__AIEntity__vf05.cpp	95dd5af5c4d8	005f5450	gaia::AIEntity::vf05	100.0	87
 matched/005f54b0_gaia_AIEntity_vf06.cpp	c21976201d26	005f54b0	gaia::AIEntity::vf06	100.0	233
-matched/005f55a0_gaia_AIEntity_vf02.cpp	ecfc04a52045	005f55a0	gaia::AIEntity::vf02	47.0	434
+matched/005f55a0_gaia_AIEntity_vf02.cpp	157af5dc1bdf	005f55a0	gaia::AIEntity::vf02	54.1	434
 matched/005f5760_Obj_SetPosAndDirty.cpp	2af4a98f01b4	005f5760	Obj_SetPosAndDirty	100.0	40
 matched/005f5790_gaia_AIEntity_vf01.cpp	1e49c738bba4	005f5790	gaia::AIEntity::vf01	100.0	560
 matched/005f59c0_FUN_005f59c0.cpp	8d17bc4b56df	005f59c0	FUN_005f59c0	100.0	4
@@ -31627,7 +31627,7 @@ matched/00787840_Game_TickByState.cpp	00c3b499101c	00787840	Game_TickByState	100
 matched/00787a30_Net_CreateConnectionIdentifier.cpp	c27cf2e78f40	00787a30	Net_CreateConnectionIdentifier	100.0	58
 matched/00787a70_DyconetConn_CreateIdentifier.cpp	ba356d221de3	00787a70	DyconetConn_CreateIdentifier	100.0	234
 matched/00787b60_Game_PickBalancedTeamCode.cpp	86665f10ff99	00787b60	Game_PickBalancedTeamCode	100.0	220
-matched/00787c40_sr_srApplication_vf2C.cpp	ac755894244e	00787c40	sr::srApplication::vf2C	30.1	803
+matched/00787c40_sr_srApplication_vf2C.cpp	691540292ab6	00787c40	sr::srApplication::vf2C	44.4	803
 matched/00787f70_sr_CSrMessageBasedQosManager_vf0A.cpp	6e25bf537ffc	00787f70	sr::CSrMessageBasedQosManager::vf0A	100.0	184
 matched/00788030_sr_CSrMessageBasedQosManager_vf0E.cpp	a21af775cfca	00788030	sr::CSrMessageBasedQosManager::vf0E	100.0	455
 matched/00788200_Netlib_Moniker_ctor_dtor.cpp	74e1bf572ebe	00788200	Netlib::Moniker::ctor_dtor	100.0	2700
@@ -53173,7 +53173,7 @@ matched/00a7c280_Havok_FUN_00a7c280.cpp	87469df3c4c2	00a7c280	Havok_FUN_00a7c280
 matched/00a7c2c0_Havok_FUN_00a7c2c0.cpp	d5ab5f30690c	00a7c2c0	Havok_FUN_00a7c2c0	100.0	55
 matched/00a7c300_Havok_hk_00a7c300.cpp	b694ad1cb681	00a7c300	Havok::hk_00a7c300	100.0	529
 matched/00a7c520_hkSphereBoxAgent_vf02.cpp	279b466282a9	00a7c520	hkSphereBoxAgent::vf02	100.0	31
-matched/00a7c540_hkSphereBoxAgent_vf05.cpp	e676c25a2064	00a7c540	hkSphereBoxAgent::vf05	0.0	1180
+matched/00a7c540_hkSphereBoxAgent_vf05.cpp	670308af61ec	00a7c540	hkSphereBoxAgent::vf05	0.0	1180
 matched/00a7c9e0_hkSphereBoxAgent_vf03.cpp	af7ede84d19e	00a7c9e0	hkSphereBoxAgent::vf03	100.0	1136
 matched/00a7ce50_Havok_hk_00a7ce50.cpp	ea22fbb00ad3	00a7ce50	Havok::hk_00a7ce50	100.0	1128
 matched/00a7d2c0_Havok_RegisterAgentCollectors.cpp	6db063e16379	00a7d2c0	Havok_RegisterAgentCollectors	100.0	129

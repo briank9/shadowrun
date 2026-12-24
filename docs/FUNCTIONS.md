@@ -444,7 +444,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [005d9920](../matched/005d9920_Grid_FindNextCellIndex.cpp) | `gaia::AIMap::Grid::NextArea` | Returns the next area on a walk through the areas of an AI map grid around a place, or -1 at the end. | matched | from code |
 | [005d9a00](../matched/005d9a00_Ctl_UpdateFromTable.cpp) | `gaia::AIMap::Grid::ApplySettings` | Takes the cell size of an AI map grid from the settings of the map. | matched | from code |
 | [005d9b00](../matched/005d9b00_Pos2D_OffsetAndSnap.cpp) | `gaia::AIMap::Grid::MovePoint` | Moves a point one cell to the side, up or down and tells whether it is still inside the grid. | matched | from code |
-| [005d9f20](../matched/005d9f20_FUN_005d9f20.cpp) | `gaia::AIMap::Grid::BeginAreaWalkInBox` | Prepares a walk through all areas of an AI map grid that a box touches. | in progress | from code |
+| [005d9f20](../matched/005d9f20_FUN_005d9f20.cpp) | `gaia::AIMap::Grid::BeginAreaWalkInBox` | Prepares a walk through all areas of an AI map grid that a box touches. | matched | from code |
 | [005da100](../matched/005da100_FUN_005da100.cpp) | `gaia::AIMap::Grid::Init` | Sets up an AI map grid: works out its size from the box of its room. | matched | from code |
 | [005da1f0](../matched/005da1f0_FUN_005da1f0.cpp) | `gaia::AIMap::Grid::BlockCell` | Blocks one cell of an AI map grid. | matched | from code |
 | [005da2d0](../matched/005da2d0_Mesh_RefreshSection.cpp) | `gaia::AIMap::Grid::SetCellCode` | Sets the zone code of one cell of an AI map grid. | matched | from code |
@@ -14219,7 +14219,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00a78230](../matched/00a78230_hkMultiSphereTriangleAgent_vf05.cpp) | `hkpMultiSphereTriangleAgent::processCollision` | Adds, updates and removes the contact points between a triangle and each sphere of a multi sphere shape. | matched | from code |
 | [00a79b40](../matched/00a79b40_Havok_hk_00a79b40.cpp) | `Havok_hk_00a79b40` | Tests whether a capsule and a triangle touch or overlap and reports the pair when they do. | matched | from code |
 | [00a7ae00](../matched/00a7ae00_Havok_hk_00a7ae00.cpp) | `hkCapsuleCapsuleAgent::staticGetPenetrations` | Tests whether two capsules overlap. | matched | from code |
-| [00a7c540](../matched/00a7c540_hkSphereBoxAgent_vf05.cpp) | `hkSphereBoxAgent_vf05` | Sphere against box: finds the contact point and normal and adds, updates or removes the one contact point of the pair. | in progress | from code |
+| [00a7c540](../matched/00a7c540_hkSphereBoxAgent_vf05.cpp) | `hkSphereBoxAgent_vf05` | Sphere against box: finds the contact point and normal and adds, updates or removes the one contact point of the pair. | matched | from code |
 | [00a7dcd0](../matched/00a7dcd0_hkSphereTriangleAgent_vf02.cpp) | `hkpSphereTriangleAgent::getPenetrations` | Reports a sphere and a triangle as touching when the distance between them is smaller than the sum of their radii. | matched | from code |
 | [00a7de30](../matched/00a7de30_hk_00a7de30.cpp) | `hkSphereTriangleAgent::staticGetPenetrations` | Reports the pair to the collector when a sphere touches a triangle. | matched | from code |
 | [00a7e430](../matched/00a7e430_Havok_hk_00a7e430.cpp) | `hkSphereTriangleAgent static closest-point query` | Finds the closest point between a sphere and a triangle and hands it to the point collector when it lies within the collision tolerance. | in progress | from code |
