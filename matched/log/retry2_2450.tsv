@@ -1,0 +1,1 @@
+0099fa00	100.0	-	-	/O2 /Gy	improved from no score: MATCH. callee 0x0099f430 defined noinline as a member function (this passed on in ecx, argument address does not escape), NOTE line; constcheck and refcheck OK (about 285 variants)

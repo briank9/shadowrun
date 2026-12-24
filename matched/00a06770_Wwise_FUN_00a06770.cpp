@@ -1,162 +1,145 @@
-// STATUS: 7.1% Wwise cl 13.10 NOFILE; VoiceFX init with FilterBand setup (3 compiled variants)
+// STATUS: MATCH
+// DOES: [Audio] Starts the reverb effect: chooses the process function for mono, stereo, 5.1 or 7.1 sound, allocates the buffers and sets the filters and volume ramps from the effect's parameters.
 // FUNCTION: 00a06770
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE2
+// FLAGS: /O2 /Gy /arch:SSE
 
-struct Allocator {
-    virtual void* Alloc(unsigned int size);
+#include <math.h>
+typedef unsigned int AkUInt32;
+
+struct IAkPluginMemAlloc {
+    virtual void* Malloc(AkUInt32 uSize);
 };
 
-struct VoiceParam {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
-    virtual void v10();
-    virtual void Lock();    // +0x14
-    virtual void Unlock();  // +0x18
-    float m_f1c;            // +0x1c
-    float m_f20;            // +0x20
-    float m_f24;            // +0x24
-
-    float GetBaseFreq();
+struct ReverbParams {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc(); virtual void v10();
+    virtual void Lock();                       // +0x14
+    virtual void Unlock();                     // +0x18
+    int pad4[6];
+    float fReverbTime;                         // +0x1c
+    float fHFRatio;                            // +0x20
+    float fDryLevel;                           // +0x24
+    float fWetLevel;                           // +0x28
+    float GetReverbTime() { Lock(); float f = fReverbTime; Unlock(); return f; }
+    float GetHFRatio() { Lock(); float f = fHFRatio; Unlock(); return f; }
+    float GetDryLevel() { Lock(); float f = fDryLevel; Unlock(); return f; }
+    float GetWet();                            // 0xa06520
 };
 
-struct FormatInfo {
-    unsigned int m_sampleRate;   // +0x00
-    unsigned int m_channelMask;  // +0x04
+struct AudioFormat {
+    AkUInt32 uSampleRate;
+    AkUInt32 uChannelMask : 4;
+    AkUInt32 uRest : 28;
 };
 
-struct DelayLine {
+struct MonoReverb {
     char pad[0x118];
-    long Init(Allocator* pAlloc, unsigned int sr, unsigned int size);
-    void SetParamA(float v);
+    long Init(IAkPluginMemAlloc* pAlloc, AkUInt32 uSampleRate, AkUInt32 uSize);  // 0x9e2970
+    void SetHFRatio(float f);                  // 0x9e2c10
+};
+struct LowPass {
+    AkUInt32 uSampleRate;
+    float f[3];
+    void SetCutoff(float f);                   // 0x9e10e0
+};
+struct DCFilter {
+    AkUInt32 uRate;
+    float fX;
+    float fY;
+    float fCoeff;
+    void SetupCoeffs() { fCoeff = 1.0f - 62.831855f / uRate; fX = 0.0f; fY = 0.0f; }
+};
+struct Ramp {
+    float fRate;                               // +0x00
+    float fStep;                               // +0x04
+    float fCurrent;                            // +0x08
+    float fTarget;                             // +0x0c
+    AkUInt32 uCount;                           // +0x10
+    AkUInt32 uSteps;                           // +0x14
+    void SetTarget(float f) {
+        fTarget = f;
+        float fDiff = fTarget - fCurrent;
+        uCount = 0;
+        uSteps = (AkUInt32)(fabs(fDiff) / fRate);
+        fStep = fDiff > 0.0f ? fRate : -fRate;
+    }
+    void Init(float rate, float f) { fRate = rate; fTarget = f; fCurrent = f; SetTarget2(); }
+    void SetTarget2() { float fDiff = fTarget - fCurrent; uCount = 0; uSteps = (AkUInt32)(fabs(fDiff) / fRate); if (fDiff > 0.0f) fStep = fRate; else fStep = -fRate; }
 };
 
-struct RampUnit {
-    unsigned int m_sr;
-    float m_f04;
-    float m_f08;
-    float m_f0c;
-    float m_f10;
-    float m_f14;
-    float m_f18;
-    float m_f1c;
-    void SetVal(float v);
+typedef void (*ProcessFn)();
+void Process1();                               // 0xa07020
+void Process2();                               // 0xa08a00
+void Process51();                              // 0xa0a500
+void Process71();                              // 0xa0c180
+
+struct ReverbFX {
+    virtual void v0();
+    ProcessFn m_pfProcess;                     // +0x004
+    ReverbParams* m_pParams;                   // +0x008
+    MonoReverb m_reverb;                       // +0x00c
+    LowPass m_lowPass;                         // +0x124
+    DCFilter m_dc;                             // +0x134
+    void* m_pBuffers[2];                       // +0x144
+    AkUInt32 m_uSampleRate;                    // +0x14c
+    float m_fHFRatio;                          // +0x150
+    float m_fDryLevel;                         // +0x154
+    Ramp m_wet;                                // +0x158
+    Ramp m_time;                               // +0x170
+    Ramp m_dry;                                // +0x188
+    AkUInt32 m_uTail;                          // +0x1a0
+    float m_fPrev;                             // +0x1a4
+    bool m_bTail;                              // +0x1a8
+
+    long Init(IAkPluginMemAlloc* pAlloc, void* pCtx, ReverbParams* pParams, AudioFormat& rFormat);
 };
 
-struct FilterBand {
-    float m_f00; // +0x00
-    float m_f04; // +0x04
-    float m_f08; // +0x08
-    float m_f0c; // +0x0c
-    unsigned int m_u10; // +0x10
-    unsigned int m_u14; // +0x14
-};
-
-struct VoiceFX {
-    unsigned int m_vtbl;         // +0x00
-    void* m_pProcessFn;          // +0x04
-    VoiceParam* m_pParam;        // +0x08
-    DelayLine m_delay;           // +0x0c..+0x123
-    RampUnit m_ramp;             // +0x124..+0x143
-    void* m_pBufs[2];            // +0x144
-    unsigned int m_uSampleRate;  // +0x14c
-    float m_f150;                // +0x150
-    float m_f154;                // +0x154
-    FilterBand m_band0;          // +0x158..+0x16f
-    FilterBand m_band1;          // +0x170..+0x187
-    FilterBand m_band2;          // +0x188..+0x19f
-    unsigned int m_u1a0;         // +0x1a0
-    float m_f1a4;                // +0x1a4
-    unsigned char m_b1a8;        // +0x1a8
-
-    long Init(Allocator* pAlloc, VoiceParam* pParam, FormatInfo* pFmt, int arg4);
-};
-
-// FUNCTION: 00a06770
-long VoiceFX::Init(Allocator* pAlloc, VoiceParam* pParam, FormatInfo* pFmt, int arg4)
+long ReverbFX::Init(IAkPluginMemAlloc* pAlloc, void* pCtx, ReverbParams* pParams, AudioFormat& rFormat)
 {
-    unsigned int numCh = pFmt->m_channelMask & 0xf;
-    m_uSampleRate = pFmt->m_sampleRate;
+    AkUInt32 uNumChannels = rFormat.uChannelMask;
+    m_uSampleRate = rFormat.uSampleRate;
 
-    switch (numCh) {
+    switch (uNumChannels) {
     case 1:
-        m_pProcessFn = (void*)0xa07020;
+        m_pfProcess = Process1;
         break;
     case 2:
-        m_pProcessFn = (void*)0xa08a00;
+        m_pfProcess = Process2;
         break;
-    case 5:
-        m_pProcessFn = (void*)0xa0a500;
-        numCh = 5;
+    case 6:
+        m_pfProcess = Process51;
+        uNumChannels = 5;
         break;
-    case 7:
-        m_pProcessFn = (void*)0xa0c180;
-        numCh = 7;
+    case 8:
+        m_pfProcess = Process71;
+        uNumChannels = 7;
         break;
     default:
-        m_pProcessFn = 0;
+        m_pfProcess = 0;
         return 2;
     }
 
-    unsigned int maxBufs = (numCh < 2) ? numCh : 2;
-    for (unsigned int i = 0; i < maxBufs; ++i) {
-        m_pBufs[i] = pAlloc->Alloc(0x80);
-    }
+    for (AkUInt32 i = 0; i < (uNumChannels < 2 ? uNumChannels : 2); ++i)
+        m_pBuffers[i] = pAlloc->Malloc(0x80);
 
-    m_pParam = pParam;
-    long res = m_delay.Init(pAlloc, m_uSampleRate, 0x20);
-    if (res != 1) {
-        return res;
-    }
+    m_pParams = pParams;
+    long eResult = m_reverb.Init(pAlloc, m_uSampleRate, 0x20);
+    if (eResult != 1)
+        return eResult;
 
-    m_pParam->Lock();
-    float f20 = m_pParam->m_f20;
-    m_pParam->Unlock();
-    m_f150 = f20;
-    m_delay.SetParamA(f20);
+    m_fHFRatio = m_pParams->GetHFRatio();
+    m_reverb.SetHFRatio(m_fHFRatio);
 
-    m_pParam->Lock();
-    float f24 = m_pParam->m_f24;
-    m_pParam->Unlock();
-    m_f154 = f24;
-    m_ramp.m_sr = m_uSampleRate;
-    m_ramp.SetVal(f24);
+    m_fDryLevel = m_pParams->GetDryLevel();
+    m_lowPass.uSampleRate = m_uSampleRate;
+    m_lowPass.SetCutoff(m_fDryLevel);
 
-    m_ramp.m_f10 = (float)m_uSampleRate;
-    m_ramp.m_f14 = 0.0f;
-    m_ramp.m_f18 = 0.0f;
-    m_ramp.m_f1c = 1.0f - (0.01f / (float)m_uSampleRate);
+    m_dc.uRate = m_uSampleRate; m_dc.SetupCoeffs(); m_uTail = 0;
+    m_fPrev = -1.0f;
+    m_bTail = false;
 
-    m_u1a0 = 0;
-    m_f1a4 = 1.0f;
-    m_b1a8 = 0;
-
-    float base = m_pParam->GetBaseFreq();
-    m_band0.m_f0c = base;
-    m_band0.m_f08 = base;
-    m_band0.m_f00 = 0.0f;
-    m_band0.m_u10 = 0;
-    m_band0.m_u14 = 0;
-    m_band0.m_f04 = 0.0f;
-
-    m_pParam->Lock();
-    float f1c = m_pParam->m_f1c;
-    m_pParam->Unlock();
-    m_band1.m_f00 = 0.0f;
-    m_band1.m_f0c = f1c;
-    m_band1.m_f08 = f1c;
-    m_band1.m_u10 = 0;
-    m_band1.m_u14 = 0;
-    m_band1.m_f04 = 0.0f;
-
-    m_pParam->Lock();
-    float f24b = m_pParam->m_f24;
-    m_pParam->Unlock();
-    m_band2.m_f00 = 0.0f;
-    m_band2.m_f0c = f24b;
-    m_band2.m_f08 = f24b;
-    m_band2.m_u10 = 0;
-    m_band2.m_u14 = 0;
-    m_band2.m_f04 = 0.0f;
-
+    m_wet.Init(0.003f, m_pParams->GetWet());
+    m_time.Init(0.3f, m_pParams->GetReverbTime());
+    m_dry.Init(625.0f, m_pParams->GetDryLevel());
     return 1;
 }

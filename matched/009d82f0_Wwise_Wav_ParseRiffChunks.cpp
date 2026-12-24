@@ -1,3 +1,6 @@
+// STATUS: MATCH
+// DOES: [Audio] Reads the header of a WAV file: finds the format, the cue points with their labels, the loop points, the Vorbis info and the position and size of the sound data.
+// NOTE: the volatile read of cSampleLoops is a no-code knob that keeps the load before the first test; not from the original.
 // FUNCTION: 009d82f0
 // COMPILER: 1310
 // FLAGS: /O2 /Oi /Gy
@@ -46,6 +49,13 @@ struct AkSmplChunk {
     AkUInt32 cbSamplerData;  // +0x20
 };
 
+struct ChunkHeader {
+    AkUInt32 dwID;
+    AkUInt32 dwSize;
+};
+
+inline AkUInt32 AkMin(AkUInt32 a, AkUInt32 b) { return a < b ? a : b; }
+inline bool CheckRiff(const AkUInt8*& pCur, const AkUInt8* pEnd) { if (pCur + 12 > pEnd || ((const ChunkHeader*)pCur)->dwID != 0x46464952) return false; pCur += 8; if (*(const AkUInt32*)pCur != 0x45564157) return false; pCur += 4; return true; }
 int Wav_ParseRiffChunks(
     const AkUInt8* pData,
     AkUInt32 uSize,
@@ -72,27 +82,23 @@ int Wav_ParseRiffChunks(
         if (ppCuePoints) *ppCuePoints = 0;
     }
 
-    const AkUInt8* pEnd = pData + uSize;
-    if (pData + 12 > pEnd || *(const AkUInt32*)pData != 0x46464952 || *(const AkUInt32*)(pData + 8) != 0x45564157) {
-        return 7;
-    }
-
-    const AkUInt8* pCur = pData + 12;
-    while ((AkUInt32)(pEnd - pCur) >= 8) {
-        AkUInt32 chunkId = *(const AkUInt32*)pCur;
-        AkUInt32 chunkSize = *(const AkUInt32*)(pCur + 4);
-        pCur += 8;
-
-        if ((AkUInt32)(pEnd - pCur) < chunkSize && chunkId != 0x61746164) {
+    const AkUInt8* const pEnd = pData + uSize;
+    const AkUInt8* pCur = pData;
+    if (!CheckRiff(pCur, pEnd)) return 7;
+    for (AkUInt32 uLeft = pEnd - pCur; uLeft >= 8; uLeft = pEnd - pCur) {
+        ChunkHeader hdr = *(const ChunkHeader*)pCur;
+        pCur += sizeof(ChunkHeader);
+        uLeft -= 8;
+        if (uLeft < hdr.dwSize && hdr.dwID != 0x61746164) {
             return 7;
         }
 
-        switch (chunkId) {
+        switch (hdr.dwID) {
         case 0x61746164: // 'data'
             if (!(flags & 1)) {
                 return 7;
             }
-            *pDataSize = chunkSize;
+            *pDataSize = hdr.dwSize;
             *pDataOffset = (AkUInt32)(pCur - pData);
             return 1;
 
@@ -101,9 +107,9 @@ int Wav_ParseRiffChunks(
                 return 7;
             }
             if (!(flags & 4) && pMarkers && ppCuePoints) {
-                AkUInt32 n = *(const AkUInt32*)pCur;
-                pMarkers->uNumMarkers = n;
+                pMarkers->uNumMarkers = *(const AkUInt32*)pCur;
                 pMarkers->uType = 2;
+                AkUInt32 n = pMarkers->uNumMarkers;
                 if (n > 0) {
                     AkCuePoint* pts = (AkCuePoint*)AkMalloc(g_pool_1106f94, n * 12);
                     *ppCuePoints = pts;
@@ -112,10 +118,11 @@ int Wav_ParseRiffChunks(
                         return 0x34;
                     }
                     const AkCueChunk* src = (const AkCueChunk*)(pCur + 4);
-                    for (AkUInt32 i = 0; i < pMarkers->uNumMarkers; ++i) {
-                        (*ppCuePoints)[i].id = src[i].id;
-                        (*ppCuePoints)[i].pos = src[i].pos;
+                    for (AkUInt32 i = 0; i < pMarkers->uNumMarkers; ++src, ++i) {
+                        (*ppCuePoints)[i].id = src->id;
+                        (*ppCuePoints)[i].pos = src->pos;
                         (*ppCuePoints)[i].label = 0;
+                        
                     }
                 }
                 flags |= 4;
@@ -124,14 +131,14 @@ int Wav_ParseRiffChunks(
 
         case 0x20746d66: // 'fmt '
             if (!(flags & 1)) {
-                AkUInt32 cp = (chunkSize < uFmtSize) ? chunkSize : uFmtSize;
+                AkUInt32 cp = (uFmtSize < hdr.dwSize) ? uFmtSize : hdr.dwSize;
                 memcpy(pFmt, pCur, cp);
                 flags |= 1;
             }
             break;
 
         case 0x5453494c: // 'LIST'
-            chunkSize = 4;
+            hdr.dwSize = 4;
             break;
 
         case 0x62726f76: // 'vorb'
@@ -146,7 +153,7 @@ int Wav_ParseRiffChunks(
                 AkUInt32 id = *(const AkUInt32*)pCur;
                 for (AkUInt32 i = 0; i < pMarkers->uNumMarkers; ++i) {
                     if ((*ppCuePoints)[i].id == id) {
-                        AkUInt32 len = chunkSize - 4;
+                        AkUInt32 len = hdr.dwSize - 4;
                         char* str = (char*)AkMalloc(g_pool_1106f94, len + 1);
                         AkMemcpy(str, pCur + 4, len);
                         str[len] = 0;
@@ -160,7 +167,8 @@ int Wav_ParseRiffChunks(
         case 0x6c706d73: // 'smpl'
             {
                 const AkSmplChunk* smpl = (const AkSmplChunk*)pCur;
-                if (pLoopStart && pLoopEnd && smpl->cSampleLoops > 0) {
+                AkUInt32 cLoops = *(volatile AkUInt32*)&smpl->cSampleLoops;
+                if (pLoopStart && pLoopEnd && cLoops > 0) {
                     const AkSmplLoop* lp = (const AkSmplLoop*)(pCur + 0x24 + smpl->cbSamplerData);
                     *pLoopStart = lp->dwStart;
                     *pLoopEnd = lp->dwEnd;
@@ -170,13 +178,16 @@ int Wav_ParseRiffChunks(
             break;
         }
 
-        pCur += chunkSize;
-        if ((chunkSize & 1) && *pCur == 0) {
+        pCur += hdr.dwSize;
+        if ((hdr.dwSize & 1) && *pCur == 0) {
             pCur++;
             if (pCur > pEnd) {
                 return 7;
             }
         }
     }
+    
     return 7;
 }
+
+#undef pEnd

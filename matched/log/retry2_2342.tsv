@@ -1,0 +1,1 @@
+00999680	54.5	-	6	/O2 /Gy	improved from 54.0%: blocks right; left: the original keeps the loop test at the top and does not merge the six 'mov esi,eax; jmp top' (145 variants)

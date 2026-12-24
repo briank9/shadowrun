@@ -1,3 +1,5 @@
+// STATUS: 98.5% all instructions right; the original gives the two copies of the end iterator separate stack slots (frame 0x18, ours 0x10)
+// DOES: [Audio] Sends the Wwise authoring tool the state of the eight listeners and the listener mask of every registered game object, then signals the monitor event.
 // FUNCTION: 009a1160
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -66,10 +68,8 @@ struct HashTable {
     HashNode* m_table[31];
 
     struct Iterator {
-        HashNode* pNode;
-        AkUInt32 uBucket;
-        HashTable* pTable;
-
+        HashTable* pTable; AkUInt32 uBucket; HashNode* pNode;
+        
         Iterator& operator++() {
             pNode = pNode->pNext;
             while (!pNode && ++uBucket < 31) {
@@ -77,17 +77,15 @@ struct HashTable {
             }
             return *this;
         }
-
-        bool operator!=(const Iterator& other) const {
-            return pNode != other.pNode;
-        }
+        bool operator!=(const Iterator& other) const { return pNode != other.pNode; }
     };
 
+    void BeginOut(Iterator& it) { it.pTable = this; it.uBucket = 0; it.pNode = m_table[0]; while (!it.pNode && ++it.uBucket < 31) it.pNode = m_table[it.uBucket]; }
     Iterator Begin() {
         Iterator it;
-        it.pNode = m_table[10];
         it.pTable = this;
         it.uBucket = 0;
+        it.pNode = m_table[0];
         while (!it.pNode && ++it.uBucket < 31) {
             it.pNode = m_table[it.uBucket];
         }
@@ -107,6 +105,8 @@ struct RegistryObj {
     AkUInt32 m_uCount; // +0xa4
 
     void Audio_WriteStateRecord();
+    HashTable::Iterator BeginObj() { HashTable::Iterator b; b.pTable = &m_table; b.uBucket = 0; b.pNode = m_table.m_table[0]; while (!b.pNode && ++b.uBucket < 31) b.pNode = m_table.m_table[b.uBucket]; return b; }
+    HashTable::Iterator EndObj() { HashTable::Iterator e; e.pNode = 0; return e; }
 };
 
 extern MonitorData* g_pMonitor;
@@ -136,7 +136,7 @@ void RegistryObj::Audio_WriteStateRecord() {
     pPkt->uNumObjects = uCount;
 
     AkUInt32 i = 0;
-    HashTable::Iterator it = m_table.Begin();
+    HashTable::Iterator b; b.pTable = &m_table; b.uBucket = 0; b.pNode = m_table.m_table[0]; while (!b.pNode && ++b.uBucket < 31) b.pNode = m_table.m_table[b.uBucket]; HashTable::Iterator it = b;
     while (it != m_table.End()) {
         pPkt->objects[i].objId = it.pNode->key;
         pPkt->objects[i].uListenerMask = it.pNode->pObj->uListenerMask;

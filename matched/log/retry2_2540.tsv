@@ -1,0 +1,1 @@
+009e3ee0	100.0	-	-	/O2 /Gy /arch:SSE	improved from 26.9%: MATCH. comb filter over a ring buffer in two parts, simple loops that the compiler unrolls by 4, min written as if/else with the pointer difference twice; constcheck and refcheck OK (about 2 variants)

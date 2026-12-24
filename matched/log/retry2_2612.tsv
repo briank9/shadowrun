@@ -1,0 +1,1 @@
+009cd9e0	100.0	-	-	/O2 /Gy /GF	improved from 5.0%: MATCH. rewritten with classes and virtual calls, memset for the slot, default case after a fall through; constcheck and refcheck OK (about 116 variants)

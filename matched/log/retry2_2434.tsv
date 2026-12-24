@@ -1,0 +1,1 @@
+009d82f0	100.0	-	6	/O2 /Oi /Gy	improved from 13.3%: MATCH; chunk header as struct copy, uLeft counter as the for condition, inline check of the RIFF header, volatile read of cSampleLoops (NOTE) (178 variants)

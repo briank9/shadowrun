@@ -1,3 +1,6 @@
+// STATUS: 99.1% only the order of the two reloads of this and pfVal after the loops differs (two pairs)
+// DOES: [Audio] Sets a game parameter (RTPC) to a new value for one game object or for all, and passes it on to every sound property, switch group and layer that depends on it.
+// NOTE: Tn(pBegin) (returns its argument) is a no-code knob that keeps the copy of pBegin before the first compare; not from the original.
 // FUNCTION: 009a4e30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -57,6 +60,9 @@ struct NodeTarget {
     void ApplyCurveModeSwitch(void* pEntry, unsigned long uParamId, unsigned long uRTPCId, float fVal, void* pGameObj, GameObjArray* pExcept);
 };
 
+struct CIt { CurveItem20* p; bool operator!=(const CIt& o) const { return p != o.p; } CIt& operator++() { ++p; return *this; } CurveItem20* operator->() const { return p; } };
+__forceinline CIt MkIt(CurveItem20* q) { CIt i; i.p = q; return i; }
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct RTPCEntry {
     void* pTarget;            // +0x00
     unsigned long uParamId;   // +0x04
@@ -130,11 +136,11 @@ long CAkRTPCMgr::SetRTPCInternal(unsigned long in_RTPCid, float in_Value, void* 
         GameObjArray exceptArray;
         bool bExceptCollected = false;
 
-        for (RTPCEntryNode* pNode = m_listEntries; pNode != 0; pNode = pNode->pNext) {
+        RTPCEntryNode* pNode; for (pNode = m_listEntries; pNode != 0; pNode = pNode->pNext) {
             RTPCEntry* pEntry = &pNode->entry;
             CurveItem20* pBegin = pEntry->pBegin;
             CurveItem20* pEnd = pEntry->pEnd;
-            for (CurveItem20* pCur = pBegin; pCur != pEnd; ++pCur) {
+            for (CurveItem20* pCur = Tn(pBegin); pCur != pEnd; ++pCur) {
                 if (pCur->uRTPCId == in_RTPCid) {
                     void* pEntryObj = pEntry->pGameObj;
                     if (in_GameObj == pEntryObj || in_GameObj == 0 || pEntryObj == 0) {

@@ -1,0 +1,1 @@
+009d0190	54.2	-	8	/O2 /Gy	improved from 8.9%: no /arch, 009cf860 inlined with the six volume ramps by value, setup matches; left: the original spills the products of channels 1, 3 and 5 in the loop (512 variants)

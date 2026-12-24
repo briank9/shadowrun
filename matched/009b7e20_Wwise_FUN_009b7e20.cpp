@@ -1,214 +1,221 @@
+// STATUS: 85.8% same length; left: block that sets res = 3 sits between the two delay calls in the original, two tests read a register instead of memory
+// DOES: [Audio] Finds the next sound of a continuously playing container: walks the list of open containers, asks the last one for its next item and creates the playing instance with its delay and event data, or posts the end event.
+// NOTE: the volatile reads of spList.p are a no-code knob that keeps the repeated null test of the smart pointer; not from the original.
 // FUNCTION: 009b7e20
 // COMPILER: 1310
-// FLAGS: /O2 /Ob2 /Gy
+// FLAGS: /O2 /Gy
 
 typedef unsigned int AkUInt32;
 typedef unsigned char AkUInt8;
 
-extern AkUInt32 g_pool_1106dd8;
-extern void* g_pMgr_195ae30;
+extern AkUInt32 g_pool;            // 0x1106dd8
 
-struct AkPlayParams {
-    AkUInt32 u0;
-    AkUInt32 u4;
-    AkUInt32 u8;
-    AkUInt8 b0c;
-    AkUInt8 b0d;
-};
-
-struct AkHistory {
+struct ContextArray {
     AkUInt32 uCount;
-    AkUInt32 pad[8];
-    AkUInt8 flags[32];
+    AkUInt8 aIndex[32];
+};
+struct ContextHist {
+    ContextArray array;            // +0x00
+    AkUInt8 aIsMulti[32];          // +0x24
+    void RemoveLast() {
+        --array.uCount;
+    }
+    void RemoveSwitches() {
+        while (array.uCount != 0 && !aIsMulti[array.uCount - 1])
+            --array.uCount;
+    }
 };
 
-struct AkStackElem {
-    void* p0;
-    void* p4;
-    int flag;
-    void* pC;
-    void* p10;
-};
-
-struct AkStack {
-    AkUInt32 pad[2];
-    AkStackElem* pBase;
-    AkStackElem* pTop;
-};
-
-struct AkContInfo {
-    AkUInt32 pad[4];
-    AkStack* pStack;
-    AkUInt32 u14;
-};
-
-struct AkPbi {
-    AkUInt32 pad0[2];
-    void* p8;
-    AkUInt32 uC;
-    AkUInt32 pad10[2];
-    AkUInt32 u18[6];
+struct ContinuousPBI;
+struct AkRefObj {
     virtual void v0();
     virtual void v4();
-    virtual void ReleaseVirt();
+    virtual void Release();        // +0x08
+    AkUInt32 pad4[2];
+    AkUInt32 uID;                  // +0x0c
 };
 
-struct AkChildCtx {
-    AkUInt32 pad0[0x2a];
-    AkUInt32 m_a8;
-    void CopyHistory(AkHistory* h);
-    void Set9C(AkUInt32 v);
-    void SetFlagA1(AkUInt32 v);
-    void Set98(AkUInt32 v);
-    void SetOwned(AkUInt32 id, AkUInt32 flag, AkPbi* pbi);
-    void SetOwnerLinked(AkUInt32 id, AkUInt32 flag, AkPbi* pbi);
-    void PairAssign(AkUInt32 v);
+struct ContList;
+struct NextItemSource {
+    int GetMode();                 // 0x9ab930
+    int GetTime();                 // 0x9ac350
+#define V8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
+    V8(a) V8(b) V8(c) V8(d) V8(e) V8(f) V8(g) V8(h) V8(i) V8(j) virtual void k0(); virtual void k1();
+    virtual AkRefObj* GetNextToPlay(void* pGameObj, AkUInt32& rIndex, void*& rInfo, void*& rLoop); // +0x148
+};
+
+struct ContinuousItem {
+    NextItemSource* pCntr;         // +0x00
+    void* pInfo;                   // +0x04
+    void* pLoop;                   // +0x08
+    struct MultiList* pMulti;      // +0x0c
+    void* pMultiArg;               // +0x10
+    void Clear();                  // 0x9a9970
+};
+struct ItemArray {
+    AkUInt32 uReserved;
+    ContinuousItem* pItems;
+    ContinuousItem* pLast;
+    bool IsEmpty() const { return pLast == pItems; }
+    ContinuousItem& Last() { return *(pLast - 1); }
+    void RemoveLast() { (pLast - 1)->Clear(); --pLast; }
+};
+struct ContinuationList {
+    AkUInt32 cRef;
+    ItemArray m_list;              // +0x04
+    void AddRef();                 // 0x9a9980
+    void Release();                // 0x9a9b10
+};
+struct MultiList { ContinuationList* Take(void* arg); };  // 0x9b0fb0
+
+inline bool Ok(void* p) { return p != 0; }
+inline bool Ok2(void* const& p) { return p != 0; }
+struct SmartPtr {
+    ContinuationList* p;
+    ContinuationList* operator->() { return p; }
+    ContinuationList* Get() { return p; }
+    operator ContinuationList*() const { return p; }
+    ContinuationList** Pp() { return &p; }
+    ContinuationList* Vol() const { return *(ContinuationList* const volatile*)&p; }
+    bool Valid() const { return *(volatile AkUInt32*)&p != 0; }
+    void Set(ContinuationList* n) {
+        if (n) n->AddRef();
+        if (p) p->Release();
+        p = n;
+    }
+    void Clear() {
+        if (p) p->Release();
+        p = 0;
+    }
+};
+
+struct TransParams { AkUInt32 v[6]; };
+struct PlayHistory {
+    AkUInt32 uID0;                 // +0x00
+    AkUInt32 uID4;                 // +0x04
+    AkUInt32 u8;                   // +0x08
+    AkUInt8 b0c;                   // +0x0c
+    AkUInt8 b0d;                   // +0x0d
+    SmartPtr spContList;           // +0x10
+    AkUInt32 u14;                  // +0x14
+};
+
+struct EventIds { AkUInt32 v[4]; };
+struct EventParams {
+    EventIds ids;                  // +0x00
+    AkUInt32 u10;                  // +0x10
+    AkUInt32 u14;                  // +0x14
+};
+
+struct PbiParams {
+    AkUInt32 v0;
+    AkUInt32 v4;
+    void* pCtx;                    // +0x08
+    AkUInt32 padC[3];
+    EventParams event;             // +0x18
+    AkUInt32 pad30[2];
+    PbiParams(void* pGameObj);     // 0x990310
+    void* operator new(unsigned int uSize, AkUInt32 pool);
+    void operator delete(void*, AkUInt32) {}
+};
+extern "C" void* __cdecl AkMalloc(AkUInt32 size, AkUInt32 pool);  // 0x9c7590
+inline void* PbiParams::operator new(unsigned int uSize, AkUInt32 pool) { return AkMalloc(uSize, pool); }
+
+struct ChildCtx {
     virtual void v0();
     virtual void v4();
-    virtual void Release();
+    virtual void Release();                                       // +0x08
     virtual void vc();
     virtual void v10();
-    virtual void SetId(AkUInt32 id);
-    virtual void SetDur(AkUInt32 samples, AkUInt32 z1, AkUInt32 z2);
+    virtual void SetId(AkUInt32 id);                              // +0x14
+    virtual void SetDelay(AkUInt32 uSamples, AkUInt32, AkUInt32); // +0x18
+    AkUInt32 pad4[0x29];
+    AkUInt32 m_a8;                                                // +0xa8
+    void CopyHistory(ContextHist* h);                             // 0x9a88a0
+    void Set9C(AkUInt32 v);                                       // 0x9a8940
+    void SetFlagA1(AkUInt32 v);                                   // 0x9a8900
+    void Set98(AkUInt32 v);                                       // 0x9a88e0
+    void SetOwned(AkUInt32 id, AkUInt8 flag, PbiParams* p);      // 0x9a8a40
+    void SetOwnerLinked(AkUInt32 id, AkUInt8 flag, PbiParams* p);// 0x9a8ad0
+    void PairAssign(AkUInt32 v);                                  // 0x9a87f0
 };
+extern "C" ChildCtx* __cdecl CreateCtx(AkUInt32 uType, AkUInt32, SmartPtr* pList);  // 0x9a8d50
 
-extern "C" void __stdcall Ak_EventAllocQueue(
-    AkUInt32 a, AkUInt32 b, AkUInt32 c, AkUInt32 d, AkUInt32 e, AkUInt32 f,
-    AkUInt32 g, AkHistory h, AkUInt32 k, AkUInt32 z);
-extern "C" void* __cdecl Ak_Malloc9c7590(AkUInt32 size, AkUInt32 pool);
-extern "C" AkChildCtx* __cdecl Ak_CreateAux(AkUInt32 type, AkUInt32 zero, AkStack** ppStack);
-extern "C" void __cdecl Ak_RefRelease(void* p);
-extern "C" void __cdecl Ak_RefAddRef(void* p);
-extern "C" void __cdecl Ak_Slot4(void* p);
-extern "C" void* __cdecl Ak_ReleaseItem(void* p, void* arg);
-extern "C" int __cdecl Ak_GetLow4Bits(void* p);
-extern "C" int __cdecl Ak_GetRandVal(void* p);
-extern "C" AkPbi* __cdecl Ak_InitPbi(void* mem, AkUInt32 a6);
-extern "C" void __cdecl Ak_ProcessSound(void* mgr, AkPbi* pbi);
+struct AudioMgr { void Process(PbiParams* p); };                  // 0x990780
+extern AudioMgr* g_pAudioMgr;      // 0x195ae30
 
-struct AkContPbi {
+struct GameObj { char pad[0xd0]; AkUInt32 id; };
+extern "C" void __cdecl PostEvent(AkUInt32 a, AkUInt32 id, EventIds ids, AkUInt32 uKind, ContextArray hist, AkUInt32 u, AkUInt32 z); // 0x98e850
+
+struct ContPbi {
     AkUInt32 pad0[3];
-    AkUInt32 m_0c;
-
-    int PlayNext(
-        void* pNode,
-        AkPlayParams* pParams,
-        AkContInfo* pInfo,
-        AkUInt32* pEvt,
-        AkHistory* pHist,
-        AkUInt32 a6,
-        AkUInt32 a7);
+    AkUInt32 m_0c;                 // +0x0c
+    int PlayNext(GameObj* pGameObj, AkUInt32 unused, PlayHistory* pInfo, EventParams* pEvt, ContextHist* pHist,
+                 AkUInt32 a6, AkUInt32 a7, AkUInt32 a8);
 };
 
-int AkContPbi::PlayNext(
-    void* pNode,
-    AkPlayParams* pParams,
-    AkContInfo* pInfo,
-    AkUInt32* pEvt,
-    AkHistory* pHist,
-    AkUInt32 a6,
-    AkUInt32 a7)
+int ContPbi::PlayNext(GameObj* pGameObj, AkUInt32 unused, PlayHistory* pInfo, EventParams* pEvt, ContextHist* pHist,
+                      AkUInt32 a6, AkUInt32 a7, AkUInt32 a8)
 {
     int res = 2;
-    while (pHist->uCount != 0 && pHist->flags[pHist->uCount - 1] == 0) {
-        pHist->uCount--;
-    }
-
-    AkStack** ppStack = &pInfo->pStack;
-    AkStack* pStack = *ppStack;
-    AkUInt8 outFlag = 0;
-
-    while (pStack->pTop != pStack->pBase) {
-        AkStackElem* e = pStack->pTop - 1;
-        if (e->flag == 0) {
-            typedef AkPbi* (__stdcall *GetNextFn)(void*, AkUInt8*, void*, void*);
-            void* pObj = e->p0;
-            void** vtbl = *(void***)pObj;
-            GetNextFn fn = (GetNextFn)vtbl[0x148 / 4];
-            AkPbi* pNext = fn(pNode, &outFlag, &e->p4, &e->flag);
-            if (!pNext) {
-                pHist->uCount--;
-                while (pHist->uCount != 0 && pHist->flags[pHist->uCount - 1] == 0) {
-                    pHist->uCount--;
-                }
-                Ak_Slot4((*ppStack)->pTop - 1);
-                (*ppStack)->pTop--;
-                pStack = *ppStack;
-                continue;
-            }
-            *((AkUInt8*)pHist + pHist->uCount + 3) = outFlag;
-            AkUInt32 nextId = pNext->uC;
-            pNext->ReleaseVirt();
-            int mode = Ak_GetLow4Bits(e->p0);
-            int durMs = Ak_GetRandVal(e->p0);
-            if (nextId != (AkUInt32)-1) {
-                AkChildCtx* ctx = Ak_CreateAux(0x5011, 0, ppStack);
-                if (ctx) {
-                    ctx->m_a8 = pInfo->u14;
-                    ctx->CopyHistory(pHist);
-                    ctx->SetId(nextId);
-                    void* mem = Ak_Malloc9c7590(0x38, g_pool_1106dd8);
-                    if (mem) {
-                        AkPbi* pbi = Ak_InitPbi(mem, a6);
+    pHist->RemoveSwitches();
+    SmartPtr& spList = pInfo->spContList;
+    AkUInt32 uIndex = 0;
+    ContinuationList* pl = spList.Get(); while (pl->m_list.pLast != pl->m_list.pItems) {
+        ContinuousItem& rItem = *(spList->m_list.pLast - 1);
+        if (rItem.pMulti == 0) {
+            AkRefObj* pNext = rItem.pCntr->GetNextToPlay(pGameObj, uIndex, rItem.pInfo, rItem.pLoop);
+            if (pNext) {
+                pHist->array.aIndex[pHist->array.uCount - 1] = (AkUInt8)uIndex;
+                AkUInt32 nextId = pNext->uID;
+                pNext->Release();
+                int mode = rItem.pCntr->GetMode();
+                int durMs = rItem.pCntr->GetTime();
+                if (nextId != (AkUInt32)-1) {
+                    ChildCtx* ctx = CreateCtx(0x5011, 0, &spList);
+                    if (ctx) {
+                        ctx->m_a8 = pInfo->u14;
+                        ctx->CopyHistory(pHist);
+                        ctx->SetId(nextId);
+                        PbiParams* pbi = new (g_pool) PbiParams(pGameObj);
                         if (pbi) {
-                            ctx->Set9C(a7);
-                            ctx->SetFlagA1(a6);
-                            ctx->Set98(outFlag);
-                            ctx->SetOwned(pParams->u0, pParams->b0c, pbi);
-                            ctx->SetOwnerLinked(pParams->u4, pParams->b0d, pbi);
-                            ctx->PairAssign(pParams->u8);
-                            if (mode == 2) {
-                                AkUInt32 samples = (AkUInt32)(((__int64)durMs * 48000) / 1000);
-                                ctx->SetDur(samples, 0, 0);
-                            } else {
-                                ctx->SetDur(0x400, 0, 0);
-                            }
-                            pbi->p8 = ctx;
-                            pbi->u18[0] = ((AkUInt32*)pInfo)[0];
-                            pbi->u18[1] = ((AkUInt32*)pInfo)[1];
-                            pbi->u18[2] = ((AkUInt32*)pInfo)[2];
-                            pbi->u18[3] = ((AkUInt32*)pInfo)[3];
-                            pbi->u18[4] = ((AkUInt32*)pInfo)[4];
-                            pbi->u18[5] = ((AkUInt32*)pInfo)[5];
-                            Ak_ProcessSound(g_pMgr_195ae30, pbi);
+                            ctx->Set9C(a8);
+                            ctx->SetFlagA1(a7);
+                            ctx->Set98(a6);
+                            ctx->SetOwned(pInfo->uID0, pInfo->b0c, pbi);
+                            ctx->SetOwnerLinked(pInfo->uID4, pInfo->b0d, pbi);
+                            ctx->PairAssign(pInfo->u8);
+                            if (mode == 2)
+                                ctx->SetDelay((AkUInt32)((__int64)durMs * 48000 / 1000), 0, 0);
+                            else
+                                ctx->SetDelay(0x400, 0, 0);
+                            pbi->pCtx = ctx;
+                            pbi->event = *pEvt;
+                            g_pAudioMgr->Process(pbi);
                             res = 1;
                         }
+                        ctx->Release();
                     }
-                    ctx->Release();
                 }
+                break;
             }
-            break;
+            pHist->RemoveLast();
+            pHist->RemoveSwitches();
+            spList->m_list.RemoveLast();
         } else {
-            Ak_Slot4(pStack->pTop - 1);
-            pStack->pTop--;
-            void* nextStack = Ak_ReleaseItem(e->pC, e->p10);
-            if (nextStack) {
-                Ak_RefAddRef(nextStack);
-            }
-            if (*ppStack) {
-                Ak_RefRelease(*ppStack);
-            }
-            *ppStack = (AkStack*)nextStack;
-            if (!nextStack) {
+            pl->m_list.RemoveLast();
+            ContinuationList* pNew = rItem.pMulti->Take(rItem.pMultiArg);
+            spList.Set(pNew);
+            if (!(*(ContinuationList* volatile*)&spList.p)) {
                 res = 3;
                 break;
             }
         }
-        pStack = *ppStack;
+        pl = spList.Get();
+        
     }
 
-    if (*ppStack) {
-        if (res == 1) return 1;
-        if (res != 3) {
-            Ak_RefRelease(*ppStack);
-            *ppStack = 0;
-        }
-    }
-    if (res == 1 || res == 3) {
-        return res;
-    }
-
-    Ak_EventAllocQueue(pEvt[4], *(AkUInt32*)((char*)pNode + 0xd0),
-        pEvt[0], pEvt[1], pEvt[2], pEvt[3], 8, *pHist, m_0c, 0);
+    if (spList.Vol() != 0 && res != 1 && res != 3) spList.Clear();
+    if (res != 1 && res != 3) PostEvent(pEvt->u10, pGameObj->id, pEvt->ids, 8, pHist->array, m_0c, 0);
     return res;
 }
