@@ -1,0 +1,1 @@
+0054d410	100	523	307	/O2 /Gy /EHsc /arch:SSE2	copy *p into a Vec3 first, then subtract; only the x difference goes through a helper; no filler

@@ -1,0 +1,1 @@
+004509b0	93.2	423	132	/O2 /Gy /EHsc /arch:SSE2	open: id/n swapped (ebx/ebp). Save by value, reference or own local, early returns, extra uses of id and 13 flags all give the same code

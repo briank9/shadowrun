@@ -1,0 +1,1 @@
+0066a0a0	92.2	384	280	/O2 /Gy /EHsc /arch:SSE2	open: natural while (now >= start + interval) has the right rows but now/interval/end in other registers (retry2_1199_0066a0a0_c.cpp), scores lower

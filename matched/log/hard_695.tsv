@@ -1,0 +1,1 @@
+0086e480	93.6	556	290	/O2 /Gy /EHsc /arch:SSE2	open: with 64-bit compare written directly only one row is left, a second xor ebx,ebx in the event setup (retry2_1199_0086e480_g.cpp), scores lower because all later bytes move

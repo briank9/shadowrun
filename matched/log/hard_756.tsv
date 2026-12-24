@@ -1,0 +1,1 @@
+008201b0	91.2	303	122	/O2 /Gy /EHsc /arch:SSE2	open: one push edi after the static guard instead of before Lookup

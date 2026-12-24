@@ -1,11 +1,24 @@
-// STATUS: 89.3% (37.5% -> 89.3%)
+// STATUS: MATCH
+// DOES: [Data] Forwards two arguments to one of two tables inside this object, selected by a global flag.
 // FLAGS: /O2 /Gy
-// NOTE: Not matched: lea instead of add for the member address is left. The comparison with _ReadWriteBarrier() in both branches makes no code; it stops cl from hoisting the argument loads.
+extern bool g_flag;
+struct Table { int a, b; };
+struct Wrap {
+    char pad_0[0x78];
+    Table t78;
+    char p1[0x10];
+    Table t90;
+    char p2[0x10];
+    Table ta8;
+    void Assign(Table* t, int a, int b);
+    void Fwd(int a, int b);
+};
+
 // FUNCTION: 00744940
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-extern unsigned char g;
-struct T { int a, b; }; struct T1 { int v; }; enum En { e0 };
-void __stdcall F1(void* s, int a, int b); void __stdcall F2(void* s, int a, int b);
-struct W { char pad[0x78]; char sub[0x100]; void Forward(int a, int b); };
-void W::Forward(int a, int b) { if (g != 0) { F1(sub, a, b); return; } if ((int)(b) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();if ((int)(a) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();F1(sub + 24, a, b); }
+void Wrap::Fwd(int a, int b) {
+    if (g_flag) {
+        Assign(&t78, a, b);
+        return;
+    }
+    Assign(&t90, a, b);
+}
