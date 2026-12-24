@@ -1,0 +1,2 @@
+00764520	100	0	0	/O2 /Gy /EHsc /MD	unchanged: already MATCH
+009892c8	75.8	2844	0	/O1 /Gy	unchanged: C runtime routine (eh_vector_destructor_iterator); real source, only the __finally part is split off as 00989313; no variants

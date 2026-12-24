@@ -1,0 +1,2 @@
+00a1288c	94.1	2588	12	/O1 /Oy- /hotpatch /Gy	unchanged: 12 variants incl. RTM: movzx ecx against mov cx and cmp with 0 stay; code from an SDK library that was probably built with another compiler version
+00a4f0b0	100	1077	3	/O2 /Gy	improved from 13.2%: MATCH; if (stream) { const int n = size; loop; return sent; } return 0 with a real virtual write

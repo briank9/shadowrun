@@ -1,0 +1,2 @@
+00989382	100	253	2	/O1 /Gy /MD	improved from 35.4%: MATCH; pre_cpp_init of the C runtime (crtexe.c): direct calls to atexit and _amsg_exit instead of casts of addresses
+00aadc50	100	209	6	/O2 /Gy /MD	improved from 22.7%: MATCH; load constructor with an hkFinishLoadedObjectFlag struct argument (value 1), the two arrays belong to an inline middle class, placement new with null check

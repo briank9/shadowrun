@@ -1,31 +1,11 @@
-// STATUS: 40.3% Havok TLS free-list pop + refill + MakeObj; branch layout (node in ecx, pool in eax) not reproduced
-extern unsigned g_tlsIndex;
-extern void* g_result;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-void* __stdcall MakeObj1000(unsigned n);
-
-struct Node { Node* next; };
-struct Pool {
-    char p0[0x58];
-    Node* freeHead;
-    unsigned freeCount;
-    Node* Refill(int n);
-};
-
+// STATUS: MATCH
+// DOES: [Havok] Takes a small block from the thread memory (refills its free list when empty) and constructs a global object with 1000 in it; 0 when there is no memory.
+// FLAGS: /O2 /Gy /MD
 // FUNCTION: 00bd96f0
-void GrabNode()
-{
-    Pool* pool = (Pool*)TlsGetValue(g_tlsIndex);
-    Node* n = pool->freeHead;
-    if (n) {
-        pool->freeCount--;
-        pool->freeHead = n->next;
-    } else {
-        n = pool->Refill(4);
-    }
-    if (n) {
-        g_result = MakeObj1000(1000);
-    } else {
-        g_result = 0;
-    }
-}
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_hkThreadMemoryTls; // 0x195b754
+struct hkThreadMemory { char p0[0x58]; void** m_free; int m_count; void* onRowEmpty(int row); // 0xa49b60
+  __forceinline void* allocateRow4() { void** n = m_free; if (n) { m_count--; m_free = (void**)*n; return n; } return onRowEmpty(4); } };
+struct Object { char p[0x10]; Object(int n); static __forceinline void* operator new(unsigned int) throw() { hkThreadMemory& m = *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); return m.allocateRow4(); } }; // 0x609a40
+extern Object* g_object; // 0x198978c
+void __cdecl CreateGlobal() { g_object = new Object(1000); }

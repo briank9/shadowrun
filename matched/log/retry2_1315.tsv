@@ -1,0 +1,2 @@
+004b5ca0	43.8	2683	16	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 16 variants: ror on a stack slot with cl loaded from memory looks like inline assembly; volatile and _rotr always rotate in a register
+0065bc20	100	2334	72	/O2 /Gy	improved from 26.4%: MATCH; novtable base class (abstract) that sets its four fields, size and capacity in a nested struct, list constructor with a node pointer local

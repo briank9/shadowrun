@@ -1,25 +1,8 @@
-// FUNCTION: 0x00a755f0
+// STATUS: MATCH
 // NAME: hkMultiRayConvexAgent::vf06
-// STATUS: PARTIAL
+// DOES: [Havok] hkMultiRayConvexAgent cleanup: gives every used shape key back through the manager and deletes itself.
 // FLAGS: /O2 /Gy
-struct Mgr {
-    void** vtbl;
-    void vf04(unsigned short k, void* p) {
-        ((void (__thiscall*)(Mgr*, unsigned short, void*))vtbl[0x10 / 4])(this, k, p);
-    }
-};
-struct hkMultiRayConvexAgent {
-    virtual ~hkMultiRayConvexAgent();
-    int m4;
-    Mgr* m_mgr;
-    unsigned short* m_keys;
-    int m_numKeys;
-    void vf06(void* p);
-};
-void hkMultiRayConvexAgent::vf06(void* p) {
-    for (int i = 0; i < m_numKeys; ++i) {
-        unsigned short k = m_keys[i];
-        if (k != 0xffff) m_mgr->vf04(k, p);
-    }
-    delete this;
-}
+// FUNCTION: 00a755f0
+struct Mgr { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void release(unsigned short k, void* p); };
+struct Agent { virtual ~Agent(); int m_4; Mgr* m_mgr; unsigned short* m_keys; int m_numKeys; void cleanup(void* p); };
+void Agent::cleanup(void* p) { const int n = m_numKeys; for (int i = 0; i < n; ++i) if (m_keys[i] != 0xffff) m_mgr->release(m_keys[i], p); delete this; }

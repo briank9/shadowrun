@@ -1,33 +1,9 @@
-// STATUS: 30.0% m_10 embedded by value vs pointer; xor cl,cl vs mov byte ptr 0
+// STATUS: MATCH
+// DOES: [Havok] hkConstrainedSystemFilter::isCollisionEnabled (four arguments): asks the other filter at +0x10 when there is one, otherwise true.
 // FLAGS: /O2 /Gy
-
-struct hkBool {
-    unsigned char m_bool;
-    hkBool(bool b) : m_bool(b ? 1 : 0) {}
-};
-
-struct hkSubFilter {
-    virtual hkBool vf00(void* a, void* b, void* c, void* d) = 0;
-};
-
-struct hkInner {
-    char m_pad00[0x10];
-    hkSubFilter* m_10;
-};
-
-struct hkConstrainedSystemFilter {
-    char m_pad00[0x24];
-    hkInner* m_24;
-
-    hkBool vf00(void* a, void* b, void* c, void* d);
-};
-
 // FUNCTION: 00b58690
-hkBool hkConstrainedSystemFilter::vf00(void* a, void* b, void* c, void* d) {
-    if (m_24) {
-        if (!m_24->m_10->vf00(a, b, c, d).m_bool) {
-            return hkBool(false);
-        }
-    }
-    return hkBool(true);
-}
+struct hkBool { unsigned char m_bool; __forceinline hkBool(bool b) { m_bool = b; } };
+struct Filter { virtual hkBool isCollisionEnabled(int a, int b, int c, int d); };
+struct Owner { char pad[0x10]; Filter filter; };
+struct hkConstrainedSystemFilter { char pad[0x24]; Owner* m_owner; hkBool isCollisionEnabled(int a, int b, int c, int d); };
+hkBool hkConstrainedSystemFilter::isCollisionEnabled(int a, int b, int c, int d) { return (m_owner == 0) || m_owner->filter.isCollisionEnabled(a, b, c, d).m_bool; }

@@ -1,0 +1,3 @@
+00b58690	100	903	3	/O2 /Gy	improved from 30.0%: MATCH; same form as 00b58640: return (p == 0) || p->filter.isCollisionEnabled(..), the filter is a member by value at +0x10
+0044a230	100	795	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 39.4%: MATCH; real std::vector<string handle>::clear (erase with _Copy_opt and _Destroy_range, three empty tag arguments)
+0044f480	100	1439	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 40.8%: MATCH; real std::vector::clear; elements of 0x150 bytes with a string member need an inline destructor, else erase is not inlined into clear

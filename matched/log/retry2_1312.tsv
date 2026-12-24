@@ -1,0 +1,1 @@
+007c01c0	100	838	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 28.2%: MATCH; real std::vector<string handle>::clear, same source as 0044a230

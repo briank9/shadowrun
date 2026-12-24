@@ -1,40 +1,12 @@
-// STATUS: 26.4% (improved from 25.0%; 4 variants: v1=26.4% v2=15.8% v3=11.5% v4=26.4%)
-extern void* g_0065bc20;
-struct RNode {
-    int n0;
-    int n4;
-    struct RHead* n8;
-};
-struct RHead {
-    int h0;
-    RNode* first;
-    int h8;
-    RNode node;
-    int h18;
-    RHead() : h8(0), first(&node), h18(0) { node.n4 = 0; node.n8 = this; }
-};
-struct Base {
-    void* g4;
-    int a8;
-    int z0c;
-    unsigned char b10;
-    char p11[7];
-    Base(int a, unsigned char b) {
-        g4 = g_0065bc20;
-        b10 = b;
-        a8 = a;
-    }
-};
-struct LC : Base {
-    int z18;
-    int c1c;
-    RHead ring;
-    virtual void v0();
-    LC(int a, unsigned char b);
-};
+// STATUS: MATCH
+// DOES: [Game] Constructor of an object with a value, a flag, an empty array and an empty circular list at +0x20.
+// FLAGS: /O2 /Gy
 // FUNCTION: 0065bc20
-LC::LC(int a, unsigned char b) : Base(a, b) {
-    z0c = 0;
-    z18 = 0;
-    c1c = (int)0x80000000;
-}
+extern int g_default; // 0x153dcc0
+struct Node { int m_0; Node* m_4; void* m_8; };
+struct List { int m_0; Node* m_4; int m_8; Node m_c; int m_18; __forceinline List() { Node* n = &m_c; m_8 = 0; m_4 = n; n->m_4 = 0; n->m_8 = this; m_18 = 0; } };
+struct Arr { int m_0, m_4, m_size; unsigned int m_cap; __forceinline Arr() : m_size(0), m_cap(0x80000000) {} };
+struct A2 { int m_size; unsigned m_cap; __forceinline A2() : m_size(0), m_cap(0x80000000) {} };
+struct __declspec(novtable) Mid { int m_4; int m_8; int m_c; bool m_10; __forceinline Mid(int a, bool b) : m_4(g_default), m_8(a), m_c(0), m_10(b) {} virtual ~Mid(); };
+struct Obj : Mid { int m_14; A2 m_a; List m_20; Obj(int a, bool b); virtual ~Obj(); };
+Obj::Obj(int a, bool b) : Mid(a, b) { }

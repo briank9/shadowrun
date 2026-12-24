@@ -1,0 +1,2 @@
+00ab0d80	100	753	22	/O2 /Gy	improved from 34.7%: MATCH; member struct keeps only its first field in its own constructor, the arrays lie outside it, then the init call on the member
+00abec00	100	193	6	/O2 /Gy /MD	improved from 24.0%: MATCH; load constructor with an hkFinishLoadedObjectFlag struct argument (value 1), the two arrays belong to an inline middle class, placement new with null check

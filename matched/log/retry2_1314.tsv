@@ -1,0 +1,2 @@
+00ab5ff0	100	1332	26	/O2 /Gy	improved from 71.8%: MATCH; three inline base constructors; the type is an hkEnum<MotorType, signed char> class, so the first store of 0 is not removed as dead
+00b59e30	100	925	4	/O2 /Gy	improved from 56.8%: MATCH; not the twin of 00ac3ef0: removeAt moves the last element into the gap (size--, d[i] = d[size])

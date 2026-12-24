@@ -1,0 +1,2 @@
+00456030	100	1499	19	/O2 /Gy	improved from 4.3%: MATCH; the function returns *this (operator= style), that keeps this in eax; body as direct member access, not an inline push_back
+004bcc20	100	1515	36	/O2 /Gy	improved from 8.6%: MATCH; volatile word at +0x1c read through an inline getter, result int, equal case first

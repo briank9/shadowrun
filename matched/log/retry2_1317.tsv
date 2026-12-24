@@ -1,0 +1,1 @@
+00bd96f0	100	415	6	/O2 /Gy /MD	improved from 40.3%: MATCH; g = new Object(1000) with a class operator new throw() that pops the thread memory row inline; the constructor takes the block in ecx
