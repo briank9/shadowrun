@@ -1,12 +1,14 @@
+// STATUS: MATCH (RTM compiler; the three flags are hkBool with operator=(bool))
+// COMPILER: RTM
 // FUNCTION: 00a912f0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
-// 00a912f0  hkCollisionDispatcher::ctor_dtor
 // SIZE: 250
 
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = (char)b; } hkBool& operator=(bool e) { m_bool = (char)e; return *this; } operator bool() const { return m_bool != 0; } };
 struct hkReferencedObject {
     hkUint16 m_memSizeAndFlags; // +4
     hkUint16 m_referenceCount;  // +6
@@ -29,48 +31,39 @@ struct hkArray {
     hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 };
 
-#pragma pack(push, 1)
-struct Entry20 {
-    char pad[0x12];
-    hkUint8 m_a; // +0x12
-    hkUint8 m_b; // +0x13
-    Entry20() : m_a(0), m_b(0) {}
-}; // sizeof = 0x14
-
-struct Entry64 {
-    char pad[0x2a];
-    hkUint32 m_0; // +0x2a (-0x15 from +0x3f)
-    hkUint32 m_1; // +0x2e
-    hkUint32 m_2; // +0x32
-    hkUint32 m_3; // +0x36
-    char pad2[0x04];
-    hkUint8 m_a;  // +0x3e
-    hkUint8 m_b;  // +0x3f
-    Entry64() { m_a = 0; m_b = 0; m_0 = 0; m_1 = 0; m_2 = 0; m_3 = 0; }
-}; // sizeof = 0x40
-#pragma pack(pop)
-
+struct AgentFuncs {
+    void* m_createFunc; void* m_getPenetrationsFunc; void* m_getClosestPointFunc; void* m_linearCastFunc;
+    bool m_isFlipped;      // +0x10
+    bool m_isPredictive;   // +0x11
+    AgentFuncs() : m_isFlipped(false), m_isPredictive(false) {}
+};
+struct Agent3Funcs {
+    void* m_funcs[8];
+    int m_reuse[4];        // +0x20
+    int m_30;
+    bool m_isPredictive;   // +0x34
+    bool m_symmetric;      // +0x35
+    char pad36[0xa];
+    Agent3Funcs() : m_isPredictive(false), m_symmetric(false) { m_reuse[0] = 0; m_reuse[1] = 0; m_reuse[2] = 0; m_reuse[3] = 0; }
+};
 struct hkCollisionDispatcher : hkReferencedObject {
-    void* m_8;                          // 0x08
-    hkReferencedObject* m_matrix[8][8]; // 0x0c .. 0x10c
+    void* m_defaultCollisionAgent;            // 0x08
+    hkReferencedObject* m_contactMgrFactory[8][8];       // 0x0c
     char pad10c[0x04];
-    hkUint32 m_bits[32];                // 0x110 .. 0x190
-    char pad190[0x802];
-    Entry20 m_entries20[1024];            // 0x992 .. 0xe92
-    char pade92[0x02];
-    hkUint32 m_e94;                     // 0xe94
-    char pade98[0x7f6];
-    Entry64 m_entries64[16];            // 0x168e .. 0x1a8e
-    char pad1a8e[0x252];
-    hkUint8 m_1ce0;                     // 0x1ce0
-    hkUint8 m_1ce1;                     // 0x1ce1
-    hkUint8 m_1ce2;                     // 0x1ce2
-    char pad1ce3[0x01];
-    hkArray m_arr;                      // 0x1ce4 .. 0x1cf0
-    hkUint32 m_1cf0;                    // 0x1cf0
-    hkUint32 m_1cf4;                    // 0x1cf4
-    hkUint32 m_1cf8;                    // 0x1cf8
-    hkUint32 m_1cfc;                    // 0x1cfc
+    hkUint32 m_bits[32];                      // 0x110
+    int m_numAgent2Types;                     // 0x190
+    char m_agent2Types[2][32][32];            // 0x194
+    AgentFuncs m_agent2Func[64];              // 0x994
+    hkUint32 m_numAgent3Types;                // 0xe94
+    char pade98[0x1698 - 0xe98];
+    Agent3Funcs m_agent3Func[16];             // 0x1698
+    char pad1a98[0x1ce0 - 0x1a98];
+    hkBool m_1ce0, m_1ce1, m_1ce2;
+    hkArray m_arr;                            // 0x1ce4
+    void* m_debugAgent2Table;                 // 0x1cf0
+    void* m_debugAgent2TablePred;
+    void* m_debugAgent3Table;
+    void* m_debugAgent3TablePred;
 
     void init();
 
@@ -78,26 +71,12 @@ struct hkCollisionDispatcher : hkReferencedObject {
 };
 
 hkCollisionDispatcher::hkCollisionDispatcher(void* a, hkReferencedObject* b)
-    : m_8(a)
+    : m_defaultCollisionAgent(a)
 {
-    m_1cf0 = 0;
-    m_1cf4 = 0;
-    m_1cf8 = 0;
-    m_1cfc = 0;
-    m_1ce0 = 0;
-    m_1ce2 = 1;
-    m_e94 = 0;
-    for (int i = 0; i < 8; i++) {
-        for (int j = 0; j < 8; j++) {
-            m_matrix[i][j] = b;
-            if (b) {
-                b->addReference();
-            }
-        }
-    }
-    for (int i = 0; i < 32; i++) {
-        m_bits[i] = 1 << i;
-    }
+    m_debugAgent2Table = 0; m_debugAgent2TablePred = 0; m_debugAgent3Table = 0; m_debugAgent3TablePred = 0;
+    m_1ce0 = false; m_1ce2 = true; m_numAgent3Types = 0;
+    for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) { m_contactMgrFactory[i][j] = b; if (b) b->addReference(); }
+    for (int k = 0; k < 32; k++) m_bits[k] = 1 << k;
     init();
-    m_1ce1 = 0;
+    m_1ce1 = false;
 }

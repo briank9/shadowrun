@@ -1,0 +1,1 @@
+00acbd90	11.1	10	0	/O2 /Gy /EHsc /QIfist	unchanged: Havok hkToIntFast is inline asm in the stock header (fld r; fistp i), /QIfist gives an 8-byte fistp; not allowed by the no-asm rule

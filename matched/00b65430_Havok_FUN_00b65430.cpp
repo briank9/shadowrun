@@ -1,14 +1,13 @@
-// STATUS: 82.7% hkConstraintUtils::convertToPowered; per-case tails cross-jumped by cl; only scratch regs differ (enableMotors push eax/edx vs ecx, case-2 TLS ecx vs edx); variant retry2_2085_s19.cpp is 73.1% bytes but 98.8% insn (1 reg)
+// STATUS: MATCH (hkConstraintUtils::convertToPowered; each case sets the name itself, so cl joins the two tails without any knob)
+// DOES: [Physics] Makes a motor-driven copy of a limited hinge or ragdoll constraint between the same two bodies; reports an error for any other type.
 // FLAGS: /O2 /Gy /GS-
 // Havok 4.5 hkConstraintUtils::convertToPowered (.\physics\hkutilities\constraint\hkConstraintUtils.cpp).
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 
 struct hkThreadMemory {
     void* allocateChunk(int nbytes, int cls);           // 0xa49c70
     static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
-    static hkThreadMemory& getInstanceJ() { return *(hkThreadMemory*)TlsGetValue(J_(g_hkThreadMemoryTls)); }
 };
 
 struct hkStreamWriter;
@@ -66,12 +65,6 @@ struct hkpLimitedHingeAtoms : hkpConstraintAtoms {
     char pad2[0xd0 - 0xc];
 };
 struct hkpLimitedHingeConstraintData : hkpConstraintData {
-    static void* operator new(unsigned int nbytes)
-    {
-        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::/*H*/getInstance().allocateChunk(nbytes, 0x2a);
-        b->m_memSizeAndFlags = (unsigned short)nbytes;
-        return b;
-    }
     int m_pad0c;
     hkpLimitedHingeAtoms m_atoms;                      // +0x10
     hkpLimitedHingeConstraintData();                   // 0xabaac0
@@ -84,12 +77,6 @@ struct hkpRagdollAtoms : hkpConstraintAtoms {
     char pad2[0x130 - 0xc];
 };
 struct hkpRagdollConstraintData : hkpConstraintData {
-    static void* operator new(unsigned int nbytes)
-    {
-        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::/*R*/getInstanceJ().allocateChunk(nbytes, 0x2a);
-        b->m_memSizeAndFlags = (unsigned short)nbytes;
-        return b;
-    }
     int m_pad0c;
     hkpRagdollAtoms m_atoms;                           // +0x10
     hkpRagdollConstraintData();                        // 0xae33d0
@@ -100,12 +87,6 @@ struct hkpRagdollConstraintData : hkpConstraintData {
 };
 
 struct hkpConstraintInstance : hkReferencedObject {
-    static void* operator new(unsigned int nbytes)
-    {
-        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::/*I*/getInstanceJ().allocateChunk(nbytes, 0x2a);
-        b->m_memSizeAndFlags = (unsigned short)nbytes;
-        return b;
-    }
     enum ConstraintPriority { PRIORITY_INVALID, PRIORITY_PSI, PRIORITY_SIMPLIFIED_TOI_UNUSED, PRIORITY_TOI };
     int m_owner;                                       // +0x08
     hkpConstraintData* m_data;                         // +0x0c
@@ -144,10 +125,11 @@ hkpConstraintInstance* hkConstraintUtils::convertToPowered(const hkpConstraintIn
         hkpLimitedHingeConstraintData* oldData = static_cast<hkpLimitedHingeConstraintData*>(constraintData);
         hkpLimitedHingeConstraintData* newData = new hkpLimitedHingeConstraintData();
         newData->m_atoms = oldData->m_atoms;
-        newData->setMotor(J_(constraintMotor));
+        newData->setMotor(constraintMotor);
         newData->setMotorActive(0, enableMotors);
         newConstraint = new hkpConstraintInstance(entityA, entityB, newData, originalConstraint->getPriority());
         newData->removeReference();
+        newConstraint->setName(originalConstraint->getName());
         break;
     }
     case 7:
@@ -159,8 +141,9 @@ hkpConstraintInstance* hkConstraintUtils::convertToPowered(const hkpConstraintIn
         newData->setConeMotor(constraintMotor);
         newData->setPlaneMotor(constraintMotor);
         newData->setMotorsActive(0, enableMotors);
-        newConstraint = new hkpConstraintInstance(entityA, J_(entityB), J_(newData), originalConstraint->getPriority());
+        newConstraint = new hkpConstraintInstance(entityA, entityB, newData, originalConstraint->getPriority());
         newData->removeReference();
+        newConstraint->setName(originalConstraint->getName());
         break;
     }
     default:
@@ -180,7 +163,5 @@ hkpConstraintInstance* hkConstraintUtils::convertToPowered(const hkpConstraintIn
         return 0;
     }
     }
-    newConstraint->setName(originalConstraint->getName());
     return newConstraint;
 }
-// DOES: [Physics] Makes a motor-driven copy of a limited hinge or ragdoll constraint between the same two bodies; reports an error for any other type.
