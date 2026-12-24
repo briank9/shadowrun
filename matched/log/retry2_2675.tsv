@@ -1,0 +1,1 @@
+006a60f0	97.0	-	14	/O2 /Gy /EHsc /arch:SSE2	improved from 13.0%: inlined handle lookup plus the 3x4 matrix product of twin 006a7140, _ReadWriteBarrier knob (NOTE); left: push edi placed five instructions early, load order in product row 0 column 1 (989 variants)

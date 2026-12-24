@@ -1,0 +1,1 @@
+0077f3f0	87.1	-	9	/O2 /Gy /EHsc /arch:SSE2	improved from 24.7%: same length and blocks, volatile self knob (NOTE); left: spill slot order, vtable of Query loaded before the three zero stores in the original, one add/lea order (526 variants)

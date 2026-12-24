@@ -1,5 +1,6 @@
-// STATUS: 65.3% only the Array<V4> copy loop differs (dest addr lea edi+ecx; add [esi] vs mov/add/add, and add ecx scheduled later); rest is a 1-byte shift
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Data] Copies one record onto another: its header, colour, and its lists of shared strings, vectors and handles.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -82,7 +83,8 @@ template<class T> struct Array {
     void Grow(int i) { if (i >= capacity) Resize(i + 1); }
     void SetSize(int n) { Resize(n); }
 };
-struct __declspec(align(16)) V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+struct Float1 { float f; Float1& operator=(const Float1& o) { f = o.f; return *this; } };
+struct __declspec(align(16)) V4 { Float1 x, y, z, w; };
 struct H { unsigned h; H(); };
 struct S {
     int p0, p1, p2, p3;

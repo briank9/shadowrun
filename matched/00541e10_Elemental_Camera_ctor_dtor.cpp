@@ -1,4 +1,5 @@
-// STATUS: 82.0% only the Elem96 copy loop differs: original loads data into esi first (mov esi,[data]; add esi,edi; add esi,eax), ours lea+add mem
+// STATUS: MATCH
+// DOES: [Rendering] Creates a camera: starts from the group base, registers its view data with the renderer, and sets up an array of six 4-float vectors and an array of one 96-byte element.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -14,12 +15,7 @@ struct Struct64 {
 struct Elem96 {
     Struct64 a;
     float f[8];
-    Elem96& operator=(const Elem96& o) {
-        a = o.a;
-        f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = o.f[3];
-        f[4] = o.f[4]; f[5] = o.f[5]; f[6] = o.f[6]; f[7] = o.f[7];
-        return *this;
-    }
+    Elem96& operator=(const Elem96& o) { a = o.a; for (int i = 0; i < 8; i++) f[i] = o.f[i]; return *this; }
 };
 struct Vec4 {
     float x, y, z, w;

@@ -1,0 +1,1 @@
+0074e2c0	100	3000	771	default	improved from 38.7%: MATCH; ids are small classes whose Valid() tests v >= 0 && v < 4 on an unsigned (also as the loop condition), one shared Tag one(1) for two arguments, the flag index comes through a getter, and hkBool style int to char to int conversion. Seconds estimated, compiles counted

@@ -1,11 +1,8 @@
-// STATUS: 13.0% (from twin 006a7140)
+// STATUS: 97.0% (push edi placed five instructions early; load order of one product of row 0, column 1)
+// NOTE: _ReadWriteBarrier() in Resolve is a no-code knob: it keeps the reload of the handle after the load of the table entry.
 struct Matrix {
-    float m[4][2];
+    float m[4][3];
     __forceinline const float* operator[](int row) const { return m[row]; }
-};
-
-struct TransformProvider {
-    const Matrix& Current(); // 00518210
 };
 
 struct Target {
@@ -18,38 +15,53 @@ struct Target {
     virtual void SetTransform(const Matrix&); // vtable +0x58
 };
 
+extern "C" void _ReadWriteBarrier();
+extern "C" void _ReadBarrier();
+#pragma intrinsic(_ReadWriteBarrier, _ReadBarrier)
+struct Obj { char pad[0x90]; Matrix transform; };
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+__forceinline Obj* Resolve(const unsigned& h) {
+  HandleEntry* q = &g_HandleTable[h & 0xffff]; Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  _ReadWriteBarrier(); unsigned hh = h; e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag; unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct Source { char pad[0x60]; unsigned h; __forceinline Obj* Get() const { return Resolve(h); } };
+__forceinline const Matrix& Tr(const Obj* o) { return o->transform; }
+
 namespace PixelStorm {
 struct Event {
     char pad[0x90];
     Matrix transform;
-    void vf50(TransformProvider* source, Target* target, Target*);
+    void vf50(Target* target, Source* source);
 };
 
-// Compose the event transform with the current transform, one column at a time.
+// Compose the event transform with the transform of the source object, one column at a time.
 // FUNCTION: 006a60f0
-void Event::vf50(TransformProvider* source, Target* target, Target*)
+void Event::vf50(Target* target, Source* source)
 {
-    const Matrix& current = source->Current();
+    Obj* o = Resolve(source->h);
+    const Matrix& current = o->transform;
     const Matrix& a = transform;
     const Matrix& b = current;
-
     __declspec(align(16)) Matrix product;
 
     product.m[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
     product.m[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
-    product.m[2][0] = a[2][0] * b[0][0] + a[1][1] * b[1][0] + a[2][2] * b[1][0];
-    product.m[3][0] = a[3][0] * b[0][0] + a[1][1] * b[1][0] + a[3][2] * b[2][0] + b.m[3][0];
-
+    product.m[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    product.m[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b.m[3][0];
     product.m[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
     product.m[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
     product.m[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
     product.m[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + b.m[3][1];
-
     product.m[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
     product.m[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
     product.m[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
     product.m[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.m[3][2];
-
     target->SetTransform(product);
 }
 }
