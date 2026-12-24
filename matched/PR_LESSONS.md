@@ -4,6 +4,26 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2705: Match 1 function, improve 7 (14 hard batches)
+
+- 006c8420, 007ad770: which name is read matters, a Vec3 copy or its source. In 006c8420 the copy feeds the ray and the subtraction reads the source; that alone gave 40.6 -> 80.8.
+- 00771390: a squared distance used in two tests is written out both times; naming the difference once changes the operand order.
+- 00865100: take the difference before copying the line point, make the Vec3 operators free functions with by-value operands, and inline the lookup helper: exact frame and length.
+- 00671430: read a field once at the start and keep it; one use more or less of that local decides whether `this` or the local gets ebx.
+- 00bd7c50: `if (!a) a = &local;` on the parameter itself, not a second pointer, fixes the edi/ebp roles.
+- 0074b650 (open): the order of plain field stores in a loop decides which constant (0 or 1) gets ebx for the whole function.
+- 0066a800 (open): `GetCS()->Enter()` directly in the log macro, without a local, removes about 40 wrong rows and lets cl merge equal Stop calls.
+- 00489700 (open): a flag word read in one statement and masked in the next gives `mov` plus `and`; one statement becomes movzx.
+
+## PR 2704: Match 2 Havok functions (11 hard batches)
+
+- 00beee20: cl drops a `test` when the `and` before it already set the flags; a block boundary that emits no code keeps it.
+- 00b194f0: writing the last nested branches as one `||` condition gives separate copies of the code instead of hoisted loads.
+- 00b26970 (open): 16-byte hk3AxisSweep nodes with the bits tested in the order 1, 2, 4, 8 leave 19 wrong rows instead of 75, at a slightly lower byte score.
+- 00ad9c60 (open): computing the maximum into a local, adding the two result sums, then storing the maximum gives nearly the original merge order.
+- 00ae4580 (open): taking each box difference through one shared float local gives the original `fstp`/`fld` reload pairs.
+- 00a67d20 (open): the original pads only the plain loop, not the unrolled ones.
+
 ## PR 2703: Match 4 functions (8 hard batches)
 
 - 00457330: what looked like link-time frame packing is a `static` function. With a caller in the same file cl loads the hidden return pointer into ebp at entry. Worth trying on other functions marked "likely LTCG". Copying the handle value into a local first (`int id = *h; WString name(Obj_GetName(id));`) puts the object into the dead argument slot.
