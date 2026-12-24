@@ -1,4 +1,4 @@
-// STATUS: 30.5% algorithm right (edge flood fill, hkInplaceArray<Edge*,1024> stack); callee-saved reg assignment (ebp=edges,ebx=top) and size-in-eax scheduling differ
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // Havok: flood-fill (mark) every half-edge face reachable through twins, using an hkInplaceArray<Edge*,1024> stack.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -24,6 +24,7 @@ template <typename T, int N> struct hkInplaceArray {
   __forceinline ~hkInplaceArray() {
     if ((m_capacityAndFlags & 0x80000000) == 0) hkDeallocateChunk<T>(m_data, getCapacity(), 0x15);
   }
+  __forceinline T pop() { T t = m_data[m_size - 1]; m_size--; return t; }
   void pushBack(const T& t) {
     if (m_size == getCapacity()) hkArrayUtil_reserveMore(this, sizeof(T));
     m_data[m_size++] = t;
@@ -35,6 +36,7 @@ void EdgeArr::Flood(Edge* start)
 {
   Edge* const base = edges;
   hkInplaceArray<Edge*, 1024> stack;
+
   stack.pushBack(start);
   do {
     Edge* top = stack.m_data[stack.m_size - 1]; stack.m_size--;
@@ -43,12 +45,6 @@ void EdgeArr::Flood(Edge* start)
       e = &base[e->next];
       e->mark = 1;
     } while (e != top);
-    Edge* it = top;
-    do {
-      unsigned n = it->next;
-      Edge* twin = &base[base[n].twin];
-      if (twin->mark == 0) stack.pushBack(twin);
-      it = &base[n];
-    } while (it != top);
+    Edge* it = top; do { it = &base[it->next]; Edge* twin = &base[it->twin]; if (twin->mark == 0) stack.pushBack(twin); } while (it != top);
   } while (stack.m_size != 0);
 }

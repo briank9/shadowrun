@@ -1,0 +1,2 @@
+00ad4dc0	100.0	352	73	/O2 /Gy /EHs-c-	improved from 61.9%: MATCH. tail callee 00bf06c0 takes four arguments with hkBool by value; f58 copied from f4c; constcheck and refcheck OK
+00b177c0	100.0	132	18	/O2 /Gy /EHsc /arch:SSE2	improved from 98.8%: MATCH. named reference to the header struct; constcheck and refcheck OK

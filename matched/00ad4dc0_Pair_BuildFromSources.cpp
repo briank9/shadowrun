@@ -1,5 +1,5 @@
-// STATUS: 61.9% partial (reconstructed real body: offsets +0x30..+0x58, kind==0x16 branch)
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
 struct Body {
     char pad0[0x64];
     unsigned int off64;
@@ -31,8 +31,9 @@ struct Out {
     unsigned int f54;
     int f58;
 };
-extern "C" void __cdecl Tail_bf06c0(Node* n, Out* o, unsigned char flag);
-extern "C" void __cdecl Call_be6010(Node* n, unsigned int k, Out* o, int a4);
+struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = b; } };
+extern "C" void __cdecl Tail_bf06c0(Node* n, Out* o, hkBool flag, int a4);
+extern "C" void __cdecl Call_be6010(Node* n, int k, Out* o, int a4);
 // FUNCTION: 00ad4dc0
 void __cdecl Havok_FUN_00ad4dc0(Src* src, Out* out, int base, int a4) {
     Body* b1 = src->b1;
@@ -42,14 +43,14 @@ void __cdecl Havok_FUN_00ad4dc0(Src* src, Out* out, int base, int a4) {
     out->f38 = &b1->offB0;
     out->f3c = &b2->offB0;
     out->f48 = src->f0;
-    out->f4c = src->f1c;
+    int f1c = src->f1c; out->f4c = f1c;
     out->f50 = (unsigned short)(b1->off64 >> 7);
     out->f54 = (unsigned short)(b2->off64 >> 7);
-    out->f58 = src->f1c;
+    out->f58 = out->f4c;
     unsigned short k = src->f10;
     Node* n = src->node;
     if (n->kind == 0x16) {
-        Tail_bf06c0(n, out, 1);
+        Tail_bf06c0(n, out, hkBool(true), a4);
     } else {
         Call_be6010(n, k, out, a4);
     }

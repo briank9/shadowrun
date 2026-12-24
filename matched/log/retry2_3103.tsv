@@ -1,0 +1,2 @@
+00a73350	100.0	860	200	/O2 /Gy /EHsc /arch:SSE2	improved from 90.3%: MATCH. plain a4 in the case 1 and case 2 constructor calls instead of the volatile read; constcheck and refcheck OK
+00b50340	100.0	72	3	/O2 /Gy /EHs-c-	improved from 0%: MATCH. new file; hkDefaultBuiltinTypeRegistry constructor, three registries made with inline operator new and constructors; constcheck and refcheck OK

@@ -1,37 +1,60 @@
-// STATUS: 47.6% (improved from 17.2% placeholder; __cdecl AC75_Grow + Havok flags)
-// FUNCTION: 00ac7530
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct AC75_Pair { char* a; char* b; };
-struct AC75_Array { AC75_Pair* m_data; int m_size; unsigned int m_cap; };
-extern "C" void __cdecl AC75_Grow(AC75_Array* arr, int elemSize);
-struct AC75_Sim { char pad00[0x74]; unsigned char m_74; char pad75[0x43]; AC75_Array m_pending; };
-struct MtEntityEntityBroadPhaseListener {
-    char pad00[0x08]; AC75_Sim* m_sim;
-    void __thiscall vf03(AC75_Pair* pair);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };  // 0xa4dc60
+inline void* operator new(unsigned int, void* p) { return p; }
+template <class T> struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    __forceinline void pushBack(const T& t) {
+        if (m_size == (m_capacityAndFlags & 0x3fffffff)) hkArrayUtil::_reserveMore(this, sizeof(T));
+        m_data[m_size] = t;
+        m_size++;
+    }
 };
-extern "C" int __cdecl hk_00b17720(char* a, char* b);
-extern "C" void __cdecl Physics_CheckPairFilter(int agent);
-void __thiscall MtEntityEntityBroadPhaseListener::vf03(AC75_Pair* pair) {
-    AC75_Sim* sim = m_sim;
-    char* a = pair->a + *(signed char*)(pair->a + 5);
-    char* b = pair->b + *(signed char*)(pair->b + 5);
-    char* ea = a + *(signed char*)(a + 0x10);
-    char* eb = b + *(signed char*)(b + 0x10);
-    if (sim->m_74 != 0 &&
-        *(unsigned char*)(ea + 0xa8) != 7 &&
-        *(unsigned char*)(eb + 0xa8) != 7 &&
-        *(int*)(ea + 0x90) != *(int*)(eb + 0x90)) {
-        AC75_Array* pend = &sim->m_pending;
-        if (pend->m_size == (int)(pend->m_cap & 0x3fffffff)) {
-            AC75_Grow(pend, 8);
-        }
-        int sz = pend->m_size;
-        AC75_Pair* data = pend->m_data;
-        data[sz].a = pair->a;
-        data[sz].b = pair->b;
-        pend->m_size = sz + 1;
+struct hkEntity {
+    char pad0[0x90];
+    void* m_simulationIsland;             // +0x90
+    char pad94[0x14];
+    unsigned char m_motionType;           // +0xa8
+};
+struct hkCollidable {
+    char pad0[0x10];
+    signed char m_ownerOffset;            // +0x10
+    __forceinline hkEntity* getOwner() const { return (hkEntity*)((char*)this + m_ownerOffset); }
+};
+struct hkTypedBroadPhaseHandle {
+    int m_id;
+    signed char m_type;
+    signed char m_ownerOffset;            // +0x05
+    __forceinline hkCollidable* getOwner() const { return (hkCollidable*)((char*)this + m_ownerOffset); }
+};
+struct hkTypedBroadPhaseHandlePair { hkTypedBroadPhaseHandle* m_a; hkTypedBroadPhaseHandle* m_b; };
+struct hkAgentNnEntry;
+hkAgentNnEntry* hkAgentNnMachine_FindAgent(hkCollidable* a, hkCollidable* b);   // 0xb17720
+void removeAgent(hkAgentNnEntry* entry);                                        // 0xad1df0
+struct hkMultiThreadedSimulation {
+    char pad0[0x74];
+    bool m_crossIslandPairsCollectingActive;   // +0x74
+    char pad75[0x43];
+    hkArray<hkTypedBroadPhaseHandlePair> m_pairs;  // +0xb8
+};
+struct MtEntityEntityBroadPhaseListener {
+    void* m_vptr;
+    void* m_world;
+    hkMultiThreadedSimulation* m_simulation;
+    void removeCollisionPair(hkTypedBroadPhaseHandlePair& pair);
+};
+// FUNCTION: 00ac7530
+void MtEntityEntityBroadPhaseListener::removeCollisionPair(hkTypedBroadPhaseHandlePair& pair) {
+    hkCollidable* collA = pair.m_a->getOwner();
+    hkCollidable* collB = pair.m_b->getOwner();
+    hkEntity* entityA = collA->getOwner();
+    hkEntity* entityB = collB->getOwner();
+
+    if (m_simulation->m_crossIslandPairsCollectingActive && entityA->m_motionType != 7 && entityB->m_motionType != 7 && entityA->m_simulationIsland != entityB->m_simulationIsland) {
+        m_simulation->m_pairs.pushBack(pair);
         return;
     }
-    int agent = hk_00b17720(a, b);
-    if (agent != 0) Physics_CheckPairFilter(agent);
+    hkAgentNnEntry* entry = hkAgentNnMachine_FindAgent(collA, collB); if (entry) { removeAgent(entry); }
 }

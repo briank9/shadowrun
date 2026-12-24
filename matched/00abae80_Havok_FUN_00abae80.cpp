@@ -1,51 +1,65 @@
-// STATUS: 35.6% 187/191B, ctor store order of identity Mat3s differs
-// FLAGS: /O2 /Gy /EHsc /GS-
-extern "C" float g_c1;
-extern "C" float g_c2;
-struct Vec4 {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkVector4 {
     float x, y, z, w;
-    void setZero() { x = y = z = w = 0.0f; }
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
 };
-struct Mat3 {
-    Vec4 c0, c1, c2;
-    void setIdentity() {
-        c0.setZero(); c1.setZero(); c2.setZero();
-        c0.x = 1.0f; c1.y = 1.0f; c2.z = 1.0f;
+struct hkRotation {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline void setIdentity() {
+        m_col0.setZero4();
+        m_col1.setZero4();
+        m_col2.setZero4();
+        m_col0(0) = 1.0f;
+        m_col1(1) = 1.0f;
+        m_col2(2) = 1.0f;
     }
 };
-struct Obj {
-    virtual void v0();
-    short size;
-    short ref;
-    int m_8;
-    int padc;
-    short m_10;
-    char pad12[0xe];
-    Mat3 m_20;
-    Mat3 m_50;
-    short m_80;
-    unsigned char m_82;
-    unsigned char m_83;
-    float m_84;
-    float m_88;
-    float m_8c;
-    short m_90;
-    unsigned char m_92;
-    Obj();
+struct hkReferencedObject {
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    hkReferencedObject() : m_referenceCount(1) {}
+    virtual ~hkReferencedObject() {}
+};
+struct hkConstraintData : hkReferencedObject {
+    unsigned int m_userData;
+    hkConstraintData() : m_userData(0) {}
+};
+struct SetLocalRotationsAtom {
+    unsigned short m_type;
+    __declspec(align(16)) hkRotation m_rotationA;     // 0x20 in the constraint
+    hkRotation m_rotationB;                           // 0x50
+    __forceinline SetLocalRotationsAtom() : m_type(4) {}
+};
+struct AngLimitAtom {
+    unsigned short m_type;
+    unsigned char m_isEnabled, m_limitAxis;
+    float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
+    __forceinline AngLimitAtom() : m_type(0xe), m_isEnabled(1) {}
+};
+struct Ang2dAtom {
+    unsigned short m_type;
+    unsigned char m_freeRotationAxis;
+    __forceinline Ang2dAtom() : m_type(0xc) {}
+};
+struct Atoms {
+    SetLocalRotationsAtom m_rotations;
+    AngLimitAtom m_angLimit;
+    Ang2dAtom m_2dAng;
+    __forceinline Atoms() {}
+};
+struct hkHingeLimitsData : hkConstraintData {
+    __declspec(align(16)) Atoms m_atoms;
+    hkHingeLimitsData();
 };
 // FUNCTION: 00abae80
-Obj::Obj() {
-    ref = 1;
-    m_8 = 0;
-    m_10 = 4;
-    m_80 = 0xe;
-    m_82 = 1;
-    m_90 = 0xc;
-    m_20.setIdentity();
-    m_50.setIdentity();
-    m_92 = 0;
-    m_83 = 0;
-    m_84 = g_c1;
-    m_88 = g_c2;
-    m_8c = 0.0f;
+hkHingeLimitsData::hkHingeLimitsData() {
+    m_atoms.m_rotations.m_rotationA.setIdentity();
+    m_atoms.m_rotations.m_rotationB.setIdentity();
+    m_atoms.m_2dAng.m_freeRotationAxis = 0;
+    m_atoms.m_angLimit.m_limitAxis = 0;
+    m_atoms.m_angLimit.m_minAngle = -3.14159265358979f;
+    m_atoms.m_angLimit.m_maxAngle = 3.14159265358979f;
+    m_atoms.m_angLimit.m_angularLimitsTauFactor = 1.0f;
 }

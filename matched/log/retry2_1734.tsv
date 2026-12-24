@@ -1,0 +1,3 @@
+00a61d40	100.0	88	7	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	improved from 14.7%: MATCH. timer read between a barrier and a volatile stamp in an inline monitorPush; constcheck and refcheck OK
+00abae80	100.0	100	10	/O2 /Gy /EHs-c- /GS-	improved from 35.6%: MATCH. hkHingeLimitsData constructor with inline identity setters; constcheck and refcheck OK
+00ada600	100.0	80	5	/O2 /Gy /EHs-c-	improved from 25.1%: MATCH. inline monitorPush, real string TtSplitIsle; constcheck and refcheck OK
