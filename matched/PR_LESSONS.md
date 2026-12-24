@@ -4,6 +4,19 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2581: hard: 5 Wwise DSP functions rewritten with the 2003 compiler (up to 88%)
+
+- **Stand-in for the inline-asm round:** a `(int)` cast calls `_ftol`, which frees every xmm register and wrecks the loop. Use an inline helper on `const float&` with no call instead. The best form differs per function, so try all three:
+  - `double t = ((double)f - 0.5f) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t;` (best for 00a102a0, 00a0fde0)
+  - the same read through `*(volatile float*)&f` (00a11a50: 4.7% → 18.6%)
+  - the float magic `(float)(... + 12582912.0f)` minus `0x4b400000` (00a115b0: 7.6% → 68.9%)
+- **Stand-ins to avoid:** don't use `_mm_cvt_ss2si`, because any `__m128` adds `and esp,-16` to the frame. A `double` local can bring `and esp,-8`.
+- **Parentheses matter:** `(f * 512.0f) / rate` keeps the original's mul-then-div. Without the parentheses cl divides first. Operand order inside the expression does not matter.
+- **Constant folding:** cl folds `(a + b*ln2) * 8.6858902f` into one premultiplied constant. Doing the final multiply inside the inline helper's return stops that.
+- **Biquad shape:** `b0*in + b1*x1 + b2*x2 - (a1*y1 + a2*y2)` beats both full parentheses and a plain minus chain. Operand order inside each product never mattered (32 orders tried).
+- **Wave-table index:** `mov eax,ecx; and eax,ebx; ...; inc eax; and eax,ebx` comes from `unsigned i = idx & 0x1ff; s0 = t[i]; ++i; i &= 0x1ff;`. The single-expression form becomes `lea [ecx+1]`.
+- **Shared helpers:** they are in matched/scratch/hard_270_common.inc, for the ToneSource siblings 00a0f070/00a0f320/00a0f640/00a0f9b0.
+
 ## PR 2580: 5 near-misses improved, 4 logged (PixelStorm vf13 family, hard queue)
 
 - **PixelStorm emitter vf13 family, wrong frame and slots around the source transform and velocity:** copy the tail of the matched sibling 006dd8d0. That raised three siblings by 3 to 7 points each and gave all three the exact frame:

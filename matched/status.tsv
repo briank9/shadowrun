@@ -50813,7 +50813,7 @@ matched/009f5490_Wwise_FUN_009f5490.cpp	bca2b9b8e930	009f5490	Wwise_FUN_009f5490
 matched/009f5600_Wwise_FUN_009f5600.cpp	1aefa83c35f3	009f5600	Wwise_FUN_009f5600	100.0	11
 matched/009f5610_Wwise_FUN_009f5610.cpp	973abde91f02	009f5610	Wwise_FUN_009f5610	100.0	40
 matched/009f5640_Wwise_FUN_009f5640.cpp	a58f6d39fbb5	009f5640	Wwise_FUN_009f5640	100.0	26
-matched/009f5660_Wwise_Filter_DesignBiquadCoeffs.cpp	96e53cccd8be	009f5660	Wwise::Filter_DesignBiquadCoeffs	11.5	1296
+matched/009f5660_Wwise_Filter_DesignBiquadCoeffs.cpp	d3cbfd991de4	009f5660	Wwise::Filter_DesignBiquadCoeffs	29.2	1296
 matched/009f5b70_Wwise_Mix_ApplyRampGain.cpp	e33dbbd18866	009f5b70	Wwise::Mix_ApplyRampGain	100.0	393
 matched/009f5d00_Wwise_Vec_ScaleFloats.cpp	63517b7e316b	009f5d00	Wwise::Vec_ScaleFloats	100.0	195
 matched/009f5dd0_Mesh_TransformVertexBlock.cpp	5b2d523d6150	009f5dd0	Wwise::Mesh_TransformVertexBlock	87.1	611
@@ -50959,8 +50959,8 @@ matched/00a0f070_Wwise_Curve_ComputeRampParams.cpp	814c72d328f4	00a0f070	Wwise::
 matched/00a0f320_Wwise_Curve_ComputeScrollLimits.cpp	81c959d44fcc	00a0f320	Wwise::Curve_ComputeScrollLimits	0.8	799
 matched/00a0f640_Wwise_FUN_00a0f640.cpp	bc5eb9d5637c	00a0f640	Wwise_FUN_00a0f640	6.9	879
 matched/00a0f9b0_Wwise_FUN_00a0f9b0.cpp	f66eddcb9015	00a0f9b0	Wwise_FUN_00a0f9b0	2.0	1060
-matched/00a0fde0_Curve_ComputeSlopeParams.cpp	5856bf8f05da	00a0fde0	Wwise::Curve_ComputeSlopeParams	9.0	1206
-matched/00a102a0_Wwise_FUN_00a102a0.cpp	6bbadbdce5f5	00a102a0	Wwise::FUN_00a102a0	1.4	1313
+matched/00a0fde0_Curve_ComputeSlopeParams.cpp	1e738f96a116	00a0fde0	Wwise::Curve_ComputeSlopeParams	87.1	1206
+matched/00a102a0_Wwise_FUN_00a102a0.cpp	1a3498f9cdae	00a102a0	Wwise::FUN_00a102a0	88.3	1313
 matched/00a107d0_Wwise_FUN_00a107d0.cpp	66f81f174f22	00a107d0	Wwise_FUN_00a107d0	97.5	400
 matched/00a10960_Wwise_FUN_00a10960.cpp	bdb7a05be45e	00a10960	Wwise_FUN_00a10960	99.6	539
 matched/00a10b80_Wwise_FUN_00a10b80.cpp	6677b77769cf	00a10b80	Wwise_FUN_00a10b80	100.0	14
@@ -51002,9 +51002,8 @@ matched/00a11350_Wwise_FUN_00a11350.cpp	08aba9dd1f74	00a11350	Wwise_FUN_00a11350
 matched/00a11360_Wwise_FUN_00a11360.cpp	2aa14b87de14	00a11360	Wwise_FUN_00a11360	100.0	26
 matched/00a11380_Vec_ScaleRows.cpp	a34978e38fc0	00a11380	Wwise::Vec_ScaleRows	100.0	184
 matched/00a11440_Wwise_Buffer_ApplyFadeRamp.cpp	8495c61fad0d	00a11440	Wwise::Buffer_ApplyFadeRamp	100.0	364
-matched/00a115b0_Anim_ExpSmoothingUpdate.cpp	2065b77ec924	00a115b0	Wwise::Anim_ExpSmoothingUpdate	6.0	1176
-matched/00a11a50_Wwise_FUN_00a11a50.cpp	3e253a41c1ac	00a11a50	Wwise_FUN_00a11a50	3.9	1282
-matched/00a11a50_Wwise_FUN_00a11a50.cpp	3e253a41c1ac	00a11a50	Wwise_FUN_00a11a50	3.9	1282
+matched/00a115b0_Anim_ExpSmoothingUpdate.cpp	bb2f49279d82	00a115b0	Wwise::Anim_ExpSmoothingUpdate	71.7	1176
+matched/00a11a50_Wwise_FUN_00a11a50.cpp	7b3096d9560a	00a11a50	Wwise_FUN_00a11a50	18.6	1282
 matched/00a11f60_Wwise_Audio_InitBufferTables.cpp	5a03499a786c	00a11f60	Wwise::Audio_InitBufferTables	100.0	761
 matched/00a12260_Audio_ReleaseBuffers.cpp	f19a7d7794da	00a12260	Wwise::Audio_ReleaseBuffers	100.0	133
 matched/00a122f0_Wwise_FUN_00a122f0.cpp	9fac4df9ce08	00a122f0	Wwise_FUN_00a122f0	100.0	178
@@ -54670,7 +54669,7 @@ matched/00aaf0d0_hkWheelConstraintData_vf0A.cpp	5c7e601200c6	00aaf0d0	hkWheelCon
 matched/00aaf0f0_hkWheelConstraintData_vf04.cpp	65bad3a20639	00aaf0f0	hkWheelConstraintData::vf04	100.0	43
 matched/00aaf120_hkWheelConstraintData_vf03.cpp	2358872b52c3	00aaf120	hkWheelConstraintData::vf03	100.0	6
 matched/00aaf130_Physics_BuildContactBasis.cpp	0b95968a02eb	00aaf130	Havok::Physics_BuildContactBasis	99.7	1147
-matched/00aaf5b0_Physics_BuildAxisFrame.cpp	a9d7454ad49e	00aaf5b0	Havok::Physics_BuildAxisFrame	99.1	1742
+matched/00aaf5b0_Physics_BuildAxisFrame.cpp	65d1206c9cb0	00aaf5b0	Havok::Physics_BuildAxisFrame	100.0	1742
 matched/00aafc80_Obj_UpdateOrientationFromAngle.cpp	3cc55a506117	00aafc80	Havok::Obj_UpdateOrientationFromAngle	100.0	420
 matched/00aafe30_Havok_FUN_00aafe30.cpp	2f8aeed7330a	00aafe30	Havok_FUN_00aafe30	100.0	21
 matched/00aafe50_Havok_FUN_00aafe50.cpp	ff6ce9baac24	00aafe50	Havok_FUN_00aafe50	100.0	6
@@ -64124,7 +64123,7 @@ matched/00bebb10_Mat_ResetByMaskFlags.cpp	c3d87efa6d86	00bebb10	Mat_ResetByMaskF
 matched/00bebc30_ResetFlagsAndFields.cpp	f5bba056a27a	00bebc30	ResetFlagsAndFields	100.0	146
 matched/00bebcd0_Pack_SelectTwoBitValue.cpp	37591ad4c1a6	00bebcd0	Havok::Pack_SelectTwoBitValue	25.9	85
 matched/00bebd30_FUN_00bebd30.cpp	3cd96b7cf90f	00bebd30	Havok::FUN_00bebd30	100.0	3084
-matched/00bec940_Havok_Solver_AccumulateRowTerms.cpp	fd5fad4d98f0	00bec940	Havok::Solver_AccumulateRowTerms	98.9	2083
+matched/00bec940_Havok_Solver_AccumulateRowTerms.cpp	888b69c06e8b	00bec940	Havok::Solver_AccumulateRowTerms	100.0	2083
 matched/00bed170_Constraint_ComputeEdgeRow.cpp	e29e407d5193	00bed170	Constraint_ComputeEdgeRow	100.0	579
 matched/00bed3c0_Skel_ComputeBoneDeltas.cpp	4e1d9fad5594	00bed3c0	Skel_ComputeBoneDeltas	100.0	262
 matched/00bed4d0_Physics_FindMaxPenetration.cpp	7b9f3cb3bba9	00bed4d0	Havok::Physics_FindMaxPenetration	100.0	536
@@ -64215,7 +64214,7 @@ matched/00bf33a0_Havok_FUN_00bf33a0.cpp	8639541dc3cc	00bf33a0	Havok_FUN_00bf33a0
 matched/00bf33b0_NoOp_Stub5.cpp	2e02f1afded3	00bf33b0	NoOp_Stub5	100.0	1
 matched/00bf33c0_Havok_FUN_00bf33c0.cpp	4005b0b2b660	00bf33c0	Havok_FUN_00bf33c0	100.0	1
 matched/00bf33d0_Phys_IntegrateStateStep.cpp	0b22aeafe8c4	00bf33d0	Phys_IntegrateStateStep	100.0	508
-matched/00bf35d0_Solver_UpdateChainRows.cpp	a8c23663bbfb	00bf35d0	Havok::Solver_UpdateChainRows	99.6	1746
+matched/00bf35d0_Solver_UpdateChainRows.cpp	2b1ccfc27127	00bf35d0	Havok::Solver_UpdateChainRows	100.0	1746
 matched/00bf5220_Records_ClearByType.cpp	b5b7b43856f7	00bf5220	Havok::Records_ClearByType	100.0	267
 matched/00bf5330_Physics_ApplyCollisionBlend.cpp	5747ae3e56e1	00bf5330	Havok::Physics_ApplyCollisionBlend	98.9	2554
 matched/00bf5d30_Havok_Physics_StepSolverPass.cpp	2461061795c2	00bf5d30	Havok::Physics_StepSolverPass	42.8	3706
