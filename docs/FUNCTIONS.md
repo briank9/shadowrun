@@ -12347,7 +12347,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00659a90](../matched/00659a90_Net_ComputeSendRateBudget.cpp) | `Netlib::DyconetClient::ComputeHostRating` | Rates how well a machine suits as the host for the bandwidth needed. | matched | from code |
 | [00659d30](../matched/00659d30_Netlib_DyconetClient_vf00.cpp) | `Netlib::DyconetClient::BuildName` | Builds the name of a machine for the log. | matched | from code |
 | [00659d70](../matched/00659d70_Netlib_StartReplicationRequestMessage_ctor_dtor.cpp) | `Netlib_StartReplicationRequestMessage_ctor_dtor` | Asks a peer to start replicating game objects and logs the request. | matched | from code |
-| [00659e80](../matched/00659e80_Netlib_StartReplicationResponseMessage_ctor_dtor.cpp) | `NetSession::RespondStartReplication` | Answers a start-replication request: sends a start replication response message over the connection and logs whom it answers. | in progress | from code |
+| [00659e80](../matched/00659e80_Netlib_StartReplicationResponseMessage_ctor_dtor.cpp) | `NetSession::RespondStartReplication` | Answers a start-replication request: sends a start replication response message over the connection and logs whom it answers. | matched | from code |
 | [00659fa0](../matched/00659fa0_Replication_OnStartResponse.cpp) | `Netlib::DyconetClient::HandleStartReplicationResponse` | Notes that a machine is ready to get the shared game state, and from which point on. | matched | from code |
 | [0065a090](../matched/0065a090_Netlib_StopReplicationResponseMessage_ctor_dtor.cpp) | `Netlib::DyconetClient::HandleStopReplicationRequest` | Confirms the wish of a machine to stop the sending of the shared game state. | matched | from code |
 | [0065a1d0](../matched/0065a1d0_FUN_0065a1d0.cpp) | `Netlib::UserList::UserList` | Sets up an empty list of the users in a session. | matched | from code |
@@ -15510,7 +15510,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 
 | Address | Name | What it does | State | Known how |
 |---|---|---|---|---|
-| [0042c710](../matched/0042c710_CPublicLobby_vf14.cpp) | `CPublicLobby_vf14` | Public lobby: reads which row is selected in the two lists and shows one of two label texts for it, depending on a flag stored for that row; does nothing when neither list has a selection. | in progress | from code |
+| [0042c710](../matched/0042c710_CPublicLobby_vf14.cpp) | `CPublicLobby_vf14` | Public lobby: reads which row is selected in the two lists and shows one of two label texts for it, depending on a flag stored for that row; does nothing when neither list has a selection. | matched | from code |
 | [0042da00](../matched/0042da00_CSRBasicTrainingLoading_vf02.cpp) | `CSRBasicTrainingLoading_vf02` | Sets up the basic training loading screen: opens its scene, picks the five text element names for the current language, finds and shows them, and starts the progress bar at 0 of 100. | matched | from code |
 | [004317d0](../matched/004317d0_Xui_LayoutPopupFrame.cpp) | `CPrivateMatch_Setup_Advanced::LayoutPopupFrame` | Lays out the advanced private match settings popup: moves and restyles its spinners, labels and | matched | from code |
 | [00433760](../matched/00433760_CSettings_vf12.cpp) | `CSettings_vf12` | Settings screen: once, finds the help text "txt_help_settings5" and, when it contains a "%s " placeholder, fills in a string from the game (which string is unknown). Then runs the base screen handler. | matched | from code |

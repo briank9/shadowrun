@@ -2113,7 +2113,7 @@ matched/0042c590_CPrivateLobby_vf04.cpp	b5af29cf405c	0042c590	CPrivateLobby::vf0
 matched/0042c620_Class_UpdateIfReady.cpp	09d422f1c937	0042c620	Class_UpdateIfReady	100.0	22
 matched/0042c640_CPublicLobby_vf03.cpp	06fe9ab50e9a	0042c640	CPublicLobby::vf03	100.0	82
 matched/0042c6a0_CPublicLobby_vf0C.cpp	499e7924bd93	0042c6a0	CPublicLobby::vf0C	100.0	110
-matched/0042c710_CPublicLobby_vf14.cpp	21b63ca05ce5	0042c710	CPublicLobby::vf14	94.6	167
+matched/0042c710_CPublicLobby_vf14.cpp	031a32d51fe1	0042c710	CPublicLobby::vf14	100.0	167
 matched/0042c7c0_FUN_0042c7c0.cpp	4a285686e6e8	0042c7c0	FUN_0042c7c0	100.0	7
 matched/0042c7d0_FUN_0042c7d0.cpp	f090100ab81c	0042c7d0	FUN_0042c7d0	100.0	18
 matched/0042c7f0_FUN_0042c7f0.cpp	42a808a0ba8e	0042c7f0	FUN_0042c7f0	100.0	11
@@ -23303,8 +23303,8 @@ matched/00659a70_FUN_00659a70.cpp	2269974d1553	00659a70	FUN_00659a70	100.0	28
 matched/00659a90_Net_ComputeSendRateBudget.cpp	9ee7fb7bc357	00659a90	Net_ComputeSendRateBudget	100.0	507
 matched/00659c90_Table_Init8Links.cpp	4c373542aa39	00659c90	Table_Init8Links	100.0	159
 matched/00659d30_Netlib_DyconetClient_vf00.cpp	6200cb0e9de5	00659d30	Netlib::DyconetClient::vf00	100.0	57
-matched/00659d70_Netlib_StartReplicationRequestMessage_ctor_dtor.cpp	710b8620da49	00659d70	Netlib::StartReplicationRequestMessage::ctor_dtor	100.0	260
-matched/00659e80_Netlib_StartReplicationResponseMessage_ctor_dtor.cpp	39d21dbc9758	00659e80	Netlib::StartReplicationResponseMessage::ctor_dtor	99.3	277
+matched/00659d70_Netlib_StartReplicationRequestMessage_ctor_dtor.cpp	c949aa677ba4	00659d70	Netlib::StartReplicationRequestMessage::ctor_dtor	100.0	260
+matched/00659e80_Netlib_StartReplicationResponseMessage_ctor_dtor.cpp	79f551f00800	00659e80	Netlib::StartReplicationResponseMessage::ctor_dtor	100.0	277
 matched/00659fa0_Replication_OnStartResponse.cpp	0f862954460d	00659fa0	Replication_OnStartResponse	100.0	240
 matched/0065a090_Netlib_StopReplicationResponseMessage_ctor_dtor.cpp	e8032f10b8a4	0065a090	Netlib::StopReplicationResponseMessage::ctor_dtor	100.0	279
 matched/0065a1b0_FUN_0065a1b0.cpp	0729a87484f8	0065a1b0	FUN_0065a1b0	100.0	24
@@ -50090,7 +50090,7 @@ matched/009cf5a0_Mix_AccumulateWeightedBlock.cpp	b6a86f0f32b7	009cf5a0	Wwise::Mi
 matched/009cf6b0_Wwise__Mix_AccumulateWeightedVectors.cpp	a4b03eb99dc1	009cf6b0	Wwise::Mix_AccumulateWeightedVectors	100.0	139
 matched/009cf740_Wwise_FUN_009cf740.cpp	049be01e0df0	009cf740	Wwise_FUN_009cf740	100.0	60
 matched/009cf780_Wwise__Vec4Buffer_ScaleAccumulate.cpp	72383ac2bc55	009cf780	Wwise::Vec4Buffer_ScaleAccumulate	100.0	215
-matched/009cf860_Wwise_Filter_ProcessBlockFloats.cpp	ec7a47db5e07	009cf860	Wwise::Filter_ProcessBlockFloats	59.7	812
+matched/009cf860_Wwise_Filter_ProcessBlockFloats.cpp	2655a02e1b28	009cf860	Wwise::Filter_ProcessBlockFloats	62.6	812
 matched/009cfb90_Wwise_Filter_ApplyScaledOffsetPair.cpp	cab9cdbffe3f	009cfb90	Wwise::Filter_ApplyScaledOffsetPair	100.0	141
 matched/009cfc20_Wwise_Filter_ProcessHalfBlock.cpp	30167633cf57	009cfc20	Wwise::Filter_ProcessHalfBlock	100.0	126
 matched/009cfca0_Wwise_Filter_ApplyDeltaPairTwice.cpp	0bc1cb0db43d	009cfca0	Wwise::Filter_ApplyDeltaPairTwice	100.0	127
@@ -50801,7 +50801,7 @@ matched/009e4550_Filter_SmoothHistory0p7.cpp	c56ddb235df8	009e4550	Wwise::Filter
 matched/009e4800_Wwise_Mix_ScaleChannelBlend.cpp	2121bed058cf	009e4800	Wwise::Mix_ScaleChannelBlend	100.0	851
 matched/009e4b60_Wwise_Mix_AccumulateChannelGainAdd.cpp	884c5ffd9211	009e4b60	Wwise::Mix_AccumulateChannelGainAdd	100.0	968
 matched/009e4f30_Wwise_Ring_SwapCopyRange.cpp	78da4017d9a2	009e4f30	Wwise::Ring_SwapCopyRange	100.0	379
-matched/009e50b0_Wwise_Filter_ProcessDelayLine.cpp	ed3af41145cf	009e50b0	Wwise::Filter_ProcessDelayLine	86.4	551
+matched/009e50b0_Wwise_Filter_ProcessDelayLine.cpp	4dc44e6ab997	009e50b0	Wwise::Filter_ProcessDelayLine	88.4	551
 matched/009e52e0_Wwise_FUN_009e52e0.cpp	05169059bc03	009e52e0	Wwise_FUN_009e52e0	100.0	1
 matched/009e52f0_Wwise_Mix_BlendFloatArrays.cpp	addfed56c0eb	009e52f0	Wwise::Mix_BlendFloatArrays	100.0	4588
 matched/009e64e0_Wwise_Filter_ProcessDelayLines.cpp	1739c17d9cc5	009e64e0	Wwise::Filter_ProcessDelayLines	97.2	5187
@@ -57112,7 +57112,7 @@ matched/00b0d560_Geom_ClipSegmentAgainstPlane.cpp	784ee642ac42	00b0d560	Geom_Cli
 matched/00b0d7c0_Havok_FUN_00b0d7c0.cpp	fa7bab374891	00b0d7c0	Havok::FUN_00b0d7c0	58.8	4638
 matched/00b0e9e0_Pack_CompactIndexTable.cpp	e53ac9ade0e7	00b0e9e0	Havok::Pack_CompactIndexTable	60.7	305
 matched/00b0eb20_Table_RemoveSwapLastAndCompact.cpp	8c11fd7b14a3	00b0eb20	Table_RemoveSwapLastAndCompact	100.0	86
-matched/00b0eb80_FUN_00b0eb80.cpp	315f9da62b2d	00b0eb80	Havok::FUN_00b0eb80	8.5	5854
+matched/00b0eb80_FUN_00b0eb80.cpp	ef5c29ab31b7	00b0eb80	Havok::FUN_00b0eb80	71.3	5854
 matched/00b10260_Dist_ComputeMinMaxSquared.cpp	b93359b17e72	00b10260	Havok::Dist_ComputeMinMaxSquared	100.0	3311
 matched/00b10f50_Stream_ParseCompressedRecord.cpp	f622b3b4112a	00b10f50	Havok::Stream_ParseCompressedRecord	100.0	795
 matched/00b11270_Havok_FUN_00b11270.cpp	ae8263501bc1	00b11270	Havok_FUN_00b11270	100.0	29

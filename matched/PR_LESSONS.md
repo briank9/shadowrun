@@ -4,6 +4,28 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2710: 00b0eb80 hkGskManifold verifyAndGetPoints 8.5% to 71.3%
+
+- **Frame 0x10 too big, and three hkVector4 slots permuted:** declare the vectors as one local struct, `struct { hkVector4 pointA, diff, normal; } r;`, and bind references to it.
+  - The frame became 0x324, and every vector slot and `i` landed in the right place.
+  - A struct over 16 bytes stays whole and keeps its declaration order.
+- **Fail paths jumped straight to the remove block:** the original sets `eax` to 1 or 0, then jumps to a shared `test eax,eax; jne`.
+  - Fix: write each switch case as a `static __forceinline` helper that returns a 4-byte POD `hkResult { int m_enum; }` by value. The caller tests `.m_enum == 0`.
+  - A plain int, a goto, and /Ox, /Os and /Ob1 did not stop the jump threading.
+- **Each failure test had its own tail:** the original shares one, so write `if (A || (mask & 0xc)) return hkRes(1);`. In the point-point case, the original falls into the fail block, so write `if (d2 > r) return 1; ...stores...; return 0;`. These two fixes took the score from 18.8% to 71.3%.
+- **Walking pointer against indexing:** a walking pointer (`cp++`/`cp--`) scores 71.3% by bytes. Indexing `&m_contactPoints[i]` puts the prologue `lea ebx` in the right place and has fewer wrong rows, but scores 61.5%. That may be the better base for later x87 work; it is the scratch draft `hard_1475_g.cpp`.
+- **`if (numPoints > m_numContactPoints)`** gives the original's `cmp esi,eax` before the compaction loop.
+- **Operand order:** the source order of x87 operands changes nothing. Searched: 64 setCross orders, 48 dot orders, 63 declaration variants and 42 accessor spellings. Only `const hkReal r = ...; return r;` in dot3 at the tail call site helped, by 6 rows.
+- **Still open:** x87 operand roles in the cross z term, the dots and setInterpolate4. In edge-edge, the mask bits sit in ebx where the original keeps them in memory. The function is 16 bytes short.
+
+## PR 2709: Improve 2 Wwise functions (8 hard batches)
+
+- 009e50b0: `sum += x` in steps, with the products in a `t[5]` array, keeps the sum in one register. Scalar products or one long expression start a new register.
+- 009cf860: `__m128` arrays, unions, wrappers and inline helpers all compile the same as plain locals; only the order of the products and shuffles matters.
+- 009ab6a0 (open): a `goto` label, loop, result variable or helper does not keep an error block apart from the exit; the compiler places the block itself.
+- 009a0ea0 (open): the type of the table pointer in the iterator (eight forms) has no effect on whether its address is computed again.
+- 009ce650 (open): the original spills in_pSrc; no natural source form was found that causes it.
+
 ## PR 2708: Improve 6 large Havok functions (10 hard batches)
 
 - 00b13700, 00bf5d30: two address-taken locals share a stack slot only if neither one's block encloses the other's; declaration order made no difference. Scopes took 00bf5d30 from frame 0x1e4 to the exact 0x1c4.
