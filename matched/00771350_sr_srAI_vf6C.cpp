@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that a state of a character ended; the end of the hologram state clears a note of the AI.
+// NAME: sr::srAI::OnStateEnded
 extern int g_1959564;
 
 struct TreeNodeX {

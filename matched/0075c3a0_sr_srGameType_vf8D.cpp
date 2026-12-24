@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Gives the poorer team money when it is far behind the other in total value.
+// NAME: sr::srGameType::BalanceTeamMoney
 // sr::srGameType::vf8D: sum per-team scores via vf 0x20c, pick losing team, compute a rounded handicap and Assign it.
 struct Entry;
 struct EntryList {

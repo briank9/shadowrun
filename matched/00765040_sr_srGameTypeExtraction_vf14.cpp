@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Late per-frame update: brings a dropped artifact back to its place after a delay and lets the players note their equipment.
+// NAME: sr::srGameTypeExtraction::LateUpdate
 struct Ent { bool HasValidHandle(); };            // 0x88e160
 struct Hnd { unsigned h; Ent* Get(); };           // 0x71eb40
 struct Clock { char pad_0[0x30]; double now; };

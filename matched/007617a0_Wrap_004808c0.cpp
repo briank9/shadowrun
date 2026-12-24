@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Spawning] Puts every player into the world.
+// NAME: GameType_SpawnAllPlayers_007617a0
 struct Entry {
     struct Dispatch {
         void* pad[0x14c / 4];

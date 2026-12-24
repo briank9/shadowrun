@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_ joins on the Log_FormatMessage args id.a, id.b, round: three round-robin shifts)
+// DOES: [Game modes] Start of the buy time: resets the announcements and all players, gives items and logs the start of the round.
+// NAME: sr::srGameType::EnterBuyTime
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
 struct LogChannel {
   LogCfg* cfg;

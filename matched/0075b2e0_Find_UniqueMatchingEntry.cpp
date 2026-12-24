@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the only team that still has living players, or nothing.
+// NAME: sr::srGameType::FindLastTeamAlive
 struct Entry;
 struct Table {
     struct Dispatch {

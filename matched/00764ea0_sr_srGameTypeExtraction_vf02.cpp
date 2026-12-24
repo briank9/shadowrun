@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Saves the settings of the extraction mode.
+// NAME: sr::srGameTypeExtraction::Save
 // sr::srGameTypeExtraction::vf02(stream, info): base serialize, then (when info->+0xc <= 0) writes the
 // extraction state fields raw.
 struct Stream {

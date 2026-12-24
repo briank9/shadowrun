@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a resource id: that of the object the AI holds when it is in use, else its own.
+// NAME: sr::srAI::GetActiveResourceId
 struct Obj340 {
   char pad_0[0x68];
   int f68;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Late per-frame update: brings the artifact back to its place after a delay and treats dead players.
+// NAME: sr::srGameTypeDeathMatch::LateUpdate
 struct Obj { bool HasValidHandle(); };
 struct Hnd { Obj* Lookup(); };
 struct Clock { char pad[0x30]; double now; };

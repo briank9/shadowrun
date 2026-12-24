@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Pays the prize for damage at the end of a round, shared by the damage each player did.
+// NAME: sr::srGameType::PayDamageRewards
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Pair { int lo; int hi; Pair() { lo = 0; hi = 0x80000000; } };

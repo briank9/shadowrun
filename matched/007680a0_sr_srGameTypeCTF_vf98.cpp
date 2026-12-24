@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether somebody carries the flag.
+// NAME: sr::srGameTypeCTF::IsArtifactCarried
 struct Obj {
   bool Check();
 };

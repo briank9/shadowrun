@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the changes of the world into a network packet.
+// NAME: sr::SrGameDataPipe::Write
 // named App* local for g_app, flags bit 4 via p->Bit4() (no fl local), per-branch player reads (cl head-merges them), J_ on GPlayer() in the else arm
 // sr::SrGameDataPipe::vf02: writes the game-data header (flag + 14-bit length), lets the holder fill the payload,
 // patches the length or logs an overrun, and rewinds when nothing was written.

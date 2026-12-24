@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a direction with the rotation of an object and makes its length 1.
 // Vec3_TransformAndNormalize: transforms the vector by the object's matrix at +0x60, then normalizes it
 // (math done in double like the rest of this code).
 #include <math.h>

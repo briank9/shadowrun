@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns where a ray meets a ball, or -1 when it misses.
 #include <math.h>
 extern const float g_zero, g_one, g_two, g_four, g_eps, g_half, g_minusHalf;
 

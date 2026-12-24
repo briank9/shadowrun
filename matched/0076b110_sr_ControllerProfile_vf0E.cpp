@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Releases all links between buttons and actions.
+// NAME: sr::ControllerProfile::ReleaseBindings
 struct Listener {
     virtual void vf0();
     virtual void vf1();

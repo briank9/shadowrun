@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes the number of a finished packet to the world update of the client or the server.
+// NAME: sr::SrGameDataPipe::OnPacketDone
 // sr::SrGameDataPipe::vf05: in the two lobby modes with sub state 3, flushes the pending holder depending on flags.
 struct Holder {
   void* pending;

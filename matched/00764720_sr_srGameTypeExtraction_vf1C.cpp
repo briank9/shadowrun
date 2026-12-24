@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Brings a dead player back when the rules allow it and uses up an extra life of the team.
+// NAME: sr::srGameTypeExtraction::RespawnPlayer
 namespace sr {
 struct Type { bool IsA(Type*); };
 extern Type* g_type;

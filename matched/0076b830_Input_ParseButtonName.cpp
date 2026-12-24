@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Turns the name of an action from the settings, such as jump, shoot or buy, into its number.
+// NAME: Input_ParseActionName
 struct Ustr { const wchar_t* data; };
 bool Ustr_Compare(const Ustr&, const wchar_t*); // true for unequal strings
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Pays a player the fixed reward in connection with a character bleeding out.
+// NAME: sr::srGameType::PayBleedOutReward
 struct Pair {
     unsigned lo, hi;
     Pair() : lo(0), hi(0x80000000) {}

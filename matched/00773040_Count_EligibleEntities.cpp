@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the characters the AI knows about that still matter, with two extra conditions if wanted.
+// NAME: AI_CountTargets
 struct Table {
     bool CheckEntry();
 };

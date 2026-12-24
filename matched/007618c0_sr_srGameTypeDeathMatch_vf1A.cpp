@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether a player may come back to life now, by the respawn setting or an extra life of the team.
+// NAME: sr::srGameTypeDeathMatch::CanRespawn
 // sr::srGameTypeDeathMatch::vf1A: true if the killer may be credited (team/target checks), else the base rule.
 struct TreeNode { bool IsAncestorOf(void* other); };   // 0x488ca0
 extern void* DAT_01957a30;

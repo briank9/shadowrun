@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the money of a player.
+// NAME: sr::srGameType::GetPlayerMoney
 void __stdcall Ordinal_5020(unsigned a, int b, unsigned* out);
 
 struct EncodedValue {

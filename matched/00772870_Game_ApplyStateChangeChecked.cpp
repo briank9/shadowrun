@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives the AI an order for the area of the map where it is.
+// NAME: AI_SetOrderAtCurrentArea
 #define V(n) virtual void v##n();
 #define V10(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7) V(n##8) V(n##9)
 struct Flags { char pad_0[0xb8c]; int slot; void SetBit(int bit, int on); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that an opponent did something; sets a delay for the reaction that depends on the distance.
+// NAME: sr::srAI::OnTargetStimulus
 struct Checker { bool Check(); };                 // 0x5bfb10
 struct HandleRef { int h; HandleRef() : h(0) {} struct Ent* Get(unsigned short id); };  // 0x48e550
 struct Type { bool IsA(unsigned t); };               // 0x488ca0

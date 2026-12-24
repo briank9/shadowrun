@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Loads a control layout.
+// NAME: sr::ControllerProfile::Load
 struct Table;
 extern Table* DAT_01954194;
 

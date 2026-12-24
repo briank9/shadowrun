@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Per-frame update: follows the artifact, tells the players about it and pays for picking it up.
+// NAME: sr::srGameTypeDeathMatch::Update
 void NetLock_Enter();                    // 0x631550
 void NetLock_Leave();                    // 0x631560
 struct NetLock {

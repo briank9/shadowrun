@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game modes] Creates a game type with its default rules for money, time and rounds.
+// NAME: sr::srGameType::srGameType
 #include <new>
 
 // The game type vtable identifies srGameType. Allocation of the pending

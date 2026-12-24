@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Loads the settings of the extraction mode.
+// NAME: sr::srGameTypeExtraction::Load
 // sr::srGameTypeExtraction::vf01(stream, ver, ctx): base deserialize with the version index, then (when
 // ctx->+0xc <= 0) reads the extraction state fields, gated on the version (old versions read into dummies),
 // and decodes the xor values.

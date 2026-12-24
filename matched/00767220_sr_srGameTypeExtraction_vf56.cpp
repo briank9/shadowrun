@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Prepares a round: puts the artifact and all players into the world and sets the extra lives of the trailing team.
+// NAME: sr::srGameTypeExtraction::EnterPrepareRound
 namespace std {
 class exception {
 public:

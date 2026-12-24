@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 007646c0
+// DOES: [Game modes] Uses up one extra life of the team for a player.
+// NAME: sr::srGameTypeCTF::UseExtraLife
 // FUNCTION: 00767700
 namespace sr {
 struct Player { char reserved[0x128]; int team; char padding[0x108]; int score; bool changed; };

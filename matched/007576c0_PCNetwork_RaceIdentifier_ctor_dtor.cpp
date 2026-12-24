@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Finds the race that a given resource id belongs to and returns its number.
+// NAME: GameType_FindRaceByResource
 namespace PCNetwork {
 struct Id {
   int index;

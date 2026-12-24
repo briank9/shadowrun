@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Creates the extraction mode with its default rules.
+// NAME: sr::srGameTypeExtraction::srGameTypeExtraction
 struct Base {
   char pad_4[0x394];
   Base(int a);                                      // 0x759e20

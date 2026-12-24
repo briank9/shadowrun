@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 007645d0
+// DOES: [Game modes] While the pause after a round runs: also hands the result of the round to the data of the map.
+// NAME: sr::srGameTypeCTF::StepRoundOver
 // FUNCTION: 00767610
 #define S8(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); \
     virtual void a##4(); virtual void a##5(); virtual void a##6(); virtual void a##7();

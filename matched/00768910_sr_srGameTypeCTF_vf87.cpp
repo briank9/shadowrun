@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether a given player carries the flag.
+// NAME: sr::srGameTypeCTF::IsCarrier
 struct S44c { int Get(); };
 struct Obj {
   bool Check();

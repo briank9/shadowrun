@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether there are changes of the world to send to a player.
+// NAME: sr::SrGameDataPipe::HasDataToSend
 struct Mode {};
 extern Mode g_first, g_second;
 struct Runtime { char pad[0xd4]; Mode* mode; };

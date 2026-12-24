@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Remembers the artifact of the match with its place.
+// NAME: sr::srGameTypeDeathMatch::SetArtifact
 struct Vec3 { float x, y, z;
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Xform { char pad_0[0xb4]; Vec3 pos; };

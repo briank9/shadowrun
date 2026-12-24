@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Destroys a game type.
+// NAME: sr::srGameType::~srGameType
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x00466680

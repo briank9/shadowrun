@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether the round may go into overtime: only when it is set and the flag is carried or away from its place.
+// NAME: sr::srGameTypeCTF::MayGoToOvertime
 struct Obj44C {
   bool HasValidHandle();
 };

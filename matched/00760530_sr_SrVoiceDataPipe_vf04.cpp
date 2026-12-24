@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Works out how many voice packets fit into the next network packet and reserves the room.
+// NAME: sr::SrVoiceDataPipe::ReserveSpace
 struct VoiceFrame { char pad_0[8]; int len; char pad_c[0x54 - 0xc]; unsigned Size() const { return len * 8 + 0x2c; } };
 struct Packet { char pad_0[0x14]; int begin; int end; int f1c; int pos; };
 namespace sr {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Creates a control layout with default stick settings.
+// NAME: sr::ControllerProfile::ControllerProfile
 // sr::ControllerProfile constructor: base ctor 0x46e410(arg), then members with out-of-line dtors at +0x10
 // (0x76af90), +0x48 (0x422530), +0x58 (0x4e62d0) and an encoded value at +0x60 (ctor 0x4ea950), then the
 // plain fields are zeroed and +0x44 = 1.15f.

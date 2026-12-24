@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that an opponent is no longer noticed and marks its note about it as inactive.
+// NAME: sr::srAI::OnTargetLost
 struct State { bool enabled(); };
 struct Object;
 struct Reference { Object* get(); };

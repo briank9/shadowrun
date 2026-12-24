@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the network number of the artifact, or 0 without one.
+// NAME: sr::srGameTypeDeathMatch::GetArtifactNetId
 struct Obj {
   char pad_0[0x4];
   short f;

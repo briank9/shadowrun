@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0% byte-identical)
+// DOES: [Game modes] Uses up one extra life of the team for a player.
+// NAME: sr::srGameTypeExtraction::UseExtraLife
 // FUNCTION: 007646c0
 namespace sr {
 struct Player { char reserved[0x128]; int team; char padding[0x108]; int score; bool changed; };

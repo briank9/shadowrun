@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Pays a player a reward for helping a team mate, when the help was large enough.
+// NAME: sr::srGameType::RewardTeamHelp
 // Reward processing uses the receive-money helper also inlined at 00756a50.
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80

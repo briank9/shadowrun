@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the value that the map data holds for a team.
+// NAME: sr::srGameTypeExtraction::GetTeamValue
 struct GTBase {
     virtual void s0();
     virtual void s1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a 4-byte value to the end of a list.
+// NAME: DwordVector_PushBack_0075ec60
 // Vec_PushBack: VS2005 vector::push_back: room -> _Mylast = _Ufill(_Mylast, 1, val); else insert(end(), val).
 typedef int Ty;
 struct _Nonscalar_ptr_iterator_tag {};

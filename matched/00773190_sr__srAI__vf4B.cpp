@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Passes a call on to the linked player.
+// NAME: sr::srAI::CallPlayer
 struct Obj {
   virtual void v0();
   virtual void v1();

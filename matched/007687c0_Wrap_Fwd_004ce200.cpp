@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Remembers the flag of the match with its place.
+// NAME: sr::srGameTypeCTF::SetArtifact
 struct HandleObj;
 struct HandleEntry { HandleObj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

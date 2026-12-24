@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Brings a dead player back when the rules allow it and uses up an extra life of the team.
+// NAME: sr::srGameTypeDeathMatch::RespawnPlayer
 struct TreeNode { bool IsAncestorOf(void* other); };  // 0x488ca0
 extern void* g_01957a30;
 struct Player {

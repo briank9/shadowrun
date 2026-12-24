@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether somebody carries the artifact.
+// NAME: sr::srGameTypeExtraction::IsArtifactCarried
 struct Obj {
   bool Check();
 };

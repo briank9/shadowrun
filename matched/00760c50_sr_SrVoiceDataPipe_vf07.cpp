@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Adds the sound data of the voice packets to a network packet and removes the packets sent.
+// NAME: sr::SrVoiceDataPipe::WritePayload
 void Crc32_Update(void* p, int n, unsigned* crc);
 
 struct Entry { char pad_0[8]; int len; char pad_c[0x54 - 0xc]; };

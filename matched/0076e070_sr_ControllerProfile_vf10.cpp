@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reads all buttons and sticks of a player for this frame and starts the actions.
+// NAME: sr::ControllerProfile::Update
 #include <math.h>
 
 struct Vec2 { float x, y; };

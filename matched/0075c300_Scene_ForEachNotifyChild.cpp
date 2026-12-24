@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Passes a notice on to all players of a list who belong to a given team.
+// NAME: Team_ForwardNotice
 struct Cache;
 struct Sub { bool Check(void* key); };   // 0x4e9f90
 struct Item {

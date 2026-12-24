@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out a factor for a target from its distance, its kind and the mood of the AI.
+// NAME: sr::srAI::GetTargetFactor
 struct Other {
   char Getter_Flag0x442();
 };

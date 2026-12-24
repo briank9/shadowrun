@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Sets up a player who joins: start money, abilities, weapons and items, or waits with that until the next round.
+// NAME: sr::srGameType::SetupJoiningPlayer
 struct Ent {
     void Stub(int x);                       // 0x77bd60
     void SetFlagsAndNotify(int x);          // 0x756800

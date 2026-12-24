@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Saves the settings of the deathmatch mode.
+// NAME: sr::srGameTypeDeathMatch::Save
 // sr::srGameTypeDeathMatch::vf02(stream, info): base serialize, then (when info->+0xc <= 0) writes the
 // death-match state fields raw.
 struct Stream {

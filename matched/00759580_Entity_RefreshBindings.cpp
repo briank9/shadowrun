@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Gives a player the extra items of the race and puts them into a free quick slot.
+// NAME: GameType_GiveRaceItems
 struct Id64 {
     int lo, hi;
     bool operator!=(const Id64& o) const { return lo != o.lo || hi != o.hi; }

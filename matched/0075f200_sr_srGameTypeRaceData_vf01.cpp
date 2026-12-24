@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Loads the data of a race: looks, start weapons, abilities and money bonus.
+// NAME: sr::srGameTypeRaceData::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

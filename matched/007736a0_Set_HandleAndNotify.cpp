@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the character the AI follows or obeys and refreshes its behaviour.
+// NAME: AI_SetMaster
 struct Obj {
   int dummy;
 };

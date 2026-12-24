@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00764600
+// DOES: [Game modes] Tells whether a player may come back to life now: not a spectator, and by the respawn setting or an extra life of the team.
+// NAME: sr::srGameTypeCTF::CanRespawn
 // sr::srGameTypeCTF::vf1A (sister of 007618c0)
 struct TreeNode { bool IsAncestorOf(void* other); };   // 0x488ca0
 extern void* DAT_01957a30;

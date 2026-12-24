@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads the data file of the map and reports when it is missing.
+// NAME: sr::srGameType::LoadMapData
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                                     // 0x11e86d8

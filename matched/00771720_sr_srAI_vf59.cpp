@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a value of the character by its number, for the rules of the AI.
+// NAME: sr::srAI::GetProperty
 struct AIData {
     char pad_0[0x1e3];
     unsigned char b1e3;     // +0x1e3

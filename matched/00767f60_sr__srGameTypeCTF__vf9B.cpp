@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Passes a call on to the flag, when it exists.
+// NAME: sr::srGameTypeCTF::NotifyArtifact
 struct Obj {
   virtual void v0();
   virtual void v1();

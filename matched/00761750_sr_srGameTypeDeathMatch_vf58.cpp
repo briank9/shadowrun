@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the running round in the deathmatch mode.
+// NAME: sr::srGameTypeDeathMatch::EnterRunning
 namespace sr {
 struct srGameType {
   void vf58();

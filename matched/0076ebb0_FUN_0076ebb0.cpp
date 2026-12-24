@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a record from the source of this object and lets the owner of the source add to it.
+// NAME: SourceRecord_Fill_0076ebb0
 struct Record {
     char pad[0xc];
     int type;

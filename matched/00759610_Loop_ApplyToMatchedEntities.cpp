@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Gives the extra items of their race to all players who have a character.
+// NAME: GameType_GiveRaceItemsToAll
 struct HObj;
 struct HandleEntry { HObj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

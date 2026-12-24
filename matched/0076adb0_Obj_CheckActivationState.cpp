@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Tells whether a button is in the state that triggers its action (pressed, held or released).
+// NAME: JoystickActionBinding_IsTriggered
 #include <math.h>
 struct ActState {
   char pad_0[0x1c];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI has nothing to fight at the moment.
+// NAME: sr::srAI::IsIdle
 struct Set144 { bool Has(int x); };   // 0x4e9f30
 struct Target {
   char pad_0[0x144];

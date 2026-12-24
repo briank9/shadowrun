@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the running round in the capture-the-flag mode.
+// NAME: sr::srGameTypeCTF::EnterRunning
 namespace sr {
 struct srGameType {
   void vf58();

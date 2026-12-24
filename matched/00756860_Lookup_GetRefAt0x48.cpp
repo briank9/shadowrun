@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the money bonus of the race of a player, or 0 without a race.
+// NAME: GameType_GetRaceBonus
 struct Pair { int a; int b; Pair(int x, int y) : a(x), b(y) {} Pair(const Pair& o) : a(o.a), b(o.b) {} };
 struct Entry { int pad[18]; int f48; };
 struct Obj {

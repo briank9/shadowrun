@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Destroys a link between a stick direction and an action and, when asked, frees the memory.
+// NAME: DirectX::JoystickAxisBinding::DeletingDestructor
 // DirectX::DeviceBinding::vf00: scalar deleting destructor: own vptr, release the ref-counted name at +4,
 // game-heap delete.
 extern void* g_heap;                                   // DAT_011e86d8

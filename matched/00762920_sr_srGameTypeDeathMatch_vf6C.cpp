@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Decides whether the round is over (one team dead or time up), who won, and pays the prize.
+// NAME: sr::srGameTypeDeathMatch::CheckRoundEnd
 struct Pair {
   int a, b;
   Pair(const Pair& o) : a(o.a), b(o.b) {}

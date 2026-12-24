@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Counts the active human players of a team.
+// NAME: Team_CountHumans
 struct Item {
     #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define SLOT16(n) SLOT4(n##A) SLOT4(n##B) SLOT4(n##C) SLOT4(n##D)

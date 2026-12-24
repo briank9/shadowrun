@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Saves the settings of the capture-the-flag mode.
+// NAME: sr::srGameTypeCTF::Save
 // sr::srGameTypeCTF::vf02(stream, info): base serialize, then (when info->+0xc <= 0) writes the CTF state.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

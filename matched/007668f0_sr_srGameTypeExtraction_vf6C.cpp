@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Decides whether the round is over: artifact delivered (with a time bonus), one team dead or time up, and pays the prize.
+// NAME: sr::srGameTypeExtraction::CheckRoundEnd
 // The full function and its five-way jump table span 2084 bytes.
 struct Pair {
   int a, b;

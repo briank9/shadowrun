@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Counts the living players of a team.
+// NAME: Team_CountAlive
 struct Cache;
 struct Obj;
 struct Entry { char pad_0[0x11c]; unsigned h; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Prepares a round: resets the world and the clocks and gives money to a team that is one round from defeat.
+// NAME: sr::srGameType::EnterPrepareRound
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // 0x011e86d8
 

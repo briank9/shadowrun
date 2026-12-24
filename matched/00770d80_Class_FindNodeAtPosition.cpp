@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the area of the map where the AI stands and remembers it.
+// NAME: AI_UpdateCurrentArea
 struct Vec3 { float x, y, z; Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
 struct Entry { int f0; int f4; };
 struct Finder {

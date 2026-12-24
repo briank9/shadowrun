@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: returns a value of the way the character stands or moves now, or 999 when it does not apply.
+// NAME: sr::srAI::GetStanceValue
 // sr::srAI::vf8B: returns the current state's value (+0x28) when the actor may act, else 999.
 struct State { char pad_0[0x28]; float value; };
 struct Hnd { int v; };

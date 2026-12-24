@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Finds the key or button of an action; keyboard and mouse come first.
+// NAME: sr::ControllerProfile::FindButton
 // Class_LookupEventId: find the entry whose key matches; prefer entries with an event id of 0xb0, 0xb1 or
 // 0x1a..0xa9, then any entry; 0xba when none.
 struct EventEntry { int id; int key; };

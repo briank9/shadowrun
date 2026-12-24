@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Passes a call on to the artifact, when it exists.
+// NAME: sr::srGameTypeExtraction::NotifyArtifact
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI has somebody to follow or obey.
+// NAME: AI_HasMaster
 struct Obj {
   int dummy;
 };

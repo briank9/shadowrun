@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0060b870
+// DOES: [AI] Prepares the collector for the hits of a line of sight: nothing hit yet.
+// NAME: sr::SightCasterHitCollector::Construct
 // FUNCTION: 0076e6b0 ?Init@Obj@@QAEPAU1@H@Z
 extern const float g_c;
 inline void* operator new(unsigned int, void* p) { return p; }

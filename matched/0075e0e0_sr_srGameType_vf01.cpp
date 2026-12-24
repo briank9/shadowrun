@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Loads the settings of the game type: money, rewards, sounds, texts and start weapons.
+// NAME: sr::srGameType::Load
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

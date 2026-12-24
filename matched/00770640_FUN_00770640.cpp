@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Passes the call on to virtual function 0x2D of the object.
+// NAME: Thunk_CallSlot2D_00770640
 struct S {
     virtual void v00();
     virtual void v01();

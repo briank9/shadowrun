@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Plays the timed announcements of the round when their time has come.
+// NAME: sr::srGameType::PlayTimedSounds
 // Event_DispatchPendingTimers: walk pending timers, post the audio event of each that is due
 struct Audio { int PostPlayEventName(int id, int flags); };
 extern Audio* g_audio_1279030;

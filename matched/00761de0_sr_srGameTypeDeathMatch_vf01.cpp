@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Loads the settings of the deathmatch mode.
+// NAME: sr::srGameTypeDeathMatch::Load
 // sr::srGameTypeDeathMatch::vf01(stream, ver, ctx): base deserialize with the version index, then (when
 // ctx->+0xc <= 0) reads the death-match state fields raw, gated on the version.
 extern int DAT_0195414c;

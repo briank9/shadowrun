@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Keeps the teams balanced: adds and removes bots to fit the number of players and the limit.
+// NAME: sr::srGameType::BalanceTeams
 // sr::srGameType::vf77: per-frame team balancing (count inactive entries per team, pick/kick to fit the session cap).
 struct Team;
 

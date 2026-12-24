@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a ray that goes from one point to another.
 // Ray_SetFromPoints(a, b): origin = a, length = |b - a|, dir = (b - a) / length; returns this.
 #include <math.h>
 extern const float g_one;                          // 0xf1b190

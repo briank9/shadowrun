@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the score display: reports the results for the skill ranking and shows the scores.
+// NAME: sr::srGameType::EnterScores
 // No strict_gs_check: the cookie comes from a dead `if (0)` char buffer; begin/end are two 4-byte iterators; index is function scope.
 struct LogObj {
   char pad_0[9];

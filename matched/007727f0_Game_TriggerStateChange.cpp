@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Orders the AI to go to a given area of the map.
+// NAME: AI_SetOrderForArea
 struct Game;
 struct Table { void Update(int, Game *); };
 struct Slots { int Find(int, int); };

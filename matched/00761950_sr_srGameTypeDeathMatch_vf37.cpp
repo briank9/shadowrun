@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Gives a player the item of this mode that is set in the rules.
+// NAME: sr::srGameTypeDeathMatch::GiveModeItem
 struct Tree { char IsAncestorOf(int x); };
 extern int DAT_019541c4;
 struct Owner { char pad_0[8]; Tree* tree; };

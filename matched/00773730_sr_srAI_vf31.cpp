@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update: notes the area of the map and whether the AI is in a fight.
+// NAME: sr::srAI::UpdateState
 struct Obj {
   virtual void v000();
   virtual void v001();

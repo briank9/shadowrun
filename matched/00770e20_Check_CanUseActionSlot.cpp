@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI may use a quick slot now: a second after the last use, not blocked and slot not in use.
+// NAME: AI_CanUseAbilitySlot
 struct State {
     char pad[0x1e3];
     bool blocked;

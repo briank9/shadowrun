@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets a value of the character by its number, for the rules of the AI.
+// NAME: sr::srAI::SetProperty
 struct AIData {
     char pad_0[0x18c];
     float f18c;                                  // +0x18c

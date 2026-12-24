@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the pause after a round: takes the artifact from its carrier.
+// NAME: sr::srGameTypeDeathMatch::EnterRoundOver
 #define V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 

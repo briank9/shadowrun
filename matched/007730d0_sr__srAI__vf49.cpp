@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a time value of the linked player, or 0 without one.
+// NAME: sr::srAI::GetPlayerTime
 struct Obj {
   char pad_0[0x200];
   double d;

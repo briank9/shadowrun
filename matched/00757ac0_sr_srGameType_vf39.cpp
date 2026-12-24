@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Gives a player the spells and tech of the chosen race and puts the first three into the quick slots.
+// NAME: sr::srGameType::GiveRaceAbilities
 struct Key8 { int lo; int hi; Key8(const Key8& o) : lo(o.lo), hi(o.hi) {} };
 
 struct Player {

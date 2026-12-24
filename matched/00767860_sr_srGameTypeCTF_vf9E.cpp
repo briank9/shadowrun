@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the value that the map data holds for a team.
+// NAME: sr::srGameTypeCTF::GetTeamValue
 struct srGameTypeCTF {
   virtual void s0();
   virtual void s1();

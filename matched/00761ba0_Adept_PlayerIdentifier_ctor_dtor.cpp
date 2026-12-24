@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Creates the deathmatch mode with its default rules.
+// NAME: sr::srGameTypeDeathMatch::srGameTypeDeathMatch
 struct Handle {
     unsigned lo, hi;
     Handle() : lo(0), hi(0) {}

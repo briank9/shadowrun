@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Passes a yes or no question on to the linked player; no without one.
+// NAME: sr::srAI::AskPlayer
 struct Obj {
   virtual void v0();
   virtual void v1();

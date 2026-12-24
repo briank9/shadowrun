@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Writes the headers of the voice packets into a network packet.
+// NAME: sr::SrVoiceDataPipe::WriteHeaders
 struct Entry { char pad_0[0x8]; int f08; int f0c; char pad_10[0x44]; };
 struct Stream {
     char pad_0[0x18];

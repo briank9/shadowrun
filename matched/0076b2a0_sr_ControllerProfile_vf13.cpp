@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Prepares the position of a stick: dead zone in the middle, response curve and square corners.
+// NAME: sr::ControllerProfile::FilterStick
 #include <math.h>
 
 namespace sr {

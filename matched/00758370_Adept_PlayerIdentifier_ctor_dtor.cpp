@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Handles the news that a player died: counts kills, deaths and streaks, shows the messages and plays announcements.
+// NAME: NetHandle_PlayerKilledPlayer
 namespace Adept {
 struct IdPair {
     unsigned lo, hi;

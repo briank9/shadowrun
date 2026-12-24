@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the pause after a round: takes the flag from its carrier.
+// NAME: sr::srGameTypeCTF::EnterRoundOver
 #define V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
 #define V64(a) V16(a##0) V16(a##1) V16(a##2) V16(a##3)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the race data of a player.
+// NAME: sr::srGameType::GetRaceData
 struct Pair {
     int a, b;
     Pair(const Pair& p) : a(p.a), b(p.b) {}

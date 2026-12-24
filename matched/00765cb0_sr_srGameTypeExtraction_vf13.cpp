@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Per-frame update: follows the artifact, tells the players about it and pays for picking it up.
+// NAME: sr::srGameTypeExtraction::Update
 // Extraction game mode update.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)

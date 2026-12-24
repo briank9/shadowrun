@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Before a round: waits for the clients and for the artifact to exist.
+// NAME: sr::srGameTypeDeathMatch::StepPrepareRound
 struct Vec3 { float x, y, z;
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

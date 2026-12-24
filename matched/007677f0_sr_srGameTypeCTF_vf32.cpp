@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the team that is set as the attacker, or none when it does not exist.
+// NAME: sr::srGameTypeCTF::GetAttackingTeam
 struct Id {
     int value;
     Id(int);

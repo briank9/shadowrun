@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads the announcements of a game type.
+// NAME: sr::srGameTypeSound::Load
 extern int DAT_01953fe8;
 struct Finder { int Find(unsigned* key, int table); };
 struct Stream {

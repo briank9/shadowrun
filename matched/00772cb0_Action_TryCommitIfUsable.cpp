@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Uses a quick slot of the character when that is allowed now, and notes the time.
+// NAME: AI_TryUseAbilitySlot
 // FUNCTION: 00772cb0
 struct Owner1D8 {
     void SetValue0x344IfNotLocked(int v);

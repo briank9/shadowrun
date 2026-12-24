@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the character belongs to a human player.
+// NAME: sr::srAI::IsHumanControlled
 struct Cls;
 extern Cls* g_1957a30;
 struct Type { bool IsA(Cls* c); };

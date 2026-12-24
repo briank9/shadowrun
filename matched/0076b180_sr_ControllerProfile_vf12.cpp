@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Passes the look movement of mouse or stick to the character or its zoomed view and clears it.
+// NAME: sr::ControllerProfile::ApplyLook
 struct HandleObj {
   bool Slot_IsActiveType1();
   bool Gate_CheckAndForwardQuery(float x, float y, bool b);

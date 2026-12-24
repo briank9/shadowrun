@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates an empty object for the announcements of a game type.
+// NAME: sr::srGameTypeSound::Create
 extern "C" char Ent32_vftable[];
 extern int g_ent32_arg;
 extern "C" void* __cdecl Ent32_Alloc(unsigned int size, int tag);

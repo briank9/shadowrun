@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Writes the numbers of all buttons of an action as text, or a text for "none".
+// NAME: sr::ControllerProfile::GetButtonText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_strHeap;                          // 0x11e86d8

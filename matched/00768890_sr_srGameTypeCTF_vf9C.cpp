@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether the flag is carried by a player of a given team.
+// NAME: sr::srGameTypeCTF::IsCarriedByTeam
 struct S10 { bool Do(int a); };
 struct R { char pad_0[0x10]; S10 s10; };
 struct Sf90 { R* Find(); };

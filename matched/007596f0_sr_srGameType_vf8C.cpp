@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Sets money and equipment of a player back to the start, after joining or a change of race or team; in a running round it waits.
+// NAME: sr::srGameType::ResetPlayerEconomy
 struct Player {
   char pad_0[0x21c];
   int score;              // 0x21c

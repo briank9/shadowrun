@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds an object by kind and number for a script: player, tree of life, Strangle crystal, minion or anti-magic grenade.
+// NAME: Script_FindPlayerObject
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Tells whether the button of an action is held down; some actions are left out.
+// NAME: sr::ControllerProfile::IsActionActive
 struct Input {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual int state();

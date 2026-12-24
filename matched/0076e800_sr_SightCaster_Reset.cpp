@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /arch:SSE2 /Gy
+// DOES: [AI] Clears the result of the line-of-sight test so that a new one can start.
 struct SightCaster {
     unsigned char m_pad[0x54];
     float m_f54;

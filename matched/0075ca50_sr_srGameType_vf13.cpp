@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Per-frame update of the match: clock, announcements, AI pause, match point and uneven or too small teams.
+// NAME: sr::srGameType::Update
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

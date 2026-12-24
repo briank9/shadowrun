@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Creates the channel that carries voice data between the players.
+// NAME: sr::SrVoiceDataPipe::SrVoiceDataPipe
 extern "C" void* __cdecl memset(void*, int, unsigned);
 
 namespace Netlib {

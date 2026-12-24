@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Passes a request on to the character, at most once a second.
+// NAME: AI_TryRequestOncePerSecond
 struct PendingState {
     char pad[0x1e5];
     bool pending;

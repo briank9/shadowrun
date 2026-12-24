@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the running round in the extraction mode.
+// NAME: sr::srGameTypeExtraction::EnterRunning
 namespace sr {
 struct srGameType {
   void vf58();

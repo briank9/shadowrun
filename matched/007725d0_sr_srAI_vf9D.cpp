@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: tells whether the AI is free to act: no when a character that matters to it and is not fighting is nearly straight ahead.
+// NAME: sr::srAI::IsPathOfActionClear
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the changes of the world from a network packet.
+// NAME: sr::SrGameDataPipe::Read
 // sr::SrGameDataPipe::vf03: reads a flag and a 14-bit length, in state 7 hands the stream to the
 // player's holder (sub state 3) or the global holder (player flag bit 3), then skips the payload.
 struct BitStream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Gives a player the two start weapons, those of the race or else the usual ones.
+// NAME: sr::srGameType::GiveStartWeapons
 struct Hnd {
     int a, b;
     Hnd(const Hnd& o) : a(o.a), b(o.b) {}

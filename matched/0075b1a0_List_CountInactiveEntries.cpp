@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Counts the active players of a team, bots included.
+// NAME: Team_CountPlayers
 struct Node {
     char pad[0x21a];
     bool active;

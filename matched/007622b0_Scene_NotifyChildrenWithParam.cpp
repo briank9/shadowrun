@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Calls an update for every player whose character is dead or who may not come back to life.
+// NAME: GameType_UpdateDeadPlayers
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

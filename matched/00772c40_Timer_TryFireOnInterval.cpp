@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Asks the character to act at a point, such as firing at it, at most once a second.
+// NAME: AI_TryActAtPoint
 struct Obj {
   char pad[0x1e3];
   bool blocked;

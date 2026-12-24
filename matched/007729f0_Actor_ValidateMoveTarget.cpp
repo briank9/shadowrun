@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI may act towards a point: the point has to lie within the angles the character can reach and a pause must be over.
+// NAME: AI_CanActTowardsPoint
 struct Vec3 {
   float x, y, z;
   Vec3() {}

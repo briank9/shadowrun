@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Shares the prize for the artifact among the players by how long each one carried it.
+// NAME: sr::srGameType::PayCarryRewards
 extern void* vt_Identifier;      // 0xf0b568
 
 struct Pair { int lo; int hi; Pair() { lo = 0; hi = 0x80000000; } };

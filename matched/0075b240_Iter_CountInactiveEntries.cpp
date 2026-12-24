@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Counts the bots of a team.
+// NAME: Team_CountBots
 struct Item {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the last living player of a team, or nothing when there are more or none.
+// NAME: CTF_FindLastLivingPlayer
 struct Cache;
 struct Obj;
 struct Entry { char pad_0[0x11c]; unsigned h; };

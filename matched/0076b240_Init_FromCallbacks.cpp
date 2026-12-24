@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reacts when the controls of a player are switched on or off: restarts a timer of the character or tells the input manager.
+// NAME: PlayerControls_OnEnabledChanged
 struct Manager {
     virtual void vf00();
     virtual void vf01();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Creates the link between a controller button and an action.
+// NAME: sr::JoystickActionBinding::JoystickActionBinding
 namespace DirectX {
 struct JoystickSwitchBinding {
   virtual void update();

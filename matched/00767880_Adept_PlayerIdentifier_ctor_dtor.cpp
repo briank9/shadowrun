@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Creates the capture-the-flag mode with its default rules.
+// NAME: sr::srGameTypeCTF::srGameTypeCTF
 struct Handle {
     unsigned value;
     Handle(unsigned);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_ joins in the log blocks and on the 0x754af0 call pick registers)
+// DOES: [Economy] Pays the reward for a kill; the amount depends on the victim and is shared by the damage done.
+// NAME: sr::srGameType::RewardKill
 // Distribute a game event's rewards by each player's share of the total.
 void LogLock();
 void LogUnlock();

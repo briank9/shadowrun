@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Orders the two start weapons for a player through the shop, those of the race or else the usual ones.
+// NAME: sr::srGameType::OrderStartWeapons
 struct AllocDesc { int x; };
 extern AllocDesc g_orderDesc;                           // 0x01942e4c
 void* operator new(unsigned int bytes, AllocDesc& d);   // 0x00401401

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns what a player is worth: money and equipment, less the start money and the bonus of the race.
+// NAME: sr::srGameType::GetPlayerWorth
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 
 struct ObfVal {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Fills both teams with bots at the start of a match and sets their skill to fit the players.
+// NAME: sr::srGameType::SetupBots
 // FILLER: no-code knob: J_() (x ? x : x) on field_440, for register choice. The union of h and extra is only there to give both the same stack slot. n1 is set to 0 at the top (no code) so that it is known before the union: that gives the operand order of extra + n1.
 // FUNCTION: 0x00756c20
 #include <string.h>

@@ -2,6 +2,8 @@
 // NOTE: J_ only changes the identity of one operand, it emits no code
 // FUNCTION: 0076e920
 // FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE2
+// DOES: [AI] Returns the point where a line of sight hit something.
+// NAME: sr::SightCaster::GetHitPoint
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __declspec(align(16)) struct hkVector4 {

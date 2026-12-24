@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Saves the data of a race: looks, start weapons, abilities and money bonus.
+// NAME: sr::srGameTypeRaceData::Save
 struct Stream {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();

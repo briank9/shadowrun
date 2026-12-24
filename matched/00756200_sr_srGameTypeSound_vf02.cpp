@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Saves the announcements of a game type.
+// NAME: sr::srGameTypeSound::Save
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

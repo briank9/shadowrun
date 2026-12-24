@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns where a setting is stored: in the linked object when there is one, else in the AI itself.
+// NAME: sr::srAI::GetSettingPointer
 namespace sr {
 struct SubObj {
     char pad_0[0x254];

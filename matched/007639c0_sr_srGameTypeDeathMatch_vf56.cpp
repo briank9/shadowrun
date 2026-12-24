@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Prepares a round: creates the artifact and puts it and all players into the world.
+// NAME: sr::srGameTypeDeathMatch::EnterPrepareRound
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;

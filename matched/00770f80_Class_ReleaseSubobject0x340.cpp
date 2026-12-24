@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets go of an object the AI holds and forgets its id.
+// NAME: AI_ReleaseHeldObject
 // FUNCTION: 00770f80
 extern int DAT_01277b08;
 extern int DAT_01277b0c;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Finds the race of a given kind and returns its number.
+// NAME: GameType_FindRaceByType
 extern char g_vtbl;
 namespace PCNetwork {
 struct RaceIdentifier {

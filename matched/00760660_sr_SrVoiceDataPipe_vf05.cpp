@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Returns how much voice data is waiting to be sent.
+// NAME: sr::SrVoiceDataPipe::GetPendingBits
 // FUNCTION: 00760660
 struct SrVoiceDataPipe {
     char pad_0[4];

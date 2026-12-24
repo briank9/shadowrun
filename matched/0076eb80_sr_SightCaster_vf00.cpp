@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys a line-of-sight test and, when asked, frees the memory.
+// NAME: sr::SightCaster::DeletingDestructor
 extern int g_memTag;
 void __stdcall MemFreeOrRelease(void* p, int tag);
 

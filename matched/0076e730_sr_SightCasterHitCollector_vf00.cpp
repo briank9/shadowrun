@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes a hit on a line of sight, unless the object is of a kind that does not block the view.
+// NAME: sr::SightCasterHitCollector::AddHitIfBlocking
 struct Entry {
     void* value;
     int id;

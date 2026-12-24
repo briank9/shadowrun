@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Remembers the newly created flag and puts it at its start place.
+// NAME: CTF_OnFlagCreated
 struct TreeNode { bool IsAncestorOf(void* other); };  // 0x488ca0
 extern void* g_0195417c;
 extern void* g_01959d38;

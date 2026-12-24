@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Loads the settings of the capture-the-flag mode.
+// NAME: sr::srGameTypeCTF::Load
 // sr::srGameTypeCTF::vf01(stream, ver, ctx): base deserialize with the version index, then (when
 // ctx->+0xc <= 0) reads the CTF state fields, gated on the version, and decodes the xor values.
 extern int DAT_0195417c;

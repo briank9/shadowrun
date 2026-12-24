@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the round number, team scores and player statistics sent by the server.
+// NAME: sr::srGameType::ApplyNetworkState
 #define _SECURE_SCL 0
 #include <map>
 void LogLock();     // 0x471d60

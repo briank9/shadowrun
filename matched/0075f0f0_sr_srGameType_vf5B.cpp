@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] After a round: sets up waiting players and sends the scores to everybody.
+// NAME: sr::srGameType::EnterAfterRound
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // 0x011e86d8
 

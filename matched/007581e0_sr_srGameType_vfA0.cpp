@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells all players who killed whom and with what.
+// NAME: sr::srGameType::SendPlayerKilled
 namespace Netlib {
 struct Bitstream {
     virtual ~Bitstream();
