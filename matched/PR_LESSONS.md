@@ -4,6 +4,28 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2619: retry2 1394 and 1494-1515 (19 batches): 34 matches, 2 improved
+
+- ebx/edi swapped in a string search loop: do not reach for knobs. The cause was the inline compare. `if (!a) { if (!b) return false; return true; }` on separate paths fixed three functions (00477350, 00493aa0, 0057bc50).
+- The no-code if/else also works as a "late use". Placed after a division or before a store, it keeps a value alive and so moves it to another register (004f4c10, 00ac19f0, 00519860).
+- If both branches start with the same computation, the compiler moves it above the compare. Write it in both branches if the original has it once, before the `cmp`, with the count copied to ecx (00519860).
+- `return 1` placed before `return 0` in a wait loop: put the loop in an inline function, and let the caller write `if (Wait(p)) return 1; return 0;` (009dad30).
+- Load and add kept apart (`mov esi,[table]; add eax,esi`) under /O1: repeat the whole table expression at every use, with no variable for the page (00b7556c).
+- vector erase or clear pushes three empty iterator tags read from one stack slot: declare the copy function outside, with three tag structs by value (005b1920).
+- Small structs decide a lot: two arguments as one struct by value (009a3b70), a copy loop biased by some bytes means nested 3-float structs with own operator= (00505c40), an argument copy through `mov eax,esp` means a copy constructor (00858b00).
+- /fp:strict fitted 00a40910 (like 00a409d0) but made 00b3ab80 worse. The RTM sign in 00a6ad40 was `mov ebx,1` against `lea ebx,[eax+1]`.
+
+## PR 2618: retry2 1330-1357 (24 batches): 39 matches, 1 improved
+
+- Write float constants as literals, not `extern const float`: the compiler can then load them before earlier stores such as the vtable store. Solved 004b31a0, 008342d0 and 00a869a0.
+- Giving one field its own small struct with a constructor moves its store relative to the vtable store (009c6140 with cl 13.10, 008342d0 with VS2005).
+- A plain pointer parameter of a static function that is read through a local reference (`T* const& r = p;`) stays on the stack and is loaded at function entry. A one-pointer struct by value is loaded only after the first test (00acd140).
+- A "missing" tail jump can mean that the static callee has another argument in edi or esi. Give it its real body (00b49ed0).
+- A static helper gets the original register arguments only with its real body, down to the form of the inline vector functions (00a5f430).
+- `mov eax, esp` with a store through eax, next to `fstp [esp+4]`, is a class with a copy constructor passed by value plus a separate float argument, not one struct (00a704a0).
+- `/arch:SSE2` turns a double to unsigned cast into inline fnstcw/fldcw/fistp code. Without it the cast calls `_ftol` (00679630).
+- If loads appear both before the loop and at its end, try them in the loop condition: `for (...; j = i, cur = arr[i], i < n; i++)` (0057dfd0).
+
 ## PR 2617: retry2 1359-1386 (22 batches): 28 matches, 5 improved
 
 - If a function takes an "out" pointer first and returns it, it probably returns a small class by value. Written as an iterator returned by value, 0063a1a0 matched without knobs.
