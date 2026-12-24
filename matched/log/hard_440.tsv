@@ -1,0 +1,1 @@
+0055f3c0	99.3	1500	334	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: Elem copy loop adds the offset before the index; whole body through a pointer-to-reference helper gives the same 4 rows without the volatile reference but needs 2 more symbols (matched/scratch/retry2_hard_n.py)

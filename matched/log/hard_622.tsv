@@ -1,0 +1,1 @@
+004d7ce0	99.7	2400	347	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: reload of this against i at the loop head; LogObj* volatile obj in LogSlot replaces the volatile store (99.5, 4 rows, matched/scratch/retry2_hard_o4.py); body in an inline member gives the right reload order but folds end() and is 5 bytes short
