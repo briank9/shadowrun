@@ -1,5 +1,6 @@
 // STATUS: 55.5% length exact, control flow and calls identical; left: which register holds the track (esi against edi/ecx), one extra spill slot (frame 0x38 against 0x34) and the strength-reduced form of the 16-byte copy loop
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Rebuilds a track of collision agents: copies each entry into new memory sectors, runs the given fix-up function on it, and frees the old sectors.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;  // 0x195b754
 struct hkThreadMemory {

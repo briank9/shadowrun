@@ -4202,3 +4202,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A use-count knob on a variable gives the right registers -> scan volatile reads of the OTHER arguments; that replaced the knob by one small marked filler (00754680).
 - `mov eax,ecx / sub eax,edx` -> separate steps: `if (rem < x) fix = -rem; else { fix = minAmount; fix -= rem; }`.
 - OPEN: 005ee1e0, 007254e0, 0059b960, 007fca00, 00765180, 00607850, 00648620, 0053f4b0, 006c6b60. See matched/scratch/hard_mid6/notes.md.
+
+## LESSONS: PHYSICS STRUCTURE AND X87 (Dec 24; 00ad3880, 00ad3a70, 00b91c5f, 00a4f100, 00a5c650, 00b0c430, 00c1e230 -> 100%, no filler)
+- Tuned x87 files: drop the hand-tuned pads and `J_` helpers. Write the body with one plain vector class, give repeated helpers separate copies (`setCross`, `setCrossB`, `setCrossC`) and search all accessor forms together (00a5c650, 00b0c430, 00c1e230).
+- 00a677c0 (83.3 -> 99.8, one x87 load/multiply pair left) and 00a9cd90 (80.0 -> 87.1) need `// COMPILER: RTM`.
+- OPEN: 00b2a620 (87.6, exact length; the first test result sits in a stack slot, the second in ecx), 00b26970, 00ae4580, 00a449c0, 00a5c9e0, 00b0e9e0; not tried: 00af72f0. 00b34dc0 needs the hkToIntFast inline assembly. See matched/scratch/hard_lib6/notes.md.

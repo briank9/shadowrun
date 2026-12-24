@@ -1,6 +1,7 @@
 // STATUS: 72.5% (53.1% -> 72.5%)
 // FUNCTION: 00a5c9e0
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Unpacks the byte-compressed vertices of a convex shape into spheres (position plus the shape's radius), four at a time.
 // NOTE: hkPackedConvexVerticesShape::getCollisionSpheres. Left: one transpose swap that cl folds, x87 register order of the scales/radius, fld/fmul order on two rows. 632 vs 648 bytes.
 typedef float hkReal;
 typedef unsigned char hkUint8;
@@ -15,14 +16,10 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void add4(hkReal r) { x += r; y += r; z += r; w += r; }
 };
 
-#define HK_TRANSPOSE4_SWAP(a,b) t = a; a = b; b = t
-#define HK_TRANSPOSE4(v0,v1,v2,v3) { hkReal t; \
-	HK_TRANSPOSE4_SWAP( v0(1), v1(0) ); \
-	HK_TRANSPOSE4_SWAP( v0(2), v2(0) ); \
-	HK_TRANSPOSE4_SWAP( v0(3), v3(0) ); \
-	HK_TRANSPOSE4_SWAP( v1(2), v2(1) ); \
-	HK_TRANSPOSE4_SWAP( v1(3), v3(1) ); \
-	HK_TRANSPOSE4_SWAP( v2(3), v3(2) ); }
+#define SWAP_VIA(tmp, a, b) tmp = a; a = b; b = tmp;
+#define TRANSPOSE_ROWS(a, b, c, d) { hkReal tmp; \
+    SWAP_VIA(tmp, a(1), b(0)) SWAP_VIA(tmp, a(2), c(0)) SWAP_VIA(tmp, a(3), d(0)) \
+    SWAP_VIA(tmp, b(2), c(1)) SWAP_VIA(tmp, b(3), d(1)) SWAP_VIA(tmp, c(3), d(2)) }
 
 struct hkSphere {
     hkVector4 m_pos;
@@ -66,7 +63,7 @@ const hkSphere* hkPackedConvexVerticesShape::getCollisionSpheres(hkSphere* spher
         madd(v1, scale.y, oy);
         madd(v2, scale.z, oz);
         v3.set(radius, radius, radius, radius);
-        HK_TRANSPOSE4(v0, v1, v2, v3);
+        TRANSPOSE_ROWS(v0, v1, v2, v3);
         s[4*i+0] = v0;
         s[4*i+1] = v1;
         s[4*i+2] = v2;

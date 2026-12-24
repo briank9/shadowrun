@@ -1,5 +1,6 @@
 // STATUS: 76.9%
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Returns a bone's model-space transform for writing; marks the bone changed and, when asked to propagate, first refreshes the local transforms of its descendants.
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

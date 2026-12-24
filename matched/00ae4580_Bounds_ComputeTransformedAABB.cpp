@@ -1,5 +1,6 @@
 // STATUS: 80.2%
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Computes the box that encloses a list of triangle vertices along three given axes, and returns its centre and half extents.
 static const volatile float HK_REAL_MIN = -1.3611281e38f;
 static const float HK_REAL_MAX = 1.3611281e38f;
 

@@ -1,5 +1,6 @@
 // STATUS: 80.7% /QIfist uses a 64-bit temporary for 32-bit grid conversions, changing stack slots and x87 scheduling.
 // FLAGS: /O2 /Gy /QIfist
+// DOES: [Physics] Computes the grid cells covered by a transformed box: works out its bounds with a margin, converts them to fixed point, and stores the low, high and centre cells and the radius.
 #include <math.h>
 
 namespace hkMath {

@@ -1,4 +1,5 @@
 // STATUS: 83.2%
+// DOES: [Physics] Walks the set bits of a mask over broad-phase nodes and collects the ones that overlap the query, either as pairs or as a plain node list.
 struct hkArrayUtil {
     static void _reserveMore(void* array, int elemSize);
 };

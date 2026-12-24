@@ -1,5 +1,6 @@
 // STATUS: 60.7% real size 305; loop 1 regs differ: original keeps 1 in ebx (stores bl, counter spilled to [esp+0xc]); a q-pointer loop (union + q=prims[0].idx) gets that but flips the param to ecx (53.8%)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Removes unused vertices from a contact table: marks the vertex slots in use, closes the gaps in the 16-bit vertex table and renumbers the primitives.
 // Static helper (pointer arg in edx): marks the vertex slots used by each 8-byte primitive, compacts the
 // 16-bit slot table that follows the primitives, then remaps every primitive index byte.
 

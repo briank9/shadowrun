@@ -1,40 +1,37 @@
-// STATUS: 80.0%
+// STATUS: 87.1% only x87 load order left in the inlined cross product of the second axis
 // FLAGS: /O2 /Gy
-// Migrate a point-to-plane constraint to transform and linear atoms.
+// COMPILER: RTM
+// NAME: Constraint_ConvertPointToPlaneAtoms
+// DOES: [Physics] Upgrades a saved point-to-plane constraint: reads the old pivots and plane normal, builds the two local frames and writes them as transform and linear-axis atoms of the new object.
 #include <math.h>
 typedef float hkReal;
+typedef hkReal hkSimdReal;
 namespace hkMath {
-    inline hkReal fabs(hkReal r) { return fabsf(r); }
+  __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
+  __forceinline hkReal fabs(hkReal r) { return ::fabsf(r); }
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
 }
+struct hkMatrix3; struct hkRotation; struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
-    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    hkReal& operator()(int i) { return (&x)[i]; }
-    const hkReal& operator()(int i) const { return (&x)[i]; }
-    void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    void setZero4() { x = y = z = w = 0.0f; }
-    hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void normalize3() {
-        hkReal l2 = lengthSquared3();
-        hkReal inv;
-        if (l2 != 0.0f) inv = 1.0f / (hkReal)sqrt(l2);
-        else inv = 0.0f;
-        mul4(inv);
-    }
-    void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1) * v2(2) - v1(6) * v2(1);
-        const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
-        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
-        set(nx, ny, nz, 0.0f);
-    }
-    hkVector4() {}
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void operator=(const hkVector4& a) { (*this)(0) = a(0); (*this)(1) = a(1); (*this)(2) = a(2); (*this)(3) = a(3); }
+  __forceinline void setZero4() { x = y = z = w = 0; }
+  __forceinline void mulS(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a.z * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b.y - b(0) * a(1); set(nx, ny, nz, 0.0f); }
+  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize3() { this->mulS(this->lengthInverse3()); }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline hkSimdReal lengthSquared3() const { return this->dot3(*this); }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a(1)) + (z * a.z); }
 };
 struct hkRotation {
     hkVector4 col[3];
+    __forceinline hkVector4& getColumn(int i) { return col[i]; }
+    __forceinline const hkVector4& getColumn(int i) const { return col[i]; }
     __forceinline void setIdentity() {
-        hkVector4 zero; zero.setZero4();
-        col[0] = zero; col[1] = zero; col[2] = zero;
+        hkVector4 zero; zero.setZero4(); col[0] = zero; col[1] = zero; col[2] = zero;
         col[0](0) = 1.0f; col[1](1) = 1.0f; col[2](2) = 1.0f;
     }
 };
@@ -42,23 +39,10 @@ struct hkTransform { hkRotation rot; hkVector4 trans; };
 
 __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
 {
-    int min = 0;
-    unsigned char ok1 = 1;
-    int ok2 = 2;
-
-    hkReal a0 = hkMath::fabs(vectorIn(0));
-    hkReal a1 = hkMath::fabs(vectorIn(1));
-    hkReal a2 = hkMath::fabs(vectorIn(2));
-
-    if (a1 < a0) {
-        ok1 = 0;
-        min = 1;
-        a0 = a1;
-    }
-    if (a2 < a0) {
-        ok2 = min;
-        min = 2;
-    }
+    int min = 0; int ok1 = 1; int ok2 = 2;
+    hkReal a0 = hkMath::fabs(vectorIn(0)); hkReal a1 = hkMath::fabs(vectorIn(1)); hkReal a2 = hkMath::fabs(vectorIn(2));
+    if (a1 < a0) { ok1 = 0; min = 1; a0 = a1; }
+    if (a2 < a0) { ok2 = min; min = 2; }
     biVectorOut.setZero4();
     biVectorOut(ok1) = vectorIn(ok2);
     biVectorOut(ok2) = -vectorIn(ok1);
@@ -138,13 +122,13 @@ void Joint_ParseAttributes(hkVariant& oldObj, hkVariant& newObj)
     pivotB = old.member("pivotInB").asVector4(0);
     planeNormal = old.member("planeNormalA").asVector4(0);
 
-    // Keep the normal available for indexed reads while building the second basis.
     hkVector4 normal = planeNormal;
     hkTransform a, b;
     a.rot.setIdentity();
     a.trans = pivotB;
     b.rot.col[0] = planeNormal;
     calculatePerpendicularVector(normal, b.rot.col[1]);
+
     b.rot.col[1].normalize3();
     b.rot.col[2].setCross(planeNormal, b.rot.col[1]);
     b.trans = pivotA;
