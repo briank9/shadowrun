@@ -1,11 +1,9 @@
-// STATUS: 78.3% 2 bytes longer; left: eax/ecx swapped between minX and maxZ, order of the four 16 bit limit loads
+// STATUS: MATCH
+// DOES: [Physics] Lists the height field triangles whose grid cells touch a box; when the rejection test is on, drops the list if the ground lies completely above or below the box.
 // FLAGS: /O2 /Gy /EHsc /GS-
-// NOTE: no knobs. The limits are written out as size - 1 at each compare; the original order of the four limits is a guess.
-
 typedef unsigned int hkUint32;
 typedef unsigned short hkUint16;
 typedef unsigned int hkpShapeKey;
-
 class __declspec(align(16)) hkVector4 {
 public:
     float v[4];
@@ -17,11 +15,8 @@ public:
     __forceinline void mul4(const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] = v[i] * a.v[i]; }
     __forceinline void setNeg4(const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] = -a.v[i]; }
 };
-
 union hkIntUnion64 { hkUint16 u16[4]; hkUint32 u32[2]; };
-
 union V4U { hkVector4 q; float f[4]; hkUint32 u[4]; };
-
 static __forceinline void convertToUint16(const hkVector4& in, const hkVector4& offset, const hkVector4& scale, hkIntUnion64& out)
 {
     __declspec(align(16)) V4U t;
@@ -29,12 +24,10 @@ static __forceinline void convertToUint16(const hkVector4& in, const hkVector4& 
     t.f[0] = scale.v[0] * t.f[0]; t.f[1] = scale.v[1] * t.f[1]; t.f[2] = scale.v[2] * t.f[2]; t.f[3] = scale.v[3] * t.f[3];
     for (int i = 0; i < 4; i++) { t.f[i] = t.f[i] + 196608.0; out.u16[i] = (hkUint16)(t.u[i] >> 6); }
 }
-
 struct hkArrayUtil {
     static void __cdecl _reserve(void* array, int numElem, int sizeElem);
     static void __cdecl _reserveMore(void* array, int sizeElem);
 };
-
 template <class T> struct hkArray {
     T* m_data;
     int m_size;
@@ -54,7 +47,6 @@ template <class T> struct hkArray {
         m_size = n;
     }
 };
-
 class hkHFBase {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -72,44 +64,34 @@ public:
     hkVector4 m_floatToIntScale;                 // 0x30
     hkVector4 m_floatToIntOffsetFloorCorrected;  // 0x40
 };
-
 struct hkTriSampledHeightFieldCollection {
     char pad00[0x18];
     hkSampledHeightFieldShape* m_heightfield;  // 0x18
     float m_radius;                           // 0x1c
 };
-
 struct hkAabb { hkVector4 m_min; hkVector4 m_max; };
-
 struct hkTriSampledHeightFieldBvTreeShape {
     char pad00[0x14];
     hkTriSampledHeightFieldCollection* m_childShape;  // 0x14
     bool m_wantAabbRejectionTest;                     // 0x18
     void vf0A(const hkAabb& aabb, hkArray<hkpShapeKey>& hits) const;
 };
-
 // FUNCTION: 00a56380
 void hkTriSampledHeightFieldBvTreeShape::vf0A(const hkAabb& aabbIn, hkArray<hkpShapeKey>& hits) const
 {
     const hkTriSampledHeightFieldCollection* collection = m_childShape;
     const hkSampledHeightFieldShape* hf = collection->m_heightfield;
-
     hkVector4 radius; radius.setAll(collection->m_radius);
     hkVector4 negRadius; negRadius.setAll(-collection->m_radius);
-
     hkAabb aabb;
     aabb.m_max.setAdd4(radius, aabbIn.m_max);
     aabb.m_min.setAdd4(aabbIn.m_min, negRadius);
-
     hkIntUnion64 outMin;
     hkIntUnion64 outMax;
     convertToUint16(aabb.m_min, hf->m_floatToIntOffsetFloorCorrected, hf->m_floatToIntScale, outMin);
+    hkUint32 minX = outMin.u16[0]; hkUint32 minZ = outMin.u16[2];
     convertToUint16(aabb.m_max, hf->m_floatToIntOffsetFloorCorrected, hf->m_floatToIntScale, outMax);
-
-    hkUint32 minX = outMin.u16[0];
-    hkUint32 maxX = outMax.u16[0];
-    hkUint32 maxZ = outMax.u16[2];
-    hkUint32 minZ = outMin.u16[2];
+    hkUint32 maxX = outMax.u16[0]; hkUint32 maxZ = outMax.u16[2];
     if (minX >= hkUint32(hf->m_xRes - 1) && maxX >= hkUint32(hf->m_xRes - 1)) return;
     if (minZ >= hkUint32(hf->m_zRes - 1) && maxZ >= hkUint32(hf->m_zRes - 1)) return;
     if (minX >= hkUint32(hf->m_xRes - 1)) minX = 0;
@@ -117,7 +99,6 @@ void hkTriSampledHeightFieldBvTreeShape::vf0A(const hkAabb& aabbIn, hkArray<hkpS
     if (maxX >= hkUint32(hf->m_xRes - 1)) maxX = hf->m_xRes - 2;
     if (maxZ >= hkUint32(hf->m_zRes - 1)) maxZ = hf->m_zRes - 2;
     int startSize = hits.getSize();
-
     if (m_wantAabbRejectionTest)
     {
         bool allBelow = true;
@@ -138,7 +119,6 @@ void hkTriSampledHeightFieldBvTreeShape::vf0A(const hkAabb& aabbIn, hkArray<hkpS
             }
         }
         if (!allBelow && !allAbove) return;
-
         for (hkUint32 x = minX; x <= maxX + 1; x++)
         {
             float h = hf->getHeightAt(x, maxZ + 1) * hf->m_intToFloatScale(1);

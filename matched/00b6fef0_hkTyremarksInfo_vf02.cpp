@@ -1,4 +1,4 @@
-// STATUS: 91.1% no filler left (setMul4 takes the hkSimdReal wrapper); left: vehicle and the wheel index swap esi and edi, ecx for edx in the address of the point; reading the wheel in the call itself fixes both but moves its load behind the point stores (80.5%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Adds one tyre mark point per wheel: strength from the skid energy between a minimum and a maximum (0 to 255), left and right edge of the wheel contact moved forward by the chassis velocity for this step.
 // NAME: hkpTyremarksInfo::updateTyremarksInfo
@@ -15,7 +15,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
   __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
   __forceinline void mul4(hkReal rs) { hkReal r = hkReal(rs); x *= r; y *= r; z *= r; w *= r; }
-  __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline void setMul4(const hkSimdReal& rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
   __forceinline void addMul4(hkReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1.y * v2.z - v1.z * v2.y; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x;
@@ -46,7 +46,24 @@ struct hkpVehicleInstance {
   __forceinline hkpRigidBody* getChassis() const { return m_chassis; }
 };
 struct hkpTyremarkPoint { hkVector4 m_pointLeft; hkVector4 m_pointRight; __forceinline hkpTyremarkPoint() {} };
-struct hkpTyremarksWheel { void addTyremarkPoint(hkpTyremarkPoint& point); };   // 0xb6fe70
+struct hkpTyremarksWheel {
+  void addTyremarkPoint(hkpTyremarkPoint& point);   // 0xb6fe70
+  // moves both edges by the chassis movement, then hands them over with the strength in w (helper name is ours)
+  __forceinline void addMovedPoint(hkVector4& left, hkVector4& right, const hkVector4& movement, hkReal strength) {
+    left.add4(movement);
+    right.x += movement.x;
+    hkpTyremarkPoint point;
+    point.m_pointLeft = left;
+    point.m_pointLeft(3) = strength;
+    point.m_pointRight.x = right.x;
+    right.y += movement.y;
+    point.m_pointRight.y = right.y;
+    right.z += movement.z;
+    point.m_pointRight.z = right.z;
+    point.m_pointRight.w = strength;
+    addTyremarkPoint(point);
+  }
+};
 struct hkpTyremarksInfo { virtual ~hkpTyremarksInfo(); int m_ref; hkReal m_minTyremarkEnergy, m_maxTyremarkEnergy; hkArray<hkpTyremarksWheel*> m_tyremarksWheel;
   virtual void updateTyremarksInfo(hkReal timestep, const hkpVehicleInstance* vehicle); };
 // FUNCTION: 00b6fef0
@@ -70,18 +87,6 @@ void hkpTyremarksInfo::updateTyremarksInfo(hkReal timestep, const hkpVehicleInst
     hkVector4 left; left.setAdd4(pos, offL);
     hkVector4 offR; offR.setMul4(width * 0.5f, chassisRight);
     hkVector4 right; right.setAdd4(pos, offR);
-    left.add4(movement);
-    hkpTyremarksWheel* wheel = m_tyremarksWheel[w_it];
-    right.x += movement.x;
-    hkpTyremarkPoint point;
-    point.m_pointLeft = left;
-    point.m_pointLeft(3) = strength;
-    point.m_pointRight.x = right.x;
-    right.y += movement.y;
-    point.m_pointRight.y = right.y;
-    right.z += movement.z;
-    point.m_pointRight.z = right.z;
-    point.m_pointRight.w = strength;
-    wheel->addTyremarkPoint(point);
+    m_tyremarksWheel[w_it]->addMovedPoint(left, right, movement, strength);
   }
 }
