@@ -1,0 +1,1 @@
+00884ba0	78.2	1900	115	default	unchanged: natural forms without J_ keep the original registers but put the constant 1 into eax (lea eax,[ebx+1]), which moves the code; RTM gives the same; left: that constant, pair loop reload at the loop bottom

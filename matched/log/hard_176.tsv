@@ -1,0 +1,1 @@
+008feca0	66.1	2600	180	default	fourth arrow corner is its own local; plain locals plus a separate screen position give the original frame (0xe8) without the work struct, but swap esi and edi; left: slots of edge and angle temporaries, operand order of three flash sums, anchor load form

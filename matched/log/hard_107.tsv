@@ -1,0 +1,1 @@
+00b353f0	80.7	3600	152	default	natural order in the split cases (values first, then axis, offsets and commands), 0x26 and 0x29 share newMin and newMax; left: byte scaled K-DOP index, temp registers in 0x60-0x68, 0x51, 0x52; RTM is the same

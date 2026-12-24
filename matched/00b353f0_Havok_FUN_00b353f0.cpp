@@ -1,11 +1,9 @@
-// STATUS: 65.5%
+// STATUS: 80.7% natural statement order in all split cases; left: byte scaled K-DOP index, temp registers in the property and key cases
 // FLAGS: /O2 /Gy /GS-
-// Notes: rewritten as hkpMoppKDopGeometriesVirtualMachine::queryRec (x87, no /arch:SSE2): case order from the asm block order,
-// 0x18-byte query, real strings + line 0x251, for-loop with the command load in the increment, named float lo/hi
-// intermediates in the diagonal splits, commands += offL before the left call (right = commands + (offR - offL)), ref k
-// for the split min. Left: orig addresses the K-DOP as [8*idx + this] offsets (lea ebx,[8*ebx-0x130]; add eax,eax x3)
-// where ours uses [ebp+8*idx+disp] (24 bytes longer, so the 0x29 tail is not merged into 0x26), and temp registers in 0x10/0x23.
-template<class T> inline T J_(T x) { return x ? x : x; }
+// Notes: hkpMoppKDopGeometriesVirtualMachine::queryRec (x87, no /arch:SSE2). Every split case computes newMax and newMin
+// first and sets axis, offL, offR and commands afterwards; 0x26 and 0x29 reuse newMin and newMax. All split cases are exact.
+// Left: orig scales the K-DOP index to bytes (lea ebx,[8*ebx-0x130], then [ebx+ebp+44h]) where ours keeps 2 * axis and [ebp+4*ebx+44h],
+// and temp registers in the property cases 0x60 to 0x68 and the keys 0x51 and 0x52.
 struct hkOstream {
     void* vptr;
     void* writer;
@@ -47,7 +45,7 @@ struct hkpMoppKDopGeometriesVirtualMachine {
     int m_primitiveKey;        // 0x30
     char pad34[0xc];
     KDopRecord* m_output;      // 0x40
-    KDopMinMax m_kdop[13];     // 0x44
+    float m_kdop[26];          // 0x44: min and max of each axis
     int m_depth;               // 0xac
     int padb0;
     int m_maxDepth;            // 0xb4
@@ -60,6 +58,8 @@ struct hkpMoppKDopGeometriesVirtualMachine {
     void queryRec(const Query* query, const unsigned char* commands);
 };
 
+inline int Read16(const unsigned char* c) { return (c[0] << 8) + c[1]; }
+inline int Read24(const unsigned char* c) { return (((c[0] << 8) + c[1]) << 8) + c[2]; }
 // FUNCTION: 00b353f0
 void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const unsigned char* commands)
 {
@@ -115,15 +115,15 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             continue;
         }
         case 0x60: case 0x61: case 0x62: case 0x63:
+            tmp.m_properties[command - 0x60] = commands[1];
             commands += 2;
-            tmp.m_properties[command - 0x60] = J_((unsigned)commands[-1]);
             goto setProperty;
         case 0x64: case 0x65: case 0x66: case 0x67:
-            tmp.m_properties[command - 0x64] = (commands[1] << 8) + commands[2];
+            tmp.m_properties[command - 0x64] = commands[2] + (commands[1] << 8);
             commands += 3;
             goto setProperty;
         case 0x68: case 0x69: case 0x6a: case 0x6b:
-            tmp.m_properties[command - 0x68] = (((((commands[1] << 8) + commands[2]) << 8) + commands[3]) << 8) + commands[4];
+            tmp.m_properties[command - 0x68] = commands[4] + ((commands[3] + ((commands[2] + (commands[1] << 8)) << 8)) << 8);
             commands += 5;
         setProperty:
         {
@@ -146,14 +146,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[1] + query->m_offset[2]);
             int t1 = (commands[1] * 2) << s;
             int t2 = (commands[2] * 2) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 3;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 3;
+            offL = 0;
             break;
         }
         case 0x14:
@@ -162,14 +162,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[1] - query->m_offset[2]);
             int t1 = (commands[1] * 2 - 0xff) << s;
             int t2 = (commands[2] * 2 - 0xff) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 4;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 4;
+            offL = 0;
             break;
         }
         case 0x15:
@@ -178,14 +178,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[0] + query->m_offset[2]);
             int t1 = (commands[1] * 2) << s;
             int t2 = (commands[2] * 2) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 5;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 5;
+            offL = 0;
             break;
         }
         case 0x16:
@@ -194,14 +194,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[0] - query->m_offset[2]);
             int t1 = (commands[1] * 2 - 0xff) << s;
             int t2 = (commands[2] * 2 - 0xff) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 6;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 6;
+            offL = 0;
             break;
         }
         case 0x17:
@@ -210,14 +210,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[0] + query->m_offset[1]);
             int t1 = (commands[1] * 2) << s;
             int t2 = (commands[2] * 2) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 7;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 7;
+            offL = 0;
             break;
         }
         case 0x18:
@@ -226,14 +226,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[0] - query->m_offset[1]);
             int t1 = (commands[1] * 2 - 0xff) << s;
             int t2 = (commands[2] * 2 - 0xff) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 8;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 8;
+            offL = 0;
             break;
         }
         case 0x19:
@@ -242,14 +242,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[0] + query->m_offset[1] + query->m_offset[2]);
             int t1 = (commands[1] * 3) << s;
             int t2 = (commands[2] * 3) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 9;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 9;
+            offL = 0;
             break;
         }
         case 0x1a:
@@ -258,14 +258,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[0] + query->m_offset[1] - query->m_offset[2]);
             int t1 = ((commands[1] - 0x55) * 3) << s;
             int t2 = ((commands[2] - 0x55) * 3) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 10;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 10;
+            offL = 0;
             break;
         }
         case 0x1b:
@@ -274,14 +274,14 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[0] - query->m_offset[1] + query->m_offset[2]);
             int t1 = ((commands[1] - 0x55) * 3) << s;
             int t2 = ((commands[2] - 0x55) * 3) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 11;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 11;
+            offL = 0;
             break;
         }
         case 0x1c:
@@ -290,49 +290,50 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             float base = (float)(query->m_offset[0] - query->m_offset[1] - query->m_offset[2]);
             int t1 = ((commands[1] - 0xaa) * 3) << s;
             int t2 = ((commands[2] - 0xaa) * 3) << s;
-            offR = commands[3];
-            commands += 4;
-            axis = 12;
-            offL = 0;
             float lo = (float)t1 + base;
             newMax = lo * m_scale;
             float hi = base + t2;
             newMin = hi * m_scale;
+            offR = commands[3];
+            commands += 4;
+            axis = 12;
+            offL = 0;
             break;
         }
         case 0x10: case 0x11: case 0x12:
         {
             int base = query->m_offset[command - 0x10];
-            axis = command - 0x10;
             int s = 16 - query->m_shift;
-            offL = 0;
             newMax = (float)((commands[1] << s) + base) * m_scale;
             newMin = (float)((commands[2] << s) + base) * m_scale;
-            offR = commands[3];
+            axis = command - 0x10;
             commands += 4;
+            offL = 0;
+            offR = commands[-1];
             break;
         }
         case 0x20: case 0x21: case 0x22:
         {
             int s = 16 - query->m_shift;
+            newMin = (float)((commands[1] << s) + query->m_offset[command - 0x20]);
+            newMax = newMin + (float)(1 << s);
+            newMin = newMin * m_scale;
+            newMax = newMax * m_scale;
             axis = command - 0x20;
-            float lo = (float)((commands[1] << s) + query->m_offset[axis]);
             offR = commands[2];
             commands += 3;
             offL = 0;
-            newMin = lo * m_scale;
-            newMax = m_scale * (lo + (float)(1 << s));
             break;
         }
         case 0x23: case 0x24: case 0x25:
         {
             int base = query->m_offset[command - 0x23];
-            axis = command - 0x23;
             int s = 16 - query->m_shift;
             newMax = (float)((commands[1] << s) + base) * m_scale;
+            newMin = (float)((commands[2] << s) + base) * m_scale;
+            axis = command - 0x23;
+            offL = (commands[3] << 8) + commands[4];
             commands += 7;
-            newMin = (float)((commands[-5] << s) + base) * m_scale;
-            offL = (commands[-4] << 8) + commands[-3];
             offR = (commands[-2] << 8) + commands[-1];
             break;
         }
@@ -340,8 +341,8 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
         {
             int base = query->m_offset[command - 0x26];
             int s = 16 - query->m_shift;
-            float mn = (float)((commands[1] << s) + base) * m_scale;
-            float mx = (float)((commands[2] << s) + base) * m_scale;
+            newMin = (float)((commands[1] << s) + base) * m_scale;
+            newMax = (float)((commands[2] << s) + base) * m_scale;
             hkBool pushed;
             if (m_maxDepth == 0 || m_depth < m_maxDepth) {
                 pushed = true;
@@ -349,25 +350,26 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             } else {
                 pushed = false;
             }
-            float savedMin = m_kdop[command - 0x26].m_min;
-            float savedMax = m_kdop[command - 0x26].m_max;
-            m_kdop[command - 0x26].m_min = mn;
-            m_kdop[command - 0x26].m_max = mx;
+            int n = 2 * (command - 0x26);
+            float savedMin = m_kdop[n];
+            float savedMax = m_kdop[n + 1];
+            m_kdop[n] = newMin;
+            m_kdop[n + 1] = newMax;
             m_depth++;
             queryRec(query, commands + 3);
             m_depth--;
             if (pushed && m_popOnExit && !m_earlyOut)
                 m_output--;
-            m_kdop[command - 0x26].m_min = savedMin;
-            m_kdop[command - 0x26].m_max = savedMax;
+            m_kdop[n] = savedMin;
+            m_kdop[n + 1] = savedMax;
             return;
         }
         case 0x29: case 0x2a: case 0x2b:
         {
-            int lo = (((commands[1] << 8) + commands[2]) << 8) + commands[3];
-            float mn = (float)lo * m_scale;
-            int hi = (((commands[4] << 8) + commands[5]) << 8) + commands[6];
-            float mx = (float)hi * m_scale;
+            int lo = Read24(commands + 1);
+            newMin = (float)lo * m_scale;
+            int hi = Read24(commands + 4);
+            newMax = (float)hi * m_scale;
             hkBool pushed;
             if (m_maxDepth == 0 || m_depth < m_maxDepth) {
                 pushed = true;
@@ -375,28 +377,31 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             } else {
                 pushed = false;
             }
-            float savedMin = m_kdop[command - 0x29].m_min;
-            float savedMax = m_kdop[command - 0x29].m_max;
-            m_kdop[command - 0x29].m_min = mn;
-            m_kdop[command - 0x29].m_max = mx;
+            int n = 2 * (command - 0x29);
+            float savedMin = m_kdop[n];
+            float savedMax = m_kdop[n + 1];
+            m_kdop[n] = newMin;
+            m_kdop[n + 1] = newMax;
             m_depth++;
             queryRec(query, commands + 7);
             m_depth--;
             if (pushed && m_popOnExit)
                 m_output--;
-            m_kdop[command - 0x29].m_min = savedMin;
-            m_kdop[command - 0x29].m_max = savedMax;
+            m_kdop[n] = savedMin;
+            m_kdop[n + 1] = savedMax;
             return;
         }
         case 0x50:
             m_primitiveKey = commands[1];
             goto addHit;
         case 0x51:
-            m_primitiveKey = (commands[1] << 8) + commands[2];
+            m_primitiveKey = commands[1] * 256;
+            m_primitiveKey += commands[2];
             goto addHit;
         case 0x52:
-            m_primitiveKey = commands[2] << 8;
-            m_primitiveKey = (commands[1] << 16) + m_primitiveKey + commands[3];
+            m_primitiveKey = commands[1] << 16;
+            m_primitiveKey += commands[2] << 8;
+            m_primitiveKey += commands[3];
             goto addHit;
         case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
         case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
@@ -410,16 +415,16 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             return;
         }
         {
-            KDopMinMax& k = m_kdop[axis];
-            float savedMax = k.m_max;
-            k.m_max = newMax;
+            int n = 2 * axis;
+            float savedMax = m_kdop[n + 1];
+            m_kdop[n + 1] = newMax;
             commands += offL;
             queryRec(query, commands);
-            m_kdop[axis].m_max = savedMax;
-            float savedMin = k.m_min;
-            k.m_min = newMin;
+            m_kdop[2 * axis + 1] = savedMax;
+            float savedMin = m_kdop[n];
+            m_kdop[n] = newMin;
             queryRec(query, commands + (offR - offL));
-            k.m_min = savedMin;
+            m_kdop[n] = savedMin;
             return;
         }
     }

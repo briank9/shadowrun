@@ -1,4 +1,5 @@
-// STATUS: 79.2% - frame and all stack slots right; 16 of 474 instructions wrong: operand roles of the first x product in the extent and in the point transform, and the second test of stop after the hit
+// STATUS: 94.4% frame, calls and length right; left: operand roles of the x row of the point transform, load order of the first sum in pos, place of the first store to hit
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Physics] Moves a collision shape along dir (its own extent in that direction when dist is 0), tests each of its points against the world and returns true with the hit position in out. Without a hit it writes the start position to out, sends the position to the entry's handler and notifies the global object. (stop: return at the first hit; volatile out and the align(8) handle copy are guesses that fit the code.)
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -20,6 +21,7 @@ struct Vec3 {
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
   Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
   Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
     float LengthSquared() const { return x * x + y * y + z * z; }
     __forceinline void SetCross(const Vec3& a, const Vec3& b) {
         x = (float)((double)a.y * b.z - (double)a.z * b.y);
@@ -34,6 +36,7 @@ struct Vec3 {
     }
   bool operator==(const Vec3& o) const { return x == o.x && y == o.y && z == o.z; }
 };
+inline float Dotf(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline const Vec3& ZeroVec() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
 
 struct __declspec(align(16)) Mat43 {
@@ -235,7 +238,7 @@ bool Tracer::Sweep(int id, const Vec3* dir, Vec3* volatile out, char allowZero, 
   float len;
   if (dist == 0.0f) {
     Vec3 l; 
-    l.x = xf->r0.x * dir->x + xf->r0.y * dir->y + xf->r0.z * dir->z;
+    l.x = xf->r0.Dot(*dir);
     l.y = xf->r1.x * dir->x + xf->r1.y * dir->y + xf->r1.z * dir->z;
     l.z = xf->r2.x * dir->x + xf->r2.y * dir->y + xf->r2.z * dir->z;
     l.x *= s->xScale;
@@ -254,21 +257,21 @@ bool Tracer::Sweep(int id, const Vec3* dir, Vec3* volatile out, char allowZero, 
   pos.y = dir->y * len + pos.y;
   pos.z = dir->z * len + pos.z;
   m.t = pos;
+  int res = 0;
+  bool hit = false;
   Marker* mk = marker.Get();
   if (mk) {
     mk->flag = 1;
     mk->stamp = g_stamp;
   }
-  int res = 0;
-  bool hit = false;
   for (int i = 0; i < s->nPts; i++) {
     const Vec3& p = s->pts[i]; const Vec3& lp = Vec3(p.x * s->scale.x, p.y * s->scale.y, p.z * s->scale.z);
     Vec3 w = m * lp;
     if (!hit) SetOut(out, w);
     if (QueryPoint(en, &w, &res, stop == 0)) {
-      if (stop) return true;
-      if (!hit && !FindNearest(id, dir, &base, out)) return false;
+      if (!stop && !hit && !FindNearest(id, dir, &base, out)) return false;
       hit = true;
+      if (stop) break;
     }
   }
   if (hit) return true;
