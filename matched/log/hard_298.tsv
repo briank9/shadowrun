@@ -1,1 +1,1 @@
-00c1dc60	93.7	2100	295	/O2 /Gy	rewritten: column matrix, goto to the single case, mul4 with w; left: operand order of products of two local vectors
+00c1dc60	98.9	3300	669	/O2 /Gy	accessor style chosen per vector helper; left: x and y terms swapped in the squared axis length and in three matrix rows

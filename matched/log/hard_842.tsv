@@ -1,1 +1,1 @@
-007d7db0	86.6	1800	336	/O2 /Gy /EHsc /arch:SSE2	sphere centre x read inside ray set-up, last hit lowered in a by-value helper; left: xmm6/xmm7, slot of last hit
+007d7db0	86.6	2700	651	/O2 /Gy /EHsc /arch:SSE2	hit vector now in its original slot through operator[]; left: xmm6/xmm7 and store order in the ray length, order of the last hit stores

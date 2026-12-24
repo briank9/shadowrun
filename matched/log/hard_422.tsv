@@ -1,1 +1,1 @@
-00a56380	78.3	1800	346	/O2 /Gy /EHsc /GS-	limits written out as size - 1, all old knobs removed; left: eax/ecx swapped between minX and maxZ
+00a56380	78.3	2700	619	/O2 /Gy /EHsc /GS-	second round, file unchanged; a 6 row variant scores lower; left: eax/ecx swapped between minX and maxZ
