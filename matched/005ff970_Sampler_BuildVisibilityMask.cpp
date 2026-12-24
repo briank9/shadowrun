@@ -1,7 +1,6 @@
-// STATUS: 77.3% - manager load order in the prologue, push order around Matches and InBox, and two extra and-31 masks differ.
+// STATUS: MATCH
 // DOES: [AI] Fills one 4x4 block of navigation tiles: traces down at each of the sixteen points, stores the ground height and marks which points are walkable, raised or blocked and which special area code they have.
 // NAME: NavTile_BuildCells
-// NOTE: the shift count is written as i & 31 at three tests; a plain 1 << i leaves 8 differing instructions but is 5 bytes shorter.
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -11,6 +10,7 @@ struct Vec3 {
 struct Target {
     int type, map, area, cell, bit;
     Vec3 pos;
+    int Type() const { return type; }
     Target();                                  // 0x5e6e40
 };
 struct WordArray {
@@ -22,8 +22,13 @@ struct Heights {
     unsigned char values[16];
     void Pack(int, float, float, int);          // 0x5d8a30
 };
+struct Bits {
+    unsigned short v;
+    bool Get(int i) const { return (v & (1 << i)) != 0; }
+    void Set(int i) { v |= 1 << i; }
+};
 struct TileEntry {
-    unsigned short mask, raised, blocked, special;
+    Bits mask, raised, blocked, special;
     WordArray words;
     Heights heights;
     float Height(int, float);                  // 0x5d9570
@@ -31,6 +36,7 @@ struct TileEntry {
 };
 struct Tile {
     TileEntry entries[16];
+    TileEntry& At(const int& c) { return entries[c]; }
     int tail;
 };
 struct Shape {
@@ -51,6 +57,7 @@ struct Map {
     bool Check(const Target&, int, void*);     // 0x5daa10
     bool Candidate(const Target&);             // 0x5da8e0
 };
+inline int Layer(int type) { return (type == 1 || type == 4 || type == 3) ? 1 : 0; }
 struct MapArray { Map* maps; int count; };
 struct TileManager {
     int p0[6];
@@ -60,6 +67,7 @@ struct TileManager {
     char pad40[0xf8 - 0x40];
     Shape* shapes;
     Shape& ShapeOf(int i) { return shapes[i]; }
+    Map* Lookup(const int& index, const int& type) { return &maps[Layer(type)].maps[index]; }
     Map* GetMap(int);                          // 0x5be950
     void Set(Target*, int);                    // 0x594660
     void Clear(Target*);                       // 0x594690
@@ -79,14 +87,15 @@ inline float Clamp(float v) { return 0.0 > v ? 0.0f : v; }
 void TileEntry::Sampler_BuildVisibilityMask(const Target* from)
 {
     int index = from->map;
+    int kind = from->type;
     TileManager* manager = Manager();
-    Map* map = &manager->maps[(from->type == 1 || from->type == 4 || from->type == 3) ? 1 : 0].maps[index];
+    Map* map = manager->Lookup(index, kind);
     float step = map->step;
     float height = map->height;
-    mask = 0;
-    raised = 0;
-    blocked = 0;
-    special = 0;
+    mask.v = 0;
+    raised.v = 0;
+    blocked.v = 0;
+    special.v = 0;
     double half = step * 0.5;
     for (int i = 0; i < 16; ++i) {
         heights.Pack(i, 0.0f, height, 0);
@@ -104,7 +113,7 @@ void TileEntry::Sampler_BuildVisibilityMask(const Target* from)
         bool valid, mark, flag, alt, keep;
         if (Trace(pos, type, mapId, step, height, &distance, &material, &valid, &mark, &flag, &alt, &keep)
             && distance > 0.01f)
-            raised |= 1 << i;
+            raised.Set(i);
         if (distance == -1.0f) {
             words.Set(i, 0xffb);
             continue;
@@ -120,27 +129,26 @@ void TileEntry::Sampler_BuildVisibilityMask(const Target* from)
         if (valid) {
             if (!map->Matches(point))
                 continue;
-            int found = Containing(point, from->type);
+            int found = Containing(point, from->Type());
             if (found != from->map && found != -1) {
                 words.Set(i, 0xffa);
                 continue;
             }
-            mask |= 1 << i;
-            unsigned short bit = 1 << i;
+            mask.Set(i);
             if (map->InBox(point))
                 words.Set(i, 0xff2);
             if (Manager()->ShapeOf(map->shape).InBox(point)) {
-                if (!(raised & (1 << (i & 31))))
+                if (!raised.Get(i))
                     words.Set(i, 0xff2);
             } else if (Manager()->ShapeOf(map->shape).HitsEdges(point)) {
                 words.Set(i, 0xff1);
-                blocked |= bit;
+                blocked.Set(i);
             }
-            if (mark) special |= bit;
+            if (mark) special.Set(i);
             if (words.Get(i) == 0xffe) {
                 bool skip;
+                bool r = raised.Get(i) != 0;
                 int dirType = from->type;
-                bool r = (raised & (1 << (i & 31))) != 0;
                 if (Directions(point, dirType, r, &skip)) {
                     Target src, dest;
                     map->Query(pos, &src, false);
@@ -148,17 +156,17 @@ void TileEntry::Sampler_BuildVisibilityMask(const Target* from)
                         if (!skip && map->Check(dest, 0xff3, &g_query)) {
                             int tile = map->ids[dest.area];
                             Tile* tiles = Manager()->tiles;
-                            if (tiles[tile].entries[dest.cell].words.Get(dest.bit) != 0xff1 ||
-                                (tiles[tile].entries[dest.cell].raised & (1 << dest.bit)))
+                            if (tiles[tile].At(dest.cell).words.Get(dest.bit) != 0xff1 ||
+                                tiles[tile].At(dest.cell).raised.Get(dest.bit))
                                 goto finish;
                         }
-                        blocked |= bit;
+                        blocked.Set(i);
                         words.Set(i, 0xff1);
                         float packed = Clamp(offset);
                         heights.Pack(i, packed, height, 0);
                     }
-                } else if (raised & (1 << (i & 31))) {
-                    blocked |= bit;
+                } else if (raised.Get(i)) {
+                    blocked.Set(i);
                     if (flag) {
                         if (alt) words.Set(i, 0xfef);
                         else words.Set(i, 0xff0);
@@ -175,16 +183,16 @@ void TileEntry::Sampler_BuildVisibilityMask(const Target* from)
                         }
                     }
                 } else if (keep) {
-                    mask |= bit;
+                    mask.Set(i);
                 }
             }
         } else if (Manager()->ShapeOf(map->shape).HitsEdges(point)) {
-            mask |= 1 << i;
-            blocked |= 1 << i;
+            mask.Set(i);
+            blocked.Set(i);
             words.Set(i, 0xff1);
         }
     finish:
-        if (!(mask & (1 << i)) || words.Get(i) == 0xfff)
+        if (!mask.Get(i) || words.Get(i) == 0xfff)
             words.Set(i, 0xfff);
     }
 }
