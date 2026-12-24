@@ -1,0 +1,1 @@
+007c1570	71.2	-	8	default	from 70.3; frustum fields start at 0x44, natural Up() step; left: stack slots, frustum load order, two matrix products

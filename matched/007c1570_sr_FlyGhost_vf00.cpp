@@ -1,4 +1,4 @@
-// STATUS: 70.3% FlyGhost free flight + orbit; fixed out-of-bounds a.m[8] indices in Multiply, knobs joins/pad/pin; stack slots (dt/object spill/temps) and SSE2 matrix scheduling still differ (4605 vs 4617 bytes)
+// STATUS: 71.2% (4605 of 4617 bytes) FlyGhost free flight + orbit; frustum fields start at 0x44 (were 4 too low); older knobs joins/pad/pin kept; left: stack slots of dt/object/temps, frustum load order, SSE2 scheduling of the two matrix products
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
@@ -57,7 +57,7 @@ struct Handle {
     Object* Resolve();                             // 0x4ce200
 };
 struct Frustum {
-    char pad0[0x40];
+    char pad0[0x44];
     float left, right, top, bottom, nearPlane;
 };
 struct View {
@@ -169,7 +169,9 @@ void FlyGhost::vf00(View* view, double elapsed) {
             float down = descend.Read();
             if (down > g_epsilon)
                 step -= powf(fabsf(down), 3.0f) * verticalSpeed * dt;
-            pos += Vec3::Up() * step;
+            direction = Vec3::Up();
+            direction.Scale(step);
+            pos += direction;
 
             Vec3 delta = Vec3::Zero();
             delta.y = yaw.Read() * 3.1415926292538643 * dt;

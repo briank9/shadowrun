@@ -1,7 +1,6 @@
-// STATUS: 67.6% stack slot layout (frame 4 short, byte locals packed differently) and model-2 ebx/ebp choice for child vs zero; real size 4344, listed 4337.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
-template<class T> inline T J_(T x) { return x ? x : x; }
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -18,6 +17,8 @@ struct WS { char* s;
   WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
   WS& operator=(const WS& o) { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
   ~WS() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } } };
+
+struct Node;
 template<class T> struct Array {
     T* data;
     int capacity;
@@ -41,7 +42,10 @@ template<class T> struct Array {
     }
 
     T& operator[](int index) const { return data[index]; }
+    int Size() const { return capacity; }
+    T At(int index) const { return data[index]; }
 };
+__forceinline Node* Pick(Array<Node*>& a, int i) { return a.data[i]; }
 struct Key {
     int value;
     Key(const Key&, void*); // 0x48dec0
@@ -87,6 +91,7 @@ struct Node {
     int count;
     char pad240[0x20];
     Matrix* matrices;
+    int GetCount() const { return count; }
     void ResizeDualArrays(); // 0x516960
     void AddFirst(Node*); // 0x5115c0
     void AddSecond(Node*); // 0x5115e0
@@ -113,19 +118,6 @@ __forceinline void ResolveTo(const unsigned& h, Node*& r) {
     e.tag = tag;
     unsigned __int64 a = e.tag, b = key;
     if (a == b) r = e.obj;
-}
-__forceinline Node* Resolve(const unsigned& h) {
-    volatile Entry* q = &g_HandleTable[h & 0xffff];
-    Node* obj = q->obj;
-    unsigned tag = q->tag;
-    volatile Entry e;
-    e.obj = obj;
-    unsigned key = h;
-    e.tag = tag;
-    unsigned __int64 a = e.tag, b = key;
-    Node* r = 0;
-    if (a == b) r = e.obj;
-    return r;
 }
 Node* Serial_CreateObjectFromClass(Stream*, Context*, int, ClassInfo*); // 0x46dfc0
 Node* Resource_LoadAndPublish(const ResourceId&, Context*); // 0x49d0f0
@@ -239,17 +231,17 @@ void Weapon::vf01(Stream* stream, const Key& key, Context* ctx) {
         if (parent->type->IsA(g_nodeType)) {
             parent->flags |= 4;
             parent->ResizeDualArrays();
-            count = parent->count;
+            count = parent->GetCount();
             transforms.Resize(count);
             transforms[0] = parent->transform;
             for (int i = 1; i < count; ++i)
                 transforms[i] = parent->matrices[i];
-            if (config->base[1] >= 0) refs[0].Set(items[config->base[1] - nodes.capacity]);
-            if (config->base[0] >= 0) refs[1].Set(items[config->base[0] - nodes.capacity]);
-            if (config->base[2] >= 0) refs[2].Set(items[config->base[2] - nodes.capacity]);
-            if (config->base[3] >= 0) refs[3].Set(items[config->base[3] - nodes.capacity]);
+            if (config->base[1] >= 0) refs[0].Set(items[config->base[1] - nodes.Size()]);
+            if (config->base[0] >= 0) refs[1].Set(items[config->base[0] - nodes.Size()]);
+            if (config->base[2] >= 0) refs[2].Set(items[config->base[2] - nodes.Size()]);
+            if (config->base[3] >= 0) refs[3].Set(items[config->base[3] - nodes.Size()]);
             if (config->rootNode >= 0) nodeRefs[0].Set(nodes[config->rootNode]);
-            if (config->base[4] >= 0) refs[4].Set(items[config->base[4] - nodes.capacity]);
+            if (config->base[4] >= 0) refs[4].Set(items[config->base[4] - nodes.Size()]);
         }
     }
     first.value = 0;
@@ -272,24 +264,21 @@ void Weapon::vf01(Stream* stream, const Key& key, Context* ctx) {
             nodesA.Resize(n);
             itemsA.Resize(m);
             unsigned char ni = 0, mi = 0;
-            // Reload the saved pointer after array allocation and inside the matrix loop.
-            child = static_cast<Node* volatile&>(child);
             child->CopyRef(&ni, &mi, &namesA, &nodesA, &itemsA);
             child->ResizeDualArrays();
-            countA = J_(child->count);
+            countA = child->GetCount();
             transformsA.Resize(count);
             transformsA[0] = child->transform;
             for (int i = 1; i < count; ++i)
-                transformsA[i] = static_cast<Node* volatile&>(child)->matrices[i];
-            if (config->firstItems[1] >= 0) refs[5].Set(itemsA[config->firstItems[1] - nodesA.capacity]);
-            if (config->firstItems[0] >= 0) refs[6].Set(itemsA[config->firstItems[0] - nodesA.capacity]);
-            if (config->firstItems[2] >= 0) refs[7].Set(itemsA[config->firstItems[2] - nodesA.capacity]);
-            if (config->firstItems[3] >= 0) refs[8].Set(itemsA[config->firstItems[3] - nodesA.capacity]);
+                transformsA[i] = child->matrices[i];
+            if (config->firstItems[1] >= 0) refs[5].Set(itemsA[config->firstItems[1] - nodesA.Size()]);
+            if (config->firstItems[0] >= 0) refs[6].Set(itemsA[config->firstItems[0] - nodesA.Size()]);
+            if (config->firstItems[2] >= 0) refs[7].Set(itemsA[config->firstItems[2] - nodesA.Size()]);
+            if (config->firstItems[3] >= 0) refs[8].Set(itemsA[config->firstItems[3] - nodesA.Size()]);
             if (config->firstNode >= 0) nodeRefs[2].Set(nodesA[config->firstNode]);
         }
         if (config->second.Valid()) {
             Resource res(config->second, 1, 1);
-            Node* linked = 0;
             Open(&res);
             res.version = -20;
             Node* child = Serial_CreateObjectFromClass(&res, ctx, 4, g_nodeType);
@@ -297,6 +286,7 @@ void Weapon::vf01(Stream* stream, const Key& key, Context* ctx) {
             parent->AddSecond(child);
             ResourceId id = child->asset;
             assetB.Set(Resource_LoadAndPublish(id, ctx));
+            Node* linked = 0;
             ResolveTo(assetB.value, linked);
             Link* pair = links[linkCount - 1].links;
             pair->Assign(linked);
@@ -307,21 +297,21 @@ void Weapon::vf01(Stream* stream, const Key& key, Context* ctx) {
             child->CountNodes(&n, &m, &other);
             namesB.Resize(n);
             nodesB.Resize(n);
-            itemsB.Resize(m);
+              itemsB.Resize(m);
             unsigned char ni = 0, mi = 0;
-            static_cast<Node* volatile&>(child)->CopyRef(&ni, &mi, &namesB, &nodesB, &itemsB);
+            child->CopyRef(&ni, &mi, &namesB, &nodesB, &itemsB);
             child->ResizeDualArrays();
-            countB = J_(child->count);
+            countB = child->GetCount();
             transformsB.Resize(count);
             transformsB[0] = child->transform;
             for (int i = 1; i < count; ++i)
                 transformsB[i] = child->matrices[i];
-            if (config->secondItems[1] >= 0) refs[9].Set(itemsB[config->secondItems[1] - nodesB.capacity]);
-            if (config->secondItems[0] >= 0) refs[10].Set(itemsB[config->secondItems[0] - nodesB.capacity]);
-            if (config->secondItems[2] >= 0) refs[11].Set(itemsB[config->secondItems[2] - nodesB.capacity]);
-            if (config->secondItems[3] >= 0) refs[12].Set(itemsB[config->secondItems[3] - nodesB.capacity]);
+            if (config->secondItems[1] >= 0) refs[9].Set(itemsB[config->secondItems[1] - nodesB.Size()]);
+            if (config->secondItems[0] >= 0) refs[10].Set(itemsB[config->secondItems[0] - nodesB.Size()]);
+            if (config->secondItems[2] >= 0) refs[11].Set(itemsB[config->secondItems[2] - nodesB.Size()]);
+            if (config->secondItems[3] >= 0) refs[12].Set(itemsB[config->secondItems[3] - nodesB.Size()]);
             if (config->secondNode >= 0) nodeRefs[1].Set(nodesB[config->secondNode]);
-            if (config->secondItems[4] >= 0) refs[13].Set(itemsB[config->secondItems[4] - nodesB.capacity]);
+            if (config->secondItems[4] >= 0) refs[13].Set(itemsB[config->secondItems[4] - nodesB.Size()]);
         }
     }
 
