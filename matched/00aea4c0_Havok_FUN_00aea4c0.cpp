@@ -1,5 +1,6 @@
-// STATUS: 64.0% size exact, one natural test() for the three culling loops, no filler. Left: spill slots of this, node, code offsets and mask permuted (0x1c-0x34), add order m_max+m_min in the first and third copy, r and moved centre slots swapped in the first two copies, ecx/edx swaps in 24-bit decodes and mask bits.
+// STATUS: 64.2% size and frame exact, all stock Havok forms, no filler. Left: in the first culling copy the second sign mask spills x where the original spills y (that alone shifts 1630 bytes), spill slots of this, node, code offsets and mask permuted
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Walks the compiled collision tree (MOPP code) of a world mesh against a set of view planes and box bounds: narrows the bounds at each split node, skips subtrees that lie outside, and hands a subtree to the full-hit query as soon as it lies completely inside.
 typedef unsigned char hkUint8;
 typedef unsigned int hkUint32;
 
@@ -25,13 +26,15 @@ struct KeyArray {
 };
 extern "C" void Buffer_GrowDoubleCopy(void* arr, int elemSize);
 
+struct hkVector4Comparison;
 struct __declspec(align(16)) hkVector4 {
-    float m_quad[4];
-    __forceinline float& operator()(int i) { return m_quad[i]; }
-    __forceinline const float& operator()(int i) const { return m_quad[i]; }
-    __forceinline void operator=(const hkVector4& v) { m_quad[0] = v.m_quad[0]; m_quad[1] = v.m_quad[1]; m_quad[2] = v.m_quad[2]; m_quad[3] = v.m_quad[3]; }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; m_quad[1] = a.m_quad[1] + b.m_quad[1]; m_quad[2] = a.m_quad[2] + b.m_quad[2]; m_quad[3] = a.m_quad[3] + b.m_quad[3]; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] - b.m_quad[0]; m_quad[1] = a.m_quad[1] - b.m_quad[1]; m_quad[2] = a.m_quad[2] - b.m_quad[2]; m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
+    float x, y, z, w;
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline hkVector4Comparison compareLessThanZero4() const;
     __declspec(noalias) void setMul3(const struct hkMatrix3& r, const hkVector4& v);
 };
 struct hkMatrix3 {
@@ -50,12 +53,15 @@ struct hkAabb {
     __forceinline void operator=(const hkAabb& o) { m_min = o.m_min; m_max = o.m_max; }
 };
 
+typedef int hkBool32;
 struct hkVector4Comparison {
-    unsigned int m_mask;
-    __forceinline void setAnd(const hkVector4Comparison& a, const hkVector4Comparison& b) { m_mask = a.m_mask & b.m_mask; }
-    __forceinline bool allAreSet() const { return m_mask == 0xf; }
+    enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZW = 15 };
+    __forceinline void setAnd(hkVector4Comparison a, hkVector4Comparison b) { m_mask = a.m_mask & b.m_mask; }
+    __forceinline hkBool32 allAreSet() const { return m_mask == MASK_XYZW; }
+    int m_mask;
 };
-__forceinline hkVector4Comparison LessZeroMask(const hkVector4& v) { hkVector4Comparison r; const float* p = v.m_quad; r.m_mask = ((p[0] < 0) ? 8 : 0) | ((p[1] < 0) ? 4 : 0) | ((p[2] < 0) ? 2 : 0) | ((p[3] < 0) ? 1 : 0); return r; }
+__forceinline hkVector4Comparison hkVector4::compareLessThanZero4() const { hkVector4Comparison ret; ret.m_mask = ((x < 0) ? hkVector4Comparison::MASK_X : 0) | ((y < 0) ? hkVector4Comparison::MASK_Y : 0) | ((z < 0) ? hkVector4Comparison::MASK_Z : 0) | ((w < 0) ? hkVector4Comparison::MASK_W : 0); return ret; }
+#define LessZeroMask(v) (v).compareLessThanZero4()
 struct Offsets {
     hkUint32 m_primitiveOffset;
     hkUint32 m_properties[1];
@@ -63,6 +69,11 @@ struct Offsets {
     int m_shift;
 };
 
+#define AO1 aabb.m_min
+#define AO2 aabb.m_max
+#define RM 0
+#define RH 1
+#define RP 2
 struct Culler {
     char pad_0[0x10];
     int m_count;
@@ -72,20 +83,21 @@ struct Culler {
 
     void query(const Offsets* s, const hkUint8* code);
 
+
     __forceinline int test(const hkAabb& aabb, const Offsets* s, const hkUint8* code)
     {
-        
+
         hkVector4Comparison mask; mask.m_mask = 0xf; const hkMatrix4* pa = m_a; int i = m_count - 1;
-        hkVector4 c; c.setAdd4(aabb.m_min, aabb.m_max); hkVector4 e; e.setSub4(aabb.m_max, aabb.m_min);
+        hkVector4 c; c.setAdd4(AO1, AO2); hkVector4 e; e.setSub4(aabb.m_max, aabb.m_min);
         for (; i >= 0; --i) {
                 hkVector4 r; r.setMul3(*(const hkMatrix3*)&pa[8], e); hkVector4 sv;
                 pa->transformPosition(c, sv);
                 hkVector4 d; d.setSub4(sv, r); hkVector4 t; t.setAdd4(r, sv);
-                if (LessZeroMask(d).allAreSet()) mask.setAnd(mask, LessZeroMask(t)); else return 0;
+                hkVector4Comparison a = LessZeroMask(d); if (!a.allAreSet()) return RM; mask.setAnd(mask, LessZeroMask(t));
                 pa++;
             }
-        if (mask.allAreSet()) { query(s, code); return 1; }
-        return 2;
+        if (mask.allAreSet()) { query(s, code); return RH; }
+        return RP;
     }
 };
 
@@ -199,7 +211,7 @@ void MoppVm::queryRecurse(const Offsets* offsets, const hkUint8* code, hkAabb* a
             code += 3;
         }
         checkBounds:
-            { const unsigned char nx = *code; if (nx >= 0x26 && nx <= 0x2b) continue; }
+            { const unsigned int nx = *code; if (nx >= 0x26 && nx <= 0x2b) continue; }
             if (m_culler.test(*aabb, offsets, code) != 2)
                 return;
             continue;
@@ -304,4 +316,3 @@ void MoppVm::queryRecurse(const Offsets* offsets, const hkUint8* code, hkAabb* a
         }
     }
 }
-// DOES: [Physics] Walks the compiled collision tree (MOPP code) of a world mesh against a set of view planes and box bounds: narrows the bounds at each split node, skips subtrees that lie outside, and hands a subtree to the full-hit query as soon as it lies completely inside.

@@ -1,11 +1,12 @@
-// STATUS: 43.1% (312 instructions differ, insn 67.6%, nearly all in the final loop: stack slots, registers, x87 operand order; frame 0x1e4 instead of 0x1c4)
+// STATUS: 80.1% exact length, frame and stack slots; left: x87 order of the matrix product, first angular row of the linear jacobians should be addressed through its own pointer
+// NAME: hkPoweredChain_solve
+// DOES: [Physics] One solver step for a chain of joints with motors (powered chain): solves forward, limits the motors and applies the impulses.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // Havok 4.5 powered chain solver step (hkPoweredChainData): solves the block tridiagonal system of a chain of
 // constraints, switches motors between their limits, then applies the impulses to the velocity accumulators.
-// NAME: hkPoweredChain_solve
-// DOES: [Physics] One solver step for a chain of joints with motors (powered chain): solves forward, limits the motors and applies the impulses.
 typedef float hkReal;
+typedef hkReal hkSimdReal;
 struct hkMatrix3;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
@@ -14,34 +15,25 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setZero4() { x = y = z = w = 0.0f; }
     __forceinline void setRotatedDir(const hkMatrix3& m, const hkVector4& a);
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = a(0) * s; y = a(1) * s; z = a(2) * s; w = a(3) * s; }
+    __forceinline void setMul4(const hkSimdReal& rs, const hkVector4& a) { hkReal s = hkReal(rs); x = a(0) * s; y = a(1) * s; z = a(2) * s; w = a(3) * s; }
     __forceinline void mul4(const hkVector4& a) { hkReal* p = &x; const hkReal* q = &a.x; p[0] *= q[0]; p[1] *= q[1]; p[2] *= q[2]; }
     __forceinline void add4(const hkVector4& a) { hkReal* p = &x; const hkReal* q = &a.x; p[0] += q[0]; p[1] += q[1]; p[2] += q[2]; p[3] += q[3]; }
     __forceinline void add3(const hkVector4& a) { const hkReal* q = &a.x; for (int k = 0; k < 3; k++) (*this)(k) += q[k]; }
     __forceinline void sub3(const hkVector4& a) { (*this)(0) -= a(0); (*this)(1) -= a(1); (*this)(2) -= a(2); }
 };
-struct hkMatrix3 { hkVector4 m_col0, m_col1, m_col2; };
+struct hkMatrix3 { hkVector4 m_col0, m_col1, m_col2; __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); } };
 struct hkMatrix6 { hkMatrix3 m_m[2][2]; };
 struct hkVector8 { hkVector4 m_lin, m_ang; };
 
 __forceinline void hkVector4::setRotatedDir(const hkMatrix3& m, const hkVector4& a)
 {
-    const hkReal ax = a.x;
-    const hkReal ay = a.y;
-    const hkReal az = a.z;
-    x = m.m_col0.x * ax + m.m_col1.x * ay + m.m_col2.x * az;
-    y = m.m_col0.y * ax + m.m_col1.y * ay + m.m_col2.y * az;
-    z = m.m_col0.z * ax + m.m_col1.z * ay + m.m_col2.z * az;
+    hkReal ax = a(0); hkReal ay = a(1); hkReal az = a(2);
+    x = m(0,0) * ax + m(0,1) * ay + m(0,2) * az; y = m(1,0) * ax + m(1,1) * ay + m(1,2) * az; z = m(2,0) * ax + m(2,1) * ay + m(2,2) * az;
     w = 0.0f;
 }
 __forceinline void hkMatrix6_mulVector(hkVector8& out, const hkMatrix6& m, const hkVector8& a)
 {
-    hkVector4 t0; t0.setRotatedDir(m.m_m[0][0], a.m_lin);
-    out.m_lin.setRotatedDir(m.m_m[0][1], a.m_ang);
-    hkVector4 t1; t1.setRotatedDir(m.m_m[1][0], a.m_lin);
-    out.m_ang.setRotatedDir(m.m_m[1][1], a.m_ang);
-    out.m_lin.add4(t0);
-    out.m_ang.add4(t1);
+    hkVector8 t; t.m_lin.setRotatedDir(m.m_m[0][0], a.m_lin); out.m_lin.setRotatedDir(m.m_m[0][1], a.m_ang); t.m_ang.setRotatedDir(m.m_m[1][0], a.m_lin); out.m_ang.setRotatedDir(m.m_m[1][1], a.m_ang); out.m_lin.add4(t.m_lin); out.m_ang.add4(t.m_ang);
 }
 
 struct hkVelocityAccumulator {
@@ -53,17 +45,14 @@ struct hkVelocityAccumulator {
 struct hk1Lin2AngJacobian {
     hkVector4 m_linear0;
     hkVector4 m_angular[2];
-    __forceinline const hkVector4& getAngular(int k) const { return m_angular[k]; }
 };
 struct hk2AngJacobian {
     hkVector4 m_angular[2];
-    __forceinline const hkVector4& getAngular(int k) const { return m_angular[k]; }
 };
 struct Row { hkMatrix6 m_m[5]; };
 struct MotorInfo {
     unsigned char m_status;                                   // two bits per axis
     struct { hkReal m_min, m_max, m_rhs, m_tau, m_damping; } m_axis[3];
-    __forceinline int getStatus(int axis) const { return (m_status >> (axis * 2)) & 3; }
 };
 struct SolverInfo;
 struct StepInfo { hkReal m_pad, m_invDt; };
@@ -105,31 +94,12 @@ void calcMotorRhs(int constraint, int axis, const ChainSolver* s, hkVector8* rhs
 
 __forceinline void applyLinImpulse(hkReal imp, const ChainSolver& s, int i, int j, hkVelocityAccumulator* pA, hkVelocityAccumulator* pB)
 {
-    hkVector4 ta; ta.setMul4(imp, pA->m_invMasses);
-    hkVector4 tb; tb.setMul4(imp, pB->m_invMasses);
-    const hkVector4& l0 = s.m_linJacobians[3 * i + j].m_linear0;
-    hkVector4 la; la.setMul4(ta.w, l0);
-    const hkVector4& a0 = s.m_linJacobians[3 * i + j].m_angular[0];
-    hkVector4 lb; lb.setMul4(tb.w, l0);
-    pA->m_linearVel.add3(la);
-    pB->m_linearVel.sub3(lb);
-    const hkVector4& a1 = s.m_linJacobians[3 * i + j].m_angular[1];
-    ta.mul4(a0);
-    tb.mul4(a1);
-    pA->m_angularVel.add3(ta);
-    pB->m_angularVel.add3(tb);
+    hkVector4 ta; ta.setMul4(imp, pA->m_invMasses); hkVector4 tb; tb.setMul4(imp, pB->m_invMasses); const hkVector4& l0 = s.m_linJacobians[3 * i + j].m_linear0; hkVector4 la; la.setMul4(ta.w, l0); hkVector4 lb; lb.setMul4(tb.w, l0); pA->m_linearVel.add3(la); pB->m_linearVel.sub3(lb);
+const hkVector4* an = s.m_linJacobians[3 * i + j].m_angular; ta.mul4(an[0]); tb.mul4(an[1]); pA->m_angularVel.add3(ta); pB->m_angularVel.add3(tb);
 }
 __forceinline void applyAngImpulse(hkReal imp, const ChainSolver& s, int i, int j, hkVelocityAccumulator* pA, hkVelocityAccumulator* pB)
 {
-    const hk2AngJacobian& r = s.m_angJacobians[3 * i + j];
-    const hkVector4& a0 = r.m_angular[0];
-    const hkVector4& a1 = r.m_angular[1];
-    hkVector4 ta; ta.setMul4(imp, pA->m_invMasses);
-    hkVector4 tb; tb.setMul4(imp, pB->m_invMasses);
-    ta.mul4(a0);
-    tb.mul4(a1);
-    pA->m_angularVel.add3(ta);
-    pB->m_angularVel.add3(tb);
+    const hkVector4* an = s.m_angJacobians[3 * i + j].m_angular; hkVector4 ta; ta.setMul4(imp, pA->m_invMasses); hkVector4 tb; tb.setMul4(imp, pB->m_invMasses); ta.mul4(an[0]); tb.mul4(an[1]); pA->m_angularVel.add3(ta); pB->m_angularVel.add3(tb);
 }
 __forceinline void solveBackward(const ChainSolver& s, char* accumulators, hkReal* results)
 {
@@ -189,7 +159,7 @@ void solveChain(const SolverInfo* info, const StepInfo* step, char* accumulators
     calcRhs(&s, s.m_rhs);
     for (int i = 0; i < s.m_numConstraints; i++) {
         for (int j = 0; j < 3; j++) {
-            unsigned char status = (s.m_motors[i].m_status >> (j * 2)) & 3;
+            unsigned char status = (s.m_motors[i].m_status>>(j * 2)) & 3;
             if (status == 2)
                 s.m_rhs[i].m_ang(j) = 0.0f;
             else if (status != 0)
@@ -197,8 +167,7 @@ void solveChain(const SolverInfo* info, const StepInfo* step, char* accumulators
         }
     }
 
-    int constraint, axis;
-    hkReal maxError;
+    { int constraint, axis; hkReal maxError;
     solveForward(&s, s.m_velocities);
     constraint = -1; axis = -1; maxError = 0.0f;
     findMotorToRelease(&s, &constraint, &axis, &maxError, s.m_motors);
@@ -209,7 +178,7 @@ void solveChain(const SolverInfo* info, const StepInfo* step, char* accumulators
         constraint = -1; axis = -1; maxError = 0.0f;
         findMotorToRelease(&s, &constraint, &axis, &maxError, s.m_motors);
     }
-
+    } { int constraint, axis; hkReal maxError;
     solveForward(&s, s.m_velocities);
     constraint = -1; axis = -1; maxError = 0.0f;
     findMotorToLimit(&s, &constraint, &axis, &maxError, s.m_motors);
@@ -221,5 +190,6 @@ void solveChain(const SolverInfo* info, const StepInfo* step, char* accumulators
         findMotorToLimit(&s, &constraint, &axis, &maxError, s.m_motors);
     }
 
+    }
     solveBackward(s, accumulators, results);
 }

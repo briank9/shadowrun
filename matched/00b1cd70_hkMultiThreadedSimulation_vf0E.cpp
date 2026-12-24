@@ -1,4 +1,4 @@
-// STATUS: PARTIAL
+// STATUS: 39.3% (2074 of 2060 bytes); a version without knobs (asm timer, exact frame, 32.9%) is matched/scratch/t18_b1cd70_natural.cpp; left: event in edi and this in esi
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Handles one time-of-impact event in continuous simulation: solves the bodies involved, removes the events that became invalid, then collides the moved bodies again to find new events.
 // NAME: hkpContinuousSimulation::simulateToi (Havok 5.1 name, inferred)

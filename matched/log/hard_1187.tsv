@@ -1,0 +1,1 @@
+00bee170	31.5	0	341	/O2 /Gy	improved from 26.0%: both angular rows of the inner loop held in double locals (stay on the x87 stack as in the original), mass as small hkSimdReal struct, frame now exact 0x294; left: loop base pointers 0x10 lower than the original, masses stored to float slots in the first loop

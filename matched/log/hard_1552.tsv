@@ -1,0 +1,1 @@
+00c1f810	15.0	0	365	/O2 /Gy	improved from 14.5%: position difference written per axis inside the setup function, no shared px argument, own scope for the inverse matrix; form with exact frame 0x2b4 is matched/scratch/t18_c1f810_structure.cpp (lower byte score); left: base pointer edi=params+0x28 where ours takes esi=params+0x24, cross product operands copied before fmulp

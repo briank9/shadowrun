@@ -1,5 +1,6 @@
-// STATUS: 26.0% 712 of 716 instructions, all loops and the main function line up; left: order of the mass products, order and base pointers of the hoisted row loads in the j loop, d.angularA and linear[3+j].angularA not kept on the x87 stack in MultiplyBlockStore (frame 0x274, original 0x294)
+// STATUS: 31.5% 713 of 716 instructions, exact frame, nearly all stack slots; left: loop base pointers lie 0x10 lower than in the original (first row instead of second as base), masses kept in float slots in the first loop
 // FLAGS: /O2 /Gy
+struct Simd { float r; __forceinline Simd(float f) : r(f) {} };
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
@@ -9,6 +10,10 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setMul4(float s, const hkVector4& b) {
         const double r = s; x = (float)(r * b.x); y = (float)(r * b.y); z = (float)(r * b.z);
     }
+    __forceinline void setMul4(const Simd& s, const hkVector4& b) {
+        const float r = s.r; x = (float)(r * b.x); y = (float)(r * b.y); z = (float)(r * b.z);
+    }
+    __forceinline void setMul4d(double ax, double ay, double az, double bx, double by, double bz) { x = (float)(ax * bx); y = (float)(ay * by); z = (float)(az * bz); }
     __forceinline void mul4(const hkVector4& a) {
         x *= a.x; y *= a.y; z *= a.z; w *= a.w;
     }
@@ -146,36 +151,38 @@ static __forceinline void MultiplyBlockStore(int index, const LinearJacobian* li
     const int offset = index * 3;
     for (int i = 0; i < 3; ++i) {
         const LinearJacobian& a = linear[offset + i]; const AngularJacobian& c = angular[offset + i];
-        // each product reads its own copy of the row: the original stores the row loaded before the loop twice as doubles
+        // the linear row is read twice: the original keeps two copies of it as doubles before the inner loop
         const double ex = a.angularB.x;
         const double ey = a.angularB.y;
         const double ez = a.angularB.z; const double fx = a.angularB.x, fy = a.angularB.y, fz = a.angularB.z;
         const double gx = c.angularB.x;
         const double gy = c.angularB.y;
-        const double gz = c.angularB.z; const double hx = c.angularB.x, hy = c.angularB.y, hz = c.angularB.z;
+        const double gz = c.angularB.z;
         for (int j = 0; j < 3; ++j) {
             const AngularJacobian& d = angular[offset + 3 + j]; const LinearJacobian& l2 = linear[offset + 3 + j];
-             hkVector4 lin, ang, scaled;
+            const double mx = l2.angularA.x, my = l2.angularA.y, mz = l2.angularA.z;
+            hkVector4 lin, ang, scaled;
             lin.setMul4(a.linear, linear[offset + 3 + j].linear);
-            ang.setMul4(l2.angularA, fx, fy, fz);
+            ang.setMul4d(mx, my, mz, fx, fy, fz);
             const Accumulator* body = (const Accumulator*)(base + offsets[index + 1]);
-            scaled.setMul4(body->invMasses.w, lin);
+            const Simd m = body->invMasses.w; scaled.setMul4(m, lin);
             ang.mul4(body->invMasses);
             ang.sub4(scaled);
             (&result.block[0][0].col[j].x)[i] = ang.horizontalAdd3();
 
+            const double dx = d.angularA.x, dy = d.angularA.y, dz = d.angularA.z;
             hkVector4 aa;
-            aa.setMul4(d.angularA, gx, gy, gz);
+            aa.setMul4d(dx, dy, dz, c.angularB.x, c.angularB.y, c.angularB.z);
             aa.mul4(body->invMasses);
             (&result.block[1][1].col[j].x)[i] = aa.horizontalAdd3();
 
             hkVector4 la;
-            la.setMul4(d.angularA, ex, ey, ez);
+            la.setMul4d(dx, dy, dz, ex, ey, ez);
             la.mul4(body->invMasses);
             (&result.block[0][1].col[j].x)[i] = la.horizontalAdd3();
 
             hkVector4 al;
-            al.setMul4(l2.angularA, hx, hy, hz);
+            al.setMul4d(mx, my, mz, gx, gy, gz);
             al.mul4(body->invMasses);
             (&result.block[1][0].col[j].x)[i] = al.horizontalAdd3();
         }

@@ -1,69 +1,109 @@
-// STATUS: 14.1% full hk4dGskCollideCalcToi reconstruction, exact frame 0x4e4, 7031 of 7170 bytes, 1839 of 1846 instructions;
-// frame 0x4e4 is exact; x87 scheduling, small spill slots and register choice still differ. calcSeparatingVelocity
+// STATUS: 19.4% full hk4dGskCollideCalcToi in stock Havok forms without knobs, 7149 of 7170 bytes, frame 0x4d4 (original 0x4e4)
+// Left: one 16-byte stack slot too few, x87 scheduling, small spill slots and register choice. calcSeparatingVelocity
 // below is 00b117e0 (static, register args ecx=angVel[2], edx=normal, edi=pos, esi=msB) - body only approximate.
 // FLAGS: /O2 /Gy /GS-
 // Havok hk4dGskCollideCalcToi: conservative advancement with the GSK closest-feature query, then a
 // bisection/secant refinement (max 10 iterations), optional sphere-based TOI (00b12170), welding and addToi.
 #include <math.h>
-typedef float hkReal;
 typedef float hkTime;
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
-
+extern unsigned long g_hkThreadMemoryTls;
+typedef float hkReal;
 namespace hkMath {
-    __forceinline hkReal fabs(hkReal r) { return fabsf(r); }
-    __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
-    template <class T> __forceinline T max2(T a, T b) { return a > b ? a : b; }
-    template <class T> __forceinline T min2(T a, T b) { return a < b ? a : b; }
+  __forceinline hkReal sqrt(const hkReal r) { return sqrtf(r); }
+  template <class T> __forceinline T max2(T a, T b) { return a > b ? a : b; }
+  template <class T> __forceinline T min2(T a, T b) { return a < b ? a : b; }
+  __forceinline hkReal fabs(hkReal r) { return fabsf(r); }
 }
-
+typedef hkReal hkSimdReal;
+typedef hkSimdReal hkSimdRealParameter;
+struct hkQuadReal { hkReal x, y, z, w; };
+struct hkQuaternion; struct hkMatrix3; struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
-    __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
-    __forceinline void setZero4() { x = y = z = w = 0.0f; }
-    __forceinline void setMul4(hkReal s, const hkVector4& v) { x = s * v.x; y = s * v.y; z = s * v.z; w = s * v.w; }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal s) { x = a.x + b.x * s; y = a.y + b.y * s; z = a.z + b.z * s; w = a.w + b.w * s; }
-    __forceinline void subMul4(const hkVector4& b, hkReal s) { const hkReal& rs = s; const double r = rs; x = hkReal(x - b.x * r); y = hkReal(y - b.y * r); z = hkReal(z - b.z * r); w = hkReal(w - b.w * r); }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void add4(const hkVector4& a) { x = x + a.x; y = y + a.y; z = z + a.z; w = w + a.w; }
-    __forceinline void sub4(const hkVector4& a) { x = x - a.x; y = y - a.y; z = z - a.z; w = w - a.w; }
-    __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline void rotF(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2, const hkVector4& b) {
-        const hkReal& by = b.y; const hkReal& bx = b.x; const hkReal& bz = b.z;
-        x = hkReal(c0.x * bx + c1.x * by + c2.x * bz); y = hkReal(c0.y * bx + c1.y * by + c2.y * bz); z = hkReal(c0.z * bx + c1.z * by + c2.z * bz); w = 0.0f;
-    }
-    __forceinline void crossF(const hkVector4& a, const hkVector4& b) { const hkReal ay = a.y, az = a.z, ax = a.x; x = ay * b.z - az * b.y; y = az * b.x - ax * b.z; z = ax * b.y - ay * b.x; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x;
-    }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
-        hkReal s = 1.0f - t;
-        x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
-    }
-    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline hkReal length3() const { return hkMath::sqrt(dot3(*this)); }
-    __forceinline void _setRotatedInverseDir(const struct hkTransform& r, const hkVector4& b);
-    void setTransformedPos(const struct hkTransform& t, const hkVector4& p);   // 0x00b3bfa0
-    void setRotatedDir(const struct hkTransform& t, const hkVector4& v);       // 0x00b3c0c0
-    void setRotatedInverseDir(const struct hkTransform& t, const hkVector4& v);// 0x00b3c140
-};
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void set(const hkReal& a, const hkReal& b, const hkReal& c, const hkReal& d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setZero4() { x = y = z = w = 0; }
+  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+  __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
+  __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  __forceinline void setMul4(hkSimdRealParameter rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline void addMul4(hkSimdRealParameter rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkSimdRealParameter r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+    set(nx, ny, nz, 0.0f);
+  }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this;
+    d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
 
+  }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
+  __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+  void setTransformedPos(const struct hkTransform& t, const hkVector4& p);
+  void setRotatedDir(const struct hkTransform& t, const hkVector4& v);
+  void setRotatedInverseDir(const struct hkTransform& t, const hkVector4& v);
+  __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setRotatedDir(const hkMatrix3& r, const hkVector4& v) { _setMul3(r, v); }
+  __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setTransformedInversePos(const hkTransform& t, const hkVector4& v);
+};
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+typedef hkMatrix3 hkRotation;
 struct hkTransform {
-    hkVector4 c0, c1, c2, t;
-    void setMulInverseMul(const hkTransform& a, const hkTransform& b);         // 0x00b3d020
+  hkRotation m_rotation; hkVector4 m_translation;
+  void setMulInverseMul(const hkTransform& a, const hkTransform& b);
+  __forceinline hkRotation& getRotation() { return m_rotation; }
+  __forceinline const hkRotation& getRotation() const { return m_rotation; }
+  __forceinline hkVector4& getColumn(int i) { return m_rotation.getColumn(i); }
+  __forceinline const hkVector4& getColumn(int i) const { return m_rotation.getColumn(i); }
+  __forceinline hkReal& operator()(int r, int c) { return m_rotation(r, c); }
+  __forceinline const hkReal& operator()(int r, int c) const { return m_rotation(r, c); }
 };
-
-__forceinline void hkVector4::_setRotatedInverseDir(const hkTransform& r, const hkVector4& b)
-{
-    const hkReal bx = b.x, by = b.y, bz = b.z;
-    const double ex = bx; const hkReal& fy = by; const hkReal& fz = bz;
-    x = hkReal(ex * r.c0.x + fy * r.c0.y + fz * r.c0.z);
-    y = hkReal(ex * r.c1.x + fy * r.c1.y + fz * r.c1.z);
-    z = hkReal(ex * r.c2.x + fy * r.c2.y + fz * r.c2.z);
-    w = 0.0f;
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); hkVector4& t = *this;
+  t(0) = r(0,0) * v0 + r(0,1) * v1 + r(0,2) * v2;
+  t(1) = r(1,0) * v0 + r(1,1) * v1 + r(1,2) * v2;
+  t(2) = r(2,0) * v0 + r(2,1) * v1 + r(2,2) * v2;
+  t(3) = 0;
 }
-
+__forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); hkVector4& t = *this;
+  t(0) = r(0,0) * v0 + r(1,0) * v1 + r(2,0) * v2;
+  t(1) = r(0,1) * v0 + r(1,1) * v1 + r(2,1) * v2;
+  t(2) = r(0,2) * v0 + r(1,2) * v1 + r(2,2) * v2;
+  t(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); hkVector4& d = *this;
+  d(0) = t(0,0) * v0 + t(0,1) * v1 + t(0,2) * v2 + t(0,3);
+  d(1) = t(1,0) * v0 + t(1,1) * v1 + t(1,2) * v2 + t(1,3);
+  d(2) = t(2,0) * v0 + t(2,1) * v1 + t(2,2) * v2 + t(2,3);
+  d(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0) - t(0,3); hkReal v1 = v(1) - t(1,3); hkReal v2 = v(2) - t(2,3); hkVector4& d = *this;
+  d(0) = t(0,0) * v0 + t(1,0) * v1 + t(2,0) * v2;
+  d(1) = t(0,1) * v0 + t(1,1) * v1 + t(2,1) * v2;
+  d(2) = t(0,2) * v0 + t(1,2) * v1 + t(2,2) * v2;
+  d(3) = 0.0f;
+}
 struct hkSweptTransform { hkVector4 m_com0, m_com1, m_rot0, m_rot1, m_comLocal; };
 struct hkMotionState {
     hkTransform m_transform;           // 0x00
@@ -173,6 +213,10 @@ struct hkThreadMemory {
     }
 };
 
+template <class T> __forceinline T* hkAllocateStack(int n) { return reinterpret_cast<T*>(hkThreadMemory::getInstance().allocateStack(n * sizeof(T))); }
+template <class T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline operator bool() const { return m_bool != 0; } };
+
 struct hkpGsk {
     int m_dimA, m_dimB, m_maxDimA, m_maxDimB;
     int m_10;
@@ -189,7 +233,7 @@ struct hkpGsk {
     void exportCache(hkpGskCache* cache);                                                                 // 0x00b079e0
     __forceinline void getClosestPoint(const hkVector4& out, hkVector4& p) const {
         if (m_dimA == 1) p = m_verticesA[0];
-        else if (m_dimB == 1) p.setAddMul4(m_verticesBinA[0], out, out.w);
+        else if (m_dimB == 1) p.setAddMul4(m_verticesBinA[0], out, out(3));
         else p = m_pointA;
     }
 };
@@ -253,21 +297,23 @@ static __declspec(noinline) hkReal calcSeparatingVelocity(const hkMotionState* m
 static __forceinline void initMotion(Motion& m, const hkpAgent3ProcessInput& in)
 {
     const hkpShape* shapeA = in.m_bodyA->m_shape;
+    const hkMotionState* mA = in.m_bodyA->m_motion;
     const hkpShape* shapeB = in.m_bodyB->m_shape;
-    m.m_msA = in.m_bodyA->m_motion;
-    m.m_msB = in.m_bodyB->m_motion;
+    const hkMotionState* mB = in.m_bodyB->m_motion;
+    m.m_msA = mA;
+    m.m_msB = mB;
     m.m_radiusSum = shapeA->m_radius + shapeB->m_radius;
     m.m_stepInfo = &in.m_input->m_stepInfo;
     m.m_linearTimInfo = in.m_linearTimInfo;
     int n = shapeA->getNumCollisionSpheres();
     m.m_numPoints = n;
     m.m_numPoints2 = n;
-    m.m_points = (hkSphere*)hkThreadMemory::getInstance().allocateStack(n * sizeof(hkSphere));
+    m.m_points = hkAllocateStack<hkSphere>(n);
     shapeA->getCollisionSpheres(m.m_points);
     hkReal wB = m.m_angB.w;
     hkReal wA = m.m_angA.w;
-    hkReal qB = m.m_msB->m_objectRadius * wB * wB;
-    hkReal qA = m.m_msA->m_objectRadius * wA * wA;
+    hkReal qB = mB->m_objectRadius * wB * wB;
+    hkReal qA = mA->m_objectRadius * wA * wA;
     m.m_quad = qB + qA;
     m.m_invQuad = 1.0f / (m.m_quad + 1.1920928955078125e-7f);
 }
@@ -277,11 +323,11 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
                            hkReal toiSeparation, hkpGskCache& gskCache, hkVector4& separatingNormal,
                            hkpProcessCollisionOutput& output)
 {
-    const hkpProcessCollisionInput* input = in.m_input;
-    const hkpCollisionQualityInfo* qi = input->m_collisionQualityInfo;
     hk4dGskTolerances tol;
     tol.m_minSeparation = minSeparation;
     tol.m_toiSeparation = toiSeparation;
+    const hkpProcessCollisionInput* input = in.m_input;
+    const hkpCollisionQualityInfo* qi = input->m_collisionQualityInfo;
     tol.m_toiAccuracy = allowedPenetration * qi->m_toiAccuracy;
     hkReal minSafe = hkMath::max2(allowedPenetration * qi->m_minSafeDeltaTime, qi->m_minAbsoluteSafeDeltaTime);
     tol.m_minSafeDeltaTime = input->m_stepInfo.m_invDeltaTime * minSafe;
@@ -308,6 +354,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
     gsk.m_dimB = gskCache.m_dimB;
     gsk.m_maxDimA = gskCache.m_maxDimA;
     gsk.m_maxDimB = gskCache.m_maxDimB;
+
     gsk.m_10 = 0;
     gsk.m_14 = 0;
     motion.m_angA = angA;
@@ -316,16 +363,18 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
     shapeB->convertVertexIdsToVertices(gskCache.m_vertices + gsk.m_dimA, gsk.m_dimB, gsk.m_verticesB);
 
     hkVector4 lastNormal;
-    lastNormal.x = lastNormal.y = lastNormal.z = 0.0f;
+    lastNormal.setZero4();
     hkReal dist0 = separatingNormal.w;
     hkReal t1 = 0.0f;
     hkReal t0 = 0.0f;
     hkReal dist = separatingNormal.w;
     int useGsk = 1;
+
     const hkReal maxDist = tol.m_toiAccuracy + toiSeparation;
 
     for (;;) {
         if (dist <= maxDist) break;
+
         hkReal remaining = 1.0f - t1;
         if (remaining <= 0.0f) goto exit;
 
@@ -333,8 +382,8 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
         hkReal rot;
         hkReal linVel;
         {
-            hkVector4 cA; cA.crossF(motion.m_angA, separatingNormal);
             hkVector4 cB; cB.setCross(motion.m_angB, separatingNormal);
+            hkVector4 cA; cA.setCross(motion.m_angA, separatingNormal);
             rot = cA.length3() * msA->m_objectRadius;
             const hkReal rotB = cB.length3() * msB->m_objectRadius;
             rot = rot + rotB;
@@ -357,7 +406,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
                 res.m_toi = 1.0f;
                 FUN_00b12170(&motion, &tol, &res);
                 hkReal d = res.m_toi - t1;
-                if (step + step > d) done1 = true;
+                if (step * 2.0f > d) done1 = true;
                 else step = d;
             }
         }
@@ -365,12 +414,14 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
         t0 = t1;
         if (step < tol.m_minSafeDeltaTime) step = tol.m_minSafeDeltaTime;
         t1 = t0 + step;
-        { const hkReal one = 1.0f; t1 = one > t1 ? t1 : one; }
+        t1 = hkMath::min2(t1, 1.0f);
 
         lastNormal.x = separatingNormal.x;
         lastNormal.y = separatingNormal.y;
         lastNormal.z = separatingNormal.z;
+        {
         dist0 = separatingNormal.w;
+
         hkTransform tA, tB, aTb;
         hkVector4 out;
         {
@@ -381,22 +432,24 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
         }
         aTb.setMulInverseMul(tA, tB);
         gsk.getClosestFeature(shapeA, shapeB, aTb, out);
-        separatingNormal.rotF(tA.c0, tA.c1, tA.c2, out);
+        separatingNormal._setRotatedDir(tA.getRotation(), out);
         {
             hkVector4 pA;
             gsk.getClosestPoint(out, pA);
             started = true;
-            pA.subMul4(out, out.w);
-            hkVector4 d; d.setSub4(pA, aTb.t);
-            motion.m_pointB._setRotatedInverseDir(aTb, d);
+            pA.addMul4(-out(3), out);
+            motion.m_pointB._setTransformedInversePos(aTb, pA);
         }
         useGsk = gsk.m_14;
         separatingNormal.w = out.w - shapeA->m_radius - shapeB->m_radius;
-        motion.m_normalB._setRotatedInverseDir(tB, separatingNormal);
+        motion.m_normalB._setRotatedInverseDir(tB.getRotation(), separatingNormal);
+
         dist = separatingNormal.w;
+        }
     }
 
     {
+
         hkReal tStart = t0;
         hkReal tEnd = t1;
         hkReal dStart = dist0;
@@ -439,16 +492,11 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             } else {
                 int i = gsk.m_dimB - 1;
                 do {
-                    hkVector4& v = gsk.m_verticesB[i];
-                    hkReal vx = v.x, vy = v.y, vz = v.z;
-                    hkVector4& o = gsk.m_verticesBinA[i];
-                    o.x = aTb2.c0.x * vx + aTb2.c1.x * vy + aTb2.c2.x * vz + aTb2.t.x;
-                    o.y = aTb2.c0.y * vx + aTb2.c1.y * vy + aTb2.c2.y * vz + aTb2.t.y;
-                    o.z = aTb2.c0.z * vx + aTb2.c1.z * vy + aTb2.c2.z * vz + aTb2.t.z;
-                    o.w = 0.0f;
+                    const hkVector4& v = gsk.m_verticesB[i];
+                    gsk.m_verticesBinA[i]._setTransformedPos(aTb2, v);
                 } while (--i >= 0);
                 hkVector4 nA;
-                nA._setRotatedInverseDir(tA2, lastNormal);
+                nA._setRotatedInverseDir(tA2.getRotation(), lastNormal);
                 FUN_00b064b0(gsk.m_verticesA, gsk.m_verticesBinA, gsk.m_dimA, gsk.m_dimB, nA, pt, out2);
             }
             d = out2.w - radiusSum;
@@ -459,6 +507,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             else { tStart = t; dStart = d; }
         }
 
+
         const hkStepInfo* si = &in.m_input->m_stepInfo;
         hkReal toi = si->m_startTime + hkMath::max2(si->m_deltaTime * t, tol.m_minToiDeltaTime);
         if (toi >= output.m_toi.m_time) goto exit;
@@ -466,14 +515,13 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
 
         hkContactPoint cp;
         const hkpShape* shapeA2 = in.m_bodyA->m_shape;
-        {
+
             hkVector4 p;
             p.setTransformedPos(tA2, pt);
             cp.m_separatingNormal.setRotatedDir(tA2, out2);
-            const hkReal s = -shapeA2->m_radius - d; const hkReal& rs = s; const double r = rs; const hkVector4& nn = cp.m_separatingNormal;
-            cp.m_position.x = hkReal(nn.x * r + p.x); cp.m_position.y = hkReal(nn.y * r + p.y); cp.m_position.z = hkReal(nn.z * r + p.z); cp.m_position.w = hkReal(nn.w * r + p.w);
+            hkReal s = -d - shapeA2->m_radius; cp.m_position.setAddMul4(p, cp.m_separatingNormal, s);
             cp.m_separatingNormal.w = d;
-        }
+
         int weldResult = 2;
         hkVector4 n = cp.m_separatingNormal;
         if (in.m_bodyB->m_shape->m_type == 5) {
@@ -491,7 +539,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
         const hkMotionState* mA = in.m_bodyA->m_motion;
         const hkMotionState* mB = in.m_bodyB->m_motion;
         hkVector4 relVel;
-        relVel.x = -in.m_linearTimInfo.x; relVel.y = -in.m_linearTimInfo.y; relVel.z = -in.m_linearTimInfo.z; relVel.w = -in.m_linearTimInfo.w;
+        relVel.setNeg4(in.m_linearTimInfo);
         {
             hkReal f = (toi - mA->m_swept.m_com0.w) * mA->m_swept.m_com1.w;
             hkVector4 com; com.setInterpolate4(mA->m_swept.m_com0, mA->m_swept.m_com1, f);
@@ -529,7 +577,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
             ToiResult res2;
             res2.m_toi = 1.0f;
             FUN_00b12170(&motion2, &tol, &res2);
-            hkThreadMemory::getInstance().deallocateStack(motion2.m_points);
+            hkDeallocateStack(motion2.m_points);
             if (res2.m_toi < 1.0f) {
                 hkVector4 p;
                 p.setTransformedPos(tA2, res2.m_point);
@@ -566,7 +614,7 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
     }
 exit:
     if (motion.m_points) {
-        hkThreadMemory::getInstance().deallocateStack(motion.m_points);
+        hkDeallocateStack(motion.m_points);
     }
     if (gsk.m_14) gsk.exportCache(&gskCache);
 }
