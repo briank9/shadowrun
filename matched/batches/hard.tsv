@@ -1587,3 +1587,6 @@ hard_1585	009cf860	Wwise::Filter_ProcessBlockFloats	812	59.7%, improved from 44.
 hard_1586	009f5660	Wwise::Filter_DesignBiquadCoeffs	1296	47.4%, improved from 46.8, 6 tries; left: xmm register numbering of the six coefficients at the join, orig b0,b1,a0,b2,a1,a2 = xmm0..5, and the order of the x87 and SSE instructions in the shelf and peak cases)
 hard_1587	008935f0	std::bad_alloc::ctor_dtor	6596	38.3%, 4 tries; masked instruction diff about 54 of 1604, was 249). Left: 0x20 of dead by-value temporaries too much in the frame (0x6874, original 0x6854) from the latency block, register choice there and in the hit messages, xmm operand order in the pose/muz
 hard_1588	00560770	Curve_ComputeSegmentParam	480	59.3%, 5 tries; all instructions match but one push; left: register choice only (this in ebx, original edi)
+hard_1589	00a601a0	hkMoppEmbeddedShape::vf03	106	73.6%, 2 tries; the page address is added the other way round (data loaded into esi instead of edi), rest equal
+hard_1590	00acbd90	Havok_FUN_00acbd90	32	11.1%, 4 tries; partial (see note in log)
+hard_1591	00aef690	Havok_FUN_00aef690	291	12.0%, 5 tries

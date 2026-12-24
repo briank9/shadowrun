@@ -4,6 +4,16 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2698: Match 10 Havok functions (13 hard batches)
+
+- 00b3d020: a loop over matrix columns with a copied rotation is an inlined stock helper. The header and body of a matched sibling (00ab4ac0) gave the frame and the x87 order at once.
+- 00a912f0, 00b35310, 00a704f0: `hkBool` as a class with `operator=(bool)`, passed by value to inline helpers, fixed a misplaced `push ebp`, a shrink-wrapped `push edi` and a float stored through esp.
+- 00bd9310, 00a4f590: calling `getSize()` twice, or computing a difference once in the test and again in a local, decides which register is changed in place. Try it before any use-count knob.
+- 00a6a900: `and eax,0xff` instead of `movzx` is a 16-bit local masked in place (`id &= 0xff`) and passed by address.
+- 00a888c0: a load scheduled too early was a read through the new object, `child.getParent()->getShapeKey()`.
+- 00b3ab80: stores ahead of a parameter load: put the call result in an `int` local, then store it.
+- 00b65430: cl joins switch tails only when every case ends the same way: last member store in each case, then `break` to one common `return`.
+
 ## PR 2697: Match 10 functions, improve 6 (18 hard batches)
 
 - 00ac0370 is RTM code: the RTM tag plus the stock `hkArray` and vector helpers replaced all of its joins and pins.
