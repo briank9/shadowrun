@@ -1,4 +1,5 @@
 // STATUS: 97.2% only the order of the direction and plane loads in the first dot product differs (8 instructions)
+// DOES: [Physics] Traces a moving sphere through a level's binary space tree: at each dividing plane it goes to the side or sides the path touches and calls a visitor for every end region reached; stops at the first hit.
 struct Vec {
     float x, y, z;
     Vec(const Vec& v) { y = v.y; x = v.x; z = v.z; }

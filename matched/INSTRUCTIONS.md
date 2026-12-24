@@ -4219,3 +4219,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A load moved up above stores to a local whose address is passed to calls -> `__declspec(noalias)` on EVERY function that takes that address; a partial set shows no effect, so single-function sweeps miss it (00812de0, keep_812_noalias4.cpp).
 - Only stack slots differ -> also score with the slots masked: it can show a register swap that causes the slot errors (00875820: x in xmm3 and z in xmm5; scm.py and sm.py in matched/scratch/hard_align1).
 - OPEN: 008d6c80 (one instruction, `cmp eax,edx` where ours has `or`), 00875820, 00812de0, 008be180, 00933210, 0082d860; only the alignment test was done on 00896190, 007b59c0, 0056e4c0, 0077f3f0, 007d7db0, 00897f20, 00616410. See matched/scratch/hard_align1/notes.md.
+
+## LESSONS: NEARLY FINISHED FUNCTIONS (Dec 24; 009f5dd0, 00b20170, 00c1dc60 -> 100%, no filler; 00661430, 0066a0a0 with marked fillers)
+- x87 operand order: give each call site its own copy of the cross/add/dot helper and search the element access (`v[i]` or `(i)`) per copy; once it matches, merge the copies back while it stays at 100% (00c1dc60).
+- A wrong constant can still score 100% (`0.001` for `0.001f` in 00c1dc60): always run constcheck.py.
+- Loop over records with a running state pointer: take the byte offset before the inner loop (009f5dd0). hk3AxisSweep bit field: write the loop out with its own locals and use a plain indexOf loop (00b20170; perhaps also 00b20630).
+- 0065c120, best lead: in CanDelta `if (!set) return false; if (!empty) { if (!(ge)) return false; return true; } return false;` puts the later rows into the right registers.
+- OPEN: 005017f0, 00adb4e0, 008cfe30, 004f8da0, 0064a9e0, 0065c120, 00528510, 0088a1f0. See matched/scratch/hard_near2/dec24/notes.md.

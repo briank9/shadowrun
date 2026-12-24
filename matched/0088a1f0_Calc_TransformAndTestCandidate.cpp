@@ -1,4 +1,5 @@
 // STATUS: 83.4% left: in the loop l *= n->local the values b0 and b1 of the x and y columns sit in xmm0/xmm1 the other way round, so the first two products of each row are swapped; the final l * m matches
+// DOES: [Physics] Sets a target's transform from two sites: takes the second site's local matrix up its parent chain, inverts it, multiplies it with the first site's world matrix and hands the result to the target; does nothing if any of the three is gone.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 0088a1f0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

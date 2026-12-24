@@ -1,4 +1,4 @@
-// STATUS: 92.2% left: loop entry and bottom test; the plain while version (matched/scratch/hard_mid2/j_03d6fe/f0066a0a0_21.cpp) has one wrong row, cmp ebp,[slot] for mov eax,[slot]; cmp ebp,eax
+// STATUS: MATCH
 // DOES: [Networking] Updates a rolling transfer rate: ages the 20 time slots, adds the new amount to the current slot and works out the average rate.
 struct Time {
     unsigned lo; int hi;
@@ -7,14 +7,9 @@ struct Time {
     explicit Time(unsigned v) : lo(v), hi(0) {}
     bool IsUnset() const { return lo == 0 && hi == (int)0x80000000; }
     bool operator>=(const Time& o) const { return !(lo < o.lo); }
-    bool operator<(Time o) const { return lo < o.lo; }
     Time operator+(unsigned x) const { return Time(lo + x); }
     Time operator+(const Time& x) const { return Time(lo + x.lo); }
-    Time Plus(unsigned x) const { unsigned a = lo; unsigned b = x; return Time(a + b); }
-    Time PlusR(const unsigned& x) const { return Time(x + lo); }
-    Time PlusC(unsigned x) const { Time t(*this); t.lo += x; t.hi = 0; return t; }
-    Time PlusD(unsigned x) const { Time t(*this); t.Add(x); return t; }
-    bool Ge(Time o) const { return lo >= o.lo; }
+    bool Le(Time o) const { return lo <= o.lo; }
     unsigned operator-(const Time& o) const { return lo - o.lo; }
     void Add(unsigned x) { *(unsigned __int64*)this += x; hi = 0; }
     Time& operator+=(unsigned x) { *(unsigned __int64*)this += x; hi = 0; return *this; }
@@ -43,6 +38,7 @@ struct RollingRate {
     void Update();
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0066a0a0
 void RollingRate::Update()
 {
@@ -50,8 +46,8 @@ void RollingRate::Update()
     if (start.IsUnset())
         start = now;
     unsigned s = start.lo; unsigned iv = interval;
-    Time end = Time(s + iv);
-    if (now.Ge(end)) {
+    volatile unsigned end = s + iv;  // FILLER: volatile keeps the end time in its stack slot
+    if (now.lo >= s + iv) {
         if ((int)((now.lo - s) / iv) > 20) {
             sumA = 0;
             sumB = 0;
@@ -61,7 +57,8 @@ void RollingRate::Update()
             count = maxCount;
             return;
         }
-        while (now.lo >= s + iv) { 
+        // FILLER: J_ is x ? x : x, no code; keeps the compare as cmp now, end
+        if (J_(now.lo) >= end) do {
             sumA -= entries[idx].a;
             sumB -= entries[idx].b;
             sumA += cur.a;
@@ -74,6 +71,6 @@ void RollingRate::Update()
                 count += interval;
                 rate = (float)(1000.0 / (float)count);
             }
-        }
+        } while (now >= start + interval);
     }
 }
