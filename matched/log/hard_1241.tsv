@@ -1,0 +1,1 @@
+00671a80	0.0	-	0	default	hand-written inline assembly (fldcw of the saved control word); not possible without __asm, no file written
