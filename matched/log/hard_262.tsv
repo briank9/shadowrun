@@ -1,0 +1,1 @@
+0090bbb0	100.0	1500	5	/O2 /Gy /EHsc /arch:SSE2	superseded (another contributor matched or improved it on main meanwhile; same result reached independently): improved from 6.2%: MATCH, clean rewrite: queue global in a local, quads written out after each Alloc, corner as one Vec2 p shared by all four corners, inner x in two floats (right corners / left corners); constcheck OK
