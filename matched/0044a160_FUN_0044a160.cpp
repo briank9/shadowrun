@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
-// NAME: FUN_0044a160
+// DOES: [Menus] Takes over the loaded file of a story picture and queues the creation of its texture.
+// NAME: BaseVignette::OnPictureLoaded
 // FUNCTION: 0044a160
 
 extern "C" {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sends the player's answer to the screen that asked for the alert.
+// NAME: CAsserts::SendAnswer
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

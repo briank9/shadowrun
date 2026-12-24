@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Sets up the smartlink display.
+// NAME: CSRSmartlinkHUD::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 int __stdcall Xui_GetValueByName(int h, const wchar_t* name, int* out);

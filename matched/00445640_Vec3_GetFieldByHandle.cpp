@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the text of a menu object.
+// NAME: XuiObject_GetText_00445640
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

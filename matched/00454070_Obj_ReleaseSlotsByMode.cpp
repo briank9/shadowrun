@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the check marks for all, favorite and recent servers in the server browser.
+// NAME: CDedicatedServerBrowser::UpdateModeChecks
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

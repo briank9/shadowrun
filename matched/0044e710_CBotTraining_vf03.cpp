@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets how good the bots of both teams are and goes on to the training match.
+// NAME: CBotTraining::OnPress
 void __cdecl Wrap_CallWithCode9(int a, int b);
 void __cdecl Wrap_ErrCode3();
 extern char g_flag;

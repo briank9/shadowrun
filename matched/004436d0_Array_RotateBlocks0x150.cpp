@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // VS2005 std::_Rotate on vector<Rec>::iterator (0x150-byte record, sister of 00443910)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: moves the last part of an array of 336-byte player statistics records to the front.
+// NAME: PlayerStats_Rotate
 #define _SECURE_SCL 0
 #include <algorithm>
 #include <vector>

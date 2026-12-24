@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns what the vote screen offers now: call a vote, vote, player actions or party actions.
+// NAME: VoteKickScene::GetMode
 void Net_Lock();
 void Network_CheckLockHoldTime();
 struct NetLockGuard {

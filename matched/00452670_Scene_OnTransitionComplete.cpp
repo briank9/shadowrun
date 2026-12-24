@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Ends the connection attempt and goes back to the list of private matches or to public match.
+// NAME: CSRConnecting::Leave
 void Lock_Enter();
 void Lock_Leave();
 struct Guard { Guard() { Lock_Enter(); } ~Guard() { Lock_Leave(); } };

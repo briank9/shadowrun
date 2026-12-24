@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether a menu object can be used (is enabled).
+// NAME: XuiObject_IsEnabled_0044fd00
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

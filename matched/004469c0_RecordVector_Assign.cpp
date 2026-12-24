@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evs44; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes a range of 44-byte records with two shared texts from an array and moves the rest up.
+// NAME: Record44Array_EraseRange
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

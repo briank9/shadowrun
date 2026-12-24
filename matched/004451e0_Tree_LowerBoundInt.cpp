@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Looks up a number in a sorted tree and returns the entry, or the end when it is missing.
+// NAME: IntTree_Find_004451e0
 // Tree_LowerBoundInt: VS2005 std::map<int,...>::find (lower_bound, then end() unless the key matches).
 struct Node {
   Node* _Left;                                         // +0x00

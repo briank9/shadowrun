@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates an alert each frame: fits the box to the text, runs the 15-second countdown and opens the wanted screen.
+// NAME: CAsserts::Update
 struct WString {
   wchar_t* s;
   void Assign(const wchar_t* p);   // 0x467320

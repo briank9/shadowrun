@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the screen before the match: map picture, own team, score of both teams and team balancing.
+// NAME: CPreLobby::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

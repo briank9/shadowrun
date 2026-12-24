@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE
+// DOES: [Menus] Updates the vote screen each frame with its countdown of ten seconds.
+// NAME: VoteKickScene::Update
 // /arch:SSE (not SSE2): the double-constant math stays on x87 with float rounding stores, cvttss2si for the int.
 // The tick is an out-param call returning the pointer (8-byte tmp gives the extra frame slot).
 void NetLock_Enter();            // 0x631550

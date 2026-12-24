@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the look (visual) of a menu object.
+// NAME: XuiObject_SetVisual_00441260
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

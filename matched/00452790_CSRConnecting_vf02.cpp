@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the connection screen and its status texts.
+// NAME: CSRConnecting::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

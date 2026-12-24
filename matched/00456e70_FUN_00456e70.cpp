@@ -1,6 +1,8 @@
 // FUNCTION: 0x00456e70
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies an array of 8-byte values into another one.
+// NAME: Array8_Assign_00456e70
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0
 extern void* g_heap;                                    // 0x011e86d8

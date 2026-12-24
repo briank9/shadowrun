@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Empties both team lists of the scoreboard.
+// NAME: XUI::CSRScoreBoard::ClearLists
 // Slots_UpdateChangedValues: clears two vectors of 0x150-byte records (inlined vector::erase(begin,end)) and
 // resets a flag on two linked objects.
 #define _SECURE_SCL 0

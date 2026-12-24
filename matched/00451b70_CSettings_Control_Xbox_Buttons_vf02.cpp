@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the settings screen for the controller buttons.
+// NAME: CSettings_Control_Xbox_Buttons::OnInit
 struct SceneMgr { void SetActiveView(void*, int, int); };
 extern SceneMgr* g_sceneMgr;
 int __stdcall Xui_GetValueByName(void*, const wchar_t*, void*);

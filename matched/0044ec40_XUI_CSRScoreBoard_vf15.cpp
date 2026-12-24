@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Hides the texts about sending the log when the scoreboard is opened.
+// NAME: XUI::CSRScoreBoard::OnShown
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

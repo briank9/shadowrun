@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up a small notice (toast) and starts its animation.
+// NAME: CToast::OnInit
 struct Mgr { void Register(void* o); };
 extern Mgr* g_sceneMgr;
 struct Timer { double GetPerfCounterSeconds(); };

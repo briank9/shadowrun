@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Starts a picture story when its first three pictures are ready and plays the sound of each page.
+// NAME: BaseVignette::OnRender
 #define _SECURE_SCL 0
 #include <vector>
 #include <algorithm>

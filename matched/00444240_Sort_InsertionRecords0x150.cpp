@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorts a few 336-byte player statistics records by moving each one to its place.
+// NAME: PlayerStats_InsertionSort
 #define _SECURE_SCL 0
 #include <algorithm>
 #include <vector>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Resets an entry of the server list.
+// NAME: ServerRecord_Reset
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Refreshes the list of party members with speaker icon and the looks for the leader and yourself.
+// NAME: CXUIPartyList::Refresh
 #include <string.h>
 #pragma intrinsic(memset, wcscmp)
 struct TaggedRec {

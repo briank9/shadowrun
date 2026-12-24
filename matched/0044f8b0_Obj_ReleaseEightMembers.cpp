@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows the red arrows of the smartlink display instead of the blue ones.
+// NAME: CSRSmartlinkHUD::ShowRedArrows
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

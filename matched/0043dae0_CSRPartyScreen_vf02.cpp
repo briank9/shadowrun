@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the party screen.
+// NAME: CSRPartyScreen::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

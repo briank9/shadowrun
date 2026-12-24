@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the screen for choosing how good the training bots are.
+// NAME: CBotTraining::OnInit
 // CBotTraining::vf02: stores this in a global, switches the scene view, resolves the five training buttons,
 // focuses btn_Training, then calls the base vf02.
 

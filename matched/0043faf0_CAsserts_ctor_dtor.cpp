@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the alert dialog.
+// NAME: CAsserts::~CAsserts
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

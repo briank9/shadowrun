@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Frees all pictures of a picture story.
+// NAME: BaseVignette::FreePictures
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

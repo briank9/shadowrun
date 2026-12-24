@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the buttons that fit the kind of alert and plays its animation for appearing or closing.
+// NAME: CAsserts::PlayAlertAnimation
 #include <string.h>
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) __declspec(noalias) long __stdcall InterlockedDecrement(long volatile*);

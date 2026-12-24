@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Files] Lets go of a reader for menu files and destroys it when nobody uses it any more.
+// NAME: CSRResourceReader::Release
 struct RefObjA {
   virtual void s0();
   virtual void s1();

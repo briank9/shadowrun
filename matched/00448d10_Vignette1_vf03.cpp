@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Leaves a picture story and stops its sound, but only when all pictures are loaded.
+// NAME: BaseVignette::OnPress
 // Vignette1::vf03: select button pressed -> if any entry is off, register slot and forward; else post audio + error
 void __stdcall Xui_RegisterSlot(void* obj, int v);
 void Wrap_ErrCode3();

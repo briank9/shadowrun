@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the vote screen.
+// NAME: VoteKickScene::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

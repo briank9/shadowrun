@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sends the player's answer to the screen that opened the message box.
+// NAME: XUIMessageBox::SendAnswer
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

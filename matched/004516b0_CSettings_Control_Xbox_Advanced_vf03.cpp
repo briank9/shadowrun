@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the advanced controller settings screen and saves the changes in the profile.
+// NAME: CSettings_Control_Xbox_Advanced::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

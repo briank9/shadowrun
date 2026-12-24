@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Lets a small notice (toast) disappear after six seconds; the notice about a missing controller stays.
+// NAME: CToast::Update
 struct Timer { double GetPerfCounterSeconds(); };
 extern Timer* g_timer;
 int __stdcall Xui_GetChildHandleChecked(int h, int* out);

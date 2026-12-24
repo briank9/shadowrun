@@ -1,6 +1,8 @@
 // STATUS: MATCH (second capacity read goes through a __restrict local (cl does not reuse the first load), capacity stored once after both arms)
 // FUNCTION: 00455770
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Resizes an array of 8-byte values and keeps the old contents.
+// NAME: Array8_Resize_00455770
 
 extern void* g_heap_011e86d8;
 extern char g_tag_11e86e0[];

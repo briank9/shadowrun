@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the server list with its two timers and starts loading all, favorite or recent servers.
+// NAME: CXUIDedicatedServerList::OnInit
 struct Loader {
   unsigned Load(unsigned* idx);
 };

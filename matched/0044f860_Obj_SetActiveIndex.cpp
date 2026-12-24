@@ -1,4 +1,6 @@
 // STATUS: MATCH (x = x ? x : x on m_xui loads it at the join before the pushes)
+// DOES: [HUD] Plays the animation of the smartlink display for a new zoom level.
+// NAME: CSRSmartlinkHUD::SetZoomLevel
 void __stdcall Xui_Propagate(int a, int b, int c, int d, int e, int f);
 struct Obj {
   int pad_0;

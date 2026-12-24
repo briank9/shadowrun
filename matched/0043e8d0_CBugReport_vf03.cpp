@@ -1,4 +1,6 @@
 // STATUS: MATCH (done: label inside first branch with goto done from remaining branches)
+// DOES: [Menus] Writes the kind of error the player reports (lag, voice and so on) into the log and says thanks.
+// NAME: CBugReport::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

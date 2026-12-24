@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the size of an array of 8-byte values without keeping the old contents.
+// NAME: Array8_SetSize_004549d0
 // FUNCTION: 004549d0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Collects the results of finished ping requests.
+// NAME: ServerPingData_CollectResults
 // Table_RebuildSortedIndex (0x459500): when the pending XLive record buffer is present and its +4 is 0, copies
 // each record's weight (ushort +0x16, or 9999 when flag bit 2 is clear) into the id->weight map for the matching
 // 64-bit id, frees the buffer, and returns the id list (moved out, the member list is cleared).

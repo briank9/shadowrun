@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the first visible entry of a menu list.
+// NAME: XuiList_GetTopItem_0043d5d0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

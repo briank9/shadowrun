@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, m8_20; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an entry of a sorted tree.
+// NAME: Tree_NewNode_00456de0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

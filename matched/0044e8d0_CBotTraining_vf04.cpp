@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Plays the animation of the button for the bot skill that got the focus.
+// NAME: CBotTraining::OnSetFocus
 void __stdcall Xui_GetValueByName(void* scene, const wchar_t* name, void* out);
 void __stdcall Xui_PropagateToChildrenChecked(void* obj, int a, int b, int c, int d, int e);
 

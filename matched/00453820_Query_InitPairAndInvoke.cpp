@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Inserts entries into a menu list.
+// NAME: XuiList_InsertItems_00453820
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

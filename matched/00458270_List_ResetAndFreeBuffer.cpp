@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Clears all ping values and the queue of servers to measure.
+// NAME: ServerPingData_Clear
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the map on the screen of a dedicated server.
+// NAME: CDedicatedServerGateway::SetMapName
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_allocator;

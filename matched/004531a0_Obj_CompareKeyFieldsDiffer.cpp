@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two session key pairs are different.
+// NAME: SessionKeyPair_Differs
 int CompareBytes(const void *a, const void *b, unsigned size);
 template <int Size> struct Key {
   bool empty;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the settings screen for the controller sticks each frame.
+// NAME: CSettings_Control_Xbox_Thumbsticks::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

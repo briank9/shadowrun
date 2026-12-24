@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the record of a dedicated server.
+// NAME: ServerRecord_Assign
 // Copy assignment for the record whose destructor is at 00419610.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

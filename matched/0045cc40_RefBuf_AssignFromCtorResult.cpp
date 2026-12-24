@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Core] Replaces a shared text with a newly built one.
+// NAME: SharedString_AssignNew_0045cc40
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
 extern "C" void __stdcall Mem_Free(void* p, void* heap);

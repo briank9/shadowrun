@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares the menu message that presses a button.
+// NAME: XuiMsg_InitPress_0043d350
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

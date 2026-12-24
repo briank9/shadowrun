@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a network address without its text form.
+// NAME: NetworkAddress_Assign_00454d40
 template<class T> inline T Tn(T x){ return x ? x : x; }
 struct Blk { short s[18]; };
 struct State {

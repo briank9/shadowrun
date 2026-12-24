@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the screen of a dedicated server each frame.
+// NAME: CDedicatedServerGateway::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // real VS2005 std::_Push_heap over vector<Rec>::iterator (iterator class, not Rec*); char[] in Rec makes /GS shadow-copy the pred fn pointer into a local.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: moves one player statistics record up to its place in a heap.
+// NAME: PlayerStats_PushHeap
 #define _SECURE_SCL 0
 #include <algorithm>
 #include <vector>

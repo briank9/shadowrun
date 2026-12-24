@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the match loading screen with the texts for the match type, the goal and the teams.
+// NAME: FinalLoading::OnInit
 struct SharedString {
     const wchar_t* text;
     void operator=(const wchar_t*);

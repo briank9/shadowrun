@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mq16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the value for a key in a sorted tree and creates it when it is missing.
+// NAME: Tree_FindOrInsert_00459e90
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Refreshes the server list every second and loads it again every 30 seconds.
+// NAME: CXUIDedicatedServerList::OnTimer
 struct Message {
     unsigned code;
 };

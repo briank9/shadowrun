@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Plays the animation for the page of the vote screen that is shown now.
+// NAME: VoteKickScene::PlayPageAnimation
 int __stdcall XuiElementFindNamedFrame(int hObj, const wchar_t* name, int* frame);
 int __stdcall XuiElementPlayTimeline(int hObj, int start, int initial, int stop, int loop, int recurse);
 struct Screen {

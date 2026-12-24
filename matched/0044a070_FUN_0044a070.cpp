@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the texture of a loaded story picture and hands it to the menus.
+// NAME: BaseVignette::CreatePictureTexture
 struct Key8 { unsigned lo, hi; };
 struct Entry {
     Key8 key; int f8;

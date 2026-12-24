@@ -1,4 +1,6 @@
 // STATUS: MATCH (VS2005 _Insert_n shape, template 005066b0; Rec24 needs a memberwise copy ctor)
+// DOES: [Core] Inserts one 24-byte record several times into an array.
+// NAME: Record24Array_InsertN_00449c30
 // std::vector<Rec24>::_Insert_n (VS2005 STL shape) with try/catch-rethrow around the reallocating copy.
 struct Rec24 {
   int a, b, c, d, e;

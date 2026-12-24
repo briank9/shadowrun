@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes the error report screen one second after the report was sent.
+// NAME: CBugReport::OnRender
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

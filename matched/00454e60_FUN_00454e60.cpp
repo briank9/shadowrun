@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty record with session key pair and network address.
+// NAME: ServerAddressRecord_Construct
 // FUNCTION: 00454e60
 extern int g_vt454_a;
 extern int g_vt454_b;

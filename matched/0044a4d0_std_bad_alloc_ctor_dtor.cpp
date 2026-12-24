@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts loading all pictures of a picture story.
+// NAME: BaseVignette::LoadPictures
 namespace std {
 class exception {
 public:

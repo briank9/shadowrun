@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Goes to another place in an open menu file.
+// NAME: CSRResourceReader::Seek
 struct Pos {
     char pad_0[0x18];
     int pos;

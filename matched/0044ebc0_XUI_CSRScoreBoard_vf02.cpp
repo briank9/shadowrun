@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the scoreboard.
+// NAME: XUI::CSRScoreBoard::OnInit
 namespace XUI {
 struct Control {
     char pad[0x58];

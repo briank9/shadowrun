@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL std::_Merge<int*,int*,_Temp_iterator<int>,bool(*)(int,int)> from stable_sort; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: merges two sorted parts of a list of 4-byte values.
+// NAME: Dwords_MergeStep_00458120
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

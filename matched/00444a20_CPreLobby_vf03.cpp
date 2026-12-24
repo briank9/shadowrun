@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the screen before the match; going back asks the player first.
+// NAME: CPreLobby::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

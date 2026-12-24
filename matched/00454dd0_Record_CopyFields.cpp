@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a session key pair without its text form.
+// NAME: SessionKeyPair_Assign_00454dd0
 #pragma pack(push, 2)
 struct Blk10 {
     __int64 a;

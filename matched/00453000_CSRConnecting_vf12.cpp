@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the connection screen each frame: shows how far the connection is and goes on or back.
+// NAME: CSRConnecting::Update
 void Stub_NoOp_711bf0();
 
 struct UserIdentifier { void ctor_dtor(); };

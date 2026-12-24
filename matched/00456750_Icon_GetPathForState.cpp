@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives a row of the server list the picture for a password or a gold server.
+// NAME: CXUIDedicatedServerList::OnGetItemPicture
 struct Request {
     int index, state;
     int reserved[2];

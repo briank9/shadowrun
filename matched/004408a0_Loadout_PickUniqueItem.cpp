@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows a random hint on the loading screen that was not among the last ten.
+// NAME: FinalLoading::ShowRandomHint
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

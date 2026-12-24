@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the text "Please reconnect controller" in the language of the game.
 // GetLocalizedAlertText: hard-coded "reconnect controller" text in the current language (alert 0x39 only).
 extern unsigned char g_language;
 int Stub_ReturnZero_004811e0(const wchar_t* msg);

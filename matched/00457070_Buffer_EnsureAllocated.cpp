@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, as0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets temporary memory for sorting a list of 4-byte values.
+// NAME: SortBuffer_Reserve_00457070
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

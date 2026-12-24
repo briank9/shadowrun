@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen of the server that was clicked in the list and hands over its data.
+// NAME: CXUIDedicatedServerList::OnItemClicked
 void Xui_PlaySoundAccept();                                     // 0x4277d0
 int __stdcall Xui_GetIdFieldOrNegOne(void* item);                // 0xb80c30
 void ShowMessage(void* owner, int message);                      // 0x73f630

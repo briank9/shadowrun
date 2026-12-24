@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Loads a menu file and waits until it is there.
+// NAME: CSRResourceReader::LoadAndWait
 struct Task { void* p; ~Task(); };
 struct Ctx { bool done; struct Obj* self; };
 void Task_Callback(Ctx* c);

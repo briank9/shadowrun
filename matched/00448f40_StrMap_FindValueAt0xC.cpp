@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds a preloaded story picture by name, waits until it is loaded and returns its data.
+// NAME: BaseVignette::GetPictureData
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

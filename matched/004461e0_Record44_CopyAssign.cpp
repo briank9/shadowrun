@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a 44-byte record with two shared texts into another one.
+// NAME: Record44_Assign
 // Implicit operator= of a 44-byte record with two refcounted strings (WS) and a float.
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

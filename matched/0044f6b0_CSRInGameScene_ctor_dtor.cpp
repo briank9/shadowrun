@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the common part of the screens that are shown during a match.
+// NAME: CSRInGameScene::CSRInGameScene
 struct Data {
   struct Z2 { int a, b; Z2() { a = 0; b = 0; } } z1, z2, z3, z4;
   bool b24, b25;

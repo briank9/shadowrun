@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates the empty start entry of a sorted tree.
+// NAME: Tree_NewHead_00457990
 struct Node {
   Node* next;       // +0
   Node* prev;       // +4

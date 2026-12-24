@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives a column of the server list its text: ping, name, players, map or yes and no.
+// NAME: CXUIDedicatedServerList::OnGetItemText
 extern "C" __declspec(dllimport) int __cdecl _itow_s(int value, wchar_t* buffer, unsigned size, int radix);
 extern "C" __declspec(dllimport) int __cdecl wcscat_s(wchar_t* dst, unsigned size, const wchar_t* src);
 void w__itow_s12(int value, wchar_t* buffer, int radix);

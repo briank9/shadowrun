@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the party screen each frame.
+// NAME: CSRPartyScreen::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows another statistic when the player changes the column choice.
+// NAME: CStats::OnSelectionChanged
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Saves the chosen layout of the controller sticks in the profile when the player goes back.
+// NAME: CSettings_Control_Xbox_Thumbsticks::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

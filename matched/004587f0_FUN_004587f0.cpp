@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Looks up a 64-bit key in a sorted tree and returns its value.
+// NAME: Tree64_FindValue_004587f0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

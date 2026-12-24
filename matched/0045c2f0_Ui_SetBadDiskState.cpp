@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the message box with the text that has a given number.
+// NAME: XUIMessageBox::ShowTextId
 struct Range { const wchar_t* begin; const wchar_t* end; };
 extern Range labels[];
 extern void __stdcall setRange(void*, const wchar_t*, const wchar_t*, const wchar_t*);

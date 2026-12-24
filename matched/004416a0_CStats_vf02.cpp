@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the statistics screen.
+// NAME: CStats::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

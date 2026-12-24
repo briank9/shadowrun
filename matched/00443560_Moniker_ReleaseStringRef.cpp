@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Swaps two 336-byte player statistics records.
+// NAME: PlayerStats_Swap
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

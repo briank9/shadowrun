@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen with the settings for the controller sticks, or shows it again with its animation when it is already loaded.
+// NAME: ControllerThumbsticksScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

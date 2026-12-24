@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the animations of the message box for OK, yes and no, or OK and cancel.
+// NAME: XUIMessageBox::SetButtonKind
 int __stdcall XuiElementGetChildById(int hObj, const wchar_t* id, int* out);
 struct Dialog {
     int f0; int hObj; char pad8[0x64 - 0x8];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Creates the list of the statistics screen with 16 empty rows.
+// NAME: CStatsList::CStatsList
 #include <new>
 extern void *g_heap;
 void *__stdcall Mem_AllocWithTlsHeap(unsigned size, void *heap);

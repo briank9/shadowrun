@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the party screen: gamer card, kick, new leader and leave.
+// NAME: CSRPartyScreen::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };

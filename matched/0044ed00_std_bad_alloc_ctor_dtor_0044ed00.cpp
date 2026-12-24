@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00441b80
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Creates a team list of the scoreboard with 16 empty rows.
+// NAME: XUI::CSRScoreBoardList::CSRScoreBoardList
 #include <new>
 extern void *g_heap;
 void *__stdcall Mem_AllocWithTlsHeap(unsigned size, void *heap);

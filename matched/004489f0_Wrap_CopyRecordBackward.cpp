@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs20; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves 24-byte records to a later place, starting with the last one.
+// NAME: Record24_CopyBackward_004489f0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

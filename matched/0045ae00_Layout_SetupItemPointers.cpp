@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sorts the server list by the chosen column and puts up to two gold servers first.
+// NAME: CXUIDedicatedServerList::Sort
 struct Item { char pad[0x144]; unsigned char flags; char pad2[3]; };
 typedef bool (*Pred)(Item*, Item*);
 

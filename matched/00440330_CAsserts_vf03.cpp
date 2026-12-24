@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of an alert and sends OK or cancel to the screen that asked.
+// NAME: CAsserts::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

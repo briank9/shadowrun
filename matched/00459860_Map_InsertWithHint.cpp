@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mq16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a value into a sorted tree and first tries the place the caller suggests.
+// NAME: Tree_InsertHint_00459860
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

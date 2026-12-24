@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Hides the question about leaving and picks the first button each time the pause menu is opened.
+// NAME: CSRPauseMenu::OnShown
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

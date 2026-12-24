@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [HUD] Plays the animation that turns the smartlink display on.
+// NAME: CSRSmartlinkHUD::OnShown
 void __stdcall Xui_PropagateToChildrenChecked(void* scene, int a, int b, int c, int d, int e);
 
 struct CSRSmartlinkHUD {

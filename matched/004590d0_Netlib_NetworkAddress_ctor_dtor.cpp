@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills an entry of the server list from a server that was found.
+// NAME: ServerRecord_FillFromSearch
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

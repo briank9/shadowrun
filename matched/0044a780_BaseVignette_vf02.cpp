@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up a picture story.
+// NAME: BaseVignette::OnInit
 struct CXUIBaseScene {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

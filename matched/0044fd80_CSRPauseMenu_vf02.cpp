@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the pause menu.
+// NAME: CSRPauseMenu::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

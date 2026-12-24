@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Chooses an entry of a menu list and scrolls so that it can be seen.
+// NAME: XuiList_SelectAndShow_00451b30
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

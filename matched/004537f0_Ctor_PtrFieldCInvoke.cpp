@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the check mark of a check box.
+// NAME: XuiCheckbox_SetCheck_004537f0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

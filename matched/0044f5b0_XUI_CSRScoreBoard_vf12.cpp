@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the scoreboard each frame: which list shows which team, and the log texts after the match.
+// NAME: XUI::CSRScoreBoard::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

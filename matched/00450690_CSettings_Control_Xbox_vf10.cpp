@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Moves the focus to the object under the mouse on the controller settings screen.
+// NAME: CSettings_Control_Xbox::OnMouseOver
 struct Message { char pad[0x10]; void* target; };
 int __stdcall IsChild(void*, void*);
 struct CSettings_Control_Xbox {

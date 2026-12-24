@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the server browser.
+// NAME: CDedicatedServerBrowser::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 extern void* DAT_011e86d8;

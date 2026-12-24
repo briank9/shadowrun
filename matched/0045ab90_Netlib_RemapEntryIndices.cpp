@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes new ping values into the entries of the server list.
+// NAME: CXUIDedicatedServerList::UpdatePings
 // Netlib_RemapEntryIndices: takes the sorted id list out of the table at +0x48 and, for every id that belongs to one
 // of the entries, stores the table's value for it (9999 when missing) into entry+0x13c. Always returns false.
 extern void* DAT_011e86d8;

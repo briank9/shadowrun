@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Leaves the party or removes a member after the player confirmed it in a message box.
+// NAME: CSRPartyScreen::OnMessageBoxReturn
 struct SceneManager {
   char pad[0xb4];
   bool flag;

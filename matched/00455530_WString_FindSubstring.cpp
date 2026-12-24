@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Finds a text inside another text.
+// NAME: WString_Find_00455530
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

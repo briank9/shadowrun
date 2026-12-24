@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the entry of a server for the queue of ping measurements.
+// NAME: ServerPingEntry_Construct
 extern void* vt_KeyPair;                      // 0xf0cc38
 extern void* vt_NetworkAddress;               // 0xf0cc40
 

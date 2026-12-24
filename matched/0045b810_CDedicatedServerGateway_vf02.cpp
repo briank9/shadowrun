@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the screen of a dedicated server.
+// NAME: CDedicatedServerGateway::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

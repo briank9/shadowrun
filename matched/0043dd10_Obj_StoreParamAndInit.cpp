@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Lets the player choose the party member for an action such as kick or gamer card.
+// NAME: CSRPartyScreen::StartPlayerAction
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

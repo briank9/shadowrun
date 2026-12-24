@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr6; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies an array of shared texts into another one.
+// NAME: SharedStringArray_Assign_00456f10
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

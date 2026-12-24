@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Lists the pictures of picture story 6.
+// NAME: Vignette6::SetPictureList
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

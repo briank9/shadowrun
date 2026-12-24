@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the picture of the chosen layout of the controller sticks.
+// NAME: CSettings_Control_Xbox_Thumbsticks::OnSelectionChanged
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

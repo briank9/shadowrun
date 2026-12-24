@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the normal buttons of the pause menu and hides the question about leaving.
+// NAME: CSRPauseMenu::ShowMainButtons
 struct HandleInfo {
     int data[6];
 };

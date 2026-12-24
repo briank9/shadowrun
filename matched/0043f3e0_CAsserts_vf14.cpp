@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Probably: cleans up when an alert closes: stops its countdown and tells the menu manager.
+// NAME: CAsserts::OnClosed
 void __stdcall Registry_MarkEntryLocked(int id, int v);
 
 struct Sub {

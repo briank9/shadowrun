@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // real VS2005 std::_Adjust_heap over vector<Rec>::iterator (sister of 004435e0 _Push_heap)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: moves one player statistics record down to its place in a heap.
+// NAME: PlayerStats_AdjustHeap
 #define _SECURE_SCL 0
 #include <algorithm>
 #include <vector>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Files] Destroys a reader for menu files.
+// NAME: CSRResourceReader::~CSRResourceReader
 
 extern int CSRResourceReader_vftable[];
 extern void* DAT_011e18b8;

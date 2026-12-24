@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sends the next ping request to servers whose ping is not known yet.
+// NAME: ServerPingData_SendNextRequest
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

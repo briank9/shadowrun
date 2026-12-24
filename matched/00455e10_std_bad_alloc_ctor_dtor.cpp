@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::get_temporary_buffer<4-byte T>, nothrow new = Mem_AllocWithTlsHeap)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets temporary memory for sorting a list of 4-byte values.
+// NAME: SortBuffer_Reserve_00455e10
 #include <new>
 #include <utility>
 

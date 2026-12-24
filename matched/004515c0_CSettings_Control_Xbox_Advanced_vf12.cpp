@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the advanced controller settings screen each frame.
+// NAME: CSettings_Control_Xbox_Advanced::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

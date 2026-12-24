@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Refreshes the server list and keeps the chosen server.
+// NAME: CXUIDedicatedServerList::Refresh
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

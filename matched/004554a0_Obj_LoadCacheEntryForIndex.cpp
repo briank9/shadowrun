@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Loads the profile record of the active player.
+// NAME: Profile_LoadForActiveUser
 struct Loader {
   unsigned Load(unsigned* idx);
 };

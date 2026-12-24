@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the message box with a finished text.
+// NAME: XUIMessageBox::ShowText
 struct Text { void* data; void assign(void*); };
 extern void __stdcall configure(void*, int, int, int, int, int);
 extern void __stdcall setText(void*, void*);

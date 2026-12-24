@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00441cb0
+// DOES: [Menus] Clears the 16 rows of a team list on the scoreboard.
+// NAME: XUI::CSRScoreBoardList::ClearRows
 struct Row {
     wchar_t labels[12][260];
     wchar_t title[260];

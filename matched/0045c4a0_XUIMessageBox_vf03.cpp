@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the message box.
+// NAME: XUIMessageBox::OnPress
 struct Tag { int v; };
 inline Tag T4() { Tag t; t.v = 4; return t; }
 struct Msg { const wchar_t* text; char flag; char c5, c6, c7; int pad[16]; int x48; int x4c; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Returns the ping of a server; an unknown server is queued for measuring and gives 9999.
+// NAME: ServerPingData_GetPing
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

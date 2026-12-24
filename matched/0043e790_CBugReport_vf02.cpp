@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the screen for reporting an error.
+// NAME: CBugReport::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

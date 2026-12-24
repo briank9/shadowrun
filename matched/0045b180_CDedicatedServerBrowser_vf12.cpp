@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the server browser each frame: number of servers and the filter text.
+// NAME: CDedicatedServerBrowser::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

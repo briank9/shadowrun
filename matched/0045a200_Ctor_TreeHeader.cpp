@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty data for measuring the ping of servers.
+// NAME: ServerPingData_Construct
 struct Node {
     Node* left;
     Node* parent;

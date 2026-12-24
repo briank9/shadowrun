@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evn4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates a copy of one array entry at a given place.
+// NAME: Entry_CopyConstructAt_00445ad0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

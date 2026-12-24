@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL stdext::unchecked_merge<int*,int*,_Temp_iterator<int>,pred>; game return_temporary_buffer = Mem_FreeOrRelease)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: merges two sorted parts of a list of 4-byte values.
+// NAME: Dwords_MergeStep_00458fd0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

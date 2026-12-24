@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Clears the 16 rows of the statistics list.
+// NAME: CStatsList::ClearRows
 struct Row {
     wchar_t labels[12][260];
     wchar_t title[260];

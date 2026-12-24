@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns width and height of a menu object.
+// NAME: XuiObject_GetSize_004412a0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

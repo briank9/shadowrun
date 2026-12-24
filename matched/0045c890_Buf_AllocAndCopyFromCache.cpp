@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Copies a loaded menu file into the memory of its reader.
+// NAME: CSRResourceReader::OnFileLoaded
 extern void* g_heap;
 extern void* __stdcall allocate(unsigned, void*);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty record of a dedicated server.
+// NAME: ServerRecord_Construct
 namespace Netlib {
 struct Name {
     char name[64];

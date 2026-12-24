@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Updates the smartlink display each frame and turns it off when smartlink is no longer available.
+// NAME: CSRSmartlinkHUD::Update
 // J_() join on the EARLIER Check_IsServiceAvailable argument stops cl hoisting the later xuiScene load above the pushes (knobs.py).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // CSRSmartlinkHUD::vf12: if state 1 or 2 and the service is not available, set state 3 and propagate.

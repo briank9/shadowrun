@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the server browser.
+// NAME: CDedicatedServerBrowser::OnPress
 void __cdecl XuiSound_LoadBack();
 void __cdecl Xui_PlaySoundAccept();
 void __cdecl Pending_SetParamAndFlag(int v);

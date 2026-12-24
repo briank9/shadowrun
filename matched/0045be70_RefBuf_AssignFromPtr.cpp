@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the record of a favorite server from its number and name.
+// NAME: FavoriteServer_Construct
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;

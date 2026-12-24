@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares the menu message that asks for the text of a list entry.
+// NAME: XuiMsg_InitGetItemText_00441190
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

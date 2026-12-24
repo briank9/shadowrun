@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Probably: sets a further text on the screen of a dedicated server and works it into its final form.
+// NAME: CDedicatedServerGateway::SetExtraText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_allocator;

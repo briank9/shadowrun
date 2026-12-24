@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Returns a part of a text.
+// NAME: WString_Mid_00456c00
 #include <string.h>
 #include <wchar.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

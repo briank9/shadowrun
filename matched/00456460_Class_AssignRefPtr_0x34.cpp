@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the name that the server list is filtered by.
+// NAME: CXUIDedicatedServerList::SetNameFilter
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

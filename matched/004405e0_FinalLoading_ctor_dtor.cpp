@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the match loading screen.
+// NAME: FinalLoading::~FinalLoading
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_strHeap;                                 // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL std::_Stable_sort<int*,int,int,pred> via stable_sort sink; game global operator delete; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorts a list of pointers; equal entries keep their order.
+// NAME: Pointers_StableSort_0045ad40
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

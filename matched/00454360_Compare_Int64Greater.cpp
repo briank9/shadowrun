@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns whether one 64-bit key is greater than another.
+// NAME: Key64_Greater_00454360
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

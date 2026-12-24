@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the alert with a given number and chooses its default button.
+// NAME: CAsserts::ShowAlert
 struct Track {
     int type;
     char pad[16];

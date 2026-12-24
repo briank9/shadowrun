@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the message box.
+// NAME: XUIMessageBox::OnInit
 // XUIMessageBox::vf02: stores this in a global, switches the scene view, resolves three child controls,
 // focuses the second (or the first) if found, then calls the base vf02.
 

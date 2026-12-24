@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the texts of the loading screen while it is drawn and changes the hint after a while.
+// NAME: FinalLoading::OnRender
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

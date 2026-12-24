@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the controller settings screen.
+// NAME: CSettings_Control_Xbox::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

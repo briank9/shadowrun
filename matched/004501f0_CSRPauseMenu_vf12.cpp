@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Lets the player use the buy button of the pause menu only while buying is allowed.
+// NAME: CSRPauseMenu::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

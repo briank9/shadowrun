@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the alert dialog.
+// NAME: CAsserts::OnInit
 // CAsserts::vf02: stores this in a global, switches the scene view, resolves the alert scene's children, resets
 // state, registers with the scene manager, then calls the base vf02.
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, aef36; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: puts three player statistics records in order.
+// NAME: PlayerStats_SortThree
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

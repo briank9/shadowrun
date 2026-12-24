@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the pause menu: resume, buy menu, error report, settings and quit.
+// NAME: CSRPauseMenu::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct Message { int size, tag, flags, count; void* data; };

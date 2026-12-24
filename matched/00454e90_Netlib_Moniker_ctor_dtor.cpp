@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a copy of a record with session key pair and network address.
+// NAME: ServerAddressRecord_CopyConstruct
 #include <string.h>
 #pragma intrinsic(memcpy)
 #pragma pack(push, 2)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen with the advanced controller settings, or shows it again with its animation when it is already loaded.
+// NAME: ControllerAdvancedScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

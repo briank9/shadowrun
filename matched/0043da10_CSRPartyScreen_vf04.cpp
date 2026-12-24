@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the help text for the privacy field when it gets the focus.
+// NAME: CSRPartyScreen::OnSetFocus
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

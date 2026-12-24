@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Greys out the four buttons of the vote screen.
+// NAME: VoteKickScene::DisableVoteButtons
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

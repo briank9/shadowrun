@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL std::_Buffered_rotate<int*,int,int> from stable_sort; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves the last part of an array of 4-byte values to the front.
+// NAME: Dwords_Rotate_00457ec0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

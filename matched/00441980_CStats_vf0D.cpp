@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Probably: sets the text of the column choice when the statistics screen comes into view.
+// NAME: CStats::OnShown
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

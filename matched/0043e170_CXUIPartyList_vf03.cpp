@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Remembers the chosen member when the choice in the party list changes.
+// NAME: CXUIPartyList::OnSelectionChanged
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

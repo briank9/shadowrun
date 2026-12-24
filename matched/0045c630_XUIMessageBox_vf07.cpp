@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Writes a finished text into the message box when it is drawn.
+// NAME: XUIMessageBox::OnRender
 int __stdcall Xui_ForwardToBf02Checked(int handle, const char* text);
 
 struct WStr {

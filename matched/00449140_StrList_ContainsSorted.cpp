@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether a picture is in the list of preloaded story pictures.
+// NAME: BaseVignette::IsPicturePreloaded
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

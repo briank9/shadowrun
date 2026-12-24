@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the settings screen for the controller sticks.
+// NAME: CSettings_Control_Xbox_Thumbsticks::OnInit
 // CSettings_Control_Xbox_Thumbsticks::vf02 (00451fe0)
 struct SceneMgr {
   void f_423690(void* s, int a, int b);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // real VS2005 std::_Pop_heap over vector<Rec>::iterator (sister of 00443910 _Adjust_heap and 004435e0 _Push_heap)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: takes the top player statistics record out of a heap.
+// NAME: PlayerStats_PopHeap
 #define _SECURE_SCL 0
 #include <algorithm>
 #include <vector>

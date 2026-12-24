@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the match type on the screen of a dedicated server.
+// NAME: CDedicatedServerGateway::SetMatchType
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_allocator;

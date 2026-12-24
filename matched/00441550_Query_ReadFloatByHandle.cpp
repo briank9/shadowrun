@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the text of a list entry.
+// NAME: XuiList_GetItemText_00441550
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

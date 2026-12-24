@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evn44; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates a copy of a 44-byte record with two shared texts.
+// NAME: Record44_CopyConstruct
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

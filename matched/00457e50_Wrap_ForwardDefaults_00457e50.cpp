@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, asf0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: merges two sorted parts of a list of 4-byte values.
+// NAME: Dwords_MergeStep_00457e50
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

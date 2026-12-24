@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Decides which buttons of the party screen the leader and the other members can use.
+// NAME: CSRPartyScreen::UpdateButtons
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

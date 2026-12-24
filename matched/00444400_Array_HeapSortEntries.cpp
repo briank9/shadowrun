@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sorting step: turns a heap of 336-byte player statistics records into a sorted array.
+// NAME: PlayerStats_SortHeap
 struct Moniker {
   int d[0x150 / 4];
   Moniker(const Moniker& o);

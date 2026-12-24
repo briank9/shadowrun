@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens or closes the party for others when the host changes the privacy field.
+// NAME: CSRPartyScreen::OnSelectionChanged
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

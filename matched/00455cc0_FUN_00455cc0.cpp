@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gets memory for an array of shared texts.
+// NAME: SharedStrings_NewArray_00455cc0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

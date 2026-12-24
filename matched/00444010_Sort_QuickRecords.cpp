@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: splits an array of 336-byte player statistics records around a middle one.
+// NAME: PlayerStats_Partition
 // VS2005 std::_Unguarded_partition for vector<0x150-byte record with WS at +0xa4>::iterator with a function-pointer predicate.
 #define _SECURE_SCL 0
 #include <vector>

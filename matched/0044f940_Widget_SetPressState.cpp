@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows the mark of the smartlink display while the crosshair is on a team mate.
+// NAME: CSRSmartlinkHUD::SetTeamMateMark
 // Widget_SetPressState: timestamped pressed-state toggle (CSRSmartlinkHUD family), then 0x44f8b0.
 void __stdcall Xui_PropagateToChildrenChecked(void* scene, int a, int b, int c, int d, int e);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets one of the seven lines of the message of the day on the screen of a dedicated server.
+// NAME: CDedicatedServerGateway::SetMessageLine
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern void* g_heap;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (full decomp: inline WString ctor wrapper, non-folded static wcslen via local ptr, ~WString local ptr p before g_heap, partial-inline placement new)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Finds a menu file in the folders shell, game and loading and opens it.
+// NAME: CSRResourceManager::Open
 #include <new>
 #include <wchar.h>
 #include <string.h>

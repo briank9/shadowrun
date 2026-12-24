@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen of one dedicated server, or shows it again with its animation when it is already loaded.
+// NAME: DedicatedServerGatewayScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

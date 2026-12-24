@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the public lobby, or shows it again with its animation when it is already loaded.
+// NAME: PublicLobbyScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the vote screen: call a vote, vote, and actions for one player.
+// NAME: VoteKickScene::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

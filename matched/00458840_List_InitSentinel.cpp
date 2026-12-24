@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates the empty start entry of a sorted tree.
+// NAME: Tree_NewHead_00458840
 // List_InitSentinel: VS2005 std::_Tree constructor body (_Init): buy the head node, mark it nil, link it to
 // itself as root / leftmost / rightmost, size 0.
 struct Node {

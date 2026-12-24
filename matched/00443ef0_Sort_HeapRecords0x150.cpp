@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorting step: arranges 336-byte player statistics records as a heap.
+// NAME: PlayerStats_MakeHeap
 #define _SECURE_SCL 0
 #include <algorithm>
 #include <vector>

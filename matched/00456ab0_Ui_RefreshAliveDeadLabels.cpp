@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the rows of the server list as alive or dead, depending on whether the server answers.
+// NAME: CXUIDedicatedServerList::UpdateRowLooks
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

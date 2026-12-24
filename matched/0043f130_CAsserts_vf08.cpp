@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Cancels an alert with a countdown when any key is pressed.
+// NAME: CAsserts::OnKey
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

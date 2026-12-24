@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the first object of four handles that still exists.
+// NAME: Handle_ResolveFirstOfFour
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

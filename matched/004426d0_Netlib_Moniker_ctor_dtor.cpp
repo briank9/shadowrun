@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a copy of a 336-byte player statistics record.
+// NAME: PlayerStats_CopyConstruct
 // Implicit copy ctor of a record (two Netlib identifiers, refcounted string, plain fields); emitted out of line via inline_depth(0).
 #include <string.h>
 #include <new>

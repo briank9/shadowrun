@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Lets the controller triggers step through the statistics that can be shown.
+// NAME: CStats::HandleControllerButton
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Keeps a copy of a name in lower case for comparing.
+// NAME: Name_UpdateLowerCase_00454e10
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern void* g_heap;

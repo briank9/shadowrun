@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 57/57B)
 // FUNCTION: 0x00453150
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Fills a session key pair from an 8-byte session number and a 16-byte key.
+// NAME: SessionKeyPair_Set
 #include <string.h>
 #pragma intrinsic(memcpy)
 #pragma pack(push, 1)

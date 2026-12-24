@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the party member that was clicked and carries out the chosen action for that player.
+// NAME: CXUIPartyList::OnItemClicked
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

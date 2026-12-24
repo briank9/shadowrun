@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the advanced controller settings screen.
+// NAME: CSettings_Control_Xbox_Advanced::OnInit
 // CSettings_Control_Xbox_Advanced::vf02: stores this in a global, switches the scene view, resolves the layout
 // controls, reads four button values, sets the default focus, clears two flags, then calls the base vf02.
 

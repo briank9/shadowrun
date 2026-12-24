@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sorts the server list by the clicked column; a second click turns the order around.
+// NAME: CDedicatedServerBrowser::SortByColumn
 struct StateMgr {
     char pad0[0x38];
     int state;

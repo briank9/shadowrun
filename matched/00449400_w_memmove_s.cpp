@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all 4-byte values from an array but keeps its memory.
+// NAME: DwordVector_Clear_00449400
 // w_memmove_s: VS2005 vector<T*>::clear() = erase(begin(), end()) with _Copy_opt inlined.
 #include <stddef.h>
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, size_t dstSize, const void* src, size_t count);

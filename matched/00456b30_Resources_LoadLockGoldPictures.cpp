@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the lock and gold pictures in the rows of the server list.
+// NAME: CXUIDedicatedServerList::UpdateRowPictures
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

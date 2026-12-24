@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Changes the number of server records in an array.
+// NAME: ServerRecordArray_Resize
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the screen before the match.
+// NAME: CPreLobby::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

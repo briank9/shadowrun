@@ -1,5 +1,7 @@
 // STATUS: MATCH 00441bf0
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Menus] Handles the menu messages for the list of the statistics screen.
+// NAME: CStatsList::HandleMessage
 // BATCH: fresh_0435
 // FUNCTION: 00441bf0
 struct Msg_00441bf0 {

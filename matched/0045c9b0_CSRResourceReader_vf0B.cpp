@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Creates a second reader for the same menu file.
+// NAME: CSRResourceReader::Clone
 extern void* g_heap;
 extern void* g_uiHeap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

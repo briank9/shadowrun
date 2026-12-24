@@ -1,4 +1,6 @@
 // STATUS: MATCH (handle copied into a named local before g_svc is read into a named local; final test as int q = Query(); f15a3 != (q == 1))
+// DOES: [Menus] Updates the statistics screen each frame.
+// NAME: CStats::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
