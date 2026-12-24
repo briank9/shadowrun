@@ -80,7 +80,7 @@ and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md c
 
 ## PR 2665: Match 9 Havok functions, improve 4 (15 hard batches)
 
-- Timer stamps that share one stack slot -> the marked asm timer `unsigned t; __asm { __asm rdtsc __asm mov t, eax }`. It finished 00b1ca00 at once and took 00a95860 from 32 to 98; the functions left alone in "HAVOK TIMERS" are worth another try.
+- Timer stamps that share one stack slot -> the marked asm timer (exact form: tools/match/asmrule.py, one instruction per line, not in a macro). It finished 00b1ca00 at once and took 00a95860 from 32 to 98; the functions left alone in "HAVOK TIMERS" are worth another try.
 - `[base+idx+off]` loaded first and `add base,idx` after -> `arr[i].x` for one access and `T& r = arr[i]` for the others, or create the reference only after the test (00b23f20, 00b1dfa0).
 - `hkArray<T>& a = e->m_arr;` before the loop fixed the order of the stores and the compare in front of it (00b1a8d0).
 - Switch: write one full body per opcode even when bodies are equal; the compiler merges them, and their number decides which constants get registers (00adf990).

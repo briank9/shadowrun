@@ -77,17 +77,28 @@ def main():
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
     n_match = 0
+    asm_files = []
     for path, claims_match, res in sorted(results):
         for va, name, sym, sc, ol, el in res:
             addr = f'{va:08x}'
             tag = 'MATCH' if sc == 100.0 else f'{sc:5.1f}%'
             note = ''
-            if claims_match and sc < 100.0:
+            if name == 'INLINE ASM':
+                asm_files.append(path)
+                note = '  <-- not scored: inline assembly that is not the marked Havok timer (see below)'
+                ok = ok and not claims_match
+            elif claims_match and sc < 100.0:
                 ok = False; note = '  <-- says STATUS: MATCH but is not 100%'
             if main_best.get(addr, 0.0) == 100.0 and sc < 100.0:
                 ok = False; note += '  <-- main already has this at 100%; would replace with worse'
             n_match += sc == 100.0
             print(f'{tag:>7} {addr} {path}{note}')
+    if asm_files:
+        print('\nINLINE ASSEMBLY in', ', '.join(os.path.basename(p) for p in asm_files))
+        print('The only assembly allowed is the Havok timer, and it has to be written exactly like this')
+        print('(any variable name; not on one line, not inside a macro):\n')
+        print('    // INLINE ASM: Havok timer\n    __asm {\n        rdtsc\n        mov dword ptr [ticks], eax\n    }\n')
+        print('If this is the Havok timer, change it to that form and check again. Anything else has to be written in C++.')
     print(f'\n{len(srcs)} source files, {n_match} byte-identical functions')
     print('VERIFIED - ok to merge' if ok else 'REJECT - fix the lines marked above')
     sys.exit(0 if ok else 1)
