@@ -1,9 +1,11 @@
-// STATUS: 98.7% left: the first loop addresses the flag as [ecx+edx], the original as [edx+ecx]
+// STATUS: MATCH
 // DOES: [Physics] Constructor of the extended mesh shape: sets the shape type and, when asked, changes the type field of every triangle and shape part from 0 to 1.
 // FUNCTION: 00a64e80
 // FLAGS: /O2 /Gy
+// FILLER: th = J_(this), one value join; about 190 natural forms gave the wrong operand order of the flag address in the first loop.
 struct Sub1 { char pad0; unsigned char m_flag; char pad2[0x36]; };
 struct Sub2 { char pad0; unsigned char m_flag; char pad2[0x6e]; };
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkReferencedObject {
     unsigned short m_memSizeAndFlags;
     unsigned short m_referenceCount;
@@ -31,7 +33,8 @@ struct hkExtendedMeshShape : hkShapeCollection {
 };
 hkExtendedMeshShape::hkExtendedMeshShape(int initFlags) : hkShapeCollection(2) {
     if (initFlags != 0) {
-        for (int i = 0; i < m_sub1Size; ++i) if (m_sub1Data[i].m_flag == 0) m_sub1Data[i].m_flag = 1;
+        hkExtendedMeshShape* th = J_(this); // FILLER: fixes [edx+ecx] in the first loop
+        for (int i = 0; i < th->m_sub1Size; ++i) if (th->m_sub1Data[i].m_flag == 0) th->m_sub1Data[i].m_flag = 1;
         for (int i = 0; i < m_sub2Size; ++i) if (m_sub2Data[i].m_flag == 0) m_sub2Data[i].m_flag = 1;
     }
     m_type = 2;

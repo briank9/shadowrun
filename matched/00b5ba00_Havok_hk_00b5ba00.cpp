@@ -1,5 +1,7 @@
-// STATUS: 98.9% (left: lea ecx/edx load order of manifold size / userPlanes, add4 normal y and mul4 normal y x87 operand order, fstp st(0) vs cmp/store order around numTouching)
+// STATUS: 99.6% (left: load order of manifold size and userPlanes, add4 normal y and mul4 normal y x87 operand order)
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// COMPILER: RTM
+// NOTE: no-code knobs: J_() on constraints.m_data in the first loop and the reference q in mul4 set operand order; _ReadWriteBarrier() in hkTimerCmd keeps the store of the name first.
 #include <math.h>
 #include <intrin.h>
 typedef float hkReal;
@@ -394,7 +396,6 @@ void hkCharacterProxy::checkSupportWithCollector(const hkVector4& direction, hkS
                 numTouching++;
             }
         }
-        _ReadWriteBarrier();
         if (numTouching > 0)
         {
             ground.m_surfaceNormal.normalize3n();
