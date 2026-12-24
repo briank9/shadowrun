@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-24 08:50 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-24 08:57 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 70,810 | 71,468 | `████████████████████` 99.08% |
-| **Code bytes** | 7,017,682 | 8,337,827 | `█████████████████░░░` 84.17% |
-| Close (90-99.9%) | 234 | | |
+| **Functions** | 70,811 | 71,468 | `████████████████████` 99.08% |
+| **Code bytes** | 7,018,835 | 8,337,827 | `█████████████████░░░` 84.18% |
+| Close (90-99.9%) | 237 | | |
 
 ## Over time
 
-![history](history.svg?v=70810)
+![history](history.svg?v=70811)
 
-Recent pace: **76 functions/hour** (at this pace the remaining 658 would take ~0 days).
+Recent pace: **76 functions/hour** (at this pace the remaining 657 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=70810)
+![by function size](sizes.svg?v=70811)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **76 functions/hour** (at this pace the remaining 658 would take ~0
 | 16-63 | 28,113 | 28,155 | `███████████████` 99.9% |
 | 64-127 | 9,917 | 9,990 | `███████████████` 99.3% |
 | 128-511 | 8,926 | 9,061 | `███████████████` 98.5% |
-| 512-2047 | 2,228 | 2,480 | `█████████████░░` 89.8% |
+| 512-2047 | 2,229 | 2,480 | `█████████████░░` 89.9% |
 | 2048+ | 248 | 389 | `██████████░░░░░` 63.8% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=70810)
+![top contributors](top_contributors.svg?v=70811)
 
 
 ## By game area (largest 25, by name prefix)
@@ -37,7 +37,7 @@ Recent pace: **76 functions/hour** (at this pace the remaining 658 would take ~0
 | area | done | total | |
 |---|---:|---:|---|
 | `unnamed (FUN_...)` | 26,674 | 26,741 | `███████████████` 99.7% |
-| `Havok` | 7,176 | 7,342 | `███████████████` 97.7% |
+| `Havok` | 7,177 | 7,342 | `███████████████` 97.8% |
 | `StaticInit` | 7,289 | 7,289 | `███████████████` 100.0% |
 | `Wwise` | 4,182 | 4,262 | `███████████████` 98.1% |
 | `Obj` | 1,502 | 1,510 | `███████████████` 99.5% |
@@ -64,11 +64,11 @@ Recent pace: **76 functions/hour** (at this pace the remaining 658 would take ~0
 
 ## Who is working on what
 
-_As of 2026-12-24 14:00 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-24 13:59 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| Bryman360 | 121: hard_015, hard_018, hard_023, hard_024, hard_025, hard_032, hard_036, hard_038, hard_039, hard_040, hard_042, hard_046 ... | 2,027 |
+| Bryman360 | 106: hard_015, hard_023, hard_032, hard_038, hard_039, hard_042, hard_046, hard_047, hard_056, hard_059, hard_060, hard_1093 ... | 2,027 |
 | briank9 | 90: hard_007, hard_1022, hard_1023, hard_1024, hard_1025, hard_1026, hard_1027, hard_1028, hard_1029, hard_1031, hard_1032, hard_1033 ... | 0 |
 | BumJamas2 | 7: hard_029, hard_045, hard_114, hard_398, retry2_2886, retry2_2941, retry2_3054 | 48 |
 | Steve | 1: hard_011 | 10 |
@@ -78,17 +78,17 @@ _As of 2026-12-24 14:00 UTC (updated with every claim, renew and batch commit; a
 | address | function | bytes |
 |---|---|---:|
 | [00617ce0](../matched/00617ce0_hkCollisionFilter_dtor_thunk.cpp) | `hkGroupFilter::vf00` | 8 |
-| [00617c00](../matched/00617c00_hkCollisionFilter_dtor_thunk.cpp) | `hkCollisionFilter::vf01` | 8 |
-| [00617cf0](../matched/00617cf0_hkCollisionFilter_dtor_thunk.cpp) | `hkGroupFilter::vf01` | 8 |
 | [00617c10](../matched/00617c10_hkCollisionFilter_dtor_thunk.cpp) | `hkCollisionFilter::vf01` | 8 |
+| [00617cf0](../matched/00617cf0_hkCollisionFilter_dtor_thunk.cpp) | `hkGroupFilter::vf01` | 8 |
+| [00617c20](../matched/00617c20_hkCollisionFilter_dtor_thunk.cpp) | `hkCollisionFilter::vf00` | 8 |
 | [00610100](../matched/00610100_Physics_StepCharacters.cpp) | `Havok::CharacterPhantomCollector::ctor_dtor` | 845 |
 | [00617bf0](../matched/00617bf0_hkCollisionFilter_dtor_thunk.cpp) | `hkCollisionFilter::vf00` | 8 |
-| [00617c20](../matched/00617c20_hkCollisionFilter_dtor_thunk.cpp) | `hkCollisionFilter::vf00` | 8 |
+| [00617c00](../matched/00617c00_hkCollisionFilter_dtor_thunk.cpp) | `hkCollisionFilter::vf01` | 8 |
 | [00ad7d80](../matched/00ad7d80_Havok_FUN_00ad7d80.cpp) | `Havok::FUN_00ad7d80` | 4392 |
 | [009c45c0](../matched/009c45c0_Wwise_FUN_009c45c0.cpp) | `Wwise_FUN_009c45c0` | 238 |
 | [009bca00](../matched/009bca00_Wwise_FUN_009bca00.cpp) | `Wwise_FUN_009bca00` | 246 |
-| [0079e860](../matched/0079e860_FUN_0079e860.cpp) | `FUN_0079e860` | 52 |
 | [00a4a2c0](../matched/00a4a2c0_Str_PutOrNull.cpp) | `Havok_FUN_00a4a2c0` | 44 |
+| [0079e860](../matched/0079e860_FUN_0079e860.cpp) | `FUN_0079e860` | 52 |
 | [00aa3500](../matched/00aa3500_Havok_Quant_ScaleFromRange.cpp) | `Havok_FUN_00aa3500` | 81 |
 | [00afc840](../matched/00afc840_Havok_FUN_00afc840.cpp) | `Havok_FUN_00afc840` | 84 |
 | [00a40860](../matched/00a40860_Havok_FUN_00a40860.cpp) | `Havok_FUN_00a40860` | 127 |

@@ -4,6 +4,39 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2666: hard: 00c0c220 solver twin drafted, 0.3% to 15.7%
+
+- **It is a twin of 00c02460:** its jump table and every case offset equal 00c02460's minus 0x40. It has no keycode init check and no microStep fldz/fld1.
+  - Signature: `(info, SolverTmp* st, schemas, accums, tmp)`, where `factor` becomes `st->m_f` and `step` becomes `st->m_i`.
+  - The sister body as it stood scored 10.8%, at the exact size.
+- **How to find twins:** dump both jump tables (matched/scratch/hard_002/jt.py <table VA> 27) and subtract each function's start. A constant difference means the same source.
+- **hkSimdReal typedef:** `typedef hkReal hkSimdReal` instead of a struct gave +4.6%. Case 17's first block (`fld [esi+0x20]; fmul [ebx+0x10]`) then matched exactly. This is worth trying on 00c02460, 00bfc200 and 00c11850 too.
+- **Shared header jump:** the original's case 3 jumps into the header's `add ebx,0x10`. A label `L_skip:` before `schemas += 0x10;` and `case 3: goto L_skip;` reproduce it (+0.9%).
+- **Still open:**
+  - The frame is 0xcc4 vs 0xcb4 (the Schema_GetType byte temp, as in the sister).
+  - Case 17's exit `fstp st(0); jmp loop` gets tail-merged into the loop top.
+  - The x87 order around the fldz hoisted across solvePair is wrong.
+
+## PR 2664: Match 00b68180, improve 2, clean 00b44e90 (5 hard batches and follow-ups)
+
+- The last rows of a normalize: vary the inverse-length form together with the factor order of the cross product before it. `const hkReal l = lengthSquared3(); return l != 0.0f ? sqrtInverse(l) : 0.0f;` plus `b.y * a.x - a.y * b(0)` closed 00b68180; neither did alone.
+- Two neighbouring stack slots swapped in a call can be a real argument order error: work out the slots from the push depth first (008f4c90).
+- With SSE, `const unsigned char seen = f(); const float v = m;` and then two stores moves the float load above the `test al,al`.
+- `goto next` and `continue` give different registers when an object with a destructor is alive.
+- The order of member updates after a max (max first, then the counters) can change the load order of the next call.
+- A scalar helper parameter as `const hkSimdReal&` or by value changed the length of the whole function (2293 against 2281 bytes in 00b44e90): test it early.
+- 00b06c60: 6 instructions left, factor order of the three products of the first dot product; about 2,000 forms tried.
+
+## PR 2663: hard: 0090f600 to 90.0%, 00b0eb80 logged
+
+- **One copy before the branch (0090f600):** when the original loads a struct copy into edx/eax once before an `if/else` whose arms all start with `points[0] = pos;`, write that copy once, ahead of the branch. Per-arm copies cost 2 slots of stack shift.
+- **Cross-jumped arms (0090f600):** VC8 cross-jumps arms that end in identical calls (`GetColor` then `DrawTinted`) into one shared tail. The original keeps the first arm separate only because it holds `hud` in edx.
+  - The natural named-temp form merges all four arms.
+  - The inline-argument form stops the merge, but puts fld1 before the call.
+  - This is still open.
+- **Pointer next to the index (00b0eb80):** the original keeps the contact-point pointer in ebx and moves it with `add/sub ebx,8` next to `i++/i--`. An explicit `cp++`/`cp--` alongside the index gives the exact length (5854, insn 78.3%). The bytes stay at 8.2% because the frame has one extra 16-byte vector temp (0x334 vs 0x324). That version is kept in matched/scratch/h028_a.cpp.
+- **RTM is not the issue:** `// COMPILER: RTM` gives the same code as SP1 for 00b0eb80.
+
 ## PR 2662: Improve 5 Havok and game functions (4 hard batches and follow-ups)
 
 - x87 operand order of products depends on how each helper reads the elements (`v[4]` member or `operator()(i)`): a random search over the style per helper took 00c1dc60 from 93.7 to 98.9.
