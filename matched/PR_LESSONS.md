@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2622: retry2 1233-1266 (25 batches): 39 matches
+
+- A `movq xmm0` copy or clear of 8 bytes under /arch:SSE2 comes from a 12-byte struct: one struct assignment for a copy, intrinsic `memset(&q, 0, 12)` for a clear. An 8-byte struct gives two dword moves (006acdf0, 00667dc0).
+- When the vtable store must come before the member stores in a constructor, write the stores through `J_(this)`, where `J_(x)` is `x ? x : x`. It makes no code (008cd080, 00aaec90).
+- When a loaded value goes into the wrong register before a CRT call, use the real CRT header prototypes and a named variable of the exact type (0065eba0, after more than 300 other variants).
+- When a shared result ends up in the wrong register, put "find, else create" in an inline function with two returns: `if (r) return r; return Create(key);` (005d7700).
+- For repeated pointer chains in a loop, write every access through an inline `at(i)`. What the function returns also decides the registers: `return idx` fixed the last ones in 00bdadf0.
+- An address calculated in both branches of a select: pass `p ? p->key : 0` straight to a `const int&` parameter (00943850).
+- "Copy backwards" functions with 20-byte elements are `std::vector<T>::erase`. Use the real `<vector>` with `_SECURE_SCL 0` and an explicit instantiation of that member (009548d0, 008a6220).
+- /O1 callers of helpers with register arguments: put the helper in the file as a static noinline function; cl then gives it the same registers (00b8aa67, 00b98d66, 00b73e1d, 0069b720).
+
 ## PR 2621: retry2 1436-1464 (20 batches): 36 matches
 
 - Static initialisers 00ee2xxx: `new (&g) hkTypeInfo(name, finish, cleanup, getVtable())`, where an inline `getVtable()` builds the object locally.
