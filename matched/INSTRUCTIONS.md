@@ -4359,4 +4359,5 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSONS: STACK SLOT ORDER (Dec 24; 008122c0 99.5 -> 100%)
 - Slots go by references divided by size: count how often a variable is used, divide by its bytes, and sort. The lowest value gets the lowest address. All variables that share a slot count together. Ties are not decided by this.
 - So two swapped slots often mean a wrong object size. In 008122c0 the second candidate (16 bytes) and the iterator (12 bytes) had been written as one 28-byte union; as two objects with their natural sizes the slots were right.
+- 008f23a0 (99.1 -> 100%, no filler): three work vectors sit in one 36-byte local struct and are filled through out-parameters. With `operator-` the returned temporaries get the slots and the struct has no effect.
 - Before trying declaration orders, check: is a struct too big or too small, are two objects merged into one, is one read counted twice?
