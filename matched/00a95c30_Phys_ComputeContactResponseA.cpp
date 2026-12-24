@@ -1,4 +1,4 @@
-// STATUS: 98.0% improved from 95.5% by init store order (dimA, dimB, z0, maxDimA, maxDimB, z1); only the m_dimA store is scheduled before the vptr load (orig: after mov ecx,edi)
+// STATUS: MATCH (__restrict on shapeA, as in 00a962e0)
 // FLAGS: /O2 /Gy
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 
@@ -66,7 +66,7 @@ struct hkpGskBaseAgent {
 // FUNCTION: 00a95c30
 hkBool hkpGskBaseAgent::getClosestPoint(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, GskOut* out)
 {
-    const hkpConvexShape* shapeA = bodyA.m_shape;
+    const hkpConvexShape* __restrict shapeA = bodyA.m_shape;
     const hkpConvexShape* shapeB = bodyB.m_shape;
     hkTransform aTb;
     aTb.setMulInverseMul(*bodyA.m_motion, *bodyB.m_motion);
@@ -103,3 +103,4 @@ hkBool hkpGskBaseAgent::getClosestPoint(const hkpCdBody& bodyA, const hkpCdBody&
     }
     return false;
 }
+// DOES: [Physics] Finds the closest points between two convex shapes with the stored starting corners from the last step, and writes contact point, normal and distance if they are within the tolerance.

@@ -1,5 +1,4 @@
-// STATUS: 91.5% second loop all right; first loop still has pItem/pEntry swapped between ebx and edi
-// NOTE: the _ReadWriteBarrier pair after Vf00(1) is a no-code knob (register weight of pEntry).
+// STATUS: MATCH (iterator increment through a node copy, plus one filler barrier per loop)
 // COMPILER: 1310
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -42,8 +41,7 @@ struct AkList2 {
 
         SoundEntry* operator*() const { return pItem->pEntry08; }
         IteratorEx& operator++() {
-            pPrev = pItem;
-            pItem = pItem->pNext;
+            ListNode* p = pItem; pItem = p->pNext; pPrev = p;
             return *this;
         }
     };
@@ -102,31 +100,36 @@ struct SoundMgr {
 
 // FUNCTION: 00990d80
 void SoundMgr::Sound_RemoveObjectsById(unsigned int in_uId) {
-    AkList2::IteratorEx it = m_list38.BeginEx(); while (it.pItem) { 
+    AkList2::IteratorEx it = m_list38.BeginEx();
+    while (it.pItem) {
         SoundEntry* pEntry = it.pItem->pEntry08;
-        if (pEntry->uId28 == in_uId) { 
-            Event_DispatchWithArgs(pEntry, 0xd, 0); 
+        if (pEntry->uId28 == in_uId) {
+            Event_DispatchWithArgs(pEntry, 0xd, 0);
             g_pRegistry->Unregister(pEntry->uId28);
-             pEntry->pAction08->Vf08();
+            pEntry->pAction08->Vf08();
             pEntry->m_sub04.Vf00(1);
+            if ((int)pEntry > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: keeps the iterator in ebx and pEntry in edi
             AK::MemoryMgr::Free(g_poolId, pEntry);
             it = m_list38.Erase(it);
         } else {
-             ++it; 
+            ++it;
         }
     }
 
-    AkList2::IteratorEx it2 = m_list58.BeginEx(); while (it2.pItem) { 
+    AkList2::IteratorEx it2 = m_list58.BeginEx();
+    while (it2.pItem) {
         SoundEntry* pEntry = it2.pItem->pEntry08;
-        if (pEntry->uId28 == in_uId) { 
-            Event_DispatchWithArgs(pEntry, 0xd, 1); 
+        if (pEntry->uId28 == in_uId) {
+            Event_DispatchWithArgs(pEntry, 0xd, 1);
             g_pRegistry->Unregister(pEntry->uId28);
-             pEntry->pAction08->Vf08();
-            pEntry->m_sub04.Vf00(1); if ((int)pEntry > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            pEntry->pAction08->Vf08();
+            pEntry->m_sub04.Vf00(1);
+            if ((int)pEntry > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: keeps the iterator in ebx and pEntry in edi
             AK::MemoryMgr::Free(g_poolId, pEntry);
             it2 = m_list58.Erase(it2);
         } else {
-             ++it2; 
+            ++it2;
         }
     }
 }
+// DOES: [Audio] Removes all delayed sound actions with the given id from the two waiting lists of the audio manager: reports each one as aborted, releases it and frees its memory.
