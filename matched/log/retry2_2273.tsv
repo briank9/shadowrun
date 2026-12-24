@@ -1,0 +1,1 @@
+004d40a0	100	200	130	default	improved from 46.7%: MATCH; the user index comes from a getter that returns const int& and is copied into a local, and the talker is written as local[idx] at every use instead of one reference. Seconds estimated, compiles counted

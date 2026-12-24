@@ -1,4 +1,5 @@
-// STATUS: 75.0% all code matches; only tail layout differs (ours cross-jumps the loop-fail Leave into the append path's Leave and puts the epilogue after it)
+// STATUS: 87.4% all code matches; the original has its own xor al,al in the append path and the epilogue after the success path, ours shares the xor and has the epilogue after the fail path
+// NOTE: _ReadWriteBarrier() (no code) keeps the Leave call of the append path apart; the two exit labels are there for the tail layout only.
 #include <string.h>
 #pragma intrinsic(memcmp)
 typedef unsigned long DWORD;
@@ -15,6 +16,8 @@ extern "C" DWORD __stdcall XOrd58(DWORD, DWORD, DWORD*);
 extern "C" DWORD __stdcall XOrd65(DWORD);
 extern "C" DWORD __stdcall XOrd66(DWORD);
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Entry { DWORD id; char pad[0xd0 - 4]; };
 
 extern CRITICAL_SECTION_ g_cs;
@@ -40,6 +43,8 @@ struct ProcFinder {
 // FUNCTION: 00987d80
 bool ProcFinder::Find(DWORD* p)
 {
+    bool res = false;
+    DWORD x;
     EnterCriticalSection(&g_cs);
     if (enabled && p) {
         DWORD count = 0;
@@ -58,7 +63,7 @@ bool ProcFinder::Find(DWORD* p)
                         if (InList(&buf[i])) continue;
                         Entry* e = &buf[i];
                         if (XOrd58(e->id, 0x4d5307d6, p) != 0) break;
-                        DWORD x = *p;
+                        x = *p;
                         if (XOrd65(x) != 0) break;
                         DWORD t = GetTickCount();
                         DWORD r = XOrd66(x);
@@ -70,21 +75,24 @@ bool ProcFinder::Find(DWORD* p)
                         if (r != 2) {
                             g_list[g_count++] = e->id;
                             LeaveCriticalSection(&g_cs);
-                            return false;
+                            _ReadWriteBarrier();
+                            goto fail_exit;
                         }
-                        found = x;
                         goto ok;
                     }
                 fail:
                     LeaveCriticalSection(&g_cs);
-                    return false;
+                    goto fail_exit;
                 }
             }
         }
     }
     LeaveCriticalSection(&g_cs);
-    return false;
+    goto done;
 ok:
+    found = x;
     LeaveCriticalSection(&g_cs);
     return true;
+fail_exit: return false;
+done: return res;
 }

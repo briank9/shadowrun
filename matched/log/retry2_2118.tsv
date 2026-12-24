@@ -1,0 +1,1 @@
+0075cf20	92.2	1100	595	default	improved from 64.8%: finish arm returns 4 by itself, early returns separate; what stays is the vtable read once into ebx in the finish arm and edx/eax swaps. Seconds estimated, compiles counted

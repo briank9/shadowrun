@@ -1,0 +1,2 @@
+0053dc10	100	60	5	default	improved from 92.9%: MATCH; the function returns out (eax holds it at the end), which gives v=ecx, M=edx, out=eax; the x?x:x joins are gone. Seconds estimated, compiles counted
+004cfd20	100	120	9	default	improved from 96.7%: MATCH; the capacity compare in SetCount goes through a const int* __restrict local and ResizeKeep wraps its body in if (n != capacity) instead of an early return. Seconds estimated, compiles counted

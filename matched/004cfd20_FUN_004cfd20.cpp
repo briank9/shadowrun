@@ -1,4 +1,5 @@
-// STATUS: 96.7% original has separate early-exit tail (mov [esi],edi; pop edi; pop esi; ret 4) placed last; ours shares it with the post-resize tail (232 vs 239 bytes)
+// STATUS: MATCH
+// DOES: [Data] Sets the number of elements of a growing array and enlarges the storage when needed.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -13,7 +14,7 @@ template<class T> struct Array {
     T* data;
     int capacity;
     __forceinline void ResizeKeep(int n, int keep) {
-        if (n == capacity) return;
+        if (n != capacity) {
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
@@ -27,6 +28,7 @@ template<class T> struct Array {
             data = 0;
         }
         capacity = n;
+        }
     }
 };
 template<class T> struct Vec {
@@ -34,7 +36,7 @@ template<class T> struct Vec {
     int reserved;
     Array<T> arr;
     __forceinline void Reserve(int n, int keep) { if (n > reserved) reserved = n; if (n > arr.capacity) arr.ResizeKeep(reserved, keep); }
-    void SetCount(int n) { if (n > reserved) reserved = n; if (n <= arr.capacity) { count = n; return; } arr.ResizeKeep(reserved, count); count = n; }
+    void SetCount(int n) { if (n > reserved) reserved = n; const int* __restrict held = &arr.capacity; if (n > *held) arr.ResizeKeep(reserved, count); count = n; }
 };
 template struct Vec<E12>;
 

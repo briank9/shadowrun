@@ -1,0 +1,2 @@
+006e08d0	100	60	5	default	improved from 92.9%: MATCH; the function returns out (eax holds it at the end), which gives v=ecx, M=edx, out=eax; the x?x:x joins are gone. Seconds estimated, compiles counted
+00a57b50	100	900	363	/O2 /Gy /EHsc	improved from 97.9%: MATCH; the stock test (flags & 0x80000000) == 0 gives js instead of jl, the stock inline copy(m_data, a.m_data, m_size), and one x?x:x join on a read of the flags orders the last two reloads. Seconds estimated, compiles counted

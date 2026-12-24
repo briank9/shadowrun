@@ -1,4 +1,4 @@
-// STATUS: 99.6% one reload differs by pop-edi scheduling ([esp+0x14] vs [esp+0x18])
+// STATUS: MATCH
 // Obj::Reset: if the name changed stamp the time, assign name/list, copy values.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -31,11 +31,11 @@ struct Obj {
   int pad_108[2];
   Vec4 v110;               // +0x110
   Vec4 v120;               // +0x120
-  void Set(const WS& n, const Vec44& l, const Src* s, int unused, const Vec4* a, double t);
+  void Set(const WS& n, const Vec44& l, const Src* s, const Vec4* b, const Vec4* a, double t);
 };
 
 // FUNCTION: 009025e0
-void Obj::Set(const WS& n, const Vec44& l, const Src* s, int unused, const Vec4* a, double t)
+void Obj::Set(const WS& n, const Vec44& l, const Src* s, const Vec4* b, const Vec4* a, double t)
 {
   if (Ustr_Compare(*(const Ustr*)&name, (const wchar_t*)n.s)) t0 = g_clock->now;
   name = n;
@@ -43,5 +43,5 @@ void Obj::Set(const WS& n, const Vec44& l, const Src* s, int unused, const Vec4*
   if (s) vc4 = s->v; else vc4 = 0;
   t100 = t;
   v110 = *a;
-  v120 = *(const Vec4*)*(const Src* volatile*)&s;
+  v120 = *b;
 }

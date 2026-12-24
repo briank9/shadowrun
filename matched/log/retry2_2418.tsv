@@ -1,0 +1,1 @@
+004dd040	34.8	900	576	default	improved from 7.9%: Verify works on the parameter, read pointer kept in a local, final position update in a helper Impl::Advance that ours calls and the original has inline (forced inline changes the registers and scores 8.0%). Seconds estimated, compiles counted

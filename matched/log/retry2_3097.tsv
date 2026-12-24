@@ -1,0 +1,2 @@
+005f9380	100	60	5	default	improved from 92.9%: MATCH; the function returns out (eax holds it at the end), which gives v=ecx, M=edx, out=eax; the x?x:x joins are gone. Seconds estimated, compiles counted
+006c8030	100	60	5	default	improved from 92.9%: MATCH; the function returns out (eax holds it at the end), which gives v=ecx, M=edx, out=eax; the x?x:x joins are gone. Seconds estimated, compiles counted
