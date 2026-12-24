@@ -1,0 +1,2 @@
+00a62c30	100.0	264	22	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved from 86.7%: hkArray setSize as an inline member and inline addReference. Seconds are an estimate; compiles is the counted number of variants.
+00b77a9a	89.7	1776	148	/O1 /Oy- /Gy	improved from 47.3%: handle lookup rewritten; left is a pure swap of ecx and edx; RTM gives the same. Seconds are an estimate; compiles is the counted number of variants.

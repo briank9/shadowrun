@@ -1,4 +1,11 @@
-// STATUS: 35.7% only loop entry differs: original "mov eax,[count]; lea ebp,[eax-1]; test; jl" vs ours "mov ebp; sub 1; js" (2-byte shift), plus eax/edx for key.a
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Data] Searches a table from its last entry to its first and returns the first entry that matches the key, holding the lock of each entry during its test.
+// NOTE: The comparison with _ReadWriteBarrier() in both branches and J_ (x ? x : x) make no code; they only select registers.
+// FUNCTION: 00483ad0
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -25,14 +32,15 @@ struct Registry {
     Entry* LockFindEntry(const Key* key);
 };
 
-// FUNCTION: 00483ad0
 Entry* Registry::LockFindEntry(const Key* key)
 {
-    for (int i = count - 1; i >= 0; --i) {
+    int n = count;
+    if ((int)(n) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    for (int i = n - 1; i >= 0; --i) {
         Entry* e = entries[i];
         if (e) {
             ScopedLock lock(&e->cs);
-            if (e->Match(key->a, key->b, 0))
+            if (e->Match(J_(key->a), key->b, 0))
                 return e;
         }
     }

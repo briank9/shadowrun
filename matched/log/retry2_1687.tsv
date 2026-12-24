@@ -1,0 +1,3 @@
+00accfd0	100.0	420	35	/O2 /Gy	improved from 0%: new file; static function with register arguments, needs a caller in the file; the priority helper has two returns that mask with 0x7f, and the maximum masks again. Seconds are an estimate; compiles is the counted number of variants.
+00483ad0	100.0	288	24	/O2 /Gy /EHsc /arch:SSE2	improved from 35.7%: handle lookup rewritten; an empty comparison (no code) on the count selects the registers. Seconds are an estimate; compiles is the counted number of variants.
+00585340	100.0	948	79	/O2 /Gy /EHsc /arch:SSE2	improved from 53.6%: handle lookup rewritten; empty comparisons (no code) on two locals select the registers. Seconds are an estimate; compiles is the counted number of variants.

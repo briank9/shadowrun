@@ -1,0 +1,3 @@
+00557c80	100.0	180	15	/O2 /Gy /EHsc /arch:SSE2	improved from 97.6%: storage resize as an inline method of a {data, capacity} sub-struct fixes the store order of the capacity. Seconds are an estimate; compiles is the counted number of variants.
+006745b0	100.0	216	18	/O2 /Gy /EHsc /MD	improved from 88.8%: the value needed after the other call arguments is loaded into a named local first. Seconds are an estimate; compiles is the counted number of variants.
+006e46b0	100.0	2100	175	/O2 /Gy /EHsc /arch:SSE2	improved from 87.6%: float constants as literals in source order instead of extern const float. Seconds are an estimate; compiles is the counted number of variants.

@@ -1,9 +1,14 @@
-// STATUS: 47.3% calling convention (eax=index, ebx=out handle) and zero stores match; handle kept in edx instead of ecx (lookup temps shift) and loop entry/reload layout differs
+// STATUS: 89.7% (47.3% -> 89.7%)
 // FLAGS: /O1 /Oy- /Gy
+// NOTE: J_ (x ? x : x) on the page pointer makes no code; it only keeps the page load as a separate instruction.
+// FUNCTION: 00b77a9a
 // Resource_ResolveHandle: register-ABI static helper (index in eax, out handle in ebx).
 // Looks the handle up in the paged handle table, then walks the object's range list (and the
 // handle's parent chain) for the range holding the index; returns the 0x34-byte record.
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Range {
   char pad_0[0x18];
   char* records;     // +0x18
@@ -21,23 +26,21 @@ struct Obj {
 struct HEntry { unsigned short tag; unsigned char flags; char pad; Obj* obj; int x; };
 
 extern unsigned g_handleCount;
-extern HEntry* volatile g_handlePages[];
+extern HEntry* g_handlePages[];
 
 typedef struct _XUIOBJ* HXUIOBJ;
 int __stdcall Handle_ResolveTableEntry(HXUIOBJ h, HXUIOBJ* out);   // 0xb7556c
 
-// FUNCTION: 00b77a9a
 static __declspec(noinline) int __stdcall Resource_ResolveHandle(HXUIOBJ h, char** outRec, unsigned index, HXUIOBJ* outH)
 {
   *outH = 0;
   *outRec = 0;
   Obj* o = 0;
-  HXUIOBJ cur = *(HXUIOBJ volatile*)&h;
-  unsigned v = (unsigned)cur;
+  unsigned v = (unsigned)h;
   if (v != 0) {
     unsigned idx = v & 0xffff;
     if (idx < g_handleCount) {
-      HEntry* e = g_handlePages[idx >> 9] + (idx & 0x1ff);
+      HEntry* e = &J_(g_handlePages[idx >> 9])[idx & 0x1ff];
       if ((e->flags & 1) && e->tag == (unsigned short)(v >> 16))
         o = e->obj;
     }
@@ -48,13 +51,12 @@ static __declspec(noinline) int __stdcall Resource_ResolveHandle(HXUIOBJ h, char
   while (r != 0) {
     if (index >= r->first && index < r->first + r->count) {
       *outRec = r->records + (index - r->first) * 0x34;
-      *outH = cur;
+      *outH = h;
       return 0;
     }
     r = r->next;
-    if (Handle_ResolveTableEntry(cur, &h) < 0)
+    if (Handle_ResolveTableEntry(h, &h) < 0)
       break;
-    cur = h;
   }
   return 0x80300007;
 }

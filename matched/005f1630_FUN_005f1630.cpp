@@ -1,6 +1,10 @@
-// FUNCTION: 005f1630
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
+// NOTE: The comparison with _ReadWriteBarrier() in both branches and J_ (x ? x : x) make no code; they only select registers.
+// FUNCTION: 005f1630
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct SmallA {
     int v;
     void InitA(int a1, int zero);
@@ -19,6 +23,7 @@ struct TargetSlot {
 struct EntryD0 {
     int pad[3];
     TargetSlot slots[16];
+    TargetSlot* Slot(int s) { return &slots[s]; }
     unsigned char pad2[0xd0 - 12 - 16 * 12];
 };
 
@@ -78,9 +83,11 @@ void Controller::Apply(int a1) {
     sb.v = 1;
     sb.InitB(a1);
 
-    int type = m_p4->m_p1d8->m_178;
-    WorldInner* inner = g_world->m_p3c0->m_inner;
+    int s = m_14; int n = m_10; int c = m_c; if ((int)(c) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); WorldInner* inner = g_world->m_p3c0->m_inner;int type = m_p4->m_p1d8->m_178;
+    
     int which = (type == 1 || type == 4 || type == 3) ? 1 : 0;
-    short idx = inner->m_30[which].m_groups[m_c].m_indices[m_10];
-    inner->m_entries[idx].slots[m_14].Call(sa.v, sb.v, 0, 0);
+    
+    int k = inner->m_30[which].m_groups[c].m_indices[n];
+    EntryD0* e = J_(inner->m_entries + k);
+    e->slots[s].Call(sa.v, sb.v, 0, 0);
 }

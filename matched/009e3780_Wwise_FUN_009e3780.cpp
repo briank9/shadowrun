@@ -1,32 +1,27 @@
-// STATUS: 1.2% partial (NOFILE -> 1.2%; 3 versions tested: struct-array-SSE2=0.6%, helper-O2=1.2%, SOA-SSE2=0.6%)
-// FUNCTION: 0x009e3780
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Prefetches the next part (up to 1 KB) of each of the 8 delay lines of the reverb into the cache.
+// FUNCTION: 009e3780
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
 #include <xmmintrin.h>
-struct Ch9e3 { char* base; char pad[0x1c]; char* end; char pad2[0x1c]; char* cur; };
-struct Prefetch9e3 {
-    int pad0; unsigned int count; char pad8[8]; Ch9e3 ch[8];
-    void Run(unsigned char skip);
-};
-static __forceinline void DoPrefetch(char* p, unsigned int n) {
-    for (unsigned int i = 0; i < n; i += 0x20) {
-        _mm_prefetch(p + i, _MM_HINT_NTA);
-    }
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+static __forceinline void PrefetchBlock(char* p, unsigned long n) { for (unsigned long i = 0; i < n; i += 0x20) _mm_prefetch(p + i, _MM_HINT_NTA); }
+static inline void PrefetchBuffer(char* p, char* start, char* end, unsigned long len) {
+    unsigned long c = MIN(len, 0x400); unsigned long n = MIN((unsigned long)(end - p), c); PrefetchBlock(p, n); if (n < c) { unsigned long s = end - start; unsigned long w = MIN(s, c - n); PrefetchBlock(p, w); }
 }
-void Prefetch9e3::Run(unsigned char skip) {
-    if (skip != 0) return;
-    unsigned int bytes = count * 4;
+struct ReverbCombs8 {
+    int pad0;
+    unsigned long m_uFrames;
+    unsigned char pad_8[0x8];
+    char* m_pStart[8];
+    char* m_pEnd[8];
+    char* m_pCur[8];
+    void Prefetch(bool in_bSkip);
+};
+void ReverbCombs8::Prefetch(bool in_bSkip) {
+    if (in_bSkip) return;
+    unsigned long uBytes = m_uFrames * 4;
     for (int i = 0; i < 8; ++i) {
-        char* p = ch[i].cur + bytes;
-        if (p >= ch[i].end) p = ch[i].base;
-        unsigned int chunk = (bytes < 0x400) ? bytes : 0x400;
-        unsigned int n = (unsigned int)(ch[i].end - p);
-        if (n > chunk) n = chunk;
-        DoPrefetch(p, n);
-        if (n < chunk) {
-            unsigned int rem = (unsigned int)(ch[i].end - ch[i].base);
-            unsigned int left = chunk - n;
-            DoPrefetch(ch[i].base, rem < left ? rem : left);
-        }
+        char* p = m_pCur[i] + uBytes; if (p >= m_pEnd[i]) p = m_pStart[i]; PrefetchBuffer(p, m_pStart[i], m_pEnd[i], uBytes);
     }
 }

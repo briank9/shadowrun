@@ -1,35 +1,26 @@
-// STATUS: 6.6% body/calls right (inlined vector::push_back, _Uninit_fill_n + _Insert_n) but ours gets an and esp,-8 frame for the 8-byte Ref temp, so tags/regs shift; original likely LTCG-inlined push_back (ltcg.py hung >9 min on this file)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-#define _SECURE_SCL 0
-#include <vector>
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-extern void* DAT_011e86d8;
-
+// STATUS: 96.4% (10.2% -> 96.4%)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: Steering, not recovered source: the 12-byte Ctx local (it holds this and the entry, and avoids an 8-byte aligned frame), the volatile read of the flags, the barriers and J_ (x ? x : x). Only three temporary registers of the CopyForward call still differ.
+// FUNCTION: 005efb10
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Item;
-struct Ref {
-  Item* p;
-  unsigned f : 4;
-  Ref(Item* x) { f = 0; p = x; }
+struct Ref { Item* p; unsigned f : 4; Ref() {} Ref(Item* x) { f = 0; p = x; } };
+struct Alloc {};
+struct TagA {}; struct TagB { };
+void __cdecl CopyForward(Ref* dest, unsigned count, const Ref& value, Alloc& al, TagA, TagB);   // 0x5ebfd0
+struct RV {
+  Alloc al; Ref* first; Ref* last; Ref* end_;
+  __forceinline unsigned size() const { return first == 0 ? 0 : last - first; }
+  __forceinline unsigned capacity() const { return first == 0 ? 0 : end_ - first; }
+  Ref* Ufill(Ref* p, unsigned n, const Ref& v) { TagB t; CopyForward(p, n, v, al, TagA(), t); return p + n; }
+  void Insert_n(Ref* where, unsigned n, const Ref& v);   // 0x5ecbf0
+  __forceinline void push_back(const Ref& v) { if (size() < capacity()) last = Ufill(last, 1, v); else Insert_n(last, 1, v); }
 };
-template<> inline void std::allocator<Ref>::deallocate(Ref* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-struct RV : std::vector<Ref> {
-  __forceinline void PushBack(const Ref& v) {
-    if (size() < capacity())
-      _Mylast = _Ufill(_Mylast, 1, v);
-    else
-      insert(end(), v);
-  }
-};
-typedef std::vector<Item*> IV;
-
-struct Queue {
-  char pad_0[8];
-  IV pending;
-  void Flush(RV& out);
-};
-
-// FUNCTION: 005efb10 ?Flush@Queue@@QAEXAAURV@@@Z
+struct IV { Alloc al; Item** first; Item** last; Item** end_; };
+struct Queue { char pad_0[8]; IV pending; void Flush(RV& out); };
+struct Ctx { Queue* q; Ref r;  };
 void Queue::Flush(RV& out) {
-  for (IV::iterator it = pending.begin(); it != pending.end(); ++it)
-    out.PushBack(Ref(*it));
+  Ctx c; Queue* q = this; Item** it = q->pending.first; if (it != (c.q = q, q->pending.last)) do { { unsigned* w = (unsigned*)&c.r + 1; unsigned v = *w; _ReadWriteBarrier(); v &= ~15u; *w = v; } _ReadWriteBarrier(); { Item* x = J_(*it); c.r.p = x; _ReadWriteBarrier(); } if (out.size() < out.capacity()) { out.last = out.Ufill(out.last, 1, c.r); q = c.q; } else out.Insert_n(J_(out.last), 1, c.r); } while (++it != q->pending.last);
 }

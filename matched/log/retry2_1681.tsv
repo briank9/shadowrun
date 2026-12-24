@@ -1,0 +1,1 @@
+0069d700	57.9	2280	190	/O2 /Gy /EHsc /arch:SSE2	unchanged: a variant with J_ on the entry agrees in every instruction, but cl adds one alignment byte before the loop (165 instead of 164 bytes, score 40.6), so it is not installed. Seconds are an estimate; compiles is the counted number of variants.
