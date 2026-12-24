@@ -1,25 +1,26 @@
-// STATUS: 87.8% (42.9% -> 87.8%)
-// FLAGS: /O2 /G7 /Ob2 /GR- /EHs-c-
-// FUNCTION: 009da5e0
+// STATUS: MATCH
+// DOES: [Audio] Creates a stream object from the sound pool, initializes and registers it and returns it; on failure it is taken down again and an error code is returned.
+// NOTE: same shape as the matched 009ddbe0.
+// FLAGS: /O2 /Gy
 // COMPILER: 1310
 
 namespace AK {
 namespace MemoryMgr {
-    void* Malloc(long poolId, unsigned long size);
-    int Free(long poolId, void* p);
+    void* Malloc(unsigned long size, long poolId);
+    int Free(long poolId, void* p); int Free2(void* p, long poolId);
 }
 }
 
 extern long g_poolId; // 0x0110c818
 
-struct FailLogger {
+struct StreamFailHook {
     virtual void v0();
     virtual void v4();
     virtual void Log(int a); // +0x8
 };
-extern FailLogger* g_failLogger; // 0x0195b450
+extern StreamFailHook* g_failLogger; // 0x0195b450
 
-struct Base0 {
+struct SinkVoiceBase {
     virtual void v0();
     virtual void v4();
     virtual void v8();
@@ -35,7 +36,7 @@ struct Base0 {
     int pad0;
 };
 
-struct Sub1 {
+struct StreamObjSub8 {
     virtual void s0();
     virtual void s4();
     virtual void s8();
@@ -43,44 +44,54 @@ struct Sub1 {
     virtual void s10(int f); // +0x10
 };
 
-struct __declspec(novtable) Sub2 {
+struct __declspec(novtable) StreamObjSub98 {
     virtual void t0() = 0;
 };
 
-struct Base : public Base0, public Sub1 {
+struct StreamObjBase : public SinkVoiceBase, public StreamObjSub8 {
     char pad[0x98 - 0x0c];
 
-    Base(); // 0x9dbc40
+    StreamObjBase(); // 0x9dbc40
     void Term(); // 0x9db090
 };
 
-struct Concrete : public Base, public Sub2 {
+struct StreamObjVariant : public StreamObjBase, public StreamObjSub98 {
     char pad2[0xc8 - 0x9c];
 
-    Concrete() : Base() {}
+    StreamObjVariant() : StreamObjBase() {}
     virtual void t0();
 };
 
 inline void* operator new(unsigned int, void* p) { return p; }
 
-inline void* operator new(unsigned int n, long pool) { return AK::MemoryMgr::Malloc(pool, n); }
-struct Owner {
-    int Register(Sub1* s); // 0x9dd3d0
-    int Create(int a, int b, Base** out);
+inline void* operator new(unsigned int n, long pool) { return AK::MemoryMgr::Malloc(n, pool); }
+struct StreamOwner {
+    int Register(StreamObjSub8* s); // 0x9dd3d0
+    int Create(int a, int b, StreamObjBase** out);
 };
 
-int Owner::Create(int a, int b, Base** out) {
+// FUNCTION: 009da5e0
+int StreamOwner::Create(int a, int b, StreamObjBase** out) {
     *out = 0;
     int res;
-    Base* obj = new (g_poolId) Concrete();
-    if (!obj) { res = 0x34; g_failLogger->Log(a); goto done; return res; }
-    res = obj->Init(this, a, b);
-    if (res == 1) res = Register(static_cast<Sub1*>(obj));
-    if (res != 1) {
-        obj->Term();
-        static_cast<Sub1*>(obj)->s10(1);
-        AK::MemoryMgr::Free(g_poolId, obj);
-    } else { *out = obj; }
-done:
+    bool ok = false;
+    StreamObjBase* obj = new (g_poolId) StreamObjVariant();
+    if (obj) {
+        res = obj->Init(this, a, b);
+        if (res == 1)
+            res = Register(static_cast<StreamObjSub8*>(obj));
+        if (res == 1) {
+            ok = true;
+        } else {
+            obj->Term();
+            static_cast<StreamObjSub8*>(obj)->s10(1);
+            AK::MemoryMgr::Free(g_poolId, obj);
+        }
+    } else {
+        res = 0x34;
+        g_failLogger->Log(a);
+    }
+    if (ok)
+        *out = obj;
     return res;
 }

@@ -1,13 +1,24 @@
-// STATUS: 91.7% (left: the first argument is loaded through ecx after the first push, not through eax before it)
-// NOTE: the volatile read of q makes cl load the parameter again; KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps ecx free for that load.
+// STATUS: MATCH
+// NAME: NavNode_CopyLinks
+// DOES: [AI] Copies the list of linked neighbours of a map node into the given list (used by the search for reachable places).
+// NOTE: the pushed reload of [esp+10h] is an empty iterator tag passed by value (std::list::assign), not the parameter.
 // FLAGS: /O2 /Gy
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
-struct Param; struct Item { int v; };
-struct Param { int a; Item* p; int Helper1(); void Helper2(int v, int c, Item* p, Param* q); };
-struct Owner { char pad_0[0xdc]; Item* cur; void Process(Param* param); };
+struct LinkNode { LinkNode* next; };
+struct LinkForwardTag { LinkForwardTag() {} };
+struct LinkIter { LinkNode* n; LinkIter(LinkNode* p) : n(p) {} };
+struct LinkList {
+    int alloc;
+    LinkNode* head;
+    LinkIter Begin() { return head->next; }
+    void Clear();                                                                       // 0x866430
+    void InsertRange(LinkIter where, LinkIter first, LinkIter last, LinkForwardTag tag);  // 0x866f00
+    void Insert(LinkIter where, LinkIter first, LinkIter last) { InsertRange(where, first, last, LinkForwardTag()); }
+};
+struct NavNode { char pad_0[0xd8]; LinkList links; void CopyLinks(LinkList* out); };
 // FUNCTION: 00867510
-void Owner::Process(Param* q) {
-    Item* p = cur; int v = p->v; Param* s = q; int r = s->Helper1(); Param* z = *(Param* volatile*)&q; KEEP_USE(r) s->Helper2(s->p->v, v, p, z);
+void NavNode::CopyLinks(LinkList* out) {
+    LinkIter last(links.head);
+    LinkIter first(links.head->next);
+    out->Clear();
+    out->Insert(out->Begin(), first, last);
 }

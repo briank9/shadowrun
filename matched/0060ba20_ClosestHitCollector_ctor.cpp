@@ -1,12 +1,17 @@
-// STATUS: 97.0% only the register that holds -1 differs (ours eax, original ecx)
-// NOTE: one -1 is stored through a local reference and the collector base is novtable; both add no code.
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-
-struct BaseRayCaster { BaseRayCaster(void* a, void* b, void* c, void* d); virtual ~BaseRayCaster(); char pad4[0x4c]; };
-struct __declspec(novtable) CollBase { virtual void v0(); float m_4; char pad8[0x18]; float m_20; int m_24; char pad28[8]; int m_30; char pad34[0x1c]; int m_50; char pad54[0xc]; int m_60; char pad64[0xc]; CollBase() { m_60 = 0; m_50 = 0; m_20 = 1.0f; { int& q = m_24; q = -1; } m_30 = -1; m_4 = 1.0f; } };
-struct Coll : CollBase { virtual void v0();  };
-struct ClosestHitCollector : BaseRayCaster { Coll m_c; ClosestHitCollector* m_self; ClosestHitCollector(void* a, void* b, void* c, void* d); };
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Constructor of the ray caster that keeps the closest hit: resets its hit collector to "no hit yet".
+// NOTE: same collector class as the matched 0076e790 (sight ray caster).
+// FILLER: the volatile cast is a no-code knob that keeps the store order
+namespace Havok {
+struct BaseRayCaster { char pad[0x4c]; virtual ~BaseRayCaster(); BaseRayCaster(int mode, int a, int b, int c); };
+struct __declspec(novtable) HitCollector {
+  virtual void Collect(); float earlyOut; char pad_8[0x18]; float fraction; int extra; char pad_28[8]; int key; char pad_34[0x1c]; int level; char pad_54[0xc]; int count; char pad_64[0xc];
+  __forceinline HitCollector() { count = 0; level = 0; *(volatile float*)&fraction = 1.0f; extra = -1; key = -1; earlyOut = 1.0f; }
+};
+struct ClosestHitCollector;
+struct ClosestCollector : HitCollector { ClosestHitCollector* owner; virtual void Collect(); __forceinline ClosestCollector() : owner(0) {} };
+struct ClosestHitCollector : BaseRayCaster { ClosestCollector collector; virtual ~ClosestHitCollector(); ClosestHitCollector(int mode, int a, int b, int c); };
+}
 // FUNCTION: 0060ba20
-ClosestHitCollector::ClosestHitCollector(void* a, void* b, void* c, void* d) : BaseRayCaster(a, b, c, d) {  m_self = this; }
+Havok::ClosestHitCollector::ClosestHitCollector(int mode, int a, int b, int c) : Havok::BaseRayCaster(mode, a, b, c) { collector.owner = this; }
