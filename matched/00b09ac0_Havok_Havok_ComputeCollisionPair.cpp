@@ -1,8 +1,10 @@
-// STATUS: 14.2% same length; prologue copy order, x87 loop order, fstp cleanup and branch layout differ
+// STATUS: 78.2% exact length and frame; left: x87 operand order in the point transform loop, the rotated direction of the second shape and the last transform, one swap of two loads at the loop start
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest features of two convex shapes (GJK): reduces the current point sets to the nearest vertex, edge or face, asks each shape for a new supporting vertex until nothing changes, and returns the separating normal with the distance in w.
+// NOTE: dot3A..dot3D, dot3_1..3, setCrossE and _setTransformedPosF are copies of one helper per call site; they emit no extra code.
+typedef float hkReal;
 #include <math.h>
 #pragma intrinsic(fabs)
-typedef float hkReal;
 
 namespace hkMath {
     __forceinline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
@@ -10,58 +12,89 @@ namespace hkMath {
     __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
 }
 
+struct hkMatrix3;
 struct hkTransform;
-inline void* operator new(unsigned int, void* p) { return p; }
-
-struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
-    __forceinline hkVector4& operator=(const hkVector4& v) {
-        x = v.x; y = v.y; z = v.z; w = v.w;
-        return *this;
-    }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
-    }
-    __forceinline void setSub3(const hkVector4& a, const hkVector4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z;
-    }
-    __forceinline void setNeg4(const hkVector4& v) {
-        x = -v.x; y = -v.y; z = -v.z; w = -v.w;
-    }
-    __forceinline hkReal dot3(const hkVector4& a) const { double dx = (double)x * a.x; return dx + y * a.y + z * a.z; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-    }
-    __forceinline void mul4(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
-    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-    __forceinline void normalize3() { mul4(lengthInverse3()); }
-    __forceinline void setTransformedPos(const hkTransform& t, const hkVector4& v);
-    __forceinline void setRotatedInverseDir(const hkTransform& t, const hkVector4& v);
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  inline unsigned int id() const { return *(const unsigned int*)&w & 0xc0ffffff; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setTransformedPosF(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; }
+  __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = a.x > b.x ? a.x : b.x; y = a.y > b.y ? a.y : b.y; z = a.z > b.z ? a.z : b.z; w = a.w > b.w ? a.w : b.w; }
+  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void setSub3(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+  __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+  __forceinline hkReal dot3A(const hkVector4& v) const { const hkReal r = x * v.x + y * v.y + z * v.z; return r; }
+  __forceinline hkReal dot3B(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
+  __forceinline hkReal dot3C(const hkVector4& v) const { const hkVector4& u = v; return x * u.x + y * u.y + z * u.z; }
+  __forceinline hkReal dot3D(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
+  __forceinline hkReal dot31(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
+  __forceinline hkReal dot32(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
+  __forceinline hkReal dot33(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
+  __forceinline hkReal dot3(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
+  __forceinline void setCrossE(const hkVector4& a, const hkVector4& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; w = 0; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { hkReal nx = a.y * b.z - a.z * b.y; hkReal ny = a.z * b.x - a.x * b.z; hkReal nz = a.x * b.y - a.y * b.x; x = nx; y = ny; z = nz; w = 0; }
+  __forceinline void mul4(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
+  __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+  __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
+  __forceinline void _setRotatedInverseDir(const hkTransform& t, const hkVector4& v);
+  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+  __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
 };
-
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
 struct hkTransform {
-    hkVector4 col0, col1, col2, trans;
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  inline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.m_col0;
+    const hkVector4 r1 = t.m_rotation.m_col1;
+    const hkVector4 r2 = t.m_rotation.m_col2;
+    const hkVector4 r3 = t.m_translation;
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-
-__forceinline void hkVector4::setTransformedPos(const hkTransform& t, const hkVector4& v) {
-    hkReal vx = v.x, vy = v.y, vz = v.z;
-    x = t.col0.x * vx + t.col1.x * vy + t.col2.x * vz + t.trans.x;
-    y = t.col0.y * vx + t.col1.y * vy + t.col2.y * vz + t.trans.y;
-    z = t.col0.z * vx + t.col1.z * vy + t.col2.z * vz + t.trans.z;
-    w = 0.0f;
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {   hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);   hkVector4& d = *this;   d(0) = t.m_rotation.m_col0.x*v0 + t.m_rotation.m_col1.x*v1 + t.m_rotation.m_col2.x*v2 + t.m_translation.x;   d(1) = t.m_rotation.m_col0.y*v0 + t.m_rotation.m_col1.y*v1 + t.m_rotation.m_col2.y*v2 + t.m_translation.y;   d(2) = t.m_rotation.m_col0.z*v0 + t.m_rotation.m_col1.z*v1 + t.m_rotation.m_col2.z*v2 + t.m_translation.z;   d(3) = 0; }
+__forceinline void hkVector4::_setTransformedPosF(const hkTransform& t, const hkVector4& v) {   hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);   hkVector4& d = *this;   d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);   d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);   d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);   d(3) = 0; }
+__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
+{
+  hkTransform unaliased = t;
+  int i = numVectors - 1;
+  do
+  {
+    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
+  } while (--i >= 0);
 }
-
-__forceinline void hkVector4::setRotatedInverseDir(const hkTransform& t, const hkVector4& v) {
-    hkReal vx = v.x, vy = v.y, vz = v.z;
-    x = t.col0.x * vx + t.col0.y * vy + t.col0.z * vz;
-    y = t.col1.x * vx + t.col1.y * vy + t.col1.z * vz;
-    z = t.col2.x * vx + t.col2.y * vy + t.col2.z * vz;
-    w = 0.0f;
+__forceinline void hkVector4::_setRotatedInverseDir(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z;
+  hkVector4& d = *this; d.x = t(0,0)*v0 + t(1,0)*v1 + t(2,0)*v2;
+  d.y = t(0,1)*v0 + t(1,1)*v1 + t(2,1)*v2;
+  d.z = t(0,2)*v0 + t(1,2)*v1 + t(2,2)*v2;
+  d.w = 0;
 }
-
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 
 struct hkConvexShape {
@@ -244,92 +277,65 @@ struct hkGsk {
     int Compute(const hkConvexShape* sA, const hkConvexShape* sB, const hkTransform& aTb, hkVector4& out);
 };
 
-struct GskS { union { hkReal vz; hkReal eps; }; union { hkReal vx; int iter; }; };
-struct __declspec(align(16)) GskE1 { hkVector4 v30, v40; };
-struct __declspec(align(16)) GskN1 { hkVector4 v50; };
-struct __declspec(align(16)) GskE2 { hkVector4 v60; };
-struct __declspec(align(16)) GskN2 { hkVector4 v70, v80, v90; };
-struct __declspec(align(16)) GskE3 { hkVector4 va0, vb0; };
-struct __declspec(align(16)) GskN3 {
-    hkVector4 vc0, vd0, ve0, vf0, v100, v110,
-              v120, v130, v140, v150, v160, v170, v180, v190, v1a0, v1b0, v1c0, v1d0, v1e0, v1f0, v200;
-};
-
-static __forceinline int segPoint(hkVector4* seg, const hkVector4& pt, hkVector4& n, hkVector4& e, hkVector4& p1, hkVector4& p0, hkVector4& c, int flip)
-{
-    e.setSub3(seg[1], seg[0]);
-    p1.setSub3(seg[1], pt);
-    p0.setSub3(seg[0], pt);
-    hkReal d0 = p0.dot3(e);
-    hkReal d1 = p1.dot3(e);
-    int m1 = d1 < 0.0f ? 8 : 0;
-    int m0 = d0 < 0.0f ? 8 : 0;
-    if (m1 != m0) {
-        c.setCross(p1, p0);
-        if (flip) n.setCross(c, e); else n.setCross(e, c);
-        n.w = 0.0f;
-        return 1;
+static __forceinline  void Geom_ComputeEdgeNormal(hkVector4* edge, const hkVector4& p, int* count, int side, hkVector4& normal) {
+    hkVector4 d, b, a;
+    d.setSub3(edge[1], edge[0]);
+    b.setSub3(edge[1], p);
+    a.setSub3(edge[0], p);
+    hkReal da = d.dot3C(a);
+    hkReal db = d.dot3C(b);
+    int sb = db < 0.0f ? 8 : 0;
+    int sa = da < 0.0f ? 8 : 0;
+    if (sb != sa) {
+        hkVector4 cross;
+        cross.setCrossE(b, a);
+        if (side == 8)
+            normal.setCross(d, cross);
+        else
+            normal.setCross(cross, d);
+    } else {
+        if (sb) {
+            edge[0] = edge[1];
+            edge[4] = edge[5];
+        }
+        --*count;
+        if (side == 8)
+            normal.setSub4(p, edge[0]);
+        else
+            normal.setSub4(edge[0], p);
     }
-    if (m1) { seg[0] = seg[1]; seg[4] = seg[5]; }
-    return 0;
 }
 
 // FUNCTION: 00b09ac0
 int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, const hkTransform& aTb, hkVector4& out)
 {
-    GskE1 E1; GskN1 N1; GskE2 E2; GskN2 N2; GskE3 E3; GskN3 N3;
-    GskS S;
-    {
-        hkVector4& c0 = E2.v60; new (&c0) hkVector4(aTb.col0);
-        hkVector4& c1 = E1.v40; new (&c1) hkVector4(aTb.col1);
-        hkVector4& c2 = E1.v30; new (&c2) hkVector4(aTb.col2);
-        hkVector4& tr = N1.v50; new (&tr) hkVector4(aTb.trans);
-        int i = m_dimB - 1;
-        do {
-            hkVector4& o = m_b[i];
-            const hkVector4& v = m_b[i + 4];
-            S.vx = v.x; hkReal vy = v.y; S.vz = v.z;
-            o.x = c0.x * S.vx + c1.x * vy + c2.x * S.vz + tr.x;
-            o.y = c0.y * S.vx + c1.y * vy + c2.y * S.vz + tr.y;
-            o.z = c0.z * S.vx + c1.z * vy + c2.z * S.vz + tr.z;
-            o.w = 0.0f;
-        } while (--i >= 0);
-    }
-    S.iter = 0;
-    S.eps = 1e-10f;
+
+    transformPoints(aTb, m_b + 4, m_dimB, m_b);
+    int iter = 0; hkReal eps = 1e-10f;
     for (;;) {
-        S.eps = S.eps + S.eps;
-        S.iter++;
-        int oldSum = m_dimA + m_dimB;
+        iter++;
+        eps = eps + eps;
+        int oldSum = m_dimB + m_dimA;
         m_clipCode = 0;
         int degenerate;
         for (;;) {
             switch ((m_dimA << 3) | m_dimB) {
             case 0x13: {
-                int last = m_lastDimB; int r = ClipSegment(m_a, m_b, &m_dimA, &m_dimB, last == 2, 8);
-                if (r == 1) goto degen;
-                if (r != 2) goto found;
-                goto seg;
+                const int last = m_lastDimB; switch (ClipSegment(m_a, m_b, &m_dimA, &m_dimB, last == 2, 8)) { case 1: goto Ldegen; case 2: goto Lseg; default: goto Lfound; }
             }
             case 0x1a: {
-                int last = m_lastDimB; int r = ClipSegment(m_b, m_a, &m_dimB, &m_dimA, last == 2, -8);
-                if (r == 1) goto degen;
-                if (r != 2) goto found;
+                const int last = m_lastDimB; switch (ClipSegment(m_b, m_a, &m_dimB, &m_dimA, last == 2, -8)) { case 1: goto Ldegen; case 2: goto Lseg; default: goto Lfound; }
             }
             case 0x12: {
-            seg:
-                hkVector4& dA = E3.vb0; dA.setSub4(m_a[1], m_a[0]);
-                hkVector4& dB = E3.va0; dB.setSub4(m_b[1], m_b[0]);
+            Lseg:
+                hkVector4 dA; dA.setSub4(m_a[1], m_a[0]);
+                hkVector4 dB; dB.setSub4(m_b[1], m_b[0]);
                 int r = Math_ClosestPointsSegments(&m_a[0], &dA, &m_b[0], &dB, m_segOut);
                 if (r == 0) {
                     m_normal.setCross(dA, dB);
-                    m_normal.w = 0.0f;
-                    hkVector4& d = N3.v130; d.setSub3(m_a[0], m_b[0]);
-                    hkReal dd = d.dot3(m_normal);
-                    if (dd < 0.0f) {
-                        m_normal.setNeg4(m_normal);
-                    }
-                    goto found;
+                    hkVector4 d; d.setSub3(m_a[0], m_b[0]);
+                    if (d.dot3A(m_normal) < 0.0f) m_normal.setNeg4(m_normal);
+                    goto Lfound;
                 }
                 if (r & 1) { m_a[0] = m_a[1]; m_dimA = 1; }
                 else if (r & 2) { m_dimA = 1; }
@@ -339,71 +345,62 @@ int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, con
             }
             case 0x0c: {
                 int r = TriSweep(m_a[0], m_b, 1.0f);
-                if (r < 0) goto degen;
+                if (r < 0) goto Ldegen;
                 m_dimB--;
                 m_b[r] = m_b[3];
                 m_b[r + 4] = m_b[7];
             }
             case 0x0b: {
                 int r = TestTriangle(m_a[0], m_b, 8);
-                if (r == 14) goto found;
+                if (r == 14) goto Lfound;
                 int idx = g_gskFaceTbl[r];
                 if (idx >= 0) {
                     int i1 = g_nextIdx[idx];
                     int i2 = g_nextIdx[idx + 2];
-                    hkVector4& v0 = N3.v200; v0.setSub3(m_a[0], m_b[idx]);
-                    hkVector4& e1 = N3.vf0; e1.setSub3(m_b[i1], m_b[idx]);
-                    hkVector4& e2 = N3.vd0; e2.setSub3(m_b[i2], m_b[idx]);
+                    hkVector4 v0; v0.setSub3(m_a[0], m_b[idx]);
+                    hkVector4 e1; e1.setSub3(m_b[i1], m_b[idx]);
+                    hkVector4 e2; e2.setSub3(m_b[i2], m_b[idx]);
                     m_dimB = 2;
-                    hkReal d1 = e1.dot3(v0);
-                    if (d1 < 0.0f) {
-                        m_b[i1] = m_b[2];
-                        m_b[i1 + 4] = m_b[6];
-                        hkReal d2 = e2.dot3(v0);
-                        if (d2 < 0.0f) {
+                    if (e1.dot3(v0) < 0.0f) {
+                        m_b[i1] = m_b[2]; m_b[i1 + 4] = m_b[2 + 4];
+                        if (e2.dot3(v0) < 0.0f) {
                             if (i2 == m_dimB) i2 = i1;
                             m_dimB--;
-                            m_b[i2] = m_b[m_dimB];
-                            m_b[i2 + 4] = m_b[m_dimB + 4];
+                            m_b[i2] = m_b[m_dimB]; m_b[i2 + 4] = m_b[m_dimB + 4];
                         }
                     } else {
-                        m_b[i2] = m_b[2];
-                        m_b[i2 + 4] = m_b[6];
+                        m_b[i2] = m_b[2]; m_b[i2 + 4] = m_b[2 + 4];
                     }
                     break;
                 }
                 idx += 8;
                 if (idx > 3) idx = 1;
                 m_dimB--;
-                m_b[idx] = m_b[2];
-                m_b[idx + 4] = m_b[6];
+                m_b[idx] = m_b[2]; m_b[idx + 4] = m_b[2 + 4];
             }
             case 0x0a:
-                if (segPoint(m_b, m_a[0], m_normal, N3.v1d0, N2.v80, N3.vc0, N3.v150, 0)) goto found;
-                m_dimB--;
-                goto point;
+                Geom_ComputeEdgeNormal(m_b, m_a[0], &m_dimB, 8, m_normal);
+                goto Lfound;
             case 0x21: {
                 int r = TriSweep(m_b[0], m_a, -1.0f);
-                if (r < 0) goto degen;
+                if (r < 0) goto Ldegen;
                 m_dimA--;
                 m_a[r] = m_a[3];
             }
             case 0x19: {
                 int r = TestTriangle(m_b[0], m_a, -8);
-                if (r == 14) goto found;
+                if (r == 14) goto Lfound;
                 int idx = g_gskFaceTbl[r];
                 if (idx >= 0) {
                     int i1 = g_nextIdx[idx];
                     int i2 = g_nextIdx[idx + 2];
-                    hkVector4& v0 = N3.v110; v0.setSub3(m_b[0], m_a[idx]);
-                    hkVector4& e1 = N3.v1f0; e1.setSub3(m_a[i1], m_a[idx]);
-                    hkVector4& e2 = N3.v190; e2.setSub3(m_a[i2], m_a[idx]);
+                    hkVector4 v0; v0.setSub3(m_b[0], m_a[idx]);
+                    hkVector4 e1; e1.setSub3(m_a[i1], m_a[idx]);
+                    hkVector4 e2; e2.setSub3(m_a[i2], m_a[idx]);
                     m_dimA = 2;
-                    hkReal d1 = e1.dot3(v0);
-                    if (d1 < 0.0f) {
+                    if (e1.dot3(v0) < 0.0f) {
                         m_a[i1] = m_a[2];
-                        hkReal d2 = e2.dot3(v0);
-                        if (d2 < 0.0f) {
+                        if (e2.dot3(v0) < 0.0f) {
                             if (i2 == m_dimA) i2 = i1;
                             m_dimA--;
                             m_a[i2] = m_a[m_dimA];
@@ -419,145 +416,107 @@ int hkGsk::Compute(const hkConvexShape* shapeA, const hkConvexShape* shapeB, con
                 m_a[idx] = m_a[2];
             }
             case 0x11:
-                if (segPoint(m_a, m_b[0], m_normal, N3.v1b0, N2.v70, N1.v50, N3.v170, 1)) goto found;
-                m_dimA--;
+                Geom_ComputeEdgeNormal(m_a, m_b[0], &m_dimA, -8, m_normal);
+                goto Lfound;
             case 0x09:
-            point:
                 m_normal.setSub4(m_a[0], m_b[0]);
-                goto found;
+                goto Lfound;
             default:
-                goto degen;
+                goto Ldegen;
             }
         }
-    found:
+    Lfound:
         m_lastDimB = m_dimB;
         degenerate = 0;
-        goto done;
-    degen:
+        goto Ldone;
+    Ldegen:
         degenerate = 1;
-    done:
+    Ldone:
         hkReal lenSq = m_normal.lengthSquared3();
         m_changed |= m_dimA + m_dimB - oldSum;
-        hkVector4& d = N3.ve0; d.setSub3(m_a[0], m_b[0]);
-        hkReal dist = d.dot3(m_normal);
-        if (degenerate) goto fallback;
+        hkVector4 d; d.setSub3(m_a[0], m_b[0]);
+        hkReal dist = d.dot3B(m_normal);
+        if (degenerate) goto Lfallback;
         {
-            hkReal ad = hkMath::fabs(dist);
-            if (dist * ad <= lenSq * S.eps || lenSq < S.eps) goto fallback;
-            hkReal thresh = lenSq * S.eps;
-            int odd = S.iter & 1;
+            if (dist * hkMath::fabs(dist) <= lenSq * eps || lenSq < eps) goto Lfallback;
+            hkReal thresh = lenSq * eps;
+            int odd = iter & 1;
             if (odd && m_dimA != m_maxDimA && m_clipCode != 8) {
-                int n = m_dimA;
-                hkVector4& dir = E1.v30; dir.setNeg4(m_normal);
-                shapeA->getSupportingVertex(dir, m_a[n]);
-                n = m_dimA;
+                hkVector4 dir; dir.setNeg4(m_normal);
+                shapeA->getSupportingVertex(dir, m_a[m_dimA]);
+                const int n = m_dimA;
                 const hkVector4& nv = m_a[n];
-                hkVector4& q = N3.v100; q.setSub3(nv, m_a[0]);
-                hkReal s = q.dot3(dir);
+                hkVector4 q; q.setSub3(nv, m_a[0]);
+                hkReal s = q.dot31(dir);
                 s = s * hkMath::fabs(s);
                 if (s > thresh) {
                     switch (n) {
-                    case 3: {
-                        hkVector4& q2 = N3.v120; q2.setSub3(nv, m_a[2]);
-                        hkReal s2 = q2.dot3(dir);
-                        s2 = s2 * hkMath::fabs(s2);
-                        if (s2 < thresh) goto tryB;
-                    }
-                    case 2: {
-                        hkVector4& q1 = N3.v140; q1.setSub3(nv, m_a[1]);
-                        hkReal s1 = q1.dot3(dir);
-                        s1 = s1 * hkMath::fabs(s1);
-                        if (s1 < thresh) goto tryB;
-                    }
+                    case 3: { hkVector4 q2; q2.setSub3(nv, m_a[2]); hkReal sq2 = q2.dot31(dir); sq2 = sq2 * hkMath::fabs(sq2); if (sq2 < thresh) goto LtryB; }
+                    case 2: { hkVector4 q1; q1.setSub3(nv, m_a[1]); hkReal sq1 = q1.dot31(dir); sq1 = sq1 * hkMath::fabs(sq1); if (sq1 < thresh) goto LtryB; }
                     }
                     m_dimA = n + 1;
                     m_changed = 1;
                     continue;
                 }
             }
-        tryB:
+        LtryB:
             if (m_dimB != m_maxDimB && m_clipCode != -8) {
-                hkVector4& dir = E1.v40; dir.setRotatedInverseDir(aTb, m_normal);
+                hkVector4 dir; dir._setRotatedInverseDir(aTb, m_normal);
                 shapeB->getSupportingVertex(dir, m_b[m_dimB + 4]);
-                int n = m_dimB;
+                const int n = m_dimB;
                 const hkVector4& nv = m_b[n + 4];
-                hkVector4& q = N3.v160; q.setSub3(nv, m_b[4]);
-                hkReal s = q.dot3(dir);
+                hkVector4 q; q.setSub3(nv, m_b[4]);
+                hkReal s = q.dot32(dir);
                 s = s * hkMath::fabs(s);
                 if (s > thresh) {
                     switch (n) {
-                    case 3: {
-                        hkVector4& q2 = N3.v180; q2.setSub3(nv, m_b[6]);
-                        hkReal s2 = q2.dot3(dir);
-                        s2 = s2 * hkMath::fabs(s2);
-                        if (s2 < thresh) goto tryA2;
+                    case 3: { hkVector4 q2; q2.setSub3(nv, m_b[6]); hkReal sq2 = q2.dot32(dir); sq2 = sq2 * hkMath::fabs(sq2); if (sq2 < thresh) goto LtryA; }
+                    case 2: { hkVector4 q1; q1.setSub3(nv, m_b[5]); hkReal sq1 = q1.dot32(dir); sq1 = sq1 * hkMath::fabs(sq1); if (sq1 < thresh) goto LtryA; }
                     }
-                    case 2: {
-                        hkVector4& q1 = N3.v1a0; q1.setSub3(nv, m_b[5]);
-                        hkReal s1 = q1.dot3(dir);
-                        s1 = s1 * hkMath::fabs(s1);
-                        if (s1 < thresh) goto tryA2;
-                    }
-                    }
-                    m_b[n].setTransformedPos(aTb, m_b[n + 4]);
+                    m_b[n]._setTransformedPosF(aTb, m_b[n + 4]);
                     m_dimB++;
                     m_changed = 1;
                     continue;
                 }
             }
-        tryA2:
+        LtryA:
             if (!odd && m_dimA != m_maxDimA && m_clipCode != 8) {
-                int n = m_dimA;
-                hkVector4& dir = E2.v60; dir.setNeg4(m_normal);
-                shapeA->getSupportingVertex(dir, m_a[n]);
-                n = m_dimA;
+                hkVector4 dir; dir.setNeg4(m_normal);
+                shapeA->getSupportingVertex(dir, m_a[m_dimA]);
+                const int n = m_dimA;
                 const hkVector4& nv = m_a[n];
-                hkVector4& q = N3.v1c0; q.setSub3(nv, m_a[0]);
-                hkReal s = q.dot3(dir);
+                hkVector4 q; q.setSub3(nv, m_a[0]);
+                hkReal s = q.dot33(dir);
                 s = s * hkMath::fabs(s);
                 if (s > thresh) {
                     switch (n) {
-                    case 3: {
-                        hkVector4& q2 = N3.v1e0; q2.setSub3(nv, m_a[2]);
-                        hkReal s2 = q2.dot3(dir);
-                        s2 = s2 * hkMath::fabs(s2);
-                        if (s2 < thresh) goto final;
-                    }
-                    case 2: {
-                        hkVector4& q1 = N2.v90; q1.setSub3(nv, m_a[1]);
-                        hkReal s1 = q1.dot3(dir);
-                        s1 = s1 * hkMath::fabs(s1);
-                        if (s1 < thresh) goto final;
-                    }
+                    case 3: { hkVector4 q2; q2.setSub3(nv, m_a[2]); hkReal sq2 = q2.dot33(dir); sq2 = sq2 * hkMath::fabs(sq2); if (sq2 < thresh) goto Lfinal; }
+                    case 2: { hkVector4 q1; q1.setSub3(nv, m_a[1]); hkReal sq1 = q1.dot33(dir); sq1 = sq1 * hkMath::fabs(sq1); if (sq1 < thresh) goto Lfinal; }
                     }
                     m_dimA = n + 1;
                     m_changed = 1;
                     continue;
                 }
             }
-            goto final;
+            break;
         }
-    fallback:
-        if (m_noFallback != 0) {
+    Lfallback:
+        if (m_noFallback == 0) {
+            Fallback(shapeA, shapeB, aTb);
+        } else {
             if (m_dimA + m_dimB > 4) {
-                if (m_dimA > m_dimB) {
-                    m_dimA = 3;
-                    m_dimB = 1;
-                    return 4;
-                }
-                m_dimA = 1;
-                m_dimB = 3;
+                if (m_dimA > m_dimB) { m_dimA = 3; m_dimB = 1; }
+                else { m_dimA = 1; m_dimB = 3; }
             }
             return 4;
         }
-        Fallback(shapeA, shapeB, aTb);
-    final:
         break;
     }
-    hkVector4& d = N2.v90; d.setSub3(m_a[0], m_b[0]);
+Lfinal:
+    hkVector4 d; d.setSub3(m_a[0], m_b[0]);
     m_normal.normalize3();
     out = m_normal;
-    hkReal dist = m_normal.dot3(d);
+    hkReal dist = m_normal.dot3D(d);
     out.w = dist;
     m_normal.w = dist;
     return 0;
