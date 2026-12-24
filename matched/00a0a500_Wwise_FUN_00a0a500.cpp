@@ -1,11 +1,8 @@
-// STATUS: 99.9% 5.1 room reverb Execute; all 7281 bytes in place, 4 instructions differ: the order in which the scalar and vector mix loops reload three channel pointers from the stack
+// STATUS: 99.9% 5.1 room reverb Execute; all 7281 bytes in place, 2 instructions differ: the scalar mix loop reloads three channel pointers from the stack in another order
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_Execute51
 // DOES: [Audio] 5.1 surround render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher.
-// DOES: Mixes all channels except the bass (LFE) channel down to mono, removes DC, runs 8 parallel comb filters and 4 all-pass filters, low-passes the result, then blends it with the dry signal.
-// DOES: Gain, wet/dry mix and low-pass cutoff move to their new values in small steps (one per 32 samples). After the sound ends it keeps rendering silence for the decay time so the echo can fade out.
-// DOES: Returns 0x2d (more data) or 0x11 (tail finished).
 #include <xmmintrin.h>
 #include <string.h>
 #include <math.h>
@@ -95,11 +92,10 @@ struct FiveVerbLowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uFrames;
         while (pBuf < pEnd) {
-            float a = fA1 * fMem;
-            float f = a + fB0 * *pBuf;
-            *pBuf = f;
-            fMem = *pBuf;
-            ++pBuf;
+            float f = fMem * fA1;
+            f += fB0 * *pBuf;
+            *pBuf++ = f;
+            fMem = f;
         }
         m_fMem = fMem;
     }
@@ -266,7 +262,9 @@ struct FiveVerbTank {
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
-                uRun = ((unsigned long)(pEnd - pC) >> 1 < uFrames - uDone ? (unsigned long)(pEnd - pC) >> 1 : uFrames - uDone);
+                unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
+                unsigned long uLeft = uFrames - uDone;
+                uRun = (uAvail < uLeft ? uAvail : uLeft);
             }
             m_pAllPassCur[c] = pC;
         }

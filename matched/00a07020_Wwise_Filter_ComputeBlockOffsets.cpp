@@ -1,11 +1,8 @@
-// STATUS: 95.6% mono room reverb Execute; left: low-pass unrolled copies (xmm roles), xmm registers in the final mix, operand folding in comb 0
+// STATUS: 99.4% mono room reverb Execute; size exact, about 36 instructions differ: operand order in the low-pass tail loop and the register choice in the final mix
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_ExecuteMono
 // DOES: [Audio] Mono render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher.
-// DOES: Removes DC, runs 8 parallel comb filters and 4 all-pass filters, low-passes the result, then blends it with the dry signal.
-// DOES: Gain, wet/dry mix and low-pass cutoff move to their new values in small steps (one per 32 samples). After the sound ends it keeps rendering silence for the decay time so the echo can fade out.
-// DOES: Returns 0x2d (more data) or 0x11 (tail finished).
 #include <xmmintrin.h>
 #include <string.h>
 #include <math.h>
@@ -95,10 +92,11 @@ struct MonoVerbLowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uFrames;
         while (pBuf < pEnd) {
-            float f = fB0 * *pBuf;
-            f += fA1 * fMem;
-            *pBuf++ = f;
-            fMem = f;
+                        float a = fA1 * fMem;
+                        float f = a + fB0 * *pBuf;
+                        *pBuf = f;
+                        fMem = *pBuf;
+                        ++pBuf;
         }
         m_fMem = fMem;
     }
@@ -160,69 +158,75 @@ struct MonoVerbTank {
         float fIn = m_fCombIn[c];
         float fFb = m_fCombFeedback[c];
         float* pC = m_pCombCur[c];
-        unsigned long uRun = m_pCombEnd[c] - pC;
         float* pEnd = m_pCombEnd[c];
+        unsigned long uRun = pEnd - pC;
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+                float f = fFb * *pC + *pIn * fIn;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+                float f = fFb * *pC + *pIn * fIn;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
-            uRun = pEnd - pC;
-            if (uRun >= uLeft) uRun = uLeft;
+            uRun = ((unsigned long)(pEnd - pC) < uLeft ? (unsigned long)(pEnd - pC) : uLeft);
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+                float f = fFb * *pC + *pIn * fIn;
                 *pC = f;
-                *pOut = f;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         }
-        m_pCombCur[c] = pC;
     }
     __forceinline void CombAdd(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
-        float* pC = m_pCombCur[c];
         float fIn = m_fCombIn[c];
+        float* pC = m_pCombCur[c];
         float fFb = m_fCombFeedback[c];
         unsigned long uRun = m_pCombEnd[c] - pC;
         float* pEnd = m_pCombEnd[c];
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+                float fB = *pC;
+                fB *= fFb;
+                float f = *pIn * fIn + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+                float fB = *pC;
+                fB *= fFb;
+                float f = *pIn * fIn + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
-            uRun = pEnd - pC;
-            if (uRun >= uLeft) uRun = uLeft;
+            uRun = ((unsigned long)(pEnd - pC) < uLeft ? (unsigned long)(pEnd - pC) : uLeft);
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
+                float fB = *pC;
+                fB *= fFb;
+                float f = *pIn * fIn + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
+            m_pCombCur[c] = pC;
         }
-        m_pCombCur[c] = pC;
     }
     __forceinline void AllPass(float* pBuf, unsigned long uFrames, unsigned long c) {
         float* pC = m_pAllPassCur[c];
@@ -232,7 +236,11 @@ struct MonoVerbTank {
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fX = *pBuf;
-                float fY = (fX - pC[1]) * 0.7f + pC[0];
+                float fD0 = pC[0];
+                float fD1 = pC[1];
+                float fS = fX - fD1;
+                float fT = fS * 0.7f;
+                float fY = fT + fD0;
                 pC[0] = fX;
                 pC[1] = fY;
                 *pBuf++ = fY;
@@ -243,7 +251,11 @@ struct MonoVerbTank {
             for (unsigned long uDone = 0; uDone < uFrames; ) {
                 for (unsigned long i = 0; i < uRun; ++i) {
                     float fX = *pBuf;
-                    float fY = (fX - pC[1]) * 0.7f + pC[0];
+                    float fD0 = pC[0];
+                    float fD1 = pC[1];
+                    float fS = fX - fD1;
+                    float fT = fS * 0.7f;
+                    float fY = fT + fD0;
                     pC[0] = fX;
                     pC[1] = fY;
                     *pBuf++ = fY;
@@ -251,7 +263,9 @@ struct MonoVerbTank {
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
-                uRun = ((unsigned long)(pEnd - pC) >> 1 < uFrames - uDone ? (unsigned long)(pEnd - pC) >> 1 : uFrames - uDone);
+                unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
+                unsigned long uLeft = uFrames - uDone;
+                uRun = (uAvail < uLeft ? uAvail : uLeft);
             }
             m_pAllPassCur[c] = pC;
         }
@@ -279,11 +293,10 @@ struct MonoVerbTank {
         CombFirst(pIn, pOut, uFrames, 0);
         for (i = 1; i < 8; ++i) CombAdd(pIn, pOut, uFrames, i);
         if (!bLast) {
-            uBytes = m_uBlock * 2 * sizeof(float);
             for (i = 0; i < 4; ++i) {
-                const char* p = (const char*)m_pAllPassCur[i] + uBytes;
+                const char* p = (const char*)m_pAllPassCur[i] + (m_uBlock * 2 * sizeof(float));
                 if (p >= (const char*)m_pAllPassEnd[i]) p = (const char*)m_pAllPassStart[i];
-                PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], uBytes);
+                PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], (m_uBlock * 2 * sizeof(float)));
             }
         }
         AllPass(pOut, uFrames, 0);
@@ -316,15 +329,13 @@ struct MonoVerbFX {
 
 // FUNCTION: 00a07020
 long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
-    float** ppData = pBuf->ppData;
-    float* pIO = ppData[0];
+    float* pIO = pBuf->ppData[0];
     float* pOut = m_apScratch[0];
     m_Tank.Prefetch(m_Tank.m_uSampleRate);
 
     m_GainRamp.SetTarget(m_pParams->GetOutputGain());
     m_WetDryRamp.SetTarget(m_pParams->GetWetDryMix());
-    float fNewCutoff = m_pParams->GetCutoff();
-    m_CutoffRamp.SetTarget(fNewCutoff);
+    m_CutoffRamp.SetTarget(m_pParams->GetCutoff());
 
     unsigned long uFrames = pBuf->uValidFrames;
     long eResult = 0x2d;
@@ -344,24 +355,7 @@ long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
         if (m_uTailRemaining == 0) eResult = 0x11;
     }
 
-    {
-        float* pDC = pIO;
-        float fPrevIn = m_DCFilter.m_fPrevIn;
-        float fPrevOut = m_DCFilter.m_fPrevOut;
-        float fCoef = m_DCFilter.m_fCoef;
-        float* pEnd = pDC + uFrames;
-        while (pDC < pEnd) {
-            float fIn = *pDC;
-            float fOut = fIn - fPrevIn;
-            fPrevIn = fIn;
-            fOut += fCoef * fPrevOut;
-            *pDC++ = fOut;
-            fPrevOut = fOut;
-        }
-        m_DCFilter.m_fPrevIn = fPrevIn;
-        m_DCFilter.m_fPrevOut = fPrevOut;
-    }
-
+    m_DCFilter.Process(pIO, uFrames);
     unsigned long uLeft = uFrames;
     while (uLeft != 0) {
         unsigned long n = (uLeft < 32 ? uLeft : 32);
@@ -374,24 +368,9 @@ long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
             m_LowPass.SetCutoff(fCutoff);
             m_fPrevCutoff = fCutoff;
         }
-        {
-            float* pLp = pOut;
-            float fMem = m_LowPass.m_fMem;
-            float fB0 = m_LowPass.m_fB0;
-            float fA1 = m_LowPass.m_fA1;
-            float* pEnd = pLp + n;
-            while (pLp < pEnd) {
-                float b = fB0 * *pLp;
-                *pLp = fA1 * fMem + b;
-                fMem = *pLp;
-                ++pLp;
-            }
-            m_LowPass.m_fMem = fMem;
-        }
-
+        m_LowPass.Process(pOut, n);
         float fGain = m_GainRamp.Tick();
-        float fMix = m_WetDryRamp.Tick();
-        float fDry = (100.0f - fMix) * 0.01f;
+        float fDry = (100.0f - m_WetDryRamp.Tick()) * 0.01f;
         float fWet = 1.0f - fDry;
         unsigned long uVec = n >> 2;
         unsigned long uRest = n - uVec * 4;
@@ -400,15 +379,16 @@ long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
         __m128 vWet = _mm_load1_ps(&fWet);
         __m128 vGain = _mm_load1_ps(&fGain);
         for (; uVec != 0; --uVec) {
-            __m128 vS = _mm_mul_ps(_mm_load_ps(pWet), vWet);
+            __m128 vS = _mm_load_ps(pWet);
+            vS = _mm_mul_ps(vS, vWet);
             vS = _mm_add_ps(vS, _mm_mul_ps(_mm_load_ps(pIO), vDry));
             vS = _mm_mul_ps(vS, vGain);
             _mm_store_ps(pIO, vS);
-            pWet += 4; pIO += 4;
+            pIO += 4; pWet += 4;
         }
         for (; uRest != 0; --uRest) {
-            float fW = *pWet * fWet;
-            *pIO = *pIO * fDry * fGain + fW;
+            float fS = *pIO * fDry;
+            *pIO = fS * fGain + *pWet * fWet;
             ++pIO; ++pWet;
         }
     }

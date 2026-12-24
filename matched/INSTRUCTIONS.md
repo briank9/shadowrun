@@ -4349,3 +4349,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
   - 00c1bb70 97.0%: order of 5 sums and 5 products. 00bc4cc0 96.6%: SSE2 roles in the matrix product. 00bc3110 96.0%: loop counter in ecx, the original uses eax.
   - 00bbe940 93.7%: order around the line's end point. 00ad9c60 92.6%: sector load around the constructor, one extra stack slot. 00bb2518 89.0%: registers in the corner scaling.
   - 00b2a620 87.6%: `second = 1` is stored too early. 00aa98b0 83.4%: the agents branch sits after the shared end of the function. 00b194f0 79.1%: both motion addresses are computed early in ecx/edx.
+
+## LESSONS: WWISE REVERB FUNCTIONS, THIRD GROUP (Dec 24; cl 13.10; 009e52f0 and 00a0c180 -> 100% without filler, 009e64e0 59.4 -> 97.2%, 00a07020 95.6 -> 99.4%)
+- esi and edi swapped in a whole block: try the other ways to write the min/clamp first. In all four all-pass copies two locals fixed it: `uAvail = (pEnd - pC) >> 1; uLeft = uFrames - uDone; uRun = (uAvail < uLeft ? uAvail : uLeft);`.
+- Operand forms in the copies of an unrolled loop depend on the number of locals in the outer function. Add dummy `int` locals to find the right count, then look for a natural source form with that count and remove the dummies.
+- Comb loops: in 00a07020 all combs became exact by changing only the header read order and the form of the loop body.
+- Left: 00a0a500 (2 rows, reload order of three channel pointers in the scalar mix loop), 00a07020 (about 36 rows, low-pass tail loop and final mix), 009e64e0 (about 55 rows, the loop over combs 1-7), 009e7930 (delay line and diffuser need the right source form). Next steps: matched/scratch/hard_reverb3/notes.md.
