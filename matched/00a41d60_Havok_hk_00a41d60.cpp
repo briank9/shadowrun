@@ -1,19 +1,14 @@
-// STATUS: 93.0% structure and length exact (6 masked differences); left: stack order of the three axis vectors and four x87 operand orders
+// STATUS: 99.7% length exact; only the first fld/fmul operand order in up.dot3(translation) is swapped
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NOTE: J_() self-joins emit no code
-// NOTE: padU() only declares an unused reference and emits no code; number and place of the calls set the x87 load order
 // DOES: [Physics] Extracts the root motion of an animation step: keeps the allowed up, forward and right parts of the movement and the turn around the up axis.
 // FUNCTION: 00a41d60
 #include <math.h>
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 typedef float hkReal;
 namespace hkMath {
   __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
   __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
   __forceinline hkReal fabs(hkReal r) { return hkReal(::fabs(r)); }
 }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkVector4Comparison {
   enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14, MASK_XYZW = 15 };
   int m_mask;
@@ -22,8 +17,6 @@ struct hkVector4Comparison {
 };
 struct hkMatrix3;
 struct hkTransform;
-extern float g_unusedReal;
-__forceinline void padU() { const float& u = g_unusedReal; }
 __declspec(align(16)) struct hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkVector4() {}
@@ -45,19 +38,10 @@ __declspec(align(16)) struct hkVector4 {
   __forceinline void normalize3() { mul4(lengthInverse3()); }
   __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1.y * v2.z - v1.z * v2.y; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x; x = nx; y = ny; z = nz; w = 0.0f; }
-  __forceinline void setMul4R(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
-  __forceinline void setMul4U(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
-  __forceinline void setCrossR(const hkVector4& v1, const hkVector4& v2) {
-    const hkReal nx = J_(&v1.y)[0] * v2.z - v1.z * v2.y;
-    const hkReal ny = v1(2) * v2(0) - J_(&v1.x)[0] * v2.z;
-    const hkReal nz = v1.x * v2.y - v1.y * v2.x; x = nx; y = ny; z = nz; w = 0.0f; }
-  __forceinline void add4U(const hkVector4& v) { x += v.x; y += v.y; z = J_(&z)[0] + v.z; w += v.w; }
-  __forceinline void add4R(const hkVector4& v) { x += v.x; y += v.y; z = J_(&z)[0] + v.z; w += v.w; }
   __forceinline void setZero4() { x = y = z = w = 0; }
   __forceinline void setAbs4(const hkVector4& v) { x = hkMath::fabs(v.x); y = hkMath::fabs(v.y); z = hkMath::fabs(v.z); w = hkMath::fabs(v.w); }
   __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal s = 1.0f - t; x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w; }
-  __forceinline hkReal dot3R(const hkVector4& a) const { return x * a.x + J_(&y)[0] * a.y + z * a.z; }
-  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + (y * a.y) + z * a.z; }
   __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
   __forceinline hkReal dot4xyz1(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z) + (w); }
   __forceinline hkVector4Comparison compareLessThanEqual4(const hkVector4& a) const {
@@ -133,20 +117,24 @@ struct hkMotionExtractionOptions {
 
 void extractMotion(const hkMotionExtractionOptions& options, const hkQsTransform& motion, const hkVector4& previous, hkVector4& out)
 {
-  hkVector4 upMotion; hkVector4 right; hkVector4 forwardMotion; const hkVector4& up = options.m_up;
-   upMotion.setMul4U(up.dot3(motion.m_translation), up);
-   right.setCrossR(up, options.m_forward);
-  right.setMul4R(motion.m_translation.dot3R(right), right);
-   padU(); padU(); forwardMotion.setMul4(options.m_forward.dot3(motion.m_translation), options.m_forward);
+  hkVector4 upMotion; hkVector4 right; hkVector4 forwardMotion;
+  const hkVector4& up = options.m_up;
+  const hkVector4& trans = motion.m_translation;
+  upMotion.setMul4(up.dot3(motion.m_translation), up);
+  const hkVector4& fwd = options.m_forward;
+  hkVector4 rightAxis;
+  rightAxis.setCross(options.m_up, fwd);
+  right.setMul4(trans.dot3(rightAxis), rightAxis);
+  forwardMotion.setMul4(options.m_forward.dot3(trans), options.m_forward);
   out.setZero4();
   if (options.m_allowFrontDir) { out.add4(forwardMotion); }
-  if (options.m_allowUpDown) { out.add4U(upMotion); }
-  if (options.m_allowRightDir) { out.add4R(right); }
+  if (options.m_allowUpDown) { out.add4(upMotion); }
+  if (options.m_allowRightDir) { out.add4(right); }
   if (options.m_allowTurning)
   {
     hkReal angle;
     hkQuaternion rest;
-    motion.m_rotation.decomposeRestAxis(up, rest, angle);
+    motion.m_rotation.decomposeRestAxis(options.m_up, rest, angle);
     const hkReal previousAngle = previous.w;
     while (angle - previousAngle > 3.14159265358979f) { angle -= (2.0f * 3.14159265358979f); }
     while (angle - previousAngle < -3.14159265358979f) { angle += (2.0f * 3.14159265358979f); }

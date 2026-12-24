@@ -3884,3 +3884,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - x87 order wrong in a loop far from any edit -> a getter on a member used elsewhere, `getContactMgr()->...`, before trying filler (00a7ebe0).
 - About 100 bytes longer under RTM with `fstp qword` spills -> remove the empty `hkVector4() {}` constructor (00a7ebe0, 00a7e430).
 - OPEN, matched/scratch/hard_timer1/notes.md: 00a7c540 99.8% (order of popping unused x87 values), 00a7e430 stamp slot weight.
+
+## LESSONS: TIMER CONVERSION, SECOND BATCH (Dec 23; 00aa4fa0, 00a88440, 00a93340, 00a8d560, 00a8d770, 00a8d380, 00a5f480, 00a8a840, 00a83df0, 00a79b40 -> all 100%, no filler)
+- Large locals or timer stamps in the wrong slots -> put the later locals into an inner `{ }` block (00a8d560, 00a83df0, 00a79b40).
+- Child body key loaded too early -> `setShape` stores the key first, and the key is read via `newBody.m_parent->getShapeKey()` (00a88440, 00a93340).
+- `fld t; fld st(0); fadd [x]` on the first component -> `setAll(hkReal a) { hkReal s = a; ... }` (00a8a840).
+- Wrong register for an argument of a static helper -> real bodies of all static callees in one file, and RTM (00a5f480 with 00a5eb70 and 00a5f1a0).
+- Member reloaded where the original keeps it in a register -> named local pointer (00aa4fa0). Pointer reloaded after a compare -> `hkMemory& mem = *g_hkMemory;` before the call instead of a barrier (00ada320).
+- Timer strings can be wrong at 100%: constcheck.py found two ("LtBvTree", "Et"), refcheck.py two more (00a93340: extern names must carry the address the exe uses). Baseline of refcheck.py is 913: 00a88440 adds two rows of the known setMul clash.
+- OPEN, matched/scratch/hard_timer2/notes.md: 00a41d60 99.7%, 00ada320 98.7%, 00adc150 98.1%, 00ad9c60 92.3%, 00aa98b0 83.4%.

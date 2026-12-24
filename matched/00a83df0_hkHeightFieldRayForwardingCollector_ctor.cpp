@@ -1,53 +1,33 @@
-// STATUS: 76.4% - stock hkHeightFieldAgent::staticLinearCast; third timer register pair and one vtable load earlier in the original
-// NOTE: the ?: with identical arms in the timer helpers and the nested if/else with identical arms in timerPushW make no code; they only raise stack slot weights.
+// STATUS: MATCH
+// NAME: hkHeightFieldAgent::staticLinearCast
 // FLAGS: /O2 /Gy /GS-
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+// DOES: [Physics] Sweeps a body made of collision spheres against a height field: moves each sphere along the path and reports the hits.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
-void ExtUse(unsigned int*); // never called: only marks the timer stamp as address-taken
-static __forceinline void timerPush(const char* name, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    e->name = name;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    e = lo ? e + 1 : e + 1;
-    tb->cur = e;
-  }
-}
-static __forceinline void timerPushW(const int* w, const char* name, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    { if (w[7]) { e->name = name; } else { if (w[6]) { e->name = name; } else { if (w[5]) { e->name = name; } else { if (w[4]) { e->name = name; } else { if (w[3]) { e->name = name; } else { if (w[2]) { e->name = name; } else { if (w[1]) { e->name = name; } else { if (w[0]) { e->name = name; } else { e->name = name; } } } } } } } } }
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    e = lo ? e + 1 : e + 1;
-    tb->cur = e;
-  }
-}
-static __forceinline void timerList(const char* name, const char* second, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    e->name = name;
-    (e + 1)->name = second;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    e = lo ? (TimerEntry*)((char*)e + 0x10) : (TimerEntry*)((char*)e + 0x10);
-    tb->cur = e;
-  }
-}
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_timerTlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;
@@ -219,35 +199,36 @@ void hkHeightFieldAgent_staticGetClosestPoints(const hkCdBody& bodyA, const hkCd
 // FUNCTION: 00a83df0
 void hkHeightFieldAgent_staticLinearCast(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkLinearCastCollisionInput& input, hkCdPointCollector& collector, hkCdPointCollector* startCollector)
 {
-  { unsigned int lo; if (0) ExtUse(&lo); timerList("LtHeightField", "StClosestPoints", lo); }
+  HK_TIMER_BEGIN_LIST("LtHeightField", "StClosestPoints")
   if (startCollector) {
     hkHeightFieldAgent_staticGetClosestPoints(bodyA, bodyB, input, *startCollector);
   }
-  { unsigned int lo; if (0) ExtUse(&lo); timerPush("StGetSpheres", lo); }
+  HK_TIMER("StGetSpheres")
+  hkTransform bTa;
   {
     const hkSphereRepShape* csShape = (const hkSphereRepShape*)bodyA.getShape();
     const hkHeightFieldShape* hfShape = (const hkHeightFieldShape*)bodyB.getShape();
-    hkTransform bTa;
     bTa.setMulInverseMul(bodyB.getTransform(), bodyA.getTransform());
     int numSpheres = csShape->getNumCollisionSpheres();
     hkLocalBuffer<hkSphere> sphereBuffer(numSpheres);
     hkVector4 pathInB;
     pathInB._setRotatedInverseDir(bodyB.getTransform().m_rotation, input.m_path);
     const hkSphere* spheres = csShape->getCollisionSpheres(sphereBuffer.begin());
-  { unsigned int lo; if (0) ExtUse(&lo); timerPushW((const int*)&bTa, "StCastSpheres", lo); }
-    hkSphereCastInput sci;
-    sci.m_maxExtraPenetration = input.m_maxExtraPenetration;
-    hkHeightFieldRayForwardingCollector rayCollector(bodyA, input.m_path, collector);
-    for (int i = 0; i < numSpheres; i++) {
-      const hkSphere& sphere = *spheres;
-      sci.m_from._setTransformedPos(bTa, sphere.getPosition());
-      sci.m_radius = sphere.m_pos(3);
-      sci.m_to.setAdd4(sci.m_from, pathInB);
-      rayCollector.m_currentFrom._setTransformedPos(bodyA.getTransform(), sphere.getPosition());
-      rayCollector.m_currentRadius = sphere.m_pos.w;
-      hfShape->castSphere(sci, bodyB, rayCollector);
-      spheres++;
+    HK_TIMER("StCastSpheres")
+    {
+      hkSphereCastInput sci;
+      sci.m_maxExtraPenetration = input.m_maxExtraPenetration;
+      hkHeightFieldRayForwardingCollector rayCollector(bodyA, input.m_path, collector);
+      for (int i = 0; i < numSpheres; i++) {
+        sci.m_from._setTransformedPos(bTa, spheres->getPosition());
+        sci.m_radius = spheres->m_pos(3);
+        sci.m_to.setAdd4(sci.m_from, pathInB);
+        rayCollector.m_currentFrom._setTransformedPos(bodyA.getTransform(), spheres->getPosition());
+        rayCollector.m_currentRadius = spheres->m_pos.w;
+        hfShape->castSphere(sci, bodyB, rayCollector);
+        spheres++;
+      }
     }
   }
-  { unsigned int lo; if (0) ExtUse(&lo); timerPush("lt", lo); }
+  HK_TIMER("lt")
 }

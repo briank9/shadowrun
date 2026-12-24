@@ -1,20 +1,35 @@
-// STATUS: 97.8% ported from sister 00a8d560 (BvTree getPenetrations + earlyOut break); childBody.m_parent store + shapeB vtable load scheduled after the end-pointer and m_motion stores (same diff as the sister); store order/ctor/barrier/noalias/restrict/volatile-field/knobs all no-ops
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
-#include <intrin.h>
-
+// DOES: [Physics] Finds which children of a shape tree a body penetrates, and stops when the collector has seen enough.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 extern char g_00fc9640[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkMonitorTlsIndex;
 extern unsigned long g_hkMemoryTlsIndex;
 
-struct hkMonitorStream {
-    char pad00[4];
-    unsigned int* m_current; // 0x04
-    char pad08[4];
-    unsigned int* m_end;     // 0x0c
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
 };
-
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct hkThreadMemory {
     void deallocateChunk(void* p, int nbytes, int type);
 };
@@ -58,11 +73,10 @@ struct hkCdBody {
     unsigned int m_shapeKey;       // 0x04
     const hkTransform* m_motion;   // 0x08
     const hkCdBody* m_parent;      // 0x0c
+    __forceinline hkCdBody(const hkCdBody* parent) { m_parent = parent; m_motion = parent->m_motion; }
+    __forceinline void setShape(const hkShape* shape, unsigned int key) { m_shape = shape; m_shapeKey = key; }
 };
 
-struct hkBool {
-    char m_bool;
-};
 
 struct hkShapeCollectionFilter {
     virtual hkBool* isCollisionEnabled(hkBool* out, const void* input, const hkCdBody* a, const hkCdBody* b, const hkShapeContainer* cont, unsigned int key) const;
@@ -94,8 +108,6 @@ struct __declspec(align(16)) ShapeBuffer {
     char data[512];
 };
 
-void ExtUse(void*);
-template<class T> inline T J_(T x){ return x ? x : x; }
 typedef void (__cdecl *AgentProcessFn)(const hkCdBody*, const hkCdBody*, const hkCollisionInput*, struct hkCdBodyPairCollector*);
 struct hkCdBodyPairCollector {
     void* vtbl;
@@ -104,19 +116,7 @@ struct hkCdBodyPairCollector {
 
 // FUNCTION: 00a8d770
 extern "C" void __cdecl Havok_hk_00a8d770(const hkCdBody* bodyA, const hkCdBody* bodyB, const hkCollisionInput* input, hkCdBodyPairCollector* collector) {
-    union { unsigned stamp; unsigned int* end; } u;
-    hkMonitorStream* mon = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
-    if (mon->m_current < mon->m_end) {
-        unsigned int* cur = mon->m_current;
-        cur[0] = (unsigned int)"TtBvTree";
-        cur[3] = (unsigned int)"StQueryTree";
-        if (0) ExtUse(&u.stamp);
-        _ReadWriteBarrier();
-        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
-        cur[1] = u.stamp;
-        mon->m_current = cur + 4;
-    }
-
+    HK_TIMER_BEGIN_LIST("LtBvTree", "StQueryTree")
     hkTransform tAB;
     tAB.setMulInverseMul(*bodyB->m_motion, *bodyA->m_motion);
 
@@ -127,49 +127,29 @@ extern "C" void __cdecl Havok_hk_00a8d770(const hkCdBody* bodyA, const hkCdBody*
     hkInplaceArray hits;
     shapeB->queryAabb(aabb, &hits);
 
-    hkMonitorStream* mon2 = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
-    if (mon2->m_current < mon2->m_end) {
-        unsigned int* cur = mon2->m_current;
-        cur[0] = (unsigned int)"StNarrowPhase";
-        if (0) ExtUse(&u.stamp);
-        _ReadWriteBarrier();
-        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
-        cur[1] = u.stamp;
-        mon2->m_current = cur + 3;
-    }
-
+    HK_TIMER("StNarrowPhase")
     unsigned int typeA = bodyA->m_shape->m_type;
-    unsigned int* it = hits.m_data;
-    u.end = it + hits.m_size;
-    hkCdBody childBody;
-    childBody.m_parent = bodyB;
-    childBody.m_motion = bodyB->m_motion;
-    const hkShapeContainer* cont = shapeB->getContainer();
+    {
+        unsigned int* it = hits.m_data;
+        const unsigned int* end = it + hits.m_size;
+        hkCdBody childBody(bodyB);
+        const hkShapeContainer* cont = shapeB->getContainer();
 
-    while (it != u.end) {
-        hkBool res;
-        if (input->m_filter->isCollisionEnabled(&res, input, bodyA, bodyB, cont, *it)->m_bool) {
-            ShapeBuffer buf;
-            hkShape* childShape = (hkShape*)cont->getChildShape(*it, buf.data);
-            childBody.m_shapeKey = *it;
-            childBody.m_shape = childShape;
-            char* disp = input->m_dispatcher;
-            unsigned int idx = (unsigned char)disp[childShape->m_type + (typeA << 5) + 0x194];
-            AgentProcessFn fn = *(AgentProcessFn*)(disp + idx * 0x14 + 0x998);
-            fn(bodyA, &childBody, input, collector);
-            if (collector->m_earlyOut) break;
+        while (it != end) {
+            hkBool res;
+            if (input->m_filter->isCollisionEnabled(&res, input, bodyA, bodyB, cont, *it)->m_bool) {
+                ShapeBuffer buf;
+                hkShape* childShape = (hkShape*)cont->getChildShape(*it, buf.data);
+                childBody.setShape(childShape, *it);
+                char* disp = input->m_dispatcher;
+                unsigned int idx = (unsigned char)disp[childShape->m_type + (typeA << 5) + 0x194];
+                AgentProcessFn fn = *(AgentProcessFn*)(disp + idx * 0x14 + 0x998);
+                fn(bodyA, &childBody, input, collector);
+                if (collector->m_earlyOut) break;
+            }
+            ++it;
         }
-        ++it;
-    }
 
-    hkMonitorStream* mon3 = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
-    if (mon3->m_current < mon3->m_end) {
-        unsigned int* cur = mon3->m_current;
-        cur[0] = ((int)g_00fc9640);
-        if (0) ExtUse(&u.stamp);
-        _ReadWriteBarrier();
-        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
-        cur[1] = u.stamp;
-        mon3->m_current = cur + 3;
     }
+    HK_TIMER(g_00fc9640)
 }

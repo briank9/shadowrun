@@ -1,41 +1,35 @@
-// STATUS: 94.3% tail: shapeKey load scheduled before the parent store / child load (shape store sinks instead of key store)
-// hkpTransformAgent::processCollision (x87 Havok): child motion state = bodyA motion state x transform shape.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
-template<class T> inline T J_(T x){ return x ? x : x; }
+// DOES: [Physics] Collides a shape that has an extra transform: works out the motion of the moved child shape and passes it on to the agent of the child.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
+// hkpTransformAgent::processCollision (x87 Havok): child motion state = bodyA motion state x transform shape.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
-void ExtUse(unsigned*); // never called: marks the timer stamp address-taken
-
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
 struct TimerCommand {
-    const char* name;
-    unsigned time;
-    int pad;
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
 };
-struct MonitorStream {
-    int pad0;
-    char* cur;
-    int pad8;
-    char* end;
-    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
 };
-#define TIMER_MARK(label) do {                                     \
-    unsigned ticks; if (0) ExtUse(&ticks);                                \
-    MonitorStream& stream = MonitorStream::getInstance();                 \
-    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
-    if (cmd < (TimerCommand*)stream.end) {                                \
-        cmd->name = (label);                                              \
-        _ReadWriteBarrier();                                              \
-        (ticks) = (unsigned)__rdtsc();                                    \
-        _ReadWriteBarrier();                                              \
-        cmd->time = (ticks);                                              \
-        stream.cur = (char*)(cmd + 1);                                    \
-    }                                                                     \
-} while (0)
-
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 typedef float hkReal;
 inline void* operator new(unsigned int, void* p) { return p; }
 
@@ -46,7 +40,7 @@ __declspec(align(16)) struct hkVector4 {
     __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void _setTransformedInversePos(const struct hkTransform& t, const hkVector4& v, hkReal& v0, hkReal& v1, hkReal& v2);
+    __forceinline void _setTransformedInversePos(const struct hkTransform& t, const hkVector4& v);
 };
 
 struct hkQuaternion {
@@ -69,10 +63,10 @@ struct hkTransform {
     void setMul(const hkTransform& a, const hkTransform& b);
 };
 
-__forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, const hkVector4& v, hkReal& v0, hkReal& v1, hkReal& v2) {
-    v0 = v(0) - t(0, 3);
-    v1 = v(1) - t(1, 3);
-    v2 = v(2) - t(2, 3);
+__forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, const hkVector4& v) {
+    hkReal v0 = v(0) - t(0, 3);
+    hkReal v1 = v(1) - t(1, 3);
+    hkReal v2 = v(2) - t(2, 3);
     hkVector4& d = *this;
     d(0) = t(0, 0) * v0 + t(1, 0) * v1 + t(2, 0) * v2;
     d(1) = t(0, 1) * v0 + t(1, 1) * v1 + t(2, 1) * v2;
@@ -125,10 +119,10 @@ struct hkpCdBody {
     const void* m_motion;
     const hkpCdBody* m_parent;
     hkpCdBody() {}
-    hkpCdBody(const hkpCdBody* parent, const hkMotionState* ms) { m_parent = parent; m_motion = ms; }
+    __forceinline hkpCdBody(const hkpCdBody* parent, const hkMotionState* ms) { m_parent = parent; m_motion = ms; }
     const hkpShape* getShape() const { return m_shape; }
     const hkMotionState* getMotionState() const { return (const hkMotionState*)m_motion; }
-    void setShape(const hkpShape* shape, unsigned key) { m_shape = shape; m_shapeKey = key; }
+    __forceinline void setShape(const hkpShape* shape, const unsigned& key) { m_shapeKey = key; m_shape = shape; }
 };
 
 struct hkpProcessCollisionInput;
@@ -153,9 +147,7 @@ struct hkpTransformAgent : hkpCollisionAgent {
 // FUNCTION: 00a88440
 void hkpTransformAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result)
 {
-    struct { hkpCdBody newA; hkReal v2; hkpTransformAgent* self; hkReal v0; hkReal v1; } L;
-    L.self = this;
-    TIMER_MARK("TtTransform");
+    HK_TIMER("TtTransform")
 
     const hkpTransformShape* tShapeA = static_cast<const hkpTransformShape*>((const void*)bodyA.getShape());
     const hkTransform& tA = tShapeA->getTransform();
@@ -167,14 +159,14 @@ void hkpTransformAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody
         ms.getSweptTransform().m_centerOfMass1 = msA->getSweptTransform().m_centerOfMass1;
         ms.getSweptTransform().m_rotation0.setMul(msA->getSweptTransform().m_rotation0, tShapeA->getRotation());
         ms.getSweptTransform().m_rotation1.setMul(msA->getSweptTransform().m_rotation1, tShapeA->getRotation());
-        ms.getSweptTransform().m_centerOfMassLocal._setTransformedInversePos(tA, msA->getSweptTransform().m_centerOfMassLocal, L.v0, L.v1, L.v2);
+        ms.getSweptTransform().m_centerOfMassLocal._setTransformedInversePos(tA, msA->getSweptTransform().m_centerOfMassLocal);
         ms.m_deltaAngle = msA->m_deltaAngle;
         ms.m_objectRadius = msA->m_objectRadius;
     }
 
-    new (&L.newA) hkpCdBody(&bodyA, &ms);
-    L.newA.setShape(tShapeA->getChildShape(), bodyA.m_shapeKey);
-    L.self->m_childAgent->processCollision(L.newA, bodyB, input, result);
+    hkpCdBody newA(&bodyA, &ms);
+    newA.setShape(tShapeA->getChildShape(), newA.m_parent->m_shapeKey);
+    m_childAgent->processCollision(newA, bodyB, input, result);
 
-    TIMER_MARK("Et");
+    HK_TIMER("Et")
 }

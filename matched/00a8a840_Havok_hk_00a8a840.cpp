@@ -1,45 +1,42 @@
-// STATUS: 82.5% (insn 98.8%) only the first tolerance add differs: orig fld t; fld st0; fadd [ext.x], ours loads ext.x first (4 bytes longer)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Sweeps a body along its path against a large triangle mesh, using the bounding box of the body.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 // hkpMoppAgent::staticLinearCast (Havok x87): aabb of the cast body in mopp space, then mopp aabb cast.
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 typedef float hkReal;
 typedef hkReal hkSimdReal;
 
-void ExtUse(unsigned*); // never called: only marks the timer stamp as address-taken
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
 struct TimerCommand {
-    const char* name;
-    unsigned time;
-    int pad;
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
 };
-struct MonitorStream {
-    int pad0;
-    char* cur;
-    int pad8;
-    char* end;
-    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
 };
-#define TIMER_MARK(label, ticks) do {                                     \
-    MonitorStream& stream = MonitorStream::getInstance();                 \
-    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
-    if (cmd < (TimerCommand*)stream.end) {                                \
-        cmd->name = (label);                                              \
-        _ReadWriteBarrier();                                              \
-        (ticks) = (unsigned)__rdtsc();                                    \
-        _ReadWriteBarrier();                                              \
-        cmd->time = (ticks);                                              \
-        stream.cur = (char*)(cmd + 1);                                    \
-    }                                                                     \
-} while (0)
-
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct hkRotation;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     hkReal& operator()(int i) { return (&x)[i]; }
     const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setAll(hkReal a) { hkReal s = a; x = s; y = s; z = s; w = s; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void addAll(hkReal t) { x += t; y += t; z += t; w += t; }
@@ -103,26 +100,24 @@ struct hkpMoppAgent {
 void hkpMoppAgent::staticLinearCast(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input,
                                     hkpCdPointCollector& castCollector, hkpCdPointCollector* startCollector)
 {
-    union { unsigned stamp; hkReal tol; } u;
-    if (0) ExtUse(&u.stamp);
-    TIMER_MARK("TtMopp", u.stamp);
-    struct { hkVector4 path; hkAabb aabb; hkpMoppAabbCastVirtualMachine machine; hkTransform bTa; } L;
-    L.bTa.setMulInverseMul(bodyB.getTransform(), bodyA.getTransform());
-    bodyA.getShape()->getAabb(L.bTa, input.m_tolerance, L.aabb);
-    L.path.setRotatedInverseDir(bodyB.getTransform().getRotation(), input.m_path);
+    HK_TIMER("TtMopp")
+    hkTransform bTa; hkAabb aabb; hkVector4 path;
+    bTa.setMulInverseMul(bodyB.getTransform(), bodyA.getTransform());
+    bodyA.getShape()->getAabb(bTa, input.m_tolerance, aabb);
+    path.setRotatedInverseDir(bodyB.getTransform().getRotation(), input.m_path);
 
     hkpMoppAabbCastVirtualMachine::hkpAabbCastInput ai;
     ai.m_castBody = &bodyA;
     ai.m_moppBody = &bodyB;
-    ai.m_from.setInterpolate4(L.aabb.m_min, L.aabb.m_max, 0.5f);
-    ai.m_to.setAdd4(ai.m_from, L.path);
-    ai.m_extents.setSub4(L.aabb.m_max, L.aabb.m_min);
+    ai.m_from.setInterpolate4(aabb.m_min, aabb.m_max, 0.5f);
+    ai.m_to.setAdd4(ai.m_from, path);
+    ai.m_extents.setSub4(aabb.m_max, aabb.m_min);
     ai.m_extents.mul4(0.5f);
     ai.m_collisionInput = &input;
-    u.tol = input.m_tolerance;
-    hkVector4 tol; tol.setAll(u.tol);
+    hkVector4 tol; tol.setAll(input.m_tolerance);
     ai.m_extents.add4(tol);
 
-    L.machine.aabbCast(ai, castCollector, startCollector);
-    TIMER_MARK("Et", u.stamp);
+    hkpMoppAabbCastVirtualMachine machine;
+    machine.aabbCast(ai, castCollector, startCollector);
+    HK_TIMER("Et")
 }

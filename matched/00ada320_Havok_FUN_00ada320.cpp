@@ -1,23 +1,35 @@
-// STATUS: 98.3% only the two stack slots of island and the first timer stamp are swapped
-// NOTE: no-code knob: _ReadWriteBarrier() before the free of m_buffer (makes the pointer reload).
+// STATUS: 98.7% length exact; only the reload order of the island and context registers after the two free-list loops differs
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long volatile* addend, long value);
 extern unsigned long g_hkThreadMemoryTls;  // 0x195b754
 extern unsigned long g_tlsMonitorStream;   // 0x195b8f8
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
 struct TimerCommand {
-    const char* name; unsigned time; int pad;
-    __forceinline void setTime() { _ReadWriteBarrier(); volatile unsigned lo[1]; lo[0] = (unsigned)__rdtsc(); time = lo[0]; }
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
 };
-struct MonitorStream { int pad0; char* cur; int pad8; char* end; static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); } };
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 extern const char g_timerBegin[];   // 0xfe9f10
 extern const char g_timerEnd[];     // 0xf2f250
-__forceinline void TimerMark(const char* n) {
-    MonitorStream& s = MonitorStream::getInstance(); TimerCommand* h = (TimerCommand*)s.cur;
-    if (h < (TimerCommand*)s.end) { h->name = n; h->setTime(); s.cur = (char*)(h + 1); }
-}
 struct hkThreadMemory {
     struct FreeElem { FreeElem* m_next; };
     struct FreeList {
@@ -56,7 +68,6 @@ struct hkThreadMemory {
 
 
 struct hkMemory { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void deallocateChunk(void* p, int size, int cls); };
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern hkMemory* g_hkMemory;   // 0x195b8e4
 struct FreeNode { FreeNode* m_next; };
 struct SharedInfo {
@@ -74,7 +85,7 @@ struct SharedInfo {
     __forceinline void freeAll() {
         while (m_list5c) { FreeNode* n = m_list5c; m_list5c = n->m_next; hkThreadMemory::getInstance().deallocateRow(n, 0xf); }
         while (m_list6c) { FreeNode* n = m_list6c; m_list6c = n->m_next; hkThreadMemory::getInstance().deallocateRow(n, 4); }
-        if (m_buffer) { const int n = m_bufferSize; _ReadWriteBarrier(); g_hkMemory->deallocateChunk(m_buffer, n, 0x2a); m_buffer = 0; }
+        if (m_buffer) { hkMemory& mem = *g_hkMemory; mem.deallocateChunk(m_buffer, m_bufferSize, 0x2a); m_buffer = 0; }
     }
 };
 struct Island {
@@ -115,16 +126,16 @@ __forceinline void init(Job& j, const StepInfo& s, int e, int n, int p) {
 int broadPhaseJob(Context& ctx, Queue& queue, Job& job)
 {
     Island* island = job.m_island;
-    TimerMark(g_timerBegin);
+    HK_TIMER(g_timerBegin)
     if (job.m_shared->m_mode && ctx.m_world->m_cd && (island->m_flags28 & 0xc) && !(island->m_flags27 & 0xc)) splitIsland(ctx.m_world, island);
     ctx.m_broadphase->update(island->m_data, island->m_size, ctx.m_world, job.m_shared ? &job.m_shared->pad_14 : 0);
     SharedInfo* shared = job.m_shared;
     if (InterlockedExchangeAdd(&shared->m_refCount, -1) == 1) { shared->freeAll(); shared->destroy(1); }
     if (island->m_64 > 0) {
         init(job, ctx.m_world->m_step, island->m_5c, island->m_64, island->m_60);
-        TimerMark(g_timerEnd);
+        HK_TIMER(g_timerEnd)
         return queue.finishAdd(0, 1, ctx.m_8, &job, 0);
     }
-    TimerMark(g_timerEnd);
+    HK_TIMER(g_timerEnd)
     return queue.finishNext(ctx.m_8, &job, &job, &ctx, 0);
 }

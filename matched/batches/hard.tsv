@@ -574,3 +574,19 @@ hard_572	00b0c840	Havok::FUN_00b0c840	1118	99%+, x87 operand order: see RTM LEFT
 hard_573	00b3f500	Havok::Math_SlerpQuaternion	570	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
 hard_574	00b2b8c0	Havok::Collision_EdgeDistance	983	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
 hard_575	00b2c3e0	Havok::Calc_ContactFrameBasis	956	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_576	00b3fb80	Havok::Blend_DualQuaternion	872	95%+, x87 operand order: see the Dec 23 lessons
+hard_577	00b3fef0	Havok::Quat_Slerp	838	95%+, x87 operand order: see the Dec 23 lessons
+hard_578	00b3f820	Havok::Quat_SlerpPose	853	95%+, x87 operand order: see the Dec 23 lessons
+hard_579	00ab4100	Havok_FUN_00ab4100	795	95%+, x87 operand order: see the Dec 23 lessons
+hard_580	00ab6200	Havok::Math_BuildOrthonormalBasis	502	95%+, x87 operand order: see the Dec 23 lessons
+hard_581	00a99500	Havok_FUN_00a99500	723	95%+, x87 operand order: see the Dec 23 lessons
+hard_582	00bef4e0	Havok::Mat3_MultiplyBlockStore	610	95%+, x87 operand order: see the Dec 23 lessons
+hard_583	00be2290	Havok::Physics_BuildJointJacobianRows	872	95%+, x87 operand order: see the Dec 23 lessons
+hard_584	00bf2ff0	Havok::Physics_ApplyImpulseRowPair	689	95%+, x87 operand order: see the Dec 23 lessons
+hard_585	00b63050	Havok::Geom_BuildCapsuleOrPrism	1459	95%+, x87 operand order: see the Dec 23 lessons
+hard_586	00aff680	Havok::hk_00aff680	777	95%+, x87 operand order: see the Dec 23 lessons
+hard_587	00ae5a50	Havok::Geom_SphereFromFourPoints	819	95%+, x87 operand order: see the Dec 23 lessons
+hard_588	00b3a670	Havok::Mesh_WalkNeighborTriangles	359	95%+, x87 operand order: see the Dec 23 lessons
+hard_589	00a69c80	hkConvexTransformShape::vf09	367	95%+, x87 operand order: see the Dec 23 lessons
+hard_590	00be1a40	Havok::Math_TransformFourVec3AddOffset	278	95%+, x87 operand order: see the Dec 23 lessons
+hard_591	00b58db0	Havok::hk_00b58db0	371	95%+, x87 operand order: see the Dec 23 lessons

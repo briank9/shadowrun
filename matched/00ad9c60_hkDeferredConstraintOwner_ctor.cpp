@@ -1,9 +1,8 @@
-// STATUS: 91.5% hkCpuAgentSectorJob (Havok 4.5 agent sector job); left: spill slot order of the iterator scalars, queue start/size load order, island merge order
+// STATUS: 92.3% hkCpuAgentSectorJob (Havok 4.5 agent sector job); length exact; left: spill slot order of the iterator scalars, sector pointer load, queue start/size load order, island merge order
+// NAME: hkCpuAgentSectorJob
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 // FUNCTION: 00ad9c60
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-#include <intrin.h>
-#pragma intrinsic(__rdtsc)
 
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -15,9 +14,29 @@ extern char g_EtNarrowPhase[];
 
 typedef float hkReal;
 
-struct Rec12 { const char* a; unsigned int t; unsigned int pad; };
-struct MonStream { int f0; char* cur; int f8; char* end; };
-
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tls_195b8f8); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct hkpPhysicsCommand;
 struct hkRelPtr {
     unsigned int m_relativeAddress;
@@ -254,17 +273,7 @@ int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, 
     hkpAgentSectorJob& job = nextJobOut;
     tl.m_collisionInput.m_stepInfo = job.m_stepInfo;
     hkpSimulationIsland* island = job.m_island;
-    {
-        MonStream* st = (MonStream*)TlsGetValue(g_tls_195b8f8);
-        Rec12* r = (Rec12*)st->cur;
-        if ((char*)r < st->end) {
-            r->a = g_TtNarrowPhase;
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            r->t = t;
-            st->cur = (char*)(r + 1);
-        }
-    }
+    HK_TIMER(g_TtNarrowPhase)
     __declspec(align(16)) int ownerStore[sizeof(hkDeferredConstraintOwner) / 4];
     hkDeferredConstraintOwner& constraintOwner = *(hkDeferredConstraintOwner*)(void*)ownerStore;
     hkpProcessCollisionOutput processOutput(&constraintOwner);
@@ -325,7 +334,7 @@ int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, 
         island->m_sizeOfSchemas += d.m_sizeOfSchemas;
         hkpPhysicsCommandQueue& q = constraintOwner.m_commandQueue;
         if (q.m_size) {
-            hkPhysicsCommandMachineProcess(J_(tl.m_world), (hkpPhysicsCommand*)q.m_start.val(), q.m_size);
+            hkPhysicsCommandMachineProcess(tl.m_world, (hkpPhysicsCommand*)q.m_start.val(), q.m_size);
         }
         tl.m_world->unlockIslandForConstraintUpdate(island);
     } else {
@@ -337,28 +346,18 @@ int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, 
         hkpPhysicsCommandQueue& q = constraintOwner.m_commandQueue;
         int size = q.m_size;
         if (size) {
-            unsigned int* dst32 = (unsigned int*)out->m_commands.val();
             const unsigned int* src32 = (const unsigned int*)q.m_start.val();
+            unsigned int* dst32 = (unsigned int*)out->m_commands.val();
             int n = size >> 4;
             if (n > 0) {
                 do {
-                    dst32[0] = J_(src32[0]); dst32[1] = src32[1]; dst32[2] = src32[2]; dst32[3] = src32[3];
+                    dst32[0] = src32[0]; dst32[1] = src32[1]; dst32[2] = src32[2]; dst32[3] = src32[3];
                     dst32 += 4; src32 += 4;
                 } while (--n);
             }
             out->m_commandsSize = size;
         }
     }
-    {
-        MonStream* st = (MonStream*)TlsGetValue(g_tls_195b8f8);
-        Rec12* r = (Rec12*)st->cur;
-        if ((char*)r < st->end) {
-            r->a = g_EtNarrowPhase;
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            r->t = t;
-            st->cur = (char*)(r + 1);
-        }
-    }
+    HK_TIMER(g_EtNarrowPhase)
     return jobQueue.finishJobAndGetNextJob(tl.m_8, &job, &nextJobOut, &tl, 0);
 }

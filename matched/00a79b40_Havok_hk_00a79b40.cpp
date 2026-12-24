@@ -1,27 +1,35 @@
-// STATUS: 28.3% insn 89.9%: structure/frame/calls right; x87 transformPoints: zero loaded before c0.z (jmp+fxch loop entry), one row-y operand form, spill slot order, out-array slot order (points first in orig)
-// FUNCTION: 00a79b40
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+// DOES: [Physics] Tests whether a capsule and a triangle touch or overlap and reports the pair when they do.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
+// FUNCTION: 00a79b40
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
 
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
-
-static __forceinline void timerPush(const char* name) {
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-    TimerEntry* e = tb->cur;
-    if (e < tb->end) {
-        e->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e->time = t;
-        tb->cur = e + 1;
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
     }
-}
-
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_timerTlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 typedef float hkReal;
 class __declspec(align(16)) hkVector4 {
 public:
@@ -77,7 +85,7 @@ __forceinline void setTP(hkVector4& d, const hkVector4& c0, const hkVector4& c1,
     SR v1 = v.y;
     SR v2 = v.z;
     d.x = c0.x*v0 + c1.x*v1 + c2.x*v2 + c3.x;
-    d.y = c0.y*v0 + c1.y*v1 + c2.y*v2 + c3.y;
+    d.y = c0.y*v0 + (c1.y*v1) + c2.y*v2 + c3.y;
     d.z = c0.z*v0 + c1.z*v1 + c2.z*v2 + c3.z;
     d.w = 0;
 }
@@ -116,25 +124,25 @@ extern "C" int __cdecl hk_00afb2e0(const hkVector4* capsPoints, hkReal capsRadiu
 
 extern "C" void __cdecl hk_00a79b40(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdBodyPairCollector& collector)
 {
-    timerPush("TtCapsTriangle");
+    HK_TIMER("TtCapsTriangle")
 
     PointTriangleDistanceCache cache;
     hk_00af9190(((const hkTriangleShape*)bodyB.m_shape)->m_vertices, &cache);
 
     const hkCapsuleShape* capsA = (const hkCapsuleShape*)bodyA.m_shape;
     const hkTriangleShape* triB = (const hkTriangleShape*)bodyB.m_shape;
-    hkVector4 endPoints[2];
-    transformPoints(*bodyA.m_motion, capsA->m_vertices, 2, endPoints);
-    hkVector4 triVertices[3];
-    transformPoints(*bodyB.m_motion, triB->m_vertices, 3, triVertices);
-
     hkContactPoint points[3];
-    hk_00afb2e0(endPoints, capsA->m_radius, triVertices, triB->m_radius, &cache, input.m_tolerance, 0, points);
-
-    const hkReal& d0 = points[0].m_separatingNormal.w; const hkReal& d1 = points[1].m_separatingNormal.w;
+    {
+        hkVector4 endPoints[2];
+        transformPoints(*bodyA.m_motion, capsA->m_vertices, 2, endPoints);
+        hkVector4 triVertices[3];
+        transformPoints(*bodyB.m_motion, triB->m_vertices, 3, triVertices);
+        hk_00afb2e0(endPoints, capsA->m_radius, triVertices, triB->m_radius, &cache, input.m_tolerance, 0, points);
+    }
+    const hkReal d0 = points[0].m_separatingNormal.w; const hkReal d1 = points[1].m_separatingNormal.w;
     if (d0 < 0.0f || d1 < 0.0f) {
         collector.addCdBodyPair(bodyA, bodyB);
     }
 
-    timerPush("E");
+    HK_TIMER("Et")
 }
