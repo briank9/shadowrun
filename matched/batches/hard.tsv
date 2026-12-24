@@ -780,3 +780,19 @@ hard_778	0067db50	PCNetwork::WrapperMessage::ctor_dtor	445	72-90%, structure or 
 hard_779	00654690	Netlib::GameSearch::vf05	986	72-90%, structure or registers
 hard_780	00603e70	std::bad_alloc::ctor_dtor	413	72-90%, structure or registers
 hard_781	00866d50	Map_EraseByKey	302	72-90%, structure or registers
+hard_782	00b37780	Havok::Math_TransformPairByMatrix	340	88-98%, x87 order, registers or slots
+hard_783	00c08960	Havok::Physics_ApplyConstraintStep	349	88-98%, x87 order, registers or slots
+hard_784	00c1b8c0	Havok::Mat4_Invert	375	88-98%, x87 order, registers or slots
+hard_785	00ace3d0	Havok::Graph_MergeNodeLists	864	88-98%, x87 order, registers or slots
+hard_786	00a94830	hkSimpleClosestContactCollector::ctor_dtor	1115	88-98%, x87 order, registers or slots
+hard_787	00b69940	hkVehicleInstance::vf07	820	88-98%, x87 order, registers or slots
+hard_788	00b28f10	Havok::Geom_RayTriangleIntersect	493	88-98%, x87 order, registers or slots
+hard_789	00b3d020	Havok::FUN_00b3d020	371	88-98%, x87 order, registers or slots
+hard_790	00c1bb70	Havok::Physics_BuildJointFrame	1862	88-98%, x87 order, registers or slots
+hard_791	00be3ff0	Havok::Constraint_BuildContactBatch	2001	88-98%, x87 order, registers or slots
+hard_792	00c1c750	Havok::Physics_ContactImpulseSolve	988	88-98%, x87 order, registers or slots
+hard_793	00ae23c0	Havok::Math_Mat4MultiplyPair	877	88-98%, x87 order, registers or slots
+hard_794	00a6a1d0	hkConvexPieceMeshShape::vf05	623	88-98%, x87 order, registers or slots
+hard_795	00a62400	Havok::MeshShape::vf05	377	88-98%, x87 order, registers or slots
+hard_796	00b0d030	Havok::Table_FindAndMoveToFront	370	88-98%, x87 order, registers or slots
+hard_797	00b40600	Havok::Math_QuatIntegrateNormalize	949	88-98%, x87 order, registers or slots
