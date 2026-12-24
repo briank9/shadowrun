@@ -4,6 +4,22 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2692: hard: 00664e20 PortAddress ctor/dtor MATCH
+
+- **Late byte store:** the byte store of an inlined Assign was scheduled after `push esi; mov ecx,edi`, while the original has it before `push 0`. Writing it through a reference local, `{ char& q = name[0]; q = 0; }`, moves it up (90.6% to 96.0%).
+- **Pin only the late store:** `push 0` then came before the first dword store. Pinning that store too, `{ unsigned& q = value.port; q = a.value.port; }`, gives 100%. Pin only the store that comes out late; pinning more stores was worse.
+- **No effect:** reordering the Assign statements, operator=, by-value or by-reference EpVal arguments, and `__forceinline` (90.6% or lower).
+- **sink.py output:** sorting it with `sort -k3 -r` puts a 100.0% line below 9x.x%. Check the `--best-out` file with check.py instead.
+
+## PR 2691: Log and lessons for hard_1026 (00a9cd90)
+
+- **What is left:** all 6 wrong instructions come from one x87 stack layout. It forms where the two branches of `l2 ? sqrtInverse(l2) : 0` in normalize3 meet.
+  - On the zero branch, the compiler reuses the 0 that setIdentity left on the x87 stack, as both the inverse length and the w of setCross.
+  - The original reloads z, x, the 0 (`fldz`), then y. Ours reloads z, the 0, x, then y. That costs one extra `fxch`.
+- **Accessor form moves this layout:** the all-`v(i)` setCross of matched sibling 00a9c840 gives a different wrong layout. None of the 4096 `.x`/`(i)` combinations beat the current file.
+- **No effect at all:** product operand swaps (64), named component locals in every order (including a named zero), and 0 to 32 dummy symbols. Unlike other functions, this layout does not depend on the symbol count.
+- **Next idea, not yet tried:** a normalize3/sqrtInverse shape whose zero branch does not reuse the setIdentity zero, for example a separate `hkMath::sqrtInverse` with its own zero test.
+
 ## PR 2690: far_385: 2 matches (005e7ff0, 006511a0)
 
 - **005e7ff0, all four callee-saved registers swapped in pairs (ebx/ebp and esi/edi):** this came from an early `return false` inside a for loop. Writing it as `bool ok = true; for (..) { if (!parse) { ok = false; break; } } return ok;` gives the original register assignment and keeps `mov al,1` / `xor al,al` on the two exits. About 110 variants of statement order, types, helpers, references and knobs did not move it. `!= true` fixed esi/edi but dropped the `mov al,1`. So the shape of the return path is what decides the registers.

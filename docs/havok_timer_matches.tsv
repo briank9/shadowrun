@@ -7,7 +7,7 @@ matched/00a54c50_hkTriangleShape_vf07.cpp	93fea7ba027a	00a54c50	hkTriangleShape:
 matched/00a5d630_hkPackedConvexVerticesShape_vf07.cpp	a641f81565f4	00a5d630	hkPackedConvexVerticesShape::vf07	100.0	623
 matched/00a5f1a0_hk_00a5f1a0.cpp	caf24023feca	00a5f1a0	Havok::hk_00a5f1a0	100.0	649
 matched/00a5f480_hkMultiSphereShape_vf03.cpp	45692c0acaec	00a5f480	hkMultiSphereShape::vf03	100.0	324
-matched/00a66730_hkCylinderShape_vf07.cpp	41111ddd66f5	00a66730	hkCylinderShape::vf07	99.3	2674
+matched/00a66730_hkCylinderShape_vf07.cpp	9c9c752e84b0	00a66730	hkCylinderShape::vf07	100.0	2674
 matched/00a680b0_hkConvexVerticesShape_vf07.cpp	8e73e56177bd	00a680b0	hkConvexVerticesShape::vf07	100.0	619
 matched/00a6c610_hkBoxShape_vf07.cpp	ad3e25660382	00a6c610	hkBoxShape::vf07	100.0	1137
 matched/00a6dda0_MeshShape_vf07.cpp	8f8d886c3123	00a6dda0	Havok::MeshShape::vf07	100.0	371
@@ -16,7 +16,7 @@ matched/00a78230_hkMultiSphereTriangleAgent_vf05.cpp	d32460bc6e11	00a78230	hkMul
 matched/00a79b40_Havok_hk_00a79b40.cpp	b0b3e5278297	00a79b40	Havok::hk_00a79b40	100.0	819
 matched/00a7c540_hkSphereBoxAgent_vf05.cpp	e676c25a2064	00a7c540	hkSphereBoxAgent::vf05	99.8	1180
 matched/00a7ebe0_hkSphereTriangleAgent_vf05.cpp	c629816ff314	00a7ebe0	hkSphereTriangleAgent::vf05	100.0	710
-matched/00a7f180_Havok_hk_00a7f180.cpp	b3acafaea2f8	00a7f180	Havok::hk_00a7f180	98.3	572
+matched/00a7f180_Havok_hk_00a7f180.cpp	a624a7bdb865	00a7f180	Havok::hk_00a7f180	100.0	572
 matched/00a7f7b0_hkSphereCapsuleAgent_vf03.cpp	6fcbd1f13f1d	00a7f7b0	hkSphereCapsuleAgent::vf03	100.0	1157
 matched/00a7fc40_Havok_hk_00a7fc40.cpp	b1347209cfee	00a7fc40	Havok::hk_00a7fc40	100.0	1155
 matched/00a80780_hkSphereCapsuleAgent_vf05.cpp	9560f43f8808	00a80780	hkSphereCapsuleAgent::vf05	100.0	1181
