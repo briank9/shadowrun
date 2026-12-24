@@ -1,0 +1,1 @@
+008a2080	100.0	-	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 27.7%: MATCH; pop_heap step written out: save the last element, then step the end pointer back (18 variants)

@@ -1,7 +1,7 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // FUNCTION: 0x00628bb0
 // NAME: Havok::CharacterPhantomGlue::vf0F
-// STATUS: 41.2%
-// FLAGS: /O1 /Gy /MD
 struct PhysMgr {
     void updatePhantomFilter(char* addr, int flag);
 };
@@ -12,10 +12,11 @@ struct Param {
     char pad[0x154];
     PhysMgr* m154;
 };
+struct Cd { int q[4]; signed char o; char* Owner() { return (char*)this + o; } char* Owner2() { return o + (char*)this; } };
 struct Phantom {
     char pad[0x10];
-    char base[0x10];
-    signed char offset;
+    Cd c;
+    Cd* C() { return &c; }
 };
 struct CharacterPhantomGlue {
     char pad[0x18];
@@ -29,11 +30,5 @@ struct CharacterPhantomGlue {
 };
 void CharacterPhantomGlue::vf0F(Param* p2, int p3) {
     base_vf0F(p2, p3);
-    if (p2 && m_phantom && m_flag) {
-        char* addr = m_phantom->base + m_phantom->offset;
-        p2->m154->updatePhantomFilter(addr, 1);
-        if (m_children) {
-            m_children->refresh(p2);
-        }
-    }
+    if (p2) { Phantom* p = m_phantom; if (p && m_flag) { p2->m154->updatePhantomFilter(p->c.Owner(), 1); if (m_children) m_children->refresh(p2); } }
 }

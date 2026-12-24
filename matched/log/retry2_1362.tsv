@@ -1,0 +1,2 @@
+00a6bd60	100.0	-	3	/O2 /Gy	improved from 23.8%: MATCH; middle base class holds the first pointer, second base class is novtable (56 variants)
+00a8b1d0	100.0	-	4	/O2 /Gy	improved from 6.2%: MATCH; array class with inline begin() and end(), end() calls begin() (64 variants)

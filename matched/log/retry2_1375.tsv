@@ -1,0 +1,3 @@
+004b8d40	100.0	-	4	/O2 /Gy /EHs-c-	improved from 88.0%: MATCH; real virtual destructor, last buffer freed through an inline member function instead of a member destructor (53 variants)
+00744e10	100.0	-	0	default	unchanged: already MATCH
+00744e70	100.0	-	0	default	unchanged: already MATCH

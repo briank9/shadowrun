@@ -1,0 +1,3 @@
+009e3590	70.4	-	8	/O2 /Gy /G7 /arch:SSE	improved from no file: static function with register arguments, PRI knobs (NOTE); every instruction in place, left: registers of size and end swapped (350 variants)
+009f7f80	70.4	-	2	/O2 /Gy /G7 /arch:SSE	improved from no file: same source as 009e3590; parameter order does not change the registers (44 variants)
+00a06f70	70.4	-	3	/O2 /Gy /G7 /arch:SSE	improved from no file: same source as 009e3590; other callers do not change the registers (45 variants)

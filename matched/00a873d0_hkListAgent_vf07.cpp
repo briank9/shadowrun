@@ -1,4 +1,4 @@
-// STATUS: 17.1% vf04_get and Input struct diff
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 
 struct Shape {
@@ -31,17 +31,12 @@ struct hkListAgent {
     char m_pad0c[4];
     char m_10[4];
 
-    void vf07(void* a, Collidable* b, void* d, void* f);
+    void vf07(Collidable* a, Collidable* b, void* d, void* f);
 };
 
 // FUNCTION: 00a873d0
-void hkListAgent::vf07(void* a, Collidable* b, void* d, void* f) {
+void hkListAgent::vf07(Collidable* a, Collidable* b, void* d, void* f) {
     Input in;
-    in.m_a = a;
-    in.m_b = b;
-    in.m_c = b->m_shape->vf04_get();
-    in.m_d = d;
-    in.m_e = m_08;
-    in.m_f = f;
+    in.m_a = a; in.m_b = b; in.m_d = d; in.m_e = m_08; in.m_f = f; in.m_c = b->m_shape->vf04_get();
     dispatch_00af7670(&m_10, &in);
 }

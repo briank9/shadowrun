@@ -1,33 +1,13 @@
-// FUNCTION: 0x004b8d40
-// NAME: Connect::DisplayStringTable::vf00
-// STATUS: 88.0%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
-extern char g_00f1e6c0[];
+// NAME: Connect::DisplayStringTable::vf00
 extern void* g_heap;
-extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-
-struct Arr {
-    void* m_ptr;
-    ~Arr() {
-        Mem_FreeOrRelease(m_ptr, g_heap);
-        m_ptr = 0;
-    }
-};
-struct Base {
-    void* vtbl;
-    int f4;
-    int f8;
-    void* fc;
-    int f10;
-    Arr f14;
-    void releaseLocked();
-    void* vf00(unsigned char flags);
-};
-void* Base::vf00(unsigned char flags) {
-    vtbl = (void*)g_00f1e6c0;
-    f14.~Arr();
-    if (fc) Mem_FreeOrRelease(fc, g_heap);
-    releaseLocked();
-    if (flags & 1) Mem_FreeOrRelease(this, g_heap);
-    return this;
-}
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+struct Arr { void* m_ptr; ~Arr() { Mem_FreeOrRelease(m_ptr, g_heap); m_ptr = 0; } };
+struct Opt { void* p; ~Opt() { if (p) Mem_FreeOrRelease(p, g_heap); } };
+struct Base { virtual ~Base(); int f4, f8; };
+struct Derived : Base { Opt fc; int f10; void* f14; void Fr() { Mem_FreeOrRelease(f14, g_heap); f14 = 0; } virtual ~Derived() { Fr(); }
+  static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); } };
+// FUNCTION: 004b8d40 ??_GDerived@@UAEPAXI@Z
+void Trigger(Derived* p) { p->Derived::~Derived(); }
+Derived* Make() { return new Derived; }
