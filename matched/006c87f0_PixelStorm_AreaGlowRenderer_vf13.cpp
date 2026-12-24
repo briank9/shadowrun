@@ -1,4 +1,5 @@
 // STATUS: 99.7% The green-channel stack store and x87 control-word restore trade places.
+// DOES: [Effects] Writes the six vertices (two triangles) of one area-glow quad: transformed corners, a colour dimmed by how many visibility samples passed, and texture coordinates.
 struct Particle {
     char pad0[0x142];
     unsigned short count;

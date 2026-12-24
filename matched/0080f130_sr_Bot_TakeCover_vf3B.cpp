@@ -1,4 +1,6 @@
-// STATUS: 99.9% Third area distance spills to [esp+18h] instead of [esp+24h].
+// STATUS: MATCH
+// DOES: [AI] Scores the bot behaviour "take cover": returns its weight when the bot is hurt, threatened or outgunned and not near an objective area, else 0.
+// NOTE: the health ratio is a small float class built from a double; a plain float spills as a qword, a volatile float moves the third area distance to another slot.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -17,6 +19,7 @@ struct Area {
     Vec3 Front();               // 0x59e740
     Vec3 ComputeMaxExtent();    // 0x59ee80
 };
+struct Ratio { float value; Ratio(double v) : value((float)v) {} operator float() const { return value; } };
 struct Refresher { void Refresh(); };   // 0x71eb40
 struct ClassInfo { bool IsAncestorOf(ClassInfo*); };
 extern ClassInfo* g_class;
@@ -240,7 +243,7 @@ float Bot_TakeCover::vf3B()
                 if (o->CheckA() && !o->CheckB()) return Score(o);
                 if (o->status->Current() != enemy && !owner->flag1e3) return Score(o);
                 Owner* current = o->owner;
-                volatile float ratio = enemy->health / enemy->maxHealth;
+                Ratio ratio(enemy->health / enemy->maxHealth);
                 if (ratio > current->GetFactor() * 1.5 && enemy->flag440 && !owner->flag1e3)
                     return Score(o);
             }

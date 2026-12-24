@@ -1,4 +1,6 @@
-// STATUS: 99.7% only left: `help` of the first two blocks (ids 0x2d, 0x41) shares slot 0x10 with fmt, original slot 0x18 (6 stack offsets). noalias on operator= (0x467320) and FormatWideStringAlloc (0x412400) is a guess that gives the original slots
+// STATUS: MATCH
+// NOTE: Xui_* are library calls that do not throw; that decides the slot of `help` in the first two blocks.
+// NOTE: noalias stands for the visible bodies of operator= (0x467860) and FormatWideStringAlloc (0x412400): with the bodies in the file the code is the same.
 // DOES: [Network] Shows the localized LIVE, profile and party alert messages by alert number.
 extern unsigned char g_language;
 inline unsigned Language() { return g_language; }
@@ -6,7 +8,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 typedef void* Handle;
-int __stdcall Xui_FindNamedEntryChecked(Handle, const wchar_t*, Handle*);
+int __stdcall Xui_FindNamedEntryChecked(Handle, const wchar_t*, Handle*) throw();
 int __stdcall Xui_ForwardToBf02Checked(Handle, const wchar_t*) throw();
 const wchar_t* __stdcall Obj_ReleaseLookupEntry(Handle);
 

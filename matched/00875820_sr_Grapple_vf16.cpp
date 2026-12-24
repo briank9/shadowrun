@@ -1,4 +1,5 @@
 // STATUS: 99.3% only stack slots differ: owner vs state-3 delta, contact vs otherPos, ray info vs two GetKind temps (scope/use-count tweaks did nothing)
+// DOES: [Magic] Per-frame update of the grapple: runs the cooldown, moves the tip and ray-tests its path, then pulls the player to the hit point or the hit character to the player.
 #include <math.h>
 
 struct Vec3 {

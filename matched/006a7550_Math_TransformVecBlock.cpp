@@ -1,6 +1,7 @@
-// STATUS: 99.7% relative-branch otherPrevious __declspec(align(16)) (no p1 align hack) fixes all stack slots; 1st Compose order fixed by 8 dead Pad() copies (count-based). Still: 2nd Compose out.m[0][0] product order (a00*b00 vs a01*b10 loaded first).
+// STATUS: MATCH
+// DOES: [Effects] Per-frame update of an event attached to objects: places its one or two objects at the target or at the stored offset, ticks the event, records how far each object moved and notifies the parent.
+// NOTE: the two Compose helpers do the same product; how each reads the matrices (operator[], operator(), m[][]) sets the load order of the first element.
 namespace PixelStorm { struct Event; }
-__forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -19,6 +20,7 @@ struct Vec3 {
 struct Matrix {
     float m[4][3];
     __forceinline float operator()(int i, int j) const { return m[i][j]; }
+    __forceinline const float* operator[](int i) const { return m[i]; }
     Matrix() {}
     Matrix(const Matrix& other) { *this = other; }
     Matrix& operator=(const Matrix&);
@@ -26,18 +28,33 @@ struct Matrix {
 };
 
 __forceinline void Compose(Matrix& out, const Matrix& a, const Matrix& b) {
+    out.m[0][0] = a[0][0] * b.m[0][0] + a[0][1] * b.m[1][0] + a[0][2] * b.m[2][0];
+    out.m[1][0] = a[1][0] * b.m[0][0] + a[1][1] * b.m[1][0] + a[1][2] * b.m[2][0];
+    out.m[2][0] = a[2][0] * b.m[0][0] + a[2][1] * b.m[1][0] + a[2][2] * b.m[2][0];
+    out.m[3][0] = a[3][0] * b.m[0][0] + a[3][1] * b.m[1][0] + a[3][2] * b.m[2][0] + b.m[3][0];
+    out.m[0][1] = a[0][1] * b.m[1][1] + a[0][0] * b.m[0][1] + a[0][2] * b.m[2][1];
+    out.m[1][1] = a[1][1] * b.m[1][1] + a[1][0] * b.m[0][1] + a[1][2] * b.m[2][1];
+    out.m[2][1] = a[2][1] * b.m[1][1] + a[2][0] * b.m[0][1] + a[2][2] * b.m[2][1];
+    out.m[3][1] = a[3][1] * b.m[1][1] + a[3][0] * b.m[0][1] + a[3][2] * b.m[2][1] + b.m[3][1];
+    out.m[0][2] = a[0][1] * b.m[1][2] + a[0][0] * b.m[0][2] + a[0][2] * b.m[2][2];
+    out.m[1][2] = a[1][1] * b.m[1][2] + a[1][0] * b.m[0][2] + a[1][2] * b.m[2][2];
+    out.m[2][2] = a[2][1] * b.m[1][2] + a[2][0] * b.m[0][2] + a[2][2] * b.m[2][2];
+    out.m[3][2] = a[3][1] * b.m[1][2] + a[3][0] * b.m[0][2] + a[3][2] * b.m[2][2] + b.m[3][2];
+}
+
+__forceinline void ComposeOther(Matrix& out, const Matrix& a, const Matrix& b) {
     out.m[0][0] = a.m[0][0] * b(0, 0) + a.m[0][1] * b(1, 0) + a.m[0][2] * b(2, 0);
     out.m[1][0] = a.m[1][0] * b(0, 0) + a.m[1][1] * b(1, 0) + a.m[1][2] * b(2, 0);
     out.m[2][0] = a.m[2][0] * b(0, 0) + a.m[2][1] * b(1, 0) + a.m[2][2] * b(2, 0);
     out.m[3][0] = a.m[3][0] * b(0, 0) + a.m[3][1] * b(1, 0) + a.m[3][2] * b(2, 0) + b(3, 0);
-    out.m[0][1] = a.m[0][1] * b.m[1][1] + a.m[0][0] * b.m[0][1] + a.m[0][2] * b.m[2][1];
-    out.m[1][1] = a.m[1][1] * b.m[1][1] + a.m[1][0] * b.m[0][1] + a.m[1][2] * b.m[2][1];
-    out.m[2][1] = a.m[2][1] * b.m[1][1] + a.m[2][0] * b.m[0][1] + a.m[2][2] * b.m[2][1];
-    out.m[3][1] = a.m[3][1] * b.m[1][1] + a.m[3][0] * b.m[0][1] + a.m[3][2] * b.m[2][1] + b.m[3][1];
-    out.m[0][2] = a.m[0][1] * b.m[1][2] + a.m[0][0] * b.m[0][2] + a.m[0][2] * b.m[2][2];
-    out.m[1][2] = a.m[1][1] * b.m[1][2] + a.m[1][0] * b.m[0][2] + a.m[1][2] * b.m[2][2];
-    out.m[2][2] = a.m[2][1] * b.m[1][2] + a.m[2][0] * b.m[0][2] + a.m[2][2] * b.m[2][2];
-    out.m[3][2] = a.m[3][1] * b.m[1][2] + a.m[3][0] * b.m[0][2] + a.m[3][2] * b.m[2][2] + b.m[3][2];
+    out.m[0][1] = a.m[0][1] * b(1, 1) + a.m[0][0] * b(0, 1) + a.m[0][2] * b(2, 1);
+    out.m[1][1] = a.m[1][1] * b(1, 1) + a.m[1][0] * b(0, 1) + a.m[1][2] * b(2, 1);
+    out.m[2][1] = a.m[2][1] * b(1, 1) + a.m[2][0] * b(0, 1) + a.m[2][2] * b(2, 1);
+    out.m[3][1] = a.m[3][1] * b(1, 1) + a.m[3][0] * b(0, 1) + a.m[3][2] * b(2, 1) + b(3, 1);
+    out.m[0][2] = a.m[0][1] * b(1, 2) + a.m[0][0] * b(0, 2) + a.m[0][2] * b(2, 2);
+    out.m[1][2] = a.m[1][1] * b(1, 2) + a.m[1][0] * b(0, 2) + a.m[1][2] * b(2, 2);
+    out.m[2][2] = a.m[2][1] * b(1, 2) + a.m[2][0] * b(0, 2) + a.m[2][2] * b(2, 2);
+    out.m[3][2] = a.m[3][1] * b(1, 2) + a.m[3][0] * b(0, 2) + a.m[3][2] * b(2, 2) + b(3, 2);
 }
 
 __forceinline void ComposeRelative(Matrix& out, const Matrix& a, const Matrix& b) {
@@ -205,13 +222,13 @@ void Event::Math_TransformVecBlock()
         Matrix previous(first->transform);
         __declspec(align(16)) Matrix local(transform), result;
         Compose(result, local, base);
-        { float q = Pad(Pad(Pad(Pad(transform.m[0][0] * base.m[0][0])))); }
+        
         first->SetTransform(result);
         if (second) {
             Matrix otherPrevious(second->transform);
             __declspec(align(16)) Matrix otherLocal(transform);
-            { float q = Pad(Pad(Pad(Pad(transform.m[0][0] * base.m[0][0])))); }
-            Compose(result, otherLocal, base);
+            
+            ComposeOther(result, otherLocal, base);
             second->SetTransform(result);
         }
     } else if (relative) {

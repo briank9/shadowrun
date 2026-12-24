@@ -598,3 +598,17 @@ hard_596	006c87f0	PixelStorm::AreaGlowRenderer::vf13	1790	98.5%+, last registers
 hard_597	0095a9f0	Skeleton_UpdateBoneTransforms	1770	98.5%+, last registers or stack slots
 hard_598	0080f130	sr::Bot_TakeCover::vf3B	1760	98.5%+, last registers or stack slots
 hard_599	0043f410	Msg_ShowLiveSignInPrompt	1751	98.5%+, last registers or stack slots
+hard_600	00941ed0	Actor_ComputeBlendParams	1704	99%+, only stack slots left
+hard_601	005af4c0	Obj_UpdateNearbyFlags	1611	99%+, only stack slots left
+hard_602	005e2930	AI_CanReachPosition	1022	99%+, only stack slots left
+hard_603	0075a5b0	sr::srGameType::vf25	1147	99%+, only stack slots left
+hard_604	005017f0	std::bad_alloc::ctor_dtor	1082	99%+, only stack slots left
+hard_605	006ac4f0	Sphere_MergeOrCopy	639	99%+, only stack slots left
+hard_606	0066c030	Conduit_AdjustWindowSize	600	99%+, only stack slots left
+hard_607	0053fc80	Camera_ProjectPoint	1303	99%+, only stack slots left
+hard_608	006f3be0	Server_AllocConsoleAndTitle	1694	99%+, only stack slots left
+hard_609	00698540	PCNetwork::PartyInformKickMessage::ctor_dtor	1086	99%+, only stack slots left
+hard_610	007b2e90	Havok::hk_007b2e90	788	99%+, only stack slots left
+hard_611	005dc7f0	FUN_005dc7f0	520	99%+, only stack slots left
+hard_612	005d5b00	Session_BuildAndSubmitQuery	509	99%+, only stack slots left
+hard_613	0045e690	Str_SplitWideTokens	493	99%+, only stack slots left

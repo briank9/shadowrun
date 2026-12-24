@@ -3899,3 +3899,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Loop counters in swapped stack slots -> walking row pointers (`linI = linJ; ... linJ += 3;`) together with offsets read by index; test loop and index forms jointly (00bec940).
 - Several swaps that change with the number of names -> fix them in row order and keep the variant whose first wrong row comes latest. An unused name inside a per-call helper copy shifts only the code after that call (00aaf5b0, RTM; 00aaf130 and 00aba6c0 have the same leftover).
 - OPEN, matched/scratch/hard_near_c/notes.md: 00b18550 one w pair in case 2; 00b45780 integer load one slot late.
+
+## LESSONS: OLD PINS CAUSE THE LAST WRONG SLOT (Dec 23; 006a7550 99.7, 0080f130 99.9, 00523600 99.8, 0043f410 99.7 -> all 100%, no filler)
+- Only one slot or a few differ -> suspect the pins already in the file first (`volatile`, `Pad()` copies); removing them was part of the fix in 0080f130 and 006a7550.
+- `fdiv; fstp dword; fld dword; fstp dword [same slot]; call; fld dword` (a float kept as a dword across a call) -> a one-float class with a constructor from double, `Ratio ratio(a / b)`, not `volatile float` (0080f130).
+- Two copies of one inlined matrix product with another first-product load order -> two helpers with different accessor kinds (`[i][j]`, `(i,j)`, `m[i][j]`); sweep both together (006a7550).
+- Address-taken locals in the wrong slots in a function with C++ exceptions -> `throw()` on library callees as well as noalias (0043f410).
+- `add eax,ecx; fld [eax+ebx]` in container copy loops -> a by-value `Min()` for the keep count, an own loop index, `Reserve(const int&)` (00523600, from 00522e00).
+- OPEN, matched/scratch/hard_near_g/notes.md: 006c87f0, 0095a9f0, 00875820 (state-3 delta stays one struct), 008e7790 (zero in ebp).
