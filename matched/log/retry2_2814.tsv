@@ -1,0 +1,1 @@
+00c09730	99.88	900	5	/O2 /Gy	unchanged: 1 swapped fadd pair (ang0.z + lin.z at 0xc097fb) left; 500 add4 operand/accessor forms, 512 setSub/setMul accessor forms for lin, 1-32 dummy refs (period 8, never fixes it), RTM (32%), knobs 345 variants: none better

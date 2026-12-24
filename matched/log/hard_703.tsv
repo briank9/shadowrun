@@ -1,0 +1,1 @@
+00bed6f0	99.7	1000	5	/O2 /Gy	unchanged: only the 3 strength-reduced loop IV slots (velocities 0x20, 3*i, motor 0x40) rotated, plus 2 slot offsets; 95 use-count toggles (motor vs e, named velocities ref, jac pointer forms, const motor, n-1), 31 pointer/base forms, RTM, /GS-, knobs 218: none better
