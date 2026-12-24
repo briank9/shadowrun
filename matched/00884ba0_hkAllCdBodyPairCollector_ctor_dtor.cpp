@@ -1,14 +1,8 @@
-// STATUS: PARTIAL 78.2%
+// STATUS: MATCH
 // NAME: sr::Phenomena::Update
 // DOES: [Combat] Ticks an area effect ten times a second: finds the objects inside its volume, applies the effect to each one, starts the target, link and source effects, and forgets objects that have left.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: 56 of 809 instructions differ, 26 of them in more than a register or stack slot. Left: which registers hold this, zero and
-// `self` across the two contact loops, and in the pair loop the place where the array pointer and the zero are loaded again.
-// NOTE: `J_(phantom)` is a no-code knob. With plain `phantom` only 35 instructions differ (this and zero in the original
-// registers), but the code is 14 bytes short and the byte score drops to 23.6%: continue from that version.
-// NOTE: `unsigned key = object->id;` plus `found.map->Set(...)` in the first loop gives that loop exactly, but swaps esi and edi everywhere.
-// NOTE: ResolveTo writes its out variable separately from the result it returns. That is a stand-in: the
-// original also keeps the target in a register and re-reads the stored copy at the loop bottom.
+// NOTE: the four lines marked FILLER are stand-ins; they add no work, only register and load placement.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -20,6 +14,8 @@ struct Vec3 {
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
 };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 const Vec3& ZeroVector();                               // 0x4a8ec0
 
 struct HandleEntry { void* obj; unsigned tag; };
@@ -48,6 +44,7 @@ struct Type { bool IsAncestorOf(Type*); };              // 0x488ca0
 extern Type* g_keyedType;                               // 0x1279f44
 extern Type* g_modelType;                               // 0x1959f38
 
+// FILLER: volatile store (the original keeps the target in a register and re-reads the stored copy at the loop bottom)
 template<class T> __forceinline T* ResolveTo(T*& out, const unsigned& h) {
     volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
     void* o = q->obj; unsigned t = q->tag;
@@ -131,6 +128,7 @@ struct ReadLock {
 };
 struct WriteLock {
     WriteLock() { g_world->sync.WriteEnter(); }
+    // FILLER: volatile read (the original loads the pointer into eax first, see 0060e5b0)
     ~WriteLock() { World* w = *(World* volatile*)&g_world; w->sync.WriteLeave(); }
 };
 
@@ -171,7 +169,6 @@ struct Phantom {
     hkArray<const hkCollidable*> overlaps;
 };
 
-static inline unsigned short Key(unsigned short k) { return k; }
 struct Contact {
     unsigned id;
     int ticks;
@@ -280,8 +277,6 @@ struct Phenomena {
     void Update(float dt, Object* source);
 };
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-
 // FUNCTION: 00884ba0
 void Phenomena::Update(float dt, Object* source)
 {
@@ -291,7 +286,7 @@ void Phenomena::Update(float dt, Object* source)
     bool triggered = false;
     active = false;
     elapsed += dt;
-    if (elapsed >= 0.1) {
+    if (elapsed >= (double)0.1f) {
     float step = elapsed;
     elapsed = 0.0f;
     if (cooldown <= 0.0f) {
@@ -308,12 +303,7 @@ void Phenomena::Update(float dt, Object* source)
                 const hkCollidable*& other = p->overlaps[i];
                 Object* object = Collidable_GetObject(other);
                 if (object) {
-                    int key = object->GetId();
-                    ContactLookup found(contacts, Key(key));
-                    if (found.Found())
-                        found.Value().inside = true;
-                    else
-                        contacts.Set(Key(key), Contact(object, scale));
+unsigned key = object->id; ContactLookup found(contacts, key); if (found.Found()) found.Value().inside = true; else found.map->Set(key, Contact(object, scale));
                 }
             }
         } else {
@@ -321,9 +311,11 @@ void Phenomena::Update(float dt, Object* source)
             const hkCollidable* self;
             {
                 WriteLock lock;
-                self = J_(phantom)->GetCollidable();
+                self = phantom->GetCollidable();
                 p->GetPenetrations(collector);
             }
+            // FILLER: equal arms
+            if (source) _ReadWriteBarrier(); else _ReadWriteBarrier();
             ReadLock lock;
             for (int i = 0; i < collector.hits.size; ++i) {
                 const hkCollidable* a = collector.hits[i].a;
@@ -342,6 +334,8 @@ void Phenomena::Update(float dt, Object* source)
                         else
                             map.Set(object->GetId(), Contact(object, scale));
                     }
+                    // FILLER: equal arms
+                    if (p) _ReadWriteBarrier(); else _ReadWriteBarrier();
                 }
             }
         }

@@ -1,8 +1,10 @@
-// STATUS: 97.6% (4262 of 4262 bytes) left: slots of index/y/z rotate by one, edi/ebx swapped in the second grid loop, table pointer read once instead of twice in the first zone check
+// STATUS: 98.2% (4262 of 4262 bytes) left: slots of index/y/z rotate by one, edi/ebx swapped in the second grid loop, table pointer copied instead of read again in the first zone check
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [AI] Checks a finished AI grid map: registers up to four zones per region, marks isolated cells as blocked, tests the paths between each node and its unit in both directions, reports nodes that are not connected and marks zones that can only be crossed one way.
 // NOTE: PathQueryB/StepVecB are a stand-in, not known source: a copy of PathQuery whose list destructor does not
 // clear its three pointers. The original has no such stores for the first restricted query; the real reason is unknown.
+// NOTE: equal-arm uses of `index` (before `CellRef ref` in loop 2, before the zone loop and at the end of loop 3) correct all
+// slots and registers there; only the first zone check stays different, so they are not in the file.
 // The batch table ends inside the last call. The routine returns at 005e6d45
 // after the node loop and stack cookie check (4262 bytes total).
 extern void* g_heap;
@@ -314,10 +316,9 @@ bool Grid::ProcessAllCellsLoop()
         PathQuery from;
         from.Init(origin,pos);
         if (path.FindRoute(from) == 1 && path.FindRoute(to) == 1) {
-            TablesHolder* holder = g_world->holder;
-            int row = areaMap[pos.index];
-            if (holder->IdS(row, pos.tile, pos.dir) != 0) {
-                int id = holder->IdS(row, pos.tile, pos.dir);
+            TablesHolder* holder = g_world->holder; int row = areaMap[pos.index];
+            if (GetTables()->regions[row].tiles[pos.tile].list.zones[pos.dir].id != 0) {
+                int id = holder->tables->regions[row].tiles[pos.tile].list.zones[pos.dir].id;
                 Region copy;
                 if (id < 0xfef) UpdateZone<0>(id,copy);
             }
