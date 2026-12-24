@@ -1,4 +1,5 @@
-// STATUS: 87.8% only edi/ecx swap: original keeps arg1 [ebp+8] in edi and reloads arg4 each pass; ours the reverse (tried types, refs, structs, local copies, inline helpers, flags)
+// STATUS: MATCH
+// NOTE: BB(a) is an if/else of two empty barriers in the loop (no code) that keeps a in edi.
 struct Entry {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -19,6 +20,9 @@ struct EntryIter {
 };
 struct EntryList { int pad[4]; };
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define BB(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct Cache {
   char pad_0[0x14];
   bool active;
@@ -35,7 +39,7 @@ bool Cache::AnyEntryAccepts(int a, float b, float c, int d)
     EntryIter it(&entries);
     it.First();
     for (Entry* e = it.Get(); e; e = it.Get()) {
-      it.Next();
+       it.Next(); BB(a)
       if (r || e->Accepts(a, b, c, d))
         r = true;
     }

@@ -1,0 +1,2 @@
+00acbc60	100.0	200	12	/O2 /Gy /EHs-c-	improved from 19.3%: MATCH; real base class and an inline hkArray destructor
+007e2a40	100.0	500	45	default	improved from 90.4%: MATCH; two vectors plus one float set by an inline Set(); three values were on the wrong fields (0, 3.0, 15.0)

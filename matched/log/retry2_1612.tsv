@@ -1,0 +1,2 @@
+009d21a0	88.3	1300	338	/O2 /Gy (COMPILER 1310)	unchanged 88.3%: all instructions right, only eax/ecx/edx are rotated; J_(), locals, compare order, result variable and flags do not move it
+0060e6d0	100.0	300	13	default	improved from 79.4%: MATCH; the two counters belong to a base class with an inline empty virtual destructor

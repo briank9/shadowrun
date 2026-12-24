@@ -1,4 +1,5 @@
-// STATUS: 91.9%
+// STATUS: MATCH
+// NOTE: the shift loop is written with an integer cursor (p -= 16), which gives sub eax,10 instead of add eax,-10.
 struct Entry {
   unsigned __int64 val;   // +0x0
   unsigned key;           // +0x8
@@ -37,6 +38,7 @@ void SortedArr::EraseAt(unsigned idx)
   --count;
 }
 
+#define W(p, n) (((unsigned*)(p))[n])
 // FUNCTION: 0065f000
 void SortedArr::Insert(const unsigned __int64& v, unsigned key, int extra)
 {
@@ -45,9 +47,10 @@ void SortedArr::Insert(const unsigned __int64& v, unsigned key, int extra)
   unsigned i = 0;
   while (i < count && e[i].key >= key)
     i++;
-  for (unsigned k = count; k > i; k--) {
-    Entry* d = &e[k];
-    *d = d[-3];
+  if (count > i) {
+    unsigned p = (unsigned)this + (count + 1) * 16;
+    unsigned n = count - i;
+    do { W(p, -2) = W(p, -6); W(p, -1) = W(p, -5); W(p, 0) = W(p, -4); W(p, 1) = W(p, -3); p -= 16; } while (--n);
   }
   e[i].extra = extra;
   e[i].key = key;

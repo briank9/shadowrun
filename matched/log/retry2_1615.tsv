@@ -1,0 +1,2 @@
+00af3470	100.0	300	13	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved from 2.0%: MATCH; static noinline function with a stand-in caller (arguments in eax and edx); state byte set before the word copy
+00579040	100.0	150	8	/O2 /Gy /EHsc /arch:SSE2	improved from 9.0%: MATCH; the record is one 16-byte struct, plain insertion sort

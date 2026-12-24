@@ -1,0 +1,3 @@
+009b0a70	100.0	150	6	/O2 /Gy (COMPILER 1310)	improved from 73.1%: MATCH; same source shape as 009b0710, without /G7
+00b559d0	100.0	2000	187	/O2 /Gy /EHs-c-	improved from 0.0%: MATCH; static function with only dst in a register; item is a one-pointer struct parameter, src read through a reference; BB(dst) knob; stand-in caller
+0057de50	46.0	900	79	/O2 /Gy	improved from 24.5%: 46.0%; returns the split index; only the loop head differs (the original jumps over a reload of hi)

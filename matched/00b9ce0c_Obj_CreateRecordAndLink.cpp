@@ -1,6 +1,6 @@
-// STATUS: 36.2% baseline verified (3 variants tested: 25.5-36.2%; only lo->edi copy differs)
-// FUNCTION: 00b9ce0c
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// NOTE: no-code knob: one volatile read of lo, so it is loaded into edi directly.
 struct Obj;
 
 void* __stdcall Mem_AllocWithFloatConst(int size);
@@ -28,11 +28,7 @@ static __forceinline Node* NewNode() {
 
 // FUNCTION: 00b9ce0c
 int Obj::Obj_CreateRecordAndLink() {
-  int lo, hi;
-  Util_MinMaxPair(&lo, &hi);
-  int l = lo;
-  if (l == hi)
-    return 0;
+int lo, hi; Util_MinMaxPair(&lo, &hi); int l = *(volatile int*)&lo; if (l == hi) return 0;
   if (IsReadyCheck() == 0)
     return 0;
   int r;

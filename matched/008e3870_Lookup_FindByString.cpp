@@ -1,6 +1,6 @@
-// STATUS: 99.3% - unneeded volatile removed; 
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x008e3870
+// FUNCTION: 008e3870
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct Entry { int pad_0; const wchar_t* name; };
@@ -9,11 +9,7 @@ struct Range { void* owner; Entry** volatile begin; Entry** end; };
 struct EntryList {
   Range Obj_CopyHeaderFields();
 };
-static inline bool NameDiffers(const wchar_t* a, const wchar_t* b) {
-  if (a == 0) return b != 0;
-  if (b == 0) return true;
-  return wcscmp(a, b) != 0;
-}
+inline bool NameDiffers(const wchar_t* a, const wchar_t* b) { if (a == 0) { if (b == 0) return false; return true; } if (b == 0) return true; return wcscmp(a, b) != 0; }
 struct Owner {
   char pad_0[0xd4];
   EntryList list;
@@ -27,8 +23,7 @@ Entry* Owner::Lookup_FindByString(const Key& key) {
     const wchar_t* s = key.s;
     do {
       Entry* e = *it++;
-      if (!NameDiffers(e->name, s))
-        return e;
+      if (!NameDiffers(e->name, s)) return e;
     } while (it != end);
   }
   return 0;

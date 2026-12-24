@@ -1,0 +1,3 @@
+0065f000	100.0	900	41	default	improved from 91.9%: MATCH; the old file moved entries by 3 places, the original by 1; integer cursor for sub eax,10
+0098eb80	100.0	0	0	-	unchanged: already MATCH
+0098eca0	100.0	0	0	-	unchanged: already MATCH

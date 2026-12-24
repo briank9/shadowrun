@@ -1,0 +1,3 @@
+00630310	100.0	900	101	default	improved from 39.9%: MATCH; lock guard, delete g_sessions[state], four fields set to the none state 4; _ReadWriteBarrier() keeps the second read of the state; not a twin of 005b4b90
+008e3870	100.0	300	19	/O2 /Gy	improved from 99.3%: MATCH; the compare helper returns false/true in two ifs instead of return b != 0, which moves one jump target
+0096e2c0	100.0	700	53	default	improved from 57.2%: MATCH; same compare helper form as 008e3870, keys[i] indexed directly
