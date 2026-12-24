@@ -1,6 +1,10 @@
-// STATUS: 23.7% - unneeded volatile removed; same code shape/length (816 b); register allocation differs: loop-1 index in ebx (orig keeps i0 in ebx, index in the dead size slot)
+// STATUS: MATCH
+// NOTE: no-code knobs: J_ value joins; volatile loop index vj with a separate plain counter o for the address; _ReadWriteBarrier() pins the item load
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
@@ -38,8 +42,11 @@ struct Item {
 
 inline Item* MakeItem(Pool* p, const unsigned& idx) { return new Item(p, idx, idx, 0x7f); }
 
-inline void EnsureItem(Item*& slot, Pool* p, const unsigned& idx) { Item* it = slot; if (!it) slot = new Item(p, idx, idx, 0x7f); }
+inline void EnsureItem(Item* volatile& slot, Pool* p, const unsigned& idx) { Item* it = slot; _ReadWriteBarrier(); if (it == 0) { it = new Item(p, idx, idx, 0x7f); slot = it; } }
 
+inline void EnsureItemV(Item* volatile& slot, Pool* p, volatile unsigned& vj) { Item* it = slot; unsigned k; if (!J_(it)) slot = new Item(p, k, (k = vj), 0x7f); }
+
+inline unsigned Idx(const unsigned& a) { return a / 0x50000; }
 struct WaitTime { float a, b, c, d; };
 
 struct Waiter {
@@ -49,8 +56,8 @@ struct Waiter {
 };
 
 struct Chunk {
-  unsigned flags;
-  Item* item;                        // +0x04
+  volatile unsigned flags;
+  Item* volatile item;                        // +0x04
   Item* Item0() const { return item; }
   int pad[8];
 };
@@ -61,31 +68,32 @@ struct Pool {
   int pad_14[5];
   Waiter* waiter;         // +0x28
   _CRITICAL_SECTION cs;   // +0x2c
-  Chunk* At(int i) { return &chunks[i]; }
+  Chunk* At(const unsigned& i) { return &chunks[i]; }
   unsigned AcquireRange(unsigned addr, int size);
 };
 
 // FUNCTION: 004999d0
 unsigned Pool::AcquireRange(unsigned addr, int size)
 {
-  unsigned i0 = addr / 0x50000;
-  unsigned i1 = (addr + size - 1) / 0x50000;
+  unsigned i0 = Idx(addr);
+  unsigned i1 = Idx(addr + size - 1);
   ScopedLock lock(&cs);
-  for (unsigned j = i0; j <= i1; j++) {
-    Chunk* c = At(j);
-    c->flags = At(j)->flags + 1;
-    switch (*(volatile unsigned*)&c->flags & 0xc000) {
+  volatile unsigned vj = i0;
+  if (i0 <= i1) { unsigned o = i0, n; do {
+    Chunk* c = At(o);
+    c->flags = J_(c->flags) + 1;
+    switch (c->flags & 0xc000) {
     case 0:
-      *(unsigned*)&c->flags = (*(unsigned*)&c->flags & 0xffff7fff) | 0x4000;
+      c->flags = (c->flags & 0xffff7fff) | 0x4000;
     case 0x4000:
     case 0x8000:
-      if (c->item == 0)
-        c->item = MakeItem(this, j);
+      EnsureItem(c->item, this, (const unsigned&)vj);
     }
-  }
+    n = vj + 1; vj = n; ++o; if (n > i1) break;
+  } while (1); }
   for (unsigned i = i0; i <= i1; i++) {
     Chunk* c = At(i);
-    while ((*(unsigned*)&c->flags & 0xc000) != 0xc000) {
+    while ((c->flags & 0xc000) != 0xc000) {
       Item* it = c->item;
       it->cell.AddMask(1);
       unsigned v = it->cell.value;
@@ -102,7 +110,7 @@ unsigned Pool::AcquireRange(unsigned addr, int size)
           goto done;
         }
         v = r;
-        cmp ^= r;
+        cmp = J_(cmp) ^ r;
       } while ((cmp & 0x70000) == 0);
       int prio = (int)r >> 24;
       LeaveCriticalSection(&cs);
@@ -128,7 +136,7 @@ done:
       break;
     }
   }
-  unsigned rem = addr % 0x50000;
-  Chunk* e = At(i0);
+  unsigned rem = addr - i0 * 0x50000;
+  Chunk* e = At(J_(i0));
   return (e->flags & 0xffff0000) + rem;
 }

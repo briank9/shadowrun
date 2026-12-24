@@ -1,0 +1,1 @@
+006650c0	100	218	112	default	improved from 34.2%: MATCH; port, ip and host as classes built once in locals, dead host copy kept by placement new next to an escaping buffer, volatile copy of the port, log level read first in one log block

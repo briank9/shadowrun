@@ -1,5 +1,7 @@
-// STATUS: 34.2% packet allocation registers, address stack slots and queue logging differ
+// STATUS: MATCH
+// NOTE: no-code knobs for dead stores the original keeps: struct s (host copy next to the escaping timestamp buffer) and the volatile pv for the port
 // Incoming packet path on the manager containing the PortAddress at +0xa800.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 unsigned __stdcall HostLong(unsigned);
@@ -24,28 +26,19 @@ struct IAlloc {
     virtual void Free(void* p, Tag t);
 };
 extern IAlloc* g_alloc;
-struct Time { unsigned lo, hi; Time() : lo(0), hi(0x80000000) {} };
+inline void* operator new(unsigned, void* p) { return p; }
+struct Time { unsigned lo, hi; Time() : lo(0), hi(0x80000000) {} Time& operator=(const Time& o) { lo = o.lo; hi = o.hi; return *this; } };
 Time __cdecl w_timeGetTime();
-struct Endpoint {
-    unsigned port;
-    Time ip;
-    Endpoint(unsigned p, const Time& a) : port(p), ip(a) {}
-};
-struct __declspec(novtable) Address {
+struct NameBuf { char name[64]; NameBuf() { name[0] = 0; } };
+struct Ip { unsigned lo, hi; Ip(unsigned a) : lo(a), hi(0) {} Ip() : lo(0), hi(0x80000000) {} };
+struct Port { unsigned v; Port(unsigned a) : v(a) {} Port() : v(0x80000000) {} };
+struct EpVal { unsigned port; Ip ip; EpVal(unsigned p, const Ip& a) : port(p), ip(a) {} EpVal() {} };
+struct PortAddress : NameBuf {
     virtual void Format();
-    char name[64];
-    Address() { name[0] = 0; }
-};
-struct PortAddress : Address {
-    virtual void Format();
-    Endpoint value;
-    PortAddress(unsigned p, const Time& a) : value(p,a) {}
-    void Assign(const PortAddress& a) {
-        name[0] = 0;
-        value.port = a.value.port;
-        value.ip.lo = a.value.ip.lo;
-        value.ip.hi = a.value.ip.hi;
-    }
+    EpVal value;
+    PortAddress(const Port& pp, const Ip& a) { value.port = pp.v; value.ip = a; }
+    void Assign(const PortAddress& a) { name[0] = 0; value.port = a.value.port; value.ip.lo = a.value.ip.lo; value.ip.hi = a.value.ip.hi; }
+    PortAddress() {}
 };
 struct Table { void CopyEntry64(PortAddress* address, char* name); };
 extern Table g_table;
@@ -105,14 +98,12 @@ struct NetMgr {
 // FUNCTION: 006650c0
 void NetMgr::Receive(unsigned size) {
     Packet* p = new Packet(size, flag);
-    w_memmove(p->data, buffer, size);
+    void* d = p->data; w_memmove(d, buffer, size);
     p->ReadHeader();
     p->SetFlag();
-    Time host;
-    static_cast<volatile unsigned&>(host.lo) = HostLong(ip);
-    static_cast<volatile unsigned&>(host.hi) = 0;
-    unsigned remotePort = HostShort(port);
-    PortAddress source(remotePort, host);
+    struct { char ip[8]; char t[8]; } s; Ip host(HostLong(ip)); new (s.ip) Ip(host);
+    unsigned rp = HostShort(port); volatile unsigned pv; pv = rp;
+    PortAddress source(rp, host);
     g_table.CopyEntry64(&source, p->remote);
     p->from.Assign(source);
     g_table.CopyEntry64(&address, p->local);
@@ -135,7 +126,7 @@ void NetMgr::Receive(unsigned size) {
             Log_FormatMessage(l, "packet #%d from %s sent at time %x placed on receive simulation queue",
                                p->id, p->remote, p->sent.lo);
     } else {
-        p->received = w_timeGetTime();
+        p->received = *new (s.t) Time(w_timeGetTime());
         stats.Add((p->bits + 7) >> 3);
         LogObj* l = g_received;
         if (!l) {
@@ -148,7 +139,8 @@ void NetMgr::Receive(unsigned size) {
             }
             GetCS()->Leave();
         }
-        if (l->level >= l->cfg->level)
+        int level = l->cfg->level;
+        if (l->level >= level)
             Log_FormatMessage(l, "packet #%d from %s sent at time %x received at time %x",
                                p->id, p->remote, p->sent.lo, p->received.lo);
         if (((queue.head + 1) & 127) != queue.tail) {

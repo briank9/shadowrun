@@ -1,0 +1,1 @@
+0093ae50	89.0	540	585	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 33.1%: length and frame exact; /EHsc instead of /EHa, lock functions with C++ linkage, entry pointer kept in memory (volatile local), J_ on list for the first two calls frees ebx; left: slots of the first lock object and the tag byte, one push/store order, one reload
