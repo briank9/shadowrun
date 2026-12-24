@@ -1,4 +1,4 @@
-// STATUS: 28.3% real size 1356 (TSV 79), merged byte stream tail shifts switch cases and team temporaries differ
+// STATUS: MATCH
 struct Stream {
     int id, mode;
     void Read5(unsigned*); void Write5(unsigned*);
@@ -21,6 +21,8 @@ struct Stream {
     void Type(unsigned* v) { if (mode == 2) Read5(v); else Write5(v); }
     void Bool(bool* v) { if (mode == 2) ReadBool(v); else WriteBool(v); }
     void Byte(unsigned char* v) { if (mode == 2) ReadByte(v); else WriteByte(v); }
+    void ByteN(unsigned char* v) { if (mode != 2) WriteByte(v); else ReadByte(v); }
+    void ByteR(unsigned char* v) { if (mode == 2) { ReadByte(v); return; } WriteByte(v); }
     void Int(unsigned* v) { if (mode == 2) ReadInt(v); else WriteInt(v); }
     void Id(unsigned __int64* v) { if (mode == 2) ReadId(v); else WriteId(v); }
     void Text(void** v) { if (mode == 2) ReadString(v); else WriteString(v); }
@@ -151,7 +153,7 @@ void GameStateTransaction::Serialize(Stream* s) {
     case 19:
         s->Index(L"botIndex", &botIndex, 2);
         s->Byte(&botFlag);
-        return;
+        break;
     case 9: {
         unsigned __int64 t;
         if (s->mode == 2) {

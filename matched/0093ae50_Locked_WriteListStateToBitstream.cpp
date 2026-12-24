@@ -1,9 +1,13 @@
-// STATUS: 33.1%
-// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
+// STATUS: 89.0% length and frame size exact; left: slot of the first lock object ([esp+18] instead of [esp+30]) and of the tag byte, one push/store order, one reload placed one compare early
+// NOTE: no-code knobs: volatile local cv keeps the entry in memory as the original does, volatile fields of FLock keep its dead stores, J_ joins
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
-#include <windows.h>
+struct CRITICAL_SECTION { int d[6]; };
+__declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
+__declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
@@ -64,26 +68,17 @@ struct LockedList {
   }
 };
 
-struct Lock;
 struct Lock {
   LockedList* o;
   L::iterator cur;
   Lock(LockedList* p) : o(p) { EnterCriticalSection(&o->cs); }
   ~Lock() { LeaveCriticalSection(&o->cs); }
+  void First() { cur = o->l.begin(); }
+  bool More() { return cur != o->l.end(); }
+  void Erase() { cur = o->l.erase(cur); }
 };
-
 struct FLock { LockedList* volatile o; void* volatile cur; };
-inline Change* Front(LockedList* list) {
-  FLock lk;
-  lk.o = list;
-  EnterCriticalSection(&list->cs);
-  L::iterator it = list->l.begin();
-  Change* r = *it;
-  lk.cur = it._Mynode();
-  LeaveCriticalSection(&list->cs);
-  return r;
-}
-
+inline Change* Front(LockedList* list) { FLock lk; lk.o = list; EnterCriticalSection(&list->cs); L::iterator it = list->l.begin(); Change* r = *it; lk.cur = it._Mynode(); LeaveCriticalSection(&list->cs); return r; }
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -91,6 +86,8 @@ struct LogObj {
   char fb;
   char pad_c[0x60];
   int f6c;
+  bool Any() const { return f9 != 0 || fa != 0 || fb != 0; }
+  int Lev() const { return f6c; }
 };
 
 struct LogSlot {
@@ -100,7 +97,7 @@ struct LogSlot {
   LogSlot(int level, const char* name);
   bool Enabled() const {
     LogObj* o = obj;
-    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+    return o->Any() && level >= o->Lev();
   }
 };
 
@@ -112,26 +109,26 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 bool __cdecl Locked_WriteListStateToBitstream(LockedList* list, Stream* m, char apply, char* done)
 {
   *done = 1;
-  if (list->Empty()) return false;
-  Change* first = Front(list);
+  if (J_(list)->Empty()) return false;
+  Change* first = Front(J_(list));
   int seq = first->seq;
   m->WriteBits(&seq, 0x20);
-  int count = 0;
+  int count = 0; Change* volatile cv;
   do {
     L tmp;
     {
       Lock lk(list);
       lk.cur = list->l.begin();
       while (lk.cur != list->l.end() && count < 10) {
-        Change* c = *lk.cur;
-        tmp.push_back(c);
+        cv = *lk.cur;
+        tmp.push_back((Change* const&)cv);
         lk.cur = list->l.erase(lk.cur);
         count++;
       }
     }
     for (L::iterator it = tmp.begin(); it != tmp.end(); ) {
-      WriteTag(m, 0x55);
-      Change* c = *it;
+      WriteTag(m, (char)0x55);
+      Change* c = *it; cv = c;
       int type = c->GetType();
       m->WriteBits(&type, 0x20);
       c->Encode(m);
@@ -148,7 +145,7 @@ bool __cdecl Locked_WriteListStateToBitstream(LockedList* list, Stream* m, char 
           }
           CritSection_ReleaseRef();
         }
-        if (p->Enabled()) Log_PrintFormatted(p, "Apply State Change: %d", c->seq);
+        LogObj* o = p->obj; c = cv; if (o->Any() && p->level >= o->Lev()) Log_PrintFormatted(p, "Apply State Change: %d", c->seq);
         c->Apply();
       }
       it = tmp.erase(it);

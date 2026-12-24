@@ -1,0 +1,1 @@
+00670e00	95.7	367	561	default	improved from 31.0%: length exact; plain bool flags instead of hkBool, body inside if (complete), byte count kept in a local, head advanced through its own local, log arguments loaded before Name(); left: eax and ecx swapped in the copy loop, one scratch register

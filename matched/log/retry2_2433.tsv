@@ -1,0 +1,1 @@
+004999d0	100	444	600	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 23.7%: MATCH; chunk flags are volatile, first loop index is a volatile copy, page number by an inline const& helper, barrier after the item load

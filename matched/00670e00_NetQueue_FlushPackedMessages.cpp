@@ -1,4 +1,6 @@
-// STATUS: 31.0% __forceinline ClearSlot helper improves from 29.7%; cl still keeps 0 in ebx
+// STATUS: 95.7% length exact; left: eax and ecx swapped in the copy loop (18 instructions) and one scratch register in the first log block
+// NOTE: J_ value joins on two log arguments are a no-code knob (the original loads them before the inline Name() call)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -90,10 +92,9 @@ int InboundQueue::FlushPackedMessages()
 {
     int result = 0;
     unsigned total = 0;
-    hkBool gap = false;
-    hkBool complete = false;
-    unsigned t = tail;
-    for (unsigned i = head; i != t; i = (i + 1) & 0xfff) {
+    bool gap = false;
+    bool complete = false;
+    for (unsigned i = head, t = tail; i != t; i = (i + 1) & 0xfff) {
         if (gap || complete) break;
         Fragment* f = slots[i];
         if (f == 0) {
@@ -103,24 +104,25 @@ int InboundQueue::FlushPackedMessages()
             if (f->last) complete = true;
         }
     }
-    if (!complete) return result;
+    if (complete) {
 
-    unsigned offset = 0;
     Bitstream bs(total, total + 0x10, 0);
-    for (unsigned h = head; h != tail && offset != total; h = head) {
+    unsigned offset = 0;
+    for (unsigned h = head; h != tail && offset != total; ) {
         Fragment* f = slots[h];
         Mem_Move(bs.data + offset, f->data, (f->bits + 7) >> 3);
-        unsigned bits = f->bits;
+        unsigned bits = (f->bits + 7) >> 3;
         f->queued = false;
         g_inFragPool.items[--g_inFragPool.count] = f;
         ClearSlot(head);
-        head = (head + 1) & 0xfff;
-        offset += (bits + 7) >> 3;
+        unsigned nh = (head + 1) & 0xfff; h = nh;
+        offset += bits;
+        head = nh;
     }
     {
         LAZY_LOG(p, g_log1, 0, "netqueue");
-        if (p->level >= p->cfg->level)
-            Log_FormatMessage(p, "%s: packed message reassembled, head %d", owner->Name(), head);
+        int level = p->cfg->level; if (p->level >= level)
+            Log_FormatMessage(p, "%s: packed message reassembled, head %d", owner->Name(), J_(head));
     }
     unsigned classId = 0x80000000;
     bs.BeginRead();
@@ -130,24 +132,25 @@ int InboundQueue::FlushPackedMessages()
         result = (int)cls;
         {
             LAZY_LOG(p, g_log2, 0, "netqueue");
-            if (p->level >= p->cfg->level)
-                Log_FormatMessage(p, "%s: dispatching packed message %s (%d bytes)", owner->Name(), cls->name, total);
+            int level = p->cfg->level; if (p->level >= level)
+                Log_FormatMessage(p, "%s: dispatching packed message %s (%d bytes)", owner->Name(), J_(cls->name), total);
         }
         result = cls->Dispatch(&bs, owner);
         if (result) {
             LAZY_LOG(p, g_log3, 0, "netqueue");
-            if (p->level >= p->cfg->level)
-                Log_FormatMessage(p, "%s: packed message %s dispatched", owner->Name(), cls->name);
+            int level = p->cfg->level; if (p->level >= level)
+                Log_FormatMessage(p, "%s: packed message %s dispatched", owner->Name(), J_(cls->name));
         } else {
             LAZY_LOG(p, g_log4, 3, "netqueue");
-            if (p->level >= p->cfg->level)
-                Log_FormatMessage(p, "%s: packed message %s failed", owner->Name(), cls->name);
+            int level = p->cfg->level; if (p->level >= level)
+                Log_FormatMessage(p, "%s: packed message %s failed", owner->Name(), J_(cls->name));
         }
         bs.EndRead();
     } else {
         LAZY_LOG(p, g_log5, 3, "netqueue");
-        if (p->level >= p->cfg->level)
+        int level = p->cfg->level; if (p->level >= level)
             Log_FormatMessage(p, "%s: packed message has bad class", owner->Name());
+    }
     }
     return result;
 }
