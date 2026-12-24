@@ -4,6 +4,42 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2630: Match 5 near-misses (follow-up)
+
+- esi and edi swapped in a string search -> a not-equal helper whose null tests are separate nested ifs, plus a counted `do` loop with count, key and data pointer in locals (00620370).
+- InterlockedCompareExchange loops -> pass the counter by reference and give the counter itself as comparand (00490670).
+- `mov cl,[mem]; test cl,cl` instead of `cmp byte ptr [mem],0; lea` -> an inline getter that sets the out pointer first, then returns the flag (00662c00).
+- A pure ecx/edx swap over a whole function -> one priority branch on the parameter right after its last store, on the success path (00b77a9a).
+
+## PR 2629: Match 42 functions, 6 improved (24 retry2 batches, 1267 to 1297)
+
+- A small wrapper uses edx where we use ecx -> `this` is still live in ecx and goes on to a member-function callee (0054d6f0, 00761680).
+- Float limits as literals, not extern constants: it changes the load order (00ba2c35).
+- Small heap wrappers are `std::pop_heap`; an element with a destructor plus /EHsc gives `mov [slot],esp` (006f6990, 00443fa0).
+- Functions with register arguments -> static noinline with callers in the same file and the callee's real body visible; the callee's parameter order picks the registers, floats go in xmm (00bb2f27, 00b7b58f, 00a99a10, 006e7080).
+- ecx survives a call -> the callee's body is visible, compiled with /QIfist (00a662e0).
+- Field stores around a vtable store -> store the second field through a local reference, or a dead first store (008344e0, 0061a920).
+- A struct copied as three loads and then three stores -> a vector passed by value to an inline setter (004fe150).
+- 100% does not prove constants or string types: run constcheck and refcheck (0065ed60, 006e7080, 00b5e2a0).
+
+## PR 2628: Match 5 near-misses (follow-up)
+
+- A register priority knob gives the right registers but a store or test is one place off -> the knob's own barrier is the cause: try it at every other place. Two knobs on one variable can work where one does not (00990a80, 006f5550).
+- Keep a knob away from the line right after a call result; inside the `if`, after its test, the original `test eax,eax` before the store comes back (006f5550).
+- A field that seems to be loaded early -> move the whole statement that uses it up; a named local rotates the registers (00670e00).
+- `mov eax,edx` followed by a store of edx for a member that is also the loop variable -> an inline `Advance(T&)`, then `h = member;` (00670e00).
+- Constructor base stores that need volatile plus a barrier -> one local base pointer for all of them (00ac1fa0).
+
+## PR 2627: Match 19 functions (9 retry2 batches, 1549 to 3102)
+
+- An argument push one slot off next to member stores -> a small member struct filled by one inline `Set(a, b, c)` (009c6f40, 009c1dd0).
+- All pushes first and a float copied with `movaps` while an array of points is filled -> `Vec3 c[8]; c[0] = Vec3(...);` with a user-written `operator=`; aggregate initialisers gave 3.8% (00541010).
+- A bool in the last frame slot and later fields in bl/al -> all are members of one local struct. A block far behind the function -> `s.has = x > 0; if (s.has) ...` (009804e0).
+- `fstp` of a converted int before a virtual call that appears twice -> write the getter twice: `(float)i <= o->Max(r) && f > o->Max(r)` (009804e0).
+- esi/edi swapped by a later test -> repeat the expression (`id & 0xffff0000`) in one test instead of the local (009bca00, cl 13.10).
+- hkArray reserve of a non-POD element -> a local array plus `swap`; `if ((m_cap & 0x3fffffff) < n)` keeps the clamp `n < 0 ? 0 : n`; a `const int&` to n fixes the last register (00b4c200).
+- Wrong register after an inlined constructor call -> the callee returns a small struct by value (00b6d9f0), or its real body is a noinline member in the file (00b9e169).
+
 ## PR 2626: Match 3 near-misses (follow-up)
 
 - Next pointer shared too early in a list erase -> `x ? x : x` around the item pointer passed to the inlined Erase (0099bdb0, Wwise).
