@@ -1,4 +1,4 @@
-// STATUS: 15.7% hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2); same jump table layout (offsets -0x40), size 22064 = orig. Knobs: hkSimdReal typedef (+4.6), case 3 = goto L_skip into the header's schemas += 0x10 (+0.9). Left: frame 0xcc4 vs 0xcb4 (Schema_GetType byte temps), fstp st(0) of case 17 exit tail-merged at loop top (2-byte shift), x87 stack/operand order
+// STATUS: 16.1% hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2); same jump table layout (offsets -0x40), size 22064 = orig. Knobs: hkSimdReal typedef (+4.6), case 3 = goto L_skip into the header's schemas += 0x10 (+0.9), no J_ in the last horizontalAdd3 (+0.4); J_ off in the two `tau * q - v.horizontalAdd3()` sites gives insn 60% but 48 B short. Left: frame 0xcc4 vs 0xcb4 (Schema_GetType byte temps), fstp st(0) of case 17 exit tail-merged at loop top (2-byte shift), x87 stack/operand order
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
 #include <math.h>
@@ -15,6 +15,7 @@ __declspec(align(16)) struct hkVector4 {
     void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
     void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     hkSimdReal horizontalAdd3() const { return J_(y + x + z); }
+    hkSimdReal horizontalAdd3NoJ() const { return y + x + z; }
     void setMul4(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; { float& qk = p[0]; qk = q[0] * s; } p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
     void setMul3(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
     void mul3(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] *= q[0]; p[1] *= q[1]; p[2] *= q[2]; }
@@ -545,7 +546,7 @@ L_skip:
                 hkVector4 d; d.setSub4(la, lb);
                 aa.setAdd4(ab, aa);
                 aa.setAdd4(d, aa);
-                hkReal r = jp->linA.w - aa.horizontalAdd3();
+                hkReal r = jp->linA.w - aa.horizontalAdd3NoJ();
                 hkReal imp = r * jp->angA.w;
                 hkVector4 ta, tb, l1, l2;
                 ta.setMul4(mA->m_invMasses, imp);

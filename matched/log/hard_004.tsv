@@ -1,1 +1,2 @@
 00c0c220	15.7%	yes	/O2 /Gy	start 0.3%; = sister 00c02460 minus init check, SolverTmp* as arg 2; hkSimdReal typedef +4.6, case 3 goto header add +0.9; left frame 0xcc4/0xcb4, fstp st(0) tail merge, x87 order
+00c0c220	16.1%	yes	/O2 /Gy	improved from 15.7%: no J_ in the last horizontalAdd3 site (jp->linA.w - aa..., +0.4); per-site J_ on/off 127 combos: J_ off at the two `tau * q - v.horizontalAdd3()` sites -> insn 14.4 -> 60-63% but 32-48 B short; rhs named/ref/temp-first forms in getRelVel/getAngRelVel (30) no gain; hkSimdReal for hkReal on each helper line (36) is a no-op
