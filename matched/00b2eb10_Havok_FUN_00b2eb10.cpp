@@ -1,11 +1,8 @@
-// STATUS: 36.8% structure complete (insn-aligned ~76%); x87 stack scheduling, callee-saved reg choice and IV/temp slot order differ
+// STATUS: 50.5% no filler; exact frame, first loop up to the third normalize and the whole tail match; left: zero kept on the x87 stack after the plane normalize, operand order in the cross products, load of the third edge pointer
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt, fabs)
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 typedef float hkReal;
-template<class T> inline T J_(T x) { return x ? x : x; }
 namespace hkMath {
     inline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
     inline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
@@ -29,22 +26,17 @@ struct __declspec(align(16)) hkVector4 {
     }
     void setNeg4(const hkVector4& a) { v[0] = -a(0); v[1] = -a(1); v[2] = -a(2); v[3] = -a(3); }
     void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const float nx = v1(1) * v2(2) - v1(2) * v2(1);
-        const float ny = v1(2) * v2(0) - v1(0) * v2(2);
-        const float nz = v1(0) * v2(1) - v1(1) * v2(0);
+        const float nx = v1(1) * v2(2) - v1(2) * v2(1); const float ny = v1(2) * v2(0) - v1(0) * v2(2); const float nz = v1(0) * v2(1) - v1(1) * v2(0);
         set(nx, ny, nz, 0.0f);
     }
     float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
     float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
     float lengthSquared4() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]; }
     __forceinline hkReal lengthInverse3() const {
-        hkReal l2 = lengthSquared3();
-        hkReal q;
-        if (l2 != 0) q = 1.0f / (hkReal)::sqrt(l2); else q = 0;
-        return q;
+        hkReal l2 = lengthSquared3(); hkReal q; if (l2 != 0) q = 1.0f / (hkReal)::sqrt(l2); else q = 0; return q;
     }
     void mul4(hkReal s) { v[0] *= s; v[1] *= s; v[2] *= s; v[3] *= s; }
-    __forceinline void normalize3() { hkReal i = lengthInverse3(); mul4(i); }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -64,15 +56,16 @@ struct hkArray {
     int m_capacityAndFlags;
     hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
     ~hkArray() {
-        if (m_capacityAndFlags >= 0)
+        if ((m_capacityAndFlags & 0x80000000) == 0)
             getThreadMemory().deallocateChunk(m_data, getCapacity() * sizeof(T), 0x15);
     }
     int getSize() const { return m_size; }
     int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
     T& operator[](int i) { return m_data[i]; }
     void clear() { m_size = 0; }
+    void popBack() { setSize(m_size - 1); }
     void setSize(int n) {
-        if (getCapacity() < n) {
+                if (getCapacity() < n) {
             int cap2 = 2 * getCapacity();
             int newSize = (n < cap2) ? cap2 : n;
             hkArrayUtil::_reserve(this, newSize, sizeof(T));
@@ -80,9 +73,7 @@ struct hkArray {
         m_size = n;
     }
     T& expandOne() {
-        int index = m_size;
-        setSize(index + 1);
-        return m_data[index];
+        int index = m_size; setSize(index + 1); return m_data[index];
     }
 };
 
@@ -91,7 +82,9 @@ struct Edge {
     unsigned short m_opposite;
     unsigned short m_next;
     unsigned short m_pad;
+    int getNext() const { return m_next; }
 };
+inline int nextOf(const Edge* e, int i) { return e[i].m_next; }
 struct Geom {
     hkVector4* m_vertices;
     Edge* m_edges;
@@ -132,8 +125,7 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
     const hkVector4* verts = geom.m_vertices;
     for (int i = 0; i < geom.m_numEdges; i++) {
         Edge e = geom.m_edges[i];
-        unsigned short n = e.m_next;
-        unsigned short nnn = edges[n].m_next;
+        int n = e.m_next; int nnn = edges[e.m_next].m_next;
         if (i < n && i < nnn) {
             hkVector4& plane = planes.expandOne();
             hkVector4 v0 = geom.m_vertices[e.m_vertex];
@@ -152,8 +144,7 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
                 Entry& ent = entries.expandOne();
                 ent.m_plane = plane;
                 ent.m_edges[0] = &geom.m_edges[i];
-                ent.m_edges[1] = &edges[n];
-                ent.m_edges[2] = &edges[nnn];
+                ent.m_edges[1] = &edges[n]; ent.m_edges[2] = &edges[nnn];
                 ent.sortEdges();
             }
         }
@@ -212,12 +203,10 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
         hkVector4 v0;
         hkVector4 v1;
         if (geom.m_numEdges == 1) {
-            _ReadWriteBarrier();
             v0 = geom.m_vertices[geom.m_edges[0].m_vertex];
             hkVector4 one; one.set(1.0f, 0.0f, 0.0f, 0.0f);
             v1.setAdd4(v0, one);
         } else {
-            _ReadWriteBarrier();
             const Edge* es = geom.m_edges;
             v0 = geom.m_vertices[es[0].m_vertex];
             v1 = geom.m_vertices[es[es[0].m_opposite].m_vertex];
@@ -246,21 +235,17 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
         p1(3) = -p1.dot3(v0);
         hkVector4& p2 = planes[n + 2];
         p2.setNeg4(p0);
-        p2(3) = -p2.dot3(v0);
+        p2(3) = -v0.dot3(p2);
         hkVector4& p3 = planes[n + 3];
         p3.setNeg4(p1);
         p3(3) = -p3.dot3(v0);
         hkVector4& p4 = planes[n + 4];
-        p4 = d;
-        p4.normalize3();
+        p4 = d; p4.normalize3();
         p4(3) = -p4.dot3(v0);
         hkVector4& p5 = planes[n + 5];
         p5.setNeg4(p4);
         p5.normalize3();
-        if (geom.m_numEdges == 1)
-            p5(3) = -p5.dot3(v0);
-        else
-            p5(3) = -p5.dot3(v1);
+        p5(3) = (geom.m_numEdges == 1) ? -p5.dot3(v0) : -p5.dot3(v1);
     }
 
     if (flag && cfg.m_flag) {
