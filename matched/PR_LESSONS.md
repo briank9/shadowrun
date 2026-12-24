@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2697: Match 10 functions, improve 6 (18 hard batches)
+
+- 00ac0370 is RTM code: the RTM tag plus the stock `hkArray` and vector helpers replaced all of its joins and pins.
+- 00ae3db0: writing intermediate results into the already declared `r` instead of new block locals, together with a `const double` element read and `setZero` through one zero vector, gave the exact frame. The `align(16)` on the array was wrong.
+- 00ae16a0: `hkSimdReal` arguments for the scales let one helper set serve both bodies (69.6 -> 94.7).
+- 008cc0f0: build an input struct as a temporary by its constructor in the call when its field stores come too early.
+- 00774bb0: `T** p = member; return *p;` inside the getter, with the arguments written straight into the call, fixed the scratch registers at every call.
+- 009cd010 (cl 13.10): `unsigned int uSize = sizeof(x); memcpy(dst, src, uSize);` swaps the `lea edi` / `mov ecx` before `rep movsd`; a struct copy does not.
+- 00a604d0: a pointer and its stride as a small object with `operator[]` reloads the pointer after the null test, without `volatile`.
+- 00b4bd90: two calls that differ in one argument were one call with a `?:` argument.
+
 ## PR 2696: Log and lessons for retry2_3090 (0095bc00 foot IK)
 
 - **The header note is stale:** main's file already compiles to `sub esp,0x7d4`, so the frame is not 16 bytes short.
