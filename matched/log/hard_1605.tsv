@@ -1,0 +1,1 @@
+009acd10	57.1	0	237	/O2 /Gy	unchanged: local copy of the info pointer, list iterator and getters, five forms of the play test, position and random value types, loop forms, declaration order, min helper; position always gets edi and this ebx when the weight call uses the local list

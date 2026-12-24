@@ -1,0 +1,1 @@
+009e50b0	88.4	0	249	/O2 /Gy /arch:SSE	improved from 86.4%: tap products in an array, sum built in steps with +=; left: xmm numbers of the temporaries and pointers 2/3
