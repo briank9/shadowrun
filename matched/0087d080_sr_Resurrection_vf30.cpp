@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Magic] Runs the Resurrection effect: turns a placement matrix along the line between two points and places the effect, then, if the linked character is active, pushes it back along that line with the strength from the effect data.
+// DOES: [Magic] Plays the effect of a magic along the line between two points and pushes the caster back along it when the settings ask for it.
 static __forceinline unsigned Sec(unsigned k, unsigned v) { return (~k & v) | (~v & k); }
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

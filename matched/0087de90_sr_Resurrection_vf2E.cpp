@@ -1,5 +1,5 @@
 // STATUS: 62.1% - xmm allocation and spills inside the retry loop
-// DOES: [Objects] Finds the spot for the revive effect: walks back from the target toward the unit in one metre steps and casts a ray down until it hits ground, otherwise uses the target point or cancels.
+// DOES: [Magic] Finds the place for a magic: walks back from the target towards the caster in one metre steps until there is ground below, otherwise uses the target point or cancels.
 // NOTE: length 1352 of 1358 bytes. The first 132 instructions match; the original keeps the start point in registers, loads the direction at the loop top and copies the step distance to its own slot. The pointer pd only forces the direction into memory.
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)

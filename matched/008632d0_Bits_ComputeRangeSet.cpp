@@ -1,5 +1,5 @@
 // STATUS: 70.5% same instructions; left: the masked value and the loaded limit sit in ecx/eax instead of eax/ecx
-// DOES: [Core] Resolves a handle to a range whose limits are stored xor-masked with a key, decodes both, and stores the lower limit and the length.
+// DOES: [Weapons] Gives a weapon its starting ammunition: fills the clip and puts the rest into the reserve.
 // NOTE: J_(x) = x ? x : x emits no code; self0 is volatile so that this is kept on the stack, as in the original
 struct Obj;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
