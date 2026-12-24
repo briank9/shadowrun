@@ -4,6 +4,52 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2662: Improve 5 Havok and game functions (4 hard batches and follow-ups)
+
+- x87 operand order of products depends on how each helper reads the elements (`v[4]` member or `operator()(i)`): a random search over the style per helper took 00c1dc60 from 93.7 to 98.9.
+- Large Havok functions are often known siblings inlined together: 00b038d0 is 00b02bd0 + 00b03200, 00a8ea10 is the update code of 00a8b540 plus the float part of 00a8beb0.
+- `cvtss2sd xmm,[esp+N]` where ours has `movss; cvtps2pd` -> the compiler thinks the local escapes: visible noinline bodies of the callees and `noalias` on the others (008f55a0).
+- `(float)fabs((double)x) <= eps` in one helper stays on x87 after a call result; a nested `Fabs()` helper gives `andpd`.
+- A max with two stores and a `jmp` -> a separate result variable, `if (a > b) r = a; else r = b;`; assigning back into `a` merges the slots.
+- `rel = tp; rel *= dt; rel -= bps;` keeps a Vec3 in one slot, `rel = tp * dt - bps` splits it into scalars.
+- Frame 16 bytes too large in Havok code -> hold the value in a named `const hkReal` before `setAll()`.
+- A getter that returns `int` for a 16-bit field avoids a second `movzx`; a byte id kept as `const hkUint8` across a call frees ebx.
+
+## PR 2661: Match 12 functions (17 hard batches)
+
+- `sub ecx,N; jmp X` -> a deleting-destructor thunk of a class with several bases; it matches with the symbol such as `??_EhkCollisionFilter@@W7AEPAXI@Z` (W7 is +8, WM@ +0xc, WBA@ +0x10, WBE@ +0x14).
+- Float loads before the vtable store in a constructor -> a member with its own default constructor whose values the body overwrites (00819170).
+- A function that fills an out pointer and returns it in eax -> a return by value with a named local (00bc8b00, 18.9 -> 100).
+- `const char& c = channels[i];` instead of a value copy fixed the registers and loop counters (00bcc1d0, 30.4 -> 97.3).
+- Vtable stored last -> a `__declspec(novtable)` base sets the members and a small derived class adds the vtable (hkAllCdPointCollector in 00610100).
+- An unwanted zero register -> change one 0 at a time to 77; if the rest snaps into place, the function has one zero use too many (00610100).
+- A handle copy with the object stored before the handle is loaded -> `e.obj = o; unsigned hh = h; e.tag = t;` in that order.
+- A shared tail that jumps back into the first path -> the selection in an inline helper that returns the pointer or 0, one test after it (004b17a0).
+
+## PR 2660: 1 improved, 6 logged (large low scorers, hard/retry2)
+
+- **006ae9b0, ref-count handle built from a pointer** (`test; je far; mov r,[n+4]; ... call InterlockedIncrement`, null path far down as `xor r,r; mov [slot],r; jmp back`): write `if (!n) h = 0; else { h = n->handle; InterlockedIncrement(&n->rc); }` straight into the member. The old `unsigned id = n ? n->handle : 0; if (n) Inc; h = id;` gave the handle a second stack slot. The frame went from 0x66e8 to 0x66e4, which is correct.
+- **006512c0:** `mov eax,[stage]; test; je; cmp eax,1; jne; cmp eax,1; je` is `if (Stable() && stage != 1)`, with the stage tested twice.
+  - A zero cl keeps in ebx across blocks (`jmp L+2; L: xor ebx,ebx`) is decided block by block. One more int zero store made cl keep it in ebx only inside that block.
+- **00508340:** the original computes `height`/`width` (`cvtps2pd [decal+0x54]*scale`) before `axes.Multiply(rotation, world)`. The product stores column by column (rows 2,0,1 of column 0, then rows 0-2 of columns 1 and 2), and the translation row is dead.
+- **008935f0, `cmp [g_currentTime+4],0x80000000` from memory while start.lo/hi sit in eax/edx:** this is a by-value `Pair start` plus a const `IsSet()` on the global. By-value IsSet/Since adds 0x10-0x20 of dead 8-byte temps. The old 38.3% lines up its slots only because of those temps.
+- **008d1820 (lead):** `static LogSlot* volatile slot` in the double-checked log macro fixes the 0x30 frame shortfall exactly (0x478). It lowers the byte score, though, because every log site compiles differently. Making only the 5th or 6th site volatile cut wrong rows from 599 to 519.
+- **006f26e0:** no 8-byte integer, struct, union or byte array gives the `movq` member copy and also keeps the registers. Only `double` keeps every slot, so the missing 4-byte local is elsewhere.
+- **Method:** on 5-6 KB functions, a masked diff ranked variants better than sink's insn score or the byte score. It masks registers, xmm numbers and esp offsets and compares with difflib. The scorer is `matched/scratch/hard_049_ms.py`.
+
+check.py was re-run on the changed file. No inline asm.
+
+## PR 2659: hard: 008cc0f0 to 80%, 00ac0370 to 77%, 00c1f4c0 to 68% (Havok rewrites)
+
+- **Int copy of a float field:** `mov ecx,[in+4]; mov [in+0x1c],ecx` copying a float field through a struct means an `hkPadSpu`-style wrapper. A plain `float` gives fld/fstp. That fix alone took 00ac0370 from 18.9% to 46.0%.
+- **Member-less lock guard:** a lock whose dtor reloads the global (no saved pointer) is a guard with no members that calls `g_world->lock.enter()/leave()`. `hkCriticalSectionLock` stores the pointer and costs a stack slot (008cc0f0: 43% → 64%).
+- **Blocked flag:** `xor bl,bl … test bl,bl; setne bl; or bl,al` is `char blocked = 0; int hit = d < K ? 1 : 0; blocked = (blocked != 0) | hit;` with `float d` named (008cc0f0).
+- **hkInplaceArray order:** the capacity is written before the size because the ctor sets data and capacity, then calls `reset()` (008cc0f0).
+- **Chain roll-over:** per-link stores into the copied query-in struct (bodyA = bodyB, transformA = transformB) are the stock Havok chain form. Separate pointer locals give the wrong frame (00ac0370).
+- **Array dtor size:** `lea edx,[4*esi]` comes from `int nbytes = getCapacity()*sizeof(int); hkThreadMemory& mem = getInstance();` written before the call (00ac0370).
+- **RTM test can mislead:** x87 constants held across `_CIpow` calls do not by themselves mean RTM. RTM unrolled 00c1f4c0's loops to 1071 B, so SP1 /O2 /Gy is right there.
+- **Keep the float copy ctor:** the default hkVector4 copy turns float copies into integer mov/movq. Keep an explicit float copy ctor and assignment wherever the original copies vectors with fld/fstp (00a9b6a0).
+
 ## PR 2658: Match 00a8b540, 00b36c30 from 29 to 97% (4 hard batches)
 
 - Base and index swapped in one `lea` -> find the spot with unused references as a probe, then replace them with one real named reference that is used twice (00a8b540).
