@@ -1,0 +1,1 @@
+00ae4580	80.2	1500	307	/O2 /Gy /EHsc	unchanged: box difference through a float temporary gives the original reloads (55 instead of 56 bad rows) but the body gets 28 bytes longer, so a lower score; left: x87 order of the first projection and of the final scaling, vertex pointer copied before the division

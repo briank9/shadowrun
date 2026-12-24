@@ -1,0 +1,1 @@
+00a5c9e0	72.5	1200	185	/O2 /Gy /GS- /EHs-c-	unchanged: transpose macros, x87 term order, v3 placement, offsets as vector, array and pointer stores, RTM; left: x87 stack order of radius and scales, one swap that our compiler folds

@@ -1,0 +1,1 @@
+00b0e9e0	60.7	900	192	/O2 /Gy /GS-	unchanged: a byte-pointer first loop puts 1 in ebx but moves the parameter to ecx and reuses ebx in the later loops; loop forms, hkBool, __fastcall, RTM do not combine both

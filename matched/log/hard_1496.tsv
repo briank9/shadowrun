@@ -1,0 +1,1 @@
+00a67d20	27.4	600	114	/O2 /Gy /GS- /EHs-c-, RTM	unchanged: the original does not align the two unrolled loops and the last remainder loop; loop forms, flags, SP1, barriers and pragmas do not change our padding
