@@ -1,7 +1,6 @@
-// STATUS: 99.6% one instruction left: mov eax,edi in the original, mov eax,[esi] here (first-item branch of Erase)
+// STATUS: MATCH
 // NAME: Wwise::Sound_ProcessCommandQueue
 // DOES: [Audio] Walks the command queue, posts the record that belongs to each command type, removes the command and adds one to a pass counter.
-// NOTE: g_commands is static only so the compiler knows the calls cannot change it; the volatile read of the next pointer is a no-code knob.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 namespace AK { namespace MemoryMgr { int __cdecl Free(long in_poolId, void* in_pMemAddress); } }
@@ -43,20 +42,23 @@ struct CommandList {
             m_pFree = item;
         }
     }
+    void Unlink(ListItem* item, ListItem* prev) {
+        if (item == m_pFirst) m_pFirst = item->pNext;
+        else prev->pNext = item->pNext;
+        if (item == m_pLast) m_pLast = prev;
+        RemoveItem(item);
+        --m_ulNumListItems;
+    }
     Iterator Erase(const Iterator& it) {
         Iterator itNew;
-        itNew.pItem = *(ListItem* volatile*)&it.pItem->pNext;
+        itNew.pItem = it.pItem->pNext;
         itNew.pPrev = it.pPrev;
-        if (it.pItem == m_pFirst) m_pFirst = it.pItem->pNext;
-        else it.pPrev->pNext = it.pItem->pNext;
-        if (it.pItem == m_pLast) m_pLast = it.pPrev;
-        RemoveItem(it.pItem);
-        --m_ulNumListItems;
+        Unlink(it.pItem, it.pPrev);
         return itNew;
     }
 };
 
-static CommandList g_commands;     // 0x1106e90
+extern CommandList g_commands;     // 0x1106e90
 
 // FUNCTION: 0099bdb0
 void __cdecl Sound_ProcessCommandQueue() {
@@ -67,10 +69,10 @@ void __cdecl Sound_ProcessCommandQueue() {
         switch (cmd.type) {
         case 0: Req_PostRecordCodeFromFlag(cmd.arg, 0); break;
         case 1: Req_PostRecordCodeFromFlag(cmd.arg, 1); break;
-        case 2: Req_PostRecordCode5(cmd.arg); break;
-        case 3: Lookup_ProbeRecordCode2(cmd.arg); break;
-        case 4: Audio_PostRecordCode3(cmd.arg); break;
-        case 5: Audio_PostRecordCode4(cmd.arg); break;
+        case 3: Req_PostRecordCode5(cmd.arg); break;
+        case 4: Lookup_ProbeRecordCode2(cmd.arg); break;
+        case 5: Audio_PostRecordCode3(cmd.arg); break;
+        case 2: Audio_PostRecordCode4(cmd.arg); break;
         }
         it = g_commands.Erase(it);
     } while (it.pItem != 0);

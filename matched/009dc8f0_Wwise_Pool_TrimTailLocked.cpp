@@ -1,9 +1,7 @@
-// STATUS: 76.6% 10 rows left: original keeps the first read of bufStart in edi and copies it for the second count; address written esi+ecx, ours ecx+esi
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NOTE: Tn emits no code; it and the two volatile reads make cl count the entries again, as the original does (types as in 009dc810).
 typedef unsigned long AkUInt32;
-template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
@@ -35,34 +33,38 @@ struct Device {
         if (memFull) { memFull = false; if (waiting > 0) SetEvent(hEvent); }
     }
 };
-struct Stream {
+struct BufArray {
+    BufEntry* m_pItems;
+    BufEntry* m_pEnd;
+    AkUInt32 Length() const { return (AkUInt32)(m_pEnd - m_pItems); }
+    BufEntry& operator[](AkUInt32 i) const { return m_pItems[i]; }
+    void Erase(AkUInt32 i) { 
+        BufEntry* last = m_pEnd - 1; BufEntry* it = m_pItems + i; while (it < last) { *it = it[1]; ++it; } --m_pEnd;
+     }
+};
+struct StreamBufs {
     char pad00[0x70];
     Device* dev;                 // 0x70
     char pad74[0xb8 - 0x74];
     AkUInt32 bufferedSize;       // 0xb8
     char padbc[8];
-    BufEntry* bufStart;          // 0xc4
-    BufEntry* bufEnd;            // 0xc8
+    BufArray m_arr;              // 0xc4
     unsigned short markIdx;      // 0xcc
     unsigned char lockedCount;   // 0xce
     void TrimTail();
-    AkUInt32 Length() const { return (AkUInt32)(bufEnd - bufStart); }
 };
 
 // FUNCTION: 009dc8f0
-void Stream::TrimTail() {
-    if ((AkUInt32)(bufEnd - bufStart) > lockedCount) {
-        int i = (int)(*(BufEntry* volatile*)&bufEnd - Tn(*(BufEntry* volatile*)&bufStart)) - 1;
-        dev->lock.Lock();
+void StreamBufs::TrimTail() {
+    if (m_arr.Length() > lockedCount) {
+        int i = (int)m_arr.Length() - 1; dev->lock.Lock();
         for (; i >= (int)lockedCount; --i) {
-            bufferedSize = bufferedSize - bufStart[i].size;
-            AK::MemoryMgr::Free(dev->poolId, bufStart[i].ptr);
-            BufEntry* last = bufEnd - 1;
-            BufEntry* it = bufStart + i;
-            while (it < last) { *it = it[1]; ++it; }
-            { BufEntry*& e = bufEnd; --e; }
+            bufferedSize -= m_arr[i].size;
+            AK::MemoryMgr::Free(dev->poolId, m_arr[i].ptr);
+            m_arr.Erase(i);
         }
         dev->SignalMem();
         dev->lock.Unlock();
     }
 }
+// DOES: [Audio] Throws away the data a stream has read ahead: frees every buffered block after the ones in use, from the last one back, and wakes the reading thread if it was waiting for free memory.

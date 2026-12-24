@@ -4121,3 +4121,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## OPEN: LARGE NEAR-MATCHES (Dec 24; 009316c0 -> 100%, no filler; 0096eca0 97.0%)
 - 006cfed0: matched/scratch/hard_large/sq_best2.cpp is one `addsd` off in the sum for `m[3][0]` (original `c += (a+b); d += c`). 696 groupings and 2,400 accessor mixes tried.
 - A `NodeCount()` getter in the loop fixed the loop counter of 0096eca0. 006cdf00 and 004c4340: the wide searches (gq.py) never ran. Rest in matched/scratch/hard_large/notes.md.
+
+## LESSONS: LIBRARY REGISTER SWAPS (Dec 24; 00b0d030, 00a62400, 00b6e4f0, 00b19a70, 00ace3d0 -> 100%, no filler; 00ada320, 00b64d80, 00a6a1d0, 00b92daa, 00bc9db0 -> 100%, marked filler)
+- Load hoisted above a compare -> write the index load and the array pointer in both arms (00ace3d0). Value reloaded right after a store -> read it back into a `const double` (00b6e4f0).
+- y loaded before x in a squared length -> pass the vector by value to the helper. Two float constants in swapped registers -> one shared clamp after the arms instead of one in each (00bc9db0).
+- Out-float shares a slot with another local -> pass the caller's own variable by reference, temporaries in inner blocks (00b92daa).
+- Last resort, marked `// FILLER:`: the same statement in both arms, `if (c) S; else S;`, leaves no code but raises the priority of every variable in S (00bc9db0). Two member addresses swapped (ebx/edi) -> `if (&member) _ReadWriteBarrier(); else _ReadWriteBarrier();` near an existing `lea` of that member (00b92daa).
+- OPEN: 00b20630, 00acf250 (keep_00acf250_9953.cpp), 00adc150, 00bd4f80, 00ad9c60, see matched/scratch/hard_lib4/notes.md.

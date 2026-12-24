@@ -504,3 +504,5 @@ void FUN_00acf250(Island* island, World* world, hkArray<Island*>& newIslandsOut,
       islands[i]->m_splitCheckFrameCounter = (unsigned char)(island->m_splitCheckFrameCounter + i);
   }
 }
+// NAME: hkpWorldOperationUtil::splitSimulationIsland
+// DOES: [Physics] Splits a simulation island into its unconnected groups and moves the bodies, constraints, actions and collision agents to the new islands (Havok).

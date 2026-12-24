@@ -1,4 +1,4 @@
-// STATUS: 92.5% (268/268B; explicit IterPair* out param matches call & size; only ebx/edi regalloc swap in loop 1)
+// STATUS: MATCH
 // TARGET: 0x00991ed0
 // FUNCTION: 0x00991ed0
 // COMPILER: 1310
@@ -28,6 +28,8 @@ struct Node {
 struct IterPair {
     Node* cur;
     Node* prev;
+    IterPair() {}
+    IterPair(Node* c, Node* p) : cur(c), prev(p) {}
 };
 
 struct Registry {
@@ -44,48 +46,43 @@ struct AudioMgr {
 
     bool Set_ContainsAndNotify(SoundInner* inner, int param2);                                      // 0x991060
     void Event_DispatchWithArgs(SoundObj* obj, int evt, int flag);                                  // 0x990150
-    IterPair* RemoveAndFreeNode(IterPair* out, SoundObj* obj, Node** head, Node* cur, Node* prev);  // 0x9905f0
+    IterPair RemoveAndFreeNode(SoundObj* obj, Node** head, Node* cur, Node* prev);  // 0x9905f0
 
     int SetupObjectAndRemove(int gameObj, int param2);
 };
 
 int AudioMgr::SetupObjectAndRemove(int gameObj, int param2) {
-    IterPair tmp;
-    Node* cur = listA;
-    Node* prev = 0;
-    while (cur != 0) {
-        SoundObj* obj = cur->obj;
+    IterPair it(listA, 0);
+    while (it.cur != 0) {
+        SoundObj* obj = it.cur->obj;
         if ((gameObj == 0 || obj->gameObj == gameObj) &&
             !Set_ContainsAndNotify(obj->inner, param2) &&
             obj->inner->id != 0x50100) {
             Event_DispatchWithArgs(obj, 0xd, 0);
             g_registry->UnregisterEntry(obj->regId);
-            IterPair* it = RemoveAndFreeNode(&tmp, obj, &listA, cur, prev);
-            cur = it->cur;
-            prev = it->prev;
+            it = RemoveAndFreeNode(obj, &listA, it.cur, it.prev);
         } else {
-            prev = cur;
-            cur = cur->next;
+            Node* p = it.cur;
+            it.cur = p->next;
+            it.prev = p;
         }
     }
 
-    cur = listB;
-    prev = 0;
-    while (cur != 0) {
-        SoundObj* obj = cur->obj;
+    it = IterPair(listB, 0);
+    while (it.cur != 0) {
+        SoundObj* obj = it.cur->obj;
         if ((gameObj == 0 || obj->gameObj == gameObj) &&
             !Set_ContainsAndNotify(obj->inner, param2) &&
             obj->inner->id != 0x50100) {
             Event_DispatchWithArgs(obj, 0xd, 1);
             g_registry->UnregisterEntry(obj->regId);
-            IterPair* it = RemoveAndFreeNode(&tmp, obj, &listB, cur, prev);
-            cur = it->cur;
-            prev = it->prev;
+            it = RemoveAndFreeNode(obj, &listB, it.cur, it.prev);
         } else {
-            prev = cur;
-            cur = cur->next;
+            Node* p = it.cur;
+            it.cur = p->next;
+            it.prev = p;
         }
     }
-
     return 1;
 }
+// DOES: [Audio] Goes through the two lists of pending sound actions and drops every action of the given game object (or of all objects) that is not in the list of exceptions, after telling the listeners.

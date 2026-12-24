@@ -1,4 +1,6 @@
 // STATUS: 98.1% only stack slots differ: timer stamps, entity list, MonitorStream spills (orig packs one slot fewer); build-path "lt" marker uses its own stamp inside setTime()
+// NAME: Island_RunActionsAndSolve (physics job, not animation)
+// DOES: [Physics] Worker job that starts the solving step for one group of touching objects: runs its actions, decides whether the group should be split, then solves it at once when it is small or cuts it into jobs for several threads.
 // FLAGS: /O2 /Gy /EHsc
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

@@ -1,4 +1,4 @@
-// STATUS: 66.8% only the registers of count and arr (ebx/ebp) are swapped
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Pair { int a; int b; };
@@ -27,18 +27,37 @@ struct Obj {
 int Obj::Obj_SetTargetOrFreeList(int target, int key) {
     int res = 1;
     if (!m_bc) {
-        Pair p; if (key) { g_table->LookupPairByKey(&p, key, m_id); if (target != p.a) { int a = m_list.FindPayloadById(p.a); int b = m_list.FindPayloadById(target); res = Iter_ProcessListEntries(a, b, key); } } else res = 2;
-    }
-    else { if (key == 0) {
+        Pair p;
+        if (key) {
+            g_table->LookupPairByKey(&p, key, m_id);
+            if (target != p.a) {
+                int a = m_list.FindPayloadById(p.a);
+                int b = m_list.FindPayloadById(target);
+                res = Iter_ProcessListEntries(a, b, key);
+            }
+        } else {
+            res = 2;
+        }
+    } else if (key == 0) {
         unsigned int count = m_cnt;
         if (count) {
             int* arr = (int*)AK_Malloc(g_pool, count * sizeof(int));
-            if (arr) { int* dst = arr; for (Node* n = m_head; n != 0; n = n->next) *dst++ = n->id; for (unsigned int i = 0; i < count; ++i) Scene_ApplyStateChange(target, arr[i]); AK_Free(g_pool, arr); } else res = 2;
+            if (arr) {
+                unsigned int k = 0;
+                for (Node* n = m_head; n != 0; n = n->next)
+                    arr[k++] = n->id;
+                for (unsigned int i = 0; i < count; ++i)
+                    Scene_ApplyStateChange(target, arr[i]);
+                AK_Free(g_pool, arr);
+            } else {
+                res = 2;
+            }
         } else {
             g_table->RemoveFromHashList(m_id, 0);
         }
     } else {
         Scene_ApplyStateChange(target, key);
-    } }
+    }
     return res;
 }
+// DOES: [Audio] Sets the active state or switch value of a sound object: for one game object when a key is given, otherwise for every registered game object, or clears the stored values when none is registered.
