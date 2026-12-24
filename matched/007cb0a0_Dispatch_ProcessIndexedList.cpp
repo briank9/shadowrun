@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws all full-screen effects of one list of the game settings.
+// NAME: FullScreenEffect_DrawList
 struct Layer;
 struct HandleEntry { Layer* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

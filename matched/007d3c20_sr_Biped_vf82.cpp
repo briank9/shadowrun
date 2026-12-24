@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Starts to harden the skin of a character or to make it normal again, with an effect.
+// NAME: sr::Biped::SetHardening
 #include <math.h>
 #pragma intrinsic(fabs)
 extern const float g_eps;   // 0xf1b174

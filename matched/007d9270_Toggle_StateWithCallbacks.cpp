@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Starts or ends holding on to a wall with the gecko tech; closes the glider first.
+// NAME: sr::Biped::SetWallClimbing
 struct Range {
     int pad;
     int first;

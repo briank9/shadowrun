@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows or hides the HUD of the player.
+// NAME: sr::humanPlayer::SetHudVisible
 struct Obj {
   virtual void v0();
   virtual void v1();

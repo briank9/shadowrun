@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets a text of the object; the text is shared with the caller and not copied.
+// NAME: sr::Biped::SetText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_heap;

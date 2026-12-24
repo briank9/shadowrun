@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether the second session, probably the party, has a player on the other team.
+// NAME: sr::humanPlayer::HasOpponentInParty
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

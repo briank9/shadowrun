@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds a light source and its light to the map and the light manager.
+// NAME: sr::srSectorMap::AddLight
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

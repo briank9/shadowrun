@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees a list of texts.
+// NAME: TextArray_Free_007c0410
 struct Ref { char* string; };
 struct Allocator {};
 struct Tag { Tag() {} };

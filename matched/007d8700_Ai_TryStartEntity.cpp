@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Lets the character cast a magic at a target.
+// NAME: sr::Biped::CastMagic
 struct Clock { char pad_0[0x30]; double now; };
 extern Clock* g_clock;                       // 0x126deec
 

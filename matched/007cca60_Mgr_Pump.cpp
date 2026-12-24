@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Runs one step of drawing the picture.
+// NAME: RenderPass_Run_007cca60
 // FUNCTION: 007cca60
 struct Obj;
 struct G1 {

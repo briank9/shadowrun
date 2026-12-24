@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the angle between two rotations.
+// NAME: Quat_AngleTo
 #include <math.h>
 
 extern const float g_zero;

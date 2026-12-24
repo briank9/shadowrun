@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the look of a character for the shaders: sparks, darkening after death and smoke.
+// NAME: sr::Biped::SetShaderValues
 #include <math.h>
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct Ctx {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the value of the Teleport magic that is sent with the position of the character, or 0.
+// NAME: sr::Biped::GetTeleportValue
 struct Object { char pad[0xf0]; int value; };
 struct Handle { Object* get(); };
 struct Node { char pad[16]; Handle handle; };

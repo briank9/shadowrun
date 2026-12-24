@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Takes a magic away from the character.
+// NAME: sr::Biped::RemoveMagic
 struct Obj {
     struct Methods {
         void *pad[7];

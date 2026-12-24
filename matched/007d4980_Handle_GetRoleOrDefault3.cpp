@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Returns the quick slot in which the player has a given tech, or 3 for none.
+// NAME: sr::Biped::GetQuickSlotOfTech
 struct Obj {
   int Ext(int a0);
 };

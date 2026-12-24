@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Enters the safe state, which carries out loads that need a quiet moment.
+// NAME: AppState_LoadSafeState
 struct LogObj {
   char pad_0[9];
   char f9;

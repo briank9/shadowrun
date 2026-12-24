@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Heals a character, up to its full health.
+// NAME: sr::Biped::Heal
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 

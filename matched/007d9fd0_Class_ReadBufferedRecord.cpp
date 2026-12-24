@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Gives the character a magic: loads it by its number and binds it.
+// NAME: sr::Biped::AddMagic
 struct Node;
 struct iterator { Node* _Ptr; };
 struct Lookup { void* m_map; iterator m_it; iterator m_end; };

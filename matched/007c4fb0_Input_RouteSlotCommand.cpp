@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Puts the entry chosen in the selection wheel into a quick slot, or empties the slot.
+// NAME: sr::humanPlayer::AssignWheelToQuickSlot
 struct Panel {
   int GetPageId();
   int GetTarget();

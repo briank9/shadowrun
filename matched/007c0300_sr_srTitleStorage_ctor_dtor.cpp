@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Creates the object that fetches the settings file from Games for Windows LIVE.
+// NAME: sr::srTitleStorage::srTitleStorage
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks Games for Windows LIVE for data of the user, used for the achievements.
+// NAME: Hive_SendTransactionRequest
 void Net_Lock();
 void Net_Unlock();
 int NetUserId_Create(int, int);

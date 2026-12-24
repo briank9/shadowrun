@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Ends the hold of a lasting magic on essence; the held part comes back little by little.
+// NAME: sr::Biped::ReleaseEssenceHold
 namespace sr {
 struct Obj {
   char pad[0x66c];

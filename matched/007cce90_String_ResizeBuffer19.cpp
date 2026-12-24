@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a list of 19 bytes, all zero.
+// NAME: ByteArray_InitZero19
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

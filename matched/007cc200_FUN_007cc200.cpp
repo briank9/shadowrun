@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Runs one step of drawing the picture.
+// NAME: RenderPass_Run_007cc200
 // virtual Call4/Call76 are thiscall members (ecx = object, args pushed); G2 has 76 dummy slots before Call76
 // FUNCTION: 007cc200
 struct G1 {

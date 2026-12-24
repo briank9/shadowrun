@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the full-screen effect that is active at the moment, except in two of the game states.
+// NAME: FullScreenEffect_DrawCurrent
 struct Entry { int reserved; int id; };
 struct Source { Entry* Get(); };
 struct Type;

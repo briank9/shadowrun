@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the full-screen effect that blurs with seven samples.
+// NAME: FullScreenEffect_DrawSevenTapBlur
 // Obj_ArmListNode: resolves the list-node handle at +0x3b8; when stale, re-resolves it through Connect and arms
 // a 0x3c timeout callback, then runs the blend-segment update.
 extern "C" void _ReadWriteBarrier();

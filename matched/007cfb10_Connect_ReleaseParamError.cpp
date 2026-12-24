@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Background job that loads a level and frees its order.
+// NAME: LevelLoadJob_Run
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

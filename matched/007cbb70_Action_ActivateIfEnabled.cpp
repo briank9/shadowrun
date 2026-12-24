@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Drawing step 19: draws the full-screen effects of its list when it is switched on.
+// NAME: RenderPass_DrawEffectList19
 struct Action;
 struct Sched {
     virtual void s0();

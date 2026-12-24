@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Probably: draws the model that belongs to the whole map, the sky, unmoved and unturned.
+// NAME: sr::srSectorMap::DrawSky
 struct Player;
 struct Rec;
 struct __declspec(align(16)) Pkt {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Per-frame update of the sparks on a character and the colour of their glow.
+// NAME: sr::Biped::UpdateSparks
 struct Pair {
     int a, b;
     bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

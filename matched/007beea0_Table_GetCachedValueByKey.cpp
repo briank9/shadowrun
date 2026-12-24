@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [Map] Returns the model that belongs to the whole map, probably the sky; loads it by the id in the mission or game type when it is missing.
+// NAME: sr::srSectorMap::GetSkyModel
 // Table_GetCachedValueByKey
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

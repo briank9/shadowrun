@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells all entries in a table of tech or magic of the character to stop.
+// NAME: sr::Biped::StopAllAbilities
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

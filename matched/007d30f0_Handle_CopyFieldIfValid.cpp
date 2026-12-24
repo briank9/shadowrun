@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Gives the sparks on the body their full strength.
+// NAME: sr::Biped::StartSparks
 struct Obj {
   char pad_0[0x7c0];
   float f;

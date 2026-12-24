@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns how much essence the character has.
+// NAME: sr::Biped::GetEssence
 extern int __stdcall Query(void*, void*, float*);
 
 struct FloatValue {

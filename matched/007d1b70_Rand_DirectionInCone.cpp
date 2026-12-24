@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns a random direction within a cone.
 #include <math.h>
 
 extern const float g_one;

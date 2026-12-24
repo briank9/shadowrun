@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Runs loading and the match for one frame: network, objects and clock; reports this machine as ready, starts the match and goes on to the end of it.
+// NAME: LoadingState_Update
 struct LogObj {
   char pad_0[9];
   char f9;

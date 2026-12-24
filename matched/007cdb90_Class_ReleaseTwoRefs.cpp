@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees two texts.
+// NAME: TextPair_Release_007cdb90
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

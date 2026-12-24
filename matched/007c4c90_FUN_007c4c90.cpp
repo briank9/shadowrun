@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Tells whether an object still exists and has a certain mark.
+// NAME: Handle_HasFlag_007c4c90
 struct Obj {
     char pad_0[0x1b8];
     unsigned char flag;

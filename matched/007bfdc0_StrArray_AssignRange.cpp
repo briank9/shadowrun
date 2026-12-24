@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink Avg_ws; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of texts over the entries of another list.
+// NAME: TextArray_CopyRange
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

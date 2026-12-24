@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the buy screen of the player, or nothing.
+// NAME: sr::humanPlayer::GetBuyPanel
 struct Object { void* Find(int); };
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];

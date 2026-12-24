@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns the HUD panel with the markers in the world, or nothing.
+// NAME: sr::humanPlayer::GetNavPointPanel
 struct Lookup { void* Get(); };
 struct Object { char reserved[0x74]; Lookup lookup; };
 struct HandleEntry { Object* object; unsigned tag; };

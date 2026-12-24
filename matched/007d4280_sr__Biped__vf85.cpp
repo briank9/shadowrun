@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the full essence of the character.
+// NAME: sr::Biped::GetMaxEssence
 struct Obj {
   char pad_0[0x65c];
   int f;

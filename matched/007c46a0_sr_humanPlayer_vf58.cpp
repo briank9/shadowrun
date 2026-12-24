@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches the camera to the view from outside, unless the view is fixed; at once or with a transition.
+// NAME: sr::humanPlayer::SwitchToOutsideView
 struct Obj2 {
   char pad_0[0x1a4];
   int v1a4;     // +0x1a4

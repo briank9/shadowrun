@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server to give the character a tech, when it does not have it and has the essence.
+// NAME: sr::Biped::RequestAddTech
 // Connect_ValidateParamAndRespond (0x7d5c10): sister of 007d5ec0; if the key is not in the map and the team of the
 // key is set, loads the team's resource (ErrorLog), resolves its object and sends (key,1,extra) when the
 // object's obfuscated value fits the virtual float limit.

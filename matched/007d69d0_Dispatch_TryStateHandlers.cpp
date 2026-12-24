@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Lets magic, such as Teleport and Resurrection, or an item of the character take a hit or action before the character itself does.
+// NAME: sr::Biped::OfferActionToAbilities
 struct Node;
 struct iterator { Node* _Ptr; };
 struct Lookup { void* m_map; iterator m_it; iterator m_end; };

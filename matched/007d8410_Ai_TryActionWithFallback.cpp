@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Uses a tech of the character; while the character is smoke this only ends the smoke.
+// NAME: sr::Biped::UseTech
 struct GlobalTime { char pad_0[0x30]; double t30; };
 extern GlobalTime* g_126deec;
 extern int g_1959ce4;

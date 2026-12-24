@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Puts the player with its camera and its ear for sounds at a given place and direction; used by cut scenes.
+// NAME: sr::humanPlayer::SetPose
 #include <math.h>
 struct Vec3 {
   float x, y, z;

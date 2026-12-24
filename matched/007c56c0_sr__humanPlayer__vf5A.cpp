@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Tells whether the buy screen is open and at which page.
+// NAME: sr::humanPlayer::IsBuyScreenOpen
 struct C { char pad_0[0xc]; bool f; char pad_d[0xe4 - 0xd]; int v; };
 struct Obj {
   C* GetComp(int id);

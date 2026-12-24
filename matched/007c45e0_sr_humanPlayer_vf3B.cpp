@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Tells whether the player looks through the eyes of the character.
+// NAME: sr::humanPlayer::IsFirstPerson
 struct Obj {
   char pad_0[0xd0];
   bool f;

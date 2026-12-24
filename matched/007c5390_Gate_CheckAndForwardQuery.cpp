@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x007c5390
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Input] Gives a mouse movement to the HUD; tells whether the HUD used it.
+// NAME: sr::humanPlayer::MouseToHud
 
 struct HandleEntry {
     void* obj;

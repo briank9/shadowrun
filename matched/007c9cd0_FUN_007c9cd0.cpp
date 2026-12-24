@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Runs one step of drawing the picture.
+// NAME: RenderPass_Run_007c9cd0
 struct Obj_007c9cd0 {
     virtual void s0();
     virtual void s1();

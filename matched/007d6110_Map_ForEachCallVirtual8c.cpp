@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Calls the same function (slot 23) of all entries in a table of tech or magic of the character.
+// NAME: sr::Biped::ForEachAbility
 // ported from sister 007d6040 (same Owner registry walk, vcall +0x8c instead of +0xa8)
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

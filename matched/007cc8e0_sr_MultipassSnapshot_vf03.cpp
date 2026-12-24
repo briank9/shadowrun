@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the recorded steps of a frame.
+// NAME: sr::MultipassSnapshot::Execute
 bool Net_IsSessionActive();
 struct List { bool FindActiveByKey(int key); };
 extern List* g_List;

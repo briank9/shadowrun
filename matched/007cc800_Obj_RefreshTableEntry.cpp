@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws one of the full-screen effects of the game settings; loads it when needed.
+// NAME: FullScreenEffect_DrawConfigured
 // Obj_RefreshTableEntry: resolves this object's handle through the handle table; when stale, re-resolves it
 // through Connect (RefreshHandle164) and marks state 0xe, then runs the blend-segment update.
 extern "C" void _ReadWriteBarrier();

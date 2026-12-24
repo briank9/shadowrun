@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Tells whether the second kind of view from outside is on.
+// NAME: sr::humanPlayer::IsSecondOutsideView
 struct Obj {
   char pad_0[0xd1];
   bool f;

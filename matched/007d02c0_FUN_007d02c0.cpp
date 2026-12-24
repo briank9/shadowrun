@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Asks the application whether something is so in its current state.
+// NAME: AppState_Query_007d02c0
 struct S {
     virtual void vf0();
     virtual void vf1();

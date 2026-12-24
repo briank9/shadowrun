@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server to take a magic away from the character.
+// NAME: sr::Biped::RequestRemoveMagic
 struct Node;
 struct Lookup {
   void* map;

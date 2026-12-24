@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Repeats the drawing commands for pictures that are drawn in several parts or views.
+// NAME: sr::MultipassSnapshot::PrepareViews
 inline float Clamp(float v) { return v < 0.0f ? 0.0f : v > 1.0f ? 1.0f : v; }
 struct Vec4 {
   float x, y, z, w;

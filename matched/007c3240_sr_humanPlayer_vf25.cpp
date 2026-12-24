@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Turns the view of the player by a given amount.
+// NAME: sr::humanPlayer::RotateView
 struct __declspec(align(16)) Matrix { float m[4][3]; };
 
 namespace sr {

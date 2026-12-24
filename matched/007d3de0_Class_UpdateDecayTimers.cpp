@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Lets the hardened skin of a character change toward its goal and fade.
+// NAME: sr::Biped::UpdateHardening
 struct Target {
     char pad0[0x488];
     int effect;

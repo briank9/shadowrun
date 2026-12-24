@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Gives a movement of a stick to the HUD, unless a menu blocks it; tells whether the HUD used it.
+// NAME: sr::humanPlayer::StickToHud
 struct Obj {
   bool BroadcastAnyTrue(float a, float b, bool c);   // 0x78e6a0
 };

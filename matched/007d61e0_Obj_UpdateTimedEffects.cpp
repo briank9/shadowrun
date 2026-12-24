@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Per-frame update of the essence of a character: it comes back over time, except for what lasting magic holds.
+// NAME: sr::Biped::UpdateEssence
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 

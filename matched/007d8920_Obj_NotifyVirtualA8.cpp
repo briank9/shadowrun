@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Stops the grapple (tech 17) of the character.
+// NAME: sr::Biped::StopGrapple
 struct Target {
     struct VTable {
         void* pad[42];

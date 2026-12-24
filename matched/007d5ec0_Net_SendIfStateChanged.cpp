@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server to give the character a magic it does not have.
+// NAME: sr::Biped::RequestAddMagic
 struct Node;
 struct iterator {
   Node* _Ptr;

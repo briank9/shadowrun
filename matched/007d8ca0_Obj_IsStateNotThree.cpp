@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether the character has a tech and it is in one of the quick slots.
+// NAME: sr::Biped::HasTechInQuickSlot
 struct Object;
 struct Handle { Object* get(); };
 struct Node { char pad[16]; Handle handle; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches the free debug camera between its two remembered positions.
+// NAME: sr::FlyGhost::SwapView
 // sr::FlyGhost::vf04 - toggles a flag and swaps two 6-float blocks (+0x14 / +0x34)
 struct Vec3 {
   float x, y, z;

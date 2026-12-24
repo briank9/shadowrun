@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether the grapple (tech 17) of the character is in use.
+// NAME: sr::Biped::IsGrappling
 struct State { char pad[0x2c]; bool flag; };
 struct Slot { State* Get(); };
 struct Node { char pad[0x10]; Slot slot; };

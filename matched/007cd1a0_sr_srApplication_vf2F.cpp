@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Asks for the next game state as soon as the wanted one is reached.
+// NAME: sr::srApplication::OnStateReached
 extern int g_arg0x1942de0;
 
 struct SrApp {

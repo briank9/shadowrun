@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Binds a new character to the human player: camera, controls and HUD.
+// NAME: sr::humanPlayer::BindCharacter
 // Only low 64-bit stores are used. Avoid requiring a 16-byte aligned stack.
 typedef union __declspec(intrin_type) __m128i {
     unsigned __int64 words[2];

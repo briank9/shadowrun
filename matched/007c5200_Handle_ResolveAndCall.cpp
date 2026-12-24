@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Gives a number key to the HUD; tells whether the HUD used it.
+// NAME: sr::humanPlayer::NumberKeyToHud
 struct Obj {
   bool Ext(int a0);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows the HUD panel number 0x12, unless the selection wheel is open.
+// NAME: sr::humanPlayer::ShowPanel12
 // FUNCTION: 007c5740
 struct Recipient {
     virtual void s00();

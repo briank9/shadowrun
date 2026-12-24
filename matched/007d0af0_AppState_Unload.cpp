@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Leaves the safe state.
+// NAME: AppState_UnloadSafeState
 // AppState_Unload: logging-macro site with a lazily created static log channel, then a timer update.
 struct LogObj {
   char pad_0[9];

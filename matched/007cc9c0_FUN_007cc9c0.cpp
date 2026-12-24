@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Runs one step of drawing the picture.
+// NAME: RenderPass_Run_007cc9c0
 struct Self;
 struct Eng {
     virtual void v0();

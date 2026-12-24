@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Holds back essence for a lasting magic under a given number.
+// NAME: sr::Biped::AddEssenceHoldWithId
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

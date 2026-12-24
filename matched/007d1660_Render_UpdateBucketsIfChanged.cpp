@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Plays a sound when the health of the own character crosses one of five limits.
+// NAME: sr::Biped::UpdateHealthSound
 // Thiscall: ratio = vf210()/vf214(); for each of 5 thresholds crossed since the last ratio (+0x980),
 // post the threshold's audio event on this object; then remember the ratio.
 struct Audio {

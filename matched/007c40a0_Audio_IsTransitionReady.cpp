@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether the match has a player on the other team.
+// NAME: sr::humanPlayer::HasOpponentInGame
 void Audio_Lock();
 void Audio_Unlock();
 

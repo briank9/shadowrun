@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Lets go of the character of the player and frees what depended on it.
+// NAME: sr::humanPlayer::UnbindCharacter
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys the map object of a level with its sectors, decals, tracers and lights.
+// NAME: sr::srSectorMap::~srSectorMap
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

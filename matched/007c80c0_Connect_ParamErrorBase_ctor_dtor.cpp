@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates the HUD of the player, the one the game type asks for.
+// NAME: sr::humanPlayer::CreateHud
 // Connect::ParamErrorBase::ctor_dtor (0x7c80c0): when active, looks up this object's id; if new, creates the linked object
 // (ErrorLog local), registers it and clears the 10 doubles + 50 ints state block.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

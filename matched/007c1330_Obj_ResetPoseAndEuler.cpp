@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Puts the free debug camera behind the object it follows, or back to its start.
+// NAME: sr::FlyGhost::ResetView
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

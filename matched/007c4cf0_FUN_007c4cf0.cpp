@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Tells whether the selection wheel is open and which entry is chosen in it.
+// NAME: sr::humanPlayer::GetWheelSelection
 struct Item {
   bool IsValid();                // 0x90e060
   bool IsZeroB0();               // 0x90e1f0

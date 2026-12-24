@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fetches the file "titlefile0.dat" with settings from Games for Windows LIVE, or takes the one in the game folder; after a failure tries again in an hour.
+// NAME: sr::srTitleStorage::Update
 #include <string.h>
 #pragma function(memset)
 int __stdcall Ordinal_5262(unsigned user);

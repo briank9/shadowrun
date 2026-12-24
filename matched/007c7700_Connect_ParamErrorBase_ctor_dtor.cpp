@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Loads the camera manager of the player from the game data.
+// NAME: sr::humanPlayer::LoadCameraManager
 #include <intrin.h>
 void __stdcall _eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();

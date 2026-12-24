@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether the character is gliding.
+// NAME: sr::Biped::IsGliding
 struct State { char pad[0x2c]; bool flag; };
 struct Slot { State* Get(); };
 struct Node { char pad[0x10]; Slot slot; };

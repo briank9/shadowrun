@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the state of a magic of the character, or 5 when it does not have it.
+// NAME: sr::Biped::GetMagicState
 struct Actor {
     int GetInteractionState();
 };

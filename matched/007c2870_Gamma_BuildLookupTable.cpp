@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the gamma, the brightness curve, of the screen.
+// NAME: Renderer_SetGamma
 #include <math.h>
 typedef unsigned short WORD;
 struct D3DGAMMARAMP { WORD red[256]; WORD green[256]; WORD blue[256]; };

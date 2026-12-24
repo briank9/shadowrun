@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the full-screen effect that blurs with four samples.
+// NAME: FullScreenEffect_DrawFourTapBlur
 // Lookup_RefreshCachedEntry: resolves the handle at +0x3a4 through the handle table; when stale, re-resolves it
 // through Connect (RefreshHandle194), sets mode 0x39 and the four-tap kernel filter, then runs the blend update.
 struct HandleRec { int pad0; int value; };

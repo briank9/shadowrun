@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Passes a value on to the HUD panel number 5.
+// NAME: sr::humanPlayer::SetPanel5Value
 struct C { void Ext(int a); };
 struct Obj {
   C* GetComp(int id);

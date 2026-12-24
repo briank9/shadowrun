@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Prepares the player to watch: view from outside, no HUD markers, ear for sounds at the camera.
+// NAME: sr::humanPlayer::StartSpectating
 #include <emmintrin.h>
 #include <string.h>
 #pragma intrinsic(memset)

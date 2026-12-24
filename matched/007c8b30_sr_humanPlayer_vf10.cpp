@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Loads the player from a saved game.
+// NAME: sr::humanPlayer::LoadGame
 // humanPlayer::LoadGame reads the animation state, biped binding and optional resource.
 namespace std {
 class exception {

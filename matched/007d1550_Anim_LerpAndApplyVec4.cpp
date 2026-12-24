@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Blends the colour of a character with that of its hardened skin.
+// NAME: sr::Biped::ApplyHardeningColor
 struct __declspec(align(16)) Vec4 {
   float x, y, z, w;
 };

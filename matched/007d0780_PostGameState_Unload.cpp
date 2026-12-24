@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Leaves the time after a match: resets players and votes.
+// NAME: PostGameState_Unload
 struct LogObj {
   char pad_0[9];
   char f9;

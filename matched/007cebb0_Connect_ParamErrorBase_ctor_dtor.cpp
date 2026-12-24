@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_(ji->cls) identity join on the Serial_CreateObjectFromClass arg)
+// DOES: [Loading] Background job that loads one file of level objects and creates the objects in it.
+// NAME: LevelObjectsJob_Run
 // Job: build a name from the job type, load the job's object with an ErrorLog local (see 004f8330),
 // hand every cache-walk entry to the manager (vf 0x14c), resolve its resource, attach it, release the job.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Saves the player in a saved game: name of the character, view, camera position and effect.
+// NAME: sr::humanPlayer::SaveGame
 // sr::humanPlayer::vf0F: serialises a few fields to the stream param_2 (virtual Write at slot 7): an id from the
 // object behind handle +0x11c (virtual slot 8), a byte and a Vec3 of the target behind handle +0x2e4, then an
 // 8-byte pair from the resolved player's +0x458 block when its tree is under the global root.

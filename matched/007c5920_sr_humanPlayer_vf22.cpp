@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Puts the player on a team and shows a message about the change to the players.
+// NAME: sr::humanPlayer::SetTeam
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] The character loses a magic, which also leaves the quick slots of the player.
+// NAME: sr::Biped::LoseMagic
 // FILLER: the two arms of the (int)m > 0 test hold only _ReadWriteBarrier(); they add no code and give m its register.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

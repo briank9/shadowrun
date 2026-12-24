@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Resets the values of a character for magic: 20 essence, no hardened skin, no sparks.
+// NAME: sr::Biped::ResetMagicValues
 extern "C" void __stdcall Ordinal_5021(int a, int b, unsigned v);
 
 template <class T> inline unsigned Bits(T v) { return *(unsigned*)&v; }

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Per-frame update of what a character can do: essence, hardened skin, sparks, health that comes back or runs out, fading in after the start.
+// NAME: sr::Biped::UpdateAbilities
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Passes a value on to all sectors of the map.
+// NAME: sr::srSectorMap::ForwardToSectors
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
   virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();

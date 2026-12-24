@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Destroys a character: lets go of its tech and magic, its lists and everything it carries.
+// NAME: sr::Biped::~Biped
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_heap;                              // 0x11e86d8

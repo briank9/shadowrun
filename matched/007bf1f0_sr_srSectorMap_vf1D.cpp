@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Draws or updates the map for one frame: sectors, beams and tracers, and the sky.
+// NAME: sr::srSectorMap::UpdateFrame
 // sr::srSectorMap::vf1D: clear global rect, base vf1D, own vf51, resolved handle object's vf29, two notify calls.
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Takes all tech and magic, all held essence and the flashlight away from the character.
+// NAME: sr::Biped::ReleaseAbilities
 struct Range {
     int pad;
     int first;

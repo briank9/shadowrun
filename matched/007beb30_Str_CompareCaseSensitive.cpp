@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Compares the names of two entries without regard to upper and lower case, to sort a list.
+// NAME: NamedEntry_CompareNamesNoCase
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

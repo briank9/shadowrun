@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Calls out to the team: shows a marker and sends the team a notice about the place near the player.
+// NAME: sr::humanPlayer::CallOutPlace
 // NOTE: J_ (x ? x : x) in vf48 is a no-code knob for the register of the copied lookup pointer.
 struct Vec3 {
   float x, y, z;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Bots] Creates the standard settings for bots, with the four rating ranges for easy to insane bots.
+// NAME: BotSettings_InitDefaults
 // FILLER: the volatile fields and the one _ReadWriteBarrier() only fix the order of the stores; they add no code.
 // FUNCTION: 007c0210
 extern "C" void _ReadWriteBarrier();

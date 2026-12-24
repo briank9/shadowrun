@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Reads the settings file: how hard bots are (easy, medium, hard, insane), their names and the areas characters must not enter.
+// NAME: sr::srTitleStorage::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

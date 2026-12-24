@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether a tech of the character is on.
+// NAME: sr::Biped::IsTechActive
 struct Object { char pad[0x2c]; bool flag; };
 struct Handle { Object* get(); };
 struct Node { char pad[16]; Handle handle; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether the essence of the character is at its limit, and how much is missing.
+// NAME: sr::Biped::IsEssenceFull
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 
 struct Obj { char pad_0[0x65c]; int value; };

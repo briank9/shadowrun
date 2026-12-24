@@ -1,5 +1,7 @@
 // STATUS: MATCH log macros use a function-local `static LogChannel* volatile cache` (was 99.0% with extern global caches: slot displacements 0x18/0x1c/0x20); entry slot still read via *(volatile int*)&slot.v
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Player] Creates a new human player object.
+// NAME: sr::humanPlayer::Create
 // sr::humanPlayer factory: create the player, copy identifiers, log "created player", load it.
 #include <new>
 void* operator new(unsigned int size, int align);                 // 0x46dc70

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the team of the player in the network session, or 2 for none.
+// NAME: sr::humanPlayer::GetSessionTeam
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

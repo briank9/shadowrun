@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether the essence of the character comes back by itself.
+// NAME: sr::Biped::RegeneratesEssence
 struct Obj {
   char pad_0[0x660];
   float f;

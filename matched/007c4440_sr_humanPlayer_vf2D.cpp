@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Cleans up when the player lost its character: camera, controls and HUD.
+// NAME: sr::humanPlayer::OnCharacterLost
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

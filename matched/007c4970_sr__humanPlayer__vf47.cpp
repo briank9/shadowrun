@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Lets the marker for the attention of the team show its state 2.
+// NAME: sr::humanPlayer::SetCalloutMarker2
 struct Obj;
 struct Y { void Set(int a); };
 struct X { Y* Find(int id); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Destroys the free debug camera with its controller bindings.
+// NAME: sr::FlyGhost::~FlyGhost
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*) throw();
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;

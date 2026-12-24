@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a level: its packages, also those of the language, the world, the lighting and the object files.
+// NAME: Level_Load
 // Loader::LoadLevel: loads the level resources (plain and localized), creates the scene, queues one job per object.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

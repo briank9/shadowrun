@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Gives the character the colour that belongs to its hardened skin.
+// NAME: sr::Biped::RefreshHardeningColor
 struct Target {
     char pad[0x4b0];
     float x, y, z, w;   // +0x4b0

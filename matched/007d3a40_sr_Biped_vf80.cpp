@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns a factor like that for hardened skin, but for a second value that fades by itself.
+// NAME: sr::Biped::GetSecondHardeningFactor
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

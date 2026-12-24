@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Gives a button to the HUD; tells whether the HUD used it.
+// NAME: sr::humanPlayer::ButtonToHud
 struct Obj { bool send(int, float, float, int); };
 struct Entry { Obj* obj; unsigned tag; };
 extern Entry g_table[];

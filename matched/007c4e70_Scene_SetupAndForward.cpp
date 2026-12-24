@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Uses the magic, tech or item that is chosen in the selection wheel.
+// NAME: sr::humanPlayer::UseWheelSelection
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

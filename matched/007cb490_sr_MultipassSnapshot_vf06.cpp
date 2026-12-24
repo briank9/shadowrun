@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Collects the settings for the effects over the finished picture; effects that are switched off get neutral values.
+// NAME: sr::MultipassSnapshot::CollectPostEffects
 extern const float g_zero;                  // 0xf1b18c
 extern const float g_one;                   // 0xf1b190
 struct Vec3 {

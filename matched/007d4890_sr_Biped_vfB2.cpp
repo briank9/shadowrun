@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Gives back the essence that was set aside for a tech.
+// NAME: sr::Biped::ReturnEssenceFromTech
 // sr::Biped::vfB2: subtracts `amount` from an obfuscated (XOR-masked or securely stored) counter at +0x940.
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);

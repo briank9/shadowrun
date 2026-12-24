@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the three collision bodies of the map as soon as the physics world exists.
+// NAME: sr::srSectorMap::CreateCollision
 namespace Adept {
 struct SectorMap {
     int pad;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Opens or closes the selection wheel, when the game type allows it.
+// NAME: sr::humanPlayer::SetWheelOpen
 // Obj_UpdateAllowFlag: clear the allow flag when any check fails, store it at +0x67c, then notify the owner object
 // resolved through the global handle table.
 struct Target {

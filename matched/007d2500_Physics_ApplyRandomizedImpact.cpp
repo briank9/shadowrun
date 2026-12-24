@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Lets a spark jump between two parts of the body.
+// NAME: sr::Biped::SparkBetweenBodyParts
 struct Pair38 { int a; int b; };
 struct PhysTarget {
   char pad_0[0x770];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Opens or closes the glider of the character and counts how often it was used in this jump.
+// NAME: sr::Biped::SetGliding
 struct Range {
     int pad;
     int first;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates the free debug camera with its controller buttons and sticks.
+// NAME: sr::FlyGhost::FlyGhost
 // The binding constructors are inlined into sr::FlyGhost (see its destructor at 007c10e0).
 namespace DirectX {
 struct DeviceAxisBinding {

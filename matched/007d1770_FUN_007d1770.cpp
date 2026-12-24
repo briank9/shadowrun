@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Sets the health of an object, stored scrambled against cheating.
+// NAME: Vitality_Set_007d1770
 // FUNCTION: 007d1770
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);

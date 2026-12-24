@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E13)
+// DOES: [Core] Finds the first entry of a sorted tree that is not below a given number.
+// NAME: Tree_LowerBound_007d1ab0
 // std::_Tree::_Lbound: walk from the root, remember the last node whose key is not less than k.
 typedef int Key;
 struct Node {

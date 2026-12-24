@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a teleport that came over the network: sets its value and moves from the present place to the new one.
+// NAME: sr::Biped::ApplyRemoteTeleport
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
 
 struct Target {

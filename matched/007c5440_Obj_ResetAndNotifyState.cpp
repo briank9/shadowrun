@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Probably: starts the vibration of the controller asked for in this frame, or stops it; none with mouse and keyboard or when switched off in the profile.
+// NAME: sr::humanPlayer::UpdateRumble
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

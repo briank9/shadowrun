@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Tells whether an achievement is unlocked.
+// NAME: sr::humanPlayer::HasAchievement
 struct Inner {
     unsigned char Ordinal5020(int p);
 };

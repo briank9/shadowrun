@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Leaves the menus: waits for running loads and frees what the menus used.
+// NAME: App_UnloadShellState
 // App_UnloadShellState: logging-macro site with a lazily created static log channel, then a wait loop.
 struct LogObj {
   char pad_0[9];

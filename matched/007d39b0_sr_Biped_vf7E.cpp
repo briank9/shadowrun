@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns the factor, probably for damage, that depends on how far the skin is hardened.
+// NAME: sr::Biped::GetHardeningFactor
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

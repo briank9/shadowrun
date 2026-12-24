@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Weapons] Returns a value of the smartlink of the character while the weapon is ready, or the normal one.
+// NAME: sr::Biped::GetSmartlinkValueA
 struct Item {
     bool __thiscall isReady();
     bool __thiscall isFlag426();

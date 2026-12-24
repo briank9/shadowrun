@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether the character has enough essence for a given cost.
+// NAME: sr::Biped::HasEssence
 extern void __stdcall Ordinal_5020(unsigned, unsigned, unsigned*);
 union FloatBits { unsigned u; float f; };
 struct StoredFloat {

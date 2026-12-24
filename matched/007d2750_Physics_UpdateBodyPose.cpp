@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Lets a spark jump from the body to the ground or a wall nearby.
+// NAME: sr::Biped::SparkToSurroundings
 #include <math.h>
 struct Rng;
 extern Rng* g_rng;

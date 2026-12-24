@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Gives a character essence, up to its limit.
+// NAME: sr::Biped::AddEssence
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 

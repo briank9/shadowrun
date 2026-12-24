@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Adds a piece of a beam or tracer to those the map draws.
+// NAME: sr::srSectorMap::AddSegment
 struct Object {
     void Report(int, int, int, int, int, int, int, float);
 };

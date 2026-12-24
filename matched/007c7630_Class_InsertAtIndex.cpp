@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Notes the number of a HUD marker in one of the twenty places of the player.
+// NAME: sr::humanPlayer::SetMarkerNumber
 struct Table { int lookup(int); };
 struct Owner {
     char pad[0x560];

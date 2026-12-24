@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Switches a tech of the character off.
+// NAME: sr::Biped::SwitchTechOff
 struct Handler {
     virtual void vf00();
     virtual void vf01();

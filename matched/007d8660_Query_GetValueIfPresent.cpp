@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns how far a magic of the character has recharged.
+// NAME: sr::Biped::GetMagicRecharge
 struct Property {
     float GetProgressFraction();
 };

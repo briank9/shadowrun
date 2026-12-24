@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads the map of a level: decals, tracers and the ids of its three collision files.
+// NAME: sr::srSectorMap::Load
 extern int DAT_01957a18;
 struct Stream {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();

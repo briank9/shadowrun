@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server to take a tech away from the character.
+// NAME: sr::Biped::RequestRemoveTech
 struct Node;
 struct Lookup {
   void* map;

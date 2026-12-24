@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an empty map object for a level.
+// NAME: sr::srSectorMap::srSectorMap
 namespace Adept {
 struct SectorMap {
     SectorMap(int a);                   // 0x4cf010

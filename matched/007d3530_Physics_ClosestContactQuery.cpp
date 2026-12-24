@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Finds the nearest contact of the character along a path; nothing for the dead.
+// NAME: sr::Biped::FindClosestContact
 struct Vec3 { float x, y, z; Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
 struct Body { char pad[0xb4]; Vec3 pos; };
 struct BodyHandle { Body* Handle_ResolveObject(); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Lets go of the model that belongs to the whole map, probably the sky.
+// NAME: sr::srSectorMap::ReleaseSkyModel
 struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };

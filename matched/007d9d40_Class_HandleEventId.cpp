@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] The character loses a tech, which also leaves the quick slots of the player.
+// NAME: sr::Biped::LoseTech
 // NOTE: the volatile read and KEEP_USE only steer the register choice, they emit no code
 struct VObj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();

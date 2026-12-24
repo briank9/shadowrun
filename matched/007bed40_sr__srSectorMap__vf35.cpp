@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Takes a light source and its light out of the map and the light manager.
+// NAME: sr::srSectorMap::RemoveLight
 struct Obj { char pad_0[0x10]; int f10; };
 struct P { char pad_0[0x34]; unsigned h; };
 struct S { void A(P* p); void B(Obj* o); };

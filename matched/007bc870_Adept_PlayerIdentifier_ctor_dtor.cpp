@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Creates a character with its starting values.
+// NAME: sr::Biped::Biped
 // The vtable installed at 0x7bc8ad and the five embedded callbacks belong to sr::Biped.
 extern const float g_zero, g_one;
 struct Vec3 {

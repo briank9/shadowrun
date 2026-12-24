@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the recorded drawing steps of a frame.
+// NAME: sr::MultipassSnapshot::~MultipassSnapshot
 // sr::MultipassSnapshot destructor: frees two body-owned buffers, then the members (EH states 9..0), then the
 // PixelStorm::PixelStormSnapshot base destructor (0x6ee520).
 extern void* DAT_011e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Gives the character a tech: loads it by its number and binds it.
+// NAME: sr::Biped::AddTech
 struct Node;
 struct iterator {
   Node* _Ptr;

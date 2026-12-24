@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Calls out to the team: shows another marker and sends the team a notice about the area the player is in.
+// NAME: sr::humanPlayer::CallOutArea
 struct Vec3 {
   float x, y, z;
   Vec3() {}

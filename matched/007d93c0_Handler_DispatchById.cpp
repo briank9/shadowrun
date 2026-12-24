@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Takes a tech away from the character; ends gliding or holding on to a wall first.
+// NAME: sr::Biped::RemoveTech
 // NOTE: the __declspec(noalias) on equal_range and find is a guess; it emits no code and only fixes stack slot reuse.
 struct Node;
 struct It {

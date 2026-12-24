@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches the camera back to the view through the eyes of the character within a given time.
+// NAME: sr::humanPlayer::SwitchToFirstPersonIn
 struct Anim {
     char pad[0xd0];
     bool paused;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Updates who controls the character; in some matches also puts the camera at the place the character reports.
+// NAME: sr::humanPlayer::UpdateCharacterControl
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b41d60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Frees the two texts of an entry.
+// NAME: TextPair_Destroy_007cd170
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Tells whether the character can use a given magic now.
+// NAME: sr::Biped::CanUseMagic
 struct Value { int Ready(); };
 struct Node {
   char pad[16];

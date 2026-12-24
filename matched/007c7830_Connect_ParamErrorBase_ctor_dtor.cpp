@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Loads the controls manager of the player from the game data and applies the settings of the profile.
+// NAME: sr::humanPlayer::LoadControlsManager
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;
 

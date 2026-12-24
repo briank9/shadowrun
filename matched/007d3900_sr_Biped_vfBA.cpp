@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 008dc5d0)
+// DOES: [Combat] Sets the health of a character.
+// NAME: sr::Biped::SetVitality
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 

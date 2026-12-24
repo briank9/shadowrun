@@ -1,4 +1,6 @@
 // STATUS: MATCH - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings)
+// DOES: [Camera] Switches the camera to the second kind of view from outside.
+// NAME: sr::humanPlayer::SwitchToSecondOutsideView
 struct Obj2 {
   char pad_0[0x1a4];
   int v1a4;     // +0x1a4

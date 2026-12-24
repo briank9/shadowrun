@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Loads the baked lighting of the current mission.
+// NAME: Mission_LoadLighting
 struct Point { int x, y; };
 extern Point g_default;
 extern int g_flag;

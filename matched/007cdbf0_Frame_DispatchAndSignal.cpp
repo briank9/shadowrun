@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a frame for all views while in the menus or loading.
+// NAME: ShellState_DrawFrame
 // Includes the return at 0x7ce03c (1101 bytes).
 extern "C" {
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Runs the menus for one frame: logos and movies, lobby, state shown to friends, at most 60 frames per second.
+// NAME: ShellState_Update
 // Application frame tick. The final player status updates copy temporary user identifiers.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);

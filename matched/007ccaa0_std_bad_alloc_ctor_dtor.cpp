@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates the list of drawing steps for a frame.
+// NAME: sr::MultipassSnapshot::MultipassSnapshot
 // MultipassSnapshot constructor. See the corresponding destructor at 007cc000.
 #include <new>
 extern void *g_newHeap, *g_heap;

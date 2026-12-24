@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Changes the state of the map object after telling every sector which map it belongs to.
+// NAME: sr::srSectorMap::SetState
 namespace sr { struct srSectorMap; }
 struct Obj { void Mask(sr::srSectorMap* m); };
 struct HandleEntry { Obj* obj; unsigned tag; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Opens the buy screen.
+// NAME: sr::humanPlayer::OpenBuyScreen
 namespace sr {
 struct humanPlayer;
 struct Service {

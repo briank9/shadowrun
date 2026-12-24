@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Picks a random part of the body near another one, as the end of a spark.
+// NAME: sr::Biped::PickSparkBodyPart
 #include <math.h>
 
 struct Vec3 {

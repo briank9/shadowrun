@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Adds an object to a list of the player; used by tech and magic.
+// NAME: sr::humanPlayer::AddTrackedObject
 // Adept::Cinema::vf10: push_back the object's id (0 for null) onto the VS2005 std::list at +0x18.
 struct Node { Node* _Next; Node* _Prev; int _Myval; };
 struct List {

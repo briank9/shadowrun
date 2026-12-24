@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Clears the beams and tracers of the map.
+// NAME: sr::srSectorMap::ClearSegments
 struct Obj {
   void Ext();
 };

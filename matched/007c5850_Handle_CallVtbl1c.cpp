@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Lets the HUD of the player shut down.
+// NAME: sr::humanPlayer::ReleaseHud
 struct Obj {
   virtual void v0();
   virtual void v1();

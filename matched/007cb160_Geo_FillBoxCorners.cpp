@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Fills the eight sample offsets of a filter around a point.
+// NAME: Filter_FillBoxOffsets
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

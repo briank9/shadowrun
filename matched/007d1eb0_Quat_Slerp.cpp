@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Blends between two rotations.
 #include <math.h>
 
 extern const float g_zero;

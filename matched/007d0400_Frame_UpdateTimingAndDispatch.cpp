@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Runs the time after a match for one frame and returns to the menus when it is over.
+// NAME: PostGameState_Update
 struct LogObj {
   char pad_0[9];
   char f9;

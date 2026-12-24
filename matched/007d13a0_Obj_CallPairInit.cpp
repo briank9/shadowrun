@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Makes a character and what it carries transparent while it is smoke.
+// NAME: sr::Biped::UpdateSmokeTransparency
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 
 #define V1(n) virtual void f##n();

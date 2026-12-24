@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the most essence the character can have, without the share that its tech takes.
+// NAME: sr::Biped::GetEssenceLimit
 // sr::Biped::vfB7: resolve the owner handle at +0x1c and return (float)(owner->+0x65c - elapsed), where elapsed is
 // read through a stdcall query (when +0x944 is set) or is the xor of +0x940 and +0x954.
 struct Obj {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<int,T> operator[] from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the entry for a number in a sorted tree and adds it when it is missing.
+// NAME: Tree_FindOrAdd_007d95e0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

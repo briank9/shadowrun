@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws one full-screen effect from its material.
+// NAME: FullScreenEffect_Draw
 struct Rec { int f0; int f4; int f8; int fc; unsigned char f10; };
 struct Ent { char pad_0[0x44]; int f44; };
 struct Sub { Ent* Lookup(); };            // 0x5103e0

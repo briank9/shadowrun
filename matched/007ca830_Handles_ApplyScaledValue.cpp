@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Blends all active overlay animations of the picture settings, each by its share.
+// NAME: OverlayAnimations_Apply
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

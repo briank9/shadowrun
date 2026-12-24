@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Scrambles a stored value with a new key, so that it is hard to find in memory.
+// NAME: ScrambledValue_SetKey_007d4a60
 extern int __stdcall Query(int, int, float*);
 union Word { float f; unsigned u; };
 inline unsigned Merge(unsigned a, unsigned b)

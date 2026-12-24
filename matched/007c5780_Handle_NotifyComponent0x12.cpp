@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Hides the HUD panel number 0x12.
+// NAME: sr::humanPlayer::HidePanel12
 struct C {
   virtual void v0();
   virtual void v1();

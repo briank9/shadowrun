@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns how fast the essence of the character comes back.
+// NAME: sr::Biped::GetEssenceRate
 struct Obj {
   char pad_0[0x660];
   float f;

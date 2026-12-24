@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Probably: notes a shake of the view; for each axis only the strongest one of the frame counts.
+// NAME: sr::humanPlayer::AddViewShake_007c3670
 #include <math.h>
 extern const float g_eps;   // 0xf1b174
 

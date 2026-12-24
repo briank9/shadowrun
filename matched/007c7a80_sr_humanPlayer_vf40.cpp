@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Per-frame update of a human player: effects and colours of the area, view from inside or outside, sound for the health.
+// NAME: sr::humanPlayer::Update
 #define V2(n) virtual void n##0(); virtual void n##1();
 #define V4(n) V2(n##a) V2(n##b)
 #define V8(n) V4(n##a) V4(n##b)

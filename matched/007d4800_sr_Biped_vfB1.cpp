@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Sets aside essence for a tech that is always on.
+// NAME: sr::Biped::TakeEssenceForTech
 // sr::Biped::vfB1: adds `amount` to an obfuscated (XOR-masked or securely stored) counter at +0x940.
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);

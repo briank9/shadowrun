@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Closes the buy screen.
+// NAME: sr::humanPlayer::CloseBuyScreen
 struct C {
   virtual void v0();
   virtual void v1();

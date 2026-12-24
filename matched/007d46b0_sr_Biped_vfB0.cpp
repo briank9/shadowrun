@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: _ReadWriteBarrier emits no code, it only keeps the load of the value next to the load of the handle
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Magic] Uses up essence of the character; it takes a while until it comes back.
+// NAME: sr::Biped::UseEssence
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 union FU { float f; unsigned u; };

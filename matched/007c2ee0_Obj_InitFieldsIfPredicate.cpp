@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Creates the record of achievements for a local player, when that is allowed.
+// NAME: sr::humanPlayer::CreateAchievements
 struct Game { char pad[28]; unsigned mode; };
 extern Game* g_game;
 struct AllocDesc { int id; };

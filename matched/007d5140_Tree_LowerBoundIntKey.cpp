@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the first entry of a sorted tree that is not below a given number.
+// NAME: Tree_LowerBound_007d5140
 // Tree_LowerBoundInt: VS2005 std::map<int,...>::find (lower_bound, then end() unless the key matches).
 struct Node {
   Node* _Left;                                         // +0x00

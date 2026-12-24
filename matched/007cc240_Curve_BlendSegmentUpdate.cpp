@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a full-screen effect; its strength can follow how fast the camera turns.
+// NAME: FullScreenEffect_DrawWithMotion
 #include <math.h>
 #pragma intrinsic(fabs)
 struct __declspec(align(16)) Vec4 {

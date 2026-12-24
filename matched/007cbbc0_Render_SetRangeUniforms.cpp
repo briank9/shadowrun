@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the values for depth of field and film grain.
+// NAME: PostEffect_SetDepthAndGrain
 #include <math.h>
 
 struct Texture { char pad_0[0x5c]; unsigned short width, height; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the four sample points of a blur filter.
+// NAME: Filter_SetFourTapOffsets
 #include <string.h>
 
 extern int g_filterSize;                         // 0x110127c
