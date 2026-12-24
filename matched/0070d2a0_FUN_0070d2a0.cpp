@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (77/77b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x0070d2a0
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Draws a cleared or plain picture on each of the next two frames when the current view asks for it, then stops.
+// NAME: Render_ClearNextFrames
 struct Global_70d2a0 {
     char pad0[0x18];
     int m_18;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Stores where a piece of the map lies in the light map of the level (four numbers); does nothing when the level has no baked lighting, apart from returning zeros.
+// NAME: sr::srLightManager::SetLightmapPlacement
 struct Vec4 { float x, y, z, w; };
 struct Obj {
   void Query(int a, int b, int c, __int64 d, Vec4* out);

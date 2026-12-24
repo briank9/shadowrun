@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Removes a light from the level: takes it out of all lists, frees its shadow slot, forgets it when it was the current one, and releases it.
+// NAME: sr::srLightManager::RemoveLight
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_* cs);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Economy] Queues the change that a player gets or loses a spell.
+// NAME: ObjectManager_QueuePlayerMagicChange
 // this->Add(new Item(a, b, c, d)): class operator new (Mem_AllocWithTlsHeap + throw bad_alloc), out-of-line ctor.
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

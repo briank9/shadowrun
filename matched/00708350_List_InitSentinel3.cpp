@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Sets up an empty sorted tree with its end marker.
+// NAME: Tree24_Init_00708350
 struct Node {
   Node* f0;
   Node* f4;

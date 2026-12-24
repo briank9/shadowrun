@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Opens the resource package "game" on first use and waits until it is ready, before the menu or a match is loaded.
+// NAME: GamePackage_Open
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

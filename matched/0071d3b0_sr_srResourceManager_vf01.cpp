@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Builds the full path of a resource file from the root folder and the file name.
+// NAME: sr::srResourceManager::GetPath
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

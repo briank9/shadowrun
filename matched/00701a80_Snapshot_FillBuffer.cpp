@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Collects the lighting for one object: the baked ambient light at its place and a list of the lights that reach it.
+// NAME: sr::srLightManager::CollectObjectLights
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

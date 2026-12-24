@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Changes the group number of an object and sends the change to the other players when needed.
+// NAME: sr::ObjectManager::SetEntityGroupId
 // sr::ObjectManager::vf23: if (IsOn()) { if (IsSpecial(obj)) QueueApply(new ObjectGroupIDChange(obj, b)); else obj->F(b); }
 // operator new is an out-of-line cdecl call (0x71e4a0).
 struct GameObj { void F(int b); };

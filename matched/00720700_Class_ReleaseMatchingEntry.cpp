@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Magic] Takes a removed Strangle crystal off the list that limits how many a team may have.
+// NAME: StrangleLimit_Remove
 #define _SECURE_SCL 0
 #include <vector>
 struct Target { int pad[0x314 / 4]; unsigned h; };

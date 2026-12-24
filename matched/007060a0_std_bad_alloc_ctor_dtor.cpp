@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Starts a walk through the drawable parts of the sector map.
+// NAME: SectorMap_NewPartIterator
 // new Iter(&owner->list): iterator {list*, node*} whose ctor calls Begin (0x480c70); node zeroed by a member struct ctor.
 namespace std {
 class exception {

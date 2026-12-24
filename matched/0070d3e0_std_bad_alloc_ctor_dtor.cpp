@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches the free debug camera of a player view on or off; when switched on it follows the character of the first player.
+// NAME: PlayerView_ToggleFreeCamera
 namespace std {
 class exception {
 public:

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Plays the opening movie in the language of the game.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_StringHeap;

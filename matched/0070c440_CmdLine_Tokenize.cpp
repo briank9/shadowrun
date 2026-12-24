@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Splits the command line of the game into at most 100 words; text in quotes stays together.
 typedef unsigned int size_t;
 extern "C" __declspec(dllimport) size_t __cdecl strnlen(const char* s, size_t n);
 extern "C" __declspec(dllimport) void* __cdecl malloc(size_t n);

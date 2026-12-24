@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game Mode] Queues the reset of the world, for example before a new round.
+// NAME: ObjectManager_QueueWorldReset
 // std::bad_alloc::ctor_dtor (really a member of the world-state owner): if the world is active (global flag),
 // QueueApply(new sr::WorldResetChange(1)); class operator new throws std::bad_alloc on failure.
 namespace std {

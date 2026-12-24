@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the server that a character uses a spell on a target.
+// NAME: Net_SendUseMagicOnTarget
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

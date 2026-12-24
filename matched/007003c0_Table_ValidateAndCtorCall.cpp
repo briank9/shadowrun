@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Passes six values on to the baked lighting data of the level, if there is any, to create an entry there.
+// NAME: sr::srLightManager::AddLightingEntry
 struct Rect6 { int a, b, c, d, e, f; };
 struct Obj {
   void Ext(int, int, int, int, int, int);

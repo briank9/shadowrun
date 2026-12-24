@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Works out the baked ambient light at a point from the light probe data of the level; without such data it returns default lighting and an empty position.
+// NAME: sr::srLightManager::EvaluateProbe
 struct Vec3 { float x, y, z; };
 struct Quat { float x, y, z, w; };
 struct Xform {

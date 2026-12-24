@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies an array of 108-byte light probe records (3 colours with 9 values each).
+// NAME: ShProbeArray_CopyFrom
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

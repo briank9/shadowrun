@@ -1,6 +1,8 @@
 // FUNCTION: 0x007100f0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Debug] Writes "Loaded Game" to the on-screen message list.
+// NAME: sr::srApplication::OnGameLoaded
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_heap;                                          // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x00466680

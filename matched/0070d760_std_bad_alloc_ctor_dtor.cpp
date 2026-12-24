@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Input] Creates the controller button bindings of the menus for all four players: both sticks, the direction pad and all buttons; held directions repeat.
+// NAME: sr::srApplication::InitGamepadBindings
 #include <new>
 
 extern void* g_inputHeap; // 0127968c

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds a light to the level: prepares it, puts it into the lists for its kind, gives certain lights one of two extra shadow slots, attaches it to the map and looks up its baked shadow masks.
+// NAME: sr::srLightManager::AddLight
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

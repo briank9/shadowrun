@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr108; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Menus] Creates an array of lobby player rows as a copy of another one.
+// NAME: LobbyPlayerArray_CopyConstruct
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

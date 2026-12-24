@@ -1,4 +1,6 @@
 // STATUS: MATCH (tools/match/ltcg.py; MapSlotToIndex defined noinline in file so LTCG keeps g_players in edx across the call)
+// DOES: [App] After the shared frame step: while the loading or join screen is open, switches on the player slots that are not taken by a character; otherwise all of them.
+// NAME: sr::srApplication::UpdatePlayerSlots
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };
 struct Unit {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

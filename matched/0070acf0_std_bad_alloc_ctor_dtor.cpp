@@ -1,5 +1,7 @@
 // STATUS: MATCH (generic Array::Resize copies through T** pn = &next; T*& nx = *pn; Array<LightRecord> gets a full specialization with the plain next[i] loop; this per-type mix fixed the SIB order and the slot layout)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] Constructor of the light manager: room for 1500 light records, limits for each kind of light, no baked lighting.
+// NAME: sr::srLightManager::srLightManager
 // srLightManager constructor. The inlined allocation failure paths account
 // for the table name. The return at 0070bc31 makes this 3906 bytes (3888 in big.tsv).
 #include <new>

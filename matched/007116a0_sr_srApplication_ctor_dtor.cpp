@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Destroys the game application: ends the game type and frees resource packages, local users and texts.
+// NAME: sr::srApplication::~srApplication
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 
 struct CRITICAL_SECTION_ { int d[6]; };

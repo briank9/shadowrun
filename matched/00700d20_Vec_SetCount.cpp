@@ -1,4 +1,6 @@
 // STATUS: MATCH (ResizeKeep body wrapped in if (n != capacity) instead of early return)
+// DOES: [Core] Sets the number of entries of a list of 4-byte values and grows its memory when needed.
+// NAME: DwordList_SetCount_00700d20
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

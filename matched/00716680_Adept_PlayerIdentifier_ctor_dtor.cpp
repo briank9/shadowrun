@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Scoreboard] Adds players of the network match who are still missing on the lists of the two teams.
+// NAME: Scoreboard_AddMissingPlayers
 // Populate both team rosters with session users missing from the current lists.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;

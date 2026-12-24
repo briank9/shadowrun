@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server handles the use of a spell or tech item, on a target or at a place, and starts it.
+// NAME: NetHandle_UseMagicOrTech
 namespace Netlib {
 struct Bitstream {
     int pad_0;

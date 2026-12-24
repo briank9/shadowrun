@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Enters the name and the id of a light into a light map page, so that the light finds its baked shadow mask there.
+// NAME: sr::srLightManager::SetLightName
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

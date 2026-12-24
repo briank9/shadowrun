@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Closes the menu and plays a full-screen movie.
+// NAME: Movie_PlayFullScreen
 struct Mode { int value; };
 void SetMode(Mode);
 void Reset(int);

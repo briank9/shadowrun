@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 72-byte records (two sets of eight values and two more).
+// NAME: Array72_CopyFrom_00705050
 // FUNCTION: 0x00705050
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

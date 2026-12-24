@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks whether the graphics device was lost, for example after switching to another program, and resets it as soon as that is possible.
+// NAME: RenderDevice_RecoverAfterLoss
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);

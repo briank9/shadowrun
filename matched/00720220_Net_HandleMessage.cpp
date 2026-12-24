@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server to take over the ammunition of a weapon that the character already carries.
+// NAME: Net_RequestAmmoFromWeapon
 struct Object {
     char pad[4];
     unsigned short id;

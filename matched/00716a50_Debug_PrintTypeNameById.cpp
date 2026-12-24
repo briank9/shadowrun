@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns the name of a surface material by its number, for example cement, sand or player_troll.
+// NAME: Material_GetNameById
 struct WString {
     wchar_t* p;
     WString& operator=(const wchar_t*);  // 0x467860

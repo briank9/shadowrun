@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Removes all game classes and managers when the game shuts down.
+// NAME: Game_UnregisterAllClasses
 extern int g_refCount;                        // 0x01942e44
 extern void* g_heap;                          // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x00466680

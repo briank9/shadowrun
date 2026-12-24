@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs the network step of the world: lets clients join and sends or applies world changes.
+// NAME: sr::ObjectManager::NetworkUpdate
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

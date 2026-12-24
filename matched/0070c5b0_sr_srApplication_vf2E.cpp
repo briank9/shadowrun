@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs the shared end-of-match or level change step of the application only while its state at +0xd8 differs from the one at +0xd4.
+// NAME: sr::srApplication::vf2E_IfStateChanged
 namespace Adept {
 struct Application {
     char pad_0[0xd4];

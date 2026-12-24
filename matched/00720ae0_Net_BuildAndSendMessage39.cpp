@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server handles a request for falling damage: it hurts the character and tells the other players.
+// NAME: NetHandle_RequestFallingDamage
 namespace Netlib {
 struct Bitstream {
     virtual ~Bitstream();

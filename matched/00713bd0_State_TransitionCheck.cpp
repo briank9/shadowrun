@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Refreshes the list of found matches in the private match menus when the search or the list of game packages is ready.
+// NAME: GameBrowser_RefreshIfReady
 struct Key { bool CompareNotEqual(const void* k); };
 struct Loader {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the object that the light manager holds at +0xf8, or nothing when it is gone.
+// NAME: sr::srLightManager::GetHeldObject
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

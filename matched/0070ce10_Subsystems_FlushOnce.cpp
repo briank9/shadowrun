@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Before the graphics device is reset: releases everything that lives in video memory, once.
+// NAME: RenderDevice_ReleaseForReset
 struct Optional { void Flush(); };
 struct Device {
     virtual void v0();

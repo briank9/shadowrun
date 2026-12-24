@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Drops the baked lighting of the level: stops waiting textures and releases the lighting data and all light map textures.
+// NAME: sr::srLightManager::ReleaseBakedLighting
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

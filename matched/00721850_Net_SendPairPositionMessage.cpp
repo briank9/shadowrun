@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Asks the server to give money to another player.
+// NAME: Net_SendGiftMoney
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

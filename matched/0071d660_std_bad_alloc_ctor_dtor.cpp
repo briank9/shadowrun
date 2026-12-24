@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Creates the resource manager of the game and adds the package "game" in the folder "resources".
+// NAME: sr::srResourceManager::srResourceManager
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct AllocDesc { int x; };

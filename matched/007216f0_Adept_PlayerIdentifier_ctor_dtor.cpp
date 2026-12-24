@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Handles the message that gives a player another ammunition clip for a weapon.
+// NAME: NetHandle_AddAmmoClip
 namespace Adept {
 struct Hd {
   unsigned a; unsigned b;

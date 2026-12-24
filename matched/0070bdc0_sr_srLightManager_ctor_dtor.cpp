@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Destructor of the light manager: removes all lights and frees all lists and locks.
+// NAME: sr::srLightManager::~srLightManager
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }

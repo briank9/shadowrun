@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Shuts the game application down: stops the running network sessions and services, unloads the sound banks and frees the controller button bindings of the menus for all four players.
+// NAME: sr::srApplication::Shutdown
 void Net_LockEnter();                   // 0x631550
 void Network_CheckLockHoldTime();       // 0x631560, also releases the lock
 struct NetLockGuard {

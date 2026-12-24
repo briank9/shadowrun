@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 161/161 bytes)
 // FUNCTION: 0x00708090
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Lights] Copies an array of 108-byte light probe records, unless it is the same array.
+// NAME: ShProbeArray_Assign
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

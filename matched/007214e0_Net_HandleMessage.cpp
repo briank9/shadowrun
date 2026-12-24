@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Asks the server to buy ammunition for a weapon that the player carries.
+// NAME: Net_SendPurchaseAmmoMessage
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

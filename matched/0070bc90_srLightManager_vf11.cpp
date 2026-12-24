@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Passes a call on to another function of the light manager with a second value of zero.
+// NAME: sr::srLightManager::ForwardWithZero
 // srLightManager::vf11: calls virtual slot 18 (0x48) with (a, 0)
 struct srLightManager {
   virtual void s0();

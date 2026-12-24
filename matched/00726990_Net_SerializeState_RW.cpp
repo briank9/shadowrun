@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server handles a character that throws something and queues the throw.
+// NAME: NetHandle_BipedThrowProjectile
 struct Bitstream {
   int pad_0;
   int mode;                            // +4

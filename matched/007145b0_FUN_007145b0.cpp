@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Menus] Creates an empty player row of the lobby list.
+// NAME: LobbyPlayer_Construct
 extern char g_ref_8_0;
 struct S {
     int f_0;

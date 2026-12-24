@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 0072a8b0 with 12-byte Vec3 elements
 // FLAGS: /O2 /Gy
+// DOES: [Math] Fills an array of 3D vectors with a copy of a given list.
+// NAME: Vec3Array_AssignRange_00700fa0
 // FUNCTION: 00700fa0
 struct AllocDesc { int x; };
 extern AllocDesc k_desc_1942e50;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] The server handles the purchase of ammunition: checks the money, takes it and gives the ammunition.
+// NAME: NetHandle_PurchaseAmmo
 namespace Adept {
 struct Hd {
   unsigned a; unsigned b;

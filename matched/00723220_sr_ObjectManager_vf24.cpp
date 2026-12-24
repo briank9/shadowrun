@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Switches all objects over when the server of a match changes to or from this machine.
+// NAME: sr::ObjectManager::OnAuthorityChanged
 struct LogObj {
   char pad_0[9];
   char f9;

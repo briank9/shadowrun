@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether an object is of a kind whose changes are sent to the other players.
+// NAME: Entity_IsNetworkSynced
 struct Type {
     int reserved[2];
     unsigned value;

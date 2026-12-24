@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Lights] Creates an empty light map page entry: no names, no lights, all values zero.
+// NAME: LightmapPage_Construct
 struct S {
     int f_0;
     int f_4;

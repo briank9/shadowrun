@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the server that a character throws something, with the direction of the throw.
+// NAME: Net_SendThrowProjectile
 namespace Netlib {
 struct Bitstream {
     virtual ~Bitstream();

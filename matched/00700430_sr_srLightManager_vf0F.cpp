@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Draws or lists the objects that belong to the lights: goes through the lights that have such an object and are marked for it, and passes the call on to the object.
+// NAME: sr::srLightManager::VisitLightObjects
 struct Obj;
 struct Ctx;
 struct Item {

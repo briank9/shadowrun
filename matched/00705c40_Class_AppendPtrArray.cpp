@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds a light to the list of lights that have one of the two extra shadow slots.
+// NAME: sr::srLightManager::AddSlotLight
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

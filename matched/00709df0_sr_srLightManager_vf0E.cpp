@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Goes through the lights with a shadow map and passes each light with its shadow map on to the next step.
+// NAME: sr::srLightManager::VisitShadowLights
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

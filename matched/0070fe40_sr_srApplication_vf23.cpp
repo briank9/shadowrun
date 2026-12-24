@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game] Passes a value on to one of the three difficulty settings of the application, chosen by kind.
+// NAME: sr::srApplication::ForwardToDifficulty
 // sr::srApplication::vf23: picks one of three handles (*param_3 == 0 / 1 / other), resolves it through the global
 // handle table (8-byte entries read through a volatile pointer, copied into a volatile local, 64-bit tag compare)
 // and forwards param_2 to the object virtual slot 14.

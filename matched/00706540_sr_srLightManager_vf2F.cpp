@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Sets the second baked light texture of one light map page.
+// NAME: sr::srLightManager::SetMaskTexture
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc2;                        // 0x01279914
 extern void* g_heap;                                  // 0x011e86d8

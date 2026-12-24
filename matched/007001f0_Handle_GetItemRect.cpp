@@ -1,4 +1,6 @@
 // STATUS: MATCH (whole body in __forceinline GetRect(Self* ps,...) binding Self& s = *ps - pointer->reference form flips the SIB order)
+// DOES: [Lights] Returns the four numbers (offset and scale, or a colour) stored for one light map page of the level; 0, 0, 1, 1 when there is none.
+// NAME: sr::srLightManager::GetPageVector
 struct Rect4 { float x, y, z, w; };
 struct Item { char pad_0[0x20]; Rect4 r; char pad_30[0x10]; };
 struct Obj {

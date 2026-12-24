@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Passes a mouse click that arrived in a menu on to the controls of the player (left, right or middle button).
+// NAME: Input_ForwardMouseClick
 void Lock_Enter();               // 0x631550
 void Lock_Leave();               // 0x631560
 struct ScopedLock {

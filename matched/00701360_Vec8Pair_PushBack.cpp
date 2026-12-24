@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds one light with its strength to the list of lights that shine on an object.
+// NAME: LightSnapshot_AddLight
 // Custom game Array<{int,float}> at +0 with its count at +0xf0: grow by one, then append.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc_1279914;                 // 0x01279914

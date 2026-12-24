@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Moves a local player to the next team in the lobby, back to the first after the last.
+// NAME: Lobby_SwitchToNextTeam
 void __cdecl Net_LockEnter();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();   // 0x631560
 

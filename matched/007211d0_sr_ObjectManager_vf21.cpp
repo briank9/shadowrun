@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Throws away all waiting world changes and world updates.
+// NAME: sr::ObjectManager::DropPendingUpdates
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;
 void List_ReleaseEntriesLocked(void* p);

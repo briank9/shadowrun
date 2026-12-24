@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Fills the lobby texts: level, game type, variant and the list of players.
+// NAME: Lobby_BuildMatchInfo
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

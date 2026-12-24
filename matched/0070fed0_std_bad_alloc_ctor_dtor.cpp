@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [File] Computes a 16-bit check number over a part of a file, so that players with different game files can be told apart.
+// NAME: File_ComputeCrc16
 #include <new>
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

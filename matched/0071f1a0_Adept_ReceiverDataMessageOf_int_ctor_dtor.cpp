@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sends a short message with the number 2 to an object; used when a player gets a new character.
+// NAME: Receiver_SendMessage2
 // FUNCTION: 0071f1a0
 extern char ReceiverDataMessageTmp_vftable[];
 

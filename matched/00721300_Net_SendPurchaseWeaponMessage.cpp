@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Asks the server to buy a weapon for the player.
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

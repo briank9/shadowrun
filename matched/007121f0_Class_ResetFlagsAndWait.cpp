@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Cleans up when the loading screen ends: clears two flags of the game type and hides the mouse pointer.
+// NAME: Menu_OnLoadingEnded
 struct FlagObj {
   char pad_0[0x38c];
   char f38c;

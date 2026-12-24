@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the server which spell, tech item or grenade a player put on a button.
+// NAME: Net_SendAdjustBinding
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

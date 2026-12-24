@@ -1,5 +1,7 @@
 // STATUS: MATCH (100.0%, was 56.0%) removed spurious __declspec(align(8)) on CacheIter
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Deletes the tracked objects that must vanish after a round and empties the lists that limit objects per team.
+// NAME: sr::ObjectManager::ClearTrackedDynamicEntities
 #define _SECURE_SCL 0
 #include <vector>
 

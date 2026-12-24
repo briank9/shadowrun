@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server sends all waiting changes of the world to the players.
+// NAME: Net_SendWorldStateChanges
 namespace Netlib {
 struct Bitstream {
     virtual ~Bitstream();

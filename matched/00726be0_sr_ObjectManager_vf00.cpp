@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Adds a new object to the world, sends it to the other players when needed and tells the sound and menu parts.
+// NAME: sr::ObjectManager::AddEntity
 // sr::ObjectManager::vf00 (sister of 00726fc0 vf01): registers an added object; queues an EntityAddedChange
 // when the manager is on and the object is special, notifies the sink, then calls the base add.
 struct Tree { bool IsAncestorOf(void* t); };          // 0x488ca0

@@ -1,4 +1,5 @@
 // STATUS: MATCH join on the Set arg (p->Set(frame, J_(arg))) + direct Log_FormatMessage calls with field reads in both branches
+// DOES: [Network] Builds an update of the world with the state of all objects and a checksum.
 // World_CreateUpdate: builds a world update packet from the entity cache and the talker table, then logs it.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void LogLock();     // 0x471d60

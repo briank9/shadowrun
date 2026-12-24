@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Prepares the world objects for a match in which another machine is the server.
+// NAME: sr::ObjectManager::StartAsClient
 namespace std {
 class exception {
 public:

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the number of a render target by its name.
 struct Ustr { const wchar_t* data; };
 bool Ustr_Compare(const Ustr& s, const wchar_t* other);  // 0x429800
 

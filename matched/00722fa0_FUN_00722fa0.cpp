@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00bc0b60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes one 4-byte value from a list and closes the gap.
+// NAME: DwordVector_EraseAt_00722fa0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

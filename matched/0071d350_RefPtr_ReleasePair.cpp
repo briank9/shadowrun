@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Destroys an entry of the resource search list: releases its two texts.
+// NAME: ResourcePathEntry_Destroy
 // SharedRefPair_Release: destructor of a pair of ref-counted string handles (members destroyed in reverse order).
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

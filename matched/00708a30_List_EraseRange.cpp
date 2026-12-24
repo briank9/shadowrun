@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Lights] Copies the second of two neighbouring 4-byte lists of an object over the first one (+0x138 to +0x130).
+// NAME: ListPair_CopySecondToFirst_00708a30
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

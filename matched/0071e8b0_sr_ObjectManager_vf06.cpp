@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Updates the number of active clients while a network match is running.
+// NAME: sr::ObjectManager::UpdateActiveClientCount
 namespace sr {
 struct State {
     char pad[0x68];

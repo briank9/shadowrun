@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Applies falling damage that the server announced to a character.
+// NAME: NetHandle_FallingDamage
 struct Serializer {
     int field, mode;
     void Read(int&);

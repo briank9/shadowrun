@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Deletes the objects of one kind that must vanish after a round.
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;

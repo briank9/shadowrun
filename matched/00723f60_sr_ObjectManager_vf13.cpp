@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Runs all world objects for one frame, sorted by the order they need.
+// NAME: sr::ObjectManager::ProcessObjects
 #include <new>
 #include <stdlib.h>
 

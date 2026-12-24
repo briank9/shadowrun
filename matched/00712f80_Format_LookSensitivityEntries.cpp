@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a list of the control profiles as text, each with its name, look and sensitivity setting.
+// NAME: ControlProfiles_FormatList
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
 extern "C" __declspec(dllimport) int wcscpy_s(wchar_t* d, unsigned n, const wchar_t* s);
 extern void* g_heap;

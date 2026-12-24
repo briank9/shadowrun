@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the menu screen that belongs to the new state when the front end changes state.
+// NAME: Frontend_OnStateChanged
 struct Tag { int v; };
 inline Tag T4() { Tag t; t.v = 4; return t; }
 void Lock_Enter();

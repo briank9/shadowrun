@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a 4-byte value to the end of a list and returns its index.
+// NAME: DwordList_Add_00705740
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

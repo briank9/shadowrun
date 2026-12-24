@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Shows the result of a vote about a player: a failure message, or a message with the name of the player.
+// NAME: Vote_ShowResult
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
 extern void* DAT_011e86d8;

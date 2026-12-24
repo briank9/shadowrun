@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Registers all game classes and creates the managers of the game at start-up.
+// NAME: Game_RegisterAllClasses
 #include <new>
 
 extern void* g_heapA;

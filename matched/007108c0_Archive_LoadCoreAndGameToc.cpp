@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out the version number that is compared between players from the game version and the two tables of contents core.toc and game.toc.
+// NAME: Version_InitFromTocFiles
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

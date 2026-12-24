@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Changes the display mode: switches between window and full screen and to a new size, resets the graphics device when something changed, and keeps the screen saver away in full screen.
+// NAME: Display_SetMode
 #include <windows.h>
 
 struct CursorClip {

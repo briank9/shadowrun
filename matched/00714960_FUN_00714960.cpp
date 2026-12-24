@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Resizes an array of lobby player rows and keeps the old contents.
+// NAME: LobbyPlayerArray_Resize
 // FUNCTION: 0x00714960
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game Mode] Loads the rules of a game type from the game data after the old ones were told to stop, then applies its settings.
+// NAME: sr::srApplication::LoadGameType
 // sr::srApplication::vf26: with an error-log local, pings the global manager (vf 0x1c); if the resource id is not
 // the null id, opens it as a stream, creates the object of the global class from it, then runs the post-load setup.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

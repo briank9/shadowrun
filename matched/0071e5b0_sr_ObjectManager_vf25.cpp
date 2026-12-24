@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a line to the log when the match time is reset.
+// NAME: sr::ObjectManager::NotifyTimeReset
 struct LogObj {
   char pad_0[9];
   char f9;

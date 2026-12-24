@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Sorts the lights that hit an object by how strongly they shine on it; the ones beyond the allowed number are added to the soft ambient light instead of being drawn one by one.
+// NAME: LightManager_SortObjectLights
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc_1279910;                 // 0x01279910
 extern void* g_heap;                                  // 0x011e86d8

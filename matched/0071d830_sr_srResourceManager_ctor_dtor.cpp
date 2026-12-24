@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Destroys the resource manager of the game and its search list.
+// NAME: sr::srResourceManager::~srResourceManager
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

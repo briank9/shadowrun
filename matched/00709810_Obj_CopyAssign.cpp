@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies the lighting record of one object: 27 ambient colour values, position and turn, its light lists and all other values.
+// NAME: ObjectLightRecord_Assign
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01279914
 extern void* g_heap;                                  // 0x011e86d8

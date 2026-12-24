@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Closes the open resource packages of the game when a level ends or the game shuts down; on request keeps the first ones, which every level needs, and clears the package counters.
+// NAME: sr::srApplication::CloseResourcePackages
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

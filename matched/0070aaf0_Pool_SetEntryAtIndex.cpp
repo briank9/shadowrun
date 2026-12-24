@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Stores the four numbers of one light map page and creates the page when it does not exist yet.
+// NAME: sr::srLightManager::SetPageVector
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

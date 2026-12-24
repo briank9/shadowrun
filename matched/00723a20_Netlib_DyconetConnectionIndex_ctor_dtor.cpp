@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server handles the notice of a client about the world version it has and sends the next update.
+// NAME: NetHandle_NewWorldUpdateVersion
 struct UserIdData {
   char b4;
   char pad_5[0x3f];

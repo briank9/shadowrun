@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Takes one light out of the list of lights of the special class that the light manager keeps at +0x300.
+// NAME: sr::srLightManager::RemoveSpecialLight
 struct ArrObj {
     char pad_0[0x300];
     int count;

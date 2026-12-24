@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Measures the frames per second once a second and sets a warning for five seconds when the number drops by more than the limit.
+// NAME: FrameStats_Update
 struct Clock { char pad_0[0x30]; double now; };
 extern Clock* g_clock;               // 0x126deec
 static int g_frameCount;             // 0x1942e20

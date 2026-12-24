@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns two values from the profile of a local user, or from the network object when that user is not signed in.
+// NAME: User_GetTwoProfileValues
 struct Ent {
     char pad_0[0xbc];
     unsigned char b_bc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Tells a waiting thread that the graphics device was lost and gives it a moment to react.
+// NAME: RenderDevice_SignalLost
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned);
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

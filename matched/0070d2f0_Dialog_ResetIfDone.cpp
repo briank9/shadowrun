@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Ends the full screen movie when it is over or was skipped, and goes back to normal drawing.
+// NAME: Movie_UpdatePlayback
 struct Video {
   bool AdvanceBinkFrame();
   void BinkRelease();

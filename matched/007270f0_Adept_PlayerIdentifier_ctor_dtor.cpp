@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] The server handles buying or giving up a spell or tech item: checks the money, takes it and changes the items of the player.
+// NAME: NetHandle_ClientAdjustInventory
 namespace Adept {
 struct Key {
     unsigned lo, hi;

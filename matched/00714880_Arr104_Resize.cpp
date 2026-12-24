@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Resizes an array of lobby player rows; the old contents are lost.
+// NAME: LobbyPlayerArray_Reset
 // FUNCTION: 00714880
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

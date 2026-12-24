@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server to bring a dead character back to life (resurrection).
+// NAME: Net_RequestResurrection
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

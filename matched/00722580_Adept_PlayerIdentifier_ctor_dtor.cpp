@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Handles the message that a purchase of the player is finished.
+// NAME: NetHandle_PurchaseCompleted
 struct Hd {
     unsigned lo, hi;
     Hd() : lo(0), hi(0x80000000) {}

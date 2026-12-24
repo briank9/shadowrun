@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Frees the class information of the application and its seven debug switches when the game ends.
+// NAME: sr::srApplication::UnregisterClass
 struct Singleton {
     virtual ~Singleton();
 };

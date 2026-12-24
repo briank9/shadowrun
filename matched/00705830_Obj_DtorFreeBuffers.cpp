@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Destroys a light map page entry: frees its list of light names and its other two lists.
+// NAME: LightmapPage_Destroy
 extern void* g_heap;
 extern void __stdcall Free(void*, void*);
 struct Entry {

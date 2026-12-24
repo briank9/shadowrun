@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Destroys the console object of the game: its list of entries, its lock and its name.
+// NAME: Console_Destroy
 // Non-virtual dtor: EH states 0 = base (0x6efc20), 1 = critical section at +0x18, 2 = Array<T> at +0x50;
 // T280 at +0x68 and the WS at +0x338 get no states. WS release: `char* p = s - 4;` local loads s before g_heap.
 extern void* g_heap;                                   // 0x011e86d8

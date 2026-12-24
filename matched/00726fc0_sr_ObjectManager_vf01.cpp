@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes an object from the world and sends this to the other players when needed.
+// NAME: sr::ObjectManager::RemoveEntity
 struct Tree { bool IsAncestorOf(void* t); };          // 0x488ca0
 struct GameObj {
   int pad_0;

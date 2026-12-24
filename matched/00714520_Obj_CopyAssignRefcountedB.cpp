@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies one player row of the lobby list (104 bytes).
+// NAME: LobbyPlayer_Assign
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Grows an array of floating-point numbers so that a given index fits.
+// NAME: FloatArray_Grow_00700bc0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

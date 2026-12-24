@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the server that a character casts a spell at a place, with an optional target.
+// NAME: Net_SendUseMagicAtPosition
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

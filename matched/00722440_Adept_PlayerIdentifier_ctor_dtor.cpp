@@ -1,6 +1,8 @@
 // FUNCTION: 0x00722440
 // FLAGS: /O2 /Oy /Gy /GS /EHsc
 // STATUS: MATCH
+// DOES: [Network] Applies the button setting for a spell, tech item or grenade that was announced for a player.
+// NAME: NetHandle_NotifyAdjustBinding
 
 extern int g_state;
 extern int g_substate;

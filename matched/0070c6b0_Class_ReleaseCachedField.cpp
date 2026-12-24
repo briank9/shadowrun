@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Closes the resource package that this object keeps open, if there is one.
+// NAME: ResourcePackage_Close_0070c6b0
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

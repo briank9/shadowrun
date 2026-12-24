@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the block of light probe lists inside the baked lighting data of the level, or nothing when there is none.
+// NAME: sr::srLightManager::GetProbeLists
 struct S { int d; };
 struct Obj {
   char pad_0[0x50];

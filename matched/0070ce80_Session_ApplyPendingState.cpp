@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Resets the graphics device with the new window size and restores what depends on it; restarts a movie that was playing and stops it when it cannot go on.
+// NAME: RenderDevice_ResetTo
 struct Rect4 { int a, b, c, d; int pad[16]; };
 struct Cfg { int v[14]; };
 struct DefTables { void Init(int a, int b, int c, int d); char pad[0x10]; Rect4* rects; char pad2[0x14]; int cur; };

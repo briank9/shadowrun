@@ -1,6 +1,8 @@
 // STATUS: MATCH (capacity read once by the caller and handed to the inline Resize, so both compares use the register)
 // FUNCTION: 00707560
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Lights] Sets the texture of one light map page.
+// NAME: sr::srLightManager::SetLightmapTexture
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern AllocDesc g_allocDesc2;

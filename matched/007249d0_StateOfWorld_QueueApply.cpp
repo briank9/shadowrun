@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a change of the world, such as a purchase or a death, into the queue of changes to apply.
+// NAME: ObjectManager_QueueWorldChange
 #include <windows.h>
 struct LogObj {
   char pad_0[9];

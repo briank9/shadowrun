@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Applies waiting data to the world objects while this client is allowed to take part in the match.
+// NAME: sr::ObjectManager::ApplyPendingIfReady
 namespace sr {
 void Enter();
 void Leave();

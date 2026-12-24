@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree with its end marker.
+// NAME: Tree24_Init_0070a370
 
 struct SentinelNode {
     SentinelNode* left;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Gives a light its baked shadow mask textures: finds its name in the light map pages of the level and stores the texture and channel for every match.
+// NAME: sr::srLightManager::AssignMaskTextures
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct Obj;

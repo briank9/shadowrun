@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Gives the signed-in local players a new session id for their pending server requests; on demand only those that have none yet.
+// NAME: LocalUsers_SetPendingSessionId
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 
 namespace Netlib {

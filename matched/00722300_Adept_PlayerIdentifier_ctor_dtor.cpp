@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server handles a new button setting of a player and passes it on to everybody.
+// NAME: NetHandle_ClientAdjustBinding
 void Net_Lock();            // 0x631550
 void Net_Unlock();          // 0x631560
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] The server handles a gift: it moves money from one player to another.
+// NAME: NetHandle_ClientGiftPlayer
 namespace Adept {
 struct Key {
     unsigned lo, hi;

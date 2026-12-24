@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts a network session for the signed-in player: picks the kind of match (ranked, private, LAN or other), selects the user account and starts the session.
+// NAME: Session_Start
 struct NetSender {
     virtual void v0();
     virtual bool Ready();

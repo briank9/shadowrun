@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Adds the state of one object, such as a character with its equipment, to an update of the world.
 struct LogObj {
   char pad_0[9];
   char f9;

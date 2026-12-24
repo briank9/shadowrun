@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Goes through every drawable part of the map and all its sectors and enters it into the baked lighting data again.
+// NAME: sr::srLightManager::RegisterMapParts
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

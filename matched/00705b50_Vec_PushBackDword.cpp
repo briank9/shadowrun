@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds a light to the list at +0x2e0 of the light manager, for lights with flag 0x4000.
+// NAME: sr::srLightManager::AddFlaggedLight
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

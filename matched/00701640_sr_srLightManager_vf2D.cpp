@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Clears the name of a light from the light map pages, so that its baked shadow mask is no longer used; for one page or for all.
+// NAME: sr::srLightManager::ClearLightName
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct WString {

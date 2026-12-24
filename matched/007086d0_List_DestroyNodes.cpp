@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies the light probe data of a level: four lists with the cells, points, colour values and transforms of the probes.
+// NAME: LightProbeLists_Assign
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01942e50
 extern void* g_heap;                                  // 0x011e86d8

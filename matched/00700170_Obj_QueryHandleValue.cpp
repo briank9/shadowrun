@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the second baked light texture of one light map page, or nothing when the page does not exist or is not loaded yet.
+// NAME: sr::srLightManager::GetMaskTexture
 struct El { unsigned value; int Get(); };
 struct Obj {
   char pad_0[0x10];

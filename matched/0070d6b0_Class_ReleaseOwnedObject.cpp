@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Tells the listener, runs the own clean-up and closes the resource package that this object keeps open.
+// NAME: ResourcePackage_CloseAndNotify
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server handles a request for a resurrection and lets the spell of that player take effect.
+// NAME: NetHandle_RequestResurrection
 struct Stream {
     void ReadBits(unsigned*, unsigned);
 };

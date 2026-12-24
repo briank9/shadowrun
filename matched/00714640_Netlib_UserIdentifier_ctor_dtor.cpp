@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Scoreboard] Creates a player row for the scoreboard from the id of the player.
+// NAME: ScoreboardPlayer_Construct
 namespace Netlib {
 struct Id {
     unsigned __int64 key;

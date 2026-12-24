@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Chooses the light map texture for one part of a map sector (its own, else the default one of the level, else the one of the renderer) and hands it to the drawing code.
+// NAME: sr::srLightManager::BindLightmap
 struct Resource;
 struct Reference {
     int handle;

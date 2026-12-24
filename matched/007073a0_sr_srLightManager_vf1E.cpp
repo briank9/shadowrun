@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Lights one object just before it is drawn: map parts with baked lighting only get their place in the light map; for all others the nearest lights are chosen, sorted and sent to the graphics card.
+// NAME: sr::srLightManager::ApplyObjectLighting
 struct CRITICAL_SECTION_ { int d[6]; long cnt; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_* cs);

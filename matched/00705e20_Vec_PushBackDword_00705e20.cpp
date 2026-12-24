@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds a light of the special class to its own list in the light manager.
+// NAME: sr::srLightManager::AddSpecialLight
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

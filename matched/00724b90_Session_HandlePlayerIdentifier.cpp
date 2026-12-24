@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Brings a player back into the match: removes the old character, creates a new one and puts it at a start place.
+// NAME: sr::ObjectManager::RespawnPlayer
 struct LogObj {
     char pad[9];
     char f9, fa, fb;

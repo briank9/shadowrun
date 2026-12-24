@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells all machines which spell, tech item or grenade a player put on a button.
+// NAME: Net_BroadcastAdjustBinding
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

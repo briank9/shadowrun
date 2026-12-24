@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Grows the list of light map pages so that a given page exists.
+// NAME: LightmapPageArray_Grow
 // FUNCTION: 0x0070a4b0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Applies the waiting data to its objects, as far as they still exist, and empties the waiting list.
+// NAME: ObjectManager_ApplyPendingData
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 struct S40 { int d; };

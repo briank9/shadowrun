@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Fills the list of teams in the lobby: two fixed entries and one for every team of the game type.
+// NAME: Lobby_BuildTeamChoices
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* d, unsigned n, const wchar_t* s);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

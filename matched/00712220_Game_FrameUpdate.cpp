@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Runs the menus for one frame: starts the menu system on first use and turns the controller buttons of the players into menu input.
+// NAME: sr::srApplication::UpdateMenus
 struct IRef;
 long __stdcall Obj_QueryInterfaceAddRef(IRef**, IRef**);    // 0xba47f8
 extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(const char*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the status line of the lobby: countdown to the start, waiting time and the message about uneven teams.
+// NAME: Lobby_UpdateStatus
 extern "C" __declspec(dllimport) int wcscpy_s(wchar_t*, unsigned, const wchar_t*);
 void CopyStatus(wchar_t*, const wchar_t*);                     // 0x411960
 void FormatState(wchar_t*, const wchar_t*, ...);               // 0x42ec50

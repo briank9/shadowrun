@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the number of a texture slot of a material by its name.
 struct WStr;
 char __cdecl Ustr_Compare(const WStr* name, const wchar_t* value); // 00429800
 

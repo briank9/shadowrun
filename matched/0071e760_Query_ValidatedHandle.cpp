@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0071e720
+// DOES: [Player] Returns the character that a player controls, or nothing when there is none.
+// NAME: Player_GetBiped_0071e760
 extern int g_019579e8;
 int __stdcall List_FindByKeyPair(int key);
 struct Tree {

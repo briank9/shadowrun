@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Creates the object manager with empty lists of players, objects and waiting changes.
+// NAME: sr::ObjectManager::ObjectManager
 #define _SECURE_SCL 0
 #include <vector>
 

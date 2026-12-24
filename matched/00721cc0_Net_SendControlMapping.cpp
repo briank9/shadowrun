@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Asks the server to add or remove a spell or tech item of a player, with the button it belongs to.
+// NAME: Net_SendAdjustInventory
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Sets up the task list of the application and adds the task that draws the debug graphs.
+// NAME: sr::srApplication::CreateTasks
 #include <new>
 extern void* __stdcall Allocate(unsigned, void*);
 extern void* taskHeap;

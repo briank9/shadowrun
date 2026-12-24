@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the server that a character has landed after a fall, so that it can work out the damage.
+// NAME: Net_RequestFallingDamage
 namespace Netlib {
 struct Bitstream {
     virtual ~Bitstream();

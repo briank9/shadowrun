@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 72-byte records (two sets of eight values and two more), unless it is the same array.
+// NAME: Array72_Assign_00707eb0
 // FUNCTION: 0x00707eb0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

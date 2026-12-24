@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Plays the movie with the legal notices in the language of the game at start-up.
 // Pick the legal-notices movie for the current language and play it.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

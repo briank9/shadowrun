@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Reads the start options of the game: -dedicated, and -dscredentials, -dslogin and -dsdelete with the account of a dedicated server.
+// NAME: sr::srApplication::ParseCommandLine
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) void __cdecl free(void*);

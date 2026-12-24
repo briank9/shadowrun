@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The server handles a character that takes the ammunition out of another weapon of the same kind.
+// NAME: NetHandle_SuckAmmo
 struct Bitstream {
   void ReadBits(unsigned* v, int n);   // 0x65d610
   void ReadSigned(int* v, int n);      // 0x65da30

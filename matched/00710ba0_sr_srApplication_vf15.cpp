@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Starts the game application: loads the first sound bank, clears the controller bindings and works out the version number.
+// NAME: sr::srApplication::Startup
 struct AudioMgr { void LoadInitBankFirst(); };
 struct ConnectObj { char pad_0[0x1cc]; AudioMgr* audio; };
 ConnectObj* Connect_EnsureInitAndGet();

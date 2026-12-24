@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Rebuilds the list of found network matches, up to 50, with game type, map and players.
+// NAME: GameBrowser_RebuildList
 extern "C" int __cdecl wcscmp(const wchar_t* a, const wchar_t* b);
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* d, unsigned n, const wchar_t* s);

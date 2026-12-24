@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Allocates memory for a number of 40-byte records and throws "bad allocation" when there is none.
+// NAME: Array40_Allocate_007009f0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

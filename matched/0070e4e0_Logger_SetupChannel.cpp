@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Counts a visit in the profile of the current user, marks the profile for saving and sends waiting messages, when the game returns to the menu or loads a match.
+// NAME: PlayerProfile_CountVisit
 struct LogSlot {
   void* obj;
   int level;

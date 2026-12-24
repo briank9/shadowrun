@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the second baked light texture of one light map page and waits until it is loaded, when the level data has one.
+// NAME: sr::srLightManager::WaitForMaskTexture
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

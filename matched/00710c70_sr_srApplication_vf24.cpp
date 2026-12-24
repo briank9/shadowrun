@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Returns the settings object of the game and loads it from shadowrun.config on first use.
+// NAME: sr::srApplication::GetConfig
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

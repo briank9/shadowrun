@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Queues the change of a player to another team.
+// NAME: sr::ObjectManager::SetPlayerAlignment
 // sr::ObjectManager::vf03: if (IsOn()) (bool accessor gives mov al/test al) QueueApply(new PlayerIdentifier(a, b));
 namespace std {
 class exception {

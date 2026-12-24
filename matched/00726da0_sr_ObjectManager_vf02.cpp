@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Puts an object on a team and sends the change to the other players when needed.
+// NAME: sr::ObjectManager::SetEntityAlignment
 // sr::ObjectManager::vf02: if (IsOn()) { if (IsSpecial(obj)) QueueApply(new EntityAlignmentChange(obj, b)); else obj->vfEC(Handle(b)); }
 struct Handle {
   int value;

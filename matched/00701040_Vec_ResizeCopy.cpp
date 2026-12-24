@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr108; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Lights] Fills an array of 108-byte light probe records (3 colours with 9 values each) with a copy of a given list.
+// NAME: ShProbeArray_AssignRange
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

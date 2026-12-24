@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts a quick match from the main menu and announces the race of the player.
+// NAME: MainMenu_StartQuickMatch
 extern char PCNetwork_RaceIdentifier_vftable;
 extern char g_011b63ea;
 extern char g_0109ac98;

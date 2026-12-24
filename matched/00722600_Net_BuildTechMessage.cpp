@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the server that a character uses a tech item at a place.
+// NAME: Net_SendUseTechAtPosition
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

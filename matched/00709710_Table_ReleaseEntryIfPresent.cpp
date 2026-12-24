@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Replaces the light probe data in the baked lighting of the level, if there is any.
+// NAME: sr::srLightManager::SetProbeLists
 struct Sub { void Ext(int a0); };
 struct Obj {
   char pad_0[0x50];

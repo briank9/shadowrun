@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game] Sets the difficulty for one of three kinds, or for all three, and loads the data of that level (one of six).
+// NAME: sr::srApplication::SetDifficulty
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                                     // 0x11e86d8
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] Loads the baked lighting of a level: the lighting data and, page by page, its two sets of light map textures, which arrive later in the background.
+// NAME: sr::srLightManager::LoadBakedLighting
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct AllocDesc { void* heap; };

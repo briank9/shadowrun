@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an array of 72-byte records (two sets of eight values and two more) with a copy of a given list.
+// NAME: Array72_AssignRange_00700ea0
 // FUNCTION: 0x00700ea0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Brings back all players whom the game type allows to return.
+// NAME: ObjectManager_RespawnAllowedPlayers
 struct Entry;
 struct Cache;
 struct CacheIter {

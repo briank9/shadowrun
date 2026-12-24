@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the other players to show an effect at a place.
+// NAME: Net_BroadcastEffectOrder
 namespace Netlib {
 struct Bitstream {
     virtual ~Bitstream();

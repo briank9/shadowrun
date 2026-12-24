@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] The server handles the purchase of a weapon: checks the money, takes it and gives the weapon to the character.
+// NAME: NetHandle_PurchaseWeapon
 struct Vec3 {
     float x, y, z;
     Vec3() {}

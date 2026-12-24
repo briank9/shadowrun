@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts a private match, over LIVE or the local network, after checking that the player is signed in.
+// NAME: PrivateMatch_Start
 struct Session {
     char pad0[0xc];
     unsigned fC;

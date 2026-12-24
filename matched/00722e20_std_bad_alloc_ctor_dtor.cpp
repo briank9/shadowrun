@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Shows an effect at a place when another machine ordered it.
+// NAME: NetHandle_EffectOrder
 // "Effect ordered" handler: serialize team (u64) + 4x3 matrix, then create and post an OrderFormsrEvent.
 namespace std {
 class exception {

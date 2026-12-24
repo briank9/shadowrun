@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Computes a 16-bit number from the version text of the game (30.07.0415.02), so that only players with the same version can meet.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int n);
 void Crc32_Update(const void* p, unsigned n, unsigned* crc);
