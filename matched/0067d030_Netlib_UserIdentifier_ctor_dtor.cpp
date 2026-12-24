@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty change of the shared network data about a player in the party.
+// NAME: PCNetwork::PartyUserTransaction::PartyUserTransaction
 // Inlined PartyUserTransaction-style ctor: raw member stores returning this.
 #include <string.h>
 #pragma function(memset)

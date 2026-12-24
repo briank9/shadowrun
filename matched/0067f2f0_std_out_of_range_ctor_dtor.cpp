@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::_Tree::erase(iterator), real <xtree>, value size 0x13c; real size 825 (TSV 819), full bytes verified)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes one entry from a sorted tree and keeps the tree balanced.
+// NAME: Tree_EraseNode_0067f2f0
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

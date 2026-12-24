@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a pair of user ids.
+// NAME: PCNetwork::UserPair::UserPair_Copy
 struct Key48 {
     int x;
     int y;

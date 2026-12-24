@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Shares a list of players out between two teams of equal size.
+// NAME: TeamBalancer::ShareOut
 extern "C" __declspec(dllimport) int __cdecl rand();
 
 struct Member {

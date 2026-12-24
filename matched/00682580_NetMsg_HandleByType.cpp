@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the result of a vote.
+// NAME: PCNetwork::VoteResultMessage::Serialize
 // Message_ForwardVf01_Route
 struct Msg {
   int pad_0;

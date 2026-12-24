@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the change that sets the map of the match.
+// NAME: GameStateTransaction_NewMap
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void f0();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over an arrived message of the game and notes its kind, size, sender and time.
+// NAME: PCNetwork::ReceivedMessage::Init
 namespace Netlib {
 struct Name { char reserved[0x44]; };
 struct Index { unsigned value; };

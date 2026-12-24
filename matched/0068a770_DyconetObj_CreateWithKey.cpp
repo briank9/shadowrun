@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the change that gives the match a new unique number.
+// NAME: GameStateTransaction_NewMatchId
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void f0();

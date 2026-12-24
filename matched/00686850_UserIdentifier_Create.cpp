@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the change that puts a player into a team.
+// NAME: GameUserTransaction_NewSetTeam
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();

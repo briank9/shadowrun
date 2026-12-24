@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the request to move the party to a match.
+// NAME: PCNetwork::PartyDestinationRequestMessage::Serialize
 struct Stream {
     int pad_0;
     int mode;                                     // +4 (2 = read)

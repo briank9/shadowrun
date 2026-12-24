@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the news that a player has been thrown out of the party.
+// NAME: PCNetwork::PartyInformKickMessage::Serialize
 // Message_ForwardVf01_Route
 struct Msg {
   int pad_0;

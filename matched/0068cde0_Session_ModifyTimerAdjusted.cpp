@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells LIVE how many players the party may have: no more than still fit into the match.
+// NAME: PCNetwork::PartyConnection::UpdateLiveSession
 struct LiveSession {
     void ModifySession(int maxPlayers);
 };

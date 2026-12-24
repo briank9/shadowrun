@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the change that sets the number of bots of a team.
+// NAME: GameStateTransaction_NewBotCount
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void f0();

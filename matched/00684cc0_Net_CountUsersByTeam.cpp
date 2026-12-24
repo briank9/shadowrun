@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Counts the players of each team.
+// NAME: TeamBalancer::CountUsersByTeam
 namespace Netlib {
 struct User { virtual ~User(); };
 struct Node {

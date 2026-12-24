@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GR
+// DOES: [Network] The host decides whether a change about a machine in the match (marks, state or phase) is allowed.
+// NAME: PCNetwork::GameConnection::AuthorizeClientTransaction
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };

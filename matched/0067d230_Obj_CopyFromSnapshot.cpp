@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the news about an open match in the local network.
+// NAME: PCNetwork::AdvertisedGame::operator=
 struct State {                       // +0x04, operator= at 0x454d40
     int d[0x2f];
     State& operator=(const State& o);

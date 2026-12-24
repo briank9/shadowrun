@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills in which match the party goes to.
+// NAME: PCNetwork::PartyDestination::Set
 struct A { char data[10]; };
 struct B { char data[18]; };
 struct State {

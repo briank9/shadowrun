@@ -2,6 +2,8 @@
 // PCNetwork::PartyConnection::vf0B: forwards five arguments to the base connection's vf0B, resets the net
 // state held at +0xf88, and stores this in the global party-connection pointer (DAT_0153b25c).
 // FLAGS: /O2 /Gy
+// DOES: [Network] Prepares the connection for creating or joining a party.
+// NAME: PCNetwork::PartyConnection::Initialize
 struct DyconetConnection {
   void vf0B(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e);
 };

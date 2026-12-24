@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Removes a player of another machine from the own copy of the LIVE session.
+// NAME: PCNetwork::GameConnection::OnUserRemoved
 // FUNCTION: 006889b0
 struct Session_6889b0 {
   char flag;

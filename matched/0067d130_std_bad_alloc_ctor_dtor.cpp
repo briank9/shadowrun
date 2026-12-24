@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Creates a network message with a copy of a message of the game.
+// NAME: PCNetwork::WrapperMessage::WrapperMessage_WithData
 #include <new>
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned int dstsize, const void* src, unsigned int count);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

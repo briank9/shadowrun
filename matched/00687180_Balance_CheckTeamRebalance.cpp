@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the teams should be put together anew: last match very one-sided, a player without a team, or different size or skill.
+// NAME: TeamBalancer::NeedsRebalance
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 inline float fabsf(float x) { return (float)fabs((double)x); }

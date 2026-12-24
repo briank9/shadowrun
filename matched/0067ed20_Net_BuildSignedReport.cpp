@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the local network once a second about the match that is open on this machine.
+// NAME: PCNetwork::PCNetworkManager::AdvertiseGame
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

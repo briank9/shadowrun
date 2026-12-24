@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the request to throw a player out of the party.
+// NAME: PCNetwork::PartyRequestKickMessage::Serialize
 // Message_ForwardVf01_Route
 struct Msg {
   int pad_0;

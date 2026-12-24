@@ -1,4 +1,6 @@
 // STATUS: MATCH (return dst + multiple-inheritance Base2 upcast)
+// DOES: [Core] Copies a range of votes to another place.
+// NAME: VoteArray_CopyRange_00689020
 struct Base1 {
     int f0;
     unsigned char f4;

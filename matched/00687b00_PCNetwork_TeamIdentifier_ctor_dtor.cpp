@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts the players into two new teams of equal skill and keeps parties together where possible.
+// NAME: TeamBalancer::RebalanceTeams
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];

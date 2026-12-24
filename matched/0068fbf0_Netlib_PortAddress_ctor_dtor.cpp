@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the answer to the question about a party.
+// NAME: PCNetwork::PartyStatusResponseMessage::PartyStatusResponseMessage_Send
 // Netlib::PortAddress::ctor_dtor (really a PCNetwork message ctor): message base (owner = global, two
 // 64-bit ids, embedded PortAddress), then a WString member at +0x68 assigned from a literal.
 extern int g_193f760;

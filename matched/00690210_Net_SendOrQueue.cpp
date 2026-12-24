@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the key of a LIVE session; an unset one takes one bit.
+// NAME: Bitstream_SerializeSessionKey
 struct Message {
     char reserved[0x44];
     bool a;

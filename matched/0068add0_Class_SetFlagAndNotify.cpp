@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets how many players may join the match and tells LIVE and all machines.
+// NAME: PCNetwork::GameConnection::SetPlayerLimit
 void* Factory_NewTxnType0xC(char c);
 struct Sub { void Notify(bool v); };
 struct Conn {

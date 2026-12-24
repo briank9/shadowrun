@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F22)
+// DOES: [Core] Removes one entry from a linked list and returns the next one.
+// NAME: NetList_Erase_00681fb0
 // intrusive list erase(where): unlink the node (next at +0x50, prev at +0x54), free it through the game
 // allocator (slot 0x10, MemTag 0x18 by value with a user copy ctor), --count (+0xb0), return It(next).
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

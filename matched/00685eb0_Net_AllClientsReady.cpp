@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether all machines in the match are ready.
+// NAME: PCNetwork::GameConnection::AllClientsReady
 namespace Netlib {
 struct DyconetClient { virtual void Update(); };
 }

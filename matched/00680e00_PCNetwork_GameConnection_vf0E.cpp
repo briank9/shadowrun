@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that a machine has joined the match.
+// NAME: PCNetwork::GameConnection::OnMemberAdded
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be14e0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the place where a tree entry keeps one of its marks or values.
+// NAME: Tree_NodeMark_00681c70
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

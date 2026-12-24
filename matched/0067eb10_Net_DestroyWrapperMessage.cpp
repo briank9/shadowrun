@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host sends a message to the machine of one player.
+// NAME: PCNetwork::PCNetworkManager::SendToUser
 struct UserId { unsigned id; };
 struct Message {
   char pad[0x60];

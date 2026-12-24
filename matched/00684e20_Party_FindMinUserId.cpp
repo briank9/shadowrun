@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the lowest skill of the players in the match.
+// NAME: PCNetwork::GameConnection::GetMinSkill
 namespace Netlib {
 struct User {
   virtual void vf00();

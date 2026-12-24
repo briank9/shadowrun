@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether a player may not join the match, for example after being voted out.
+// NAME: PCNetwork::GameConnection::IsUserBanned
 struct User {
   char pad_0[0x48];
   unsigned __int64 id;

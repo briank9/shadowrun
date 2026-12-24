@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Replaces the data of a found match by those of another one.
+// NAME: PCNetwork::FoundGame::operator=
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 

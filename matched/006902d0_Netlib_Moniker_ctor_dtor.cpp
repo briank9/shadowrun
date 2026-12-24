@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the answer to a request for places in a party.
+// NAME: PCNetwork::PartyJoinResponseMessage::PartyJoinResponseMessage_Send
 // PartyJoinResponseMessage ctor (vtable 0xf3bd44): id from global, int, KeyPair copy, 0xb8-byte member via 0x63ef50,
 // three bytes and an int.
 extern void* vt_PortAddress;                  // 0xf0f4ec

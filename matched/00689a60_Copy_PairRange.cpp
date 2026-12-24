@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, pvs6; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills new memory with copies of one 8-byte record.
+// NAME: Array8_FillNew_00689a60
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

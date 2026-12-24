@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sends the vote of a player in the running vote to the host.
+// NAME: PCNetwork::GameConnection::SendVote
 struct UserId {
   __int64 v;
 };

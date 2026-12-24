@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an entry of a sorted tree with the data of a player.
+// NAME: Tree_InitNode_00686310
 namespace Netlib {
 struct Moniker {
   virtual void v0();

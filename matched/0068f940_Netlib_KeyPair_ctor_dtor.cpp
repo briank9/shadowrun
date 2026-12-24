@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets up the empty state of the own party.
+// NAME: PCNetwork::PartyHive::PartyHive
 extern void* vt_DyconetConnectionIndex;       // 0xf1c910
 extern void* vt_KeyPair;                      // 0xf0cc38
 extern void* vt_NetworkTrunkPortAddress;      // 0xf0cc48

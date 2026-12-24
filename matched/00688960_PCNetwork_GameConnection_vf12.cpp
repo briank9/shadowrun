@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Adds a player of another machine to the own copy of the LIVE session.
+// NAME: PCNetwork::GameConnection::OnUserAdded
 struct Base { char pad_0[0x44]; int id; };
 namespace Netlib {
 struct DyconetConnection {

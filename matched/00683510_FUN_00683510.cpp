@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty request for a vote, before it is read from the network.
+// NAME: PCNetwork::RequestVoteMessage::RequestVoteMessage
 extern void* vt_0xf3ab50;
 extern void* vt_0xf0afe0;
 struct C683510 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts all players into two new teams without looking at their skill.
+// NAME: TeamBalancer::ShuffleTeams
 struct UserId { int lo, hi; UserId() : lo(0), hi(0x80000000) {} };
 struct UserHead { virtual void f0(); char name[0x44]; UserHead() { name[0] = 0; } };
 struct Val : UserId, UserHead {};

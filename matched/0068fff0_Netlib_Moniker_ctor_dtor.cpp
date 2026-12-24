@@ -1,6 +1,8 @@
 // STATUS: MATCH (byte-exact over the real 159 bytes, 0x68fff0-0x69008e; check.py prints 75.5% only because src/Shadowrun_exe_functions.tsv has a bogus entry 0x00690068 sr::MultipassSnapshot::vf08 inside this function, cutting the original at 120 bytes; verified with matched/scratch/big_124_full.py)
 // Message ctor body: {handle,0} + Range{0x80000000,0,0x80000000} + empty UserIndex + Range + Sub copy (null-checked Pair* then NameBase copy, dead base vptr kept) + 4 args.
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Network] Creates the request for places in a party.
+// NAME: PCNetwork::PartyJoinReserveMessage::PartyJoinReserveMessage_Send
 extern unsigned DAT_0193f750;
 extern char NameBase_vftable;
 extern char UserIndex_vftable;

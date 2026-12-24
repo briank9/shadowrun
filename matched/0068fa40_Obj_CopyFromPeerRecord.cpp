@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the address and the leader of a party.
+// NAME: PCNetwork::PartyState::CopyMatchAndLeader
 // Obj_CopyFromPeerRecord: operator=-style copy returning this: clears the name, copies the packed id block at +0x44,
 // the state member at +0x60 (0x454d40) and the address member at +0x118 (its 8-byte second base via a pointer cast).
 struct T10 { short s[5]; };              // copied as movq + word

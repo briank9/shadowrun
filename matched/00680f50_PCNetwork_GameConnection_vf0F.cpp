@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that a machine has left the match.
+// NAME: PCNetwork::GameConnection::OnMemberRemoved
 struct LogObj {
   char pad_0[9];
   char f9;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the answer to a request for places in a match.
+// NAME: PCNetwork::GameJoinResponseMessage::GameJoinResponseMessage
 // FUNCTION: 006844b0
 extern int g_msgType_193e160;
 extern void* vt_PortAddress_f0f4ec;

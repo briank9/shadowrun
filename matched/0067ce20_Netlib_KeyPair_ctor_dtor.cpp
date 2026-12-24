@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty change of the shared network data about the state of the party.
+// NAME: PCNetwork::PartyStateTransaction::PartyStateTransaction
 // Inlined PartyStateTransaction-style ctor: raw member stores returning this (shape of 0067d030).
 extern int g_01941994;
 extern void* vt_NetworkTrunkPortAddress; // 0xf0cc48

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host starts a vote between two players on request, unless one is running.
+// NAME: PCNetwork::GameConnection::HandleRequestVote
 struct LogObj {
   char pad_0[9];
   char f9;

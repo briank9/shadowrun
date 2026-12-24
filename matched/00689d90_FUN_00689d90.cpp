@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00689e00)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes all user pairs from a list.
+// NAME: UserPairArray_Clear_00689d90
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

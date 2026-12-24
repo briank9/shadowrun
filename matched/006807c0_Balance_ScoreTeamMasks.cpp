@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Rates a way to split the players into two teams: equal skill is good, parties that are torn apart are bad.
+// NAME: TeamBalancer::RateSplit
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(fabs)

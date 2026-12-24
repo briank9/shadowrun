@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that a player, together with the whole party of that player, has had a vote against another player.
+// NAME: PCNetwork::GameConnection::NoteVote
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];

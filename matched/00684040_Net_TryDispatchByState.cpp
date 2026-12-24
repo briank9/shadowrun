@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the race of a player; an unset one takes one bit.
+// NAME: Bitstream_SerializeRace
 struct Message {
     char reserved[0x44];
     unsigned tag;

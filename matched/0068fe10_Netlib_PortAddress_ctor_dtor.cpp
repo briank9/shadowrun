@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty answer to the question about a party, before it is read from the network.
+// NAME: PCNetwork::PartyStatusResponseMessage::PartyStatusResponseMessage
 // Netlib::PortAddress::ctor_dtor (really a PCNetwork message ctor): message base (owner = argument, two
 // 64-bit ids, embedded PortAddress), then a WString member at +0x68 assigned from a literal.
 

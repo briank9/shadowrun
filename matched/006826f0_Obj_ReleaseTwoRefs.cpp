@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the own copy of the LIVE session.
+// NAME: MirroredSession::~MirroredSession
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

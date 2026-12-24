@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Network startup registers message identifiers before creating the transaction classes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Starts the network code of the game and signs up its messages and changes.
+// NAME: PCNetwork_Startup
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);

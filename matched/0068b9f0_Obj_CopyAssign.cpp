@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the packed state of a match (teams, players and numbers).
+// NAME: PCNetwork::MatchState::operator=
 struct Node { Node* left; Node* parent; Node* right; };
 struct It { Node* p; It(Node* q) : p(q) {} };
 template <int N>

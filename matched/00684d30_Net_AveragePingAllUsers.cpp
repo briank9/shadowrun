@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out the average of the skill of all players in the match, leaving out unknown ones.
+// NAME: PCNetwork::GameConnection::GetAverageSkill
 namespace Netlib { struct User { virtual ~User(); }; }
 namespace PCNetwork {
 struct GameUser : Netlib::User {

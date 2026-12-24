@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host forgets the chosen map after a match.
+// NAME: PCNetwork::GameConnection::ClearMap
 // Session_CreateWithRefs (0068a1b0, real matched body) is defined in-file as noinline so cl knows it only reads the strings (their dtors vanish, as under LTCG); its last two int params are passed here as one 8-byte struct by value (same ABI).
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {

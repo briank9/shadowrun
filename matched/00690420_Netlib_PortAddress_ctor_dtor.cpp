@@ -1,4 +1,6 @@
 // STATUS: MATCH (base ctor stores in body with ref-form on a8/c; 0xf0f4ec is an address (extern symbol))
+// DOES: [Network] Creates the message that a machine has joined the party.
+// NAME: PCNetwork::PartyMemberJoinAcknowledgeMessage::PartyMemberJoinAcknowledgeMessage
 extern int g_PortAddrInit_193f758;
 extern char g_f0f4ec;
 namespace Netlib {

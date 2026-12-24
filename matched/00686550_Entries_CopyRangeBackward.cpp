@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Moves a range of user pairs towards the end of a list, last one first.
+// NAME: UserPairArray_CopyBackward_00686550
 namespace Netlib {
 struct Id {
     unsigned __int64 key;

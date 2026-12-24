@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Opens a party on this machine.
+// NAME: PCNetwork::PartyConnection::Create
 extern char NameBase_vftable;                 // 0xf0afd4
 extern char KeyPair_vftable;                  // 0xf0cc38
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: destroys the data for starting or joining a match.
+// NAME: PCNetwork::JoinData::~JoinData
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*) throw();
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();

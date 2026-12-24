@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL map<int,V60> _Tree::_Copy, template 00688db0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies an entry of a sorted tree and everything below it.
+// NAME: Tree_CopySubtree_00689430
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

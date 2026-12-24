@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty message about an open match in the local network.
+// NAME: PCNetwork::AdvertisedGameMessage::AdvertisedGameMessage
 extern void* __cdecl FillBytes(void*, int, unsigned);
 namespace Netlib {
 struct Pair {

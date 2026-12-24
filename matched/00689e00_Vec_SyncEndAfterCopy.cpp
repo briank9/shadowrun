@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs24; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes all votes from a list.
+// NAME: VoteArray_Clear_00689e00
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

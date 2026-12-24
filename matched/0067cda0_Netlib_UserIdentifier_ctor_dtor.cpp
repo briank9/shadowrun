@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets up the empty state of a party: no leader and no match.
+// NAME: PCNetwork::PartyState::PartyState
 struct Name {
     virtual void format();
     char value[64];

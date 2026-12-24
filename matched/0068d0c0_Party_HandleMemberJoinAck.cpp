@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Counts the machines that have confirmed that they joined the party.
+// NAME: PCNetwork::PartyConnection::HandleMemberJoinAck
 struct LogObj {
   char pad_0[9];
   char f9;

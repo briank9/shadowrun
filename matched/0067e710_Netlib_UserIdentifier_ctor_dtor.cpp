@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the network manager, not connected to anything.
+// NAME: PCNetwork::PCNetworkManager::PCNetworkManager
 // The outer object is PCNetworkManager. Its user identifier is constructed inline.
 #include <string.h>
 #pragma intrinsic(memset)

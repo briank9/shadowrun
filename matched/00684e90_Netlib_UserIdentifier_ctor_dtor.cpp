@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host answers a player who wants to join: reserves places, or tells why it does not work.
+// NAME: PCNetwork::GameConnection::HandleJoinReserve
 struct LogObj {
   char pad_0[9];
   char f9;

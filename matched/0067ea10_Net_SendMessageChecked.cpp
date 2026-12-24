@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sends a message to the host of the match; notes in the log when there is no connection.
+// NAME: PCNetwork::PCNetworkManager::SendToServer
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;

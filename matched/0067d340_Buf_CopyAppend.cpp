@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the data of a match found in the local network.
+// NAME: PCNetwork::FoundGame::CopyFrom
 #include <string.h>
 struct HeapTag { int v; };
 extern HeapTag g_heapTag;   // 0x193e158

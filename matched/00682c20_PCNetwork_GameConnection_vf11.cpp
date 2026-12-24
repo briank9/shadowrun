@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Resets the network manager when the connection of the match has ended.
+// NAME: PCNetwork::GameConnection::OnClosed
 struct DynObj {
   virtual void s0();
   virtual void s1();

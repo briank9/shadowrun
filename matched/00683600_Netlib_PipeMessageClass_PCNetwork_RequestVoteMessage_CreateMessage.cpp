@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an arrived network message and reads its content.
+// NAME: Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>::CreateMessage
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();

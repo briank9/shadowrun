@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs one kind of network message up, so that it is recognised when it arrives.
+// NAME: Netlib::PipeMessageClass<PCNetwork::PartyRequestKickMessage>::Constructor
 // Netlib::AbstractMessageClass::ctor_dtor: constructor of a concrete message class: base AbstractMessageClass
 // (flags 0x80000000, name member at +8 sized 0x578), then publish the singleton and register with the registry.
 struct Name {

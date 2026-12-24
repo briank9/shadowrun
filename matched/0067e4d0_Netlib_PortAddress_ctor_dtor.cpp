@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message that tells the local network about an open match.
+// NAME: PCNetwork::AdvertisedGameMessage::AdvertisedGameMessage_Send
 namespace Netlib {
 extern int g_owner;
 struct Pair {

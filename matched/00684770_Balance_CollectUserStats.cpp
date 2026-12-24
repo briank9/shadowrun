@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the unused char buf[8] = {0} stands for a small local buffer of the original: it only leads to the /GS stack cookie, no other code.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS
+// DOES: [Network] Counts the players of both teams and adds up their skill.
+// NAME: TeamBalancer::CollectTeamStats
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };

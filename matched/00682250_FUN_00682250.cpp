@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), second user id and a bool by value
+// DOES: [Network] Creates the request for a vote between two players.
+// NAME: PCNetwork::RequestVoteMessage::RequestVoteMessage_Send
 namespace Netlib {
 struct Moniker {
     virtual void Format();

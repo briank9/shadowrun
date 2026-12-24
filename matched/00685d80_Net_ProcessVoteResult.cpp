@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Shows the result of a vote to the players.
+// NAME: PCNetwork::GameConnection::HandleVoteResult
 struct LogObj {
   char pad_0[9];
   char f9;

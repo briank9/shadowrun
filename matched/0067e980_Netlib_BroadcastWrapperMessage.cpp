@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The host sends a message to all players whose machine is ready.
+// NAME: PCNetwork::PCNetworkManager::SendToAllClients
 namespace Netlib { struct DyconetClient { virtual void f0(); }; }
 namespace PCNetwork {
 struct GameClient : Netlib::DyconetClient {

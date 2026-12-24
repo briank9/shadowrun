@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs off all network messages of the party.
+// NAME: Party_UnregisterMessageClasses
 struct Obj {
     virtual ~Obj();
 };

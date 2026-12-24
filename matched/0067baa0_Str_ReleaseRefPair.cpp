@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of two shared texts.
+// NAME: TextPair_Release_0067baa0
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

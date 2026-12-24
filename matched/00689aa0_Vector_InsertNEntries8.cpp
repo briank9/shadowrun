@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vL8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts copies of an 8-byte record into a list.
+// NAME: Array8_InsertCopies_00689aa0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

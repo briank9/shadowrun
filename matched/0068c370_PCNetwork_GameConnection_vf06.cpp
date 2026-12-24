@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs the connection of a match once per frame, with the LIVE session and a running vote.
+// NAME: PCNetwork::GameConnection::Update
 struct Queue {
     char pad00[0x1c];
     int count;

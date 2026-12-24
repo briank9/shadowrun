@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells LIVE the player limit of the match when this machine is the host.
+// NAME: PCNetwork::GameConnection::UpdateLiveSession
 namespace AK { namespace SoundEngine { void CancelBankCallbackCookie_dup(void* p); } }
 
 namespace Netlib {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Decides whether another machine may take over as the host at this moment.
+// NAME: PCNetwork::GameConnection::IsValidMigrationTarget
 // FILLER: no-code knob: J_() value joins on the two table indices steer the register choice.
 // PCNetwork::GameConnection::vf0A: decides whether a client is a valid migration target; logs the reason
 // through the lazily created "pick-best-authority" log channel when it is not.

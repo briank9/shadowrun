@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Gives a number of a network message a readable name for the statistics.
+// NAME: Net_RegisterMessageName
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

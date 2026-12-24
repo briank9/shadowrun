@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree.
+// NAME: Tree_InitEmpty_0067f2b0
 struct TreeNode {
     TreeNode* left;
     TreeNode* right;

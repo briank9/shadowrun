@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Creates the empty packed state of a match (teams, players and numbers).
+// NAME: PCNetwork::MatchState::MatchState
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

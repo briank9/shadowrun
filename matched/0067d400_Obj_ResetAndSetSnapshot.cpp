@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Updates a match found in the local network with newly arrived news.
+// NAME: PCNetwork::FoundGame::Update
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 struct Snapshot {

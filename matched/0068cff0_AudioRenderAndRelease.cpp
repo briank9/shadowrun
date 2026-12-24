@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: tells whether the player is in a party with a leader and signed in to LIVE.
+// NAME: PCNetwork::PartyConnection::IsReady
 // Under the net lock: state +0x68 == 7, the 64-bit id at +0x10e8 is set (not 0x8000000000000000) and the
 // LiveConnection's state +0x14 == 9.
 void NetLock_Enter();            // 0x631550

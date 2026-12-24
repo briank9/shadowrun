@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes the arrived news about a party to the one who asked for it.
+// NAME: PCNetwork::PartyStatusResponseMessage::Handle
 #pragma pack(push, 2)
 namespace PCNetwork {
 struct Blob10 {

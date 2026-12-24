@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes a range of entries from a sorted tree.
+// NAME: Tree_EraseRange_0067fb50
 struct Node { Node* left; Node* parent; Node* right; };
 struct Iterator {
     Node* ptr;

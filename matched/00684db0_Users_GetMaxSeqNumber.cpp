@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the highest skill of the players in the match.
+// NAME: PCNetwork::GameConnection::GetMaxSkill
 namespace Netlib {
 struct User {
   virtual void vf00();

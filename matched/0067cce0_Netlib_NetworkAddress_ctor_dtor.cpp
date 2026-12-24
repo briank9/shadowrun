@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty change of the shared network data about a machine in the match.
+// NAME: PCNetwork::GameClientTransaction::GameClientTransaction
 extern int g_019418bc;
 struct Ident2 { virtual void v0(); char name[0x40]; Ident2() { name[0] = 0; } };
 struct Key64 { __int64 id; Key64() : id(0x8000000000000000ui64) {} };

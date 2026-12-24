@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 378; table row 00680054 merged in)
+// DOES: [Network] Creates an empty change of the shared network data about the state of the match.
+// NAME: PCNetwork::GameStateTransaction::GameStateTransaction
 extern int g_0194195c;
 struct Str { char c[0x40]; Str() { c[0] = 0; } };
 struct Ident { virtual void v0(); Str name; };

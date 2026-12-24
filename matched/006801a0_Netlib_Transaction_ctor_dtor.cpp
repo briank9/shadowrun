@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a change about the state of the match.
+// NAME: PCNetwork::GameStateTransaction::~GameStateTransaction
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

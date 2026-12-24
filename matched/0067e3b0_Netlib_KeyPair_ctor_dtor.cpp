@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets up the empty news about an open match in the local network.
+// NAME: PCNetwork::AdvertisedGame::AdvertisedGame
 extern void* vt_NetworkTrunkPortAddress;      // 0xf0cc48
 extern void* vt_NetworkAddress;               // 0xf0cc40
 extern void* vt_DyconetConnectionIdentifier;  // 0xf0f36c

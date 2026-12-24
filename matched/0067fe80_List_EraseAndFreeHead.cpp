@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a sorted tree with all its entries.
+// NAME: Tree_Destroy_0067fe80
 // Dtor_EraseRangeAndFreeBuffer: VS2005 std::_Tree::_Tidy(): erase(begin(), end()), free the head node, reset.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

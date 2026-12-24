@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty change of the shared network data about a player in the match.
+// NAME: PCNetwork::GameUserTransaction::GameUserTransaction
 // PCNetwork::GameUserTransaction ctor (inlined member/base ctors).
 #include <string.h>
 extern int g_019417c0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether LIVE takes the results of the running round.
+// NAME: PCNetwork::GameConnection::IsRoundReported
 struct FlagSub {
     char pad_0[0xca];
     char b_ca;

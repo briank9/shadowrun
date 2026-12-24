@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a network message that carries a message of the game.
+// NAME: PCNetwork::WrapperMessage::Destroy
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern "C" __declspec(dllimport) void free(void* p);

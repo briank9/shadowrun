@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a network address; an unset one takes one bit.
+// NAME: Bitstream_WriteOptionalAddress
 struct NetworkTrunkPortAddress {
     char pad0[0x88];
     bool isNull;

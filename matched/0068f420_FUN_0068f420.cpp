@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // STATUS: MATCH
+// DOES: [Network] Creates an empty answer of a party member, before it is read from the network.
+// NAME: PCNetwork::PartyMemberResponseMessage::PartyMemberResponseMessage
 // Netlib-style ctor (ret 8): two args, vptr, zeroed fields and a second vptr at +0x10, stores in the original order.
 extern char g_vt_f3b9e8;
 extern char g_vt2_f0afe0;

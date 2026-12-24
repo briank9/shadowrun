@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the answer of a party member about a move to another match.
+// NAME: PCNetwork::PartyMemberResponseMessage::PartyMemberResponseMessage_Send
 namespace Netlib {
 struct Moniker {
     virtual void Format();

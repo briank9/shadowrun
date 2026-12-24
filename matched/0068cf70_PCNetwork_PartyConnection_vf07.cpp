@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns how many players the party may have, taken from the running or the chosen match.
+// NAME: PCNetwork::PartyConnection::GetMaxPlayers
 extern void Enter();
 extern void Leave();
 struct Guard { Guard() { Enter(); } ~Guard() { Leave(); } };

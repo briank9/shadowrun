@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets up an empty list of user ids.
+// NAME: Netlib::UserIdList::UserIdList
 // Ctor of an outer object with an embedded sub-object at +0x58 (same shape as 0065a1d0 with the sub at +0x58).
 extern void* g_vt_683b00[];  // vtable at the address used by the ctor (0xf0afe0 style store)
 struct Sub683b00 {

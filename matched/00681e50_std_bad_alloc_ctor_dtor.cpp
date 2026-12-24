@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::_Allocate<0x58-byte T>, game operator new inlined)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Gets memory for a number of 88-byte records.
+// NAME: Array88_Allocate_00681e50
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

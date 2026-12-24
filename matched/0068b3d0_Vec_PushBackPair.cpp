@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds an 8-byte record at the end of a list.
+// NAME: Array8_PushBack_0068b3d0
 struct Pair { int a; int b; Pair(const Pair& o) : a(o.a), b(o.b) {} };
 struct It { Pair* p; It(Pair* q) : p(q) {} };
 struct PairVec {

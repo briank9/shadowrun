@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Stores a player together with the vote of that player.
+// NAME: PCNetwork::Vote::Vote
 // Moniker(const Moniker* s, const int* e) ctor: key copy via null-checked s, IIdent vptr, 64-byte data copy, own vptr, then *e into +0x50.
 #include <string.h>
 #pragma intrinsic(memcpy)

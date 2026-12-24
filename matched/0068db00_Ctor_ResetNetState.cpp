@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Resets the state of the party and drops a planned move.
+// NAME: PCNetwork::PartyConnection::ResetState
 struct NetState {
     void ResetNetState();   // 0x6a07c0
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether there has already been a vote between two players.
+// NAME: PCNetwork::GameConnection::HasVoteTakenPlace
 #define _SECURE_SCL 0
 #include <vector>
 struct Id {

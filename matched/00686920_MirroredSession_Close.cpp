@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Closes the own copy of the LIVE session.
+// NAME: MirroredSession::Close
 struct LogObj {
   char pad_0[9];
   char f9;

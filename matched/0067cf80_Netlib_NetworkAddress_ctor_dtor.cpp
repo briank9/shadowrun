@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty change of the shared network data about a machine in the party.
+// NAME: PCNetwork::PartyClientTransaction::PartyClientTransaction
 extern unsigned g_id;
 namespace Netlib {
 struct Name {

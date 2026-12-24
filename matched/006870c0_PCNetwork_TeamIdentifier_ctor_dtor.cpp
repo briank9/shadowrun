@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Lets the two teams change sides.
+// NAME: TeamBalancer::SwapTeams
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty request to move the party to a match, before it is read from the network.
+// NAME: PCNetwork::PartyDestinationRequestMessage::PartyDestinationRequestMessage
 // Netlib message constructor (vtable 0xf3bd88) taking two dwords; raw-store style of 00690090/00638370.
 extern void* vt_Msg_f3bd88;                   // 0xf3bd88
 extern void* vt_UserIdentifier;               // 0xf0afe0

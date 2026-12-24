@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message with the vote of a player.
+// NAME: PCNetwork::VoteCastMessage::VoteCastMessage_Send
 extern int g_type;
 struct Name { char bytes[0x40]; };
 struct Named {

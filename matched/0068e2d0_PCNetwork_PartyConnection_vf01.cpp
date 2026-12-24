@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Leaves the party, and also a private match that the player is in.
+// NAME: PCNetwork::PartyConnection::Disconnect
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogChannel {

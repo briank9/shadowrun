@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the news about a party.
+// NAME: PCNetwork::PartyStatusResponseMessage::Serialize
 struct F68 { int x; };
 struct F6c { int x; };
 struct F86 { char x; };

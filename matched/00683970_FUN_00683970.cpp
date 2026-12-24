@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty message for a vote result, before it is read from the network.
+// NAME: PCNetwork::VoteResultMessage::VoteResultMessage
 // FUNCTION: 00683970
 extern char g_vtA6936[];
 extern char g_vtB6936[];

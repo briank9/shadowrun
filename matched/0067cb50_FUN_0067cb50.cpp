@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Sets up an empty record with the number of a machine.
+// NAME: PCNetwork_InitEmptyClientRecord
 extern char g_ref_8_0;
 struct S {
     int f_0;

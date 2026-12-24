@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Turns a part of a sorted tree to the right to keep it balanced.
+// NAME: Tree_RotateRight_0067c7d0
 struct Node {
   Node* left;
   Node* parent;

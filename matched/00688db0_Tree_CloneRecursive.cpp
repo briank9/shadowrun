@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink mi_ws; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies an entry of a sorted tree and everything below it.
+// NAME: Tree_CopySubtree_00688db0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

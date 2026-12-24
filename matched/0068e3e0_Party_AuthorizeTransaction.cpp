@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] The party leader decides whether a change about a player in the party is allowed.
+// NAME: PCNetwork::PartyConnection::AuthorizeUserTransaction
 struct LogObj {
     char pad[9];
     char f9, fa, fb;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an entry for a match found in the local network.
+// NAME: PCNetwork::FoundGame::FoundGame
 namespace Netlib {
 struct KeyPair {
     char data[0x1c0];

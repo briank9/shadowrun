@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Opens a match on this machine as the host.
+// NAME: PCNetwork::PCNetworkManager::StartServer
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };

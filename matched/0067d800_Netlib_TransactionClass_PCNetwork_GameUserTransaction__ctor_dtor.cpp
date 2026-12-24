@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Signs off the messages and changes of the game and shuts the network code down.
+// NAME: PCNetwork_Shutdown
 struct MemTag {
     int value;
     MemTag(int n) : value(n) {}

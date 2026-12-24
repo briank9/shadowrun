@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty request to add a player to the match, before it is read from the network.
+// NAME: PCNetwork::GameUserCreateRequestMessage::GameUserCreateRequestMessage_Receive
 // PCNetwork::GameUserCreateRequestMessage ctor(a,b): 4 identifier members; store order set by which members are sub-objects with ctors.
 #include <string.h>
 struct Str { char c[0x40]; Str() { c[0] = 0; } };

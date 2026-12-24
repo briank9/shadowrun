@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the next piece of news about the party (kind and player name) out of its waiting list.
+// NAME: PCNetwork::PartyConnection::TakeNextNotice
 struct Payload { unsigned words[16]; };
 struct Record {
     unsigned id;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Empties the packed state of a match (teams, players and numbers).
+// NAME: PCNetwork::MatchState::Clear
 // List_Clear: clears three std::map-style trees (VS2005 _Tree::clear inlined: _Erase(root), then the head is
 // reset to point at itself and the size zeroed).
 struct Node { Node* left; Node* parent; Node* right; };

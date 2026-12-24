@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Prepares the connection for creating or joining a match, with 16 players at most.
+// NAME: PCNetwork::GameConnection::Initialize
 void* Factory_NewTxnType0xC(char c);
 struct Sub { void Notify(char v); };
 struct MemberB { void Reset(int a); };

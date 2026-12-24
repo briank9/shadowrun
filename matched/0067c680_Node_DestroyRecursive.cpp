@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees an entry of a sorted tree and everything below it.
+// NAME: Tree_EraseSubtree_0067c680
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

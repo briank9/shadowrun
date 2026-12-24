@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an own LIVE session on this machine that copies the one of the host.
+// NAME: MirroredSession::Create
 struct LogObj {
   char pad_0[9];
   char f9;

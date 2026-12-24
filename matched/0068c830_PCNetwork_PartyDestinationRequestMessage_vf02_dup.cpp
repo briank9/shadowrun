@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes the arrived vote of a player on to the connection of the match.
+// NAME: PCNetwork::VoteCastMessage::Handle
 struct ConnIface { virtual void f0(); };
 struct VoteMsg;
 struct GameConn : ConnIface {

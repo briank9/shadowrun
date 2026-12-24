@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes an arrived request to add a player on to the connection of the match.
+// NAME: PCNetwork::GameUserCreateRequestMessage::Handle
 struct ConnIface { virtual void f0(); };
 struct VoteMsg;
 struct GameConn : ConnIface {

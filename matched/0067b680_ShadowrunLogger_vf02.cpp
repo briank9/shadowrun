@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Opens a channel of the network log and tells the event log its level.
+// NAME: ShadowrunLogger::OpenChannel
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* DAT_011e86d8;

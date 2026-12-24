@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the message with the result of a vote.
+// NAME: PCNetwork::VoteResultMessage::VoteResultMessage_Send
 namespace Netlib {
 struct Moniker {
     virtual void apply();

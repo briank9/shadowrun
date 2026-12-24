@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the network manager.
+// NAME: PCNetwork::PCNetworkManager::~PCNetworkManager
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

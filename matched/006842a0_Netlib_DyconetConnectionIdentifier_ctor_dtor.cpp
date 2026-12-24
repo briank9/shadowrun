@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty request for places in a match, before it is read from the network.
+// NAME: PCNetwork::GameJoinReserveMessage::GameJoinReserveMessage
 extern char vt_PortAddress[];
 extern char vt_ConnectionMessage[];
 extern char vt_DyconetConnectionIdentifier[];

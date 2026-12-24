@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a whole sorted tree.
+// NAME: Tree_Copy_00689870
 // VS2005 STL _Tree::_Copy(const _Myt&): copy nodes, then fix head links (leftmost/rightmost)
 struct Node {
   Node* _Left;

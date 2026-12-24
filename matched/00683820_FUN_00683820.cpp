@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // STATUS: MATCH
+// DOES: [Network] Creates an empty message for the vote of a player, before it is read from the network.
+// NAME: PCNetwork::VoteCastMessage::VoteCastMessage
 // Netlib-style ctor (ret 8): two args, vptr and a second vptr, zeroed fields, with stores in the original order.
 extern char g_vt_f3ab64;
 extern char g_vt2_f0afe0;

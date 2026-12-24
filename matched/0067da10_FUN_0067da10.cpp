@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Probably: sets up the empty data for starting or joining a match.
+// NAME: PCNetwork::JoinData::JoinData
 extern char g_ref_40_0;
 struct S {
     int f_0;

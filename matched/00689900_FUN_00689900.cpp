@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 004df570)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes a range of user pairs from a list.
+// NAME: UserPairArray_EraseRange_00689900
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

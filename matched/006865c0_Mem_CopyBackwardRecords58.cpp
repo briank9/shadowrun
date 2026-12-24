@@ -1,4 +1,6 @@
 // STATUS: MATCH (return dst + multiple-inheritance Base2 upcast)
+// DOES: [Core] Moves a range of votes towards the end of a list, last one first.
+// NAME: VoteArray_CopyBackward_006865c0
 struct Base1 {
     int f0;
     unsigned char f4;

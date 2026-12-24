@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty answer about places in a party, before it is read from the network.
+// NAME: PCNetwork::PartyJoinResponseMessage::PartyJoinResponseMessage
 // Netlib message constructor (vtable 0xf3bd44), copied from the 00643b80 shape.
 extern void* vt_PortAddress;                  // 0xf0f4ec
 extern void* vt_Msg_f3bd44;                   // 0xf3bd44
