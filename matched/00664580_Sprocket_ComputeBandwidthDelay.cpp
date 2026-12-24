@@ -1,4 +1,5 @@
 // STATUS: 91.5% hi of the pop-time diff as its own volatile local gives the 0x1c frame; VOL_(result) = 0 (on the already volatile result) places the store before fistp; left: slot order (orig from bottom cw+dlo, dhi, result, ts, now; ours cw, result, ts, dlo+dhi): dlo/dhi need more uses than result, 8-byte d never moves
+// DOES: [Networking] Works out how long a simulated send or receive queue must wait before the next packet, from the bandwidth limit and the packet's own release time.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

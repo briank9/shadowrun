@@ -1,4 +1,5 @@
 // STATUS: 88.0% length exact; left: form of the min and avg sentinel tests (original: or r,-1 in the not-equal order while max overwrites the shared -1 register) and the argument registers that follow from it
+// DOES: [Networking] Writes the details of a found or hosted session to the game status log, such as match type, rounds, players and bandwidth.
 // FLAGS: /O2 /Gy /EHsc
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void LogLock();     // 0x471d60

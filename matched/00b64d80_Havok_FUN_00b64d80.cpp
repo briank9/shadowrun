@@ -1,8 +1,9 @@
 // TARGET: 0x00b64d80
 // FUNCTION: 0x00b64d80
 // FLAGS: /O2 /Gy
-// NAME: Havok_FUN_00b64d80
-// STATUS: 99.3% hkInt16 refcount, local Allocator in the tail, field-wise c0 copy, inline MakeWrapA(mem, a, b, c, const unsigned char& d) with aa/bb locals; left: tail CtorWrap args f1c in edi (orig ecx) and f14 in ecx (orig ebp)
+// NAME: hkConstraintUtils_convertToLimits
+// STATUS: 99.3% only the argument registers of the last constructor call differ: priority in edi (original ecx), first body in ecx (original ebp); locals in the order priority, b, a give the right registers but move shape to ebx
+// DOES: [Physics] Makes the limits-only version of a joint: for a limited hinge or a ragdoll joint it creates new joint data with just the pivots and angle limits, on the same two bodies and with the same priority. A joint that is limits-only already is returned with one more reference; other types return nothing.
 
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Mat3 {

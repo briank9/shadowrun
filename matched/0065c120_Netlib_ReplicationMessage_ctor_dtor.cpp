@@ -1,11 +1,13 @@
-// STATUS: 85.9% Same size, frame and flow. this/history (edi, esi) and the two halves of last (ecx, eax) sit in swapped registers; original compares a copy of the low half with the first record
+// STATUS: 90.5% left: scratch registers of the last sent sequence number (low half in ecx, original compares a copy of it with the first record)
+// DOES: [Network] Sends this client the changes it has not seen yet: the recorded changes since its last sequence number if the history still has them, otherwise the full state. Does nothing while the connection is busy or the client is up to date.
+// NAME: DyconetClient::Replicate
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
 struct LogCfg { char pad_0[0x20c]; int level; };
 struct LogObj {
     int pad_0;
-    LogCfg* cfg;                                 // +4
+    LogCfg* cfg;
     int level;                                   // +8
     void Assign(int, const char*);               // 0x633920
     LogObj(int a, const char* n) { Assign(a, n); }
@@ -39,8 +41,14 @@ struct Allocator {
     virtual void* Alloc(unsigned size, Tag tag);
 };
 extern Allocator* g_allocator;
+struct Serial;
+struct Low32 { unsigned v; Low32(const Serial& s); Low32(unsigned x) : v(x) {} };
+struct Serial32 { unsigned v; Serial32(Serial s); Serial32(unsigned x) : v(x) {} };
 struct Serial {
+    bool AtLeast(unsigned x) const { unsigned l = lo; return l >= x; }
+    bool Ge(Serial32 x) const { return lo >= x.v; }
     union { unsigned __int64 v; struct { unsigned lo, hi; }; };
+    Serial(const Serial& o) : lo(o.lo), hi(o.hi) {}
     Serial() : v(0x8000000000000000ui64) {}
     bool IsValid() const { return v != 0x8000000000000000ui64; }
     bool operator<(const Serial& o) const { return v < o.v; }
@@ -51,9 +59,20 @@ struct Serial {
     Serial operator-(const Serial& o) const { Serial r; r.v = lo - o.lo; return r; }
     Serial& operator--() { --lo; hi = 0; return *this; }
 };
-struct Low32 { unsigned v; Low32(const Serial& s) : v(s.lo) {} Low32(unsigned x) : v(x) {} };
+inline Low32::Low32(const Serial& s) : v(s.lo) {}
+inline Serial32::Serial32(Serial s) : v(s.lo) {}
 __forceinline bool GE(unsigned a, unsigned b) { return a >= b; }
 struct Change { int pad[4]; unsigned sequence; };
+__forceinline bool GA(unsigned a, unsigned b) { unsigned& x = a; unsigned& y = b; return x >= y; }
+__forceinline bool GB(Serial a, unsigned b) { Serial& x = a; return x.lo >= b; }
+__forceinline bool GC(Serial a, const Change* c) { return a.lo >= c->sequence; }
+__forceinline bool GD(Serial a, const unsigned& b) { unsigned x = a.lo; return x >= b; }
+__forceinline bool GE2(unsigned a, const unsigned& b) { const unsigned& x = a; return x >= b; }
+__forceinline bool GF(Serial a, unsigned b) { a.hi = 0; return a.lo >= b; }
+__forceinline bool GG(unsigned b, unsigned a) { return a >= b; }
+__forceinline bool GH(unsigned __int64 a, unsigned b) { return (unsigned)a >= b; }
+__forceinline bool GI(Serial32 a, Serial32 b) { Serial32& x = a; Serial32& y = b; return x.v >= y.v; }
+__forceinline bool GJ(unsigned a, unsigned b) { return b > a; }
 struct Node {
     Change* change;
     Node* next;
@@ -87,7 +106,9 @@ struct History {
     unsigned first;                              // +18
     Change** records;                            // +1c
     Serial current;                              // +20
-    bool CanDelta(Serial base) { return (base.lo || base.hi != 0x80000000) && !empty && GE(base.lo, records[first]->sequence); }
+    Serial Current() const { return current; }
+    bool CanDelta(Serial base) const { return base.IsSet() && !empty && base.Ge(Serial32(records[first]->sequence)); }
+    Change* First() const { return records[first]; }
     Change*& Recent(unsigned back) { return records[(capacity - back - 1 + next) % capacity]; }
 };
 struct Manager { History* GetHistory(); };

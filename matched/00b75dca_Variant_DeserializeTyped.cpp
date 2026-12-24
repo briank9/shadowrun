@@ -1,4 +1,5 @@
-// STATUS: 99.6% case-5 loop load is mov cx,[edi] where original has movzx ecx,word [edi]
+// STATUS: MATCH
+// DOES: [UI] Reads one typed value (bool, int, float, text, vector, quaternion and so on) from big-endian XUI data into a variant and returns how many bytes it used.
 // FLAGS: /O1 /Oy- /Gy
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
@@ -54,9 +55,9 @@ int __stdcall Variant_DeserializeTyped(void* p, unsigned* size, int type, Varian
         unsigned short len = _byteswap_ushort(*s);
         if (len >= *size)
             return 0x8030000f;
-        unsigned short* d = s;
-        for (unsigned short i = 0; i < (unsigned short)(len >> 1); i++) { *d = _byteswap_ushort(d[1]); d++; }
-        s = d;
+        unsigned short* next = s + 1;
+        for (unsigned short i = 0; i < (unsigned short)(len >> 1); i++)
+            *s++ = _byteswap_ushort(*next++);
         *s = 0;
         int hr = Variant_SetTypeStringCopy(v, (unsigned short*)p);
         if (hr < 0)

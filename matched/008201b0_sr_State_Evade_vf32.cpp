@@ -1,4 +1,5 @@
-// STATUS: 91.2% 604/604 bytes. Lone push edi occurs after the local static guard instead of before Lookup, separate actor ID and position locals match the rest
+// STATUS: 91.2% 604/604 bytes. Left: one push edi sits after the local static guard instead of before Lookup
+// DOES: [AI] Updates a bot that is evading: moves it toward a safe destination and tries an evade action or a facing cue on the way.
 struct Vec3 {
     float x, y, z;
     Vec3() {}

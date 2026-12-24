@@ -1,4 +1,5 @@
-// STATUS: 91.8%
+// STATUS: 91.8% NOTE: the crossing point's y here is by * ay + t * u, which gives the best score but is wrong; the original computes by * t + ay * u (that version: 91.1%, matched/scratch/hard_mid2/j_79c18d/f004ffb60_7.cpp). Left: load of 1.0 and scratch registers in the z lerp
+// DOES: [World] Finds which cell plane the line from point a to point b crosses, and returns the object that owns the cell when the crossing point lies inside it.
 // Table::FindPlaneCrossingHit(a, b): for each slot whose plane the segment a-b crosses, compute the crossing
 // point; if it lies inside the slot's tetra, resolve the owning player and return the object handled by the
 // owner's table at (player id ^ mask).

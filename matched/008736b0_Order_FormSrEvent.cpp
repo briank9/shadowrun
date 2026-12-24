@@ -1,4 +1,6 @@
 // STATUS: 91.5% (ebx/ebp swap between &target and &flags; the redundant "if (o) f = &flags" only steers register allocation)
+// DOES: [Weapons] Gives the Smartlink a new target: resets its tracking and announces the change with an order event.
+// NAME: sr::Smartlink::SetTarget
 struct Key { int v; };
 struct Target;
 struct Table {

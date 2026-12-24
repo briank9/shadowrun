@@ -1,4 +1,5 @@
 // STATUS: 88.1% Inactive mode block precedes cleanup. Register choices differ for dynamic_cast and PostCommand.
+// DOES: [Menus] Updates the private lobby screen: switches the button set and focus when the lobby state changes, and posts the name of a ready player once the session is up.
 void Network_EnterLock();          // 0x631550
 void Network_CheckLockHoldTime();  // 0x631560
 struct LockGuard {

@@ -1,6 +1,7 @@
-// STATUS: 99.0% Only the first two row counts are loaded in swapped order (original: first list, then second)
+// STATUS: MATCH
+// DOES: [UI] Fills a three-column menu table: splits three texts into lines, makes the table as long as the longest list, writes each column and blanks the remaining cells.
 // Table_SyncThreeLists: splits three text lists, resizes the table rows to the longest one and fills each column.
-// NOTE: BAR (both branches only a compiler barrier) emits no code, it only steers which register the third count gets; not from the original
+// FILLER: BAR (both arms only a compiler barrier) emits no code, it makes cl keep the third count in a register; the volatile loop variables force the reloads of the original
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -107,9 +108,12 @@ void Table::SyncThreeLists()
 
     int cur = Obj_GetQueryValueClamped(hObj);
     int n;
-    int longest = l1.count; int a = l0.count; if (a > longest) longest = a; int c = l2.count;
-    BAR(c) BAR(c) BAR(c)
-    if (longest > c) { if (a <= l1.count) a = *(const volatile int*)&l1.count; n = a; } else { n = c; }
+    int a = l0.count;
+    int b = l1.count;
+    int longest = a > b ? a : b;
+    int c = l2.count;
+    BAR(c)
+    if (longest > c) { if (a <= l1.count) a = l1.count; n = a; } else { n = c; }
     if (n > cur)
         Table_InsertRows(hObj, cur, n - cur);
     else

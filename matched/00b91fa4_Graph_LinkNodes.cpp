@@ -1,4 +1,5 @@
-// STATUS: 99.7% opaque late-folded zero (c & -(c==0)) on parent cmp + a store + barrier; only left: original 'and [ebp-4],eax' vs our 'mov [ebp-4],eax'
+// STATUS: MATCH
+// DOES: [UI] Inserts a menu element as a child of this one, before or after a given sibling, tells it about its new parent and starts the visual tree walk; undoes the insertion when that fails.
 // FLAGS: /O1 /Oy- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -36,9 +37,6 @@ static __declspec(noinline) void __stdcall Rec_InitTag04StoreOne(XUIMessage* pMs
     pData->f0 = a0;
 }
 
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> inline T Tn(T x){ return x ? x : x; }
 extern void* g_19871c4;
 int __stdcall Handle_Lookup(int h, void* tbl);
 int __stdcall Handle_ResolveOrZero(int h);
@@ -63,6 +61,18 @@ struct Elem {
     int Insert(int hChild, int hAfter, int hBefore);
 };
 
+// body as in 00b895ea; the original compiler could see which registers it uses
+__declspec(noinline) int Elem::List_ContainsKey(int key)
+{
+    // is it this element itself or one of its ancestors?
+    Elem* n = this;
+    for (;;) {
+        if (n->h == key) return 1;
+        n = n->parent;
+        if (n == 0) return 0;
+    }
+}
+
 // FUNCTION: 00b91fa4
 int Elem::Insert(int hChild, int hAfter, int hBefore)
 {
@@ -76,10 +86,9 @@ int Elem::Insert(int hChild, int hAfter, int hBefore)
         return 0x8030000a;
     if (List_ContainsKey(h) != 0)
         return 0x80070057;
-    if (c->parent != (Elem*)((unsigned)c & (unsigned)-(int)(c == 0)))
+    if (c->parent != 0)
         return 0x80070057;
-    a = (Elem*)((unsigned)c & (unsigned)-(int)(c == 0));
-    _ReadWriteBarrier();
+    a = 0;
     b = 0;
     if (hAfter != 0) {
         int ha = Handle_Lookup(hAfter, g_19871c4);

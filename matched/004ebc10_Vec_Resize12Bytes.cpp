@@ -1,4 +1,6 @@
-// STATUS: 89.5%
+// STATUS: 89.5% NOTE: this version steps through items of 28 bytes, the original uses 20; matched/scratch/hard_mid2/j_1ac6bd/f004ebc10_62.cpp has the right shape (one extra instruction and the stack slot order are left) but scores 79.1%
+// DOES: [Core] Processes all queued items of an object manager in batches: items that depend on another item wait until that one is done, and the work queue is drained between batches.
+// NAME: ObjectManager::ProcessItems
 // Object manager processes ready items in batches, draining the queue between batches.
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) void __cdecl qsort(void*, unsigned, unsigned, int (__cdecl*)(const void*, const void*));

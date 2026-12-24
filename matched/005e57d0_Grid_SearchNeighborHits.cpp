@@ -1,16 +1,21 @@
-// STATUS: 89.7% structure/length exact (1221 B); left: load scheduling/xmm naming in the pos/dir setup and SSE2 add roles (pos.x vs dir.x dest) in the pos += dir copies
+// STATUS: MATCH
+// DOES: [AI] Checks whether an AI can drop down from one ground cell to a lower one: walks from the first point towards the second in small steps, looks up the cell under each step, and passes the first suitable cell on to the steering check. Fails if the height difference or distance is too large.
 #include <math.h>
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) { y = o.y; x = o.x; z = o.z; }
+    Vec3& operator-=(const Vec3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
     Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
     Vec3& operator=(const Vec3& o) { y = o.y; x = o.x; z = o.z; return *this; }
-    void operator+=(const Vec3& o) { x = x + o.x; y = y + o.y; z = o.z + z; }
+    void operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; }
+    Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
     __declspec(noinline) float Length() const { return sqrtf(x * x + y * y + z * z); } // 0x4a9050
 };
 
+__forceinline Vec3 Flat(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, 0.0f, a.z - b.z); }
+__forceinline Vec3 Flat(const Vec3& a) { return Vec3(a.x, 0.0f, a.z); }
 struct Bounds {
     int type;
     int row;
@@ -18,6 +23,7 @@ struct Bounds {
     int slot;
     int pad;
     Vec3 pos;
+    const Vec3& GetPos() const { return pos; }
     Bounds();                      // 0x5e6e40
     bool Equals(const Bounds* o);  // 0x5e6d50
 };
@@ -62,20 +68,16 @@ bool AIMap::SearchNeighborHits(Bounds* from, Bounds* to, float maxDist, int a4)
     float maxStep = ((Level*)*g_world->level)->recs[t].maxStep;
     if (!(dy > maxStep && dy < maxDist))
         return false;
-    Vec3 pos(from->pos);
-    Vec3 dir(to->pos.x - pos.x, 0.0f, to->pos.z - pos.z);
-    dir.x = dir.x;
+    Vec3 pos = from->GetPos(); Vec3 dir(to->pos); dir -= pos; dir.y = 0.0f;
+    dir.x = dir.x; // FILLER: puts the store of pos.z after the subtractions
     float dist = dir.Length();
     if (dist > radius * 4.0 * 4.0 * 3.0)
         return false;
     if (dist < g_epsilon)
         return false;
-    float step = radius * 0.6;
+    float step = radius * 0.6f;
     float acc = step;
-    float k = step / dist;
-    dir.x = k * dir.x;
-    dir.y = k * 0.0;
-    dir.z = dir.z * k;
+    dir *= step / dist;
     pos += dir;
     Bounds cell;
     QueryPointTile(&pos, &cell, true);
@@ -84,7 +86,7 @@ bool AIMap::SearchNeighborHits(Bounds* from, Bounds* to, float maxDist, int a4)
     while (acc < dist) {
         if (!(cell.pos.y > to->pos.y))
             return false;
-        if (to->pos.y > cell.pos.y + maxStep)
+        if (cell.pos.y + maxStep < to->pos.y)
             return false;
         int slot = cell.pad;
         Table* tb = (Table*)((char*)(*g_world->level)->cells + rowBase[cell.col] * 0x384 + cell.slot * 0x38);
