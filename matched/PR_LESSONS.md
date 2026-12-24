@@ -4,6 +4,39 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2588: retry2 2155,2156,2158,2164,2167,2170,2172,2177,2186: 4 matches, 4 improved
+
+- cl 13.10: loads move past stores into a local struct only if its address does not escape. Defining the callee that takes `&local` in the same file, noinline with a real body, gave the last 17% of 009f6080.
+- x87 stack slots: a local shares a dead parameter's slot only if their lifetimes do not overlap, so declare `float inv = 1.0f - z;` inside each branch. An early `return` with repeated tail statements prevents tail merging (009d1500).
+- cl 13.10: `(z+1)*25 + x+1` is folded into displacements. Separate locals `uX2 = uX + 1; uZ2 = uZ + 1;` give separate index registers.
+- Stream readers: `template<class T> T Rd(u8*& p, u32& n)`, with bools through `!= 0`. Read the value into a local before the sub-object pointer is loaded (009b77e0).
+- Refcounted string destructor: one inline helper `long* Rc() { return (long*)((char*)data - 4); }` for both the decrement and the free reloads `data` into the right register (0094ee70).
+- An inline getter `unsigned short Id() const` gives a different scratch register than `(unsigned short)entity->id`.
+- Array element removal: `--k; k->Init(k->t, k->c, v, k[1].t - k->t);` gives the in-place pointer decrement, and `int n = keys.count` before the loop caches the count (006ed120).
+- A `volatile` that only fixes the size can hide the right structure (007bb910).
+
+## PR 2587: retry2 2428,2431,2435,2438,2446,2447,2485,2616: 6 matches, 2 improved
+
+- If the original repeats a tail per range or branch, write each range as its own `if` with the tail in an inline helper and a `return`; cl merges the tails into the first copy. `cmp/jl, cmp/jg` is a `switch`; `lea/cmp/ja` is `if (a<=x && x<=b)` (008c3140).
+- Read a virtual call's argument into a named local before the call: `Agent* x = a->Pop(0); other->Add(x);`. This keeps the vtable load inside the loop (00853d20).
+- If the original dropped a dead store and moved later loads up, its compiler saw no alias: `__restrict` on the source pointers (0083fe40, 005e98a0).
+- If one temporary register is wrong from some point on, name a local or put `x ? x : x` on the pointer read exactly there.
+- if / else-if / else with the object constructed in every branch, not a nested `if` in one scope, fixed a spill and the frame size (00756c20, 34% to 99.3% in one step).
+- If the original computes an argument's address only between the pushes, keep only the base pointer and the index in locals and write `&base->arr[k].field` in the call (005e98a0).
+- Stack slots: `__declspec(noalias)` on methods that take `&key` lets an earlier block's slots be reused. A union reproduces a slot shared by a handle and a later out parameter.
+- Always run constcheck after a match: 0072cde0 matched with three wrong constants.
+
+## PR 2586: retry2 2191,2477,2517,2577,2605,2610,2768: 5 matches, 2 improved
+
+- An array element type with an empty user-written default constructor (`Vec4() {}`) changes the layout of `new T[n]`. In 007cb160 this looked like an RTM difference.
+- In 004c8f80 `floorf` was inlined as SSE2 code only when its float result was reached through a reference (or had its address taken, or was volatile). Otherwise it stayed an x87 call to `floor`.
+- For a min, `if (a > b) a = b;` with `b` in a local gives `cmova`; a helper that returns const references gives a branch.
+- If a call passes some arguments in ecx/edx, pushes the rest and cleans up with `add esp`, the callee is a static function of the same source file. Put its body in the file (00507960 with 00507630).
+- An unexplained gap in the stack frame can mean that a matrix is the first member of a larger object (here a 0xc0 byte motion state), or that a struct has an extra uncopied word.
+- An inline index calculation split into accessors (`X(i)`, `Y(i)`, `Z(i)`) keeps the index on the stack; one helper with a shared `plane` local put it in a register.
+- If `this` must be loaded before an argument is pushed, call through a small accessor (`maps->M()->Func(...)`) instead of the member directly.
+- Copying a vector and then adding the components (`c = pos; c.x += o.x; ...`) loads the source early. Building it in one expression does not.
+
 ## PR 2585: retry2 2302-2400 and 2675-2776 (15 batches): 6 matches, 7 improved
 
 - Id classes with a range check: `Valid() { return v >= 0 && v < 4; }` on an unsigned member, also as the loop condition. The always-true half folds late, so constants stay in registers and loops keep their test at the top (0074e2c0).

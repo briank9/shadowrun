@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-24 01:50 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-24 01:58 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 69,719 | 71,468 | `████████████████████` 97.55% |
-| **Code bytes** | 6,722,105 | 8,337,827 | `████████████████░░░░` 80.62% |
-| Close (90-99.9%) | 383 | | |
+| **Functions** | 69,738 | 71,468 | `████████████████████` 97.58% |
+| **Code bytes** | 6,742,656 | 8,337,827 | `████████████████░░░░` 80.87% |
+| Close (90-99.9%) | 385 | | |
 
 ## Over time
 
-![history](history.svg?v=69719)
+![history](history.svg?v=69738)
 
-Recent pace: **39 functions/hour** (at this pace the remaining 1,749 would take ~2 days).
+Recent pace: **40 functions/hour** (at this pace the remaining 1,730 would take ~2 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=69719)
+![by function size](sizes.svg?v=69738)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,22 +24,22 @@ Recent pace: **39 functions/hour** (at this pace the remaining 1,749 would take 
 | 16-63 | 27,966 | 28,155 | `███████████████` 99.3% |
 | 64-127 | 9,531 | 9,990 | `██████████████░` 95.4% |
 | 128-511 | 8,519 | 9,061 | `██████████████░` 94.0% |
-| 512-2047 | 2,097 | 2,480 | `█████████████░░` 84.6% |
-| 2048+ | 234 | 389 | `█████████░░░░░░` 60.2% |
+| 512-2047 | 2,115 | 2,480 | `█████████████░░` 85.3% |
+| 2048+ | 235 | 389 | `█████████░░░░░░` 60.4% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=69719)
+![top contributors](top_contributors.svg?v=69738)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `unnamed (FUN_...)` | 26,437 | 26,741 | `███████████████` 98.9% |
-| `Havok` | 6,933 | 7,342 | `██████████████░` 94.4% |
+| `unnamed (FUN_...)` | 26,440 | 26,741 | `███████████████` 98.9% |
+| `Havok` | 6,936 | 7,342 | `██████████████░` 94.5% |
 | `StaticInit` | 7,287 | 7,289 | `███████████████` 100.0% |
-| `Wwise` | 3,991 | 4,262 | `██████████████░` 93.6% |
+| `Wwise` | 3,994 | 4,262 | `██████████████░` 93.7% |
 | `Obj` | 1,482 | 1,510 | `███████████████` 98.1% |
 | `std::bad_alloc` | 1,361 | 1,380 | `███████████████` 98.6% |
 | `Wrap` | 963 | 971 | `███████████████` 99.2% |
@@ -54,7 +54,7 @@ Recent pace: **39 functions/hour** (at this pace the remaining 1,749 would take 
 | `Table` | 266 | 278 | `██████████████░` 95.7% |
 | `std::length_error` | 227 | 227 | `███████████████` 100.0% |
 | `Stub` | 216 | 217 | `███████████████` 99.5% |
-| `Net` | 188 | 199 | `██████████████░` 94.5% |
+| `Net` | 189 | 199 | `██████████████░` 95.0% |
 | `Vector` | 198 | 198 | `███████████████` 100.0% |
 | `Map` | 196 | 198 | `███████████████` 99.0% |
 | `Init` | 177 | 181 | `███████████████` 97.8% |
@@ -64,11 +64,11 @@ Recent pace: **39 functions/hour** (at this pace the remaining 1,749 would take 
 
 ## Who is working on what
 
-_As of 2026-12-24 06:59 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-24 07:00 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| Bryman360 | 114: retry2_1632, retry2_1656, retry2_1669, retry2_1672, retry2_1673, retry2_1696, retry2_1712, retry2_1713, retry2_1714, retry2_1715, retry2_1718, retry2_1719 ... | 1,232 |
+| Bryman360 | 100: retry2_1632, retry2_1656, retry2_1669, retry2_1672, retry2_1673, retry2_1696, retry2_1728, retry2_1732, retry2_1733, retry2_1734, retry2_1735, retry2_1736 ... | 1,232 |
 | Steve | 5: hard_218, hard_224, hard_241, hard_264, hard_268 | 201 |
 | briank9 | 78: hard_288, hard_413, hard_429, hard_450, hard_515, hard_643, hard_645, hard_700, hard_701, hard_702, hard_703, hard_704 ... | 0 |
 | BumJamas2 | 10: hard_195, hard_262, hard_358, hard_362, hard_363, hard_376, hard_378, hard_402, hard_430, hard_438 | 31 |
@@ -85,10 +85,10 @@ _As of 2026-12-24 06:59 UTC (updated with every claim, renew and batch commit; a
 | [009cbe50](../matched/009cbe50_Wwise_FUN_009cbe50.cpp) | `Wwise_FUN_009cbe50` | 253 |
 | [0051b5a0](../matched/0051b5a0_Adept_Cinema_vf11.cpp) | `Adept::Cinema::vf11` | 8 |
 | [00aa53d0](../matched/00aa53d0_Havok_FUN_00aa53d0.cpp) | `Havok_FUN_00aa53d0` | 34 |
-| [009e3610](../matched/009e3610_Wwise_FUN_009e3610.cpp) | `Wwise_FUN_009e3610` | 34 |
 | [009f8000](../matched/009f8000_Wwise_FUN_009f8000.cpp) | `Wwise_FUN_009f8000` | 34 |
 | [00a06ff0](../matched/00a06ff0_Wwise_FUN_00a06ff0.cpp) | `Wwise_FUN_00a06ff0` | 34 |
+| [009e3610](../matched/009e3610_Wwise_FUN_009e3610.cpp) | `Wwise_FUN_009e3610` | 34 |
 | [00bcf6d0](../matched/00bcf6d0_FUN_00bcf6d0.cpp) | `FUN_00bcf6d0` | 25 |
-| [00be1a20](../matched/00be1a20_Havok_FUN_00be1a20.cpp) | `Havok_FUN_00be1a20` | 22 |
 | [00bcf710](../matched/00bcf710_FUN_00bcf710.cpp) | `FUN_00bcf710` | 24 |
 | [00bcf730](../matched/00bcf730_FUN_00bcf730.cpp) | `FUN_00bcf730` | 24 |
+| [00be1a20](../matched/00be1a20_Havok_FUN_00be1a20.cpp) | `Havok_FUN_00be1a20` | 22 |
