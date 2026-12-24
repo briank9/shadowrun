@@ -1,0 +1,1 @@
+00ad50d0	93.3	500	298	/O2 /Gy /GS- /EHs-c-	unchanged: barrier branches, island loop forms, count read first and volatile end pointer; left: constraint count in ecx instead of edx and the end pointer loaded instead of compared from memory

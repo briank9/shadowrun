@@ -1,0 +1,1 @@
+006cb0d0	99.2	500	370	/O2 /Gy /arch:SSE2	unchanged: every single operand swap and by-value getter, 64 uniform matrix accessor forms and a random climb; left: operand roles of a[6]*b[6], a[11]*b[9] and a[3]*b[10]

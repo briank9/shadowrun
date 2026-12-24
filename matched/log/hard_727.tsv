@@ -1,0 +1,1 @@
+008cfe30	99.0	700	389	default	improved from 98.8%: x*x in Normalize read through a const operator[], no filler; left: x and y are loaded and widened in the other order (8 rows, both inlined copies)

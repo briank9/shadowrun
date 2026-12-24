@@ -1,0 +1,1 @@
+0065c770	100.0	900	196	default	improved from 99.8%: natural code, no filler: bits |= 1u << index in one statement and threshold = p->cfg->level in the first log, as in the second; that moves the scratch register rotation by one
