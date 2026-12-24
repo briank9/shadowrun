@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game modes] Loads a game type: rules, maps and teams.
+// NAME: Adept::GameType::Load
 #include <new>
 struct Table;
 extern Table* g_gameTypeTable;

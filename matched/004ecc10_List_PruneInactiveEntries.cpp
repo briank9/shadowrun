@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Starts a walk through a list of object references, dropping objects that no longer exist.
+// NAME: HandleList_WalkBegin_004ecc10
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Starts the clock of a round, at the time limit when there is one, else at 0.
+// NAME: Adept::GameType::StartClock
 namespace Adept {
 struct GameType {
     void vf25();

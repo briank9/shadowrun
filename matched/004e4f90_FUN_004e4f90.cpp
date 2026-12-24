@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// DOES: [Audio] Creates the object for one playing sound.
+// NAME: Adept::WSoundInstance::WSoundInstance
 // Derived ctor: base ctor out of line; the stores before the vptr store belong to a novtable middle class (its ctor
 // BODY, in asm order: an init list would follow declaration order), the rest are the derived ctor body (ref form).
 struct Base {

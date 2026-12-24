@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sends an event to all objects that listen to a class or to a class derived from it.
+// NAME: Event_SendToListeners
 #define _SECURE_SCL 0
 #include <vector>
 struct _RTL_CRITICAL_SECTION;

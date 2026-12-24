@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the angles of a direction.
+// NAME: Direction_ToAngles_004e6980
 #include <math.h>
 
 struct Vec3 {

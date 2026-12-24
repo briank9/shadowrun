@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Creates a game type with its default rules.
+// NAME: Adept::GameType::GameType
 namespace Adept {
 struct Receiver { int pad[6];
   Receiver(int a);

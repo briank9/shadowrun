@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Probably: Finds a player by the id of the machine and the number of the player on that machine.
+// NAME: sr::ObjectManager::FindPlayerByMachine
 // Class_FindMatchingEntry: walks the cache at this+0x9c with a local iterator and returns the first entry whose
 // 64-bit id (+0xf8) equals the id of the given object (its base at +0x48) and whose dword at +0x100 equals *key.
 struct IdBase { __int64 id; };

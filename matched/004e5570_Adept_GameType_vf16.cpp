@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Passes a call on to another object that the game type names, when there is one.
+// NAME: Adept::GameType::ForwardCall16
 struct Inner {
   virtual void d0();
   virtual void d1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Returns how two teams, given by their numbers, stand to each other.
+// NAME: TeamRelations_GetByNumbers
 struct Node { char pad[16]; int value; };
 struct Lookup;
 struct Map {

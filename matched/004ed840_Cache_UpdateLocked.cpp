@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Runs one step for all world objects that are not kept by another object.
+// NAME: sr::ObjectManager::NotifyFreeObjects
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

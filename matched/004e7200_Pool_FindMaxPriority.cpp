@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [Game modes] Returns the team with the highest score, or nothing when there are no teams.
+// NAME: Adept::GameType::GetLeadingTeam
 // Pool_FindMaxPriority: walks the handle array (+0x44, count +0x48), resolves each handle through the
 // global handle table and returns the object with the largest priority (+0x54).
 struct Obj { char pad[0x54]; int priority; };

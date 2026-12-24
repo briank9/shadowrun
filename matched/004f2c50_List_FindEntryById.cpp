@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 004ec8d0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Checks whether an object is in a list of object references; drops references to objects that no longer exist.
+// NAME: HandleList_Contains_004f2c50
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Registers the world as a class so that it can be created by name.
+// NAME: Adept::World::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

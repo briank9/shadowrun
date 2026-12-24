@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0049e560
+// DOES: [Teams] Frees the table of the relations between teams.
+// NAME: TeamRelations_Destroy
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();
 struct Node { Node* next; };

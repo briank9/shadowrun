@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
+// DOES: [Map] Creates an empty world.
+// NAME: gaia::gaiaWorld::gaiaWorld
 typedef void* LPCRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
 

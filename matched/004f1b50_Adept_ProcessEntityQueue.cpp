@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Saves the world: the number of its objects and the objects.
+// NAME: Adept::World::Save
 // Adept_ProcessEntityQueue: thiscall(stream, ctx), ret 8. Saves the base entity, then (when ctx->mode < 1) writes the pool count
 // and every entry of the pool at this+0xa8 through an iterator.
 struct Stream {

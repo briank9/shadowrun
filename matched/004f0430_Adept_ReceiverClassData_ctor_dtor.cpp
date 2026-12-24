@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys the class data of objects that receive messages.
+// NAME: Adept::ReceiverClassData::~ReceiverClassData
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 

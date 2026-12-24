@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // CacheIter::FindNext: resume a Cache list walk at the stored iterator; first live handle wins.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Loads all world objects from a saved state.
+// NAME: sr::ObjectManager::Load
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

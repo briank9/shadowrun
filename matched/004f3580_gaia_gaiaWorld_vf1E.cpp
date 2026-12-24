@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Template 004f3920 (ScopedLock + LiveIter) + CacheIter walk.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Checks whether the world and all its objects are ready.
+// NAME: gaia::gaiaWorld::IsReady
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

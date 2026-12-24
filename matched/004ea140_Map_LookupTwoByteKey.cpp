@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Returns how two teams stand to each other: neutral, enemy or friend.
+// NAME: TeamRelations_Get
 struct Node { char pad[16]; int value; };
 struct Lookup;
 struct Map {

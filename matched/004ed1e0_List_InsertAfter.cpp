@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds an object to a list of object references.
+// NAME: HandleList_PushBack_004ed1e0
 // Map_InsertNode: list push_back of (p ? p->value : 0) (VS2005 std::list::_Insert at end()); returns *this.
 struct Node {
   Node* _Next;                                         // +0x00

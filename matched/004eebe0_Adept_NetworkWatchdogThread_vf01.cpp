@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Main loop of the thread that watches the network; it wakes up every 0.1 seconds.
+// NAME: Adept::NetworkWatchdogThread::Run
 // FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only selects eax.
 // FUNCTION: 004eebe0
 extern "C" void _ReadWriteBarrier();

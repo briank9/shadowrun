@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the other team, the one that is not the given team.
+// NAME: Adept::GameType::GetOtherTeam
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

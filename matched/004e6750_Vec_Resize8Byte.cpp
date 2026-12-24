@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 234/234 bytes)
 // FUNCTION: 0x004e6750
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Reads an array of 8-byte entries from a file.
+// NAME: Array8_Load
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

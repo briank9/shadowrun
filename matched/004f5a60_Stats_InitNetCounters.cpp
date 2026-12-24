@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Creates the table of network counters, such as packets sent and received.
+// NAME: NetworkCounterTable_Init
 #define _SECURE_SCL 0
 #include <map>
 #include <list>

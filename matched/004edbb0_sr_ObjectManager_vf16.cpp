@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Adds an object to the objects that are still waited for.
+// NAME: sr::ObjectManager::AddWaitingObject
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

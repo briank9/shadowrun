@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Probably: Finds a player by its object id among the players who were set aside and may come back.
+// NAME: sr::ObjectManager::FindSetAsidePlayer
 // Pool_FindMatchingEntry: walks the cache at this+0xac with a local iterator and returns the first entry whose
 // 64-bit id (+0x58) equals the id of the given object (its base at +0x48).
 struct IdBase { __int64 id; };

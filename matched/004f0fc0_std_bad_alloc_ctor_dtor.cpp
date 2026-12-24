@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes an object listen to the events of a class.
+// NAME: Adept::Receiver::ListenToClass
 #include <new>
 
 extern void* __stdcall Allocate(unsigned, void*);

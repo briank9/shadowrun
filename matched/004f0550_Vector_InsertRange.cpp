@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts a number of equal 4-byte values into a growing array.
+// NAME: DwordVector_InsertCopies_004f0550
 // Vector_InsertRange: VS2005 SP1 std::vector<T>::_Insert_n(where, count, val) for a 4-byte scalar T with the
 // game allocator (allocate() not inlined here). The game is LTCG-built: the helpers cannot throw, so the try/catch around the moves vanishes.
 extern void* g_heap;                                   // DAT_011e86d8

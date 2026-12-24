@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Background task that passes received network packets on to where they belong.
+// NAME: Adept::RoutePacketsTask::Run
 void __cdecl RenderAudio_Lock();
 void __cdecl Network_CheckLockHoldTime();
 void __cdecl Net_ShutdownServices();

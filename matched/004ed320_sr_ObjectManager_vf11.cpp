@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves all world objects.
+// NAME: sr::ObjectManager::Save
 // sr::ObjectManager::vf11: collects the handles of all cached objects whose owner is not busy and that want to be
 // saved (sister of 004ed840), writes the count, then for each one writes its kind byte, its handle type, its
 // transform and its serialized range.

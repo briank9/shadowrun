@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Takes an object from its present place and lets the sector map sort it in.
+// NAME: Adept::World::MoveObjectToSectorMap
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

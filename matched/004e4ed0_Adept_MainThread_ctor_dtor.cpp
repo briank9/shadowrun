@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Destroys the object for the main thread of the game.
+// NAME: Adept::MainThread::~MainThread
 namespace Adept {
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();

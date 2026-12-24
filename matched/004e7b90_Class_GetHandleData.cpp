@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Builds the name of a map from the map list for display.
+// NAME: Adept::GameType::GetMapDisplayName
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

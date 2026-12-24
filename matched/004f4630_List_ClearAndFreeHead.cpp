@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::list<V> clear() from the real <list>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes all entries from a linked list.
+// NAME: List_Clear_004f4630
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

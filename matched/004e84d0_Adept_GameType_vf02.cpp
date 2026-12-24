@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Saves a game type: rules, maps and teams.
+// NAME: Adept::GameType::Save
 // Adept::GameType::vf02 (Save): base save, then (current version only) header fields, two handle arrays
 // (each resolved through the handle table and saved), sub-objects and a pointer.
 struct Rec {

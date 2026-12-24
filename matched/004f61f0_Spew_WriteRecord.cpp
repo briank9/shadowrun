@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes one line to the debug log file.
+// NAME: SpewLog_WriteLine
 // Spew_WriteRecord: formats "<category>\t<name>\t<time>\t<str>\t" + the user message + "\r\n" and writes the
 // three pieces to the spew file; closes the file if any WriteFile fails.
 #include <stdarg.h>

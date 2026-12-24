@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Finds a player on this machine by the number of the player, 0 to 3.
+// NAME: sr::ObjectManager::FindLocalPlayer
 struct Entry {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

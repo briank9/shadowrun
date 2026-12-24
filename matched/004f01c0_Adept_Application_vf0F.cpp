@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Handles all waiting messages of an object and frees them.
+// NAME: Adept::Receiver::ProcessMessages
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

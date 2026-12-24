@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Destroys the list of background tasks.
+// NAME: Adept::BackgroundTasks::~BackgroundTasks
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the thread that watches whether the game still runs.
+// NAME: Adept::WatchdogThread::WatchdogThread
 // FUNCTION: 004eea00
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
 extern char g_evtVtbl[];

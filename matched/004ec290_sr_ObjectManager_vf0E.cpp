@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an object from a request and puts it into the world.
+// NAME: sr::ObjectManager::CreateRequestedObject
 // sr::ObjectManager::vf0E: builds an object from a create request (cached object, its stream, or a stream
 // written by the loaded template), lets the request's callback veto it, then registers it with the game.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

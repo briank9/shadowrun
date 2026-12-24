@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Teams] Creates the table of the relations between teams.
+// NAME: TeamRelations_Create
 #include <new>
 
 extern void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

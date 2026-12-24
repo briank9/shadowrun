@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Checks whether nothing has to be waited for any more, neither jobs nor objects.
+// NAME: sr::ObjectManager::IsEverythingReady
 struct Cache { char pad[16]; };
 struct Entry;
 struct Iterator {

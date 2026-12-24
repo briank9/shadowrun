@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Removes all network counters and notes the time from which they count again.
+// NAME: NetworkCounterTable_Reset
 #define _SECURE_SCL 0
 #include <map>
 #include <list>

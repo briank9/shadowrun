@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Moves an object from its present parent directly under the world root and wakes it.
+// NAME: Adept::World::MoveObjectToRoot
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

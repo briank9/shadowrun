@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Sets up an empty table of the relations between teams.
+// NAME: TeamRelations_Init
 struct Node {
   Node* f0;
   Node* f4;

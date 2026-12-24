@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Checks whether an object is an enemy of a team.
+// NAME: TeamRelations_IsObjectEnemy
 struct Slot { int v; };
 struct Obj { char pad_0[0x80]; Slot slot; };
 struct HandleEntry { Obj* obj; unsigned tag; };

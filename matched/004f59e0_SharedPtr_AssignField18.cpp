@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the name of a network counter.
+// NAME: NetworkCounterTable_SetName
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_allocator;

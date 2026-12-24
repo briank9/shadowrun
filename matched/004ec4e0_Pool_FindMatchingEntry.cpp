@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Finds a player by the id of the user account.
+// NAME: sr::ObjectManager::FindPlayerByUser
 // Pool_FindMatchingEntry: walks the cache at this+0x9c with a local iterator and returns the first entry whose
 // 64-bit id (+0xa8) equals the id of the given object (its base at +0x48).
 struct IdBase { __int64 id; };

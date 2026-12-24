@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes a job from the list of waiting jobs.
+// NAME: sr::ObjectManager::RemoveJob
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern void* g_heap;

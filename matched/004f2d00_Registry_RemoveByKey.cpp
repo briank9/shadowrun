@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 004eca70
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes an object from a list of object references.
+// NAME: HandleList_Remove_004f2d00
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

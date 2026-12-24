@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads the world: two resources of the level and the list of its objects.
+// NAME: Adept::World::Load
 // gaia World::vf01-style loader: base Entity::vf01, two node resources (+0x9c, +0x98), then the entity list added to the +0x9c root
 struct Table;
 extern Table* g_worldTable;      // 0x012790c0

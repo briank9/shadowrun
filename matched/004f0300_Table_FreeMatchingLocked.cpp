@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Real size 296 (TSV 283). Template 004f01c0 (VecGuard + real VS2005 vector::erase) + mid-order handle Resolve.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes an object from all lists of listeners.
+// NAME: Adept::Receiver::StopListening
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

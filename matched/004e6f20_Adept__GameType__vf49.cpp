@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Sets the game type back to the start: clock at 0 and all teams reset.
+// NAME: Adept::GameType::Reset
 struct Obj { void Ext(); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

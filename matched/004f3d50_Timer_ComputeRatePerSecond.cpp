@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out how much a network counter grew per second.
+// NAME: NetworkCounter_GetRate
 // FILLER: _ReadWriteBarrier() emits no code; the tests on now and prev are no-code knobs that keep the tick count in edi.
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 extern "C" void _ReadWriteBarrier();

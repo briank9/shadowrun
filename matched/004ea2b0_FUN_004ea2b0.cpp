@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 0082bdf0
 // FLAGS: /O2 /Gy
+// DOES: [Teams] Forgets all special relations between teams.
+// NAME: TeamRelations_Clear
 struct Node {
     Node* f0;
     Node* f4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes an object from the objects that are still waited for.
+// NAME: sr::ObjectManager::RemoveWaitingObject
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

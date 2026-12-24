@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a 4-byte value at the end of a growing array while the lock is held.
+// NAME: DwordVector_PushBackLocked_004f0e90
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection *);

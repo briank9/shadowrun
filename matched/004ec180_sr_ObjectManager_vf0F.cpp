@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // sr::ObjectManager::vf0F: run queued jobs (real std::list pop_front) until a time budget is used up.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Carries out waiting jobs until none is left or the given time is used up.
+// NAME: sr::ObjectManager::RunJobs
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

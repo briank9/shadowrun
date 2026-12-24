@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Checks whether two teams are friends.
+// NAME: TeamRelations_IsAlly
 struct Entry {
     int pad[4];
     int flag;

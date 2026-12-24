@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), event dispatch by event class, returns 0 when errors were logged
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Puts a thing from the map data into the world, in the way that fits its class.
+// NAME: Adept::World::CreatePlacedThing
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

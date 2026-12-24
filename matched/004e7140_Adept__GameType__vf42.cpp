@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns a data field of a map from the map list, by the number of the map.
+// NAME: Adept::GameType::GetMapField24
 struct S { int d; };
 struct Obj {
   char pad_0[0x24];

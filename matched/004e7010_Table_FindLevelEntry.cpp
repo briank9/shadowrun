@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [Game modes] Finds the team that a given alignment number belongs to.
+// NAME: Adept::GameType::FindTeamByAlignment
 struct Sub {
   int kind;   // +0x2c
   bool IsTypeTwo(unsigned* level);

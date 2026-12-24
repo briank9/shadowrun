@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates an object in the world at a place, turned by a rotation.
+// NAME: Adept::World::CreateEntity_004f2000
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

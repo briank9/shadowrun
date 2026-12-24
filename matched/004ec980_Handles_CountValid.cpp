@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Counts the objects of a list of object references that still exist.
+// NAME: HandleList_Count_004ec980
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

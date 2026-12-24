@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the upright box around a turned box.
+// NAME: Box_FromTurnedBox
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 

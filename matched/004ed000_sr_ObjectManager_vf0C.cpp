@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // sr::ObjectManager::vf0C: scoped CRITICAL_SECTION lock + real VS2005 std::list<unsigned char>::push_front.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Puts a job at the end of the list of waiting jobs.
+// NAME: sr::ObjectManager::AddJob
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

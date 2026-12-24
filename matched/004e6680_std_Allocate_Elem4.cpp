@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::_Allocate<0x4-byte T>, game operator new inlined)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 4-byte values.
+// NAME: Dword_Allocate_004e6680
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Returns how an object stands to a team: neutral, enemy or friend.
+// NAME: TeamRelations_GetForObject
 struct Slot { int v; };
 struct Obj { char pad_0[0x80]; Slot slot; };
 struct HandleEntry { Obj* obj; unsigned tag; };

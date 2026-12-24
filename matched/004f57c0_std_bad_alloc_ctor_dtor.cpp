@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Finds a network counter by its number or creates it.
+// NAME: NetworkCounterTable_FindOrCreate
 #define _SECURE_SCL 0
 #include <map>
 #include <list>

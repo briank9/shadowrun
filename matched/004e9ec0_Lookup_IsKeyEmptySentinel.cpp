@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Checks whether two teams are neutral to each other.
+// NAME: TeamRelations_IsNeutral
 struct Node {
     int pad[4];
     int value;

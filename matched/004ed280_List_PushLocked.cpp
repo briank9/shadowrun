@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Adds a new object to the list of waiting objects while its lock is held.
+// NAME: sr::ObjectManager::QueueObject
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

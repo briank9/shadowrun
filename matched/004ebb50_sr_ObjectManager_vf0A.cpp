@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Deletes the waiting jobs that are no longer needed.
+// NAME: sr::ObjectManager::DeleteDeadJobs
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

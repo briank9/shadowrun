@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs all background tasks in turn.
+// NAME: Adept::BackgroundTasks::Run
 namespace Adept {
 struct Obj {
     virtual void s0();

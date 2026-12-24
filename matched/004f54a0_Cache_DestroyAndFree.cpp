@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Destroys the table of network counters.
+// NAME: NetworkCounterTable_Destroy
 #define _SECURE_SCL 0
 #include <list>
 #include <set>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Checks whether the first data package of a map may be opened and its files exist.
+// NAME: Adept::GameType::HasMapPackage2C
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680

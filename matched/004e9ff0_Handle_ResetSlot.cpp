@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Checks whether an object is neutral to a team.
+// NAME: TeamRelations_IsObjectNeutral
 struct Slot { int v; };
 struct Obj { char pad_0[0x80]; Slot slot; };
 struct HandleEntry { Obj* obj; unsigned tag; };

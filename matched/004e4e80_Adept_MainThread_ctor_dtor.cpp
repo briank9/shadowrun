@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Creates the object for the main thread of the game.
+// NAME: Adept::MainThread::MainThread
 namespace Adept {
 struct Thread {
     Thread(int, int);

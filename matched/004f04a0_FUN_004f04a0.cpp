@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all 4-byte values from a growing array while the lock is held.
+// NAME: DwordVector_ClearLocked_004f04a0
 // w_memmove_s: VS2005 vector<T*>::clear() = erase(begin(), end()) with _Copy_opt inlined.
 #include <stddef.h>
 extern int g_cs_0x1279088;

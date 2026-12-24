@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the thread that watches the network, and frees it when asked to.
+// NAME: Adept::NetworkWatchdogThread::DeletingDestructor
 // Adept::NetworkWatchdogThread::vf00: scalar deleting destructor. Reads the event handle at +0x1c, stores the vtable,
 // CloseHandle(event) (stdcall import), clears a global, runs the base Generic::Thread dtor (thiscall), frees this if
 // flag bit 0 is set.

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Adds a task to the list of background tasks.
+// NAME: Adept::BackgroundTasks::AddTask
 // ported from sister 00491220 / 00bceb50: head and the node maker live in one sub-object (sub at +4, head at +8),
 // the insert is a __forceinline member of that sub-object taking the key by reference
 struct Node {

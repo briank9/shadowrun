@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Checks whether the present thread is the main thread or one of its helpers.
+// NAME: Thread_IsMainOrHelper
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct ThreadEnt {

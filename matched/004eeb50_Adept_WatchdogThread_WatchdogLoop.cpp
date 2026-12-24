@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Main loop of the thread that watches whether the game still runs.
+// NAME: Adept::WatchdogThread::WatchdogLoop
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 
 namespace Adept {

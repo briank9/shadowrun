@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, pvn0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a number of equal 4-byte values into a growing array.
+// NAME: DwordVector_InsertCopies_004f0710
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

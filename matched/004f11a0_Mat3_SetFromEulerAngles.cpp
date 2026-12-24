@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns angles into a 3x3 matrix.
+// NAME: Angles_ToMatrix3x3_004f11a0
 #include <math.h>
 
 struct Vec3 { float x, y, z; };

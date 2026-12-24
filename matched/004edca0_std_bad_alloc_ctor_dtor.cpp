@@ -4,6 +4,8 @@
 // forward of reserved (cmp stays a memory compare) and places mov eax,0x400 after the reserved store.
 // sr::ObjectManager-family constructor (dtor = 004eccc0): critical sections, std::lists, game Vecs reserved to 0x400.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Creates the manager of world objects.
+// NAME: sr::ObjectManager::ObjectManager_Base
 #define _SECURE_SCL 0
 #include <new>
 extern "C" void _ReadWriteBarrier();

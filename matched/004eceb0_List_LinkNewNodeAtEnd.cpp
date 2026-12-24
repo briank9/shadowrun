@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds a value at the start of a linked list.
+// NAME: List_PushFront_004eceb0
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

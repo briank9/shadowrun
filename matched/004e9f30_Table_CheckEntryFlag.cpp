@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Checks whether two teams are enemies.
+// NAME: TeamRelations_IsEnemy
 struct Entry {
     int pad[4];
     int flag;

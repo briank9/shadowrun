@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Copies the list of live objects of the world for the coming step.
+// NAME: gaia::gaiaWorld::CopyLiveObjects
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

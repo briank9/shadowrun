@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns a team by its number in the list.
+// NAME: Adept::GameType::GetTeam
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

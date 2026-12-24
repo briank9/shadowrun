@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sets up a network counter with its name.
+// NAME: NetworkCounter_Init
 extern void* g_heap;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Copies the names of the sounds that are to be played one after another.
+// NAME: Adept::WSoundInstance::SetSoundNames
 #include <new>
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int maxlen);
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);

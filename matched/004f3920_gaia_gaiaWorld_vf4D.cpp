@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Template 004f3350 (ScopedLock + LiveIter First/AdvanceValid/Next).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Prepares the world and its objects for loading a saved state.
+// NAME: gaia::gaiaWorld::PrepareForLoadState
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

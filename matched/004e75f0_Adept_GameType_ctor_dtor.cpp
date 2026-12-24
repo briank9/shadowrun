@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Destroys a game type.
+// NAME: Adept::GameType::~GameType
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                  // 0x011e86d8
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }

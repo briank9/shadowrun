@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Adept::ReceiverClassData ctor (base Connect::ClassData 0x488db0, vector<int*> at +0x30)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates the class data of objects that receive messages.
+// NAME: Adept::ReceiverClassData::ReceiverClassData
 #define _SECURE_SCL 0
 #include <new>
 
