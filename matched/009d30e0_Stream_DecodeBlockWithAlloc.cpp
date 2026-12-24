@@ -1,4 +1,4 @@
-// STATUS: 21.9% (insn: 7 instructions wrong, was 38; 333 of 331 bytes) only the copy of the three config dwords differs
+// STATUS: MATCH
 // DOES: [Audio] Gets the next buffer of a sound source and runs it through its filter, allocating an output buffer when needed; passes the data on unchanged while the filter is bypassed.
 // FUNCTION: 009d30e0
 // FLAGS: /O2 /Gy
@@ -44,13 +44,12 @@ struct StreamDesc {
 struct Cfg {
     StreamDesc m_desc;
     unsigned char m_bBypass;
-    Cfg() {}
-    Cfg(const Cfg& o) { m_desc = o.m_desc; }   // m_bBypass is not copied
 };
 
 struct StreamOwner {
     unsigned char pad0[0xb4];
     Cfg m_cfg;
+    void GetCfg(Cfg& c) const { c = m_cfg; }
 };
 
 struct StreamNode {
@@ -83,8 +82,8 @@ int StreamNode::Stream_DecodeBlockWithAlloc(StreamBuf* pBuf) {
         }
     }
 
-    const Cfg& cfg = m_pOwner->m_cfg;
-    Cfg desc = cfg;
+    Cfg cfg;
+    m_pOwner->GetCfg(cfg);
     if (cfg.m_bBypass) {
         if (!m_bBypassed) {
             m_pDec->Reset();
@@ -110,6 +109,7 @@ int StreamNode::Stream_DecodeBlockWithAlloc(StreamBuf* pBuf) {
         }
 
         void* ppChans[2];
+        Cfg desc;
         desc.m_desc.m_uValidFrames = pBuf->m_uValidFrames;
         desc.m_desc.m_uMaxFrames = pBuf->m_uMaxFrames;
         ppChans[0] = pBuf->m_pData;

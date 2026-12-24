@@ -1,0 +1,1 @@
+009d9090	100.0	600	277	/O2 /Gy (1310)	MATCH: improved from 78.9%: Pool_FindFreeRun (009d8e70) is a static function in the same file and takes the pool in ebx; with its body in the file all registers fall into place

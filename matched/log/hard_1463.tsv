@@ -1,0 +1,1 @@
+00508340	13.8	1800	398	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: height and width before the product plus column temporaries (columns 1 and 2) brings the start to 76 masked rows (draft matched/scratch/r1146_m1_52_best.cpp, 8.9% bytes, not installed); left: xmm registers of product columns and plane set-up. Seconds estimated

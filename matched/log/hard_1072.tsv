@@ -1,0 +1,1 @@
+009d7f00	100.0	1500	172	/O2 /Gy /arch:SSE (1310)	MATCH: improved from 54.9%: MMX halves kept in small arrays l[2], r[2] (evaluated at once instead of at the use), both channels converted before the two stores, function returns the frame count in eax

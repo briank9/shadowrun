@@ -1,0 +1,1 @@
+009a0ea0	49.8	2400	391	/O2 /Gy (1310)	improved from 46.4%: map indexed by k, table as direct member; left: original recomputes this+0x28 before the second loop (ours keeps it in a register), so this, map and table registers rotate

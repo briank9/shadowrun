@@ -1,9 +1,15 @@
-// STATUS: 31.6% Both event branches emitted, but resource ID loads, registers and stack slots differ.
+// STATUS: MATCH
+// DOES: [Game] Switches an object to a new state: posts the state's sound event, releases the old effect and picks and loads a new one from the state's effect table.
+// NAME: Obj_SetEffectState
 struct ResourceId {
-    volatile unsigned lo, hi;
+    union {
+        unsigned __int64 value;
+        struct { unsigned lo, hi; };
+    };
     ResourceId() {}
-    ResourceId(const ResourceId& o) : lo(o.lo), hi(o.hi) {}
-    bool operator==(const ResourceId& o) const { return (lo == o.lo) && (hi == o.hi); }
+    ResourceId(const ResourceId& o) { hi = o.hi; lo = o.lo; }
+    ResourceId& operator=(const ResourceId& o) { value = o.value; return *this; }
+    bool operator!=(const ResourceId& o) const { return value != o.value; }
 };
 extern ResourceId g_nullId;                        // 0x1277b08
 
@@ -68,7 +74,7 @@ struct Effect {
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void Release();
     int id;
 };
-struct Slots { ResourceId* entries; int count; };
+struct Slots { ResourceId* entries; int count; const ResourceId& At(int i) const { return entries[i]; } };
 struct EffectTable : Effect {
     int pad8;
     Slots slots;
@@ -104,12 +110,13 @@ void Game::Game_SwitchStateEvents(int next)
 
     Controller* ctl = controller.Get();
     if (ctl) {
-        if (state == 0 && !(cfg->idleEvent == g_nullId)) {
+        ResourceId none = g_nullId;
+        if (state == 0 && cfg->idleEvent != none) {
             OrderFormsrEvent* ev = new OrderFormsrEvent(cfg->idleEvent, ctl->GetKind(),
                 3, 0, 0, 0, 0, Entity_CloneFromTemplate);
             ev->SetTarget(0, this, this, 0, 0, 0, 0, 1, 0);
             ev->Post();
-        } else if ((state == 1 || state == 2 || state == 3) && !(cfg->activeEvent == g_nullId)) {
+        } else if ((state == 1 || state == 2 || state == 3) && cfg->activeEvent != none) {
             OrderFormsrEvent* ev = new OrderFormsrEvent(cfg->activeEvent, ctl->GetKind(),
                 3, 0, 0, 0, 0, Entity_CloneFromTemplate);
             ev->SetTarget(0, this, this, 0, 0, 0, 0, 1, 0);
@@ -120,7 +127,8 @@ void Game::Game_SwitchStateEvents(int next)
     Effect* old = effect.Get();
     if (old) old->Release();
 
-    ResourceId id = g_nullId;
+    ResourceId id;
+    id = g_nullId;
     switch (state) {
     case 1:
         id = cfg->first;
@@ -132,14 +140,15 @@ void Game::Game_SwitchStateEvents(int next)
         if (ctl && ctl->CheckState(0x10)) id = cfg->third;
         break;
     }
-    if (!(id == g_nullId) && ctl) {
+    if (id != g_nullId && ctl) {
         Owner* owner = ctl->owner.Get();
         if (owner->type->IsAncestorOf(g_ownerClass)) {
             Resource res(id, 1, 1);
             ErrorLog log;
             EffectTable* table = (EffectTable*)Serial_CreateObjectFromClass(&res, &log, 4, g_tableClass);
             int index = g_picker->Select(&table->slots, owner);
-            ResourceId selected = table->slots.entries[index];
+            ResourceId selected;
+            selected = table->slots.entries[index];
             Resource item(selected, 1, 1);
             effect.Assign((Effect*)Serial_CreateObjectFromClass(&item, &log, 4, g_effectClass));
             table->Release();
