@@ -1,4 +1,4 @@
-// STATUS: 98.0% improved from 97.6%: operator* copies its operand first (Quat p; p = q;) and a dead 33-deep Pad(t) block after weight shifts the symbol count; left: prefetch r scheduled late as [ecx], normalize mulsd roles (dest inv vs component), identity copy order. Real size 9085 (TSV 9056).
+// STATUS: 98.1% improved from 98.0%: identity copied from a reference (const Quat& idRef = Quat::Identity(); at the top, Quat identity = idRef; after the barrier) gives the r prefetch as [ecx+eax]; left: r prefetch 4 instructions early, identity load scheduling, normalize mulsd roles (dest inv vs component). Earlier: operator* copies its operand first, dead 33-deep Pad(t) block. Real size 9085 (TSV 9056).
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -120,7 +120,7 @@ inline void Prefetch(const void *p) {
 void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4 weight(t);
     { float pq = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(t))))))))))))))))))))))))))))))))); } // dead: symbol-count knob
-    Quat identity = Quat::Identity();
+    const Quat& idRef = Quat::Identity();
     const char* rbase = src->base;
     const Quat* r = PrefetchChannel((const Quat*)(rbase + src->rot));
     const Vec4* p = (const Vec4*)(rbase + src->pos);
@@ -134,6 +134,7 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4* ds = (Vec4*)(wbase + dst->scale);
     float* df = (float*)(wbase + dst->floats);
     _ReadWriteBarrier();
+    Quat identity = idRef;
     Event* de = (Event*)(wbase + dst->events);
 
     // Each of the first four channels is padded to a multiple of 128 bytes.
