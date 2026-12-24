@@ -1,4 +1,4 @@
-// STATUS: 99.0% left: the upper clamp of the timeout keeps the constant 2000 in eax and stores only in the taken arm (8 instructions)
+// STATUS: MATCH
 // DOES: [Network] Per-tick update of one conduit: notices lost connections and timeouts, declares old packets lost, measures the
 // throughput, grows or cuts the bandwidth from the latency, and decides when the next packet is due.
 // NAME: Conduit::Update (guess)
@@ -46,7 +46,6 @@ struct TimeStamp {
     bool operator<=(const TimeStamp& o) const { return Low() <= o.Low(); }
 };
 typedef TimeStamp PacketId;
-inline UInt AgeAt(UInt a, const TimeStamp& b) { TimeStamp d((a - b.value) & 0xffffffff); return d.Low(); }
 struct Reason { int code; Reason(int c) : code(c) {} Reason(const Reason& r) : code(r.code) {} };
 struct BackoffMode { int state; BackoffMode(int n) : state(n) {} BackoffMode(const BackoffMode& r) : state(r.state) {} };
 struct RateMeter {
@@ -82,7 +81,6 @@ UInt __cdecl MinimumPacketSize();
 extern bool g_checkTimeout;
 static LogObj * volatile g_lost, * volatile g_fail, * volatile g_inbound, * volatile g_timeout, * volatile g_peak, * volatile g_heartbeat;
 static LogObj * volatile g_reset, * volatile g_grow, * volatile g_overflow, * volatile g_srm;
-inline const UInt& Ref(const UInt& a) { return a; }
 __forceinline const UInt& Max(const UInt& a,const UInt& b) { return a>b ? a:b; }
 
 struct PacketRing {
@@ -95,6 +93,7 @@ struct NamedChannel {
     virtual void BuildName();
     char name[0x4c];
 };
+inline UInt Extra(UInt age) { UInt n = (age-2000)/100; return n; }
 struct Conduit : NamedChannel {
     Session* session;
     char pad54[0x158-0x54];
@@ -186,8 +185,9 @@ void Conduit::Net_UpdateTimedStep() {
             Log_FormatMessage(p,"%s: conduit shutdown due to connection loss (XNET_CONNECT_LOST)",Name());
     }
     if (state == 1) {
-        if (connecting.Valid() && now.Elapsed(connecting).Low() > 10000) {
-            Stop(16);
+        if (connecting.value != 0x8000000000000000ui64 && now.Elapsed(connecting).Low() > 10000) {
+            Reason why(16);
+            Stop(why);
             LogObj* p = g_fail;
             ENSURE_LOG(p,g_fail,1,"conduit:status");
             int lv = p->cfg->level; if (p->level >= lv)
@@ -196,7 +196,8 @@ void Conduit::Net_UpdateTimedStep() {
     } else if (state == 2 && !session->local) {
         timeout = UInt(latency)*6;
         if (timeout < 1000) timeout = 1000;
-        timeout = timeout > 2000 ? 2000 : timeout;
+        const UInt wait = timeout;
+        if (wait > 2000) timeout = 2000;
         TimeStamp cutoff = now.Minus(timeout);
         while (outgoing.Size() >= 1) {
             PacketId t = outgoing.Begin(); if (!(sent[t.Low() & 127] < cutoff)) break;
@@ -228,7 +229,7 @@ void Conduit::Net_UpdateTimedStep() {
             measured = UInt(throughput.Bits());
             frequency = throughput.Frequency();
         }
-        if (demand.elapsed >= 500) offered = UInt(demand.Bits());
+        if (demand.Elapsed() >= 500) offered = UInt(demand.Bits());
         if (measured > peak) {
             peak = measured;
             LogObj* p = g_peak;
@@ -237,7 +238,7 @@ void Conduit::Net_UpdateTimedStep() {
                 Log_FormatMessage(p,"%s: new maximum measured throughput = %fkbps",Name(),(float)peak/1000.0);
         }
 
-        if (mode && (!heartbeat.Valid() || now.Elapsed(heartbeat).Low() >= 4000)) {
+        if (mode && (heartbeat.value == 0x8000000000000000ui64 || now.Elapsed(heartbeat).Low() >= 4000)) {
             LogObj* p = g_heartbeat;
             ENSURE_LOG(p,g_heartbeat,1,"conduit:heartbeat");
             int lv = p->cfg->level; if (p->level >= lv) { double ls = loss; double fr = fraction.Get(); int sid = session->id;
@@ -248,11 +249,10 @@ void Conduit::Net_UpdateTimedStep() {
             heartbeat = now;
         }
 
-        const UInt ms = now.Low();
         if (mode == 1) {
             UInt age = now.Elapsed(changed).Low();
             if (age >= 2000 && measured >= UInt(bandwidth*0.85f) &&
-                latency < low + Ref((age-2000)/100)) {
+                latency < low + Extra(age)) {
                 delay = 4000;
                 Backoff(2,0);
                 Raise();
@@ -332,8 +332,8 @@ void Conduit::Net_UpdateTimedStep() {
                         while (nextSend <= now) nextSend = nextSend + interval;
                     }
                 }
-            } else if (!pending) {
-                pending = ready;
+            } else {
+                if (!pending) pending = ready;
                 if (!pending) pending = now.Elapsed(lastSend).Low() > 333;
             }
         }
