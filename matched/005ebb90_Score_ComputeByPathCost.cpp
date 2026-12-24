@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the extra cost of a link by the third kind of movement from the cover at its end.
+// NAME: gaia::AIMap::Node::GetCoverCostThirdKind
 struct Bounds {
     int type;
     int row;

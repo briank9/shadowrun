@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves a point one cell to the side, up or down and tells whether it is still inside the grid.
+// NAME: gaia::AIMap::Grid::MovePoint
 struct Vec3 {
     float x, y, z;
     Vec3() {}

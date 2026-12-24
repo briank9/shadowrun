@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of areas for the path search to new memory.
+// NAME: PositionInfo_CopyRange_005db850
 namespace gaia {
 struct AIMap_PositionInfo {
     char pad[0x20];

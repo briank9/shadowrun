@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys an AI map grid.
+// NAME: gaia::AIMap::Grid::~Grid
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }

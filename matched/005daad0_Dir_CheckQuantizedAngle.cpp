@@ -1,4 +1,6 @@
 // STATUS: MATCH (__declspec(noalias) on FromVec lets the q->pos.x load move above the g_lvl chain)
+// DOES: [AI] Tells whether a cell has cover against a given point.
+// NAME: gaia::AIMap::Grid::HasCover
 struct Vec3 { float x, y, z; };
 struct YawPitch {
   float yaw, pitch, roll;

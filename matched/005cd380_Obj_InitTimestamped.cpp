@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Starts a timer of the mission script at the present time.
+// NAME: gaia::Timer::Start
 struct TimeTable { char pad_0[0x30]; double d30; };
 extern TimeTable* g_timeTable_005cd380;
 struct TimeObj {

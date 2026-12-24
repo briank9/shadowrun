@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, fvn32; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 32-byte records to new memory.
+// NAME: Record32_CopyRange_005d2310
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

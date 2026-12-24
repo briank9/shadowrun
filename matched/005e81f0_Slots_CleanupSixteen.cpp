@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Builds the 16 blocks of an area of the AI map from the level.
+// NAME: gaia::AIMap::Area::Build
 struct Key { int type; int index; };
 
 struct Cell { char pad[0xc]; float f; char pad2[0x30]; };

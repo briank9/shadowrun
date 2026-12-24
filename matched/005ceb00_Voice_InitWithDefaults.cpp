@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets a new note about an opponent to its starting values.
+// NAME: gaia::Threat::Init
 // The barriers preserve the order of inlined matrix, vector and reference updates.
 #include <float.h>
 extern "C" void _ReadWriteBarrier();

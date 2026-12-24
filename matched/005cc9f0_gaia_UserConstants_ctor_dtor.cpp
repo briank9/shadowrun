@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the general settings of the AI with their standard values.
+// NAME: gaia::UserConstants::UserConstants
 struct Base {
     virtual void v0();
     int f4, f8;

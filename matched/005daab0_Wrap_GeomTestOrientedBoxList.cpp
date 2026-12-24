@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a point lies in the room of an AI map grid.
+// NAME: gaia::AIMap::Grid::IsInRoom
 void __fastcall Geom_TestOrientedBoxList(int v);
 
 struct Sub {

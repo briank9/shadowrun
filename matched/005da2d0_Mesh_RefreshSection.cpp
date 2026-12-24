@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the zone code of one cell of an AI map grid.
+// NAME: gaia::AIMap::Grid::SetCellCode
 struct Entry {
   int d[14];
   void Set(int v, int w);                 // 0x5d8ce0

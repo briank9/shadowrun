@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the length of the path of an AI character.
+// NAME: gaia::AIMovement::GetPathLength
 struct State {
     char pad_0[0xa64];
     float value;

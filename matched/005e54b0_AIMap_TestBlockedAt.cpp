@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Creates an AI map node at a cell, unless there is already one near that can be reached.
+// NAME: gaia::AIMap::Grid::AddNode
 #include <math.h>
 #pragma intrinsic(fabs)
 struct AllocDesc { int x; };

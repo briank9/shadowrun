@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the weight of the areas to avoid on a link to a node of another grid.
+// NAME: gaia::AIMap::Node::GetAreaWeightOtherGrid
 struct Vec3 {
   float x, y, z;
   Vec3() {}

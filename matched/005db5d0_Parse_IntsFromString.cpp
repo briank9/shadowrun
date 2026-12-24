@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes an AI map grid as text.
+// NAME: gaia::AIMap::Grid::WriteText
 int FormatWideStringAlloc(void* dst, const wchar_t* fmt, ...);
 
 struct LineHolder {

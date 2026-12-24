@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Updates the place of a threat and its position seen from the owner.
+// NAME: gaia::Threat::UpdatePlace
 struct S { void Set(int v); };
 struct Obj {
   virtual void v0();

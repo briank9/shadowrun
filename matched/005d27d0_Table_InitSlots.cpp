@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Empties the 20 results of a search for a good place.
+// NAME: gaia::Search::ClearResults
 // Table_InitSlots
 struct Mat8 {
     float m[8];

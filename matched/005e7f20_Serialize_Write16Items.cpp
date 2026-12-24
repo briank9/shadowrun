@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Serialize_Write16Items: writes this+0x380 (4 bytes) via the writer's vtable slot 7 (+0x1c), then saves 16 items (stride 0x38) and returns void.
 // FLAGS: /O2 /Gy
+// DOES: [Files] Writes an area of the AI map to a binary file.
+// NAME: gaia::AIMap::Area::WriteBinary
 struct Writer {
   virtual void Slot0();
   virtual void Slot1();

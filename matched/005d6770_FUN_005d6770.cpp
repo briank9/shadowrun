@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be1500)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns where the colour of an entry of a sorted tree with 64-bit keys is kept.
+// NAME: Tree64_NodeColor_005d6770
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

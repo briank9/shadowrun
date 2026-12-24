@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hands a request for a path to the path manager, unless a search is running.
+// NAME: gaia::AIMap::PathFinder::Submit
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

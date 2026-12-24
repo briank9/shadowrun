@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x005dd520
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+// DOES: [AI] Steps from a point to the next cell and returns its place.
+// NAME: gaia::AIMap::Grid::StepToNeighbour
 
 struct Vec3 {
     float x, y, z;

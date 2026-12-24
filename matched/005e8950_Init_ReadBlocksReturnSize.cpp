@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads the cover ratings of an area from a binary file.
+// NAME: gaia::AIMap::Cover::ReadBinary
 struct Stream;
 struct VTable {
     void* pad[6];

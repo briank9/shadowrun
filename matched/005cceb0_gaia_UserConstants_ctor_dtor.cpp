@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the general settings of the AI.
+// NAME: gaia::UserConstants::~UserConstants
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;
 

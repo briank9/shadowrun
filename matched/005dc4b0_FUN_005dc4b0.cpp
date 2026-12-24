@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [AI] Tells whether a cell lies at an edge: a step in a direction or in the two directions beside it is not possible.
+// NAME: gaia::AIMap::Grid::IsAtEdge
 struct Ctx {
     char data[0x20];
     void __thiscall init();

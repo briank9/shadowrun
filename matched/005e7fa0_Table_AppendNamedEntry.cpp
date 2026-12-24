@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes an area of the AI map as text.
+// NAME: gaia::AIMap::Area::WriteText
 struct Output {
     int count, capacity;
     wchar_t** data;

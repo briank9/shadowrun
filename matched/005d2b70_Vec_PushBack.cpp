@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a 32-byte record to the end of an array.
+// NAME: Record32Vector_PushBack_005d2b70
 // Vec_PushBack: VS2005 vector::push_back: room -> _Mylast = _Ufill(_Mylast, 1, val); else insert(end(), val).
 struct Ty { int e[8]; };
 struct _Nonscalar_ptr_iterator_tag {};

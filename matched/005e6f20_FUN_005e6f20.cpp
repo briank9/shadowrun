@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: fills a table of AI map zones with empty cells.
+// NAME: AIMapZones_Reset
 #include <float.h>
 struct Vec3 {
     float x, y, z;

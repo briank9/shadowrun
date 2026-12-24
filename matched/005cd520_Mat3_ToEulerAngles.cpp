@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a rotation matrix into three angles.
+// NAME: Matrix_ToAngles_005cd520
 #include <math.h>
 
 extern const float g_one;

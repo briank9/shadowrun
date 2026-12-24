@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // was 99.0% (4 slots reversed): second count m shares the cnt-loop i slot -> union { int i; int m; }; cnt/n in one struct { unsigned cnt; int n; } in slot order
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads the common part of an AI: names, behaviours, triggers and times.
+// NAME: gaia::AI::Load
 #define _SECURE_SCL 0
 #include <new>
 #include <list>

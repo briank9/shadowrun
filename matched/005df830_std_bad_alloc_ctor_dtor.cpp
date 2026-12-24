@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Sorts the nodes of an AI map grid into groups by their place, so that they are found faster.
+// NAME: gaia::AIMap::Grid::SortNodes
 // Grid rebuild: resize the cell array to ((sy/3)+1)*sz*sx, then append every object's index to the cell holding it.
 #include <new>
 

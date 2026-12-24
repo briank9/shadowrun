@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Moves a range of path points (36 bytes each) towards the end, last one first.
+// NAME: PathPoint_CopyBackward_005d4490
 struct Payload {
     int data[8];
     Payload& operator=(const Payload&);

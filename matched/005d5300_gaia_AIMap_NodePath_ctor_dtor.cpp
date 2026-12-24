@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys a path search over the nodes of the AI map.
+// NAME: gaia::AIMap::NodePath::~NodePath
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

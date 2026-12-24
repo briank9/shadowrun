@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00954aa0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Removes all points from a path and sets its length to zero.
+// NAME: gaia::AIMap::PathPoints::Clear
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

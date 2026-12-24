@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the note of an AI about a place, for example of a sound.
+// NAME: gaia::Threat::Threat_FromPlace
 struct RefTarget { char pad[0x4b4]; int refs; };
 struct RefHolder {
     RefTarget* p;

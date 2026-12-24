@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether the straight way between two places is free within a given range and height.
+// NAME: gaia::AIMap::Grid::CanCrossStraight
 #include <math.h>
 
 inline float Abs(float v) {

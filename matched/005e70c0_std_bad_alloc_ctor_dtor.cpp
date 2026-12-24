@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // gaia::AIMap_PositionInfo ctor (sister of 005e7470 operator= and 005e6e10 dtor).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates an area for the path search from the box of an object, with its weight and kind.
+// NAME: gaia::AIMap::PositionInfo::PositionInfo_FromBox
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

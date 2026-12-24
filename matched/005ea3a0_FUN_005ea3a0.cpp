@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 0045ff20)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Tells whether an array of 4-byte values is empty.
+// NAME: DwordVector_IsEmpty_005ea3a0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

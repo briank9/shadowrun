@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Follows the curve of a jump of the second kind, with its own gravity, and checks that nothing is in the way.
+// NAME: gaia::AIMap::Grid::TraceSecondJump
 #include <math.h>
 #pragma warning(disable:4291)
 struct AllocDesc { int x; };

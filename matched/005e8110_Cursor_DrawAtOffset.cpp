@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the cell at one of the 16 blocks of an area and tells whether there is one.
+// NAME: gaia::AIMap::Area::GetBlockCell
 struct Vec3 { float x, y, z; };
 struct Key { int type; int index; int pad[3]; Vec3 pos; };
 

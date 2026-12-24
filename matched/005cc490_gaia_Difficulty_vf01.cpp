@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the settings of a difficulty level.
+// NAME: gaia::Difficulty::Load
 // gaia::Difficulty::vf01: serialization. Maps the type id through the binary table, runs the base
 // Adept::Difficulty::vf01, then for old records creates the entry objects (defaults for old ids).
 struct Stream;

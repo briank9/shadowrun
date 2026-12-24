@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys a search for a good place on the AI map.
+// NAME: gaia::Search::~Search
 // CriticalSectionPair_Dtor: object dtor - deletes two critical sections, then the members are destroyed:
 // a game-allocator vector at +0x190 (inline _Tidy) and two sub-objects at +0xcc / +0x8 (dtor 0x5fbd50).
 struct _RTL_CRITICAL_SECTION;

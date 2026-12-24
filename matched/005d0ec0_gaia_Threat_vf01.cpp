@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Updates how well the owner knows of a threat: whether it is seen, how sure that is and when it is forgotten.
+// NAME: gaia::Threat::UpdateAwareness
 extern "C" void _ReadBarrier();
 #pragma intrinsic(_ReadBarrier)
 

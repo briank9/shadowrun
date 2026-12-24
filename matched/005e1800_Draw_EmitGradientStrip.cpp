@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Makes the yellow to green lines that show a jump of the second kind on the AI map.
+// NAME: AIMapDebug_DrawSecondJump
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& other) {

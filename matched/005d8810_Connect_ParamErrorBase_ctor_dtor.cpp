@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the AI map of the present level.
+// NAME: gaia::AIMap::Load
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* DAT_011e86d8;
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xl2; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Frees the memory of an array and leaves it empty.
+// NAME: Vector_Free_005d7740
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

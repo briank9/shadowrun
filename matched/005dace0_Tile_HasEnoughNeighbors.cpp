@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: tells whether a cell of a special kind has enough neighbours that can be walked on.
+// NAME: gaia::AIMap::Grid::HasEnoughNeighbours
 struct Cell {
     int type, level, area, tile, slot;
     int extra[3];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the ground of a cell fits a point, so that the point is not below it.
+// NAME: gaia::AIMap::Grid::IsCellUsable
 struct Vec3 { float x, y, z; };
 
 struct Unit {                         // 0x74 bytes

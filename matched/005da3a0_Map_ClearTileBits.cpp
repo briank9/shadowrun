@@ -1,4 +1,6 @@
 // STATUS: MATCH ref-form store on the 2nd and (`{ unsigned short& q = e.f2; q &= mask; }`) pins push 0xfff after it
+// DOES: [AI] Clears all marks of one cell of an AI map grid.
+// NAME: gaia::AIMap::Grid::ClearCellMarks
 struct TileSub {
     void SetWord(int idx, int v);     // 0x5d8ce0
     void SetFlag15(int idx);          // 0x5d8cf0

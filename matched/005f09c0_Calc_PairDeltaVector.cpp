@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves on to the next path point when the present one is reached, and skips points that can be reached directly.
+// NAME: gaia::AIMovement::Advance
 #include <math.h>
 
 struct Vec3 {

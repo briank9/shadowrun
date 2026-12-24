@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills new memory with copies of one path point.
+// NAME: PathPoint_FillNew_005d4aa0
 // VS2005 std::_Uninit_fill_n(first, count, val, alloc&) for a 36-byte element {Bounds, 4 bit flags}
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void operator delete(void*, void*) {}

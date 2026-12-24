@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a short text for the kind of an opponent, such as team mate or enemy, for the debug display.
+// NAME: gaia::Threat::GetKindText
 namespace gaia {
 struct Threat {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();

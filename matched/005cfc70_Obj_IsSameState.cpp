@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether two notes are about the same thing or nearly the same place.
+// NAME: gaia::Threat::IsSameSubject
 struct Vec3 {
     float x, y, z;
     Vec3() {}

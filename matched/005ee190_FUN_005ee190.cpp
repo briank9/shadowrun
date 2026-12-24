@@ -1,5 +1,7 @@
 // STATUS: MATCH - vector::assign(first, last), not clear()
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Replaces a list of path points by a range of other points.
+// NAME: PathPointVector_AssignRange_005ee190
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

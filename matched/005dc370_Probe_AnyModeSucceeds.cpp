@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the next cell in a direction that can be stood on, on the same layer, above or below.
+// NAME: gaia::AIMap::Grid::FindNextCell
 struct Target { int pad0; int pad4; int area; int cell; int id; };
 
 struct Cell { bool Check(int id, int flags, void* out); int d[14]; };

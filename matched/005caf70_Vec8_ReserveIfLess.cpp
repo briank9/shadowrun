@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::vector<E> reserve from the real <vector>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets room for a given number of 8-byte records in an array.
+// NAME: Record8Vector_Reserve_005caf70
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

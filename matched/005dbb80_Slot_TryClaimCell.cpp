@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves a cell down or up to a layer on which a character can stand.
+// NAME: gaia::AIMap::Grid::FindStandingLayer
 struct CellRef {
     int d0, d4;
     int index;   // +8

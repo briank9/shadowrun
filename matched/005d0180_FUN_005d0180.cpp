@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the threat level that belongs to a name such as "immediate 1".
+// NAME: gaia::Threat::FindLevelByName
 // FUNCTION: 0x005d0180
 extern "C" bool __cdecl StrEq(const wchar_t* a, const wchar_t* b); // 0x429800
 

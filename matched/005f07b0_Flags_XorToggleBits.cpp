@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Clears the marks of the present path point.
+// NAME: gaia::AIMovement::ClearPointMarks
 struct Flags {
     unsigned first : 1;
     unsigned second : 1;

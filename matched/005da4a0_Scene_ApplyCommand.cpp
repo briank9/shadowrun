@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Describes a cell of an AI map grid with its place in the world.
+// NAME: gaia::AIMap::Grid::GetCell
 struct Vec3 { float x, y, z; };
 
 struct Unit {

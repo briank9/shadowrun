@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes the cell size of an AI map grid from the settings of the map.
+// NAME: gaia::AIMap::Grid::ApplySettings
 struct Entry {
     char pad[0x44];
     float first, second;

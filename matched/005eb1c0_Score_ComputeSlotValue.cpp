@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the extra cost of a link to a node of another grid from the cover at its end.
+// NAME: gaia::AIMap::Node::GetCoverCostOtherGrid
 struct Bounds {
     int type;
     int row;

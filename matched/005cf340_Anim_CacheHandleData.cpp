@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: notes the present time as the last update of a threat.
+// NAME: gaia::Threat::MarkUpdated
 struct Obj {
   char pad_0[0x30];
   double t;

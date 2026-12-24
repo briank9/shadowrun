@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the name of an AI.
+// NAME: gaia::AI::SetName
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

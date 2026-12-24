@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets up an AI map grid: works out its size from the box of its room.
+// NAME: gaia::AIMap::Grid::Init
 struct Vec3 { float x, y, z; };
 
 struct Unit {                         // 0x74 bytes

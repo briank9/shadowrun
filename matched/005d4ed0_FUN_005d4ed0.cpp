@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00506320)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of path points (36 bytes each) to new memory.
+// NAME: PathPoint_CopyRange_005d4ed0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

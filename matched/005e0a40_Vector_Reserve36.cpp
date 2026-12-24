@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evn36; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets room for a given number of areas in a list for the path search.
+// NAME: PositionInfoVector_Reserve_005e0a40
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

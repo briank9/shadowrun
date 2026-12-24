@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the best cell near a point on which a character can stand.
+// NAME: gaia::AIMap::Grid::FindStandingCellNear
 struct CellRef {
     int d0, d4;
     int index;   // +8

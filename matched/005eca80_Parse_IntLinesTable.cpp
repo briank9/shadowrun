@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads an AI map node from text.
+// NAME: gaia::AIMap::Node::ReadText
 // Parses text lines (swscanf_s int formats) into a table: header line, per-row 4-int lines, then N sub entries.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* s, const wchar_t* fmt, ...);
 extern int g_dataVersion;                           // 0x10f3764

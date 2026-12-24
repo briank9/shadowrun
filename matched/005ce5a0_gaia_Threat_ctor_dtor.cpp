@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the note of an AI about an opponent and gives back its line of sight tests.
+// NAME: gaia::Threat::~Threat
 struct SlotMgr { void ClearIfMatchId(int id); };
 extern SlotMgr* g_slotMgr;
 

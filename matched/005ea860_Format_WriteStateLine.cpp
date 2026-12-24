@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a link between AI map nodes as text.
+// NAME: gaia::AIMap::NodeLink::WriteText
 int FormatWideStringAlloc(void* dst, const wchar_t* fmt, ...);
 
 struct LineHolder {

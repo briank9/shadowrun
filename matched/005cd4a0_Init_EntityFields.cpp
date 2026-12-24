@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Fills in the details of an order for a new AI character.
+// NAME: gaia::OrderFormAI::Init
 struct Pair { int a, b; };
 struct Name {
     const wchar_t* value;

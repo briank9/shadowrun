@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the name of an opponent for the log, or its kind: dead body, object or sound.
+// NAME: gaia::Threat::GetName
 // Obj_GetTypeName: name of the object behind the handle at +0x1c (its vf08 name string) or, without one,
 // "Object" / "Sound" / "Dead Body" from the object's flags.
 struct WStr { const wchar_t* p; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn36; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of path points of 36 bytes each.
+// NAME: PathPoint_Allocate_005d4630
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

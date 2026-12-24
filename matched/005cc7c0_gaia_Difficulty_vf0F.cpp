@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the number of a difficulty setting by its name.
+// NAME: gaia::Difficulty::FindValueByName
 // gaia::Difficulty::vf0F: maps a curve name to its index (0..4); other names go to the base.
 struct WString { wchar_t* s; };
 bool operator!=(const WString& a, const wchar_t* b);   // 0x429800

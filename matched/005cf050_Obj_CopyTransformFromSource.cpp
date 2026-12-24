@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Copies place, direction, team and reach of a character into the note about it.
+// NAME: gaia::Threat::CopyFromCharacter
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Goes to the previous entry of a sorted tree with 64-bit keys.
+// NAME: Tree64_Previous_005d6df0
 // Tree_IteratorIncrement: VS2005 std::_Tree::const_iterator::_Dec.
 struct Node {
   Node* _Left;                                         // +0x00

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a range of path points (36 bytes each) to new memory.
+// NAME: PathPoint_CopyRange_005d48e0
 // std::_Uninit_copy-style copy-construct range of a 36-byte element {Bounds, 4 flag bits}; catch destroys and rethrows
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void operator delete(void*, void*) {}

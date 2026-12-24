@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads an AI object by its number and notes the number for the store of ready AI objects.
+// NAME: AICache_LoadObject
 // Connect::ParamErrorBase::ctor_dtor (0x5d75d0): loads an object from a resource id with an error-log local
 // (ErrorLog, see 007fcf00); on success stores the id in the object, otherwise dumps the log and returns 0.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

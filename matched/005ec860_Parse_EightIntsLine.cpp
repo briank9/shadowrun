@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Reads a link between AI map nodes from text.
+// NAME: gaia::AIMap::NodeLink::ReadText
 #define _SECURE_SCL 0
 #include <vector>
 #include <stdio.h>

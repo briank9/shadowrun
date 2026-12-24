@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Updates what a threat is doing at the moment.
+// NAME: gaia::Threat::UpdateTargetState
 struct CriticalSection { int d[6]; };
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

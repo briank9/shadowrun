@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Makes an order for an AI character at a place with a direction.
+// NAME: gaia::OrderFormAI::Create
 // Factory: build an OrderFormAI (0xa0 bytes) from a position + euler angles, then init its entity fields.
 namespace std {
 class exception {

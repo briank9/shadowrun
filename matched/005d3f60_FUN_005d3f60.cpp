@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of path points of 36 bytes each.
+// NAME: PathPoint_Allocate_005d3f60
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

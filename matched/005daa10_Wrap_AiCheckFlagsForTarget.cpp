@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a cell of an AI map grid has a given zone code.
+// NAME: gaia::AIMap::Grid::CheckCell
 struct Entry {
     int data[14];
     bool Check(int, __int64);

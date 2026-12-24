@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evn4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes one new path point as a copy of another.
+// NAME: PathPoint_Construct_005d47d0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the AI of the world, named "worldai", if there is none yet.
+// NAME: AI_CreateWorldAI
 // World_LoadAiBrain: unless disabled, creates the brain object (0x5bcbb0, tag 4) and, if the resource manager
 // exists, loads the "worldai" resource into it (0x4b8060) with a temporary refcounted string.
 extern void* DAT_011e86d8;

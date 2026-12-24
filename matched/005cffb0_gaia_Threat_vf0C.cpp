@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the place of a threat is known.
+// NAME: gaia::Threat::HasPlace
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

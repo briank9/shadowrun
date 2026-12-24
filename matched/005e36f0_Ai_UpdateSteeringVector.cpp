@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the fall from an edge to a lower cell, checks that the way is free and returns its points.
+// NAME: gaia::AIMap::Grid::GetDropPath
 #include <math.h>
 
 inline float Abs(float v) {

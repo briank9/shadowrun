@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gets the memory of an empty growing array of path points.
+// NAME: PathPointVector_Buy_005d49f0
 // Vector36_Reserve: allocates n records of 0x24 bytes (length check first), sets begin/end/cap
 void* __stdcall Mem_AllocBytes_5d4630(unsigned n);
 void __cdecl Std_LengthError_5d3ed0();

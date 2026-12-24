@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets how long a note about a threat stays valid from now on.
+// NAME: gaia::Threat::SetLifetime
 struct Obj { char pad_0[0x30]; double t; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

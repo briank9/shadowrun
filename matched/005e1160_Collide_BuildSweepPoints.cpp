@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Makes the lines that show a drop of an AI character on the AI map.
+// NAME: AIMapDebug_DrawDrop
 struct Vec3 {
     float x, y, z;
     Vec3() {}

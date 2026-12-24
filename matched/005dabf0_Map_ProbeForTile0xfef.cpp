@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether there is a ledge within three cells in a direction.
+// NAME: gaia::AIMap::Grid::IsLedgeNear
 struct Target {
     int pad0; int pad4; int area; int cell; int id; int rest[3];
     Target();   // 0x5e6e40

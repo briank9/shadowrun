@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Builds the list of path points from packed cells with a mark for each point and adds up the length.
+// NAME: gaia::AIMap::PathPoints::SetMarkedCells
 #define _SECURE_SCL 0
 #include <vector>
 #include <math.h>

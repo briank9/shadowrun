@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Fills an array of 2-byte numbers from a block of memory.
+// NAME: WordArray_AssignBlock_005db690
 // FUNCTION: 005db690
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc2;

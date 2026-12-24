@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // gaia::Difficulty::vf0E: blends one of five lerp curves at the current difficulty value; other ids go to the base.
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Returns a setting of the difficulty by number: damage of bots against bots and against players, health, speed and turning speed of bots.
+// NAME: gaia::Difficulty::GetValue
 struct LerpF {
   float ModeBlendFloat(float t);                     // 0x52e460
 };

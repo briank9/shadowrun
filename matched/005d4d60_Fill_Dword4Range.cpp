@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Fills a range of 16-byte records with copies of one record.
+// NAME: Record16_Fill_005d4d60
 struct Elem {
     float x, y, z;
     int w;

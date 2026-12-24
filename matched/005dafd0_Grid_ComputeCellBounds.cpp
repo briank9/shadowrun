@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the place of the centre of an area in the world.
+// NAME: gaia::AIMap::Grid::GetAreaCenter
 struct Vec3 { float x, y, z; };
 struct Node74 {
     void GetBounds(Vec3* mx, Vec3* mn);

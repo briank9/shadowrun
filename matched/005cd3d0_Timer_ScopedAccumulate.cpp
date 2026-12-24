@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Pauses or continues a timer of the mission script and adds up the time of the pauses; pauses can be nested.
+// NAME: gaia::Timer::Pause
 struct Clock { char pad[0x30]; double now; };
 extern Clock* clock;
 inline double Now() { return clock->now; }

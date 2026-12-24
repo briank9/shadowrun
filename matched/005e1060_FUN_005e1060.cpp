@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x005e1060
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies an array of AI map nodes.
+// NAME: AIMapNodeArray_CopyFrom_005e1060
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

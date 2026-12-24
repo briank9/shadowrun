@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out how important a threat is for its owner.
+// NAME: gaia::Threat::Evaluate
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

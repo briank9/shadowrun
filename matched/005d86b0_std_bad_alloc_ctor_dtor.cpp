@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the empty AI map of the world.
+// NAME: gaia::AIMap::AIMap
 namespace std {
 class exception {
 public:

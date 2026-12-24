@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a path search of an AI character with its parts for ground, nodes and flying.
+// NAME: gaia::AIMap::PathFinder::PathFinder
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 
 struct ObjA { char d[0xb4]; ObjA(); ~ObjA(); };

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs36; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds a path point to the end of a list.
+// NAME: PathPointVector_PushBack_005d5d70
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

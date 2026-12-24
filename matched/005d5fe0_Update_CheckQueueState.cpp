@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Searches a path in pieces: from the start to the first node, along the nodes, and to the goal.
+// NAME: gaia::AIMap::PathFinder::FindPieces
 struct Path { char data[0xb4]; };
 struct Planner { int check(Path*); };
 struct Entry { int data[9]; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the angle of one of the eight directions of the AI map.
+// NAME: Direction8_ToAngle
 struct AngleEnum {
     int value;
     void ToRadians(float* out);

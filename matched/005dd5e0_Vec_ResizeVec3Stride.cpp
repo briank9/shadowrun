@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Follows the curve of a jump step by step and checks that nothing is in the way; can return the points of the curve.
+// NAME: gaia::AIMap::Grid::TraceJump
 #include <math.h>
 #pragma warning(disable:4291)
 struct AllocDesc { int x; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Searches the last piece of a path, from the last node to the goal.
+// NAME: gaia::AIMap::PathFinder::FindEndPiece
 struct List78 {
     int d[6];
     ~List78();                      // 0x599460

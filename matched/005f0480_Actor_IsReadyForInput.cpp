@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an AI character has reached the end of its path.
+// NAME: gaia::AIMovement::IsAtEnd
 struct Entry { char data[36]; };
 struct State {
     char pad[0x164];

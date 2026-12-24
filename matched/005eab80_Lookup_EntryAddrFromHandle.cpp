@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the AI map node with a given number.
+// NAME: gaia::AIMap::Node::FromId
 struct Entry { char data[0x160]; };
 struct Block {
     char pad[0x30];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how far a sound can be heard, by its loudness from 1 to 5.
+// NAME: gaia::UserConstants::GetSoundRange
 
 struct FloatBlock {
     char pad_0[0x5c];

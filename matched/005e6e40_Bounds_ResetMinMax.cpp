@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty reference to an AI map cell.
+// NAME: gaia::AIMap::Cell::Cell
 #include <float.h>
 struct Vec3 {
     float x, y, z;

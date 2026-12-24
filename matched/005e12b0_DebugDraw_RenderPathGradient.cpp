@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Makes the coloured lines that show a jump with run-up on the AI map.
+// NAME: AIMapDebug_DrawJump
 struct Vec3 {
   float x, y, z;
   Vec3() {}

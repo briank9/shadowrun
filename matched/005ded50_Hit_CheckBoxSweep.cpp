@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether an AI character can jump between two places of the same grid without falling too far.
+// NAME: gaia::AIMap::Grid::CanJumpOnGrid
 #include <math.h>
 
 struct Vec3 {

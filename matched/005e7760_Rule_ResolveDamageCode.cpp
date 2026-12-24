@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the block of an area that has cells of a given zone, trying the middle blocks first.
+// NAME: gaia::AIMap::Area::FindBlockWithZone
 struct Rule {
     unsigned short reserved, first, second, pad;
     unsigned short slots[16];

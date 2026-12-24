@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes over a newer or stronger sound into the note about a threat.
+// NAME: gaia::Threat::MergeSound
 struct Handle {
   void* Get();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a jump with a run-up: moves both ends towards each other until the jump works.
+// NAME: gaia::AIMap::Grid::FindJumpPoints
 // The local definition of Angles::FromVector (0x598270) lets VC8 see how it uses delta.
 #include <math.h>
 #pragma intrinsic(fabs)

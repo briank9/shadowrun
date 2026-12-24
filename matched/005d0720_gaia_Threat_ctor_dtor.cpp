@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the note of an AI about an object.
+// NAME: gaia::Threat::Threat_FromObject
 // gaia::Threat::Threat(int, const Vec3*, int, float)
 extern const float g_zero;
 extern const float g_one;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the path or the place for a movement is still being searched.
+// NAME: gaia::AIMovement::IsSearching
 struct A {
   char pad_0[0x558];
   char f558;

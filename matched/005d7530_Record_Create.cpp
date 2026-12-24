@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an entry of a sorted tree with 64-bit keys and a number as value.
+// NAME: Tree64_NewNode_005d7530
 struct Key { int x, y, z; };
 struct Node {
     Node* left;

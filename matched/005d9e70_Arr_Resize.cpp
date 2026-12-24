@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of 2-byte numbers; the old numbers are lost.
+// NAME: WordArray_Resize_005d9e70
 // FUNCTION: 005d9e70
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

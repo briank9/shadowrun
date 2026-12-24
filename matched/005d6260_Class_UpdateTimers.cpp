@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Runs a whole path search: over the ground, along the nodes or through the air, with some new tries when it fails.
+// NAME: gaia::AIMap::PathFinder::Run
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

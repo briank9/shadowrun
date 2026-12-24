@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the settings of a difficulty level.
+// NAME: gaia::Difficulty::~Difficulty
 namespace Adept {
 struct Difficulty {
     virtual ~Difficulty();

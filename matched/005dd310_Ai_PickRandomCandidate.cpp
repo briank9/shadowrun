@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks a random open place around a point.
+// NAME: gaia::AIMap::Grid::PickRandomPlaceAround
 struct CellRef {
     int type, index, area, tile, dir;
     float x, y, z;

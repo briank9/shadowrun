@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the cell of an AI map grid at a point in the world.
+// NAME: gaia::AIMap::Grid::FindCellAt
 struct Vec3 { float x, y, z; };
 struct Node74 {
     void GetBounds(Vec3* mx, Vec3* mn);

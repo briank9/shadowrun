@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads the 16 heights of an AI map block from a line of text.
+// NAME: gaia::AIMap::Block::ReadHeightsText
 // Parse_Ints14FromString: swscanf_s 16 ints from the next text line, store each as a byte.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Makes golden lines that show a way on the AI map.
+// NAME: AIMapDebug_DrawGoldLine
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& other) {

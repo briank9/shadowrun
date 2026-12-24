@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Copies an AI map grid.
+// NAME: gaia::AIMap::Grid::CopyFrom
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01279c10
 extern void* g_heap;                                  // 0x011e86d8

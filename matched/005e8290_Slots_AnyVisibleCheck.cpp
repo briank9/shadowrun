@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: asks the 16 blocks of an area whether one of them has changed; the test itself always says no.
+// NAME: gaia::AIMap::Area::IsAnyBlockChanged
 struct Key { int type; int index; };
 
 struct Cell { char pad[0xc]; float f; char pad2[0x30]; };

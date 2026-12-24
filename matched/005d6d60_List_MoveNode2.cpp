@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi28; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Turns a part of a sorted tree with 64-bit keys to the left to keep the tree balanced.
+// NAME: Tree64_RotateLeft_005d6d60
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

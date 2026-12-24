@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether the straight way between two places is free and avoids the given areas.
+// NAME: gaia::AIMap::Grid::IsStraightWayFree
 #include <math.h>
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks the cell of an AI map node, unless the node is switched off.
+// NAME: gaia::AIMap::Grid::CheckNodeCell
 struct Target {
   bool Query(int, void*, void*);
   char data[56];

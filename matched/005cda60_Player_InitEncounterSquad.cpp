@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the two standing AI groups of the world: one for players and one for bound creatures, each with platoon and squad.
+// NAME: AI_CreateStandingGroups
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

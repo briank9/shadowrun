@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an AI map node without links.
+// NAME: gaia::AIMap::Node::Node
 struct E18 { int d[6]; E18(); ~E18(); };
 
 struct Obj {

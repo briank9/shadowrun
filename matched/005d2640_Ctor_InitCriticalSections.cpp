@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a search for a good place on the AI map.
+// NAME: gaia::Search::Search
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 
 struct Obj {

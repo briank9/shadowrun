@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads the 16 zone codes of an AI map block from a line of text.
+// NAME: gaia::AIMap::Block::ReadCodesText
 extern "C" __declspec(dllimport) int swscanf_s(const wchar_t* s, const wchar_t* fmt, ...);
 extern int g_fileVersion;                             // 0x010f3764
 

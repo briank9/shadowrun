@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Takes an AI object out of the mission and puts it back into the store of ready AI objects, or deletes it.
+// NAME: AICache_Return
 struct Handle8 { int a; int b; };
 
 struct Entity {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Carries out an order for an AI character: creates the character and reports it to whoever ordered it.
+// NAME: gaia::OrderFormAI::Execute
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
 struct Mat3 { float m[9]; };
 struct Euler { float x, y, z; void FromMatrix(const Mat3* m); };

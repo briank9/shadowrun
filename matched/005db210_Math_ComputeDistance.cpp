@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Links AI map nodes of different grids that lie close together.
+// NAME: gaia::AIMap::Grid::LinkToOtherGrids
 #include <math.h>
 
 struct Vec3 {

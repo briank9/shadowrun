@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [AI] Reads the cover rating of the start cell of a movement against a given direction.
+// NAME: gaia::AIMovement::GetStartCover
 // FILLER: The comparison with _ReadWriteBarrier() in both branches and J_ (x ? x : x) make no code; they only select registers.
 // FUNCTION: 005f1630
 extern "C" void _ReadWriteBarrier();

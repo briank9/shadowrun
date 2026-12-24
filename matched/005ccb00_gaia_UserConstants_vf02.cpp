@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the general settings of the AI.
+// NAME: gaia::UserConstants::Save
 // gaia::UserConstants::vf02 (Save): base save, the scalar/double constants, then a handle list (count + per
 // entry a valid byte and the object's own save).
 struct Stream {

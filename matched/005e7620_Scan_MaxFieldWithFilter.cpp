@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the strongest weight of the areas that a step runs into, leaving out those where it starts.
+// NAME: PositionInfos_GetStepWeight
 struct Entry {
     int pad[6];
     int value;

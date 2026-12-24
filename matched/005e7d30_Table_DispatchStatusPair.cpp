@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the best cell of an area for a node: the one with the most cells of its zone around it.
+// NAME: gaia::AIMap::Area::FindNodeCell
 struct Tgt;
 extern Tgt g_tgt;
 

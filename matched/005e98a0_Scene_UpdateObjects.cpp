@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Draws a path with colours that show where it walks, jumps or drops.
+// NAME: gaia::AIMap::PathPoints::DrawDebug
 // FILLER: Knobs without code: J_() on g_world in the contact branch, volatile on the two grid slots there, __restrict on the two node pointers of the raised line.
 #define _SECURE_SCL 0
 #include <vector>

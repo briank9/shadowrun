@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether the cell at a point has a given zone code.
+// NAME: gaia::AIMap::Grid::CheckCellAt
 struct Cell {
     char pad[56];
     void Dispatch(int, int, int);

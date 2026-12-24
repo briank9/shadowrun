@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether an AI character can jump from one place to another; returns the distance and how steep the jump is.
+// NAME: gaia::AIMap::Grid::CanJump
 #include <math.h>
 
 struct Vec3 {

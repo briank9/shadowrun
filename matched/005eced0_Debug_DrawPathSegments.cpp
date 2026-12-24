@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Draws a link between AI map nodes.
+// NAME: gaia::AIMap::NodeLink::DrawDebug
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& other) {

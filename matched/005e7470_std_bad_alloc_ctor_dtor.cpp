@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // operator= of a struct holding floats/ints/short and an owned 0x30-byte block of 11 floats (deep copy).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Copies an area of the path search.
+// NAME: gaia::AIMap::PositionInfo::CopyFrom
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

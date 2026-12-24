@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the general settings of the AI.
+// NAME: gaia::UserConstants::Load
 struct Table;
 extern Table* DAT_01279dbc;
 extern int DAT_01268cf0;

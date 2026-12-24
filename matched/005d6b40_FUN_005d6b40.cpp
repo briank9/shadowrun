@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be14e0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns where the value of an entry of a sorted tree with 64-bit keys is kept.
+// NAME: Tree64_NodeValue_005d6b40
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

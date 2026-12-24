@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Switches a mark of a threat on or off and notes when that happened.
+// NAME: gaia::Threat::SetTimedFlag
 struct Object { char pad[0x30]; double time; };
 struct HandleEntry { Object* object; unsigned tag; };
 extern HandleEntry g_handleTable[];

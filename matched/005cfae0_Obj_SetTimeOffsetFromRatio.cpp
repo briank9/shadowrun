@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: sets back the time when an opponent was last seen, by a share of ten seconds.
+// NAME: gaia::Threat::SetLastSeenByShare
 struct Obj {
   char pad_0[0x30];
   double t;

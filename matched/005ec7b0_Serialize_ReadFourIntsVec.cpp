@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Reads a link between AI map nodes from a binary file.
+// NAME: gaia::AIMap::NodeLink::ReadBinary
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

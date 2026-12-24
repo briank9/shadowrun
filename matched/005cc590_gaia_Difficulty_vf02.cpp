@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the settings of a difficulty level.
+// NAME: gaia::Difficulty::Save
 struct Stream;
 struct Info { char pad_0[0xc]; int version; };
 struct Range { void Serialize(Stream* stream, Info* info); };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Adds a behaviour to the list of an AI.
+// NAME: gaia::AI::AddState
 #define _SECURE_SCL 0
 #include <vector>
 namespace gaia {

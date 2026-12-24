@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the AI map cell of the present path point.
+// NAME: gaia::AIMovement::GetPointCell
 struct Value {
   int data[8];
   void CopyFrom(const Value& value);

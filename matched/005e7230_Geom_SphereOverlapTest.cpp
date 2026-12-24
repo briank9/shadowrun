@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether two areas of the path search overlap.
+// NAME: gaia::AIMap::PositionInfo::Overlaps
 struct Vec3 {
     float x, y, z;
     Vec3(float x, float y, float z) : x(x), y(y), z(z) {}

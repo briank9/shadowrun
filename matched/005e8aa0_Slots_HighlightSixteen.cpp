@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Draws the cover ratings of the 16 blocks of an area.
+// NAME: gaia::AIMap::Cover::DrawDebug
 // Slots_HighlightSixteen: thiscall(key, arg), ret 8. Sister of 005e8aa0: 16 slots of 0xc bytes at +0xc, each gets
 // Highlight(&bounds, arg) (0x608700) when Slot_Compute (0x5e8110) succeeds.
 struct Key { int type; int index; };

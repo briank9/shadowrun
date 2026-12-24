@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<unsigned __int64, std::vector<E> > operator[] from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the value of a 64-bit key in a sorted tree, or creates an empty entry for it.
+// NAME: Tree64_FindOrCreate_005d8490
 #define _SECURE_SCL 0
 #include <map>
 #include <vector>

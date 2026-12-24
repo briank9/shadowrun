@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted tree with 64-bit keys unless the key is there already.
+// NAME: Tree64_InsertUnique_005d79c0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

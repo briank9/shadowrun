@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Makes a threat fully known at once: takes its real place as the known place and works out the distances again.
+// NAME: gaia::Threat::MakeKnown
 #include <math.h>
 #pragma intrinsic(sqrt)
 

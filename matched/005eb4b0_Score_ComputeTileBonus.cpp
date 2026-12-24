@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the extra cost of a link by a jump from the cover at its end.
+// NAME: gaia::AIMap::Node::GetCoverCostJump
 struct Bounds {
     int type;
     int row;

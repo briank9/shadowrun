@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Map_LoadSerializedTiles: reads 4 bytes into this+0x380 via the reader's vtable slot 6, then loads 16 tiles (stride 0x38) and returns 900.
 // FLAGS: /O2 /Gy
+// DOES: [Loading] Reads an area of the AI map from a binary file.
+// NAME: gaia::AIMap::Area::ReadBinary
 struct Reader {
   virtual void Slot0();
   virtual void Slot1();

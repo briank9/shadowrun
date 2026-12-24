@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds a link for a jump of the second kind to an AI map node, if the jump is possible and not known yet.
+// NAME: gaia::AIMap::Node::AddSecondJumpLink
 struct Bounds {
     int type;
     int row;

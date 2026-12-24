@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Turns a part of a sorted tree with 64-bit keys to the left to keep the tree balanced.
+// NAME: Tree64_RotateLeft_005d6d00
 // List_RelinkNodeToFront: VS2005 std::_Tree::_Lrotate (promote right node to root of subtree).
 struct Node {
   Node* _Left;                                         // +0x00

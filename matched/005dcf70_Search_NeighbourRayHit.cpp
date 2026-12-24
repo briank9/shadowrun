@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Looks for a cell that can be walked on in a neighbouring grid close by.
+// NAME: gaia::AIMap::Grid::FindCellInOtherGrid
 #include <math.h>
 
 struct Angles { float pitch, yaw, radius; };

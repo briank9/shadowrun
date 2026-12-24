@@ -1,4 +1,6 @@
 // STATUS: MATCH (volatile f0 store: volatile turns off stack packing, bad_alloc temps unshared, and pins the tail stores)
+// DOES: [AI] Creates the movement of an AI character with its path and place searches.
+// NAME: gaia::AIMovement::AIMovement
 namespace std {
 class exception {
 public:

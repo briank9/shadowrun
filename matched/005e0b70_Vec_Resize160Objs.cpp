@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink arr42; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Changes the size of the array of AI map nodes; the old nodes are lost.
+// NAME: AIMapNodeArray_Resize_005e0b70
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

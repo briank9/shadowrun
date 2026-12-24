@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hands a request for a good place to the path manager; an unusable request fails at once.
+// NAME: gaia::Search::Submit
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

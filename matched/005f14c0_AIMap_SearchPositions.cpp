@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the last path point from which a given place cannot be reached directly.
+// NAME: gaia::AIMovement::FindLastHiddenPoint
 struct Pos {
     int col;
     int row;

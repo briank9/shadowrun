@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Draws the path of an AI character and a box around its present point.
+// NAME: gaia::AIMap::PathFinder::DrawDebug
 // Debug_DrawBoxLocked (0x5d5e00): under the AIMap lock, updates the path list and pushes the 8 line vertices of a
 // 0.4000000059604645-wide box around the position of path element idx into the caller's line-vertex vector.
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(void*);

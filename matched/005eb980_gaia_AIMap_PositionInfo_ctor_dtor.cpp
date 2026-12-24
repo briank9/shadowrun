@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the weight of the areas to avoid on a link by the third kind of movement.
+// NAME: gaia::AIMap::Node::GetAreaWeightThirdKind
 struct Vec3 {
     float x, y, z;
     Vec3() {}

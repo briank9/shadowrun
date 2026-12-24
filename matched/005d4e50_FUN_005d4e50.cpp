@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00689e00)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes all points from a list of path points.
+// NAME: PathPointVector_Clear_005d4e50
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

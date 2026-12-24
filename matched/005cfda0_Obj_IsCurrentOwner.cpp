@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a note is about the target its owner has now.
+// NAME: gaia::Threat::IsOwnersTarget
 struct Lookup {
   int GetHandleValue();
 };

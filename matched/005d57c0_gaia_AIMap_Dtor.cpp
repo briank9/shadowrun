@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys a path search of an AI character.
+// NAME: gaia::AIMap::PathFinder::~PathFinder
 struct _RTL_CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();

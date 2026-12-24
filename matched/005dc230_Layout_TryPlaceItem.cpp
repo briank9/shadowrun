@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a step to the next cell in a direction is possible or the height difference is too large.
+// NAME: gaia::AIMap::Grid::CanStep
 struct Target {
     int kind, unit, area, cell, id;
     float x, y, z;

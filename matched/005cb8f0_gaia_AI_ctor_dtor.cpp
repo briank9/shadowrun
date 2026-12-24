@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the common part of an AI with no behaviours and starting values.
+// NAME: gaia::AI::AI
 struct Node;
 struct List {
     int alloc;

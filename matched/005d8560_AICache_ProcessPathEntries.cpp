@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Fills the store of ready AI objects: loads each object of a list as often as it is needed.
+// NAME: AICache_Fill
 #define _SECURE_SCL 0
 #include <map>
 #include <vector>

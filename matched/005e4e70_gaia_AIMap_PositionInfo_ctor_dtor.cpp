@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the nearest node that can be reached from a cell, keeping out of the given areas.
+// NAME: gaia::AIMap::Grid::FindReachableNode
 #include <intrin.h>
 #include <float.h>
 

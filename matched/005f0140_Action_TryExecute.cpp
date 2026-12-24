@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts a movement of an AI character: notes the goal and asks for a path or for a place to go to.
+// NAME: gaia::AIMovement::Start
 struct Vec3 { float x, y, z; };
 struct Handle { unsigned id; };
 struct Positions;

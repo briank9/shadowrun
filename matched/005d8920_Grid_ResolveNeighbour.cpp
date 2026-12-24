@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the neighbour of a cell inside a block of 4x4 cells, or tells into which next block it falls.
+// NAME: gaia::AIMap::Block::GetNeighbour
 struct GridOfs { int x; int y; };
 extern GridOfs g_gridOfs[];
 extern int g_gridCells[4][4];

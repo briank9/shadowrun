@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty order for an AI character.
+// NAME: gaia::OrderFormAI::OrderFormAI
 struct Hd {
   int v;
   Hd* Set(int x);

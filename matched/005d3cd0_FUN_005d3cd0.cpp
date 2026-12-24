@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 005d4490)
+// DOES: [Core] Copies one path point: the AI map cell and its four marks.
+// NAME: PathPoint_Assign_005d3cd0
 struct Payload {
     int data[8];
     Payload& operator=(const Payload&);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Writes an AI map node as text.
+// NAME: gaia::AIMap::Node::WriteText
 struct WString { wchar_t* s; };
 
 void FormatWideStringAlloc(WString* dst, const wchar_t* fmt, ...);   // 0x412400

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the extra cost of a link by a jump of the second kind from the cover at its end.
+// NAME: gaia::AIMap::Node::GetCoverCostSecondJump
 // squared length accumulated as double s = y*y; s += x*x; s += z*z; (the original sums y*y first).
 #include <math.h>
 #pragma intrinsic(sqrt)

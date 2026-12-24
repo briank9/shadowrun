@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the weight of the areas to avoid on a link by a jump of the second kind.
+// NAME: gaia::AIMap::Node::GetAreaWeightSecondJump
 struct Vec3 {
   float x, y, z;
   Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH (volatile read of nx in the first nx*ny product keeps nx in the register, ny as the memory operand)
+// DOES: [AI] Prepares a walk through all areas of an AI map grid around a place.
+// NAME: gaia::AIMap::Grid::BeginAreaWalk
 // Tile_ComputeGridCoords: stores the grid, derives the tile extents from the size and splits the linear index
 // into x/y/z cell coordinates, then the coordinate deltas.
 struct Grid { int pad_0[2]; float fx; float fy; int pad_10; int nx; int pad_18; int ny; };

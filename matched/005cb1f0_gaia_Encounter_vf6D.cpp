@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Chooses the behaviours of an AI: the strongest wanted one for the upper and the lower body; the present one keeps a bonus that fades, and one forced by the script wins.
+// NAME: gaia::AI::ChooseStates
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

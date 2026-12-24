@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether a jump of the second kind, with its own range, height and gravity, leads from one place to another; can return its points.
+// NAME: gaia::AIMap::Grid::CanSecondJump
 #include <math.h>
 #pragma warning(disable:4291)
 struct AllocDesc { int x; };

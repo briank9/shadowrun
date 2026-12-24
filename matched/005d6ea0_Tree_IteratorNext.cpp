@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi28; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Goes to the previous entry of a sorted tree with 64-bit keys.
+// NAME: Tree64_Previous_005d6ea0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

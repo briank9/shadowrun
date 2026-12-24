@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Links a threat to another one for a limited time.
+// NAME: gaia::Threat::SetLinkedThreat
 struct Obj { char pad_0[0x30]; double time; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

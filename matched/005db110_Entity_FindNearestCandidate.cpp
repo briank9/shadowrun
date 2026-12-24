@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the AI map node that is nearest to a point.
+// NAME: gaia::AIMap::Grid::GetNearestNode
 struct Vec3 { float x, y, z; };
 struct Cand {
     int f0;

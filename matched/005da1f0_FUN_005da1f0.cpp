@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Blocks one cell of an AI map grid.
+// NAME: gaia::AIMap::Grid::BlockCell
 struct BitField_5d8ce0 {
     int bits;
     void Clear(int bit, int mask);

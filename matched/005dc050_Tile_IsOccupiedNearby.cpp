@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds an open cell at a point or a few cells around it.
+// NAME: gaia::AIMap::Grid::FindOpenCellNear
 struct Target {
     int pad[2], area, cell, id, extra[3];
     Target();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an entry of a sorted tree with 64-bit keys and an array as value.
+// NAME: Tree64_NodeInit_005d7ea0
 struct Pair { int x; int y; };
 struct Sub { int d[4]; void Init(const void* p); };   // 005d7aa0
 struct Rec {

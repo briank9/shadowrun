@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the AI map cell at a point for a kind of character: first the grid of the room, then the cell in it.
+// NAME: gaia::AIMap::FindCell
 struct PosInfo {
     void Set(int pos, int type, int a, int b, int c, int d);   // 0x5e7570
     void Assign(const PosInfo* src);                            // 0x5e6eb0

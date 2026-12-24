@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads the cover ratings of an area from text.
+// NAME: gaia::AIMap::Cover::ReadText
 extern "C" __declspec(dllimport) int swscanf_s(const wchar_t*, const wchar_t*, ...);
 
 struct Lines {

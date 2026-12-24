@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the lifetime of a note about a threat is over.
+// NAME: gaia::Threat::IsExpired
 struct Clock {
   char pad[0x30];
   double time;

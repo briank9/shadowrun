@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the way from a cell in a direction is free for some distance.
+// NAME: gaia::AIMap::Grid::IsWayFree
 #include <math.h>
 struct Angles {
     float pitch, yaw, radius;

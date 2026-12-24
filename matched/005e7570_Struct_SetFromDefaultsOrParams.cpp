@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets a reference to an AI map cell: grid, area, block, cell and place.
+// NAME: gaia::AIMap::Cell::Set
 // Struct_SetFromDefaultsOrParams: param -1 -> copy the global default, else build from the params; then the
 // position is copied from the given vector.
 struct Vec3 { float x, y, z; };

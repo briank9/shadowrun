@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the average cover rating along a link between AI map nodes.
+// NAME: gaia::AIMap::NodeLink::GetCoverRating
 struct Bounds {
     int type;
     int row;

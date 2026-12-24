@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Returns the character of the first player in the game.
+// NAME: Players_GetFirstCharacter
 // Query_TryFirstEntry: builds a local handle pool (list of handles), fills it with the filtered entries and returns
 // the first live one (or 0).
 struct HandleObj;

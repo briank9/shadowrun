@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Finds a given number of usable nodes that are nearest to a cell.
+// NAME: gaia::AIMap::Grid::GetNearestNodes
 #define _SECURE_SCL 0
 #include <new>
 #include <math.h>

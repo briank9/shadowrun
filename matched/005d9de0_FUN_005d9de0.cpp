@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the size of an array of 2-byte numbers and keeps the old numbers.
+// NAME: WordArray_ResizeKeep_005d9de0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern AllocDesc g_allocDesc2;

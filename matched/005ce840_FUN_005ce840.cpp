@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the name of a threat level, from "immediate 1" to "no 3".
+// NAME: gaia::Threat::GetLevelName
 // FUNCTION: 0x005ce840
 struct WString {
     wchar_t* p;

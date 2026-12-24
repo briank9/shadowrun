@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a path search over the nodes of the AI map.
+// NAME: gaia::AIMap::NodePath::NodePath
 extern void* AIMap_NodePath_vftable;
 
 namespace gaia {

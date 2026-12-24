@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Copies an AI map node with its links.
+// NAME: gaia::AIMap::Node::CopyFrom
 struct Vec { int d[4]; Vec& operator=(const Vec& o); };
 struct Entry { int a; float f; Vec v; };
 struct Record {

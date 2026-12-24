@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the place of the next path point of an AI character.
+// NAME: gaia::AIMovement::GetNextPoint
 struct Vec3 {
     float x, y, z;
     Vec3() {}

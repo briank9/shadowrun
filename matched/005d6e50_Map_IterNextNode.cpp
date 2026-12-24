@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Goes to the next entry of a sorted tree with 64-bit keys.
+// NAME: Tree64_Next_005d6e50
 // RbTree_IncrementIter: VS2005 std::_Tree::const_iterator::_Inc.
 struct Node {
   Node* _Left;                                         // +0x00

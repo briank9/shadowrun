@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an AI character still gets ahead: it is moving, or stopped less than half a second ago.
+// NAME: gaia::AIMovement::IsGettingAhead
 struct Vec3 {
     float x, y, z;
     float lengthSquared() const { return x*x + y*y + z*z; }

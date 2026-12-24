@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Frees the data of the AI map.
+// NAME: gaia::AIMap::Clear
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*);
 struct Buffer { void* data; int count; };

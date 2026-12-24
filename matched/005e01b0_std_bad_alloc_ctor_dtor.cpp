@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Reads an AI map grid from a binary file.
+// NAME: gaia::AIMap::Grid::ReadBinary
 #include <new>
 
 struct AllocDesc { void* heap; };
