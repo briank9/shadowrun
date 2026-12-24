@@ -1,4 +1,4 @@
-// STATUS: 1.6% check.py caps it: the function table says 2 bytes (only push -1), the real function is 125 bytes and this source is byte-exact over all 125 (ported from MATCH sibling 0060d900). Fix the size in the table and this becomes MATCH.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 // DOES: [Physics] Destroys a collector that keeps all contact points and gives the point array back to the physics thread memory.
 // NAME: hkAllCdPointCollector::~hkAllCdPointCollector

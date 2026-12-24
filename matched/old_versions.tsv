@@ -18,3 +18,5 @@ address	old_file	old_score	current_file	current_score
 00ad3340	matched/00ad3340_Havok_hk_00ad3340.cpp	16.6%	matched/00ad3340_hk_00ad3340.cpp	100.0%
 00b117e0	matched/00b117e0_FUN_00b117e0.cpp	0.0%	matched/00b117e0_Havok_FUN_00b117e0.cpp	96.1%
 00c1b840	matched/00c1b840_Havok_Add12.cpp	98.2%	matched/00c1b840_Havok_FUN_00c1b840.cpp	100.0%
+00610042	matched/00610042_PixelStorm_ColorFunction_vf0B.cpp	20.8%	matched/00610040_hkAllCdPointCollector_Dtor.cpp	100.0%
+00610072	matched/00610072_hkCdPointCollector_ctor_dtor.cpp	26.7%	matched/00610040_hkAllCdPointCollector_Dtor.cpp	100.0%

@@ -20982,9 +20982,7 @@ address	name	size	file
 0060f9a0	gaia::gaiaWorld::vf55	1583	Shadowrun_exe_0020.c
 0060ffd0	FUN_0060ffd0	40	Shadowrun_exe_0020.c
 00610000	FUN_00610000	64	Shadowrun_exe_0020.c
-00610040	hkAllCdPointCollector_Dtor	2	Shadowrun_exe_0020.c
-00610042	PixelStorm::ColorFunction::vf0B	48	Shadowrun_exe_0020.c
-00610072	hkCdPointCollector::ctor_dtor	75	Shadowrun_exe_0020.c
+00610040	hkAllCdPointCollector_Dtor	125	Shadowrun_exe_0020.c
 006100c0	Havok_FUN_006100c0	40	Shadowrun_exe_0020.c
 006100f0	hkAllCdPointCollector_Dtor	5	Shadowrun_exe_0020.c
 00610100	Havok::CharacterPhantomCollector::ctor_dtor	845	Shadowrun_exe_0020.c

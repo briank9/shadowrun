@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: this address is the middle of matched/00610040_hkAllCdPointCollector_Dtor.cpp (125 bytes).
 // STATUS: 26.7% (from twin 00aa00e0)
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
