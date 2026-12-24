@@ -1,4 +1,5 @@
 // STATUS: 95.2% Both 599 bytes. MSVC hoists the last row load before the split loop and swaps al and cl in the tail recursion
+// DOES: [Map] Splits a rectangle of map cells in half again and again, following only the halves that a shape's five points touch, and reports each single cell reached.
 typedef unsigned char Byte;
 extern const float g_zero;
 struct Vec3 { float x, y, z; };

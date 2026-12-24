@@ -1,4 +1,5 @@
 // STATUS: 93.2% id/n register swap (ebx<->ebp); field offsets fixed (+0x70 member)
+// DOES: [UI] Handles a button press on the Xbox controller settings page: plays the sound, saves the settings for some of the buttons, and marks which button was chosen.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

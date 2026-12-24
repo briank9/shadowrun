@@ -1,4 +1,6 @@
 // STATUS: 96.3% registers, frame and calls equal; left: add eax,0x98 (address of the source block) is scheduled two instructions too early
+// DOES: [Network] Records traffic statistics for a packet and, if the connection is free and enough time has passed (or it is forced), sends it wrapped in a WrapperMessage.
+// NAME: Net_SendPacketThrottled (own name)
 // Sends a WrapperMessage built on the stack (ctor 0x67d130, inline dtor frees buf).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // 0x11e86d8

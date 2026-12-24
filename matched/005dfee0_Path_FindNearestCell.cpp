@@ -1,4 +1,5 @@
-// STATUS: 94.3% x-loop: dx/x in ecx/eax (orig eax/ecx); w for idx loaded via volatile into esi (orig imul esi,[w] with w not CSEd)
+// STATUS: MATCH
+// DOES: [AI] Finds the path cell entry nearest to a position: takes the nearest point on the map, then looks through the 27 cells around it (this one first) and returns the id of the entry with the smallest squared distance, or -1. Stops early once one is closer than 3 units.
 struct Vec3 { float x, y, z; };
 struct Cand {
     int f0;
@@ -14,7 +15,6 @@ struct CellList { short* items; int count; };
 struct Locator { void NearestPoint(Vec3* out, const Vec3* p); };
 void Path_LocateCell(Vec3* p, Cand* out, int arg);
 
-template<class T> inline T Tn(T x) { return x ? x : x; }
 static inline int Offs(int i) { return i == 0 ? 0 : (i != 1 ? 1 : -1); }
 
 struct Grid {
@@ -27,7 +27,6 @@ struct Grid {
     int pad_34;
     CellList* cells;   // +0x38
     int ready;         // +0x3c
-    int Wd() const { return w; }
     int Index(int x, int y, int z) const { return (h * z + y) * w + x; }
     void Build();
     int FindNearestCell(Locator* loc, const Vec3* pos, int arg);
@@ -59,15 +58,15 @@ int Grid::FindNearestCell(Locator* loc, const Vec3* pos, int arg)
         do {
             int dy = Offs(j); j++;
             int y = dy + y0;
-            if (y < 0 || y >= /*H*/h)
+            if (y < 0 || y >= h)
                 continue;
             int k = 0;
             do {
                 int dx = Offs(k); k++;
                 int x = dx + x0;
-                if (x < 0 || x >= /*W*/w)
+                if (x < 0 || x >= w)
                     continue;
-                int idx = (h * z + dy + y0) * *(volatile int*)&w + dx + x0;
+                int idx = Index(dx, dy, z) + Index(x0, y0, 0);
                 int n = cells[idx].count;
                 for (int m = 0; m < n; m++) {
                     if (!(best > 9.0f))

@@ -1,4 +1,5 @@
-// STATUS: 95.6%
+// STATUS: 95.6% left: register copy of the list vtable. NOTE: the original calls Resize(Count() + 1) BEFORE Add(target); that order scores only 90.5% here because one mov edx,edi is missing
+// DOES: [Rendering] Sets up the camera of one split-screen view: finds the view's camera, sets its field of view from the layout, resets its matrix, and adds the game's main object to the shared view list if missing.
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

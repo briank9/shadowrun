@@ -1,4 +1,5 @@
 // STATUS: 93.6% - unneeded volatile removed; 516/516 bytes, second handle test branches reversed and ebx cleared before dispatcher lookup instead of in event setup
+// DOES: [Magic] Creates the Tree of Life object in the world, announces it with an event, names it after its owner and, in a network game, sends it to the other players.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;

@@ -1,4 +1,5 @@
 // STATUS: 94.3% volatile static cache, repeater local inside the log macro, right size; left: ebx and edi swapped between dst and its id
+// DOES: [Audio] Routes voice chat from one client to another, directly or through a repeater client, and marks the receiver in the voice map. Logs missing or used repeaters at most every 5 seconds.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // NOTE: J_() is a no-code helper that only steers register choice
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

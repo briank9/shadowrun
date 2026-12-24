@@ -1,4 +1,5 @@
 // STATUS: 95.7% code shape matches (map select via World* w = g_world; int t = type;); stack slot layout differs (start-pos temps / endId / count,out slots)
+// DOES: [AI] Lists the neighbouring map cells a ground path can move to from a cell with their costs. With checking on, it stops as soon as a neighbour belongs to the target area or to some other area.
 struct Vec3 {
   float x, y, z;
   Vec3() {}

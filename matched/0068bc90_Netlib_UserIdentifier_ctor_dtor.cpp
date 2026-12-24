@@ -1,4 +1,4 @@
-// STATUS: 93.4% left: `lea ecx,[result]` still hoisted above `if (!winner)` (original computes it in each arm after the pushes), which shifts the arm registers and the loop-entry alignment; `*J_(&winner->id)` fixed the tail register rotation; push_back (0x68b3d0) must be visible
+// STATUS: 99.0% left: frame 0x60 too big, the two VoteResult objects do not share a slot (when they share one, cl hoists `lea ecx,[result]` above the test, 93.4%); scratch registers rotated by one in both arms
 // DOES: [Network] Counts the votes of a player vote after 10 seconds, picks the winner, sends the result to all clients and removes the vote.
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
@@ -207,10 +207,10 @@ void VoteManager::UpdateVote()
                 if (!winner) {
                     VoteResult result(pipe, UserIdentifier());
                     pipe->Send(&result);
-                } else {
+                    continue;
+                }
                     VoteResult result(pipe, *J_(&winner->id));
                     pipe->Send(&result);
-                }
             }
         }
         if (winner) {

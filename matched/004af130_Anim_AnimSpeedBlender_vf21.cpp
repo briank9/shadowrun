@@ -1,4 +1,5 @@
-// STATUS: 95.7% left: scale clamp works in xmm1 (original xmm0) and does not store the quotient to its slot before the test
+// STATUS: MATCH
+// DOES: [Animation] Advances a set of blended animations whose playback speed follows the movement speed: scales the picked one to match, steps it, and moves the others to the same phase.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 
@@ -53,14 +54,9 @@ struct AnimSpeedBlender {
 };
 
 #pragma float_control(precise, off, push)
-__forceinline float Clamp(float value, float minimum)
-{
-    return value < minimum ? minimum : value;
-}
-__forceinline float Max2(const float& a, const float& b) { return a > b ? a : b; }
-__forceinline bool Less(float a, float b) { return b > a; }
-__forceinline void Raise(float& a, float b) { if (b > a) a = b; }
+__forceinline bool Gt(const float& a, const float& b) { return a > b; }
 #pragma float_control(pop)
+extern const float g_one;   // 0xf0b038, 1.0f
 
 // FUNCTION: 004af130
 bool AnimSpeedBlender::vf21(float t, int wrap, bool skip)
@@ -76,14 +72,14 @@ bool AnimSpeedBlender::vf21(float t, int wrap, bool skip)
             if (!child)
                 return true;
 
-            float& scale = phase; scale = 1.0f;
+            float scale = g_one;
             if (child->type->IsAncestorOf(g_animType)) {
                 float s = child->GetSpeed();
                 if (s >= 0.0f)
                     rate = s;
             }
-            if (!(fabsf(rate) <= g_epsilon)) scale = speed / rate;
-            float current = scale; float minimum = !fast ? 0.01f : 0.25f; if (Less(current, minimum)) current = minimum; scale = current;
+            float current; if (!(fabsf(rate) <= g_epsilon)) { current = speed / rate; scale = current; } else current = scale;
+            float minimum = !fast ? 0.01f : 0.25f; if (Gt(minimum, current)) scale = minimum;
 
             child->SetSpeed(scale);
             result = child->Advance(scale * t, wrap);

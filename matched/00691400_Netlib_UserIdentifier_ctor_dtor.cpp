@@ -1,4 +1,6 @@
-// STATUS: 94.6% length exact; left: f1608=0 and the vptr store of the dead UserId temp are scheduled in another order, one spill slot [esp+20] instead of [esp+1c]
+// STATUS: 99.7% all instructions right; left: one spilled pointer (authority name) in [esp+20] instead of [esp+1c]
+// DOES: [Network] The party leader asks the authority to move the party to a game: logs and sends the request and gives it 10 seconds, or only logs a warning if the connection is broken.
+// NAME: Party_SendDestinationRequest (own name)
 // NOTE: no-code knob: the local struct tw (two UserId buffers built with placement new, only the second one escapes) keeps the dead stores of the first UserId that the original also has; the real source is probably dest = UserId().
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void LogLock();     // 0x471d60
@@ -31,6 +33,7 @@ struct IdBase { union { __int64 al; unsigned __int64 ual; struct { int lo, hi; }
 struct UserId : NameStr, IdBase {
     virtual void Update();
     UserId() { lo = 0; buf[0] = 0; hi = 0x80000000; }
+    void Clear() { lo = 0; hi = 0x80000000; buf[0] = 0; }
     UserId& operator=(const UserId& o) { al = o.al; buf[0] = 0; return *this; }
 };
 
@@ -71,8 +74,11 @@ struct UserIdentifier {
     void SetDest(const UserId& u) { dest = u; }
     void SetDestV(UserId u) { dest = u; }
     void SetDef(const UserId& u = UserId()) { dest = u; }
+    __forceinline void Reset() { dest = UserId(); f1608 = false; }
+    __forceinline void Reset2() { f1608 = false; dest = UserId(); }
+    __forceinline void Reset3(const UserId& u, bool b) { dest = u; f1608 = b; }
     static UserId MakeId() { return UserId(); }
-    UserId GetLeaderId();                        // 0x6912e0
+    __declspec(noalias) UserId GetLeaderId();                        // 0x6912e0
     void ctor_dtor(int a1, NameStr& key, NameStr& game, bool flag);
 };
 

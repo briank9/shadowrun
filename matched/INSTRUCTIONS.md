@@ -4011,3 +4011,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSON: THE OPERAND NAMED LATER IS THE DESTINATION (Dec 24; 0077eef0, 0061bff0, 006dcbc0 94.1-96.6 -> 100%)
 - The `mulsd` destination is the operand whose symbol is first named LATER in the function: reorder the reference declarations (0061bff0: `const hkVector4& b = q1.m_vec;` before `a = q0.m_vec`); accessor forms did nothing there.
+
+## LESSONS: GAME LEFTOVERS 93-96% (Dec 24; 005dfee0, 0078ce90, 004af130 -> 100%, 00691400 99.7, 00649b90 99.5, 0068bc90 99.0, 005156a0 98.5%)
+- Quotient stored to its slot and kept in xmm0, other arm reloads the slot -> `if (c) { cur = a / b; scale = cur; } else cur = scale;`; `comiss` in a float compare -> inline `Gt(const float&, const float&)` under `float_control(precise, off)` (004af130).
+- All slots wrong in a function with lazy logs -> `static LogObj* volatile cached` for the first log. Dead `mov [slot],0` -> Time as a union of a 64-bit value and lo/hi, `Since(Time)` by value. Field reloads one group late -> store through references, compute through `const Sample&` (00649b90).
+- Load order in quaternion products -> mix member accessors `X()`, `At(i)`, `[i]`, `Q()` with a random climb (005156a0: 34 wrong rows to 2).
+- `imul esi,[w]` for neighbour cells -> `idx = Index(dx,dy,z) + Index(x0,y0,0)` (005dfee0).
+- esi/edi swapped between this and out -> inline setter with two parameters, `SetScale(a,b)`; early load before stores -> `__restrict` on the returned pointer (0078ce90).
+- Store/vptr order around a call -> `__declspec(noalias)` on the callee (00691400). `lea ecx,[result]` hoisted out of branches -> flat `if (!winner) { ...; continue; }` before the object (0068bc90).
+- OPEN: nine functions, matched/scratch/hard_near_j/notes.md. 007c5cc0: the right statement order is in 007c5cc0a.cpp (lower score).
