@@ -1,0 +1,1 @@
+00969100	98.2	900	5	default	unchanged: Mul1 per-column term orders (48 uniform orders), Pad() on each single b term (36), factor swaps a*b->b*a (commutative, no effect), offset x/y load and store order, knobs 338 variants, RTM all <= base

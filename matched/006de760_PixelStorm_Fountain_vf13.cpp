@@ -1,4 +1,4 @@
-// STATUS: 88.9% real math (old 82.6% had a wrong-leaf out.z); frame is and esp,-8 sub 0x6c vs -0x10 0x54 (pos/origin/velocity homes), SSE2 scheduling in the source transform and velocity rows. Alt matched/scratch/retry2_2954_l.cpp = right frame (86.2% bytes, insn 90.6%)
+// STATUS: 94.7% Same 2439 bytes, exact frame (and esp,-16; sub 0x54). 006dd8d0 sibling tail: right.Transform(origin, source) by value, delta -= offset/origin, separate Vec3 direction rows into Vec3& velocity, AddScaled(velocity, ctx->dt * t); align(16) product; vz term order and pin x by score. Left: pitch cvtpd2ps order, source-transform and velocity xmm roles.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern float g_randScale;
@@ -17,10 +17,11 @@ struct Vec3 {
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3& operator-=(const Vec3& v) { { float& q = x; q -= v.x; } y -= v.y; z -= v.z; return *this; }
     void AddScaled(const Vec3& v, float s) {
-        x += v.x * s;
-        y += v.y * s;
-        z += v.z * s;
+        x += v.X() * s;
+        y += v.Y() * s;
+        z += v.Z() * s;
     }
 };
 __declspec(noinline) void Vec3::SetAngles(const Angles& a)
@@ -116,7 +117,7 @@ void Fountain::vf13(void* p, float* data, Instance* inst, Particle* out, Context
     const Matrix& right = inst->parent->transform;
     if (inst->SkipTime()) t = 0.0f;
     const Matrix& left = inst->transform;
-    __declspec(align(8)) Matrix product;
+    __declspec(align(16)) Matrix product;
     product.right.x = left.right.X() * right.right.x +
                       left.right.Y() * right.up.x +
                       left.right.Z() * right.forward.x;
@@ -157,22 +158,27 @@ void Fountain::vf13(void* p, float* data, Instance* inst, Particle* out, Context
                       left.pos.Z() * right.forward.z +
                       right.pos.z;
 
-    Vec3 pos;
-    product.Transform(pos, point);
-    out->pos = pos;
+    float px = product.right.x * point.x + product.up.x * point.y + product.forward.x * point.z + product.pos.x;
+    out->pos.x = px;
+    float py = product.right.y * point.x + product.up.y * point.y + product.forward.y * point.z + product.pos.y;
+    out->pos.y = py;
+    float pz = product.right.z * point.x + product.up.z * point.y + product.forward.z * point.z + product.pos.z;
+    out->pos.z = pz;
     Vec3 origin;
     Vec3 source = ctx->origin->pos;
     right.Transform(origin, source);
-    Vec3 delta = right.pos - ctx->offset - origin;
-    out->pos.x = pos.x + delta.x * t;
-    out->pos.y = pos.y + delta.y * t;
-    out->pos.z = pos.z + delta.z * t;
-    point.SetAngles(a);
+    Vec3 delta = right.pos;
+    delta -= ctx->offset;
+    delta -= origin;
+    out->pos.x += delta.x * t;
+    out->pos.y += delta.y * t;
+    out->pos.z += delta.z * t;
+    Vec3 direction;
+    direction.SetAngles(a);
     Vec3& velocity = out->velocity;
-    product.Rotate(velocity, point);
-    float dt = ctx->dt * t;
-    out->pos.x += velocity.x * dt;
-    out->pos.y += out->velocity.y * dt;
-    out->pos.z += out->velocity.z * dt;
+    velocity.x = product.right.x * direction.x + product.up.x * direction.y + product.forward.x * direction.z;
+    velocity.y = product.right.y * direction.x + product.up.y * direction.y + product.forward.y * direction.z;
+    velocity.z = product.right.z * direction.x + product.forward.z * direction.z + product.up.z * direction.y;
+    out->pos.AddScaled(velocity, ctx->dt * t);
 }
 }
