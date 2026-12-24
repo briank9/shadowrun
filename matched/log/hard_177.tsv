@@ -1,0 +1,1 @@
+008f4c90	89.7	1100	761	/O2 /Gy /EHsc /arch:SSE2	improved from 89.2%: the two capsule points were passed in the wrong order, and origin is now read directly without a copy; left: ebx and edi swapped, push of the ray before the branch, stack slots

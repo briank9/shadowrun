@@ -1,4 +1,4 @@
-// STATUS: 92.3% hkCpuAgentSectorJob (Havok 4.5 agent sector job); length exact; left: spill slot order of the iterator scalars, sector pointer load, queue start/size load order, island merge order
+// STATUS: 92.6% hkCpuAgentSectorJob (Havok 4.5 agent sector job); length exact; left: spill slot order of the iterator scalars, sector pointer load, sector end add, island merge order
 // DOES: [Physics] Worker job that runs the narrow collision checks for one part (sector) of a group of touching objects, then hands the results and queued commands back and takes the next job.
 // NAME: hkCpuAgentSectorJob
 // NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
@@ -269,6 +269,7 @@ static __forceinline hkpAgentNnEntry* SectorEnd(hkpSimulationIsland* island, hkp
     return (hkpAgentNnEntry*)((char*)sector + ((nextIndex == island->m_numSectors) ? island->m_bytesUsedInLastSector : 0x200));
 }
 
+static __forceinline int hkMath_max2(int a, int b) { return a > b ? a : b; }
 int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, hkpAgentSectorJob& nextJobOut)
 {
     hkpAgentSectorJob& job = nextJobOut;
@@ -327,11 +328,11 @@ int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, 
     if (job.m_header == 0) {
         tl.m_world->lockIslandForConstraintUpdate(island);
         hkpConstraintInfo& d = constraintOwner.m_constraintInfo;
-        int mx = island->m_maxSizeOfSchema;
-        if (mx <= d.m_maxSizeOfSchema) mx = d.m_maxSizeOfSchema;
-        island->m_numSolverResults += d.m_numSolverResults;
-        island->m_numSolverElemTemps += d.m_numSolverElemTemps;
-        island->m_maxSizeOfSchema = mx;
+        island->m_maxSizeOfSchema = hkMath_max2(island->m_maxSizeOfSchema, d.m_maxSizeOfSchema);
+        const int results = d.m_numSolverResults;
+        const int temps = d.m_numSolverElemTemps;
+        island->m_numSolverResults += results;
+        island->m_numSolverElemTemps += temps;
         island->m_sizeOfSchemas += d.m_sizeOfSchemas;
         hkpPhysicsCommandQueue& q = constraintOwner.m_commandQueue;
         if (q.m_size) {

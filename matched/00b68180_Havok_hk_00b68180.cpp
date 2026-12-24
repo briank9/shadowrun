@@ -1,4 +1,4 @@
-// STATUS: 99.3% left: operand order of the two products with the x component of the surface normal in the first of the two cross products by it (4 x87 instructions)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // NAME: Havok::hk_00b68180
 // SIZE: 1153
@@ -18,12 +18,12 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     __forceinline void mul4(hkSimdReal s) { x *= s; y *= s; z *= s; w *= s; }
     __forceinline void addMul4(hkSimdReal s, const hkVector4& a) { x += s * a.x; y += s * a.y; z += s * a.z; w += s * a.w; }
-    __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline hkSimdReal dot3(const hkVector4& a) const { return (a(0) * x) + (y * a.y) + (z * a.z); }
     __forceinline hkSimdReal lengthSquared3() const { return dot3(*this); }
     __forceinline static hkReal sqrtInverse(hkReal s) { return 1.0f / sqrtf(s); }
     __forceinline hkSimdReal lengthInverse3() const { const hkReal l = lengthSquared3(); return l != 0.0f ? sqrtInverse(l) : 0.0f; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { set(a(1) * b.z - a(2) * b.y, a(2) * b.x - a(0) * b.z, b.y * a.x - a.y * b(0), 0.0f); }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { set(a(1) * b.z - a(2) * b.y, a(2) * b(0) - a(0) * b.z, b.y * a.x - a.y * b(0), 0.0f); }
     void setRotatedDir(const hkRotation& r, const hkVector4& v);          // 0xb3c0c0
     void setRotatedInverseDir(const hkRotation& r, const hkVector4& v);   // 0xb3c140
 };

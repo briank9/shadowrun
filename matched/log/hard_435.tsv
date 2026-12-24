@@ -1,0 +1,1 @@
+00b44e90	79.7	2000	1997	/O2 /Gy	rewritten without the old no-code helpers: 39 instruction rows differ instead of 55, score 0.8 lower because it is 6 bytes too long; left: one product in the last rotation helper copy, setMul operand order

@@ -1,1 +1,1 @@
-00b68180	99.3	1100	998	/O2 /Gy	improved from 80.2%: one plain hkVector4 with nested helpers, J_ and self-assigns removed; left: operand order of two products with the surface normal x
+00b68180	100.0	1300	1148	/O2 /Gy	improved from 99.3%: length inverse written as const local plus ternary, cross product z term as b.y*a.x - a.y*b.x; no filler; constcheck and refcheck clean
