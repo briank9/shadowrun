@@ -1,0 +1,1 @@
+00bee170	20.5	4500	327	/O2 /Gy	row components as named double locals give the hoisted loads (qword spills), 712 of 716 instructions, main function lines up; left: operand order of the mass products, order and base pointers of the row loads in the j loop, two operands not kept on the x87 stack in MultiplyBlockStore; RTM is not needed

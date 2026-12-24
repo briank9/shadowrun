@@ -1,4 +1,4 @@
-// STATUS: 65.6%
+// STATUS: 66.1% left: slots of the edge and angle temporaries, operand order of three flash sums, anchor load form
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // HUD marker projection, screen-edge arrow, labels and flashing icon tint.
 // NOTE: matching knobs, not known source: __declspec(noalias) on Vec2::Length, Vec3::Length and Measure, and the
@@ -48,6 +48,10 @@ struct Color {
     Color() {}
     Color(const Color& c) : r(c.r), g(c.g), b(c.b), a(c.a) {}
     bool operator==(const Color&) const; // 007d1230
+    Color(float a0, float b0, float c0, float d0) : r(a0), g(b0), b(c0), a(d0) {}
+    Color operator*(float s) const { return Color(r * s, g * s, b * s, a * s); }
+    Color operator+(const Color& c) const { return Color(r + c.r, g + c.g, b + c.b, a + c.a); }
+    void Lerp(const Color& p, const Color& q, float k) { r = q.r * k + p.r * (1.0f - k); g = q.g * k + p.g * (1.0f - k); b = q.b * k + p.b * (1.0f - k); a = q.a * k + p.a * (1.0f - k); }
     Color& operator=(const Color& c) {
         r = c.r; g = c.g; b = c.b; a = c.a;
         return *this;
@@ -265,7 +269,7 @@ void MarkerRenderer::Render(Marker* marker, int) {
         Vec2 ra = work.a.Rotated(cs, sn);
         Vec2 rb = b.Rotated(cs, sn);
         Vec2 rc = c.Rotated(cs, sn);
-        Vec2& rd = work.a; rd.x = cs*d.x - sn*d.y; rd.y = cs*d.y + sn*d.x;
+        Vec2 rd = d.Rotated(cs, sn);
         ra += edge;
         rb += edge;
         rc += edge;
