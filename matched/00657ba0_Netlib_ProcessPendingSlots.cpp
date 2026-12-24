@@ -1,4 +1,4 @@
-// STATUS: 34.0% (insn 95.8%, 7 rows; 466 vs 468 B) tail order and ebx/edi registers now right (r == 0 tested first; volatile bool pending read into a named bool); left: cur read into eax for the compare and copied to ebp after the g_netSvc load, entry address computed before that load
+// STATUS: 94.2% (468 vs 468 B; insn 93.6%, 10 rows) g_netSvc read into a local before the cur >= count test (svc load then sits before the entry math, as in the original); left: cur read into ebp at the compare where the original loads eax and copies it to ebp after the g_netSvc load, plus one extra mov ecx,esi before the Finish tail jump
 // DOES: [Network] Handles the next pending slot of the session: waits for a running request, skips entries of other services, otherwise asks for the needed buffer size, allocates it and starts the request; ends the session step on success or failure.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
@@ -105,12 +105,12 @@ bool Session::ProcessPendingSlots()
         op.Reset();
         return Done();
     }
+    NetSvc* svc = g_netSvc;
     if (cur >= count)
         return Finish();
     unsigned idx = cur;
     Entry& e1 = entries[idx]; Entry& e2 = entries[idx];
-    int id = g_netSvc->GetId();
-    Pair2 pr = { e1.id == id, (e2.flags | 0x10) != 0 }; if (!pr.a || !pr.b) {
+    Pair2 pr = { e1.id == svc->GetId(), (e2.flags | 0x10) != 0 }; if (!pr.a || !pr.b) {
         Next(idx);
         return true;
     }
