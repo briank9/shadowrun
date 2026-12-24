@@ -1,0 +1,1 @@
+00626b60	62.1	375	255	/O2 /Gy /EHsc /arch:SSE2	improved from 58.7% (256 -> 66 wrong rows): stock Havok quaternion product, dot3 returning a plain float, rotation built and normalized in its own hkQuaternion before it is stored into the transform; left: slots of the low locals (long displacements, 16 bytes too long), operand order in the 3x4 product

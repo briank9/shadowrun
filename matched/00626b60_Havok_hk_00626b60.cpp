@@ -1,4 +1,4 @@
-// STATUS: 58.7% frame 0x238 equal; left: register and operand order in the SSE2 rotation products (setMul, setRotatedDir)
+// STATUS: 62.1% frame 0x238 equal; left: slots of the low locals (vector of the quaternion product 0x40 too high), operand order in the 3x4 product and in the last normalize
 // DOES: [Animation] Per-frame ragdoll driver of a character: maps the animated bone matrices to the ragdoll pose in world space and drives the ragdoll bodies toward it (keyframed, powered or by a rigid body controller).
 // NAME: RagdollCtrl::Drive (made up)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
@@ -42,7 +42,7 @@ struct __declspec(align(16)) hkVector4 {
     v[2] = a(2) * b(2); v[3] = a(3) * b(3);
   }
   __forceinline void addMul4(hkReal r, const hkVector4& a) { v[0] += r * a(0); v[1] += r * a(1); v[2] += r * a(2); v[3] += r * a(3); }
-  struct Scalar { float v; Scalar(float x) : v(x) {} operator float() const { return v; } };
+  typedef float Scalar;
   __forceinline Scalar dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1) * v2.v[2] - v1(2) * v2.v[1]; const hkReal ny = v1(2) * v2.v[0] - v1(0) * v2.v[2]; const hkReal nz = v1(0) * v2.v[1] - v1(1) * v2.v[0];
@@ -58,22 +58,14 @@ struct hkQuaternion {
   const hkVector4& getImag() const { return m_vec; }
   hkBool isOk() const;
 //NORMB
-  __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
-        const hkVector4& a1 = a.m_vec; const hkVector4& b1 = b.m_vec;
-     
-    hkVector4 q;
-    const hkVector4& a3 = a1; const hkVector4& b3 = b1;
-    {
-    hkReal nx = b1(2) * a.m_vec(1) - b1(1) * a.m_vec(2);
-    hkReal ny = b1(0) * a.m_vec(2) - b1(2) * a.m_vec(0);
-    hkReal nz = b1(1) * a.m_vec(0) - b1(0) * a.m_vec(1);
-    q(0) = nx; q(1) = ny; q(2) = nz; q(3) = 0.0f;
-    }
-    {  q.v[0] += b.m_vec.v[0] * a.m_vec(3); q.v[1] += b1(1) * a.m_vec(3); q.v[2] += b3.v[2] * a.m_vec(3); q.v[3] += b3.v[3] * a.m_vec(3); }
-    { const hkReal& r = b.m_vec(3); for (int i = 0; i < 4; i++) q.v[i] += a3.v[i] * r; }
-    q(3) = (a1.read(3) * b1.read(3) - (float)(a3(0) * b3(0) + a.m_vec.read(1) * b.m_vec(1) + b.m_vec.v[2] * a1(2)));
-
-    m_vec = q;
+  __forceinline void setMul(const hkQuaternion& q0, const hkQuaternion& q1) {
+    hkVector4 vec;
+    vec.setCross(q0.getImag(), q1.getImag());
+    vec.addMul4(q0.m_vec(3), q1.getImag());
+    vec.addMul4(q1.m_vec(3), q0.getImag());
+    hkReal real = q0.m_vec(3) * q1.m_vec(3) - hkReal(q0.m_vec.dot3(q1.m_vec));
+    m_vec = vec;
+    m_vec(3) = real;
   }
   __forceinline void normalize() {
     float n = m_vec.v[0] * m_vec.v[0] + m_vec.v[1] * m_vec.v[1] + m_vec.v[2] * m_vec.v[2] + m_vec.v[3] * m_vec.v[3];
@@ -100,7 +92,7 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   hkVector4 minusHalf; *(hkQuadReal*)&minusHalf = hkQuadRealMinusHalf;
   const hkReal qreal = quat.m_vec(3);
   hkVector4 q2minus1;
-  q2minus1(0) = qreal * qreal + minusHalf(0); q2minus1(1) = qreal * qreal + minusHalf(1); q2minus1(2) = qreal * qreal + minusHalf(2); q2minus1(3) = qreal * qreal + minusHalf(3);
+  for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
   hkVector4 ret;
   ret.setMul4(direction, q2minus1);
   const Scalar imagDotDir = quat.getImag().dot3(direction);
@@ -414,8 +406,21 @@ void RagdollCtl::Update(const Xform* worldXf, Actor* actor, float dt)
         int n = m_ragdoll->m_skeleton->m_numBones;
         for (int i = 0; i < n; i++) {
             hkpRigidBody* rb = m_ragdoll->m_rigidBodies[i];
-            hkQsTransform w; w.setMul(worldFromModel, model[i]);
-            w.m_rotation.normalize();
+            const hkQsTransform& m = model[i];
+            hkQsTransform w;
+            hkVector4 rotated;
+            rotated.setRotatedDir(worldFromModel.m_rotation, m.m_translation);
+            w.m_translation.setAdd4(worldFromModel.m_translation, rotated);
+            hkQuaternion prod;
+            prod.setMul(worldFromModel.m_rotation, m.m_rotation);
+            hkQuaternion rot(prod);
+            w.m_scale.setMul4(worldFromModel.m_scale, m.m_scale);
+            float n = rot.m_vec.v[0] * rot.m_vec.v[0] + rot.m_vec.v[1] * rot.m_vec.v[1] + rot.m_vec.v[2] * rot.m_vec.v[2] + rot.m_vec.v[3] * rot.m_vec.v[3];
+            float inv; if (n != 0.0f) inv = 1.0f / sqrtf(n); else inv = 0.0f;
+            w.m_rotation.m_vec.v[0] = rot.m_vec.v[0] * inv;
+            w.m_rotation.m_vec.v[1] = rot.m_vec.v[1] * inv;
+            w.m_rotation.m_vec.v[2] = rot.m_vec.v[2] * inv;
+            w.m_rotation.m_vec.v[3] = rot.m_vec.v[3] * inv;
             applyHardKeyFrame(w.m_translation, w.m_rotation, invDt, rb);
         }
     } else if (st == 4) {

@@ -1,0 +1,1 @@
+00bf6bb0	20.1	0	385	/O2 /Gy	improved from 2.4%: all cases written, frame right, wrong rows 4189 -> 833 of 4902 (706 in matched/scratch/giant/b11.cpp, lower by bytes); left: loop-end compare through returned pointer, second pair copy placement, x87 load order

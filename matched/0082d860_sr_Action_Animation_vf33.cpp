@@ -1,4 +1,4 @@
-// STATUS: 70.1% left: SSE registers in the matrix product (the original keeps the two loaded values of the left row in xmm5/xmm6), and the string slots are 4 bytes too high
+// STATUS: 70.4% left: SSE registers in the matrix product (the original keeps the two loaded values of the left row in xmm5/xmm6), and the string slots are 4 bytes too high (a 4-byte temporary is missing)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -59,45 +59,19 @@ struct __declspec(align(16)) Matrix {
 };
 __forceinline void Multiply(Matrix& product, const Matrix& left, const Matrix& right)
 {
-    product.m[0][0] = left.m[0][0] * right.m[0][0] +
-                      left.m[0][1] * right.m[1][0] +
-                      left.m[0][2] * right.m[2][0];
-    product.m[1][0] = left.m[1][0] * right.m[0][0] +
-                      left.m[1][1] * right.m[1][0] +
-                      left.m[1][2] * right.m[2][0];
-    product.m[2][0] = left.m[2][0] * right.m[0][0] +
-                      left.m[2][1] * right.m[1][0] +
-                      left.m[2][2] * right.m[2][0];
-    product.m[3][0] = left.m[3][0] * right.m[0][0] +
-                      left.m[3][1] * right.m[1][0] +
-                      left.m[3][2] * right.m[2][0] +
-                      right.m[3][0];
-    product.m[0][1] = left.m[0][0] * right.m[0][1] +
-                      left.m[0][1] * right.m[1][1] +
-                      left.m[0][2] * right.m[2][1];
-    product.m[1][1] = left.m[1][0] * right.m[0][1] +
-                      left.m[1][1] * right.m[1][1] +
-                      left.m[1][2] * right.m[2][1];
-    product.m[2][1] = left.m[2][0] * right.m[0][1] +
-                      left.m[2][1] * right.m[1][1] +
-                      left.m[2][2] * right.m[2][1];
-    product.m[3][1] = left.m[3][0] * right.m[0][1] +
-                      left.m[3][1] * right.m[1][1] +
-                      left.m[3][2] * right.m[2][1] +
-                      right.m[3][1];
-    product.m[0][2] = left.m[0][0] * right.m[0][2] +
-                      left.m[0][1] * right.m[1][2] +
-                      left.m[0][2] * right.m[2][2];
-    product.m[1][2] = left.m[1][0] * right.m[0][2] +
-                      left.m[1][1] * right.m[1][2] +
-                      left.m[1][2] * right.m[2][2];
-    product.m[2][2] = left.m[2][0] * right.m[0][2] +
-                      left.m[2][1] * right.m[1][2] +
-                      left.m[2][2] * right.m[2][2];
-    product.m[3][2] = left.m[3][0] * right.m[0][2] +
-                      left.m[3][1] * right.m[1][2] +
-                      left.m[3][2] * right.m[2][2] +
-                      right.m[3][2];
+    const float& x = left.m[3][0]; const float& y = left.m[3][1]; const float& z = left.m[3][2];
+    product.m[0][0] = left.m[0][0] * right.m[0][0] + left.m[0][1] * right.m[1][0] + left.m[0][2] * right.m[2][0];
+    product.m[1][0] = left.m[1][0] * right.m[0][0] + left.m[1][1] * right.m[1][0] + left.m[1][2] * right.m[2][0];
+    product.m[2][0] = left.m[2][0] * right.m[0][0] + left.m[2][1] * right.m[1][0] + left.m[2][2] * right.m[2][0];
+    product.m[3][0] = x * right.m[0][0] + y * right.m[1][0] + z * right.m[2][0] + right.m[3][0];
+    product.m[0][1] = left.m[0][0] * right.m[0][1] + left.m[0][1] * right.m[1][1] + left.m[0][2] * right.m[2][1];
+    product.m[1][1] = left.m[1][0] * right.m[0][1] + left.m[1][1] * right.m[1][1] + left.m[1][2] * right.m[2][1];
+    product.m[2][1] = left.m[2][0] * right.m[0][1] + left.m[2][1] * right.m[1][1] + left.m[2][2] * right.m[2][1];
+    product.m[3][1] = x * right.m[0][1] + y * right.m[1][1] + z * right.m[2][1] + right.m[3][1];
+    product.m[0][2] = left.m[0][0] * right.m[0][2] + left.m[0][1] * right.m[1][2] + left.m[0][2] * right.m[2][2];
+    product.m[1][2] = left.m[1][0] * right.m[0][2] + left.m[1][1] * right.m[1][2] + left.m[1][2] * right.m[2][2];
+    product.m[2][2] = left.m[2][0] * right.m[0][2] + left.m[2][1] * right.m[1][2] + left.m[2][2] * right.m[2][2];
+    product.m[3][2] = x * right.m[0][2] + y * right.m[1][2] + z * right.m[2][2] + right.m[3][2];
 }
 
 struct Actor;
