@@ -1,6 +1,6 @@
-// STATUS: 92.3% 1319 of 1325 bytes; player lookup fixed by paired joins J_(src->count) + J_((unsigned)&players[i]), lock dtor J_(g_manager); left: constant 1 not held in ebx across the guard block and static init (or [guard],ebx)
+// STATUS: MATCH
+// FILLER: ~Guard tests the lock count and releases in both arms; the test emits no code but keeps the constant 1 in a register
 // DOES: [Characters] Sets up a character after its form or owner changed: refreshes its state and offsets, tells the owning player, starts the effect attached to the character's parameters and updates its model and animation. (what triggers it is unknown)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
@@ -90,6 +90,7 @@ struct Source {
     PlayerRef* players;
     char pad_114[0x248 - 0x114];
     int index;
+    int Num() const { return count; } PlayerRef* At(int i) { return &players[i]; }
     bool HasIndex() const { return index >= 0; }
 };
 struct Game { char pad[0x29b]; bool suppress; };
@@ -105,12 +106,12 @@ struct Params {
     bool f9c9;
 };
 
-struct Sync { void Enter(); void Leave(); };        // 0xbbb660 / 0xbbb6a0
+struct Sync { int cs[6]; int count; void Enter(); void Leave(); };        // 0xbbb660 / 0xbbb6a0
 struct Manager { char pad[0x130]; Sync sync; };
 extern Manager* g_manager;                          // 0x12790c4
 struct Guard {
     Guard() { g_manager->sync.Enter(); }
-    ~Guard() { J_(g_manager)->sync.Leave(); }
+    ~Guard() { Manager* w = g_manager; int n = w->sync.count; if (n == 1) w->sync.Leave(); else w->sync.Leave(); }
 };
 struct AnimData { void* Lookup(); };                // 0x5bf270
 struct Anim {
@@ -187,7 +188,7 @@ void Biped::vf75(int arg)
         src->Refresh();
         if (src->HasPlayers()) {
             int i = GetPlayerIndex();
-            Player* player = J_(src->count) > i ? (((PlayerRef*)J_((unsigned)&src->players[i])))->Get() : 0;
+            Player* player = src->Num() > i ? src->At(i)->Get() : 0;
             if (player) {
                 int id = Connect_EnsureInitAndGet()->GetId();
                 player->Notify(id, 0.0f);

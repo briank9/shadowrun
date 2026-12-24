@@ -1,4 +1,6 @@
-// STATUS: 61.1% every instruction right except constant 1: original keeps it in ebx (EH state twice, cmp word), ours uses immediates; a dead (int)p > 1 test after the release gives ebx but leaves one extra cmp
+// STATUS: MATCH
+// DOES: [Objects] Destroys a Phenomena object: unregisters its listener, frees its tree of entries and then runs the base destructor.
+// FILLER: ~Guard tests the lock count and releases in both arms; the test emits no code but keeps the constant 1 in a register
 // NOTE: the lock release reads g_mgr through a volatile pointer to force the second load the original has (a no-code knob).
 // sr::Phenomena::~Phenomena: listener ref at +0x70 (unregistered under the global sync lock when shared),
 // then the tree at +0x2c (_Tidy: erase(begin,end), free head), then the Component base dtor.
@@ -12,12 +14,12 @@ struct RefObj {
   void DecrementRefAndRelease();          // 0xac1820
 };
 struct Listeners { void Remove(RefObj* p); };   // 0xaa4990
-struct Sync { void Enter(); void Leave(); };    // 0xbbb660 / 0xbbb6a0
-struct Mgr { char pad_0[0x130]; Sync sync; char pad_134[0x154 - 0x134]; Listeners* listeners; };
+struct Sync { int cs[6]; int count; void Enter(); void Leave(); };    // 0xbbb660 / 0xbbb6a0
+struct Mgr { char pad_0[0x130]; Sync sync; char pad_134[0x154 - 0x14c]; Listeners* listeners; };
 extern Mgr* g_mgr;
 struct Lock {
   Lock() { g_mgr->sync.Enter(); }
-  ~Lock() { Mgr* w = *(Mgr* volatile*)&g_mgr; w->sync.Leave(); }
+  ~Lock() { Mgr* w = g_mgr; int n = w->sync.count; if (n == 1) w->sync.Leave(); else w->sync.Leave(); }
 };
 
 struct ListenerRef {

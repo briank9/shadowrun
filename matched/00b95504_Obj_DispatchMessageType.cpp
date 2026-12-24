@@ -1,5 +1,7 @@
-// STATUS: 99.1% ESI and EDI swapped for render data and context in message 0
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Handles the messages of a menu shape element: draws its fill and outline, hit test, resize, and adding, removing, reading and changing its segments.
+// NOTE: noalias on CommitState: the original compiler could see that it does not keep the pointer
 struct Segment { float points[6]; int flags; };
 struct SegmentArray {
     Segment* data;
@@ -47,7 +49,7 @@ struct Shape {
     void* resource;
     unsigned flags;                       // +0xc8
     int OnHitTest(Message* msg);
-    int CommitState(void** out);
+    __declspec(noalias) int CommitState(void** out);
     int Next(int i);
     int Prev(int i);
     int FindPoint(float x, float y);

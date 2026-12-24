@@ -1,14 +1,16 @@
-// STATUS: 99.8% (45.2% -> 99.8%)
+// STATUS: MATCH
+// FILLER: the store of obj is volatile, otherwise cl keeps it in a register
+// COMPILER: RTM
 // FLAGS: /O1 /Oy- /Gy
 // NAME: Loader_ParseBixuChunk
 // DOES: [Data] Loads a binary XUI (XUIB version 5) resource, finds its STRN, VECT, QUAT, CUST and DATA chunks and builds the element tree.
-// NOTE: No-code knobs: volatile store of obj. One known difference: the test of dat is cmp 1/jb here and cmp 0/je in the original (written as != 0 the compiler compares with ecx, known to be 0 after the loop).
+// NOTE: the store of obj is volatile, otherwise cl keeps it in a register
+// NOTE: RTM compiler: SP1 compares dat with ecx, which it knows to be 0 after the loop; RTM uses an immediate 0
 // FUNCTION: 00b98845
 // Loader_ParseBixuChunk: load a binary XUI ("XUIB" v5) resource, locate its STRN/VECT/QUAT/CUST/DATA chunks and
 // build the element tree.
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 typedef long HRESULT;
 extern "C" void _ReadWriteBarrier(void);
@@ -123,7 +125,7 @@ HRESULT __stdcall Loader_ParseBixuChunk(const wchar_t* url, Elem** out) {
             }
             p += 0xc;
           }
-          if (strn != 0 && ((unsigned)dat >= 1)) {
+          if (strn != 0 && dat != 0) {
             { XuiObj* t = (XuiObj*)Mem_AllocWithFloatConst(sizeof(XuiObj)); if (t) *(XuiObj* volatile*)&obj = t->Init(); else obj = 0; }
             if (obj == 0) { hr = 0x8007000e; goto done; }
             {

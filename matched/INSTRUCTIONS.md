@@ -4046,3 +4046,18 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Matrix loads scheduled before the last `pos.z` store -> `Vec3& pos = out->pos;` used for all position writes (006db8a0). World transform inlined with three floats -> `right.Transform(origin, source.x, source.y, source.z)`.
 - `movaps xmm0, xmm3` with a late store in a clamp to zero -> `v -= dt; v = v < 0 ? 0 : v;`; also try `v = MaxH(0.0f, v - dt)` (008929a0). Separate helper copies per normalize and cross (0062baa0).
 - OPEN: 006db8a0 (best_g5b8.cpp has 3 real rows wrong), 0062baa0, 008929a0, 006df570, 0053f4b0, 005ee1e0, 006c6b60, see matched/scratch/hard_sse2/notes.md.
+
+## LESSONS: LIBRARY LEFTOVERS (Dec 24; 11 of hard_700-713 and 007bacb0, 00741e10, 008de670, 00884840 -> 100%)
+- `cmp [m],reg` (register known to be 0) after a counted loop, original has `cmp [m],0` -> RTM compiler (00b98845).
+- `push 0` and `lea eax,[x]` swapped before an argument that is itself a call without arguments -> that callee's calling convention, `__stdcall` against `__cdecl` (00ba6dac).
+- Wrong x87 pop order or an esi/edi swap -> `noalias_sweep.py --singles` first (00b8d332, 00b95504).
+- `fstp t; fld t; fst [field]` or rotated float slots -> keep the product or difference in a `const double` and convert at use (00b2b3f0, 00b63d90).
+- ecx/edx swapped in a later `end()` -> store directly in both arms (00a8e0f0). `movzx ecx,word [edi]` against `mov cx,[edi]` in a swap loop -> two walking pointers (00b75dca). Zeros not shared after a call -> visible noinline body of the callee (00b91fa4).
+- movzx ecx/edx swapped in a 24-bit read indexed by `c - K` -> used locals for `c - K` before the `if` (00aeb6e0).
+- Constant 1 kept in ebx through a lock guard -> the guard's destructor tests the lock count (008de670, 007bacb0, 00884840; marked filler).
+
+## LESSONS: 85-92% GROUP (Dec 24; 005e57d0, 008cb5a0, 004cd660, 0093db00 -> 100%)
+- y and z re-read after each store but x kept in a register in an inlined normalize -> a length helper with `const float&` parameters and a second reference to the source vector for the scaling (008cb5a0).
+- Load and `addsd` one row off in a compare -> `a + step < b`, not `b > a + step`; direction setup `Vec3 dir(target); dir -= pos; dir.y = 0;` (005e57d0).
+- `lea ecx,[ebx+4]; sub eax,ecx; sar; memmove_s` -> a real `std::vector::erase` (0093db00). Plain iterators and noalias on the find function (004cd660). Three 9-float arrays 4 bytes off -> one `float sh[3][9]` (0054d410).
+- OPEN, with a more correct but lower-scoring source each: 004ffb60 (the y formula in the file is wrong), 004ebc10 (items are 20 bytes, not 28), 0066a0a0; see matched/scratch/hard_mid2/notes.md.

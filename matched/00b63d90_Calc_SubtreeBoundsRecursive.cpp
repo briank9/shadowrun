@@ -1,12 +1,13 @@
-// STATUS: 98.3% size exact, 0 masked differences; left: stack slots of maxInertia, the recursion result and f
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Raises the inertia of the bodies in a constraint tree from the leaves up, so that a parent is never much lighter than its children.
-// NOTE: no-code knobs: the volatile casts force the store and reload of the float locals; the `if` with two equal arms only counts one more use of a local for the slot order
+// NOTE: `f` is a double (the product is rounded to float first), that sets the stack slots
 // hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree recursive helper.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 
 typedef float hkReal;
+struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal() {} __forceinline hkSimdReal(hkReal r) : m_real(r) {} __forceinline operator hkReal() const { return m_real; } };
 
 struct hkThreadMemory {
   void deallocateChunk(void* p, int nbytes, int cls);
@@ -78,12 +79,8 @@ struct hkpRigidBody {
 template <typename T1, typename T2> __forceinline T1 min2(T1 x, T2 y) { return x < (T1)y ? x : (T1)y; }
 template <typename T1, typename T2> __forceinline T1 max2(T1 x, T2 y) { return x > (T1)y ? x : (T1)y; }
 
-template <typename T> __forceinline T rmin2(const T& a, const T& b) { return a > b ? b : a; }
-template <typename T> __forceinline T rmax2(const T& a, const T& b) { return a > b ? a : b; }
-template <typename T> __forceinline T clamp(T x, T mi, T ma) { return rmax2(rmin2(x, ma), mi); }
 
 template <typename T> __forceinline T clampS(T x, T mi, T ma) { T r = min2(ma, x); return max2(r, mi); }
-template <typename T> __forceinline T clampM(T x, T mi, T ma) { x = min2(ma, x); return max2(x, mi); }
 // FUNCTION: 00b63d90
 hkReal Calc_SubtreeBoundsRecursive(hkArray<hkpConstraintInstance*>& constraints, hkpRigidBody* body, hkReal inertiaFactorHint)
 {
@@ -101,8 +98,7 @@ hkReal Calc_SubtreeBoundsRecursive(hkArray<hkpConstraintInstance*>& constraints,
       }
     }
   }
-  hkReal sumInertia = 0.0f;
-  hkReal maxInertia = 0.0f;
+  hkReal sumInertia = 0.0f; hkReal maxInertia = 0.0f;
   {
     for (int i = children.getSize() - 1; i >= 0; i--)
     {
@@ -110,7 +106,7 @@ hkReal Calc_SubtreeBoundsRecursive(hkArray<hkpConstraintInstance*>& constraints,
       hkpEntity* other = (ci->m_entityA == (hkpEntity*)body) ? ci->m_entityB : ci->m_entityA;
       hkReal inertia = Calc_SubtreeBoundsRecursive(constraints, (hkpRigidBody*)other, inertiaFactorHint);
       sumInertia += inertia;
-      if (maxInertia < inertia) maxInertia = inertia;
+      maxInertia = max2(inertia, maxInertia);
     }
   }
   if (body->isFixedOrKeyframed()) return 0.0f;
@@ -120,11 +116,14 @@ hkReal Calc_SubtreeBoundsRecursive(hkArray<hkpConstraintInstance*>& constraints,
   hkReal maxDiag = max2(inertia.c0.x, max2(inertia.c1.y, inertia.c2.z));
   if (sumInertia == 0.0f) return maxDiag;
 
-  hkReal f = maxDiag * inertiaFactorHint;
-  hkReal v; *(volatile hkReal*)&v = f; *(volatile hkReal*)&v = (hkReal)((v > (double)sumInertia) ? (double)sumInertia : (double)v); if (!(v > maxInertia)) *(volatile hkReal*)&v = maxInertia;
+  const double f = maxDiag * inertiaFactorHint;
+  hkReal v = hkReal(f);
+  v = hkReal((v > sumInertia) ? (double)sumInertia : v);
+  if (!(v > maxInertia)) v = maxInertia;
   inertia.c0.x = max2(inertia.c0.x, v);
   inertia.c1.y = max2(inertia.c1.y, v);
   inertia.c2.z = max2(inertia.c2.z, v);
   body->setInertiaLocal(inertia);
-  if (*(const int*)&maxDiag) { *(volatile hkReal*)&f = f; } else { *(volatile hkReal*)&f = f; } return clampS(maxDiag + sumInertia, v, f);
+  const hkReal upper = hkReal(f);
+  return clampS(maxDiag + sumInertia, v, upper);
 }

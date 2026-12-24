@@ -1,5 +1,7 @@
-// STATUS: 99.8% only the x87 pop order of dead stack values at the start of the flags&1 branch differs
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Works out where an image goes inside a menu element (keep, center, stretch or fit with aspect ratio, by flags) and builds the matching texture matrix.
+// NOTE: noalias on Xui_GetFloatPair: the original compiler could see that it only writes the two floats
 struct D3DXMATRIX { float m[4][4]; };
 
 D3DXMATRIX* __stdcall D3DXMatrixScaling(D3DXMATRIX* out, float sx, float sy, float sz);
@@ -8,7 +10,7 @@ D3DXMATRIX* __stdcall D3DXMatrixMultiply(D3DXMATRIX* out, const D3DXMATRIX* a, c
 
 struct Texture;
 struct V3 { float x, y, z; };
-int __stdcall Xui_GetFloatPair(int h, float* px, float* py);
+__declspec(noalias) int __stdcall Xui_GetFloatPair(int h, float* px, float* py);
 int __stdcall Call_SetParamIfPresent(Texture* p, unsigned* a, unsigned* b);
 int __stdcall Handle_LookupAndSetSize(int h, float w, float hh);
 

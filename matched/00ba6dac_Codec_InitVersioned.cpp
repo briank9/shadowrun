@@ -1,4 +1,6 @@
-// STATUS: 99.4% only diff: original pushes the trailing 0 arg of CreateTexture before lea &tex (ours lea first); C build, casts, inline wrapper all same
+// STATUS: MATCH
+// DOES: [Data] Decodes a PNG image from memory into a new texture (sizes rounded up to a power of two) and returns the image size and the texture.
+// NOTE: the three no-argument getters are __stdcall (/Gz), that decides `push 0` before `lea &tex`
 // FLAGS: /O1 /Oy- /Gy /Gz
 #include <setjmp.h>
 #include <string.h>
@@ -30,9 +32,9 @@ void* Mem_AllocWithFloatConst(int size);         // 0x427700
 void SafeFree_Object(void* p);                   // 0x427720
 unsigned int Util_NextPowerOfTwo(unsigned int n);   // 0xba6ab4
 void Image_Downsample2x2Avg(void* dst, unsigned w, unsigned h, int pitch, void* data, unsigned sw, unsigned sh, int spitch);  // 0xba6b7f
-int __cdecl Global_GetNotFlagBit0();             // 0xba4d51
-int __cdecl Global_GetFlagBit9();                // 0xba4d43
-int __cdecl Stub_ReturnZeroB();                  // 0xba4d40
+int Global_GetNotFlagBit0();             // 0xba4d51
+int Global_GetFlagBit9();                // 0xba4d43
+int Stub_ReturnZeroB();                  // 0xba4d40
 
 void png_error_fn(png_struct* p, const char* msg);     // 0xba6d6b
 void png_warning_fn(png_struct* p, const char* msg);   // 0xba6d77
@@ -42,23 +44,12 @@ struct PngIo { void* buf; unsigned int size; };
 struct LockedRect { int Pitch; void* pBits; };
 struct ImageInfo { unsigned w, h, d, mips, fmt, type, ff; };
 
-struct Texture;
-struct TextureVtbl {
-    void* s0; void* s1;
-    int (__stdcall *Release)(Texture* t);
-};
-struct Texture { TextureVtbl* lpVtbl; };
-
-struct Device;
-struct DeviceVtbl {
-    void* s00[7];
-    int (__stdcall *CreateTexture)(Device* d, unsigned w, unsigned h, int levels, int usage, int fmt, int pool, Texture** pp, int sh); // 0x1c
-    void* s08[0x10];
-    int (__stdcall *LockRect)(Device* d, Texture* t, int level, LockedRect* lr, void* rect, int flags);   // 0x60
-    int (__stdcall *UnlockRect)(Device* d, Texture* t, int level);                                        // 0x64
-};
-struct Device { DeviceVtbl* lpVtbl; };
-
+struct Texture { virtual int __stdcall v0(); virtual int __stdcall v1(); virtual int __stdcall Release(); };
+struct Device { virtual int __stdcall v0(); virtual int __stdcall v1(); virtual int __stdcall v2(); virtual int __stdcall v3(); virtual int __stdcall v4(); virtual int __stdcall v5(); virtual int __stdcall v6();
+ virtual int __stdcall CreateTexture(unsigned w, unsigned h, int levels, int usage, int fmt, int pool, Texture** pp, int sh);
+ virtual int __stdcall w0(); virtual int __stdcall w1(); virtual int __stdcall w2(); virtual int __stdcall w3(); virtual int __stdcall w4(); virtual int __stdcall w5(); virtual int __stdcall w6(); virtual int __stdcall w7(); virtual int __stdcall w8(); virtual int __stdcall w9(); virtual int __stdcall w10(); virtual int __stdcall w11(); virtual int __stdcall w12(); virtual int __stdcall w13(); virtual int __stdcall w14(); virtual int __stdcall w15();
+ virtual int __stdcall LockRect(Texture* t, int level, LockedRect* lr, void* rect, int flags);
+ virtual int __stdcall UnlockRect(Texture* t, int level); };
 struct Dims { unsigned w; unsigned h; int rowbytes; };
 
 // FUNCTION: 00ba6dac
@@ -157,10 +148,10 @@ long Codec_InitVersioned(void* buf, unsigned int size, Device* dev, Texture** pp
         result = 0x80004005;
         goto done;
     }
-    result = dev->lpVtbl->CreateTexture(dev, w2, h2, 1, Global_GetFlagBit9(), 0x15, Global_GetNotFlagBit0(), &tex, 0);
+    result = dev->CreateTexture(w2, h2, 1, Global_GetFlagBit9(), 0x15, Global_GetNotFlagBit0(), &tex, 0);
     if (result < 0)
         goto done;
-    result = dev->lpVtbl->LockRect(dev, tex, 0, &lr, 0, Stub_ReturnZeroB());
+    result = dev->LockRect(tex, 0, &lr, 0, Stub_ReturnZeroB());
     if (result < 0)
         goto done;
     if (w2 == d.w && h2 == d.h) {
@@ -187,10 +178,10 @@ long Codec_InitVersioned(void* buf, unsigned int size, Device* dev, Texture** pp
         Image_Downsample2x2Avg(lr.pBits, w2, h2, lr.Pitch, tmp, d.w, d.h, d.rowbytes);
 done:
     if (lr.pBits)
-        dev->lpVtbl->UnlockRect(dev, tex, 0);
+        dev->UnlockRect(tex, 0);
     if (result < 0) {
         if (tex)
-            tex->lpVtbl->Release(tex);
+            tex->Release();
     } else {
         out->w = d.w;
         out->h = d.h;

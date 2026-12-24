@@ -1,9 +1,11 @@
-// STATUS: 99.5% - J_ joins on the predictive flag, the createFunc pointer and end(); only ecx/edx swapped in the last end()
+// STATUS: MATCH
+// FILLER: J_() joins in getNewCollisionAgent emit no code: register choice
+// DOES: [Physics] Updates the list of child collision agents of a shape collection to a new list of touched shape keys: removes agents whose key is gone and creates agents for new keys.
 // FLAGS: /O2 /Gy
 // Havok: sync a shape-collection agent's child-agent list with a new hit list of shape keys
 // (remove partners whose key vanished, insert agents for new keys via the dispatcher).
 template<class T> __forceinline T J_(T x){ return x ? x : x; }
-// NOTE: J_ makes no code; it only sets the register choice (same helper as in 00a8a070).
+// NOTE: J_ makes no code; the pair in getNewCollisionAgent only sets the register choice (same as in 00a8e630 and 00a8a070).
 typedef unsigned int hkpShapeKey;
 void hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
 template <typename T> struct hkArray {
@@ -11,7 +13,7 @@ template <typename T> struct hkArray {
   int getSize() const { return m_size; }
   int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
   T* begin() { return m_data; }
-  T* end() { return J_(m_data) + m_size; }
+  T* end() { return m_data + m_size; }
   __forceinline void removeAtAndCopy(int index) {
     m_size--;
     for (int i = index; i < m_size; ++i) m_data[i] = m_data[i + 1];
@@ -122,13 +124,11 @@ next:;
       hkpCdBody& cb = modB.m_body;
       cb.m_shape = modB.m_container->getChildShape(key, modB.m_buffer);
       cb.m_shapeKey = key;
-      hkpCollisionAgent* agent;
       if (input.m_filter->isCollisionEnabled(input, bodyA, bodyB, *container, *keyIt)) {
-        agent = input.m_dispatcher->getNewCollisionAgent(bodyA, cb, input, mgr);
+        itr->m_collisionAgent = input.m_dispatcher->getNewCollisionAgent(bodyA, cb, input, mgr);
       } else {
-        agent = hkpNullAgent::getNullAgent();
+        itr->m_collisionAgent = hkpNullAgent::getNullAgent();
       }
-      itr->m_collisionAgent = agent;
       itr->m_key = *keyIt;
       end = partners.end();
     }

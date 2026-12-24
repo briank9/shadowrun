@@ -1,6 +1,6 @@
-// STATUS: 92.9% - one byte short: the unwind state 1 of the second lock guard is stored as a constant, the original stores it through esi
+// STATUS: MATCH
+// FILLER: ~Guard tests the lock count and releases in both arms; the test emits no code but keeps the constant 1 in a register
 // DOES: [Physics] Places an object from its spawn settings: attaches it to the parent or the world, sets its transform and gives it the starting pushes and lifetime.
-// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -60,7 +60,7 @@ struct Parent {
     virtual void Attach(Node*);
 };
 struct Handle { Parent* Resolve(); };
-struct Lock { void Enter(); void Leave(); };
+struct Lock { int cs[6]; int count; void Enter(); void Leave(); };
 struct World {
     char pad00[0x9c];
     Handle parent;
@@ -68,13 +68,9 @@ struct World {
     Lock lock;
 };
 extern World* g_world;
-inline Lock* GetWorldLock(World* w) { return &w->lock; }
-inline Lock* GetWorldLock0(World* w) { return w ? &w->lock : 0; }
-struct WorldB { char pad[0x130]; };
-struct WorldD : WorldB, Lock { };
 struct Guard {
     Guard() { g_world->lock.Enter(); }
-    ~Guard() { World* m = g_world; __assume(m != 0); GetWorldLock(m)->Leave(); }
+    ~Guard() { World* w = g_world; int n = w->lock.count; if (n == 1) w->lock.Leave(); else w->lock.Leave(); }
 };
 struct Status { bool pending; int state, id; };
 struct Params {

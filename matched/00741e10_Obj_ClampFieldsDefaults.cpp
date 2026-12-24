@@ -1,4 +1,4 @@
-// STATUS: 92.3% - after the second list the zero register is edi instead of ebp, which costs 4 extra bytes.
+// STATUS: MATCH
 // DOES: [Data] Resets out-of-range fields of a player profile to their defaults.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -57,11 +57,11 @@ struct WS {
     WS& operator=(const wchar_t*);
     long* Rc() const { return (long*)(s - 4); }
     static void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
-    ~WS() { if (s && InterlockedDecrement(Rc()) == 0) Free(s - 4); }
+    ~WS() { if (s) { if (InterlockedDecrement(Rc()) == 0) Free(s - 4); } }
 };
-struct Record {
+struct ProfileRecord {
     int data[4];
-    ~Record();
+    ~ProfileRecord();
 };
 struct PlayerProfile {
     char pad[12];
@@ -86,7 +86,7 @@ struct PlayerProfile {
     bool fF4, fF5, fF6, fF7;
     int fF8, fFC, f100;
     bool f104, f105, f106;
-    Array<Record> left, right;
+    Array<ProfileRecord> left, right;
     void ClampFieldsDefaults();
 };
 struct ProfileTable { PlayerProfile* Find(const WS& key); };
