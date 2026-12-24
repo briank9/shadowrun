@@ -4,6 +4,18 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2682: hard: 0095bc00 foot IK to 26.7%
+
+- **Quaternion w lane:** a missing `addsd [0.0]` on the w lane comes from writing `r(3)=...; m_vec=r;`. Use the stock form instead: `m_vec = vec; m_vec(3) = real;`. Together with x,y,z,w member helpers this took the score from 21.3% to 25.4%.
+- **getSimdAt:** `getSimdAt(3)` returning a one-float `hkSimdReal` struct (with `operator hkReal`) fixed the per-chunk lengths. The size went from 18987 to 18969 B, and the instruction alignment from 40% to 74%.
+- **Operand order:** `const hkVector4& bt = b.m_translation;` before setRotatedDir flips `[eax+ecx]` to `[ecx+eax]` (+0.5%).
+- **No effect at all:** factor swaps in setCross/dot3, setMul4 argument order, minusHalf as copy/ref/assign, and hkArray const operator[] overloads.
+- **Handle entry trade-off:**
+  - As its own local, the frame is exactly 7D4h, but the store/reload disappears (9.7%).
+  - Volatile stores plus a barrier bring the store/reload back, but the slot gets shared again.
+  - A fully `volatile` local adds about 600 B.
+- **Tool:** matched/scratch/hard_011_calls.py prints the byte and instruction drift at each call. That finds the shifted region quickly in functions with repeated near-identical blocks, where insndiff's alignment breaks down.
+
 ## PR 2681: Improve 3 large Havok functions (3 hard batches and a follow-up)
 
 - The marked asm timer instead of `__rdtsc` fixed the frame of 00b69fb0 at once (0x604 -> 0x564).
