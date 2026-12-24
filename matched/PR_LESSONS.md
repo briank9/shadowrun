@@ -4,6 +4,39 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2599: retry2 1697-1711 (14 batches): 24 matches, 1 improved
+
+- Array removal: `int& n = m_size; n--;` makes cl reload the data pointer and count after the decrement (00ac18d0, 00b19f00).
+- If every eax/ecx/edx temporary is shifted by one, put `x ? x : x` on the first load in the shifted region (004d32b0). In 009d6300, rewriting an earlier branch fixed an eax/edx swap.
+- On cl 13.10, callee-saved registers go esi > edi > ebx > ebp by weighted use. An if with the same barrier in both arms, inside the loop, moves them; at function start it does not (009921e0, 009922a0).
+- An iterator struct (Begin/End/++/!=) instead of a raw pointer swaps esi and edi without knobs (00999980).
+- `[esi+eax]` versus `[eax+esi]`: reading the field through an int getter flips base and index (00b19f00).
+- Passing locals through const references stops forward substitution and keeps evaluation and store order (00bc0450).
+- A float literal passed to an inline setter gives one fld and an fst chain. The same value from an extern global goes through the stack (00a8d9f0).
+- Copy block members one by one: a whole-struct copy let the last store sink below the resets (0077bcb0). In mixed structs, a user-written operator= on the float member alone gives fld/fstp for it and mov for the rest (007ebf30).
+
+## PR 2598: retry2 1732-1747 (13 batches): 27 matches
+
+- Havok constructors and destructors: real base classes, hkArray members with their own ctor/dtor, and a class operator new instead of hand-written vtable stores. Setting a member in the initializer list or in the body changes the instruction order (00a4bb40).
+- hkBool returned by value: `for (;;) { hkBool ok = isValid(it); if (!ok) break; ... }` compares the stack slot. Testing the call result directly gives `cmp [eax],0`.
+- A `while (n = Pop()) delete n;` loop, with an inline destructor and class operator delete, dropped the extra alignment padding (004d31e0).
+- If x87 loops lack the `fld st(0)` copies before the loop, try `// COMPILER: RTM` (00aa1c90).
+- `!(t < 1.0f)` and `!(t > 0.0f)` give the `test ah,5; jnp` and `test ah,41; je` forms. A named float for a sum gives the `fstp`/`fld` pair (00b3de40).
+- Read a value back through the new object to put the load after the stores (00a88e50). In 1310 code one volatile 16-bit read puts the load after a flag test and keeps it 16 bits wide (009b8590, 009b8650).
+- 1310 helpers with register arguments: put their real bodies in the same file as `static __declspec(noinline)`. Reused parameter slots show which out-parameters share a struct (009da3a0, 009d9400).
+- Run constcheck after every match: check.py does not see wrong switch case values or constants.
+
+## PR 2597: retry2 1690-1695, 2131, 2149, 2599, 2713 (9 batches): 9 matches, 6 improved
+
+- cl 13.10: list loops written with a small iterator struct returned by value (`Begin()`/`End()`) can differ from raw pointers in registers and epilogue order. This solved 009afdf0 and 00991460; try it early in Wwise code.
+- cl 13.10: `xor ecx,ecx; mov cl,[mem]; push ecx` instead of `movzx` means the callee's parameter is `unsigned char`.
+- If all registers are rotated and eax still holds a useful value at `ret`, the "void" function returns it.
+- `x != K ? a : b` and `x == K ? b : a` give different code: the first puts the `movzx` before the `jne` (00a50140).
+- RTM writes `mov ebx,1` where SP1 derives it with `lea ebx,[eax-0x18]` from a known value. This is a good sign for RTM in Havok code.
+- /O1: a separate load of a table entry before the `add` does not need volatile. Write `table[i][j].field` out for each field; a local entry pointer folds the load into the add (00b7ad4b).
+- A struct copy through nested 4-float vectors with an inline `operator=` moves the base of the walking pointer to the second vector (00aded10).
+- If only the scratch registers are rotated, one `x ? x : x` on a load before that point can fix it. Testing it at every use in turn took 64 compiles.
+
 ## PR 2596: retry2 2494,2533,2534,2539,2547,2646,2654,2683,2762 (Havok): 6 matches, 3 improved
 
 - Static helpers with register arguments: put full copies of the matched `static __declspec(noinline)` bodies in the same file, each in its own namespace. The callee body decides the registers (00ae7cf0).
