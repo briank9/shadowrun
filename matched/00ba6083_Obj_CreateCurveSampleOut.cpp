@@ -1,4 +1,6 @@
-// STATUS: 95.4% only "push 0" vs "mov ecx,[device]" scheduled in the other order; usage spill reproduced with a volatile local
+// STATUS: MATCH
+// COMPILER: 1310
+// DOES: [DirectX] Makes a one-row 32-bit texture of the given width, fills it from the given curve data and hands it back; the texture is released again if filling fails.
 // FLAGS: /O1 /Oy- /Gy
 struct ITexture {
     virtual long __stdcall QueryInterface(void*, void**) = 0;
@@ -32,9 +34,10 @@ long __stdcall Obj_CreateCurveSampleOut(unsigned width, void* a, void* b, ITextu
 {
     *out = 0;
     ITexture* tex = 0;
-    IDevice* dev = g_state.device;
     int dyn = g_state.flags & 1;
     int pool = dyn ? 0 : 1;
+    IDevice* dev = g_state.device;
+    // FILLER: volatile only forces the usage value through its stack slot (as in 00ba5b1a)
     volatile unsigned long usage = dyn ? 0x200 : 0;
     long hr = dev->CreateTexture(width, 1, 1, usage, 0x15, pool, &tex, 0);
     if (hr < 0)

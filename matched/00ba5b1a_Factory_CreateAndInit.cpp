@@ -28,6 +28,7 @@ long __stdcall Factory_CreateAndInit(unsigned w, unsigned h, int a, int b, ITex*
   unsigned dyn = g_devFlags & 1;
   int pool = dyn == 0;
   IDev* dev = g_dev;
+  // FILLER: the volatile local keeps usage in its stack slot, as in the original
   volatile unsigned long usage = dyn ? 0x200 : 0;
   long hr = dev->CreateTexture(w, h, 1, usage, 0x15, pool, &tex, 0);
   if (hr < 0)
