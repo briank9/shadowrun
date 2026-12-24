@@ -1,44 +1,14 @@
+// STATUS: MATCH
+// DOES: [Bot] Allocates a bot behaviour state from the pool and constructs it with its default ranges; 0 when the allocation fails.
 // FLAGS: /O2 /Gy /arch:SSE2
-// FUNCTION: 00806440 ?Create@Factory@@YAPAUDerived@@PAX@Z
-extern char g_00f4f16c[];
-extern "C" void* __cdecl Alloc(unsigned int size, void* pool);
-extern int g_type0;
-
-struct Base {
-    void* vtbl;
-    unsigned char pad04[0x20];
-    int m_24;
-    int m_28;
-    float m_2c;
-    int m_30;
-    int m_34;
-    unsigned char pad38[0x08];
-    float m_40;
-    float m_44;
-    float m_48;
-    unsigned char m_4c;
-    unsigned char pad4d[3];
-    void BaseInit(int type);
+// FUNCTION: 00806440 ?Create@@YAPAUState@@PAX@Z
+void* __cdecl operator new(unsigned int size, void* pool) throw(); // 0x46dc70
+extern int g_type0; // 0x1959580
+struct StateBase { StateBase(int type) throw(); virtual void v(); char p[0x20]; int f24; int f28; float f2c; int f30; int f34; int f38[2]; }; // ctor 0x5b7f20
+struct Range { float a, b, t; bool set; Range() : a(1.0f), b(0.0f), t(-999999.0f), set(false) {} };
+struct State : StateBase { // vtable 0xf4f16c
+    Range r; int f50;
+    State(int type) : StateBase(type) { f24 = 0; f2c = 2000.0f; f34 = 2; r.b = 4.0f; r.a = 1.0f; }
+    virtual void v();
 };
-
-struct Derived : Base {
-};
-
-namespace Factory {
-Derived* Create(void* pool) {
-    Derived* p = (Derived*)Alloc(0x54, pool);
-    if (p) {
-        p->BaseInit(g_type0);
-        p->vtbl = (void*)g_00f4f16c;
-        p->m_48 = -999999.0f;
-        p->m_4c = 0;
-        p->m_2c = 2000.0f;
-        p->m_24 = 0;
-        p->m_34 = 2;
-        p->m_44 = 4.0f;
-        p->m_40 = 1.0f;
-        return p;
-    }
-    return 0;
-}
-}
+State* __cdecl Create(void* pool) { return new(pool) State(g_type0); }

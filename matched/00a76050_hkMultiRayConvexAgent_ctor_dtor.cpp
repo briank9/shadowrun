@@ -1,46 +1,27 @@
-// FUNCTION: 0x00a76050
+// STATUS: MATCH
+// DOES: [Havok] Constructor of a collision agent that keeps one shape key per ray in an in-place array and sets all keys to 0xffff.
 // FLAGS: /O2 /Gy /MD
-extern void* g_vtbl;
-struct hkArrayU16 {
-    unsigned short* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void Reserve(int cap, int elemSize);
+// FUNCTION: 00a76050
+struct hkArrayUtil { static void __cdecl _reserve(void* arr, int cap, int elemSize); }; // 0xa4dbe0
+template<class T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    __forceinline hkArray(T* p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap | 0x80000000) {}
+    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    __forceinline void reserve(int n) { int c = getCapacity(); if (c < n) { int c2 = c * 2; hkArrayUtil::_reserve(this, n < c2 ? c2 : n, sizeof(T)); } }
+    __forceinline void setSize(int n) { reserve(n); m_size = n; }
+    __forceinline void setSize(int n, const T& v) { setSize(n); for (int i = 0; i < n; i++) m_data[i] = v; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
 };
-extern "C" void __cdecl ReallocArray(hkArrayU16* arr, int cap, int elemSize);
-
-struct SrcInfo {
-    char pad[0x14];
-    int m_count;
+template<class T, int N> struct hkInplaceArray : hkArray<T> { T m_storage[N]; __forceinline hkInplaceArray() : hkArray<T>(m_storage, 0, N) {} };
+struct hkReferencedObject { virtual ~hkReferencedObject(); unsigned short m_memSize; short m_ref; hkReferencedObject() : m_ref(1) {} };
+struct hkCollisionAgent : hkReferencedObject { void* m_mgr; hkCollisionAgent(void* mgr) : m_mgr(mgr) {} };
+struct Shape { char p[0x14]; int m_count; };
+struct Body { const Shape* m_shape; };
+struct hkMultiRayConvexAgent : hkCollisionAgent { // vtable 0xfce024
+    hkInplaceArray<unsigned short, 4> m_keys;
+    hkMultiRayConvexAgent(const Body& a, const Body& b, const void* input, void* mgr);
+    virtual ~hkMultiRayConvexAgent();
 };
-struct hkMultiRayConvexAgent {
-    void* m_vtbl;
-    unsigned short m_memSize;
-    short m_ref;
-    void* m_8;
-    hkArrayU16 m_arr;
-    unsigned short m_inlineBuf[4];
-
-    hkMultiRayConvexAgent* ctor_dtor(SrcInfo** src, void* a, void* b, void* c);
-};
-
-hkMultiRayConvexAgent* hkMultiRayConvexAgent::ctor_dtor(SrcInfo** src, void*, void*, void* c) {
-    m_8 = c;
-    m_ref = 1;
-    m_vtbl = &g_vtbl;
-    m_arr.m_data = m_inlineBuf;
-    m_arr.m_size = 0;
-    m_arr.m_capacityAndFlags = 0x80000004;
-    int count = (*src)->m_count;
-    int cap = m_arr.m_capacityAndFlags & 0x3fffffff;
-    if (cap < count) {
-        int newCap = cap * 2;
-        if (count > newCap) newCap = count;
-        ReallocArray(&m_arr, newCap, 2);
-    }
-    m_arr.m_size = count;
-    for (int i = 0; i < count; ++i) {
-        m_arr.m_data[i] = 0xffff;
-    }
-    return this;
+hkMultiRayConvexAgent::hkMultiRayConvexAgent(const Body& a, const Body& b, const void* input, void* mgr) : hkCollisionAgent(mgr) {
+    int n = a.m_shape->m_count; m_keys.setSize(n); for (int i = 0; i < n; i++) m_keys[i] = 0xffff;
 }

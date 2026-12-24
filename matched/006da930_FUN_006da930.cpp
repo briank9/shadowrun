@@ -1,38 +1,12 @@
-// STATUS: PARTIAL
-// FUN_006da930 (006da930)
-struct Item {
-  char pad[0x10];
-  float m_10;
-};
-struct Node {
-  Node* next;
-  Node* prev;
-  Item* val;
-};
-struct List {
-  int pad;
-  Node* head;
-  Node* f_6da180(Node* pos, Node* prev, Item** val);
-  void f_6d8d20(int n);
-  void f_6da2a0(Node* pos, int n, Item** val);
-};
-struct Obj {
-  char pad[0x40];
-  List m_list;
-  void insertSorted(Item* it) {
-    Node* cur = m_list.head->next;
-    while (cur != m_list.head) {
-      if ((double)cur->val->m_10 > (double)it->m_10) {
-        m_list.f_6da2a0(cur, 1, &it);
-        return;
-      }
-      cur = cur->next;
-    }
-    Node* n = m_list.f_6da180(m_list.head, m_list.head->prev, &it);
-    m_list.f_6d8d20(1);
-    m_list.head->prev = n;
-    n->prev->next = n;
-  }
-};
-// FUNCTION: 006da930 ?insertSorted@Obj@@QAEXPAUItem@@@Z
-void fn(Obj* o, Item* it) { o->insertSorted(it); }
+// STATUS: MATCH
+// DOES: [Core] Puts an item into a list that is sorted by the float at 0x10: before the first item with a larger value, else at the end.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// FUNCTION: 006da930 ?InsertSorted@Obj@@QAEXPAUItem@@@Z
+#define _SECURE_SCL 0
+#include <list>
+struct Item { char p0[0x10]; float m_key; };
+struct Obj { char p0[0x40]; std::list<Item*> m_list; void InsertSorted(Item* item); };
+void Obj::InsertSorted(Item* item) {
+    for (std::list<Item*>::iterator it = m_list.begin(); it != m_list.end(); ++it) { if ((*it)->m_key > item->m_key) { m_list.insert(it, 1, item); return; } }
+    m_list.push_back(item);
+}

@@ -1,0 +1,3 @@
+00ae39f0	100	117	16	/O2 /Gy /EHsc /MD	improved from 45.3%: MATCH; every atom is a member struct with its own constructor instead of a flat list of stores
+00453a70	100	0	0	/O2 /Gy	unchanged: already MATCH
+00453cd0	100	0	0	/O2 /Gy	unchanged: already MATCH

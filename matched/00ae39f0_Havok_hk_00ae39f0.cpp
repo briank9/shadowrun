@@ -1,49 +1,14 @@
-// FUNCTION: 00ae39f0
+// STATUS: MATCH
+// DOES: [Havok] Constructor of the atom list of a constraint: every atom sets its own type number and its enabled flag.
 // FLAGS: /O2 /Gy /EHsc /MD
-
-struct ObjAE3 {
-    unsigned short f0;
-    unsigned char pad1[0x8e];
-    unsigned short f90;
-    unsigned char f92;
-    unsigned char pad2;
-    unsigned short f94;
-    unsigned short f96;
-    unsigned char pad3[0x48];
-    unsigned short fe0;
-    unsigned char fe2;
-    unsigned char pad4;
-    unsigned char fe4;
-    unsigned char pad5[0x7];
-    unsigned short fec;
-    unsigned char fee;
-    unsigned char pad6[0x11];
-    unsigned short f100;
-    unsigned char f102;
-    unsigned char pad7[0x11];
-    unsigned short f114;
-    unsigned char f116;
-    unsigned char pad8[0x11];
-    unsigned short f128;
-
-    ObjAE3();
-};
-
-ObjAE3::ObjAE3()
-{
-    f0 = 2;
-    f90 = 0x13;
-    f92 = 1;
-    f94 = 0;
-    f96 = 0;
-    fe0 = 0x11;
-    fe2 = 1;
-    fe4 = 1;
-    fec = 0xf;
-    fee = 1;
-    f100 = 0x10;
-    f102 = 1;
-    f114 = 0x10;
-    f116 = 1;
-    f128 = 5;
-}
+// FUNCTION: 00ae39f0
+typedef unsigned short u16; typedef bool u8;
+struct Atom { u16 m_type; __forceinline Atom(int t) : m_type((u16)t) {} };
+struct TransformsAtom : Atom { char p[0x8e]; __forceinline TransformsAtom() : Atom(2) {} };
+struct MotorAtom : Atom { u8 m_enabled; char p3; u16 m_x[2]; char p8[0x48]; __forceinline MotorAtom() : Atom(0x13), m_enabled(1) { m_x[0] = 0; m_x[1] = 0; } };
+struct FricAtom : Atom { u8 m_a; char p3; u8 m_b; char p5[7]; __forceinline FricAtom() : Atom(0x11), m_a(1), m_b(1) {} };
+struct TwistAtom : Atom { u8 m_a; char p3[0x11]; __forceinline TwistAtom() : Atom(0xf), m_a(1) {} };
+struct ConeAtom : Atom { u8 m_a; char p3[0x11]; __forceinline ConeAtom() : Atom(0x10), m_a(1) {} };
+struct BallAtom : Atom { __forceinline BallAtom() : Atom(5) {} };
+struct Atoms { TransformsAtom m_0; MotorAtom m_90; FricAtom m_e0; TwistAtom m_ec; ConeAtom m_100, m_114; BallAtom m_128; Atoms(); };
+Atoms::Atoms() {}

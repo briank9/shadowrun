@@ -1,4 +1,6 @@
-// STATUS: 84.7%
+// STATUS: MATCH
+// NOTE: volatile table entry and volatile local copy; the original reads the entry once into a stack copy and reads the copy again, also its unused tag at the end.
+// DOES: [Core] Resolves a tagged object handle: finds its entry in the handle table and gives the object pointer, or 0 for an empty or out of date handle.
 extern void* g_handleChunks[];                                  // 0x011e8cd8
 struct HandleEntry { int obj; unsigned tag; };
 struct HandleChunk { char pad[0x1c]; HandleEntry* entries; };
@@ -21,15 +23,9 @@ int HandleRef::Resolve() {
         ci = (lo >> 13) & 3;
         k = (unsigned short)(lo & 0x1fff);
     }
-    HandleEntry* ep = &((HandleChunk*)g_handleChunks[ci])->entries[k];
+    volatile HandleEntry* ep = &((HandleChunk*)g_handleChunks[ci])->entries[k];
     volatile HandleEntry e;
-    int tmp_obj = ep->obj;
-    unsigned tmp_tag = ep->tag;
-    e.tag = tmp_tag;
-    e.obj = tmp_obj;
-    unsigned __int64 b = handle;
-    unsigned __int64 a = e.tag;
-    if (b != a) return 0;
-    HandleEntry out = *(HandleEntry*)&e;
-    return out.obj;
+    int o = ep->obj; unsigned t = ep->tag; unsigned hh = handle; e.obj = o; e.tag = t;
+    unsigned __int64 a = e.tag; unsigned __int64 q = hh; if (a != q) return 0;
+    int r = e.obj; e.tag; return r;
 }

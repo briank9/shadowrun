@@ -1,0 +1,3 @@
+00939500	100	0	0	/O2 /Gy /EHsc /MD	unchanged: already MATCH
+0099c1b0	100	256	12	/O2 /Gy	improved from 27.6%: MATCH; COMPILER 1310; loop with the list iterator (item and previous item) that comes by value from BeginEx, handling of the found entry inside the loop, then break
+009a40f0	100	114	1	/O2 /Gy	improved from 64.7%: MATCH; COMPILER 1310; growing the free list is an inline method with a success flag (model of the sister 0099ba80), so the return 0 block goes to the end
