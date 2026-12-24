@@ -1,6 +1,5 @@
-// STATUS: 97.8% old/low callee-saved ebx/ebp swap; next.value store scheduled after the zero temp stores
+// STATUS: MATCH
 // DOES: [Network] Takes over as the host during host migration: swaps the authority's identity, removes the old host, boots clients that failed to migrate and waits for replication to finish.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -32,8 +31,10 @@ static LogObj *g_assume, *g_leave, *g_boot, *g_wait;
 struct Endpoint {
     unsigned char data[10];
 };
-struct TextValue {
+struct __declspec(novtable) TextValue {
     union { volatile char text[64]; int aligned[16]; };
+    virtual void Format();
+    TextValue() { text[0] = 0; }
 
 };
 struct Id {
@@ -53,9 +54,9 @@ struct DyconetConnectionIdentifier : IdString, PadId, Id {
         lo = src->lo; hi = src->hi; text[0] = 0;
     }
 };
-struct DyconetConnectionIndex : TextValue, Index {
+struct DyconetConnectionIndex : Index, TextValue {
     virtual void Format();
-    DyconetConnectionIndex(int n = 0) : Index(n) { text[0] = 0; }
+    DyconetConnectionIndex(int n = 0) : Index(n) { }
     void Set(const DyconetConnectionIndex* other) {
         const Index* src = other;
         value = src->value;
@@ -72,6 +73,7 @@ struct HostAddress {
     int mode;
     PortData data;
     int extra;
+    void SetMode(int m) { mode = m; text[0] = 0; }
 };
 struct NameBuf {
     char text[0x40];
@@ -99,20 +101,22 @@ struct Client {
     bool local;
     char pad1b1[0xb20 - 0x1b1];
     int migration;
+    bool Local() const { return local; }
+    const char* Name() const { return name; }
     void SetFlag(bool value);                            // 0x659530
     void RequestStartReplication();                       // 0x659d70
 };
-struct Message {
+struct DyconetLeaveResponseMessage {
     char header[0x68];
     Endpoint endpoint;
     char pad72[0x78 - 0x72];
     DyconetConnectionIdentifier id;
     int status;
     int reserved;
-    Message();                                           // 0x63f980
+    DyconetLeaveResponseMessage();                                           // 0x63f980
 };
 struct Messenger {
-    bool SendAndLog(Message*, const PortAddress*);         // 0x65fc30
+    bool SendAndLog(DyconetLeaveResponseMessage*, const PortAddress*);         // 0x65fc30
 };
 extern Messenger g_messenger;
 struct Node { char pad0[0xb8]; Client* client; Node* next; };
@@ -180,14 +184,13 @@ void DyconetConnection::vf18()
     id.Set(&localId);
     authority = localClient;
     authority->SetFlag(true);
-    address.mode = 4;
-    { char& q = address.text[0]; q = 0; }
+    address.SetMode(4);
     if (leave) {
         LAZYLOG(g_leave, log, 1)
         int level = log->cfg->level;
         if (log->level >= level)
             Log_FormatMessage(log, "%s: removing old authority, migration with leave requested", Name());
-        Message message;
+        DyconetLeaveResponseMessage message;
         message.endpoint = endpoint;
         message.id.Set(&old->id);
         message.status = 0;
@@ -202,21 +205,21 @@ void DyconetConnection::vf18()
     while (it != end) {
         Client* client = it->client;
         it = it->next;
-        if (client->local) continue;
+        if (client->Local()) continue;
         if (client->migration == 1) {
             client->RequestStartReplication();
         } else {
             LAZYLOG(g_boot, log, 1)
             int level = log->cfg->level;
             if (log->level >= level)
-                Log_FormatMessage(log, "%s: booting %s due to failure to migrate", J_(name), J_(client->name));
+                Log_FormatMessage(log, "%s: booting %s due to failure to migrate", Name(), client->Name());
             int reason = 3;
             BootClient(client, &reason);
         }
     }
 
-    DyconetConnectionIndex zero(0);
-    next.Set(&zero);
+    next.value = 0;
+    { DyconetConnectionIndex zero(0); next.text[0] = 0; }
     LAZYLOG(g_wait, log, 1)
     if (log->level >= log->cfg->level)
         Log_FormatMessage(log, "%s: waiting for client replication to start", name);

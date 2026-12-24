@@ -1,4 +1,4 @@
-// STATUS: 96.7% LOG_MONEY as plain block (not do-while) fixed all slots and size; left: pure register swap, this in edi and amount in ebx
+// STATUS: MATCH
 // DOES: [Economy] Gives a player money. When the payment is to be split, a share rounded to the smallest money step goes to the linked other player (found by id or through the owner) and the rest to this one. Each change is logged.
 // NAME: Srm::ReceiveMoney (own name)
 void LogLock();     // 0x471d60
@@ -112,13 +112,14 @@ void Srm::ReceiveMoney(Player* p, int amount, int money, bool split, int reason,
         int part = (int)(share * amount);
         int rem = part % minAmount;
         part += rem < minAmount * 0.5f ? -rem : minAmount - rem;
-        int rest = amount - part;
-        p->money += money / 2;
-        p->Adjust(rest, reason, extra);
+        int half = money / 2;
+        p->money += half;
+        p->Adjust(amount - part, reason, extra);
         if (amount)
-            LOG_MONEY(rest);
+            LOG_MONEY(amount - part);
         Identifier empty;
-        ReceiveMoney(other, part, money / 2, true, 1, &empty, 0, extra);
+        // FILLER: the volatile read of extra puts this in edi and amount in ebx
+        ReceiveMoney(other, part, half, true, 1, &empty, 0, (volatile int&)extra);
     } else {
         p->money += money;
         p->Adjust(amount, reason, extra);

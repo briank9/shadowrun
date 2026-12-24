@@ -4196,3 +4196,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Map walk under a lock -> guard and iterator in one struct, real <map>, noinline `_Inc` (00561990). A 56-byte clear with one pxor -> a plain int loop, not memset (00709ad0).
 - `sub esp,8; fstp [esp+4]; mov ecx,esp; fstp [ecx]` -> a one-float class by value followed by a float argument (00771390).
 - OPEN: 00709ad0 (99.0, three stack slots), 00771390, 007ad770, 005d9920, 0077e310, 00787c40, 005d9f20, 00671430, 00457330; not tried: 0060ddf0, 00865100, 005f55a0, 00657ba0, 004dd040. See matched/scratch/hard_low1/notes.md.
+
+## LESSONS: MIDDLE GAME FUNCTIONS (Dec 24; 0064f0b0 -> 100%; 00754680 -> 100% with a marked filler; 005ee1e0 96.5 -> 98.5%)
+- A getter used inside a loop (`Local()`) can fix a register swap far above the loop.
+- A use-count knob on a variable gives the right registers -> scan volatile reads of the OTHER arguments; that replaced the knob by one small marked filler (00754680).
+- `mov eax,ecx / sub eax,edx` -> separate steps: `if (rem < x) fix = -rem; else { fix = minAmount; fix -= rem; }`.
+- OPEN: 005ee1e0, 007254e0, 0059b960, 007fca00, 00765180, 00607850, 00648620, 0053f4b0, 006c6b60. See matched/scratch/hard_mid6/notes.md.
