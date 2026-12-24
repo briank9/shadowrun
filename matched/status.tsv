@@ -35869,7 +35869,7 @@ matched/008226f0_sr_State_Berserk_vf00.cpp	8aabce6debd5	008226f0	sr::State_Berse
 matched/00822720_sr_State_Berserk_ctor_dtor.cpp	d774a5f60f1f	00822720	sr::State_Berserk::ctor_dtor	100.0	173
 matched/008227d0_sr_State_Berserk_vf01.cpp	4d9521ef3ca7	008227d0	sr::State_Berserk::vf01	100.0	327
 matched/00822920_sr_State_Berserk_vf02.cpp	fefdcea9eaec	00822920	sr::State_Berserk::vf02	100.0	216
-matched/00822a00_sr_State_Berserk_vf32.cpp	7455046df12f	00822a00	sr::State_Berserk::vf32	84.1	439
+matched/00822a00_sr_State_Berserk_vf32.cpp	7455bbef8c8a	00822a00	sr::State_Berserk::vf32	100.0	439
 matched/00822bc0_sr_State_Berserk_vf36.cpp	84c26857fe68	00822bc0	sr::State_Berserk::vf36	100.0	173
 matched/00822c70_sr_State_Berserk_vf37.cpp	7ad306811c38	00822c70	sr::State_Berserk::vf37	100.0	61
 matched/00822cb0_sr_State_Berserk_vf3B.cpp	13556369496b	00822cb0	sr::State_Berserk::vf3B	100.0	787
@@ -40028,7 +40028,7 @@ matched/00886720_FUN_00886720.cpp	959e91098042	00886720	FUN_00886720	100.0	194
 matched/008867f0_FUN_008867f0.cpp	e20e4e27216a	008867f0	FUN_008867f0	100.0	11
 matched/00886800_FUN_00886800.cpp	5dececfb2ebb	00886800	FUN_00886800	100.0	73
 matched/00886850_FUN_00886850.cpp	df34b0feccae	00886850	FUN_00886850	100.0	269
-matched/00886960_std_bad_alloc_ctor_dtor.cpp	055620d9649e	00886960	std::bad_alloc::ctor_dtor	82.6	667
+matched/00886960_std_bad_alloc_ctor_dtor.cpp	5b79e4ae2a22	00886960	std::bad_alloc::ctor_dtor	100.0	667
 matched/00886c00_sr_SegmentSet_vf13.cpp	cd43941c3b7a	00886c00	sr::SegmentSet::vf13	100.0	253
 matched/00886d00_sr_SegmentSet_ctor_dtor.cpp	7b41e8b1c370	00886d00	sr::SegmentSet::ctor_dtor	100.0	131
 matched/00886d90_sr_SegmentSet_vf0E.cpp	0274bf63da62	00886d90	sr::SegmentSet::vf0E	100.0	7
@@ -42723,7 +42723,7 @@ matched/008d06a0_sr_Projectile_vf56.cpp	e131aefddb1f	008d06a0	sr::Projectile::vf
 matched/008d0710_FUN_008d0710.cpp	e62ad49b0b98	008d0710	FUN_008d0710	100.0	40
 matched/008d0740_sr__Projectile__vf8B.cpp	5918feb61b07	008d0740	sr::Projectile::vf8B	100.0	83
 matched/008d07a0_sr_Projectile_vf1D.cpp	16465fae149c	008d07a0	sr::Projectile::vf1D	100.0	138
-matched/008d0830_Hud_UpdatePlayerStatus.cpp	8e5afcd966e8	008d0830	Hud_UpdatePlayerStatus	80.3	405
+matched/008d0830_Hud_UpdatePlayerStatus.cpp	c27b69cae61c	008d0830	Hud_UpdatePlayerStatus	100.0	405
 matched/008d09d0_Quat_BuildRotationMatrix.cpp	3204d8378ec3	008d09d0	Quat_BuildRotationMatrix	100.0	1084
 matched/008d0e10_Table_EntryIsValid.cpp	c23a81daf0bc	008d0e10	Table_EntryIsValid	100.0	81
 matched/008d0e70_Class_TryStartOrderForm.cpp	2886fa7ecf92	008d0e70	Class_TryStartOrderForm	100.0	546
@@ -47820,7 +47820,7 @@ matched/009a0b40_FUN_009a0b40.cpp	338830ebbd5f	009a0b40	Wwise::FUN_009a0b40	100.
 matched/009a0b70_Wwise__Bucket_ReleaseAllEntries.cpp	86569f65a47c	009a0b70	Wwise::Bucket_ReleaseAllEntries	100.0	205
 matched/009a0c40_Wwise_Hash_ForEachCall.cpp	cb5f20b236d2	009a0c40	Wwise::Hash_ForEachCall	28.2	124
 matched/009a0cc0_Wwise_Event_BuildRecord.cpp	a153a49a0405	009a0cc0	Wwise::Event_BuildRecord	100.0	473
-matched/009a0ea0_Wwise_Voices_BuildActiveMask.cpp	51b867d57f72	009a0ea0	Wwise::Voices_BuildActiveMask	6.8	701
+matched/009a0ea0_Wwise_Voices_BuildActiveMask.cpp	c36e4c571021	009a0ea0	Wwise::Voices_BuildActiveMask	43.9	701
 matched/009a1160_Wwise_Audio_WriteStateRecord.cpp	24c2c2853bda	009a1160	Wwise::Audio_WriteStateRecord	89.3	777
 matched/009a1470_Wwise_FUN_009a1470.cpp	e86a02651ce2	009a1470	Wwise_FUN_009a1470	100.0	38
 matched/009a14a0_Wwise_Obj_ResetIfNotNegOne.cpp	f5412c530b0a	009a14a0	Wwise::Obj_ResetIfNotNegOne	100.0	21
@@ -50113,7 +50113,7 @@ matched/009d0ae0_Wwise_Class_SetGainAt0xACFromDb.cpp	8ee6de21903e	009d0ae0	Wwise
 matched/009d0b00_Wwise_Obj_SetFlagForwardedIfChild.cpp	22b0c986bf2c	009d0b00	Wwise::Obj_SetFlagForwardedIfChild	100.0	40
 matched/009d0b30_Wwise_Obj_CallChildSlot4IfSet.cpp	ca24855d40b0	009d0b30	Wwise::Obj_CallChildSlot4IfSet	100.0	23
 matched/009d0b50_Audio_ReleaseOwnedBuffers_009d0b50.cpp	dd8326138185	009d0b50	Wwise::Audio_ReleaseOwnedBuffers_009d0b50	100.0	236
-matched/009d0c40_Wwise_Anim_EvaluatePoseParams.cpp	a276d878fa7a	009d0c40	Wwise::Anim_EvaluatePoseParams	1.2	748
+matched/009d0c40_Wwise_Anim_EvaluatePoseParams.cpp	208555fa3d47	009d0c40	Wwise::Anim_EvaluatePoseParams	100.0	748
 matched/009d0f30_Wwise_Audio_ReloadSource.cpp	693dc13fde99	009d0f30	Wwise::Audio_ReloadSource	100.0	644
 matched/009d11c0_Wwise_FUN_009d11c0.cpp	45534ed12b8a	009d11c0	Wwise_FUN_009d11c0	100.0	33
 matched/009d11f0_Wwise_FUN_009d11f0.cpp	ebd3f016822c	009d11f0	Wwise_FUN_009d11f0	100.0	20
@@ -50230,9 +50230,9 @@ matched/009d3a10_Wwise_Audio_SetClampedPowScale.cpp	328429185f48	009d3a10	Wwise:
 matched/009d3a90_Wwise_FUN_009d3a90.cpp	ac32f16b08f0	009d3a90	Wwise_FUN_009d3a90	2.3	176
 matched/009d3b40_Wwise_Buffer_CopyRangeWrapped.cpp	978fc1d9c552	009d3b40	Wwise::Buffer_CopyRangeWrapped	100.0	250
 matched/009d3c40_Wwise_Audio_InterpolateSamples.cpp	d9984c41847f	009d3c40	Wwise::Audio_InterpolateSamples	100.0	610
-matched/009d3eb0_Wwise_Curve_ResampleLinear.cpp	35586236e1c5	009d3eb0	Wwise::Curve_ResampleLinear	4.4	749
+matched/009d3eb0_Wwise_Curve_ResampleLinear.cpp	27e6d9f17b71	009d3eb0	Wwise::Curve_ResampleLinear	100.0	749
 matched/009d41a0_Wwise_Audio_InterpolateSamples.cpp	8890ce2ab5ce	009d41a0	Wwise::Audio_InterpolateSamples	100.0	575
-matched/009d43e0_Wwise_Resample_LinearFloatBuffer.cpp	8bbad382af03	009d43e0	Wwise::Resample_LinearFloatBuffer	36.3	708
+matched/009d43e0_Wwise_Resample_LinearFloatBuffer.cpp	2c68c33a1cff	009d43e0	Wwise::Resample_LinearFloatBuffer	100.0	708
 matched/009d46b0_Wwise_Audio_InitDecoderFormat.cpp	f62eeed7cc5c	009d46b0	Wwise::Audio_InitDecoderFormat	100.0	105
 matched/009d4720_Motion_SetSmoothingParam.cpp	a3acf279485c	009d4720	Wwise::Motion_SetSmoothingParam	100.0	345
 matched/009d4880_Wwise_FUN_009d4880.cpp	4ec2b6b1e1f4	009d4880	Wwise_FUN_009d4880	100.0	9
@@ -50576,7 +50576,7 @@ matched/009dd200_Wwise_Obj_DecrementCounterReset.cpp	e870b603165b	009dd200	Wwise
 matched/009dd270_Wwise_Queue_PopLocked.cpp	7e0f6ed9c280	009dd270	Wwise::Queue_PopLocked	100.0	221
 matched/009dd350_Sound_DestroyObject.cpp	763939d879b4	009dd350	Wwise::Sound_DestroyObject	100.0	128
 matched/009dd3d0_Wwise_Pool_AcquireSlot.cpp	f040c86f5797	009dd3d0	Wwise::Pool_AcquireSlot	100.0	135
-matched/009dd460_Wwise_Scheduler_PickNextTask.cpp	4233ee935f15	009dd460	Wwise::Scheduler_PickNextTask	18.7	785
+matched/009dd460_Wwise_Scheduler_PickNextTask.cpp	6ca76c4252c4	009dd460	Wwise::Scheduler_PickNextTask	99.0	785
 matched/009dd780_Wwise_List_CollectActiveCount.cpp	29d4182bb068	009dd780	Wwise::List_CollectActiveCount	40.9	181
 matched/009dd840_Audio_FlushPendingBuffers.cpp	0b6b41f7bd68	009dd840	Wwise::Audio_FlushPendingBuffers	100.0	318
 matched/009dd980_Ring_AdvancePosition.cpp	f3ef49c0ad02	009dd980	Wwise::Ring_AdvancePosition	100.0	223
@@ -50783,14 +50783,14 @@ matched/009e3640_Wwise__Bitmask_ComputeRunsA.cpp	8366a17dc27b	009e3640	Wwise::Bi
 matched/009e36e0_Wwise_Bitmask_ComputeRunsB.cpp	90add486d078	009e36e0	Wwise::Bitmask_ComputeRunsB	12.9	147
 matched/009e3780_Wwise_FUN_009e3780.cpp	be9dc2914707	009e3780	Wwise_FUN_009e3780	1.2	163
 matched/009e3830_Wwise_FUN_009e3830.cpp	9c81278b7eb0	009e3830	Wwise_FUN_009e3830	49.1	163
-matched/009e38e0_Filter_SmoothFloatBuffer.cpp	e7b0fcb1f932	009e38e0	Wwise::Filter_SmoothFloatBuffer	31.4	678
+matched/009e38e0_Filter_SmoothFloatBuffer.cpp	389cdc8ad6dc	009e38e0	Wwise::Filter_SmoothFloatBuffer	100.0	678
 matched/009e3b90_Wwise_Mix_ApplyGainRamp.cpp	5a938c7d18ea	009e3b90	Wwise::Mix_ApplyGainRamp	9.2	848
 matched/009e3ee0_Wwise_Mix_AccumulateChannelGain.cpp	ceaee0065cf9	009e3ee0	Wwise::Mix_AccumulateChannelGain	26.9	965
 matched/009e42b0_Wwise_Bucket_ComputeSizes16.cpp	2aaaced03188	009e42b0	Wwise::Bucket_ComputeSizes16	100.0	147
 matched/009e4350_Wwise_Bitmask_CountAligned.cpp	eeacc44de82b	009e4350	Wwise::Bitmask_CountAligned	100.0	147
 matched/009e43f0_Wwise_FUN_009e43f0.cpp	ae23976f0f0e	009e43f0	Wwise_FUN_009e43f0	26.2	163
 matched/009e44a0_Wwise_FUN_009e44a0.cpp	69af0210089a	009e44a0	Wwise_FUN_009e44a0	49.1	163
-matched/009e4550_Filter_SmoothHistory0p7.cpp	0510775eb419	009e4550	Wwise::Filter_SmoothHistory0p7	31.2	678
+matched/009e4550_Filter_SmoothHistory0p7.cpp	c56ddb235df8	009e4550	Wwise::Filter_SmoothHistory0p7	100.0	678
 matched/009e4800_Wwise_Mix_ScaleChannelBlend.cpp	33a4e89fd3ed	009e4800	Wwise::Mix_ScaleChannelBlend	8.6	851
 matched/009e4b60_Wwise_Mix_AccumulateChannelGainAdd.cpp	bcb453c7e000	009e4b60	Wwise::Mix_AccumulateChannelGainAdd	42.0	968
 matched/009e4f30_Wwise_Ring_SwapCopyRange.cpp	78da4017d9a2	009e4f30	Wwise::Ring_SwapCopyRange	100.0	379
@@ -50956,7 +50956,7 @@ matched/00a0f000_Wwise_FUN_00a0f000.cpp	f7590c787003	00a0f000	Wwise_FUN_00a0f000
 matched/00a0f020_Wwise_FUN_00a0f020.cpp	8b1906d4b387	00a0f020	Wwise_FUN_00a0f020	100.0	47
 matched/00a0f050_Wwise_FUN_00a0f050.cpp	a1c07ad3db9e	00a0f050	Wwise_FUN_00a0f050	10.5	19
 matched/00a0f070_Wwise_Curve_ComputeRampParams.cpp	91806e7dd7e8	00a0f070	Wwise::Curve_ComputeRampParams	88.7	674
-matched/00a0f320_Wwise_Curve_ComputeScrollLimits.cpp	81c959d44fcc	00a0f320	Wwise::Curve_ComputeScrollLimits	0.8	799
+matched/00a0f320_Wwise_Curve_ComputeScrollLimits.cpp	f0bc2447f759	00a0f320	Wwise::Curve_ComputeScrollLimits	60.3	799
 matched/00a0f640_Wwise_FUN_00a0f640.cpp	bc5eb9d5637c	00a0f640	Wwise_FUN_00a0f640	6.9	879
 matched/00a0f9b0_Wwise_FUN_00a0f9b0.cpp	f66eddcb9015	00a0f9b0	Wwise_FUN_00a0f9b0	2.0	1060
 matched/00a0fde0_Curve_ComputeSlopeParams.cpp	1e738f96a116	00a0fde0	Wwise::Curve_ComputeSlopeParams	87.1	1206

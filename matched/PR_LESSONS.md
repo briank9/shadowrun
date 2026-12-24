@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2591: retry2 2233,2234,2265,2275,2331,2332,2369,2389: 5 matches, 3 improved
+
+- `MIN(expr, n)` as a macro on the whole expression gives different registers than a local plus MIN. A form that looks equivalent can move `n` from ecx to ebp for the whole function.
+- If the original has one shared tail but ours duplicates it, write the final store in both branches; cl then merges them (all-pass pair).
+- x87 clamp `fcom 1.0; jnp; fstp st(0); fld 1.0`: a small inline with its own local, `float f = x; f = f < 1.0f ? f : 1.0f;`. The plain ternary loads the value twice.
+- Storing through a reference, `float& r = m; r = value;`, keeps that store before the next load.
+- `and dl,3; cmp dl,1` after a dword load is a 2-bit bitfield compared with a constant.
+- `mov [slot],ecx; mov ebp,ecx` before a null test means both variables were assigned inside the loop: `best = maxTask = *it; break;` (009dd460).
+- Two separate moving pointers into one record array come from `records[j].field` indexing plus a plain 8-step loop, which cl 13.10 unrolls fully.
+- Hash list iterators: copy the form of 0098e540. The copied garbage words are the uninitialised fields of `End()`.
+
 ## PR 2590: retry2 1785-1845 (12 batches): 13 matches, 5 improved
 
 - A static noinline callee gets its private register convention only when a caller is in the same file. A `__declspec(align(8))` local in the caller switches that convention off (00aa1960).
