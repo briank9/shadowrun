@@ -1,0 +1,1 @@
+006010c0	100.0	600	1	/O2 /Gy /EHsc /arch:SSE2	superseded (another contributor matched or improved it on main meanwhile; same result reached independently): improved from 8.8%: MATCH, clean rewrite as TileEntry::DrawFree from the matched twin 006009d0 (same types, uniform quad + 16-cell loop); constcheck OK

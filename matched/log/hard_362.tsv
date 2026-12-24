@@ -1,0 +1,1 @@
+0069f550	100.0	900	2	/O2 /Gy /EHsc /arch:SSE2	superseded (another contributor matched or improved it on main meanwhile; same result reached independently): improved from 28.2%: MATCH, `break` instead of `return` at the end of case 19 (Index + Byte) makes its Byte write path the merged copy, placed after case 19 like the original; inverting the Byte branch or moving cases did not
