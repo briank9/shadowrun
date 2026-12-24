@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Objects] Tells the object manager whether an object of the world still has to be waited for.
-// NAME: gaia::gaiaWorld::UpdateWaitingObject
+// NAME: Adept::World::UpdateWaitingObject
 // Tail-calls a virtual on the global object: slot 0x5c if the object's +0x78 is 1, else slot 0x58 (same argument).
 struct Obj;
 struct Target {

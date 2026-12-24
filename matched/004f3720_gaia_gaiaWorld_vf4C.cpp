@@ -2,7 +2,7 @@
 // Template 004f3a40/004f3580 (ScopedLock + LiveIter) + CacheIter walk.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Map] Saves the state of the running game world.
-// NAME: gaia::gaiaWorld::SaveState
+// NAME: Adept::World::SaveState
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

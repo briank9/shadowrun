@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Objects] Adds an object to the list of live objects of the world.
-// NAME: gaia::gaiaWorld::AddLiveObject
+// NAME: Adept::World::AddLiveObject
 // gaia::gaiaWorld::vf3D: under a scoped lock (critical section + interlocked busy counter), add p to the set at 0xdc unless present.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);

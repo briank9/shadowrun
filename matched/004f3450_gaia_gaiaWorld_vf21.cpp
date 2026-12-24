@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Objects] Adds an object to the world and tells the object manager to wait for it when it is not ready yet.
-// NAME: gaia::gaiaWorld::AddObject
+// NAME: Adept::World::AddObject
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

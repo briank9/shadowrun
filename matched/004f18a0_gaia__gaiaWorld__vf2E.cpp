@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Map] Clears a mark of the world and passes a value on to the sector map.
-// NAME: gaia::gaiaWorld::PassToSectorMap
+// NAME: Adept::World::PassToSectorMap
 struct Obj {
   virtual void v0();
   virtual void v1();

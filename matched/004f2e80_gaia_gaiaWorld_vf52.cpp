@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Objects] Creates an object that the map data places in the world; only on the server.
-// NAME: gaia::gaiaWorld::CreatePlacedObject
+// NAME: Adept::World::CreatePlacedObject
 struct Node { bool IsAncestorOf(void* other); };
 struct HandleObj { char pad_0[8]; Node* node; };
 struct HandleEntry { HandleObj* obj; unsigned tag; };

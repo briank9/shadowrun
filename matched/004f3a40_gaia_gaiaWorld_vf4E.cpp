@@ -2,7 +2,7 @@
 // Template 004f3580/004f3920 (ScopedLock + LiveIter). FindHandle(h, 0) takes 2 args; GetHandle() none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Map] Loads a saved state of the running game world, creating missing objects first.
-// NAME: gaia::gaiaWorld::LoadState
+// NAME: Adept::World::LoadState
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

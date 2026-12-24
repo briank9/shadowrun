@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Player] Runs a step for all players after a saved game was loaded.
-// NAME: gaia::gaiaWorld::FinishLoadPlayers
+// NAME: Adept::World::FinishLoadPlayers
 // gaia::gaiaWorld::vf4F: the global sub-object at +0x9c: release inactive nodes, then virtual slot 0x48 on each valid entry.
 extern char* g_gaia_1279074;   // [0x1279074]
 
