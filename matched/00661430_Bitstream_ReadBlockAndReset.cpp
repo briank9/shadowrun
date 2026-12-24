@@ -1,4 +1,5 @@
-// STATUS: 97.8% vcall vptr vs size-arg load order before Alloc (ours loads the size first: eax/edx swapped); entry/&entry.n esi/edi fixed by the Size() accessor
+// STATUS: 98.4% left: the store of the new data pointer goes through the sub-struct (esi+4) and stands two rows early, original edi+0x10
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] Reads a state block from a message: checks the marker 0x2024 and reads up to three entries of at most 0x5000 bytes each; clears the block when the data is bad.
 #include <string.h>
 namespace Netlib {
@@ -37,13 +38,13 @@ struct Message { int pad0[2]; unsigned int size; unsigned char* data; };
 struct ItemA { int d[3]; };
 struct ItemB { int d[2]; };
 
+struct Buf { unsigned int n; unsigned char* data; };
 struct Entry {
     ItemA a;                 // 0x00
-    unsigned int n;          // 0x0c
-    unsigned char* data;     // 0x10
+    union { struct { unsigned int n; unsigned char* data; }; Buf b2; };
     int f14;                 // 0x14
     ItemB b;                 // 0x18
-    __forceinline unsigned int Size() const { return n; }
+   
 };
 
 struct StateBlock {
@@ -76,17 +77,17 @@ void StateBlock::Read(Message* msg)
                     Entry* e = cur++;
                     bs.ReadA(&e->a);
                     bs.ReadB(&e->b);
-                    unsigned int& n = e->n;
-                    bs.Read32(&n);
-                    if (n > 0x5000) {
+                    Buf& b = e->b2;
+                    bs.Read32(&b.n);
+                    if (b.n > 0x5000) {
                         e->n = 0;
                         Release();
                         ok = false;
                         goto done;
                     }
                     Allocator* al = g_allocator;
-                    e->data = (unsigned char*)al->Alloc(e->Size(), MemTag(0x66));
-                    unsigned char* p = e->data;
+                    b.data = (unsigned char*)al->Alloc(b.n, MemTag(0x66));
+                    unsigned char* p = b.data;
                     unsigned int k = e->n;
                     while (k != 0) {
                         --k;

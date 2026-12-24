@@ -1,7 +1,6 @@
-// STATUS: 98.3% one instruction order: mov ecx, esi stands after push ebx
+// STATUS: MATCH
 // COMPILER: 1310
 // DOES: [Audio] Creates the codec object chosen by the flags, initializes it and adds it to the list.
-// NOTE: Tn(x) = x ? x : x is a no-code knob: it moves one temporary register.
 // FLAGS: /O2 /Gy
 typedef unsigned int size_t;
 
@@ -40,11 +39,30 @@ struct CodecList {
 };
 extern CodecList g_codecList; // 0x195b454
 
-template<class X> __forceinline X Tn(X x) { return x ? x : x; }
 // FUNCTION: 009d9f00
 int __stdcall CreateCodecObject(CodecParam* param) {
     int idx = g_codecList.Length();
     CodecBase* p;
-    if (param->flags & 1) p = new (g_poolId) Codec1(); else if (param->flags & 2) p = new (Tn(g_poolId)) Codec2(); else return -1;
-    if (p) { int r = p->Init(param, idx); if (r == 1) { if (g_codecList.Append(p) == 0) { p->Release(); return -1; } } else { p->Release(); return -1; } } else return -1; return idx;
+    int r;
+    if (param->flags & 1) {
+        p = new (g_poolId) Codec1();
+        if (!p) return -1;
+        r = p->Init(param, idx);
+    } else if (param->flags & 2) {
+        p = new (g_poolId) Codec2();
+        if (!p) return -1;
+        r = p->Init(param, idx);
+    } else {
+        return -1;
+    }
+    if (r == 1) {
+        if (g_codecList.Append(p) == 0) {
+            p->Release();
+            return -1;
+        }
+    } else {
+        p->Release();
+        return -1;
+    }
+    return idx;
 }

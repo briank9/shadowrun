@@ -1,0 +1,1 @@
+00433760	99.5	-	204	/O2 /Gy /EHsc /arch:SSE2	unchanged: every natural test of f70 against 0 makes the shared zero start before the branch (ebx, 27-34%); tried early return, inlined setup function, switch, bitfield, char and int views; RTM compiler gives the same

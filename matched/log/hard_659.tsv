@@ -1,0 +1,1 @@
+00661430	98.4	-	392	/O2 /Gy /EHsc /arch:SSE2	improved from 97.8%: size and data are one small struct used through a reference, which loads the vtable before the size as in the original; left: the store of data goes through esi+4 (original edi+10) and stands two rows too early. Next idea: e->b2.data for the store gives the right address but swaps esi and edi

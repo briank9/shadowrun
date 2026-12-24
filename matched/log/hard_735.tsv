@@ -1,0 +1,1 @@
+006c30e0	98.4	-	261	/O2 /Gy /EHsc /arch:SSE2	unchanged: tok.s is reloaded into edi after the two stores of the handle copy, original before them; tried separate resolve helpers for the first and second handle and other compare helpers

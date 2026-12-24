@@ -1,0 +1,1 @@
+00a10960	99.6	-	280	/O2 /Gy /arch:SSE	unchanged: the scale constant is still loaded before -1.0f; tried clamp helpers, named limits, loop forms and random-number helpers

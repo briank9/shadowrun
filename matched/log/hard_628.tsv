@@ -1,0 +1,1 @@
+00441d20	100.0	-	114	/O2 /Gy /EHsc /arch:SSE2	improved from 99.6%: MATCH; a late use of the game pointer (filler, marked) after the store to *handled keeps eax busy, so handled goes to ecx; the barrier between the stores is no longer needed; one icon name corrected (icon_race_random.png, found by constcheck); constcheck and refcheck clean
