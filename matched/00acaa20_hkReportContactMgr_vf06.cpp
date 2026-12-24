@@ -1,6 +1,6 @@
-// STATUS: 78.2% 197/197B exact; __cdecl helpers + float a4, minor field store order
-// FUNCTION: 00acaa20
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FUNCTION: 00acaa20
 
 struct hkContactEvent {
     int a0;
@@ -42,26 +42,23 @@ struct hkReportContactMgr {
     int vf06(int a0, int a1, int a2, int a3, float a4, int a5, int a6, float* pDist, hkContactPointOut* pOut);
 };
 
-// FUNCTION: 00acaa20
 int hkReportContactMgr::vf06(int a0, int a1, int a2, int a3, float a4, int a5, int a6, float* pDist, hkContactPointOut* pOut) {
     hkContactEvent ev;
+    pOut->b7 = 1; pOut->s4 = 0; pOut->b6 = 0;
     ev.a0 = a0;
-    pOut->b7 = 1;
-    pOut->s4 = 0;
-    pOut->b6 = 0;
-    ev.dist = *pDist;
     ev.a1 = a1;
-    ev.p9 = pOut;
-    ev.a4 = a4;
-    hkEntityAca* ea = m_entA;
-    ev.a5 = a5;
-    hkEntityAca* eb = m_entB;
-    ev.a2 = a2;
-    ev.a6 = a6;
     ev.zero8 = 0;
-    ev.a3 = a3;
-    ev.zero20 = 0;
+    ev.a5 = a5;
+    ev.a6 = a6;
+    ev.p9 = pOut;
+    ev.dist = *pDist;
     ev.mgr = this;
+    ev.a2 = a2;
+    ev.a3 = a3;
+    ev.a4 = a4;
+    ev.zero20 = 0;
+    hkEntityAca* ea = m_entA;
+    hkEntityAca* eb = m_entB;
     hk_acc820(m_world, &ev);
     if (ea->count != 0) {
         hk_acc2e0(ea, &ev);

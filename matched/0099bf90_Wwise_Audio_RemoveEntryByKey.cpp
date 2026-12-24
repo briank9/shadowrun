@@ -1,6 +1,7 @@
-// STATUS: 18.5% esi/edi regalloc + saved local spill diff (180B vs 200B)
-// COMPILER: 1310
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// FUNCTION: 0099bf90
+// COMPILER: 1310
 struct CRITICAL_SECTION { char pad[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* cs);
@@ -11,8 +12,7 @@ namespace AK {
 }
 struct Node {
     Node* next; // +0x0
-    int f4;     // +0x4
-    int key;    // +0x8
+    struct Item { int f4; int key; } item;
 };
 struct NodeList {
     Node* head;       // 0x1106ed0
@@ -23,40 +23,27 @@ struct NodeList {
     int poolCount;    // 0x1106ee4
     Node* poolStart;  // 0x1106ee8
     long poolId;      // 0x1106eec
+    inline void RemoveItem(Node* pItem, Node* pPrev) {
+        if (pItem == head) head = pItem->next; else pPrev->next = pItem->next;
+        if (pItem == tail) tail = pPrev;
+        bool b = pItem < poolStart || pItem >= poolStart + poolCount; if (b) { AK::MemoryMgr::Free(poolId, pItem); } else { pItem->next = freeList; freeList = pItem; } --count;
+    }
+    struct It { Node* pItem; Node* pPrev; It& operator++() { pPrev = pItem; pItem = pItem->next; return *this; } Node::Item& operator*() { return pItem->item; } bool operator!=(Node* o) const { return pItem != o; } };
+    It BeginEx() { It r; r.pItem = head; r.pPrev = 0; return r; }
+    It Erase(const It& it) { It r; r.pItem = it.pItem->next; r.pPrev = it.pPrev; RemoveItem(it.pItem, it.pPrev); return r; }
 };
 extern CRITICAL_SECTION g_cs; // 0x195af04
 extern NodeList g_list;       // 0x1106ed0
 
-// FUNCTION: 0099bf90
 int Audio_RemoveEntryByKey(int key) {
     EnterCriticalSection(&g_cs);
-    Node* prev = 0;
-    Node* cur = g_list.head;
-    while (cur != 0) {
-        int saved = cur->f4;
-        if (cur->key == key) {
-            Node* next = cur->next;
-            if (cur == g_list.head) {
-                g_list.head = next;
-            } else {
-                prev->next = cur->next;
-            }
-            if (cur == g_list.tail) {
-                g_list.tail = prev;
-            }
-            if (cur < g_list.poolStart || cur >= g_list.poolStart + g_list.poolCount) {
-                AK::MemoryMgr::Free(g_list.poolId, cur);
-                --g_list.count;
-            } else {
-                cur->next = g_list.freeList;
-                g_list.freeList = cur;
-                --g_list.count;
-            }
-            cur = next;
-        } else {
-            prev = cur;
-            cur = cur->next;
-        }
+    NodeList::It it = g_list.BeginEx();
+    while (it != 0) {
+        Node::Item v = *it;
+        if (v.key == key)
+            it = g_list.Erase(it);
+        else
+            ++it;
     }
     LeaveCriticalSection(&g_cs);
     return 1;

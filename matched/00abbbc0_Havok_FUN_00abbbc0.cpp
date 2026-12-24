@@ -1,52 +1,28 @@
-// FUNCTION: 0x00abbbc0
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// FUNCTION: 00abbbc0
+struct V4 { float x, y, z, w; inline void zero() { w = 0.0f; z = 0.0f; y = 0.0f; x = 0.0f; } inline void setAll(float a) { x = a; y = a; z = a; w = a; } };
 struct Mat4x4 {
-    float m[4][4];
+    V4 m[4];
+    __forceinline void rot() { for (int i = 0; i < 3; ++i) m[i].setAll(0.0f); m[0].x = 1.0f; m[1].y = 1.0f; m[2].z = 1.0f; }
+    __forceinline void setIdentity() { rot(); m[3].zero(); }
 };
 
-struct hkObj_abbbc0 {
-    virtual ~hkObj_abbbc0();
+struct hkReferencedObject {
+    virtual ~hkReferencedObject();
     unsigned short m_memSize;
     unsigned short m_refCount;
-    int m_pad8;
-    int m_padC;
-    unsigned short m_type;
-    char m_pad12[0x0e];
-    Mat4x4 m_a; // 0x20
-    Mat4x4 m_b; // 0x60
-    unsigned short m_fA0;
-    unsigned char m_fA2;
-    unsigned char m_fA3;
-    unsigned short m_fA4;
-    hkObj_abbbc0();
+    hkReferencedObject() : m_refCount(1) {}
 };
-
+struct hkConstraintData : hkReferencedObject { int m_userData; hkConstraintData() : m_userData(0) {} };
+struct Atom { unsigned short m_type; Atom(int t) : m_type((unsigned short)t) {} };
+struct SetLocal : Atom { char pad[14]; Mat4x4 m_a, m_b; SetLocal() : Atom(2) {} };
+struct Setup : Atom { unsigned char m_en, m_p; Setup() : Atom(12) {} };
+struct Ball : Atom { Ball() : Atom(5) {} };
+struct Atoms { SetLocal t; Setup s; Ball b;  };
+struct __declspec(align(4)) hkObj_abbbc0 : hkConstraintData { virtual ~hkObj_abbbc0(); int m_padC; Atoms m; hkObj_abbbc0(); };
 hkObj_abbbc0::hkObj_abbbc0() {
-    m_refCount = 1;
-    m_pad8 = 0;
-    m_type = 2;
-    m_fA0 = 12;
-    m_fA4 = 5;
-    for (int i = 0; i < 3; ++i)
-        for (int j = 0; j < 4; ++j)
-            m_a.m[i][j] = 0.0f;
-    m_a.m[0][0] = 1.0f;
-    m_a.m[1][1] = 1.0f;
-    m_a.m[2][2] = 1.0f;
-    m_a.m[3][3] = 0.0f;
-    m_a.m[3][2] = 0.0f;
-    m_a.m[3][1] = 0.0f;
-    m_a.m[3][0] = 0.0f;
-    for (int i = 0; i < 3; ++i)
-        for (int j = 0; j < 4; ++j)
-            m_b.m[i][j] = 0.0f;
-    m_b.m[0][0] = 1.0f;
-    m_b.m[1][1] = 1.0f;
-    m_b.m[2][2] = 1.0f;
-    m_b.m[3][3] = 0.0f;
-    m_b.m[3][2] = 0.0f;
-    m_b.m[3][1] = 0.0f;
-    m_b.m[3][0] = 0.0f;
-    m_fA2 = 0;
+    m.t.m_a.setIdentity();
+    m.t.m_b.setIdentity();
+    m.s.m_en = 0;
 }

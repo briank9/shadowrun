@@ -1,0 +1,3 @@
+005a7030	100.0	264	22	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 39.3%: handle lookup copies pointer and tag into a volatile local entry and compares as 64 bit; push_back through a List& local with the id set by if/else. Seconds are an estimate; compiles is the counted number of variants.
+007ebd70	100.0	60	4	/O2 /Gy /EHsc /arch:SSE2	improved from 67.2%: the 8 byte pair member is copied as a struct. Seconds are an estimate; compiles is the counted number of variants.
+0062ffe0	100.0	10	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH

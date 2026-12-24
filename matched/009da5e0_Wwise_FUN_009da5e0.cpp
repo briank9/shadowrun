@@ -1,6 +1,7 @@
-// STATUS: 42.9% ebx/edi swap + push ebx/edi shrink-wrap diff (198B vs 197B)
-// COMPILER: 1310
+// STATUS: 87.8% (42.9% -> 87.8%)
 // FLAGS: /O2 /G7 /Ob2 /GR- /EHs-c-
+// FUNCTION: 009da5e0
+// COMPILER: 1310
 
 namespace AK {
 namespace MemoryMgr {
@@ -62,32 +63,24 @@ struct Concrete : public Base, public Sub2 {
 
 inline void* operator new(unsigned int, void* p) { return p; }
 
+inline void* operator new(unsigned int n, long pool) { return AK::MemoryMgr::Malloc(pool, n); }
 struct Owner {
     int Register(Sub1* s); // 0x9dd3d0
     int Create(int a, int b, Base** out);
 };
 
-// FUNCTION: 009da5e0
 int Owner::Create(int a, int b, Base** out) {
     *out = 0;
     int res;
-    void* mem = AK::MemoryMgr::Malloc(g_poolId, sizeof(Concrete));
-    if (mem) {
-        Base* obj = new (mem) Concrete();
-        res = obj->Init(this, a, b);
-        if (res == 1) {
-            res = Register(static_cast<Sub1*>(obj));
-            if (res == 1) {
-                *out = obj;
-                return res;
-            }
-        }
+    Base* obj = new (g_poolId) Concrete();
+    if (!obj) { res = 0x34; g_failLogger->Log(a); goto done; return res; }
+    res = obj->Init(this, a, b);
+    if (res == 1) res = Register(static_cast<Sub1*>(obj));
+    if (res != 1) {
         obj->Term();
         static_cast<Sub1*>(obj)->s10(1);
         AK::MemoryMgr::Free(g_poolId, obj);
-    } else {
-        res = 0x34;
-        g_failLogger->Log(a);
-    }
+    } else { *out = obj; }
+done:
     return res;
 }

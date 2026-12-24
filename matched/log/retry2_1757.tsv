@@ -1,0 +1,3 @@
+007731f0	100.0	108	9	/O2 /Gy /EHsc /arch:SSE2	improved from 65.7%: global type id used directly as the call argument, no local copy; the sisters 0086dfb0 and 006a17b0 are already MATCH. Seconds are an estimate; compiles is the counted number of variants.
+008b30e0	100.0	408	34	/O2 /Gy /EHsc /arch:SSE2	improved from 96.0%: capacity read through a const int* __restrict, as in the matched 00455770. Seconds are an estimate; compiles is the counted number of variants.
+00b47430	100.0	192	16	/O2 /Gy /EHs-c-	improved from 3.0%: body rewritten; member class with a vptr, values loaded into named locals in the original order. Seconds are an estimate; compiles is the counted number of variants.
