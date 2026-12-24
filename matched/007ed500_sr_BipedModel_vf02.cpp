@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Saves the settings of a character: movement, health, essence, magic, tech and look.
+// NAME: sr::Biped::Model::Save
 #define _SECURE_SCL 0
 #include <map>
 #include <intrin.h>

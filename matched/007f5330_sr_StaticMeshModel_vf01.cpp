@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads the settings of a fixed piece of scenery from the game data.
+// NAME: sr::StaticMesh::Model::Load
 extern int DAT_0195950c;
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();

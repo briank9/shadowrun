@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns how strongly a player feels an effect, from 0 to 1, by the distance; full strength for the own character.
+// NAME: sr::srEvent::GetStrengthForPlayer
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Vec3 {

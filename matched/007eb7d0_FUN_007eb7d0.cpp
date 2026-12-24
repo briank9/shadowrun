@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of a list of 16-byte records; the old content is dropped.
+// NAME: Array16_Resize_007eb7d0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

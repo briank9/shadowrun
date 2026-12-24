@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Destroys the settings of a character: movement, health, essence, magic, tech and look.
+// NAME: sr::Biped::Model::~Model
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_heap;                              // 0x11e86d8

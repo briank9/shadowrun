@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Turns the name of a bone, such as "j_head", into its number; adds names that are not known yet.
+// NAME: BoneNames_GetIndex
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <string.h>
 #pragma intrinsic(strcmp)

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Input] Creates the bindings of sticks and buttons for the VTV vehicle from a control layout.
+// NAME: sr::VTVControllerProfile::CreateBindings
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

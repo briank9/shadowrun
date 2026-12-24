@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mWx8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Lets go of the text of an entry of a sorted tree.
+// NAME: TreeNode_DestroyText_007ebd40
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

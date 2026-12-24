@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Lets an effect create the objects that belong to it, such as pieces that fly off, and gives them speed and spin.
+// NAME: sr::srEvent::SpawnObjects
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

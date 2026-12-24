@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the settings of a fixed piece of scenery with their standard values.
+// NAME: sr::StaticMesh::Model::Model
 struct Pair {
     int a, b;
     Pair() : a(0), b(0) {}

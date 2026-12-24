@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Probably: puts another effect into the queue, to be started at the place of this one.
+// NAME: sr::srEvent::QueueEffectHere
 struct Key { int a, b; };
 struct Mat34 { float values[12]; };
 struct Object {

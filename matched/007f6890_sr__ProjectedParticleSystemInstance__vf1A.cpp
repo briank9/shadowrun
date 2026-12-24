@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets up a projected particle effect and starts the inner particle effect it draws.
+// NAME: sr::ProjectedParticleSystemInstance::Init
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates the head entry of a sorted tree.
+// NAME: TreeHead_Create_007ec500
 // VS2005 std::_Tree::_Buynode() (head node) with the game allocator (Mem_AllocWithTlsHeap + throw bad_alloc).
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

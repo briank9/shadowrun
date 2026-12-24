@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates a running projected particle effect, with its own view for drawing the particles onto the world.
+// NAME: sr::ProjectedParticleSystemInstance::ProjectedParticleSystemInstance
 struct ParticleSystemInstance {
     virtual void update();
     char pad[0x120 - 4];

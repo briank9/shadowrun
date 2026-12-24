@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates an empty description of how a beam looks.
+// NAME: sr::Segment::Create
 extern "C" char Ent88_vftable[];
 extern int g_Ent88_arg;
 extern "C" void* __cdecl Ent88_Alloc(unsigned int size, int tag);

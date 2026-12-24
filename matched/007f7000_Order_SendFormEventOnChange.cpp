@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts the effect of an emitter at its place, unless it is still running.
+// NAME: sr::srEmitter::StartEffect
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the resource id of a magic by its number, from the settings of a character; an empty id when it has none.
+// NAME: sr::Biped::Model::GetMagicId
 struct Pair {
     unsigned first, second;
     ~Pair() {}

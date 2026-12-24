@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Reads the controller for the VTV vehicle: sticks and triggers, and sends the buttons on.
+// NAME: sr::VTVControllerProfile::Update
 // sr::VTVControllerProfile::vf16
 struct Item {
   virtual void v0(); virtual void v1();

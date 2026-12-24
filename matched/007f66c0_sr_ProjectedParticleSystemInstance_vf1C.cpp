@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Per-frame update of a projected particle effect: turns and updates the inner effect, takes over its bounds and sets the view.
+// NAME: sr::ProjectedParticleSystemInstance::Update
 struct Vec3 {
   float x, y, z;
   Vec3() {}

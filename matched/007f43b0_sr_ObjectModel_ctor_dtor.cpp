@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the settings of any object that can be seen and touched with their standard values.
+// NAME: sr::Object::Model::Model
 struct ResId {
     unsigned a, b;
     ResId() : a(0), b(0) {}

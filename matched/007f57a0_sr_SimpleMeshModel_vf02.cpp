@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves the settings of a simple mesh.
+// NAME: sr::SimpleMesh::Model::Save
 struct Hdr {
     char pad_0[0xc];
     int f0c;

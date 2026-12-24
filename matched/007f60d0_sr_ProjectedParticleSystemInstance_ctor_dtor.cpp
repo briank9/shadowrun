@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys a running projected particle effect.
+// NAME: sr::ProjectedParticleSystemInstance::~ProjectedParticleSystemInstance
 namespace PixelStorm {
 struct LayerInstance {
     virtual ~LayerInstance();

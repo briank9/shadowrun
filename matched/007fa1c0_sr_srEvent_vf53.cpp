@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets up the particles of an effect, if needed with a second version for the view of the own player, so that each player sees the right one.
+// NAME: sr::srEvent::SetupViewVersions
 struct Arg { char p0[0x80]; bool b80; bool b81; };
 struct Flags { char p0[0x84]; unsigned flags; void Set(int which, int idx); };
 struct M { int v; };

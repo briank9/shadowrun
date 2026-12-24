@@ -1,4 +1,6 @@
 // STATUS: MATCH (real ctor over polymorphic base; ref-form on first stores pins xor before vptr)
+// DOES: [Effects] Creates an emitter in given memory.
+// NAME: sr::srEmitter::srEmitter
 struct Base0 { virtual void vb(); int f4; int f8; Base0(int a) throw(); };
 struct Obj : Base0 {
     unsigned char f0c;

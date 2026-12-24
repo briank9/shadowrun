@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Passes a call (slot 1E) on to the inner particle effect of a projected one.
+// NAME: sr::ProjectedParticleSystemInstance::ForwardSlot1E
 struct Obj {
   virtual void v0();
   virtual void v1();

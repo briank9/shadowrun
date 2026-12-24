@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the entry with a given number in a sorted tree.
+// NAME: Tree_Find_007ebff0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

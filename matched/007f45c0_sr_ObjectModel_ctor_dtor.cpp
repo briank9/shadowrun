@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Destroys the settings of any object that can be seen and touched.
+// NAME: sr::Object::Model::~Model
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 namespace Havok {

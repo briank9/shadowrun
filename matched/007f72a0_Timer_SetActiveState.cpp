@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Switches an emitter on or off; used by mission scripts.
+// NAME: sr::srEmitter::SetActive
 struct Clock {
     char reserved[0x30];
     double now;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates empty settings of a simple mesh.
+// NAME: sr::SimpleMesh::Model::Create
 extern "C" char vt_f4dc44[];
 extern int g_1959510;
 extern int g_1277b08;

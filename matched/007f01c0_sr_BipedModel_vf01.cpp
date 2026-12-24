@@ -1,4 +1,6 @@
 // STATUS: MATCH (f874 rows read through a __forceinline ReadRow(Stream*, Array<OwnArray<Rec16> >* pa, int i) with a local ref a = *pa; this flipped the SIB order)
+// DOES: [Characters] Loads the settings of a character: movement, health, essence, magic, tech and look from the game data.
+// NAME: sr::Biped::Model::Load
 struct Table;
 extern Table* g_1957cdc;
 struct Id {

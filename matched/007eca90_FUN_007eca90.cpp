@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a list of 16-byte records into another list.
+// NAME: Array16_Assign_007eca90
 #pragma warning(disable: 4291)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;   // 0x11e86e0

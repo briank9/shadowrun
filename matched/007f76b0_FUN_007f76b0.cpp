@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shoots one beam of an effect from a part of the body to another one or in a random direction, and starts the effects at its start and where it hits.
+// NAME: sr::SegmentEvent::ShootBeam
 int Rand_NextWord();                                       // 00487f60
 extern const float g_randScale;                            // 0126e4b8
 extern const float g_zero, g_one;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Stops an effect that something holds on to, and forgets it if asked to.
+// NAME: EffectRef_Stop
 
 struct Held { virtual void v0(); virtual void Release(); };
 struct Target { void Go(); };

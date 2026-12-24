@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Moves an effect to a new place, and remembers that place unless told not to.
+// NAME: sr::srEvent::SetTransform
 struct Matrix34 {
     float m[12];
 };

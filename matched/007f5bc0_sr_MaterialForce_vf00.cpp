@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the record of how strongly a force acts on certain materials and frees its memory.
+// NAME: sr::MaterialForce::DeletingDtor
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap_11e86d8;
 

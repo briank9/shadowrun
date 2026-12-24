@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves the description of how a beam looks.
+// NAME: sr::Segment::Save
 namespace sr {
 struct Stream {
     virtual void v0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mW8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry with a text to a sorted tree, starting the search at a given place.
+// NAME: Tree_InsertHintText_007efe40
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

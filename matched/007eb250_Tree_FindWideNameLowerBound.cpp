@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mw8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the first entry of a sorted tree that is not before a given text.
+// NAME: Tree_LowerBoundText_007eb250
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

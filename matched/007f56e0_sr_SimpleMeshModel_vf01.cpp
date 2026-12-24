@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads the settings of a simple mesh from the game data.
+// NAME: sr::SimpleMesh::Model::Load
 extern int g_mesh_table;                               // DAT_01959510
 struct Stream {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Per-frame update of an emitter: starts its effect again when the pause is over; one that plays only once is switched off.
+// NAME: sr::srEmitter::Update
 struct Clock {
   char pad_0[0x30];
   double time;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the object behind a handle, or nothing when it no longer exists.
+// NAME: Handle_Resolve_007fadf0
 // Table_GetValueByWordKey: resolves the handle stored in this through the global 8-byte handle table
 // (entry copied to a volatile local, 64-bit compare of the tag against the handle); 0 on mismatch.
 struct Obj;

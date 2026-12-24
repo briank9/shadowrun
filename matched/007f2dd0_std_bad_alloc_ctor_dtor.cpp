@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Characters] Creates the settings of a character: movement, health, essence, magic, tech and look with their standard values.
+// NAME: sr::Biped::Model::Model
 #include <new>
 
 struct AllocDesc { void* heap; };

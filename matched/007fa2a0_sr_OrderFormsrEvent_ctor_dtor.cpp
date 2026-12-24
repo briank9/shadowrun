@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates an empty order to start an effect.
+// NAME: sr::OrderFormsrEvent::OrderFormsrEvent_Empty
 namespace sr {
 struct Event {
     char reserved[0xdc];

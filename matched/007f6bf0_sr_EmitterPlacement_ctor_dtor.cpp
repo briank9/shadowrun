@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates an empty record for a place in the level where an effect plays.
+// NAME: Adept::EmitterPlacement::EmitterPlacement
 struct Vec3 {
     float x, y, z;
     Vec3() {}

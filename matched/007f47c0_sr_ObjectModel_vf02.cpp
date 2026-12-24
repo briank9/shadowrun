@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves the settings of any object that can be seen and touched.
+// NAME: sr::Object::Model::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

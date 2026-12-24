@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns a mark of the inner particle effect of a projected one.
+// NAME: sr::ProjectedParticleSystemInstance::GetInnerFlag
 struct Obj {
   char pad_0[0x190];
   unsigned flags;

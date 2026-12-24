@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates the description of beams that an effect shoots with its standard values.
+// NAME: sr::SegmentEvent::SegmentEvent
 // sr::SegmentEvent constructor: base ctor (0x49bb60) with one arg, vptr, then default field values.
 namespace sr {
 struct SegmentEventBase {

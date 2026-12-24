@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates a new emitter.
+// NAME: sr::srEmitter::Create
 namespace sr {
 extern int g_emitterType;
 struct Object {

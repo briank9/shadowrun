@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys an emitter and stops its effect.
+// NAME: sr::srEmitter::~srEmitter
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                           // 0x11e86d8

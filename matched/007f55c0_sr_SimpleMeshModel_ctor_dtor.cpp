@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the settings of a simple mesh with their standard values.
+// NAME: sr::SimpleMesh::Model::Model
 struct Hd { int a; int b; Hd(); };
 extern Hd g_hd;
 extern float g_one;

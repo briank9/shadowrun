@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted tree unless its number is there already.
+// NAME: Tree_Insert_007eef10
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

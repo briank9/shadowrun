@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Stops the effect of an emitter and picks a random time for the next start.
+// NAME: sr::srEmitter::StopEffect
 // Timer_ResetRandomDelay: next time = clock time + random value in [lo, hi); then reset the state member at +0xc.
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8

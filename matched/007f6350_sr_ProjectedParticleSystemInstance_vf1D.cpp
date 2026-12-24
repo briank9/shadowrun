@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Passes a call (slot 1D) on to the inner particle effect of a projected one.
+// NAME: sr::ProjectedParticleSystemInstance::ForwardSlot1D
 // PixelStorm::BakedInstance::vf1D: resolve the handle at +0x120 through the global handle table and tail-call
 // virtual slot 27 of the object.
 struct Obj {

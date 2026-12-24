@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Works out for each of up to four players whether an effect is seen in first person or from outside, and from which direction it reaches the own character.
+// NAME: sr::OrderFormsrEvent::ResolveViewers
 struct Obj;
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct HandleEntry { Obj* obj; unsigned tag; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Copies a number of records into a list and changes its size to fit.
+// NAME: Array_AssignRecords_007ebf30
 extern void* g_heap;
 extern int g_pool;
 

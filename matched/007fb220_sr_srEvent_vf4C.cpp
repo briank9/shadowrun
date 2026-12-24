@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Per-frame update of an effect that shoots beams: shoots the next one after a random pause until its time is over.
+// NAME: sr::srEvent::UpdateBeams
 struct Obj;
 struct Handle {
   unsigned h;

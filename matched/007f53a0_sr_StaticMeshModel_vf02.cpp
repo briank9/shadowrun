@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Saves the settings of a fixed piece of scenery.
+// NAME: sr::StaticMesh::Model::Save
 namespace sr {
 struct Stream {
     virtual void v0();

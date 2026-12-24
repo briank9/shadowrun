@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads a place in the level where an effect plays: name, position, direction, pause between two runs and effect.
+// NAME: Adept::EmitterPlacement::Load
 // sr::EmitterPlacement::vf01: deserialization (base read, then name, vectors, pairs, flags by version id).
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

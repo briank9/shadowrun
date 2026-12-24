@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Frees the list of bone names when the game shuts down.
+// NAME: BoneNames_Shutdown
 struct Owner { virtual ~Owner(); };
 extern Owner* g_owner;
 extern void* g_allocator;

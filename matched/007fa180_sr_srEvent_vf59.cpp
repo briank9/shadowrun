@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns the object an effect belongs to, when the effect is marked for that.
+// NAME: sr::srEvent::GetOwnerObject
 // FUNCTION: 007fa180
 // FUNCTION: 007fa180
 struct Tree {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the description of beams that an effect shoots: length, time, spread, effects at both ends, names of body parts.
+// NAME: sr::SegmentEvent::Load
 // sr::SegmentEvent::vf01 (Load): base load with the table index, then versioned field reads and two counted
 // WString arrays (game Array<WS>, resized in place).
 struct AllocDesc { int x; };

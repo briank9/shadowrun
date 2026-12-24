@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates space for a number of 40-byte entries.
+// NAME: Memory_AllocateRecords40_007eb700
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

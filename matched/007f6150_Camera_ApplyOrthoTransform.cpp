@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets the view of a projected particle effect so that it looks straight down and covers all particles.
+// NAME: sr::ProjectedParticleSystemInstance::UpdateView
 struct Vec3 {
   float x, y, z;
   Vec3() {}

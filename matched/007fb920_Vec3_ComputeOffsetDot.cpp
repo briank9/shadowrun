@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Works out the direction from which something hits, as the character sees it, for the display of one player.
+// NAME: Effect_ComputeHitDirection
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 

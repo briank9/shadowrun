@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the record of how strongly a force acts on certain materials.
+// NAME: sr::MaterialForce::MaterialForce
 struct Vec3 {
   float x, y, z;
   Vec3() {}

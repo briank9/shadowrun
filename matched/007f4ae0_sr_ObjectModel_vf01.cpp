@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Loads the settings of any object that can be seen and touched from the game data.
+// NAME: sr::Object::Model::Load
 struct Table;
 extern Table* g_1957ce0;
 struct Id {
