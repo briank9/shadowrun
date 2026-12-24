@@ -978,3 +978,23 @@ hard_976	00ba5d26	Init_ValidateAndApplyConfig	231	library, registers and x87 ord
 hard_977	00bb2518	Table_ReadCachedEntry	634	library, registers and x87 order
 hard_978	00b06c60	Havok::Geom_TriangleSweepTest	1157	library, registers and x87 order
 hard_979	00b65430	Havok_FUN_00b65430	531	library, registers and x87 order
+hard_980	0046b9c0	Class_InitLockBuckets	264	86-98%, small, few rows
+hard_981	00641d70	Cond_CompareAttrState	220	86-98%, small, few rows
+hard_982	009233f0	Class_HandleEvent0x51	627	86-98%, small, few rows
+hard_983	0093d100	sr::WeaponUpdate::vf0D	236	86-98%, small, few rows
+hard_984	0056d5c0	Wrap_CopySubobjects	237	86-98%, small, few rows
+hard_985	00731b30	Obj_InitBuffersAndCheck	231	86-98%, small, few rows
+hard_986	009444d0	Biped_GrabClosestPickup	246	86-98%, small, few rows
+hard_987	0048ae10	Heap_FreeBlock	499	86-98%, small, few rows
+hard_988	00670e00	NetQueue_FlushPackedMessages	1187	86-98%, small, few rows
+hard_989	006680d0	Netlib::UserIdentifier::ctor_dtor	258	86-98%, small, few rows
+hard_990	00404ca0	Netlib::UserIdentifier::ctor_dtor	254	86-98%, small, few rows
+hard_991	0068bba0	Netlib::Moniker::ctor_dtor	231	86-98%, small, few rows
+hard_992	00689ef0	Netlib::UserIdentifier::ctor_dtor	297	86-98%, small, few rows
+hard_993	006ac3c0	FUN_006ac3c0	222	86-98%, small, few rows
+hard_994	0075cf20	sr::srGameType::vf6C	605	86-98%, small, few rows
+hard_995	00490670	Queue_PushBytesThreadSafe	212	86-98%, small, few rows
+hard_996	004e0f40	Sound_PostEventWithMaterial	297	86-98%, small, few rows
+hard_997	005913a0	FUN_005913a0	203	86-98%, small, few rows
+hard_998	0088d090	Value_AdjustClamp150	223	86-98%, small, few rows
+hard_999	008865e0	RingBuffer_PushSample	271	86-98%, small, few rows
