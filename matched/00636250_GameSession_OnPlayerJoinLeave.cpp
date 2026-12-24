@@ -1,4 +1,4 @@
-// STATUS: 98.7% left: the finished operation is reloaded into esi, original ebx (2 rows); the volatile read of player only forces that reload
+// STATUS: MATCH
 // DOES: [Session] Finishes adding or removing a player: logs success or the error, adjusts the player count, and frees the finished operation.
 struct CS {
     void Enter();
@@ -58,27 +58,51 @@ struct Allocator {
 };
 extern Allocator* g_allocator;
 
+struct OperationNode {
+    Operation* value;
+    OperationNode* next;
+    OperationNode* prev;
+    static void operator delete(void* p) { Allocator* a = g_allocator; a->Free(p, MemTag(0x18)); }
+};
+struct OperationList {
+    int pad_0;
+    OperationNode* first;
+    int pad_8;
+    OperationNode end;
+    int count;
+    Operation*& Front() { return first->value; }
+    __declspec(noinline) void Remove(Operation* const& value);
+};
+__declspec(noinline) void OperationList::Remove(Operation* const& value) {
+    OperationNode* n = first;
+    while (n != &end && n->value != value)
+        n = n->next;
+    OperationNode* prev = n->prev;
+    OperationNode* next = n->next;
+    prev->next = next;
+    next->prev = prev;
+    delete n;
+    --count;
+}
+
 inline void Operation::operator delete(void* p) {
     Allocator* a = g_allocator;
     a->Free(p, MemTag(0x67));
 }
 
 struct GameSession {
-    int unused;
-    Operation** pending;
-    char pad8[0x20 - 8];
+    OperationList operations;
+    char pad1c[0x20 - 0x1c];
     Overlapped op;
     char pad21[0x50 - 0x21];
     int* playerCount;
-    __declspec(noalias) void Remove(Operation* const&);
-    Operation*& Pending() { return *pending; }
     void OnPlayerJoinLeave();
 };
 
 // FUNCTION: 00636250
 void GameSession::OnPlayerJoinLeave() {
     int err = op.GetResult();
-    Operation* const player = Pending();
+    Operation* player = operations.Front();
     if (err == 0) {
         SESSION_LOG(p, g_successLog);
         int threshold = p->cfg->level;
@@ -99,8 +123,5 @@ void GameSession::OnPlayerJoinLeave() {
                               player->action == 0 ? "added" : "removed", player->slot < 4 ? "local" : "remote",
                               err, op.GetExtendedError());
     }
-    Operation* completed = *(Operation* const volatile*)&player;
-    op.Reset();
-    Remove(player);
-    delete completed;
+op.Reset(); operations.Remove(player); delete player;
 }

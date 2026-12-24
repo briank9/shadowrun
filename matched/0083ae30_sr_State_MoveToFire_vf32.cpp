@@ -1,4 +1,5 @@
-// STATUS: 98.5% no filler; left: the original loads pos before item->pos in the three subtractions (case 0), and candidates.begin into eax instead of edx before current is set
+// STATUS: MATCH
+// DOES: [AI] Runs the bot state that moves into firing range: collects and sorts the reachable positions of the current path by distance, tries the ones within weapon range first, then the nearer and farther ones, decides when the aim is close enough to fire, and sets the walking speed.
 #define V1(n) virtual void v##n();
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
 
@@ -10,7 +11,12 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
-    float LengthSquared() const;                   // 0x4a9020
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    void SetSub(const Vec3& a, const Vec3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+    Vec3 Sub(const Vec3& a) const { float dx = x - a.x, dy = y - a.y, dz = z - a.z; return Vec3(dx, dy, dz); }
+    static __forceinline Vec3 Diff(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+
+    __declspec(noalias) float LengthSquared() const;                   // 0x4a9020
     float Length() const { return sqrtf(x*x + y*y + z*z); }
     static const Vec3& Max();                      // 0x5a3f30
 };
@@ -124,15 +130,18 @@ struct Candidate {
     int status;
     Candidate() : status(-1) {}
 };
+struct CandIter { Candidate* p; CandIter() {} CandIter(Candidate* q) : p(q) {} Candidate* operator->() const { return p; } Candidate& operator*() const { return *p; } CandIter& operator++() { ++p; return *this; } bool operator!=(const CandIter& o) const { return p != o.p; }  };
 struct CandidateList {
+    CandIter Beg() { return CandIter(begin); } CandIter End() { return CandIter(end); }
     int pad;
     Candidate *begin, *end, *limit;
     void Clear();                                 // 0x839ca0
+    Candidate* Begin() { return begin; }
     void Reserve(int);                            // 0x839b90
     void Push(const Candidate&);                  // 0x83a220
     int Size();                                   // 0x8380b0
 };
-void Sort(Candidate*, Candidate*);                // 0x83a3e0
+void Sort(CandIter, CandIter);               // 0x83a3e0
 extern const float g_two;
 namespace gaia {
 struct State_nullLower {
@@ -149,7 +158,7 @@ namespace sr {
 struct State_MoveToFire : gaia::State_nullLower {
     int mode;
     CandidateList candidates;
-    Candidate* current;
+    CandIter current;
     double stamp;
     int slot;
     int pending;
@@ -231,12 +240,7 @@ bool State_MoveToFire::vf32()
                 Candidate entry;
                 do {
                     int i = *it;
-                    Slot* item = path->slots[i];
-                    Vec3 delta;
-                    delta.x = pos.x - item->pos.x;
-                    delta.y = pos.y - item->pos.y;
-                    delta.z = pos.z - item->pos.z;
-                    float d = delta.LengthSquared();
+                    Vec3 delta; delta.SetSub(pos, path->GetSlot(i)->pos); float d = delta.LengthSquared();                    
                     entry.index = i;
                     entry.distance = d;
                     candidates.Push(entry);
@@ -246,13 +250,13 @@ bool State_MoveToFire::vf32()
                 if (c->distance < lo || c->distance > hi)
                     { float& d = c->distance; d = d * -1.0f; }
             }
-            Sort(candidates.begin, candidates.end);
+            Sort(candidates.Beg(), candidates.End());
             if (!candidates.Size()) {
                 mode = 4;
                 break;
             }
             mode = 1;
-            current = candidates.begin;
+            current = candidates.Beg();
             // Fall through to select the first candidate.
         }
         case 1: {
