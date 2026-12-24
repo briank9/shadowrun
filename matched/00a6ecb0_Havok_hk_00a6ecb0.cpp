@@ -1,68 +1,59 @@
-// STATUS: 9.0% partial castRayInternal, x87 register/slot allocation and fistp qword vs dword (inline-asm hkToIntFast) differ
+// STATUS: 23.3% structure complete, about 230 of 1,776 rows differ with stack offsets masked; left: hkToIntFast (original stores a 4 byte int with fistp, plain C gives 8 bytes), x87 stack order in the two clip blocks, step[0] kept in a register, place of the miss block
 // FUNCTION: 00a6ecb0
 // FLAGS: /O2 /Gy /GS- /QIfist
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// COMPILER: RTM
 #include <math.h>
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsMonitor;
-extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 
 typedef float hkReal;
+
 typedef unsigned int hkUint32;
 #define HK_REAL_MAX 3.40282e+38f
 
 struct MonitorEntry { const char* name; unsigned int time; unsigned int pad; };
 struct MonitorStream { int pad00; MonitorEntry* m_current; int pad08; MonitorEntry* m_end; };
 
-static __forceinline void monitorMark(const char* name) {
-    MonitorStream* s = (MonitorStream*)TlsGetValue(g_tlsMonitor);
-    MonitorEntry* e = s->m_current;
-    if (e < s->m_end) {
-        e->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e->time = t;
-        s->m_current = e + 1;
-    }
-}
-#define HK_TIMER_BEGIN() monitorMark("TtrcHeightFild")
-#define HK_TIMER_END() monitorMark("Et")
+// INLINE ASM: Havok timer (rdtsc time stamp in the macro below)
+#define TIMER(label) do { MonitorStream* tb = (MonitorStream*)TlsGetValue(g_tlsMonitor); MonitorEntry* e = tb->m_current; if (e < tb->m_end) { e->name = (label); unsigned tsc; __asm { __asm rdtsc __asm mov tsc, eax } e->time = tsc; tb->m_current = e + 1; } } while (0)
+#define HK_TIMER_BEGIN() TIMER("TtrcHeightFild")
+#define HK_TIMER_END() TIMER("Et")
 
+struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(const hkReal& x) : m_real(x) {} __forceinline operator hkReal() const { return m_real; } };
 namespace hkMath {
     __forceinline float fabs(float r) { return fabsf(r); }
     __forceinline float sqrt(float r) { return (float)::sqrt((double)r); }
-    __forceinline float sqrtInverse(float r) { return 1.0f / hkMath::sqrt(r); }
+    __forceinline float sqrtInverse(hkSimdReal r) { return 1.0f / hkMath::sqrt(r); }
 }
 float Max_Float(float a, float b);
 
 struct hkBool {
     char m_bool;
     hkBool() {}
-    hkBool(bool b) { m_bool = J_((char)b); }
+    hkBool(bool b) { m_bool = (char)b; }
     operator bool() const { return m_bool != 0; }
 };
 
 struct hkV4 {
-    hkReal x, y, z, w;
-    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void setAdd4(const hkV4& a, const hkV4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-    __forceinline void setMul4(const hkV4& a, const hkV4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-    __forceinline void mul4(const hkV4& b) { x *= b.x; y *= b.y; z *= b.z; w *= b.w; }
-    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    hkReal v[4];
+    __forceinline hkReal& operator()(int i) { return v[i]; }
+    __forceinline const hkReal& operator()(int i) const { return v[i]; }
+    __forceinline void setAdd4(const hkV4& a, const hkV4& b) { v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
+    __forceinline void setMul4(const hkV4& a, const hkV4& b) { v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3); }
+    __forceinline void mul4(const hkV4& b) { v[0] *= b(0); v[1] *= b(1); v[2] *= b(2); v[3] *= b(3); }
+    __forceinline void mul4(hkReal s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
+    __forceinline void setAll(hkReal a) { v[0] = a; v[1] = a; v[2] = a; v[3] = a; }
     __forceinline void setInterpolate4(const hkV4& a, const hkV4& b, hkReal t) {
         const hkReal s = 1.0f - t;
-        x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+        v[0] = s * a(0) + t * b(0); v[1] = s * a(1) + t * b(1); v[2] = s * a(2) + t * b(2); v[3] = s * a(3) + t * b(3);
     }
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = x * x + y * y + z * z; return l2 ? hkMath::sqrtInverse(l2) : 0; }
+    __forceinline hkReal lengthInverse3() const { const hkReal l = v[1] * v[1] + v[0] * v[0] + v[2] * v[2]; return l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
 struct __declspec(align(16)) hkVector4 : public hkV4 {};
+
+struct hkVector4i { int i[4]; int& operator[](int k) { return i[k]; } int operator[](int k) const { return i[k]; } };
 
 struct hkCdBody;
 struct hkShapeRayCastInput { hkVector4 m_from; hkVector4 m_to; };
@@ -103,6 +94,38 @@ struct hkSampledHeightFieldShape {
     void castRayInternal(const hkShapeRayCastInput& input, const hkCdBody& cdBody, hkBool reportPenetratingStartPosition, hkReal maxExtraPenetration, hkRayHitCollector& collector) const;
 };
 
+__forceinline void setupAxis(const hkVector4& from, const hkVector4& to, int i, int* cell, int* step, hkReal* tMax, hkVector4& tDelta, hkVector4& absD, hkVector4& invD)
+{
+        hkReal d = to(i) - from(i);
+        hkReal ad = hkMath::fabs(d); absD(i) = ad;
+        if (ad < 3.0517578125e-05f) {
+            step[i] = -1; tDelta(i) = 0.0f; tMax[i] = HK_REAL_MAX;
+        } else {
+            hkReal inv = 1.0f / d; invD(i) = inv;
+            if (d < 0.0f) {
+                step[i] = -1; tDelta(i) = -inv;
+            } else {
+                cell[i]++; tDelta(i) = inv; step[i] = 1;
+            }
+            tMax[i] = (hkReal(cell[i]) - from(i)) * inv;
+        }
+    }
+__forceinline void setupAxis2(hkReal from, hkReal to, int& cell, int& step, hkReal& tMax, hkReal& tDelta, hkReal& absD, hkReal& invD)
+{
+        hkReal d = to - from;
+        hkReal ad = hkMath::fabs(d); absD = ad;
+        if (ad < 3.0517578125e-05f) {
+            step = -1; tDelta = 0.0f; tMax = HK_REAL_MAX;
+        } else {
+            hkReal inv = 1.0f / d; invD = inv;
+            if (d < 0.0f) {
+                step = -1; tDelta = -inv;
+            } else {
+                cell++; tDelta = inv; step = 1;
+            }
+            tMax = (hkReal(cell) - from) * inv;
+        }
+    }
 // FUNCTION: 00a6ecb0
 void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input, const hkCdBody& cdBody, hkBool reportPenetratingStartPosition, hkReal maxExtraPenetration, hkRayHitCollector& collector) const
 {
@@ -127,8 +150,8 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
     from(3) = from(1);
     to(3) = to(1);
     if (!flip) {
-        from(1) = from(2) + from(0);
-        to(1) = to(2) + to(0);
+        from(1) = from(0) + from(2);
+        to(1) = to(0) + to(2);
     } else {
         from(1) = from(0) - from(2);
         to(1) = to(0) - to(2);
@@ -140,32 +163,7 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
     hkVector4 absD;
     hkVector4 invD;
 
-#define SETUP_AXIS(i) \
-    { \
-        hkReal d = to(i) - from(i); \
-        hkReal ad = hkMath::fabs(d); \
-        absD(i) = ad; \
-        if (ad < 3.0517578125e-05f) { \
-            step[i] = -1; \
-            tDelta(i) = 0.0f; \
-            tMax[i] = HK_REAL_MAX; \
-        } else { \
-            hkReal inv = 1.0f / d; \
-            invD(i) = inv; \
-            if (d < 0.0f) { \
-                step[i] = -1; \
-                tDelta(i) = -inv; \
-            } else { \
-                cell[i]++; \
-                tDelta(i) = inv; \
-                step[i] = 1; \
-            } \
-            tMax[i] = (hkReal(cell[i]) - from(i)) * inv; \
-        } \
-    }
-    SETUP_AXIS(0)
-    SETUP_AXIS(1)
-    SETUP_AXIS(2)
+    for (int i = 0; i < 3; i++) setupAxis(from, to, i, cell, step, tMax, tDelta, absD, invD);
 
     if (tDelta(0) + tDelta(2) == 0.0f || tDelta(1) + tDelta(0) == 0.0f || tDelta(1) + tDelta(2) == 0.0f)
         goto vertical;
@@ -173,68 +171,63 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
     int x0 = cell[0];
     hkVector4 pos = from;
 
-#define FIX_X(DIST, NEWCELL) \
-    { \
-        cell[0] = NEWCELL; \
-        hkReal t = (DIST) * tDelta(0); \
-        tMax[0] = t + tDelta(0); \
-        hkReal s = 1.0f - t; \
-        pos(1) = from(1) * s + to(1) * t; \
-        pos(2) = from(2) * s + to(2) * t; \
-        hkReal r = t * absD(2); \
-        int k = (int)r; \
-        int zz = cell[2] + step[2] * k - 2; \
-        while (hkReal(zz) <= pos(2)) zz++; \
-        zz += step[2] >> 1; \
-        cell[2] = zz; \
-        tMax[2] = (hkReal(zz) - from(2)) * invD(2); \
-    }
-#define FIX_Z(DIST, NEWCELL) \
-    { \
-        cell[2] = NEWCELL; \
-        hkReal t = (DIST) * tDelta(2); \
-        tMax[2] = t + tDelta(2); \
-        hkReal s = 1.0f - t; \
-        pos(0) = from(0) * s + to(0) * t; \
-        pos(1) = from(1) * s + to(1) * t; \
-        hkReal r = t * absD(0); \
-        int k = (int)r; \
-        int xx = x0 + step[0] * k - 2; \
-        while (hkReal(xx) <= pos(0)) xx++; \
-        xx += step[0] >> 1; \
-        cell[0] = xx; \
-        tMax[0] = (hkReal(xx) - from(0)) * invD(0); \
-    }
-    if (step[0] > 0) {
-        if (cell[0] <= 0) {
+    {
+        hkReal dist;
+        if (step[0] > 0) {
+            if (cell[0] > 0) goto xDone;
             if (to(0) < 0.0f) { HK_TIMER_END(); return; }
-            FIX_X(-from(0), 1)
+            dist = -from(0); cell[0] = 1;
+        } else {
+            if (cell[0] <= m_xRes - 2) goto xDone;
+            hkReal mx = hkReal(m_xRes - 1);
+            if (mx < to(0)) { HK_TIMER_END(); return; }
+            dist = from(0) - mx; cell[0] = m_xRes - 2;
         }
-    } else if (cell[0] > m_xRes - 2) {
-        hkReal mx = hkReal(m_xRes - 1);
-        if (mx < to(0)) { HK_TIMER_END(); return; }
-        FIX_X(from(0) - mx, m_xRes - 2)
+        hkReal t = dist * tDelta(0);
+        tMax[0] = t + tDelta(0);
+        hkReal s = 1.0f - t;
+        pos(1) = from(1) * s + to(1) * t;
+        pos(2) = from(2) * s + to(2) * t;
+        hkReal r = t * absD(2);
+        cell[2] = cell[2] + step[2] * (int)r - 2;
+        while (hkReal(cell[2]) <= pos(2)) cell[2]++;
+        cell[2] += step[2] >> 1;
+        tMax[2] = (hkReal(cell[2]) - from(2)) * invD(2);
     }
-    if (step[2] > 0) {
-        if (cell[2] <= 0) {
+xDone:
+    {
+        hkReal dist;
+        if (step[2] > 0) {
+            if (cell[2] > 0) goto zDone;
             if (to(2) < 0.0f) { HK_TIMER_END(); return; }
-            FIX_Z(-from(2), 1)
+            dist = -from(2); cell[2] = 1;
+        } else {
+            if (cell[2] <= m_zRes - 2) goto zDone;
+            hkReal mx = hkReal(m_zRes - 1);
+            if (mx < to(2)) { HK_TIMER_END(); return; }
+            dist = from(2) - mx; cell[2] = m_zRes - 2;
         }
-    } else if (cell[2] > m_zRes - 2) {
-        hkReal mz = hkReal(m_zRes - 1);
-        if (mz < to(2)) { HK_TIMER_END(); return; }
-        FIX_Z(from(2) - mz, m_zRes - 2)
+        hkReal t = dist * tDelta(2);
+        tMax[2] = t + tDelta(2);
+        hkReal s = 1.0f - t;
+        pos(0) = from(0) * s + to(0) * t;
+        pos(1) = from(1) * s + to(1) * t;
+        hkReal r = t * absD(0);
+        cell[0] = x0 + step[0] * (int)r - 2;
+        while (hkReal(cell[0]) <= pos(0)) cell[0]++;
+        cell[0] += step[0] >> 1;
+        tMax[0] = (hkReal(cell[0]) - from(0)) * invD(0);
     }
+zDone:
     if (hkUint32(cell[0]) >= hkUint32(m_xRes)) { HK_TIMER_END(); return; }
     if (hkUint32(cell[0] - step[0]) >= hkUint32(m_xRes)) { HK_TIMER_END(); return; }
 
-    hkBool useDiag;
-    useDiag.m_bool = (char)(((step[2] ^ step[0]) >= 0) ^ (flip.m_bool != 0));
+    hkBool useDiag = ((step[2] ^ step[0]) >= 0) != bool(flip);
     if (tDelta(1) == 0.0f) useDiag = false;
 
     int phase = 2;
-    if (flip) cell[1] = cell[0] - cell[2];
-    else cell[1] = cell[0] + cell[2];
+    if (!flip) cell[1] = cell[0] + cell[2];
+    else cell[1] = cell[0] - cell[2];
     {
         hkReal fr = pos(1) - cell[1];
         if (useDiag) {
@@ -245,14 +238,14 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
             if (q > 0.0f) { phase = 0; cell[1] += step[1]; }
         }
     }
-    tMax[1] = (tDelta(1) != 0.0f) ? (hkReal(cell[1]) - from(1)) * tDelta(1) * step[1] : HK_REAL_MAX;
+    if (tDelta(1) != 0.0f) tMax[1] = (hkReal(cell[1]) - from(1)) * tDelta(1) * step[1]; else tMax[1] = HK_REAL_MAX;
 
     int axis;
     {
         hkVector4 tPrev;
-        tPrev(0) = (tDelta(0) == 0.0f) ? -HK_REAL_MAX : tMax[0] - tDelta(0);
-        tPrev(1) = (tDelta(1) == 0.0f) ? -HK_REAL_MAX : tMax[1] - tDelta(1);
-        tPrev(2) = (tDelta(2) == 0.0f) ? -HK_REAL_MAX : tMax[2] - tDelta(2);
+        if (tDelta(0) == 0.0f) tPrev(0) = -HK_REAL_MAX; else tPrev(0) = tMax[0] - tDelta(0);
+        if (tDelta(1) == 0.0f) tPrev(1) = -HK_REAL_MAX; else tPrev(1) = tMax[1] - tDelta(1);
+        if (tDelta(2) == 0.0f) tPrev(2) = -HK_REAL_MAX; else tPrev(2) = tMax[2] - tDelta(2);
         if (useDiag) {
             if (phase == 0) axis = 1;
             else axis = (tPrev(0) > tPrev(2)) ? 0 : 2;
@@ -275,7 +268,7 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
     {
         if (collector.m_earlyOutHitFraction < prevT) { HK_TIMER_END(); return; }
         hkReal& tm = tMax[axis];
-        hkReal t = J_(tm);
+        hkReal t = tm;
         int x = cell[0];
         int z = cell[2];
         int xPrev = x - step[0];
@@ -293,10 +286,9 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
             h = (ha - hb) * f + hb;
         } else {
             hkReal f = hkMath::fabs(p(0) - cell[0]);
-            int za;
-            int zb;
-            if (useDiag) { za = z; zb = z - step[2]; }
-            else { za = z - step[2]; zb = z; }
+            int za = z;
+            int zb = z;
+            if (useDiag) zb -= step[2]; else za -= step[2];
             hkReal ha = getHeightAt(xPrev, za);
             hkReal hb = getHeightAt(x, zb);
             h = (ha - hb) * f + hb;
@@ -304,7 +296,7 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
 
         hkReal hitT;
         if (reportPenetratingStartPosition) {
-            if (h <= p(3)) goto miss;
+            if (p(3) >= h) goto miss;
             {
                 hkReal d0 = prevY - prevH;
                 hkReal d1 = p(3) - h;
@@ -313,8 +305,8 @@ void hkSampledHeightFieldShape::castRayInternal(const hkShapeRayCastInput& input
                 if (d0 <= 0.0f) { hitT = Max_Float(0.0f, prevT); goto report; }
             }
         } else {
-            if (h <= p(3)) goto miss;
-            if (prevH > prevY) goto miss;
+            if (p(3) >= h) goto miss;
+            if (prevY < prevH) goto miss;
         }
         {
             hkReal dist = p(3) - h;
@@ -338,7 +330,7 @@ report:
         prevH = h;
         prevY = p(3);
         prevT = t;
-        if (collector.m_earlyOutHitFraction < hitT) { HK_TIMER_END(); return; }
+        if (hitT > collector.m_earlyOutHitFraction) { HK_TIMER_END(); return; }
         {
             hkShapeRayCastOutput output;
             output.m_normal(1) = 1.0f;
@@ -412,8 +404,7 @@ next:
 vertical:
     {
         // vertical ray: a single cell
-        if (hkUint32(cell[0]) >= hkUint32(m_xRes - 1)) { HK_TIMER_END(); return; }
-        if (hkUint32(cell[2]) >= hkUint32(m_zRes - 1)) { HK_TIMER_END(); return; }
+        if (hkUint32(cell[0]) >= hkUint32(m_xRes - 1) || hkUint32(cell[2]) >= hkUint32(m_zRes - 1)) { HK_TIMER_END(); return; }
         int x = cell[0];
         int z = cell[2];
         hkShapeRayCastOutput output;
@@ -461,14 +452,13 @@ vertical:
         output.m_normal(2) = -dz;
         hkReal d0 = from(3) - height;
         hkReal d1 = to(3) - height;
-        if (d0 < d1) { HK_TIMER_END(); return; }
+        if (d1 > d0) { HK_TIMER_END(); return; }
         hkReal hitT;
         if (reportPenetratingStartPosition && d0 < 0.0f) {
             if (d1 > d0 - maxExtraPenetration) { HK_TIMER_END(); return; }
             hitT = 0.0f;
         } else {
-            if (d0 < 0.0f) { HK_TIMER_END(); return; }
-            if (d1 >= 0.0f) { HK_TIMER_END(); return; }
+            if (d0 < 0.0f || d1 >= 0.0f) { HK_TIMER_END(); return; }
             hitT = d0 / (d0 - d1);
         }
         if (hitT < collector.m_earlyOutHitFraction) {

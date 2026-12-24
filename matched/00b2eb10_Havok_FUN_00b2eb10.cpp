@@ -1,10 +1,11 @@
-// STATUS: 50.5% no filler; exact frame, first loop up to the third normalize and the whole tail match; left: zero kept on the x87 stack after the plane normalize, operand order in the cross products, load of the third edge pointer
+// STATUS: 63.7% x87 order now right in the second half; left: the shared 0 stays on the x87 stack after the plane normalize in the original, order of the negated plane stores and lazy load of the third edge, cross product stack depth
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt, fabs)
 typedef float hkReal;
+struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(const hkReal& x) : m_real(x) {} __forceinline operator hkReal() const { return m_real; } };
 namespace hkMath {
-    inline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
+    inline hkReal sqrtInverse(hkSimdReal r) { return 1.0f / (hkReal)::sqrt(r); }
     inline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
 }
 struct hkBool {
@@ -17,7 +18,7 @@ struct __declspec(align(16)) hkVector4 {
     float& operator()(int i) { return v[i]; }
     const float& operator()(int i) const { return v[i]; }
     void operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; v[3] = o.v[3]; }
-    void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
+    void set(const float& a, const float& b, const float& c, const float& d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
     void setAdd4(const hkVector4& a, const hkVector4& b) {
         v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3);
     }
@@ -29,14 +30,14 @@ struct __declspec(align(16)) hkVector4 {
         const float nx = v1(1) * v2(2) - v1(2) * v2(1); const float ny = v1(2) * v2(0) - v1(0) * v2(2); const float nz = v1(0) * v2(1) - v1(1) * v2(0);
         set(nx, ny, nz, 0.0f);
     }
-    float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
-    float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
+    hkSimdReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+    hkSimdReal lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
     float lengthSquared4() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]; }
-    __forceinline hkReal lengthInverse3() const {
-        hkReal l2 = lengthSquared3(); hkReal q; if (l2 != 0) q = 1.0f / (hkReal)::sqrt(l2); else q = 0; return q;
+    __forceinline hkSimdReal lengthInverse3() const {
+        const hkReal l = lengthSquared3(); return l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f;
     }
     void mul4(hkReal s) { v[0] *= s; v[1] *= s; v[2] *= s; v[3] *= s; }
-    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline void normalize3() { const hkSimdReal inv = lengthInverse3(); mul4(inv); }
 };
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -140,7 +141,7 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
                 planes.setSize(planes.getSize() - 1);
             } else {
                 plane.normalize3();
-                plane(3) = -plane.dot3(v0);
+                plane(3) = -hkReal(plane.dot3(v0));
                 Entry& ent = entries.expandOne();
                 ent.m_plane = plane;
                 ent.m_edges[0] = &geom.m_edges[i];
@@ -238,7 +239,7 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
         p2(3) = -v0.dot3(p2);
         hkVector4& p3 = planes[n + 3];
         p3.setNeg4(p1);
-        p3(3) = -p3.dot3(v0);
+        p3(3) = -v0.dot3(p3);
         hkVector4& p4 = planes[n + 4];
         p4 = d; p4.normalize3();
         p4(3) = -p4.dot3(v0);

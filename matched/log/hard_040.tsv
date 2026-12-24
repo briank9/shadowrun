@@ -1,0 +1,1 @@
+00c18080	23.0	6000	332	/O2 /Gy	unchanged: a cleaner structure (matched/scratch/t15/00c18080_struct_best.cpp, template 18r.tpl) cuts the wrong rows from 425 to 236 but scores 15.3 because the vector and scalar slots are ordered differently

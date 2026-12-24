@@ -1,1 +1,1 @@
-00b2eb10	50.5	3500	755	/O2 /Gy	improved from 36.8%: improved from 36.8%: all old barriers removed; the next edge is copied to a local, last plane distance as one conditional expression, array destructor tests the flag bit
+00b2eb10	63.7	5000	950	/O2 /Gy	improved from 50.5%: math helpers pass and return hkSimdReal by value, inverse length as one conditional over sqrtInverse, set by const reference

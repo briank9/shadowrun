@@ -1,0 +1,1 @@
+00a6ecb0	23.3	6000	369	/O2 /Gy /GS- /QIfist	improved from 9.0%: VS2005 RTM; the three axes set up by a function in a loop, shared clip code per axis, tPrev by if and else, useDiag as hkBool from !=, timer as marked Havok inline assembly, fillers removed

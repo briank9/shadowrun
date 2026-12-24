@@ -1,1 +1,1 @@
-00b6fef0	91.1	1500	509	/O2 /Gy	improved from 80.5%: wheel pointer in a named local before the point is filled; the no-code knob of the old version is still there
+00b6fef0	91.1	2500	534	/O2 /Gy	same score without the filler: setMul4 takes hkSimdReal by value, which gives the x87 order the old knob gave; register swap of vehicle and index left
