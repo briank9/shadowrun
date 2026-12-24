@@ -1,1 +1,1 @@
-004f8da0	97.2	1191	397	default	improved from 29.0%: left only the load order in the first dot product (8 instructions). Seconds estimated, compiles counted
+004f8da0	97.2	2391	797	default	improved from 29.0%: left only the load order in the first dot product (8 instructions); 400 more variants gave nothing. Seconds estimated, compiles counted
