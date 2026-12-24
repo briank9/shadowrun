@@ -1,4 +1,5 @@
 // STATUS: 98.8% only the stack slots of user / key8 / svc / joined and the operand order of one lea differ; the `volatile` user copy and the `svr` reference are stand-ins that only keep both variables in memory (original: svc stays alive to the end of the function)
+// DOES: [Network] Adds a joining player to the match: finds or creates their player object, copies their profile data into it, tells the other systems and players about the changes, writes a log line and gives them a character or places them.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 namespace std {

@@ -1,5 +1,6 @@
 // COMPILER: RTM
 // STATUS: 97.2% all calls, offsets and stack slots identical; int index variables under VS2005 RTM; left: x87 operand order in the inlined buildOrthonormal
+// DOES: [Physics] Converts a sliding (prismatic) constraint saved in an older Havok format to the new one: axis frames of both bodies, minimum and maximum limits, friction and motor.
 // FLAGS: /O2 /Gy /EHsc
 // NOTE: stock Havok (hkVector4Util::buildOrthonormal; 00a9c840 is a MATCH with the plain inlines, port those next). The self-assigns (x = x),
 // the dirT argument and the mixed member/index forms are no-code knobs for the x87 operand order under SP1; they may not be needed any more.

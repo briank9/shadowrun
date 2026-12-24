@@ -1,4 +1,5 @@
 // STATUS: 98.7% length exact; only the reload order of the island and context registers after the two free-list loops differs
+// DOES: [Physics] Worker job for the broad collision pass: splits a group of objects when they no longer touch, updates their positions in the broad phase, then queues the next job for the group.
 // NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

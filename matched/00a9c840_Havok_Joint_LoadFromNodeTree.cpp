@@ -1,5 +1,6 @@
 // COMPILER: RTM
 // STATUS: MATCH (stock Havok source by Bryman360; int index variables, ok1 = 0 before min = 1, under VS2005 RTM)
+// DOES: [Physics] Converts a hinge constraint saved in an older Havok format to the new one: rebuilds the pivot and axis frames of both bodies and writes them into the new constraint data.
 // FLAGS: /O2 /Gy /EHsc
 #include <math.h>
 typedef float hkReal;

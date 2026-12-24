@@ -8,6 +8,7 @@
 <p align="center"><img alt="functions: 97.42%" src="https://img.shields.io/badge/functions-97.42%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 79.55%" src="https://img.shields.io/badge/code%20bytes-79.55%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 460 at 90-99.9%" src="https://img.shields.io/badge/near-460%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compilers: VS2005 + VS.NET 2003" src="https://img.shields.io/badge/compilers-VS2005%20%2B%20VS.NET%202003-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
 
 <p align="center"><code>████████████████░░░░</code> <b>79.55%</b> of code bytes (69,626 / 71,468 functions = 97.42%) byte-identical with the original compilers. 460 more within 90-99.9%.<br>
+<b>+31</b> more functions (28,903 bytes) match using Havok's own two-instruction timer assembly; they are <a href="docs/havok_timer_matches.tsv">listed separately</a> and not counted here.<br>
 <sub>Code = all functions of the exe, including the Havok and Wwise libraries (Wwise was built with VS .NET 2003), except compiler-generated exception funclets and linker stubs. Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>
 <!-- PROGRESS:END -->
 
@@ -40,6 +41,7 @@
 - **Byte for byte.** `tools/match/check.py` compares the object code with the same function in *your own* copy of
   `Shadowrun.exe`, masking only relocations. **Only a 100% match counts**; 99.9% is still "near".
 - **Real decompilation.** No inline assembly and no `__declspec(naked)`: a file that uses them scores 0.
+  One exception is listed separately and never added to the numbers: Havok's own two-instruction `rdtsc` timer.
 - **Middleware included.** The statically linked Havok 4.5 physics/animation and Wwise sound code count like game code.
   Only compiler-generated exception funclets and linker thunks are left out of the totals. Havok 5.1 public headers in
   `ref/havok-5.1/` help with class layouts.

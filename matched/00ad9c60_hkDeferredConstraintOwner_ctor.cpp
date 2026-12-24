@@ -1,4 +1,5 @@
 // STATUS: 92.3% hkCpuAgentSectorJob (Havok 4.5 agent sector job); length exact; left: spill slot order of the iterator scalars, sector pointer load, queue start/size load order, island merge order
+// DOES: [Physics] Worker job that runs the narrow collision checks for one part (sector) of a group of touching objects, then hands the results and queued commands back and takes the next job.
 // NAME: hkCpuAgentSectorJob
 // NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 // FUNCTION: 00ad9c60

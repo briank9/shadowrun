@@ -9,6 +9,8 @@ Rules (exit 1 if any fails):
       and never bin/ or any game file)
   2. every changed source whose header says `// STATUS: MATCH` really compiles to a 100% byte match
   3. no file for an address that main already has at 100% gets replaced by a worse one
+     (including the files with the marked Havok timer, listed in docs/havok_timer_matches.tsv)
+  4. no inline assembly except that marked timer, written exactly as in asmrule.py
 Partial files (`// STATUS: 87.5% ...`) are allowed; they are scored and listed.
 """
 import csv, io, os, re, shutil, subprocess, sys, tempfile, time
@@ -18,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from check import check     # noqa: E402
+import asmrule              # noqa: E402
 
 ALLOWED = re.compile(r'^matched/([0-9a-f]{8}_[A-Za-z0-9_]+\.(cpp|c)|log/[A-Za-z0-9_]+\.tsv|claims\.tsv)$')
 
@@ -45,6 +48,13 @@ def main():
     # main's scores, not this checkout's copy, which may be old
     for r in csv.DictReader(io.StringIO(git('show', 'origin/main:matched/status.tsv')), delimiter='\t'):
         main_best[r['address']] = max(main_best.get(r['address'], 0.0), float(r['score']))
+    # files with the marked Havok timer are 0.0 in status.tsv; their real scores are here
+    try:
+        timer = git('show', 'origin/main:docs/havok_timer_matches.tsv')
+    except subprocess.CalledProcessError:
+        timer = ''
+    for r in csv.DictReader(io.StringIO(timer), delimiter='\t'):
+        main_best[r['address']] = max(main_best.get(r['address'], 0.0), float(r['score']))
     os.makedirs(os.path.join(ROOT, 'matched', 'scratch'), exist_ok=True)
     # one folder per run: two branches with the same file must never see each other's version
     tmpdir = tempfile.mkdtemp(prefix='verify_', dir=os.path.join(ROOT, 'matched', 'scratch'))
@@ -54,7 +64,7 @@ def main():
         open(local, 'w').write(git('show', f'{ref}:{path}'))
         txt = open(local, errors='replace').read()
         claims_match = bool(re.search(r'//\s*STATUS:\s*MATCH', txt))
-        if re.search(r'__declspec\s*\(\s*naked\s*\)|\b_?_asm\b', txt):
+        if asmrule.kind(txt) == 'asm':
             os.remove(local)
             return path, claims_match, [(int(os.path.basename(path)[:8], 16), 'INLINE ASM', None, 0.0, 0, 0)]
         res = check(local, quiet=True)

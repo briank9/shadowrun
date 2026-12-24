@@ -1,5 +1,6 @@
 // COMPILER: RTM
 // STATUS: 99.0% with VS2005 RTM (was 11.5% with SP1); one instruction left: mov edi,-0x40 must come before xor esi,esi at the loop start
+// DOES: [Physics] Moves the simulation forward to a given time, handling the collisions in between one by one in time order (ties are settled by object id).
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 typedef unsigned int hkUint32;

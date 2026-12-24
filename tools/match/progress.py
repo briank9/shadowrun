@@ -17,13 +17,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from compare import ROOT          # noqa: E402
 from check import check           # noqa: E402
+import asmrule                    # noqa: E402
 
 STATUS = os.path.join(ROOT, 'matched/status.tsv')
 SVG = os.path.join(ROOT, 'docs/progress.svg')
 README = os.path.join(ROOT, 'README.md')
+TIMER = os.path.join(ROOT, 'docs/havok_timer_matches.tsv')   # files with the marked Havok timer: listed, not counted
 LIB = ('Havok::', 'hk', 'Wwise::', 'AK::', 'Havok_FUN_', 'Wwise_FUN_')   # labels only; counted since Dec 16
 import re
-ASM = re.compile(r'__declspec\s*\(\s*naked\s*\)|\b_?_asm\b')
+ASM = asmrule.ASM
 GENERATED = ('Unwind@', 'Catch@', 'Catch_All@', 'XLIVE.DLL::')   # EH funclets come with their parent; imports
 
 def in_scope(name):
@@ -46,6 +48,37 @@ def load_status():
         for r in csv.DictReader(open(STATUS), delimiter='\t'):
             st.setdefault(r['file'], []).append(r)
     return st
+
+def timer_rows(rows, force):
+    """real scores of the files whose only inline assembly is the marked Havok timer (status.tsv has them at 0.0)"""
+    old = {}
+    if os.path.exists(TIMER) and not force:
+        for r in csv.DictReader(open(TIMER), delimiter='\t'):
+            old.setdefault((r['file'], r['hash']), []).append(r)
+    todo = {}
+    for r in rows:
+        if float(r['score']) == 0.0 and (r['file'], r['hash']) not in todo:
+            p = os.path.join(ROOT, r['file'])
+            try:
+                data = open(p, 'rb').read()
+            except FileNotFoundError:
+                continue
+            # a file that changed since its stored row (someone is still working on it) waits for its next commit
+            if hashlib.sha1(data).hexdigest()[:12] == r['hash'] and asmrule.kind(data.decode('utf-8', 'replace')) == 'timer':
+                todo[(r['file'], r['hash'])] = p
+    def one(item):
+        key, path = item
+        if key in old:
+            return old[key]
+        return [{'file': key[0], 'hash': key[1], 'address': f'{va:08x}', 'name': name,
+                 'score': f'{sc if sc == 100.0 else min(sc, 99.9):.1f}', 'bytes': str(el)}
+                for va, name, _, sc, _, el in check(path, quiet=True)]
+    with ThreadPoolExecutor(int(os.environ.get('SR_JOBS', '10'))) as ex:
+        out = [r for rs in ex.map(one, sorted(todo.items())) for r in rs]
+    with open(TIMER, 'w', newline='') as f:
+        w = csv.DictWriter(f, ['file', 'hash', 'address', 'name', 'score', 'bytes'], delimiter='\t', lineterminator='\n')
+        w.writeheader(); w.writerows(out)
+    return out
 
 def main():
     force = '--all' in sys.argv
@@ -105,12 +138,17 @@ def main():
     scope = {r['address'].lower(): int(r['size']) for r in funcs if in_scope(r['name']) and not is_thunk(r)}
     done = {r['address'] for r in rows if float(r['score']) == 100.0 and r['address'] in scope}
     near = {r['address'] for r in rows if 90.0 <= float(r['score']) < 100.0 and r['address'] in scope} - done
+    timer = {r['address'] for r in timer_rows(rows, force) if float(r['score']) == 100.0 and r['address'] in scope} - done
+    near -= timer
+    nt, ntb = len(timer), sum(scope[a] for a in timer)
     nf, tf = len(done), len(scope)
     nb, tb = sum(scope[a] for a in done), sum(scope.values())
     pf, pb = 100.0 * nf / tf, 100.0 * nb / tb
-    write_svg(pf, pb, nf, tf, nb, tb, len(near))
-    write_readme(pf, pb, nf, tf, nb, tb, len(near))
+    write_svg(pf, pb, nf, tf, nb, tb, len(near), nt, ntb)
+    write_readme(pf, pb, nf, tf, nb, tb, len(near), nt, ntb)
     print(f'matched {nf}/{tf} functions ({pf:.2f}%), {nb:,}/{tb:,} bytes ({pb:.2f}%); {len(near)} at 90-99.9%')
+    if nt:
+        print(f'not counted: {nt} more functions ({ntb:,} bytes) match with Havok\'s own timer assembly')
     try:
         import dashboard; dashboard.main()
     except Exception as e:                      # the dashboard must never break the progress run
@@ -225,7 +263,7 @@ def pace(rows, now):
         return (day[-1][2] - day[0][2]) / max((day[-1][0] - day[0][0]).total_seconds() / 3600, 0.1)
     return None
 
-def write_svg(pf, pb, nf, tf, nb, tb, near=0):
+def write_svg(pf, pb, nf, tf, nb, tb, near=0, nt=0, ntb=0):
     import datetime as dt
     W, H = 880, 330
     now = dt.datetime.now().replace(microsecond=0)
@@ -249,6 +287,9 @@ def write_svg(pf, pb, nf, tf, nb, tb, near=0):
         o.append(f'<text x="{x + 384}" y="138" class="txt" font-size="13" text-anchor="end">{a:,}'
                  f'<tspan fill="{C["dim"]}"> / {t:,} {unit}</tspan></text>')
         o.append(neon_bar(x, 152, 384, 12, pct, grad))
+    if nt:
+        o.append(f'<text x="30" y="185" class="dim" font-size="11" letter-spacing=".5"><tspan fill="{C["amber"]}">+{nt}</tspan> more functions '
+                 f'({ntb:,} B) match using Havok&#8217;s own timer assembly, not counted above</text>')
     # stat tiles
     tiles = [('NEAR 90-99.9%', f'{near:,}', C['amber'], 'fn almost there'),
              ('PACE', f'{rate:,.0f}' if rate else '--', C['lime'], 'fn / hour (24h)'),
@@ -292,18 +333,20 @@ def badge(label, msg, color):
     return (f'<img alt="{label}: {msg}" src="https://img.shields.io/badge/{q(label)}-{q(msg)}-{color}'
             f'?style=for-the-badge&labelColor=0f0f1e">')
 
-def write_readme(pf, pb, nf, tf, nb, tb, near):
+def write_readme(pf, pb, nf, tf, nb, tb, near, nt=0, ntb=0):
     start, end = '<!-- PROGRESS:START -->', '<!-- PROGRESS:END -->'
     filled = round(pb / 5)
     badges = ' '.join([badge('functions', f'{pf:.2f}%', '8eb5de'), badge('code bytes', f'{pb:.2f}%', 'e0662a'),
                        badge('near', f'{near:,} at 90-99.9%', 'f0a83a'), badge('compilers', 'VS2005 + VS.NET 2003', '828cb4'),
                        badge('match', '100% or nothing', '5cc24a')])
+    extra = (f'<b>+{nt}</b> more functions ({ntb:,} bytes) match using Havok\'s own two-instruction timer assembly; they are '
+             f'<a href="docs/havok_timer_matches.tsv">listed separately</a> and not counted here.<br>\n') if nt else ''
     block = (f'{start}\n<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v={nf}" width="880" '
              f'alt="{pf:.2f}% of functions and {pb:.2f}% of code bytes matched"></a></p>\n\n'
              f'<p align="center">{badges}</p>\n\n'
              f'<p align="center"><code>{"█" * filled}{"░" * (20 - filled)}</code> <b>{pb:.2f}%</b> of code bytes '
              f'({nf:,} / {tf:,} functions = {pf:.2f}%) byte-identical with the original compilers. '
-             f'{near:,} more within 90-99.9%.<br>\n'
+             f'{near:,} more within 90-99.9%.<br>\n{extra}'
              f'<sub>Code = all functions of the exe, including the Havok and Wwise libraries (Wwise was built with VS .NET 2003), except compiler-generated exception funclets and linker stubs. '
              f'Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>\n{end}')
     txt = open(README).read()
