@@ -1,0 +1,1 @@
+006f26e0	71.8	1500	9	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: endpoint host as __int64/H8 struct/union/byte array (with and without user op=) gives the right movq copy but frame 0x18 not 0x1c and the source pointer kept in ebx in the WS loops (166 rows); only the plain double keeps every register; loop forms, /fp:fast, RTM and knobs (66 variants) gave nothing
