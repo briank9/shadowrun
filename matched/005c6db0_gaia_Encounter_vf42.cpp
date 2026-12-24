@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI may think in this step: not when it sleeps or is paused, and most take turns.
+// NAME: gaia::AI::IsActiveThisStep
 namespace gaia {
 struct Manager {
     char reserved[0x178];

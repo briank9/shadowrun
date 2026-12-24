@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a trigger with its conditions, its actions and its times.
+// NAME: gaia::Trigger::Load
 // Restore the trigger, owned conditions and actions, then rebuild the selected subsets by index.
 #define _SECURE_SCL 0
 #include <vector>

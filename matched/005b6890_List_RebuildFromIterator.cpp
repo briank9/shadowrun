@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Hands all triggers of a list over to another list.
+// NAME: gaia::TriggerList::MoveTo
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

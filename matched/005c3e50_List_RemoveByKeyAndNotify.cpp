@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Makes a character the first one among the opponents that the AI knows.
+// NAME: gaia::MoverAI::MoveThreatToFront
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

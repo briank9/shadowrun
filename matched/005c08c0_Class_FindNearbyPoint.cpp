@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI already knows an opponent at a given place.
+// NAME: gaia::MoverAI::KnowsThreatAt
 struct Vec3 {
     float x, y, z;
     Vec3() {}

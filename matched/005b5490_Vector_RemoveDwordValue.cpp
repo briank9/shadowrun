@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Removes a condition from a trigger.
+// NAME: gaia::Trigger::RemoveCondition
 #define _SECURE_SCL 0
 #include <vector>
 struct Item {

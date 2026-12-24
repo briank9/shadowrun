@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Looks up by name the members, the squad and the trigger objects of an AI after loading.
+// NAME: gaia::AI::ResolveNames
 char __fastcall Str_IsBlankWide(const wchar_t* s);
 
 struct MapHolder {

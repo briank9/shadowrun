@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets the AI of a character handle its messages and brings its picture of the character up to date.
+// NAME: gaia::MoverAI::HandleMessages
 struct Ptr1d8 {
   virtual void s0();
   virtual void s1();

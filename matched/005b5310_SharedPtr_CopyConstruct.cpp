@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes a text usable as a name in scripts: other characters than letters and digits become underscores.
+// NAME: Text_ToIdentifier
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct WS {
     wchar_t* s;

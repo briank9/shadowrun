@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Puts all triggers and members of an AI back to their start.
+// NAME: gaia::AI::Restart
 // gaia::Encounter::vf34: walk the caches at +0xcc and +0x8c, call slot 0xd0 on every entry, clear +0xc9.
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)

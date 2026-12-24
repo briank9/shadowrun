@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the first friend among the characters the AI has noticed.
+// NAME: gaia::MoverAI::GetFirstAlly
 namespace gaia {
 struct Filter { bool Accept(void* context); };
 struct Entry {

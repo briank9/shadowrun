@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds a character to the list of characters that have an AI.
+// NAME: gaia::WorldAI::AddCharacter
 // Adept::Cinema::vf10: push_back the object's id (0 for null) onto the VS2005 std::list at +0x18.
 struct Node { Node* _Next; Node* _Prev; int _Myval; };
 struct List {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates the empty script of a mission or cut scene and enters it in the mission.
+// NAME: gaia::MissCineCoreAI::MissCineCoreAI
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

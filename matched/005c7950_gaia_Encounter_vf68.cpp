@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves an AI from its squad to another one and takes over the start behaviours of the new squad.
+// NAME: gaia::AI::SetSquad
 // gaia::Encounter::vf68: detach from the old owner (handle +0xc4), attach to the new one and copy its data.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

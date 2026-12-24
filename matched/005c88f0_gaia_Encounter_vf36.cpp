@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends an AI when it dies: tells its platoon, leaves its behaviours and puts it to sleep.
+// NAME: gaia::AI::OnDeath
 namespace gaia { struct Encounter; }
 struct Obj { void Notify(gaia::Encounter* e); };   // 0x5a3730
 struct HandleEntry { Obj* obj; unsigned tag; };

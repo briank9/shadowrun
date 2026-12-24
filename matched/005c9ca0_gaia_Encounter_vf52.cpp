@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Wakes an AI and all its members up, unless it is dead or switched off.
+// NAME: gaia::AI::WakeUp
 struct Entry {
     struct Dispatch {
         void* pad[0x148 / 4];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads the script of a mission or cut scene with its areas, variables, timers and trigger lists.
+// NAME: gaia::MissCineCoreAI::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

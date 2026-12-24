@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the trigger lists of a mission or cut scene and takes over their triggers.
+// NAME: gaia::MissCineCoreAI::LoadTriggerLists
 // Connect::ParamErrorBase::ctor_dtor (0x5b9390): drains the owner's queue, then for each non-null 64-bit id loads the
 // object with an ErrorLog local, rebuilds it from the owner's cache and notifies every cached entry.
 void __stdcall _eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));

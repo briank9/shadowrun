@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Prepares a step of a trigger: when it is on, all its conditions and actions prepare themselves.
+// NAME: gaia::Trigger::PrepareStep
 struct Object;
 struct Methods {
     void* pad[49];

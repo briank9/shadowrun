@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Puts a trigger of a mission script back to its start and switches it on when it is meant to be on from the beginning.
+// NAME: gaia::Trigger::Restart
 struct CinemaTrigger {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rebuilds the areas in which an AI character may move from the goal areas of its squad.
+// NAME: AIMovement_RebuildAreas
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

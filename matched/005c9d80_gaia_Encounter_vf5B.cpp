@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the living characters of an AI group.
+// NAME: gaia::AI::CountAlive
 namespace gaia {
 struct Member {
     struct Table {

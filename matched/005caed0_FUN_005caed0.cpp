@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds a trigger to an AI, unless it is already there, and makes it active.
+// NAME: gaia::AI::AddTrigger
 struct Obj;
 struct Thing {
   virtual void v0();

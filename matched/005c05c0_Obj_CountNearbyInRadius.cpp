@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI sees at least a given number of enemies near itself or near one of the characters it knows.
+// NAME: gaia::MoverAI::HasEnemiesNear
 struct Vec3 {
     float x, y, z;
     Vec3() {}

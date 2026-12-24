@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that it took damage; tells its senses when the health falls below a set limit.
+// NAME: gaia::MoverAI::OnTookDamage
 namespace gaia {
 struct State { bool IsReady(); };
 struct Target { void Set(bool, bool); };

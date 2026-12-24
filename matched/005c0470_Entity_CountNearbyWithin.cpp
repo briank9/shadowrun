@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE
+// DOES: [AI] Tells whether the AI sees at least a given number of friends near itself or near one of the characters it knows.
+// NAME: gaia::MoverAI::HasAlliesNear
 struct Vec3 { float x, y, z; };
 struct Sub { char pad_0[0x24]; Vec3 pos; };   // 0x30
 float Dist_WeightedSquared(const Vec3* a, const Vec3* b);   // 0x5cd700

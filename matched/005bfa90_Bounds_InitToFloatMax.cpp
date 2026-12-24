@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Fills the data of an AI message about a hit with empty values.
+// NAME: gaia::MoverAI::HitData::HitData
 #include <float.h>
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Translates the name of a value of a mission or cut scene, such as "timer1", "coretimer" or a variable, into its number.
+// NAME: gaia::MissCineCoreAI::GetPropertyId
 // gaia::MissCineCoreAI::vf58: timer1..timer8 / coretimer name lookups; otherwise look the name up in the map at
 // +0x1ac and fall back to gaia::Encounter::vf58 when it is not found.
 char Ustr_Compare(const wchar_t* a, const wchar_t* b);

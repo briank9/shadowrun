@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a Tree of Life stands in an area or near it.
+// NAME: gaia::WorldAI::IsTreeNear
 struct Cache;
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
 struct Info { char pad[0x24]; Vec3 pos; };

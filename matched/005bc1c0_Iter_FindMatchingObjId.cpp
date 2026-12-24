@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an anti-magic grenade lies in an area.
+// NAME: gaia::WorldAI::IsAmGrenadeInArea
 // Iter_FindMatchingObjId: walks the cache at this+0x1ac; for each entry resolves its handle (+0x60), asks the
 // entry's vfunc 0x124 for an object and looks up its id (+0x24) in a global table; true if it equals id.
 struct Obj;

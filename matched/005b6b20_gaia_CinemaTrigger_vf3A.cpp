@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Enters a condition in the active ones of a trigger, which are checked in every step.
+// NAME: gaia::Trigger::AddActiveCondition
 #define _SECURE_SCL 0
 #include <vector>
 

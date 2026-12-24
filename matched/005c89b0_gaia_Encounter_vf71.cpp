@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Changes the behaviour of an AI for the upper body, the lower body or both: leaves the old one and begins the new one.
+// NAME: gaia::AI::ChangeState
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the object through which the AI notices things around it (basic form).
+// NAME: gaia::MoverAI::CreateStimulus
 // gaia::MoverAI::vf7F: this->stimulus = new AIStimulus(this) (0x68 bytes, class operator new throws bad_alloc).
 namespace std {
 class exception {

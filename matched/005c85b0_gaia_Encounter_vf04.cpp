@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Puts an AI back to its start: leaves all behaviours and clears its names, times and memory.
+// NAME: gaia::AI::Reset
 // gaia::Encounter::vf04
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

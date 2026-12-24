@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the object for the mood of the AI (basic form).
+// NAME: gaia::MoverAI::CreateEmotion
 // gaia::MoverAI::vf80: this->emotion = new AIEmotion(this) (0x2c bytes, class operator new throws bad_alloc).
 namespace std {
 class exception {

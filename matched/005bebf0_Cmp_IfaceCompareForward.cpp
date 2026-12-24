@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether the character can jump from where it stands to a point.
+// NAME: gaia::MoverAI::CanJumpTo
 struct Comparator {
     int Compare(void* value, int a, int tag, int b, int c, int d, int e, int f);
 };

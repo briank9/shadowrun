@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Prepares a step of the AI of the world: starts or pauses all AI when asked to and notes loose objects as obstacles for the path search.
+// NAME: gaia::WorldAI::PrepareStep
 struct Vec3 {
     float x, y, z;
     Vec3() {}

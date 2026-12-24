@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the greatest possible health of all characters of an AI group together.
+// NAME: gaia::AI::GetTotalMaxHealth
 struct Object {
     struct Methods {
         void *pad[0x164 / 4];

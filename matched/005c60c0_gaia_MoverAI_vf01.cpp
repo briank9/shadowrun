@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the AI of a character with its settings.
+// NAME: gaia::MoverAI::Load
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

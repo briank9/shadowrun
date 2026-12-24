@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Begins the start behaviours of an AI, one for the lower and one for the upper body or one for both.
+// NAME: gaia::AI::EnterStartStates
 namespace gaia {
 struct Entry {
     struct Dispatch {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Moves the character along its path for one step, slower in turns if wanted, and turns it that way.
+// NAME: gaia::MoverAI::UpdateMovementAndTurn
 #include <math.h>
 extern const float g_initValue;                       // 0xf1b18c
 

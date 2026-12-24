@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Destroys the AI of the world with its lists.
+// NAME: gaia::WorldAI::~WorldAI
 #define _SECURE_SCL 0
 #include <new>
 

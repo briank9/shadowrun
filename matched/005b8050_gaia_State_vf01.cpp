@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the basic part of an AI behaviour.
+// NAME: gaia::State::Load
 // gaia::State::vf01: serialization. Maps the type id through the binary table, runs the base
 // Adept::AICoreObject::vf01, then for old records reads the name (and a skipped dword for old ids).
 struct Stream {

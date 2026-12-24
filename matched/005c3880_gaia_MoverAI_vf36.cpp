@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] The character of the AI dies: ends the behaviours, sets the mood for it and drops all notes about opponents.
+// NAME: gaia::MoverAI::OnDeath
 // FUNCTION: 005c3880
 struct Sub {
     void Obj_SetModeAndReset(int mode);

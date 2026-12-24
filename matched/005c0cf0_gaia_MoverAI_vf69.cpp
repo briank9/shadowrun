@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that an opponent is lost and tells its senses when it still saw him.
+// NAME: gaia::MoverAI::OnTargetLost
 void* __stdcall Registry_FindByTypeKey(int key, int zero);
 
 struct Found {

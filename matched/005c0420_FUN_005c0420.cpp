@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [AI] Counts the characters that the AI knows about at least at a given level.
+// NAME: gaia::MoverAI::CountThreats
 struct Item {
   char pad0[0x148];
   unsigned char b148;

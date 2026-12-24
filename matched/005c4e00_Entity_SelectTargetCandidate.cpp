@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes a new note about an opponent, or joins it with what the AI already knows about him.
+// NAME: gaia::MoverAI::AddThreat
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                     // 0x11e86d8

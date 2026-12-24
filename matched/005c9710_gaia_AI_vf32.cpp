@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of an AI: runs its behaviours and then all its members.
+// NAME: gaia::AI::Update
 // gaia::AI::vf32: optional slot 0xd0, then if slot 0x108: clear +0x38, sub-object slot 0x24, slot 0x1b4;
 // if slot 0x10c: walk the cache at +0xcc and call slot 0xc8 on every entry. Returns true.
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();

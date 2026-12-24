@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Drops the note about an opponent: tells the senses of the AI and puts it with the notes to be deleted in the next step.
+// NAME: gaia::MoverAI::RetireThreat
 struct Listener {
     virtual void v0();
     virtual void v1();

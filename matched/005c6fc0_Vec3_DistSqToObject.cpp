@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the square of the distance of an AI to a point, if asked without the height.
+// NAME: gaia::AI::GetDistanceSquaredToPoint
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;

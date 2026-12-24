@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives an AI behaviour to another AI, or to none; it is put back to its start before.
+// NAME: gaia::State::SetOwner
 struct Obj;
 struct P { int a; unsigned id; };
 struct HandleEntry { Obj* obj; unsigned tag; };

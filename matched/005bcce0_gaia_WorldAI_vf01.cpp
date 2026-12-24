@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the AI of the world with its areas and shared timers.
+// NAME: gaia::WorldAI::Load
 // gaia::WorldAI::vf01: base load, then reads a count of child AIs; each one is created with its own local load
 // context, its id pushed into the id list and registered with the resource manager under a built name.
 extern void* DAT_011e86d8;

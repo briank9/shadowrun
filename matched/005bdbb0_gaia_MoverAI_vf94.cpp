@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the current target of the AI if it is an enemy.
+// NAME: gaia::MoverAI::GetEnemyTarget
 struct Sub144 {
   char Check(int v);
 };

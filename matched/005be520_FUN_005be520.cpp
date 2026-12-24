@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Passes the message that it has heard a sound on to the AI of a character.
+// NAME: gaia::MoverAI::Dispatch_HeardSound
 struct S {
     virtual void v00();
     virtual void v01();

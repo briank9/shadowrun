@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Looks up by name the character, the fixed target and the listed characters of an AI after loading.
+// NAME: gaia::MoverAI::ResolveNames
 // gaia::MoverAI::vf3E (0x5c3b70): Encounter::vf3E, then vfunc 0x21c on +0x1d4, resolve the name at +0x270 into the
 // handle at +0x284, and append the handle of every entry of the handle vector (+0x264) to the list at +0x274.
 char __fastcall Str_IsBlankWide(const void* s);         // 0x466dc0

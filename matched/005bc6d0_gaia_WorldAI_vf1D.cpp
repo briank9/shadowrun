@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that an object was destroyed and takes it out of the obstacles for the path search.
+// NAME: gaia::WorldAI::OnObjectDestroyed
 struct Sub { int h; Sub(int v) throw(); };
 struct Elem { int d[9]; };
 struct Key { int pad_0[4]; short id; };

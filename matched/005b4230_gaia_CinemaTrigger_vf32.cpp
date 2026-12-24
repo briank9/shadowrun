@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Per-frame update of a cut scene script: starts it when its conditions hold and runs each action when its time has come.
+// NAME: gaia::CinemaTrigger::Update
 #define _SECURE_SCL 0
 #include <vector>
 

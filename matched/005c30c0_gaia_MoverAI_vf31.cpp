@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Prepares an AI step of a character: deletes the notes about opponents that were dropped and looks at the opponents again.
+// NAME: gaia::MoverAI::PrepareStep
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

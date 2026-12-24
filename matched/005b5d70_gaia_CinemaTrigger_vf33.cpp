@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Finishes a step of a trigger: lets its running actions and its conditions finish.
+// NAME: gaia::Trigger::FinishStep
 #define _SECURE_SCL 0
 #include <vector>
 

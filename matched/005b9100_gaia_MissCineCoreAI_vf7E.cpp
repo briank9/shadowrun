@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rebuilds the full names of the areas and triggers of a mission or cut scene after its own name changed.
+// NAME: gaia::MissCineCoreAI::UpdateChildNames
 namespace gaia {
 struct HandleEntry { void* object; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Adds a copy of a box to an area.
+// NAME: gaia::AreaOfOperation::AddBox
 #define _SECURE_SCL 0
 #include <vector>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0

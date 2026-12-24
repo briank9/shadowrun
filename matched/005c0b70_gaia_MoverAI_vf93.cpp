@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the current target of the AI: the one a script has set, else the most important one.
+// NAME: gaia::MoverAI::GetTarget
 // gaia::MoverAI::vf93: resolves the handle at +0x284; if that object passes its check (vslot 0x18c) forward to
 // 0x5c0a20, otherwise return the first entry of the vector at +0x22c when it qualifies.
 struct Obj;

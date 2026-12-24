@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Passes the message that a tree was created on to the AI of the world.
+// NAME: gaia::WorldAI::Dispatch_TreeCreated
 struct S {
     virtual void v00();
     virtual void v01();

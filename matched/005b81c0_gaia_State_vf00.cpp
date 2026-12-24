@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the basic part of an AI behaviour and frees its memory if asked to.
+// NAME: gaia::State::DeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

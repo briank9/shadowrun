@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the opponents of the AI that are active at the moment.
+// NAME: gaia::MoverAI::CountActiveThreats
 struct ListItem {
     void** vtbl;
 };

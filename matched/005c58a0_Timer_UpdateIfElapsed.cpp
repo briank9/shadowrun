@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sorts the opponents of the AI every half second and notes whether its target has changed.
+// NAME: gaia::MoverAI::SortThreats
 // Timer_UpdateIfElapsed: every 0.5 s re-sorts the pointer vector at 0x22c with std::sort and flags a change
 // when virtual slot 147 (count) differs before/after.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();

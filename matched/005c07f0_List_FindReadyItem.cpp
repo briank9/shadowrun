@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI is fully aware of at least one character.
+// NAME: gaia::MoverAI::IsFullyAwareOfAny
 struct Item {
     char pad_0[0x148];
     char f148;

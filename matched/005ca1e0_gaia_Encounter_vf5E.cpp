@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds up the health shares of the characters of an AI group.
+// NAME: gaia::AI::GetTotalHealthShare
 struct Object {
     struct Methods {
         void *pad[0x164 / 4];

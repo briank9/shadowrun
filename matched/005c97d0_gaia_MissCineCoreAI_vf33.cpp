@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finishes an AI step for the AI, its triggers and behaviours and counts the time it has run.
+// NAME: gaia::AI::FinishStep
 struct Obj {
   virtual void v00();
   virtual void v01();

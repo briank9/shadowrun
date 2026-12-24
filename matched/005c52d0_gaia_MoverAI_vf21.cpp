@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that it was just shot at and notes who did it, or where the shot came from.
+// NAME: gaia::MoverAI::OnJustBeenShot
 struct Body { void UpdateStep(); };
 struct Table { void* GetValue(); };
 struct Ent { char pad[0x84]; Table t; };

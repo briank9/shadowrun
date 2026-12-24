@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes the name of an AI and of its present behaviours into a text.
+// NAME: gaia::AI::GetDebugText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;

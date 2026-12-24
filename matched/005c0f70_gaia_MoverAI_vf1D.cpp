@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that an object was destroyed; when it is its own character, the AI dies.
+// NAME: gaia::MoverAI::OnObjectDestroyed
 namespace gaia {
 struct Resolver {
   char pad_0[0x130];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how many of an AI group are in a given state of mind, as a share.
+// NAME: gaia::AI::GetMoodShare
 struct Entry {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
   virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();

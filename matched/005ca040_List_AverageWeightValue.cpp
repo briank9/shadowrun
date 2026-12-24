@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns which share of the characters of an AI group is still alive.
+// NAME: gaia::AI::GetShareAlive
 struct Cache;
 struct Element {
   virtual void v00();

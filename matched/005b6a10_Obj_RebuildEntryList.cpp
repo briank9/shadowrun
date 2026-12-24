@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Looks up the objects of a trigger by their names and notes them.
+// NAME: gaia::Trigger::ResolveObjects
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

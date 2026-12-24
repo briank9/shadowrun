@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets an AI and all its members handle their messages.
+// NAME: gaia::AI::HandleMessages
 namespace Adept {
 struct AIInterface {
   void vf30();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Takes a behaviour away from an AI.
+// NAME: gaia::AI::RemoveState
 #define _SECURE_SCL 0
 #include <vector>
 struct Entry {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether anyone of an AI group is alive.
+// NAME: gaia::AI::IsAnyoneAlive
 namespace gaia {
 struct Cache {};
 struct Element {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a behaviour of an AI by its name.
+// NAME: gaia::AI::FindState
 // Registry_FindByKeyString: returns the id (+8) of the first entry in the pointer vector (0x100..0x104) whose
 // name (+0x1c, wide string) equals the key; 0 for a blank key or no hit.
 #include <string.h>

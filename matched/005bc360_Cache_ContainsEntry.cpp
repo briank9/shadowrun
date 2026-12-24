@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an object is one of the noted strangle crystals.
+// NAME: gaia::WorldAI::IsKnownStrangle
 struct Element;
 struct Cache {};
 struct CacheIter {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out how much a character has to slow down for a turn on its path or for the end of the path.
+// NAME: gaia::MoverAI::GetTurnSpeedFactor
 #include <math.h>
 #pragma intrinsic(fabs)
 

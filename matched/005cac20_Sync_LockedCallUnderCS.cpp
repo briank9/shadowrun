@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Lets all AI in the game think in the first turn again.
+// NAME: AI_ResetTurns
 #define _SECURE_SCL 0
 #include <map>
 

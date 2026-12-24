@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the distance of an AI to a point, if asked without the height.
+// NAME: gaia::AI::GetDistanceToPoint
 #include <math.h>
 struct Vec3 { float x,y,z; Vec3(){} Vec3(float a,float b,float c):x(a),y(b),z(c){}
  Vec3(const Vec3& o):x(o.x),y(o.y),z(o.z){}

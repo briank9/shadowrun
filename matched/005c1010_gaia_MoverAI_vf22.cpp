@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that it has just hit a character it knows and tells its senses.
+// NAME: gaia::MoverAI::OnJustHitTarget
 namespace gaia {
 struct Type { bool IsAncestorOf(Type *type); };
 extern Type *g_type;

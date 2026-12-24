@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears about a kill and tells its senses which character it concerns.
+// NAME: gaia::MoverAI::OnKilled
 extern int g_kind;
 struct Type { bool isA(int); };
 struct Object { int pad[2]; Type* type; };

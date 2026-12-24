@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Removes an action from a trigger.
+// NAME: gaia::Trigger::RemoveAction
 #define _SECURE_SCL 0
 #include <vector>
 

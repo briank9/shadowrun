@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Puts an AI character into another squad and tells the old and the new platoon and encounter.
+// NAME: gaia::MoverAI::SetSquad
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

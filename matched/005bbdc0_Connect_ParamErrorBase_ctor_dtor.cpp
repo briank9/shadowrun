@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the triggers that belong to the current map and starts them.
+// NAME: gaia::WorldAI::LoadMapTriggers
 // Connect::ParamErrorBase::ctor_dtor (0x5bbdc0): loads the object named by the 64-bit id of the global owner's
 // resolved handle (ErrorLog local, assert on load errors), clears the list at +0xcc, lets the loaded object fill it,
 // then walks the list: every entry gets this as owner and, unless its name is blank, is reported with

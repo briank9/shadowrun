@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a character belongs to an AI group, if asked also to one of the groups in it.
+// NAME: gaia::AI::Contains
 struct Item {
     virtual void v00();
     virtual void v01();

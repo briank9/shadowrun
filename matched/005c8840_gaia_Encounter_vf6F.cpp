@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets the running behaviours of an AI prepare a step.
+// NAME: gaia::AI::PrepareStates
 namespace gaia {
 struct Member {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

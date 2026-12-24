@@ -1,4 +1,6 @@
 // STATUS: MATCH single-exit res variable (keeps r unfolded, jne) + 'unsigned hh = h ? h : h;' in Resolve
+// DOES: [AI] Returns the answer to a check of the line of sight: whether it is clear or what was hit is an enemy.
+// NAME: gaia::MoverAI::GetSightCheckResult
 // Table_ValidateSlotMatch: looks the key up in the locked table; if found, resolves the entry's handle and
 // returns 1 when the object's short id equals the entry's, or when the object's slot check accepts vf154().
 struct Slot { bool CheckEntryFlag(int v); };

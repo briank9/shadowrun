@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the basic part of an AI behaviour with its standard values.
+// NAME: gaia::State::State
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

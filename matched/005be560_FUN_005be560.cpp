@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Passes the message that it has just been shot at on to the AI of a character.
+// NAME: gaia::MoverAI::Dispatch_JustBeenShot
 struct S {
     virtual void v00();
     virtual void v01();

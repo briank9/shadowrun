@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Switches a trigger off and puts all its conditions and actions back to their start.
+// NAME: gaia::Trigger::Reset
 namespace gaia {
 struct Trigger {
     virtual void vf00();

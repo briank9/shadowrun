@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a strangle crystal stands in an area.
+// NAME: gaia::WorldAI::IsStrangleInArea
 struct Cache;
 struct Vec3 { float x, y, z; };
 struct Info { char pad[0x24]; Vec3 pos; };

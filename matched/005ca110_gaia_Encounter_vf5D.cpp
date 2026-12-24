@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how much health an AI group still has, as a share of its full health.
+// NAME: gaia::AI::GetHealthShare
 struct Cache;
 struct Entry {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

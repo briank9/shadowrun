@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a value of an AI by its number, such as health, number alive, passive, panic or combat.
+// NAME: gaia::AI::GetProperty
 namespace gaia {
 struct Encounter {
   virtual void s0();

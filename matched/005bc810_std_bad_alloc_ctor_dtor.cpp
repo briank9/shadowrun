@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates the AI of the world under the name "worldai" and signs it up for news about created and destroyed objects.
+// NAME: gaia::WorldAI::WorldAI
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);

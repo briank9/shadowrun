@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Probably: passes the message that a body has just been removed on to the AI of a character.
+// NAME: gaia::MoverAI::Dispatch_JustClearedBody
 struct S {
     virtual void v00();
     virtual void v01();

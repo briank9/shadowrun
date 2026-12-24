@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Puts an AI and all its members to sleep.
+// NAME: gaia::AI::Sleep
 namespace gaia {
 struct Cache {};
 struct Element {

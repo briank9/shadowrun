@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds what an AI knows about a given character, if asked also among the ones it has not become aware of.
+// NAME: gaia::MoverAI::FindThreat
 struct Obj;
 struct Item { char pad[0x1c]; unsigned handle; };
 struct HandleEntry { Obj* obj; unsigned tag; };

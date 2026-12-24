@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the target the AI should turn to: the one a script has set, else a near one that sees it, else the most important one.
+// NAME: gaia::MoverAI::GetWatchingTarget
 struct HObj {
   virtual void h000();
   virtual void h001();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Starts a trigger after loading: looks up its objects and switches it on or off as set.
+// NAME: gaia::Trigger::Start
 // FUNCTION: 005b6b00
 namespace gaia {
 struct Trigger {

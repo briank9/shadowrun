@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finishes an AI step of a character: passes the commands of the AI on to it.
+// NAME: gaia::MoverAI::FinishStep
 // gaia::MoverAI::vf33: update hook; drives the controller at +0x1d8 from two state queries, applies a one-time
 // float setting from a global service, then tail-calls MissCineCoreAI::vf33.
 struct Ctrl {

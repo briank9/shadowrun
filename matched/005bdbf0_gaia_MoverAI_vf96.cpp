@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the target that the AI would rather have, one that sees it, if it is an enemy.
+// NAME: gaia::MoverAI::GetWatchingEnemyTarget
 struct Sub144 {
   char Check(int v);
 };

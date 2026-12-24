@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Makes the AI take note of an object.
+// NAME: gaia::MoverAI::NoteObject
 namespace gaia {
 struct Threat { ~Threat(); };
 extern unsigned g_allocator;

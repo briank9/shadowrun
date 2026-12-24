@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the basic part of an AI behaviour with its name.
+// NAME: gaia::State::~State
 // FUNCTION: 005b8010 ??1State@gaia@@UAE@XZ
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* alloc) throw();

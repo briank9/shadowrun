@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates the AI of a character with its senses, its mood and its movement.
+// NAME: gaia::MoverAI::MoverAI
 // gaia::MoverAI constructor
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);   // 0x4665d0

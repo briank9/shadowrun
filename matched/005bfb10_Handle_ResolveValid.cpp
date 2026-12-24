@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the character that an AI controls still exists.
+// NAME: gaia::AIEntity::HasCharacter
 struct Obj {
   int dummy;
 };

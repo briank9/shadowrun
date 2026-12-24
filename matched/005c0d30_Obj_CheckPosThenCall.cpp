@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Asks the physics for a ray between two places, to find out whether the line of sight is clear.
+// NAME: gaia::MoverAI::RequestSightCheck
 extern const float g_epsValue; // 0xf1b174
 
 struct Vec3 {

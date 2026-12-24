@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the characters that an AI group should have when it is complete.
+// NAME: gaia::AI::CountPlanned
 namespace gaia {
 struct Member {
     struct Table {

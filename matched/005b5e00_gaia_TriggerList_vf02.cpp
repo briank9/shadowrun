@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a list of triggers.
+// NAME: gaia::TriggerList::Save
 // gaia::TriggerList::vf02 (Save): base save, the trigger count as a 16-bit value, every trigger via a list
 // iterator, then the load-error check.
 struct Stream {

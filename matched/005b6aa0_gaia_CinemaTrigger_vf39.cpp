@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Lets a trigger and all its conditions and actions look up their objects by name.
+// NAME: gaia::Trigger::ResolveNames
 namespace gaia {
 struct Entry;
 struct EntryVtable {

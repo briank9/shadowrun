@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether the AI is within a distance of another AI character.
+// NAME: gaia::MoverAI::IsNearCharacter
 // gaia::MoverAI::vf7C: false if this or the other object is (slot 59) busy; otherwise calls slot 125 with a copy
 // of the other's position (slot 115 result + 0x24).
 struct Vec3 { float x, y, z; Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };

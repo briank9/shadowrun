@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the area an AI character should be in now.
+// NAME: AIMovement_GetCurrentArea
 struct Obj { char pad_0[0x281]; char b281; char pad_282[0x358 - 0x282]; int f358; };
 struct Vec {
   int* first; int* last;

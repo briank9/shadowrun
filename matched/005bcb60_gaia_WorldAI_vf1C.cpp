@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears that a strangle crystal was created and notes it.
+// NAME: gaia::WorldAI::OnStrangleCreated
 // gaia::WorldAI::vf19: resolve the message's 16-bit id through a zero-initialised resolver (dead arg slot); when the
 // object's class matches the global type, add it to the list at +0x18c.
 struct Class { bool IsA(void* type); };

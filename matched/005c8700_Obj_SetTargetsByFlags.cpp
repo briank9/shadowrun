@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Makes an AI stay with the behaviours of one or two given kinds, or sets it free again.
+// NAME: gaia::AI::ForceStates
 struct Tree { bool IsAncestorOf(Tree* other); };
 struct Target { int pad0, pad4; Tree* tree; };
 

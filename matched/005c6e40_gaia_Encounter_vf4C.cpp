@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the memory of the AI for facts (basic form).
+// NAME: gaia::AI::CreateBlackboard
 // gaia::Encounter::vf4C: this->part = new EncounterPart(this) (0x18 bytes, class operator new throws bad_alloc).
 namespace std {
 class exception {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hears a sound and notes its place as something to look into, unless it came from a friend or is out of reach.
+// NAME: gaia::MoverAI::OnHeardSound
 #include <math.h>
 struct Vec3 { float x, y, z; Vec3() {} Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 __forceinline Vec3 operator-(const Vec3& a, const Vec3& b) { Vec3 r; r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; return r; }

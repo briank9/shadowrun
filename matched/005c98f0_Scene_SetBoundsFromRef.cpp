@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives an AI a place to go to and an object to go with it, or takes both back.
+// NAME: gaia::AI::SetScriptPlace
 struct Vec3 {
   float x, y, z;
   Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the main area of an AI character.
+// NAME: AIMovement_GetMainArea
 struct Obj { char pad_0[0x281]; char b281; char pad_282[0x358 - 0x282]; int f358; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

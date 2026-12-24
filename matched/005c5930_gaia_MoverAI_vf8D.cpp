@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Works out which characters the AI has noticed, judges them again and reacts to new ones.
+// NAME: gaia::MoverAI::UpdateTargets
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

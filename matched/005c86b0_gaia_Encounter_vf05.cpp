@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells all behaviours of an AI whom they belong to and starts its clock.
+// NAME: gaia::AI::AttachStates
 struct Clock { char pad[0x30]; double time; };
 extern Clock* g_clock;
 

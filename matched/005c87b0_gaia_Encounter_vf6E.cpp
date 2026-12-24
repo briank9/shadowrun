@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets the running behaviours of an AI finish a step.
+// NAME: gaia::AI::FinishStates
 // gaia::Encounter::vf6E
 #define V(n) virtual void v##n();
 #define V10(a) V(a##0) V(a##1) V(a##2) V(a##3) V(a##4) V(a##5) V(a##6) V(a##7) V(a##8) V(a##9)

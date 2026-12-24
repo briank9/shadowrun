@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Puts the AI of a character back to its start: behaviours, senses, mood and notes about opponents.
+// NAME: gaia::MoverAI::Reset
 namespace gaia {
 struct Task {
     virtual void Start() = 0;

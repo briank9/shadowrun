@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells as 1 or 0 whether the character is in a given state of mind, such as passive, panic, combat, berserk, surprised or helpless.
+// NAME: gaia::MoverAI::GetMoodValue
 struct Info { char pad_0[8]; int state; int count; };
 struct Body { char pad_0[0x16e]; char a16e; char pad_16f[2]; char a171; char a172; char pad_173; char a174; };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Makes a script value empty.
+// NAME: gaia::ScriptValue::Clear
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

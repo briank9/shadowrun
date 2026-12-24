@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a value of the script of a mission or cut scene by its number: one of its timers or a variable.
+// NAME: gaia::MissCineCoreAI::GetProperty
 struct Track { int d[12]; double Value(); };
 struct Src { float Value(); };
 struct Base { virtual float vf59(int id, Src* s); };

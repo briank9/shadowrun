@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Per-frame update of a trigger: checks its conditions, then runs its actions, all at once or one after the other, and may start again after a random time.
+// NAME: gaia::Trigger::Update
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

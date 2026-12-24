@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives the AI the character that it controls and enters it in the characters with an AI.
+// NAME: gaia::MoverAI::SetCharacter
 // gaia::MoverAI::vf88: if the target is the current one (handle at +0x1d8 node), just copy its name into +0x1d4;
 // otherwise switch the node to the new target, copy the name, register it with the cinema list and refresh.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

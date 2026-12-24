@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Makes the name of an object that a character has created: his own name, the kind of object and the next free number.
+// NAME: ObjectName_MakeUnique
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;

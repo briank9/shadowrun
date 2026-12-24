@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Lets all conditions and actions of a trigger handle their messages.
+// NAME: gaia::Trigger::HandleMessages
 namespace gaia {
 struct Trigger {
 #define VF4(n) virtual void f##n##a(); virtual void f##n##b(); virtual void f##n##c(); virtual void f##n##d();

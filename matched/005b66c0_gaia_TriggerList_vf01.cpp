@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a list of triggers.
+// NAME: gaia::TriggerList::Load
 // gaia::TriggerList::vf01 (Load): base load, the trigger count as a 16-bit value, then every trigger object
 // is created from the stream with an error-log local and its id pushed onto the list at +0xc.
 #define _SECURE_SCL 0

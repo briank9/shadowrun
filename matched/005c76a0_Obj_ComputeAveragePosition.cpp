@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the place of the object that a script has told the AI to go to.
+// NAME: gaia::AI::GetScriptPlace
 struct Obj;
 struct V3 { float x, y, z; };
 struct Avg { V3 Compute(Obj* o); };

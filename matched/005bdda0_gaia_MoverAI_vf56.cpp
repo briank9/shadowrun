@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes the control over a character away from the AI for a script, or gives it back.
+// NAME: gaia::MoverAI::SetBlocked
 namespace gaia {
 struct MoverSub {
     char pad_0[0x18];

@@ -2,6 +2,8 @@
 // gaia::CinemaTrigger::vf38: stores the flag, then forwards it to every target in vec2 (slot 0xd8) and vec3
 // (slot 0xdc), bracketed by Prep()/Begin() calls when set; then clears field_25 and copies the clock time.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Switches a trigger on or off with all its conditions and actions.
+// NAME: gaia::Trigger::SetActive
 #define _SECURE_SCL 0
 #include <vector>
 

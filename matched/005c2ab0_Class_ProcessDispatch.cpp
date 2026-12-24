@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells the AI of all friends which target it has chosen.
+// NAME: gaia::MoverAI::TellAlliesAboutTarget
 // Class_ProcessDispatch (0x5c2ab0, real size 266): walks the global cache, resolves each entry's handle and, when
 // the resolved object's type check passes and it is not this, sends it the shared 0x1a message.
 struct Msg {

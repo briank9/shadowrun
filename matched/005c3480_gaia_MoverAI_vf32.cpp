@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of the AI of a character: checks its path, tries to get free when it is stuck and steers it.
+// NAME: gaia::MoverAI::Update
 struct Vec3 {
     float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

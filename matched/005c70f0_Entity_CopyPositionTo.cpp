@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 005c70a0
+// DOES: [AI] Returns the square of the distance of an AI to another one, if asked without the height.
+// NAME: gaia::AI::GetDistanceSquaredTo
 struct Vec3 {
     float x, y, z;
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}

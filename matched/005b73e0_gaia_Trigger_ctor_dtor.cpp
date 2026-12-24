@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Destroys a trigger with its conditions and actions.
+// NAME: gaia::Trigger::~Trigger
 #define _SECURE_SCL 0
 #include <vector>
 

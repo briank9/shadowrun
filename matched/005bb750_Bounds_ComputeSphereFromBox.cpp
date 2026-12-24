@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a box given by two corners into one with a middle, a size and the sphere around it.
+// NAME: OrientedBox_FromCorners
 #include <math.h>
 
 extern const float g_float_00f1b18c;   // 0.0f (00000000)

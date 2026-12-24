@@ -2,6 +2,8 @@
 // Cache_CollectMatchingEntries: walks the cache at this+0x3c and appends the handle of every entry under
 // tree node g_treeA, or (else) the handle of the object resolved from +0x84 for entries under g_treeB.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Collects the characters that have set a trigger off; for a player his character is taken.
+// NAME: gaia::Trigger::CollectCauseCharacters
 #define _SECURE_SCL 0
 #include <list>
 struct Target { int pad_0; unsigned handle; };

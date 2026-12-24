@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the time of one of the shared timers of mission scripts by its number.
+// NAME: gaia::WorldAI::GetProperty
 struct Timer { double t0; double t1; double t2; double t3; double t4; int running; char active; char pad[3];
   double Remaining(); };
 namespace gaia {

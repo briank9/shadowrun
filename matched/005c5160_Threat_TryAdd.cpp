@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Makes the AI take note of a place, such as that of a sound.
+// NAME: gaia::MoverAI::NotePlace
 struct Threat {
     void SetRefAndTime(void* ref, float t);
     void Destroy();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Makes the AI take note of a character.
+// NAME: gaia::MoverAI::NoteCharacter
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*);
 struct Record {

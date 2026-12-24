@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Collects the objects that have set a trigger off.
+// NAME: gaia::Trigger::CollectCauses
 // List_CopyNodes: walks the cache at this+0x3c with a local iterator and appends the handle of every entry
 // to the given handle list (std::list push_back: _Buynode 0x46c7b0, _Incsize 0x46c390).
 struct Target { int pad_0; unsigned handle; };
