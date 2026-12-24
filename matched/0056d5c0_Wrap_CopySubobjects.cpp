@@ -1,4 +1,5 @@
 // STATUS: 96.6% only the push ebx is scheduled one instruction later than the e.obj stack store of the first Resolve
+// DOES: [Rendering] Passes an object, two objects looked up by handle, and a blend ratio (current / length, or 1 when the length is too small) on to the target.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

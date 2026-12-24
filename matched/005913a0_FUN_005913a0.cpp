@@ -1,4 +1,5 @@
 // STATUS: 88.2% only scratch registers in the two delete[] blocks (ecx/edx/eax rotated by one)
+// DOES: [Core] Resizes an array of 4-byte objects without keeping the contents: allocates and constructs the new elements and destroys the old ones.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: J_ is a value join without code; it only steers register choice.
 // FUNCTION: 005913a0

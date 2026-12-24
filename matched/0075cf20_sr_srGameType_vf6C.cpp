@@ -1,4 +1,5 @@
 // STATUS: 92.2% structure matches up to the finish arm: the original reads the vtable into ebx once for vf32 and Award, ours reads it twice; edx/eax swaps
+// DOES: [Game mode] Decides the result of a round: ends it when time runs out, or when only one team is left gives that team the win and the money bonus. Returns the result code.
 // NOTE: Id() is a pass-through helper (no code of its own) that keeps the temporary of vf32 out of the call; the direct call has the original's vtable read but scores lower (30.9%), because next then moves to ebp.
 struct TeamId {
   int value;

@@ -1,4 +1,5 @@
 // STATUS: 95.9% only the mov ecx,esi before push eax at the Equip(+0x278) vcall is scheduled differently
+// DOES: [Biped] Lets a character take the closest pickup: when allowed, picks the best one, clears the caller's handle if it is the same as before, equips it when the character is active and returns true with the new handle.
 // Biped::GrabClosestPickup: thiscall (int a, int* outHandle), returns bool.
 struct Tree {
   bool IsAncestorOf(Tree* t);          // 0x488ca0

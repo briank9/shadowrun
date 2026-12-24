@@ -1,4 +1,5 @@
 // STATUS: 95.7% only push 0x100 scheduled after (not before) the m2 flag/vptr stores
+// DOES: [Network] Constructor of the global user identifier object: sets default ids and five message members, clears its buffers, stores itself in a global pointer and registers itself.
 template<class T> inline T Tn(T x){ return x ? x : x; }
 extern "C" void* __cdecl Crt_memset(void* p, int v, unsigned n);
 void __cdecl w_memset(void* p, int v, unsigned n);

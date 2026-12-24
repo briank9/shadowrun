@@ -1,4 +1,5 @@
 // STATUS: 95.8% small path exact; flags byte is volatile (original keeps it in al and reloads only on the report path) and big path addresses the header via hdr (ebx-4) instead of p (edi-5); non-volatile c makes c take bl (p-5) or this/hdr swap ebx/ebp (hdr-4); J_(h->prev) knob
+// DOES: [Core] Frees a memory block: checks the marker bytes before and after it and reports corruption, then returns it to its pool (releasing the pool's page when empty) or unlinks and frees a large block.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

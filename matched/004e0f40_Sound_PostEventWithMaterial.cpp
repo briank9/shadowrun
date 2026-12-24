@@ -1,4 +1,5 @@
 // STATUS: 89.6% same size and code, only the load of obj into ebx sits above the first call instead of at its first use
+// DOES: [Audio] Posts a sound event with an optional material switch: registers a game object id when none is given, places it in the world, and returns the sound instance, or 0 when posting fails.
 // NOTE: Z(obj) emits no code; it widens the live range of obj so that ebx is saved in the prologue
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

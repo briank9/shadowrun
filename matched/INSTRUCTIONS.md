@@ -4160,3 +4160,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Wrong timer stamp slots with `__rdtsc` -> the marked asm timer (allowed only for the Havok timer) plus a natural body (00a83540). Copy the timer helpers TimeMark / TimeLog from that file, not the Havok macros.
 - Many x87 rows wrong at once -> drop the old pads, one plain vector class, search the accessor forms of all helpers together: about 12 batches (00b2b8c0, 00b40f60). The same search stalled on the five solver functions 00bf2ff0, 00c09730, 00bef750, 00bef4e0, 00c09dc0.
 - OPEN: 00a41d60 first (r_a41d.t.k.cpp, r_a41b.t.best.cpp), see matched/scratch/hard_x87f/notes.md.
+
+## LESSONS: SMALL GAME FUNCTIONS (Dec 24; 006ac3c0, 006680d0, 00731b30, 008865e0, 0088d090, 00689ef0, 0068bba0 -> 100%, no filler)
+- Forwarded arguments loaded early or in the wrong order -> pointer types instead of int (0068bba0).
+- Member addresses kept in registers, stores before the call arguments -> index the array with a variable, `int i = 2; outs[i].p[k]` (00731b30).
+- Store position off in a constructor -> small structs with their own constructors, a virtual base with an empty derived constructor (00689ef0).
+- A field set in both arms -> an inline setter that takes the field by reference (008865e0). Many constant stores -> a statement-order search (climb.py in matched/scratch/hard_small3, 006680d0).
+- OPEN: 0046b9c0, 0056d5c0, 0093d100, 009444d0, 0048ae10, 00404ca0, 0075cf20, 004e0f40, 005913a0, see matched/scratch/hard_small3/notes.md.
