@@ -1,9 +1,10 @@
-// STATUS: 99.5% (compares the result of OpenResourceStream in eax and keeps it in esi, the original keeps it in ebx); matrix product, name copy and frame are exact
+// STATUS: MATCH
 // DOES: [Objects] Sets up a multi-part model object: counts and collects its nodes and parts, inverts the chosen node's matrix, stores the attached item's relative transform, clears the per-part flags, then starts the resource stream with its controller.
 // The accessors and term order in Multiply only steer cl's operand order; the math is one plain product.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
-template<class T> inline T Tn(T x){ return x ? x : x; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -242,6 +243,7 @@ void VTV::vf5F(void* context)
         Count nodeCount = 0, itemCount = 0, depth = 0;
         root->CountNodesRecursive(&nodeCount, &itemCount, &depth);
         names.Resize(nodeCount);
+        if ((int)root > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();   // FILLER: raises the register priority so that the stream result gets ebx and the zero esi
         nodes.Resize(nodeCount);
         items.Resize(itemCount);
         Count node = 0, item = 0;
@@ -268,7 +270,7 @@ void VTV::vf5F(void* context)
     }
     if (config->resource != g_empty && enabled) {
         controller = new Controller(settings);
-        Resource* res = Tn(OpenResourceStream(config->resource, context));
+        Resource* res = OpenResourceStream(config->resource, context);
         if (res) resourceHandle.id = res->handle; else resourceHandle.id = 0;
         { unsigned h = handle; res->owner = h; }
         if (5 == g_world->GetState().index) {

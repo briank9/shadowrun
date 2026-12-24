@@ -1,4 +1,4 @@
-// STATUS: 99.0% EBX/EBP swapped for freeCount/used, 10 instructions; all stack slots right (two flags locals before the pass loop). Declaration order, loop forms, references, helpers and a state struct do not change it
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Core] Memory stress test thread: does 300,000 random allocations and frees with up to 8,192 live blocks, then frees everything.
 #include <new>
@@ -48,7 +48,7 @@ __forceinline Manager* Release(void* p, Manager* manager, MemFlags& flags) {
     if (manager && !g_fallback) {
         flags = g_flags;
         unsigned char* bytes = static_cast<unsigned char*>(p);
-        if ((bytes[-1] & 0x7f) == 0x7f) {
+        if (((bytes[-1] ? bytes[-1] : bytes[-1]) & 0x7f) == 0x7f) {   // FILLER: the extra uses give freeCount ebx and used ebp in the caller
             Heap* owner = *reinterpret_cast<Heap**>(bytes - 8);
             owner->Release(p);
         } else {
@@ -90,8 +90,8 @@ int MemoryTestThread::vf01()
     MemFlags slotFlags, finalFlags;
     for (int pass = 0; pass < 1; ++pass) {
         // Pick a free slot before extending the occupied range.
-        int freeCount = 0;
         int used = 0;
+        int freeCount = 0;
         int active = 0;
         for (int i = 0; i < iterations; ++i) {
             if ((RandomFloat() * iterations >= i && active < capacity) || active == 0) {
