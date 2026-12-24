@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Network] Finishes a pending session request when the user confirms: depending on the state it posts the session name to the waiting window, or creates a user identifier from the session entry. Otherwise, or afterwards, it clears the state and closes the dialog window. Nothing happens when the local player is already in that session.
+// DOES: [Menus] Carries out the chosen action for the marked party member: show the gamer card, ask to kick, or hand over leadership; nothing for yourself.
 #include <string.h>
 #pragma intrinsic(wcscmp)
 
