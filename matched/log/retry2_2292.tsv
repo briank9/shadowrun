@@ -1,0 +1,1 @@
+00616ea0	100	30	384	/O2 /Gy /EHsc /arch:SSE2	improved from no score: SP1 with /arch:SSE2 (not RTM); resource id is one 64 bit integer and the file record is 16 byte aligned, which gives the exact frame

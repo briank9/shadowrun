@@ -1,0 +1,1 @@
+00b3ed00	100	46	521	/O2 /Gy	improved from no score: RTM compiler; stock convertToUint16 inlined on a vector, offset read from the extern hkQuadReal0000 (a visible constant becomes fldz)
