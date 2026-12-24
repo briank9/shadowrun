@@ -1,0 +1,3 @@
+0099e4c0	MATCH	131	34	cl 13.10 /O2 /Gy	improved from 4.6%: iterator struct with current and previous node, inline pool range check; no knobs
+009a8c20	MATCH	131	8	cl 13.10 /O2 /Gy	improved from 86.3%: zeroed members in a nested struct with its own constructor, smart pointer member; no knobs
+009dc170	MATCH	131	60	cl 13.10 /O2 /Gy	improved from 29.0%: __declspec(novtable) on the base class, not on its interfaces; no knobs

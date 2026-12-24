@@ -1,7 +1,9 @@
+// STATUS: MATCH
+// NAME: Wwise::Pool_RemoveNodesByValue
 // COMPILER: 1310
+// DOES: [Audio] Removes every list node with the given value and returns the nodes to the pool.
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099e4c0
-// NAME: Wwise::Pool_RemoveNodesByValue
 
 namespace AK {
     namespace MemoryMgr {
@@ -26,36 +28,19 @@ struct PoolList {
     Node* m_pStart;    // +0x28
     long m_PoolId;     // +0x2c
 
+    struct It { Node* p; Node* q; };
+    It Begin() { It i; i.p = m_pFirst; i.q = 0; return i; }
+    bool In(Node* a) const { return a >= m_pStart && a < m_pStart + m_ulNumPools; }
+    void Rem(Node* a, Node* b) { if (a == m_pFirst) { m_pFirst = a->m_next; } else { b->m_next = a->m_next; } if (a == m_pLast) m_pLast = b; if (!In(a)) { AK::MemoryMgr::Free(m_PoolId, a); --m_ulNumListItems; } else { a->m_next = m_pFree; m_pFree = a; --m_ulNumListItems; } }
     int Pool_RemoveNodesByValue(int val);
 };
 
 int PoolList::Pool_RemoveNodesByValue(int val) {
-    Node* pCurr = m_pFirst;
-    Node* pPrev = 0;
-    while (pCurr != 0) {
-        if (pCurr->m_val == val) {
-            Node* pNext = pCurr->m_next;
-            if (pCurr == m_pFirst) {
-                m_pFirst = pNext;
-            } else {
-                pPrev->m_next = pCurr->m_next;
-            }
-            if (pCurr == m_pLast) {
-                m_pLast = pPrev;
-            }
-            if (pCurr < m_pStart || pCurr >= m_pStart + m_ulNumPools) {
-                AK::MemoryMgr::Free(m_PoolId, pCurr);
-                m_ulNumListItems--;
-            } else {
-                pCurr->m_next = m_pFree;
-                m_pFree = pCurr;
-                m_ulNumListItems--;
-            }
-            pCurr = pNext;
-        } else {
-            pPrev = pCurr;
-            pCurr = pCurr->m_next;
-        }
+    It it = Begin(); Node*& p = it.p; Node*& q = it.q;
+    while (p != 0) {
+        if (p->m_val == val) {
+            Node* n = p->m_next; Rem(p, q); p = n;
+        } else { q = p; p = p->m_next; }
     }
     return 1;
 }

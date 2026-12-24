@@ -1,13 +1,16 @@
-// STATUS: 8.2% baseline verified (3 variants tested: 2.3-8.2%)
-typedef int (__cdecl *PF)(int, int);
-extern PF g_fn_198b58c;
-extern char g_k0, g_k1, g_k2, g_k3, g_k4;
+// STATUS: MATCH
+// NOTE: Tn(x) = x ? x : x is a no-code knob: it loads the string pointer into its own register.
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
+template<class X> __forceinline X Tn(X x) { return x ? x : x; }
+struct S { const char* s; const char* c_str() const { return s; } __forceinline bool Is(const char* t) const { return _stricmp(s, t) == 0; } };
+inline bool E1(const char* a, const char* b) { return _stricmp(a, b) == 0; }
 // FUNCTION: 004720d0
-int Fn_004720d0(int* p) {
+int Fn_004720d0(const S* p) {
     int r = 0xffff;
-    if (g_fn_198b58c(*p, (int)&g_k0) == 0) return 1;
-    if (g_fn_198b58c(*p, (int)&g_k1) == 0) return 2;
-    if (g_fn_198b58c(*p, (int)&g_k2) == 0) return 4;
-    if (g_fn_198b58c(*p, (int)&g_k3) != 0) { int v = *p; g_fn_198b58c(v, (int)&g_k4); }
+    if (E1(Tn(p->s), "binary")) r = 1;
+    else if (E1(Tn(p->s), "text")) r = 2;
+    else if (E1(Tn(p->s), "memory")) r = 4;
+    else if (!E1(Tn(p->s), "all")) E1(Tn(p->s), "both");
     return r;
 }

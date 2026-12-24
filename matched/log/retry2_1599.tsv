@@ -1,0 +1,3 @@
+00bdb370	MATCH	132	15	/O2 /Gy /EHs-c-	improved from 53.8%: second hkMemory* and the element count in named locals; no knobs
+00be2200	MATCH	132	5	/O2 /Gy /EHsc /arch:SSE2	improved from 78.8%: static noinline callee with its caller in the file; no knobs
+00ea1360	MATCH	132	9	/O2 /Gy /arch:SSE2	improved from 89.4%: constructor body stores z, x, y of each vector; no knobs

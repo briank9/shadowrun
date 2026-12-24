@@ -1,27 +1,12 @@
-// STATUS: 12.6% (was 7.7%) hoisted `RtpcNode* head = g_RtpcList->head;` before loop; global reg and loop align nop still differ
-// Audio_FlushRtpcList: walks the RTPC list (circular, sentinel at head+4 of the global), pushes the dirty values to
-// AK::SoundEngine::SetRTPCValue, then skips over the entries with the flag at +0x15 set.
-struct RtpcItem {
-  float value;                               // +0
-  char dirty;                                // +4
-};
-
-struct RtpcNode {
-  RtpcNode* f0;                              // +0
-  RtpcNode* f4;                              // +4
-  RtpcNode* f8;                              // +8
-  int id;                                    // +0xc
-  RtpcItem* item;                            // +0x10
-  char pad_14;
-  char flag;                                 // +0x15
-};
-
-struct RtpcList {
-  char pad_0[4];
-  RtpcNode* head;                            // +4 (sentinel)
-};
-
-extern RtpcList* g_RtpcList;                 // DAT_01279038
+// STATUS: MATCH
+// DOES: [Audio] Sends every changed RTPC value of the map to the sound engine and clears its dirty flag.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// Walks the RTPC map and pushes the dirty values to AK::SoundEngine::SetRTPCValue.
+#define _SECURE_SCL 0
+#include <map>
+struct RtpcItem { float value; char dirty; };
+typedef std::map<int, RtpcItem*> RtpcMap;
+extern RtpcMap* g_RtpcList;                 // DAT_01279038
 
 namespace AK {
 struct SoundEngine {
@@ -30,39 +15,14 @@ struct SoundEngine {
 }
 
 // FUNCTION: 004de0e0
-void Audio_FlushRtpcList(char param_1) {
-  RtpcNode* p5;
-  RtpcNode* p3;
-  RtpcNode* p4;
-  RtpcNode* head = g_RtpcList->head;
-  if (param_1 != 0 && (p5 = head->f0) != head) {
-    {
-      do {
-        RtpcItem* pf = p5->item;
-        if (pf->dirty != 0) {
-          AK::SoundEngine::SetRTPCValue((const wchar_t*)p5->id, pf->value, 0xffffffff);
-          pf->dirty = 0;
-        }
-        if (p5->flag == 0) {
-          p3 = p5->f8;
-          if (p3->flag == 0) {
-            p5 = p3;
-            p3 = p3->f0;
-            while (p3->flag == 0) {
-              p5 = p3;
-              p3 = p3->f0;
-            }
-          } else {
-            p4 = p5->f4;
-            p3 = p5;
-            while (p4->flag == 0 && p3 == p4->f8) {
-              p3 = p4;
-              p4 = p4->f4;
-            }
-            p5 = p4;
-          }
-        }
-      } while (p5 != head);
+void Audio_FlushRtpcList(bool on) {
+  if (on) {
+    for (RtpcMap::iterator it = g_RtpcList->begin(); it != g_RtpcList->end(); ++it) {
+      RtpcItem* pf = it->second;
+      if (pf->dirty) {
+        AK::SoundEngine::SetRTPCValue((const wchar_t*)it->first, pf->value, 0xffffffff);
+        pf->dirty = 0;
+      }
     }
   }
 }

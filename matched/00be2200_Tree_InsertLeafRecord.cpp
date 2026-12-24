@@ -1,4 +1,4 @@
-// STATUS: 78.8% source shape identical; original takes the struct pointer in EAX (LTCG custom convention), ours from [ebp+0x10], 1-byte shift changes loop padding (jmp+lea vs lea)
+// STATUS: MATCH
 struct __declspec(align(16)) Rec { int d[0x18]; };
 struct Node { unsigned short type; char pad_2[0xe]; char data[4]; Node* child; };
 struct Tree { char pad_0[0x12]; unsigned short key; Node* root; };
@@ -8,7 +8,7 @@ void Anim_EvaluateBoneTracks(Node* n, Rec* r, Flag f, int* out);
 void FUN_00be6010(Node* n, unsigned key, Rec* r, int* out);
 
 // FUNCTION: 00be2200
-void Tree_InsertLeafRecord(Tree* t, int* out, Rec* src) {
+static __declspec(noinline) void Tree_InsertLeafRecord(Tree* t, int* out, Rec* src) {
   *out += -0x10;
   Rec r = *src;
   Node* n = t->root;
@@ -23,3 +23,5 @@ void Tree_InsertLeafRecord(Tree* t, int* out, Rec* src) {
   }
   FUN_00be6010(m, key, &r, out);
 }
+struct Use_ { Tree* t; int* o; Rec* r; };
+void Use(Use_* u, int* o) { Tree_InsertLeafRecord(u->t, o, u->r + 1); Tree_InsertLeafRecord(u->t, o, u->r); }

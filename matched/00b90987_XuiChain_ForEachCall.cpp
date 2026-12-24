@@ -1,4 +1,4 @@
-// STATUS: 99.2% copied from near-twin 00b90904, which matches
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 struct Variant {
   int type;
@@ -16,11 +16,13 @@ struct IObj {
   virtual void v2();
   virtual void v3();
   virtual int Get(int id, int a, Variant* out);
+  virtual int Set(int id, int a, Variant* out);
 };
 struct RootObj : IObj {
   int ctx;
   RootObj(int c) : ctx(c) {}
   virtual int Get(int id, int a, Variant* out);
+  virtual int Set(int id, int a, Variant* out);
 };
 struct Item {
   int pad_0;
@@ -47,7 +49,7 @@ static int __stdcall XuiChain_ForEachCall(int ctx, Chain* chain, int a, Variant*
     cur = (IObj*)v.value;
     Variant_ResetHandle(&v);
   }
-  return cur->Get(chain->items[chain->count - 1]->id, a, out);
+  return cur->Set(chain->items[chain->count - 1]->id, a, out);
 }
 
 struct Outer {

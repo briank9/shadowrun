@@ -1,13 +1,19 @@
-// STATUS: 84.8% register allocation differs (original keeps list ptr in edi, index in esi); return type bool gives the al pattern
+// STATUS: MATCH
+// NOTE: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the index and the object pointer in registers.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 namespace sr {
 struct ListLike {
     int ReleaseInactiveNodes();
     char* GetNthValidEntry(int index);
 };
 
+struct Node { char pad[0x1c]; ListLike list; ListLike* GetList() { return &list; } ListLike& L() { return list; } };
 struct srGameType {
     void** vftable;   // offset 0
     void* HandleTable_ResolveIndexed(int index);
+    int Count() { return ((int(__thiscall*)(srGameType*))(this->vftable[0xd0 / 4]))(this); }
     bool vf8F();
 };
 }
@@ -15,25 +21,9 @@ struct srGameType {
 // FUNCTION: 00752550
 bool sr::srGameType::vf8F()
 {
-    int local_4 = 0;
-    int count = ((int(__thiscall*)(srGameType*))(this->vftable[0xd0 / 4]))(this);
-    if (0 < count) {
-        do {
-            sr::ListLike* list = (sr::ListLike*)((char*)this->HandleTable_ResolveIndexed(local_4) + 0x1c);
-            int n = list->ReleaseInactiveNodes();
-            int iVar3 = 0;
-            if (0 < n) {
-                do {
-                    char* entry = list->GetNthValidEntry(iVar3);
-                    if (entry[0x239] != 0) {
-                        return true;
-                    }
-                    iVar3 = iVar3 + 1;
-                } while (iVar3 < n);
-            }
-            local_4 = local_4 + 1;
-            count = ((int(__thiscall*)(srGameType*))(this->vftable[0xd0 / 4]))(this);
-        } while (local_4 < count);
+    for (int k = 0; k < Count(); ++k) {
+        sr::Node* o = (sr::Node*)this->HandleTable_ResolveIndexed(k); sr::ListLike* list = &o->list; KEEP_USE(o)
+        int n = list->ReleaseInactiveNodes(); for (int i = 0; i < n; ++i) { KEEP_USE(i) if (list->GetNthValidEntry(i)[0x239] != 0) return true; }
     }
     return false;
 }

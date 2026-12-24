@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Val { int a, b, c, d; };
@@ -24,9 +25,5 @@ struct Obj {
 };
 int Obj::Upsert(int id, const Val& val) {
     Val* p = list.Exists(id);
-    if (p) {
-        *p = val;
-        return 1;
-    }
-    return list.Add(id, val) ? 1 : 2;
+    if (p) *p = val; else if (!list.Add(id, val)) return 2; return 1;
 }

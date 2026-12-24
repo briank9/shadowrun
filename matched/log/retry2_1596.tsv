@@ -1,0 +1,2 @@
+00b90987	MATCH	131	4	/O1 /Oy- /Gy	improved from 99.2%: last call uses the next virtual slot (+0x14); no knobs
+004720d0	MATCH	132	18	/O2 /Gy	improved from 8.2%: else-if chain with _stricmp from the DLL and one result variable; knob: Tn(p->s)

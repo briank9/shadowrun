@@ -1,0 +1,1 @@
+0069d440	MATCH	133	57	/O2 /Gy /EHsc /arch:SSE2	improved from 60.7%: knob: ((int)n & (int)Tn(n)) != 0 keeps the redundant null test
