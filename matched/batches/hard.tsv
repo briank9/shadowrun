@@ -1035,3 +1035,19 @@ hard_1033	00b2a620	Havok::Topo_CompareEdgePairs	531	Havok, 56-85%, structure and
 hard_1034	00a4f100	hkBufferedStreamWriter::vf03	166	Havok, 56-85%, structure and x87
 hard_1035	00ad3a70	Havok::Pool_InitBlockHeader	226	Havok, 56-85%, structure and x87
 hard_1036	00af72f0	Havok::hk_00af72f0	776	Havok, 56-85%, structure and x87
+hard_1037	0054d0f0	Light_ComputeFalloff	789	93-98%, middle size
+hard_1038	007254e0	Biped_AdjustInventoryWeapon	1154	93-98%, middle size
+hard_1039	00815ad0	sr::Bot_Ammo::vf3B	1206	93-98%, middle size
+hard_1040	0064f0b0	Netlib::DyconetConnection::vf18	1241	93-98%, middle size
+hard_1041	007fca00	sr::srEvent::vf58	693	93-98%, middle size
+hard_1042	008befb0	Render_BuildViewTransform	1274	93-98%, middle size
+hard_1043	008b3970	sr::CameraPath::vf01	1058	93-98%, middle size
+hard_1044	0059b960	Cache_RefreshRefFields	803	93-98%, middle size
+hard_1045	00754680	Adept::PlayerIdentifier::ctor_dtor	1129	93-98%, middle size
+hard_1046	0053f4b0	Projection_ComputeBounds	1989	93-98%, middle size
+hard_1047	005ee1e0	AIMap_EvaluateCandidates	1647	93-98%, middle size
+hard_1048	006df570	PixelStorm::Explosion::vf13	2344	93-98%, middle size
+hard_1049	006c6b60	PixelStorm::TubeComponent::vf13	941	93-98%, middle size
+hard_1050	00765180	Class_SyncEntityStates	1816	93-98%, middle size
+hard_1051	00607850	gaia::AIMap_GridPath::vf01	2139	93-98%, middle size
+hard_1052	00648620	Netlib::DyconetConnectionIndex::ctor_dtor	1978	93-98%, middle size
