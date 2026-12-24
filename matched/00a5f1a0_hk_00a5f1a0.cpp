@@ -1,11 +1,10 @@
-// STATUS: 99.7% stock loop, file-local static helper with a dummy caller; only the stack slot of the last timer stamp differs (esp+0x1c, original esp+0x10)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NOTE: the union of the hit count and the timer stamp only shares a stack slot; Caller() exists to give the helper its register arguments
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
+// NOTE: Caller() only gives the file-local helper its register arguments; it is not in the original as such.
 // DOES: [Physics] Intersects a ray with every sphere of a multi sphere shape and collects the index and fraction of each hit.
 // FUNCTION: 00a5f1a0
 #include <math.h>
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 typedef float hkReal;
 namespace hkMath {
   __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
@@ -98,22 +97,29 @@ __forceinline void transformPoints(const hkTransform& t, const hkVector4* vector
 struct hkAabb { hkVector4 m_min; hkVector4 m_max; };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b8f8;
-void ExtUse(unsigned*);
-struct hkTimerStream { int pad0; unsigned* m_cur; int pad8; unsigned* m_end; };
-static __forceinline void hkTimerEvent(const char* name, unsigned& lo) {
-  hkTimerStream* s = (hkTimerStream*)TlsGetValue(DAT_0195b8f8);
-  unsigned* cur = s->m_cur;
-  if (cur < s->m_end) {
-    cur[0] = (unsigned)name;
-    _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); cur[1] = *(volatile unsigned*)&lo;
-    s->m_cur = cur + 3;
-  }
-}
-struct hkBool {
-  char m_bool;
-  __forceinline hkBool() {}
-  __forceinline hkBool(bool b) { m_bool = (char)b; }
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
 };
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(DAT_0195b8f8); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct hkShapeRayCastInput { hkVector4 m_from; hkVector4 m_to; };
 struct hkShapeRayCastOutput {
   hkVector4 m_normal; hkReal m_hitFraction; int m_extraInfo; int pad[2]; unsigned m_shapeKeys[8]; int m_shapeKeyIndex;
@@ -121,8 +127,8 @@ struct hkShapeRayCastOutput {
 };
 static __declspec(noinline) int castRayMultiSphere(const hkShapeRayCastInput& input, const hkVector4* spheres, int numSpheres, int* hitIndices, hkReal* hitFractions)
 {
-  union { unsigned lo; int n; } u; unsigned lo1;
-  hkTimerEvent("TtrcMultiSpher", u.lo); int& numHits = u.n; numHits = 0;
+  HK_TIMER("TtrcMultiSpher")
+  int numHits = 0;
   for (int i = 0; i < numSpheres; i++)
   {
     hkVector4 to = input.m_to;
@@ -143,7 +149,7 @@ static __declspec(noinline) int castRayMultiSphere(const hkShapeRayCastInput& in
     hitIndices[numHits] = i;
     numHits++;
   }
-  hkTimerEvent("Et", lo1);
+  HK_TIMER("Et")
   return numHits;
 }
 int Caller(const hkShapeRayCastInput& in, const hkVector4* s, int n, int* h, hkReal* f) { return castRayMultiSphere(in, s, n, h, f) + castRayMultiSphere(in, s + 1, n, h + 1, f); }

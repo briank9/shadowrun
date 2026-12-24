@@ -1,43 +1,37 @@
-// STATUS: 99.7% (21.6% -> 99.7%)
+// STATUS: MATCH
 // FUNCTION: 00a680b0
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NOTE: hkConvexVerticesShape::castRay, 619/619 bytes. Left: one fld/fmul operand order (x term of the first dot3). The SITE barriers in hkTimerEvent emit no code; they only stop early merging of the "Et" blocks. Possibly VS2005 RTM code (inferred from relatives, not tested).
-#include <intrin.h>
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
+// DOES: [Physics] Casts a ray against a convex shape by clipping it with every face plane; returns the entry point, its normal and whether it hit.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 typedef float hkReal;
 typedef double hkSimdReal;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsTimer;
 
-struct hkTimerStream {
-    char pad0[4];
-    unsigned int* m_cur;
-    char pad8[4];
-    unsigned int* m_end;
-};
-
-template <int SITE> static __forceinline void hkTimerEvent(const char* name) {
-    hkTimerStream* s = (hkTimerStream*)TlsGetValue(g_tlsTimer);
-    unsigned int* cur = s->m_cur;
-    if (cur < s->m_end) {
-        *cur = (unsigned int)name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        if (SITE & 1) _ReadWriteBarrier();
-        if (SITE & 2) { _ReadWriteBarrier(); _ReadWriteBarrier(); }
-        cur[1] = t;
-        s->m_cur = cur + 3;
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
     }
-}
-
-struct hkBool {
-    char m_bool;
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool b) : m_bool(b) {}
 };
-
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsTimer); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
@@ -72,19 +66,19 @@ struct hkConvexVerticesShape {
 
 hkBool hkConvexVerticesShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& output) const
 {
-    hkTimerEvent<0>("TtrcConvexVert");
+    HK_TIMER("TtrcConvexVert")
     hkReal lambdaMin = -1.0f;
     hkReal lambdaMax = output.m_hitFraction;
     hkVector4 hitNormal;
     hitNormal.setZero4();
     for (int i = m_numPlanes - 1; i >= 0; i--) {
         const hkVector4& plane = m_planeEquations[i];
-        hkReal d0 = hkReal(input.m_from.dot3(plane) + plane(3));
-        hkReal d1 = hkReal(input.m_to.dot3(plane) + plane(3));
+        hkReal d0 = hkReal((input.m_from.x * plane.x) + (input.m_from.y * plane.y) + input.m_from.z * plane.z + plane.w);
+        hkReal d1 = hkReal((input.m_to.x * plane.x) + input.m_to.y * plane.y + input.m_to.z * plane.z + plane.w);
         if (d0 >= 0.0f) {
             // starts outside this plane
             if (d1 >= 0.0f) {
-                hkTimerEvent<0>("Et");
+                HK_TIMER("Et")
                 return false;
             }
             hkReal f = d0 / (d0 - d1);
@@ -100,17 +94,17 @@ hkBool hkConvexVerticesShape::castRay(const hkShapeRayCastInput& input, hkShapeR
             }
         }
         if (lambdaMax < lambdaMin) {
-            hkTimerEvent<1>("Et");
+            HK_TIMER("Et")
             return false;
         }
     }
     if (lambdaMin < 0.0f) {
-        hkTimerEvent<2>("Et");
+        HK_TIMER("Et")
         return false;
     }
     output.m_normal = hitNormal;
     output.m_hitFraction = lambdaMin;
     output.m_shapeKeys[output.m_shapeKeyIndex] = 0xffffffff;
-    hkTimerEvent<0>("Et");
+    HK_TIMER("Et")
     return true;
 }

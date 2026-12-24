@@ -1,35 +1,34 @@
-// STATUS: 98.9% second loop hkBool hit at [esp+0x12] instead of sharing [esp+0x13] with the first loop
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+// DOES: [Physics] Casts a ray against all children of a shape collection (optionally filtered) and stores the key of the last child hit.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
 struct TimerCommand {
-    const char* name;
-    unsigned time;
-    int pad;
-    __forceinline void setTime() { unsigned lo; _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&lo; }
-};
-struct MonitorStream {
-    int pad0;
-    char* cur;
-    int pad8;
-    char* end;
-    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
-};
-__forceinline void TimerBegin(const char* n) {
-    MonitorStream& s = MonitorStream::getInstance();
-    TimerCommand* h = (TimerCommand*)s.cur;
-    if (h < (TimerCommand*)s.end) {
-        h->name = n;
-        h->setTime();
-        s.cur = (char*)(h + 1);
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
     }
-}
-
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 typedef unsigned hkShapeKey;
-struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
 struct hkShape;
 struct hkShapeContainer;
 struct hkMotion;
@@ -85,7 +84,7 @@ struct MeshShape : hkShape {
 // FUNCTION: 00a6dda0
 hkBool MeshShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& results) const
 {
-    TimerBegin("TtrcShpCollect");
+    HK_TIMER("TtrcShpCollect")
     const hkShape* self = this;
     hkShapeKey bestKey = (hkShapeKey)-1;
     ShapeBuffer shapeBuffer;
@@ -107,7 +106,6 @@ hkBool MeshShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput
     }
     results.changeLevel(-1);
     if (bestKey != (hkShapeKey)-1) results.setKey(bestKey);
-    TimerBegin("Et");
-    hkBool r; r.m_bool = bestKey != (hkShapeKey)-1;
-    return r;
+    HK_TIMER("Et")
+    return bestKey != (hkShapeKey)-1;
 }

@@ -1,53 +1,35 @@
-// STATUS: 99.6% point-51 timer stamps (address-taken union {stamp, loop ptr}); only the "lt" stamp slot differs (ours shares u at 0x18, original shares the i/tolerance spill slot 0x1c)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest points between a given body and all bodies near it: bounding box query first, then the exact test for each candidate.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 // LthkWorld::getClosestPoints (Havok hkpWorld::getClosestPoints variant): broadphase AABB query into an
 // hkInplaceArray<pair,128>, then for every hit run the dispatcher's getClosestPoints function.
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;         // 0x195b8f8
 extern unsigned long g_tlsThreadMemory;          // 0x195b754
-void ExtUse(unsigned*);
-
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
 struct TimerCommand {
-    const char* name;
-    unsigned time;
-    __forceinline void setTime(unsigned& lo) { _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = lo; }
-};
-struct TimerBeginListCommand : TimerCommand {
-    int pad;
-    const char* firstSplit;
-};
-struct TimerSplitCommand : TimerCommand {
-    int pad;
-};
-struct MonitorStream {
-    int pad0;
-    char* cur;
-    int pad8;
-    char* end;
-    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
-};
-__forceinline void TimerBeginList(const char* n, const char* s, unsigned& lo) {
-    MonitorStream& m = MonitorStream::getInstance();
-    TimerBeginListCommand* h = (TimerBeginListCommand*)m.cur;
-    if (h < (TimerBeginListCommand*)m.end) {
-        h->name = n;
-        h->firstSplit = s;
-        h->setTime(lo);
-        m.cur = (char*)(h + 1);
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
     }
-}
-__forceinline void TimerCmd(const char* n, unsigned& lo) {
-    MonitorStream& m = MonitorStream::getInstance();
-    TimerSplitCommand* h = (TimerSplitCommand*)m.cur;
-    if (h < (TimerSplitCommand*)m.end) {
-        h->name = n;
-        h->setTime(lo);
-        m.cur = (char*)(h + 1);
-    }
-}
-
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct hkThreadMemory {
     void deallocateChunk(void* p, int nbytes, int cls);   // 0xa49ce0
     static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_tlsThreadMemory); }
@@ -102,7 +84,6 @@ struct hkpBroadPhase {
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void va(); virtual void vb();
     virtual void querySingleAabb(const hkAabb& aabb, hkInplaceArray<hkpBroadPhaseHandlePair, 128>& hits) const; // 0x30
 };
-struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
 struct hkpCollidableCollidableFilter {
     virtual void v0();
     virtual hkBool isCollisionEnabled(const hkpCollidable& a, const hkpCollidable& b) const;   // 0x4
@@ -140,9 +121,7 @@ struct LthkWorld {
 // FUNCTION: 00aa94f0
 void LthkWorld::getClosestPoints(const hkpCollidable* collA, const hkpCollisionInput& input, hkpCdPointCollector& collector)
 {
-    // stamp shares its slot with the loop pointer as in the original; the dead call marks it address-taken
-    union { unsigned lo; hkpTypedBroadPhaseHandle* const* bp; hkpBroadPhaseHandlePair* pp; } u; if (0) ExtUse(&u.lo);
-    TimerBeginList("LthkWorld::getClosestPoints", "Stbroadphase", u.lo);
+    HK_TIMER_BEGIN_LIST("LthkWorld::getClosestPoints", "Stbroadphase")
     hkAabb aabb;
     {
         float tolerance = input.m_tolerance - m_margin->m_value * 0.5;
@@ -153,11 +132,10 @@ void LthkWorld::getClosestPoints(const hkpCollidable* collA, const hkpCollisionI
     hkpBroadPhaseHandlePair* pair = hits.m_data;
     int typeA = collA->getShape()->getType();
 
-    TimerCmd("Stnarrowphase", u.lo);
+    HK_TIMER("Stnarrowphase")
     int i = hits.getSize() - 1;
-    if (i >= 0) u.bp = &pair->m_b;
-    for (; i >= 0; u.bp += 2, i--) {
-        const hkpTypedBroadPhaseHandle* tp = *u.bp;
+    for (; i >= 0; pair++, i--) {
+        const hkpTypedBroadPhaseHandle* tp = pair->m_b;
         const hkpCollidable* collB = (const hkpCollidable*)tp->getOwner();
         if (collA == collB) continue;
         if (!m_collisionFilter->isCollisionEnabled(*collA, *collB)) continue;
@@ -167,6 +145,6 @@ void LthkWorld::getClosestPoints(const hkpCollidable* collA, const hkpCollisionI
         GetClosestPointsFunc f = input.m_dispatcher->getGetClosestPointsFunc(typeA, typeB);
         f(*collA, *collB, input, collector);
     }
-    TimerCmd("lt", u.lo);
+    HK_TIMER("lt")
 }
 

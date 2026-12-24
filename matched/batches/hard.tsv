@@ -558,3 +558,19 @@ hard_556	00a8a840	Havok::hk_00a8a840	494	old __rdtsc timer: use the marked Havok
 hard_557	00a5f480	hkMultiSphereShape::vf03	324	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
 hard_558	00aa4fa0	Havok_FUN_00aa4fa0	148	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
 hard_559	00a79b40	Havok::hk_00a79b40	819	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_560	00ae2a90	Havok_FUN_00ae2a90	911	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_561	00aba6c0	Havok_FUN_00aba6c0	795	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_562	00ab6400	Havok::Math_BuildBasisFromVector	534	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_563	00aaf130	Havok::Physics_BuildContactBasis	1147	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_564	00ae2040	Havok_FUN_00ae2040	725	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_565	00be3b60	Havok::Constraint_WriteAngleRow	1158	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_566	00be2600	Havok::hk_00be2600	856	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_567	00bde6a0	Havok::hk_00bde6a0	783	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_568	00be0c60	Havok::Constraint_ComputeJacobianFrame	826	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_569	00be3070	Havok::Constraint_ComputeFrames	884	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_570	00c0bd10	Havok::Physics_SolveContactPair	1281	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_571	00b061f0	Havok::Tri_ComputeNormalAndSign	702	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_572	00b0c840	Havok::FUN_00b0c840	1118	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_573	00b3f500	Havok::Math_SlerpQuaternion	570	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_574	00b2b8c0	Havok::Collision_EdgeDistance	983	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons
+hard_575	00b2c3e0	Havok::Calc_ContactFrameBasis	956	99%+, x87 operand order: see RTM LEFTOVERS and BOX COLLISION lessons

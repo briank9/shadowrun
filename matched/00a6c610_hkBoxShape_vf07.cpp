@@ -1,43 +1,34 @@
-// STATUS: 99.4% Only the timer stamp slots differ (first stamp should share exit's slot, exit stamps the side slot).
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+// DOES: [Physics] Casts a ray against a box shape (grown by its radius); returns the entry point, the normal of the face hit and whether it hit.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
 struct TimerCommand {
-    const char* name;
-    unsigned time;
-    int pad;
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
 };
-struct MonitorStream {
-    int pad0;
-    char* cur;
-    int pad8;
-    char* end;
-    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
 };
-
-// The extra compiler barrier keeps the in-loop miss timer separate from the early exit.
-#define TIMER_MARK(label, ticks, fence) do {                              \
-    MonitorStream& stream = MonitorStream::getInstance();                 \
-    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
-    if (cmd < (TimerCommand*)stream.end) {                                \
-        cmd->name = (label);                                              \
-        _ReadWriteBarrier();                                              \
-        (ticks) = (unsigned)__rdtsc();                                    \
-        if (fence) _ReadWriteBarrier();                                   \
-        cmd->time = (ticks);                                              \
-        stream.cur = (char*)(cmd + 1);                                    \
-    }                                                                     \
-} while (0)
-
-struct hkBool {
-    char value;
-    hkBool(bool b) : value(b) {}
-};
-
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct __declspec(align(16)) hkVector4 {
     float data[4];
 
@@ -67,7 +58,7 @@ struct __declspec(align(16)) hkVector4 {
 };
 
 extern const hkVector4 g_one;            // 00fcdbf0
-extern const volatile hkVector4 g_negX;  // 00fcdc00
+extern const hkVector4 g_negX;  // 00fcdc00
 
 struct RayInput {
     float coordinates[8]; // from.xyzw followed by to.xyzw
@@ -90,13 +81,12 @@ struct hkBoxShape {
 
 // FUNCTION: 00a6c610
 hkBool hkBoxShape::castRay(const RayInput& ray, RayOutput& out) const {
-    volatile unsigned stamp;
-    TIMER_MARK("TtrcBox", stamp, false);
+    HK_TIMER("TtrcBox")
 
     struct { hkVector4 lo, hi; } box;
     int fromHi, fromLo, toHi, toLo;
     box.hi.setAll(getRadius());
-    box.hi.setAdd4(box.hi, halfExtents);
+    box.hi.setAdd4(halfExtents, box.hi);
     box.lo.setNeg4(box.hi);
 
     fromHi = box.hi.lessEqual(ray.coordinates) & 14;
@@ -106,7 +96,7 @@ hkBool hkBoxShape::castRay(const RayInput& ray, RayOutput& out) const {
 
     // A common outside plane excludes the segment. An inside origin has no entry.
     if ((fromHi & toHi) || (fromLo & toLo) || !(fromHi | fromLo)) {
-        TIMER_MARK("Et", stamp, false);
+        HK_TIMER("Et")
         return false;
     }
 
@@ -137,7 +127,7 @@ hkBool hkBoxShape::castRay(const RayInput& ray, RayOutput& out) const {
                     exit = fraction;
                 }
                 if (exit < enter) {
-                    TIMER_MARK("Et", stamp, true);
+                    HK_TIMER("Et")
                     return false;
                 }
             }
@@ -150,6 +140,6 @@ hkBool hkBoxShape::castRay(const RayInput& ray, RayOutput& out) const {
     out.normal = box.hi;
     out.hitFraction = enter;
     out.shapeKeys[out.level] = 0xffffffff;
-    TIMER_MARK("Et", stamp, false);
+    HK_TIMER("Et")
     return true;
 }

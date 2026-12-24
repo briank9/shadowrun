@@ -1,43 +1,44 @@
-// STATUS: 99.3% (all code and slots right; one product of the vertex transform, m10*v0, has its operands loaded the other way round)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+// DOES: [Physics] Sphere against triangle: finds the closest point and adds, updates or removes the one contact point of the pair.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerBuf {
-  int pad0; TimerEntry* cur; int pad8; TimerEntry* end;
-  static __forceinline TimerBuf& getInstance() { return *(TimerBuf*)TlsGetValue(g_timerTlsIdx); }
-  __forceinline TimerEntry* getCurrent() const { return cur; }
-  __forceinline TimerEntry* getEnd() const { return end; }
-  __forceinline void setCurrent(TimerEntry* e) { cur = e; }
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
 };
-void ExtUse(unsigned int*); // never called: only marks the timer stamp as address-taken
-static __forceinline void timerPush(const char* name, unsigned int& lo) {
-  TimerBuf& tb = TimerBuf::getInstance();
-  TimerEntry* e = tb.getCurrent();
-  if (e < tb.getEnd()) {
-    e->name = name;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    tb.setCurrent(e + 1);
-  }
-}
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_timerTlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;
 __declspec(align(16)) struct hkVector4 {
   hkReal x, y, z, w;
-  __forceinline hkVector4() {}
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline void _setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
   inline hkReal& operator()(int i) { return (&x)[i]; }
   inline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
   __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
-  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v, hkReal& v1);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
   __forceinline void _setMul4xyz1(const hkTransform& t, const hkVector4& v);
 };
 struct hkMatrix3 {
@@ -85,8 +86,8 @@ __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
   t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
   t(3) = 0;
 }
-__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v, hkReal& v1) {
-  hkReal v0 = v(0); v1 = v(1); hkReal v2 = v(2);
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
   hkVector4& d = *this;
   d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
   d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
@@ -101,13 +102,13 @@ __forceinline void hkVector4::_setMul4xyz1(const hkTransform& t, const hkVector4
   d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
   d(3) = t(3,0)*v0 + t(3,1)*v1 + t(3,2)*v2 + t(3,3);
 }
-__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut, hkReal& v1)
+__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
 {
   hkTransform unaliased = t;
   int i = numVectors - 1;
   do
   {
-    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i], v1);
+    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
   } while (--i >= 0);
 }
 struct hkVector4Util {
@@ -133,6 +134,7 @@ struct hkSphereTriangleAgent {
   int m_pad4;
   hkContactMgr* m_contactMgr;
   hkContactPointId m_contactPointId;
+  hkContactMgr* getContactMgr() { return m_contactMgr; }
   PointTriangleCache m_triangleCache; // 0x10
   void getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdPointCollector& collector);
   void processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkProcessCollisionOutput& result);
@@ -149,21 +151,20 @@ struct hkContactMgr {
   virtual void v3();
   virtual void removeContactPoint(hkContactPointId id, hkConstraintOwner* owner);
 };
-static __forceinline int getClosestPoint(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, const PointTriangleCache& cache, hkContactPoint& cpoint, hkReal& v1)
+static __forceinline int getClosestPoint(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, const PointTriangleCache& cache, hkContactPoint& cpoint)
 {
   const hkSphereShape* sphereA = static_cast<const hkSphereShape*>(bodyA.getShape());
   const hkTriangleShape* triB = static_cast<const hkTriangleShape*>(bodyB.getShape());
   const hkVector4& posA = bodyA.getPosition();
 
   hkVector4 triVertices[3];
-  transformPoints(bodyB.getTransform(), triB->getVertices(), 3, triVertices, v1);
+  transformPoints(bodyB.getTransform(), triB->getVertices(), 3, triVertices);
   hkCollideTriangleUtil::ClosestPointTriangleResult result;
   hkCollideTriangleUtilClosestPoint(posA, triVertices, cache, result);
   hkReal sumRadii = sphereA->getRadius() + triB->getRadius();
   hkReal limit = sumRadii + input.getTolerance();
   if (result.distance < limit) {
-    hkReal dist = triB->getRadius() - result.distance;
-    cpoint.getPosition()._setAddMul4(posA, result.hitDirection, dist);
+    cpoint.getPosition()._setAddMul4(posA, result.hitDirection, triB->getRadius() - result.distance);
     cpoint.setNormal(result.hitDirection);
     cpoint.setDistance(result.distance - sumRadii);
     return 1;
@@ -174,12 +175,11 @@ static __forceinline int getClosestPoint(const hkCdBody& bodyA, const hkCdBody& 
 // FUNCTION: 00a7ebe0
 void hkSphereTriangleAgent::processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkProcessCollisionOutput& result)
 {
-  union { unsigned int stamp; hkReal v1; } u; if (0) ExtUse(&u.stamp);
-  timerPush("TtSphereTri", u.stamp);
+  HK_TIMER("TtSphereTri")
   hkProcessCdPoint& cpoint = *result.m_firstFreeContactPoint;
-  if (getClosestPoint(bodyA, bodyB, input, m_triangleCache, cpoint.m_contact, u.v1)) {
+  if (getClosestPoint(bodyA, bodyB, input, m_triangleCache, cpoint.m_contact)) {
     if (m_contactPointId == 0xffff) {
-      m_contactPointId = m_contactMgr->addContactPoint(bodyA, bodyB, input, result, 0, cpoint.m_contact);
+      m_contactPointId = getContactMgr()->addContactPoint(bodyA, bodyB, input, result, 0, cpoint.m_contact);
     }
     if (m_contactPointId != 0xffff) {
       cpoint.setId(m_contactPointId);
@@ -189,5 +189,5 @@ void hkSphereTriangleAgent::processCollision(const hkCdBody& bodyA, const hkCdBo
     m_contactMgr->removeContactPoint(m_contactPointId, result.m_constraintOwner);
     m_contactPointId = 0xffff;
   }
-  timerPush("Et", u.stamp);
+  HK_TIMER("Et")
 }

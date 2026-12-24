@@ -3876,3 +3876,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Several stack slots in the wrong order at once -> look for a forced local struct and split it into separate locals; reworking single temporaries did not help (007066b0).
 - `lea edx,[base+4*i]; mov esi,[edx]` where ours folds it -> the inlined lookup result in its own local, then `if (found) x = found;`. Zero stores from `bl` instead of immediate 0 -> declare the array before the bool that owns `bl` (007066b0).
 - OPEN, matched/scratch/hard_near_f/notes.md: 0055f3c0 add order, 00933210 gear cost loaded early, 006851c0 (4 wrong rows but 1 byte too long: 006851c0.cpp there), 006c1570 position of the import load.
+
+## LESSONS: TIMER CONVERSION, FIRST TWELVE (Dec 23; 00af4c80, 00aa96d0, 00aa94f0, 00a6dda0, 00a5f1a0, 00a94ff0, 00a680b0, 00a5d630, 00a6c610, 00a7ebe0 -> all 100%, SP1)
+- The marked asm timer alone solved five of twelve near-misses, and was the first step in five more. Converter: matched/scratch/hard_timer1/conv.py.
+- `fld [b.y]; fmul [a.y]` first in a dot product -> `(x) + (y) + z`. Two dot products that differ in one function -> write each one out (00a680b0, 00a5d630). Parentheses around the first product of a sum: `(f0*a*b) + f1*c*d` (00a94ff0).
+- Timer stamps in separate slots and end blocks that do not merge -> a needless `volatile` on an extern constant (00a6c610).
+- x87 order wrong in a loop far from any edit -> a getter on a member used elsewhere, `getContactMgr()->...`, before trying filler (00a7ebe0).
+- About 100 bytes longer under RTM with `fstp qword` spills -> remove the empty `hkVector4() {}` constructor (00a7ebe0, 00a7e430).
+- OPEN, matched/scratch/hard_timer1/notes.md: 00a7c540 99.8% (order of popping unused x87 values), 00a7e430 stamp slot weight.
