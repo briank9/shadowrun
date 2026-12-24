@@ -1,0 +1,1 @@
+0054bab0	96.1	1200	5	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: Mul store orders (6) x SetQuat store orders (3) = 20 variants, best is current (row-major 50%, r3-first 20%); commuted products of m00/m10 (63) canonicalized to same code, parenthesized sums worse (93%); declaration order of m/rot/out/q (12) identical; same 7 differ
