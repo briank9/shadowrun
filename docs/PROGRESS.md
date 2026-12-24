@@ -64,11 +64,11 @@ Recent pace: **39 functions/hour** (at this pace the remaining 1,749 would take 
 
 ## Who is working on what
 
-_As of 2026-12-24 06:57 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-24 06:58 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| Bryman360 | 124: retry2_1632, retry2_1656, retry2_1669, retry2_1672, retry2_1673, retry2_1696, retry2_1728, retry2_1732, retry2_1733, retry2_1734, retry2_1735, retry2_1736 ... | 1,208 |
+| Bryman360 | 100: retry2_1632, retry2_1656, retry2_1669, retry2_1672, retry2_1673, retry2_1696, retry2_1728, retry2_1732, retry2_1733, retry2_1734, retry2_1735, retry2_1736 ... | 1,232 |
 | Steve | 5: hard_218, hard_224, hard_241, hard_264, hard_268 | 201 |
 | briank9 | 78: hard_288, hard_413, hard_429, hard_450, hard_515, hard_643, hard_645, hard_700, hard_701, hard_702, hard_703, hard_704 ... | 0 |
 | BumJamas2 | 10: hard_195, hard_262, hard_358, hard_362, hard_363, hard_376, hard_378, hard_402, hard_430, hard_438 | 31 |
