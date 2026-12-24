@@ -1,4 +1,4 @@
-// STATUS: 93.7% - one xmm register pair, one je against jle, and the last key comparison (key131) loads the empty key first.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Objects] Picks one of a biped's weighted variants at random and applies its key pairs and node offsets to the model.
 #include <new>
@@ -37,13 +37,15 @@ template<class T> struct Handle {
     }
 };
 
-struct Pair {
+struct VariantKey;
+extern const VariantKey g_empty;
+struct VariantKey {
     int a, b;
-    Pair();
-    void Set(const Pair& o) { a = o.a; b = o.b; }
-    __forceinline bool operator!=(const Pair& other) const { return a != other.a || b != other.b; }
+    VariantKey();
+    void Set(const VariantKey& o) { a = o.a; b = o.b; }
+    bool IsNull() const volatile { return a == g_empty.a && b == g_empty.b; }
+    __forceinline bool operator!=(const VariantKey& other) const { return a != other.a || b != other.b; }
 };
-extern const Pair g_empty;
 
 template<class T> struct Array {
     T* data;
@@ -53,7 +55,7 @@ template<class T> struct Array {
     __forceinline void Resize(const int& n) { ResizeKeep(n, n); }
     __forceinline void ResizeKeep(int n, int keep) {
         if (n == capacity) return;
-        if (n > 0) {
+        if (0 < n) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
                 int c = keep < capacity ? keep : capacity;
@@ -83,16 +85,16 @@ struct Node {
     Mat3x4 transform;
     void SetTransform(const Mat3x4&);
 };
-struct PairList { int count, reserved; Pair* pairs; int capacity; int* ids; int limit; };
+struct PairList { int count, reserved; VariantKey* pairs; int capacity; int* ids; int limit; };
 struct Variant {
     unsigned reserved, id;
     int pad[2];
-    Pair key;
+    VariantKey key;
     PairList pairs;
     Vec3 offsets[2];
 };
 struct WeightedVariant { float weight; Handle<Variant> variant; };
-struct WeightedPair { float weight; int pad; Pair key; };
+struct WeightedPair { float weight; int pad; VariantKey key; };
 template<class T> struct Choices {
     T* data;
     int count;
@@ -109,13 +111,14 @@ template<class T> struct Choices {
 
 struct Definition {
     char pad[0x778];
-    Pair key131, key132;
+    VariantKey key131, key132;
     char pad788[0x86c - 0x788];
     Choices<WeightedVariant> variants;
     Choices<WeightedPair>* groups;
     int groupCount;
     char pad87c[0x974 - 0x87c];
     int firstNode, secondNode;
+    int NumGroups() const { return groupCount; } Choices<WeightedPair>& Group(int i) const { return groups[i]; }
 };
 struct Type { bool IsAncestorOf(Type*); };
 extern Type* g_modelType;
@@ -160,10 +163,10 @@ struct Model {
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void SetPairs(const Array<Pair>&);
-    void Cache_SetPairReleaseOld(const Pair&);
+    virtual void SetPairs(const Array<VariantKey>&);
+    void Cache_SetPairReleaseOld(const VariantKey&);
     void CopyFrom(const PairList&);
-    void List_AddPairUnique(int, const Pair&);
+    void List_AddPairUnique(int, const VariantKey&);
 };
 
 struct Biped {
@@ -203,26 +206,28 @@ void Biped::SelectVariant(int) {
                     Node* n = nodes[def->secondNode];
                     Mat3x4 t;
                     t = n->transform;
-                    t.translation += v->offsets[1];
+                    t.translation.x += v->offsets[1].x;
+                    t.translation.y += v->offsets[1].y;
+                    t.translation.z += v->offsets[1].z;
                     n->SetTransform(t);
                 }
             }
         }
-        Array<Pair> pairs(def->groupCount);
+        Array<VariantKey> pairs(def->NumGroups());
         int used = 0;
-        for (int i = 0; i < def->groupCount; i++) {
+        for (int i = 0; i < def->NumGroups(); i++) {
             Choices<WeightedPair>& group = def->groups[i];
             int index = group.Pick();
             if (index >= 0) {
-                Pair key = group[index].key;
+                VariantKey key = group[index].key;
                 if (key != g_empty) pairs.data[used++].Set(key);
             }
         }
-        if (used != 0) {
-            pairs.Resize(used);
+        if (used > 0) {
+            pairs.ResizeKeep(used, used);
             m->SetPairs(pairs);
         }
-        if (def->key132 != g_empty) m->List_AddPairUnique(0x132, def->key132);
-        if (def->key131 != g_empty) m->List_AddPairUnique(0x131, def->key131);
+        if (!def->key132.IsNull()) m->List_AddPairUnique(0x132, def->key132);
+        if (!def->key131.IsNull()) m->List_AddPairUnique(0x131, def->key131);
     }
 }

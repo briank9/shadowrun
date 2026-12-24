@@ -1,11 +1,8 @@
-// STATUS: 92.3% knobs (pin type/a, volatile c/vis params, J_ on Copy arg, fa and f6c reads); c-str/b-str in ebp/edi swapped, scratch rotation in printf args, alloc vcall and tail
+// STATUS: MATCH
 // DOES: [Network] Creates the party PhaseChangeMessage from a phase, a sender address, a session name, a visibility and a flag, and writes the same values to the party log when that log is enabled.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
   char pad_0[9];
-  char f9;
-  char fa;
-  char fb;
+  char f9, fa, fb;
   char pad_c[0x60];
   int f6c;
 };
@@ -16,8 +13,7 @@ struct LogSlot {
   int pad_8;
   LogSlot(int level, const char* name);
   bool Enabled() const {
-    LogObj* o = obj;
-    return (o->f9 != 0 || J_(o->fa) != 0 || o->fb != 0) && level >= J_(*(volatile int*)&o->f6c);
+    LogObj* o = obj; if (o->f9 != 0 || o->fa != 0 || o->fb != 0) { int t = o->f6c; if (level >= t) return true; } return false;
   }
 };
 
@@ -28,6 +24,7 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); };
 extern IAlloc* g_alloc;
+inline IAlloc* Al() { return g_alloc; }
 
 struct A10 { short s[5]; };
 struct A18 { short s[9]; };
@@ -35,6 +32,7 @@ struct A18 { short s[9]; };
 struct Named {
   virtual void Build();
   char s[0x40];
+  const char* Str5() { if (s[0]) return s; else { Build(); return s; } }
   const char* Str() { if (s[0] == 0) Build(); return s; }
 };
 
@@ -46,7 +44,7 @@ struct Addr : Named {
 struct Sub { void Copy(Named* s); };
 
 struct Msg { };
-struct D : Msg {
+struct PhaseChangeMsg : Msg {
   char p0[0xd0];
   int type;              // +0xd0
   char p1[0x250 - 0xd4];
@@ -61,16 +59,20 @@ struct D : Msg {
   int idx;               // +0x36c
   bool e;                // +0x370
   char p4[7];
-  D();
-  static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x38)); }
+  PhaseChangeMsg();
+  void SetTail(int i, bool f) { idx = i; e = f; }
+  static void* operator new(unsigned sz) { return Al()->Alloc(sz, Tag(0x38)); }
   static void operator delete(void*, Tag);
 };
 
 extern const char* g_phaseNames[];
 extern const char* g_visNames[];
+inline const char* PhaseName(int i) { return g_phaseNames[i]; }
+inline const char* BoolName(const bool& b) { return b ? "true" : "false"; }
+inline const char* VisName(int i) { return g_visNames[i]; }
 
 // FUNCTION: 00692da0
-Msg* PhaseChange_CreateAndLog(int phase, Addr* b, Named* volatile c, int* volatile vis, bool e)
+Msg* PhaseChange_CreateAndLog(int phase, Addr* b, Named* c, int* vis, bool e)
 {
   {
     static LogSlot* s_p;
@@ -86,19 +88,12 @@ Msg* PhaseChange_CreateAndLog(int phase, Addr* b, Named* volatile c, int* volati
       CritSection_ReleaseRef();
     }
     if (p->Enabled()) {
-      const char* es = e ? "true" : "false";
-      const char* vs = g_visNames[*vis];
-      Log_PrintFormatted(p, "PhaseChangeMessage(%s, %s, %s, %s, %s)", g_phaseNames[phase], b->Str(), c->Str(), vs, es);
+      Log_PrintFormatted(p, "PhaseChangeMessage(%s, %s, %s, %s, %s)", PhaseName(phase), b->Str(), c->Str5(), VisName(*vis), BoolName(e));
     }
   }
-  D* d = new D;
-  { int& q = d->type; q = 1; }
-  d->phase = phase;
-  d->flag = false;
-  { A10& q = d->a; q = b->a; }
-  d->b = b->b;
-  d->sub.Copy(J_(c));
-  d->idx = *vis;
-  d->e = e;
+  PhaseChangeMsg* d0 = new PhaseChangeMsg; PhaseChangeMsg*& d = d0;
+  d->type = 1; d->phase = phase; d->flag = false;
+  d->a = b->a; d->b = b->b;
+  d->sub.Copy(c); d->SetTail(*vis, e);
   return d;
 }
