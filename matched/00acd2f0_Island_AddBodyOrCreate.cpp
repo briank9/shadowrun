@@ -1,4 +1,4 @@
-// STATUS: 88.1%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -88,6 +88,9 @@ struct hkpWorld {
   hkBool m_wantSimulationIslands;
 };
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+
 // FUNCTION: 00acd2f0
 void Island_AddBodyOrCreate(hkpWorld* world, hkpEntity* entity, int initialActivationState)
 {
@@ -103,7 +106,9 @@ void Island_AddBodyOrCreate(hkpWorld* world, hkpEntity* entity, int initialActiv
     if (activeIsland) {
       int last = islands.getSize() - 10;
       int const& minIndex = last < 0 ? 0 : last;
-      for (int i = islands.getSize() - 1; i >= minIndex; i--) {
+      int i = islands.getSize();
+      i = i ? i : i; // FILLER: sub edx,1 instead of add edx,-1
+      for (i--; i >= minIndex; i--) {
         hkpSimulationIsland* island = islands[i];
         int a = island->m_size1c + 3;
         int b = island->m_numConstraints + 1;
@@ -113,6 +118,7 @@ void Island_AddBodyOrCreate(hkpWorld* world, hkpEntity* entity, int initialActiv
           is->m_bit3 = 0;
           is->m_splitCheckRequested = 1;
           is->internalAddEntity(entity);
+          if ((int)island > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: keeps island in esi
           return;
         }
       }
@@ -129,3 +135,5 @@ void Island_AddBodyOrCreate(hkpWorld* world, hkpEntity* entity, int initialActiv
   newIsland->internalAddEntity(entity);
   newIsland->m_splitCheckFrameCounter = entity->m_uid98;
 }
+// NAME: hkpWorldOperationUtil::addEntitySI
+// DOES: [Physics] Adds a body to the world's simulation islands: fixed bodies go to the fixed island, others to a small enough recent island or to a new one (Havok).

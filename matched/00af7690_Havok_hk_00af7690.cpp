@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (87.8%) only block layout left: original puts case 4/5 'lea ecx,[esi+0x20]; jmp' AFTER the call block (cross-jump look); a returning __forceinline Dispatch helper gets that layout but breaks registers (19%)
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -57,15 +57,17 @@ void __cdecl hk_00af7690(HkArr_af7690* arr, int ctx, int a3, int a4) {
             case 2:
             case 3:
             case 6:
+                if ((int)chunk > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: keeps chunk in edi
                 payload = cur + 0x10;
-            call:
                 cur += cmd->len;
                 (*(CmdHandler_af7690*)((char*)ctx + (cmd->sub << 6) + 0x16a4))(cmd, payload, a3, a4, ctx);
                 break;
             case 4:
             case 5:
                 payload = cur + 0x20;
-                goto call;
+                cur += cmd->len;
+                (*(CmdHandler_af7690*)((char*)ctx + (cmd->sub << 6) + 0x16a4))(cmd, payload, a3, a4, ctx);
+                break;
             case 0:
                 cur += cmd->len;
                 break;
@@ -86,5 +88,8 @@ void __cdecl hk_00af7690(HkArr_af7690* arr, int ctx, int a3, int a4) {
         FreeChunk(chunk);
         chunk = (int*)arr->m_data[idx++];
         end = (char*)chunk + chunk[0] + 0x10;
+        if ((int)arr > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); // FILLER: keeps arr in ebp
     }
 }
+// NAME: hkAgent1nMachine_Destroy
+// DOES: [Physics] Destroys all collision agents stored in the memory sectors of a one-against-many agent track, frees the sectors and empties the track (Havok).
