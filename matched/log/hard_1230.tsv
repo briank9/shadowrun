@@ -1,0 +1,1 @@
+00b1cd70	39.3	837	279	/O2 /Gy /GS- /EHs-c-	unchanged; a natural asm timer version is structurally right but scores 28: left register choice of world, event and this. Before: 39.3. Seconds estimated, compiles counted
