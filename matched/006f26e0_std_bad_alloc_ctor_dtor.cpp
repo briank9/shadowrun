@@ -1,6 +1,6 @@
-// STATUS: 71.8% compiler-made operator= of the 0x280-byte record; 6 of 517 rows differ (fld/fstp against movq at +0x88, one loop alignment, one operand order)
-// DOES: [Network] Copies the data of one dedicated server; the stored text of its address is cleared.
-// NAME: sr::DedicatedServerInfo::operator=
+// STATUS: 99.9% compiler-made operator= of the 0x280-byte record, no filler; left: one address in the loop of the third array, [ebx+edx] against [edx+ebx]
+// DOES: [Network] Copies one session record: address, names, strings, key/value lists and tables; the cached address text is cleared.
+// NAME: ConsoleSessionRecord::operator=
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct AllocDesc { void* heap; };
@@ -58,29 +58,26 @@ template<class T, class Alloc = const AllocDesc> struct Array {
     }
 };
 #pragma pack(push, 1)
-// The original copies the first 8 bytes with movq; as a double they go through fld/fstp, but every other register
-// and stack slot then agrees. The true member type is not known.
-struct SessionEndpoint {
-    double host;
-    unsigned short port;
-    SessionEndpoint& operator=(const SessionEndpoint& o) { host = o.host; port = o.port; return *this; }
+// The two network addresses behind the text. Their own struct with its own operator= gives the original frame and
+// registers in the array loops below.
+struct SessionEndpoints {
+    struct Local { unsigned char bytes[10]; } local;
+    struct Remote { unsigned char bytes[18]; } remote;
+    SessionEndpoints& operator=(const SessionEndpoints& o) { local = o.local; remote = o.remote; return *this; }
 };
-struct NetAddress { unsigned char bytes[18]; };
-#pragma pack(pop)
 struct SessionAddress {
     virtual void Format();
     char text[64];
-    SessionEndpoint endpoint;
-    NetAddress address;
+    SessionEndpoints endpoints;
     __forceinline SessionAddress& operator=(const SessionAddress& o) {
         text[0] = 0;
-        endpoint = o.endpoint;
-        address = o.address;
+        endpoints = o.endpoints;
         return *this;
     }
 };
-struct Block24 { __int64 words[3]; };
+#pragma pack(pop)
 struct RecordId { int words[8]; };
+struct Block24 { __int64 words[3]; };
 struct ConsoleSessionRecord {
     int a, b;
     unsigned __int64 key;

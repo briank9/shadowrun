@@ -1,0 +1,1 @@
+009e50b0	86.4	1200	398	/O2 /Gy /arch:SSE (1310)	improved from 49.0%: products kept in a small array t[3] (evaluated before the store), which spills gain 4 as in the original; left: register of the running sum

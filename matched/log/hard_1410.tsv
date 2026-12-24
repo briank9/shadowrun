@@ -1,0 +1,1 @@
+009acd10	57.1	400	383	/O2 /Gy (1310)	unchanged: separate position variable after the loops, its types, shared random value and a list getter do not turn the ebx/ebp/edi rotation (24-30% with the natural weight call)

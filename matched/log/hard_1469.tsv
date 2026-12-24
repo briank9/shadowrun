@@ -1,0 +1,1 @@
+006f26e0	99.9	1500	477	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 71.8%: the two addresses (10 and 18 bytes) sit in their own struct with its own operator=, no filler; left: one address in the third array loop, [ebx+edx] against [edx+ebx]. Seconds estimated, count includes the 77 earlier variants

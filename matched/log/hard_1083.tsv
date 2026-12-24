@@ -1,0 +1,1 @@
+009d30e0	100.0	900	196	/O2 /Gy (1310)	MATCH: improved from 21.9%: config copied by an inline getter into its own local; the decoder descriptor is a second local in the inner block and shares the stack slot

@@ -1,0 +1,1 @@
+00999680	100.0	2400	246	/O2 /Gy (1310)	MATCH: improved from 54.5%: loop driven by an end flag (keeps the test at the top and the six results apart), load request passed by value as one struct, loop after the header block instead of inside it

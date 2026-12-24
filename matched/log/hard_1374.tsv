@@ -1,0 +1,1 @@
+00659e80	99.3	600	180	/O2 /Gy /EHsc /arch:SSE2	unchanged: volatile/static log pointer, restrict/noalias on GetInfo, pair as a class or 64-bit value, set through inline functions; left: q.a goes through ecx, original edx. Seconds estimated
