@@ -1,0 +1,1 @@
+0087b8a0	80.1	380	351	/O2 /Gy /EHsc /arch:SSE2	open: with the real list remove visible the second loop is right; still one extra read of the key per loop (retry2_1199_0087b8a0d.cpp), scores lower

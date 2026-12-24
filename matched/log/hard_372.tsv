@@ -1,0 +1,1 @@
+004d82f0	94.3	427	136	/O2 /Gy /EHsc /arch:SSE2 /MD	open: dst/dst id swapped (edi/ebx). Order, getters, Min, index helper, extra uses of dst and flags all give the same code

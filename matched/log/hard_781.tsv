@@ -1,0 +1,1 @@
+00866d50	84.8	353	236	/O2 /Gy /EHsc /arch:SSE2 /MD	open: same problem as 0087b8a0; best has all registers right and one extra reload of the key (retry2_1199_00866d50a.cpp), scores lower

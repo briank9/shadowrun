@@ -1,0 +1,1 @@
+007c5cc0	95.6	406	144	/O2 /Gy /EHsc /arch:SSE2	open: Resize before Add is the right order; left is one mov edx,edi (copy of the list vtable), scores lower

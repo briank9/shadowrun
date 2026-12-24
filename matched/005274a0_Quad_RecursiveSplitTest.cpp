@@ -1,4 +1,4 @@
-// STATUS: 95.2% Both 599 bytes. MSVC hoists the last row load before the split loop and swaps al and cl in the tail recursion
+// STATUS: MATCH
 // DOES: [Map] Splits a rectangle of map cells in half again and again, following only the halves that a shape's five points touch, and reports each single cell reached.
 typedef unsigned char Byte;
 extern const float g_zero;
@@ -41,14 +41,14 @@ void CellBlock::SplitTest(Query* query, int flags, const Vec3* points,
 
     Plane plane;
     Byte r0[2], c0[2], r1[2], c1[2];
-    c0[0] = col0;
-    r0[0] = row0;
     if (height >= width) {
         Byte middle = row0 + height / 2;
         plane.x = 0.0f;
         plane.y = 0.0f;
         plane.z = -1.0f;
         plane.d = zScale * middle + zOffset;
+        c0[0] = col0;
+        r0[0] = row0;
         r1[0] = middle;
         c1[0] = col1;
         r0[1] = middle;
@@ -61,6 +61,8 @@ void CellBlock::SplitTest(Query* query, int flags, const Vec3* points,
         plane.y = 0.0f;
         plane.z = 0.0f;
         plane.d = xScale * middle + xOffset;
+        c0[0] = col0;
+        r0[0] = row0;
         r1[0] = row1;
         c1[0] = middle;
         r0[1] = row0;
@@ -69,7 +71,7 @@ void CellBlock::SplitTest(Query* query, int flags, const Vec3* points,
         c1[1] = col1;
     }
 
-    int first = !plane.Positive(points[0]);
+    int first = plane.Positive(points[0]) ? 0 : 1;
     SplitTest(query, flags, points, r0[first], c0[first], r1[first], c1[first]);
     bool want = first != 0;
     for (int i = 1; i < 5; ++i) {
