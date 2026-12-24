@@ -4,6 +4,39 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2606: retry2 1216 and 1585-1665 (13 batches): 30 matches, 1 improved
+
+- The use-count knob `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` needs `#pragma intrinsic(_ReadWriteBarrier)` at /O1. Without it the barrier becomes a real call (+5 bytes), so older /O1 "did not flip" results are worth retrying (00b9547f).
+- Swapped registers for a pointer and an index: put that knob on the pointer inside both branches, not before them (00a65100).
+- `/fp:fast` stops a float local from being spilled with fstp/fld. With it, a volatile read or a barrier can fix the fld/fadd or fld/mov order (00a68bd0, 00b64ca0).
+- A long unrolled byte compare ending in `d > 0 ? 1 : -1` is just the memcmp intrinsic (00a4e120).
+- cl 13.10: with an enum result type, compare the second result with the variable (`!= res`), giving `cmp eax,edi` (00994780). Separate `f /= a; f *= b;` statements for x87 order (009d6e00). `_mm_load_ps1(&param)` gives `lea` + `movss` (009e31e0).
+- If arguments come out in the wrong registers around a call, check whether the callee and caller are member functions; ecx is then taken (00b5d460).
+- A byte-swap temporary in the wrong parameter slot: bind the parameter to a const reference and use it after building the temporary (00a61570).
+- Read the real constant first: 1.0f gives fld1, so `fld [mem]` is another value. `push ecx; mov eax,esp; mov byte [eax],1` is hkBool by value with a user-written copy constructor (00a70540, 00ab9030).
+
+## PR 2605: retry2 1620-1637 (13 batches): 28 matches, 2 improved
+
+- Priority knob for register-only differences: `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` on the variable whose register is wrong, tried after each line and with 1, 2 or 4 copies. It fixed 007d9550, 00adec80 and 00940f80; in 00940f80 the declaration order also had to change.
+- Wwise list removal (cl 13.10): an iterator {item, previous} with a two-argument constructor (or both fields assigned directly) and `it = Erase(it)`. A begin function that fills a local and returns it costs an extra copy.
+- Read the flags first: `mov [esp+x],0` before the first call in a function returning a class means /EHsc; Wwise `cmov` without SSE2 code means /arch:SSE; x87 code in Havok means no /arch; a wrong /Oy- alone cost 009bc970 40 points.
+- Hidden return pointer: if the "out" pointer is the first argument and is only reloaded for the last store, try a small class with a constructor returned by value (`return R(true)`), as in 00c1f1d0.
+- A dword loop followed by four byte steps and `or eax,-1` is the memcmp intrinsic. Write the call, not the loop (00636b90).
+- When a member is loaded into eax for every call argument, read it through an inline getter. A plain member read rotates ecx and edx (0045eb00).
+- Lock helpers (cl 13.10): unlocking on each path plus a separate `Find` with `while (n && n->key != key)` keeps the second null test. AutoLock with one exit does not (009bb670).
+- Late `add eax,1`: pass the plain value and add inside the callee (`g = n + 1`), not in the argument (00939030).
+
+## PR 2604: retry2 1657-1674 (13 batches): 21 matches
+
+- `/fp:strict`: when x87 code stores a quotient to memory and reloads it, try this flag. It took the first plain source of 00a409d0 from 9.3% to 100%, where `/Op`, `/fp:precise` and RTM all stayed at 9.3%.
+- Swapped eax/edx with a late-loaded "out" pointer: the function returns a small class with a constructor by value (0060e250, 005c2130).
+- Swapped esi/edi/ebx: `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` on the variable that should win fixed 00b6c970 and 0058bb00 at once. In 00b84c52 it needed a copy of the pointer.
+- Store on the wrong side of a late `pop ebx`: one `_ReadWriteBarrier()` straight after the store fixes it (006ee230, 004b99f0). The same barrier after `int off = flag == 0;` keeps `xor eax,eax; cmp; sete al` wide (0042eaf0).
+- Havok constructors: the stock member order, `bool x : 2` bit fields in the initialiser list and inline member constructors matched 00ad1840 on the first try.
+- `push ecx; mov eax,esp; mov byte [eax],0`: a one-byte class (hkBool) passed by value.
+- Swapped registers under /O1: try the declaration order first; moving the length after the two pointers was enough for 00b9cb29.
+- Wwise list erase: an iterator struct {item, prev} and an inline Destroy with a bool helper for the pool test (0099bec0).
+
 ## PR 2603: retry2 2269,2271,2292,2546,2657: 4 matches, 1 improved
 
 - All scalar slots off by 4 with a hole beside an 8-byte id: make the id one `unsigned __int64`. That 8-aligns it, and the 64-bit compare still gives the two 32-bit compares (00616ea0).
