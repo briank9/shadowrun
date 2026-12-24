@@ -1,4 +1,4 @@
-// STATUS: 11.7% hkVehicleFrictionApplyVehicleFriction (Havok 4.5) fully translated, same structure/branches/calls; x87 CSE + constant hoisting differ from the first loop on (orig keeps pos/dir loads in st(i), SP1 reloads; maybe RTM)
+// STATUS: 14.5% hkVehicleFrictionApplyVehicleFriction (Havok 4.5) fully translated; frame 0x2e4 against 0x2b4, three vector slots too many; closest structure (81% of the instructions right apart from slots) is matched/scratch/h3_c1f810_structure.cpp
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(fabs)
@@ -38,10 +38,19 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2)
     {
-        const hkReal nx = v1.y * v2.z - v1.z * v2.y;
-        const hkReal ny = v1.z * v2.x - v1.x * v2.z;
-        const hkReal nz = v1.x * v2.y - v1.y * v2.x;
-        this->set(nx, ny, nz, 0.0f);
+        const double bz = v2.z, ay = v1.y, by = v2.y, az = v1.z;
+        x = hkReal(ay * bz - az * by);
+        y = hkReal(az * v2.x - v1.x * bz);
+        z = hkReal(v1.x * by - ay * v2.x);
+        w = 0.0f;
+    }
+    __forceinline void setCrossB(const hkVector4& v1, const hkVector4& v2)
+    {
+        const double ay = v1.y, bz = v2.z, az = v1.z, by = v2.y;
+        x = hkReal(ay * bz - az * by);
+        y = hkReal(az * v2.x - v1.x * bz);
+        z = hkReal(v1.x * by - ay * v2.x);
+        w = 0.0f;
     }
     __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
     __forceinline hkReal horizontalAdd3() const { return x + y + z; }
@@ -54,9 +63,9 @@ struct hkMatrix3 {
 
 __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v)
 {
-    hkReal v0 = v.x;
-    hkReal v1 = v.y;
-    hkReal v2 = v.z;
+    const double v1 = v.y;
+    const double v0 = v.x;
+    const double v2 = v.z;
     x = r.m_col0.x * v0 + r.m_col1.x * v1 + r.m_col2.x * v2;
     y = r.m_col0.y * v0 + r.m_col1.y * v1 + r.m_col2.y * v2;
     z = r.m_col0.z * v0 + r.m_col1.z * v1 + r.m_col2.z * v2;
@@ -149,18 +158,40 @@ struct hk1Lin2AngJacobian {
     hkVector4 m_linear0;
     hkVector4 m_angular[2];
 
-    __forceinline void setup(const hkVector4& pos, const hkVector4& dir, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b)
+    __forceinline void setup(const hkVector4& pos, const double px, const hkVector4& dir, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b)
     {
-        m_linear0 = dir;
-        hkVector4 r0; r0.setSub4(pos, a.m_pos);
-        hkVector4 r1; r1.setSub4(pos, b.m_pos);
+        hkVector4 r0; hkVector4 r1;
+        r0.x = hkReal(px - a.m_pos.x);
+        const double py = pos.y; r0.y = hkReal(py - a.m_pos.y);
+        const double pz = pos.z; r0.z = hkReal(pz - a.m_pos.z);
+        r1.x = hkReal(px - b.m_pos.x); r1.y = hkReal(py - b.m_pos.y); r1.z = hkReal(pz - b.m_pos.z);
         {
             hkVector4 c; c.setCross(r0, dir);
             if (a.m_matrixIsIdentity) m_angular[0] = c;
             else m_angular[0]._setMul3(a.m_coreFromWorldMatrix, c);
         }
         {
-            hkVector4 c; c.setCross(dir, r1);
+            hkVector4 c; c.setCrossB(dir, r1);
+            if (b.m_matrixIsIdentity) m_angular[1] = c;
+            else m_angular[1]._setMul3(b.m_coreFromWorldMatrix, c);
+        }
+    }
+
+    __forceinline void setupB(const hkVector4& pos, const double px, const hkVector4& dir, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b)
+    {
+        m_linear0 = dir;
+        hkVector4 r0; hkVector4 r1;
+        r0.x = (hkReal)px - a.m_pos.x;
+        const double py = pos.y; r0.y = hkReal(py - a.m_pos.y);
+        const double pz = pos.z; r0.z = hkReal(pz - a.m_pos.z);
+        r1.x = (hkReal)px - b.m_pos.x; r1.y = hkReal(py - b.m_pos.y); r1.z = hkReal(pz - b.m_pos.z);
+        {
+            hkVector4 c; c.setCross(r0, dir);
+            if (a.m_matrixIsIdentity) m_angular[0] = c;
+            else m_angular[0]._setMul3(a.m_coreFromWorldMatrix, c);
+        }
+        {
+            hkVector4 c; c.setCrossB(dir, r1);
             if (b.m_matrixIsIdentity) m_angular[1] = c;
             else m_angular[1]._setMul3(b.m_coreFromWorldMatrix, c);
         }
@@ -168,8 +199,9 @@ struct hk1Lin2AngJacobian {
 
     __forceinline hkReal getDiag(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const
     {
-        hkVector4 d0; d0.setMul3(m_angular[0], m_angular[0]);
-        hkVector4 d1; d1.setMul3(m_angular[1], m_angular[1]);
+        const hkVector4& a0 = m_angular[0]; const hkVector4& a1 = m_angular[1];
+        hkVector4 d0; d0.setMul3(a0, a0);
+        hkVector4 d1; d1.setMul3(a1, a1);
         d0.mul3(a.m_invMasses);
         d1.mul3(b.m_invMasses);
         d0.setAdd3(d1, d0);
@@ -193,10 +225,11 @@ struct hk1Lin2AngJacobian {
         hkVector4 lin; lin.setMul3(m_linear0, o.m_linear0);
         hkVector4 angA; angA.setMul3(m_angular[0], o.m_angular[0]);
         hkVector4 angB; angB.setMul3(o.m_angular[1], m_angular[1]);
-        hkSimdReal mA = bA.m_invMasses.w;
-        hkSimdReal mB = bB.m_invMasses.w;
-        hkVector4 tA; tA.setMul3(mA, lin);
-        hkVector4 tB; tB.setMul3(mB, lin);
+        const hkReal mA_ = bA.m_invMasses.w, mB_ = bB.m_invMasses.w; const double mA = mA_;
+        const double lx = lin.x, ly = lin.y, lz = lin.z;
+        hkVector4 tA; tA.x = hkReal(lx * mA); tA.y = hkReal(ly * mA); tA.z = hkReal(lz * mA);
+        const double mB = mB_;
+        hkVector4 tB; tB.x = hkReal(lx * mB); tB.y = hkReal(ly * mB); tB.z = hkReal(lz * mB);
         angA.mul3(bA.m_invMasses);
         angB.mul3(bB.m_invMasses);
         tA.setAdd3(tB, tA);
@@ -220,8 +253,8 @@ struct hk1Lin2AngJacobian {
     {
         hkVector4 ia; ia.setMul(A.m_invMasses, t);
         hkVector4 ib; ib.setMul(B.m_invMasses, t);
-        hkVector4 da; da.setMul(m_linear0, ia.w);
-        hkVector4 db; db.setMul(m_linear0, ib.w);
+        hkVector4 da; da.setMul4(ia.w, m_linear0);
+        hkVector4 db; db.setMul4(ib.w, m_linear0);
         A.m_linearVel.add3(da);
         B.m_linearVel.sub3(db);
         ia.mul3(m_angular[0]);
@@ -313,16 +346,18 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
             AxisStatus& st = status.m_axis[i];
             const hkpVelocityAccumulator& ground = *axle.m_groundObject;
 
-            w.m_fwd.setup(axle.m_contactPointWs, axle.m_forwardDirWs, chassis, ground);
+            const hkVector4& pos = axle.m_contactPointWs;
+            w.m_fwd.m_linear0 = axle.m_forwardDirWs;
+            const double px = pos.x;
+            w.m_fwd.setup(pos, px, axle.m_forwardDirWs, chassis, ground);
             {
                 hkReal diag = w.m_fwd.getDiag(chassis, ground) + HK_REAL_EPSILON;
                 w.m_fwd.m_angular[1].w = diag;
                 w.m_fwd.m_angular[0].w = 1.0f / diag;
-                hkReal m = descr.m_axleDescr[i].m_wheelSurfaceInertiaInv + diag;
-                w.m_fwdMass = m;
-                w.m_fwdInvMass = 1.0f / m;
+                w.m_fwdMass = descr.m_axleDescr[i].m_wheelSurfaceInertiaInv + diag;
+                w.m_fwdInvMass = 1.0f / w.m_fwdMass;
             }
-            w.m_side.setup(axle.m_contactPointWs, axle.m_constraintNormalWs, chassis, ground);
+            w.m_side.setupB(pos, px, axle.m_constraintNormalWs, chassis, ground);
             {
                 hkReal diag = w.m_side.getDiag(chassis, ground) + HK_REAL_EPSILON;
                 w.m_side.m_angular[1].w = diag;
