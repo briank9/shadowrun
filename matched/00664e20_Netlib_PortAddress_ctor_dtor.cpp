@@ -1,4 +1,4 @@
-// STATUS: 90.6% only the name byte store of Assign is scheduled after push esi; mov ecx,edi (original: before push 0)
+// STATUS: MATCH
 // DOES: [Network] Fills in the address a message is sent to and puts it into the send queue.
 // NAME: Netlib::Sprocket::Send
 // Class shapes from the matched sibling 006650c0 (Sprocket::OnReceive).
@@ -10,7 +10,7 @@ struct PortAddress : NameBuf {
     virtual void Format();
     EpVal value;
     PortAddress(Port pp, Ip a) { value.port = pp.v; value.ip = a; }
-    void Assign(const PortAddress& a) { name[0] = 0; value.port = a.value.port; value.ip.lo = a.value.ip.lo; value.ip.hi = a.value.ip.hi; }
+    void Assign(const PortAddress& a) { { char& q = name[0]; q = 0; } { unsigned& q10 = value.port; q10 = a.value.port; } value.ip.lo = a.value.ip.lo; value.ip.hi = a.value.ip.hi; }
     PortAddress() {}
 };
 struct Table { void CopyEntry64(PortAddress* address, char* name); };
