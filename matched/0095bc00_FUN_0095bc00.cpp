@@ -1,5 +1,6 @@
-// STATUS: 21.3% full body, not a match (19001 vs 18967 bytes, frame 7C4h vs 7D4h); positional score.
-// Differs: SSE2 register roles/spills in the quaternion setMul (original spills b(1),b(2),b(3) and reloads b(3)), stack slot order (vertA/vertB, mats), 16 bytes of frame, second bone-flag loop regs.
+// STATUS: 26.7% full body, not a match (18969 vs 18967 bytes, frame 7C4h vs 7D4h); positional score.
+// Differs: SSE2 register roles/spills in setRotatedDir (orig keeps ret.x unrounded, dot3 starts with y) and quat setMul; second bone-flag loop is 1 insn short (orig: mov ecx,edx / lea ecx,[eax+edx]); bone chunks 1/4 are 18 bytes long; 16 bytes of frame.
+// DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 // NOT NATURAL SOURCE: Resolve uses _ReadWriteBarrier() and borrows worldFromModel's storage for the handle entry, only to force the
 // store/reload of the original. With a plain local entry and no barrier the score is 8.09% (75.3% of instructions line up).
 extern "C" double __cdecl fabs(double);
@@ -30,29 +31,38 @@ struct __declspec(align(16)) AMat34 : Mat34 {
   __forceinline AMat34& operator=(const Mat34& o) { Mat34::operator=(o); return *this; }
 };
 
+struct hkSimdReal { hkReal m; __forceinline operator hkReal() const { return m; } };
 struct __declspec(align(16)) hkVector4 {
-  hkReal v[4];
-  __forceinline hkReal& operator()(int i) { return v[i]; }
-  __forceinline const hkReal& operator()(int i) const { return v[i]; }
-  __forceinline hkVector4& operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; v[3] = o.v[3]; return *this; }
-  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3); }
-  __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
-  __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setAdd4(const hkVector4& v0, const hkVector4& v1) { x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+  __forceinline void setBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-    v[0] = v1(1) * v2(2) - v1(2) * v2(1); v[1] = v1(2) * v2(0) - v1(0) * v2(2); v[2] = v1(0) * v2(1) - v1(1) * v2(0); v[3] = 0.0f;
+    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+    set(nx, ny, nz, 0.0f);
   }
+  __forceinline hkSimdReal getSimdAt(int i) const { hkSimdReal r; r.m = (&x)[i]; return r; }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
 struct hkQuaternion {
   hkVector4 m_vec;
   __forceinline const hkVector4& getImag() const { return m_vec; }
-  __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
-    const hkReal br = b.m_vec(3); 
-    hkVector4 r; r.setCross(a.m_vec, b.m_vec);
-    r.addMul4(a.m_vec(3), b.m_vec); r.addMul4(br, a.m_vec);
-    r(3) = a.m_vec(3) * br - a.m_vec.dot3(b.m_vec);
-    m_vec = r;
+  __forceinline hkReal getReal() const { return m_vec(3); }
+  __forceinline void setMul(const hkQuaternion& q0, const hkQuaternion& q1) {
+    hkVector4 vec; vec.setCross(q0.getImag(), q1.getImag());
+    vec.addMul4(q0.m_vec.getSimdAt(3), q1.getImag()); vec.addMul4(q1.m_vec.getSimdAt(3), q0.getImag());
+    hkReal real = q0.getReal() * q1.getReal() - hkReal(q0.m_vec.dot3(q1.m_vec));
+    m_vec = vec; m_vec(3) = real;
   }
 };
 struct hkQsTransform {
@@ -63,8 +73,8 @@ struct hkQsTransform {
     m_translation = o.m_translation; m_rotation.m_vec = o.m_rotation.m_vec; m_scale = o.m_scale; return *this;
   }
   __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b) {
-    hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, b.m_translation);
-    m_translation.setAdd4(rotated, a.m_translation);
+    const hkVector4& bt = b.m_translation; hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, bt);
+    m_translation.setAdd4(a.m_translation, rotated);
     m_rotation.setMul(a.m_rotation, b.m_rotation);
     m_scale.setMul4(a.m_scale, b.m_scale);
   }
@@ -78,14 +88,14 @@ extern const hkVector4 hkQuadRealMinusHalf;       // 0xfeafd0
 
 __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
-  hkVector4 h = hkQuadRealMinusHalf;
-  const hkReal q = quat.m_vec(3);
-  hkVector4& m = h; for (int i = 0; i < 4; i++) m(i) += q * q;
-  hkVector4 ret; ret.setMul4(m, direction);
-  const hkReal dd = quat.m_vec.dot3(direction);
-  ret.addMul4(dd, quat.m_vec);
-  { hkVector4 c; c.setCross(quat.m_vec, direction);
-  ret.addMul4(quat.m_vec(3), c); }
+  hkVector4 minusHalf = hkQuadRealMinusHalf;
+  hkVector4 qreal; qreal.setBroadcast(quat.m_vec, 3);
+  hkVector4 q2minus1; q2minus1.setAddMul4(minusHalf, qreal, qreal);
+  hkVector4 ret; ret.setMul4(direction, q2minus1);
+  hkReal imagDotDir = quat.getImag().dot3(direction);
+  ret.addMul4(imagDotDir, quat.getImag());
+  hkVector4 imagCrossDir; imagCrossDir.setCross(quat.getImag(), direction);
+  ret.addMul4(imagCrossDir, qreal);
   setAdd4(ret, ret);
 }
 
