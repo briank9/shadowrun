@@ -1,0 +1,3 @@
+00bf05d0	MATCH	226	402	/O2 /Gy	improved from 11.5%: logic corrected by following the x87 stack; static function with register argument, reached through Use(); no knobs
+00557d40	MATCH	227	5	/O2 /Gy	improved from 95.6%: early-exit tail kept separate; knob: _ReadWriteBarrier() after the last store (no instruction)
+00562f10	MATCH	227	26	/O2 /Gy /EHsc /arch:SSE2	improved from 74.4%: knob: do/while loop that runs once (k2 always false) for the loop alignment mov edi,edi

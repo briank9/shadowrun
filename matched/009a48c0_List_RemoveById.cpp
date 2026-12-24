@@ -1,6 +1,7 @@
-// FUNCTION: 009a48c0
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
 // COMPILER: 1310
+// FLAGS: /O2 /Gy
+// FUNCTION: 009a48c0
 
 struct CRITICAL_SECTION {
     void* DebugInfo;
@@ -21,7 +22,15 @@ struct Node {
     unsigned long m_id;
 };
 
+struct Iter { Node* p; Node* prev; };
 struct InnerList {
+    __forceinline Node* First() { return m_pFirst; }
+    __forceinline Iter Begin() { Iter i; i.p = m_pFirst; i.prev = 0; return i; }
+    __forceinline void RemoveItem(Node* n, Node* prev) {
+        if (n == m_pFirst) m_pFirst = n->m_pNext; else prev->m_pNext = n->m_pNext;
+        if (n == m_pLast) m_pLast = prev;
+        n->m_pNext = m_pFree; m_pFree = n; --m_uCount;
+    }
     Node* m_pFirst;
     Node* m_pLast;
     Node* m_pFree;
@@ -42,57 +51,13 @@ struct Container {
     unsigned char pad150[0x3c];
     CRITICAL_SECTION m_cs;
 
+    __forceinline OuterNode* First() { return m_pOuterFirst; }
     void List_RemoveById(unsigned long id);
 };
 
 void Container::List_RemoveById(unsigned long id) {
     EnterCriticalSection(&m_cs);
-    Node* pCurr = m_list.m_pFirst;
-    Node* pPrev = 0;
-    while (pCurr) {
-        if (pCurr->m_id == id) {
-            if (pCurr == m_list.m_pFirst) {
-                m_list.m_pFirst = pCurr->m_pNext;
-            } else {
-                pPrev->m_pNext = pCurr->m_pNext;
-            }
-            if (pCurr == m_list.m_pLast) {
-                m_list.m_pLast = pPrev;
-            }
-            pCurr->m_pNext = m_list.m_pFree;
-            m_list.m_pFree = pCurr;
-            --m_list.m_uCount;
-            LeaveCriticalSection(&m_cs);
-            return;
-        }
-        pPrev = pCurr;
-        pCurr = pCurr->m_pNext;
-    }
-
-    OuterNode* pOuter = m_pOuterFirst;
-    while (pOuter) {
-        Node* pNode = pOuter->m_list.m_pFirst;
-        Node* pNodePrev = 0;
-        while (pNode) {
-            if (pNode->m_id == id) {
-                if (pNode == pOuter->m_list.m_pFirst) {
-                    pOuter->m_list.m_pFirst = pNode->m_pNext;
-                } else {
-                    pNodePrev->m_pNext = pNode->m_pNext;
-                }
-                if (pNode == pOuter->m_list.m_pLast) {
-                    pOuter->m_list.m_pLast = pNodePrev;
-                }
-                pNode->m_pNext = pOuter->m_list.m_pFree;
-                pOuter->m_list.m_pFree = pNode;
-                --pOuter->m_list.m_uCount;
-                LeaveCriticalSection(&m_cs);
-                return;
-            }
-            pNodePrev = pNode;
-            pNode = pNode->m_pNext;
-        }
-        pOuter = pOuter->m_pNext;
-    }
+    Iter i0 = m_list.Begin(); while (i0.p) { if (i0.p->m_id == id) { m_list.RemoveItem(i0.p, i0.prev); LeaveCriticalSection(&m_cs); return; } i0.prev = i0.p; i0.p = i0.p->m_pNext; }
+    OuterNode* o = m_pOuterFirst; while (o) { Iter it = o->m_list.Begin(); while (it.p) { if (it.p->m_id == id) { o->m_list.RemoveItem(it.p, it.prev); LeaveCriticalSection(&m_cs); return; } it.prev = it.p; it.p = it.p->m_pNext; } o = o->m_pNext; }
     LeaveCriticalSection(&m_cs);
 }

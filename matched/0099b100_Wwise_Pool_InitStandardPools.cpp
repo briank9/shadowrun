@@ -1,13 +1,13 @@
-// STATUS: 32.4%
+// STATUS: 97.7% result of the sound engine call kept in esi, original edi
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0099b100
 
 extern int g_poolA;
 extern int g_poolB;
-extern volatile int g_glob0;
-extern volatile int g_glob1;
-extern volatile int g_glob2;
+extern float g_glob0;
+extern float g_glob1;
+extern float g_glob2;
 
 struct Pool1 { int Init(int a, int b, int c); };
 struct Pool2 { int Init(int a, int b, int c); };
@@ -18,41 +18,20 @@ extern Pool2 g_p2;
 extern Pool3 g_p3;
 
 struct Rec9 { int v[9]; };
-struct Obj { void SetNine(Rec9* r, int flag); };
-struct RegMgr { Obj* FindOrCreate(int a, int b); };
+
+struct Obj { void SetB(Rec9* r, bool f); void SetC(Rec9* r, unsigned char f); void SetP(Rec9* r, void* p); void SetF(void* r, float f); void SetNineP(Rec9& r, int flag = 0); void SetNine(Rec9* r, int flag); };
+struct RegMgr { Obj* FB(int a, bool b); Obj* FP(void* a, int b); Obj* FU(unsigned short a, unsigned char b); Obj* FindOrCreate(int a, int b); };
 extern RegMgr* g_reg;
 
 extern int Audio_InitSoundEngine(int p1);
 
 int Pool_InitStandardPools(int p1) {
-    int res = g_p1.Init(0x10, -1, g_poolA);
-    if (res == 1) {
-        g_glob0 = 0;
-        g_glob1 = 0;
-        g_glob2 = 0;
-        res = g_p2.Init(0x40, -1, g_poolB);
-        if (res == 1) {
-            res = g_p3.Init(0x40, -1, g_poolB);
-            if (res == 1) {
-                res = Audio_InitSoundEngine(p1);
-                if (res == 1) {
+    int res = g_p1.Init(0x10, -1, g_poolA); if (res != 1) return res; g_glob0 = 0; g_glob1 = 0; g_glob2 = 0; res = g_p2.Init(0x40, -1, g_poolB); if (res != 1) return res; res = g_p3.Init(0x40, -1, g_poolB); if (res != 1) return res; int r2 = Audio_InitSoundEngine(p1); res = r2; if (r2 == 1) {
                     Obj* o = g_reg->FindOrCreate(0, 0);
                     if (o) {
-                        Rec9 r;
-                        r.v[1] = 0;
-                        r.v[2] = 0;
-                        r.v[3] = 0;
-                        r.v[4] = 0;
-                        r.v[5] = 0;
-                        r.v[6] = 0;
-                        r.v[7] = 0;
-                        r.v[8] = 0;
-                        r.v[0] = 0;
-                        o->SetNine(&r, 0);
+                        Rec9 r = { 0 };
+                        o->SetB(&r, false);
                     }
-                }
-            }
-        }
     }
     return res;
 }

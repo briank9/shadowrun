@@ -1,0 +1,2 @@
+00b11eb0	MATCH	219	0	/O2 /Gy	unchanged: already MATCH
+00641d70	97.3%	220	98	/O2 /Gy /EHsc /arch:SSE2	improved from 87.3%: only ebx/ebp swapped for the two key addresses

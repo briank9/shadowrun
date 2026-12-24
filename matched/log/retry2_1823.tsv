@@ -1,0 +1,2 @@
+009a48c0	MATCH	236	29	cl 13.10 /O2 /Gy	improved from 29.7%: small iterator struct {node, prev} for the first loops; no knobs
+00a68c10	93.2%	236	128	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT	improved from 91.5%: 8 flipped fld/fadd operands left; RTM compiler gives the same

@@ -1,27 +1,43 @@
-// FUNCTION: 0x00b1ad20
-// STATUS: PARTIAL
+// STATUS: MATCH
+// DOES: [Physics] Recomputes the transform of every flagged body from its rotation and centre of mass.
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// FUNCTION: 0x00b1ad20
+#include <iso646.h>
+struct hkTransform;
 struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;
+    __forceinline void rot(const hkTransform& t, const hkVec4& v);
+    __forceinline void rot2(const hkTransform& t, const hkVec4& v);
+    __forceinline void rot3(const hkTransform& t, const hkVec4& v);
+    __forceinline void sub(const hkVec4& a, const hkVec4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
 };
-
 struct hkTransform {
-    hkVec4 c0; // +0x00
-    hkVec4 c1; // +0x10
-    hkVec4 c2; // +0x20
-    hkVec4 t;  // +0x30
+    hkVec4 c0, c1, c2, t;
     void setRotationFromQuat(const hkVec4& q); // 0xb42520
 };
-
-struct hkBody {
-    char m_pad[0xb0];
-    hkTransform m_xf; // +0xb0
-    hkVec4 m_v0;      // +0xf0
-    hkVec4 m_v1;      // +0x100
-    hkVec4 m_v2;      // +0x110
-    hkVec4 m_q;       // +0x120
-    hkVec4 m_local;   // +0x130
-};
+__forceinline void hkVec4::rot(const hkTransform& t, const hkVec4& v) {
+    float v0 = v.x, v1 = v.y, v2 = v.z;
+    x = t.c0.x * v0 + t.c1.x * v1 + t.c2.x * v2;
+    y = t.c0.y * v0 + t.c1.y * v1 + t.c2.y * v2;
+    z = t.c0.z * v0 + t.c1.z * v1 + t.c2.z * v2;
+    w = 0.0f;
+}
+__forceinline void hkVec4::rot2(const hkTransform& t, const hkVec4& v) {
+    float v0 = v.x, v1 = v.y, v2 = v.z;
+    float r0 = t.c0.x * v0 + t.c1.x * v1 + t.c2.x * v2;
+    float r1 = t.c0.y * v0 + t.c1.y * v1 + t.c2.y * v2;
+    float r2 = t.c0.z * v0 + t.c1.z * v1 + t.c2.z * v2;
+    x = r0; y = r1; z = r2; w = 0.0f;
+}
+__forceinline void hkVec4::rot3(const hkTransform& t, const hkVec4& v) {
+    float v0 = v.x, v1 = v.y, v2 = v.z;
+    x = t.c1.x * v1 + t.c0.x * v0 + t.c2.x * v2;
+    y = t.c1.y * v1 + t.c0.y * v0 + t.c2.y * v2;
+    z = t.c1.z * v1 + t.c0.z * v0 + t.c2.z * v2;
+    w = 0.0f;
+}
+struct Motion { hkTransform xf; hkVec4 m_v0, m_v1, m_v2, m_q, m_local; __forceinline void setRot(const hkVec4& q) { xf.setRotationFromQuat(q); } };
+struct hkBody { char m_pad[0xb0]; Motion m_motion; };
 
 struct hkBodyList {
     char m_pad[0x4c];
@@ -35,21 +51,10 @@ struct hkCharArray {
 
 void __cdecl hk_00b1ad20(hkBodyList* list, hkCharArray* flags) {
     for (int i = 0; i < list->m_numBodies; ++i) {
-        char f = flags->m_data[i];
-        if (f == 1 || f == 2) {
-            hkBody* b = list->m_bodies[i];
-            hkTransform* xf = &b->m_xf;
-            xf->setRotationFromQuat(b->m_q);
-            float lx = b->m_local.x;
-            float ly = b->m_local.y;
-            float lz = b->m_local.z;
-            float rx = xf->c1.x * ly + xf->c0.x * lx + xf->c2.x * lz;
-            float ry = xf->c1.y * ly + xf->c0.y * lx + xf->c2.y * lz;
-            float rz = xf->c1.z * ly + xf->c0.z * lx + xf->c2.z * lz;
-            xf->t.x = b->m_v1.x - rx;
-            xf->t.y = b->m_v1.y - ry;
-            xf->t.z = b->m_v1.z - rz;
-            xf->t.w = b->m_v1.w - 0.0f;
+        char f = flags->m_data[i]; if (f == 1 or f == 2) {
+            Motion* m = &list->m_bodies[i]->m_motion;
+            m->setRot(m->m_q);
+            hkVec4 r; r.rot(m->xf, m->m_local); m->xf.t.sub(m->m_v1, r);
         }
     }
 }
