@@ -1,4 +1,4 @@
-// STATUS: 29.2% rewritten in float style; left: xmm register numbering of the six coefficients at the join (orig b0,b1,a0,b2,a1,a2 = xmm0..5) and per-case scheduling
+// STATUS: 46.8% (1308 vs 1296 B, insn 58%) in-place normalisation by 1/a0; left: xmm numbering of the six coefficients at the join (orig b0,b1,a0,b2,a1,a2 = xmm0..5, ours b0,b1,b2,a1,a2,a0; not changed by declaration order, case-0 statement order, store order or a0/a2 sum forms), case 4 spills A+1 and does two sums on x87 (0xb bytes longer), case 6 9 bytes longer
 // NAME: Wwise::CAkBiquadFilter::ComputeCoefs
 // DOES: [Audio] Works out the five biquad filter coefficients of one channel for the chosen filter type (low pass, high pass, band pass, notch, low shelf, high shelf, peaking) from frequency, gain and Q, clamped to half the sample rate.
 // FUNCTION: 009f5660
@@ -134,10 +134,11 @@ void BiquadFilter::ComputeCoefs(int iChannel, BiquadParams* pParams) {
     }
     }
 
-    float fInv = 1.0f / a0;
-    m_Coefs[iChannel].b0 = fInv * b0;
-    m_Coefs[iChannel].b1 = fInv * b1;
-    m_Coefs[iChannel].b2 = fInv * b2;
-    m_Coefs[iChannel].a1 = -(fInv * a1);
-    m_Coefs[iChannel].a2 = -(fInv * a2);
+    a0 = 1.0f / a0;
+    b0 *= a0; b1 *= a0; b2 *= a0; a1 *= a0; a2 *= a0;
+    m_Coefs[iChannel].b0 = b0;
+    m_Coefs[iChannel].b1 = b1;
+    m_Coefs[iChannel].b2 = b2;
+    m_Coefs[iChannel].a1 = -a1;
+    m_Coefs[iChannel].a2 = -a2;
 }

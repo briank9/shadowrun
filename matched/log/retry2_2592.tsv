@@ -1,0 +1,1 @@
+0066a800	60.3	900	6	default	unchanged: plain inline / template Min with a literal 32, src/remaining declaration order, COMPILER RTM (60.3 same), ltcg.py (33.6, adds ebp frame), loop moved into a __forceinline SendFragments(msg, src, remaining) helper by value or by reference (45.3, 1043 B); remaining always stays in ebx, never in memory as in the original

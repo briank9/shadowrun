@@ -1,0 +1,1 @@
+00af6b00	98.1	900	5	// COMPILER: RTM /O2 /Gy /GS-	unchanged: 98.1% (main); tried all 24 declaration orders of conflicts/buf0/ids/buf1, buf0/buf1 scoped into the loop bodies (layout never moves: ids stays at 0x670, buf1 at 0x470), 6 forms of the addContactPoint call (direct contact arg, 3-arg hkCdBody ctor, cpt first: all worse), knobs.py 211 variants: no gain
