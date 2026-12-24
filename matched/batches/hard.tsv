@@ -724,3 +724,29 @@ hard_722	006db8a0	PixelStorm::Beam::vf13	2439	94%+, SSE2 operand roles, matrix p
 hard_723	006de760	PixelStorm::Fountain::vf13	2439	94%+, SSE2 operand roles, matrix products
 hard_724	006dcbc0	PixelStorm::EmitterCube::vf13	2445	94%+, SSE2 operand roles, matrix products
 hard_725	00941ac0	sr::Biped::vfA9	1026	94%+, SSE2 operand roles, matrix products
+hard_726	00815ad0	sr::Bot_Ammo::vf3B	1206	92%+, slots, registers, operand roles or instruction order
+hard_727	008cfe30	Vec_ComputeNormalize	1248	92%+, slots, registers, operand roles or instruction order
+hard_728	0054d0f0	Light_ComputeFalloff	789	92%+, slots, registers, operand roles or instruction order
+hard_729	008f1410	Math_IntersectTwoPlanes	985	92%+, slots, registers, operand roles or instruction order
+hard_730	00879d80	sr::Minion::vf2F	1349	92%+, slots, registers, operand roles or instruction order
+hard_731	006b2ba0	Timing_UpdateFrameDelta	2145	92%+, slots, registers, operand roles or instruction order
+hard_732	0064b600	Session_UpdateRecoveryState	5021	92%+, slots, registers, operand roles or instruction order
+hard_733	00812de0	sr::Bot_Flag::vf3B	2326	92%+, slots, registers, operand roles or instruction order
+hard_734	00781d90	sr::srPlayer::vf53	480	92%+, slots, registers, operand roles or instruction order
+hard_735	006c30e0	PixelStorm::EffectElement::vf0D	499	92%+, slots, registers, operand roles or instruction order
+hard_736	007bb1e0	sr::Biped::vfBF	1333	92%+, slots, registers, operand roles or instruction order
+hard_737	004c1a00	FUN_004c1a00	9085	92%+, slots, registers, operand roles or instruction order
+hard_738	00877820	std::bad_alloc::ctor_dtor	752	92%+, slots, registers, operand roles or instruction order
+hard_739	00616a10	Havok::RigidBodyGlue::vf26	563	92%+, slots, registers, operand roles or instruction order
+hard_740	007759d0	Cleanup_CallsAndFree	503	92%+, slots, registers, operand roles or instruction order
+hard_741	00878970	sr::Teleport::vf18	1311	92%+, slots, registers, operand roles or instruction order
+hard_742	008cc4e0	sr::BipedGlue::vf36	1804	92%+, slots, registers, operand roles or instruction order
+hard_743	0069dd10	Netlib::NetworkAddress::ctor_dtor	524	92%+, slots, registers, operand roles or instruction order
+hard_744	005e3f10	AI_StepAlongPath	1762	92%+, slots, registers, operand roles or instruction order
+hard_745	00907a10	sr::HUDTextContainer::vf0F	1304	92%+, slots, registers, operand roles or instruction order
+hard_746	005294e0	Matrix_BuildOrthonormalFrame	1823	92%+, slots, registers, operand roles or instruction order
+hard_747	007bacb0	sr::Biped::vf75	1325	92%+, slots, registers, operand roles or instruction order
+hard_748	00741e10	Obj_ClampFieldsDefaults	1578	92%+, slots, registers, operand roles or instruction order
+hard_749	00692da0	PhaseChange_CreateAndLog	465	92%+, slots, registers, operand roles or instruction order
+hard_750	0059b960	Cache_RefreshRefFields	803	92%+, slots, registers, operand roles or instruction order
+hard_751	00542480	Elemental::Camera::vf25	2822	92%+, slots, registers, operand roles or instruction order
