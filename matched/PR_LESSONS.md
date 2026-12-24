@@ -4,6 +4,25 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2672: Match 0093ae50 and 00669dd0, 2 new files, improve 2 (5 hard batches and a follow-up)
+
+- A lazy static log pointer checked twice around a lock must be `static T* volatile` (or a volatile global), read inside a `__forceinline` accessor: this alone finished two near misses. It keeps dead stores of other locals, reloads escaped locals and corrects slot sharing (0093ae50, 00669dd0).
+- A partial that only works with a volatile local or a no-code join -> look for a real volatile elsewhere in the function: one volatile access changes slots and dead stores everywhere in it.
+- A byte passed by address through an inline by-value parameter (`WriteTag(m, 0x55)`) gets a 4-byte slot and can reuse a dead parameter; a plain `char` local is packed (0093ae50).
+- One variable used in two loops, `Change* c;` declared outside, can give the original's single spill slot.
+- A switch case that jumps past everything after the switch -> `continue`, not `break` (frame and velocity register of 00ad60d0).
+- Large Havok function -> copy the helpers of a matched sibling first: 00ad60d0 had the right structure on the third compile.
+- A reference local that is really used, `hkVector4& lin = motion->m_linearVelocity;`, fixed the load order of the gravity add.
+- A small component loop written out by hand can add 0x20 missing frame bytes (00626b60).
+
+## PR 2671: Logs and lessons for 3 batches (0077e310, 004fe1f0, 007b97d0)
+
+- **007b97d0, an xmm register swap in a rotate:** cl reorders the operands of a float dot or matrix product, so their order and form had no effect. The order of a member-wise copy into a local did matter. `Vec3 w; w.y=v.y; w.x=v.x; w.z=v.z;` gave the original's register for each component, where the copy ctor did not (+1.0). A second copy wanted member-wise x,y,z order (+0.4). When xmm registers are swapped, try all 6 copy orders with sink.py.
+- **007b97d0, `comisd xmm0,xmm1` with the constant and the difference swapped:** write `g_clock->time - *t > 0.25` through a named `double age` (`(age = ...) > 0.25`).
+- **007b97d0, `xor ecx,ecx` (i=0) stored before the loop pointer spill:** write `int i; double* t; for (i=0, t=times; i<count; ++i, ++t)`. `double* t = times; for (int i=0; ...)` gives the reverse order.
+- **0077e310, the `and esp,-8` double-align frame:** VS2005 decides it with a heuristic over the double stack accesses. `__declspec(align(8))` on a local or struct restores the frame, but it reserves ebp as frame pointer and loses the `xor ebx,ebx` zero register (29.5%), so it is no substitute. A float `current` plus a named `double num` reproduces every body instruction but drops the frame.
+- **004fe1f0:** in `cond ? s[1] : s.y` with a template constant, the condition folds before CSE, so every variant gives the same code. Generate separate helper bodies per access form instead. The original keeps planes 4-5's b.x in a 16-aligned stack Float4 (frame 0x44), where ours keeps it in a register.
+
 ## PR 2670: Match 00b6e850, improve 4 (5 hard batches and follow-ups)
 
 - A product stored to a slot and then multiplied (`fstp [t]; fmul [t]`) -> a named float, with the minus sign on the first product: `force = -(a*b*c); torque = force * r` (00b6e850).

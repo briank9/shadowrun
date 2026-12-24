@@ -3,11 +3,11 @@
 <p align="center"><i>Rebuilding the 2007 PC game as C++ that the original compilers (Visual Studio 2005, and VS .NET 2003 for Wwise) turn back into the <b>exact same bytes</b>, one function at a time.</i></p>
 
 <!-- PROGRESS:START -->
-<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v=70829" width="880" alt="99.11% of functions and 84.22% of code bytes matched"></a></p>
+<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v=70833" width="880" alt="99.11% of functions and 84.26% of code bytes matched"></a></p>
 
-<p align="center"><img alt="functions: 99.11%" src="https://img.shields.io/badge/functions-99.11%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 84.22%" src="https://img.shields.io/badge/code%20bytes-84.22%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 237 at 90-99.9%" src="https://img.shields.io/badge/near-237%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compilers: VS2005 + VS.NET 2003" src="https://img.shields.io/badge/compilers-VS2005%20%2B%20VS.NET%202003-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
+<p align="center"><img alt="functions: 99.11%" src="https://img.shields.io/badge/functions-99.11%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 84.26%" src="https://img.shields.io/badge/code%20bytes-84.26%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 235 at 90-99.9%" src="https://img.shields.io/badge/near-235%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compilers: VS2005 + VS.NET 2003" src="https://img.shields.io/badge/compilers-VS2005%20%2B%20VS.NET%202003-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
 
-<p align="center"><code>█████████████████░░░</code> <b>84.22%</b> of code bytes (70,829 / 71,468 functions = 99.11%) byte-identical with the original compilers. 237 more within 90-99.9%.<br>
+<p align="center"><code>█████████████████░░░</code> <b>84.26%</b> of code bytes (70,833 / 71,468 functions = 99.11%) byte-identical with the original compilers. 235 more within 90-99.9%.<br>
 <b>+41</b> more functions (44,971 bytes) match using Havok's own two-instruction timer assembly; they are <a href="docs/havok_timer_matches.tsv">listed separately</a> and not counted here.<br>
 <sub>Code = all functions of the exe, including the Havok and Wwise libraries (Wwise was built with VS .NET 2003), except compiler-generated exception funclets and linker stubs. Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>
 <!-- PROGRESS:END -->
@@ -54,9 +54,9 @@
 
 ## Progress over time
 
-<p align="center"><img src="docs/history.svg?v=70829" width="880" alt="Functions matched over time"></p>
-<p align="center"><img src="docs/sizes.svg?v=70829" width="880" alt="Functions matched by function size"></p>
-<p align="center"><img src="docs/top_contributors.svg?v=70829" width="880" alt="Top contributors"></p>
+<p align="center"><img src="docs/history.svg?v=70833" width="880" alt="Functions matched over time"></p>
+<p align="center"><img src="docs/sizes.svg?v=70833" width="880" alt="Functions matched by function size"></p>
+<p align="center"><img src="docs/top_contributors.svg?v=70833" width="880" alt="Top contributors"></p>
 
 More in the **[full dashboard](docs/PROGRESS.md)**: progress by game area, who is working on what, latest matches.
 
