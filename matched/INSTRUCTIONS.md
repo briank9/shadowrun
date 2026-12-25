@@ -4510,6 +4510,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - When a large function is nearly right, remove the old tricks (`J_`, STORE_FIRST, barriers, one helper copy per call site) before you search any further. In 00aff990 their extra temporaries were the cause of the last wrong [ecx+ebx] rows. One plain setMul4 and dot3 for nearly all call sites was right.
 - A `{ }` block around a local and everything after it gave all stack slots at once. The shared float locals of the next section were only a step on the way and are gone again: try blocks first.
 - The block also moves loads: in 00812de0, 98.1 to 100%, one `{ }` from `Flag* flag = ...` to the end of the function put a vtable load above the stores, after noalias, restrict, barriers and copies had all failed. Try a block from every late local to the end of the function; it costs one compile each.
+- Try the block again after every other improvement, and check whether an old `noalias` is still needed (008f4c90: the one on push_back had no effect).
+- An early store kept in place by a barrier: a bool reference does the same, `bool& clear = (bool&)m_106; clear = true;` (008f55a0).
+- No use, do not repeat: 0090f600 (1,600 forms, the shared hud load always moves up while the active arm is exact), 00607850 (2,200), 008cc4e0 (1,344 forms of the cross product). Hardly tried yet: 004d82f0, 00765180, 00507d60, 008935f0.
 - Copy a contact point as a whole struct, not member by member. Pass an expression (`-sgn`) again instead of a named copy when a small add such as `i++` sits in the wrong place.
 
 - Two branches of the original end with the same code, but one register differs: the source can still have that code only once, after the if/else. cl copies such a tail into both branches (009ce650, 99.1 to 100%, one shared `m_count +=`; cl 13.10).

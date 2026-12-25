@@ -1,5 +1,5 @@
 // FUNCTION: 008f4c90
-// STATUS: PARTIAL 89.7%
+// STATUS: PARTIAL 91.0% - logic complete; left: ebx and edi swapped between origin and the list position / self, and the order of a few loads around the ray constructor
 // NAME: TargetFinder::Collect
 // DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for
 // their distance, and in line of sight. Each one goes into the list with its hit point, distances and offset from the ray.
@@ -132,7 +132,7 @@ struct TargetCandidate {
     bool visible;                                  // +0x5c
     bool charged;                                  // +0x5d
 };
-struct TargetCandidateList { __declspec(noalias) void push_back(const TargetCandidate& c); }; // 0x8f4910
+struct TargetCandidateList { void push_back(const TargetCandidate& c); }; // 0x8f4910
 struct TargetFinder {
     char pad[0xc];
     Handle<Actor> owner;
@@ -149,6 +149,7 @@ void TargetFinder::Collect(const Vec3& origin, const Vec3& dir, float range, int
         TargetRef* entry = *it++;
         Actor* actor = entry->actor.LookupEarly();
         if (!actor) continue;
+        { // own scope from here to the end of the pass, as in the original
         Prop* prop = actor->prop.Lookup();
         if (actor->IsHidden(prop)) continue;
         if (actor == self) continue;
@@ -194,4 +195,5 @@ void TargetFinder::Collect(const Vec3& origin, const Vec3& dir, float range, int
         out->push_back(c);
     next: ;
     }
+}
 }
