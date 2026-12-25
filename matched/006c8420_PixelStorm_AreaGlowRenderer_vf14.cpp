@@ -1,7 +1,8 @@
-// STATUS: 99.5% exact size, 5 wrong rows, all from one cause: the stack slots of origin (0x34 in the original) and hit (0x18) are swapped
+// STATUS: MATCH
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* p);
 
+extern const float g_one;
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -23,10 +24,16 @@ struct Mat34 {
     __forceinline Vec3 TransformLocal(Vec3 p) const { const float& vx = p.x; const float& vy = p.y; const float& vz = p.z; return Vec3(At(1,0) * vy + At(0,0) * vx + At(2,0) * vz + At(3,0), At(1,1) * p.y + At(0,1) * p.x + At(2,1) * p.z + At(3,1), At(1,2) * vy + At(0,2) * vx + At(2,2) * vz + At(3,2)); }
     __forceinline Vec3 TransformWorld(Vec3 p) const { return Vec3((*this)(0,0) * p.x + (*this)(1,0) * p.y + (*this)(2,0) * p.z + (*this)(3,0), (*this)(0,1) * p.x + (*this)(1,1) * p.y + At(2,1) * p.z + At(3,1), At(0,2) * p.x + At(1,2) * p.y + At(2,2) * p.z + At(3,2)); }
 };
-struct __declspec(align(16)) Ray { Vec3 dir; float len; Vec3 origin; };
-struct HitInfo { int data[7]; };  // Opaque callback output, size inferred from the frame.
-typedef bool (__cdecl *RayTestFn)(Ray* r, HitInfo* hit);
-extern const float g_one;
+// Plain ray from one point to another; the ray test takes a 16-byte aligned copy of it.
+struct RaySegment {
+    Vec3 dir; float len; Vec3 origin;
+    RaySegment(const Vec3& a, const Vec3& b) { origin = a; Vec3 d = b - a; float l = d.Length(); float inv = g_one / l; dir = d * inv; len = l; }
+};
+struct __declspec(align(16)) Ray {
+    Vec3 dir; float len; Vec3 origin;
+    Ray(const RaySegment& s) { dir = s.dir; len = s.len; origin = s.origin; }
+};
+typedef bool (__cdecl *RayTestFn)(Ray* r, Vec3* normal);
 extern void* g_rayTest;                          // 0x1941a08
 
 struct Particle { char pad_0[0x146]; unsigned short slot; };
@@ -60,15 +67,13 @@ void PixelStorm::AreaGlowRenderer::vf14(Particle* part, float* data, UpdateCtx* 
         // Transform the sample into world space before building the ray.
         Vec3 point = m->TransformWorld(((Mat34*)(data + 4))->TransformLocal(p));
         Vec3* pos = ctx->holder->pos;
-        Vec3 origin(*pos); Vec3 d = point - *pos;
-        float len = d.Length(); float inv = g_one / len; Vec3 n = d * inv; 
-        Ray r; r.dir = n; r.len = len; r.origin = origin;
+        Ray r(RaySegment(*pos, point));
         unsigned bit = 1u << index;
         ((int*)data)[slot + 6] = (index + 1) % sampleCount;
         ((unsigned*)data)[slot + 4] &= ~bit;
         RayTestFn fn = (RayTestFn)DecodePointer(g_rayTest);
-        HitInfo hit;
-        if (fn(&r, &hit))
+        Vec3 normal;
+        if (fn(&r, &normal))
             ((unsigned*)data)[slot + 4] |= bit;
     }
 }

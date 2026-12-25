@@ -4665,6 +4665,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Keep the low half with `(v & 0xFFFFFFFF) | ((u64)0 << 32)`; SetNext reads the serial into a local before it writes.
 - Symptom: a member read twice in one statement, with a dead load of a high half. Check whether a pointer to volatile data was declared volatile by mistake.
 
+## LESSONS: SWAPPED SLOTS CAN BE OBJECTS OF OTHER SIZES (Dec 25, 006c8420 matched)
+
+- Two slots look swapped and nothing turns them round: check whether the two objects have other sizes that add up to the same total (28 + 12 instead of 12 + 28). Take a spilled offset as a MEMBER of a larger temporary.
+- 006c8420: the spilled floats were at +0x10 of an unaligned 28-byte temporary ray that is copied into the 16-byte aligned one (`Ray r(RaySegment(*pos, point));`), and the ray test returns a 12-byte Vec3 (as in the matched 006e9f10).
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
