@@ -1,0 +1,1 @@
+00b0d7c0	58.8	0	334	/O2 /Gy	improved from 58.78% to 58.80% (wrong rows 727 to 680, aligned 223 to 88): stock vector class, setCross written through d(i), dot3 as (x * a(0)) + (y * a(1)) + (z * a(2)) with the parentheses; left: in case 10 the 8 bit of the mask belongs in edi, x87 operand order of cases 7, 10, 13
