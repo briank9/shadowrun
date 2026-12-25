@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Network] Stores the exclusive or of the value at offset 0 and the argument at offset 0x14; hands the value on to FUN_00753da0 instead when the flag at offset 4 is set.
+// DOES: [Core] Stores a protected number: in a buffer of the LIVE library (function 5021 of xlive.dll) when the flag at offset 4 is set, else at offset 0x14, combined with the key at offset 0 by exclusive or.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 void __stdcall Callee753da0(int a, int b, int c);
 struct X753 {

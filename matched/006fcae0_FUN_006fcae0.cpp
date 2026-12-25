@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Math] Replaces each of four floats by 1 minus it and returns the object.
+// DOES: [Math] Turns the signs of the four floats of the object over and returns the object.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
 extern const float g_unlisted_7172_one;
 struct Vf7172 { float x; float y; float z; float w; Vf7172* Flip(); };
