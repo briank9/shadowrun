@@ -1,4 +1,4 @@
-// STATUS: 99.0% only stack slots differ: v, the LowerBound result and the surface pointer (best_b709.cpp in matched/scratch/hard_low1: declaring surf next to v[2] fixes those, then only this / g / the source pointer trade places)
+// STATUS: MATCH
 // DOES: [Rendering] Draws the texture of a handled object: builds a mesh item with its transform and shader source, sets the pixel offset and texture coordinates and submits the batch.
 #include <string.h>
 #pragma intrinsic(memset)
@@ -100,7 +100,7 @@ struct Seg;
 struct Iter { Node* n; Iter() {} Iter(const Iter& o) : n(o.n) {} };
 struct Map {
   int a; Node* head;
-  __forceinline Seg* First() { Seg* k = 0; Node* n = LowerBound(k).n; if (n == head) k = 0; else k = n->val.Get(); return k; }
+  __forceinline Seg* First() { Node* n = LowerBound(0).n; if (n == head) return 0; return n->val.Get(); }
   Iter LowerBound(Seg* const& k);                  // 0x55f350
 };
 struct Tbl;
@@ -128,7 +128,7 @@ struct Layer {
 
 __forceinline void BindPixelOffset(Effect* fx, float a, float b, float c, float d)
 {
-    Vec4 v[2]; { D3DSURFACE_DESC desc; Surface* surf; g_device->GetRenderTarget(&surf); surf->GetDesc(&desc); surf->Release(); v[0].x = -1.0 / (float)desc.Width; v[0].y = -1.0 / (float)desc.Height; } v[1].x = a; v[1].y = c; v[1].z = b; v[1].w = d; const char* hPx = fx->GetParameterByName(0, "PixelOffset"); const char* hTc = fx->GetParameterByName(0, "TexCoordinates"); fx->SetVector(hPx, &v[0]); fx->SetVector(hTc, &v[1]); FpState_End(fx);
+    Vec4 v[2]; Surface* surf; { D3DSURFACE_DESC desc; g_device->GetRenderTarget(&surf); surf->GetDesc(&desc); surf->Release(); v[0].x = -1.0 / (float)desc.Width; v[0].y = -1.0 / (float)desc.Height; } v[1].x = a; v[1].y = c; v[1].z = b; v[1].w = d; const char* hPx = fx->GetParameterByName(0, "PixelOffset"); const char* hTc = fx->GetParameterByName(0, "TexCoordinates"); fx->SetVector(hPx, &v[0]); fx->SetVector(hTc, &v[1]); FpState_End(fx);
 }
 
 struct Session {
@@ -148,7 +148,7 @@ void Session::HandleSessionAction(Layer* layer, void* objp, int val)
   Obj* obj = (Obj*)objp;
   HandleEntry e;
   if (!ResolveMid(&g_HandleTable[obj->h558 & 0xffff], obj->h558, e)) return;
-  Tbl* const& t = *(Tbl* const*)&e.obj;
+  Tbl* t = (Tbl*)e.obj;
   if (!t) return;
   Map* m = &t->m50;
   g = m->First();

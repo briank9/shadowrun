@@ -4489,6 +4489,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - A temporary that is passed to a call that may throw cannot share a stack slot with an object that has a destructor. So when a temporary lies in the wrong slot, try `throw()` on or off for each callee before you change scopes. 0045e690 went from 99.8 to 100% with `throw()` on the pair's operator= that std::vector::erase calls: cl then knows that erase() cannot throw.
 
+- A literal passed to a `const&` parameter makes a temporary with its own stack slot: `LowerBound(0)` with `Iter LowerBound(Seg* const& k)`. A named `Seg* k = 0` shares its slot differently. This fixed the last three slots of 00709ad0 (99.0 to 100%); try literal against named local for every argument that is passed by reference.
+
 ## LESSONS: dynamic_cast AND A GETTER AGAINST HOISTED LOADS (Dec 24)
 
 - Write a real `dynamic_cast` on declared classes, not a hand-written call of __RTDynamicCast in an inline helper: it sets the push order (0068bc90, 99.0 to 100%).
