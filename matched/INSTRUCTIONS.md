@@ -4737,6 +4737,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - One form per helper for the whole file: dot3 as `(x * o.x) + (y * o.y) + (z * o.z)`, mul4 with `const hkReal& s = r;`. Wrong rows: 00b0eb80 120 to 48, 00b12630 149 to 112, 00b15a80 46 to 15, 00ad60d0 46 to 32, 00b36c30 64 to 48, 00b0d7c0 59 to 48.
 - Four results stored one after the other are one call `dots.set(d0, d1, d2, d3)`; this fixed the 8/4/2/1 mask block.
 - MOPP walkers: `unsigned value = commands[1]; commands += 2; store value;` replaces the old J_ filler (00b36c30). The matched sisters 00b361b0 and 00b368b0 still have J_ there: worth a try.
+- Not everywhere: in 00b09ac0, 00c18080 and 00c19c40 the one class gives more wrong rows. 00b15a80 wants mul4 as `d(0) = s * d(0)` and an interpolate with `d(i)`; 00ad60d0 wants `x += a.x` in add4 with one argument.
+- A mask constant such as 0xffff used many times: one named const, and read the member again instead of caching it (00b12630).
+- Whether a call argument is written in place or named first, and in which order, decides the code around the call: test all sets and orders at once.
 
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
