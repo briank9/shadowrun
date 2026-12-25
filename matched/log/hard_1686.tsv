@@ -1,0 +1,1 @@
+00b2ae90	50.0	0	235	/O2 /Gy /EHs-c-	unchanged: draft matched/scratch/giant/g4/b5.cpp has only 36 wrong rows (installed 107) but 11.7% by bytes, because the first vertex index is still not in ebx and shifts the code by two bytes; lengthSquared3 returns double, all three lengths have the same form

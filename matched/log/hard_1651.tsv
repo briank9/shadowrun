@@ -1,0 +1,1 @@
+00ae4580	80.2	0	230	/O2 /Gy /EHsc	unchanged: draft matched/scratch/giant/g4/ae2.cpp has 34 wrong rows (installed 54) at 74.9%: scale argument is double, no padding array, half extents go through a float; left: x87 operand order of the first projection and of the centre sum

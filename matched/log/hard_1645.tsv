@@ -1,0 +1,1 @@
+00a67d20	27.4	0	13	/O2 /Gy /GS- /EHs-c-, RTM	unchanged: while instead of for, /Ox, /Og and /arch:SSE keep the same five wrong rows (all five are loop alignment padding; the reload order named in the file header no longer differs); i / 4 and i % 4 in the last loop (378 rows), a reference to the block (132) and reversed order of the last two vectors (68) are worse
