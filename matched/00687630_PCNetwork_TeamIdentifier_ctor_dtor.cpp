@@ -187,7 +187,7 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
         if (diff > 1) {
             GET_CH(ch, g_tbMove, s_move)
             if (ch->Enabled())
-                Log_FormatMessage(ch, "Balance> Moving users: %u users on team 0, %u users on team 1", nA, nB);
+                Log_FormatMessage(ch, "Balance> Teams need rebalancing between rounds; %u users on team 0, %u users on team 1", nA, nB);
             do {
                 float d;
                 if (sA > sB) d = sA - sB; else d = sB - sA;
@@ -226,7 +226,7 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
                 diff -= 2;
                 GET_CH(ch2, g_tbMoved, s_moved)
                 if (ch2->IsOn())
-                    Log_FormatMessage(ch2, "Balance> Moved UserID%0x [skill %u]: %.02f / %.02f",
+                    Log_FormatMessage(ch2, "Balance> Moved UserID%0x [skill %u] to team %d; team 0 total skill is now %.02f, team 1 total skill is now %.02f",
                                       best->ident.lo, best->ident.hi, bestSkill, (double)sA, (double)sB);
             } while (diff > 1);
         }

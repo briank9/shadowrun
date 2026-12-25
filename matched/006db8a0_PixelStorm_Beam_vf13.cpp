@@ -1,4 +1,4 @@
-// STATUS: 99.7% left: load and term order in the x row of the world transform only (@408-423)
+// STATUS: 98.7% by bytes, 3 wrong rows (older version 99.7% and 5), natural term order; left: up.x is loaded too late
 // DOES: [Effects] Starts one particle of a beam emitter: random point on an ellipsoid scaled by the width, height and depth curves, flat direction between the minimum and maximum angle, mirrored at random, with speed from the speed curve, both turned into world space, then moved ahead by the elapsed part of the frame and by the emitter's own movement.
 #include <math.h>
 extern float g_randScale;
@@ -46,9 +46,9 @@ struct Matrix {
     const Vec3& Row(int i) const { return (&right)[i]; }
     __forceinline void Transform(Vec3& out, Vec3 v) const {
         const Vec3& f = forward;
-        out.x = right.x * v(0) + f.x * v(2) + up.x * v(1) + pos(0);
+        out.x = right.x * v(0) + up.x * v(1) + f.x * v(2) + pos(0);
         out.y = right.Y() * v(0) + up.Y() * v(1) + f.Y() * v(2) + pos(1);
-        out.z = up[2] * v(1) + right[2] * v(0) + f[2] * v(2) + pos.z;
+        out.z = up[2] * v(1) + right[2] * v(0) + f[2] * v.Z() + pos.z;
     }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
         out.x = v(0) * right[0] + v(1) * up[0] + v(2) * forward[0];

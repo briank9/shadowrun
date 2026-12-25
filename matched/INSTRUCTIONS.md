@@ -4618,6 +4618,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Take old volatile fields, barriers and pins out TOGETHER and rebuild; one at a time looks worse.
 - Unused locals at the top (0 to 516) never helped in 00565c60, 0054bab0, 006df570, 006c30e0, 007bb910, 007bb1e0, 0059b960, 00765180, 007c6250: the number of symbols alone is not the cause there.
 
+## LESSONS: UNWIND CODE SHOWS THE OBJECTS (Dec 25)
+
+- Functions with destructors: read the unwind funclets of the original. They show the stack position of every object with a destructor, and which destructors are real functions (00624010: 00622290, 006205d0, 0061c7b0).
+- A local vector of 16 bytes or less can share stack slots with others; a 32-byte struct made of two cannot.
+- Sixteen functions at 99.1 to 99.9% gave no match in 2.2 hours and about 30,000 variants: with one or two rows left, more variants of the wrong statement are no use. Look for a fact (types, callers, matched code with the same bytes) or take another function.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
