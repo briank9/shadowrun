@@ -1,6 +1,7 @@
-// STATUS: 98.6% Small-local stack slot order (dev/pool/effect handles vs QPC temp) and the movzx count register (ecx vs eax) before the pass test differ.
+// STATUS: MATCH (last resort filler: J_ on two memcpy arguments and the conditional in Script::World, both only move register picks)
 // DOES: [Effects] Draws all visible particle systems of one render pass: updates the time-step scale in pass 0, sets the shader values of each system and copies its particles into the draw buffer. Returns true when something was drawn.
 // NAME: ParticleManager::Render (guess)
+// FILLER: J_ returns its argument; without it the scratch registers of the first memcpy differ.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01941a14
@@ -152,7 +153,8 @@ struct Script {
     Camera cam;
     char pad61[0x220 - 0x61];
     Matrix4* world;
-    Matrix4* World() const { return world ? world : 0; } // Conditional load keeps the multiply argument order.
+    // FILLER: the conditional has no effect; without it the arguments of Mat44_Multiply take other registers.
+    Matrix4* World() const { return world ? world : 0; }
     char pad224[0x228 - 0x224];
     float fov;
     Pool* AllocNextSlot(int);                 // 0x5583f0
@@ -204,11 +206,9 @@ struct System {
     char pad284[0x28c - 0x284];
     EmitterHandle emitter;
     __forceinline unsigned Total(int n) {
-        int k;
-        if (end < wrap && (k = wrapEnd - wrap) >= 0)
-            return k + n;
-        // The unwrapped path reloads the saved count from the stack.
-        return static_cast<const volatile int&>(n);
+        int r = n;
+        if (end < wrap) { int k = wrapEnd - wrap; if (k >= 0) r = k + n; }
+        return r;
     }
 };
 struct Node { Node* next; Node* prev; System* sys; };
@@ -257,9 +257,10 @@ bool ParticleManager::Render(Script* s, int pass)
         Guard guard(&cs);
         systems.SetCount(0);
         for (Node* n = list->next; n != list; n = n->next) {
-            System* sys = J_(n->sys);
-            if (sys && sys->visible)
+            if (n->sys && n->sys->visible) {
+                System* sys = n->sys;
                 systems.PushBack(sys);
+            }
         }
     }
     Pool* pool = s->AllocNextSlot(0);
