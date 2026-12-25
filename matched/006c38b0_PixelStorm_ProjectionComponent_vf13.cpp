@@ -1,8 +1,6 @@
-// STATUS: 99.2% - size right, everything exact except the register choice in the 0x38 lookup and the size read after it (7 instructions)
+// STATUS: 97.5%, 19 wrong rows, no filler (an older version with a volatile read and J_ had 99.2% and 9); left: one scratch register step between the 0x37 and 0x38 lookups
 // DOES: [Particles] Draws the projection component of a PixelStorm effect: works out the eye position and up vector from the frame, then calls the component renderer for each particle; for its own particle buffer it skips those whose second value is not above zero.
-// NOTE: J_() on the stride and the volatile read of size are no-code knobs that only steer cl's register choice.
 extern const float zdum;
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -24,7 +22,7 @@ __forceinline float InverseTranslation(const Vec3& axis, float nx, float y, floa
 }
 struct Context {
     char pad0[0x34c];
-    float* data;
+    float* data; float* Data() const { return data; }
 };
 struct Resource { char pad0[0x44]; int value; };
 struct ResourceHandle { unsigned id; Resource* Get(); };
@@ -33,7 +31,7 @@ struct MaterialHandle { unsigned id; Material* Get(); };
 struct Owner { char pad0[0x70]; MaterialHandle material; };
 struct Entry {
     void Get(Context*, int**);
-    void Get(Context*, Params**);
+    void Get(Context*, Params**); void Get(Context*, unsigned**);
 };
 struct Table {
     int pad0;
@@ -126,22 +124,23 @@ struct ProjectionComponent {
     unsigned short stride;
     char pad146[0x214 - 0x146];
     unsigned short count, start, last;
+    unsigned Stride() const { return stride; } unsigned Col() const { return col; } unsigned Count() const { return count; } float* Vertex(unsigned i) const { return data + stride * i + col; } float* First() const { return data + col; } float* Vert2(unsigned i) const { return data + (stride * i + col); } unsigned Start() const { return start; }
     void vf13(Context*, Table*, unsigned);
 };
 
 __forceinline int Deref(const int* p) { return *p; }
 __forceinline int DerefR(int* const& p) { return *p; }
 __forceinline int DerefP(int** p) { int* q = *p; return *q; }
+template<class T> inline T* Prop(Table* t, Context* c, int k) { T* v; Entry* e = t->Find(c, k); if (e) e->Get(c, &v); return v; }
+template<class T> inline T PropV(Table* t, Context* c, int k) { T* v; Entry* e = t->Find(c, k); if (e) e->Get(c, &v); return *v; }
+template<class T> inline bool PropB(Table* t, Context* c, int k, T*& v) { Entry* e = t->Find(c, k); if (!e) return false; e->Get(c, &v); return true; }
 __forceinline void GetI(Entry* e, Context* c, int*& v) { e->Get(c, &v); }
 __forceinline void GetK(Table* t, Context* c, int k, int*& v) { Entry* e = t->Find(c, k); if (e) e->Get(c, &v); }
 __forceinline bool GetKR(Table* t, Context* c, int k, int*& v) { Entry* e = t->Find(c, k); if (!e) return false; e->Get(c, &v); return true; }
 // FUNCTION: 006c38b0
 void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
 {
-    Params* src;
-    Entry* params = table->parent->Find(ctx, 0x11);
-    if (params) params->Get(ctx, &src);
-    Params* initial = src;
+    Params* src; Entry* params = table->parent->Find(ctx, 0x11); if (params) params->Get(ctx, &src); Params* initial = src;
 
     const Frame* frame = table->GetFrame(ctx);
     const Frame& f = *frame;
@@ -166,11 +165,7 @@ void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
     Renderer* r = renderer.Get();
     Entry* first = table->Find(ctx, 0x37);
     if (first) {
-        int* offset; int* size;
-        first->Get(ctx, &offset);
-        Entry* sizeEntry = table->Find(ctx, 0x38); if (sizeEntry) sizeEntry->Get(ctx, &size);
-        int n = *(int* volatile&)size;
-        float* p = ctx->data + *offset;
+int* offset; int* size; first->Get(ctx, &offset); Entry* sizeEntry = table->Find(ctx, 0x38); if (sizeEntry) sizeEntry->Get(ctx, &size); int n = *size; float* p = ctx->data + *offset;
         for (int j = 0; j < n; ++j) {
             initial->values[0] = p[0];
             initial->values[1] = p[2];
@@ -178,8 +173,7 @@ void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
             p += stride;
         }
     } else {
-        unsigned i = start;
-        float* p = data + (stride * i + J_((unsigned)col));
+unsigned i = start; float* p = data + (stride * i + col);
         for (;;) {
             if (p[1] > 0.0f) {
                 initial->values[0] = p[0];
