@@ -4459,6 +4459,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 00a0a500 (99.9%, 2 instructions, open): about 3,000 variants gave 13 other orders of the three pointer reloads, never the original one. Do not search the same options again.
 - 009e7930 is the key for 009f8040, 009e99e0 and 009fa290: find its form first.
 
+## LESSONS: LARGE GAME FUNCTIONS, THIRD GROUP (Dec 24)
+- Locals in the wrong order on the stack: check the class sizes first. In 006af7e0 a `Bounds` of 0x30 instead of 0x2c bytes put five locals in place at once; padding after the member in the parent class was the hint.
+- By-value parameters of small inline helpers leave dead stack space. 008935f0 lost its extra 0x20 with `const Pair&` parameters, no user-written copy constructor on `Pair`, and `const Pair& now = Now();` where `Now()` returns by value (38.3 to 63.8%).
+- A second vector for a later call (`Vec2 extent` in 0090f600) can correct the order of the other slots. Setting a vector through a method that takes `const Vec2&` fixed a load order that direct member writes did not.
+- The last `else` written as its own `if (!a && !b)` fixed most of the later loops in 0090f600.
+- Changing the accessors of one matrix product shifts the operand order of the others: score all products together.
+- No use, do not repeat: 0096c5f0 (about 2,400 forms), 0095a9f0 (1,300 forms for [ebx+edi] against [edi+ebx]), 00607850 (2,000 forms, only stack slots left).
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.

@@ -1,5 +1,5 @@
 // FUNCTION: 0x0090f600
-// STATUS: 90.8% same size (5348); all four icon arms as named `const Color& t = Tint(c)`, active arm passes `active` (bool->float) which keeps it out of the shared tail like the original, but ours converts with cvtsi2ss where the original has fld1 (hud in edx); points slots 8 lower than original, marker height xmm2/xmm3
+// STATUS: 91.4% same size (5348), 19 wrong rows: the active arm passes `active` (cvtsi2ss) where the original has fld1 (exact with hud->GetColor directly and a literal 1, but then the hud load is hoisted above the other three arms, 16 bytes short: matched/scratch/hard_big7/keep_0090f600_15rows.cpp); `top` is a register copy in the original; `size` should lie at 0x48 before `points`
 // NAME: sr::HUDBinding::DrawSegment (guess; the file name Collision_TestSweep is wrong, nothing collides here)
 // DOES: [HUD] Draws one segment of the round selection wheel: its background layers, the icon tinted by state (active, selected, normal, disabled), one marker per item or essence point, and the label beside it.
 #include <math.h>
@@ -24,6 +24,7 @@ struct Vec2 {
     float x, y;
     Vec2() {}
     Vec2(float x, float y) : x(x), y(y) {}
+    void Set(const Vec2& v) { x = v.x; y = v.y; }
     Vec2 operator+(const Vec2& v) const {
         Vec2 r;
         r.x = x + v.x;
@@ -164,8 +165,7 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
     Vec2 points[4];
     Vec2 drawScale;
     Vec2 ratio;
-    drawScale.x = scale.x;
-    drawScale.y = scale.y;
+    drawScale.Set(scale);
 
     if (binding) {
         bool active = false;
@@ -358,8 +358,9 @@ void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, boo
             if (center.y < origin.y)
                 pos.y = top;
             else {
-                hud->Measure(0, label, size, 1);
-                pos.y = center.y + (halfHeight - size.y) * drawScale.y;
+                Vec2 extent;
+                hud->Measure(0, label, extent, 1);
+                pos.y = center.y + (halfHeight - extent.y) * drawScale.y;
             }
             hud->DrawText(0, pos, label, color, pos.x < origin.x ? 1 : 0, 1);
         }

@@ -1,4 +1,4 @@
-// STATUS: 64.2% no filler; left: stack places of world, sphere and initial, operand order in the relative and frame products, cross product reloads
+// STATUS: 67.0% same frame, stack places right, 8 bytes short; left: 128 rows, all operand order and load order in the relative and frame products, the two rotations and the cross product (they shift together)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Per-frame update of a PixelStorm particle component: moves and ages live particles, grows the bounds, updates child components, ages the effect.
 #include <math.h>
@@ -133,8 +133,10 @@ struct Bounds {
     float radius;
     Quat rotation;
     Vec dimensions;
+    int pad2c;                                  // Bounds is 0x30 bytes
     __forceinline Bounds() {}
     __forceinline Bounds(const Vec& t) : pos(t),rotation(Quat::Identity()),dimensions(Vec::Zero()) { radius = -1.0f; }
+    __forceinline Bounds(const Bounds& x) : pos(x.pos),radius(x.radius),rotation(x.rotation),dimensions(x.dimensions) {}
     __forceinline Bounds& operator=(const Bounds& x) {
         rotation=x.rotation;
         dimensions=x.dimensions;
@@ -223,33 +225,36 @@ __forceinline void MulW(Mat& o, const Mat& a, const Mat& b) {
   o.c.z = b[0][2] * a.c.x + b[1][2] * a.c.y + b[2][2] * a.c.z;
   o.t.z = b(0,2) * a.t[0] + b(1,2) * a.t[1] + b(2,2) * a.t[2] + b[3][2];
 }
-__forceinline void MulR(Mat& o, const Mat& a, const Mat& b) {
-  o.a.x = b(0,0) * a[0][0] + b(1,0) * a[0][1] + b(2,0) * a[0][2];
-  o.b.x = b(0,0) * a[1][0] + b(1,0) * a[1][1] + b(2,0) * a[1][2];
-  o.c.x = b(0,0) * a[2][0] + b(1,0) * a[2][1] + b(2,0) * a[2][2];
-  o.t.x = b(0,0) * a(3,0) + b(1,0) * a(3,1) + b(2,0) * a(3,2) + b.t.x;
-  o.a.y = b(0,1) * a[0][0] + b(1,1) * a[0][1] + b(2,1) * a[0][2];
-  o.b.y = b(0,1) * a[1][0] + b(1,1) * a[1][1] + b(2,1) * a[1][2];
-  o.c.y = b(0,1) * a[2][0] + b(1,1) * a[2][1] + b(2,1) * a[2][2];
-  o.t.y = b(0,1) * a(3,0) + b(1,1) * a(3,1) + b(2,1) * a(3,2) + b.t.y;
-  o.a.z = b(0,2) * a[0][0] + b(1,2) * a[0][1] + b(2,2) * a[0][2];
-  o.b.z = b(0,2) * a[1][0] + b(1,2) * a[1][1] + b(2,2) * a[1][2];
-  o.c.z = b(0,2) * a[2][0] + b(1,2) * a[2][1] + b(2,2) * a[2][2];
-  o.t.z = b(0,2) * a(3,0) + b(1,2) * a(3,1) + b(2,2) * a(3,2) + b.t.z;
+__forceinline void MulR(const Mat& a, const Mat& b, Mat& o) {
+  const float& a32 = a.t.z;
+  o.a[0] = a[0].x * b[0][0] + a[0].y * b[1][0] + a[0].z * b[2][0];
+  o.b[0] = a[1].x * b[0][0] + a[1].y * b[1][0] + a[1].z * b[2][0];
+  o.c[0] = a[2].x * b[0][0] + a[2].y * b[1][0] + a[2].z * b[2][0];
+  o.t[0] = a.t[0] * b(0,0) + a.t[1] * b(1,0) + a32 * b(2,0) + b.t.x;
+  o.a[1] = a[0].x * b[0][1] + a[0].y * b[1][1] + a[0].z * b[2][1];
+  o.b[1] = a[1].x * b[0][1] + a[1].y * b[1][1] + a[1].z * b[2][1];
+  o.c[1] = a[2].x * b[0][1] + a[2].y * b[1][1] + a[2].z * b[2][1];
+  o.t[1] = a.t[0] * b(0,1) + a.t[1] * b(1,1) + a32 * b(2,1) + b.t.y;
+  o.a[2] = a[0].x * b[0][2] + a[0].y * b[1][2] + a[0].z * b[2][2];
+  o.b[2] = a[1].x * b[0][2] + a[1].y * b[1][2] + a[1].z * b[2][2];
+  o.c[2] = a[2].x * b[0][2] + a[2].y * b[1][2] + a[2].z * b[2][2];
+  o.t[2] = a.t[0] * b(0,2) + a.t[1] * b(1,2) + a32 * b(2,2) + b.t.z;
 }
-__forceinline void MulF(Mat& o, const Mat& a, const Mat& b) {
-  o[0][0] = a(0,0) * b.a[0] + a(0,1) * b.b[0] + a(0,2) * b.c[0];
-  o[1][0] = a(1,0) * b.a[0] + a(1,1) * b.b[0] + a(1,2) * b.c[0];
-  o[2][0] = a(2,0) * b.a[0] + a(2,1) * b.b[0] + a(2,2) * b.c[0];
-  o[3][0] = a(3,0) * b.a[0] + a(3,1) * b.b[0] + a(3,2) * b.c[0] + b.t[0];
-  o[0][1] = a(0,0) * b.a[1] + a(0,1) * b.b[1] + a(0,2) * b.c[1];
-  o[1][1] = a(1,0) * b.a[1] + a(1,1) * b.b[1] + a(1,2) * b.c[1];
-  o[2][1] = a(2,0) * b.a[1] + a(2,1) * b.b[1] + a(2,2) * b.c[1];
-  o[3][1] = a(3,0) * b.a[1] + a(3,1) * b.b[1] + a(3,2) * b.c[1] + b.t[1];
-  o[0][2] = a(0,0) * b.a[2] + a(0,1) * b.b[2] + a(0,2) * b.c[2];
-  o[1][2] = a(1,0) * b.a[2] + a(1,1) * b.b[2] + a(1,2) * b.c[2];
-  o[2][2] = a(2,0) * b.a[2] + a(2,1) * b.b[2] + a(2,2) * b.c[2];
-  o[3][2] = a(3,0) * b.a[2] + a(3,1) * b.b[2] + a(3,2) * b.c[2] + b.t[2];
+__forceinline void MulF(const Mat& b, Mat& o, const Mat& a) {
+  const float* Fb = (const float*)&b;
+  float* Fo = (float*)&o;
+  Fo[0] = b[0][0] * a[0][0] + b[1][0] * a[0][1] + b[2][0] * a[0][2];
+  Fo[3] = b[0][0] * a[1][0] + b[1][0] * a[1][1] + b[2][0] * a[1][2];
+  Fo[6] = b[0][0] * a[2][0] + b[1][0] * a[2][1] + b[2][0] * a[2][2];
+  Fo[9] = Fb[0] * a.t[0] + Fb[3] * a.t[1] + Fb[6] * a.t[2] + b[3].x;
+  Fo[1] = b[0][1] * a[0][0] + b[1][1] * a[0][1] + b[2][1] * a[0][2];
+  Fo[4] = b[0][1] * a[1][0] + b[1][1] * a[1][1] + b[2][1] * a[1][2];
+  Fo[7] = b[0][1] * a[2][0] + b[1][1] * a[2][1] + b[2][1] * a[2][2];
+  Fo[10] = Fb[1] * a.t[0] + Fb[4] * a.t[1] + Fb[7] * a.t[2] + b[3].y;
+  Fo[2] = b[0][2] * a[0][0] + b[1][2] * a[0][1] + b[2][2] * a[0][2];
+  Fo[5] = b[0][2] * a[1][0] + b[1][2] * a[1][1] + b[2][2] * a[1][2];
+  Fo[8] = b[0][2] * a[2][0] + b[1][2] * a[2][1] + b[2][2] * a[2][2];
+  Fo[11] = Fb[2] * a.t[0] + Fb[5] * a.t[1] + Fb[8] * a.t[2] + b[3].z;
 }
 __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.a.Set(m.a.x,m.b.x,m.c.x);
@@ -259,10 +264,10 @@ __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.t.y=-m.t.x*m.b.x - m.t.y*m.b.y - m.t.z*m.b.z;
     inv.t.z=-m.t.x*m.c.x - m.t.y*m.c.y - m.t.z*m.c.z;
 }
-__forceinline void RotateA(Vec& v,const Mat& m,const Vec& p) {
-    v.x = m(0,0)*p[0] + m(1,0)*p[1] + m(2,0)*p[2];
-    v.y = m(0,1)*p[0] + m(1,1)*p[1] + m(2,1)*p[2];
-    v.z = m(0,2)*p[0] + m(1,2)*p[1] + m(2,2)*p[2];
+__forceinline void RotateA(Vec& v, const Vec& p, const Mat& m) {
+    (&v.x)[0] = m[0][0]*p[0] + m[1][0]*p[1] + m[2][0]*p[2];
+    (&v.x)[1] = m[0][1]*p[0] + m[1][1]*p[1] + m[2][1]*p[2];
+    (&v.x)[2] = m[0][2]*p[0] + m[1][2]*p[1] + m[2][2]*p[2];
 }
 __forceinline void RotateB(Vec& v,const Mat& m,const Vec& p) {
     v.x = p[0]*m(0,0) + p[1]*m(1,0) + p[2]*m(2,0);
@@ -306,7 +311,6 @@ struct Component {
     HandleList children;
     char pad158[8];
     Bounds bounds;
-    char pad18c[4];
     unsigned flags;
     char pad194[0xc];
     Mat local, previous;
@@ -331,6 +335,7 @@ bool Component::vf1A(Params* params) {
     initial.dimensions = Vec::Zero();
     initial.radius = -1.0f;
     bounds = initial;
+
     channels[0] = age;
     channels[1] = scale;
     params->dt = float(g_clock->time - last);
@@ -365,13 +370,13 @@ bool Component::vf1A(Params* params) {
                 if (Has(2)) {
                     __declspec(align(16)) Mat inverse, relative;
                     Inverse(inverse,*params->object);
-                    MulR(relative,particle->frame,inverse);
+                    MulR(particle->frame, inverse, relative);
                     // Step receives its own position, separate from the relative transform.
-                    Vec pos(relative.t); Vec velocity; RotateA(velocity,inverse,speed);
+                    Vec pos(relative.t); Vec velocity; RotateA(velocity, speed, inverse);
                     sim->Step(values,this,particle,pos,velocity,0,params->dt,params->rest[0]);
                     RotateB(speed,parent,velocity);
                     relative.t.Set(pos);
-                    MulF(particle->frame,relative,parent);
+                    MulF(parent, particle->frame, relative);
                     Vec& a=particle->frame.a;
                     Vec& b=particle->frame.b;
                     Vec& c=particle->frame.c;

@@ -1,4 +1,4 @@
-// STATUS: 38.3% (masked instruction diff about 54 of 1604, was 249). Left: 0x20 of dead by-value temporaries too much in the frame (0x6874, original 0x6854) from the latency block, register choice there and in the hit messages, xmm operand order in the pose/muzzle rotation blocks. Notes: scratch/hard_game11/notes.md
+// STATUS: 63.8% frame exact, 4 bytes long; left: operand order of the two point transforms, register choice in the log block
 // DOES: [Combat] Fires a weapon: picks the muzzle site, turns the target into a world point, computes the shot direction, posts the muzzle events, then creates one shell order per projectile with spread, first-shot and latency data, tells the hit actor and its owner, and applies the recoil change.
 // NAME: FireShell (from its own log text; class unknown)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -55,11 +55,11 @@ struct Pair {
     union { struct { unsigned lo, hi; }; unsigned __int64 v; };
     bool operator!=(const Pair& p) const { return v != p.v; }
     Pair() {}
-    Pair(const Pair& p) : lo(p.lo), hi(p.hi) {}
 };
-inline bool IsSet(Pair p) { return p.lo != 0 || p.hi != 0x80000000; }
-inline unsigned Since(Pair a, Pair b) { return a.lo - b.lo; }
+inline bool IsSet(const Pair& p) { return p.lo != 0 || p.hi != 0x80000000; }
+inline unsigned Since(const Pair& a, const Pair& b) { unsigned __int64 d = a.v - b.v; return (unsigned)d; }
 extern Pair g_nullKey, g_currentTime;             // 01277b08, 0153b260
+inline Pair Now() { return g_currentTime; }
 struct Vec2 {
     float x,y;
     void Scale(float n) { x *= n; y *= n; }
@@ -542,7 +542,7 @@ void Controller::FireShell(Request* request)
                 }
 
                 Pair start = request->time;
-                Pair now = g_currentTime;
+                const Pair& now = Now();
                 if (IsSet(start) && IsSet(now)) {
                     unsigned latency = Since(now, start);
                     unsigned __int64 lat64 = latency;

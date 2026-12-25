@@ -1,4 +1,4 @@
-// STATUS: 93.8% natural Rotate/TransformPlane (no unused refs); Vec3::operator= stores y through a pinned ref of J_(v.y) (stand-in, marked); left: SSE2 load/convert scheduling of the plane transforms (cvtsd2ss vs cvtpd2ps per plane), copy-loop add ebx order.
+// STATUS: 94.3% natural Rotate/TransformPlane (no unused refs); Vec3::operator= stores y through a pinned ref of J_(v.y) (stand-in, marked); left: SSE2 load/convert scheduling of the plane transforms (cvtsd2ss vs cvtpd2ps per plane), copy-loop add ebx order.
 // DOES: [Rendering] Copies a camera into the per-frame camera state: keeps the previous matrices, stores the new world matrix and its inverse, copies the projections and transforms the six clipping planes into world space.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
@@ -55,6 +55,10 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     // FILLER: pinned y store through J_ sets the SSE2 register roles of the plane transforms (91.2 -> 93.8%)
     Vec3& operator=(const Vec3& v) { x = v.x; { float& q = y; q = J_(v.y); } z = v.z; return *this; }
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+    const float& operator[](int i) const { return (&x)[i]; }
+    float& operator[](int i) { return (&x)[i]; }
+    Vec3() {}
 };
 struct Plane { Vec3 n; float w; };
 struct Mat3x4 {
@@ -70,13 +74,12 @@ struct Mat3x4 {
         m[11] = -a[9]*a[6] - a[7]*a[10] - a[11]*a[8];
     }
     __forceinline const float& At(int i) const { return m[i]; }
+    __forceinline float operator()(int i, int j) const { return m[i * 3 + j]; }
     __forceinline Vec3 Rotate(const Vec3& v) const {
-        return Vec3(v.x*m[0] + v.y*m[3] + v.z*m[6], v.x*m[1] + v.y*m[4] + v.z*m[7], v.x*m[2] + v.y*m[5] + v.z*m[8]);
+        Vec3 r; r.x = v.x * m[0] + v.y * m[3] + v.z * m[6]; r.y = v.x * m[1] + v.y * m[4] + v.z * m[7]; r.z = v.x * m[2] + v.y * m[5] + v.z * m[8]; return r;
     }
     __forceinline void TransformPlane(Plane& out, const Plane& p) const {
-        Vec3 n = Rotate(p.n);
-        out.n = n;
-        out.w = p.w - m[9]*n.x - n.y*m[10] - m[11]*n.z;
+        Vec3 n = Rotate(p.n); out.n = n; out.w = p.w - m[9] * n.x - n.Y() * (*this)(3, 1) - m[11] * n.z;
     }
 };
 extern int g_frame;

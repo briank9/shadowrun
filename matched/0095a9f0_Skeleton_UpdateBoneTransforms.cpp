@@ -1,4 +1,5 @@
 // STATUS: 98.5% (1770/1770 bytes). Only the SIB order of the model-pose reads differs: ours [edi+ebx] (b*48 IV first), original [ebx+edi].
+// DOES: [Animation] Recalculates the local transforms of all bones below the given bone from their model transforms.
 // NOTE: same source as 0095b0e0 (hkaPose::makeAllChildrenLocalSpace inlined there, MATCH): stock hkBool m_modelInSync fixed the flag loop; model[b] forms, joins, dummy refs, inline/forceinline mixes and loop forms do not flip the SIB order.
 typedef float hkReal;
 template<class T> inline T Tn(T x) { return x ? x : x; }

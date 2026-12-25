@@ -1,4 +1,4 @@
-// STATUS: 94.9% same length, frame and calls; left: operand roles in the last component of the second normalize, one dot product group in each matrix product, the q.w products of the second SetRotation, and the address order of &world[ref]
+// STATUS: 95.1% same length, frame and calls; left: 40 rows of operand roles: last component of the second normalize, first column of the first product, the q.w products of the second SetRotation, one group of the second product, the address order of &world[ref]
 // DOES: [Animation] Turns one bone so its axis points along a given direction, then gives a second bone a rotation halfway between that bone and a reference bone.
 // NAME: Skeleton_AlignBoneAndBlendTwist
 // The mixed accessors in the two products only steer cl's operand order; the math is plain matrix * matrix.
@@ -43,26 +43,32 @@ struct __declspec(align(16)) Matrix {
     __forceinline void SetRotation(const Quat& q);
     __forceinline Vec3 Rotate(const Vec3& v) const { return Vec3(m[0].x*v.x + m[1].x*v.y + m[2].x*v.z, m[0].y*v.x + m[1].y*v.y + m[2].y*v.z, m[0].z*v.x + m[1].z*v.y + m[2].z*v.z); }
     __forceinline void SetProduct(const Matrix& a, const Matrix& b) {
-        { float& e = m[0].x; e = a.m[0].x * b.Row(0).x + a.m[0].y * b.m[1][0] + a.m[0][2] * b.m[2][0]; }
-        { float& e = m[1].x; e = a.m[1].x * b.Row(0).x + a.m[1].y * b.m[1][0] + a.m[1][2] * b.m[2][0]; }
-        { float& e = m[2].x; e = a.m[2].x * b.Row(0).x + a.m[2].y * b.m[1][0] + a.m[2][2] * b.m[2][0]; }
-        { float& e = m[0].y; e = a.m[0][0] * b.Row(0).y + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.m[2][1]; }
-        { float& e = m[1].y; e = a.m[1][0] * b.Row(0).y + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1]; }
-        { float& e = m[2].y; e = a.m[2][0] * b.Row(0).y + a.m[2][1] * b.m[1][1] + a.m[2][2] * b.m[2][1]; }
+        { float& e = m[0].x; e = a.m[0].x * b.Row(0).x + a.m[0].y * b.m[1][0] + a.m[0][2] * b.m[2].x; }
+        { float& e = m[1].x; e = a.m[1].x * b.Row(0).x + a.m[1].y * b.m[1][0] + a.m[1][2] * b.m[2].x; }
+        { float& e = m[2].x; e = a.m[2].x * b.Row(0).x + a.m[2].y * b.m[1][0] + a.m[2][2] * b.m[2].x; }
+        { float& e = m[0].y; e = a.Row(0).x * b[0].y + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.m[2][1]; }
+        { float& e = m[1].y; e = a.Row(1).x * b[0].y + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1]; }
+        { float& e = m[2].y; e = a.Row(2).x * b[0].y + a.m[2][1] * b.m[1][1] + a.m[2][2] * b.m[2][1]; }
         { float& e = m[0].z; e = b.Row(0).z * a.m[0][0] + b.m[1][2] * a(0, 1) + b.m[2][2] * a[0].z; }
         { float& e = m[1].z; e = b.Row(0).z * a.m[1][0] + b.m[1][2] * a(1, 1) + b.m[2][2] * a[1].z; }
         { float& e = m[2].z; e = b.Row(0).z * a.m[2][0] + b.m[1][2] * a(2, 1) + b.m[2][2] * a[2].z; }
     }
     __forceinline void SetProductTransposed(const Matrix& a, const Matrix& b) {
-        { float& e = m[0].x; e = a.Get(0, 0) * b.Row(0).x + a.Get(0, 1) * b.At(0, 1) + a.Get(0, 2) * b.At(0, 2); }
-        { float& e = m[1].x; e = a.Get(1, 0) * b.Row(0).x + a.Get(1, 1) * b.At(0, 1) + a.Get(1, 2) * b.At(0, 2); }
-        { float& e = m[2].x; e = a.Get(2, 0) * b.Row(0).x + a.Get(2, 1) * b.At(0, 1) + a.Get(2, 2) * b.At(0, 2); }
-        { float& e = m[0].y; e = a.Get(0, 0) * b(1, 0) + a.Get(0, 1) * b.At(1, 1) + a.Get(0, 2) * b.At(1, 2); }
-        { float& e = m[1].y; e = a.Get(1, 0) * b(1, 0) + a.Get(1, 1) * b.At(1, 1) + a.Get(1, 2) * b.At(1, 2); }
-        { float& e = m[2].y; e = a.Get(2, 0) * b(1, 0) + a.Get(2, 1) * b.At(1, 1) + a.Get(2, 2) * b.At(1, 2); }
-        { float& e = m[0].z; e = a.Get(0, 0) * b.Row(2).x + a.m[0].Y() * b.At(2, 1) + a.Get(0, 2) * b.At(2, 2); }
-        { float& e = m[1].z; e = a.Get(1, 0) * b.Row(2).x + a.m[1].Y() * b.At(2, 1) + a.Get(1, 2) * b.At(2, 2); }
-        { float& e = m[2].z; e = a.Get(2, 0) * b.Row(2).x + a.m[2].Y() * b.At(2, 1) + a.Get(2, 2) * b.At(2, 2); }
+        const float& a00 = a.m[0].x;
+        const float& a12 = a.m[1].z;
+        const float& a22 = a.m[2].z;
+        const float& b00 = b.m[0].x;
+        const float& b11 = b.m[1].y;
+        const float& b12 = b.m[1].z;
+        { float& e = m[0].x; e = a00 * b00 + a(0, 1) * b.At(0, 1) + a(0, 2) * b.At(0, 2); }
+        { float& e = m[1].x; e = a(1, 0) * b00 + a(1, 1) * b.At(0, 1) + a12 * b.At(0, 2); }
+        { float& e = m[2].x; e = a(2, 0) * b00 + a(2, 1) * b.At(0, 1) + a22 * b.At(0, 2); }
+        { float& e = m[0].y; e = a00 * b(1, 0) + a[0].y * b11 + a(0, 2) * b12; }
+        { float& e = m[1].y; e = a(1, 0) * b(1, 0) + a[1].y * b11 + a12 * b12; }
+        { float& e = m[2].y; e = a(2, 0) * b(1, 0) + a[2].y * b11 + a22 * b12; }
+        { float& e = m[0].z; e = a00 * b.Row(2).x + a(0, 1) * b.At(2, 1) + a(0, 2) * b.At(2, 2); }
+        { float& e = m[1].z; e = a(1, 0) * b.Row(2).x + a(1, 1) * b.At(2, 1) + a12 * b.At(2, 2); }
+        { float& e = m[2].z; e = a(2, 0) * b.Row(2).x + a(2, 1) * b.At(2, 1) + a22 * b.At(2, 2); }
     }
 };
 __forceinline void Matrix::SetRotation(const Quat& q)
@@ -121,7 +127,7 @@ void Light_ComputeShadingTerms(Skeleton* skeleton, int ref, int axis, int bone, 
         skeleton->Compose(bone, -1);
     }
     {
-        Quat a, b;
+        Quat b, a;
         const Matrix& reference = skeleton->world[ref];
         pose = skeleton->world[bone];
         a.FromMatrix(reference);
