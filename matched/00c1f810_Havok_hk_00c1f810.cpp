@@ -1,5 +1,7 @@
-// STATUS: 15.0% hkVehicleFrictionApplyVehicleFriction (Havok 4.5) fully translated; frame 0x2c4 against 0x2b4; closest structure (exact frame, 1178 of 1734 instructions right apart from slots) is matched/scratch/t18_c1f810_structure.cpp
+// STATUS: 15.1% hkVehicleFrictionApplyVehicleFriction (Havok 4.5) fully translated; frame 0x2c4 against 0x2b4; closest structure with the exact frame is matched/scratch/giant/g3/h1_c.cpp
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
+// NOTE: RTM is a guess: it is 0 to 6 instructions closer than SP1 in the pairs tried, and the neighbour 00c1f260 needs it
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -71,7 +73,7 @@ namespace hkMath {
     __forceinline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
     __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
     template <class T> __forceinline T min2(T a, T b) { return a < b ? a : b; }
-    template <class T> __forceinline T max2(T a, T b) { return a < b ? b : a; }
+    template <class T> __forceinline T max2(T a, T b) { return a > b ? a : b; }
 }
 
 #define HK_REAL_EPSILON 1.192092896e-07f
@@ -373,8 +375,7 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
 
     {
         hkReal imp = status.m_axis[0].m_delayed_forward_impulse;
-        const hkReal i0 = imp;
-        if (i0 != 0.0f)
+        if (imp != 0.0f)
             work[0].m_fwd.applyImpulse(imp, chassis, *params.m_axleParams[0].m_groundObject);
     }
     {
@@ -444,10 +445,10 @@ void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& stepInfo, c
         force = stepInfo.m_deltaTime * force;
         hkReal s0 = hkMath::max2(params.m_axleParams[0].m_slipVelocityFactor, 0.0f);
         hkReal r0 = (force >= s0) ? 1.0f : force / s0;
-        r0 = hkMath::max2(r0, 0.0001f);
+        r0 = hkMath::max2(0.0001f, r0);
         hkReal s1 = hkMath::max2(params.m_axleParams[1].m_slipVelocityFactor, 0.0f);
         hkReal r1 = (force >= s1) ? 1.0f : force / s1;
-        r1 = hkMath::max2(r1, 0.0001f);
+        r1 = hkMath::max2(0.0001f, r1);
 
         M[0] *= r0;
         M[2] = nonDiag * r1;
