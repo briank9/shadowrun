@@ -1,9 +1,5 @@
-// STATUS: 97.6% registers match (w-scale tail duplicated into both arms + barriers, pin on best). w align(8) + plain slots array kept in memory by a dead ExtUseS. Left: frame slots (best/l0/sel, o spill, IV, e and slots packed differently).
+// STATUS: MATCH (nodes, slots and ratio are arrays of two, one entry per weapon; the original keeps the frame room of ratio although its values live in registers)
 // DOES: [Bots] Scores the bot's wish to fetch ammo: a cheap usable ammo entry if the bot carries less than its maximum, otherwise the nearest ammo for its two weapons, weighted by how empty each one is. Remembers the chosen target.
-#include <intrin.h>
-
-// Keep the time in an XMM register for the comparison.
-template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -23,8 +19,14 @@ struct Node {
   bool CanActivate();                         // 0x8d1180
 };
 
-struct Slot { char pad_0[0x580]; float lo; float hi; };
+struct Slot {
+  char pad_0[0x580];
+  float lo;                                   // +0x580
+  float hi;                                   // +0x584
+  float Between(float r) const { return (r - lo) / (hi - lo); }
+};
 struct Pair { int a, b; Pair(const Pair& o) : a(o.a), b(o.b) {} };
+struct Stock { int used, max; };
 struct El { char pad_0[0x10]; float cost; };
 
 struct Brain {
@@ -39,14 +41,19 @@ struct Brain {
   El* begin;                                  // +0x2ec
   El* end;                                    // +0x2f0
   char pad_2f4[0x338 - 0x2f4];
-  volatile int n338;
-  volatile int n33c;
+  Stock stock;                                // +0x338
   int Count();                                // 0x8158e0
   Node* GetEntry(int i);                      // 0x815a20
   Node* FindNearest(int i);                   // 0x953540
   int Size() const { if (begin == 0) return 0; return (int)(end - begin); }
 };
 
+struct Clk {
+  double v;
+  Clk(double d) : v(d) {}
+  Clk(const Clk& o) : v(o.v) {}
+  bool operator>(Clk o) const { return v > o.v; }
+};
 struct Info { char pad_0[0x24]; Vec3 pos; };
 
 struct Obj {
@@ -54,10 +61,9 @@ struct Obj {
   virtual void a112(); virtual void a113(); virtual void a114();
   virtual Info* GetInfo();                    // +0x1cc
   char pad_8[0x30 - 8];
-  double time;                                // +0x30
+  Clk time;                                   // +0x30
   char pad_38[0x1d8 - 0x38];
   Brain* brain;                               // +0x1d8
-  double Time() const { return time; }
   float Lookup(Pair p);                       // 0x778540
   float ScaleIfActive(void* who, float f, const Vec3* v);   // 0x774780
 };
@@ -72,14 +78,13 @@ __forceinline Obj* ResolveMid(HandleEntry* p, unsigned h) {
   e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 
 struct HA { unsigned h; };
 struct HB { unsigned h; Node* GetValueIfValid(); }; // 0x8159d0
 
-void ExtUseF(float*); void ExtUseS(Slot**);
 namespace sr {
 struct Bot_Ammo {
   virtual void v0();
@@ -94,6 +99,7 @@ struct Bot_Ammo {
   int mode;            // +0x48
   int idx;             // +0x4c
   float f50;           // +0x50
+  float Weight() const { return f2c; }
   float vf3B();
 };
 
@@ -102,19 +108,18 @@ float Bot_Ammo::vf3B()
 {
   Obj* o = ResolveMid(&g_HandleTable[h & 0xffff], h);
   Brain* br = o->brain;
-  if (Tn(o->time) < f50 + 10.0) return 0;
+  if (Clk(f50 + 10.0) > o->time) return 0;
   b.h = 0;
   idx = -1;
   float best = 100.0f;
-  int used = br->n338;
-  int maximum = br->n33c;
-  if (used < maximum && br->Size() > 0) {
+  Stock st = br->stock;
+  if (st.used < st.max && br->Size() > 0) {
     for (int i = 0; i < br->Count(); i++) {
       if (br->begin[i].cost < best) {
         Node* n = br->GetEntry(i);
         if (n && n->CanActivate()) {
           b.h = n->h;
-          { float& q = best; q = br->begin[i].cost; }
+          best = br->begin[i].cost;
           idx = i;
         }
       }
@@ -123,36 +128,31 @@ float Bot_Ammo::vf3B()
       Node* n = b.GetValueIfValid();
       Mat m;
       Mat* mp = n->GetXform(&m);
-      volatile float f = f2c;
-      return o->ScaleIfActive(this, f, &mp->pos);
+      return o->ScaleIfActive(this, Weight(), &mp->pos);
     }
   }
-  __declspec(align(8)) float w[2];
+  float w[2];
   w[1] = 0;
   w[0] = 0;
   float l0 = o->Lookup(br->p0);
   float l1 = o->Lookup(br->p1);
   int sel = l0 > l1 ? 0 : 1;
   Node* nodes[2];
-  Slot* slots[2];
-  if (0) ExtUseS(slots);
+  Slot* slots[2] = { 0, 0 };
+  float ratio[2];
   for (int i = 0; i < 2; i++) {
     Node* n = br->FindNearest(i);
     nodes[i] = n;
     if (n == 0) continue;
-    Slot* s = br->slot[i];
-    slots[i] = s;
+    Slot*& s = slots[i];
+    s = br->slot[i];
     if (s == 0) continue;
-    float r = (float)br->cur[i] / (float)br->max[i];
+    float& r = ratio[i];
+    r = (float)br->cur[i] / (float)br->max[i];
     if (r < s->hi) {
-      if (r < s->lo) { w[i] = f2c; _ReadWriteBarrier(); if (i != sel) w[i] *= 0.75; }
-      else {
-        _ReadWriteBarrier(); // The original reloads both bounds for interpolation.
-        float t = (r - s->lo) / (s->hi - s->lo);
-        w[i] = t * f2c;
-        _ReadWriteBarrier();
-        if (i != sel) w[i] *= 0.75;
-      }
+      if (r < s->lo) w[i] = f2c;
+      else { float t = s->Between(r); w[i] = t * f2c; }
+      if (i != sel) w[i] *= 0.75;
     }
   }
   if (w[0] == w[1] && w[0] == 0.0f) return 0;

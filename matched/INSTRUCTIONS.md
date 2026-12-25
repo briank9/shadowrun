@@ -4593,6 +4593,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `uLeft -= n` at the END of the block loop puts the frame count into the right register. The second ring block is `(uRem < in_uFrames - uDone) ? uRem : in_uFrames - uDone` in the 7.1 versions.
 - cl 13.10: the operand order depends on the number of locals before a loop and mostly repeats every 8. Dummy locals measure how many are missing and where; then find the real code (reusing `i` instead of a new `idx` fixed all five channels of 009ec730). Do not hand in the dummies.
 
+## LESSONS: FRAME TOO SMALL OR TOO LARGE (Dec 25, 00815ad0, 97.6 to 100%)
+
+- A frame that is a few bytes too small with everything else right: a value computed per loop pass may be an array (`float ratio[2]`, one entry per weapon). Its values live in registers, but the frame room stays.
+- Small classes passed by value (a time with a copy constructor) and a `{used, max}` pair copied as one struct replaced four barriers, a pin and a dead call here.
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.
