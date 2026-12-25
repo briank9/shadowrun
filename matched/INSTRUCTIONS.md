@@ -4551,6 +4551,15 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - When the inner loop looks rotated or has a `jmp` back to a single Enter call: take the lock before the loop and again at the end of its body, `Enter; while (Page* p = list.Take()) { Leave; ... Enter; }`, not at the top of a `for (;;)`. cl merges the two Enter calls into one.
 - The loop shape also decides whether the constant 0 goes into ebx.
 
+## LESSONS: game functions at 94-98% (Dec 25, five of fifteen matched)
+
+- For any SSE vector or matrix leftover read "HOW CL ORDERS THE OPERANDS" FIRST: it moved three functions that had resisted hundreds of forms. Name the components (`const float& vx = v.x`) in all rows or only some, then choose per term between a by-value getter and the plain member, and put the formula in an inline helper that takes `const Vec3& p`.
+- Check the argument counts of virtual calls: arguments pushed early may belong to the next call (00805170).
+- An inline getter uses one scratch register turn and can replace `J_` / `Tn`.
+- constcheck skips files below 100%: compare their constants by hand (00805170 had three wrong ones at 97%).
+- Rank variants by differing instructions, frame size and length: the base for the 99.1% of 006c6b60 had a lower byte score than the installed file.
+- Stack slots: scalars go below aggregates. In 006c8420 place, type and name of the locals had no effect (1,150 forms, do not repeat).
+
 ## LESSONS: Havok, third round (Dec 25)
 
 - Two stack slots of equal weight are swapped: look for one variable used in two roles and split it, or put a `{ }` block around one local and everything after it (00ae7cf0).

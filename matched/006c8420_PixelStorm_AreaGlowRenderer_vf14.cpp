@@ -1,4 +1,4 @@
-// STATUS: 95.6% exact size, 8 wrong rows; left: p.x is converted too early in rows 0 and 1 of the first transform, one load order, and the stack slots of origin and hit are swapped
+// STATUS: 99.5% exact size, 5 wrong rows, all from one cause: the stack slots of origin (0x34 in the original) and hit (0x18) are swapped
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* p);
 
@@ -19,8 +19,8 @@ struct Mat34 {
     float m[4][3];
     float At(int i, int j) const { return m[i][j]; }
     const float& operator()(int i, int j) const { return m[i][j]; }
-    // Same formula twice; only the accessor (value or reference) differs per row, it decides the operand order.
-    __forceinline Vec3 TransformLocal(Vec3 p) const { return Vec3(At(0,0) * p.x + At(1,0) * p.y + At(2,0) * p.z + At(3,0), At(0,1) * p.x + At(1,1) * p.y + At(2,1) * p.z + At(3,1), (*this)(0,2) * p.x + (*this)(1,2) * p.y + (*this)(2,2) * p.z + At(3,2)); }
+    // Same formula twice; accessors and named references differ per row, they decide the operand order.
+    __forceinline Vec3 TransformLocal(Vec3 p) const { const float& vx = p.x; const float& vy = p.y; const float& vz = p.z; return Vec3(At(1,0) * vy + At(0,0) * vx + At(2,0) * vz + At(3,0), At(1,1) * p.y + At(0,1) * p.x + At(2,1) * p.z + At(3,1), At(1,2) * vy + At(0,2) * vx + At(2,2) * vz + At(3,2)); }
     __forceinline Vec3 TransformWorld(Vec3 p) const { return Vec3((*this)(0,0) * p.x + (*this)(1,0) * p.y + (*this)(2,0) * p.z + (*this)(3,0), (*this)(0,1) * p.x + (*this)(1,1) * p.y + At(2,1) * p.z + At(3,1), At(0,2) * p.x + At(1,2) * p.y + At(2,2) * p.z + At(3,2)); }
 };
 struct __declspec(align(16)) Ray { Vec3 dir; float len; Vec3 origin; };

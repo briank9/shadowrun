@@ -1,12 +1,13 @@
-// STATUS: 96.0% - size and all general registers right; left: xmm order in the eye transform and one store order at the loop start (28 instructions)
+// STATUS: 99.1% exact size, one wrong row: the original stores i = 0 before the jle of the loop (as a plain for loop does), ours after it
 // DOES: [Effects] Draws a PixelStorm tube component: moves the camera into the tube's local space, gets the vertex buffer for the pass and has the tube renderer build the vertices of every particle.
-// NOTE: J_() on the stride is a no-code knob that only steers cl's register choice (it swaps this and ctx between edi and esi).
+// FILLER: J_() on the stride makes no code, it only keeps this in edi and ctx in esi (without it the two are exchanged in the whole function).
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    float Y() const { return y; } float Z() const { return z; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
 struct __declspec(align(16)) Frame {
@@ -23,6 +24,14 @@ struct __declspec(align(16)) TubeParams { float values[16]; };
 __forceinline float InverseTranslation(const Vec3& axis, const float& nx, const float& y, const float& z) {
     return axis.x * nx - axis.y * y - axis.z * z;
 }
+struct TubeEyeMath {
+    static __forceinline Vec3 Eye(const Vec3& a, const Vec3& b, const Vec3& c, const Vec3& p) {
+        const float& px = p.x;
+        return Vec3(a.x * -px - a.Y() * p.y - a.Z() * p.z,
+                    b.x * -px - b.Y() * p.y - b.Z() * p.z,
+                    c.x * -px - c.Y() * p.y - c.Z() * p.z);
+    }
+};
 struct Context {
     char pad0[0x34c];
     float* data;
@@ -101,10 +110,7 @@ struct TubeComponent {
 void TubeComponent::vf13(Context* ctx, Table* table, unsigned pass)
 {
     const Frame& f = *table->GetFrame(ctx);
-    float pz = f.pos.z;
-    Vec3 eye = Vec3(InverseTranslation(f.axes[0], -f.pos.x, f.pos.y, pz),
-                    InverseTranslation(f.axes[1], -f.pos.x, f.pos.y, pz),
-                    InverseTranslation(f.axes[2], -f.pos.x, f.pos.y, pz));
+    Vec3 eye = TubeEyeMath::Eye(f.axes[0], f.axes[1], f.axes[2], f.pos);
     Frame copy(f);
     Vec3 up(copy.axes[0].y, copy.axes[1].y, copy.axes[2].y);
 
