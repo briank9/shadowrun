@@ -4878,6 +4878,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - An inline wrapper around an out-of-line getter (`Ptr() { return Get(); }`) gives the address `lea ecx,[obj+off]` a value of its own. That is one candidate more in the block and raises the priority of everything used there. One more named, used local in a loop body does the same (008f4c90 57 -> 28 wrong rows, 00897f20 90 -> 9, no filler).
 - The common start of two branches is moved up only after the registers are given, so both branches must get the same scratch register; these rotate edx, eax, ecx.
 - Two long-lived values swapped, and a small statement (dec, inc, load) right before an if/else whose two arms both use the result and return: write that statement in EACH arm. The compiler moves it up later, but the value is split in two and its priority falls. In 009acd10 (cl 13.10, 52 wrong rows -> 100%, no filler) that took iPosition from 111 to 65; a separate `unsigned char w` for the weight lifted `this` from 64 to 68, above it.
+- `(*it)->x` in place of a named copy changes the register priorities without changing the calculation (009dd460, open).
+- Pointer reloads whose order seems to change at random with the number of locals follow the numbers of the register candidates, which come from a last-in-first-out list. Numbers follow first use, so moving only a declaration does nothing (00a0a500, open).
 - A loop counter in memory while a constant 1 sits in ebx: the counter's priority is below 0 in the original. Add up its blocks (00b0e9e0, open).
 - A constant kept in a register is a candidate too: `n == 4` next to other uses of 3 and 4 changes the number of candidates in the block, and with it every priority there.
 
