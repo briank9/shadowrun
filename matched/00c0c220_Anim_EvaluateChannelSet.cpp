@@ -1,4 +1,4 @@
-// STATUS: 19.3% hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2); same jump table layout. Knobs: hkSimdReal typedef, case 3 = goto L_skip, Schema_GetType result in a NAMED local `SchemaType ty` (for(;;) + if(ty.m_t != N) break) puts the byte temps in the scalar zone like orig (tmp slot esp+0x18), case 15 loop reads next type before the add (t = schemas[0x30]), J_ (FILLER) on horizontalAdd3 (getRelVelJ/getAngRelVelN = per-call copies; case 20 rv.y and cases 8/7 use getRelVelJ) except getRelVel, case 9 tau*q and case 10. Left: frame/vector slot order (case 6 code is identical but offsets shift), case 15 block placed after the 2nd pair copy in orig (ours: fstp st(0) of 17/15 exits tail-merged at loop top), 8 B long
+// STATUS: 22.0% hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2); same jump table layout. Knobs: hkSimdReal typedef, case 3 = goto L_skip, Schema_GetType result in a NAMED local `SchemaType ty` (for(;;) + if(ty.m_t != N) break) puts the byte temps in the scalar zone like orig (tmp slot esp+0x18), case 15 loop reads next type before the add (t = schemas[0x30]), J_ (FILLER) on horizontalAdd3 (getRelVelJ/getAngRelVelN = per-call copies; case 20 rv.y and cases 8/7 use getRelVelJ) except getRelVel, case 9 tau*q and case 10. Cases 12 and 7: no else (orig computes e = r - max on both paths; the then-path jumps into it). Left: frame/vector slot order (case 6 code is identical but offsets shift), case 15 block placed after the 2nd pair copy in orig (ours: fstp st(0) of 17/15 exits tail-merged at loop top), 8 B long
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
 #include <math.h>
@@ -298,7 +298,7 @@ L_skip:
                 const Friction3d* f3 = (const Friction3d*)schemas;
                 hkVector4 rv;
                 rv.x = getRelVel(&f3->j0, mA, mB);
-                rv.y = getRelVelJ(&f3->j1, mA, mB);
+                rv.y = getRelVel(&f3->j1, mA, mB);
                 rv.z = getAngRelVel(&f3->ja, mA, mB);
                 const hkReal& r0 = rv.x;
                 const hkReal& r1 = rv.y;
@@ -331,7 +331,7 @@ L_skip:
                 const Friction2d* f2 = (const Friction2d*)schemas;
                 hkVector4 rv;
                 rv.x = getRelVel(&f2->j0, mA, mB);
-                rv.y = getRelVel(&f2->j1, mA, mB);
+                rv.y = getRelVelJ(&f2->j1, mA, mB);
                 const hkReal& r0 = rv.x;
                 const hkReal& r1 = rv.y;
                 hkReal maxF = f2->m_maxFriction;
@@ -394,12 +394,11 @@ L_skip:
                 if (d > 0.0f) {
                     hkReal imp = d * j->angA.w;
                     applyAngImpulse(imp, j, mA, mB, tmp);
-                } else {
-                    hkReal e = r - jl->m_max;
-                    if (e < 0.0f) {
-                        hkReal imp = e * j->angA.w;
-                        applyAngImpulse(imp, j, mA, mB, tmp);
-                    }
+                }
+                hkReal e = r - jl->m_max;
+                if (e < 0.0f) {
+                    hkReal imp = e * j->angA.w;
+                    applyAngImpulse(imp, j, mA, mB, tmp);
                 }
                 tmp += Table_LookupByteFlag(schemas);
                 schemas += 0x30;
@@ -445,7 +444,7 @@ L_skip:
         case 11:
             for (;;) {
                 const Jac2Ang* j = (const Jac2Ang*)schemas;
-                hkReal r = getAngRelVel(j, mA, mB);
+                hkReal r = getAngRelVelN(j, mA, mB);
                 hkReal imp = r * j->angA.w;
                 applyAngImpulse(imp, j, mA, mB, tmp);
                 tmp += Table_LookupByteFlag(schemas);
@@ -484,7 +483,7 @@ L_skip:
                 h.mul4(tau * info->m_40);
                 u.mul4(jt->m_damping);
                 hkVector4 v; v.setAdd4(h, u);
-                hkReal r = tau * j->lin.w - v.horizontalAdd3();
+                hkReal r = tau * j->lin.w - v.horizontalAdd3NoJ();
                 hkReal imp = r * j->angA.w;
                 applyImpulse(imp, j, mA, mB, tmp);
                 tmp += Table_LookupByteFlag(schemas);
@@ -497,7 +496,7 @@ L_skip:
             for (;;) {
                 const JacFriction* jf = (const JacFriction*)schemas;
                 const Jac* j = &jf->j;
-                hkReal r = getRelVelJ(j, mA, mB);
+                hkReal r = getRelVel(j, mA, mB);
                 hkReal imp = r * j->angA.w;
                 hkReal absImp = ::fabsf(imp);
                 if (jf->m_maxImpulse < absImp) {
@@ -518,17 +517,16 @@ L_skip:
             for (;;) {
                 const JacLimit* jl = (const JacLimit*)schemas;
                 const Jac* j = &jl->j;
-                hkReal r = getRelVelJ(j, mA, mB);
+                hkReal r = getRelVel(j, mA, mB);
                 hkReal d = r - jl->m_min;
                 if (d > 0.0f) {
                     hkReal imp = d * j->angA.w;
                     applyImpulse(imp, j, mA, mB, tmp);
-                } else {
-                    hkReal e = r - jl->m_max;
-                    if (e < 0.0f) {
-                        hkReal imp = e * j->angA.w;
-                        applyImpulse(imp, j, mA, mB, tmp);
-                    }
+                }
+                hkReal e = r - jl->m_max;
+                if (e < 0.0f) {
+                    hkReal imp = e * j->angA.w;
+                    applyImpulse(imp, j, mA, mB, tmp);
                 }
                 tmp += Table_LookupByteFlag(schemas);
                 schemas += 0x40;
