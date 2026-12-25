@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00408300)
+// DOES: [Core] Destructor: sets the vtable of its own class and goes on with the destructor of the base class.
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

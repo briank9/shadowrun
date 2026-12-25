@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E24)
+// DOES: [AI] Constructor of a mission script condition: runs the base constructor, clears the values at offsets 0x68, 0x6c and 0x70 and sets the vtable.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10 AkHashList::Iterator::operator++)
+// DOES: [Audio] Moves an iterator over a hash table of the sound engine with 31 chains to the next entry.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Node { Node* pNext; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 009853a0)
+// DOES: [Shared] Stores the given value at offset 0xa8 of the object.
 // TnT::LspUploadManager::vf09: stores the uint argument at offset 0xA8.
 // FUNCTION: 0098f9b0
 namespace TnT {

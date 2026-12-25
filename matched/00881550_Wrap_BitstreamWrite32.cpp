@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the second argument as a 32-bit number into a network message.
 struct Bitstream {
   void Bitstream_WriteBits(void* p, int bits);
   void Wrap_BitstreamWrite32(int param_1, int param_2);

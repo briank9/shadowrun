@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes the entry at a given position of an array of 4-byte values: moves the later ones forward and counts down.
 struct Arr {
     int count;
     int reserved;

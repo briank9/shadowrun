@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Runs the function of the base class and then, if the byte at offset 0x428 is set, marks the object referred to at offset 0xbc (byte at offset 0x20a).
 struct VTVBase { virtual void vf15(); };
 struct WeaponLookup { int x; int Lookup2(); };
 struct Weapon : VTVBase {

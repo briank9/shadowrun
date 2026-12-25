@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls a function for every entry of the list of pointers at offset 0xc0, with this object as the argument.
 struct Range { int pad; int* begin; int* end; };
 struct Owner;
 struct RangeBase { void InitRange(Range* r); };

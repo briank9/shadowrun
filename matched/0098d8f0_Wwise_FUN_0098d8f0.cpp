@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Shared] Sets the 32-bit values at offsets 0xc, 0x10 and 0x14 of the object to zero, sets the 32-bit value at offset 0x1c of the object to -1 and returns the object.
 struct S {
     char pad_0[0xc];
     int f_c;

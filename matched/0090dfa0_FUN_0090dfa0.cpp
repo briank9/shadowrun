@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Shared] Returns the float at offset 0x28 of the object.
 struct S {
     char pad_0[0x28];
     float f_28;

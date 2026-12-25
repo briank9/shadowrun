@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Lets the animation state add its part to a pose mix as one channel with full weight.
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 008c54d0
 struct Obj {

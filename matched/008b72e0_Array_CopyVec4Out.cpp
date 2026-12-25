@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 16-byte entries, first to last, to another place and returns the end of the copy.
 // Vec_CopyRecords16Bytes: VS2005 _Uninit_copy for a 16-byte record whose copy ctor copies the first three fields.
 struct Rec {
   int a, b, c, pad;

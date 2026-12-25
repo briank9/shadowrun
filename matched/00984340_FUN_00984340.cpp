@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: H15)
+// DOES: [Containers] Removes one 4-byte entry from an array and moves the later entries forward.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // `p = v->erase(p);` on a VS2005 std::vector<int> (real STL, _SECURE_SCL 0: memmove_s of the tail).
 #define _SECURE_SCL 0

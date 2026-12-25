@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0098e180
 // STATUS: MATCH
+// DOES: [Audio] Gives out an iterator to the first entry of a hash table of the sound engine with 31 chains.
 
 struct Iter {
     void** pTable;

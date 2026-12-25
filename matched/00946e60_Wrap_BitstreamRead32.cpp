@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads 32 bits from a network message without using them and sets the output value to zero.
 void __stdcall BitStream_ReadBitsChecked(void* dst, int nbits);
 
 // FUNCTION: 00946e60

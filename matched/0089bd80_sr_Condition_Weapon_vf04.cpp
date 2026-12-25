@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the byte at offset 0x70 of the object to zero and copies the byte at offset 0x20 of the object to offset 0x21 of the object.
 struct Condition_Weapon {
     char pad_0[0x1c];
     unsigned char field_20;

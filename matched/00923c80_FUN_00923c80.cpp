@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00811fe0)
+// DOES: [Containers] Copies an iterator: takes over the container, and if there is one also the current entry and the end.
 struct IterState {
     int node;
     int next;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives out an iterator: writes the address of the object and its values at offsets 4 and 8 into the given record.
 struct PairSrc {
     int a;
     int b;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a reference to an object (the number at its offset 4, or zero for none) together with a second value.
 struct Src {
     int pad_0;
     int x;

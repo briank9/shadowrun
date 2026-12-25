@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns the characters of a C++ text at offset 0x20: short texts lie inside the object, longer ones behind a pointer.
 // TnT::CUploadFileRequest::vf03: small-string accessor for the second string member (+0x24, capacity +0x38).
 struct CUploadFileRequest {
   char pad_0[0x24];

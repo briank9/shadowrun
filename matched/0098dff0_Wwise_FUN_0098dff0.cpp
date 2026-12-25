@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0098dff0
 // STATUS: MATCH
+// DOES: [Containers] Gives out an iterator without a current entry, which stands for the end of a container.
 
 struct Iter {
     void* a;

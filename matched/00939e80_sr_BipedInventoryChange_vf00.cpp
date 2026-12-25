@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor of a class with nothing to clean up: sets the vtable and frees the memory of the object if asked to.
 extern int g_xuiModuleTag;
 extern char CXuiModule_vftable[];
 void __stdcall Mem_FreeOrRelease(void* p, int tag);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Changes the name of the object in the global table of named animation objects.
 struct ObeyCommandList;
 
 struct ObeyCommandList_RefOwner {

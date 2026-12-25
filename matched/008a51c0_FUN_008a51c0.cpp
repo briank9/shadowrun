@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a record with an object reference to a given address, unless the address is null.
 struct Node {
   void Method(void* b);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH (align(16) Quat local)
+// DOES: [Core] Creates an object in the world at a place and with a direction given as three angles, which are turned into a rotation first.
 // FUNCTION: 008fa090
 __declspec(align(16)) struct Quat {
     float x, y, z, w;

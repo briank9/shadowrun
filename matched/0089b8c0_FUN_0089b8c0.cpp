@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: H09)
+// DOES: [AI] Constructor of a mission script condition: runs the base constructor, clears the values at offsets 0x68 and 0x6c and sets the vtable.
 // Derived ctor: base ctor out of line; the stores before the vptr store belong to a novtable middle class (its ctor
 // BODY, in asm order: an init list would follow declaration order), the rest are the derived ctor body (ref form).
 struct Base {

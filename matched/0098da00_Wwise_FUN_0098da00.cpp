@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template setarg)
+// DOES: [Shared] Sets the 32-bit value at offset 0 of the given record to zero.
 // FUNCTION: 0098da00
 void Wwise_FUN_0098da00(int* p)
 {

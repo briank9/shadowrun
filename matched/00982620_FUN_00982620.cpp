@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00913870)
+// DOES: [Containers] Copies a range of 4-byte entries to another place with memmove_s, so that the ranges may overlap, and returns the end of the copy.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

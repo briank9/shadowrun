@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Copies the first 32-bit value of the object to offset 0 of the given record and sets the 32-bit value at offset 4 of the given record to zero.
 // Wwise: copies the first dword of this into *out as a 64-bit value with a zero high dword (ret 4).
 struct Pair_0098e2f0 { int lo; int hi; };
 struct Src_0098e2f0 {

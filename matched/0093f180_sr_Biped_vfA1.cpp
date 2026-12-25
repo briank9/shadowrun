@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Runs a function of the given object, mostly its destructor.
 namespace sr {
 struct Biped {
   void Helper();

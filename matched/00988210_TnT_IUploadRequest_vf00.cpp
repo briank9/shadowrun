@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor of a class with nothing to clean up: sets the vtable and frees the memory of the object if asked to.
 // FUNCTION: 00988210
 void Wrap_FreeWithAllocator(void* p);
 

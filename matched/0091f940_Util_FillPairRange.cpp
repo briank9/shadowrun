@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 16-byte entries with copies of one value.
 struct Q16 {
     __int64 lo;
     __int64 hi;

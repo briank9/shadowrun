@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template uninit_copy)
+// DOES: [Containers] Copies a range of 4-byte entries to another place with memmove_s, so that the ranges may overlap, and returns the end of the copy.
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void*, unsigned int, const void*, unsigned int);
 
 // FUNCTION: 008fd270

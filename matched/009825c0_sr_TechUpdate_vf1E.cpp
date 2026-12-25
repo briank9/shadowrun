@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the object of an update no longer exists.
 struct NetUpdateBase {
     bool vf1E();
 };

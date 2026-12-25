@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the second argument into a network message or reads it from one, depending on the mode at offset 4 of the message; the third argument is passed on too.
 // Dispatch on mode (+4): mode == 2 forwards the two args to ReadBits, else WriteBits.
 struct BitIo {
     int pad_0;

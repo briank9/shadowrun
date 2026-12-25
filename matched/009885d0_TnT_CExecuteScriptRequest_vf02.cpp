@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns the characters of a C++ text at offset 4: short texts lie inside the object, longer ones behind a pointer.
 // TnT::CUploadFileRequest::vf02: small-string accessor. If the capacity field (+0x1c) is below 16 the
 // inline buffer address (this+0x8) is returned, otherwise the heap pointer stored at +0x8.
 struct CUploadFileRequest {

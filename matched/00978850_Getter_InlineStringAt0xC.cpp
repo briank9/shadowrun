@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns the vector at offset 0xc of the object; when its byte at offset 0 is set, the vector is worked out first.
 void __cdecl Lerp_ByRatioClamped();
 struct Getter_StringAt0xC_Obj {
     char field_0;

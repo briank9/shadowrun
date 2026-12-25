@@ -1,4 +1,5 @@
 // STATUS: MATCH (new file, delete global and zero)
+// DOES: [Core] Destroys the one object of a class with its virtual destructor and clears the global pointer to it.
 struct Singleton {
     virtual ~Singleton() {}
 };

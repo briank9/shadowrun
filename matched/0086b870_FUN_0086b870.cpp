@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0093de80)
+// DOES: [Containers] Removes one 4-byte entry from an array and moves the later entries forward.
 #include <stddef.h>
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, size_t dstSize, const void* src, size_t count);
 struct EndHolderB { char pad_0[8]; int end; };

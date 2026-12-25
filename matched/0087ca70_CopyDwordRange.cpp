@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 4-byte entries, first to last, to another place and returns the end of the copy.
 // Copy_DwordRangeToOutput: VS2005 _Uninit_copy for a non-scalar 4-byte type: placement-construct each element
 // (null-checked placement new) from [first, last) at dest; returns dest.
 #include <new>
