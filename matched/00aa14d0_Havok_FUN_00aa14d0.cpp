@@ -17,8 +17,8 @@ struct hkRegistry {
     virtual void addBlock(void* p);
 };
 void __cdecl Havok_FUN_00aa14d0(void* oldObj, void* newObj, hkRegistry* reg) {
-    hkField f1(oldObj, "field1");
-    hkField f2(newObj, "field2");
+    hkField f1(oldObj, "mapping");
+    hkField f2(newObj, "mappings");
     if (f1.isValid().v && f2.isValid().v) {
         hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsThreadMemory);
         hkPair* dst = (hkPair*)mem->allocate(8, 5);

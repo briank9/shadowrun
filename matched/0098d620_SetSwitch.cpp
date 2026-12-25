@@ -47,7 +47,7 @@ __forceinline unsigned long GetSwitchGroupID(const wchar_t* in_pszSwitchGroup) {
         }
     }
     LogCode(0x44c);
-    LogStr(L"SwitchGroup", in_pszSwitchGroup);
+    LogStr(L"Unknown switch group name : ", in_pszSwitchGroup);
     return (unsigned long)-1;
 }
 

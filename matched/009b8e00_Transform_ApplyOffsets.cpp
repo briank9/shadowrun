@@ -243,7 +243,7 @@ int ParamNode::Transform_ApplyOffsets(
     }
 
     if (in_ulParamSelect & 1) {
-        io_Parameters->Volume += (float)m_sVolume * 0.01f;
+        io_Parameters->Volume += (float)m_sVolume * 0.1f;
         if (m_bRTPCFlags & 1) {
             io_Parameters->Volume += g_pRTPCMgr->GetRTPCConvertedValue(this, 0, in_pGameObjToken);
         }
@@ -261,7 +261,7 @@ int ParamNode::Transform_ApplyOffsets(
         }
     }
     if (in_ulParamSelect & 0x4000) {
-        io_Parameters->LFE += (float)m_sLFE * 0.01f;
+        io_Parameters->LFE += (float)m_sLFE * 0.1f;
         if (m_bRTPCFlags & 2) {
             io_Parameters->LFE += g_pRTPCMgr->GetRTPCConvertedValue(this, 1, in_pGameObjToken);
         }

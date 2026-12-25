@@ -47,7 +47,7 @@ __forceinline unsigned long GetStateGroupID(const wchar_t* in_pszStateGroup) {
         }
     }
     LogCode(0x44c);
-    LogStr(L"StateGroup", in_pszStateGroup);
+    LogStr(L"Unknown state group name : ", in_pszStateGroup);
     return (unsigned long)-1;
 }
 

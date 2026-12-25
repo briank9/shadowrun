@@ -16,6 +16,6 @@ struct Derived815050 : gaia::State {
 Derived815050::Derived815050(int a) : gaia::State(a) {
     field_24 = 2;
     field_34 = 4;
-    field_2c = 1.0f;
+    field_2c = 1500.0f;
     field_40 = 0;
 }

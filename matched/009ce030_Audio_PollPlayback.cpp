@@ -6,7 +6,7 @@
 #include <stddef.h>
 
 extern void __cdecl LogErrorCode(unsigned long uCode);
-extern void __cdecl LogMessage(const char* pA, const char* pB);
+extern void __cdecl LogMessage(const wchar_t* pA, const wchar_t* pB);
 
 struct PBI {
     unsigned char pad00[0xac];
@@ -191,7 +191,7 @@ int VPLSrcCbx::Audio_PollPlayback(unsigned long uArg1, OutBuffer* pBuf) {
                 }
             } else if (m_u1dc == 1) {
                 eRes = 0x11;
-                LogMessage("msgA", "msgB");
+                LogMessage(L"Voice killed: ", L"Volume below minimum threshold");
             } else {
                 eRes = ProcessBuffer(pBuf);
             }
