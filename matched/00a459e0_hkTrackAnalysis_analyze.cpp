@@ -1,4 +1,4 @@
-// STATUS: 14.1% all calls and blocks right, 331 of 1,722 instructions wrong with stack slots masked (482 before). Left: the reference vectors of the pose loops are kept on the x87 stack (z and w as doubles) in the original, bounding box min/max compare form, reload order of the input pointer, frame 0x374 instead of 0x364.
+// STATUS: 15.5% all calls and blocks right, 980 of 1,722 instruction rows differ (1,103 before), 600 with registers and stack slots masked (525 before), 5931 bytes against 5928. Left: the reference vectors of the pose loops are loaded after the loop test and kept on the x87 stack in the original, second copy of the position in the bounding box min, reload order of the input pointer.
 // FLAGS: /O2 /Gy /GS-
 // Havok 4.5 animation: hkTrackAnalysis::analyze (.\animation\util\hkTrackAnalysis.cpp).
 #include <math.h>
@@ -14,6 +14,8 @@ namespace hkMath {
   template<class T> __forceinline T min2(T x, T y) { return y > x ? x : y; }
   template<class T> __forceinline T max2(T x, T y) { return x > y ? x : y; }
 }
+
+static __forceinline hkReal sq(hkReal a) { return a * a; }
 
 struct hkBool {
   char m_bool;
@@ -110,11 +112,12 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setAbs4(const hkVector4& v) {
     x = hkMath::fabs(v.x); y = hkMath::fabs(v.y); z = hkMath::fabs(v.z); w = hkMath::fabs(v.w);
   }
-  __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
-    x = hkMath::min2(a.x, b.x); y = hkMath::min2(a.y, b.y); z = hkMath::min2(a.z, b.z); w = hkMath::min2(a.w, b.w);
+  // in place: the old value stays when it is already the smaller / larger one
+  __forceinline void minWith(const hkVector4& v) {
+    { const hkReal t = v.x; if (!(x < t)) x = t; } { const hkReal t = v.y; if (!(y < t)) y = t; } { const hkReal t = v.z; if (!(z < t)) z = t; } { const hkReal t = v.w; if (!(w < t)) w = t; }
   }
-  __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
-    x = hkMath::max2(a.x, b.x); y = hkMath::max2(a.y, b.y); z = hkMath::max2(a.z, b.z); w = hkMath::max2(a.w, b.w);
+  __forceinline void maxWith(const hkVector4& v) {
+    { const hkReal t = v.x; if (!(x > t)) x = t; } { const hkReal t = v.y; if (!(y > t)) y = t; } { const hkReal t = v.z; if (!(z > t)) z = t; } { const hkReal t = v.w; if (!(w > t)) w = t; }
   }
   __forceinline hkReal dot4(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z) + (w * a.w); }
   __forceinline hkReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
@@ -185,9 +188,9 @@ struct hkErrStream {
   int fields[3];
   hkErrStream(char* buffer, int capacity);   // 0xa4aa60
   ~hkErrStream();                            // 0xa4a860
-  hkErrStream& operator<<(const char* text); // 0xa4a3f0
-  hkErrStream& operator<<(int number);       // 0xa4a560
-  hkErrStream& operator<<(hkReal number);    // 0xa4a5c0
+  hkErrStream& operator << (const char* text); // 0xa4a3f0
+  hkErrStream& operator << (int number);       // 0xa4a560
+  hkErrStream& operator << (hkReal number);    // 0xa4a5c0
 };
 struct hkError {
   virtual void v0();
@@ -250,7 +253,7 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
   hkVector4 bbMax; bbMax.setAll(-3.40282e+38f);
   for (hkUint32 t = 0; t < input.m_numberOfTracks; t++) { for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
       hkVector4 pos = input.m_boneData[p * input.m_numberOfTracks + t].m_translation;
-      bbMin.setMin4(bbMin, pos); bbMax.setMax4(bbMax, pos);
+      bbMin.minWith(pos); bbMax.maxWith(pos);
     }
   }
   hkVector4 range; range.setSub4(bbMax, bbMin);
@@ -261,7 +264,7 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     const hkReal rotTol = input.m_rotationTolerance[t];
     const hkReal sclTol = input.m_scaleTolerance[t];
 
-    const hkBool relTooSmall = (relPosTol > 0.0f) && (range.lengthSquared3() * (relPosTol * relPosTol) < 1.1920928955078125e-07);
+    const hkBool relTooSmall = (relPosTol > 0.0f) && (range.lengthSquared3() * sq(relPosTol) < 1.1920928955078125e-07);
 
     hkQsTransform& ref = reference[t];
     reference[t].setZero();
@@ -272,13 +275,13 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     hkUint16 mask = 0x15;
 
     if (relPosTol > 0.0f || absPosTol > 0.0f) {
-      hkVector4 absTol; absTol.setAll(absPosTol);
-      hkVector4 relTol; relTol.setMul4(relPosTol, range);
-      const hkReal ax = reference[t].m_translation.x, ay = reference[t].m_translation.y, az = reference[t].m_translation.z, aw = reference[t].m_translation.w;
+      const double ax = reference[t].m_translation.x, ay = reference[t].m_translation.y, az = reference[t].m_translation.z, aw = reference[t].m_translation.w;
       for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
         const hkQsTransform& pose = input.m_boneData[input.m_numberOfTracks * p + t];
         hkVector4 d; d.set(ax - pose.m_translation.x, ay - pose.m_translation.y, az - pose.m_translation.z, aw - pose.m_translation.w);
         d.setAbs4(d);
+        hkVector4 absTol; absTol.setAll(absPosTol);
+        hkVector4 relTol; relTol.setMul4(relPosTol, range);
         int absMask = d.compareLessThanEqual4(absTol).getMask() & hkVector4Comparison::MASK_XYZ;
         int relMask = d.compareLessThanEqual4(relTol).getMask() & hkVector4Comparison::MASK_XYZ;
         if (absPosTol > 0.0f && absMask != hkVector4Comparison::MASK_XYZ)
@@ -293,14 +296,14 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     // Rotation
     if (rotTol > 0.0f) {
       hkVector4 tol; tol.setAll(rotTol);
-      hkVector4 a0; a0 = reference[t].m_rotation.m_vec;
+      const double ax = reference[t].m_rotation.m_vec.x, ay = reference[t].m_rotation.m_vec.y, az = reference[t].m_rotation.m_vec.z, aw = reference[t].m_rotation.m_vec.w;
       for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
         const hkQsTransform& pose = input.m_boneData[input.m_numberOfTracks * p + t];
-        hkVector4 d; d.setSub4(pose.m_rotation.m_vec, a0);
+        hkVector4 d; d.set(pose.m_rotation.m_vec.x - ax, pose.m_rotation.m_vec.y - ay, pose.m_rotation.m_vec.z - az, pose.m_rotation.m_vec.w - aw);
         d.setAbs4(d);
         int m = d.compareLessThanEqual4(tol).getMask() & hkVector4Comparison::MASK_XYZW;
         if (m != hkVector4Comparison::MASK_XYZW) {
-          hkVector4 d2; d2.setSub4(a0, pose.m_rotation.m_vec);
+          hkVector4 d2; d2.set(ax - pose.m_rotation.m_vec.x, ay - pose.m_rotation.m_vec.y, az - pose.m_rotation.m_vec.z, aw - pose.m_rotation.m_vec.w);
           d2.setAbs4(d2);
           int m2 = d2.compareLessThanEqual4(tol).getMask() & hkVector4Comparison::MASK_XYZW;
           if (m2 != hkVector4Comparison::MASK_XYZW)
