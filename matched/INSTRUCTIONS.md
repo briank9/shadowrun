@@ -4450,4 +4450,5 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - So to flip a pair without filler: move, add or remove a named reference; reuse a variable or stop reusing it; split a helper as in stock code; use separate locals instead of an array; move code into a nested inline helper (later numbers); read components through `operator()(int)` instead of `.x`; add or remove parentheses in a sum of products.
 - The hash of a product depends on both factors, so changing one factor can also reorder the sum around it.
 - Some pairs are tied to each other and cannot be moved alone.
+- Worked example (0046b3e0, PR 2731): the hash of a plain `[p]` is 8192 * symbol number mod 65536. With `p` as symbol 8 instead of 6 it wraps to 0, so in `mask & *p` the mask comes first; two named constants declared before `p` were enough. The sort holds for `&` as well.
 - Work it out first: list the symbol numbers of the two operands, see which one has to be larger, and choose the change that does it.
