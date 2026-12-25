@@ -1,5 +1,6 @@
-// STATUS: 22.7% check.py only (table cuts the function at 35 bytes): the full 154-byte body byte-matches 100%
-// when compared at its real size (table: merge 006adb73 Ctx_FindMatchingEntry into 006adb50, real size 154).
+// STATUS: MATCH
+// DOES: [Effects] Says whether a component is finished: not while its value at +0x208 is below 1 with flag 1 set, not while one of its handles still points to a live object, and not while the count at +0x214 is above 0.
+// NOTE: Ghidra had split this function at 006adb73; the real size is 154 bytes.
 // Handle IsValid: volatile entry read through a pointer, volatile copy, 64-bit tag compare, non-volatile obj read.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

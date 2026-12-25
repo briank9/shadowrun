@@ -1,4 +1,4 @@
-// STATUS: 42.0% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; left: register of the frame count around the tail and DC filter, operand order in the added combs, low-pass tail; 101 wrong rows with stack slots masked, before 518; 42.0% by bytes, before 57.2%)
+// STATUS: 81.5% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 53 wrong rows with stack slots masked, before 101; 81.5% by bytes, before 42.0%; left: registers of the buffer pointer around the tail, order in the all-pass prefetch, third tap product, first low-pass, mix loop)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -41,6 +41,18 @@ static __forceinline void PrefetchRing(const char* pStart, const char* p, const 
     }
 }
 
+static __forceinline void PrefetchPass(const char* pStart, const char* p, const char* pEnd, unsigned long uBytes) {
+    unsigned long uSize = (uBytes < 0x400 ? uBytes : 0x400);
+    unsigned long uAvail = pEnd - p;
+    unsigned long uFirst = (uAvail < uSize ? uAvail : uSize);
+    for (unsigned long i = 0; i < uFirst; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
+    if (uFirst < uSize) {
+        unsigned long uWrap = pEnd - pStart;
+        unsigned long uSecond = (uWrap < uSize - uFirst ? uWrap : uSize - uFirst);
+        for (unsigned long i = 0; i < uSecond; i += 32) _mm_prefetch(p + i, _MM_HINT_NTA);
+    }
+}
+
 struct MonoReverbTank {
     unsigned long m_uSampleRate;
     unsigned long m_uBlock;
@@ -68,36 +80,30 @@ struct MonoReverbTank {
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
-                *pC = f;
-                *pOut = f;
+                *pC = *pIn * fIn + fFb * *pC;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
-            m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
-                *pC = f;
-                *pOut = f;
+                *pC = *pIn * fIn + fFb * *pC;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            unsigned long uLeft = uFrames - uRun;
-            uRun = pEnd - pC;
-            if (uRun >= uLeft) uRun = uLeft;
+            uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
             for (unsigned long i = 0; i < uRun; ++i) {
-                float f = *pIn * fIn + fFb * *pC;
-                *pC = f;
-                *pOut = f;
+                *pC = *pIn * fIn + fFb * *pC;
+                *pOut = *pC;
                 ++pOut; ++pIn; ++pC;
             }
-            m_pCombCur[c] = pC;
         }
+        m_pCombCur[c] = pC;
     }
     __forceinline void CombAdd(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
         float fIn = m_fCombIn[c];
-        float fFb = m_fCombFeedback[c];
         float* pC = m_pCombCur[c];
+        float fFb = m_fCombFeedback[c];
         unsigned long uRun = m_pCombEnd[c] - pC;
         float* pEnd = m_pCombEnd[c];
         if (uFrames <= uRun) uRun = uFrames;
@@ -105,18 +111,19 @@ struct MonoReverbTank {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fA = *pIn * fIn;
                 float fB = fFb * *pC;
-                *pC = fA + fB;
-                *pOut += *pC;
-                ++pOut; ++pC; ++pIn;
+                float f = fA + fB;
+                *pC = f;
+                *pOut += f;
+                ++pOut; ++pIn; ++pC;
             }
-            m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fA = *pIn * fIn;
                 float fB = fFb * *pC;
-                *pC = fA + fB;
-                *pOut += *pC;
-                ++pOut; ++pC; ++pIn;
+                float f = fA + fB;
+                *pC = f;
+                *pOut += f;
+                ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
@@ -125,12 +132,13 @@ struct MonoReverbTank {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fA = *pIn * fIn;
                 float fB = fFb * *pC;
-                *pC = fA + fB;
-                *pOut += *pC;
-                ++pOut; ++pC; ++pIn;
+                float f = fA + fB;
+                *pC = f;
+                *pOut += f;
+                ++pOut; ++pIn; ++pC;
             }
-            m_pCombCur[c] = pC;
         }
+        m_pCombCur[c] = pC;
     }
     __forceinline void AllPass(float* pBuf, unsigned long uFrames, unsigned long c) {
         float* pC = m_pAllPassCur[c];
@@ -173,9 +181,8 @@ struct MonoReverbTank {
         unsigned long uB = uFrames * 4;
         for (i = 0; i < 8; ++i)
             PrefetchRing((const char*)m_pCombStart[i], (const char*)m_pCombCur[i], (const char*)m_pCombEnd[i], uB);
-        unsigned long uB2 = m_uSampleRate * 8;
         for (i = 0; i < 4; ++i)
-            PrefetchRing((const char*)m_pAllPassStart[i], (const char*)m_pAllPassCur[i], (const char*)m_pAllPassEnd[i], uB2);
+            PrefetchRing((const char*)m_pAllPassStart[i], (const char*)m_pAllPassCur[i], (const char*)m_pAllPassEnd[i], m_uSampleRate * 8);
     }
     __forceinline void Process(float* pIn, float* pOut, unsigned long uFrames, bool bLast) {
         unsigned long i;
@@ -194,7 +201,7 @@ struct MonoReverbTank {
             for (i = 0; i < 4; ++i) {
                 const char* p = (const char*)m_pAllPassCur[i] + (m_uBlock * 2 * sizeof(float));
                 if (p >= (const char*)m_pAllPassEnd[i]) p = (const char*)m_pAllPassStart[i];
-                PrefetchRing((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], (m_uBlock * 2 * sizeof(float)));
+                PrefetchPass((const char*)m_pAllPassStart[i], p, (const char*)m_pAllPassEnd[i], (m_uBlock * 2 * sizeof(float)));
             }
         }
         AllPass(pOut, uFrames, 0);
@@ -466,16 +473,15 @@ struct MonoReverbFX {
 // FUNCTION: 009e7930
 int MonoReverbFX::Execute10(MonoReverbBuffer* pBuffer, bool bEOF) {
     m_pMono->Prefetch(m_pMono->m_uSampleRate);
-    float fOutputGainTarget = m_pParams->GetOutputGain();
-    m_OutputRamp.SetTarget(fOutputGainTarget);
-    float fFrontGainTarget = m_pParams->GetFrontGain();
-    m_FrontRamp.SetTarget(fFrontGainTarget);
+    m_OutputRamp.SetTarget(m_pParams->GetOutputGain());
+    m_FrontRamp.SetTarget(m_pParams->GetFrontGain());
     float fRearGainTarget = m_pParams->GetRearGain();
     m_RearRamp.SetTarget(fRearGainTarget);
     float fCutoffTarget = m_pParams->GetCutoff();
     m_CutoffRamp.SetTarget(fCutoffTarget);
+    unsigned long uValid = pBuffer->uValidFrames;
+    unsigned long uFrames = uValid;
     float* pBuf = pBuffer->ppData[0];
-    unsigned long uFrames = pBuffer->uValidFrames;
     int eResult = 0x2d;
     if (bEOF) {
         float fDecay = m_pParams->GetDecayTime();
@@ -486,7 +492,7 @@ int MonoReverbFX::Execute10(MonoReverbBuffer* pBuffer, bool bEOF) {
             m_fPrevTailDecay = fDecay;
         }
         unsigned long uTail = m_uTailRemaining;
-        unsigned long uRoom = pBuffer->uMaxFrames - uFrames;
+        unsigned long uRoom = pBuffer->uMaxFrames - uValid;
         if (uTail >= uRoom) uTail = uRoom;
         memset(pBuf + uFrames, 0, uTail * sizeof(float));
         uFrames += uTail;
@@ -494,15 +500,14 @@ int MonoReverbFX::Execute10(MonoReverbBuffer* pBuffer, bool bEOF) {
         if (m_uTailRemaining == 0) eResult = 0x11;
     }
     m_DC.Process(pBuf, uFrames);
-    float* pBufCur = pBuf;
     unsigned long uLeft = uFrames;
     while (uLeft != 0) {
         unsigned long n = (uLeft < 32 ? uLeft : 32);
         uLeft -= n;
-        m_pDelaysA[0].Process(pBufCur, m_apBlocks[0], n);
+        m_pDelaysA[0].Process(pBuf, m_apBlocks[0], n);
         m_pDiffusers[0].Process(m_apBlocks[0], m_apBlocks[0], n);
-        m_pDelaysB[0].Process(m_apBlocks[0], pBufCur, n);
-        m_pMono->Process(pBufCur, m_apBlocks[1], n, uLeft == 0);
+        m_pDelaysB[0].Process(m_apBlocks[0], pBuf, n);
+        m_pMono->Process(pBuf, m_apBlocks[1], n, uLeft == 0);
         float fCutoff = m_CutoffRamp.Tick();
         if (fCutoff != m_fPrevCutoff) {
             for (unsigned long i = 0; i < m_uNumFilters; ++i) m_pFilters[i].SetCutoff(fCutoff);
@@ -521,12 +526,12 @@ int MonoReverbFX::Execute10(MonoReverbBuffer* pBuffer, bool bEOF) {
         __m128 vEarly = _mm_load1_ps(&fEarly);
         __m128 vLate = _mm_load1_ps(&fLate);
         for (; uVec != 0; --uVec) {
-            _mm_store_ps(pBufCur, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_load_ps(pLate), vLate), _mm_mul_ps(_mm_load_ps(pEarly), vEarly)), vOutput));
-            pBufCur += 4; pEarly += 4; pLate += 4;
+            _mm_store_ps(pBuf, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_load_ps(pLate), vLate), _mm_mul_ps(_mm_load_ps(pEarly), vEarly)), vOutput));
+            pBuf += 4; pEarly += 4; pLate += 4;
         }
         for (; uRest != 0; --uRest) {
-            *pBufCur = (*pLate * fLate + *pEarly * fEarly) * fOutput;
-            ++pBufCur; ++pEarly; ++pLate;
+            *pBuf = (*pLate * fLate + *pEarly * fEarly) * fOutput;
+            ++pBuf; ++pEarly; ++pLate;
         }
     }
     pBuffer->uValidFrames = uFrames;

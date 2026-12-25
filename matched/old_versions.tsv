@@ -21,3 +21,5 @@ address	old_file	old_score	current_file	current_score
 00610042	matched/00610042_PixelStorm_ColorFunction_vf0B.cpp	20.8%	matched/00610040_hkAllCdPointCollector_Dtor.cpp	100.0%
 00610072	matched/00610072_hkCdPointCollector_ctor_dtor.cpp	26.7%	matched/00610040_hkAllCdPointCollector_Dtor.cpp	100.0%
 00b60e79	matched/00b60e79_FUN_00b60e79.cpp	23.1%	matched/00b60e60_FUN_00b60e60.cpp	100.0%
+0046189e	matched/0046189e_Table_FindEntryIndex.cpp	8.7%	matched/00461880_Table_FindSlotIndex.cpp	100.0%
+006adb73	matched/006adb73_Ctx_FindMatchingEntry.cpp	45.4%	matched/006adb50_PixelStorm_Component_vf1D.cpp	100.0%

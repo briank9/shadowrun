@@ -1,6 +1,6 @@
-// STATUS: 18.9% as listed (30 bytes); 100% over the real 159 bytes, see NOTE
-// NOTE: the function table cuts this function in two, 00461880 (30 bytes) and its tail 0046189e (129 bytes). Compared over the real size of
-// 159 bytes this source is a 100% match; it becomes a MATCH once the row in src/Shadowrun_exe_functions.tsv says 159 and the row 0046189e is gone.
+// STATUS: MATCH
+// DOES: [Data] Searches the entries of a table for a key in one of their four slots and returns the row and slot, or -1 and -1 when the key is 0 or not found.
+// NOTE: Ghidra had split this function at 0046189e; the real size is 159 bytes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

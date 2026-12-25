@@ -4366,8 +4366,7 @@ address	name	size	file
 004607a0	FUN_004607a0	33	Shadowrun_exe_0004.c
 004607d0	FUN_004607d0	7	Shadowrun_exe_0004.c
 004607e0	Input_GetFirstPressedButton	4248	Shadowrun_exe_0004.c
-00461880	Table_FindSlotIndex	30	Shadowrun_exe_0004.c
-0046189e	Table_FindEntryIndex	129	Shadowrun_exe_0004.c
+00461880	Table_FindSlotIndex	159	Shadowrun_exe_0004.c
 00461920	FUN_00461920	12	Shadowrun_exe_0004.c
 00461930	FUN_00461930	12	Shadowrun_exe_0004.c
 00461940	FUN_00461940	6	Shadowrun_exe_0004.c
@@ -26507,8 +26506,7 @@ address	name	size	file
 006ace80	PixelStorm::Component::vf12	620	Shadowrun_exe_0025.c
 006ad0f0	PixelStorm::Component::vf13	2107	Shadowrun_exe_0025.c
 006ad930	PixelStorm::Component::vf1C	531	Shadowrun_exe_0025.c
-006adb50	PixelStorm::Component::vf1D	35	Shadowrun_exe_0025.c
-006adb73	Ctx_FindMatchingEntry	119	Shadowrun_exe_0025.c
+006adb50	PixelStorm::Component::vf1D	154	Shadowrun_exe_0025.c
 006adbf0	FUN_006adbf0	19	Shadowrun_exe_0025.c
 006adc10	FUN_006adc10	14	Shadowrun_exe_0025.c
 006adc20	FUN_006adc20	12	Shadowrun_exe_0025.c

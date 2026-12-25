@@ -1,4 +1,4 @@
-// STATUS: 45.5% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; left: register of the frame count around the tail, operand order in the combs, mix loops; 211 wrong rows with stack slots masked, before 1243; 45.5% by bytes, before 36.7%)
+// STATUS: 17.1% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 162 wrong rows with stack slots masked, before 211; 17.1% by bytes, before 45.5%; left: registers of the buffer pointer around the tail, a few comb loads, ring loops, low-pass and mix registers)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -113,8 +113,10 @@ struct StereoReverbTank {
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
+                float fY = *pC;
                 float fX = *pIn;
-                float f = fX * fIn + fFb * *pC;
+                float fA = fX * fIn;
+                float f = fA + fFb * fY;
                 *pC = f;
                 float& rO = *pOut;
                 rO += f;
@@ -123,8 +125,10 @@ struct StereoReverbTank {
             m_pCombCur[c] = pC;
         } else {
             for (unsigned long i = 0; i < uRun; ++i) {
+                float fY = *pC;
                 float fX = *pIn;
-                float f = fX * fIn + fFb * *pC;
+                float fA = fX * fIn;
+                float f = fA + fFb * fY;
                 *pC = f;
                 float& rO = *pOut;
                 rO += f;
@@ -134,8 +138,10 @@ struct StereoReverbTank {
             unsigned long uRun2 = pEnd - pC;
             if (uRun2 >= uFrames - uRun) uRun2 = uFrames - uRun;
             for (unsigned long i = 0; i < uRun2; ++i) {
+                float fY = *pC;
                 float fX = *pIn;
-                float f = fX * fIn + fFb * *pC;
+                float fA = fX * fIn;
+                float f = fA + fFb * fY;
                 *pC = f;
                 float& rO = *pOut;
                 rO += f;
@@ -516,8 +522,8 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
         m_uTailRemaining -= uTail;
         if (m_uTailRemaining == 0) eResult = 0x11;
     }
-    unsigned long uLeft = uFrames;
-    if (uLeft != 0) {
+    if (uFrames != 0) {
+        unsigned long uLeft = uFrames;
         float fMonoGain = 0.35355338f;
         __m128 vMonoGain = _mm_load1_ps(&fMonoGain);
         do {

@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: this address is the middle of matched/006adb50_PixelStorm_Component_vf1D.cpp (154 bytes).
 // STATUS: 45.4% (from twin 004e6fa0)
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
