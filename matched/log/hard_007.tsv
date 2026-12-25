@@ -1,0 +1,1 @@
+009f07d0	21.9	0	283	/O2 /Gy /arch:SSE	improved from 8.0%: rebuilt from the matched reverb relatives, no-code knobs removed; instruction rows with slots masked 3077 to 4180 of 5192; left: register rotation ebx/edi/esi, spilled tap pointer, slot numbers

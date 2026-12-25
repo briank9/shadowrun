@@ -1,0 +1,1 @@
+009f5660	100.0	0	290	/O2 /Gy /arch:SSE	MATCH: improved from 47.4%: tail divides into an own variable and multiplies as n * b1; in both shelf cases t is worked out before the two cosine products; case 6 writes alpha * A and alpha / A inline and cs * -2 twice
