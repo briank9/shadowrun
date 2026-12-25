@@ -1,4 +1,5 @@
-// STATUS: 88.4% structure, frame, slots and the running sum register right; left: the two float temporaries of the tap products take xmm2/xmm3 (original xmm7/xmm2), so the gains sit one register higher, and tap pointers 2 and 3 change places
+// STATUS: MATCH
+// DOES: [Audio] Five-tap delay filter: writes the weighted sum of the delayed samples (four taps and the oldest one) and stores the input in the delay line, stepping the tap pointers and wrapping the one that reaches the end.
 // FUNCTION: 009e50b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -18,34 +19,31 @@ struct DelayFilter {
 };
 
 void DelayFilter::Filter_ProcessDelayLine(float* in_pSrc, float* out_pDst, unsigned int in_uFrames) {
-    struct { float g[5]; } cs;
-    float* c = cs.g;
+    float c[5];
     float* p[5];
     unsigned int i;
-    for (i = 0; i < 5; i++) c[i] = g_fTapGain[i];
-    for (i = 0; i < 5; i++) p[i] = m_pTap[i];
+    for (i = 0; i < 5; i++) {
+        p[i] = m_pTap[i];
+        c[i] = g_fTapGain[i];
+    }
     unsigned int uRem;
 
     if (m_uRem > in_uFrames) {
         unsigned int uCount = in_uFrames;
         do {
-            float t[5];
-            t[4] = *p[0] * c[4];
+            float t[2];
+            t[0] = *p[0] * c[4];
             float fIn = *in_pSrc++;
             *p[0] = fIn;
-            t[0] = *p[1] * c[0];
-            t[3] = c[3] * *p[4]++;
-            t[2] = *p[3] * c[2];
-            float fSum = t[0];
-            fSum += t[2];
-            fSum += *p[2] * c[1];
-            fSum += t[3];
-            fSum += t[4];
-            *out_pDst++ = fSum;
+            float fTap = *p[1];
+            t[1] = *p[4] * c[3];
+            float fSum = *p[2] * c[1] + *p[3] * c[2] + fTap * c[0] + t[1] + t[0];
             p[0]++;
             p[1]++;
             p[2]++;
             p[3]++;
+            p[4]++;
+            *out_pDst++ = fSum;
         } while (--uCount);
         m_uRem -= in_uFrames;
     } else {
@@ -55,24 +53,19 @@ void DelayFilter::Filter_ProcessDelayLine(float* in_pSrc, float* out_pDst, unsig
             do {
                 unsigned int uCount = uRem;
                 do {
-                    float t[5];
-                    t[4] = *p[0] * c[4];
+                    float t[2];
+                    t[0] = *p[0] * c[4];
                     float fIn = *in_pSrc++;
                     *p[0] = fIn;
-                    t[0] = *p[1] * c[0];
-                    t[3] = c[3] * *p[4];
-                    t[2] = *p[3] * c[2];
-                    float fSum = t[0];
-                    fSum += t[2];
-                    fSum += *p[2] * c[1];
-                    fSum += t[3];
-                    fSum += t[4];
-                    *out_pDst++ = fSum;
+                    float fTap = *p[1];
+                    t[1] = *p[4] * c[3];
+                    float fSum = *p[2] * c[1] + *p[3] * c[2] + fTap * c[0] + t[1] + t[0];
                     p[0]++;
                     p[1]++;
                     p[2]++;
                     p[3]++;
                     p[4]++;
+                    *out_pDst++ = fSum;
                 } while (--uCount);
 
                 uDone += uRem;
