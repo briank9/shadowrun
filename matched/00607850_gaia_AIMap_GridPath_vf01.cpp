@@ -1,10 +1,9 @@
-// STATUS: 95.7% code shape matches (map select via World* w = g_world; int t = type;); stack slot layout differs (start-pos temps / endId / count,out slots)
+// STATUS: MATCH
 // DOES: [AI] Lists the neighbouring map cells a ground path can move to from a cell with their costs. With checking on, it stops as soon as a neighbour belongs to the target area or to some other area.
 struct Vec3 {
   float x, y, z;
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-  Vec3(const Vec3& v, float dy) : x(v.x), y(v.y + dy), z(v.z) {}
 };
 
 inline Vec3 Raised(const Vec3& v) { return Vec3(v.x, v.y + 1.0f, v.z); }
@@ -19,12 +18,12 @@ struct Id {
   Id(int value);  // 0x4e8df0
 };
 
-struct Words { unsigned short states[16]; Words(); };  // 0x5d8cc0
-struct Pair { int d[4]; Pair(); };                     // 0x5d8a20
+struct TileEntryStates { unsigned short states[16]; TileEntryStates(); };  // 0x5d8cc0
+struct TileEntryRest { int d[4]; TileEntryRest(); };                     // 0x5d8a20
 struct TileEntry {
   unsigned short mask, f2, f4, f6;
-  Words words;
-  Pair rest;
+  TileEntryStates words;
+  TileEntryRest rest;
   TileEntry() : mask(0), f2(0), f4(0), f6(0) {}
   TileEntry& operator=(const TileEntry& o);  // 0x5fcf40
 };
@@ -51,10 +50,19 @@ struct Map {
   __forceinline TileEntry* GetCell(const Target* r) { return &Manager()->tiles[ids[r->area]].entries[r->cell]; }
 };
 
-template<class T> inline T Tn(T x){ return x ? x : x; }
 struct UVec {
   int alval; unsigned* first; unsigned* last; unsigned* end;
-  void push_back(const unsigned& v);  // 0x5ec640
+  // The bodies are here because cl then knows that push_back does not keep the address of the value
+  // (std::vector copies it first); that lets the three keys below share one stack slot.
+  void MoveAndFill(unsigned* where, unsigned n, const unsigned& v);
+  __declspec(noinline) void InsertN(unsigned* where, unsigned n, const unsigned& v) {  // 0x5926c0
+    unsigned copy = v;
+    MoveAndFill(where, n, copy);
+  }
+  __declspec(noinline) void push_back(const unsigned& v) {  // 0x5ec640
+    if (last != end) *last++ = v;
+    else InsertN(last, 1, v);
+  }
   void clear();                       // 0x5ebc70
 };
 struct IntArr { int* data; int& operator[](int i) { return data[i]; } };
@@ -106,7 +114,7 @@ bool AIMap_GridPath::vf01(unsigned packed, UVec* out, IntArr* costs) {
   Target cur;
   Obj_DecodePackedFields(packed, &dest);
   Id startId(0xfe);
-  AIMap_PositionInfo start(Vec3(pos, 1.0f), startId);
+  AIMap_PositionInfo start(Raised(pos), startId);
   for (int i = 0; i < 9; i++) {
     if (Manager()->GetIndexValue(&dest) == 0xff1 && Manager()->TryPlace(&dest, &cur, i, 1)) goto found;
     if (Manager()->TryPlace(&dest, &cur, i, 2)) goto found;
