@@ -1,7 +1,7 @@
 // FUNCTION: 0x00a10960
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-// STATUS: 99.6% only the preheader constant loads differ: ours loads scale before -1.0f (original -1.0f, scale, 1.0f); an extra real use of -1.0f at the loop top gives the original order
+// STATUS: MATCH
 // DOES: [Audio] Pink noise source of the sound engine: fills a buffer with pink noise, applying the volume envelope and a smooth change towards the volume set in the sound tool, and clamps every sample to -1..1.
 
 #include <math.h>
@@ -62,6 +62,7 @@ struct CAkPinkNoiseGen {
     void Execute(float* out_pfBuf, unsigned long in_uNumFrames);
 };
 
+static const float kMin = -1.0f;
 void CAkPinkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
     CAkNoiseParams* pParams = m_pParams;
     pParams->LockParams();
@@ -104,7 +105,7 @@ void CAkPinkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
         m_uEnvCounter++;
         s *= m_fEnvVal;
         s *= m_ramp.Tick();
-        if (!(s > -1.0f)) s = -1.0f;
+        if (!(s > kMin)) s = kMin;
         else if (!(s < 1.0f)) s = 1.0f;
         *out_pfBuf++ = s;
 

@@ -1,0 +1,1 @@
+00687630	99.8	0	83	default	unchanged: an array float s[2] for the two sums gives the original store order and slot order, but then o/bestScore and nA/bestSkill trade slots (97.5, 31 rows); slots do not depend on ids (0 to 8 extra locals change nothing); inline reset helpers, references, assignment chains keep store order and slot order tied

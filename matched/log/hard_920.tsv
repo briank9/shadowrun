@@ -1,0 +1,1 @@
+008f6910	98.7	0	229	default	unchanged: natural form without any filler gives 98.42 (Get(): if (p) return p; return 0;), only mov ebp,ebx after je and mov ecx,esi; the original has r=0 for the mismatch but r=ebx set before the null test for the match; 200 forms (TryGet with out reference, pointer classes, equal arms, joins) all keep the copy after the je

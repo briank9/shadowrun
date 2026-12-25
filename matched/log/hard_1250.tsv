@@ -1,0 +1,1 @@
+007b2e90	99.5	0	146	/O2 /Gy /arch:SSE2	unchanged: the slot order of the two spilled floats follows the order in which they are first defined, not ids, declaration, use count or parameter order; with db defined first the slots are right but the b product is also computed first; negating in separate statements (db = -db; da = -da) gives the closest other form (98.0)

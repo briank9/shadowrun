@@ -1,0 +1,1 @@
+005da810	99.0	0	125	default	unchanged: natural form with int tx, ty and GetCellIndex(tx + x, z, ty + y) has all registers right, only the two loads of x and tx are in the other order (97.98); this order did not move in about 80 forms

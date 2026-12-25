@@ -1,0 +1,1 @@
+005017f0	100.0	0	28	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: improved from 99.7% without filler: Plane::Negate through nested accessors (operator[] -> At -> Ptr), which moves the temporary numbers of both copy loops past 1024
