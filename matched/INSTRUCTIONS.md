@@ -4581,6 +4581,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Check every best variant for unused locals before you install it.
 - No use, do not repeat: 00bd4340 (5,000 variants).
 
+## LESSONS: SMALL CONSTRUCTORS (Dec 25, 0042ef10 75.7 to 100%, 0060b700 77.3 to 100%)
+
+- Store order or registers of a small constructor will not fit: give the member object its own constructor with default values and let the outer constructor set it again with `Set()` or `Reset()`. The first stores are dead and vanish, but they decide registers and order. This is real code, not filler: try it in every open constructor before you permute assignments.
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.

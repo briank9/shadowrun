@@ -1,26 +1,33 @@
-// STATUS: 77.3% vptr-first ctor; constant register order and store order still differ
-// FUNCTION: 0060b700
-struct HkObj {
-    virtual void Vf() {}
-    float f4;
-    int pad8[6];
-    float f20;
-    int f24;
-    int pad28[2];
-    int f30;
-    int pad34[7];
-    int f50;
-    int pad54[3];
-    int f60;
-    HkObj();
+// STATUS: MATCH
+// NAME: Havok::ClosestRayHitCollector::ClosestRayHitCollector
+// DOES: [Physics] Creates a collector that keeps the nearest hit of a ray, set to "no hit yet".
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+namespace Havok {
+struct RayHitOutput {
+    float normal[4];
+    float hitFraction;               // +0x20 of the collector
+    int extraInfo;
+    int pad_28[2];
+    int shapeKeys[8];                // +0x30
+    int shapeKeyIndex;               // +0x50
+    int pad_54[3];
+    int rootCollidable;              // +0x60
+    int pad_64[3];
+    RayHitOutput() : hitFraction(1.0f), extraInfo(-1) { shapeKeys[0] = -1; shapeKeyIndex = 0; rootCollidable = 0; }
+    void Reset() { rootCollidable = 0; hitFraction = 1.0f; extraInfo = -1; shapeKeyIndex = 0; shapeKeys[0] = -1; }
 };
-HkObj::HkObj() {
-int m1 = -1; int z = 0;
-{ int& q = f50; q = z; }
-{ int& q = f60; q = z; }
-{ float& q = f20; q = 1.0f; }
-{ int& q = f24; q = m1; }
-{ int& q = f30; q = m1; }
-{ float& q = f4; q = 1.0f; }
-
+struct RayHitCollectorBase {
+    virtual void AddRayHit();
+    float earlyOutHitFraction;
+    void Reset() { earlyOutHitFraction = 1.0f; }
+};
+struct ClosestRayHitCollector : RayHitCollectorBase {
+    int pad_8[2];
+    RayHitOutput rayHit;             // +0x10
+    virtual void AddRayHit();
+    void Reset() { rayHit.Reset(); RayHitCollectorBase::Reset(); }
+    ClosestRayHitCollector();
+};
 }
+// FUNCTION: 0060b700
+Havok::ClosestRayHitCollector::ClosestRayHitCollector() { Reset(); }
