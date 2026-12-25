@@ -4529,6 +4529,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `cvtss2sd xmm0,xmm0` where the original has a load means that our source lets cl reuse a value which the original reads again. That is a difference in the code, not operand order.
 - No use, do not repeat: 00687630 with a real dynamic_cast (455 forms), `throw()` in 00889d20 and 00565c60 (no object with a destructor there).
 
+## LESSONS: LARGE GAME FUNCTIONS, FIFTH GROUP (Dec 25)
+- An inlined normalize where the first two squares have xmm3 and xmm4 swapped: about 5,000 natural forms never gave it (008cfe30). What works is a labeled FILLER: keep the three products as doubles, put two equal arms on the first one, store at the end.
+- Search the exe early for the bytes of the block that is stuck: a matched function with the same register pattern shows the form.
+- If changing how the operands are read (reference, copy, getter) leaves the same rows wrong, stop searching the operand order: it is a register or scheduling tie.
+- Before you vary a helper, check which copy of it the wrong place really uses (in 00933210 it is Resolve3, not Resolve2).
+- After a new base version is installed, compile the best saved variant once before you start a copied search script: one run counted 12,864 failed compiles as variants.
+- No use, do not repeat: 0092f040, 006cb9b0, 006cdf00, 004c4340, 008be180, 00964f70 (400 to 5,000 forms each).
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.
