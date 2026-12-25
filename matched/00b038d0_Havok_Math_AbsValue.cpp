@@ -1,4 +1,4 @@
-// STATUS: 70.8% first 320 instructions exact, about 40 of 1476 differ; left: mask operand order at the loop heads, manifold pointer kept in edi in the second loop, operand order of some x87 products there
+// STATUS: 75.4% first 876 of 1476 instructions exact but one pair; left: manifold pointer kept in edi in the second loop, operand order of some x87 products there
 // DOES: [Physics] After a face contact between two boxes, tries the seven neighbouring corners of each box and adds those that touch the other box as contact points.
 // FLAGS: /O2 /Gy
 // NOTE: built from the two sibling functions 00b02bd0 and 00b03200, inlined one after the other; one vector class for all places; helper split and names are ours.
@@ -60,7 +60,7 @@ struct hkTransform {
     __forceinline const hkReal& operator()(int r, int c) const { return (&m_rotation.m_col0)[c](r); }
 };
 __forceinline void hkVector4::setTransformedPos(const hkTransform& t, const hkVector4& v) { hkVector4& d = *this; hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); d(0) = t(0, 0) * v0 + t(0, 1) * v1 + t(0, 2) * v2 + t(0, 3); d(1) = t(1, 0) * v0 + t(1, 1) * v1 + t(1, 2) * v2 + t(1, 3); d(2) = t(2, 0) * v0 + t(2, 1) * v1 + t(2, 2) * v2 + t(2, 3); d(3) = 0; }
-__forceinline void hkVector4::setRotatedDir(const hkRotation& t, const hkVector4& v) { hkVector4& d = *this; hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z; d(0) = t(0, 0) * v0 + t(0, 1) * v1 + t(0, 2) * v2; d(1) = t(1, 0) * v0 + t(1, 1) * v1 + t(1, 2) * v2; d(2) = t(2, 0) * v0 + t(2, 1) * v1 + t(2, 2) * v2; d(3) = 0; }
+__forceinline void hkVector4::setRotatedDir(const hkRotation& t, const hkVector4& v) { hkVector4& d = *this; hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z; (*this)(0) = t.getColumn(0).x * v0 + t.getColumn(1).x * v1 + t.getColumn(2).x * v2; (*this)(1) = t.getColumn(0).y * v0 + t.getColumn(1).y * v1 + t.getColumn(2).y * v2; (*this)(2) = t.getColumn(0).z * v0 + t.getColumn(1).z * v1 + t.getColumn(2).z * v2; d(3) = 0; }
 __forceinline void hkVector4::setRotatedInverseDir(const hkRotation& t, const hkVector4& v) { hkVector4& d = *this; const hkReal v0 = v.x; const hkReal v1 = v.y; const hkReal v2 = v.z; d(0) = t.getColumn(0).x * v0 + t.getColumn(0).y * v1 + t.getColumn(0).z * v2; d(1) = t.getColumn(1).x * v0 + t.getColumn(1).y * v1 + t.getColumn(1).z * v2; d(2) = t.getColumn(2).x * v0 + t.getColumn(2).y * v1 + t.getColumn(2).z * v2; d(3) = 0; }
 __forceinline void hkVector4::setTransformedInversePos(const hkTransform& t, const hkVector4& v) { hkVector4& d = *this; hkReal v0 = v(0) - t(0, 3); hkReal v1 = v(1) - t(1, 3); hkReal v2 = v(2) - t(2, 3); d.x = v0 * t.getColumn(0).x + v1 * t.getColumn(0).y + v2 * t.getColumn(0).z; d.y = v0 * t.getColumn(1).x + v1 * t.getColumn(1).y + v2 * t.getColumn(1).z; d.z = v0 * t.getColumn(2).x + v1 * t.getColumn(2).y + v2 * t.getColumn(2).z; d(3) = 0; }
 struct Contact {
@@ -112,7 +112,7 @@ struct hkpBoxBoxCollisionDetection {
         const int f = fcp.m_featureIdA;
         out.m_contactPointId = fcp.m_contactPointId;
         out.m_contact.m_position.setTransformedPos(*m_wTb, contact.pointB);
-        out.m_contact.m_separatingNormal.setMul4(-contact.sign, m_wTa->getColumn(f));
+        const hkVector4& col = m_wTa->getColumn(f); out.m_contact.m_separatingNormal.setMul4(-contact.sign, col);
         out.m_contact.setDistance(contact.distance);
     }
     else if (contact.featureA <= 6)
@@ -120,7 +120,7 @@ struct hkpBoxBoxCollisionDetection {
         const int f = fcp.m_featureIdA - 4;
         out.m_contactPointId = fcp.m_contactPointId;
         out.m_contact.m_position.setTransformedPos(*m_wTa, contact.pointA);
-        out.m_contact.m_separatingNormal.setMul4(-contact.sign, m_wTb->getColumn(f));
+        const hkVector4& col = m_wTb->getColumn(f); out.m_contact.m_separatingNormal.setMul4(-contact.sign, col);
         out.m_contact.setDistance(contact.distance);
     }
     else
@@ -152,8 +152,8 @@ struct hkpBoxBoxCollisionDetection {
         contact.pointB.setTransformedInversePos(m_aTb, contact.pointA);
         return sign;
     }
-    __forceinline void addVerticesB(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint16 mask, hkReal tolerance);
-    __forceinline void addVerticesA(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint16 mask, hkReal tolerance);
+    __forceinline void addVerticesB(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint32 mask, hkReal tolerance);
+    __forceinline void addVerticesA(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint32 mask, hkReal tolerance);
     void checkCompleteness(hkpBoxBoxManifold& manifold, hkUint32 maskA, hkUint32 maskB);  // 0xafc8a0
     void addAdditionalPoints(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpA);
     __forceinline int tryToAddPoint(hkpBoxBoxManifold& manifold, const Contact& contact, hkpFeatureContactPoint& fcp);
@@ -201,11 +201,11 @@ __forceinline int hkpBoxBoxCollisionDetection::tryToAddPoint(hkpBoxBoxManifold& 
     if (fcp.m_featureIdA <= 6) manifold.m_faceVertexFeatureCount++;
     return 0;
 }
-__forceinline void hkpBoxBoxCollisionDetection::addVerticesB(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint16 mask, hkReal tolerance)
+__forceinline void hkpBoxBoxCollisionDetection::addVerticesB(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint32 mask, hkReal tolerance)
 {
     for (int i = 0; i < 7; i++)
     {
-        const hkUint16 bits = g_vertexMasks[i]; if (mask & bits) goto next;
+        const hkUint16 bits = g_vertexMasks[i]; if (hkUint16(mask & bits)) goto next;
         hkpFeatureContactPoint fcp = fcpIn;
         fcp.m_featureIdB = (hkUint8)((hkUint8)(bits ^ fcpIn.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpIn) / 256) & 0xf));
         { for (int j = manifold.getNumPoints() - 1; j >= 0; j--) if (manifold.m_contactPoints[j].m_featureIdA == fcp.m_featureIdA && manifold.m_contactPoints[j].m_featureIdB == fcp.m_featureIdB) goto next; }
@@ -216,13 +216,13 @@ __forceinline void hkpBoxBoxCollisionDetection::addVerticesB(hkpBoxBoxManifold& 
     next:;
     }
 }
-__forceinline void hkpBoxBoxCollisionDetection::addVerticesA(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint16 mask, hkReal tolerance)
+__forceinline void hkpBoxBoxCollisionDetection::addVerticesA(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint32 mask, hkReal tolerance)
 {
     for (int i = 0; i < 7; i++)
     {
         const hkUint16 bits = g_vertexMasks[i]; if (hkUint16(mask & bits)) goto next;
         hkpFeatureContactPoint fcp = fcpIn;
-        const int idB = (hkUint8)((hkUint8)(bits ^ fcpIn.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpIn) / 256) & 0xf)); fcp.m_featureIdB = idB;
+        const int idB = (hkUint8)((hkUint8)(g_vertexMasks[i] ^ fcpIn.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpIn) / 256) & 0xf)); fcp.m_featureIdB = idB;
         if (manifold.findInManifold(fcp)) goto next;
         Contact contact;
         hkReal sgn = getVertexOfA(contact, fcp, idB);
@@ -238,8 +238,8 @@ void hkpBoxBoxCollisionDetection::addAdditionalPoints(hkpBoxBoxManifold& manifol
     if (manifold.m_numPoints < 1) return;
     const int numContacts = m_result->getNumContactPoints(); int first = numContacts - manifold.m_numPoints;
     const hkVector4& normal = m_result->m_contactPoints[first].m_contact.m_separatingNormal;
-    hkVector4 nA; nA.setRotatedInverseDir(m_wTa->getRotation(), normal);
-    hkVector4 nB; nB.setRotatedInverseDir(m_wTb->getRotation(), normal);
+    hkVector4 nA; const hkRotation& rA = m_wTa->getRotation(); nA.setRotatedInverseDir(rA, normal);
+    hkVector4 nB; const hkRotation& rB = m_wTb->getRotation(); nB.setRotatedInverseDir(rB, normal);
     nA.setNeg4(nA);
     hkVector4 absA; absA.setAbs4(nA);
     hkVector4 absB; absB.setAbs4(nB);
@@ -259,13 +259,13 @@ void hkpBoxBoxCollisionDetection::addAdditionalPoints(hkpBoxBoxManifold& manifol
         const hkReal sB = m_signB(axisB); fcpA.m_featureIdB = makeId(nB, m_signA(axisA)); fcpB.m_featureIdB = makeId(nA, sB);
         fcpA.m_featureIdA = hkUint8(axisA);
         fcpB.m_featureIdA = hkUint8(axisB + 4);
-        hkReal minDist; minDist = 1.0f;
+        float minDist = 1.0f;
         for (int i = 0; i < manifold.m_numPoints; i++) {
             float d = m_result->m_contactPoints[first + i].m_contact.m_separatingNormal(3);
             if (d < minDist) minDist = d;
         }
-        addVerticesB(manifold, fcpA, (hkUint16)maskB, minDist);
-        addVerticesA(manifold, fcpB, (hkUint16)maskA, minDist);
+        addVerticesB(manifold, fcpA, maskB, minDist);
+        addVerticesA(manifold, fcpB, maskA, minDist);
         if (manifold.m_faceVertexFeatureCount >= 4) {
             manifold.m_isComplete = true;
             return;
