@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::TransferPhenomena::Model::UnregisterClass
+// DOES: [Objects] Takes back the registration of the class sr::TransferPhenomena::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007e57b0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Cinema::UnregisterClass
+// DOES: [Camera] Takes back the registration of the class sr::Action_Cinema: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0082e910
 struct GlobalObj {
     virtual void Release(int flags);

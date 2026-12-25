@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Ghost::StartCast
+// DOES: [Magic] Begins to cast the spell and clears the value at offset 0x28; virtual function 57 of sr::Ghost.
 struct Gust {
     void vf39();
 };

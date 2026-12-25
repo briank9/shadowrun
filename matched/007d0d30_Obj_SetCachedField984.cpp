@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores the given value at offset 0x984 of the object; used by sr::BipedCombatUpdate::Apply.
 struct Obj {
   char pad_0[0x984 - 4];
   float field_984;

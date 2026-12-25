@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::MaterialForce::Model::UnregisterClass
+// DOES: [Physics] Takes back the registration of the class sr::MaterialForce::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007f5b60
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the areas for all entries of the list at offset 0x2c.
 struct Elem {
     void Apply(int arg);
 };

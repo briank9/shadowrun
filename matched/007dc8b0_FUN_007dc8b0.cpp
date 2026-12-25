@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E04)
+// DOES: [Core] Copies 17 bytes from the given record to the object and returns the object.
 // user copy ctor copying 5 field(s) member by member in the init list (x87 fld/fstp for float/double).
 struct S {
     int f_0;

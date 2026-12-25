@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns one of three floats: at offset 0xec when the flag at offset 0x40 is set, at offset 0xfc when the one at offset 0x41 is, else at offset 0xe0.
 // FUNCTION: 0083b970
 struct FG {
     char pad_0[0x40];

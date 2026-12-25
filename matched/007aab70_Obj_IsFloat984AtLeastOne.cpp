@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the float at offset 0x984 is at least 1.
 struct Obj {
   char pad_0[0x984];
   float f984;

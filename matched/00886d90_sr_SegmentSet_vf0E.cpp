@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns the float at offset 0xc8 of the object; virtual function 14 of sr::SegmentSet.
 // FLAGS: /O2 /Gy /EHsc
 // sr::SegmentSet::vf0E: __thiscall getter, loads the float at +0xc8 onto the x87 stack.
 

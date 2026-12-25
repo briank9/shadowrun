@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 16-byte entries, first to last, to another place and returns the end of the copy.
 // std::copy of a 16-byte record (unsigned,unsigned,double) with explicit memberwise operator= (x87 double copy).
 // FLAGS: /O2 /Gy /EHsc /MD
 #define _SECURE_SCL 0

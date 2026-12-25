@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template cmpconst)
+// DOES: [Core] Returns whether the 32-bit value at offset 0x28 of the object equals 5.
 struct S {
     char pad_0[0x28];
     int f_28;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 5 values of a 20-byte record from the given record to the object and returns the object.
 struct Rec_008839b0 {
     unsigned short a;
     int b;

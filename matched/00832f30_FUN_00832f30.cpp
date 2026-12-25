@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::PauseObeyCommand::PauseObeyCommand
+// DOES: [AI] Creates an object of the class sr::PauseObeyCommand: runs the constructor of the base class and sets the start values at offsets 0xc and 0x10.
 struct Base32 {
     virtual void vf0();
     int b4;

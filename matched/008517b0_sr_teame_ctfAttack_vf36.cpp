@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::teame_ctfAttack::Enter
+// DOES: [AI] Begins the state and clears the values at offsets 0x44, 0x100, 0x139 and 0x13a; virtual function 54 of sr::teame_ctfAttack.
 struct State_nullLower {
     void vf36();
 };

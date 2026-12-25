@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::interestAreaList::UnregisterClass
+// DOES: [AI] Takes back the registration of the class sr::interestAreaList: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00858c30
 struct GlobalObj {
     virtual void Release(int flags);

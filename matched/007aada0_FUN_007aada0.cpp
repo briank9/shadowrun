@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the values at 10 places from offset 0x64 to 0x4c of the object to zero and returns the object.
 struct Obj7aada0 {
     char pad_0[0x30];
     float f30; float f34; float f38; float f3c;

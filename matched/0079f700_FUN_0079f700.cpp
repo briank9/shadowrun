@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the two values at offsets 0x2c4 and 0x2c8 to -1.
 // FUNCTION: 0079f700
 struct S {
     char pad_0[0x2c4];

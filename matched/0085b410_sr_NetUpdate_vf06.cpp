@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual functions 8 and 9 one after the other; virtual function 6 of sr::NetUpdate and 16 more classes.
 struct NetUpdate {
     virtual void s0();
     virtual void s1();

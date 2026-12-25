@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template cmpconst)
+// DOES: [Core] Returns whether the value at offset 0x2c is not -1.
 struct S {
     char pad_0[0x2c];
     int f_2c;

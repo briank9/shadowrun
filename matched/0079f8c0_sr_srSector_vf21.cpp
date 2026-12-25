@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Returns the sum of the results of virtual functions 54 and 55; virtual function 33 of sr::srSector.
 // FUNCTION: 0079f8c0
 struct srSector {
   void** vftable;

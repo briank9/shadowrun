@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Takes an object out of the list at offset 0x694.
 // FUNCTION: 007c5910
 struct Sub {
   void Pool_ReleaseNodeByKey();

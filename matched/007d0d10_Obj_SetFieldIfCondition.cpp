@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Stores a float at offset 0x984 of a character, but only when the character is controlled on this machine.
 // Obj_SetFieldIfCondition: if helper Obj_IsActiveOrGlobalFlag() (no args) returns true, store float arg into +0x984
 char __cdecl Obj_IsActiveOrGlobalFlag();
 struct Obj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SegmentManager::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class sr::SegmentManager: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00886f90
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Takes a tree of life away; virtual function 44 of sr::TreeOfLife.
 // FUNCTION: 0086ead0
 struct Gust {
     void vf2C(int p);

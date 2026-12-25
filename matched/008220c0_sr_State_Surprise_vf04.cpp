@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Surprise::Reset
+// DOES: [AI] Sets the state back: the time at offset 0x50 to a constant and the float at offset 0x4c to -100; virtual function 4 of sr::State_Surprise.
 namespace gaia {
 struct State_Migrate {
     char pad_0[0x4c];

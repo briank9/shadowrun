@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns the text at offset 0xc through the first argument and counts one more user of it; virtual function 12 of sr::ControlsManager and 1 more class.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* p);
 
 struct ControlsManager

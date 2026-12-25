@@ -1,4 +1,5 @@
 // STATUS: MATCH (_ReadWriteBarrier between a and flag stores)
+// DOES: [Network] Creates an empty message part with an unset number of a connection and the kind 2.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <intrin.h>
 struct SubBase {

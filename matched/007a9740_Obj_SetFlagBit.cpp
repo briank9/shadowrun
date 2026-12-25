@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Biped::BlockAction
+// DOES: [Player] Blocks one kind of action: sets the bit with its number in the value at offset 0xb88.
 struct FlagObj {
   char pad_0[0xb88];
   unsigned int flags_b88;

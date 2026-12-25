@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::VTV::Model::UnregisterClass
+// DOES: [Objects] Takes back the registration of the class sr::VTV::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007dbe60
 struct GlobalObj {
     virtual void Release(int flags);

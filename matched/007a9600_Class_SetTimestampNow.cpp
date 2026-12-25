@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Sets the flag at offset 0x988 and stores the present time at offset 0x990.
 struct PerfTimer {
     double GetSeconds();
 };

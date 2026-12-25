@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Calls virtual function 156 of the given weapon.
 struct Obj {
   void* vt;
 };

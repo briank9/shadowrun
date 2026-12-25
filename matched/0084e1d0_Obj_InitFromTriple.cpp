@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates a record of three floats with an empty linked list behind them.
 struct Bad { int Ctor(); };
 struct Obj {
     float f0, f1, f2;

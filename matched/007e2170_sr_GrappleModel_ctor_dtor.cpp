@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::GrappleModel::~GrappleModel
+// DOES: [Tech] Destroys the model for the grapple: frees its two arrays and runs the destructor of the base class.
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

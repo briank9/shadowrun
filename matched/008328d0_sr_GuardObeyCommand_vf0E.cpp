@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::GuardObeyCommand::Start
+// DOES: [AI] Starts the order: notes the present time and lets the state for guarding do the moving, if the AI has one; virtual function 14 of sr::GuardObeyCommand.
 struct Self {
   char pad_0[0x30];
   double d30;                                          // +0x30

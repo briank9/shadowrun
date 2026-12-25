@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a record of three flags and two values and returns it.
 struct X5 {
     unsigned char a;
     int b;

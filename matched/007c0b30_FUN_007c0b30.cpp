@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::FlyGhost::GetCameraName
+// DOES: [Camera] Returns the name of the debug camera: "OrbitCam" when the flag at offset 0x88 is set, else "FlyCam".
 extern char g_f4b668[];
 extern char g_f4b658[];
 struct P7c { void Put(const void* s); };

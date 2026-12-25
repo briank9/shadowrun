@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the float at offset 0xd30 of the object; virtual function 124 of sr::Biped and 1 more class.
 // FLAGS: /O2 /Gy /EHsc
 // sr::Biped::vf7C: __thiscall getter, loads the float at +0xd30 onto the x87 stack.
 

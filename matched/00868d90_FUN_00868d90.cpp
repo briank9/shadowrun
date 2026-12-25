@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H31)
+// NAME: sr::Ghost::Ghost
+// DOES: [Magic] Creates an object of the class sr::Ghost: runs the constructor of sr::Magic and sets the start values at offsets 0xdc, 0xe0 and 0xd8.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores in ref form keep the order; float zeros through xorps, literals from the exe).
 struct Base {

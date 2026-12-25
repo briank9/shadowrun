@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Minion::OnNoPath
+// DOES: [AI] Sets the float at offset 0x48 of the object to zero; virtual function 24 (OnNoPath) of sr::State_Minion.
 // FUNCTION: 008001e0
 namespace sr {
 struct State_Minion {

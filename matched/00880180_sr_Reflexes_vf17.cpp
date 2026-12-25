@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Tech::Update_00880180
+// DOES: [Tech] Does nothing; an empty function; virtual function 23 (Update) of sr::Tech and 5 more classes.
 namespace sr {
 struct Reflexes {
   void vf17();

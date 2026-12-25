@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the user number at offset 0x48 of the given address, or of none, to offset 0xf88 and clears the text form.
 // FUNCTION: 00865da0
 struct Obj {
     char pad_0[0xf44];

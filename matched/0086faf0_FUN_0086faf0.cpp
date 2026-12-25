@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0% byte-identical, 51 bytes)
+// DOES: [Core] Creates a record of a reference to an object, or none, a value and a float.
 // FUNCTION: 0x0086faf0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Effect::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class sr::Action_Effect: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00828ca0
 struct GlobalObj {
     virtual void Release(int flags);

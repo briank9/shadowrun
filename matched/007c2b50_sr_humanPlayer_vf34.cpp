@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Counts an event for the achievements of the player, if there is the object for them; virtual function 52 of sr::humanPlayer.
 struct StatObj {
     void Stat_IncCappedByIndex(int a);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the present value of a change over time (offset 0xc); works it out again first when the flag at offset 0 is set.
 void Interp_LerpByRatio(void);
 
 struct FloatObj {

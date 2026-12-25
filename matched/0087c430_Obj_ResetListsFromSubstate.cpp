@@ -1,5 +1,6 @@
 // FUNCTION: 0087c430 ?ResetListsFromSubstate@ObjC@@QAEXPAV?$list@UElem@@V?$allocator@UElem@@@std@@@std@@@Z
 // STATUS: MATCH
+// DOES: [Magic] Fills a list with the entries of the list at offset 0xe8; empties it first.
 
 #define _SECURE_SCL 0
 #include <list>

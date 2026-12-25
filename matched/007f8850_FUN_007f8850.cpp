@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// NAME: sr::Segment::Segment
+// DOES: [Effects] Creates an object of the class sr::Segment: runs the constructor of IO::Cachable and sets the start values at offsets 0x48, 0x50 and 0x54.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

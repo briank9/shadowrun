@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SmartlinkPrimitive::SmartlinkPrimitive
+// DOES: [Core] Creates an object of the class sr::SmartlinkPrimitive: runs the constructor of Elemental::Primitive and sets the start values at offsets 0xcd and 0xcc.
 extern char g_vftable_00871d30[];
 struct Derived_00871d30 {
     void* vftable;

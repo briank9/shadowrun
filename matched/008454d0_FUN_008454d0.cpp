@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a record of a value, a reference to an object, or none, and the present time.
 // FILLER: no-code knob: PRI(x) is an if/else with _ReadWriteBarrier() in both arms, it only raises the register priority of x.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);

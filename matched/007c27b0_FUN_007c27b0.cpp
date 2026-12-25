@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Stores a reference to the object to look at (offset 0x80), or none, and sets the view back.
 struct Obj {
   char pad_0[0x80];
   int field_80;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Stores the given value at offset 0x4a4 of the object and writes the second argument to the byte at offset 0x429 of the object; used by sr::Biped::UpdateCarriedItems.
 struct Obj {
   char pad_0[0x429];
   char field_429;

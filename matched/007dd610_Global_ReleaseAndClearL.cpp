@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Reflexes::Model::UnregisterClass
+// DOES: [Magic] Takes back the registration of the class sr::Reflexes::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007dd610
 struct GlobalObj {
     virtual void Release(int flags);

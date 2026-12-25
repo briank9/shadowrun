@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns a random float from the generator: its next number, cut to 27 bits, times a constant.
 struct RandSrc {
     virtual void vf0();
     virtual void vf1();

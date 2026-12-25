@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Stops the effect at offset 0x54 at once and clears the value at offset 0x4c.
 struct Sub {
   void ResetStateFlags(int);
 };

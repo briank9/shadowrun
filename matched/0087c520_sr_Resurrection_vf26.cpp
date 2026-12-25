@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Stops the effect at offset 0x48 at once; virtual function 38 of sr::Magic and 7 more classes.
 // FUNCTION: 0087c520
 namespace sr {
 struct ResetHelper {

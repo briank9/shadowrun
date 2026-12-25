@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_SmartLink::Leave
+// DOES: [AI] Ends the state and clears the two flags at offsets 0x60 and 0x61; virtual function 55 of sr::Bot_SmartLink.
 // FUNCTION: 00819720
 namespace gaia {
 struct State_nullLower {

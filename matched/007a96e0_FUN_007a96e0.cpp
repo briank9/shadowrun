@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Counts the things to throw of the group 1 that a character has.
 // FUNCTION: 007a96e0
 struct Slots {
   int CountValidEntries(int i);

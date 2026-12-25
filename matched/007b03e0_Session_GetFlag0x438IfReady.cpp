@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the number of the weapon kind of the weapon in the other slot (1 when the present one is 0, else 0), or zero without a weapon.
 struct Slot_7b03e0 {
     int GetFlag0x438();
 };

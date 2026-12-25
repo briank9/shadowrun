@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Resurrection::GetPriority
+// DOES: [AI] Returns the importance of the state: 4 while the flag at offset 0x5c is set, else the value at offset 0x34; virtual function 58 of sr::Bot_Resurrection.
 namespace sr {
 struct Bot_Resurrection {
 	char pad_0[0x34];

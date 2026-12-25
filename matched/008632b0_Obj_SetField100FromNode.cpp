@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Stores a reference to an object at offset 0x64: the number at offset 4 of the given object, or zero when there is none; used by sr::Weapon::Load.
 struct RefSrc2 {
     int pad_0;
     int v4;

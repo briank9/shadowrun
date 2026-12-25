@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of one entry of an array of 16-byte entries, whose pointer is at offset 0x444 of the object.
 struct Obj78 {
     char pad_0[0x444];
     int base444;

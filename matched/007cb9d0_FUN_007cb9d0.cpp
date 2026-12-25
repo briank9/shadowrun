@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Switches the drawing device to the kind 0, draws the depth of the scene and the full-screen effects of list 3; always returns 1.
 struct Plat {
   void Init();
   void Set(int v);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 12-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy through the first argument.
 // FUNCTION: 00838850
 struct E12 { unsigned a, b, c; };
 struct It12 {

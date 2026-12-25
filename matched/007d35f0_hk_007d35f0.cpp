@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the byte at offset 0x344 of the object that the weapon in the present slot refers to (reference at offset 0x1c), or false without a weapon.
 struct Target_7d35f0 { char pad[0x344]; unsigned char m_344; };
 struct Sub_7d35f0 { Target_7d35f0* Lookup2(); };
 struct Node_7d35f0 { char pad[0x1c]; Sub_7d35f0 m_1c; };

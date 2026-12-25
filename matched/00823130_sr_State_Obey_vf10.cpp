@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Obey::DispatchMessage
+// DOES: [AI] Hands a message on to both parts of the state, for moving and for shooting, when they are there; virtual function 16 of sr::State_Obey.
 // sr::State_Obey::vf10: forwards one argument to virtual slot 16 of two child objects (+0x4c and +0x50), null-checked.
 struct Target {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

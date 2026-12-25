@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the byte at offset 0x1a8 of the object to 1; used by sr::srCinema::StartShot.
 struct Obj {
   char pad_0[0x1a8];
   unsigned char field_1a8;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Returns whether the bit with the given 16-bit number is set in the bit list at offset 0x1dc.
 struct Bits79 {
   char pad_0[0x1dc];
   unsigned* bits;

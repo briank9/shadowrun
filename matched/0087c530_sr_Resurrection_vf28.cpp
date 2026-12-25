@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Stops the effect at offset 0x54 at once; virtual function 40 of sr::Magic and 7 more classes.
 struct StateOwner { void Class_ResetStateFlags(int flags); };
 
 struct Resurrection {

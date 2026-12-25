@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the exclusive or of the first value of the object and the argument.
 // thiscall with one int stack arg (ret 4): bits = (~arg & v) | (~v & arg) (the xor), returned as a float (fld of the bits).
 struct Bits {
   int v;

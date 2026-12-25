@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the object with the given number (offset 0x14) from the linked list at offset 8, or null.
 // thiscall: walk the circular list at this+8 (next at +0, value at +8); return the first entry whose key (+0x14) equals the argument, else 0.
 struct Entry85 { char pad_0[0x14]; int key; };
 struct Node85 { Node85* next; Node85* prev; Entry85* val; };

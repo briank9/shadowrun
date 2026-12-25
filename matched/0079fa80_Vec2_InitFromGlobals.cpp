@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Sets the shared pair of values at 0x1277b08 at the start and clears the three values behind it.
 extern int DAT_01277b08;
 extern int DAT_01277b0c;
 

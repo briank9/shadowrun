@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the 16-bit value at offset 0x250 of the object is not zero; virtual function 128 of sr::srPlatoon.
 // sr::srPlatoon::vf80: true when the short at +0x250 is nonzero.
 // FUNCTION: 00846f30
 struct srPlatoon {

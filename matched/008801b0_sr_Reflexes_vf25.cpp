@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns whether the float at offset 0x40 is zero; virtual function 37 of sr::Tech and 10 more classes.
 struct Reflexes {
   virtual int vf25();
   char pad_4[0x3c];

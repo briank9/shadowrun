@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the bit with the given number is set in the value at offset 0xae0.
 // Flags_TestBit0xae0: bool test of bit (param) in mask field +0xae0
 struct Flags {
   char pad_0[0xae0];

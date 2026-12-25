@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns the float at offset 0x274 of the object times the float at offset 0xe8 of the object; virtual function 91 of sr::srEvent.
 // Thiscall returning float: scale at +0x274 times the float at +0xe8.
 struct srEvent {
   char pad_0[0xe8];

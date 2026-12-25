@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 008bbdd0
+// DOES: [Containers] Swaps the three pointers at offsets 4 to 0xc with those of the given object.
 // Field swap of 3 dwords between this and the arg; the helper swaps this-field first.
 // FUNCTION: 00791250
 struct Sw_791250 {

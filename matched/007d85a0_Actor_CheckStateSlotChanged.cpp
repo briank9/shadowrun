@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the tech item with the given number that a character has (list at offset 0x8b0), or null.
 struct MapSub_007d85a0 { int getVal(); };
 struct MapNode_007d85a0 { char pad[0x10]; MapSub_007d85a0 m_10; };
 struct Iter_007d85a0 { int pad; MapNode_007d85a0* cur; MapNode_007d85a0* end; };

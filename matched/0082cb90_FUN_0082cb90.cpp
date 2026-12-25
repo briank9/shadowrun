@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Control::Action_Control
+// DOES: [Core] Creates an object of the class sr::Action_Control: runs the constructor of gaia::Action and sets the start values at offsets 0x58 and 0x5c.
 // FLAGS: /O2 /Gy
 struct Base { void Init(int a); };
 extern char g_vtA;

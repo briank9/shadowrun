@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns this)
+// DOES: [AI] Copies 16 bytes from the given record to the object and returns the object.
 struct Pair2 {
     int a;
     int b;

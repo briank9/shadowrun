@@ -1,4 +1,5 @@
 // STATUS: MATCH (sqrtf from math.h with /O2 /Gy)
+// DOES: [Player] Returns the length of the vector at offset 0xc9c; virtual function 72 of sr::Biped and 1 more class.
 // FLAGS: /O2 /Gy
 #include <math.h>
 namespace sr {

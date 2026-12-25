@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Stores the present time at offset 0x470.
 struct PerfTimer {
   double GetSeconds();
 };

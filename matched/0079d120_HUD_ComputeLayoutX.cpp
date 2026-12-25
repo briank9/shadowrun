@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Works out the place of the element in its window (offset 0x18) and stores it at offset 0x24.
 struct HUDCalc {
     void Calc(void* a, int b, int c, int d, void* e);
 };

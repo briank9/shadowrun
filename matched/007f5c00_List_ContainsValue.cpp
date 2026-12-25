@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns whether the array at offset 0x48 has the given value.
 struct IntList {
     int pad_0[18];
     int* data;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Does nothing; an empty function; virtual function 27 of sr::Magic and 7 more classes.
 namespace sr {
 struct Resurrection {
   void vf1B();

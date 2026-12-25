@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Copies 12 bytes from the given record to the object (offset 0xbd0); used by sr::Biped::TurnLookToward.
 struct Obj {
     char pad_0[0xbd0];
     float v[3];

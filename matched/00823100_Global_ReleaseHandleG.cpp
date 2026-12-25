@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Obey::UnregisterClass
+// DOES: [AI] Takes back the registration of the class sr::State_Obey: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00823100
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0055fa20)
+// NAME: sr::Action_Threat::Create
+// DOES: [Core] Creates an object of the class sr::Action_Threat: gets 136 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 struct ShaderBall;
 extern int g_01959620;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);

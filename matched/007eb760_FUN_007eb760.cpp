@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns this)
+// DOES: [Core] Copies 3 values of a 16-byte record from the given record to the object and returns the object.
 struct Trip {
     float a;
     int pad_4;

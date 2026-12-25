@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the byte at offset 0x49 of the second argument; virtual function 16 of sr::AnimObeyCommand.
 namespace sr {
 struct AnimObeyCommand {
     unsigned char __thiscall vf10(int a, AnimObeyCommand* p);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an iterator over a list and sets it to the first entry.
 struct Src7a8490 {
     int f0;
     const unsigned* p4;

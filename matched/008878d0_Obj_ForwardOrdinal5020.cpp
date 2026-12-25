@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the rounds in the clip of a weapon and keeps those in reserve, if there is a weapon.
 struct Obj {
     int Ordinal5020();
     void SetMaskedFlags(int a, int b);

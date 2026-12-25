@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the tech item with the given number that a character has (list at offset 0x8b0), or null.
 struct Sub { int Fn(); };
 struct Node { int pad[4]; Sub s; };
 struct Pair { int extra; Node* first; Node* second; };

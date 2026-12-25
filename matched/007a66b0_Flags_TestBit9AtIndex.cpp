@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns bit 9 of the first value of the chosen 240-byte light at offset 0x10c, or false for a negative number.
 struct FlagTable {
     char pad_0[0x10c];
     char* tbl;

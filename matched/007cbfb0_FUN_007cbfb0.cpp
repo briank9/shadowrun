@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Rendering] Sets the 32-bit values at offsets 0, 4, 8 and 0xc of the object to zero, sets the 32-bit value at offset 0x10 of the object to 0x7c9c50 and returns the object.
 extern char g_ref_10_0;
 struct S {
     int f_0;

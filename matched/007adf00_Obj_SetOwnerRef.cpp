@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Stores a reference to an object at offset 0xf90, or none, and sets the value at offset 0xf9c to 1.
 struct OwnerRefSrc {
     char pad_0[4];
     int owner;

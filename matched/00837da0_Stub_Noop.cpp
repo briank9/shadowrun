@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Reads the entry of the table at 0x11e8cf0 with the number in the lowest 16 bits at offset 0x20 and does nothing with it.
 // FUNCTION: 00837da0
 struct TableEntry { unsigned a; unsigned b; };
 extern TableEntry g_table_11e8cf0[];

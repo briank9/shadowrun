@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Calls the function 0xa3c06c for one value and returns the object.
 void __stdcall Callee_a3c06c(void* self, int* p, int n);
 
 struct Obj885c80 {

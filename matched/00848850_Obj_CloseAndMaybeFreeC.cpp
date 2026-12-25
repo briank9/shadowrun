@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor: destroys the part at offset 0xc and frees the memory.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* g_memTag_11e86d8;
 struct Node {

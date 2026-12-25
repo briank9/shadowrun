@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 101 of the given object with two values.
 struct Obj {
   virtual int dummy();
 };

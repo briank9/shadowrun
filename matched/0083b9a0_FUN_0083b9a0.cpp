@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: I48)
+// DOES: [AI] Returns one of three floats: at offset 0xf0 when the flag at offset 0x40 is set, at offset 0x100 when the one at offset 0x41 is, else at offset 0xe4.
 // `float Get() { if (a) return f1; if (b) return f2; return f0; }`.
 struct X {
     char pad_0[0x40];

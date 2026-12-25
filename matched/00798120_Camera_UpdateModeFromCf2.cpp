@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Biped::ToggleCrouching
+// DOES: [Player] Lets a character crouch when they stand and stand when they crouch (flag at offset 0xcf2).
 void __stdcall Helper_7b2a30(bool flag);
 
 struct Camera {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00576af0)
+// NAME: sr::srEventModel::Create
+// DOES: [Core] Creates an object of the class sr::srEventModel: gets 288 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 struct IndexedPrimitive;
 extern int g_01957c64;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);

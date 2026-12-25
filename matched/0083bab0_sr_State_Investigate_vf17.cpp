@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Investigate::OnReachedDestination
+// DOES: [AI] Sets the flag at offset 0x58 when the place to look at is reached, if the 16-bit value at offset 0x44 is not zero; virtual function 23 of sr::State_Investigate.
 namespace sr {
 struct State_Investigate {
     char pad_0[0x44];

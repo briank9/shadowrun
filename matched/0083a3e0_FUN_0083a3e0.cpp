@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sorts firing places by distance.
 // FLAGS: /O2 /Gy
 struct Elem12 {
     int a, b, c;

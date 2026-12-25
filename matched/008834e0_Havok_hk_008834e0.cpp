@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Creates a record of a reference to an object, or none, a zero, a flag that is on and a float.
 struct Inner {
     int m0;
     int m4;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the object of the reference at offset 0x11c still exists; virtual function 14 of sr::humanPlayer.
 struct SubPart {
   int Method();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH (single exit: r = s->Get() assigned in the if, one return r)
+// DOES: [Weapons] Returns the number of the weapon kind of the weapon in the present slot, or zero without a weapon.
 struct Slot {
   unsigned int GetSlotField0x438();
 };

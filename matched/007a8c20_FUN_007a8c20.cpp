@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the entry for a key in a sorted tree or creates it, stores 20 bytes in it and returns their address.
 #pragma pack(push, 4)
 struct Blob20 { unsigned __int64 a; unsigned __int64 b; int c; };
 #pragma pack(pop)

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the protected number of rounds in the clip (offset 0x44): from a buffer of the LIVE library when the flag at offset 0x48 is set, else combined with its key by exclusive or.
 // FUNCTION: 00862e60
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 struct W {

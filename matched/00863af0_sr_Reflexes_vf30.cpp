@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Tech] Does nothing; an empty function; virtual function 48 of sr::Tech and 9 more classes.
 namespace sr {
 struct Reflexes {
   void vf30();

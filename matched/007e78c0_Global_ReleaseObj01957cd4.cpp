@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Weapon::Model::UnregisterClass
+// DOES: [Weapons] Takes back the registration of the class sr::Weapon::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007e78c0
 struct GlobalObj {
     virtual void Release(int flags);

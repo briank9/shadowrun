@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ControlsManager::UnregisterClass
+// DOES: [Input] Takes back the registration of the class sr::ControlsManager: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00797650
 struct GlobalObj {
     virtual void Release(int flags);

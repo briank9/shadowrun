@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Sets the sign at offset 0x64: -1 when the argument is zero, else 1; hands it on to the player view of the program, if there is one.
 struct Inner { char pad_0[0x84]; float f84; };
 struct Outer { char pad_0[0x230]; Inner* p230; };
 extern Outer* g_outer;

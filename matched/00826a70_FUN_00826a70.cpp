@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a value in the chosen entry of the array at offset 0x5b4.
 struct S {
     char pad_0[0x5b4];
     int f_5b4[8];

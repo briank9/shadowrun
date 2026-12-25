@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Destroys the class entry of sr::Phenomena and the object at 0x1959d14 and clears both global pointers.
 typedef void (__thiscall *Slot1)(void* self, int a);
 extern void** g_959d14;
 extern void** g_959d18;

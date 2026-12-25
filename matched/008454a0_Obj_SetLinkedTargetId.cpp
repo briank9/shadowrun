@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores a reference to an object at offset 0x240: the number at offset 4 of the given object, or zero when there is none; used by sr::srPlatoon::UpdateLinkedCharacter.
 struct Obj {
     char pad_0[0x240];
     int linked_id;

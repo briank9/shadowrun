@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::NetUpdate::Release
+// DOES: [Network] Counts one user of the update less (offset 0x1dc) and deletes it when it was the last one.
 // Refcount release: if (--ref == 0) virtual slot 0 (delete-style) called with 1.
 struct R {
     virtual void Destroy(int);

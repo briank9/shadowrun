@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a protected number: in a protected buffer of the LIVE library when the flag at offset 4 is set, else at offset 0x14, combined with the key at offset 0 by exclusive or.
 // FLAGS: /O2 /Gy
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 __forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }

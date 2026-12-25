@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ActivityObeyCommand::ActivityObeyCommand
+// DOES: [AI] Creates an object of the class sr::ActivityObeyCommand: runs the constructor of the base class and sets the start values at offsets 0xc and 0x10.
 extern char g_833d20_vt;
 struct Base39b { void Init(int a); };
 struct Obj39b {

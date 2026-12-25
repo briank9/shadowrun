@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDElementList::DeletingDestructor
+// DOES: [HUD] Destroys the list of elements of the HUD and frees its memory if asked to; virtual function 0 of sr::HUDElementList.
 // FUNCTION: 0079f050 ??_GHUDElementList@@UAEPAXI@Z
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the floats at 7 places from offset 0 to 0x18 of the object to 1 and returns the object.
 // Seven floats set to 1.0f, return this (mov eax,ecx first).
 // FUNCTION: 00819e60
 struct Vec7_819e60 {

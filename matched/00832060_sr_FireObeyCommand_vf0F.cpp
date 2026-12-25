@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the order: takes both parts away from the state; virtual function 15 of sr::FireObeyCommand.
 // FUNCTION: 00832060
 struct FireObeyCommand {
   void SwapAttachedChildren(int a, int b);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Switches the drawing device to the kind 3, draws the particles and the full-screen effects of list 15; always returns 1.
 // cdecl(obj): calls vslot 0x130 of the global manager with 3, then ctx->Call(obj, 0), obj->Method(0xf); returns true.
 struct Ctx {
   void Call(void* obj, int z);

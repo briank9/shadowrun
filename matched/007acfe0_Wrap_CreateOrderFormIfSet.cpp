@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Lets a character jump, when the second argument is true.
 void __stdcall Event_CreateOrderForm(unsigned int);
 
 // FUNCTION: 0x007acfe0

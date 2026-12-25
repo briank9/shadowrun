@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// NAME: sr::Action_Vocalization::Action_Vocalization
+// DOES: [Core] Creates an object of the class sr::Action_Vocalization: runs the constructor of gaia::Action and sets the start values at offsets 0x60, 0x64 and 0x58.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::TransferPhenomena::UnregisterClass
+// DOES: [Combat] Takes back the registration of the class sr::TransferPhenomena: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00881fb0
 struct GlobalObj {
     virtual void Release(int flags);

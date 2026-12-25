@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Tech::Condemn
+// DOES: [Tech] Stores a reference to an object at offset 0x28: the number at offset 4 of the given object, or zero when there is none; virtual function 21 (Condemn) of sr::Tech and 8 more classes.
 struct Reflexes {
   virtual void vf15(const int* p);
   char pad_4[0x24];

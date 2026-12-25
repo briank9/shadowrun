@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srLight::Create_0079f4c0
+// DOES: [Lights] Creates an object of the class sr::srLight: gets 1392 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern "C" char SL_vftable[];
 extern int g_srLight_arg;
 extern "C" void* __cdecl SL_Mem_Alloc(unsigned int size, int tag);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Minion::Enter
+// DOES: [AI] Begins the state and clears the flag at offset 0x58; virtual function 54 of sr::Bot_Minion.
 namespace gaia {
 struct State_nullLower {
     void vf36();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ActivityObeyCommand::Start
+// DOES: [AI] Starts the order: lets the character do the activity with the number at offset 0x10; virtual function 14 of sr::ActivityObeyCommand.
 struct Engine {
     int SetParamsAndEnable(int a, int b, int c, float d, float e);
 };

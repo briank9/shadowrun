@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Hologram::Stop
+// DOES: [Tech] Stops the hologram and clears the flag at offset 0x84; virtual function 25 of sr::Hologram.
 struct Reflexes {
     void vf19();
 };

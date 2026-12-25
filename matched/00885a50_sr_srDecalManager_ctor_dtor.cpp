@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srDecalManager::Create
+// DOES: [Map] Creates an object of the class sr::srDecalManager: gets 336 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern "C" char DM_vftable[];
 extern int g_srDecalManager_arg;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

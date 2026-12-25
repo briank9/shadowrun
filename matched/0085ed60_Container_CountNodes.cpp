@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the next free number: the 16-bit number of the last entry plus one, or zero for an empty list.
 struct CNode { char pad_0[0x14]; int v14; };
 struct CLink { char pad_0[8]; CNode* node; };
 struct CTop { char pad_0[4]; CLink* link; };

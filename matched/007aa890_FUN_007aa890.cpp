@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the given bits in the value at offset 0x84.
 struct Flags84 {
     char pad_0[0x84];
     unsigned int m_flags;

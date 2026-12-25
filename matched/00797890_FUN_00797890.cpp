@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Switches the free debug camera on, unless the pointer at offset 0x230 is not null already.
 struct S {
     char pad_0[0x230];
     int f_230;

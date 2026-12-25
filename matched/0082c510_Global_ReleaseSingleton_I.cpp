@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Multiplayer::UnregisterClass
+// DOES: [Game mode] Takes back the registration of the class sr::Action_Multiplayer: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0082c510
 struct GlobalObj {
     virtual void Release(int flags);

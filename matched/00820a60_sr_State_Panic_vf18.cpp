@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Panic::OnNoPath
+// DOES: [AI] Sets the byte at offset 0x9c of the object to 1; virtual function 24 (OnNoPath) of sr::State_Panic.
 namespace sr {
 struct State_Panic {
     char pad_0[0x9c];

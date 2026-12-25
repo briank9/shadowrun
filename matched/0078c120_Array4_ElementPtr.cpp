@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of one entry of an array of 4-byte entries, whose pointer is at offset 0x88 of the object; used by HUDDraw_SetText.
 struct Obj78c {
     char pad_0[0x88];
     int* base88;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws all full-screen effects of the given list; always returns 1.
 struct Node9b0 {
     void Apply(int v);
 };

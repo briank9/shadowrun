@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_File::Action_File
+// DOES: [Core] Creates an object of the class sr::Action_File: runs the constructor of gaia::Action and sets the start values at offsets 0x58 and 0x5c.
 extern char g_vftable_00828920[];
 struct Derived_00828920 {
     void* vftable;

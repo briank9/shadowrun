@@ -1,4 +1,5 @@
 // STATUS: MATCH (4-byte non-POD Val returned by value via hidden stack slot)
+// DOES: [Containers] Removes the entry of a sorted tree at which an iterator stands and moves the iterator to the next one.
 struct Val {
   int v;
   Val();

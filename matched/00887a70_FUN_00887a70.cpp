@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Stores the given value at offset 0x408 of the object; used by sr::Biped::NotifyCarriedItems.
 // Stores its int argument at offset 0x408 of a __thiscall object.
 // FUNCTION: 00887a70
 struct Obj408 {

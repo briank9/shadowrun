@@ -1,4 +1,5 @@
 // STATUS: MATCH (from twin 008497f0)
+// DOES: [AI] Copies 8 values of a 44-byte record from the given record to the object.
 struct Vector { float x, y, z; };
 struct Record {
   Vector position;

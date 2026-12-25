@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ForcePhenomena::UnregisterClass
+// DOES: [Combat] Takes back the registration of the class sr::ForcePhenomena: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00881d60
 struct GlobalObj {
     virtual void Release(int flags);

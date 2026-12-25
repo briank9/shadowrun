@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Tech::UnregisterClass
+// DOES: [Magic] Takes back the registration of the class sr::Action_Tech: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00825560
 struct GlobalObj {
     virtual void Release(int flags);

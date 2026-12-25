@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a record from a stream: 16 bytes, 12 bytes and 4 bytes that are not used; returns the stream.
 struct Stream172 {
   virtual void v0();
   virtual void v1();

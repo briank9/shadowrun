@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::AntiMagicTech::AntiMagicTech
+// DOES: [Tech] Creates an object of the class sr::AntiMagicTech: runs the constructor of sr::Tech and sets the start values at offsets 0x54, 0x48, 0x4c and 0x50.
 // Derived ctor: base ctor call (thiscall, 1 int arg), then vptr, +0x54 = 0, +0x48/+0x4c = 0.0f, byte +0x50 = 1.
 struct Base864040 {
     Base864040(int a);

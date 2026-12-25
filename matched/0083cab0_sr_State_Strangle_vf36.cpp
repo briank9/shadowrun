@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Strangle::Enter
+// DOES: [AI] Begins the state and clears the flag at offset 0x60; virtual function 54 of sr::State_Strangle.
 namespace gaia {
 struct State_nullLower {
     void vf36();

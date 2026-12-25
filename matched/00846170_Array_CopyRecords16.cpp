@@ -1,4 +1,5 @@
 // STATUS: MATCH std::copy (forward) of 0x10-byte elements, plain memberwise operator= (int,int,double):
+// DOES: [Containers] Copies a range of 16-byte entries, first to last, to another place and returns the end of the copy.
 // 2nd dword via the offset register [edx+eax+4] (twin of copy_backward 00846210, forward loop).
 struct T {
     int f_0;

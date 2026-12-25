@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 16-byte entries in empty memory as copies of one value; used by Array16_PushBack.
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00846290
 void Array_FillRecords16Copy(unsigned int* dst, unsigned int count, unsigned int* src) {

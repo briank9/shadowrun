@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Magic] Stores the given value at offset 0x998 of the object.
 struct S {
     char pad_0[0x998];
     float f_998;

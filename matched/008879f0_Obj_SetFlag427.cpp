@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Writes the given value to the byte at offset 0x427 of the object; used by sr::Biped::SetCrouching.
 // Stores a byte argument at offset 0x427 of a __thiscall object.
 // FUNCTION: 008879f0
 struct Obj427 {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given value at offset 0x180 of the object; used by PlayerProfiles_ApplySettings and sr::humanPlayer::LoadControlsManager.
 struct FUN_007976e0_Obj {
     char pad_0[0x180];
     int field_0x180;

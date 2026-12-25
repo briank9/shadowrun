@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the byte at offset 0xcfc of the object to zero, sets the float at offset 0xcdc of the object to 0.3 and sets the byte at offset 0xcff of the object to 1.
 // FUNCTION: 007a9510
 struct ControllerDefaults {
     char pad_0[0xcdc];

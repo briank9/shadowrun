@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the value at offset 0x60 of the object behind the second pointer minus that of the object behind the first one.
 struct Obj {
   char pad_0[0x60];
   int f_60;

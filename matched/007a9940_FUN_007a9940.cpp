@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the floats at offsets 4 and 8 of the object to zero, sets the byte at offset 0 of the object to 1 and returns the object.
 // Flagged_Reset: zeroes the two floats, sets the flag byte to 1, returns this.
 struct Flagged {
   unsigned char flag;

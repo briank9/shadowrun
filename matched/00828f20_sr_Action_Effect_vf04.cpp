@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Effect::Reset
+// DOES: [Scripts] Sets the script action back and clears the flag at offset 0x99 and the value at offset 0xa0; virtual function 4 of sr::Action_Effect.
 struct Action_Migrate {
   void vf04();
 };

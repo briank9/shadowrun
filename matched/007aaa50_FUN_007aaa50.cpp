@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 12 bytes from the given record to the object and returns the object.
 struct DF {
   double d;
   float f;

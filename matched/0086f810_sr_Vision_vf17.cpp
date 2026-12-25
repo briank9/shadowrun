@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Vision::Update
+// DOES: [Tech] Swaps the two values at offsets 0x5c and 0x60; virtual function 23 of sr::Vision.
 // sr::Vision::vf17: swaps the two dwords at +0x5C and +0x60.
 // FUNCTION: 0086f810
 struct Vision {

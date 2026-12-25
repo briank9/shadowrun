@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Enters the critical section at offset 8 of the object, leaves the critical section at offset 8 of the object and returns whether the 32-bit value at offset 0x88 of the object is zero.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

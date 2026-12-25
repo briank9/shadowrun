@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F17)
+// DOES: [AI] Stores three values from offset 0xd0 on and a flag at offset 0xb6, and marks them as set at offset 0xb7.
 // setter storing its arguments (and constants) into fields, in asm store order.
 struct X {
     char pad_0[0xb6];

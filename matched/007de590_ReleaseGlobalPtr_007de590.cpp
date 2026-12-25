@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Hologram::Model::UnregisterClass
+// DOES: [Magic] Takes back the registration of the class sr::Hologram::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007de590
 struct GlobalObj {
     virtual void Release(int flags);

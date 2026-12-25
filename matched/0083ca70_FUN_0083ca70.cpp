@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns a 64-bit float without its sign.
 // FLAGS: /O2 /Gy
 #pragma intrinsic(fabs)
 extern "C" double __cdecl fabs(double);

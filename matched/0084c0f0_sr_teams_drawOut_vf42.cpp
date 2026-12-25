@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::teams_drawOut::ApplyWeight
+// DOES: [AI] Returns its third argument unchanged; virtual function 66 (ApplyWeight) of sr::teams_drawOut.
 // FLAGS: /O2 /Gy /EHsc
 // sr::teams_drawOut::vf42: __thiscall, four stack args (ret 0x10); returns the third argument (float).
 

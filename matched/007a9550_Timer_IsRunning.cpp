@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the float at offset 0xdf0 is above zero.
 struct Timer {
     char pad_0[0xdf0];
     float field_df0;

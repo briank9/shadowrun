@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the flag at offset 0xcd8 is set or the float at offset 0xcdc is above zero.
 struct PendObj {
     char pad_00[0xcd8];
     unsigned char flag;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Stores a value in the chosen entry of the array at offset 0x134.
 struct Class_SetSlotValue_Obj {
     char pad_0[0x134];
     void Class_SetSlotValue(int idx, int value);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves the first pointer of the object back by the given number of 12-byte entries and returns the object.
 struct Stepper {
   int pos;
   Stepper* Back(int n);

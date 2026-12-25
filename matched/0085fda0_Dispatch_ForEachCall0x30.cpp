@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 12 of all objects of a list, one after the other.
 struct Rng { int local_c; int* begin; int* end; };
 void __stdcall Iter_CopyRangeFromContainer(Rng* r);
 typedef void (__thiscall *Slot28)(void* self, int a);

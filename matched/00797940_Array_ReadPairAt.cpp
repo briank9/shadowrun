@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Hands out the two floats of the chosen 8-byte entry of the array at offset 0xb0.
 struct Pair {
     float a;
     float b;

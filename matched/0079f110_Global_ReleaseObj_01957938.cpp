@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDWindowList::UnregisterClass
+// DOES: [HUD] Takes back the registration of the class sr::HUDWindowList: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0079f110
 struct GlobalObj {
     virtual void Release(int flags);

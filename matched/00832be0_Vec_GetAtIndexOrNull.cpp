@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the chosen entry of the array of pointers at offset 0x1c, or null for the number right behind the last one.
 struct VecIdx {
     char pad_0[0x1c];
     int* begin;

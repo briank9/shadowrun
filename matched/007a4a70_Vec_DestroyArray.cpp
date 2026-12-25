@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys an array of 64-byte entries, whose number lies in front of it, and frees its memory.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_011e86d8;
 void __stdcall VecArray_DeleteArray(void* p, unsigned elemSize, unsigned count, void (*dtor)(void*));

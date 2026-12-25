@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the values at offsets 0x78, 0x40 and 0x44 of the object to zero.
 struct S {
     char pad_0[0x40];
     int f_40;

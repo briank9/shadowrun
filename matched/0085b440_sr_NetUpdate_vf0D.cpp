@@ -1,4 +1,5 @@
 // STATUS: MATCH (x?x:x on the vptr)
+// DOES: [Network] Calls virtual function 8; virtual function 13 of sr::NetUpdate and 16 more classes.
 // FLAGS: /O2 /Gy /EHsc
 struct NetUpdate {
   void vf0D();

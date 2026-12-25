@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_4994: thiscall Find on owner with a local key slot, stores *result back to +4)
+// DOES: [Containers] Removes the entry of a sorted tree at which an iterator stands and moves the iterator to the next one.
 struct Cont {
     int* Find(int* key, int v);
 };

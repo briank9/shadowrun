@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::NetUpdate::Write
+// DOES: [Network] Writes the packed update (offset 0x198, length at offset 0x1d4) into a message; virtual function 4 of sr::NetUpdate and 8 more classes.
 namespace sr {
 struct Bitstream {
     void ReadBits(void* dst, int zero, int nbits);

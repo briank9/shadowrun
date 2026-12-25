@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Gust::UnregisterClass
+// DOES: [AI] Takes back the registration of the class sr::Bot_Gust: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00817ae0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Aim::Save
+// DOES: [AI] Saves the state; writes the 8 bytes at offset 0xa0 too when the version is 0 or less; virtual function 2 of sr::State_Aim.
 // Anim::AnimLimitedSpeedBlender::vf02: base serialize, then (old data version) the cdecl field serializer on +0x54.
 struct Stream;
 struct Info {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Does nothing; an empty function; virtual function 51 of sr::teame_ctfDefend.
 namespace sr {
 struct teame_ctfDefend {
   void vf33();

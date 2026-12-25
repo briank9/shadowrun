@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Berserk::UnregisterClass
+// DOES: [AI] Takes back the registration of the class sr::State_Berserk: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008226a0
 struct GlobalObj {
     virtual void Release(int flags);

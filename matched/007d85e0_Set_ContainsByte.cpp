@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether a character has the spell with the given number (list at offset 0x8ec).
 struct MapIter {
     int a;
     int b;

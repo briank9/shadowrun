@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls Class_AttachCallbackState; with a second object also sets the range of that object from the one behind the reference at offset 0x60. Returns the first result, or false without a second object.
 // FUNCTION: 00863450
 // FLAGS: /O2 /Gy
 struct Inner { int Pick(); };

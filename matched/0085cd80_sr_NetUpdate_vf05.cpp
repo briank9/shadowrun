@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::NetUpdate::OnSent
+// DOES: [Network] Notes for one client that the update was sent: a flag, the time and the number of the packet; virtual function 5 of sr::NetUpdate and 7 more classes.
 struct Src { char pad_0[0x48]; int val; };
 struct Key { double v; char pad_8[0x48]; int idx; };
 struct NetUpdate {

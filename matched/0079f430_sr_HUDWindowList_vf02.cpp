@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDWindowList::Save
+// DOES: [HUD] Saves the list of windows of the HUD: its version and, when that is 0 or less, the array at offset 0xc; virtual function 2 of sr::HUDWindowList.
 // Anim::AnimLimitedSpeedBlender::vf02: base serialize, then (old data version) the cdecl field serializer on +0x54.
 struct Stream;
 struct Info {

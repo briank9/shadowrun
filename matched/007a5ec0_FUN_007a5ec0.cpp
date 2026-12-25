@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the given bits in the first value.
 // Thiscall with one stdcall-style argument: ORs the argument into the dword at +0.
 // FUNCTION: 007a5ec0
 struct S {

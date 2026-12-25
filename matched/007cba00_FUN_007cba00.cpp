@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the full-screen effects of list 4; switches the drawing device to the kind 1 first when the second argument is false; always returns 1.
 struct Gobj_007cba00 {
     void* vftable;
 };

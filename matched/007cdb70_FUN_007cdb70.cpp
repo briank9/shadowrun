@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the 32-bit values at offsets 8 and 0xc of the object to zero, stores the given value at offset 0 of the object, sets the 32-bit value at offset 4 of the object to zero and returns the object.
 struct Quad_007cdb70 {
   int a; int b; int c; int d;
   // FUNCTION: 007cdb70

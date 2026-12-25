@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// NAME: sr::srBipedModel::Create
+// DOES: [Core] Creates an object of the class sr::srBipedModel: gets 2512 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 // Factory: allocate 0x9d0 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (0 member store(s) around the vptr store).
 extern int g_ctorArg;

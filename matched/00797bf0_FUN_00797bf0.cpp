@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0%, 54/54B)
+// DOES: [Input] Turns one direction of the stick over (offset 0x64) and hands it on to the player view of the program, if there is one.
 // FUNCTION: 0x00797bf0
 extern double g_797bf0_k;
 struct Inner797bf0 { char pad_0[0x84]; float f84; };

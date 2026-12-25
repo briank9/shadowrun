@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns the hash number of a text, of its first 512 characters at most.
 int __cdecl FUN_004b5cf0(int v);
 
 struct S {

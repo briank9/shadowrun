@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns a random float from the range between two floats.
 // FLAGS: /O2 /Gy
 extern double g_dat_007d1070;
 struct Rng007d1070 {

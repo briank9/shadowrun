@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::VTVGlue::UnregisterClass
+// DOES: [Physics] Takes back the registration of the class sr::VTVGlue: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007f9470
 struct GlobalObj {
     virtual void Release(int flags);

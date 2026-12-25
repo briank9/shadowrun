@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the user number at offset 0x48 of the given address, or of none, to offset 0x178 and clears the text form.
 struct SnapSrc {
     char pad_0[0x48];
     int a;

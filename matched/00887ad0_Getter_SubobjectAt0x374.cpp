@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns the address of the part at offset 0x374 of the object.
 struct Getter_SubobjectAt0x374_T {
     char* Get();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: G10)
+// DOES: [AI] Copies 16 bytes from the second argument to the given record; does nothing when the first argument is null.
 // `if (p) copy 3 fields of *v into *p` member by member (x87 fld/fstp for float/double).
 struct T {
     int f_0;

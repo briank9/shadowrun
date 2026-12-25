@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F35)
+// DOES: [Core] Creates a pair of a text and a float; counts one more user of the text.
 // pair<refcounted string, float>(const WS&, const float&) ctor: copy + AddRef the string (count at s-4), copy the float.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 struct WS {

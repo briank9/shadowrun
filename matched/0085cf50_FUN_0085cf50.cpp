@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns 64, 72 or 80 for the level 0, 1 or 2; reports an invalid level and returns zero for all others.
 // FLAGS: /O2 /Gy
 #include <intrin.h>
 int Assert4811c0(const char* m);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Teleport::UnregisterClass
+// DOES: [Magic] Takes back the registration of the class sr::Teleport: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00877080
 struct GlobalObj {
     virtual void Release(int flags);

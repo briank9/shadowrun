@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Calls virtual function 117 of the given character with 0, if there is one and Class_CheckThresholdActive returns true.
 struct Obj086dda0 {
   bool Check(int v);
 };

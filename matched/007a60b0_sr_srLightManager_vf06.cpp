@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Calls virtual functions 7 (BeginUpdate) and 8 (UpdatePairs) one after the other; virtual function 6 of sr::srLightManager.
 namespace sr {
 struct srLightManager {
   void vf06(int p);

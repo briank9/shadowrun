@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_4562)
+// DOES: [Memory] Frees the memory that the pointer at offset 0x28 of the object refers to, unless it is null.
 // Frees the pointer at this+0x28 with the global owner when it is non-null.
 void __stdcall Mem_FreeOrRelease(void* ptr, void* owner);
 extern void* DAT_011e86d8;

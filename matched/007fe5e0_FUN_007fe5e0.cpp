@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads three 32-bit values from a stream.
 struct Archive {
     virtual void s0();
     virtual void s1();

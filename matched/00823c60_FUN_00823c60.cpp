@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_BindingMenu::Action_BindingMenu
+// DOES: [Core] Creates an object of the class sr::Action_BindingMenu: runs the constructor of gaia::Action and sets the start values at offsets 0x58 and 0x5c.
 extern char g_vftable_00823c60[];
 struct Derived_00823c60 {
     void* vftable;

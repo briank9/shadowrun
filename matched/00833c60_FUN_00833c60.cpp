@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_5160 batch: derived ctor; zero store sits in an inline intermediate base ctor before the vptr)
+// NAME: sr::MagicObeyCommand::MagicObeyCommand
+// DOES: [AI] Creates an object of the class sr::MagicObeyCommand: runs the constructor of the base class and sets the start value at offset 0xc.
 struct B {
     virtual void vb();
     B(int a);

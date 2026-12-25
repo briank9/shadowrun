@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Loads the three collision files of the map one after the other and returns whether all of them could be loaded.
 struct ParamErrorBase {
   bool ctor_dtor();
 };

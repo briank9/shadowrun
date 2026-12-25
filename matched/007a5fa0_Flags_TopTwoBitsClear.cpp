@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns whether the top two bits of a light number are both clear.
 // FUNCTION: 0x007a5fa0
 bool __stdcall Flags_TopTwoBitsClear(unsigned int param_1)
 {

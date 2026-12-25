@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Combat::Bot_Combat
+// DOES: [AI] Creates an object of the class sr::Bot_Combat: runs the constructor of gaia::State and sets the start values at offsets 0x24 and 0x34.
 extern char g_vftable_00811720[];
 struct Derived_00811720 {
     void* vftable;

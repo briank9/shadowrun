@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the values at offsets 0x44 and 0x50 of the object to zero.
 // Zeroes a float at +0x44 and a double at +0x50.
 struct S {
     char pad_0[0x44];

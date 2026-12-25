@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F11)
+// DOES: [AI] Copies 9 values of a 44-byte record from the given record to the object and returns the object.
 // user operator= copying 9 field(s) member by member (float/double through x87 fld/fstp), returns *this.
 struct S {
     float f_0;

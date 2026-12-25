@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::teamp_State::UnregisterClass
+// DOES: [AI] Takes back the registration of the class sr::teamp_State: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0084f7f0
 struct GlobalObj {
     virtual void Release(int flags);

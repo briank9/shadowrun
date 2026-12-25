@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 0xc of the object to zero and copies the first float of the given record to offset 8 of the object.
 struct Sample8 {
     char pad_0[8];
     float f8;

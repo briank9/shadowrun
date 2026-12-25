@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given values at offsets 0x2d0, 0x2d8 and 0x2dc of the object.
 struct Ctx2 {
     char pad_0[0x2d0];
     int f0;

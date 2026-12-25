@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the walk of the order has ended: there is no state for moving or its virtual function 59 returns 0; virtual function 16 of sr::MoveToObeyCommand.
 struct ObeyTarget {
     char pad_0[0x4c];
     void* target;

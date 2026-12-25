@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Hologram::End
+// DOES: [Tech] Ends the hologram, when the flag at offset 0x2c is set: runs sr::Hologram::EndTime and the step of the base class; virtual function 42 of sr::Hologram.
 struct AntiMagicTech { virtual void vf2A(int a); };
 struct HoloHandles { int x; unsigned ResolvePtr(); };
 struct Hologram : AntiMagicTech {

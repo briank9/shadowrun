@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a protected float: from a protected buffer of the LIVE library when the flag at offset 4 is set, else the value at offset 0x14 combined with the key at offset 0 by exclusive or.
 // float S::F: flag set -> Helper(c, d, &out) and return out; else return the bit-xor of a and e (union read back)
 void __stdcall Helper_7acb80(int x, int y, float* out);
 struct S {

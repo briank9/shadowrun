@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ProjectedParticleSystemInstance::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class sr::ProjectedParticleSystemInstance: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007f5fa0
 struct GlobalObj {
     virtual void Release(int flags);

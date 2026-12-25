@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the angles for the direction at offset 0x78 through the first argument.
 struct Vec3B { float x; float y; float z; void Set(const void* src); };
 struct ObjB {
   char pad_0[0x78];

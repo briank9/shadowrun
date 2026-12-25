@@ -1,4 +1,5 @@
 // STATUS: MATCH 100.0% (39/39 bytes) agent=g7
+// DOES: [Magic] Finds the entry for a key or creates it, stores a record of 16 bytes in it and returns its address.
 // FUNCTION: 0x00884a20
 // FLAGS: /O2 /Gy
 struct Entry_884a20 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_BuyMenu::UnregisterClass
+// DOES: [Economy] Takes back the registration of the class sr::Action_BuyMenu: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00824120
 struct GlobalObj {
     virtual void Release(int flags);

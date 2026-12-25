@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a counted reference and gets the present value from the object it leads to.
 struct Src85 { int* p; int q; };
 struct Dst85 {
     int* p;

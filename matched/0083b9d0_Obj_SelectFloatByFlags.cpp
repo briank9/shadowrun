@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns one of three floats: at offset 0xdc when the flag at offset 0x40 is set, at offset 0xd4 when the one at offset 0x41 is, else at offset 0xd8.
 struct Obj {
     char pad_0[0x40];
     char flag40;

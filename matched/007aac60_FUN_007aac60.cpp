@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the 32-bit value at offset 0x248 of the object is at least zero.
 struct S {
     char pad_0[0x248];
     int f_248;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes three 32-bit values into a stream.
 struct Archive {
     virtual void s0();
     virtual void s1();

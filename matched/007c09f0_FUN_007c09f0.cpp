@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the vector of the object with the signs of its three floats turned over, through the first argument.
 struct Unl6894_V3 {
     float x, y, z;
     void Neg(Unl6894_V3* o) const;

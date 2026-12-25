@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Exchanges two records of 12 bytes.
 struct Sw6807 { int f0; int f4; int f8; int fc; };
 __forceinline void Exch6807(int& x, int& y) { int t = x; x = y; y = t; }
 // FUNCTION: 00791710

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns 1, 1 or 9 for the level 0, 1 or 2; reports an invalid level and returns zero for all others.
 // FLAGS: /O2 /Gy
 int __cdecl Chk(const char* s);
 extern const char g_assertMsg;

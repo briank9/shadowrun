@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Strangle::UnregisterClass
+// DOES: [Magic] Takes back the registration of the class sr::Strangle: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00869890
 struct GlobalObj {
     virtual void Release(int flags);

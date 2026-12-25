@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Biped::AllowAction
+// DOES: [Player] Allows one kind of action again: clears the bit with its number in the value at offset 0xb88.
 // Obj_ClearBitIndex: clears bit N (argument) of the word at +0xb88 (thiscall, ret 4).
 struct Obj {
   char pad_0[0xb88];

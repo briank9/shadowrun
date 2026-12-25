@@ -1,4 +1,5 @@
 // STATUS: MATCH std::copy (forward) of 0x10-byte elements {double, float, pad}: memberwise operator= in an inline
+// DOES: [Containers] Copies a range of 16-byte entries, first to last, to another place and returns the end of the copy.
 // template taking the pointers BY VALUE; the float (2nd member) is read via the offset register [edx+eax-8].
 struct T {
     double f_0;

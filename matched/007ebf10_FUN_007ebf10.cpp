@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 8 bytes from the given record to the object and returns the object.
 struct FI {
   float f;
   int i;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 20 bytes from the given record to the object and returns the object.
 struct FV5 {
     float a, b, c, d;
     int e;

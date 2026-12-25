@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns whether no sound with the given name is known or its object no longer exists.
 struct Node { int pad_0; int value; };
 struct Sub { int LookupValueById(); };
 struct Obj { char pad_0[0x10]; Sub sub; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Component::Model::UnregisterClass
+// DOES: [Objects] Takes back the registration of the class sr::Component::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007e6550
 struct GlobalObj {
     virtual void Release(int flags);

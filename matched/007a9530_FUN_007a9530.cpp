@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the value that Get_Value0xC finds for the object at offset 0x4c is 0 or 3.
 // FLAGS: /O2 /Gy /EHsc
 struct In { int Q(); };
 struct Out { char pad[0x4c]; In* in; };

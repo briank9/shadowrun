@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 008461e0)
+// DOES: [Containers] Fills a range of 16-byte entries with copies of one value.
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00845b00
 struct Rec {

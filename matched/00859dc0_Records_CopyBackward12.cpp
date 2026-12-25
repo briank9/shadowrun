@@ -1,4 +1,5 @@
 // STATUS: MATCH std::copy (forward) of 12-byte float records, memberwise operator= in an inline template taking the
+// DOES: [Containers] Copies a range of 12-byte entries, first to last, to another place and returns the end of the copy.
 // pointers BY VALUE (edx = first - dest offset register; 2nd float read as [edx+eax-8] = plain scalar members).
 struct Vec3_859dc0 {
     float x, y, z;

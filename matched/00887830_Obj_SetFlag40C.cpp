@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the byte at offset 0x40c of the object to 1; used by sr::Biped::FinishWeaponChange.
 struct Obj {
   char pad_0[0x40c];
   unsigned char field_40c;

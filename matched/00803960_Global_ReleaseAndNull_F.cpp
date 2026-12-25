@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_MoveTo::UnregisterClass
+// DOES: [AI] Takes back the registration of the class sr::State_MoveTo: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00803960
 struct GlobalObj {
     virtual void Release(int flags);

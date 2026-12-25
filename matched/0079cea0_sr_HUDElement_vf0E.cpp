@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Writes the given value to the byte at offset 0xc of the object; virtual function 14 of sr::HUDElement and 12 more classes.
 namespace sr {
 struct HUDElement {
     char pad_0[0xc];

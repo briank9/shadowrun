@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the user number at offset 0x48 of the given address, or of none, to offset 0xa8 and clears the text form.
 struct Pair7c { int x; int y; };
 struct Src7c { char pad_0[0x48]; };
 struct Owner7c {

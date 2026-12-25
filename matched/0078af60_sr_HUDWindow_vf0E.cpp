@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Writes the given value to the byte at offset 0x14 of the object; virtual function 14 of sr::HUDWindow.
 namespace sr {
 struct HUDWindow {
     char pad_0[0x14];

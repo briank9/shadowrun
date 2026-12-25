@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record of a flag that is off, a zero and a reference to an object, or none.
 struct Src5376 { int p0; int v4; };
 struct R5376 {
   unsigned char b0; int d4; int d8;

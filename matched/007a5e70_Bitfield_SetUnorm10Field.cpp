@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Stores a float from 0 to 1 as a whole number from 0 to 1023 in the bits 20 to 29 of the first value.
 // (default flags) (unsigned) cast of f*1023.0 gives the fnstcw/fldcw/fistp sequence; the store-side barrier pins the final xor-to-memory
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

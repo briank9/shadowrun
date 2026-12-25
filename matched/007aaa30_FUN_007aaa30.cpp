@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the values at offsets 0 and 8 of the object to zero and returns the object.
 // Zeroes a double at +0 and a float at +8; returns this.
 struct S {
     double d0;

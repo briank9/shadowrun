@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E28)
+// DOES: [Containers] Copies a range of 16-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy.
 // copy_backward of 0x10-byte elements (memberwise assignment, x87 for float/double; returns the new dest).
 struct T {
     int f_0;

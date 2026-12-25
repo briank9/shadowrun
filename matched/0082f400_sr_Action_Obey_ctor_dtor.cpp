@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Obey::~Action_Obey
+// DOES: [Core] Destroys an object of the class sr::Action_Obey: sets the vtable and lets go of the shared data at offset 0x5c, which is freed after its last user, then runs the destructor of the base class.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

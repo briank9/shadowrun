@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
 // STATUS: MATCH
+// DOES: [Player] Returns whether the float at offset 0x6a8 of the given object, or of the one behind the reference at offset 0x1c without one, is above zero.
 extern const float g_threshold;
 
 struct Resolver {

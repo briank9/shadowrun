@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 21 of the given object.
 typedef void (__thiscall *VF)(void*);
 
 // FUNCTION: 0082fa00

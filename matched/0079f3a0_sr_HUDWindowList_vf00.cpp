@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDWindowList::DeletingDestructor
+// DOES: [HUD] Destroys the list of windows of the HUD and frees its memory if asked to; virtual function 0 of sr::HUDWindowList.
 // FUNCTION: 0079f3a0 ??_GHUDWindowList@@UAEPAXI@Z
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

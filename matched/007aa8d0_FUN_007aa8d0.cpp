@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a number in the bits 2 to 17 of the first value.
 struct Bits_007aa8d0 {
   unsigned v;
   // FUNCTION: 007aa8d0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDSnapshot::HUDSnapshot
+// DOES: [HUD] Creates the picture of the scene for the HUD.
 // FUNCTION: 007c9b00
 extern char g_vt_f4bb24;
 struct BadAllocBase {

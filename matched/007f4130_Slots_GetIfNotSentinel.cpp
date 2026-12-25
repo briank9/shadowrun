@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Hands out the chosen entry of the array at offset 0x134 and returns true, or returns false when the entry is -2.
 struct SlotTable {
     char pad_0[0x134];
     int slots[1];

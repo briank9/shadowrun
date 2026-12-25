@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the float at offset 0xccc is above zero.
 struct FlagObj7aabb0 {
     char pad_0[0xccc];
     float fccc;

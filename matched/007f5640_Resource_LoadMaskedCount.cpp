@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Loads a resource at once and returns it, or null when its count at offset 0xc is zero or less.
 struct ResourceCount {
     char pad_0[0xc];
     int count;     // +0xc

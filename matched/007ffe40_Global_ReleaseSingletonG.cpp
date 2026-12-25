@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::DialogSite::UnregisterClass
+// DOES: [Audio] Takes back the registration of the class sr::DialogSite: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007ffe40
 struct GlobalObj {
     virtual void Release(int flags);

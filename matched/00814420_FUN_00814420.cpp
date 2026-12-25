@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E18)
+// DOES: [Containers] Returns the number of 20-byte entries of an array, or 0 when it has no memory (start pointer at offset 0x2dc, end pointer at offset 0x2e0).
 // vector::size() for a 0x14-byte element: first == 0 ? 0 : (other - first) (signed magic divide).
 struct Elem { int v[5]; };               // sizeof 0x14
 struct Vec {

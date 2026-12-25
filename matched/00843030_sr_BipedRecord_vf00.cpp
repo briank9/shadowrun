@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedRecord::DeletingDestructor
+// DOES: [AI] Destroys the notes about the characters and frees the memory if asked to; virtual function 0 of sr::BipedRecord.
 // FUNCTION: 00843030 ??_GBipedRecord@@UAEPAXI@Z
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

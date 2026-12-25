@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Sets the sign at offset 0x6c: -1 when the argument is 1, else 1.
 // FUNCTION: 00797cd0
 struct SignFloatHolder {
   char pad_0[0x6c];

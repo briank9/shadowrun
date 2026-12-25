@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the light with the given number: from the array at offset 0xdc below the count at offset 0xe4, else from the one at offset 0x9c.
 struct IndexedClass
 {
     char pad_0[0x9c];
