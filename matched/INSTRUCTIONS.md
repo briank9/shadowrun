@@ -4896,6 +4896,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A local that must not share a slot with a vector of an inner block is declared outside that block. The order of two equal spills follows the order of the assignments (`bB = b` before `pB = p`).
 - `memcmp` result in ecx with `xor eax,eax; sete al`: compare a fixed-size byte array class, `Size() == o.Size() && memcmp(Data(), o.Data(), Size()) == 0`, returned as bool (00660d60).
 
+## LESSON: A MATCH IN A BATCH RUN IS NOT PROOF (Dec 25)
+- Compiling many variants in one cl call can change the code of a variant. In 0095a9f0 several variants "matched" in the batch, and each of them alone gave 98.5%. Always confirm with check.py on the single file. The other way round, a batch may also have missed a good form: compile the best few alone as well.
+- Before trying variants for a swapped pair, print the numbers and write the condition down (which one must be below or above which value). Extra names cannot fix a pair whose numbers move together; that needs a freed low number, which depends on how the inlined calls are nested.
+
 ## LESSONS: STORES IN A LOOP, LATE PUSHES (Dec 25)
 - A long run of field stores in a loop: write them in plain struct order first. Their order decides the base pointer of the loop (0074b650: +0x14 and the store order came out right at once).
 - After giving external callees their real bodies as noinline, take out any volatile an older version needed: in 00812600 it was the last error.
