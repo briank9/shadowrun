@@ -4531,6 +4531,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - Integer sums: cl rearranges `loaded - (taken - reserve)` written as one expression into `reserve - taken + loaded`. Give each step its own local (`taken -= reserve; int left = loaded - taken;`). This also replaced a volatile read (007254e0, 97.6 to 100%).
 
+- To force a rounding store without a barrier, read through a named pointer: `const hkReal* ps = &rs; const double s = *ps;`.
+- Rows after the last `ret` of a function with a switch are its jump tables. Subtract them before you judge a file (00b353f0: 67 of 106 open rows).
+- Fewer wrong rows with a lower byte score usually mean a length difference: add up the missing bytes, they often point to the one open item.
+- When a search moves a store between branches, count the stores in every variant: one variant scored better only because a store was gone.
+- Best next target of the large Havok functions: 00b353f0, `keep_00b353f0_keys_25rows.cpp` in matched/scratch/hard_havok10/e has about 25 real rows left; missing is `8 * axis` kept as a value (8 bytes).
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.
