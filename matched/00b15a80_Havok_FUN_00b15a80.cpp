@@ -482,8 +482,8 @@ leftOff = (commands[3] << 8) + commands[4];
         default: {
             char buf[0x200];
             hkErrStream es(buf, 0x200);
-            es.write("Unknown MOPP command");
-            g_hkError->message(3, 0x1298fedd, buf, "hkpMoppLongRayVirtualMachine.cpp", 0x1d3);
+            es.write("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n");
+            g_hkError->message(3, 0x1298fedd, buf, ".\\collide\\mopp\\machine\\hkMoppAabbCastVirtualMachine.cpp", 0x1d3);
             continue;
         }
         case 0x50:

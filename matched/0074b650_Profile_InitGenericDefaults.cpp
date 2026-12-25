@@ -1,5 +1,5 @@
 // STATUS: 71.5% same calls, frame and loops, constant 1 in ebx as in the original; left: one extra compare in the first array copy, order of the field stores, ecx/edx roles
-// DOES: [Data] Fills the four slots of a profile with default values and copies of two parameter lists, one of them from the "generic" record.
+// DOES: [Data] Fills the four slots of a profile with default values and copies of two parameter lists, one of them from the "generic_profile" record.
 // NOTE: capacity >= 1 in Assign is what keeps 1 in ebx (the original tests > 0). Writing the twelve int fields in struct order is closer to the original (12 instead of 22 of 240 instructions differ) but scores 30.8% because its length is off
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -105,7 +105,7 @@ void Profile_InitGenericDefaults(Profile* p) {
     Entry* e = o->Send(0);
     Array<Param> b;
     Array<Param> a(e->arr);
-    Rec* r = g_paramMgr.Find(WString(L"generic"));
+    Rec* r = g_paramMgr.Find(WString(L"generic_profile"));
     if (r)
         b.Assign(r->arr);
     for (int i = 0; i < 4; i++) {
