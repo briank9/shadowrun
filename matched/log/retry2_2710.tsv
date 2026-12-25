@@ -1,0 +1,1 @@
+00a11a50	44.9	yes	1310 /O2 /Gy /arch:SSE	18.6->44.9 knobs.py joins J_(m_pState->fPeak), J_(pBuf->ppChannels[m_pChannelMap[c]]), J_(fMax) move this to edi like the original (the float join adds one ucomiss, insn score drops 70->62 but bytes line up); round uses extern float 0.5 (no change); left: prologue scheduling/stack slots, cmovb chunk clamp, inline-asm round

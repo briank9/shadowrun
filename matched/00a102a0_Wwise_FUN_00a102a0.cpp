@@ -1,4 +1,4 @@
-// STATUS: 88.3% the original rounds the phase step with an inline-asm fld/fsub/fistp (not allowed here); stand-in: x87 double magic-number round. Left: biquad product operand order (cl 13.10 operand sorting)
+// STATUS: 93.0% the original rounds the phase step with an inline-asm fld/fsub dword/fistp (not allowed here); stand-in: fsub of an extern float 0.5 then the x87 double magic add. Left: the round, filter 2/3 operand order, env*sample register roles
 // NAME: Wwise::ToneSource::WaveSweepLog
 // DOES: [Audio] Renders the test tone for a table wave with a logarithmic frequency sweep: reads the sweep offsets and gain, then per sample steps the 4x oversampled wave table, runs three low-pass filters and applies the envelope and gain ramp.
 // FUNCTION: 0x00a102a0
@@ -29,7 +29,9 @@ struct ToneBiquad {
     float b0, b1, b2, a1, a2;
     float x1, x2, y1, y2;
     __forceinline float Process(float in) {
-        float y = b0 * in + b1 * x1 + b2 * x2 - (a1 * y1 + a2 * y2);
+        float fb = b0 * in + b1 * x1 + b2 * x2;
+        float fa = a1 * y1 + a2 * y2;
+        float y = fb - fa;
         x2 = x1; x1 = in;
         y2 = y1; y1 = y;
         return y;
@@ -61,7 +63,8 @@ struct ToneRamp {
     }
 };
 
-static __forceinline int ToneRound(const float& f) { double t = ((double)f - 0.5f) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
+extern const float g_fToneHalf;
+static __forceinline int ToneRound(const float& f) { double t = ((double)f - g_fToneHalf) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
 
 struct ToneSource {
     void* m_vtbl;

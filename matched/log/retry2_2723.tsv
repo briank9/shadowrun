@@ -1,0 +1,1 @@
+00a102a0	93.0	yes	1310 /O2 /Gy /arch:SSE	88.3->93.0 WaveSweepLog: round subtracts an extern const float 0.5 (fsub dword like the original) + biquad split into named fb/fa sums (float fb = b0*in+b1*x1+b2*x2; float fa = a1*y1+a2*y2; y = fb - fa); filter 1 now exact; left: inline-asm fistp round (6 bytes), filter 2/3 factor roles, s/e xmm roles in the tail

@@ -1,4 +1,5 @@
-// STATUS: 18.6% rewritten; the original rounds the table index with inline-asm fld/fsub/fistp (stand-in: x87 magic round). Left: this/pCur registers (orig this=edi, pCur=ecx), cmovb chunk clamp
+// STATUS: 44.9% the original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: fsub of an extern float 0.5 + x87 double magic); J_() joins on fPeak, the channel pointer and fMax fixed the this=edi/pCur=ecx registers. Left: stack slots, cmovb chunk clamp
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // NAME: Wwise::CAkPeakLimiterFX::ProcessLinked
 // DOES: [Audio] Peak limiter for all channels together: delays the signal by the look-ahead length, tracks the loudest channel's peak with a hold time, turns the dB overshoot above the threshold into a smoothed gain reduction and applies it to every channel.
 // FUNCTION: 00a11a50
@@ -10,7 +11,8 @@ extern "C" void _ReadWriteBarrier(void);
 
 extern float g_fDbToLinTable[];     // 00f66ce0
 
-static __forceinline int LimRound(const float& f) { double t = ((double)*(volatile float*)&f - 0.5f) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
+extern const float g_fLimHalf;
+static __forceinline int LimRound(const float& f) { double t = ((double)*(volatile float*)&f - g_fLimHalf) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
 
 struct LimState {
     float fGainDb;          // +0x00
@@ -64,7 +66,7 @@ int CAkPeakLimiterFX::ProcessLinked(LimParams* pParams, LimBuffer* pBuf, bool bT
         m_fReleaseCoef = expf(-2.2f / (m_uSampleRate * pParams->fRelease));
     }
     float fGainDb = m_pState->fGainDb;
-    float fPeak = m_pState->fPeak;
+    float fPeak = J_(m_pState->fPeak);
     unsigned int uHold = m_pState->uHold;
     float* pCur = m_pRing->pCur;
     unsigned int uLookAhead = m_uLookAhead;
@@ -86,7 +88,7 @@ int CAkPeakLimiterFX::ProcessLinked(LimParams* pParams, LimBuffer* pBuf, bool bT
     float fDelayed[8];
     unsigned int c;
     for (c = 0; c < uChannels; ++c)
-        pChan[c] = pBuf->ppChannels[m_pChannelMap[c]];
+        pChan[c] = J_(pBuf->ppChannels[m_pChannelMap[c]]);
 
     if (m_bFirstExecute) {
         unsigned int uScan = uLookAhead < pBuf->uValidFrames ? uLookAhead : pBuf->uValidFrames;
@@ -123,7 +125,7 @@ int CAkPeakLimiterFX::ProcessLinked(LimParams* pParams, LimBuffer* pBuf, bool bT
                     --uHold;
                 } else {
                     uHold = uLookAhead;
-                    fPeak = fMax;
+                    fPeak = J_(fMax);
                 }
                 float fDb = log10f(fPeak) * 20.0f - fThreshold;
                 float fOver = 0.0f;
