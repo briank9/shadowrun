@@ -4485,6 +4485,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Function-wide float locals that several places share change how cl shares stack slots: 00aff990 went from 66.9 to 98.6%.
 - No use, do not repeat: 00c09730 (about 10,000 forms, one row left).
 
+## LESSONS: SWAPPED STACK SLOTS AND throw() (Dec 24)
+
+- A temporary that is passed to a call that may throw cannot share a stack slot with an object that has a destructor. So when a temporary lies in the wrong slot, try `throw()` on or off for each callee before you change scopes. 0045e690 went from 99.8 to 100% with `throw()` on the pair's operator= that std::vector::erase calls: cl then knows that erase() cannot throw.
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.

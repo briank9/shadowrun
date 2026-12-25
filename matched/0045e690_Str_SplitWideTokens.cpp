@@ -1,5 +1,5 @@
-// STATUS: 99.8%  (FreeBlock inline helper fixed the dtor free-arg order; left: erase() sret temp at ebp-0x20 vs ebp-0x14 (shares with pair temp, original shares with empty))
-// DOES: [Data] Looks up a text entry by key, splits it at spaces and fills a list of pairs: every odd word is a key, the word after it its value.
+// STATUS: MATCH
+// DOES: [Data] Looks up a text entry by key, splits it at tabs and line ends and fills a list of pairs: every odd part is a key, the part after it its value.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -55,7 +55,12 @@ struct WString {
     WString& operator=(const wchar_t* s);   // 0x467860
 };
 
-typedef std::pair<WString, WString> WPair;
+struct WPair {
+    WString first, second;
+    WPair(const WString& a, const WString& b) : first(a), second(b) {}
+    WPair(const WPair& o) : first(o.first), second(o.second) {}
+    WPair& operator=(const WPair& o) throw();   // throw(): the result slot of erase() depends on it   // 0x45d5b0
+};
 typedef std::vector<WPair, GameAlloc<WPair> > PairVec;
 
 const wchar_t* Str_Lookup(const void* key);   // 0x45d2e0
@@ -70,7 +75,7 @@ void Str_SplitWideTokens(const void* key, PairVec& out)
     wchar_t* buf = (wchar_t*)_alloca((len + 1) * sizeof(wchar_t));
     wcscpy_s(buf, len + 1, src);
     wchar_t* ctx;
-    wchar_t* tok = wcstok_s(buf, L" ", &ctx);
+    wchar_t* tok = wcstok_s(buf, L"\t\n", &ctx);
     bool isKey = true;
     while (tok != 0) {
         if (isKey) {
@@ -80,7 +85,7 @@ void Str_SplitWideTokens(const void* key, PairVec& out)
         } else {
             out.back().second = tok;
         }
-        tok = wcstok_s(0, L" ", &ctx);
+        tok = wcstok_s(0, L"\t\n", &ctx);
         isKey = !isKey;
     }
 }
