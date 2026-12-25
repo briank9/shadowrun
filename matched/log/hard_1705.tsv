@@ -1,0 +1,1 @@
+006512c0	48.2	0	43	default	unchanged: forms of the elapsed-time helper and of the log guard tested on the loop draft. A 64-bit result compared with 10000 gives 6181 bytes and 55.3% but adds a compare per state that the original does not have (109 instead of 96 wrong rows), so not installed. No natural form found that adds the missing use of 0 per state

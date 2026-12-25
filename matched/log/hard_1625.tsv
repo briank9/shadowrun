@@ -1,0 +1,1 @@
+00aa3080	100.0	0	272	SP1 /O2 /Gy	MATCH: improved from 31.1%: shifted values read back through a const reference (dead store), flagMask set before the first word is read, bit buffer as a plain local; four marked filler references

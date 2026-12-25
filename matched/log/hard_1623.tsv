@@ -1,0 +1,1 @@
+00a424a0	81.8	0	291	RTM /O2 /Gy /EHs-c- /GS-	improved from 81.6%: 155 -> 105 wrong rows, 2408 -> 2407 bytes; one direct read of end.rotation.w moves end to its stack slot, and the loops > 0 rotation as a nested helper gives its scalar r a later id, which fixes the ret += r * q pairs; left: operand order of the cross product and of w * w in that arm

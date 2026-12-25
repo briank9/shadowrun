@@ -1,0 +1,1 @@
+00b99f33	49.5	0	114	/O1 /Gy	unchanged: assigning count directly gives the original's spill of this at entry, dh/dl swap and reload, but only when name and value are not initialised (17 aligned rows, 23.3%); with the two zero stores a zero register takes ebx from count; the block for a bad header still lands at the end; generator matched/scratch/lib3/b99k.py

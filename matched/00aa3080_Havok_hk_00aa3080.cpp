@@ -1,4 +1,6 @@
-// STATUS: 31.1% exact length; left: ebx/ebp choice in the three loops, bit buffer kept in memory in the 16 bit loop. matched/scratch/aa3080_11rows.cpp differs in fewer rows but is 4 bytes too long
+// STATUS: MATCH
+// DOES: [Havok] Unpacks a bit-packed stream: copies the header words, then writes one value per flag bit, either the shared default value or the next packed value, and returns the number of bytes used.
+// FILLER: references to locals (in, out, rv, rn) fix registers: a dead store of the shifted default value, ebx/ebp in the general loop
 // FLAGS: /O2 /Gy
 // FUNCTION: 00aa3080
 
@@ -22,18 +24,16 @@ unsigned int hk_00aa3080(const unsigned char* src, const BitPackInfo* info, unsi
     const unsigned char* flags = src;
     unsigned short mask = (unsigned short)((1u<<info->bits) - 1u);
     src += (count + 7)>>3;
-    const unsigned char*& in = src;
+    const unsigned char*& in = src;   // FILLER: source pointer register
     dst += info->headerWords * 4;
-    unsigned char*& out = dst;
-
+    unsigned char*& out = dst;   // FILLER: destination pointer register
 
     unsigned int outBuf = 0;
     unsigned char outBits = 0;
-    unsigned short lo_ = *in++; unsigned int bits_ = (unsigned short)((unsigned short)(*in++<<8) | lo_);
-    unsigned int& bitBuf = bits_;
-    unsigned char bitCount = 16;
-
     unsigned char flagMask = 1;
+    unsigned short lo = *in++; unsigned short r = (unsigned short)((*in++<<8) | lo);
+    unsigned int bitBuf = r;
+    unsigned char bitCount = 16;
     unsigned int nonDefaultCount = 0;
 
     switch (info->bits) {
@@ -41,7 +41,8 @@ unsigned int hk_00aa3080(const unsigned char* src, const BitPackInfo* info, unsi
         for (unsigned int i = 0; i < count; ++i) {
 
             if (*flags & flagMask) {
-                outBuf |= info->defaultVal<<outBits;
+                unsigned int dv = info->defaultVal<<outBits; const unsigned int& rv = dv;   // FILLER: store of the shifted default value
+                outBuf |= rv;
                 outBits = (unsigned char)(outBits + info->bits);
                 if (outBits > 15) {
                     *out++ = (unsigned char)outBuf;
@@ -51,11 +52,11 @@ unsigned int hk_00aa3080(const unsigned char* src, const BitPackInfo* info, unsi
                 }
             } else {
                 if ((unsigned int)bitCount < info->bits) {
-                    unsigned int v = readU16(in);
-                    bitBuf |= v<<bitCount;
+                    bitBuf |= readU16(in)<<bitCount;
                     bitCount = (unsigned char)(bitCount + 16);
                 }
-                outBuf |= (unsigned int)((unsigned short)bitBuf & mask)<<outBits;
+                unsigned int nv = (unsigned short)bitBuf & mask; const unsigned int& rn = nv;   // FILLER: ebp instead of ebx
+                outBuf |= rn<<outBits;
                 outBits = (unsigned char)(outBits + info->bits);
                 if (outBits > 15) {
                     *out++ = (unsigned char)outBuf;
@@ -89,8 +90,7 @@ unsigned int hk_00aa3080(const unsigned char* src, const BitPackInfo* info, unsi
                 *out++ = d1;
             } else {
                 if ((unsigned int)bitCount < info->bits) {
-                    unsigned int v = readU16(in);
-                    bitBuf |= v<<bitCount;
+                    bitBuf |= readU16(in)<<bitCount;
                     bitCount = (unsigned char)(bitCount + 16);
                 }
                 unsigned short val = (unsigned short)bitBuf;
@@ -113,8 +113,7 @@ unsigned int hk_00aa3080(const unsigned char* src, const BitPackInfo* info, unsi
                 *out++ = (unsigned char)info->defaultVal;
             } else {
                 if ((unsigned int)bitCount < info->bits) {
-                    unsigned int v = readU16(in);
-                    bitBuf |= v<<bitCount;
+                    bitBuf |= readU16(in)<<bitCount;
                     bitCount = (unsigned char)(bitCount + 16);
                 }
                 *out++ = (unsigned char)(bitBuf & mask);

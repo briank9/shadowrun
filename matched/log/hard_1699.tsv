@@ -1,0 +1,1 @@
+008f55a0	62.4	0	84	default	unchanged: 26 wrong rows, nearly all from three slots (yawD must be at esp+0x74, last 0x84, lastHit 0x8c), which shifts the code by 3 bytes. Extra uses, helpers, scopes and declaration order do not move them; yawD declared before one gives 62.7% but 30 wrong rows, not installed

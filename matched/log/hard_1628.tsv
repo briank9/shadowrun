@@ -1,0 +1,1 @@
+00b44e90	79.7	0	228	SP1 /O2 /Gy	unchanged: stock helper form reaches 54 aligned instruction rows (installed file: 40), so not installed; draft matched/scratch/lib3/b44_cur.cpp; operand dump: the wrong pairs are a scalar of q2minus1 (id near 1163) against a compiler temporary (number mod 4), so the original has fewer inlined locals before that point

@@ -1,0 +1,1 @@
+00616410	43.7	0	171	default	unchanged: both arms written alike (material and hasProperty5 assigned directly) give 225 instead of 241 wrong rows (51 instead of 55 with registers ignored) at the same 1528 bytes but 40.7%, draft matched/scratch/big3/out/00616410_keep_mp.cpp. Left: event pointer in ecx and read again from the stack, other body in ebx

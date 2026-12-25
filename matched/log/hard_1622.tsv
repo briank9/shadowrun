@@ -1,0 +1,1 @@
+00ac1bc0	100.0	0	161	/O2 /Oy /Gy /EHs-c-	MATCH: improved from 16.4%: the type is set by an init() call in the hkCollidable constructor body, not by the handle constructor; one filler: m_type = 0 in the handle constructor
