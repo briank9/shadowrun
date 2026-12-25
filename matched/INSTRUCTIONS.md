@@ -4721,7 +4721,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - Values that can be "not set" (a sentinel such as -1) are one template class `OptionalValue<T>` for int and __int64, with one `Get()`.
 - A constant such as -1 stays in ebx across a call while the original overwrites it and loads it again: put a getter on the argument that is evaluated LAST (the first one in the source), one argument at a time. The getter reserves a scratch register.
-- Quick test for any function: wrap every single read in an inline getter, one at a time (about a minute per function), and look at the variants with fewer wrong rows. Only 1 of 13 functions was solved by that alone.
+- Quick test for any function: wrap every single read in an inline getter, one at a time (about a minute per function), and look at the variants with fewer wrong rows. It also took 0077f3f0 from 109 to 81 wrong rows (one getter on `actor->slot`) and showed the way in 008fbae0 (27 to 10). Only 1 of 13 functions was solved by that alone.
 - cl aligns the frame to 8 when an 8-byte local on the stack is used about three times or more. Of two plain float locals the one defined first gets the higher slot.
 
 ## LESSONS: COMPARE WHICH VARIABLES SHARE A SLOT (Dec 25, 008d1820, 008f55a0, 00787c40, 00b2e2f0)

@@ -1,4 +1,4 @@
-// STATUS: 66.2% GetPose 3rd arg pushed as edx (hi dword of the 64-bit handle compare, here r.hi); this lands in edi instead of esi, vcall regs differ
+// STATUS: 47.5% by bytes, but only 10 wrong rows (the older version had 66.2% and 27); left: the third argument of GetPose is a register that is already 0 (the high half of the handle compare), ours pushes a literal 0, which moves the call around it
 // DOES: [Physics] Copies the source object's position and rotation into a transform, updates its entry in the manager and sets the transform on the object.
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Xform {
@@ -14,7 +14,7 @@ struct Obj {
   virtual void SetTransform(const Xform* x, int flags);   // 0x94
   V8(f) V8(g) V8(h) V8(i)
   virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3(); virtual void l4();
-  virtual int GetPose(Vec3* pos, Vec3* euler, int z);    // 0x12c
+  virtual int GetPose(Vec3* pos, Vec3* euler, int z = 0);    // 0x12c
 };
 struct Mgr {
   V8(a) V8(b) V8(c) V8(d) V8(e) V8(f) V8(g) V8(h)   // 0x00..0xfc
@@ -28,8 +28,7 @@ extern World* g_12790c4;
 struct HandleEntry { Obj* obj; unsigned check; };
 extern HandleEntry g_HandleTable[];
 
-struct RR { Obj* o; int hi; };
-__forceinline RR ResolveR(HandleEntry* p, unsigned h) {
+__forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->check;
   volatile HandleEntry e;
@@ -38,12 +37,9 @@ __forceinline RR ResolveR(HandleEntry* p, unsigned h) {
   e.check = t;
   unsigned __int64 a = e.check;
   unsigned __int64 b = hh;
-  RR r;
-  r.hi = (int)(a >> 32);
-  r.o = 0;
-  if (a == b) r.o = e.obj;
-  return r;
+  if (a == b) return ((HandleEntry&)e).obj; return 0;
 }
+inline Mgr* GetMgr() { return g_127905c; }
 struct Body {
   char pad_0[0x11c];
   unsigned m_handle;
@@ -54,12 +50,10 @@ struct Body {
 
 // FUNCTION: 008fbae0
 void Body::UpdateFromSource() {
-  RR r = ResolveR(&g_HandleTable[m_handle & 0xffff], m_handle);
-  Obj* o = r.o;
+  Obj* o = Resolve(&g_HandleTable[m_handle & 0xffff], m_handle);
   if (o) {
-    Mgr* m = g_127905c;
     Vec3 pos, euler;
-    m->Apply(m_128, o->GetPose(&pos, &euler, r.hi));
+    GetMgr()->Apply(m_128, o->GetPose(&pos, &euler));
     Xform x;
     x.SetFromEuler(&euler);
     x.t.x = pos.x; x.t.y = pos.y; x.t.z = pos.z;

@@ -1,4 +1,4 @@
-// STATUS: 90.1% same length, blocks and frame size. Left: order of the spill slots (self is counted higher than a, b and state), spill of self from ecx instead of edx
+// STATUS: 92.8%, 81 wrong rows, nearly all stack slots (7 without them; the older version had 90.1% and 109). Left: order of the spill slots (self is counted higher than a, b and state)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: more knobs: the first field pair of Resolve is copied to an 8 byte aligned local (gives the hole in the frame), and Query is called through an explicit vtable pointer read (load before the zero stores).
 // NOTE: the volatile accesses to self are a no-code knob: they keep this in its stack slot (the original spills it by itself); not from the original.
@@ -95,6 +95,7 @@ struct Obj {
   bool special;
   char pad2d9[0xb8c - 0x2d9];
   int slot;
+  int Slot() const { return slot; }
   void CopyPositionAndUpdateRot(Transform*);
 };
 
@@ -208,7 +209,7 @@ void srPlayer::vf47()
     if (!entry) entry = w->Find(pos, 1.0f, 0);
   } else {
     World* w = g_director->GetWorld();
-    entry = w->Lookup(actor->slot, 0);
+    entry = w->Lookup(actor->Slot(), 0);
   }
   if (typeTwo) {
     if (!special) {
