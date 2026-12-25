@@ -1,4 +1,4 @@
-// STATUS: 93.8% length exact, no filler; left: slots of the next sector index and nextNext swapped, sector pointer loaded before instead of after the owner constructor, sector end add, two pushes
+// STATUS: MATCH
 // DOES: [Physics] Worker job that runs the narrow collision checks for one part (sector) of a group of touching objects, then hands the results and queued commands back and takes the next job.
 // NAME: hkCpuAgentSectorJob
 // NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
@@ -160,7 +160,7 @@ struct hkJobQueue {
     int finishJobAndGetNextJob(int a, hkpAgentSectorJob* job, hkpAgentSectorJob* out, hkpMtThreadStructure* tl, int z);
 };
 
-struct hkMemory { int f0; int m_memoryState; int m_softLimit; int fc, f10; int f14; int f18[4]; int f28; };
+struct hkMemory { int f0; int m_memoryState; int m_softLimit; int fc, f10; int f14; int f18[4]; int f28;  int getAvailableMemory() const { int used = f28 + f14; if (m_softLimit <= used) return 0; return m_softLimit - used; } };
 extern hkMemory* g_memory;
 
 struct hkReferencedObject {
@@ -195,7 +195,7 @@ struct hkpPhysicsCommandQueue {
     unsigned int m_size;
     unsigned int m_capacity;
     template<class C> __forceinline void addCommand(C command) {
-        hkpPhysicsCommand* current = (hkpPhysicsCommand*)((char*)this + (m_size + m_start.m_relativeAddress));
+        const hkRelPtr& start = m_start; hkpPhysicsCommand* current = (hkpPhysicsCommand*)((char*)start.val() + m_size);
         C& dest = static_cast<C&>(*current);
         dest = command;
         m_size += 16;
@@ -252,9 +252,7 @@ static __forceinline void hkCpuProcessAgentHelperFunc(hkpAgentNnEntry* entry, hk
     input.m_createPredictiveAgents = input.m_collisionQualityInfo->m_useContinuousPhysics;
     processOutput.reset();
     hkAgentNnMachine_ProcessAgent(entry, input, processOutput, entry->m_contactMgr);
-    hkMemory* m = g_memory;
-    int used = m->f28 + m->f14;
-    if (m->m_softLimit <= used || m->m_softLimit - used == 0) m->m_memoryState = 1;
+    hkMemory& mem = *g_memory; if (mem.getAvailableMemory() == 0) mem.m_memoryState = 1;
     if (g_memory->m_memoryState != 1) {
         if (!processOutput.isEmpty())
             entry->m_contactMgr->processContact(*collA, *collB, input, processOutput);
@@ -277,15 +275,15 @@ int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, 
     tl.m_collisionInput.m_stepInfo = job.m_stepInfo;
     hkpSimulationIsland* island = job.m_island;
     HK_TIMER(g_TtNarrowPhase)
-    __declspec(align(16)) int ownerStore[sizeof(hkDeferredConstraintOwner) / 4];
-    hkDeferredConstraintOwner& constraintOwner = *(hkDeferredConstraintOwner*)(void*)ownerStore;
+    hkDeferredConstraintOwner constraintOwner;
     hkpProcessCollisionOutput processOutput(&constraintOwner);
 
     int sectorIndex = job.m_sectorIndex;
     int sectorsLeft = job.m_numSectors - 1;
-    hkpAgentNnSector* sector = island->m_sectors[sectorIndex];
-    new (ownerStore) hkDeferredConstraintOwner;
-    hkpAgentNnEntry* end = SectorEnd(island, sector, sectorIndex + 1);
+    hkpSimulationIsland* __restrict isle = island;
+    hkpAgentNnSector* sector = isle->m_sectors[sectorIndex];
+    int bytes = (sectorIndex + 1 == isle->m_numSectors) ? isle->m_bytesUsedInLastSector : 0x200;
+    hkpAgentNnEntry* end = (hkpAgentNnEntry*)((char*)sector + bytes);
     hkpAgentNnEntry* entry = &sector->m_data[0];
     hkpAgentNnEntry* nextEntry = entry + 1;
     hkpAgentNnEntry* nextNext = nextEntry + 1;
@@ -307,13 +305,13 @@ int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, 
 
         entry = nextEntry;
         nextEntry = nextNext;
-        if (nextNext) { nextNext = nextNext + 1; if (nextNext >= end) { sectorIndex++; if (--sectorsLeft >= 0) { hkpAgentNnSector* s = island->m_sectors[sectorIndex]; nextNext = &s->m_data[0]; end = SectorEnd(island, s, sectorIndex + 1); } else { nextNext = 0; } } }
+        if (nextNext) { nextNext = nextNext + 1; if (nextNext >= end) { sectorIndex++; if (--sectorsLeft >= 0) { hkpAgentNnSector* s = island->m_sectors[sectorIndex]; nextNext = &s->m_data[0]; bytes = (sectorIndex + 1 == island->m_numSectors) ? island->m_bytesUsedInLastSector : 0x200; end = (hkpAgentNnEntry*)((char*)s + bytes); } else { nextNext = 0; } } }
 
     } while (entry);
 
     if (job.m_header == 0) {
         tl.m_world->lockIslandForConstraintUpdate(island);
-        hkpConstraintInfo& d = constraintOwner.m_constraintInfo; island->m_maxSizeOfSchema = hkMath_max2(island->m_maxSizeOfSchema, d.m_maxSizeOfSchema); const int results = d.m_numSolverResults; const int temps = d.m_numSolverElemTemps; island->m_numSolverResults += results; island->m_numSolverElemTemps += temps; island->m_sizeOfSchemas += d.m_sizeOfSchemas;
+        hkpConstraintInfo& d = constraintOwner.m_constraintInfo; isle->m_maxSizeOfSchema = hkMath_max2(isle->m_maxSizeOfSchema, d.m_maxSizeOfSchema); isle->m_sizeOfSchemas += d.m_sizeOfSchemas; isle->m_numSolverResults += d.m_numSolverResults; isle->m_numSolverElemTemps += d.m_numSolverElemTemps;
         hkpPhysicsCommandQueue& q = constraintOwner.m_commandQueue;
         if (q.m_size) {
             hkPhysicsCommandMachineProcess(tl.m_world, (hkpPhysicsCommand*)q.m_start.val(), q.m_size);
