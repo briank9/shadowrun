@@ -4645,6 +4645,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Members that come as {pointer, count} pairs are one array class whose `operator[]` goes through an inline `Get()`. Write every access through it instead of `m.p[i]`. In the radix sort this gave the exact registers and made two J_ joins unnecessary.
 - Try this first on every open function that reads such members through the raw pointer.
 
+## LESSONS: SMALL FUNCTIONS, SCRATCH REGISTERS (Dec 25, four of fifteen matched)
+
+- `and r,0xffff` or `movzx`: decided by `int` or `unsigned` for the parameter of the callee.
+- A getter such as Name() shifts which scratch register comes next.
+- Vector code: try an inline function that RETURNS the vector, and operands both by value and by reference (005f9470, 00865100).
+- Remove barriers before counting rows: in 00507d60 the barrier raised the byte score and hid a better form.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.

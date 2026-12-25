@@ -1,4 +1,4 @@
-// STATUS: 59.8% exact size and frame; left: registers of the second lookup (edi should hold the second prop, not the first), load order of the products in the vector block
+// STATUS: 49.0% by bytes, but 64 wrong rows (the older version had 59.8% and 93); left: B is in memory twice (frame 0xa4 instead of 0x94), the second lookup belongs in edi
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Updates the mirror decoy: creates or releases its two props, hides them when the effect is off, otherwise places one at the owner and one mirrored across the line stored in the hologram.
 // NOTE: the difference from the line point is taken before the point is copied, and the Vec3 operators are free functions that take their operands by value; both give the frame and length of the original.
@@ -18,7 +18,7 @@ struct Vec3 {
   float Dot(const Vec3& o);
 };
 
-__forceinline Vec3 operator-(Vec3 a, Vec3 b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+__forceinline Vec3 operator-(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
 __forceinline Vec3 operator+(Vec3 a, Vec3 b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 __forceinline Vec3 operator*(Vec3 a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
 __forceinline Vec3 operator*(float s, Vec3 a) { return Vec3(a.x * s, a.y * s, a.z * s); }
@@ -41,7 +41,7 @@ struct Obj {
 struct __declspec(align(16)) Quat { float v[4]; void FromMatrix(float* m); };
 struct __declspec(align(16)) Mat34 { float m[9]; Vec3 pos; void FromQuat(float* q); };
 
-struct HRef {                       // 4-byte handle stored in the Hologram
+struct HRef { 
   unsigned value;
   Obj* Lookup();
 };
@@ -66,7 +66,8 @@ struct Hologram {
 extern HandleEntry g_HandleTable[];   // 0x011e8cf0, 8-byte entries (obj, check)
 extern unsigned DAT_01279330;         // ancestor root for Tree_IsAncestorOf
 
-__forceinline void Check(Obj*& r, Obj* h) { Obj* o = h->ref_60.Resolve(); r = 0; if (o != 0 && o->tree_8->IsAncestorOf(DAT_01279330)) r = o; }
+__forceinline void CheckX(Obj*& r, Obj* h) { Obj* o = h->ref_60.Resolve(); r = 0; if (o != 0 && o->tree_8->IsAncestorOf(DAT_01279330)) r = o; }
+__forceinline Obj* As(Obj* h) { Obj* o = h->ref_60.Resolve(); if (o != 0 && o->tree_8->IsAncestorOf(DAT_01279330)) return o; return 0; }
 #define RES(dst, x) { volatile HandleEntry* q = &g_HandleTable[(x) & 0xffff]; Obj* o = q->obj; unsigned t = q->check; e.obj = o; unsigned hh = (x); e.check = t; unsigned __int64 a = e.check; unsigned __int64 b = hh; if (a == b) dst = e.obj; else dst = 0; }
 
 // FUNCTION: 00865100
@@ -94,8 +95,7 @@ void Hologram::vf17() {
   if (local_90 == 0) return;
 
   if (local_94 != 0 && local_8c != 0) {
-    Check(local_90, local_90);
-    Check(local_94, local_94);
+    CheckX(local_90, local_90); local_94 = As(local_94);
 #define first local_90
 #define second local_94
     if (first != 0 && second != 0) {
