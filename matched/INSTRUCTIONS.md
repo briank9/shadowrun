@@ -4584,6 +4584,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSONS: SMALL CONSTRUCTORS (Dec 25, 0042ef10 75.7 to 100%, 0060b700 77.3 to 100%)
 
+- Two neighbouring fields stored in an odd order can be one small struct with an inline `Set()` (007a6640, 76.9 to 100%; replaced a volatile).
 - Store order or registers of a small constructor will not fit: give the member object its own constructor with default values and let the outer constructor set it again with `Set()` or `Reset()`. The first stores are dead and vanish, but they decide registers and order. This is real code, not filler: try it in every open constructor before you permute assignments.
 
 ## LESSONS: LARGE WWISE REVERBS (Dec 25, 009ec730, 009fd1f0, 009f07d0, 00a014d0: 5,677 to 2,318 wrong rows)
