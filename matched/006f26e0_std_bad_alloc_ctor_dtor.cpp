@@ -1,4 +1,4 @@
-// STATUS: 99.9% compiler-made operator= of the 0x280-byte record, no filler; left: one address in the loop of the third array, [ebx+edx] against [edx+ebx]
+// STATUS: MATCH
 // DOES: [Network] Copies one session record: address, names, strings, key/value lists and tables; the cached address text is cleared.
 // NAME: ConsoleSessionRecord::operator=
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -17,20 +17,26 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+// Reference-counted string: the count sits in the 4 bytes before the text. The small inline steps are nested the way
+// the operand order of the last array loop needs them (one more level gives other temporary numbers).
 struct WS {
     char* s;
     long* Rc() const { return (long*)(s - 4); }
+    bool Valid() const { return s != 0; }
+    static void FreeBlock(void* p) { Mem_FreeOrRelease(p, g_heap); }
+    static void Retain(char* p) { if (p) InterlockedIncrement((long*)(p - 4)); }
+    void AddRef() { Retain(s); }
+    void Free() { FreeBlock(s - 4); }
+    void Release() { if (Valid() && InterlockedDecrement(Rc()) == 0) Free(); }
+    void Set(char* p) { s = p; AddRef(); }
     WS() : s(0) {}
-    WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+    WS(const WS& o) : s(o.s) { AddRef(); }
     WS& operator=(const WS& o) {
-        if (s && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap);
-        s = o.s;
-        if (s) InterlockedIncrement(Rc());
+        Release();
+        Set(o.s);
         return *this;
     }
-    ~WS() {
-        if (s && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap);
-    }
+    ~WS() { Release(); }
 };
 
 template<class T, class Alloc = const AllocDesc> struct Array {
