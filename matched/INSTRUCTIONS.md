@@ -4862,6 +4862,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Without the body of the called function, every load in front depends on the call, counts one follower more and moves up. With the matched body in the file as __declspec(noinline), the compiler sees that the call does not change that memory, and the load comes later (007bb910, body of 004f11a0).
 - 006c6b60: `i = 0` stored after instead of before the jle of the loop: a plain for loop, plus named locals for the handle, the parent table and the base pointer.
 
+## LESSONS: WHAT THE ORDER RULE DOES NOT SOLVE (Dec 25, twelve functions still open)
+- First check that the wrong rows belong to the statement you are changing. In 006db8a0 about 800 variants went to the wrong statement; the rows are the x row of an inlined Matrix::Transform and a matter of operand order.
+- Reloads that the register allocator puts in have equal priority, and the allocator's own order decides (005e3f10, 00713150). Moving statements does not help there; look at the candidates and their priorities.
+- Equal priorities: find the single follower that is missing. For a store, compare how a matched sister writes the same memory (0046dc70 and 0046da50).
+- Only two registers exchanged: one candidate more or less in one block closes the gap (006c6b60).
+
 ## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
 - collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).
 - 00b1b430 (99.0 -> 100%, no filler): an extra `{ }` block around the hkLocalArray locals was wrong; without it the last timer block and the destructors are at function level and all slots fit.
