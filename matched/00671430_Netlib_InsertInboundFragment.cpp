@@ -1,4 +1,4 @@
-// STATUS: 55.5% exact size, calls and branches; left: frame one slot smaller, the first window test reads f->seq instead of the kept sequence number, scratch registers
+// STATUS: 55.1% exact size, 59 wrong rows, 6 with registers and slots masked (older version 55.5% and 65); left: one pointer should be spilled and the slot result should be in ebp
 // DOES: [Network] Puts a received fragment into its slot of the inbound queue: moves the leading edge forward when needed, ignores an identical duplicate, stops the queue on a mismatch or when no fragment is free, and logs fragments outside the window.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -26,7 +26,7 @@ int __cdecl Mem_CompareBytes(const void* a, const void* b, unsigned n);   // 0x6
         } \
         GetCS()->Leave(); \
     } \
-    if (p->level >= p->cfg->level) Log_FormatMessage(p, __VA_ARGS__); \
+    int threshold = p->cfg->level; if (p->level >= threshold) Log_FormatMessage(p, __VA_ARGS__); \
 }
 
 #define QLOGB(s_ptr, LVL, ...) { \
@@ -44,12 +44,12 @@ int __cdecl Mem_CompareBytes(const void* a, const void* b, unsigned n);   // 0x6
     if (p->level >= p->cfg->level) Log_FormatMessage(p, __VA_ARGS__); \
 }
 
-extern LogObj* g_qlog1;   // 0x17b7bcc
-extern LogObj* g_qlog2;   // 0x17b7bb8
-extern LogObj* g_qlog3;   // 0x17b7b98
-extern LogObj* g_qlog4;   // 0x17b7b88
-extern LogObj* g_qlog5;   // 0x17b7b78
-extern LogObj* g_qlog6;   // 0x17b7ba8
+static LogObj* volatile g_qlog1;   // 0x17b7bcc
+static LogObj* volatile g_qlog2;   // 0x17b7bb8
+static LogObj* volatile g_qlog3;   // 0x17b7b98
+static LogObj* volatile g_qlog4;   // 0x17b7b88
+static LogObj* volatile g_qlog5;   // 0x17b7b78
+static LogObj* volatile g_qlog6;   // 0x17b7ba8
 
 struct Named {
     virtual void BuildName();

@@ -4560,6 +4560,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Rank variants by differing instructions, frame size and length: the base for the 99.1% of 006c6b60 had a lower byte score than the installed file.
 - Stack slots: scalars go below aggregates. In 006c8420 place, type and name of the locals had no effect (1,150 forms, do not repeat).
 
+## LESSONS: SCORE OR ROWS (Dec 25)
+
+- One wrong register or slot at the start costs most of the byte score. Rank versions by wrong rows and install the one with clearly fewer wrong rows, even if its byte score is lower; write both numbers in the STATUS line (00560770: 12 instead of 35 rows, 46.7 instead of 59.3%).
+- `operator-` with const reference operands can fix a vector block and the frame size at once (00865100).
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.

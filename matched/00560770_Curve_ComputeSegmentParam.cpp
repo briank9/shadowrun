@@ -1,4 +1,4 @@
-// STATUS: 59.3% all instructions match but one push; left: register choice only (this in ebx, original edi)
+// STATUS: 46.7% by bytes, but only 12 wrong rows (the older version had 59.3% and 35); left: the loop counter is in esi, the original has it in ebx
 #include <math.h>
 
 struct Obj {
@@ -55,7 +55,8 @@ void Curve::ComputeSegmentParam(Target* t, Xform* x) {
   x->Mul(&m, t);
   float d = (float)sqrt(m.y * m.y + m.x * m.x + m.z * m.z) * t->scale;
   float prev = 0.0f;
-  for (int i = 0; i < n - 1; i++) {
+  int last = n - 1;
+  for (int i = 0; i < last; i++) {
       const Key& k = arr[g_110128c].data[i];
       if (d < k.len) {
         Obj* o = Resolve(&g_HandleTable[k.h & 0xffff], k.h);
@@ -66,7 +67,7 @@ void Curve::ComputeSegmentParam(Target* t, Xform* x) {
       prev = k.len;
       
   }
-  const Key& l = arr[g_110128c].data[n - 1]; Resolve(&g_HandleTable[l.h & 0xffff], l.h)->f = 0.0f;
+  const Key& l = arr[g_110128c].data[last]; Resolve(&g_HandleTable[l.h & 0xffff], l.h)->f = 0.0f;
   return;
   }
   arr[g_110128c].data[n - 1].Get()->f = 1.0f;
