@@ -1,0 +1,1 @@
+0077f3f0	90.1	0	190	/O2 /Gy /EHsc /arch:SSE2	unchanged: Transform is declspec align(16) by itself (no knob on the local needed, same score). this gets its natural spill once it has three counted uses fewer (test with uncounted references: 1497 bytes, 21.8%, matched/scratch/big3/out/0077f3f0_xA12.cpp). Left: source form that drops those uses, order of spill slots

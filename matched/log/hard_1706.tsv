@@ -1,0 +1,1 @@
+006654a0	45.4	0	244	default	unchanged: draft matched/scratch/big3/p.cpp has 139 instead of 258 wrong rows but 4253 of 4257 bytes and 28.4%. Virtual destructor with delete, getters or direct reads, separate locals: this and packet either stay as they are or this moves to edi (direct read of stopped at one of the later tests). Left: this must have the stack slot, packet only edi

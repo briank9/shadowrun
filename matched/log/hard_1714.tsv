@@ -1,0 +1,1 @@
+006ae9b0	42.9	0	53	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: new element index taken after count + 1, null test of the temp handle done twice and a plain viewer loop give 34 instead of 38 wrong rows with registers ignored, same 97 strict rows and 1775 bytes, but 41.6%, draft matched/scratch/big3/out/006ae9b0_fs_ah.cpp. Left: view positions reloaded in the loop, child in ebp

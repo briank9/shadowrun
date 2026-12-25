@@ -1,0 +1,1 @@
+0070f0c0	85.3	0	87	/O2 /Gy /EHsc /arch:SSE2	unchanged: natural 'if (--g_check <= 0)' gives 14 instead of 29 wrong rows but 2900 of 2901 bytes and 71.4%, draft matched/scratch/big3/out/0070f0c0_p.cpp. Left: the 0 of Finish(0) shares ebp with the other zeros, operand order of old + step

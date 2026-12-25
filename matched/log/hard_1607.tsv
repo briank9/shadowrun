@@ -1,0 +1,1 @@
+00b16ee0	28.1	0	32	SP1 /O2 /Gy	unchanged: 30 more forms and 7 flag or compiler settings, none better; left: the original keeps result in edx from the resort call through all merge points (numContactPoints in edi), ours reloads it; local references or pointers to result compile to the same code
