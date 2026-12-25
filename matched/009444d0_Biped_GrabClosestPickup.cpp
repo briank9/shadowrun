@@ -1,4 +1,4 @@
-// STATUS: 95.9% only the mov ecx,esi before push eax at the Equip(+0x278) vcall is scheduled differently
+// STATUS: MATCH
 // DOES: [Biped] Lets a character take the closest pickup: when allowed, picks the best one, clears the caller's handle if it is the same as before, equips it when the character is active and returns true with the new handle.
 // Biped::GrabClosestPickup: thiscall (int a, int* outHandle), returns bool.
 struct Tree {
@@ -6,6 +6,7 @@ struct Tree {
 };
 extern Tree* g_tree;                   // 0x1959d38
 
+struct Biped;
 struct Pickup {
   int pad_0[2];
   Tree* tree;                          // +0x8
@@ -14,7 +15,7 @@ struct Pickup {
   int GetHandle();                     // 0x88e380
 };
 
-void Log(const char* fmt, ...);        // 0x88e430
+void Log(const char* text, Biped* biped, Pickup* p, unsigned char slot);   // 0x88e430
 
 struct Biped {
   virtual void v0();
@@ -175,7 +176,7 @@ struct Biped {
   virtual void v155();
   virtual void v156();
   virtual void v157();
-  virtual void Equip(Pickup* p, int slot);   // +0x278
+  virtual void Equip(Pickup* p, unsigned char slot);   // +0x278
   virtual void w159();
   virtual void w160();
   virtual void w161();
@@ -185,7 +186,7 @@ struct Biped {
   virtual void w165();
   virtual void w166();
   virtual void w167();
-  virtual int SlotFor(int* key);             // +0x2a0
+  virtual unsigned char SlotFor(int* key);             // +0x2a0
   char pad_4[0x984 - 4];
   float f984;
   char pad_988[0xcd0 - 0x988];
@@ -200,7 +201,7 @@ struct Biped {
 // FUNCTION: 009444d0
 bool Biped::GrabClosestPickup(int a, int* out)
 {
-  if (!(fcd0 > 0.0f) && !IsBelow(a) && !(f984 > 0.05)) {
+  if (!(fcd0 > 0.0f) && !IsBelow(a) && !(f984 > 0.05f)) {
   Pickup* p = SelectBest(a, *out);
   if (p == 0 || !p->tree->IsAncestorOf(g_tree)) return false;
   if (p->GetHandle() == *out) {
