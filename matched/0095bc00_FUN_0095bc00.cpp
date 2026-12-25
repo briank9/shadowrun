@@ -1,8 +1,6 @@
-// STATUS: 26.7% full body, not a match (18969 vs 18967 bytes, frame 7C4h vs 7D4h); positional score.
-// Differs: SSE2 register roles/spills in setRotatedDir (orig keeps ret.x unrounded, dot3 starts with y) and quat setMul; second bone-flag loop is 1 insn short (orig: mov ecx,edx / lea ecx,[eax+edx]); bone chunks 1/4 are 18 bytes long; 16 bytes of frame.
+// STATUS: 28.3% full body, not a match (18963 vs 18967 bytes, frame 7D4h matches); positional score, everything after the 2nd bone-flag loop is shifted 4 bytes.
+// Differs: 2nd bone-flag loop 1 insn short (orig: mov ecx,edx / lea ecx,[eax+edx]); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; the 0x90-0x200 frame bucket (vertA/vertB, the six mats) is laid out in another order.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
-// NOT NATURAL SOURCE: Resolve uses _ReadWriteBarrier() and borrows worldFromModel's storage for the handle entry, only to force the
-// store/reload of the original. With a plain local entry and no barrier the score is 8.09% (75.3% of instructions line up).
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 typedef float hkReal;
@@ -73,7 +71,7 @@ struct hkQsTransform {
     m_translation = o.m_translation; m_rotation.m_vec = o.m_rotation.m_vec; m_scale = o.m_scale; return *this;
   }
   __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b) {
-    const hkVector4& bt = b.m_translation; hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, bt);
+    hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, b.m_translation);
     m_translation.setAdd4(a.m_translation, rotated);
     m_rotation.setMul(a.m_rotation, b.m_rotation);
     m_scale.setMul4(a.m_scale, b.m_scale);
@@ -203,11 +201,12 @@ struct FootSolver {                  // hkaFootPlacementIkSolver
 
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> __forceinline T* Resolve(HandleEntry& e, const HandleEntry& t, const unsigned& h) {
-  void* o = t.obj; unsigned g = t.tag; _ReadWriteBarrier(); unsigned hh = h; e.obj = o; e.tag = g; _ReadWriteBarrier();
-  if (((unsigned __int64&)e >> 32) == hh) return (T*)e.obj;
+template<class T> __forceinline T* Resolve(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned g = q->tag;
+  volatile HandleEntry e;
+  unsigned hh = h; e.obj = o; e.tag = g;
+  if ((*(unsigned __int64*)&e >> 32) == hh) return (T*)e.obj;
   return 0;
 }
 
@@ -294,7 +293,7 @@ struct Biped {
 
 #define PUT_BONE(N, bone)  \
     int src##N = anim->m_rig->m_boneMap[bone]; \
-    hkQsTransform qs##N; qs##N.setMul(worldFromModel, local[bone]); \
+    hkQsTransform qs##N; qs##N.setMul(wfm, local[bone]); \
     AMat34 mat##N; MatrixFromXform(&mat##N, &qs##N); \
     AMat34 inv##N; inv##N = root; inv##N.InvertOrtho(); \
     AMat34 res##N; Mul(res##N, mat##N, inv##N); \
@@ -304,7 +303,7 @@ struct Biped {
 void Biped::UpdateFootIk(Owner* owner)
 {
   hkQsTransform worldFromModel;
-  Config* cfg = Resolve<Config>((HandleEntry&)worldFromModel, g_HandleTable[owner->m_config & 0xffff], owner->m_config);
+  Config* cfg = Resolve<Config>(&g_HandleTable[owner->m_config & 0xffff], owner->m_config);
   if (cfg) {
     SkelInst* skel = m_skel.Get();
     Foot* footA = m_footA.Get();
@@ -399,7 +398,7 @@ void Biped::UpdateFootIk(Owner* owner)
       root.SetIdentity();
       anim->m_rig->ComputeRoot(&root, anim->m_rig->m_boneMap[0]);
       XformFromMatrix(&worldFromModel, &root);
-      SkelInst* inst = m_inst.Get();
+      SkelInst* inst = m_inst.Get(); const hkQsTransform& wfm = worldFromModel;
       const hkArray<hkQsTransform>& local = pose->getPoseLocalSpace();
 
       PUT_BONE(1, m_solverA->m_hip)
