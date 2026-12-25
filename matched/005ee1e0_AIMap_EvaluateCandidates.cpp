@@ -1,4 +1,4 @@
-// STATUS: 98.5% left: the midpoint x sum has its two addsd operands swapped (y and z are right); lea ebx,[esi+edx] instead of [edx+esi] in nodes.clear()
+// STATUS: 99.94% (filler: three barriers and J_, all older) left: only lea ebx,[esi+edx] instead of [edx+esi] in nodes.clear() (a symbol number wrap: about 136 more symbols before it give 100%)
 // DOES: [AI] Builds an AI path from a list of points: up to about seven points, it keeps splitting the longest segment at its middle while that point lies in the same map group and can be passed, then stores the total length and one hashed node per point.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
@@ -37,6 +37,7 @@ template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<
 #include <math.h>
 #include <intrin.h>
 
+// FILLER: J_ emits nothing; keeps the register roles of the length and push_back in the last loop.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
   float x, y, z;
@@ -46,10 +47,9 @@ struct Vec3 {
   Vec3 operator-(const Vec3& v) const {
     return Vec3(x - v.x, y - v.y, z - v.z);
   }
+  Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+  Vec3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
   Vec3& operator+=(Vec3 v) { x += v.x; y += v.y; z += v.z; return *this; }
-  Vec3 operator*(float f) const {
-    return Vec3(x * f, y * f, z * f);
-  }
   float Length() const { return J_(sqrtf(x*x + y*y + z*z)); }
 };
 struct Bounds {
@@ -62,6 +62,7 @@ struct Bounds {
 struct Point : Bounds {
   unsigned flags : 4;
   unsigned reserved : 28;
+  // FILLER: the barrier keeps load, and, store as three instructions (old, not from this session)
   Point() { unsigned v = *((unsigned*)&type + 8); _ReadWriteBarrier(); *((unsigned*)&type + 8) = v & ~0xfu; }
   void Set(const Bounds&, const unsigned&);
 };
@@ -116,7 +117,7 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
   Points path;
   path.insert(path.end(), input.begin(), input.end());
   while (n <= 6) {
-    _ReadWriteBarrier();
+    _ReadWriteBarrier(); // FILLER: path data pointer is read again at the end of the loop
     if (path[n - 1].flags & 1) break;
     float longest = 0.0f;
     unsigned split = 6;
@@ -132,11 +133,11 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
     Bounds mid;
     Point& a = segment[split];
     Vec3 end = segment[split + 1].pos;
-    end.x -= a.pos.x;
-    end.y -= a.pos.y;
-    end.z -= a.pos.z;
+    const Vec3& from = a.pos;
+    end -= from;
     Vec3 p = a.pos;
-    p += end * 0.5f;
+    end *= 0.5f;
+    p += end;
     map->Query(p, mid, 0);
     if (mid.group == -1) {
       p.y -= map->step;
@@ -159,7 +160,7 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
     n = path.size();
   }
 
-  _ReadWriteBarrier();
+  _ReadWriteBarrier(); // FILLER: nodes and path are read again after the loop
   nodes.clear();
   Point* points = &path[0];
   for (unsigned i = 1; i < n; ++i) {

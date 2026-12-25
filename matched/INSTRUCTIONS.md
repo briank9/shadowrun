@@ -4495,6 +4495,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - An unused reference that only shifts the count can be replaced by making a used local a reference (`const hkReal& sgn = ...` in 00aff990 replaced two).
 - Pass a feature id on through a `const hkUint8` local, do not read the member again. Pass a mask as `hkUint32` without a cast and cast only the result of the `&`.
 
+## LESSONS: MATRIX FUNCTIONS, THIRD GROUP (Dec 24)
+- Extra inline levels move the symbol numbers only a little (under about 8). They fix a pair that is a few numbers off (006f26e0), not one that needs a whole pack. Measure the distance with dummy constants first; above about 30 look for something else (005ee1e0 needs 136 or more).
+- By value or by reference on a small operator such as `+=` can decide rows in a later loop (005ee1e0: `operator+=` has to take its Vec3 by value).
+- In-place steps (`end *= 0.5f; p += end;`) give a different order from `p += end * 0.5f`. Try them when only the x component (offset 0) is swapped. This took 005ee1e0 from 98.5 to 99.94%.
+- Score by block, and check that wrong rows are really gone and have not just moved a few rows.
+- Test the plain version again from time to time: in 006df570 and 0088a1f0 it was as good as, or one row behind, the heavily tuned one, and is the better start.
+- No use, do not repeat: 0088a1f0 and 006db8a0 (about 1,600 forms each), 0054bab0 (1,200, inline levels in Normalize and Orthonormalize), 006df570 (900).
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.
