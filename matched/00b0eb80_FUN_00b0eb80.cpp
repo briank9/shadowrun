@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (42.3% of the bytes, 48 wrong rows; was 74.3%, 120 rows), exact length now (5854), no filler; the byte percent is lower because an instruction that sits a few rows too early shifts the bytes after it; the vector class has one form per helper except the two addMul; left: place of the address of the first contact point, x87 operand order in some dot products and cross products
+// STATUS: PARTIAL (42.8% of the bytes, 46 wrong rows; was 74.3%, 120 rows), exact length now (5854), no filler; the loop guard `if (i < count)` before the for makes the lea/store of the first contact point address come after the jae as in the original; the byte percent is lower because an instruction that sits a few rows too early shifts the bytes after it; the vector class has one form per helper except the two addMul; left: x87 operand order in some dot products and cross products
 // DOES: [Physics] Checks every stored contact point between two convex shapes against their current positions: writes out the points that still hold and removes the ones that do not.
 // hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
 // vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
@@ -240,8 +240,9 @@ void hkGskManifold_verifyAndGetPoints(hkpGskManifold& manifold, const hkpGskMani
 {
     unsigned numPoints = manifold.m_numContactPoints;
     unsigned i = firstPointIndex;
-    hkpGskManifold::ContactPoint* cpp = &manifold.m_contactPoints[i];
-    for (; i < manifold.m_numContactPoints; i++, cpp++)
+    hkpGskManifold::ContactPoint* cpp;
+    if (i < manifold.m_numContactPoints)
+    for (cpp = &manifold.m_contactPoints[i]; i < manifold.m_numContactPoints; i++, cpp++)
     {
         hkpGskManifold::ContactPoint& cp = *cpp;
         hkpProcessCdPoint* resultPoint = output.m_firstFreeContactPoint;
