@@ -1,49 +1,60 @@
-// STATUS: 99.0% x/tx in one local struct {tx,x} + named yy/xx sums: load order now right, only x (ecx) / tx (edx) register names swapped
-struct Cell {
-    int f0, f4;
-    int index;   // +0x08
-    int map;     // +0x0c
-    int f10[4];
-    void CopyFrom(const Cell* o);   // 0x5e6eb0
+// STATUS: MATCH
+// NAME: Grid::GetNeighbourCell
+// DOES: [AI] Finds the map cell next to a given one in one of the eight directions, on the same layer or one above or below, and hands it to the setter of the new position. Returns false when that would leave the map.
+struct CellRef {
+    int d0, d4;
+    int index;   // +8
+    int tile;    // +0xc
+    int dir;     // +0x10
+    int d14, d18, d1c;
+    void CopyFrom(const CellRef* o);
 };
 
-int Grid_LookupTileFromOffset(int map, int off, int* x, int* y);
+int Grid_LookupTileFromOffset(int tile, int dir, int* ox, int* oy);
 
-struct Map {
+struct Grid {
     char pad_0[0x14];
-    int width;    // +0x14
-    int depth;    // +0x18
-    int height;   // +0x1c
-    int GetCellIndex(int x, int z, int y);                     // 0x5d9170
-    void ApplyCommand(int cell, int tile, int flag, Cell* c);  // 0x5da4a0
-    bool NavigateNeighborCell(const Cell* from, Cell* to, int off, int dir);
+    int width;   // +0x14
+    int layers;  // +0x18
+    int height;  // +0x1c
+    int GetCellIndex(int x, int layer, int y);
+    int CellAt(int x, int l, int y, int ox, int oy) { return GetCellIndex(ox + x, l, oy + y); }
+    void ApplyCommand(int cell, int tile, int res, CellRef* out);
+    bool GetNeighbourCell(const CellRef* src, CellRef* out, int dir, int mode);
 };
+
+// 005d9170; the original compiler could see this body, as in the sibling 005da6c0: it decides the order in which ox and col are loaded for the call
+__declspec(noinline) int Grid::GetCellIndex(int x, int layer, int y)
+{
+    if (x >= width || x < 0)
+        return -1;
+    if (layer >= layers || layer < 0 || y >= height || y < 0)
+        return -1;
+    return (height * layer + y) * width + x;
+}
 
 // FUNCTION: 005da810
-bool Map::NavigateNeighborCell(const Cell* from, Cell* to, int off, int dir)
+bool Grid::GetNeighbourCell(const CellRef* src, CellRef* out, int dir, int mode)
 {
-    int ty;
-    struct { int tx; int x; } s;
-    to->CopyFrom(from);
-    int idx = from->index;
-    s.x = idx % width;
-    int layer = height * width;
-    int z = idx / layer;
-    int y = (idx % layer) / width;
-    if (dir == 0)
-        z--;
-    else if (dir == 2)
-        z++;
-    if (z >= 0 && z < depth) {
-        int m = from->map;
-        s.tx = 0; ty = 0;
-        int tile = Grid_LookupTileFromOffset(m, off, &s.tx, &ty);
-        int yy = ty + y; int xx = s.tx + s.x;
-        int cell = GetCellIndex(xx, z, yy);
-        if (cell != -1) {
-            ApplyCommand(cell, tile, 0, to);
-            return true;
-        }
-    }
-    return false;
+    out->CopyFrom(src);
+    int idx = src->index;
+    int col = idx % width;
+    int plane = height * width;
+    int layer = idx / plane;
+    int row = (idx % plane) / width;
+    if (mode == 0)
+        layer--;
+    else if (mode == 2)
+        layer++;
+    if (layer < 0 || layer >= layers)
+        return false;
+    int from = src->tile;
+    int ox = 0;
+    int oy = 0;
+    int tile = Grid_LookupTileFromOffset(from, dir, &ox, &oy);
+    int cell = CellAt(col, layer, row, ox, oy);
+    if (cell == -1)
+        return false;
+    ApplyCommand(cell, tile, 0, out);
+    return true;
 }
