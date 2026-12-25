@@ -1,14 +1,11 @@
-// STATUS: 56.6% (hard_065; insndiff 84 rows, frame slots all match the original). Left: c2 aligns the inner climb/leftmost loops instead of the two tree-loop tops (955860, 955990), b1e9 needs the original's out-of-line true block (sete here), NodeList zero/-1 constants not shared with the EH state store, alternate Slot not kept in edi.
+// STATUS: 71.1% Left: compiler aligns the inner climb/leftmost loops instead of the two tree-loop tops, slot pair 24/2c swapped, alternate weapon slot not kept in edi, register order in the first block
 // DOES: [AI] Refreshes the AI entity's snapshot of its unit each update: state flags, weapon slots, nearby pickups and the target position.
 #define _SECURE_SCL 0
 #include <vector>
 #include <math.h>
 #pragma intrinsic(fabs)
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 
 typedef unsigned char Byte;
-template<class T> inline T J_(T x){ return x ? x : x; }
 struct Obj;
 struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -110,7 +107,7 @@ struct NodeList {
     void* head;
     int count, index;
     void* NewNode();
-    NodeList() { head = NewNode(); count = 0; index = -1; }
+    NodeList() : index(-1) { head = NewNode(); count = 0; }
     ~NodeList();
 };
 struct Entry {
@@ -166,14 +163,14 @@ struct Obj {
     int Kind() { return Call<int>(0x50); }
     float Prop284();
     float Prop29c();
-    void Position(Vec3*);
+    void Position(Vec3&);
     bool Threshold(Obj*);
     bool StateFlag();
     bool TimerActive();
     bool Done();
     float Fraction();
-    __declspec(noalias) void FirstTree(Cursor*);
-    __declspec(noalias) void SecondTree(Cursor*);
+    Cursor FirstTree();
+    Cursor SecondTree();
     int Lookup(int);
     float Query(int);
     float Value();
@@ -447,7 +444,7 @@ void srAIEntity::vf01()
     v150 = obj->At<Vec3>(0x3b8);
     v15c = obj->At<Vec3>(0x3dc);
     direction = obj->At<Vec3>(0xbd0);
-    obj->Position(&position);
+    obj->Position(position);
     f358 = obj->Call<float>(0x210);
     int nextState = actor->At<int>(0x848);
     b1e8 = nextState == 3;
@@ -507,8 +504,7 @@ void srAIEntity::vf01()
     }
 
     // The first tree uses slot numbers 10 through 19.
-    Cursor first;
-    obj->At<Obj>(0x8b0).FirstTree(&first);
+    Cursor first = obj->At<Obj>(0x8b0).FirstTree();
     for (; first.cur != first.end; first.Next()) {
         Obj* entry = first.cur->id.Get();
         slots[entry->Kind() - 10] = entry->At<Handle>(0x1c).Resolve();
@@ -516,8 +512,7 @@ void srAIEntity::vf01()
     }
 
     // The second tree indexes the nine class, status and amount entries.
-    Cursor second;
-    obj->At<Obj>(0x8ec).SecondTree(&second);
+    Cursor second = obj->At<Obj>(0x8ec).SecondTree();
     for (; second.cur != second.end; second.Next()) {
         Obj* entry = second.cur->id.Get();
         if (entry->Kind() == 0) {
@@ -539,8 +534,7 @@ void srAIEntity::vf01()
         classes[entry->Kind()] = entry->At<Handle>(0x1c).Resolve();
         int newStatus = obj->Lookup(entry->Kind());
         status[entry->Kind()] = newStatus;
-        float newAmount = obj->Query(entry->Kind());
-        amount[entry->Kind()] = newAmount;
+        amount[entry->Kind()] = obj->Query(entry->Kind());
         if (i204 > 0 && entry->Kind() == 3 && status[entry->Kind()] == 0 &&
                 f358 - entry->Value() < i204)
             status[entry->Kind()] = 1;
@@ -552,8 +546,7 @@ void srAIEntity::vf01()
     obj->Call<void>(0x2b0, &f1f0);
     b405 = false;
     b406 = false;
-    if (obj->At<bool>(0x988)) b1e9 = !obj->At<Handle>(0x318).Resolve();
-    else b1e9 = false;
+    b1e9 = obj->At<bool>(0x988) && !obj->At<Handle>(0x318).Resolve();
     action = obj->Classify(0);
     b17d = b17c;
     b17c = obj->Idle();
@@ -772,10 +765,7 @@ void srAIEntity::vf01()
         if (Find(1) && owner->CanUse(1) &&
                 CheckBlend() && !b1e3)
             flags |= 4;
-        else if (FlagBit(2)) {
-            _ReadWriteBarrier();
-            flags &= ~4;
-        }
+        else if ((flags >> 2) & 1) flags &= ~4;
     } else {
         flags &= ~6;
     }

@@ -1,4 +1,6 @@
-// STATUS: PARTIAL (15.0%) full decompilation with natural locals; about 780 of 1,640 instructions differ, frame 0x3c8 instead of 0x3f8, register allocation and block placement
+// STATUS: PARTIAL (25.4%) block order mostly right; 521 of 1,634 rows differ with stack slots masked (841 with slots), frame 0x3d8 instead of 0x3f8
+// left: the 0.0f constant lives in xmm3 in the original and in xmm1 here, which shifts most SSE registers; frame 0x20 too small, cause not known; age is read from memory in the original
+// NOTE: FitsWorld is a made-up name for the inline box test; its locals must end before linearCast, the original never stores the last mx values
 // DOES: [Camera] Per-frame update of the character-follow camera: springs the view angles toward the look direction, blends two camera poses, pulls the camera in with a Havok linear cast, then writes the camera matrix.
 // NAME: CamCtrl::Update (made up)
 // FUNCTION: 0x008f7160
@@ -11,10 +13,16 @@ extern const float g_one;
 struct Vec3 {
     float x, y, z;
     __forceinline Vec3() {}
+    __forceinline Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     __forceinline Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
+struct __declspec(align(16)) hkVector4 {
+    float x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkVector4(const hkVector4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+    __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+};
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
     Quat& Slerp(const Quat& a, const Quat& b, float t);
@@ -27,29 +35,26 @@ struct Mat3 {
     Mat3* FromQuat(const Quat& q);
 };
 struct Transform { Vec3 a, b, c, d; };
-struct V4 {
-    float x, y, z, w;
-    V4() {}
-    V4(const V4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
-};
 struct __declspec(align(16)) Xf16 {
-    V4 a, b, c, d;
-    Xf16() {}
-    Xf16(const Xf16& o) : a(o.a), b(o.b), c(o.c), d(o.d) {}
+    hkVector4 a, b, c, d;
+    __forceinline Xf16() {}
+    __forceinline Xf16(const Xf16& o) : a(o.a), b(o.b), c(o.c), d(o.d) {}
 };
 inline void* operator new(unsigned int, void* p) { return p; }
 struct __declspec(align(16)) hkTransform { Xf16 x; };
+template<class T> __forceinline T TMin(T a, T b) { return a < b ? a : b; }
+template<class T> __forceinline T TMax(T a, T b) { return a > b ? a : b; }
 struct __declspec(align(16)) hkAabb {
     hkVector4 mn, mx;
     __forceinline void includePoint(const hkVector4& p) {
-        mn.x = mn.x < p.x ? mn.x : p.x;
-        mn.y = mn.y < p.y ? mn.y : p.y;
-        mn.z = mn.z < p.z ? mn.z : p.z;
-        mn.w = mn.w < p.w ? mn.w : p.w;
-        mx.x = mx.x > p.x ? mx.x : p.x;
-        mx.y = mx.y > p.y ? mx.y : p.y;
-        mx.z = mx.z > p.z ? mx.z : p.z;
-        mx.w = mx.w > p.w ? mx.w : p.w;
+        if (p.x < mn.x) mn.x = p.x;
+        if (p.y < mn.y) mn.y = p.y;
+        if (p.z < mn.z) mn.z = p.z;
+        if (p.w < mn.w) mn.w = p.w;
+        if (!(mx.x > p.x)) mx.x = p.x;
+        if (!(mx.y > p.y)) mx.y = p.y;
+        if (!(mx.z > p.z)) mx.z = p.z;
+        if (!(mx.w > p.w)) mx.w = p.w;
     }
 };
 
@@ -246,7 +251,7 @@ struct hkBroadPhase {
     virtual void getExtents(hkVector4& mn, hkVector4& mx);
 };
 struct __declspec(align(16)) hkLinearCastInput {
-    V4 to;
+    hkVector4 to;
     float maxExtraPenetration;
     float startPointTolerance;
 };
@@ -311,9 +316,36 @@ __forceinline void Lerp(Vec3& r, const Vec3& a, const Vec3& b, float t)
     r.z = a.z * s + b.z * t;
 }
 
+__forceinline int Max2i(int a, int b) { return a > b ? a : b; }
 __forceinline float Min2(float a, float b) { return a < b ? a : b; }
 __forceinline float Max2(float a, float b) { return a > b ? a : b; }
 
+__forceinline bool FitsWorld(hkWorld* world, const hkCollidable* coll, const Xf16& xf, const hkVector4& to)
+{
+            hkAabb wa;
+            world->bp->getExtents(wa.mn, wa.mx);
+            Xf16 t2(xf);
+            hkAabb a1, a2;
+            coll->shape->getAabb(t2, 1.1920929e-07f, a1);
+            t2.d = to;
+            coll->shape->getAabb(t2, 1.1920929e-07f, a2);
+            a1.includePoint(a2.mn);
+            a1.includePoint(a2.mx);
+            int mask;
+            {
+                int x = a1.mn.x >= wa.mn.x ? 8 : 0;
+                int y = a1.mn.y >= wa.mn.y ? 4 : 0;
+                int z = a1.mn.z >= wa.mn.z ? 2 : 0;
+                int w = a1.mn.w >= wa.mn.w ? 1 : 0;
+                mask = w | z | y | x;
+            }
+            int x1 = wa.mx.x >= a1.mx.x ? 8 : 0;
+            int y1 = wa.mx.y >= a1.mx.y ? 4 : 0;
+            int z1 = wa.mx.z >= a1.mx.z ? 2 : 0;
+            int w1 = wa.mx.w >= a1.mx.w ? 1 : 0;
+            int m1 = w1 | z1 | y1 | x1;
+            return ((m1 & mask) & 0xe) == 0xe;
+}
 struct CamCtrl {
     char pad0[0xc];
     unsigned handle;                 // 0x0c
@@ -400,19 +432,17 @@ void CamCtrl::Update(float dt, float dt2)
         if (mgr->frozen == 0)
             Track(dt2, &target, fd2, &fa4, &fa8, &angles);
     } else {
-        angles = target;
         fa8 = 0.0f;
         fa4 = 0.0f;
+        angles = target;
     }
     if (state == 1) {
-        float v = blend - rate * dt2;
         timer = 0.0f;
-        blend = v;
-        if (v < 0.0f) v = 0.0f;
-        blend = v;
+        blend -= rate * dt2;
+        blend = 0.0f > blend ? 0.0f : blend;
         --count;
-        if (count < 0) count = 0;
-        if (v <= 0.0f && count <= 0) {
+        int c = count; count = c < 0 ? 0 : c;
+        if (blend <= 0.0f && count <= 0) {
             state = 0;
             SetStateWithDelay(0, 0.0f);
         }
@@ -440,8 +470,8 @@ void CamCtrl::Update(float dt, float dt2)
         float stiff, damp;
         Angles ang;
         Vec3 v;
-        ang.distance = 0.0f;
         float yaw = angles.y;
+        ang.distance = 0.0f;
         if (use) {
             stiff = f1a8;
             damp = f1ac;
@@ -449,20 +479,20 @@ void CamCtrl::Update(float dt, float dt2)
         } else {
             stiff = f1b0;
             damp = f1b4;
-            if (below) {
-                ang.pitch = 0.0f;
-                if (4.0 > age) {
-                    v.x = ch->vel.x * -1.0;
-                    v.y = ch->vel.y * -1.0;
-                    v.z = ch->vel.z * -1.0;
-                    ang.FromVector(v);
-                    if ((float)fabs(v.y) <= 0.85f) yaw = ang.yaw;
-                    else ang.pitch = 0.0f;
-                }
-            } else {
+            if (!below) {
                 ch->CopyVec3Field0xBD0(&v.x);
                 ang.FromVector(v);
                 yaw = ang.yaw;
+            } else {
+                if (4.0f <= age) {
+                    ang.pitch = 0.0f;
+                } else {
+                    float vx = ch->vel.x, vy = ch->vel.y, vz = ch->vel.z;
+                    v = Vec3(vx * -1.0f, vy * -1.0f, vz * -1.0f);
+                    ang.FromVector(v);
+                    if ((float)fabs(v.y) > 0.85f) ang.pitch = 0.0f;
+                    else yaw = ang.yaw;
+                }
             }
             angles.x = ang.pitch;
             angles.y = yaw;
@@ -477,8 +507,9 @@ void CamCtrl::Update(float dt, float dt2)
         spring.tgtY = wy.v;
         spring.tgtZ = ang.distance;
         spring.update(dt2);
+        float pitch = spring.curX;
         yaw = spring.curY;
-        float t = (spring.curX + 1.5707964f) / 3.1415927f;
+        float t = (pitch + 1.5707964f) / 3.1415927f;
         t = t < 0.0f ? 0.0f : (t > 1.0f ? 1.0f : t);
         t = 1.0f - t;
         blendA->SetScaledField(t);
@@ -495,12 +526,13 @@ void CamCtrl::Update(float dt, float dt2)
         timer += dt2;
         if (timer > delay) {
             blend = rate2 * dt2 + f;
-            if (blend > 1.0f) blend = 1.0f;
+            blend = blend > 1.0f ? 1.0f : blend;
         }
         Vec3 base = po->pos;
         float hgt = ch->Height();
         float eye = ch->EyeHeight();
-        base.y = base.y - (hgt - eye);
+        float drop = hgt - eye;
+        base.y = base.y - drop;
         Vec3 e1;
         e1.x = 0.0f; e1.y = yaw; e1.z = 0.0f;
         Mat3 A;
@@ -510,9 +542,10 @@ void CamCtrl::Update(float dt, float dt2)
         Transform m0;
         Compose(m0, A, B, pos, base);
         Vec3 to;
-        to.x = A.m[3] * pos2.y + A.m[6] * pos2.z + A.m[0] * pos2.x + base.x;
-        to.y = A.m[4] * pos2.y + A.m[7] * pos2.z + A.m[1] * pos2.x + base.y;
-        to.z = A.m[5] * pos2.y + A.m[8] * pos2.z + A.m[2] * pos2.x + base.z;
+        float tx = A.m[3] * pos2.y + A.m[6] * pos2.z + A.m[0] * pos2.x + base.x;
+        float ty = A.m[4] * pos2.y + A.m[7] * pos2.z + A.m[1] * pos2.x + base.y;
+        float tz = A.m[5] * pos2.y + A.m[8] * pos2.z + A.m[2] * pos2.x + base.z;
+        to.x = tx; to.y = ty; to.z = tz;
         Vec3 lp;
         if (phantom != 0) {
             WorldLock lock;
@@ -524,34 +557,10 @@ void CamCtrl::Update(float dt, float dt2)
             hkLinearCastInput in;
             in.maxExtraPenetration = 1.1920929e-07f;
             in.startPointTolerance = 1.1920929e-07f;
-            in.to = *(V4*)&to4;
+            in.to = to4;
             const hkCollidable* coll = &phantom->coll;
-            {
             hkClosestCdPointCollector hit;
-            hkAabb wa;
-            world->bp->getExtents(wa.mn, wa.mx);
-            Xf16 t2(xf.x);
-            hkAabb a1, a2;
-            coll->shape->getAabb(t2, 1.1920929e-07f, a1);
-            t2.d = in.to;
-            coll->shape->getAabb(t2, 1.1920929e-07f, a2);
-            a1.includePoint(a2.mn);
-            a1.includePoint(a2.mx);
-            int mask;
-            {
-                int x = a1.mn.x >= wa.mn.x ? 8 : 0;
-                int y = a1.mn.y >= wa.mn.y ? 4 : 0;
-                int z = a1.mn.z >= wa.mn.z ? 2 : 0;
-                int w = a1.mn.w >= wa.mn.w ? 1 : 0;
-                mask = w | z | y | x;
-            }
-            int x1 = wa.mx.x >= a1.mx.x ? 8 : 0;
-            int y1 = wa.mx.y >= a1.mx.y ? 4 : 0;
-            int z1 = wa.mx.z >= a1.mx.z ? 2 : 0;
-            int w1 = wa.mx.w >= a1.mx.w ? 1 : 0;
-            int m1 = w1 | z1 | y1 | x1;
-            bool inside = ((m1 & mask) & 0xe) == 0xe;
-            if (inside) {
+            if (FitsWorld(world, coll, xf.x, in.to)) {
                 world->linearCast(coll, &in, &hit, 0);
                 if (hit.hasHit() && hit.dist < blend) {
                     if (state == 2) state = 0;
@@ -562,7 +571,6 @@ void CamCtrl::Update(float dt, float dt2)
             f = blend;
             Lerp(lp, pos, pos2, f);
             q.Slerp(qa, qb, f);
-            }
         } else {
             blend = 1.0f;
             Lerp(lp, pos, pos2, 1.0f);

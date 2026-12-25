@@ -1,0 +1,1 @@
+00969950	70.5	421	98	/O2 /Gy /EHsc /arch:SSE2	improved from 68.8%: facing dot in one inline helper, order of the zero store in case 8; left: anim/a in edi/ebp swapped (flips only when 8 of the 24 compares of a are removed), lazy reload of p in case 9, slots of dot and p

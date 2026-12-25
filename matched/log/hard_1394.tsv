@@ -1,0 +1,1 @@
+0082d860	70.4	276	400	/O2 /Gy /EHsc /arch:SSE2	improved from 70.1%: translation row of the product read through references; left: SSE registers of the product (factor order, accessors, column helpers and grouping tried); string slots 4 bytes too high because the pointer to the by-value Id shares a slot with the placement values, any extra 4-byte local fixes all slots

@@ -1,0 +1,1 @@
+009553e0	71.1	525	372	/O2 /Gy /EHsc /arch:SSE2	improved from 56.6% (barrier and noalias knobs removed): missing-target flag written as one && expression, cursors returned by value, list index set in the constructor's init list; left: loop alignment of the two tree loops, slots 24/2c swapped, alternate slot not kept in edi (a 4 byte Slot fixes that but moves the frame)

@@ -1,5 +1,6 @@
-// STATUS: 16.3% full structure written from the asm; frame slots, SSE2 scheduling and block layout still differ
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 19.5% frame size and length exact; 426 of 1560 instruction rows differ (was 807), 319 with stack slots ignored (was 758)
+// left: register order of the first rotation, side/forward cross products, ring push (registers and branch-free wrap), one collector destructor call that the original merges
+// NOTE: not sure of: cfg as a reference to the returned pointer (original reloads it from the stack), and the second normalized vector written back into dir (original uses the stack slot of dir)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 
@@ -16,8 +17,8 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    __forceinline Vec3 operator-(const Vec3& o) const { Vec3 r; r.x = x - o.x; r.y = y - o.y; r.z = z - o.z; return r; }
+    __forceinline Vec3 operator*(float s) const { Vec3 r; r.x = x * s; r.y = y * s; r.z = z * s; return r; }
     __forceinline bool operator!=(const Vec3& o) const { return x != o.x || y != o.y || z != o.z; }
     float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
     bool NearEqual(const Vec3& o, const Vec3& tol) const;   // 0x4a8f40
@@ -26,7 +27,7 @@ struct Vec3 {
         float lsq = x * x + y * y + z * z;
         float len = (float)sqrt((double)lsq);
         float inv = (float)(1.0 / len);
-        return Vec3(inv * x, inv * y, inv * z);
+        Vec3 r; r.x = inv * x; r.y = inv * y; r.z = inv * z; return r;
     }
 };
 __forceinline float FAbs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
@@ -74,9 +75,7 @@ struct Mat3 {
         b.x = g_zeroF; b.y = g_oneF; b.z = g_zeroF;
         c.x = g_zeroF; c.y = g_zeroF; c.z = g_oneF;
     }
-    __forceinline Vec3 Rotated(const Vec3& v) const {
-        return Vec3(a.x * v.x + b.x * v.y + c.x * v.z, a.y * v.x + b.y * v.y + c.y * v.z, a.z * v.x + b.z * v.y + c.z * v.z);
-    }
+    __forceinline Vec3 Rotated(const Vec3& v) const { Vec3 r; r.x = a.x * v.x + b.x * v.y + c.x * v.z; r.y = a.y * v.x + b.y * v.y + c.y * v.z; r.z = a.z * v.x + b.z * v.y + c.z * v.z; return r; }
     Mat3* SetFromEuler(const Vec3& e);                      // 0x4f11a0
     __forceinline void Rotate(Vec3& r, const Vec3& v) const {
         r.x = a.x * v.x + b.x * v.y + c.x * v.z;
@@ -99,21 +98,24 @@ struct HInfo { int h; Info* Get(); };                              // 0x4ce200
 struct H6a { int h; Obj6a* Get(); };                               // 0x7aba10
 
 struct SurfaceInfo { int state; int pad[3]; Vec4 normal; Vec4 velocity; };
-struct CdCollector {
-    CdCollector() { m_data = m_buf; m_cap = 0x80000008; m_size = 0; m_earlyOut = 3.40282e+38f; }
-    virtual ~CdCollector();                                 // 0x610040
-    float m_earlyOut;
-    int m_pad[2];
-    void* m_data;
-    int m_size;
-    int m_cap;
-    int m_pad2[3];
-    int m_buf[0x5f];
+struct hkCdPointCollector { virtual ~hkCdPointCollector() {} float m_earlyOut; };
+struct __declspec(align(16)) hkRootCdPoint { float data[12]; };
+struct HitArray {
+    hkRootCdPoint* m_data;
+    int m_size, m_cap;
+    __forceinline HitArray(hkRootCdPoint* p) : m_data(p), m_size(0), m_cap(0x80000008) {}
 };
-struct RayCollector {
+struct __declspec(align(16)) CdCollector : hkCdPointCollector {  // hkAllCdPointCollector, same layout as in the matched 00610100
+    int m_pad8[2];
+    HitArray m_hits;                                        // +0x10
+    hkRootCdPoint m_storage[8];                             // +0x20
+    __forceinline CdCollector() : m_hits(m_storage) { m_hits.m_size = 0; m_earlyOut = 3.40282e+38f; }
+    virtual ~CdCollector();                                 // 0x610040
+};
+struct __declspec(align(16)) RayCollector {
     RayCollector(int layer, int id, const Vec4* from, const Vec4* to);   // 0x60ba20
-    ~RayCollector();                                        // 0x60bae0
-    int d[0x2c];
+    virtual ~RayCollector();                                        // 0x60bae0
+    int d[0xcc / 4];                                        // 0xd0 bytes with the vtable, as in the matched 00890e90
 };
 struct hkCharacterProxy {
     Vec4* Velocity();                                       // 0xb58ff0
@@ -165,36 +167,11 @@ struct WorldLock {
 struct Elem { Vec3 pos; float rest[4]; };
 struct Ring {
     Vec3* data; int cap; int a, b; int idx;
-    __forceinline void Push(const Vec3& v) { data[idx] = v; int n = idx + 1; idx = n != cap ? n : 0; }
+    __forceinline void Push(Vec3 v) { data[idx] = v; int n = ++idx; idx = n != cap ? n : 0; }
     Vec3* Sum(Vec3* out, Vec3 init) const;                              // 0x7ac360
 };
 
 struct Proxy;
-struct __declspec(align(16)) Frame {
-    float t24[4];       // 0x24
-    float t34[4];       // 0x34
-    float t44[3];       // 0x44
-    float b;            // 0x50
-    float want[3];      // 0x54
-    float dx;           // 0x60
-    float jump;         // 0x64
-    int spill68;        // 0x68
-    float speed;        // 0x6c
-    float dy;           // 0x70
-    float s74[12];      // 0x74
-    float pa4[3];       // 0xa4
-    float a;            // 0xb0
-    float tb4[4];       // 0xb4
-    float pc4[3];       // 0xc4
-    float c;            // 0xd0
-    CharOutput output;  // 0xd4
-    CharInput input;    // 0xf4
-    float p1a4;
-    float r[3];         // 0x1a8
-    float m2[12];       // 0x1b4
-    UserData ud;        // 0x1e4
-    Vec4 down;          // 0x254
-};
 struct CharCtl {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
@@ -325,47 +302,40 @@ __forceinline void CountDown(CharCtl* s, float dt) {
 void CharCtl::Update(float dt)
 {
     if (g_updateDelay < 5) { g_updateDelay++; return; }
-    Frame f;
-    union { float t; hkCharacterProxy* rb; } u14;
-    Cfg* volatile cfg = m_cfgH.Get();
+    Cfg* const& cfg = m_cfgH.Get();
     Info* info = m_infoH.Get();
-    Vec3 r0;
-    info->mat.Rotate(r0, Vec3(m_cc0, 0.0f, m_cc8));
-    Vec3& dir = *(Vec3*)f.t34;
-    dir = r0;
-    Vec3& want = *(Vec3*)f.want;
+    Vec3 want;
+    {
+    Vec3 dir = info->mat.Rotated(Vec3(m_cc0, 0.0f, m_cc8));
     want = m_bd0;
     want.y = 0.0f;
-    *(Info**)&f.spill68 = info;
     if (NearEqualI(want, Zero(), Tol())) want = dir;
     if (m_d88 > 0.0f) {
         m_d88 = m_d88 - dt;
         m_cf0 = 0;
     } else if (!dir.NearEqual(Zero(), Tol())) {
-        Vec3& na = *(Vec3*)f.t24;
-        na = dir.Normalized();
-        Vec3& nb = *(Vec3*)f.t34;
-        nb = want.Normalized();
-        Turn(na, nb);
+        Vec3 na = dir.Normalized();
+        dir = want.Normalized();
+        Turn(na, dir);
     } else if (m_cf0) {
         StopTurn();
     }
+    }
     if (IsBelow(cfg)) m_cf0 = 0;
 
-    CharOutput& output = f.output;
-    UserData& ud = f.ud;
-    CharInput& input = f.input;
+    CharOutput output;
+    UserData ud;
+    CharInput input;
     output.m_inputVelocity.SetZero();
     ud.b248 = 0; ud.b249 = 0; ud.v214.SetZero(); ud.v224.SetZero();
     input.m_userData = &ud;
     Proxy* proxy = m_proxyH.Get();
-    hkCharacterProxy*& rb = u14.rb;
-    rb = proxy->m_proxy;
-    float& a = f.a; float& b = f.b; float& c = f.c; float& dx = f.dx; float& dy = f.dy;
-    float& speed = f.speed;
-    speed = cfg->f568;
+    hkCharacterProxy* rb = proxy->m_proxy;
+    float a, b, c, dx, dy;
+    float speed = cfg->f568;
     ComputeAimParams(a, b, c, dx, dy, 1);
-    if (sqrtf(dy * dy + dx * dx) * a < 0.1) { dx = 0.0f; dy = 0.0f; }
+    float mag = sqrtf(dy * dy + dx * dx) * a;
+    if (mag < 0.1) { dx = 0.0f; dy = 0.0f; }
     Obj6a* tgt = m_targets[m_target].Get();
     char hasTarget = 0;
     if (tgt) {
@@ -373,7 +343,7 @@ void CharCtl::Update(float dt)
         if (hasTarget) OnTargetLost();
     }
     SetVec4(&ud.v224, &m_bd0);
-    SetVec4(&ud.v234, GetVelocity((Vec3*)f.t24));
+    { Vec3 vt; SetVec4(&ud.v234, GetVelocity(&vt)); }
     if (m_8e8 && !m_cd8) {
         ud.b248 = 1;
         ud.b249 = m_8e9;
@@ -382,12 +352,9 @@ void CharCtl::Update(float dt)
     ud.mat = info->mat;
     if (m_8c4) {
         Tune* t = Lookup(0xb);
-        float k;
-        if (m_c6c.y > 0.0f) k = t->fd8; else k = t->fd0;
-        speed = k * cfg->f568;
+        if (m_c6c.y > 0.0f) speed = cfg->f568 * t->fd8; else speed = cfg->f568 * t->fd0;
     }
-    float& jumpSpeed = f.jump;
-    jumpSpeed = cfg->f56c;
+    float jumpSpeed = cfg->f56c;
     if (IsStateNot3(0x13) && !SubReady()) {
         bool f = Flag2C(0x13);
         Tune* t = Lookup(0x13);
@@ -415,12 +382,14 @@ void CharCtl::Update(float dt)
     } else {
         input.m_velocity = *rb->Velocity();
     }
-    if (m_dac < m_pathCount && m_dac > 0 && !m_db0 && !m_dd0) {
+    int count = m_pathCount;
+    if (m_dac < count && m_dac > 0 && !m_db0 && !m_dd0) {
         Elem* e = &m_path[m_dac];
         Body* bd = GetBody(m_infoH.Get());
-        Vec3& d = *(Vec3*)f.t34;
-        d = e->pos - bd->pos;
-        d = (d - m_d9c) * (float)(1.0 / m_da8);
+        Vec3 d = e->pos - bd->pos;
+        d = d - m_d9c;
+        float k = (float)(1.0 / m_da8);
+        d.x *= k; d.y *= k; d.z *= k;
         if ((d.LengthSquared() > 400.0 && m_dac > 3) ||
             (d.y < 0.0f && m_cfc && m_dac > m_pathCount / 2)) {
             if (m_pathCount != 0) {
@@ -430,8 +399,8 @@ void CharCtl::Update(float dt)
             }
             m_dac = 0;
             if (m_cfc && d.y < 0.0f) {
-                m_d5c = d.y;
                 m_d58 = d.x;
+                m_d5c = d.y;
                 m_d60 = d.z;
             }
         } else {
@@ -451,19 +420,18 @@ void CharCtl::Update(float dt)
     input.m_gravity.w = (float)(speed * 0.0);
     SetVec4(&input.m_up, &Up());
     {
-        Mat3& m = *(Mat3*)f.s74;
+        Mat3 m;
         m.SetIdentity();
-        Vec3& e = *(Vec3*)f.t24;
-        e.x = 0.0f; e.y = m_yaw; e.z = 0.0f;
+        Vec3 e;
+        e = Vec3(0.0f, m_yaw, 0.0f);
         m.SetFromEuler(e);
-        Vec3 fv = Fwd();
-        Vec3& r = *(Vec3*)f.r;
-        m.Rotate(r, fv);
+        Vec3 r;
+        m.Rotate(r, Fwd());
         SetVec4(&input.m_forward, &r);
     }
-    SurfaceInfo& surf = *(SurfaceInfo*)f.s74;
-    Vec4& down = f.down;
     if (m_cf0) {
+        SurfaceInfo surf;
+        Vec4 down;
         SetVec4(&down, &Down());
         CdCollector col;
         {
@@ -473,27 +441,27 @@ void CharCtl::Update(float dt)
                 CopyVec3(&proxy->f100, (Vec3*)&surf.normal);
         if (surf.state == 2) proxy->fad = 1; else proxy->fad = 0;
         m_ring.Push(Up());
-        Vec4& up = *(Vec4*)f.t34; SetVec4(&up, &Up());
-        Vec4& n = *(Vec4*)f.tb4; SetVec4(&n, &m_d70);
+        Vec4 up; SetVec4(&up, &Up());
+        Vec4 n; SetVec4(&n, &m_d70);
         Vec4 side; side.SetCross(up, n);
-        Vec4& fw = *(Vec4*)f.t24; fw.SetCross(n, side);
+        Vec4 fw; fw.SetCross(n, side);
         if (fw.LengthSquared3() > 0.001f) fw.Normalize3();
-        float& dot = f.b;
-        dot = m_d70.Dot(want);
+        float dot = m_d70.Dot(want);
         input.m_forward = fw;
         input.m_surfaceNormal = n;
         SetVec4(&input.m_surfaceVelocity, &m_d7c);
         float lim = cfg->f544;
         if (m_f98 == 4) lim = cfg->f548;
         if (dot > 0.0f) {
-            float nl = -lim;
             input.m_inputUD = -input.m_inputUD;
-            if (nl > m_434) input.m_inputUD = -input.m_inputUD;
+            if (m_434 < -lim) input.m_inputUD = -input.m_inputUD;
             input.m_inputLR = -input.m_inputLR;
         } else if (m_434 > lim) {
             input.m_inputUD = -input.m_inputUD;
         }
     } else {
+        SurfaceInfo surf;
+        Vec4 down;
         SetVec4(&down, &Down());
         CdCollector col;
         {
@@ -518,7 +486,7 @@ void CharCtl::Update(float dt)
         if (input.m_onGround) {
             input.m_surfaceNormal = surf.normal;
             input.m_surfaceVelocity = surf.velocity;
-            Vec3& nn = *(Vec3*)f.t24;
+            Vec3 nn;
             CopyVec3(&nn, (Vec3*)&surf.normal);
             m_ring.Push(nn);
         } else {
@@ -526,8 +494,9 @@ void CharCtl::Update(float dt)
             SetVec4(&input.m_surfaceVelocity, ZeroVec());
             m_ring.Push(UpVec());
         }
-        Vec3& avg = *m_ring.Sum((Vec3*)f.t24, Zero());
-        m_dfc = avg.Normalized();
+        Vec3 at;
+        m_ring.Sum(&at, Zero());
+        m_dfc = at.Normalized();
     }
         m_cff = 0;
     proxy->m_states->Update(&input, &output);
@@ -535,12 +504,10 @@ void CharCtl::Update(float dt)
         if (proxy->fad) m_cfc = 1;
         else { m_d30 = m_d30 + dt; m_cfc = 0; }
     } else {
-        Vec4& from = *(Vec4*)f.t24; Vec4& to = *(Vec4*)f.tb4;
-        from.x = input.m_position.x; to.x = input.m_position.x;
-        from.z = input.m_position.z; to.z = input.m_position.z;
-        from.y = (float)(input.m_position.y - 0.5);
-        to.y = (float)(input.m_position.y + 0.7);
-        from.w = input.m_position.w; to.w = input.m_position.w;
+        Vec4 from, to;
+        from = to = input.m_position;
+        from.y = (float)(from.y - 0.5);
+        to.y = (float)(to.y + 0.7);
         RayCollector rc(5, m_id, &from, &to);
         {
             WorldLock lock;
@@ -563,50 +530,44 @@ void CharCtl::Update(float dt)
     if (m_8c4) {
         Tune* t = Lookup(0xb);
         float v = -t->fcc;
-        if (v > output.m_velocity.y) output.m_velocity.y = v;
+        if (output.m_velocity.y < v) output.m_velocity.y = v;
         if (m_8c5) { output.m_velocity.y = t->fdc; m_8c5 = 0; }
     }
     if (m_454 && m_c6c.y != 0.0f) output.m_velocity.y = m_c6c.y;
     if (m_db0) {
-        if (!(m_dac < m_pathCount)) goto after;
-        {
-            Body* bd = GetBody(m_infoH.Get());
-            m_path[m_dac].pos = bd->pos;
-        }
-    } else {
         if (m_dac < m_pathCount) {
             Body* bd = GetBody(m_infoH.Get());
+            m_path[m_dac].pos = bd->pos;
+            CountDown(this, dt);
+        }
+    } else if (m_dac < m_pathCount) {
+            Body* bd = GetBody(m_infoH.Get());
             Elem* e = &m_path[m_dac];
-            Vec3& d = *(Vec3*)f.t34;
-            d = e->pos - bd->pos;
+            Vec3 d = e->pos - bd->pos;
             if (m_dac == 0) {
                 m_d9c.x = d.x;
                 m_d9c.z = d.z;
                 m_d9c.y = 0.0f;
                 m_dac = 1;
-                goto after;
+            } else {
+                d = d - m_d9c;
+        float k = (float)(1.0 / m_da8);
+        d.x *= k; d.y *= k; d.z *= k;
+                SetVec4(&output.m_velocity, &d);
+                if (m_dd0) UpdateOffset(cfg, d);
+                CountDown(this, dt);
             }
-            d = (d - m_d9c) * (float)(1.0 / m_da8);
-            SetVec4(&output.m_velocity, &d);
-            if (m_dd0) UpdateOffset(cfg, d);
-        } else {
-            if (hasTarget) {
-                Vec3 r;
-                (*(Info**)&f.spill68)->mat.Rotate(r, m_c6c);
-                output.m_velocity.x = r.x;
-                output.m_velocity.z = r.z;
-            }
-            goto after;
-        }
+    } else if (hasTarget) {
+            Vec3 r;
+            info->mat.Rotate(r, m_c6c);
+            output.m_velocity.x = r.x;
+            output.m_velocity.z = r.z;
     }
-    CountDown(this, dt);
-after:
     CopyVec3(&proxy->f6c, (Vec3*)&output.m_velocity);
     CopyVec3(&proxy->f78, (Vec3*)&output.m_inputVelocity);
     if (!hasTarget) OnTargetLost();
-    Matrix& m = *(Matrix*)f.m2;
-    m = (*(Info**)&f.spill68)->mat;
-    Vec3& e = *(Vec3*)f.t24;
+    Matrix m = info->mat;
+    Vec3 e;
     e.x = 0.0f; e.y = m_yaw2; e.z = 0.0f;
     m.SetFromEuler(e);
     SetTransform(&m);

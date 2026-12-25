@@ -1,0 +1,1 @@
+007b6a20	19.5	0	390	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 16.3%: real locals instead of the fake frame struct, true collector and ray caster classes (virtual destructors, 0x1a0 and 0xd0 bytes) make the frame 0x3f8 exact; wrong rows (slots masked) 758 -> 319 of 1560, with slots 807 -> 426; left: first rotation registers, cross products, ring push, merged destructor call

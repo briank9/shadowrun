@@ -1,4 +1,4 @@
-// STATUS: 68.8% (60 instead of 64 rows differ) all control flow matches; left: anim/a callee-saved regs swapped (edi<->ebp), lazy reload of p in case 9 (original homes p in the arg slot), stack slots
+// STATUS: 70.5% all control flow matches; left: anim/a in edi/ebp swapped, lazy reload of p in case 9 (kept in the second argument slot), dot in the last word of a dead Vec3
 // DOES: [Animation] Switches a character to a new movement state and starts the matching animation, chosen from its aim pitch and turn angle, movement direction and speed, and the animation already playing.
 // NAME: sr::Biped::vf37
 // SIZE: 4432
@@ -219,6 +219,11 @@ struct Biped : public BipedBase {
     char pad_cfd[0xd7];
     Vec3 m_dd4; // 0xdd4
 
+    __forceinline void Facing(float& dot) {
+                Vec3 n = -NormalizedOf(m_2c0);
+                FwdHolder* fh = GetFwdHolder(m_60.Resolve());
+                dot = (float)((double)fh->fwd.x * n.x + (double)fh->fwd.y * n.y + (double)fh->fwd.z * n.z);
+    }
     char IsBelow(void* obj);    // 0x8dc7e0
     char Classify(char* out);   // 0x960740
     char F7aabb0();
@@ -405,9 +410,7 @@ bool hold = true; if (diff < 0.0f && (a == 0x20 || a == 7 || a == 0xe || a == 0x
             if (t.LengthSq() < g_eps) {
                 dot = 0.0f;
             } else {
-                Vec3 n = -NormalizedOf(m_2c0);
-                FwdHolder* fh = GetFwdHolder(m_60.Resolve());
-                dot = (float)((double)fh->fwd.x * n.x + (double)fh->fwd.y * n.y + (double)fh->fwd.z * n.z);
+                Facing(dot);
             }
             Obj734* o = m_1c.ResolveE();
             P2* p = m_a0.Get();
@@ -464,13 +467,11 @@ PlayMove(anim, run, h, dot, dir, o);
             Vec3 d = m_2c0;
             float dot;
             if (d.LengthSq() < g_eps) {
-                dot = 0.0f;
                 SetNorm(m_dd4, Vec3(0.0f, -1.0f, 0.0f));
+                dot = 0.0f;
             } else {
                 SetNorm(m_dd4, d);
-                Vec3 n = -NormalizedOf(m_2c0);
-                FwdHolder* fh = GetFwdHolder(m_60.Resolve());
-                dot = (float)((double)fh->fwd.x * n.x + (double)fh->fwd.y * n.y + (double)fh->fwd.z * n.z);
+                Facing(dot);
             }
             Obj734* o = m_1c.ResolveE();
             if (dot >= 0.0f) {
