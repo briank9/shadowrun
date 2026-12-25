@@ -1,7 +1,10 @@
-// STATUS: PARTIAL 98.9%, 9 rows left (was about 102), exact length, every stack slot right; left: order of a few float instructions in the last part of the inlined quaternion to matrix code and the first dot product
+// STATUS: MATCH
 // DOES: [Animation] Applies one evaluated animation frame to an actor: bone positions and rotations go to the output pose, attached nodes get their matrices and weights, root motion sets the actor's movement or its position and angles, and the frame's events and weight channels are passed on.
 // NAME: AnimatedActor::ApplyPose (own name)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// FILLER: volatile on the table entry and on its copy in the two handle lookups (Resolve, ResolveV). It keeps the 8 byte aligned
+// copy on the stack and the order of the two loads, as in the original; that the original had it is a guess.
+// Notes: move.x and move.y are written by small inline setters in two places. That sets the numbers by which cl orders the products.
 #include <new>
 #include <math.h>
 
@@ -89,6 +92,8 @@ struct Vec3 {
         static Vec3 zero(g_zero, g_zero, g_zero);
         return zero;
     }
+    __forceinline void SetX(float f) { x = f; }
+    __forceinline void SetY(float f) { y = f; }
     Vec3& Euler(const Quat&);
     float Dot(float a, float b, float c) const { return x * a + y * b + z * c; }
 };
@@ -397,7 +402,7 @@ void AnimatedActor::ApplyPose(AnimFrameData* frame) {
             BonePosition height(positions[r->root]);
             move = offset.xyz;
             if (r->vertical != -1 && r->extra != -1) {
-                move.y = Vec3(offsets[r->vertical].xyz).y;
+                move.SetY(Vec3(offsets[r->vertical].xyz).y);
                 Matrix m(output->entries[pivot]);
                 m.position = Vec3(0.f, height.xyz.y, 0.f);
                 output->Set(pivot, m);
@@ -411,7 +416,7 @@ void AnimatedActor::ApplyPose(AnimFrameData* frame) {
                 else if (r->root != -1) q = rotationsIn[r->root];
                 __declspec(align(16)) Matrix m(q, Vec3(g_zero, g_zero, g_zero));
                 Vec3 v(move);
-                move.x = v.Dot(m.m[0], m.m[3], m.m[6]);
+                move.SetX(v.Dot(m.m[0], m.m[3], m.m[6]));
                 move.y = v.Dot(m.m[1], m.m[4], m.m[7]);
                 move.z = Dot3(v.x, v.y, v.z, m.m[2], m.m[5], m.m[8]);
             }

@@ -4840,6 +4840,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 00565c60 (98.9 -> 100%, no filler), the same way: product `l.m[i][k]*r.m[k][j]`; the keys said l and r need numbers 14 and 13 and the address temporaries must move by 3. Five more named variables, and `flags` read twice instead of through a local, gave that.
 - 007c6250 (98.0 -> 100%, 36 wrong rows, no filler): two matrices are filled in different ways, the first by a method that writes `rot.m[0][0]`, the second by the constructor with `rot[0][0]`. If two similar blocks in one function differ in operand order, two different helpers are likely.
 
+## LESSON: INLINE SETTERS MOVE A MEMBER TO A HIGHER NUMBER (Dec 25, 0096eca0 matched, 6,111 bytes)
+- Variables are numbered in the order the compiler meets them: first in the text of the function itself, then in the inlined bodies. A struct member written directly gets a low number, the same member first written by an inline setter a high one. For a swapped pair of member variables, try setter against direct write at the first place where that member is written (here `move.SetX()` and `move.SetY()`, 9 wrong rows -> 100%).
+
 ## LESSON: A SECOND XOR FOR A REGISTER THAT IS ALREADY ZERO (Dec 25, 0086e480 matched, one marked filler)
 - `xor ebx,ebx` twice: one of the zeros came through a small struct copy (`Values v = { a, b }; ev->values = v;`). An 8-byte struct copy is split up late, so its zeros are values of their own with their own xor.
 
