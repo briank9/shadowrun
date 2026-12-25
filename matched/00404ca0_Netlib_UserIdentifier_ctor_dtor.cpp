@@ -1,23 +1,23 @@
-// STATUS: 95.7% only push 0x100 scheduled after (not before) the m2 flag/vptr stores
+// STATUS: MATCH
 // DOES: [Network] Constructor of the global user identifier object: sets default ids and five message members, clears its buffers, stores itself in a global pointer and registers itself.
+// FILLER: Tn() on a24 makes no code; it gives the three address registers (eax, ecx, edx) of the w_memset calls (without it each is one further on, 8 rows).
 template<class T> inline T Tn(T x){ return x ? x : x; }
 extern "C" void* __cdecl Crt_memset(void* p, int v, unsigned n);
 void __cdecl w_memset(void* p, int v, unsigned n);
 
-struct Hd { int lo, hi; Hd() : lo(0), hi(0x80000000) {} };
-struct MsgBase {
-    char flag;              // +4
-    int pad[0x10];
-    Hd h;                   // +0x48
-    MsgBase() { flag = 0; }
+struct TimeStamp { unsigned __int64 v; TimeStamp() : v(0x8000000000000000ui64) {} };   // "no time" value
+struct IdMessageRoot { virtual void v0(); };
+struct IdMessageBase : IdMessageRoot {
+    char name[0x44];        // +4
+    TimeStamp time;         // +0x48
+    IdMessageBase() { name[0] = 0; }
     virtual void v0();
 };
-struct Msg : MsgBase {
-    Msg() {}
+struct IdMessage : IdMessageBase {
+    IdMessage() {}
     virtual void v0();
 };
-struct Pair { int a, b; Pair() : a(4), b(4) {} };
-struct Buf { char d[0x100]; Buf() { Crt_memset(d, 0, 0x100); } };
+struct NetNameBuf { char d[0x100]; NetNameBuf() { Crt_memset(d, 0, 0x100); } };
 struct Ty { int v; Ty(int x) : v(x) {} };
 
 namespace Netlib {
@@ -32,14 +32,11 @@ struct UserIdentifier {
     Ty p1c; Ty p20;
     char a24[0x10];     // +0x24
     int f34;            // +0x34
-    Msg m0;             // +0x38
-    Msg m1;             // +0x88
-    Msg m2;             // +0xd8
-    Msg m3;             // +0x128
-    Buf buf;            // +0x178
+    IdMessage m[4];     // +0x38
+    NetNameBuf buf;     // +0x178
     char b278;          // +0x278
     int pad27c;         // +0x27c
-    Msg m4;             // +0x280
+    IdMessage m4;       // +0x280
     Ty t;               // +0x2d0
     char b2d4;          // +0x2d4
     UserIdentifier();

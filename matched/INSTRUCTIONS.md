@@ -4833,6 +4833,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Count wrong rows as well as the score: a draft that is 1 byte longer scores about 55% and can still be the best one (006851c0: 4 wrong rows, keep file in matched/scratch/hard_order).
 - No use, do not repeat: 00713150, 0059b960 and 00896190 (1,200 forms each), 007bb910 (5,000).
 
+## LESSON: A PUSH IN THE WRONG PLACE (Dec 25)
+- First function solved with the instruction order rule: 00404ca0 (95.7 -> 100%, one marked filler). A push came too late; four single messages became one array `m[4]` and each pair of ints one 64-bit time value, which gave the push the right priority.
+
 ## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
 - collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).
 - Restart from the matched helper of a sister (here 00b18550, with its own `in` object per case) instead of repairing an old draft. A named reference that is really used (`hkVector4& sepNormal`) replaced the last dummies.
