@@ -1,4 +1,4 @@
-// STATUS: 56.8% of the bytes, 31 wrong rows (before 95.3% and 61 rows), 4586/4598 bytes; one vector class for all places. Left: x87 operand order in the plane-sum length, the second normal and the six-plane part
+// STATUS: PARTIAL 55.7% of the bytes, 21 wrong rows (before 56.8% and 31), 4596/4598 bytes, no filler; left: x87 order in the second normal, the first plane distance of the six-plane part and the scale of the sixth plane (these depend on symbol numbers)
 // DOES: [Physics] Computes the plane of every triangle of a convex hull; detects a flat hull and adds its border planes, and makes six planes around a hull that is only a line or a point.
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -20,13 +20,13 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a(3) + b(3); }
     __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
     __forceinline hkSimdReal lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline float lengthSquared4() const { return x * x + y * y + z * z + w * w; }
+    __forceinline float lengthSquared4() const { const hkVector4& t = *this; return t(0) * t(0) + t(1) * t(1) + t(2) * t(2) + t(3) * t(3); }
     __forceinline hkSimdReal lengthInverse3() const { const float l = x * x + y * y + z * z; return l != 0.0f ? hkReal(hkMath::sqrtInverse(l)) : hkReal(0.0f); }
     __forceinline void mul4(hkSimdReal r) { const float f = r; x *= f; y *= f; z *= f; w *= f; }
     __forceinline void setMul4(hkSimdReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
     __forceinline hkSimdReal dot3(const hkVector4& a) const { return x * a(0) + a.y * y + a.z * z; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { float n0 = a(1) * b(2) - a(2) * b(1); float n1 = b(0) * a(2) - a.x * b.z; float n2 = b.y * a(0) - a(1) * b.x; set(n0, n1, n2, 0.0f); }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { float n0 = b.z * a(1) - a(2) * b.y; float n1 = b(0) * a(2) - a.x * b.z; float n2 = b.y * a(0) - a(1) * b.x; set(n0, n1, n2, 0.0f); }
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
@@ -208,22 +208,22 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
                     a.m_plane(0) = -b.m_plane(0);
                     a.m_plane(1) = -b.m_plane(1);
                     a.m_plane(2) = -b.m_plane(2);
-                    flag = true; const Edge* a0 = a.m_edges[0]; const Edge* a2 = a.m_edges[2]; const Edge* a1 = a.m_edges[1];
-                    if (Topo_CompareEdgePairs(edges, a0, b.m_edges[0], a1, b.m_edges[1], a.m_plane, b.m_plane) ||
-                        Topo_CompareEdgePairs(edges, a0, b.m_edges[0], a1, b.m_edges[2], a.m_plane, b.m_plane)) {
+                    flag = true; const Edge* a2 = a.m_edges[2]; const Edge* a1 = a.m_edges[1];
+                    if (Topo_CompareEdgePairs(edges, a.m_edges[0], b.m_edges[0], a1, b.m_edges[1], a.m_plane, b.m_plane) ||
+                        Topo_CompareEdgePairs(edges, a.m_edges[0], b.m_edges[0], a1, b.m_edges[2], a.m_plane, b.m_plane)) {
                         flag = true;
-                        Plane_BuildFromTriangle(a.m_plane, verts[a0->m_vertex], verts[a1->m_vertex], verts[a2->m_vertex], planes);
+                        Plane_BuildFromTriangle(a.m_plane, verts[a.m_edges[0]->m_vertex], verts[a1->m_vertex], verts[a2->m_vertex], planes);
                     }
-                    if (Topo_CompareEdgePairs(edges, a0, b.m_edges[0], a2, b.m_edges[1], a.m_plane, b.m_plane) ||
-                        Topo_CompareEdgePairs(edges, a0, b.m_edges[0], a2, b.m_edges[2], a.m_plane, b.m_plane)) {
+                    if (Topo_CompareEdgePairs(edges, a.m_edges[0], b.m_edges[0], a2, b.m_edges[1], a.m_plane, b.m_plane) ||
+                        Topo_CompareEdgePairs(edges, a.m_edges[0], b.m_edges[0], a2, b.m_edges[2], a.m_plane, b.m_plane)) {
                         flag = true;
-                        Plane_BuildFromTriangle(a.m_plane, verts[a0->m_vertex], verts[a2->m_vertex], verts[a1->m_vertex], planes);
+                        Plane_BuildFromTriangle(a.m_plane, verts[a.m_edges[0]->m_vertex], verts[a2->m_vertex], verts[a1->m_vertex], planes);
                     }
                     if (Topo_CompareEdgePairs(edges, a1, b.m_edges[0], a2, b.m_edges[1], a.m_plane, b.m_plane) ||
                         Topo_CompareEdgePairs(edges, a1, b.m_edges[0], a2, b.m_edges[2], a.m_plane, b.m_plane) ||
                         Topo_CompareEdgePairs(edges, a1, b.m_edges[1], a2, b.m_edges[2], a.m_plane, b.m_plane)) {
                         flag = true;
-                        Plane_BuildFromTriangle(a.m_plane, verts[a1->m_vertex], verts[a2->m_vertex], verts[a0->m_vertex], planes);
+                        Plane_BuildFromTriangle(a.m_plane, verts[a1->m_vertex], verts[a2->m_vertex], verts[a.m_edges[0]->m_vertex], planes);
                     }
                 }
             }
@@ -240,7 +240,7 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
     if (planes.getSize() > 1)
         quickSort(planes.m_data, planes.getSize(), PlaneLess);
     
-    { int numOut; Points_DedupeWithinRadius(cfg.m_weldTol, planes, numOut); }
+    dedupe(cfg.m_weldTol, planes);
 
     int n = planes.getSize();
     if (n < 2) {
@@ -270,20 +270,20 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
         hkVector4& p0 = planes[n];
         p0.setCross(d, bestAxis);
         p0.normalize3();
-        p0(3) = -(hkReal)v0.dot3(p0);
+        p0(3) = -hkReal(p0.dot3(v0));
         hkVector4& p1 = planes[n + 1];
         p1.setCross(d, p0);
         p1.normalize3();
         p1(3) = -hkReal(p1.dot3(v0));
         hkVector4& p2 = planes[n + 2];
         p2.setNeg4(p0);
-        p2(3) = -(hkReal)v0.dot3(p2);
-        hkVector4& p3 = planes.m_data[n + 3];
+        p2(3) = -hkReal(p2.dot3(v0));
+        hkVector4& p3 = planes[n + 3];
         p3.setNeg4(p1);
         p3(3) = -(hkReal)v0.dot3(p3);
         hkVector4& p4 = planes[n + 4];
         p4 = d; p4.normalize3();
-        p4(3) = -(hkReal)p4.dot3(v0);
+        p4(3) = -hkReal(p4.dot3(v0));
         hkVector4& p5 = planes[n + 5];
         p5.setNeg4(p4);
         p5.normalize3();

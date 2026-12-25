@@ -4849,6 +4849,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - One local more or less changes the operand order in all later sections. Fix from front to back and judge a change by the total.
 - Copy the best forms of the nearest relative as a start, then test each one again: they do not carry over as a whole.
 
+## LESSONS: SINGLE X87 SWAPS ARE CALCULATED, NOT SEARCHED (Dec 25, 00b2eb10 31 -> 21 wrong rows, no filler)
+- Which number counts: named scalars mod 2048, register temporaries mod 1024, floats behind a plain `[p]` the number of the pointer mod 8. In 00b2eb10 the block `cross(d, p0)` is right only if the number of p0 is divisible by 8; it was 490. `dedupe()` instead of a block with a local count, and one local less, made it 488.
+- Unused locals and unused inline parameters moved nothing there. A real local more or less does, and `operator()(i)` against a plain field moved 17 to 34 numbers.
+- If two neighbouring blocks need numbers that exclude each other (one at most 2047, the later one at least 2049), they do not use the same helper.
+- Score each region of a large function separately: a variant with more wrong rows in total can show the right form for one region.
+- Open lead: the 4-byte key read in 00b15a80 adds byte 4 before byte 3. The matched 00b361b0, 00b368b0 and 00b36550 use J_ for the same read; one natural form would clean up all four. 124 shift and add trees did not give it.
+
 ## LESSON: ONE UNIFORM MATRIX PRODUCT, THEN COUNT THE NAMES BEFORE IT (Dec 25, 00559370 99.5 -> 100%, no filler)
 - Write the product the same way for every element (here `a.m[i][1]*b[1][j] + a.m[i][0]*b[0][j] + a.m[i][2]*b[2][j]`), not with another accessor per statement.
 - The members of a local matrix get their numbers in order of first use, in packs of 32. The original had row 0 in the first pack and rows 1 to 3 in a later one, so exactly eight more named variables had to exist before the product. Named, used references in the caller (clock, color, world, position, manager ...) gave them.
