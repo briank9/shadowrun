@@ -221,7 +221,7 @@ static __declspec(noinline) hkBool extractAxes(const hkMatrix3& m, hkVector4& a,
 }
 }
 namespace nsAabb {
-static const volatile float HK_REAL_MIN = -1.3611281e38f;
+static const float HK_REAL_MIN = -1.3611281e38f;
 static const float HK_REAL_MAX = 1.3611281e38f;
 
 struct __declspec(align(16)) hkVector4 {
@@ -483,7 +483,6 @@ struct hkGeometry {
     hkArray<hkVector4> m_vertices;
     hkArray<Triangle> m_triangles;
 };
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkStridedVertices { int m_numVertices; int m_striding; int m_pad; const hkReal* m_vertices; };
 struct hkTransform { hkMatrix3 m_rotation; hkVector4 m_translation; };
 struct hkShape;
