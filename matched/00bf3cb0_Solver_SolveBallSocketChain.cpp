@@ -1,4 +1,4 @@
-// STATUS: 10.0% written from the 99.6% scalar sibling 00bf35d0; frame, calls and flow equal, 172 of 1200 rows wrong: original keeps a second pointer for the first row in the forward loop, x87 operand order
+// STATUS: 10.1% written from the scalar sibling 00bf35d0; frame, calls and flow equal; left: original keeps a second pointer for the first row in the forward loop, x87 operand order
 // FLAGS: /O2 /Gy
 // NAME: hkSolveStabilizedBallSocketChain
 // DOES: [Physics] Solves a chain of ball-and-socket joints at once: builds the three velocity errors of every joint, runs the forward pass with the 3x3 blocks, then goes back and applies the impulses to the bodies.
@@ -36,20 +36,21 @@ struct Body {
 };
 struct Jac {
   hkVector4 lin, angA, angB;
-  __forceinline void velocity(const hkVector4& linA, const hkVector4& vA, const hkVector4& linB, const hkVector4& vB, hkVector4& out) const {
+  static __forceinline void velocity(const Jac& j, const hkVector4& linA, const hkVector4& vA, const hkVector4& linB, const hkVector4& vB, hkVector4& out) {
+    
     hkVector4 d; d.setSub4(linA, linB);
-    hkVector4 ta; ta.setMul4(vA, angA); hkVector4 tb; tb.setMul4(vB, angB);
-    d.setMul4(lin, d);
+    hkVector4 ta; ta.setMul4(vA, j.angA); hkVector4 tb; tb.setMul4(vB, j.angB);
+    d.setMul4(j.lin, d);
     ta.setAdd4(tb, ta);
     out.setAdd4(ta, d);
   }
 };
 __forceinline void hkVector4::_setRotatedDir(const hkMatrix3& m, const hkVector4& v) {
-const hkReal v0 = v.x; const hkReal v1 = v.y; const hkReal v2 = v.z;
-  x = m.col0.x * v0 + m.col1.x * v1 + m.col2.x * v2;
-  y = m.col0.y * v0 + m.col1.y * v1 + m.col2.y * v2;
-  z = m.col0.z * v0 + m.col1.z * v1 + m.col2.z * v2;
-  w = 0.0f;
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); 
+  (*this)(0) = m.col0.x * v0 + m.col1.x * v1 + m.col2.x * v2;
+  (*this)(1) = m.col0.y * v0 + m.col1.y * v1 + m.col2.y * v2;
+  (*this)(2) = m.col0.z * v0 + m.col1.z * v1 + m.col2.z * v2;
+  (*this)(3) = 0.0f;
 }
 struct Tri { hkMatrix3 lower, diagInv, upper; };
 struct Rows { Jac row[3]; };
@@ -68,12 +69,12 @@ static __forceinline float calcRhs(const SolverInfo& info, const ChainSchema* sc
   hkVector4 dAngA; dAngA.setSub4(a->ang, a->prevAng);
   hkVector4 dLinB; dLinB.setSub4(b->lin, b->prevLin);
   hkVector4 dAngB; dAngB.setSub4(b->ang, b->prevAng);
-  hkVector4 vel1; jac.velocity(dLinA, dAngA, dLinB, dAngB, vel1);
+  hkVector4 vel1; Jac::velocity(jac, dLinA, dAngA, dLinB, dAngB, vel1);
   hkVector4 pLinA = a->prevLin;
   hkVector4 pAngA = a->prevAng;
   hkVector4 pLinB = b->prevLin;
   hkVector4 pAngB = b->prevAng;
-  hkVector4 vel0; jac.velocity(pLinA, pAngA, pLinB, pAngB, vel0);
+  hkVector4 vel0; Jac::velocity(jac, pLinA, pAngA, pLinB, pAngB, vel0);
 vel0.mul4(tau * info.f40); vel1.mul4(schema->damping);
   hkVector4 sum; sum.setAdd4(vel0, vel1);
   return tau * jac.lin.w - sum.horizontalAdd3();
@@ -105,20 +106,23 @@ static __forceinline void applyImpulse(float s, const Jac* j, Body* ba, Body* bb
 void solveBallSocketChain(const SolverInfo& info, void* unused, char* accumulators, ChainSchema* schema, float* results)
 {
   const int n = schema->numRows;
-  hkVector4* v = schema->getVel();
   Rows* rows = schema->getRows();
+  hkVector4* v = schema->getVel();
   int* offsets = schema->getOffsets();
   Tri* tri = schema->getTri();
-
+  
   v[-1].setZero4();
+  
   for (int i = 0; i < n; i++)
   {
     const Body* a = (const Body*)(accumulators + offsets[i]);
     const Body* b = (const Body*)(accumulators + offsets[i + 1]);
+    
     hkVector4 rhs;
     rhs.x = calcRhs(info, schema, rows[i].row[0], a, b);
     rhs.y = calcRhs(info, schema, rows[i].row[1], a, b);
     rhs.z = calcRhs(info, schema, rows[i].row[2], a, b);
+    
     hkVector4 t; t._setRotatedDir(tri[i].lower, v[i - 1]);
     t.setSub4(rhs, t);
     v[i]._setRotatedDir(tri[i].diagInv, t);

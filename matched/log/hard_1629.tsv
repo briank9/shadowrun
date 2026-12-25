@@ -1,0 +1,1 @@
+00a9e7f0	69.4	0	60	RTM /O2 /Gy /EHsc	unchanged: operand and statement order of the cross product, set or member stores, and up to 7 extra declarations before or inside buildOrthonormal do not move the reload order of the axis after the square root; left: that reload order in the three inlined copies

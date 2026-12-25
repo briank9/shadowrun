@@ -1,4 +1,4 @@
-// STATUS: 56.5% exact length; stock vector helpers, both motion states read again before the shape block; left: stack slot assignment, x87 operand order in the velocity and rotation math, register choice at the end
+// STATUS: 58.9% exact length; the called speed function has the body of the match 00b117e0, vertex ids in a plain array, body B read once for the weld block; 446 instruction rows (added plus removed) differ of 1166, 168 with registers and stack slots masked. Left: scalar stack slots 0x20-0x30, x87 operand order in the velocity and rotation math, register choice at the end
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // Havok predictive GSK agent: TOI search between two convex bodies (secant iterations on the distance, then a
@@ -19,6 +19,9 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void set(const hkReal& a, const hkReal& b, const hkReal& c, const hkReal& d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setMul4(hkSimdRealParameter rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
   __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
   __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
   __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
@@ -76,6 +79,7 @@ struct hkpCdBody {
     int key;
     const hkMotionState* motion;
     const hkpCdBody* parent;   // +0xc
+    __forceinline const hkpCdBody* getRoot() const { const hkpCdBody* b = this; while (b->parent) b = b->parent; return b; }
 };
 struct hkStepInfo { hkTime startTime, endTime; hkReal deltaTime, invDeltaTime; };
 struct Config { char pad[0x3a]; char flag; };
@@ -177,6 +181,14 @@ struct hkThreadMemory {
     }
 };
 
+template <class T> __forceinline T* hkAllocateStack(int n) { return reinterpret_cast<T*>(hkThreadMemory::getInstance().allocateStack(n * sizeof(T))); }
+template <class T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack((char*)p); }
+__forceinline void getVertexIds(const Gsk& g, unsigned short* ids, unsigned char& n) {
+  ids[0] = g.vertsB[0].id; n = (unsigned char)g.dimB;
+  unsigned short invalid = 0xffff;
+  if (g.dimB < 2) ids[1] = invalid; else ids[1] = g.vertsB[1].id;
+  if (g.dimB < 3) ids[2] = invalid; else ids[2] = g.vertsB[2].id;
+}
 void lerp2Ha(const hkSweptTransform& st, hkTime time, hkReal tAddOn, hkTransform& out);       // 0xb3fb80
 void Math_ComputeBlendByMode(const hkVector4* a, const hkVector4* b, int dimA, int dimB, const hkVector4* dir,
                              hkVector4* pt, hkVector4* sep);                                    // 0xb064b0
@@ -184,35 +196,47 @@ void FUN_00b12170(const Motion* m, const Tolerances* tol, ToiResult* r);
 
 extern const double g_dZero;
 template<class T> inline T hkMax2T(T a, T b) { return b > a ? b : a; }
+template<class T> inline T hkMin2T(T a, T b) { return a < b ? a : b; }
 inline hkReal hkSqrt(hkReal x) { return (hkReal)sqrt(x); }
 inline hkReal hkMax2(hkReal a, hkReal b) { return b > a ? b : a; }
 
 // 0xb117e0: register-argument helper (n, dir, pt, b in registers)
-struct FVec3 { float x, y, z, w; };
-struct FBody { char pad[0x40]; float p0x, p0y, p0z, t0; float p1x, p1y, p1z, invDt; };
-struct BP { const FBody* p; };
-struct VP { const FVec3* p; };
-static __declspec(noinline) float F(const FVec3* n, const FVec3* dir, const FVec3* pt, const FBody* b, BP ap, VP op, float t)
+struct hkMotionPair { char pad[0x40]; hkVector4 c0; hkVector4 c1; };
+struct MP { const hkMotionPair* p; };
+struct VP { const hkVector4* p; };
+static __forceinline hkReal pointSpeedA(const hkVector4* n, const hkVector4& ang, const hkVector4* pt, const hkMotionPair* m, hkReal time)
 {
-    const FBody* a = ap.p; const FVec3* o = op.p;
-    FVec3 no; no.x = -o->x; no.y = -o->y; no.z = -o->z;
-    float d = n->x * no.x + n->y * no.y + n->z * no.z;
-    float sA = (t - a->t0) * a->invDt; float wA = 1.0f - sA;
-    FVec3 pA; pA.x = a->p0x * wA + a->p1x * sA; pA.y = a->p0y * wA + a->p1y * sA; pA.z = a->p0z * wA + a->p1z * sA;
-    FVec3 qA; qA.x = pt->x - pA.x; qA.y = pt->y - pA.y; qA.z = pt->z - pA.z;
-    FVec3 c; c.x = qA.y * dir[0].z - qA.z * dir[0].y; c.y = qA.z * dir[0].x - qA.x * dir[0].z; c.z = qA.x * dir[0].y - qA.y * dir[0].x;
-    float v = n->x * c.x + n->y * c.y + n->z * c.z;
-    if (v > 0.0f) v = (float)(v / 1.2); else v = (float)(v * 1.2);
-    v = v + d;
-    float sB = (t - b->t0) * b->invDt; float wB = 1.0f - sB;
-    FVec3 pB; pB.x = b->p0x * wB + b->p1x * sB; pB.y = b->p0y * wB + b->p1y * sB; pB.z = b->p0z * wB + b->p1z * sB;
-    FVec3 qB; qB.x = pt->x - pB.x; qB.y = pt->y - pB.y; qB.z = pt->z - pB.z;
-    FVec3 e; e.x = qB.y * dir[1].z - qB.z * dir[1].y; e.y = qB.z * dir[1].x - qB.x * dir[1].z; e.z = qB.x * dir[1].y - qB.y * dir[1].x;
-    float vb = n->x * e.x + n->y * e.y + n->z * e.z;
-    if (vb < 0.0f) return (float)(v - vb / 1.2);
-    return (float)(v - vb * 1.2);
+  hkVector4 com; { hkReal t = (time - m->c0.w) * m->c1.w; const hkReal s = 1.0f - t; const hkVector4* c = &m->c0; const hkVector4& a = c[0]; const hkVector4& b = c[1]; com.x = s * a(0) + t * b(0); com.y = (s * a.y) + (t * b.y); com.z = s * a.z + b.z * t; }
+  hkVector4 r; r(0) = (*pt)(0) - com(0); r(1) = (*pt)(1) - com(1); r(2) = (*pt)(2) - com(2);
+  hkVector4 c;
+  const double nx = ang(1) * r(2) - r.y * ang.z;
+  const double ny = (ang.z * r.x) - (r(2) * ang(0));
+  const double nz = ang(0) * r(1) - ang(1) * r(0);
+  c.x = nx; c.y = ny; c.z = nz;
+  const hkVector4& nn = *n;
+  return (c.x * nn.x) + nn(1) * c(1) + c(2) * nn(2);
 }
-
+static __forceinline hkReal pointSpeedB(const hkVector4* n, const hkVector4& ang, const hkVector4* pt, const hkMotionPair* m, hkReal time)
+{
+  hkVector4 com; { hkReal t = (time - m->c0.w) * m->c1.w; const hkReal s = 1.0f - t; const hkVector4& a = m->c0; const hkVector4& b = m->c1; com.x = s * a(0) + t * b(0); com.y = (s * a.y) + (t * b.y); com.z = s * a.z + b.z * t; }
+  hkVector4 r; r(0) = (*pt)(0) - com(0); r(1) = (*pt)(1) - com(1); r(2) = (*pt)(2) - com(2);
+  hkVector4 c;
+  const double nx = ang(1) * r(2) - ang(2) * r(1);
+  const double ny = (ang.z * r.x) - (r(2) * ang(0));
+  const double nz = ang(0) * r(1) - ang(1) * r(0);
+  c.x = nx; c.y = ny; c.z = nz;
+  const hkVector4& nn = *n;
+  return (c.x * nn.x) + nn(1) * c(1) + c(2) * nn(2);
+}
+static __declspec(noinline) hkReal F(const hkVector4* n, const hkVector4* ang, const hkVector4* pt, const hkMotionPair* mB, MP mAw, VP lw, hkReal time)
+{
+  const hkMotionPair* mA = mAw.p; hkVector4 nl; const hkVector4* lin = lw.p;
+  nl.setNeg4(*lin);
+  const hkVector4& n0 = *n; hkReal rel = n0.dot3(nl);
+  { const hkReal v = pointSpeedA(n, ang[0], pt, mA, time); rel += (v <= 0.0f) ? v * 1.2f : v / 1.2f; }
+  { const hkReal v = pointSpeedB(n, ang[1], pt, mB, time); if (v >= 0.0f) rel -= v * 1.2f; else rel -= v / 1.2f; }
+  return rel;
+}
 struct Frame { hkTransform transA; Motion mo; hkTransform aTb; hkTransform transB; };
 struct Ids { unsigned short v[3]; };
 
@@ -221,18 +245,11 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
                   const hkVector4* angVel, hkReal t0, hkReal t1, hkReal d0, hkReal d1, hkpProcessCollisionOutput* output)
 {
     int i = 0;
+    
     hkReal radiusSum = in3->bodyA->shape->radius + in3->bodyB->shape->radius;
     hkReal ratio = (d1 - d0) / (t1 - t0);
-    hkReal t;
-
-    hkReal dist;
-    char done;
-    Frame fr;
-    hkTransform& transA = fr.transA;
-    hkTransform& transB = fr.transB;
-    hkTransform& aTb = fr.aTb;
-    hkVector4 pt;
-    hkVector4 sep;
+    hkReal dist; hkReal t; char done;
+    hkTransform transB; hkTransform transA, aTb; hkVector4 sep; hkVector4 pt;
     do {
         hkReal x = d1 - d0;
         if (x > -tol->accuracy) {
@@ -292,7 +309,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
         }
         hkReal dd = sep.w - radiusSum;
         dist = dd;
-        if (fabsf(dd - tol->target) < tol->accuracy || done || t0 == t1) break;
+        if (fabsf(dd - tol->target) < tol->accuracy||done||t0 == t1) break;
         if (dist < tol->target) {
             t1 = t;
             d1 = dist;
@@ -305,25 +322,25 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
     const hkStepInfo* si = &in3->input->stepInfo;
     hkReal toi = si->startTime + hkMax2T<hkReal>(tol->minSeparation, si->deltaTime * t);
     if (toi < output->toi.time && si->endTime - tol->minSeparation > toi) {
-        const hkpShape* shapeA = in3->bodyA->shape;
-        hkVector4 p;
+        const hkpCdBody* bB = in3->bodyB; const hkpShape* shapeA = in3->bodyA->shape; hkVector4 p;
         p.setTransformedPos(transA, pt);
+
         hkContactPoint cp;
         cp.normal.setRotatedDir(transA, sep);
         cp.pos.setAddMul4(p, cp.normal, -shapeA->radius - dist);
         cp.normal.w = dist;
-        hkVector4 n = cp.normal;
         int r = 2;
-        if (in3->bodyB->shape->type == 5) {
-            Ids ids;
-            const int nb = gsk->dimB;
-            unsigned short ff = 0xffff;
-            ids.v[0] = gsk->vertsB[0].id;
-            char cnt = (char)nb;
-            if (nb < 2) ids.v[1] = ff; else ids.v[1] = gsk->vertsB[1].id;
-            if (gsk->dimB >= 3) ff = gsk->vertsB[2].id;
-            ids.v[2] = ff;
-            r = in3->bodyB->shape->weld(&ids, &cnt, &cp, transB, shapeA, transA, n);
+        hkVector4 n = cp.normal;
+        const hkpCdBody* bB2 = in3->bodyB;
+        if (bB2->shape->type == 5) {
+            unsigned short ids[3];
+            int nb = gsk->dimB;
+            ids[0] = gsk->vertsB[0].id;
+            unsigned char cnt = (unsigned char)nb;
+            if (nb < 2) ids[1] = 0xffff; else ids[1] = gsk->vertsB[1].id;
+            if (nb < 3) ids[2] = 0xffff; else ids[2] = gsk->vertsB[2].id;
+
+            r = bB2->shape->weld(ids, (char*)&cnt, &cp, transB, shapeA, transA, n);
             cp.normal = n;
             if (r == 0 && in3->input->config->flag) return;
         }
@@ -356,7 +373,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
         }
         hkReal pv = vel.dot3(cp.normal);
         if (r == 1 && pv > -1.1920928955078125e-07f) {
-            Motion& mo = fr.mo;
+            Motion mo;
             mo.t = t;
             hkReal dt = in3->input->stepInfo.deltaTime;
             hkReal sA = dt * mA->swept.com1.w;
@@ -380,19 +397,16 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             hkReal rot = lB + lA;
             hkReal lv = lin.x * cp.normal.x + lin.y * cp.normal.y + lin.z * cp.normal.z;
             mo.f44 = rot + lv;
-            const hkMotionState* msA = in3->bodyA->motion; const hkMotionState* msB = in3->bodyB->motion; mo.mA = msA; mo.mB = msB; mo.stepInfo = &in3->input->stepInfo;
-            mo.radiusSum = in3->bodyB->shape->radius + in3->bodyA->shape->radius;
+            const hkpShape* sh = in3->bodyA->shape; const hkpShape* shB = in3->bodyB->shape; const hkMotionState* msA = in3->bodyA->motion; const hkMotionState* msB = in3->bodyB->motion; mo.mA = msA; mo.mB = msB;  mo.stepInfo = &in3->input->stepInfo;
+            mo.radiusSum = shB->radius + sh->radius;
             mo.linVel = lin;
-            const hkpShape* sh = in3->bodyA->shape;
+            
             int ns = sh->getNumCollisionSpheres();
             mo.count = ns;
             mo.count2 = ns;
-            hkSphere* buf = (hkSphere*)hkThreadMemory::getInstance().allocateStack(ns * sizeof(hkSphere));
-            mo.pts = buf;
-            sh->getCollisionSpheres(buf);
-            hkReal qB = msB->objectRadius * mo.angB.w * mo.angB.w;
-            hkReal qA = msA->objectRadius * mo.angA.w * mo.angA.w;
-            mo.f18 = qA + qB;
+            mo.pts = hkAllocateStack<hkSphere>(mo.count);
+            sh->getCollisionSpheres(mo.pts);
+            hkReal qA = msA->objectRadius * mo.angA.w * mo.angA.w; hkReal qB = msB->objectRadius * mo.angB.w * mo.angB.w; mo.f18 = qA + qB;
             mo.f1c = 1.0f / (mo.f18 + 1.1920928955078125e-07);
             mo.normalB.setRotatedInverseDir(transB, cp.normal);
             mo.vertB.x = gsk->vertsB[0].x;
@@ -402,8 +416,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             ToiResult res;
             res.toi = 1.0f;
             FUN_00b12170(&mo, tol, &res);
-            char* pp = (char*)mo.pts;
-            hkThreadMemory::getInstance().deallocateStack(pp);
+            hkDeallocateStack(mo.pts);
             if (res.toi < 1.0f) {
                 hkVector4 q;
                 q.setTransformedPos(transA, res.point);
@@ -414,10 +427,8 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             if (pv * 1.2000000476837158 < ratio) {
                 pv = ratio;
             } else {
-                BP ap = { (const FBody*)in3->bodyA->motion };
-                VP op = { (const FVec3*)&in3->linearTimInfo };
-                pv = F((const FVec3*)&cp.normal, (const FVec3*)angVel, (const FVec3*)&cp.pos,
-                       (const FBody*)in3->bodyB->motion, ap, op, toi);
+                MP ap = { (const hkMotionPair*)in3->bodyA->motion }; VP op = { &in3->linearTimInfo };
+                pv = F(&cp.normal, angVel, &cp.pos, (const hkMotionPair*)in3->bodyB->motion, ap, op, toi);
                 if (pv > g_dZero) pv = 0.0f;
             }
         }
@@ -429,10 +440,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
         if (in3->contactMgr->addToi(*in3->bodyA, *in3->bodyB, *in3->input, *output, toi, cp, &cache, pv, props) != 0)
             return;
         if (output->toi.time != 3.402820018375656e+38) {
-            const hkpCdBody* rb = in3->bodyB;
-            while (rb->parent) rb = rb->parent;
-            const hkpCdBody* ra = in3->bodyA;
-            while (ra->parent) ra = ra->parent;
+            const hkpCdBody* rb = in3->bodyB->getRoot(); const hkpCdBody* ra = in3->bodyA->getRoot();
             in3->contactMgr->removeToi(ra, rb, output->constraintOwner, &output->toi.props);
         }
         output->toi.sepVel = pv;
