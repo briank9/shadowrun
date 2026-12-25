@@ -1,4 +1,4 @@
-// STATUS: 99.4% plain version without barriers; left: one late `sub edi,eax` (other = 1 - master) and the order of a few instructions in the collection loop (one _ReadWriteBarrier() there gives 99.8%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Sorts all constraints of an island into solver batches in which no body appears twice, so several threads can build and solve them at once.
 // Writer side: 00adc150 calls this in the "StBuildJobs" path.
@@ -353,11 +353,13 @@ void Havok_SolveBatchedRows(hkpSimulationIsland* island, hkBool singlePass, Buil
             hkConstraintInternal* cEnd = entity->m_master.end();
             for (; c < cEnd; c++) {
                 ConstraintAndIndices ci;
+                hkObjectIndex* index = ci.m_index;
                 const int master = c->m_whoIsMaster;
-                ci.m_constraint = c;
                 const int other = 1 - master;
-                ci.m_index[master] = entityIndex;
-                ci.m_index[other] = hkObjectIndex(indexMap.getWithDefault((unsigned)(c->m_entities[other]), 0xffff));
+                ci.m_constraint = c;
+                hkObjectIndex& masterIndex = index[master];
+                masterIndex = entityIndex;
+                index[other] = hkObjectIndex(indexMap.getWithDefault((unsigned)(c->m_entities[other]), 0xffff));
                 allMultiThreadable &= int(c->m_multiThreadable != 0);
                 if (c->m_callbackRequest & 3) callbackConstraints.pushBackUnchecked(ci);
                 if (c->m_priority < 3) normalConstraints.pushBackUnchecked(ci);

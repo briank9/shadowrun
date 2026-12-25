@@ -4503,6 +4503,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - Do not reuse a local for a second purpose: a separate local for the new value can share its slot with something else and settle the order of the other slots. In 00ae7cf0, 99.8 to 100%, the covariance matrix got its own block and the chosen box centre its own local instead of reusing `e1`.
 
+- cl moves a later load above two stores and only a `_ReadWriteBarrier()` seems to stop it: write the stores through a named pointer or reference instead (00adb4e0, 99.4 to 100%: `index = ci.m_index; masterIndex = index[master];`). cl then has to assume that the stores can change the loaded value. Try this wherever a file still needs a barrier.
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.
