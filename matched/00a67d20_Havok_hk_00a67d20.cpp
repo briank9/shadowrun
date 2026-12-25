@@ -1,4 +1,5 @@
 // STATUS: 27.4% all instructions right; left the alignment padding of three loops (11 bytes, shifts the rest) and one reload order
+// DOES: [Havok] Packs the vertices of a convex shape in groups of four and works out the center and half size of the box around them.
 // COMPILER: RTM
 // FUNCTION: 00a67d20
 // FLAGS: /O2 /Gy /GS- /EHs-c-

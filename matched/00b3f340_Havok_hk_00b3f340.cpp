@@ -1,4 +1,5 @@
 // STATUS: 43.4% same instructions, wrong order around the mantissa mask
+// DOES: [Havok] Turns a float into an int, rounded to the nearest one, with integer steps on its bits only: exponent and mantissa are shifted by masks instead of branches, and too small values give zero.
 // FLAGS: /O2 /Gy
 // NOTE: BB() is an if/else of two empty barriers (no code) for register priority.
 #include <intrin.h>

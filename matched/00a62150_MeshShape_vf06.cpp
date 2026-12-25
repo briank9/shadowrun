@@ -1,4 +1,6 @@
 // STATUS: 24.1% hkMeshShape::getAabb; register allocation differs (orig: part/t reloaded into eax/esi, zero re-made per inner loop, out kept in edx)
+// DOES: [Havok] Gives the box of a mesh shape in world space: scales and transforms the corners of all triangles of all its parts and adds the tolerance.
+// NOTE: J_(&out) is filler: it makes no code and only steers the registers.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct hkTransform;
