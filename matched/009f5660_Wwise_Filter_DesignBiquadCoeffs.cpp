@@ -1,4 +1,4 @@
-// STATUS: 47.4% (left: xmm register numbering of the six coefficients at the join, orig b0,b1,a0,b2,a1,a2 = xmm0..5, and the order of the x87 and SSE instructions in the shelf and peak cases)
+// STATUS: MATCH
 // NAME: Wwise::CAkBiquadFilter::ComputeCoefs
 // DOES: [Audio] Works out the five biquad filter coefficients of one channel for the chosen filter type (low pass, high pass, band pass, notch, low shelf, high shelf, peaking) from frequency, gain and Q, clamped to half the sample rate.
 // FUNCTION: 009f5660
@@ -37,8 +37,8 @@ void BiquadFilter::ComputeCoefs(int iChannel, BiquadParams* pParams) {
         float c = 1.0f / (float)tan((fFreq * 3.1415927f) / fRate);
         float s2c = c * 1.4142135f;
         float c2 = c * c;
-        a0 = 1.0f;
         float c2p1 = c2 + 1.0f;
+        a0 = 1.0f;
         b0 = 1.0f / (c2p1 + s2c);
         b1 = b0 * 2.0f;
         b2 = b0;
@@ -88,9 +88,9 @@ void BiquadFilter::ComputeCoefs(int iChannel, BiquadParams* pParams) {
         float alpha = (float)(sin(w) * sqrt((1.0f / A + A) * 0.0f + 2.0f) * 0.5f);
         float Ap1 = A + 1.0f;
         float Am1 = A - 1.0f;
+        float t = 2.0f * (float)sqrt(A) * alpha;
         float Am1cs = Am1 * cs;
         float Ap1cs = Ap1 * cs;
-        float t = 2.0f * (float)sqrt(A) * alpha;
         b0 = ((Ap1 - Am1cs) + t) * A;
         b1 = (Am1 - Ap1cs) * A * 2.0f;
         b2 = ((Ap1 - Am1cs) - t) * A;
@@ -106,9 +106,9 @@ void BiquadFilter::ComputeCoefs(int iChannel, BiquadParams* pParams) {
         float alpha = (float)(sin(w) * sqrt((1.0f / A + A) * 0.0f + 2.0f) * 0.5f);
         float Ap1 = A + 1.0f;
         float Am1 = A - 1.0f;
+        float t = 2.0f * (float)sqrt(A) * alpha;
         float Am1cs = Am1 * cs;
         float Ap1cs = Ap1 * cs;
-        float t = 2.0f * (float)sqrt(A) * alpha;
         b0 = (Am1cs + t + Ap1) * A;
         b1 = (Ap1cs + Am1) * A * -2.0f;
         b2 = (Am1cs + Ap1 - t) * A;
@@ -122,22 +122,20 @@ void BiquadFilter::ComputeCoefs(int iChannel, BiquadParams* pParams) {
         float cs = (float)cos(w);
         float A = powf(10.0f, pParams->fGain * 0.025f);
         float alpha = (float)sin(w) / (pParams->fQ + pParams->fQ);
-        float aA = alpha * A;
-        float adA = alpha / A;
-        b0 = aA + 1.0f;
+        b0 = alpha * A + 1.0f;
         b1 = cs * -2.0f;
-        b2 = 1.0f - aA;
-        a0 = adA + 1.0f;
-        a1 = b1;
-        a2 = 1.0f - adA;
+        b2 = 1.0f - alpha * A;
+        a0 = alpha / A + 1.0f;
+        a1 = cs * -2.0f;
+        a2 = 1.0f - alpha / A;
         break;
     }
     }
 
-    a0 = 1.0f / a0;
-    m_Coefs[iChannel].b0 = b0 * a0;
-    m_Coefs[iChannel].b1 = b1 * a0;
-    m_Coefs[iChannel].b2 = b2 * a0;
-    m_Coefs[iChannel].a1 = -(a1 * a0);
-    m_Coefs[iChannel].a2 = -(a2 * a0);
+    float n = 1.0f / a0;
+    m_Coefs[iChannel].b0 = n * b0;
+    m_Coefs[iChannel].b1 = n * b1;
+    m_Coefs[iChannel].b2 = n * b2;
+    m_Coefs[iChannel].a1 = -(n * a1);
+    m_Coefs[iChannel].a2 = -(n * a2);
 }

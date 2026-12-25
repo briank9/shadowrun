@@ -1,4 +1,4 @@
-// STATUS: 74.3% Startup, frame loop and shutdown. Stack slots differ (fov/views, the big objects are now right), camera loop keeps i in memory not esi
+// STATUS: 98.4% Startup, frame loop and shutdown. Left: slot of the camera state handle (kept too low, moves its neighbours), one compare before a store in the aspect check
 // DOES: [Engine] Runs the whole game: reads the command line and config, starts all systems and threads, creates the window, cameras and game object, runs the frame loop, then shuts everything down in reverse order.
 // NAME: Game_Run
 #include <math.h>
@@ -267,13 +267,19 @@ __forceinline void Matrix::Identity() {
     m[6] = z; m[7] = z; m[8] = o;
     m[9] = z; m[10] = z; m[11] = z;
 }
-template<class T> inline T Tn(T x){ return x ? x : x; }
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 struct Entry { void* obj; unsigned tag; };
 extern Entry g_HandleTable[];
 struct Link {
     unsigned value;
+    __forceinline void* ResolveAt(unsigned index) const {
+        volatile Entry* p = &g_HandleTable[index & 0xffff];
+        void* o = p->obj; unsigned t = p->tag;
+        __declspec(align(8)) volatile Entry e;
+        e.obj = o; unsigned h = *(const volatile unsigned*)&value; e.tag = t;
+        unsigned __int64 a = e.tag, b = h;
+        if (a == b) return e.obj;
+        return 0;
+    }
     __forceinline void* Resolve3() const {
         volatile Entry* p = &g_HandleTable[value & 0xffff];
         void* o = p->obj; unsigned t = p->tag;
@@ -299,6 +305,11 @@ struct StateRef : Link {
         value = p ? p->id : 0;
         if (p) InterlockedIncrement(&p->refs);
     }
+    __forceinline StateRef(State* p, unsigned& id) {
+        id = p ? p->id : 0;
+        value = p ? id : 0;
+        if (p) InterlockedIncrement(&p->refs);
+    }
     ~StateRef();
 };
 struct Layer { Words<4> pad; int mode; bool active; };
@@ -314,7 +325,7 @@ struct Camera : Ref {
     void LinkTo(void*);
     void Update();
     void SetState(void*);
-    void Perspective(float, float, float*, float, int);
+    void Perspective(float, float, const float&, float, int);
     void Ortho(float, float, float, float, int);
     void SetMatrix(const Matrix&);
     __forceinline void SetViewport(int w, int h) {
@@ -344,6 +355,7 @@ struct Graphics { Words<14> data; };
 struct GraphicsOwner { int unused; int id; Words<11> pad; Graphics config; };
 struct Mode { Words<20> data; };
 struct Screen { int pad[2]; View* views; int p; Mode* modes; Words<5> pad14; int current; };
+void List_ClearLockedNodes();
 struct List { void Clear(); };
 struct Text { void Assign(const char*); };
 struct Game : Ref {
@@ -367,7 +379,7 @@ struct Game : Ref {
     float value;
     bool changed;
     char pad21d[0x234-0x21d];
-    List* list;
+    volatile int pendingNodes;
     char pad238[0x284-0x238];
     int field284;
     bool field288;
@@ -419,22 +431,22 @@ extern const float frameStep, aspectTarget, fieldOfView;
 void FUN_00405aa0(Handle instance, const char* cmd) {
     enabled = true;
     dedicated = cmd && FindSubstring(cmd, dedicatedArg);
-    wchar_t path[512], dir[512], base[512], drive[3];
+    wchar_t path[512], dir[512], drive[3];
     char config[512];
+    struct Paths { char name[256]; wchar_t base[512]; } paths;
     GetModuleFileNameW(0, path, 512);
     SplitPath(path, drive, 3, dir, 512, 0, 0, 0, 0);
-    MakePath(base, 512, drive, dir, 0, 0);
+    MakePath(paths.base, 512, drive, dir, 0, 0);
     MakePath(path, 512, drive, dir, L"resources\\core", L".data");
     Handle file = CreateFileW(path, 0x80000000, 1, 0, 3, 0x08000000, 0);
     if (file == (Handle)-1) {
-        int n = WideLength(base, 512);
-        if (n > 9) base[n - 9] = 0;
+        int n = WideLength(paths.base, 512);
+        if (n > 9) paths.base[n - 9] = 0;
     } else CloseHandle(file);
 
     char* initialData = CaptureInitialTick();
-    volatile char scratch[256];
-    scratch[0] = 0;
-    InitContext* context = Initialize(0.f, 0.2f, base, config, 0, 0);
+    paths.name[0] = 0;
+    InitContext* context = Initialize(0.f, 0.2f, paths.base, config, 0, 0);
     InitDisplay();
     {
         MainThread main("Main", GetCurrentThreadId());
@@ -606,13 +618,15 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                     for (int i = 0; i < 4; ++i) {
                         views[i] = CreateCamera(4);
                         views[i]->LinkTo(game->players[i].Resolve3());
-                        views[i]->layer->mode = 1;
-                        views[i]->SetViewport(s->views[1].width, s->views[1].height);
-                        StateRef state(CreateState(4));
-                        views[i]->SetState(state.Resolve());
+                        Layer* layer = views[i]->layer;
+                        layer->mode = 1;
+                        View* v = &s->views[1];
+                        views[i]->SetViewport(v->width, v->height);
+                        unsigned id;
+                        StateRef state(CreateState(4), id);
+                        views[i]->SetState(state.ResolveAt(id));
                         Params* p = GetProjection();
-                        float fov = 1.04719758f;
-                        views[i]->Perspective(p->nearZ, p->farZ, &fov, 1.33333337f, 0);
+                        views[i]->Perspective(p->nearZ, p->farZ, 1.04719758f, 1.33333337f, 0);
                         __declspec(align(16)) Matrix transform;
                         transform.Identity();
                         transform.m[9] = 0.f;
@@ -622,8 +636,10 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                     }
                     Camera* hud = CreateHud(4);
                     hud->LinkTo(game->hud.Resolve());
-                    hud->layer->mode = 0;
-                    hud->layer->active = false;
+                    Layer* hudLayer = hud->layer;
+                    hudLayer->mode = 0;
+                    Layer* activeLayer = hud->layer;
+                    activeLayer->active = false;
                     hud->SetViewport(s->views[0].width, s->views[0].height);
                     hud->Ortho(0.f, 1.f, 2.f, 2.f, 0);
                     __declspec(align(16)) Matrix identity;
@@ -639,7 +655,8 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                     bool refresh = false;
                     PendingList samples, pendingEvents;
                     int index = 0x7fffffff;
-                    double deadline = Now();
+                    Counter begin = QueryTicks();
+                    double deadline = ScaleTicks(begin);
                     previous = deadline - 0.03333333507180214;
                     {
                         Background background;
@@ -684,7 +701,7 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                             scheduler->Dispatch(0.01f);
                             game->Update();
                             game->Draw();
-                            if (game->list) game->list->Clear();
+                            if (game->pendingNodes) List_ClearLockedNodes();
                             if (queue) queue->Flush();
                             if (refresh) refresh = false;
                             if (throttled || index < samples.count) {

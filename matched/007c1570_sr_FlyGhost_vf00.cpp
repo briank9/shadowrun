@@ -1,4 +1,4 @@
-// STATUS: 75.7% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source. Left: stack slots of dt/object/temps, frustum load order, SSE2 register roles in the two matrix products
+// STATUS: 87.1% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source. Left: stack slots of dt/object/the double temporaries, SSE2 register roles in the translation times rotation product
 // DOES: [Camera] Moves the free-flying debug camera each frame: reads the flight inputs and speed keys, flies freely or orbits a chosen object with zoom, and writes the camera transform to the view.
 #include <math.h>
 
@@ -26,6 +26,7 @@ struct Vec3 {
 
 struct Mat3x4 {
     float m[4][3];
+    const float& operator()(int r, int c) const { return m[r][c]; }
     void SetFromEulerAngles(const Vec3&);          // 0x4f11a0
     Mat3x4& operator=(const Mat3x4&);             // 0x4ceb80
     __forceinline void Multiply(const Mat3x4& a, const Mat3x4& b) {
@@ -65,11 +66,8 @@ void UpdateView(View*);                          // 0xbd3150
 
 // Distance at which the object fills the narrower frustum side.
 __forceinline float FitDistance(float l, float r, float t, float b, float n, float size) {
-    double width = (double)r - l;
-    double height = (double)t - b;
-    double objectSize = size;
-    if (width > height) return n * objectSize / height;
-    return n * objectSize / width;
+    if ((double)t - b < (double)r - l) return n * size / ((double)t - b);
+    return n * size / ((double)r - l);
 }
 namespace DirectX {
 struct Axis {
@@ -141,6 +139,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             float forwardSpeed = speed * 5.0f;
             float sidewaysSpeed = speed * 4.5f;
             float verticalSpeed = speed * 3.0f;
+            {
             float step = 0.0f;
             step -= forward.Curved() * forwardSpeed * dt;
             Vec3 direction(transform.m[2][0], 0, transform.m[2][2]);
@@ -153,11 +152,13 @@ void FlyGhost::vf00(View* view, double elapsed) {
             direction.Scale(step);
             pos += direction;
 
+            }
+            {
             float axis = sideways.Read();
             float side = (axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f));
-            step = 0.0f - side * sidewaysSpeed * dt;
-            direction = Vec3(-transform.m[0][0], 0, -transform.m[0][2]);
-            length = direction.Length();
+            float step = 0.0f - side * sidewaysSpeed * dt;
+            Vec3 direction(-transform.m[0][0], 0, -transform.m[0][2]);
+            float length = direction.Length();
             if (fabsf(length) <= g_epsilon)
                 direction = Vec3::Left();
             else
@@ -166,17 +167,20 @@ void FlyGhost::vf00(View* view, double elapsed) {
             direction.Scale(step);
             pos += direction;
 
+            }
+            {
             float up = ascend.Read();
-            step = 0.0f;
+            float step = 0.0f;
             if (up > g_epsilon)
                 step += powf(fabsf(up), 3.0f) * verticalSpeed * dt;
             float down = descend.Read();
             if (down > g_epsilon)
                 step -= powf(fabsf(down), 3.0f) * verticalSpeed * dt;
-            direction = Vec3::Up();
+            Vec3 direction = Vec3::Up();
             direction.Scale(step);
             pos += direction;
 
+            }
             Vec3 delta = Vec3::Zero();
             delta.y = yaw.Read() * 3.1415926292538643 * dt;
             float pitchAxis = pitch.Read();
@@ -197,13 +201,15 @@ void FlyGhost::vf00(View* view, double elapsed) {
                 zoom += rate * dt * speed;
             pos.z = -distance * zoom;
 
-            float stick = sideways.Read();
-            float turn = stick < 0 ? -powf(fabsf(stick), 3.0f) : powf(fabsf(stick), 3.0f);
+            float turn = sideways.Read();
+            turn = turn < 0 ? -powf(fabsf(turn), 3.0f) : powf(fabsf(turn), 3.0f);
             if (fabsf(turn) <= g_epsilon)
                 turn = yaw.Read();
             angles.y -= turn * 0.8726646192371845 * dt * speed;
             angles.WrapToTau();
-            angles.x -= pitch.Curved() * 0.8726646192371845 * dt * speed;
+            float tilt = pitch.Read();
+            tilt = tilt < 0 ? -powf(fabsf(tilt), 3.0f) : powf(fabsf(tilt), 3.0f);
+            angles.x -= tilt * 0.8726646192371845 * dt * speed;
             const float limit = 1.483529806137085f;
             float value = angles.x;
             if (value < -limit) value = -limit;
@@ -225,23 +231,21 @@ void FlyGhost::vf00(View* view, double elapsed) {
         __declspec(align(16)) Mat3x4 basis;
         float origin = g_zero;
         basis.SetFromEulerAngles(angles);
-        float px = pos.x;
-        float py = pos.y;
-        float pz = pos.z;
+        float px = pos.x, py = pos.y, pz = pos.z;
         float one = g_one;
         float zero = g_zero;
-        local.m[0][0] = zero * basis.m[1][0] + one * basis.m[0][0] + zero * basis.m[2][0];
-        local.m[1][0] = one * basis.m[1][0] + zero * basis.m[0][0] + zero * basis.m[2][0];
-        local.m[2][0] = zero * basis.m[1][0] + zero * basis.m[0][0] + one * basis.m[2][0];
-        local.m[3][0] = py * basis.m[1][0] + px * basis.m[0][0] + pz * basis.m[2][0] + origin;
-        local.m[0][1] = zero * basis.m[1][1] + one * basis.m[0][1] + zero * basis.m[2][1];
-        local.m[1][1] = one * basis.m[1][1] + zero * basis.m[0][1] + zero * basis.m[2][1];
-        local.m[2][1] = zero * basis.m[1][1] + zero * basis.m[0][1] + one * basis.m[2][1];
-        local.m[3][1] = py * basis.m[1][1] + px * basis.m[0][1] + pz * basis.m[2][1] + origin;
-        local.m[0][2] = zero * basis.m[1][2] + one * basis.m[0][2] + zero * basis.m[2][2];
-        local.m[1][2] = one * basis.m[1][2] + zero * basis.m[0][2] + zero * basis.m[2][2];
-        local.m[2][2] = zero * basis.m[1][2] + zero * basis.m[0][2] + one * basis.m[2][2];
-        local.m[3][2] = py * basis.m[1][2] + px * basis.m[0][2] + pz * basis.m[2][2] + origin;
+        local.m[0][0] = one * basis(0,0) + zero * basis(1,0) + zero * basis(2,0);
+        local.m[1][0] = zero * basis(0,0) + one * basis(1,0) + zero * basis(2,0);
+        local.m[2][0] = zero * basis(0,0) + zero * basis(1,0) + one * basis(2,0);
+        local.m[3][0] = px * basis(0,0) + py * basis(1,0) + pz * basis(2,0) + origin;
+        local.m[0][1] = one * basis(0,1) + zero * basis(1,1) + zero * basis(2,1);
+        local.m[1][1] = zero * basis(0,1) + one * basis(1,1) + zero * basis(2,1);
+        local.m[2][1] = zero * basis(0,1) + zero * basis(1,1) + one * basis(2,1);
+        local.m[3][1] = px * basis(0,1) + py * basis(1,1) + pz * basis(2,1) + origin;
+        local.m[0][2] = one * basis(0,2) + zero * basis(1,2) + zero * basis(2,2);
+        local.m[1][2] = zero * basis(0,2) + one * basis(1,2) + zero * basis(2,2);
+        local.m[2][2] = zero * basis(0,2) + zero * basis(1,2) + one * basis(2,2);
+        local.m[3][2] = px * basis(0,2) + py * basis(1,2) + pz * basis(2,2) + origin;
         basis = object->pose;
         basis.m[3][1] = offset + basis.m[3][1];
         transform.Multiply(local, basis);
