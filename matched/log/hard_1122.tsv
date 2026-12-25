@@ -1,0 +1,1 @@
+0065c120	90.5	0	42	/O2 /Gy /EHsc /arch:SSE2	unchanged (141 wrong rows, 23 aligned): 40 bodies of the first record test (64 bit mask, shift and difference, signed distance, three way compare, dead subtraction, copies of the serial); only a signed distance and base + 1 make the copy of the low half, both with a different compare or jump

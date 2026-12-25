@@ -1,0 +1,1 @@
+004ffb60	91.1	0	34	/O2 /Gy /EHsc /arch:SSE2	unchanged (32 wrong rows): 1.0 as extern, static, reference, array element, by value and by reference argument, and as a local at six places; a literal always becomes a double constant, g_one always a separate movss load, never cvtss2sd from memory

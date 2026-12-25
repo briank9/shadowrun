@@ -1,0 +1,1 @@
+00987d80	87.4	0	10	/O2 /Gy /EHsc /arch:SSE2	unchanged (26 wrong rows): append path in an inline helper with its own result, wait loop as a helper that returns the last state, early returns, one result variable set in both arms; the unlock and xor of the append and fail paths are always joined
