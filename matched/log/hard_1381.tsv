@@ -1,0 +1,1 @@
+00805170	97.0	0	44	/O2 /Gy /EHsc /arch:SSE2	unchanged: a plain second read of o->anim is always merged with the first (other pointer types, noalias, copy constructor forms, barrier in the copy constructor, RTM, /Ob1, /fp:fast, /EHa); a volatile one is always evaluated before the argument stores, also inside the this expression, because cl computes this before the arguments
