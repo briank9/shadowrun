@@ -77,7 +77,7 @@ void Sender::SendPacket(Owner* o, Packet* p, bool force, int a4, int a5)
     st->Add(TypeOf(d).v + 0x12c, 1);
     Peer* peer = o->GetPeer(); Channel* c = &peer->channel; BAR(peer)
     if (!c->IsBusy()) {
-        if (force || c->timer.Elapsed() > 0.25) {
+        if (force || c->timer.Elapsed() > 0.5) {
             PCNetwork::WrapperMessage m(TypeOf(d), &g->src, d, sz);
             c->Send(&m); 
         }

@@ -252,7 +252,7 @@ void LightShaftElement::vf1D(Context* context, void* src, int flags) {
     if (!rec->AddMatrix(context, 0x21, &lightMatrix)) return;
     __declspec(align(16)) Vec4 color;
     if (!rec->AddColor(context, 0x30, l->GetColor(&color, 0))) return;
-    float t = (float)g_clock->time * 0.1;
+    float t = (float)g_clock->time * (double)0.1f;
     __declspec(align(16)) Vec4 time;
     time.x = t; time.y = sinf(t); time.z = cosf(t); time.w = t;
     if (!rec->AddVector(context, 0x10, &time)) return;

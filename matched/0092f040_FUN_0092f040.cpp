@@ -478,14 +478,14 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
                     else if (full)
                         FormatWideStringAlloc(&cost, game->full.Text(), items[i].price);
                     else
-                        FormatWideStringAlloc(&cost, L"%d", items[i].price);
+                        FormatWideStringAlloc(&cost, L"$%d", items[i].price);
                 } else {
                     if (items[i].locked)
                         cost.Set(game->locked.Text());
                     else if (ownedItem)
                         FormatWideStringAlloc(&cost, game->owned.Text(), items[i].price);
                     else
-                        FormatWideStringAlloc(&cost, L"%d", items[i].price);
+                        FormatWideStringAlloc(&cost, L"$%d", items[i].price);
                 }
                 {
                     const Color& c = game->GetColor(color);
