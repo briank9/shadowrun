@@ -4,6 +4,26 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2731: Match 4 functions (7 hard batches)
+
+- 0046b3e0, computed with the operand sort of #2721: the hash of `[p]` is 8192 * symbol number modulo 65536. With `p` as symbol 8 instead of 6 it wraps to 0, so in `mask & *p` the mask comes first. The sort holds for `&` as well; two named constants declared before `p` were enough.
+- 0056d5c0: a push that belongs before the store of the handle entry's object needs a plain store of `e.obj`; only the tag store and the read-backs are volatile. 0087d360, 0088d440, 007b0000 and 0084f1d0 have the push there, too.
+- 0056d5c0: a const reference to a float that is assigned in both branches of an if/else swaps the slots of two spilled floats.
+- 008b2900: a wrong `volatile` on one object can move the slots of unrelated objects. Storing `cur` before reading `end` puts that store before the spill of `end`.
+- 00b18ab0 (open): the stock `HK_FOR_ALL_AGENT_ENTRIES` loop with an `hkArray` of sectors gives the same code as the old `volatile` member. The two wrong slots do not depend on symbol numbers.
+- 00b24d00 (open, probably also 00b20630): an extra read of `found.size` before the scan loop puts the data/size pair in the original order.
+
+## PR 2730: Improve 2 large Havok schema walkers to 98% (2 hard batches)
+
+- Two pointers to the same record (`const char* base = s; const Jac1D* jac = (const Jac1D*)base;`) give the extra spill of `s` and the right slots (case 19 in both; +19 points in 00c19c40).
+- `const unsigned short* np = ...; i < *np` gives `cmp word ptr [..],0 / jbe`; reading the count in place gives `movzx / test / jle`. In 00c19c40 case 24 needs the first form and case 26 the second.
+- Indexed arrays in the inner loop (`e2[j]`, `jac2[j]`) with `+= 3` after it give the original's pointer copies; stepping the pointers by hand always left an extra copy.
+- `rv = rv * invSteps; return rhs - rv;` keeps the `fstp`/`fsub` spill; `rhs - rv * invSteps` drops it (+8 points).
+- Separate typed pointers per jacobian kind, instead of one shared `const char*`, fixed the swapped slots of `s` and `out`.
+- When two cases share a tail, `continue` in one and `break` in the other decides which copy the compiler keeps.
+- The skip loop is an inline helper that takes the pointer by value and returns it: `if (s[0] > 4) s = skip(imp, s);`.
+- Setting both accumulator pointers in one inline helper with reference parameters is right in 00c19c40 but worse in 00c18080: carrying a form over between twins must be measured.
+
 ## PR 2729: Match 00bbe940 (10 hard batches)
 
 - 00bbe940: a returned struct can be the stack slot itself. Writing the rotated direction straight into `r.direction` instead of a local gave the exact frame (0x44 -> 0x38).
