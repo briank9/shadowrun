@@ -1,7 +1,8 @@
-// STATUS: PARTIAL 28 of 428 rows left (was 81), 1491 of 1493 bytes, every stack slot right (about 22% by address because of the 2 bytes); left: register order (eax/ecx/edx) at the start, at the Query call and at two calls
+// STATUS: PARTIAL about 21 of 428 rows left (was 81), 1493 of 1493 bytes, every stack slot right; left: register order (eax/ecx/edx) at the start and at the Query call
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: more knobs: the first field pair of Resolve is copied to an 8 byte aligned local (gives the hole in the frame), and Query is called through an explicit vtable pointer read (load before the zero stores).
-// NOTE: left of the no-code knobs: self is stored once and read once (before TestFlag) through a volatile access; not from the original, which spills this by itself.
+// FILLER: one volatile store of self (keeps self in a stack slot; the original spills it by itself).
+// FILLER: volatile on the 8 byte aligned handle copy in ResolveH (keeps the copy on the stack).
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -19,8 +20,7 @@ __forceinline Obj* ResolveH(HandleEntry* p, unsigned h) {
 
 struct Id {
   int value;
-  Id(int v) { Set(v); }
-  void Set(int v);                   // 0x4e8df0
+  Id(int v);   // 0x4e8df0
   bool IsTypeTwo(const Id& other);   // 0x4e9f90
   bool TestFlag(const Id& other);    // 0x4e9f30
 };
@@ -166,8 +166,9 @@ void srPlayer::vf47()
       else if (t->rel.TestFlag(playerRel)) flagged = true;
     } else if (director->tree->IsAncestorOf(g_nodeB)) {
       if (t->HasValidHandle()) {
-        if (self->rel.IsTypeTwo(Id(director->GetId()))) typeTwo = true;
-        else if (((srPlayer* volatile&)self)->rel.TestFlag(Id(director->GetId()))) flagged = true;
+        Id mine(director->GetId());
+        if (self->rel.IsTypeTwo(mine)) typeTwo = true;
+        else if (self->rel.TestFlag(Id(director->GetId()))) flagged = true;
       } else {
         typeTwo = true;
         flagged = false;

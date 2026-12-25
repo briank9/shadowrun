@@ -42,7 +42,7 @@ struct Handle1c { Looked* Lookup(); };                    // 0x71ebf0
 
 struct Obj;
 struct Target {
-  int pad_0; int pad_4;
+  int pad_0; unsigned handle;                             // +0x04
   Tree* tree;                                             // +0x08
   char pad_c[0x10];
   Handle1c h1c;                                           // +0x1c
@@ -76,9 +76,11 @@ struct World {
 };
 extern World* g_world;                                    // 0x1279074
 
+// The bodies of the two called functions are here (as for ResolvePtr) because cl then knows that they do not keep the
+// address of the HId; that is what lets the two HIds of the function share one stack slot.
 struct HId {
   unsigned v;
-  HId(Target* t) throw();                                         // 0x93f510
+  __declspec(noinline) HId(Target* t) { v = t ? t->handle : 0; }   // 0x93f510
 };
 struct LNode { LNode* next; LNode* prev; unsigned v; };
 static __forceinline LNode* Find(LNode* first, LNode* last, const unsigned& v) {
@@ -86,12 +88,26 @@ static __forceinline LNode* Find(LNode* first, LNode* last, const unsigned& v) {
     if (first->v == v) break;
   return first;
 }
-struct HList {
+struct HList {   // a std::list
   int al;
   LNode* head;
   unsigned size;
-  // FILLER: throw() makes no code; it lets both HIds share a stack slot. The real function (std::list insertion) can throw, so the original did it another way.
-  void PushBack(const HId& h) throw();                           // 0x9445d0
+  LNode* AllocNode(unsigned n);
+  __declspec(noinline) LNode* BuyNode(LNode* next, LNode* prev, const unsigned& v) {   // 0x943690
+    LNode* n = AllocNode(1);
+    n->next = next;
+    n->prev = prev;
+    n->v = v;
+    return n;
+  }
+  void IncSize(unsigned n);                               // 0x942600
+  __declspec(noinline) void PushFront(const HId& h) {     // 0x9445d0
+    LNode* first = head->next;
+    LNode* n = BuyNode(first, first->prev, h.v);
+    IncSize(1);
+    first->prev = n;
+    n->prev->next = n;
+  }
 };
 
 struct Biped {
@@ -119,7 +135,7 @@ struct Biped {
   unsigned char NextValidEntry(int e, int one);           // 0x941220
   __forceinline void AddUnique(const HId& h) {
     LNode* hd = list.head;
-    if (Find(hd->next, hd, h.v) == list.head) list.PushBack(h);
+    if (Find(hd->next, hd, h.v) == list.head) list.PushFront(h);
   }
   __forceinline bool Queue(World* w, Target* t) {
     Looked* l = t->h1c.Lookup();

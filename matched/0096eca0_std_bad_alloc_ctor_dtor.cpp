@@ -1,4 +1,4 @@
-// STATUS: 97.4% same length and frame; left: y factor roles in the rotated move vector (its extra spill shifts the low stack slots by 4), load order of two rotation x reads
+// STATUS: PARTIAL 98.9%, 9 rows left (was about 102), exact length, every stack slot right; left: order of a few float instructions in the last part of the inlined quaternion to matrix code and the first dot product
 // DOES: [Animation] Applies one evaluated animation frame to an actor: bone positions and rotations go to the output pose, attached nodes get their matrices and weights, root motion sets the actor's movement or its position and angles, and the frame's events and weight channels are passed on.
 // NAME: AnimatedActor::ApplyPose (own name)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -39,6 +39,8 @@ struct WeightChannels {
 };
 
 struct PoseHandleEntry { void* obj; unsigned tag; };
+// The slot of this copy is 8 byte aligned in the original; that it is a union with a 64 bit value is a guess.
+union PoseHandleCopy { struct { void* obj; unsigned tag; }; unsigned __int64 both; };
 extern PoseHandleEntry g_HandleTable[];
 template<class T> struct Handle {
     unsigned value;
@@ -48,19 +50,19 @@ template<class T> struct Handle {
         volatile PoseHandleEntry* p = &g_HandleTable[value & 0xffff];
         void* obj = p->obj;
         unsigned t = p->tag;
-        volatile PoseHandleEntry e;
+        volatile PoseHandleCopy e;
         e.obj = obj;
         unsigned id = value;
         e.tag = t;
         unsigned __int64 a = e.tag, b = id;
-        if (a == b) return (T*)const_cast<PoseHandleEntry&>(e).obj;
+        if (a == b) return (T*)const_cast<PoseHandleCopy&>(e).obj;
         return 0;
     }
     __forceinline T* Resolve() const {
         volatile PoseHandleEntry* p = &g_HandleTable[value & 0xffff];
         void* obj = p->obj;
         unsigned t = p->tag;
-        volatile PoseHandleEntry e;
+        volatile PoseHandleCopy e;
         e.obj = obj;
         unsigned id = value;
         e.tag = t;
