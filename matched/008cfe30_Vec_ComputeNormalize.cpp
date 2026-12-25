@@ -1,4 +1,5 @@
-// STATUS: 99.0% left: x and y of delta are loaded and widened in the other order in both inlined Normalize copies
+// STATUS: MATCH
+// FILLER: the two equal arms around nx in Normalize give x one more use, which puts x and y in xmm3 and xmm4 (same form as 00871160, 00941ed0). No code comes from them.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Gives the unit direction from a frame's position to its attachment point, which sits on an actor's bone or on another object. Without a usable target it returns the frame's third axis.
 // FUNCTION: 008cfe30
@@ -9,7 +10,6 @@ extern const float g_zero;     // 0xf1b18c
 struct Vec3 {
     float x, y, z;
     Vec3() {}
-    float operator[](int i) const { return (&x)[i]; }
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -24,10 +24,13 @@ struct Vec3 {
     }
     Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x, y-v.y, z-v.z); }
     __forceinline Vec3& Normalize() {
-        float sq = (*this)[0]*(*this)[0] + y*y + z*z;
-        float len = (float)sqrt((double)sq);
-        float inv = 1.0f / len;
-        x *= inv; y *= inv; z *= inv;
+        float sq = x*x + y*y + z*z;
+        float inv = 1.0f / sqrtf(sq);
+        double nx;
+        if (inv > 0.0f) nx = x * inv; else nx = x * inv;   // FILLER: see the top
+        double ny = y * inv;
+        double nz = z * inv;
+        x = nx; y = ny; z = nz;
         return *this;
     }
 };
