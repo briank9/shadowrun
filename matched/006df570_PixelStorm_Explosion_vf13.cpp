@@ -1,4 +1,4 @@
-// STATUS: 97.8% no filler; frame, slots, the matrix product and Point() match; left: operand order in the x, y and z rows of Origin()
+// STATUS: 98.0% no filler; frame, slots, the matrix product and Point() match; left: operand order of some terms in Origin()
 // DOES: [Effects] Starts one particle of an explosion emitter: random point on a sphere with the radius from its curve, random direction with speed from the speed curve, both turned into world space, then moved ahead by the elapsed part of the frame and by the emitter's own movement.
 int Rand_NextWord();
 extern float g_randScale;
@@ -42,9 +42,10 @@ struct Matrix {
         o.z = v.x * r[0].z + v.y * r[1].z + v.z * r[2].z + r[3].z;
     }
     __forceinline void Origin(Vec3& o, const Vec3& v) const {
-        o.x = v.x * Row(0).x + Get(1, 0) * v.y + v.z * r[2].x + r[3].x;
-        o.y = v.x * Row(0).y + Get(1, 1) * v.y + v.z * r[2].y + r[3].y;
-        o.z = v.x * Row(0).z + Get(1, 2) * v.y + v.z * r[2].z + r[3].z;
+        const float cz = v.z;
+        o.x = v[0] * r[0].x + cz * (*this)(2, 0) + v[1] * (*this)(1, 0) + Get(3, 0);
+        o.y = v[0] * (*this)(0, 1) + v.V(1) * r[1].y + cz * r[2].y + r[3].y;
+        o.z = v[0] * r[0].z + v[1] * r[1].z + cz * (*this)(2, 2) + (*this)(3, 2);
     }
     __forceinline void Rotate(Vec3& o, float x, float y, float z) const {
         o.x = x * r[0].x + y * r[1].x + z * r[2].x;

@@ -1,4 +1,4 @@
-// STATUS: 96.1% - frame, slots, control flow and length right; 10 of 429 instructions wrong: which operand of a product is loaded first in four spots (one element of the matrix product, two of the row scaling)
+// STATUS: 96.6% frame, slots, control flow, length and the whole matrix product right; left: in the scaling of the first row which operand of the x and z products comes first, and one addsd one row late
 // DOES: [Animation] Per-frame tick of a spinning object: runs its countdown, counts elapsed periods into the tick byte, then turns its transform about its axis by speed * dt, makes the rows orthonormal again and passes the result to SetTransform.
 #include <math.h>
 #pragma intrinsic(sin, cos, sqrt)
@@ -10,7 +10,8 @@ struct Vec3 {
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-  Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+  void Copy(const Vec3& o) { x = o.x; y = o.y; z = o.z; }
+  Vec3& operator=(const Vec3& o) { Copy(o); return *this; }
   float Gx() const { return x; } float Gy() const { return y; } float Gz() const { return z; }
   const float& operator[](int i) const { return (&x)[i]; }
   static const Vec3& Zero();
@@ -38,6 +39,8 @@ struct __declspec(align(16)) Matrix {
     m[2][2] = o.m[2][2]; m[3][0] = o.m[3][0]; m[3][1] = o.m[3][1]; m[3][2] = o.m[3][2];
     return *this;
   }
+  float Get(int r, int c) const { return m[r][c]; }
+  const float& operator()(int r, int c) const { return m[r][c]; }
   const Vec3& Row(int i) const { return *(const Vec3*)m[i]; }
   Vec3& Row(int i) { return *(Vec3*)m[i]; }
   __forceinline Matrix(const Quat& q, const Vec3& pos) {
@@ -87,19 +90,18 @@ struct __declspec(align(16)) Matrix {
 
   }
   __forceinline void Mul(const Matrix& a, const Matrix& b) {
-    m[0][0] = a.m[0][0] * b.m[0][0] + a.m[0][1] * b.m[1][0] + a.m[0][2] * b.m[2][0];
-    Row(1).x = a.m[1][0] * b.m[0][0] + a.m[1][1] * b.m[1][0] + a.m[1][2] * b.m[2][0];
-    m[2][0] = a.m[2][0] * b.m[0][0] + a.m[2][1] * b.m[1][0] + a.m[2][2] * b.m[2][0];
-    m[3][0] = a.m[3][0] * b.m[0][0] + a.m[3][1] * b.m[1][0] + a.m[3][2] * b.m[2][0] + b.m[3][0];
-    m[0][1] = a.m[0][0] * b.m[0][1] + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.m[2][1];
-    (&Row(1).x)[1] = a.m[1][0] * b.m[0][1] + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1];
-    m[2][1] = a.m[2][0] * b.m[0][1] + a.m[2][1] * b.m[1][1] + a.m[2][2] * b.m[2][1];
-    m[3][1] = a.m[3][0] * b.m[0][1] + a.m[3][1] * b.m[1][1] + a.m[3][2] * b.m[2][1] + b.m[3][1];
-    m[0][2] = a.m[0][0] * b.m[0][2] + a.m[0][1] * b.m[1][2] + a.m[0][2] * b.m[2][2];
-    m[1][2] = a.m[1][0] * b.m[0][2] + a.m[1][1] * b.m[1][2] + a.m[1][2] * b.m[2][2];
-    m[2][2] = a.m[2][0] * b.m[0][2] + a.m[2][1] * b.m[1][2] + a.m[2][2] * b.m[2][2];
-    m[3][2] = a.m[3][0] * b.m[0][2] + a.m[3][1] * b.m[1][2] + a.m[3][2] * b.m[2][2] + b.m[3][2];
-
+    m[0][0] = a.Row(0)[0] * b.Row(0)[0] + a.Get(0, 1) * b.Get(1, 0) + a.Row(0)[2] * b.Get(2, 0);
+    Row(1).x = a.Row(1)[0] * b.Row(0)[0] + a.Row(1)[1] * b.Get(1, 0) + a.Row(1)[2] * b.Get(2, 0);
+    m[2][0] = a.Get(2, 0) * b.Row(0)[0] + a.Row(2)[1] * b.Get(1, 0) + a.Row(2)[2] * b.Get(2, 0);
+    m[3][0] = a.Get(3, 0) * b.Row(0)[0] + a(3, 1) * b.Get(1, 0) + a.Row(3)[2] * b.Get(2, 0) + b.Get(3, 0);
+    m[0][1] = a.Row(0)[0] * b.Row(0)[1] + a.Get(0, 1) * b.Row(1)[1] + a.Row(0)[2] * b.Row(2).y;
+    Row(1).y = a.Row(1)[0] * b.Row(0)[1] + a.Row(1)[1] * b.Row(1)[1] + a.Row(1)[2] * b.Row(2).y;
+    m[2][1] = a.Get(2, 0) * b.Row(0)[1] + a.Row(2)[1] * b.Row(1)[1] + a.Row(2)[2] * b.Row(2).y;
+    m[3][1] = a.Get(3, 0) * b.Row(0)[1] + a(3, 1) * b.Row(1)[1] + a.Row(3)[2] * b.Row(2).y + b.Row(3)[1];
+    m[0][2] = a.Row(0)[0] * b.Row(0)[2] + a.Get(0, 1) * b.Row(1)[2] + a.Row(0)[2] * b.Get(2, 2);
+    Row(1).z = a.Row(1)[0] * b.Row(0)[2] + a.Row(1)[1] * b.Row(1)[2] + a.Row(1)[2] * b.Get(2, 2);
+    m[2][2] = a.Get(2, 0) * b.Row(0)[2] + a.Row(2)[1] * b.Row(1)[2] + a.Row(2)[2] * b.Get(2, 2);
+    m[3][2] = a.Get(3, 0) * b.Row(0)[2] + a(3, 1) * b.Row(1)[2] + a.Row(3)[2] * b.Get(2, 2) + b.Get(3, 2);
   }
   __forceinline void Orthonormalize() {
     Row(0).Normalize(); Row(1).SetNormalized(Row(1)); Row(2).SetCross(Row(0), Row(1));
