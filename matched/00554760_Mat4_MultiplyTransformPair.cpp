@@ -1,11 +1,16 @@
-// STATUS: 96.3% all operand roles right; left: 6 rows of scheduling where the last two results (product[2][2], product[3][2]) are stored
+// STATUS: MATCH
 // DOES: [Math] Looks up two 4x3 transforms for a context, multiplies them through a temporary and writes the product to the output matrix.
 // NOTE: The mix of m[][] and Get() decides the symbol numbers and through them every mulsd/addsd operand order.
+inline void CopyRow(float* d, const float* s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; }
 struct Matrix {
     float m[4][3];
     Matrix() {}
     Matrix(const Matrix& src) {
         for (int i = 0; i < 4; ++i) { m[i][0] = src.m[i][0]; m[i][1] = src.m[i][1]; m[i][2] = src.m[i][2]; }
+    }
+    Matrix& operator=(const Matrix& src) {
+        CopyRow(m[0], src.m[0]); CopyRow(m[1], src.m[1]); CopyRow(m[2], src.m[2]); CopyRow(m[3], src.m[3]);
+        return *this;
     }
     float Get(int row, int col) const { return m[row][col]; }
 };
@@ -36,17 +41,6 @@ Matrix& Lookup::Mat4_MultiplyTransformPair(Matrix& out, Context* ctx)
     product.m[1][2] = left.Get(1,0) * bz + left.Get(1,1) * right.Get(1,2) + left.Get(1,2) * right.Get(2,2);
     product.m[2][2] = left.Get(2,0) * bz + left.Get(2,1) * right.Get(1,2) + left.Get(2,2) * right.Get(2,2);
     product.m[3][2] = left.Get(3,0) * bz + left.Get(3,1) * right.Get(1,2) + left.Get(3,2) * right.Get(2,2) + right.Get(3,2);
-    out.m[0][0] = product.m[0][0];
-    out.m[0][1] = product.m[0][1];
-    out.m[0][2] = product.m[0][2];
-    out.m[1][0] = product.m[1][0];
-    out.m[1][1] = product.m[1][1];
-    out.m[1][2] = product.m[1][2];
-    out.m[2][0] = product.m[2][0];
-    out.m[2][1] = product.m[2][1];
-    out.m[2][2] = product.m[2][2];
-    out.m[3][0] = product.m[3][0];
-    out.m[3][1] = product.m[3][1];
-    out.m[3][2] = product.m[3][2];
+    out = product;
     return out;
 }
