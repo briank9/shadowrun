@@ -1,7 +1,8 @@
-// STATUS: 98.6% (exact length); left: operand order of the stored contact copy (rows 798-814) and of one dot product (row 2007), place of one add in the refresh loop, home of the smallest contact distance
+// STATUS: 98.6% (exact length); left: operand order of the stored contact copy (rows 798-814) and of one dot product (row 198), place of one add in the refresh loop, home of the smallest contact distance
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Refreshes the contact points between two boxes, then looks for a new closest point and adds the corners around it.
 // NOTE: hkpBoxBoxCollisionDetection::calcManifold (class of 00b02bd0, 00b026b0); numbered helpers are one copy per call site and emit no extra code.
+// NOTE: d and v are function-wide on purpose: each is used in two places, which gives the stack slots of the original.
 // NOTE: calcContact (00afdda0) and findClosestPoint (00afe920) must be defined in this file: only then does the compiler know that contact does not escape. Namespace closest holds the types of the 00afe920 source. J_ and STORE_FIRST emit no code; they only change operand order or keep a rounding store.
 typedef float hkReal;
 typedef unsigned int hkUint32;
@@ -26,7 +27,6 @@ struct hkBool {
     __forceinline operator bool() const { return m_bool != 0; }
 };
 struct hkTransform; struct hkRotation;
-extern const hkReal g_unusedReal;
 enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8 };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
@@ -112,7 +112,6 @@ struct hkTransform {
     __forceinline const hkVector4& getColumn(int i) const { return m_rotation.getColumn(i); }
     __forceinline const hkReal& operator()(int r, int c) const { return (&m_rotation.m_col0)[c](r); }
 };
-extern const hkReal g_unusedReal;
 struct SignMask { int m_mask; __forceinline int getMask(int m) const { return m_mask & m; } };
 __forceinline SignMask signsOf(const hkVector4& v) { SignMask c; c.m_mask = ((v.x < 0) ? MASK_X : 0) | ((v.y < 0) ? MASK_Y : 0) | ((v.z < 0) ? MASK_Z : 0) | ((v.w < 0) ? MASK_W : 0); return c; }
 __forceinline hkUint8 vertexFeature(const hkVector4& v, hkReal sign) { hkReal sg = sign; STORE_FIRST(sg); const int m = signsOf(v).getMask(14); return (hkUint8)((m * 16) | ((*(const hkUint32*)&sg / 0x10000000u) & 8)); }
@@ -567,7 +566,6 @@ struct hkpBoxBoxCollisionDetection {
     }
     __forceinline int tryToAddPointA(hkpBoxBoxManifold& manifold, const Contact& contact, hkpFeatureContactPoint& fcp, double v0, double v1, double v2, hkReal ns);
 };
-extern const hkReal g_unusedReal;
 __forceinline int hkpBoxBoxCollisionDetection::tryToAddPoint(hkpBoxBoxManifold& manifold, const Contact& contact, hkpFeatureContactPoint& fcp)
 {
     if (fcp.m_featureIdA <= 6)
@@ -1084,7 +1082,6 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
 {
     hkReal v;   // both the opposite face distance and, later, the smallest contact distance
     hkReal d;
-    const hkReal& zu1 = g_unusedReal; const hkReal& zu2 = g_unusedReal;
         initWorkVariables();
     hkpProcessCdPoint* firstPoint = m_result->m_firstFreeContactPoint;
     Contact contact;
@@ -1095,7 +1092,7 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
         contact.featureA = fcp.m_featureIdA;
         if (contact.featureA <= 2)
         {
-            double b0, b1, b2; const hkReal sgn = getVertexOfBV(contact, fcp.m_featureIdB, b0, b1, b2);
+            double b0, b1, b2; const hkReal& sgn = getVertexOfBV(contact, fcp.m_featureIdB, b0, b1, b2);
             if (insideA(contact))
             {
                 const int f = contact.featureA; const hkReal dist = contact.pointA(f) * sgn - m_radiusA(f); contact.distance = dist;

@@ -4485,6 +4485,16 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Function-wide float locals that several places share change how cl shares stack slots: 00aff990 went from 66.9 to 98.6%.
 - No use, do not repeat: 00c09730 (about 10,000 forms, one row left).
 
+## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
+- When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
+- How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.
+- What helped: one float declared at the top of the function and used in several places, instead of a `const hkReal` in each block (`hkReal d` for the distance in both minimum loops, `hkReal v` for two other values). Try to share each block local with the misplaced value and check the slot groups after each try, not the score. About 200 single changes of helpers, types and places did not help.
+- It gave nothing in 00b21c40, 00b09ac0 and 00b353f0.
+- One uniform vector class for all call sites reproduces nearly everything; separate helper copies per call site are mostly not needed.
+- In 00b038d0 only the total number of used locals mattered for the operand order, not their place: sweep the count as a test, fix single pairs with named references, then replace the count by natural named locals.
+- An unused reference that only shifts the count can be replaced by making a used local a reference (`const hkReal& sgn = ...` in 00aff990 replaced two).
+- Pass a feature id on through a `const hkUint8` local, do not read the member again. Pass a mask as `hkUint32` without a cast and cast only the result of the `&`.
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.
