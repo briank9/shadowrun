@@ -11,7 +11,7 @@ extern int g_allocDesc;
 
 extern "C" {
     void __stdcall FreeMem(void* p, void* heap);
-    __declspec(dllimport) int __cdecl memmove_s(void* dst, size_t dstSize, const void* src, size_t count);
+    __declspec(dllimport) int __cdecl memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
 }
 void* operator new[](size_t sz, int* desc);
 
@@ -89,7 +89,7 @@ Elem8* Owner558::AllocRange(unsigned short* outIdx, unsigned short count) {
     }
     vec.size = newSize;
     Elem8* dst = &vec.data[oldSize];
-    memmove_s(dst, count * 8, &vec.data[*outIdx], count * 8);
+    memcpy_s(dst, count * 8, &vec.data[*outIdx], count * 8);
     *outIdx = (unsigned short)oldSize;
     return dst;
 }
