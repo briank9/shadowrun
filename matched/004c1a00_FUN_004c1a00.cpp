@@ -1,4 +1,4 @@
-// STATUS: 99.4% 45 rows left (51 before) and the 62-deep Pad block is gone: natural inline levels (Near, Length, operator*=, Normal, operator[] in the product) took its place. Left: prefetch/identity order in the prologue, first two terms swapped in r.y/r.z of one product, mulsd roles in two Normalize blocks
+// STATUS: 99.5% 30 rows left (34 before; 8 of them are only the static identity address): b0.Assign(Quat(c0)) fixed the swapped first two terms of r.y/r.z in d0 = b0 * a0. Left: prefetch/identity order in the prologue, mulsd roles in two Normalize blocks, two register pairs in the second group
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -137,7 +137,7 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
         Quat b0(r[i]), b1(r[i+1]), b2(r[i+2]), b3(r[i+3]);
         Quat c0, c1, c2, c3;
         Mat4_LoadFourVec4(identity, b0, c0, identity, b1, c1, identity, b2, c2, identity, b3, c3, weight.x);
-        b0.Assign(c0); b1.Assign(c1); b2.Assign(c2); b3.Assign(c3);
+        b0.Assign(Quat(c0)); b1.Assign(c1); b2.Assign(c2); b3.Assign(c3); // the extra copy for b0 alone orders w*p.y before y*p.w (and w*p.z before z*p.w) in d0
         Quat d0 = b0 * a0;
         Quat d1 = b1 * a1;
         Quat d2 = b2 * a2;
