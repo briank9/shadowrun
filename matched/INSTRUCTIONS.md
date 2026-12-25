@@ -4570,6 +4570,17 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - The network time stamp (w_timeGetTime, 0x6325a0) is one `unsigned __int64`, not a `{lo, hi}` pair. A sum is cut back to 32 bits: `TimeStamp t((now.v + delay) & 0xffffffff)` with an unsigned delay. That gives `add edx,edi; add edx,[now]; mov ebx,edx` and a zero high half, which no 32-bit form gave in 1,900 tries.
 - Look for dead stores or loads of a high half (value+4) in other network functions: they point to the same class.
 
+## LESSONS: SIGNATURES OF CALLEES (Dec 25, 007fca00, 98.0 to 100%)
+
+- Before you search registers, compare every callee's declaration in an open file with the signature in its MATCHED file. In 007fca00 the callee 006bd6e0 takes `(float amount, const Vec3& dir)`; we had given the vector to the virtual call next to it.
+
+## LESSONS: large Havok functions, second round (Dec 25)
+
+- Registers swapped around a value read through pointers: use a reference instead of a copy, `const hkReal& dt = in->input->stepInfo.deltaTime` (00b12630, 58.9 to 73.2%).
+- When bytes and wrong rows disagree, look for rows with another encoded length: one vector slot on the wrong side of 0x80 shifts everything after it (00aea4c0).
+- Check every best variant for unused locals before you install it.
+- No use, do not repeat: 00bd4340 (5,000 variants).
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.

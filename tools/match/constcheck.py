@@ -114,7 +114,7 @@ def switch_table(s, syms, pe, va, start, off, target, exe_bytes):
     return (off, kind, f'table@{target - start:x}', ' '.join(f'[{k}]{x:x}' for k, x, _ in bad[:40]), ' '.join(f'[{k}]{y:x}' for k, _, y in bad[:40]) + f' ({len(bad)} of {len(ours)} entries)')
 
 
-def check_function(coff, syms, pe, va, fsym, exe_bytes):
+def check_function(coff, syms, pe, va, fsym, exe_bytes, partial=False):
     """-> list of mismatches (offset, kind, symbol, ours, original) for one 100%-matching function"""
     sec, start = coff.symbols[fsym]
     s = coff.sections[sec]
@@ -122,6 +122,7 @@ def check_function(coff, syms, pe, va, fsym, exe_bytes):
     out, seen = [], set()
     for off, (typ, tname) in sorted(rels.items()):
         if typ != 'DIR32' or off + 4 > len(exe_bytes): continue
+        if exe_bytes[off:off + 4] == b'\xff' * 4: continue            # check_partial: no partner
         idx = next((i for (va_, i, t) in s['relocs'] if va_ - start == off), None)
         if idx is None: continue
         name, tsec, tval, cls = syms[idx]
@@ -129,6 +130,7 @@ def check_function(coff, syms, pe, va, fsym, exe_bytes):
         ts = coff.sections[tsec]
         fl = ts['flags']
         if fl & SCN_CODE and tsec == sec:
+            if partial: continue
             m = switch_table(s, syms, pe, va, start, off, tval + struct.unpack_from('<I', fbytes, off)[0], exe_bytes)
             if m and m[2] not in seen: seen.add(m[2]); out.append(m)
             continue
@@ -211,7 +213,7 @@ def check_partial(coff, syms, pe, obj, va, fsym, size):
             if ours[i + k][0].startswith(('j', 'call')) or len(a) != len(b): continue
             for off, addr in zip(a, b): struct.pack_into('<I', fake, off - start, addr)
     rows = []
-    for off, kind, oname, o, e in check_function(coff, syms, pe, va, fsym, bytes(fake)):
+    for off, kind, oname, o, e in check_function(coff, syms, pe, va, fsym, bytes(fake), True):
         if kind in ('float', 'double', 'xmm', 'string', 'wstring') and 'not in the exe' not in e:
             rows.append((off, kind, oname, o, e))
     have = {o for _, _, _, o, _ in rows}
