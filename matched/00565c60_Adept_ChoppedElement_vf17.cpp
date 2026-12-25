@@ -1,13 +1,12 @@
-// STATUS: 98.9% Multiply(world, local, par) with r = #define (p->world) (every parent leaf through p), live Pads on row (0,1) l leaves, knobs joins on rows (3,1) and (0,2). Still: row (0,0) second product operand roles (orig preloads r(0,0) into xmm2, ours l(0,0)); 323 leaf J_/Pad x product J_ variants no help.
+// STATUS: 98.9% no filler; left: in the first cell of the matrix product the original loads r(0,0) before l(0,0) (2 rows)
 // DOES: [Objects] Refreshes an attached element's world matrix: takes the pending local matrix, multiplies it by the parent's world matrix (or copies it when there is no parent), moves the element's bounding pose to world space and tells the manager.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 namespace Adept {
-__forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 { float x, y, z; };
 struct Mat3x4 {
   float m[4][3];
   __forceinline float operator()(int row, int col) const { return m[row][col]; }
   __forceinline const float& At(int row, int col) const { return m[row][col]; }
+  __forceinline const float* Row(int row) const { return m[row]; }
   Mat3x4* CopyFromBlock(const Mat3x4* src);   // 0x00514b80
 };
 
@@ -52,13 +51,13 @@ __forceinline void Multiply(Mat3x4& out, const Mat3x4& l, const ChoppedElement* 
   out.m[1][0] = r(0, 0) * l.At(1, 0) + r(1, 0) * l.At(1, 1) + r(2, 0) * l.At(1, 2);
   out.m[2][0] = r(0, 0) * l.At(2, 0) + r(1, 0) * l.At(2, 1) + r(2, 0) * l.At(2, 2);
   out.m[3][0] = r(0, 0) * l.At(3, 0) + r(1, 0) * l.At(3, 1) + r(2, 0) * l.At(3, 2) + r.m[3][0];
-  out.m[0][1] = r(0, 1) * l.At(0, 0) + r(1, 1) * Pad(l.At(0, 1)) + r(2, 1) * Pad(l.At(0, 2));
+  out.m[0][1] = r(0, 1) * l.At(0, 0) + l.m[0][1] * r.At(1, 1) + r(2, 1) * l.At(0, 2);
   out.m[1][1] = r(0, 1) * l.At(1, 0) + r(1, 1) * l.At(1, 1) + r(2, 1) * l.At(1, 2);
-  out.m[2][1] = r(0, 1) * l.At(2, 0) + r(1, 1) * l.At(2, 1) + r(2, 1) * l.At(2, 2);
-  out.m[3][1] = J_(r(0, 1) * l.At(3, 0) + r(1, 1) * l.At(3, 1) + r(2, 1) * l.At(3, 2) + r.m[3][1]);
-  out.m[0][2] = J_(r(0, 2) * l.At(0, 0) + r(1, 2) * l.At(0, 1) + r(2, 2) * l.At(0, 2));
-  out.m[1][2] = r(0, 2) * l.At(1, 0) + r(1, 2) * l.At(1, 1) + r(2, 2) * l.At(1, 2);
-  out.m[2][2] = r(0, 2) * l.At(2, 0) + r(1, 2) * l.At(2, 1) + r(2, 2) * l.At(2, 2);
+  out.m[2][1] = r(0, 1) * l.At(2, 0) + r(1, 1) * l.At(2, 1) + r.m[2][1] * l(2, 2);
+  out.m[3][1] = r(0, 1) * l.At(3, 0) + r(1, 1) * l.At(3, 1) + r(2, 1) * l.At(3, 2) + r.m[3][1];
+  out.m[0][2] = r(0, 2) * l.At(0, 0) + l.m[0][1] * r.m[1][2] + r(2, 2) * l.At(0, 2);
+  out.m[1][2] = r(0, 2) * l.At(1, 0) + r(1, 2) * l.At(1, 1) + r.m[2][2] * l.At(1, 2);
+  out.m[2][2] = r(0, 2) * l(2, 0) + r(1, 2) * l.At(2, 1) + r(2, 2) * l.At(2, 2);
   out.m[3][2] = r(0, 2) * l.At(3, 0) + r(1, 2) * l.At(3, 1) + r(2, 2) * l.At(3, 2) + r.m[3][2];
 #undef r
 }
