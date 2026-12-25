@@ -1,7 +1,8 @@
-// STATUS: 19.4% full hk4dGskCollideCalcToi in stock Havok forms without knobs, 7149 of 7170 bytes, frame 0x4d4 (original 0x4e4)
+// STATUS: 19.6% full hk4dGskCollideCalcToi in stock Havok forms without knobs, 7149 of 7170 bytes, frame 0x4d4 (original 0x4e4); closest structure with the exact frame is matched/scratch/giant/g3/k2_c.cpp
 // Left: one 16-byte stack slot too few, x87 scheduling, small spill slots and register choice. calcSeparatingVelocity
 // below is 00b117e0 (static, register args ecx=angVel[2], edx=normal, edi=pos, esi=msB) - body only approximate.
 // FLAGS: /O2 /Gy /GS-
+// NOTE: m_10 is cleared before the dimensions are read and the m_angA cross product comes first, both seen in the assembly
 // Havok hk4dGskCollideCalcToi: conservative advancement with the GSK closest-feature query, then a
 // bisection/secant refinement (max 10 iterations), optional sphere-based TOI (00b12170), welding and addToi.
 #include <math.h>
@@ -350,12 +351,12 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
 
     hkpGsk gsk;
     hkTransform tB2;
+    gsk.m_10 = 0;
     gsk.m_dimA = gskCache.m_dimA;
     gsk.m_dimB = gskCache.m_dimB;
     gsk.m_maxDimA = gskCache.m_maxDimA;
     gsk.m_maxDimB = gskCache.m_maxDimB;
 
-    gsk.m_10 = 0;
     gsk.m_14 = 0;
     motion.m_angA = angA;
     motion.m_angB = angB;
@@ -382,8 +383,8 @@ void hk4dGskCollideCalcToi(const hkpAgent3ProcessInput& in, hkReal allowedPenetr
         hkReal rot;
         hkReal linVel;
         {
-            hkVector4 cB; cB.setCross(motion.m_angB, separatingNormal);
             hkVector4 cA; cA.setCross(motion.m_angA, separatingNormal);
+            hkVector4 cB; cB.setCross(motion.m_angB, separatingNormal);
             rot = cA.length3() * msA->m_objectRadius;
             const hkReal rotB = cB.length3() * msB->m_objectRadius;
             rot = rot + rotB;

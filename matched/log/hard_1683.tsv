@@ -1,0 +1,1 @@
+00b13700	19.6	0	178	/O2 /Gy /GS-	improved from 19.4%: m_10 cleared before the dimensions, m_angA cross product first; structure rows 399 to 394; one 16-byte vector slot is still missing; draft with the exact frame (394 rows, 13.3%) is matched/scratch/giant/g3/k2_c.cpp

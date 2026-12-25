@@ -1,0 +1,1 @@
+00c1f810	15.1	0	241	RTM /O2 /Gy	improved from 15.0%: friction ratio max2(0.0001f, r) argument order, impulse tested directly, RTM; structure rows 418 to 406; frame 2c4 against 2b4 is left; best structure (370 rows, exact frame, 9.1%) is matched/scratch/giant/g3/h1_c.cpp
