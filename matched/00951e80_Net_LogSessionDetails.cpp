@@ -1,28 +1,34 @@
-// STATUS: 88.0% length exact; left: form of the min and avg sentinel tests (original: or r,-1 in the not-equal order while max overwrites the shared -1 register) and the argument registers that follow from it
+// STATUS: MATCH
+// NAME: sr::GameStatus::Log
 // DOES: [Networking] Writes the details of a found or hosted session to the game status log, such as match type, rounds, players and bandwidth.
 // FLAGS: /O2 /Gy /EHsc
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;
-    int Th() const { return level; }
-    bool On(int lvl) const { return (b9 != 0 || ba != 0 || bb != 0) && lvl >= Th(); } };
+    int Th() const { return level; } };
 struct LogChannel {
     LogCfg* cfg;
     int level;
     int f8;
     LogChannel(int on, const char* name);   // 0x473140
-    bool Enabled() const { LogCfg* c = cfg; char z = c->b9; return (z || c->ba != z || c->bb != z) && level >= c->Th(); }
-    bool Enabled3() const { char z = cfg->b9; return (z || cfg->ba || cfg->bb) && level >= cfg->Th(); }
+    bool Enabled() const { LogCfg* c = cfg; char on = c->b9; return (on || c->ba || c->bb) && level >= c->Th(); }
     bool Enabled2() const { return (cfg->b9 || cfg->ba || cfg->bb) && level >= cfg->level; }
 };
 void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
 extern LogChannel* g_ch1;  // 0x195aa50
 extern LogChannel* g_ch2;  // 0x195aa3c
 
-struct OptI { int v; int G0() const { if (v == (int)0x80000000) return -1; return v; } int G4() const { int r = -1; if (v != (int)0x80000000) r = v; return r; } int Get() const { return v == (int)0x80000000 ? -1 : v; }
-    int GetA() const { int r = -1; if (v != (int)0x80000000) r = v; return r; } };
-struct OptL { __int64 v; bool Inv() const { return v == (__int64)0x8000000000000000ULL; } int G0() const { if (Inv()) return -1; return (int)v; } int G4() const { int r = -1; if (v != (__int64)0x8000000000000000ULL) r = (int)v; return r; } int Get() const { return v == (__int64)0x8000000000000000ULL ? -1 : (int)v; } };
+// A value that is "not set" when it holds the smallest number of its type.
+template<class T> struct Lowest;
+template<> struct Lowest<int> { static int Value() { return (int)0x80000000; } };
+template<> struct Lowest<__int64> { static __int64 Value() { return (__int64)0x8000000000000000ULL; } };
+template<class T> struct OptionalValue {
+    T v;
+    bool IsNull() const { return v == Lowest<T>::Value(); }
+    int Get() const { return IsNull() ? -1 : (int)v; }
+};
+typedef OptionalValue<int> OptI;
+typedef OptionalValue<__int64> OptL;
 
 struct SessionDetails {
     int sessionType;    // 0
@@ -48,6 +54,7 @@ struct SessionDetails {
     bool autobalance;   // 55
     bool dedicated;     // 56
     unsigned maxSize;   // 58
+    int SessionType() const { return sessionType; }
     void Log(const char* what);
 };
 
@@ -67,8 +74,8 @@ void SessionDetails::Log(const char* what)
     }
     if (ch->Enabled()) {
         Log_FormatMessage(ch, "%s: sessionType=%d, executable hash=%08x, match type=%d, autobalance=%d, dedicated=%d, bandwidth=%d, hosting reliability=%d%%, avg/min/max= %d/%d/%d",
-            what, sessionType, hash, matchType, autobalance, dedicated, bandwidth, (unsigned)(reliability * 100.0),
-            avg.G4(), min.G4(), max.G0());
+            what, SessionType(), hash, matchType, autobalance, dedicated, bandwidth, (unsigned)(reliability * 100.0),
+            avg.Get(), min.Get(), max.Get());
     }
     LogChannel* ch2 = g_ch2;
     if (!ch2) {
@@ -83,7 +90,7 @@ void SessionDetails::Log(const char* what)
     }
     if (ch2->Enabled2()) {
         Log_FormatMessage(ch2, "%s: current round=%d, lineage=%d, rna=%d, map=%d, next map=%d, max no split=%d, most slots=%d, max players=%d, current players=%d, uneven rounds=%d, not full rounds=%d, max size=%u",
-            what, round.G0(), lineage.G0(), rna.G0(), map.G0(), nextMap.G0(), maxNoSplit.G0(), mostSlots.G0(),
-            maxPlayers, curPlayers, uneven.G0(), notFull.G0(), maxSize);
+            what, round.Get(), lineage.Get(), rna.Get(), map.Get(), nextMap.Get(), maxNoSplit.Get(), mostSlots.Get(),
+            maxPlayers, curPlayers, uneven.Get(), notFull.Get(), maxSize);
     }
 }

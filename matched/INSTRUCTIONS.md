@@ -4717,6 +4717,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Our frame is too small and our locals land in dead parameter slots: as a quick TEST make one stored field volatile. If the rows collapse (86 to 2 in 00bd7c50), the original shares no slots at all in this function. 24 flag sets, try blocks and other volatile places did not explain it there. The volatile itself is filler: use it only to see what else is wrong.
 - Two saved pointers with equal reference counts in the wrong order (00b18ab0, 00ad9c60): still open; one answer may solve both.
 
+## LESSONS: OPTIONAL VALUES AND THE LAST ARGUMENT (Dec 25, 00951e80 matched, 21 wrong rows to 0)
+
+- Values that can be "not set" (a sentinel such as -1) are one template class `OptionalValue<T>` for int and __int64, with one `Get()`.
+- A constant such as -1 stays in ebx across a call while the original overwrites it and loads it again: put a getter on the argument that is evaluated LAST (the first one in the source), one argument at a time. The getter reserves a scratch register.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
