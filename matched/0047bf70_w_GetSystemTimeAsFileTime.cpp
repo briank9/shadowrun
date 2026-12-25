@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the present system time as a Windows file time.
 struct FileTime {
   unsigned dwLowDateTime;
   unsigned dwHighDateTime;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Not made: reports "Option not supported." to an empty assert function and sets the result to zero.
 // FUNCTION: 004877e0
 extern const char g_chkObj;
 extern int Chk(const void* p);

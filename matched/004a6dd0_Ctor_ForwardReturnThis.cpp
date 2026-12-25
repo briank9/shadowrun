@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a reference to an object from the number at offset 4 of the given object, or an empty one.
 // FLAGS: /Od /Oy- /Gy
 struct Obj {
     void Assign_FromOptionalField4(int a);

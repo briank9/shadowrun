@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::FryDeathRowTask::Run
+// DOES: [Core] Lets the object manager destroy objects that wait for it; work step of a background task.
 struct FryDeathRowTaskBase {
     virtual void vf00();
     virtual void vf01();

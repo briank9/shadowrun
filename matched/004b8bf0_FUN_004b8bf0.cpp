@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0052d400)
+// NAME: Connect::DisplayStringTable::Create
+// DOES: [Core] Creates an object of the class Connect::DisplayStringTable: gets 28 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 void* __cdecl Alloc_0x6c(unsigned size, int tag);
 extern int DAT_01277b2c;
 namespace sr {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Sets the bytes at offsets 0x59, 0x5c and 0x5a of the object to zero; virtual function 70 of Adept::GameType.
 namespace Adept {
 struct GameType {
     char pad_0[0x59 - 4];

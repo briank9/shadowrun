@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the flag at offset 0x21 of the chosen part of an animation holder, or zero.
 // FUNCTION: 004a2e80
 struct Anim_Child {
     char pad_0[0x20];

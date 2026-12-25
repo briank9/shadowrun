@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::LoaderRequestQueue::~LoaderRequestQueue
+// DOES: [Files] Destroys the file request queue for loading and closes its event.
 // IO::LoaderRequestQueue::~LoaderRequestQueue: writes its vtable, closes the event handle at +0x38 (imported
 // CloseHandle, stdcall), then tail-jumps to the base RequestQueue dtor (non-virtual call).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2

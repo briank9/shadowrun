@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::World::UnregisterClass
+// DOES: [Map] Takes back the registration of the class Adept::World: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004f1090
 struct GlobalObj {
     virtual void Release(int flags);

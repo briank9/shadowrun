@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Core] Returns whether an object is in the list at offset 0x118 of the object.
 struct M { void Call(); };
 struct S {
     char pad_0[0x118];

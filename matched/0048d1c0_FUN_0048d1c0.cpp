@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TextPairArray_CopyConstruct
+// DOES: [Containers] Creates a copy of an array of 8-byte pairs.
 struct Src { const int* data; int count; };
 struct Thing {
   int a; int b; int c; int d;

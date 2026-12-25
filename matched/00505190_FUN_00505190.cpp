@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6594)
+// DOES: [Containers] Copies a range of 12-byte entries, first to last, to another place and returns the end of the copy.
 // FLAGS: /O2 /Gy
 // std::copy-style forward copy of 12-byte float triples [first, last) to dst; returns the dest end (eax).
 struct V3 {

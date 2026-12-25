@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Generic::Clock::Save
+// DOES: [Core] Writes the state of a clock to a stream: the count of its stops and two times.
 struct Archive {
     virtual void v0();
     virtual void v1();

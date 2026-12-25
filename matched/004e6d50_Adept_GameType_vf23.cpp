@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns whether the flag at offset 0x59 is set while the one at offset 0x58 is not; virtual function 35 of Adept::GameType.
 namespace Adept {
 struct GameType {
     char pad_0[0x54];

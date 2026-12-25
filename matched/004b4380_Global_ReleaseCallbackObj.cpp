@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::PoseHolder::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class Anim::PoseHolder: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004b4380
 struct GlobalObj {
     virtual void Release(int flags);

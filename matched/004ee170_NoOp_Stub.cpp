@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Returns the object itself.
 struct NoOp_Stub_Obj {
     NoOp_Stub_Obj* NoOp_Stub();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a float from a wide text and returns whether there was one.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);
 
 // FUNCTION: 00488a10

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template advance)
+// DOES: [Core] Copies the 32-bit value at offset 0xbc of the object behind the pointer at offset 0 to offset 0 of the object.
 struct Node;
 struct Node {
     char pad_0[0xbc];

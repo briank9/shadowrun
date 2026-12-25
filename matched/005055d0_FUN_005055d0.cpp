@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the values at offsets 0xc and 4 of the object to zero.
 struct S {
     int f_0;
     char f_4;

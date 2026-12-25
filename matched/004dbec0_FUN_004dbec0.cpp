@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 005102b0)
+// DOES: [Audio] Returns a static record and fills its 3 floats with a constant the first time it is called.
 struct StaticTable {
   float a;
   float b;

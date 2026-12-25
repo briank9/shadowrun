@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a job list of worker threads: closes its two events and its lock and frees its memory.
 typedef int (__stdcall* CloseFn)(void* h);
 extern CloseFn g_closefn;                 // 0x198b244
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);

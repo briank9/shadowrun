@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Stores the given value at offset 0 of the object, sets the byte at offset 4 of the object to 1 and returns the object.
 struct S {
   float f;
   char flag;

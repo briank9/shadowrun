@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: HeapPage::DeletingDestructor
+// DOES: [Memory] Gives a memory page of 64 KB back to Windows if asked to and takes it off the count of used memory.
 // Thiscall (flags byte): if (flags & 1) { fn(this, 0x10000, 0x4000); fn(this, 0, 0x8000); Import(0x1276530, 0xffff0000); }
 // return this. fn is an imported function pointer loaded before the pushes; Import is a direct IAT call.
 typedef void (__stdcall *PFN48a700)(void* p, unsigned a, unsigned b);

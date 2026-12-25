@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Stores the given values at offsets 0x8c and 0x90 of the object; used by Anim::AnimTransition::Play.
 // FUNCTION: 004a3830
 struct FloatPairObj {
     char pad_0[0x8c];

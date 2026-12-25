@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the first 32-bit value of the object behind the pointer at offset 4 plus 8.
 // Thiscall: p = this->node; return (char*)p->first + 8 (mov eax,[ecx+4]; mov eax,[eax]; add eax,8).
 // FUNCTION: 00490d60
 struct Inner490 {

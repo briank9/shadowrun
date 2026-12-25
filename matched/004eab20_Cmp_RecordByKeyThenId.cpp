@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Compares two records for sorting: by the number at offset 8 in steps of 20, then by the value at offset 4.
 struct Record {
     int pad_0;
     int id;

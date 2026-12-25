@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Crypto_AcquireContext
+// DOES: [Core] Opens the Windows encryption service that delivers secure random numbers.
 extern "C" __declspec(dllimport) void __stdcall ImportFn5(const void*, int, int, int, unsigned);
 extern char g_126e4c0[];
 

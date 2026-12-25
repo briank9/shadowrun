@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimState::GetFlagStrength
+// DOES: [Animation] Returns 1 when the flag at offset 0xb of an animation state is set, else 0.
 namespace Anim {
 struct AnimTransHolderState {
     char pad_0[7];

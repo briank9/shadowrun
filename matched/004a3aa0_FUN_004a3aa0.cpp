@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the byte at offset 0xe of the object; used by Anim::AnimTransition::Update.
 // FLAGS: /Od /Gy
 struct ObjBytes {
   char pad_0[0xe];

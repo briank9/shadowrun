@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the place the given number of 12-byte entries behind an iterator.
 struct Arr3_00505e90 {
   unsigned* data;
   void Get(unsigned** out, int idx);

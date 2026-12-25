@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: LogChannel_DestroyTree
+// DOES: [Debug] Destroys a log channel with all channels below and behind it and frees their memory.
 // FUNCTION: 004720a0
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

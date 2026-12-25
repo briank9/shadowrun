@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TeamRelations_Set
+// DOES: [Teams] Sets how two teams stand to each other in the table of team relations.
 struct Tree {
     int* FindOrInsertInt(int* key);
 };

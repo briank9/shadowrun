@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TextPairArray_Assign
+// DOES: [Containers] Copies an array of 8-byte pairs into another one.
 struct PairCount { int a; int n; };
 struct Obj48 {
   int F48cf20(int a, int n);

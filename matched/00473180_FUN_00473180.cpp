@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: LogChannel_SetLevel
+// DOES: [Debug] Sets the level of a log channel; texts below it are not written.
 struct Node_00473180 {
   char pad[0x6c];
   int f6c;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::Read
+// DOES: [Files] Reads bytes from a stream in memory and moves its place on.
 extern "C" __declspec(dllimport) void __cdecl Imp_IO_Stream_Adv(const void* buf, unsigned n, unsigned pos, unsigned n2);
 
 namespace IO {

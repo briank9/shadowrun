@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets a memory block of 64 KB from Windows and clears its header.
 // FUNCTION: 00490c30
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned long, unsigned long, unsigned long);
 struct Blk { int a; int b; int c; };

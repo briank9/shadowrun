@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Clears bit 1 of the flags at offset 0x84 of the object.
 struct S {
     char pad_0[0x84];
     int f_84;

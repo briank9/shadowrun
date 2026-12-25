@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Variant_SetText
+// DOES: [Core] Stores a text in an empty variant value of Windows; returns an error when the variant is not empty or there is no text.
 void* __cdecl Unl6894_Mk(void* a, int b);
 struct Unl6894_Hdr {
     unsigned short tag;

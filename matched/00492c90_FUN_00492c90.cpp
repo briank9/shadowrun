@@ -1,4 +1,5 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// DOES: [Containers] Returns the place the given number of entries behind a place in a ring queue.
 // COMPILER: 1310
 // FUNCTION: 00492c90
 struct R2 { int a; int b; };

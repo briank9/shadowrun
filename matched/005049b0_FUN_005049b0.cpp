@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the address the byte at offset 0x10 points to, counted from the record, when the byte at offset 0x18 is 1; else null.
 struct S {
     char pad_0[0x10];
     signed char f_10;

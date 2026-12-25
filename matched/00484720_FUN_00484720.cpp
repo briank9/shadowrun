@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of one entry of an array of 40-byte entries, whose pointer is the first value of the object.
 struct E40 {
   int v[10];
 };

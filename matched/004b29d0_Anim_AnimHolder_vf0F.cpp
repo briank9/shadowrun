@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimHolder::SetPosition
+// DOES: [Animation] Sets the time of the animation from a fraction of its length.
 struct Target {
     char pad_0[0x2c];
     float m2c;

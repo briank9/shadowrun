@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Counts the users of the base systems down and shuts them down after the last one.
 // FUNCTION: 004b84d0
 extern int g_subsystemRefCount;
 void Subsystems_ReleaseRefcounted();

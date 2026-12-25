@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::LoadCommand::LoadCommand
+// DOES: [Files] Creates the command that loads a file and counts it.
 __declspec(dllimport) void __stdcall Imp_47add0(void* p);
 // the global passed to the import is at 0x127792c
 extern char g_cs_47add0[];

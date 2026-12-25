@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the byte at offset 0x2d of the object to 1; virtual function 27 of Anim::AnimSpeedBlender and 1 more class.
 namespace Anim {
 struct AnimLimitedSpeedBlender {
   char pad_4[0x28];

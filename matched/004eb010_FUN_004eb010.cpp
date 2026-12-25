@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether one bit is set in the list of bits at offset 0x120 of the object.
 // FLAGS: /O2 /Gy /EHsc
 struct Bitset4eb0 {
   char pad_0[0x120];

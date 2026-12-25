@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00488c70)
+// NAME: FasaAnim::RedirectionTable::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class FasaAnim::RedirectionTable: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004b8ed0
 struct GlobalObj {
     virtual void Release(int flags);

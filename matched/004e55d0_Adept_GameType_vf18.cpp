@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Calls virtual function 19 of the object that virtual function 64 of the game type gives, when there is one; virtual function 24 of Adept::GameType.
 // Adept::GameType::vf18: calls virtual slot 0x100 of this; if that returns a non-null object, tail-jumps to its slot 0x4c.
 struct GameType {
   void** vftable;

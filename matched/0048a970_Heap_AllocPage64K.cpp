@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: HeapPage::Create
+// DOES: [Memory] Gets a page of 64 KB from Windows, counts it and prepares it for blocks of one size.
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* addr, unsigned size, unsigned type, unsigned prot);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long* addend, long value);
 

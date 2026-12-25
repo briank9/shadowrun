@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a 64-bit whole number as a shared wide text.
 extern "C" __declspec(dllimport) int __cdecl _i64tow_s(__int64 value, wchar_t* buf, size_t size, int radix);
 
 struct WStrBuf {

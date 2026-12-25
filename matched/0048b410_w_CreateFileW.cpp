@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Opens or creates a file by its shared name.
 // FUNCTION: 0x0048b410
 extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar_t* name, unsigned long access, unsigned long share,
                                                               void* sec, unsigned long disposition, unsigned long flags, void* tmpl);

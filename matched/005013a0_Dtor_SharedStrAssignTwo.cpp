@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a name to the text with the path of the element, with a separator when it is not empty.
 struct SharedStrHolder {
     bool IsBlankWide();
     void Assign(int v);

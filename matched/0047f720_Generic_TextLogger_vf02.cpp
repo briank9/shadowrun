@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Generic::Spooler::WritePageHeader
+// DOES: [Debug] Does nothing with the text it gets but releasing it; writers with a page heading replace this function.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* DAT_011e86d8;

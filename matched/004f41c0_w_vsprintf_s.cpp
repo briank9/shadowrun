@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Writes a formatted text into a buffer of 100 characters.
 #include <stdarg.h>
 extern "C" __declspec(dllimport) int __cdecl vsprintf_s(char* buf, unsigned int count, const char* fmt, va_list ap);
 // FUNCTION: 004f41c0

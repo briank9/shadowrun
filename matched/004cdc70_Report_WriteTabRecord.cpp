@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: NetworkLog_WriteReceived
+// DOES: [Network] Writes a line about a message that has arrived to the network log.
 void __cdecl Spew_WriteRecord(int level, int channel, int extra, const char* fmt, ...);
 extern int g_spewChannel;
 extern const char* g_tabNames[];

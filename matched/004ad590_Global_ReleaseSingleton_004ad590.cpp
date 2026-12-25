@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::TransitionSpeedBlendHolderSlot::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class Anim::TransitionSpeedBlendHolderSlot: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004ad590
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Crc32_Compute
+// DOES: [Core] Computes the check sum (CRC with a table) of a block of data.
 extern unsigned int g_crc32Table[256];
 
 // FUNCTION: 00487ab0

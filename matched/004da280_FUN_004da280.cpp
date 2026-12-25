@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: WSoundManager_SetSwitch
+// DOES: [Audio] Sets a switch of an object in the sound engine, when sound is switched on.
 int __cdecl SetSwitch_4da280(const wchar_t* a, const wchar_t* b, unsigned int c);
 struct SE_4da280 {
     char pad_0[0xd];

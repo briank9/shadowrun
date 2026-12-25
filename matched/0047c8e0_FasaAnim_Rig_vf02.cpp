@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: FasaAnim::Rig::Save
+// DOES: [Animation] Writes a rig with its base pose to a stream.
 struct RigSerial {
     void WriteRange(void* a, int* b);
 };

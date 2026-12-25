@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H31)
+// NAME: Anim::DampenedAnimHolder::DampenedAnimHolder
+// DOES: [Animation] Creates a holder that damps its animation.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 2 member store(s)
 // (ctor-body stores in ref form keep the order; float zeros through xorps, literals from the exe).
 struct Base {

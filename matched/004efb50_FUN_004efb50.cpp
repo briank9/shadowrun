@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Enters the lock of the listener lists and starts at the first entry of a list.
 extern char g_text_01279088[];
 extern void (__stdcall* g_fp_198b27c)(const char* name);
 struct Src { int a; int b; };

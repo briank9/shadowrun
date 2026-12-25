@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates the start entry of an empty linked list.
 int* __cdecl Callee_004ee4f0(int a, int b);
 
 // FUNCTION: 004ee770

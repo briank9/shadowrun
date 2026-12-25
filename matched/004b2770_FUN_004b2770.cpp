@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: AnimPlayer::GetFraction
+// DOES: [Animation] Returns the time of an animation player as a fraction of its length.
 // FLAGS: /O2 /Gy /EHsc
 // x87 (no SSE2): float return of a ratio of two float fields, spilled through a float temp.
 struct Ratio {

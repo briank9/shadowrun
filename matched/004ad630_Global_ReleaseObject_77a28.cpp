@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimSpeedBlender::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class Anim::AnimSpeedBlender: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004ad630
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Stores the given value at offset 0x80 of the object.
 struct FloatSetter {
     char pad_0[0x80];
     float f80;

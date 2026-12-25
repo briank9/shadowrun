@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::LoaderRequestQueue::Add
+// DOES: [Files] Adds a request to the queue for loading and wakes up the thread that works on it.
 struct RequestQueue {
   void vf01(int a);
 };

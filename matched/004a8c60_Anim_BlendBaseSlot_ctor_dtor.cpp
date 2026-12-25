@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::BlendBaseSlot::BlendBaseSlot
+// DOES: [Animation] Creates the base part of a slot for a mixed animation.
 // Ctor: calls a thiscall member with the argument (SetFieldOff4), stores the vtable, zeroes +8, returns this.
 extern char vftable_BlendBaseSlot[];
 namespace Anim {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Sets the bytes at offsets 0x1d and 0x1c of the object to 1.
 struct S {
     char pad_0[0x1c];
     char f_1c;

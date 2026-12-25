@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Closes the Windows encryption service and frees the store of random bytes.
 extern unsigned long g_cryptProv;
 extern int g_memBlockPtr;
 extern int g_memBlockSize;

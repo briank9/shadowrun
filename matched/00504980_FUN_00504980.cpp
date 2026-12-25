@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template ptrfld)
+// DOES: [Core] Returns the float at offset 0x10 of the object behind the pointer at offset 8.
 struct T {
     char pad_0[0x10];
     float f_10;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter2)
+// DOES: [Core] Returns the sum of the 32-bit value at offset 0x74 of the object and the 32-bit value at offset 0x60 of the object.
 struct S {
     char pad_0[0x60];
     int f_60;

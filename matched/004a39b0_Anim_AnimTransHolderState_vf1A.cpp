@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimState::GetFacialPoseStrength
+// DOES: [Animation] Returns how strong the face pose shall be in this state: 0 for the states 0xc and 0x19, else 1.
 // Anim::AnimTransHolderState::vf1A: returns 0.0f when the state at +0x1c is 0x19 or 0xc, else 1.0f.
 namespace Anim {
 struct AnimTransHolderState {

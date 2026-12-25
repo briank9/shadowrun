@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ConfigFile::ParseMemory
+// DOES: [Data] Reads a settings file from memory after finding out its text encoding.
 void* __cdecl Q_MakeFromPtr(void* p);
 
 struct QObj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen: bool B09)
+// NAME: HeapPage::HasFreeSlot
+// DOES: [Memory] Returns whether a memory page still has free blocks.
 // FUN_0048a380 (20 bytes), see tools/match/gen_bool.py
 struct S {
     char pad_0[0x12];

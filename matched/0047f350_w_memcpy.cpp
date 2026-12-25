@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds data to the event log in memory (512 KB) when it still fits and returns whether it did.
 #include <string.h>
 
 // FUNCTION: 0047f350

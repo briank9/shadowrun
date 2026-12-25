@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Closes the file of the background writer.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 
 struct HandleHolder {

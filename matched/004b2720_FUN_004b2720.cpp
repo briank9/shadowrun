@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template setter)
+// NAME: AnimPlayer::SetTime
+// DOES: [Animation] Sets the time of an animation player.
 struct S {
     char pad_0[0x2c];
     float f_2c;

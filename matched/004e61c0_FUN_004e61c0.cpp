@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: HiddenInt::HiddenInt
+// DOES: [Core] Sets a disguised number to zero.
 struct Obj {
     void Clear(int v);
     Obj* Reset();

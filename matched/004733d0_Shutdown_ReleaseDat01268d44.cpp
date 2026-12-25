@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Destroys the object that sends the log files and clears the pointer to it.
 // FUNCTION: 004733d0
 struct GlobalObj {
     virtual void Release(int flags);

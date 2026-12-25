@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Returns whether a file action that runs in the background has ended and stores the number of bytes.
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 extern "C" __declspec(dllimport) int __stdcall Imp_198b178(void* obj, int a1, int* lp, int flag);
 struct Obj48b050 {

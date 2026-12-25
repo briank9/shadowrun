@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: HiddenNumberPool_ReleasePages
+// DOES: [Memory] Gives the protected memory of all pages of hidden numbers back to the xlive library.
 extern "C" void __stdcall Ordinal_5017(int handle);
 
 struct Item {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Closes the present page of the text log, when there is one.
 // FUNCTION: 0047f330
 struct Spooler_Obj {
     void AllocBuffer(int n);

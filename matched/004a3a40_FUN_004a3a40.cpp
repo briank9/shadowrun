@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the byte at offset 0xd of the object.
 // FLAGS: /Od /Gy
 struct ObjBytes {
   char pad_0[0xd];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the bits 0x7 of the 32-bit value at offset 0x1c of the object shifted right by 16 bits.
 struct S004bc9b0 {
   char pad_0[0x1c];
   unsigned f_1c;

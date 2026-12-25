@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ReceiverClassData_GetHandler
+// DOES: [Core] Returns the function that handles a message number, from the message table of a class.
 struct Tbl {
   int pad[9];
   int count;

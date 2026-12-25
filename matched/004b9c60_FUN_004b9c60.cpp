@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PoseNodePool_Destroy
+// DOES: [Animation] Destroys the pool of pose nodes and frees its memory, when there is one.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_011e86d8;
 struct RelObj { void Dtor(); };

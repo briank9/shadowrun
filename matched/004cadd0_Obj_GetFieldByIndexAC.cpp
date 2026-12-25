@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0% byte-identical)
+// DOES: [AI] Returns one of the two group values at offset 0xac, or the one at offset 0xb4 for another number.
 // FUNCTION: 004cadd0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Obj {

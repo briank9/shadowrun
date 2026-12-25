@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ErrorList::Clear
+// DOES: [Debug] Creates an empty list of error texts.
 // Class_ResetFlags: zeroes the int at +0x6614, the short at +0x14 and the byte at +0x214.
 struct Class {
   char pad_0[0x14];

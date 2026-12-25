@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimBlender::SetSpeed
+// DOES: [Animation] Sets the speed of all animations in the blender.
 // Anim::AnimBlender::vf18: forward one float argument to slot 24 of each item's inner object.
 struct Inner {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();

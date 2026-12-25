@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Enters the lock of the message lists and starts at the first entry of a list.
 extern char g_text_012790a4[];
 extern void (__stdcall* g_fp_198b27c)(const char* name);
 struct Src { int a; int b; };

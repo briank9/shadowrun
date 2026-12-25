@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F11)
+// DOES: [Core] Copies 16 bytes from the given record to the object, copies 16 bytes from the second argument to the object (offset 0x10) and returns the object.
 // Set(p, q) of two 4-float vectors, memberwise x87 copies, returns *this.
 struct V { float x, y, z, w; };
 struct S { V a, b; S& Set(const V& p, const V& q); };

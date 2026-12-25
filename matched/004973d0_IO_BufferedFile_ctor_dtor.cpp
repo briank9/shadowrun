@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::BufferedFile::BufferedFile
+// DOES: [Files] Creates a file object that reads through a buffer.
 struct File {
     virtual void Dummy();
     int pad_4[11];

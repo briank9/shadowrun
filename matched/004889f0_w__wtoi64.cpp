@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a 64-bit whole number from a wide text.
 extern "C" __declspec(dllimport) __int64 __cdecl _wtoi64(const wchar_t* s);
 
 // FUNCTION: 004889f0

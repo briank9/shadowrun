@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::DecalThread::DeletingDestructor
+// DOES: [Rendering] Destroys the thread for decals, closes its event and frees its memory if asked to.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

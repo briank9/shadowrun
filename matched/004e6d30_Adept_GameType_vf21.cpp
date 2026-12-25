@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Does nothing; an empty function; virtual function 33 of Adept::GameType and 2 more classes.
 namespace Adept {
 struct GameType {
     virtual void vf21();

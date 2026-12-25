@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: null-checked global vcall, slot 6)
+// DOES: [Debug] Calls virtual function 6 of the object that sends the log files, when there is one.
 struct IObj8 {
     virtual void s0(void);
     virtual void s1(void);

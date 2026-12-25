@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::FlushBits
+// DOES: [Files] Writes the bits that wait in a stream as a last byte and clears them.
 struct CachedObj {
     virtual void s0() {}
     virtual void s1() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH (hoisted void* p = *pp; + ternary o->f70 = (...) ? 1 : 0; matches 52/52B)
+// NAME: LogChannel_SetOutput2
+// DOES: [Debug] Switches the second kind of output of a log channel on or off and updates the mark for a channel without any output.
 struct Unl6894_Obj9 {
     char pad_0[9];
     unsigned char f9, fa, fb;

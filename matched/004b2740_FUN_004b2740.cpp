@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: AnimPlayer::SetFraction
+// DOES: [Animation] Sets the time of an animation player from a fraction of its length.
 // Thiscall: this->dst (+0x2c) = this->scale (+0x3c) * arg (float, through double math).
 struct ScaleRec {
     char pad_0[0x2c];

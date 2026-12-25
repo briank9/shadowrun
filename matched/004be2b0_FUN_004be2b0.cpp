@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Asks the processor to load the memory at an address early.
 #include <xmmintrin.h>
 
 // FUNCTION: 004be2b0

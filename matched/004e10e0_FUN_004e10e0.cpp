@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Removes a text with its entry from the sorted tree at offset 8, when it is there.
 // FUNCTION: 004e10e0
 struct Node_4e10e0 {
     int dummy;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Generic::Thread::Thread
+// DOES: [Core] Creates a thread object with its name; the thread itself is not started yet.
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 struct Thread {

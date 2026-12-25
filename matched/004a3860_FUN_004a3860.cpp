@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the byte at offset 0xa4 of the object; used by Anim::AnimTransition::StopExcept.
 // Owner class unknown: a thiscall getter for the byte at offset 0xa4.
 struct FUN_004a3860_Owner {
     char pad_0[0xa4];

@@ -1,5 +1,6 @@
 // FUNCTION: 0x004998d0
 // STATUS: MATCH (100.0%)
+// DOES: [Containers] Puts an entry in front of a given place of a linked list and returns the place of the new entry.
 struct Node {
     Node* next;
     Node* prev;

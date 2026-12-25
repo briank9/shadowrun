@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 004ca390)
+// DOES: [Debug] Not made: only passes a message to an assert function that does nothing in this version, and would stop in the debugger if it asked for it.
 // Adept::Application::vf33: calls a zero-returning stub with a constant data address, breaks into the debugger if it is nonzero.
 // FUNCTION: 00481880
 struct Application {

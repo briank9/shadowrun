@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004da3d0)
+// NAME: Interlocked_CompareExchange
+// DOES: [Core] Exchanges a number when it has the expected value (thread safe).
 extern "C" __declspec(dllimport) int __stdcall InterlockedCompareExchange(void*, unsigned int, unsigned long);
 
 // FUNCTION: 0048a590

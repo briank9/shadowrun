@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory of an array and, when the flag at offset 0x20 is set, the second block at offset 0x24.
 // FLAGS: /O2 /Gy
 void __stdcall Mem_FreeOrRelease(void* p, void* pool);
 extern void* DAT_011e86d8;

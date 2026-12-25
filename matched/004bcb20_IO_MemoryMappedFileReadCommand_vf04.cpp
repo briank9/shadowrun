@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::ReadCommand::IsFollowedBy
+// DOES: [Files] Returns whether another read command goes on exactly where this one ends, in the file and in memory.
 struct MMFRec {
     char pad_0[4];
     int f04;

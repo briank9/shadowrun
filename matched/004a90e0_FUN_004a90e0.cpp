@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::BlendSlot::BlendSlot
+// DOES: [Animation] Creates a slot for an animation of a blender.
 // FUNCTION: 004a90e0 ??0D@@QAE@H@Z
 extern const float g_c24;
 struct Base { virtual ~Base() throw() {} int bm4; Base(int x); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Writes a formatted wide text into a buffer of 512 characters.
 // FUNCTION: 004db670
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf_s(wchar_t* buffer, size_t sizeOfBuffer, size_t count, const wchar_t* format, char* argptr);
 

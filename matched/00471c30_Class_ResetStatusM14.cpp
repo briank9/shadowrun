@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::Rewind
+// DOES: [Files] Goes back to the start of a stream and forgets partly read bits.
 // Class_ResetStatusM14: calls virtual slot 3 with 0, then sets field +4 to -0x14.
 struct Class {
   virtual void s0();

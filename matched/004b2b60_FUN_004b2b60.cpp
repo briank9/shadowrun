@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: AnimPlayer::SyncClipTimes
+// DOES: [Animation] Sets the last time of all clips of an animation player to its present time.
 // Thiscall: fills the first `count` floats of this->dst with this->src.
 struct FloatFill {
     char pad_0[0x18];

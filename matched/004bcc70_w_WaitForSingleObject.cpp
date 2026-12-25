@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: MappedFile::WaitForChunk
+// DOES: [Files] Waits until a part of a mapped file is loaded; looks again every 10 milliseconds.
 typedef unsigned long (__stdcall* WaitFn_004bcc70)(void* h, unsigned long ms);
 extern WaitFn_004bcc70 g_004bcc70_wait;
 struct Rec_004bcc70 {

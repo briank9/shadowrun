@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimHolder::AddPose
+// DOES: [Animation] Adds the pose of the animation to a pose mix with the given weight.
 namespace Anim {
 struct Queue {
     void EnqueueType2(float v, void* p);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: thiscall getter, field at +4 scaled by 4)
+// DOES: [Core] Returns the 32-bit value at offset 4 of the object times 4.
 struct S {
     char pad_0[0x4];
     int f_4;

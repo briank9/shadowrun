@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TeamRelations_Remove
+// DOES: [Teams] Removes the entry for a pair of teams from the table of team relations.
 // cdecl (a, b): key = (a << 8) + b stored in the a slot; key looked up by pointer on the global table object,
 // and if the found value differs from the table's +4 field, Insert(&key, value).
 struct Tab4ea {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimAction::DeletingDestructor
+// DOES: [Animation] Destroys an animation action and frees its memory if asked to.
 // FLAGS: /Od /Gy
 extern "C" void __cdecl Wrap_FreeWithAllocator(void* p);
 struct AnimAction {

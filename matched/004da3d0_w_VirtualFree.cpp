@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Gives memory pages of the sound engine back to Windows.
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned int, unsigned long);
 
 // FUNCTION: 004da3d0

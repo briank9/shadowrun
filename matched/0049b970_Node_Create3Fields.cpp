@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an entry of a linked list with its two links and a value.
 // FLAGS: /O2 /Gy
 void* __cdecl Alloc_49b4b0(unsigned int a, unsigned int b);
 

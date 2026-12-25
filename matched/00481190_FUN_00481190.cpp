@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Thread_SetCurrentValue
+// DOES: [Core] Stores a value at offset 8 of the object of the present thread.
 extern "C" __declspec(dllimport) void* __stdcall GetPtrFromHandle(void* h);
 extern void* g_handleGlobal;
 

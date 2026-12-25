@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::UserIdentifier::Set
+// DOES: [Network] Sets the 64-bit number of a user identifier and makes its text.
 struct Obj {
     virtual void Vf0();
     char pad_4[0x44];

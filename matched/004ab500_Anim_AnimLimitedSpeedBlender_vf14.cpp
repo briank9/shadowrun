@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimLimitedSpeedBlender::Reset
+// DOES: [Animation] Sets the blender with limited speed back to its start.
 // Calls the non-virtual AnimSpeedBlender::vf14 on the base part (at +0), then sets float +0x58 = 0, int +0x5c = -1, +0x60 = 0.
 struct AnimSpeedBlender { void vf14(); };
 namespace Anim {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Transaction::Transaction
+// DOES: [Network] Creates a network transaction for a given kind; it has no result yet.
 struct V4d3f80 {
     virtual void Foo();
     int f4;

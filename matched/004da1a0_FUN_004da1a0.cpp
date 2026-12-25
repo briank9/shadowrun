@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Stores the given value at offset 0x1c of the object; used by gaia::gaiaMission::~gaiaMission and gaia::gaiaMission::Load.
 struct Unk_004da1a0 {
     char pad_0[0x1c];
     int field_1C;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a record of a value, two arrays, a value and a flag into another one.
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct SubA4d1eb0 { void Fn4d1c00(char* src); };
 struct SubB4d1eb0 { void Fn4d1e00(char* src); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a float as a shared wide text.
 struct FmtHolder
 {
     wchar_t* buf;

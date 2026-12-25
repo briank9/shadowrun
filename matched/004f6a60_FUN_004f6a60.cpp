@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Takes the object out of the list 0x12790d0; its destructor.
 struct Mgr_004f6a60 {
   void Use(void** p);
 };

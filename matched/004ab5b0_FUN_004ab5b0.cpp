@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the 32-bit value at offset 4 of the object.
 // FLAGS: /Od /Gy
 struct ObjField4 {
   char pad_0[0x4];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::PoseHolder::GetLength
+// DOES: [Animation] Returns -1 as the length: a fixed pose has none.
 namespace Anim {
 struct PoseHolder {
     float vf12();

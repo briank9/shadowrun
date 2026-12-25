@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimLimitedSpeedBlender::SetPosition
+// DOES: [Animation] Sets the position of the animations of the blender with limited speed.
 // FLAGS: /Od /Gy
 // Forwards (float, byte) to the non-virtual AnimSpeedBlender::vf0F on the base part.
 struct AnimSpeedBlender { void vf0F(float f, char b); };

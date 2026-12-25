@@ -1,4 +1,5 @@
 // STATUS: MATCH 100.0% (40/40 bytes) agent=g7
+// DOES: [Data] Writes a 16-bit number without sign as a shared wide text.
 // FUNCTION: 0x00488bb0
 struct WideBuf {
     wchar_t* buf;

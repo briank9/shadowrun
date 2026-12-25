@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Generic::Clock::Load
+// DOES: [Core] Reads the state of a clock from a stream: the count of its stops and two times.
 struct Archive {
     virtual void v0();
     virtual void v1();

@@ -1,4 +1,5 @@
 // STATUS: MATCH (scratch: unlisted_2691 from scratch)
+// DOES: [Core] Returns the present time in seconds since 1970.
 __declspec(dllimport) int __cdecl Imported_0198b57c(int);
 
 // FUNCTION: 00488010

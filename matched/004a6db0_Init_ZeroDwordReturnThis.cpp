@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the first value of the object to zero and returns the object.
 // FLAGS: /O2 /Oy- /Gy
 struct Zeroed {
     void NoOp();

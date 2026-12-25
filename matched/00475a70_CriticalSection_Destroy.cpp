@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a queue with its critical section.
 // FUNCTION: 00475a70
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 

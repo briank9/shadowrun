@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimAimPoseHolder::Stop
+// DOES: [Animation] Does nothing; an empty function; virtual function 21 (Stop) of Anim::AnimAimPoseHolder.
 struct Anim_AnimAimPoseHolder {
   void vf15();
 };

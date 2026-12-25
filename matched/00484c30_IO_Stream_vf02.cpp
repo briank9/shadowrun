@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::GetRemaining
+// DOES: [Files] Returns how many bytes of a stream are left behind the present place.
 // IO::Stream::vf02: (field_18 - field_10) + field_0C; __thiscall, no args.
 namespace IO {
 struct Stream {

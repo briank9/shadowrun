@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F26)
+// NAME: Text_FormatVaWide256
+// DOES: [Text] Writes a formatted wide text into a buffer of 256 characters.
 // cdecl forwarder to the CRT import _vsnwprintf_s, arguments reordered / constants added.
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf_s(wchar_t*, unsigned int, unsigned int, const wchar_t*, char*);
 

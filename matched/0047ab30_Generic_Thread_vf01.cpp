@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Always returns zero; virtual function 1 of Generic::Thread and 2 more classes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 namespace Generic {
 struct Thread {

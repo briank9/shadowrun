@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::GameType::Update
+// DOES: [Game modes] Calls virtual function 14 (table offset 0x38) of the current mission (0x1279348); does nothing when the current mission (0x1279348) does not exist; virtual function 19 (Update) of Adept::GameType.
 // Adept::GameType::vf13: tail-calls virtual slot 0x38 (index 14) of the global 0x1279348 object, if it is set.
 extern struct GameTypeTarget* g_GameType_target_1279348;
 

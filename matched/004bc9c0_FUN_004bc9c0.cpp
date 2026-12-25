@@ -1,4 +1,5 @@
 // STATUS: MATCH (from twin 00407970)
+// DOES: [Core] Waits for a Windows object; passes its arguments on.
 // FUNCTION: 004bc9c0
 extern "C" __declspec(dllimport) void __stdcall Imp4bc9c0(void* p, int a);
 struct Obj4bc9c0 {

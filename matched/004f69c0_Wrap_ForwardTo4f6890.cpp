@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Takes an entry out of the list 0x12790d0.
 struct ListMgr {
   void RemoveByKey(unsigned char* key);
 };

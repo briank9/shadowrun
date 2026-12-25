@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes data to the file of the background writer, unless writing is switched off.
 struct Obj90 {
   char pad_0[0x24];
   void* h;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Math_RandomFloat
+// DOES: [Math] Returns a random float between two values.
 // FLAGS: /O2 /Gy
 int __cdecl Rand_NextWord();
 extern float g_dat_0126e4b8;

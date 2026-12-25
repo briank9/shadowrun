@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ErrorList_AddText
+// DOES: [Debug] Adds a text to a list of error texts.
 extern char g_00f10e58[];
 struct Obj;
 void __cdecl Debug_SetByteFormatted(Obj* self, unsigned fmt, unsigned value);

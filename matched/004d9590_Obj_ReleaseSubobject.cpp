@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Lets go of the object at offset 0x2010 and stops listening to the network notice 0x11.
 struct NotifyMgr {
   void Unregister(int id, void* cb, void* owner);
 };

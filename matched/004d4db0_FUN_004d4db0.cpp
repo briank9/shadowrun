@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number that may be missing into a message: one bit that says whether it is missing, and 6 bits with the number only when it is there.
 // FUNCTION: 004d4db0
 struct Obj2 {
     void Helper1(bool* out);

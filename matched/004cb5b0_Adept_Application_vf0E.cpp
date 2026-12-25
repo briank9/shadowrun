@@ -1,4 +1,5 @@
 // STATUS: MATCH (x?x:x on the vptr)
+// DOES: [Core] Calls virtual function 18 of the object itself; virtual function 14 of the classes that receive messages.
 struct Application {
   void vf0E();
 };

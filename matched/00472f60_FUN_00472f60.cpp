@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: LogChannel_SetOutput1
+// DOES: [Debug] Switches the first kind of output of a log channel on or off and updates the mark for a channel without any output.
 // FUNCTION: 00472f60
 struct Obj72f60 {
     char pad[9];

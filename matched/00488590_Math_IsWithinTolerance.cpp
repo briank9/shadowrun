@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether a number without its sign is not larger than a limit.
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
 #pragma intrinsic(fabs)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Stream_CopyRest
+// DOES: [Files] Copies the rest of one stream to another one.
 struct VA48 {
   virtual void s0();
   virtual void s1();

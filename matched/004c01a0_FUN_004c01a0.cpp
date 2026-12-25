@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Unpacks a vector of four half-size floats into four floats.
 void Callee_004be950(void* a, void* b);
 
 struct Obj_004c01a0 {

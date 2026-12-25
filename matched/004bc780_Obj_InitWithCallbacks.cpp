@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates an array with room for two 200-byte entries.
 // Thiscall init: calls the stdcall base init (this, 0xc8, 2, cb6d0, cb450), zeroes +0x190 and sets +0x194 = 2, returns this.
 struct Obj {
   char pad_0[0x190];

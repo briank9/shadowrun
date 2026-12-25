@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a signed whole number from a wide text.
 // FUNCTION: 004889b0
 extern "C" __declspec(dllimport) long wcstol(const wchar_t* s, wchar_t** end, int base);
 

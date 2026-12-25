@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the number of entries of an array of 8-byte pairs; new entries start as zero.
 struct PairVec {
   char* data;
   int count;

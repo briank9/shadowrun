@@ -1,5 +1,6 @@
 // FLAGS: /Od /Ob1 /EHsc
 // STATUS: MATCH twin of 004a87c0
+// DOES: [Animation] Creates a change between animation states and sets the state it starts from.
 struct AnimTransition;
 AnimTransition* Anim_CreateAnimTransition();
 

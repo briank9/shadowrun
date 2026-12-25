@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Destroys the manager of the resource packages and clears the pointer to it.
 struct Obj6778b { void M1(); };
 extern Obj6778b* g_126de9c;
 extern int g_11e86d8;

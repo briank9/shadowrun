@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Stores the given value at offset 0 of the object, sets the 32-bit values at offsets 4, 8 and 0xc of the object to zero and returns the object.
 struct S {
     int f_0;
     int f_4;

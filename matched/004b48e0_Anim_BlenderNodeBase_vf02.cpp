@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::BlenderNodeBase::Save
+// DOES: [Animation] Writes the animation this part belongs to; the rest of the saving is not made for this class.
 // Does not use ecx (no this): a __stdcall function with two stack args.
 void __stdcall Stream_WriteOwnerPointer(void* a, void* b);
 int __cdecl Stub_ReturnZero_004811c0(void* p);

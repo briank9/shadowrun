@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Calls a function for every entry of a linked list.
 struct Node {
   Node* next;      // +0x00
   int pad_4;

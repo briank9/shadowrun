@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the 32-bit value at offset 4 of the object times 8.
 struct S004e5820 {
   char pad_0[4];
   int f_4;

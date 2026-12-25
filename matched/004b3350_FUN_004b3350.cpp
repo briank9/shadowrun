@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: AnimPlayer::GoToEnd
+// DOES: [Animation] Moves an animation player to its end; on request the clips are set to that time as well.
 // Copies f+0x3c into f+0x2c; if the bool arg is set, fills count (+0x20) floats starting at +0x18 with it.
 struct FillSet {
     char pad_0[0x18];

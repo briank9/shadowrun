@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted batch unlisted_3550)
+// DOES: [Rendering] Copies the 8-byte value at offset 0x30 of the clock (0x126deec) to offset 0x120 of the object.
 struct G { char pad_0[0x30]; double d; };
 extern G* g_126deec;
 struct S {

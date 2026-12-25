@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// NAME: ErrorList::ClearHeading
+// DOES: [Debug] Clears the heading of a list of error texts.
 struct S {
     char pad_0[0x14];
     short f_14;

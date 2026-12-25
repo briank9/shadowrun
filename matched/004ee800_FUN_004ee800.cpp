@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::BackgroundTasks::Remove
+// DOES: [App] Takes a task out of the list of background tasks.
 struct Sub4ee800 {
     void FUN_004ee720(int* p);
 };

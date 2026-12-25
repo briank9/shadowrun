@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::TryReadWord
+// DOES: [Files] Reads a 16-bit number from a stream when there are enough bytes left; returns whether it did.
 struct Stream {
     virtual void s0();
     virtual void s1();

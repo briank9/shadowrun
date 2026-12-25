@@ -1,4 +1,6 @@
 // STATUS: MATCH (returns this)
+// NAME: IO::Stream::StepBack
+// DOES: [Files] Moves a stream back by the given number of bytes.
 struct Stream {
   char pad_0[0x10];
   unsigned int field_10;

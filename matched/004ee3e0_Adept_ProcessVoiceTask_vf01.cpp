@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::ProcessVoiceTask::Run
+// DOES: [Voice chat] Updates the voice manager, when there is one; work step of a background task.
 // FUNCTION: 004ee3e0
 struct AudioTaskWork {
   void Run();

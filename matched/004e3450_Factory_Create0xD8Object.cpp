@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::WSoundManager::Create
+// DOES: [Engine] Creates an object of the class Adept::WSoundManager: gets 216 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_0127902c;
 void* Mem_AllocWithParam(unsigned int size, int param);
 

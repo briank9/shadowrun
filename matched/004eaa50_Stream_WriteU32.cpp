@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes 4 bytes to a stream and returns the stream.
 // FUNCTION: 004eaa50
 struct Stream {
   virtual void s0();

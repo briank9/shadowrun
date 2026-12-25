@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Mem_FreePage64K
+// DOES: [Memory] Gives a memory block of 64 KB back to Windows.
 typedef void (__stdcall *PFN_00490640)(void*, unsigned int, unsigned int);
 extern PFN_00490640 g_fn_00490640;
 // FUNCTION: 00490640

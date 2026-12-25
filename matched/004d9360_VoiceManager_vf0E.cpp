@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::VoiceManager::ForwardPacket
+// DOES: [Voice chat] Finds the machine a voice packet came from and passes the packet on to the others.
 // Adept::VoiceManager::vf0E: look up p3+0xa8 in the object p2 (thiscall member), then notify this-manager with (p2, result, p4); returns true.
 namespace Adept {
 

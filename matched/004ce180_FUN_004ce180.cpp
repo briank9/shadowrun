@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the 32-bit values at offsets 0, 4 and 8 of the object to zero.
 struct Triple_Obj {
     int a;
     int b;

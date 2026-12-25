@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Starts an animation state and prepares its animation.
 // FLAGS: /Od /Gy
 // Calls the non-virtual AnimState::vf10 on this, then virtual slot 0x4c/4 = 19 on the object (vptr at +0).
 struct AnimState { void vf10(); };

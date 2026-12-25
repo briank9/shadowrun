@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimTimeHolder::Reset
+// DOES: [Animation] Sets the animation with a time of its own back to its start.
 // Anim::AnimTimeHolder::vf14: sets field +0x84 to -1.0f, then tail-calls AnimHolder::vf14.
 struct AnimHolder {
   void vf14();

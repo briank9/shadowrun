@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the volume of the music in the sound engine.
 // If the flag at +0xd is set, AK::SoundEngine::SetRTPCValue(L"MasterMusicVol", vol, -1) (cdecl, 3 args).
 namespace AK { namespace SoundEngine {
 int SetRTPCValue(const wchar_t* name, float value, unsigned long gameObjectId);

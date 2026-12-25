@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets a value (RTPC) of the sound engine, for one object or for all, when sound is switched on.
 void __cdecl AK_SoundEngine_SetRTPCValue(const wchar_t* name, float value, unsigned long t);
 struct AudioObj {
     char pad0[0xd];

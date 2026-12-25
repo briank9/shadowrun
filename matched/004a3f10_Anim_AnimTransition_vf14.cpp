@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns how much time of an animation change is left, or the fixed value at offset 0x80 when there is no target.
 // FUNCTION: 004a3f10
 namespace Anim {
 struct AnimTransition {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Hands out the four values of the pose memory of the present thread.
 // FUNCTION: 004b93e0
 extern "C" __declspec(dllimport) void* __stdcall GetQuad(void*);
 extern void* g_quad_src;   // [0x1268e38]

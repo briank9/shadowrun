@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Checks that the start, the own address and the block table of a memory page belong together; returns the first value of the page when they do.
 struct Seg48a {
   unsigned f0;
   char pad4[8];

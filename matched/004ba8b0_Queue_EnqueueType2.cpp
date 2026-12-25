@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PoseTree::AddPlayer
+// DOES: [Animation] Adds an animation player as a node to a pose mix, with the given weight.
 struct Node {
   char pad_0[4];
   int f4;      // +0x04

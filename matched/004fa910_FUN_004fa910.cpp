@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the 16-bit value at offset 0x124 of the object with the bits of the argument turned around.
 struct Obj {
     char pad_0[0x124];
     unsigned short f124;

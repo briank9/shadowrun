@@ -1,4 +1,5 @@
 // STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
+// DOES: [Animation] Computes the pose of a clip at a given time.
 struct MeshWrap {
     char pad_0[0x28];
     int member28;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::BlenderNodeBase::GetCycleLength
+// DOES: [Animation] Calls virtual function 18, the length of the animation, unless a class has its own version.
 namespace Anim {
 struct AnimAimPoseHolder {
     void** vptr;

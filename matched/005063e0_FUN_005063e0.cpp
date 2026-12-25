@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: hkAllCdBodyPairCollector::hkAllCdBodyPairCollector
+// DOES: [Physics] Creates an empty Havok collector for all pairs of touching bodies.
 // FLAGS: /O2 /Gy
 // hkArray-like base ctor zeroes m_size first (zero materialized early); the body re-stores m_size = 0
 // so the dead early store goes away but the xor stays ahead of the lea.

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: FasaAnim::RedirectionTable::~RedirectionTable
+// DOES: [Core] Destroys an object of the class FasaAnim::RedirectionTable: sets the vtable and frees the memory that the pointer at offset 0x60 refers to, then runs the destructor of the base class.
 extern void* g_redirect_free_tag;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 

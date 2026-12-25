@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Creates a pool of blocks of 32 bytes.
 struct Obj {
     void Sub(int, int, int);
     Obj* Fn(int a, int b);

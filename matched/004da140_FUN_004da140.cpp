@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record from two values; the first field becomes 1 and the last three zero.
 struct Ctor4da {
   int f0;
   int f4;

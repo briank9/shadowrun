@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::TryReadByte
+// DOES: [Files] Reads one byte from a stream when there is one left; returns whether it did.
 struct Stream {
     virtual void s0();
     virtual void s1();

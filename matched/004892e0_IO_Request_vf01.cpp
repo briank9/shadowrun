@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Marks a file request as removed and destroys it; does nothing the second time.
 struct Request {
   virtual void vf00(int);
   virtual void vf01();

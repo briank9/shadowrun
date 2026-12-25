@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Computes the placement between two placements at a given fraction and stores it at offset 0xa0.
 struct Pool {
   void DestroyPool(float a, int b);
 };

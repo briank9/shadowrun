@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Frees the main file request queue and clears the pointers to it.
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 
 extern void* g_ptr_1268d74;

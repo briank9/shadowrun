@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Starts the network as the one that decides; calls virtual function 6.
 namespace Adept {
 struct Network {
     void** vftable;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes out the binary log, closes it and clears the pointer to it.
 struct LogObj {
     virtual void Release(int flags);   // slot 0: scalar deleting dtor
     void FlushBuffers();

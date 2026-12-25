@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the 32-bit values at offsets 0 and 4 of the object to zero and returns the object.
 // FLAGS: /O2 /Oy- /Gy
 // FUNCTION: 004ab5d0
 struct Obj {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Calls virtual function 9 of the object behind the global pointer 0x1279680.
 struct AdeptApplication {
     virtual void vf00();
     virtual void vf01();

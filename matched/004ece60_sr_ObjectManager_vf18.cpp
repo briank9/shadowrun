@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns under the lock whether an object is in the list at offset 0xd0 of the object manager; virtual function 24 of sr::ObjectManager.
 // sr::ObjectManager::vf18: EnterCriticalSection(this+0xe0), r = member(+0xd0)->PruneStale(arg), LeaveCriticalSection, return r.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

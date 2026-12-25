@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Application::UnregisterClass
+// DOES: [App] Takes back the registration of the class Adept::Application: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004ca0e0
 struct GlobalObj {
     virtual void Release(int flags);

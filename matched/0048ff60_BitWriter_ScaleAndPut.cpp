@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a float with a given number of bits to a stream after moving it into a range.
 // BitWriter::ScaleAndPut (thiscall, 4 stack args, returns this): r = Math_ScaleToRange(*p, a2, a3, a4); PutBits(&r, 4, a4).
 int __cdecl Math_ScaleToRange(int a, int b, int c, int d);
 

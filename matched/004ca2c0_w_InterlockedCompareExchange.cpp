@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Clears bits of the state at offset 0xdc of the object (thread safe).
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long exch, long comp);
 
 struct FlagWord {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns how many players of the leading team and the other team are still there.
 struct PoolInner {
     int ReleaseInactiveNodes();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up the critical section at offset 0 of the object, sets the 32-bit value at offset 0x18 of the object to zero and returns the object.
 // w_InitializeCriticalSection: InitializeCriticalSection(this), then clears the field at +0x18.
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 

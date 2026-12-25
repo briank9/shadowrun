@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes 1 bytes to a stream (virtual function 7 of the stream); they are the second argument itself.
 struct Archive {
     virtual void s0();
     virtual void s1();

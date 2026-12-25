@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::EndBitRead
+// DOES: [Files] Ends the reading of single bits: goes back one byte when no bit of it was used and marks the bit store as empty.
 // FUNCTION: 0048f830
 struct Cls {
     virtual void s0();

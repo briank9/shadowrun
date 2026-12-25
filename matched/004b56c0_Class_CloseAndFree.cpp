@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: HiddenNumberPage::DeletingDestructor
+// DOES: [Memory] Gives the protected memory of a page of hidden numbers back to the xlive library and frees the page if asked to.
 extern "C" void __stdcall Ordinal_5017(int handle);
 extern "C" void __stdcall Mem_FreeOrRelease(void* p, int tag);
 extern int g_memFreeTag;

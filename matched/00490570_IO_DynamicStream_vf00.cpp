@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::DynamicStream::DeletingDestructor
+// DOES: [Files] Destroys a stream, frees the memory it has written to and its own memory if asked to.
 // FLAGS: /O2 /Gy /EHs-c-
 extern void* g_heap_00490570;
 void __stdcall Mem_FreeOrRelease_00490570(void* p, void* heap);

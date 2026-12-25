@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Generic::WorkerThread::WorkerThread
+// DOES: [Core] Creates a worker thread that belongs to a job list.
 struct Thread {
     virtual void Run();
     int pad_4[6];

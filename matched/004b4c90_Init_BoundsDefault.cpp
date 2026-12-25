@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the 32-bit value at offset 0 of the object to -1, sets the floats at offsets 4, 8, 0xc and 0x10 of the object to -1, sets the bytes at offsets 0x14 and 0x15 of the object to zero and returns the object.
 struct Bounds {
     int i0;
     float f4;

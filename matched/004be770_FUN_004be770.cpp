@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the data of an entry of a pointer table; it begins 12 bytes later when the byte at offset 4 is set.
 struct Ent {
     int pad_0;
     char* p_4;

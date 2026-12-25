@@ -1,4 +1,6 @@
 // STATUS: MATCH (while (p) loop without caching unsigned s = sz)
+// NAME: BlockPool::GetBlock
+// DOES: [Memory] Returns the block with the given number of a pool, or null when there is none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Node4c { Node4c* next; unsigned bytes; };
 struct L4c {

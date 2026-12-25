@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the result of a plane for a point: the dot product of three floats plus the fourth one.
 // FLAGS: /O2 /Gy
 struct V4d {
     float x, y, z, w;

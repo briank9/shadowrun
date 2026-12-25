@@ -1,6 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD /GS-
 // Temp with out-of-line ctor; the field read at +0x1c through the pointer at +0x2c is returned after the sub-object dtor.
 // STATUS: MATCH
+// DOES: [Files] Opens a resource by its key for a moment and returns the value at offset 0x1c of its record.
 struct Sub { ~Sub() throw(); };
 struct Temp {
   Sub sub;

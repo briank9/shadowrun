@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Computes the hash value of a text of at most 512 characters.
 // FUNCTION: 004b5cf0
 extern "C" __declspec(dllimport) size_t strnlen(const char* s, size_t maxlen);
 void Hash_RotateSumBytes(char* p, size_t n);

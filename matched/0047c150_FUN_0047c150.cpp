@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::LoaderRequestQueue::LoaderRequestQueue
+// DOES: [Files] Creates the file request queue for loading with its event.
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
 
 struct EvBase38 { virtual ~EvBase38() throw(); char pad_4[0x34]; EvBase38(int a) throw(); };

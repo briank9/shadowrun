@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00488c70)
+// NAME: Adept::FilterOf::UnregisterClass_Texture
+// DOES: [Core] Takes back the registration of the class Adept::FilterOf (Texture): destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004d2bc0
 struct GlobalObj {
     virtual void Release(int flags);

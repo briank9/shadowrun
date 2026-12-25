@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Sets the start values of a memory block header: number 0x7000 of the low part and the kind 0x20.
 // FUNCTION: 0048a940 ?Init@BF@@QAEPAU1@XZ
 struct BF {
     unsigned v;

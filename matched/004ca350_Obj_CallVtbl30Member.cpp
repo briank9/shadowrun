@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Calls the function that the present state of the drawing thread points to.
 struct Inner {
   char pad_0[0x30];
   void* fn_30;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Changes the counter in the low 16 bits of a value by the given amount (thread safe) and returns its new value.
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dest, long exch, long comp);
 
 struct WordCell {

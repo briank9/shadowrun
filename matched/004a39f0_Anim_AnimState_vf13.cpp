@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the byte at offset 0xe of the object to zero; virtual function 19 of Anim::AnimState and 5 more classes.
 namespace Anim {
 struct AnimState {
   char pad_4[0xa];

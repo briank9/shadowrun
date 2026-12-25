@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6975)
+// DOES: [Network] Takes the object out of the list 0x12790d0 and frees its memory if asked to.
 extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
 struct Obj;

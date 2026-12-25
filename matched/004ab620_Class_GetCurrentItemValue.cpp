@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the animation of the slot that is chosen at the moment, or null.
 // FUNCTION: 004ab620
 struct ItemEntry {
     char pad_0[8];

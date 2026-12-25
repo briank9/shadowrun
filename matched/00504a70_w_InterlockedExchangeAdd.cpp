@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the number at offset 0x130 of the world (0x12790c4), thread safe.
 struct Counted {
     char pad_0[0x20];
     long count;

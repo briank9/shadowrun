@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the second argument when the first one is not negative, else the third.
 // Select_ByFloatSign: cdecl float select, `0.0 <= a` against an extern const float, result returned via x87.
 extern const float g_zero_f;   // 0xf1b18c
 

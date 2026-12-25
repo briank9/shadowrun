@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Calls virtual function 29 of the present animation state and returns its result, or -1 when there is no state.
 // Wrap_VCall74NullGuard: if the object at +0x60 is null return -1, else tail-jump to its vtable slot 0x74 (index 29).
 
 struct Target {

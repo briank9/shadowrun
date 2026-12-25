@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Connect::ClassData::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Connect::ClassData: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00488c70
 struct GlobalObj {
     virtual void Release(int flags);

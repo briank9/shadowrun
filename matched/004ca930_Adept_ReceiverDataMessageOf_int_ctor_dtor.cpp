@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sends a message of the kind 4 to the object itself.
 // STATUS: 0.0% placeholder
 extern "C" void* const g_vt_rdm_sym;
 struct Msg { void* vt; int a; int b; int c; int d; };

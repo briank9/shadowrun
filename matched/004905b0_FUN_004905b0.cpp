@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Generic::TriggeredThread::TriggeredThread
+// DOES: [Core] Creates a thread that waits for an event before each round of work.
 // Derived ctor over a polymorphic base (base ctor 0x47aa80 out of line), handle at +0x1c.
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Clears one bit in a set of 64 bits; the number of the bit is a quarter of the argument.
 struct Bits64 {
     unsigned int lo;     // +0
     unsigned int hi;     // +4

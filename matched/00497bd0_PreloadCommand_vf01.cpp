@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PreloadCommand::Release
+// DOES: [Files] Counts down the users of a preload command and destroys it after the last one.
 struct Base {
     virtual void Fire(int a);
     int count;

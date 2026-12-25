@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: SpoolerTestThread::SpoolerTestThread
+// DOES: [Debug] Creates a thread that tests the background writer.
 void __stdcall Base5143Init(void* vt);
 extern char g_unl5143_vt_base[];
 extern char g_unl5143_vt_self[];

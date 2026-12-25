@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Puts an object at the end of the queue at offset 0x1c, unless the pointer is null.
 // FUNCTION: 004760d0
 struct Ent4 {
     int v0;

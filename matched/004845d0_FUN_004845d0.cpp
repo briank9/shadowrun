@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template cmpconst)
+// DOES: [Core] Returns whether the first 32-bit value of the object equals 0x31727273.
 struct S {
     int f_0;
     bool FUN_004845d0();

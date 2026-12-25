@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives a page of 64 KB back to Windows and takes it off the count of used memory.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 0048a3b0
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned, unsigned);

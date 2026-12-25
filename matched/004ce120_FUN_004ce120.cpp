@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Core] Copies 12 bytes from the object (offset 0x40) to the given record.
 struct Obj {
     char pad_0[64];
     float v[3];

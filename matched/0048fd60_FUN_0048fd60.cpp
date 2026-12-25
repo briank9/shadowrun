@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::WriteLineWide
+// DOES: [Files] Writes a wide text and a line break to a stream.
 // Thiscall member taking an int pointer: reads *p, calls an imported cdecl helper (x, 0x7fffffff), then two virtual
 // calls on this (slot 7) with (x, 2*ret) and (&global, 4).
 extern "C" __declspec(dllimport) int __cdecl Import_48fd60(int, int);

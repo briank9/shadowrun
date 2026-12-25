@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::ReceiverTapEntry::ReceiverTapEntry
+// DOES: [Core] Creates an entry that lets an object listen to a message number of another object.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct Rec { int pad; int f; };

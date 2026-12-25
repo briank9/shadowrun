@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 004ea950
+// NAME: HiddenInt::Set
+// DOES: [Core] Stores a number in disguised form, against memory search programs.
 // FUNCTION: 004ea930
 struct Obf {
     unsigned int val;

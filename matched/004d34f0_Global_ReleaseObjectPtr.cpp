@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::VoiceManager::UnregisterClass
+// DOES: [Voice chat] Takes back the registration of the class Adept::VoiceManager: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004d34f0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (scratch: bitfield or-into-field)
+// DOES: [Core] Sets the two bits 0xc0 of the flags at offset 0x28 of the object to the given value.
 struct S1 {
     char pad_0[0x28];
     unsigned f_28;

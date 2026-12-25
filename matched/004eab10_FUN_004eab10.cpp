@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template vcallarg)
+// DOES: [Core] Calls virtual function 6 of the given object with the value zero.
 struct S {
     virtual void v00();
     virtual void v01();

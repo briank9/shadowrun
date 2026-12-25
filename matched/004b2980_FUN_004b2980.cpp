@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimHolder::GetTime
+// DOES: [Animation] Returns the present time of the animation, or zero when there is none.
 struct AnimInner2 { int pad[11]; float f; };
 struct AnimHolder2 {
     char pad_0[0x28];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::DecalManager::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::DecalManager: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00504a90
 struct GlobalObj {
     virtual void Release(int flags);

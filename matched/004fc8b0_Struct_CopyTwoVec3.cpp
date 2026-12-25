@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies 12 bytes from the given record to the object, copies 12 bytes from the second argument to the object (offset 0xc) and returns the object; used by gaia::WorldAI::PrepareStep.
 // Struct_CopyTwoVec3: copy two 3-float vectors into the object (x87 code); returns this.
 // FLAGS: /O2 /Gy
 struct Vec3 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Generic::Clock::Pause
+// DOES: [Core] Stops a clock and all clocks that depend on it: counts the stops and keeps the time of the first one.
 struct Profiler {
   char pad_0[0x10];
   Profiler* child;   // +0x10

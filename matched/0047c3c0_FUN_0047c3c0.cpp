@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the two poses of a rig: a copy of the given one and an empty one of the same size.
 void* CreateChannelData(void* heap);
 struct S2 { void Both(int a); };
 struct PB { void Assign(void* o); };

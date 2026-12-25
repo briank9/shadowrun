@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::Write
+// DOES: [Files] Writes bytes to a stream in memory, as many as fit, and moves its place on.
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* d, unsigned ds, const void* s, unsigned n);
 struct Stream;
 typedef unsigned (__thiscall* SizeFn)(Stream* self);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimLimitedSpeedBlender::Save
+// DOES: [Animation] Writes the blender with limited speed to a stream.
 // Anim::AnimLimitedSpeedBlender::vf02: base serialize, then (old data version) the cdecl field serializer on +0x54.
 struct Stream;
 struct Info {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PoseNode::DeletingDestructor
+// DOES: [Animation] Destroys a node of a pose mix and puts its memory back into the pool if asked to.
 // FUNCTION: 004b98b0
 struct IntrusiveList {
     void PushFront(struct Node* n);

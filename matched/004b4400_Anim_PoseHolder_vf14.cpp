@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::PoseHolder::Reset
+// DOES: [Animation] Does nothing; an empty function; virtual function 20 (Reset) of Anim::PoseHolder.
 struct Anim_PoseHolder {
   void vf14();
 };

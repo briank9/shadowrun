@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H09)
+// NAME: Anim::PoseHolder::PoseHolder
+// DOES: [Animation] Creates a holder for a fixed pose.
 // Derived ctor: base ctor out of line; the stores before the vptr store belong to a novtable middle class (its ctor
 // BODY, in asm order: an init list would follow declaration order), the rest are the derived ctor body (ref form).
 struct Base {

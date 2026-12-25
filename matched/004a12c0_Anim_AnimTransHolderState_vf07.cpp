@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Does nothing; an empty function; virtual function 7 of Anim::BlenderNodeBase and 33 more classes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 namespace Anim {
 struct AnimTransHolderState {

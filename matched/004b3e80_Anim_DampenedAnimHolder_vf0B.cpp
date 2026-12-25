@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::DampenedAnimHolder::ReleaseClipsOf
+// DOES: [Animation] Lets go of the given animation clips in both players of the damped animation.
 struct ReleaseTarget {
     void ReleaseEntriesByType(int type);
 };

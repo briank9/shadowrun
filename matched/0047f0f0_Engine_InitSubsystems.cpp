@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Engine_ShutdownSubsystems
+// DOES: [App] Shuts down the base systems: animation, random numbers, files and objects.
 void Subsys_ShutdownAll();
 void Counter_Decrement();
 void Crypto_ReleaseContext();

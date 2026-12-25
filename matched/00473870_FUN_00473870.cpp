@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: BinaryLog_GetFileName
+// DOES: [Debug] Returns the file name of the binary log, or an empty text when there is none.
 struct Ob { char pad_0[0x20]; char* field; };
 extern Ob* g_ob;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

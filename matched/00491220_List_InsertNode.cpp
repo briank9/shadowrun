@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds an entry at the end of a linked list.
 struct ListNode {
     ListNode* a_0;
     ListNode* b_4;

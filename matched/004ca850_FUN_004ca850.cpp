@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 30 of the world (0x12790c4) and returns whether its result is not zero.
 // Calls virtual slot 0x78/4 = 30 on the global object and returns its (unsigned char) result as bool.
 struct Obj;
 extern Obj* g_12790c4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: FasaAnim::ChannelData::~ChannelData
+// DOES: [Core] Destroys an object of the class FasaAnim::ChannelData: sets the vtable and frees the memory that the pointer at offset 0x24 refers to, then runs the destructor of the base class.
 // FLAGS: /O2 /Gy
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* DAT_011e86d8;

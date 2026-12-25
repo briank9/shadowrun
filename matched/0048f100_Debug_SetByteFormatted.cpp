@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ErrorList_AddFormatted
+// DOES: [Debug] Adds a formatted text to a list of error texts.
 // FUNCTION: 0048f100
 struct DebugObj {
     void FormatAndBreak(int v, unsigned char* p);

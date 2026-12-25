@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::BackgroundTasks::BackgroundTasks
+// DOES: [App] Creates the empty list of background tasks.
 // FUNCTION: 004ee890
 extern char Adept_BackgroundTasks_vftable;
 struct Sub {

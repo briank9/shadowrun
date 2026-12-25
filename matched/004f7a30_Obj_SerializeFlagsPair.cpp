@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes the base part of an element and its array of pairs at offset 0xc0 to a stream.
 // Anim::AnimLimitedSpeedBlender::vf02: base serialize, then (old data version) the cdecl field serializer on +0x54.
 struct Stream;
 struct Info {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::WSoundInstance::UnregisterClass
+// DOES: [Audio] Takes back the registration of the class Adept::WSoundInstance: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 004e4f60
 struct GlobalObj {
     virtual void Release(int flags);

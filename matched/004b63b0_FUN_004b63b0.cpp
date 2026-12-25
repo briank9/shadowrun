@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates a record from a shared text and a formatted message; the third argument chooses one of two formats.
 struct S {
     int f_0;
     void Base_00467930(int a);

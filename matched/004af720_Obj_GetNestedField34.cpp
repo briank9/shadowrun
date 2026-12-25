@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the 32-bit value at offset 0x34 of the object behind the pointer at offset 0x64, or zero when the 32-bit value at offset 0x64 of the object is zero.
 // FUNCTION: 004af720
 struct Inner {
     char pad_0[0x34];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::AnimState::BlocksState
+// DOES: [Animation] Returns whether this animation state keeps another one from replacing it: its priority is higher, or equal while the flag at offset 0x18 is not set.
 namespace Anim {
 struct AnimTransHolderState {
     char pad_0[0x14]; int f14; unsigned char b18;

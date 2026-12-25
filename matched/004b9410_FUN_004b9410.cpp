@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Stores the given value at offset 0 of the object and sets the 32-bit values at offsets 8 and 0x1c of the object to zero.
 struct Rec_004b9410 {
   float a;
   char pad1[4];

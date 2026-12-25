@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Transaction::~Transaction
+// DOES: [Rendering] Destroys an object of the class Netlib::Transaction.
 extern char g_vftable_Netlib_Transaction[];
 
 namespace Netlib {

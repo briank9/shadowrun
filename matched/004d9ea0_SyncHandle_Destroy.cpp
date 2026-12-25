@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a work queue: closes its event and its lock and frees its memory.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern int g_syncbuf_tag;

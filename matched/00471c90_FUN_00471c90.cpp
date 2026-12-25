@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns int: mov eax,1 / xor eax,eax)
+// DOES: [Debug] Returns whether the third kind of output of the log channel would get a text of this level.
 struct Ctx471c90 { char pad0[0xb]; char flag; char pad1[0x6c - 0xc]; int limit; };
 struct Holder471c90 {
   Ctx471c90* ctx;

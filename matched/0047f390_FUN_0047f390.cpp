@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: EventLog::HasRoom
+// DOES: [Debug] Returns whether the event log is active and still has room for the given number of bytes.
 // FUNCTION: 0047f390
 struct Gate {
     int* p0;

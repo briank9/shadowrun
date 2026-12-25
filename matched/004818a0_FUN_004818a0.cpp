@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Text_FormatStatic
+// DOES: [Text] Returns a formatted wide text; it is kept in one global buffer of 5120 characters.
 // Stdcall-free cdecl helper: calls an imported 5-argument function with a
 // global object as the first argument, clears a 16-bit global, and returns
 // the object's address.

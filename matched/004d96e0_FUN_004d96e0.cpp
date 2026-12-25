@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template ptrjmp)
+// DOES: [Core] Adds a job to the work queue at offset 0x1c of the object.
 struct M { void Call(); };
 struct S {
     char pad_0[0x1c];

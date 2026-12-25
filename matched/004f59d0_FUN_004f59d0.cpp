@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: NetworkCounterTable_Get
+// DOES: [Network] Returns the value of a network counter; creates the counter when it is missing.
 struct Q4f59d0 {
     int f_0;
     int f_4;

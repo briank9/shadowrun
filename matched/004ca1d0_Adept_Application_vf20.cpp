@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Does nothing; an empty function; virtual function 32 of Adept::Application.
 namespace Adept {
 struct Application {
     virtual void vf20();

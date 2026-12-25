@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the flag at offset 0xa5 of the first change in a chain of animation changes.
 // FUNCTION: 0x004a46c0
 // FLAGS: /Od
 struct Obj {

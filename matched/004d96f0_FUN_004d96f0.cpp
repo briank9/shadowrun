@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: FileRequests_ProcessThread
+// DOES: [Files] Lets the file request queue of the present thread work for at most 0.01 seconds, when there is one.
 // TLS entry, if (e) e->Fn(0.01f); (float from .rdata 0xf0b03c)
 // FUNCTION: 004d96f0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);

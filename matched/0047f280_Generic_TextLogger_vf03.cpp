@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Does nothing; an empty function; virtual function 3 of Generic::TextLogger.
 struct Generic_TextLogger {
   void vf03();
 };

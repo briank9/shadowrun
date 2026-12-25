@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Closes the file handle and marks it as closed.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 
 struct HandleHolder {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an empty record with a reference to an object, taken from the number at offset 4 of the given one.
 // FUNCTION: 004dcd90
 struct Iter {
   void* a;

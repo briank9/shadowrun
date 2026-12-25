@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a whole number without sign as a shared wide text.
 extern "C" __declspec(dllimport) int _ultow_s(int value, wchar_t* buffer, unsigned int size, int radix);
 struct WStrBuf {
     wchar_t* data;

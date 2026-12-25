@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns under the lock whether the two job counters are equal, so that all jobs are done.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

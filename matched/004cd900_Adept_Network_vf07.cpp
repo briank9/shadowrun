@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the byte at offset 4 of the object to zero; virtual function 7 of Adept::Network.
 namespace Adept {
 struct Network {
   char field_4;

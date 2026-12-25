@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys a linked list: removes its entries, frees its start entry and its own memory if asked to.
 extern void* g_heap_4f6ac0;
 void __stdcall Mem_FreeOrRelease_4f6ac0(void* p, void* heap);
 struct Obj_4f6ac0 {

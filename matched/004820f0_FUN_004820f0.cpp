@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of the array at offset 4 of the given record and clears its three pointers.
 // cdecl twin of the Vec tidy (008bc2a0, stdcall): free _Myfirst if set, then zero _Myfirst/_Mylast/_Myend.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

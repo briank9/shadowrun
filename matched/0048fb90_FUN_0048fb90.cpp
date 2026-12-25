@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the vcall result + x?x:x on the widened byte)
+// DOES: [Network] Reads the number of a connection from a stream as one byte.
 typedef int (__thiscall *VF0048fb90)(void*, unsigned char*, int);
 struct D0048fb90 {
   char pad0[4];

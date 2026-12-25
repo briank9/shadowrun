@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Sets the byte at offset 0x24 of the object to 1; virtual function 29 of Adept::Application and 1 more class.
 namespace Adept {
 struct Application {
     char pad_0[0x24];

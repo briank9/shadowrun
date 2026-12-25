@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // STATUS: MATCH
+// NAME: IO::DynamicStream::DynamicStream_00490040
+// DOES: [Files] Creates a stream over a given piece of memory.
 extern char g_vt_f1c938;
 struct Rec3 {
   int vt;

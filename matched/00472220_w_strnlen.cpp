@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Stream_WriteText
+// DOES: [Files] Writes a shared text with its closing zero to a stream.
 #include <stddef.h>
 
 extern "C" __declspec(dllimport) size_t __cdecl strnlen(const char* s, size_t maxlen);

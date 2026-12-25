@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the 32-bit value at offset 0x24 of the object.
 struct Unk_Obj_0x24 {
     unsigned int FUN_004a1220();
 };

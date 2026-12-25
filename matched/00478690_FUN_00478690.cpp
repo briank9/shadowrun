@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ConfigFile::GetOrAddPage
+// DOES: [Data] Finds a page of a settings file by its name and adds it when there is none.
 struct Sub478 {
   int a;
   int b;

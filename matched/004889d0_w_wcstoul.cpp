@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a whole number without sign from a wide text.
 // FUNCTION: 004889d0
 extern "C" __declspec(dllimport) long wcstoul(const wchar_t* s, wchar_t** end, int base);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::ProcessAudioTask::Run
+// DOES: [Audio] Updates the sound manager, when there is one; work step of a background task.
 // FUNCTION: 004ee1d0
 struct AudioTaskWork {
   void Run();

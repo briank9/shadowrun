@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the difference between the 32-bit value at offset 4 of the object and the 32-bit value at offset 4 of the given record.
 struct Pt2 {
   int a;
   int b;

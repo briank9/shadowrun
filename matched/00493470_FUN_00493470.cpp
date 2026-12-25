@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F26)
+// DOES: [Text] Changes a wide text into a plain text in a buffer of 512 bytes.
 // cdecl forwarder to the CRT import wcstombs_s, arguments reordered / constants added.
 extern "C" __declspec(dllimport) int __cdecl wcstombs_s(unsigned int*, char*, unsigned int, const wchar_t*, unsigned int);
 

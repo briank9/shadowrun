@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the floats at 12 places from offset 0 to 0x2c of the object to zero.
 // Thiscall: zero twelve consecutive floats (+0..+0x2c), one movss per float.
 struct Zero12_5042c0 {
     float f[12];

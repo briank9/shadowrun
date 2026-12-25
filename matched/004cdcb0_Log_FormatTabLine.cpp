@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: NetworkLog_WriteSent
+// DOES: [Network] Writes a line about a message that was sent to the network log.
 void Spew_WriteRecord_004cdcb0(int level, void* sink, int p2, const char* fmt, ...);
 extern void* g_004cdcb0_sink;
 extern const char* const g_004cdcb0_names[];

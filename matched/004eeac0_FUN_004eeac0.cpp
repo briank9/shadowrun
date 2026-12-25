@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::NetworkWatchdogThread::NetworkWatchdogThread
+// DOES: [Network] Creates the thread that watches over the network, with its event.
 // ctor: base ctor, vptr, g = this, h = CreateEventA(0,0,0,0)
 // FUNCTION: 004eeac0
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* a, int b, int c, const wchar_t* d);

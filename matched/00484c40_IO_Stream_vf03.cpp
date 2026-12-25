@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Stream::Seek
+// DOES: [Files] Moves a stream to the given place and keeps the highest place.
 // IO::Stream::vf03: field_10 = field_0c + arg; field_14 = max(field_14, field_10).
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Stream {

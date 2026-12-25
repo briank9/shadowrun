@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getteradd)
+// DOES: [Core] Returns the bits 0xc000 of the first 32-bit value of the object.
 struct S {
     int f_0;
     int FUN_004845b0();

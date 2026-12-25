@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates a log source and adds it to the list of all log sources (thread safe).
 typedef long (__stdcall* CasFn)(long volatile* dest, long exchange, long comparand);
 extern CasFn g_casfn;
 extern long g_lfl_head;

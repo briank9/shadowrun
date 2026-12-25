@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::MemoryMappedFileReadCommand::CanBegin
+// DOES: [Files] Returns whether a part of a mapped file may be loaded now: it is loaded already or the memory limit allows it.
 extern unsigned g_mmf_limit;
 extern unsigned g_mmf_base_add;
 struct MMFReadCmd {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::FollowRotation::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class Anim::FollowRotation: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0049f680
 struct GlobalObj {
     virtual void Release(int flags);

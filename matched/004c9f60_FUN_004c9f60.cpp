@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template retthis)
+// DOES: [App] Returns the object itself.
 struct S {
     S* FUN_004c9f60(int, int, int);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00488c70)
+// DOES: [Core] Destroys the object behind the global pointer 0x126dea4 with its virtual destructor and clears the pointer.
 // FUNCTION: 00484640
 struct GlobalObj {
     virtual void Release(int flags);

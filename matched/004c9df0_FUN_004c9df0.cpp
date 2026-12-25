@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: BlockPool_CompactAll
+// DOES: [Memory] Gives unused memory of all block pools back.
 struct Node;
 extern Node* g_nodeHead;
 struct Node {

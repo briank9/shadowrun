@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 004ea970
+// NAME: HiddenInt::Get
+// DOES: [Core] Returns the real value of a number that is stored in disguised form.
 // FLAGS: /O2 /Gy
 struct S {
     unsigned v;

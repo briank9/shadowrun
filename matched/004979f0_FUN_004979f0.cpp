@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00497a30)
+// NAME: IO::BufferedFile::Open
+// DOES: [Files] Opens a file and sets up its read buffer.
 struct FileObj {
     void File_OpenWithReadOnlyPrompt(int a, int b, int c, int d, int e, int f);
     void Stream_InitBuffer(int a);

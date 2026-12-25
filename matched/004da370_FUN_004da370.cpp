@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores a float and marks it as changed when it differs from the old one.
 struct F {
     float v;
     unsigned char dirty;

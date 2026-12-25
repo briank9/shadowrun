@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Heap::PushPage
+// DOES: [Memory] Puts a memory page at the start of the list for its block size (thread safe).
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long exch, long comp);
 
 struct SlotArr {

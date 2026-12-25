@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: AkMem_Alloc
+// DOES: [Audio] Gets memory from the heap of the sound engine.
 extern int g_tls_heap;
 void __stdcall Mem_AllocWithTlsHeap(int size, int heap);
 

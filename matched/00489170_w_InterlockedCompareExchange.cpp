@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Sets a reference to a file request and counts one more user in the handle table (thread safe).
 // FILLER: J_ returns its value unchanged and makes no code of its own: it only sets the registers.
 // FLAGS: /O2 /Gy
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

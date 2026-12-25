@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Adds an object to the list at offset 0x118 of the object, unless it is in it already.
 struct Inner {
     bool FindByHandle16(int h);
     void PushBackValue(int h);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: C11)
+// DOES: [Physics] Creates a Havok array that uses the memory behind it, with room for 16 entries.
 // hkInplaceArray<T, 16>(int size) ctor: hkArray(m_storage, size, 16) -> data = inline storage (+0xc),
 // size, capacity 16 | DONT_DEALLOCATE_FLAG.
 struct Elem { int v; };

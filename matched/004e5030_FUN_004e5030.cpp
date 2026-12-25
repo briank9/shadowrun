@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets a switch of the sound engine for the game object at offset 0x10.
 int __cdecl SetSwitch(const wchar_t* group, const wchar_t* state, unsigned int id);
 
 struct SwitchHolder {

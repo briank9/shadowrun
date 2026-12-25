@@ -1,4 +1,6 @@
 // STATUS: MATCH (delete g_cachePtr: out-of-line dtor + class operator delete (Mem_FreeOrRelease))
+// NAME: NetworkCounterTable_Release
+// DOES: [Network] Counts the users of the table of network counters down and destroys it after the last one.
 // Global_ReleaseRefCounted: decrements the global refcount; on zero, destroys+frees the cached pointer (if any) and clears it.
 extern int g_refCount;                                 // DAT_012790cc
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 40 of the given object and takes one off the count at offset 0x120.
 // FUNCTION: 004cdd60
 typedef void (__thiscall *VF)(void*, int);
 struct Owner {

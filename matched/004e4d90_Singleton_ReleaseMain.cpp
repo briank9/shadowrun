@@ -1,4 +1,5 @@
 // STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0.0% (not yet checked))
+// DOES: [Audio] Destroys the table of named sound values and the sound manager and clears the pointers to them.
 struct SingletonObj { virtual void Release(int flags); virtual void s1(); };
 extern SingletonObj* g_singletonMain;
 void __cdecl Singleton_ReleaseHelper();

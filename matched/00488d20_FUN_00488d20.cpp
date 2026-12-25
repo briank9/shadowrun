@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies the 32-bit value at offset 0xc of the object to offset 0x10 of the given record and stores the given value at offset 0xc of the object.
 struct ListNode16 {
     char pad_0[0x10];
     ListNode16* next;

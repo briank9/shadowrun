@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Returns the state of the block at a given place of a memory page.
 // FLAGS: /O2 /Gy
 struct Tb {
     char pad_0[0xc];

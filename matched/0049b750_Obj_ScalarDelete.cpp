@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor: destroys the part at offset 0x18 and frees the memory.
 struct TableRef {
     void ReleaseEntry();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH (signed __int64 return: -1 becomes or eax,-1; or edx,eax)
+// NAME: File_GetWriteTime
+// DOES: [Files] Returns the time a file was last written, or -1 when it does not exist.
 // FLAGS: /O2 /GS- /Gy
 extern "C" __declspec(dllimport) int __stdcall GetFileAttributesExA(const char* name, int level, void* info);
 

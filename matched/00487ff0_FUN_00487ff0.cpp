@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Crypto_FillRandom
+// DOES: [Core] Fills memory with secure random bytes from Windows.
 extern "C" __declspec(dllimport) int __stdcall Import3(void* g, int a, int b);
 extern void* g_unlisted4746_h;
 

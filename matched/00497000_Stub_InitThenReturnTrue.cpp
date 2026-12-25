@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Opens the settings file an entry refers to and hands out its contents.
 struct Other { void Do(int v); };
 struct Stub {
     char pad_0[0xc]; int f0c;

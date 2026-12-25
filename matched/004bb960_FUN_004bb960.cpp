@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the sum of the 32-bit value at offset 0x48 of the object and the given value.
 struct S {
     char pad_0[0x48];
     int f_48;

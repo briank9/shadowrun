@@ -1,5 +1,6 @@
 // FLAGS: /Od /Ob1 /EHsc
 // STATUS: MATCH flags /Od /Ob1 /EHsc (units.py: compilation-unit flags)
+// DOES: [Animation] Creates a change between animation states and sets the state it starts from.
 struct AnimTransition;
 AnimTransition* Anim_CreateAnimTransition();
 

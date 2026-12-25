@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Application::OnPauseMessage
+// DOES: [App] Pauses the game when the number in the message is not negative, else ends the pause.
 struct Arg_004ca200 { char pad_0[0x10]; int v; };
 struct Obj_004ca200 {
     virtual void FUN_004ca200(Arg_004ca200* a);

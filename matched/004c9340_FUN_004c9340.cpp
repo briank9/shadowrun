@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Starts to build a shared wide text with room for the given number of characters.
 // FUNCTION: 004c9340
 struct S4 {
     wchar_t* name;

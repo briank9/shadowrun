@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::GameType::CanRespawn
+// DOES: [Game modes] Returns whether a player may come back into the match: not when virtual function 35 is true, else when the byte at offset 0x2c is 1.
 struct GameType {
   void** vtable;
   char pad_4[0x2c - 4];

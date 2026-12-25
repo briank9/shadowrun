@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::GameType::GetNumber
+// DOES: [Game modes] Calls virtual function 15 (table offset 0x3c) of the current mission (0x1279348); does nothing when the current mission (0x1279348) does not exist; virtual function 20 (GetNumber) of Adept::GameType and 2 more classes.
 // Adept::GameType::vf14: tail-calls virtual slot 0x3c (index 15) of the global 0x1279348 object, if it is set.
 extern struct GameTypeTarget* g_GameType_target_1279348;
 

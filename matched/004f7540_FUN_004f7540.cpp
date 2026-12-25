@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Stores the given values at offsets 0x1c, 0x20 and 0x24 of the object.
 struct Set3f {
   char pad_0[0x1c];
   float x;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the popped node)
+// DOES: [Memory] Takes a free block from a pool; gets a new one when no freed block is left.
 // Pool pop: head at +0x18; the free-list node's first dword is the next pointer. Empty list tail-jumps to 0x4c9b30 (throw).
 struct Node {
   Node* next;

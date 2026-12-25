@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the flag at offset 0x23 of the chosen part of an animation holder, or zero.
 // Anim::AnimMultiHolder::vf25: returns a flag byte (+0x23) of the child selected by index at +0x28; 0 when index < 0.
 struct Child {
   char pad_0[0x23];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Clears the text with the path of the element.
 extern char DAT_00f0d35c[];
 
 struct StaticExc {

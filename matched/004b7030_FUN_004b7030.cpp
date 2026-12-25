@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Enters the lock of a tree of texts, looks a key up and remembers its place; the lock stays closed.
 // FLAGS: /O2 /Gy
 // FILLER: _ReadWriteBarrier() makes no code and the volatile cast only fixes the order of the two member stores.
 // FUNCTION: 004b7030

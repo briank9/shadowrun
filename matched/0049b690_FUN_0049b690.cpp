@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Creates a record from two values and a counted reference to an object.
 struct SubPair8 {
   int a;
   int b;

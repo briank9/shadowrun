@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 004e9230
+// DOES: [Files] Reads 4 bytes from a stream and stores them; returns the stream.
 // FLAGS: /O2 /Gy
 struct Obj {
   virtual void s0(); virtual void s1(); virtual void s2();

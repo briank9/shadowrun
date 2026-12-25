@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the dst pointer (copy_backward style), plain field copies)
+// DOES: [Containers] Copies a range of 12-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy.
 // FLAGS: /O2 /Gy
 // FUNCTION: 00505320
 struct V3f5320 { float x; float y; float z; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Sets the byte at offset 0xa4 of the object to 1.
 struct S {
     char pad_0[0xa4];
     char f_a4;

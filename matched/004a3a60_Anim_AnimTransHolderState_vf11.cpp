@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the byte at offset 0xe of the object to 1; virtual function 17 of Anim::AnimState and 3 more classes.
 // FLAGS: /Od
 // Anim::AnimTransHolderState::vf11: sets the byte at +0xe to 1.
 
