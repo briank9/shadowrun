@@ -1,4 +1,4 @@
-// STATUS: 99.0% all code right; left: the stack slot of bounds (after added in the original, before it here)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Updates the broad phase boxes of moving bodies, swept along their motion for this step, and adds or removes the collision pairs that start or stop touching.
 // NAME: hkMultiThreadedSimulation::broadPhaseUpdate (inferred from its callers and the Havok 5.1 headers)
@@ -244,7 +244,6 @@ void hkMultiThreadedSimulation::broadPhaseUpdate(hkpEntity** entities, int count
 {
   if (count == 0) return;
   TimerListBegin("LtBroadPhase", "StInitMem");
-  {
   hkLocalArray<hkpBroadPhaseHandlePair> added(world->m_broadPhaseUpdateSize);
   hkLocalArray<hkpBroadPhaseHandlePair> removed(world->m_broadPhaseUpdateSize);
   hkLocalBuffer<hkAabb> bounds(count);
@@ -293,5 +292,4 @@ void hkMultiThreadedSimulation::broadPhaseUpdate(hkpEntity** entities, int count
     }
   }
   TimerBegin("lt");
-  }
 }

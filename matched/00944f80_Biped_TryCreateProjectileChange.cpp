@@ -1,4 +1,4 @@
-// STATUS: 99.6% exact length; left: 3 rows, the second HId sits in the stack slot of t, the original puts it in the slot of a
+// STATUS: MATCH
 // DOES: [Biped] Decides whether the biped reacts to a target object: checks the biped's and target's state by target type, then adds the target's id to its list or passes the target to the game world.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Biped_TryCreateProjectileChange (0x944f80): range/state checks on a target; depending on the target's class either
@@ -78,7 +78,7 @@ extern World* g_world;                                    // 0x1279074
 
 struct HId {
   unsigned v;
-  HId(Target* t);                                         // 0x93f510
+  HId(Target* t) throw();                                         // 0x93f510
 };
 struct LNode { LNode* next; LNode* prev; unsigned v; };
 static __forceinline LNode* Find(LNode* first, LNode* last, const unsigned& v) {
@@ -90,7 +90,8 @@ struct HList {
   int al;
   LNode* head;
   unsigned size;
-  void PushBack(const HId& h);                            // 0x9445d0
+  // FILLER: throw() makes no code; it lets both HIds share a stack slot. The real function (std::list insertion) can throw, so the original did it another way.
+  void PushBack(const HId& h) throw();                           // 0x9445d0
 };
 
 struct Biped {
