@@ -1,4 +1,4 @@
-// STATUS: 60.3% exact size; ebx should hold the constant 1 (remaining is kept in ebx instead; a volatile store to remaining + J_ fillers in matched/scratch/hard_444_k2.cpp reach 81.5%, so remaining must stay in memory)
+// STATUS: MATCH
 // DOES: [Network] Serializes a message into a bitstream, splits it into 32-byte fragments on the pipe's outbound queue and logs whether it was sent.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -17,7 +17,7 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 #define LAZY_LOG(var, g, a, n) \
     LogObj* var = g; \
     if (var == 0) { \
-        CS* cs = GetCS(); cs->Enter(); \
+        GetCS()->Enter(); \
         var = g; \
         if (var == 0) { \
             static LogObj s(a, n); \
@@ -27,10 +27,10 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
         GetCS()->Leave(); \
     }
 
-extern LogObj* g_fullLog;       // 0x17b7798
-extern LogObj* g_allocLog;      // 0x17b7784
-extern LogObj* g_stoppedLog;    // 0x17b7774
-extern LogObj* g_sendLog;       // 0x17b7764
+static LogObj* volatile g_fullLog;       // 0x17b7798
+static LogObj* volatile g_allocLog;      // 0x17b7784
+static LogObj* volatile g_stoppedLog;    // 0x17b7774
+static LogObj* volatile g_sendLog;       // 0x17b7764
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
@@ -78,7 +78,8 @@ struct MessagePipe {
     char name[0x48 - 4];
     Queue outbound;
     char pad4064[0x8078 - 0x4064];
-    Conduit* volatile conduit;
+    Conduit* conduit;
+    Conduit* GetConduit() const { return conduit; }
     const char* Name() { if (name[0] == 0) InitName(); return name; }
     bool Net_SerializeAndSendBitstream(Message*);
 };
@@ -92,10 +93,10 @@ bool MessagePipe::Net_SerializeAndSendBitstream(Message* msg)
     stream.BeginWrite(0);
     msg->Serialize(&stream);
     stream.EndWrite();
-    unsigned remaining = stream.Bytes();
     unsigned char* src = stream.data;
+    unsigned remaining = stream.Bytes();
 
-    while (!conduit->reason && remaining > 0) {
+    while (!GetConduit()->reason && remaining > 0) {
         if (outbound.Full()) {
             LAZY_LOG(p, g_fullLog, 1, "pipe:status")
             if (p->level >= p->Threshold())
@@ -130,7 +131,7 @@ bool MessagePipe::Net_SerializeAndSendBitstream(Message* msg)
         }
     }
 
-    bool ok = !conduit->reason;
+    bool ok = !GetConduit()->reason;
     LAZY_LOG(p, g_sendLog, 0, "pipe:send")
     if (p->level >= p->Threshold())
         Log_FormatMessage(p, "%s: message '%s' of size %u %s", Name(), msg->TypeName(),
