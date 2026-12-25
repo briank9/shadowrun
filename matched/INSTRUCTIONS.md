@@ -4872,6 +4872,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - hullA and hullB were swapped. Reading `hullB.m_edges` again through small inline getters in the inner branch gave hullB more references and so the higher priority. A branch with its own `return` instead of a shared end moved i0 to ebx.
 - An inline wrapper around an out-of-line getter (`Ptr() { return Get(); }`) gives the address `lea ecx,[obj+off]` a value of its own. That is one candidate more in the block and raises the priority of everything used there. One more named, used local in a loop body does the same (008f4c90 57 -> 28 wrong rows, 00897f20 90 -> 9, no filler).
 - The common start of two branches is moved up only after the registers are given, so both branches must get the same scratch register; these rotate edx, eax, ecx.
+- A loop counter in memory while a constant 1 sits in ebx: the counter's priority is below 0 in the original. Add up its blocks (00b0e9e0, open).
 - A constant kept in a register is a candidate too: `n == 4` next to other uses of 3 and 4 changes the number of candidates in the block, and with it every priority there.
 
 ## LESSON: A LOAD TOO EARLY BEFORE A CALL (Dec 25, 007bb910 98.0 -> 100%, no filler; 006c6b60 matched, one marked filler)
@@ -4886,6 +4887,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Tip for whoever holds 00626b60: it is the sister of 00624010. Restart from the types and helpers of the matched 00624010; changing only the buffer size in the old draft makes it worse.
 - A local that must not share a slot with a vector of an inner block is declared outside that block. The order of two equal spills follows the order of the assignments (`bB = b` before `pB = p`).
 - `memcmp` result in ecx with `xor eax,eax; sete al`: compare a fixed-size byte array class, `Size() == o.Size() && memcmp(Data(), o.Data(), Size()) == 0`, returned as bool (00660d60).
+
+## LESSONS: STORES IN A LOOP, LATE PUSHES (Dec 25)
+- A long run of field stores in a loop: write them in plain struct order first. Their order decides the base pointer of the loop (0074b650: +0x14 and the store order came out right at once).
+- After giving external callees their real bodies as noinline, take out any volatile an older version needed: in 00812600 it was the last error.
+- ebx and edi pushed late: write the last failing case as the final `else return`.
+- Two test batches must not share one tag or folder: listings read afterwards can belong to the wrong variant.
 
 ## LESSONS: WHAT THE ORDER RULE DOES NOT SOLVE (Dec 25, twelve functions still open)
 - First check that the wrong rows belong to the statement you are changing. In 006db8a0 about 800 variants went to the wrong statement; the rows are the x row of an inlined Matrix::Transform and a matter of operand order.
