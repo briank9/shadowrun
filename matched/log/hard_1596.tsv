@@ -1,0 +1,1 @@
+00b87a87	88.3	0	165	SP1 /O1 /Oy- /Gy	unchanged: declaring the address-taken copy only inside the last block gives the right registers with 5 instructions different (slot shared with the second parameter, store too late), bytes 18% because everything shifts; no form found with both the early store and the registers

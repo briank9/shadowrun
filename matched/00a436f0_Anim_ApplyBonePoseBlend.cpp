@@ -1,4 +1,5 @@
-// STATUS: PARTIAL (98.9%) hkaPose::syncLocalSpace - left: only the root branch adds [esi+edi] where the original has [edi+esi]
+// STATUS: MATCH
+// FILLER: const reference to the loop counter keeps the output pointer in ebx
 // NAME: hkaPose::syncLocalSpace (Havok name)
 // DOES: [Animation] Recomputes the local transform of every bone marked dirty from the model-space transforms of the bone and its parent.
 // FLAGS: /O2 /Gy
@@ -154,14 +155,15 @@ void hkaPose::syncLocalSpace()
   const int numBones = m_skeleton->m_numBones;
   for (int b = 0; b < numBones; b++) {
     if (m_boneFlags.m_data[b] & 1) {
+      const hkQsTransform& x = m_modelPose[b];
       const short parentId = m_skeleton->m_parentIndices[b];
       const hkQsTransform* model = m_modelPose.m_data;
       if (parentId != -1) {
-        const int& k = b;
-        hkQsTransform& out = m_localPose.m_data[b]; const hkQsTransform& p = model[parentId]; const hkQsTransform& x = m_modelPose[b]; hkQsTransform inv; inv.setInverse(p); 
+        const int& k = b;   // FILLER: output pointer in ebx, model pose in edi
+        hkQsTransform& out = m_localPose.m_data[b]; const hkQsTransform& p = model[parentId]; hkQsTransform inv; inv.setInverse(p); 
         out.setMul(inv, x);
       } else {
-        const int& k = b; m_localPose[k] = model[k];
+        m_localPose[b] = x;
       }
       m_boneFlags.m_data[b] &= ~1;
     }

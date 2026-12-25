@@ -1,4 +1,4 @@
-// STATUS: 99.4% all instructions match; left: two float stack slots (the original copies the pow result into the helper's parameter, ours copies the step)
+// STATUS: MATCH
 // DOES: [Physics] Precomputes per-wheel suspension constants and a 16-entry falloff table for a two-wheel axle from its hardpoints, inertia and suspension lengths.
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -67,7 +67,7 @@ struct Out {
     float m_tail;                // +0xcc
 };
 
-__forceinline void fill(WheelOut& w, float step, float kk, double t) { w.m_kk = kk; for (int n = 0; n < 15; n++) { w.m_table[n] = 1.0f - hkMath::pow(1.0f - step, 1.0f / t); step = kk * step; } }
+__forceinline void fill(WheelOut& w, float& step, float kk, double t) { w.m_kk = kk; for (int n = 0; n < 15; n++) { w.m_table[n] = 1.0f - hkMath::pow(1.0f - step, 1.0f / t); step = kk * step; } }
 // FUNCTION: 00c1f4c0
 void __cdecl hk_00c1f4c0(const VehicleSetup* p, Out* q)
 {
@@ -110,8 +110,8 @@ void __cdecl hk_00c1f4c0(const VehicleSetup* p, Out* q)
         double t = wo.m_t = mass[k] * wo.m_f4c;
         float step = t * 0.0625f;
         wo.m_step = step;
-        float kk = hkMath::pow(1.0f / step, 1.0f / 15.0f);
-        fill(wo, step, kk, t);
+        double kk = hkMath::pow(1.0f / step, 1.0f / 15.0f);
+        fill(wo, step, float(kk), t);
         q->m_wheel[k].m_table[15] = 1.0f;
     }
 }

@@ -1,0 +1,1 @@
+00ad43a0	54.8	0	47	SP1 /O2 /Gy /GS-	unchanged: best form without knobs has 171 instructions different against 246 but 27.1% bytes (matched/scratch/lib3/n10_b.cpp; new: max2(0, left)); goto, for and while forms of the retry loops give the same code; left: resultsSize must stay in memory and schemasEnd in edi

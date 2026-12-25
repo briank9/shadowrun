@@ -1,0 +1,1 @@
+00bc3110	96.0	0	53	SP1 /O2 /Gy /EHsc /arch:SSE2	unchanged: signed radix loop rebuilt with 25 forms of loop variable, radix read, offset pointer and both branches, and 5 flag sets; the original keeps k in eax and radix plus offset pointer in ecx, every form here has them swapped

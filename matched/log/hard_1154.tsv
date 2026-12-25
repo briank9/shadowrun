@@ -1,0 +1,1 @@
+00ba2151	75.3	0	120	SP1 /O1 /Gy	unchanged: form flag = 1; if (enabled != 0 && *Table_GetEntryOrDefault(0xff) == 0 && *cond == 1) has the right registers and 6 instead of 13 instructions different, but 70.8% bytes because ebx is pushed later than in the original

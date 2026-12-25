@@ -1,0 +1,1 @@
+00bef4e0	98.4	0	206	SP1 /O2 /Gy	unchanged: a form without any dummy reference (matched/scratch/lib3/bef4_G.cpp; scale parameter as double, stock helpers) has 9 wrong rows and 96.56%, the installed file with dummies 5; left there: loop head copy eax vs ecx, three multiply orders

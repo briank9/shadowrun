@@ -1,0 +1,1 @@
+00a601a0	100.0	0	89	SP1 /O2 /Gy /EHs-c- /GS-	MATCH: improved from 73.6%: the page pointer is computed directly after the page number, before the low byte of the key; natural, no filler
