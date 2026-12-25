@@ -1,4 +1,4 @@
-// STATUS: 95.9% one shared Send after both replies; left: msg/addr in ebx/ebp swapped through the function, J_ identity helpers still used for argument order
+// STATUS: 96.1% J_ helpers gone (each getter such as GetRoster() or Name() uses one scratch register turn); left: lea of &msg->address should come before the first branch, and &msg->slots / &msg->field11c should both be loaded into eax (6 instructions). FILLER: 2 volatile reads (list, u.old) that keep the stack slots.
 // DOES: [Network] Handles a request to join a game session: checks that the player is allowed and there is room (32 at most), gives them a free slot number, and sends back an accept or refuse reply.
 // NAME: DyconetConnection::HandleJoinRequest (own name)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -63,6 +63,7 @@ struct JoinMsg {
     int slots, field11c;
     const char* name;
     Address address;
+    const char* Name() const { return name; }
 };
 struct StringBuffer { int data[2]; ~StringBuffer(); };   // 0x65eb00
 struct JoinResponse {
@@ -87,6 +88,7 @@ void* GetLocalId();                              // 0x631000
 void* GetSession();                              // 0x632250
 struct Roster {
     char pad[0x258]; unsigned count;
+    unsigned Count() const { return count; }
     bool HasIndex(Index*);                       // 0x65a700
     bool HasAddress(Address*);                   // 0x65a7c0
     Client* Find(Address*);                      // 0x65a860
@@ -95,9 +97,10 @@ struct Transaction;
 Transaction* CreateNetworkAddress(User*, int*, int*, Address*, Index*); // 0x646c20
 struct Replication {
     char pad[8]; Roster* roster;
+    Roster* GetRoster() const { return roster; }
+    unsigned Count() const { return roster->count; }
     void AddTransactionLogged(Transaction*);     // 0x646030
 };
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Res { int v; Res(int x) : v(x) {} Res(const Res& o) : v(o.v) {} };
 inline void* operator new(unsigned int, void* p) { return p; }
 union OldRes { Client* old; int res; };
@@ -127,6 +130,7 @@ struct DyconetConnection {
     Index next;
     char pade7c[0xf60 - 0xe7c];
     int migrationState;
+    const char* Name() const { return name; }
     void RemoveClient(Client*);                  // 0x648fd0
     bool CanJoin() { return migrationState == 0 || migrationState == 1; }
     void HandleJoinRequest(JoinMsg*);
@@ -135,40 +139,41 @@ struct DyconetConnection {
 // FUNCTION: 0064a9e0
 void DyconetConnection::HandleJoinRequest(JoinMsg* msg)
 {
-    Address* addr = J_(&msg->address);
     Index index;
+    User* user = &msg->user;
     int status;
     OldRes u;
     bool enabled = active;
     if (enabled) {
+        Address* addr = &msg->address;
         if (CanJoin()) {
             Roster* list = repl->roster;
-            if (list->HasAddress(J_(addr))) {
+            if (list->HasAddress(addr)) {
                 Client* old = list->Find(addr); u.old = old;
-                if (old->user.Equals(J_(&msg->user))) {
+                if (old->user.Equals(user)) {
                     status = 0;
                     index.CopyFrom((*(Client* volatile*)&u.old)->index);
                     goto respond;
                 }
                 RemoveClient(old);
             }
-            status = (new (&u.res) Res(AuthorizeJoin(J_(msg))))->v;
+            status = AuthorizeJoin(msg).v;
             if (!status) {
-                if (!(*(Roster* volatile*)&list)->HasAddress(addr)) {
-                    if (J_(repl->roster)->count < 32) {
+                if (!list->HasAddress(addr)) {
+                    if (repl->GetRoster()->count < 32) {
                         while (list->HasIndex(&next)) {
                             next.Advance();
                             if (next.value == 0x80000000) ++next;
                         }
                         index.CopyFrom(next);
-                        repl->AddTransactionLogged(CreateNetworkAddress(&msg->user, J_(&msg->slots), J_(&msg->field11c), addr, &index));
+                        repl->AddTransactionLogged(CreateNetworkAddress(user, &msg->slots, &msg->field11c, addr, &index));
                         status = 0;
                     }
                 } else {
                     Client* client = (*(Roster* volatile*)&list)->Find(addr);
-                    if (client->user.Equals(J_(&msg->user))) {
+                    if (client->user.Equals(user)) {
                         status = 0;
-                        index.CopyFrom(*J_(&client->index));
+                        index.CopyFrom(client->index);
                     } else {
                         status = 3;
                     }
@@ -185,16 +190,16 @@ respond:
     if (!status) {
         void* local = GetLocalId();
         void* session = GetSession();
-        reply.InitFields(address, &msg->user, &index, local, session, dataAfc, &localUser, &localIndex, msg->id1, msg->id2);
+        reply.InitFields(address, user, &index, local, session, dataAfc, &localUser, &localIndex, msg->id1, msg->id2);
         LAZY_LOG(p, g_joinLogA, 1, "dyconet:status")
         int lv = p->cfg->level;
         if (p->level >= lv) {
-            Log_FormatMessage(p, "%s: sending succesful join request to %s", name, msg->name);
+            Log_FormatMessage(p, "%s: sending succesful join request to %s", Name(), msg->Name());
         }
     } else {
-        reply.address = *J_(&address);
-        Id8* user = AsId(&msg->user);
-        reply.user = *user;
+        reply.address = address;
+        Id8* id = AsId(user);
+        reply.user = *id;
         reply.cached = false;
         reply.error = status;
         LAZY_LOG(p, g_joinLogB, 1, "dyconet:status")

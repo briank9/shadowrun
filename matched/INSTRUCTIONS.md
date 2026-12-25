@@ -4529,6 +4529,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - The same trick replaces a volatile, `noalias` or /Oa: with the matched body of the callee in the file as `__declspec(noinline)`, cl knows that a local whose address is passed is only read (00997e10, 97.0 to 100%, also with cl 13.10). So look at every open file that needs a volatile parameter or a noalias prototype.
 - Only scratch registers rotate (cl/dl, ecx/edx), even far before a call: the original compiler saw the bodies of some called functions. Put the matched bodies of the callees into the file as `__declspec(noinline)` functions and try the subsets (00980ca0, 99.7 to 100%, with two callees of the same class).
 
+- Integer sums: cl rearranges `loaded - (taken - reserve)` written as one expression into `reserve - taken + loaded`. Give each step its own local (`taken -= reserve; int left = loaded - taken;`). This also replaced a volatile read (007254e0, 97.6 to 100%).
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.

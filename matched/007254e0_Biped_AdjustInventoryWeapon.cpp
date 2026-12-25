@@ -1,4 +1,4 @@
-// STATUS: 97.6% loaded -= taken - reserve with a volatile read: right length, but loaded lands at slot 0x18 (world/ids shift +4) and the sum is still reassociated (reserve - taken, add [loaded]); original computes taken - reserve then loaded - it
+// STATUS: MATCH
 // DOES: [Objects] Handles the network message that changes a character's weapons: picks a weapon up (merging ammo with one of the same kind, or dropping the old one) or drops one with the given ammo.
 #include <intrin.h>
 struct Bitstream {
@@ -134,12 +134,14 @@ void __cdecl Biped_AdjustInventoryWeapon(int, int, Bitstream* s)
                 int loaded = old->Loaded();
                 int reserve = old->Reserve();
                 item->Add(loaded + reserve, true);
-                int taken = item->Reserve() - before;
+                int after = item->Reserve();
+                int taken = after - before;
                 InventoryData* data = old->data.Resolve();
                 if (reserve < taken) {
                     old->SetReserve(0, data);
-                    loaded -= taken - reserve;
-                    old->SetLoaded(static_cast<volatile int&>(loaded), data);
+                    taken -= reserve;
+                    int left = loaded - taken;
+                    old->SetLoaded(left, data);
                 } else {
                     old->SetReserve(reserve - taken, data);
                 }
