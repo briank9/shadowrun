@@ -1,4 +1,4 @@
-// STATUS: 67.0% same frame, stack places right, 8 bytes short; left: 128 rows, all operand order and load order in the relative and frame products, the two rotations and the cross product (they shift together)
+// STATUS: 67.4% same frame, stack places right, 8 bytes short: the cross product reloads the normalized b.y and b.z from memory, ours reuses the registers; left: 132 rows, operand and load order in the relative and frame products, the two rotations and the cross product
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Per-frame update of a PixelStorm particle component: moves and ages live particles, grows the bounds, updates child components, ages the effect.
 #include <math.h>
@@ -246,15 +246,15 @@ __forceinline void MulF(const Mat& b, Mat& o, const Mat& a) {
   Fo[0] = b[0][0] * a[0][0] + b[1][0] * a[0][1] + b[2][0] * a[0][2];
   Fo[3] = b[0][0] * a[1][0] + b[1][0] * a[1][1] + b[2][0] * a[1][2];
   Fo[6] = b[0][0] * a[2][0] + b[1][0] * a[2][1] + b[2][0] * a[2][2];
-  Fo[9] = Fb[0] * a.t[0] + Fb[3] * a.t[1] + Fb[6] * a.t[2] + b[3].x;
+  Fo[9] = Fb[6] * a.t[2] + Fb[3] * a.t[1] + Fb[0] * a.t[0] + b[3].x;
   Fo[1] = b[0][1] * a[0][0] + b[1][1] * a[0][1] + b[2][1] * a[0][2];
   Fo[4] = b[0][1] * a[1][0] + b[1][1] * a[1][1] + b[2][1] * a[1][2];
   Fo[7] = b[0][1] * a[2][0] + b[1][1] * a[2][1] + b[2][1] * a[2][2];
-  Fo[10] = Fb[1] * a.t[0] + Fb[4] * a.t[1] + Fb[7] * a.t[2] + b[3].y;
+  Fo[10] = Fb[7] * a.t[2] + Fb[4] * a.t[1] + Fb[1] * a.t[0] + b[3].y;
   Fo[2] = b[0][2] * a[0][0] + b[1][2] * a[0][1] + b[2][2] * a[0][2];
   Fo[5] = b[0][2] * a[1][0] + b[1][2] * a[1][1] + b[2][2] * a[1][2];
   Fo[8] = b[0][2] * a[2][0] + b[1][2] * a[2][1] + b[2][2] * a[2][2];
-  Fo[11] = Fb[2] * a.t[0] + Fb[5] * a.t[1] + Fb[8] * a.t[2] + b[3].z;
+  Fo[11] = Fb[8] * a.t[2] + Fb[5] * a.t[1] + Fb[2] * a.t[0] + b[3].z;
 }
 __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.a.Set(m.a.x,m.b.x,m.c.x);

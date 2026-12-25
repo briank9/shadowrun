@@ -1,4 +1,4 @@
-// STATUS: 94.3% natural Rotate/TransformPlane (no unused refs); Vec3::operator= stores y through a pinned ref of J_(v.y) (stand-in, marked); left: SSE2 load/convert scheduling of the plane transforms (cvtsd2ss vs cvtpd2ps per plane), copy-loop add ebx order.
+// STATUS: 95.0% natural Rotate/TransformPlane; Vec3::operator= stores y through a pinned ref of J_(v.y) (stand-in, marked); left: 46 rows, SSE2 load/convert order in the first, fifth and sixth plane transform, copy-loop add ebx order.
 // DOES: [Rendering] Copies a camera into the per-frame camera state: keeps the previous matrices, stores the new world matrix and its inverse, copies the projections and transforms the six clipping planes into world space.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
@@ -15,17 +15,22 @@ struct Mat4 {
 struct Projection {
     Mat4 a;
     float f[8];
+    __forceinline void CopyF(const Projection& o) { f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = o.f[3]; f[4] = o.f[4]; f[5] = o.f[5]; f[6] = o.f[6]; f[7] = o.f[7]; }
+    static __forceinline void CopyF(float* d, const float* s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3]; d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7]; }
     __forceinline Projection& operator=(const Projection& o) {
         a = o.a;
-        f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = o.f[3];
-        f[4] = o.f[4]; f[5] = o.f[5]; f[6] = o.f[6]; f[7] = o.f[7];
+        f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = o.f[3]; f[4] = o.f[4]; f[5] = o.f[5]; f[6] = o.f[6]; f[7] = o.f[7];
         return *this;
     }
+    __forceinline void Assign(const Projection& o) { *this = o; }
 };
 
 template<class T> struct Array {
     T* data;
     int capacity;
+    __forceinline T& operator[](int i) { return data[i]; }
+    __forceinline const T& operator[](int i) const { return data[i]; }
+    __forceinline T* Ptr(int i) { return data + i; }
     __forceinline Array& operator=(const Array& o) {
         if (this != &o) {
             int n = o.capacity;
@@ -53,8 +58,11 @@ struct Dimensions { Vec2 values[3]; };
 struct Vec3 {
     float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    // FILLER: pinned y store through J_ sets the SSE2 register roles of the plane transforms (91.2 -> 93.8%)
+    // FILLER: pinned y store through J_ sets the SSE2 register roles of the plane transforms
     Vec3& operator=(const Vec3& v) { x = v.x; { float& q = y; q = J_(v.y); } z = v.z; return *this; }
+    
+    void Set(float a, float b, float c) { x = a; y = b; z = c; }
+    void Copy(const Vec3& v) { x = v.x; y = v.y; z = v.z; }
     float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
     const float& operator[](int i) const { return (&x)[i]; }
     float& operator[](int i) { return (&x)[i]; }
@@ -75,13 +83,18 @@ struct Mat3x4 {
     }
     __forceinline const float& At(int i) const { return m[i]; }
     __forceinline float operator()(int i, int j) const { return m[i * 3 + j]; }
+    __forceinline const Vec3& Row(int i) const { return ((const Vec3*)m)[i]; }
     __forceinline Vec3 Rotate(const Vec3& v) const {
-        Vec3 r; r.x = v.x * m[0] + v.y * m[3] + v.z * m[6]; r.y = v.x * m[1] + v.y * m[4] + v.z * m[7]; r.z = v.x * m[2] + v.y * m[5] + v.z * m[8]; return r;
+        const float& R02 = m[2];
+        Vec3 r; r.x = v.x * m[0] + v.y * m[3] + v.z * m[6]; r.y = v.x * m[1] + v.y * Row(1).y + v.z * m[7]; r.z = v.x * R02 + v.y * m[5] + v.z * m[8]; return r;
     }
+    __forceinline void RotateTo(Vec3& r, const Vec3& v) const { const float& R02 = m[2]; r.x = v.x * m[0] + v.y * m[3] + v.z * m[6]; r.y = v.x * m[1] + v.y * Row(1).y + v.z * m[7]; r.z = v.x * R02 + v.y * m[5] + v.z * m[8]; }
+    __forceinline float Off(const Vec3& n) const { return n.x * m[9] + n.y * m[10] + n.z * m[11]; }
     __forceinline void TransformPlane(Plane& out, const Plane& p) const {
-        Vec3 n = Rotate(p.n); out.n = n; out.w = p.w - m[9] * n.x - n.Y() * (*this)(3, 1) - m[11] * n.z;
+        Vec3 n = Rotate(p.n); out.n = n; out.w = p.w - m[9] * n.x - n.Y() * (*this)(3, 1) - m[11] * n[2];
     }
 };
+__forceinline void PlaneTo(Plane& o, const Mat3x4& m, const Plane& p) { m.TransformPlane(o, p); }
 extern int g_frame;
 extern int g_planeOrder[6];
 namespace Elemental {
@@ -128,19 +141,18 @@ void Camera::vf25(CameraState* state) {
     else
         state->oldProjection = Identity();
     state->flags = 0;
-    const Mat3x4& w = world;
-    state->world = w;
+    const Mat3x4& w = world; state->world = w;
     state->view.Invert(state->world);
     state->dimensions = dimensions;
     state->matrix = matrix;
     state->projections = projections;
     state->frame = g_frame;
-    w.TransformPlane(state->planes[0], planes.data[g_planeOrder[0]]);
-    w.TransformPlane(state->planes[1], planes.data[g_planeOrder[1]]);
-    w.TransformPlane(state->planes[2], planes.data[g_planeOrder[2]]);
-    w.TransformPlane(state->planes[3], planes.data[g_planeOrder[3]]);
-    w.TransformPlane(state->planes[4], planes.data[g_planeOrder[4]]);
-    w.TransformPlane(state->planes[5], planes.data[g_planeOrder[5]]);
+    PlaneTo(state->planes[0], w, planes.data[g_planeOrder[0]]);
+    PlaneTo(state->planes[1], w, planes.data[g_planeOrder[1]]);
+    PlaneTo(state->planes[2], w, planes.data[g_planeOrder[2]]);
+    PlaneTo(state->planes[3], w, planes.data[g_planeOrder[3]]);
+    PlaneTo(state->planes[4], w, planes.data[g_planeOrder[4]]);
+    PlaneTo(state->planes[5], w, planes.data[g_planeOrder[5]]);
     for (int i = 0; i < state->projections.capacity; ++i) {
         state->projections.data[i].f[0] = projections.data[i].f[0];
         state->projections.data[i].f[1] = projections.data[i].f[1];

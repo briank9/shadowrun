@@ -4513,6 +4513,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Test the plain version again from time to time: in 006df570 and 0088a1f0 it was as good as, or one row behind, the heavily tuned one, and is the better start.
 - No use, do not repeat: 0088a1f0 and 006db8a0 (about 1,600 forms each), 0054bab0 (1,200, inline levels in Normalize and Orthonormalize), 006df570 (900).
 
+## LESSONS: OPERAND ORDER, WHEN TO STOP (Dec 24)
+- Only operand order left: change first how deeply the inline helpers are nested (006f26e0). For matrix products make the access form of each element a switch (`m[i][j]`, `.x`, `At()`, `Row().x`, a named reference), change a few at a time, keep variants with equal or fewer wrong rows, and count rows per region. Afterwards look for the single change that carries the gain: in 006af7e0 three lines did as well as the whole template.
+- Dummy locals are only a probe. If a flip needs 100 or more, code is missing, probably inlined code (0095a9f0: 130 to 207, 005ee1e0: 136 or more). If no count flips it, it is not the numbering: stop there (006c87f0).
+- `cvtss2sd xmm0,xmm0` where the original has a load means that our source lets cl reuse a value which the original reads again. That is a difference in the code, not operand order.
+- No use, do not repeat: 00687630 with a real dynamic_cast (455 forms), `throw()` in 00889d20 and 00565c60 (no object with a destructor there).
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.
