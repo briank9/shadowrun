@@ -1,4 +1,4 @@
-// STATUS: 99.4% mono room reverb Execute; size exact, about 36 instructions differ: operand order in the low-pass tail loop and the register choice in the final mix
+// STATUS: 99.5% mono room reverb Execute; size exact, about 34 instructions differ: operand order in the low-pass tail loop and the registers of the wet and output gain in the final mix
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_ExecuteMono
@@ -379,16 +379,18 @@ long MonoVerbFX::ExecuteMono(MonoVerbBuffer* pBuf, bool bEOF) {
         __m128 vWet = _mm_load1_ps(&fWet);
         __m128 vGain = _mm_load1_ps(&fGain);
         for (; uVec != 0; --uVec) {
-            __m128 vS = _mm_load_ps(pWet);
-            vS = _mm_mul_ps(vS, vWet);
-            vS = _mm_add_ps(vS, _mm_mul_ps(_mm_load_ps(pIO), vDry));
-            vS = _mm_mul_ps(vS, vGain);
-            _mm_store_ps(pIO, vS);
-            pIO += 4; pWet += 4;
+            __m128 vW = *(__m128*)pWet;
+            __m128 vD = _mm_mul_ps(_mm_load_ps(pIO), vDry);
+            vW = _mm_mul_ps(vW, vWet);
+            vW = _mm_add_ps(vD, vW);
+            vW = _mm_mul_ps(vW, vGain);
+            _mm_store_ps(pIO, vW);
+            pWet += 4; pIO += 4;
         }
         for (; uRest != 0; --uRest) {
-            float fS = *pIO * fDry;
-            *pIO = fS * fGain + *pWet * fWet;
+            float fS = *pIO * fDry * fGain;
+            fS += *pWet * fWet;
+            *pIO = fS;
             ++pIO; ++pWet;
         }
     }

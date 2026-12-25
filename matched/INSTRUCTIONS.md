@@ -4451,6 +4451,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A clamp helper that takes the value by const reference keeps the store before the compare (008929a0).
 - Two swapped registers that stay after 100 to 700 variants are not a wrong declaration: stop there and look at the symbol order instead.
 
+## LESSONS: WWISE REVERB, FOURTH GROUP (Dec 24, cl 13.10)
+- The SSE operand order in a loop can depend on how many locals the whole function has, inlined helpers included. If dummy locals fix a loop, look for a natural named local elsewhere: in 009e64e0 `unsigned long uFr = m_uBlock; uBytes = uFr * sizeof(float);` in a prefetch block replaced five dummies.
+- Two similar inline helpers can need different argument orders (CombFirst and CombAdd in 009e64e0).
+- A changed helper in one place (SetCutoff) can fix a loop somewhere else. Copy the small helpers word for word from a matched sibling before you change the loop.
+- A block of pointers loaded as `mov edx,ecx; mov eax,[edx]; mov esi,[edx+4]` is one struct copy, not separate assignments.
+- 00a0a500 (99.9%, 2 instructions, open): about 3,000 variants gave 13 other orders of the three pointer reloads, never the original one. Do not search the same options again.
+- 009e7930 is the key for 009f8040, 009e99e0 and 009fa290: find its form first.
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.
