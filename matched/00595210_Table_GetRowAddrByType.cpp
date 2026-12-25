@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the address of a 64-byte record of a grid of the AI map; the kind of access (1, 3 or 4) chooses the second of two tables.
 struct TblPair {
     int a;
     int b;

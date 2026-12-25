@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds the given value times 0xc to the first 32-bit value of the object (moves an iterator) and returns the object.
 struct S {
     int f_0;
     S& FUN_00504f30(int k);

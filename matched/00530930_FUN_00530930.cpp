@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Returns the first 32-bit value of the object.
 struct Obj_ReadFirst {
     unsigned int FUN_00530930();
 };

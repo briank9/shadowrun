@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Calls virtual function 108 of the object when the byte at offset 0x5b is set (this machine runs the rules).
 typedef void (__thiscall *VFn0)(void*);
 
 struct GameTypeRounds {

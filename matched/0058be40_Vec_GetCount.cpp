@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the number of 4-byte entries of an array, or 0 when it has no memory (start pointer at offset 4, end pointer at offset 8).
 // Vec_GetCount: element count of a pointer-range vector (begin at +4, end at +8), 0 when begin is null.
 struct Vec {
   char pad_0[0x4];

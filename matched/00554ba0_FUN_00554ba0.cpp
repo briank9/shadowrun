@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00553f30)
+// DOES: [Rendering] Finds a shader parameter by its number and returns the address of its 8-byte entry, or null when it does not exist.
 struct Table {
     char pad_0[0x274];
     char* entries;

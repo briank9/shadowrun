@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Writes a formatted text into a buffer of a given size with _vsnprintf_s.
 #include <stdarg.h>
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf_s(wchar_t*, size_t, size_t, const wchar_t*, va_list);
 

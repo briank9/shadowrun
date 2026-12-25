@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives out the address of a 16-byte shader value: the number at the start of the object selects the entry of the table at offset 0x264 of the given record.
 struct TableHdr {
   char pad_0[0x264];
   int base_264;

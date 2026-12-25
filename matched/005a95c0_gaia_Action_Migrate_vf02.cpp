@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Saves a mission script action: runs the save step of the base class and then, if the version allows it, writes the text at offset 0x58.
 // Anim::AnimLimitedSpeedBlender::vf02: base serialize, then (old data version) the cdecl field serializer on +0x54.
 struct Stream;
 struct Info {

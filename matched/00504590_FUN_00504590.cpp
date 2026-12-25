@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 006798d0)
+// DOES: [Shared] Sets the byte at offset 4 of the object to zero.
 struct ShadowrunMemory {
   char field_4;
   virtual void vf02();

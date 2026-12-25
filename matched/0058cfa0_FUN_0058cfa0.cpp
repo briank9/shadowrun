@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00585190)
+// DOES: [Core] Destructor: sets the vtable and frees the memory that the pointer at offset 8 refers to.
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 extern int DAT_011e86d8;
 

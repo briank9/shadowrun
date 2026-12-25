@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00bd91b0)
+// DOES: [Containers] Returns the address of one entry of an array of 16-byte entries, whose pointer is the first value of the object.
 struct Array16 {
     char* base;
     char* ElementAddr16(int i);

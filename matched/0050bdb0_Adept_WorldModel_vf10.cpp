@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Passes the object together with an argument to a function that saves its start data, and returns the result.
 void Serialize_WriteHeaderPair(int value, void* obj);
 
 struct WorldModel {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 007fd550)
+// DOES: [Memory] Destroys all 12-byte entries of the array whose pointer is at offset 0 of the object and frees its memory; the number of entries stands in front of the array.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_011e86d8;
 void __stdcall VecArray_DeleteArray(void* p, unsigned elemSize, unsigned count, void (*dtor)(void*));

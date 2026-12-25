@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the byte at offset 0x28 of the object to 1.
 namespace Adept {
 struct Cinema {
   char pad_4[0x24];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an object with a counted reference: clears the values at offsets 0, 4 and 0x20 and takes over the given pointer.
 // FUNCTION: 005864f0
 struct Obj {
     int f_0;

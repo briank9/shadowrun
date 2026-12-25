@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets up a group of shader parameters with zero for both values, so that it has no parent group.
 namespace Elemental {
 struct DrawCommand {
     void vf01();

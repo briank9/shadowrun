@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys every object of a range of 36-byte objects with its virtual destructor, without freeing memory.
 // FLAGS: /O2 /Gy
 struct Elem36 {
     virtual void Vf0(int a);

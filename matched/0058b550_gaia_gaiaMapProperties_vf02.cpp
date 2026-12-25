@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Saves an object to a stream: runs the common save step and then, if the version allows it, saves the part at offset 0xc.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Arc;
 struct Data { char pad0[0xc]; int f0c; };

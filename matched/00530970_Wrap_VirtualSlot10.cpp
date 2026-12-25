@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 4 of the object that the first pointer of the argument refers to, with two arguments and this object, and returns this object.
 struct Vt10 {
   void* slots[4];
   void (__stdcall* s4)(void* self, void* a, void* out);

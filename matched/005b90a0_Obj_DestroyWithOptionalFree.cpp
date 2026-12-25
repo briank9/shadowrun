@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor: destroys the part at offset 0xc and frees the memory if asked to.
 struct Sub {
     void ResetAndRelease();
 };

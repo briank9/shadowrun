@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Gives the object behind the pointer at offset 4 back through virtual function 12 of the object that it points to.
 namespace DirectX {
 struct StaticVB {
     char pad_0[4];

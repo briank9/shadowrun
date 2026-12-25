@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the version of the base class and then finishes the step of this class.
 // FLAGS: /O2 /Gy
 namespace Adept {
 struct AIInterface {

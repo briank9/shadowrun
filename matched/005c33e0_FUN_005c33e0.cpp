@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Part of a heap sort: moves the largest entry to the end of the range and puts the heap in order again.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // FILLER: J_ (x ? x : x) makes no code; it keeps last apart from last - 1.
 // FUNCTION: 005c33e0

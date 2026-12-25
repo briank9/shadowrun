@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00404920)
+// DOES: [Memory] Frees the memory that the pointer at offset 8 of the object refers to, unless it is null.
 // FUN_0053c730: frees the pointer at this+0x08 when it is non-null.
 void __stdcall Mem_FreeOrRelease(void* ptr, void* owner);
 extern void* DAT_011e86d8;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Copies a pointer to shared data, counts one more user of the data (thread safe) and copies a second 32-bit value from the second argument.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* p);
 struct Holder {
     void* p;

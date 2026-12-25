@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 4-byte entries in empty memory as copies of one value.
 // FLAGS: /O2 /Gy
 // FUNCTION: 005a5740
 void Copy_DwordArray(unsigned* dst, unsigned count, unsigned* src)

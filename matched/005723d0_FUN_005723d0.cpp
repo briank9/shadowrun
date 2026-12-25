@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Rendering] Constructor of a drawable class: runs the base constructor, sets the vtable and clears the values at offsets 0x70 and 0x74.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 2 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

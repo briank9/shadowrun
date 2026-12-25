@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: D15)
+// DOES: [Containers] Finds the first entry of a sorted tree whose key is not less than a given key and gives it out as an iterator.
 // std::_Tree lower_bound-style wrapper: iterator(_Lbound(key)); this passes through in ecx, the iterator (user
 // copy ctor) is returned through the hidden pointer.
 struct Node;

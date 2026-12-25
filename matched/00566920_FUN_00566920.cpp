@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 006ac210)
+// DOES: [Rendering] Finds a shader parameter by its number and, if it exists, reads or writes the value with a function of the entry; returns the entry.
 struct Entry {
     void Insert(int a, int c);
 };

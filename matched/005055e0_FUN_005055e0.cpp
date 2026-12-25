@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00505d70)
+// DOES: [Math] Creates a placement from angles: writes the 3x3 rotation matrix and sets the position at offset 0x24 to a constant.
 // FUNCTION: 005055e0
 extern float g_f1b18c;
 

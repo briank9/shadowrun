@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 005b8bf0)
+// DOES: [Containers] Copies an iterator of a tree: takes over the container, and if there is one also the entry and the value at its offset 4.
 struct NodeX { char pad_0[4]; void* val; };
 struct LI {
     void* node;

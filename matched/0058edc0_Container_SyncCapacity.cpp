@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes all entries of an array: copies the empty rest to the start and moves the end pointer back.
 // FUNCTION: 0058edc0
 int Record12_CopyForward(int a, int b, int c);
 

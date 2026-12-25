@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an iterator over single bits one bit forward, to the first bit of the next 32-bit value where needed.
 struct S_00591360 {
     int base;
     unsigned idx;

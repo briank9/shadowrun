@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the version of the base class and then virtual function 66 of the object.
 namespace gaia {
 struct MissCineCoreAI {
     void** vptr;

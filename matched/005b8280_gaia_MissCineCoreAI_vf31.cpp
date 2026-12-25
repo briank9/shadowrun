@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the step of the base class; when the byte at offset 0xac is set, virtual function 77 of the object is called first.
 struct AI {
   void** vftable;
   char pad_4[0xac - 4];

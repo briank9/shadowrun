@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks whether something is in view, stores the answer at offset 0x20 as 0 or -1 and returns it.
 extern "C" char __stdcall Obj_AnyEntryValid(int p);
 
 struct FlagObj {

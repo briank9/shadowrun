@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0051b390)
+// DOES: [Shared] Returns the address of the part at offset 0xc of the object.
 // Adept::Cinema::vf08
 struct S_0051b390 { char* vf08(); };
 // FUNCTION: 004f1040

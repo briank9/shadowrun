@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: G10)
+// DOES: [Containers] Copies a record of 12 bytes to a given address, unless the address is null.
 // `if (p) copy 3 fields of *v into *p` member by member (x87 fld/fstp for float/double).
 struct T {
     int f_0;

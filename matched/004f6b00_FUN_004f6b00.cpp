@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 004e00a0)
+// DOES: [Containers] Adds an entry at the end of a linked list and counts it.
 // Havok::hk_008f4910_dup: VS2005 std::list<int>::push_back.
 struct Node { Node* _Next; Node* _Prev; int _Myval; };
 struct List {

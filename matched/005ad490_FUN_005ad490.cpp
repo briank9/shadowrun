@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record of a position (three floats) and a reference to an object: the number at its offset 4, or zero for none.
 // FUNCTION: 005ad490
 struct Src3 { float x, y, z; };
 struct Ref2 { int a; int v; };

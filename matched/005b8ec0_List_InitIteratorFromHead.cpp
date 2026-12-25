@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives out an iterator to the first entry of the container.
 // FUNCTION: 005b8ec0
 struct Iter { void* owner; void* cur; void* end; };
 struct Cont {

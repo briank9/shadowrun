@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Starts a walk through a list of object references: stores the list, clears the position and goes to the first object that exists.
 struct InitObj {
   void* a;
   void* b;

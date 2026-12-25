@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the 64-bit number of a network identifier (offset 0x48) from another one and clears its stored text.
 struct Pair {
     int a;
     int b;

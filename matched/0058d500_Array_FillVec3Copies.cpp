@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 16-byte entries in empty memory as copies of one value.
 struct V3 {
   int x, y, z;
 };

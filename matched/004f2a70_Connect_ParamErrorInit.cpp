@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 008fa090
+// DOES: [Core] Creates an object in the world at a place and with a direction given as three angles, which are turned into a rotation first.
 // FUNCTION: 004f2a70
 __declspec(align(16)) struct Quat {
     float x, y, z, w;

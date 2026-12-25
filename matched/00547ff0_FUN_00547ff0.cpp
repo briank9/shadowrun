@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns dst; __restrict keeps the dst load first)
+// DOES: [Shared] Copies 16 bytes from the second argument to the result object and returns it.
 // FLAGS: /O2 /Gy
 // FUNCTION: 00547ff0
 struct Vec4 { float x, y, z, w; };

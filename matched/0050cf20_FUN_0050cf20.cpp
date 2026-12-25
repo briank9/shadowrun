@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F10)
+// DOES: [Core] Constructor of a class entry: runs the base constructor and stores a fixed 16-bit size at offset 0xe and -1 at offset 0xc.
 // derived ctor: base ctor out of line with the same argument, then two short stores (asm order).
 struct B { B(int x); };
 struct D : B {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 8-byte entries in empty memory as copies of one value.
 
 // FUNCTION: 0058d540
 void Pair_CopyArray(int* dst, unsigned count, int* src)

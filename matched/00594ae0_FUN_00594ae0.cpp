@@ -1,4 +1,5 @@
 // STATUS: MATCH (return t->Run(p ? p : p) keeps the tail jmp; the p join gives the edx arg reg)
+// DOES: [AI] Passes the call on to the grid of an AI map: takes the grid number and level from the given position and calls a function of that grid.
 struct Pair { int idx; int val; };
 struct Target { void Run(const Pair* p); };
 struct Owner {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E12)
+// DOES: [Shared] Copies 16 bytes from the given record to the object.
 // float vector set from another (4 copied component(s)): plain float copies go through x87.
 struct Src { float f[4]; };
 struct V { float f[4]; void Set(const Src& o); };

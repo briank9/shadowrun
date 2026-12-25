@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a Havok array of 4-byte entries: gives its memory back to the memory object of the thread, unless the array does not own it.
 // Obj_FreeTlsBuffer: when the count is non-negative, frees the buffer into this thread's pool.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_index;

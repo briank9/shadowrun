@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Returns the 32-bit value at offset 8 of the object.
 struct Get {
   char pad_0[0x8];
   int field_8;

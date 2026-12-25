@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the version of the base class and then finishes the step of this class.
 // gaia::Encounter::vf32: calls the AI base method, then virtual slot 0x108 on this, and returns true.
 struct AI {
   void** vftable;
