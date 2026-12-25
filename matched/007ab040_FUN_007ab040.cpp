@@ -1,5 +1,5 @@
 // STATUS: MATCH (flipped compare: fabs >= t)
-// DOES: [Core] Returns whether the amount of the float at offset 4 of the given record, without its sign, is less than a given limit.
+// DOES: [Core] Returns whether the amount of the float at offset 4 of the given record, without its sign, is at least a given limit.
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Vx { char pad[4]; float f4; };
