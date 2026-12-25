@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a set of bits and counts how many of them are set.
 struct PC {
   unsigned int pad_0;
   unsigned int a;

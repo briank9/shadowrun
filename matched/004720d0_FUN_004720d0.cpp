@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: LogFormat_FromText
+// DOES: [Debug] Turns the name of a log format into bits: binary 1, text 2, memory 4; all other texts mean all bits (0xffff).
 // FILLER: Tn(x) = x ? x : x is a no-code knob: it loads the string pointer into its own register.
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);

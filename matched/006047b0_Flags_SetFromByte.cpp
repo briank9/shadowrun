@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a cell key from a number and takes the lowest four mark bits from the second argument.
 struct Record {
     volatile unsigned value;
     unsigned flags;

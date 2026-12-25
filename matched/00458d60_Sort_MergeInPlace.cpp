@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Merges two sorted parts of a list of 4-byte entries in place, with a temporary buffer if there is one; equal entries keep their order.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

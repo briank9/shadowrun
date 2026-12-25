@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes three floats to a stream.
 struct IObj { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(float* p, int n); };
 // FUNCTION: 00471e50

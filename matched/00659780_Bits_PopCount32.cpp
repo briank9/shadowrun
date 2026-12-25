@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Counts how many bits of a 32-bit number are set.
 // FUNCTION: 00659780
 int Bits_PopCount32(const unsigned* p) {
     int count = 0;

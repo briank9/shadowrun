@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Rounds a float to the nearest whole number; halves go up.
 #include <math.h>
 
 // FUNCTION: 00488660

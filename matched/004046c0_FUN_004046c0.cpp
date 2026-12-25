@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%) Hk_Link4046(t0, t1) instead of (t0, a)
+// NAME: Thread_LoaderEntry
+// DOES: [Core] Entry of the loader thread: stores its thread data, sets up the physics memory, does the work, and frees the memory again.
 // FUNCTION: 004046c0
 extern "C" __declspec(dllimport) void* __stdcall Hk_Imp4046(void* g, int a);
 extern void* g_hk4046;

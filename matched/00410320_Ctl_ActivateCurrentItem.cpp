@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives the input focus to the present screen (offset 0x64), or else to the one at offset 0x68, unless it already has the focus.
 struct Item {
     int reserved;
     void* handle;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Removes all entries of a list, the last one first, and destroys their objects.
 void* w_memset(void* p, int v, unsigned n);
 struct Obj { virtual void v0(int flag); };
 // offset as the FIRST parameter, base second: gives [eax+esi+0x30] (base-first gave [esi+eax+0x30])

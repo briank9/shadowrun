@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 16 bytes from the object to the given record, copies 16 bytes from the object (offset 0x10) to the second argument and copies 16 bytes from the object (offset 0x20) to the third argument.
 struct Vec4 {
     float x, y, z, w;
     void Assign(const Vec4& src) {

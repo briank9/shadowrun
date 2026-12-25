@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Party screen, each frame: refreshes the list of members after a change, and the buttons when the party state has changed.
 struct Party { void f43ddf0(); };
 extern Party* g_party;
 extern char g_flag;

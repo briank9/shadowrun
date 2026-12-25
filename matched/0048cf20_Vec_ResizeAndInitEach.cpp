@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Makes a list of pairs of texts as long as the given number and copies that many pairs into it.
 struct RefPair {
     void* ptr;
     int tag;

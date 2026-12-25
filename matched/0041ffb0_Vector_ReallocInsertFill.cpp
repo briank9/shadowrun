@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL deque<28-byte T>::_Growmap, std::allocator; scored symbol on the FUNCTION line)
+// DOES: [Containers] Makes room for n more blocks in the pointer table of a double-ended queue of 28-byte entries.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <deque>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Sets the ten counters of a global record to zero.
 struct State {
   int field_14;
   int field_18;

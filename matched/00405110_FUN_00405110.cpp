@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: SharedString_DeletingDestructor
+// DOES: [Text] Destructor of a counted text, or of an array of them: gives the text up, and frees the text object or array if asked.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void* g_alloc;
 extern "C" void __stdcall free_node(void* p, void* alloc);

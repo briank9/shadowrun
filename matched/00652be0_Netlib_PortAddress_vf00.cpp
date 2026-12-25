@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Builds the name of a network address from its internet address and port, starting with PA.
 unsigned __stdcall Ordinal_37(unsigned);
 int __stdcall XNetInAddrToString(unsigned, char*, unsigned);
 void FormatAddress(void*, const char*, ...);

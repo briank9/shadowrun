@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Instance::~Instance
+// DOES: [Rendering] Destroys a scene object that shows another one, and gives up the reference to it.
 namespace Elemental {
 struct Base {
     virtual ~Base();

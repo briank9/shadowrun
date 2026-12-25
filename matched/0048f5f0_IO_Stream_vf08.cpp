@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Reads values of the given size from a stream and turns the order of the bytes in each of them around.
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5();

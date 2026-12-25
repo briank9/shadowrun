@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Condition_Threat::~Condition_Threat
+// DOES: [Scripts] Destroys the script condition that asks for an opponent.
 namespace gaia {
 struct Condition {
     virtual void Evaluate();

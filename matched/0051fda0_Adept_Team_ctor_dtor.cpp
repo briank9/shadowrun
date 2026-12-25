@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Team::~Team
+// DOES: [Teams] Destroys a team with its list of members and its buffer.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 struct Base {

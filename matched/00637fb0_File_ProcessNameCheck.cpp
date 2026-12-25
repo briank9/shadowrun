@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Forgets an accepted invitation when the given session key belongs to it, or when both keys are empty.
 int Cmp(const char* a, const char* b, int n);
 struct Sub { void Reset(); };
 struct Obj {

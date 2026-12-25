@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Mode::Mode
+// DOES: [Rendering] Creates an empty drawing mode with three pairs of values.
 namespace Elemental {
 struct Base {
     Base(unsigned);

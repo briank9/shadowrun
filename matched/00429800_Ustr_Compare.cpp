@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns whether a counted wide text differs from another text.
 #include <wchar.h>
 struct Ustr { const wchar_t* data; };
 

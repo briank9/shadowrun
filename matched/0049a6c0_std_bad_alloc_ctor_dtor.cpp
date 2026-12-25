@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Creates the global object of the file system that needs no data of its own (1 byte).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

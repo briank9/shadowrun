@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::ScriptValue::~ScriptValue
+// DOES: [Scripts] Destroys a script value: gives up its two texts.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

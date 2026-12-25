@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: VertexElement_Equal
+// DOES: [Rendering] Returns whether two entries of a vertex format are equal (two 16-bit values and four bytes).
 struct Key { unsigned short a; unsigned short b; unsigned char c, d, e, f; };
 
 // FUNCTION: 00530ab0

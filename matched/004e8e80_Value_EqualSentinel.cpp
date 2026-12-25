@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Teams] Returns whether two teams are allied: 0xfc and 0xfe have no allies, 0xfd is allied with all others, else the numbers must be equal.
 struct Code {
     int value;
     bool operator==(const Code& other) const;

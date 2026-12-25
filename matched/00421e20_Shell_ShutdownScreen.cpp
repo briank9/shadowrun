@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Shuts the menus down: clears the scene lists, runs the shutdown of the menu manager, unloads the resources and destroys the manager.
 struct Shell {
   virtual void Del(int flags);
   virtual void Shutdown();

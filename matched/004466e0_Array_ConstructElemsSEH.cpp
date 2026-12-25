@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills raw memory with n copies of a record of 44 bytes.
 #include <new>
 
 struct Element {

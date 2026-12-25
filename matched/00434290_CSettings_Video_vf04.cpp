@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Video settings: shows the help text of the item when the control at offset 0x5c has the focus, else leaves the message to the base class.
 int __stdcall IsActive(void* handle);
 
 struct CSettings {

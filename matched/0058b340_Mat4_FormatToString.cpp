@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Writes a cell of the AI map as a line of text (23 floats).
 struct WStr { wchar_t* p; };
 void FormatWideStringAlloc(WStr* dst, const wchar_t* fmt, ...);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Cuts a wide file path down to the part after the last backslash; a > in that part ends the text.
 extern "C" __declspec(dllimport) wchar_t* __cdecl wcsrchr(const wchar_t*, wchar_t);
 struct WS {
     wchar_t* s;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (__int64 key comparison)
+// DOES: [Menus] Finds the place of the server with the given 64-bit key in the server list; returns -1 if there is none.
 struct PtrList {
     int count;
     int pad;

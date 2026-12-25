@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Turns a color of four floats into one number with 8 bits each for alpha, red, green and blue.
 __forceinline unsigned int ToByte(float c)
 {
   if (c >= 1.0f) return 255;

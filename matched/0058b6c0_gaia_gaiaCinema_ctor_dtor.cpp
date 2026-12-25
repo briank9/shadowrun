@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::gaiaCinema::~gaiaCinema
+// DOES: [AI] Destroys a cinema scene of the AI system with its script value.
 namespace gaia {
 struct Base {
     virtual ~Base();

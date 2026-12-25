@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a number of up to 16 bits from a message; sets the error mark if there are too few bits left.
 struct BitStream {
     char pad[8];
     unsigned char* data;

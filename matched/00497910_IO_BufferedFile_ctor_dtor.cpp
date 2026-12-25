@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::BufferedFile::BufferedFile_00497910
+// DOES: [Files] Opens a file for buffered reading or writing, with a buffer of the given size.
 namespace IO {
 struct File {
     File(int, int, int, int, int, int);

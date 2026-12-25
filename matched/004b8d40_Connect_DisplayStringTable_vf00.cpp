@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Destroys a table of display texts with its index and its characters.
 // FLAGS: /O2 /Gy /EHs-c-
 // NAME: Connect::DisplayStringTable::vf00
 extern void* g_heap;

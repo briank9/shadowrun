@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys the critical section and the 16 size classes of a heap.
 struct Lock { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(Lock*);
 struct Guard {

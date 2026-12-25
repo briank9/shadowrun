@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Action_Timer::Action_Timer
+// DOES: [Scripts] Creates the script action for timers with an empty script value.
 struct Action {
     virtual ~Action();
     Action(int);

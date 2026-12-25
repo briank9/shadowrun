@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets up an empty growable list with room for n entries of 24 bytes; returns false when n is 0.
 // FUNCTION: 00419980
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 void* __cdecl Mem_AllocBytes_419980(unsigned n, const void* hint);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Replaces the data of a block in a package, sets its low flag bits and brings the used size (rounded to 16 bytes) up to date.
 struct Block {
     int pad[7];
     unsigned size;

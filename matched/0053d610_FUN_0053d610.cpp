@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix_SetPerspective
+// DOES: [Math] Builds a perspective matrix from the angle of view, the near and far distance and the ratio of width to height.
 // FUNCTION: 0x0053d610
 // FLAGS: /O2 /Gy /Oi
 #include <math.h>

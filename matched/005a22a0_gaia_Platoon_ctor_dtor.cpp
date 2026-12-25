@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Platoon::~Platoon
+// DOES: [AI] Destroys a platoon of AI characters with its two script values.
 namespace gaia {
 struct Base {
     virtual ~Base();

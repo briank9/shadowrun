@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns 1 when the advanced video settings on the screen differ from the saved ones, else 0.
 struct Values {
     bool a, b, c, d, e;
     int value;

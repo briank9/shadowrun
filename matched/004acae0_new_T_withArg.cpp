@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a slot of an animation mix by speed whose playing speed is limited, on the heap for animations.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

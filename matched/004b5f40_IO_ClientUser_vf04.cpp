@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::ClientUser::OutputText_004b5f40
+// DOES: [Debug] Writes text to the error output of the program; empties the output first when the kind of text changes.
 struct FILE { char data[32]; };
 extern "C" {
     __declspec(dllimport) FILE* __cdecl __iob_func();

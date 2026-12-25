@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::WatchdogThread::~WatchdogThread
+// DOES: [Debug] Destroys the thread that watches for a hanging game: waits for its end first and closes its event.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 struct Thread {
     virtual ~Thread();

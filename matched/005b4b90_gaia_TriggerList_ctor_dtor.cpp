@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::TriggerList::~TriggerList
+// DOES: [Scripts] Destroys a list of triggers and lets go of all its members.
 namespace gaia {
 struct PoolSlot {
   virtual ~PoolSlot();

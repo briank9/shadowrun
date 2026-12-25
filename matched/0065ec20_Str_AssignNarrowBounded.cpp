@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Copies a text of at most a given length.
 extern "C" __declspec(dllimport) unsigned int strnlen(const char*, unsigned int);
 extern "C" __declspec(dllimport) int memcpy_s(void*, unsigned int, const void*, unsigned int);
 struct NStr {

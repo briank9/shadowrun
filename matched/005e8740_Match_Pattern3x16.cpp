@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether two cover ratings are equal in their three numbers and all 16 entries.
 struct Triplet {
     int values[3];
     bool operator!=(const Triplet&) const;

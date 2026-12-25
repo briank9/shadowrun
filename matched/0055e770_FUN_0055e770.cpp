@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Passes the values of a material on to a shader, and also four numbers from offset 0x5c for a certain kind of drawing.
 struct Sub { void Call(int a, int b, void* p, int c); };
 struct Obj { char pad0[0x5c]; char arr5c[0x10]; char f6c; char pad2[0x17]; char f84;
   void Init(int a, Sub* b);

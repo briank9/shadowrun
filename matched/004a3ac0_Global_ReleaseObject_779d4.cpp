@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Destroys the class object of Anim::AnimHolderState when the animation classes are removed.
 // FLAGS: /Od
 struct Obj { virtual void* vf0(int); };
 extern Obj* g_obj;

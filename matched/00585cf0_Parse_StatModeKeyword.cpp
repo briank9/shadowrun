@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Turns the word for joining several values into a number: max 1, min 2, average 3, all others 0.
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

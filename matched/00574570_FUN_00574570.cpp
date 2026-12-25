@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::ChunkyPrimitive::Create
+// DOES: [Rendering] Creates a drawable object that consists of several pieces (0x130 bytes) in the given memory pool.
 // Elemental::Root::ctor_dtor (00543910): factory: class operator new(size, pool) (cdecl), base ctor with the global
 // context, own vptr, two fields cleared.
 void* Pool_Alloc(unsigned size, void* pool);

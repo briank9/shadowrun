@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a user identifier from another one and two more numbers.
 namespace Netlib {
 struct Index {
     int first, second;

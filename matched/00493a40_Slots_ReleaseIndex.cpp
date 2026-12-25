@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys the settings entry at the given place of a list and marks the list as changed.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 struct Item {

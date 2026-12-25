@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Closes the four network ports and then the socket.
 // FLAGS: /O2 /Gy
 // FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only selects registers.
 // FUNCTION: 00632720

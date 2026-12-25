@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty growable list with room for 128 entries of 4 bytes.
 struct Vector {
     int allocator;
     void* begin;

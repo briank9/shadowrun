@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Moves a point into the area where an AI character may be; returns the point unchanged when there is no area or it already lies in it.
 // FUNCTION: 005c2130
 // FLAGS: /O2 /Gy /EHsc
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };

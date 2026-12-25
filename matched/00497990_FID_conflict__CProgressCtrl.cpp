@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::BufferedFile::~BufferedFile
+// DOES: [Files] Closes a buffered file and destroys the object.
 namespace IO {
 struct Stream {
   virtual ~Stream();

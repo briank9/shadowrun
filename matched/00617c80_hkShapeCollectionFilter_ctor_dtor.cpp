@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates a collision filter of kind 2, which works with groups.
 // FUNCTION: 00617c80
 struct hkBaseObject { virtual ~hkBaseObject(); };
 struct __declspec(novtable) hkRef : hkBaseObject { unsigned short m_memSize; short m_ref; hkRef() : m_ref(1) {} };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes a range of entries of 36 bytes from a growable list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

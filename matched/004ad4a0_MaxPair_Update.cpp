@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Keeps, of the values seen so far, the first one with the smallest and the second one with the largest amount.
 // FUNCTION: 004ad4a0
 #include <math.h>
 #pragma intrinsic(fabs)

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Copies 48 bytes from the given record to the object (offset 0x90); virtual function 22 of Adept::SectorMap and 12 more classes.
 // Adept::SectorMap::vf16: set the 3x4 float transform at +0x90 (member-wise copy).
 struct Mat3x4 {
   float m[12];

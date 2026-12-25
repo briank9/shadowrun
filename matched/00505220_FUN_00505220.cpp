@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 48 bytes from the given record to the object and returns the object.
 struct Blk48 {
     float f[9];
     int k;

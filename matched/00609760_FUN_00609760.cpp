@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the name of the collision quality of a body as text; always returns true.
 struct WString {
     wchar_t* p;
     WString& operator=(const wchar_t*);  // 0x467860

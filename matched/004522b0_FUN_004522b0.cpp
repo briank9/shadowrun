@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Str_DupWideN
+// DOES: [Text] Makes a copy of the first n characters of a wide text on the game heap; returns an error code without memory.
 extern "C" __declspec(dllimport) int __stdcall lstrcpynW(wchar_t*, const wchar_t*, int);
 
 // FUNCTION: 004522b0

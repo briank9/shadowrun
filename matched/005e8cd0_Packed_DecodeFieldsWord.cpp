@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Unpacks the key of a cell (3, 4, 17, 4 and 4 bits) into a place of a cell; the position is still unset.
 #include <float.h>
 struct Vec3 {
   float x, y, z;

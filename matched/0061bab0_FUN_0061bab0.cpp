@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the cross product of two vectors; the fourth value becomes zero.
 // FUN_0061bab0 (0061bab0)
 struct Vec4 {
   float x, y, z, w;

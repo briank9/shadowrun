@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Menu_BuildScenePath
+// DOES: [Menus] Builds the full path of a menu file: loader:// or loader://xuiscenes\ in front of the name, and hands out a copy of it.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl wcscat_s(wchar_t* d, unsigned int n, const wchar_t* s);
 int Str_DupWide(const wchar_t* s, void* out);

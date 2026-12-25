@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the byte at offset 0xb0 of the object to zero, copies 28 bytes from the given record (offset 0x44) to the object (offset 0xf0) and sets the byte at offset 0x1fd of the object to 1.
 // FILLER: _ReadWriteBarrier() is a no-code knob: it keeps the two member copies apart.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void _ReadWriteBarrier();

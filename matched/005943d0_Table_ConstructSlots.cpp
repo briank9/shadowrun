@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty table with 16 places of three entries each.
 struct Item {
     int value;
     Item();

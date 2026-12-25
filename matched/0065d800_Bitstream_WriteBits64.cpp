@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number of up to 64 bits into a message, the lower 32 bits first.
 struct Bitstream {
     void WriteWord(const unsigned*);
     void WriteBits(const unsigned*, unsigned);

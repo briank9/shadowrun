@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Saves an object: the part of the base class and, for old versions, three 16-bit values at offset 0x120.
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();

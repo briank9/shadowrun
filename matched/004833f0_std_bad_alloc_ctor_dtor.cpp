@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the global table that maps version numbers of classes, with room for 25 lists.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

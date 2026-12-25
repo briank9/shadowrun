@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ConfigFile::ConfigFile_Copy
+// DOES: [Data] Creates a settings file object as a copy of another one.
 struct Ref {
     void* value;
     Ref() : value(0) {}

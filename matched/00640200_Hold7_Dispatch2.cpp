@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the 5-bit number at offset 0x44 into a message or reads it from one, depending on the mode.
 // FLAGS: /O2 /Gy
 void __stdcall Tail6_C(void* p);
 void __stdcall Tail6_D(void* p);

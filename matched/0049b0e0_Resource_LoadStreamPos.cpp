@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads the base part of a resource and notes its position in the file, when the source is a stream and no error has occurred.
 struct Position { unsigned lo, hi; };
 struct Archive {
     virtual void v0();

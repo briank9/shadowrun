@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Returns the milliseconds since the last call and stores the present value of the performance counter.
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64*);
 struct Timer {

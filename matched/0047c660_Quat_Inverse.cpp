@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a rotation (quaternion) to the inverse of another one; a zero quaternion stays zero.
 struct Quat {
     float x, y, z, w;
     Quat& Inverse(const Quat& q);

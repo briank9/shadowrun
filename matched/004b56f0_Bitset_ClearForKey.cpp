@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Gives back the place of a hidden number in its block and clears the key and the place of the caller.
 struct Entry {
     unsigned __int64 mask;
     unsigned key;

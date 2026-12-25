@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies the information that an AI has about an opponent.
 struct __declspec(align(16)) Mat3x4 {
   int m[12];
   Mat3x4& operator=(const Mat3x4& o);

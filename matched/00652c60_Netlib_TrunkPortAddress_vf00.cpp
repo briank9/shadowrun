@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Builds the name of a network address from its number, internet address and port, starting with TPA.
 unsigned __stdcall Ordinal_37(unsigned address);
 void __stdcall Ordinal_62(unsigned address, char* buffer, int capacity);
 void __cdecl FormatAddress(void* self, const char* fmt, ...);

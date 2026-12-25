@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Effect_SetTechnique
+// DOES: [Rendering] Chooses the technique of an effect and notes both; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     virtual ~FPStateSaver() {}
     unsigned state;

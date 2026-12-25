@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a version number of four parts, such as 1.2.3.4, into one 32-bit number; keeps the standard value if the text has another form.
 extern "C" __declspec(dllimport) int __cdecl sscanf(const char* s, const char* fmt, ...);
 extern unsigned g_Default;
 struct Obj { unsigned value; int flag; Obj* Init(const char* s); };

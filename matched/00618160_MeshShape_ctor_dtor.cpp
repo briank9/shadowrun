@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Finishes a mesh shape that was loaded from a file: sets its vtables in place.
 #include <new>
 struct FinishFlag { int finishing; FinishFlag(int n) : finishing(n) {} };
 struct Primary {

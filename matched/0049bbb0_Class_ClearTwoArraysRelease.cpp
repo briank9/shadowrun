@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::Cachable::~Cachable
+// DOES: [Loading] Destructor of the base class of all resources in the cache: gives up all waiting requests and destroys both queues.
 struct Base {
     char pad[0x18];
     ~Base();

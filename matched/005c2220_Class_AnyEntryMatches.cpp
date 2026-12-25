@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether any entry of the two lists of an AI character matches the given number.
 struct Entry { bool matches(int); };
 struct List {
     int pad;

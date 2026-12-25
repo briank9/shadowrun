@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the next random number of a table of 370 values; safe for several threads without a lock.
 extern volatile unsigned state[370];
 extern volatile unsigned position;
 __declspec(dllimport) unsigned __stdcall InterlockedCompareExchange(volatile unsigned*, unsigned, unsigned);

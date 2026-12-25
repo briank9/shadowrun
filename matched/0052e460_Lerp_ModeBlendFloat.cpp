@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Bots] Blends between a low and a high value by the level of difficulty; two marks let the value rise only in one half of the range.
 struct LerpF {
   char pad_0[0xc];
   float a;

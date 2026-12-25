@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Tells the menu manager the place and size of the picture area and whether to use it; does nothing without a menu manager.
 struct View {
   char pad[0x48];
   float x, y, width, height;

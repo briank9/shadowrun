@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Returns which group a script text means by its first characters: !players 1, players 2, !ai 3, ai 4, else 0.
 // Player_ClassifyCmdPrefix: classifies a wide command string: 0 blank, 1 "!players", 2 "players", 3 "!ai", 4 "ai".
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const wchar_t*, const wchar_t*, unsigned int);
 struct WString {

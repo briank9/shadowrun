@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a packed value of the given number of bits back into a float between a lower and an upper limit.
 // FLAGS: /O2 /Gy /EHsc
 
 // FUNCTION: 004882a0

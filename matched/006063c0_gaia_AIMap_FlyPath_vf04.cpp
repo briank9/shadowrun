@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the position of a cell on a flying path from its key.
 struct Bounds { int pad[5]; float x, y, z; Bounds(); };   // ctor 0x5e6e40
 void Obj_DecodePackedFields(void* src, Bounds* b);            // 0x5e8da0 cdecl
 namespace gaia {

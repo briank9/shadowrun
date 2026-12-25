@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Gives a vector of three values the length 1.
 // FUNCTION: 006284e0
 #include <math.h>
 struct Vec4Obj { float x, y, z, w; float Normalize(); };

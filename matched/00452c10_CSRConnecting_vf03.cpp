@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Connecting screen: both buttons stop the attempt and leave the screen; the rest goes to the base class.
 void Begin();
 void End();
 struct Base {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::CinemaTrigger::~CinemaTrigger
+// DOES: [Scripts] Destroys a trigger that starts a cinema scene.
 namespace gaia {
 struct Trigger {
     virtual ~Trigger();

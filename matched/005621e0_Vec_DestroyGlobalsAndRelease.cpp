@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the class object of the drawing modes when the drawing library is no longer used.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 struct Vec { void DestroyAndFree(); };

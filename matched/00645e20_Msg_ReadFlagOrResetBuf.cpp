@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a 64-bit number into a message or reads it from one, with one bit in front that tells whether it is unset.
 struct Hd { int a; unsigned b; };
 struct Stream { int x; int mode; void Read(bool* v); void Write(bool* v); void Read(Hd* v); void Write(Hd* v); void SerOpt(Hd* h); };
 // FUNCTION: 00645e20

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares the Xbox Live match screen: makes it the present screen; without a player it opens the choice of the connection, else it asks for Live unless offline.
 struct CPrivateMatchXboxLive;
 struct Mgr { void SetActiveView(CPrivateMatchXboxLive* s, int a, int b); };
 extern Mgr* g_mgr;

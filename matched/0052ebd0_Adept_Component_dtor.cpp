@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Component::~Component
+// DOES: [Objects] Destroys a component of an entity: gives up the reference to its class data and runs the base class.
 // FLAGS: /O2 /Gy /EHsc
 
 struct Member {

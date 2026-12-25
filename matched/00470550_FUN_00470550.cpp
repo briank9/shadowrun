@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), removes a key from an index map and renumbers the rest
+// NAME: IndexedNameMap::Remove
+// DOES: [Containers] Removes an entry from a table of numbered names and closes the gap: all higher numbers go down by one; returns false if it is not there.
 struct IndexNode { IndexNode* left; IndexNode* parent; IndexNode* right; char key[0x28]; int val; __forceinline int& Value() { return val; } char color; char isnil; };
 struct IndexTree;
 struct IndexTreeIter { IndexNode* node; __forceinline IndexTreeIter() {} __forceinline IndexTreeIter(IndexNode* n) : node(n) {} };

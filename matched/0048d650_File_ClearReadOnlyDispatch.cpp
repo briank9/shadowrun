@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Makes a file writable by the chosen way: clears its read-only mark, or checks it out from Source Depot or from SourceSafe.
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesA(const char*);
 extern "C" __declspec(dllimport) int __stdcall SetFileAttributesA(const char*, unsigned long);
 extern int g_sourceMode;

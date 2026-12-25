@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::TriggerList::TriggerList
+// DOES: [Scripts] Creates an empty list of triggers.
 namespace gaia {
 struct Base {
   Base(void*);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Packs a color of four floats (0 to 1) into a 32-bit value: opacity, red, green and blue with 8 bits each.
 extern const float g_scale255;
 struct Color {
     float r, g, b, a;

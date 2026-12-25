@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Effect_EndPass
+// DOES: [Rendering] Ends the pass of an effect and clears the notes about the active effect; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     virtual ~FPStateSaver() {}
     unsigned state;

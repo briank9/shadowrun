@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns a copy of the session number and key at offset 0xc.
 namespace Netlib {
 struct KeyPair {
     virtual void vf00();

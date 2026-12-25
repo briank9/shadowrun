@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether the map with the given place in the list of a game type is not chosen; 0 when the data is not ready.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

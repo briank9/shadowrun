@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Turns an angle into one of eight directions of 45 degrees each, where 0 is straight ahead.
 struct Angle {
     int sector;
     int MapToSectorIndex(const float&);

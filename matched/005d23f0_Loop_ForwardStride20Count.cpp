@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills raw memory with n copies of a 32-byte entry.
 #include <new>
 struct Record {
     int fields[8];

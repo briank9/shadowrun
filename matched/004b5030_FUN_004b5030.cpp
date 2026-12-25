@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: AnimCurve::ReadText
+// DOES: [Animation] Reads an animation curve from a text: a number, four floats and two yes or no values.
 extern char g_ctx[];
 extern "C" __declspec(dllimport) void __cdecl Gather9(void* a, void* ctx, void* o, int* p4, int* p5, int* p6, int* p7, int* p8, int* p9);
 

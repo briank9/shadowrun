@@ -1,4 +1,5 @@
 // STATUS: MATCH (__debugbreak() emits the int3 before return -1)
+// DOES: [Memory] Returns the number of the smallest size class (1 to 16) that holds the given number of bytes, for up to 8192 bytes; stops the program for more.
 extern "C" void __cdecl __debugbreak(void);
 #pragma intrinsic(__debugbreak)
 // FUNCTION: 005045d0

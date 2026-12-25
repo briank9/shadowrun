@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Prepares a moving AI character: does the work of the base class and subscribes to several kinds of messages.
 namespace gaia {
 struct Receiver;
 extern Receiver* g_receiver;

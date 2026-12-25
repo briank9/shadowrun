@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether two states of the menus are equal: four blocks with an on mark and three values, which count only when the block is on.
 struct Block {
     int on;
     int a, b, c;

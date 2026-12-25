@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a list of vectors of four floats to a stream: first the count, then every vector.
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void reserve(unsigned bytes);

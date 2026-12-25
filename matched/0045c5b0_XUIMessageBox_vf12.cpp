@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Message box, each frame: once it is to be closed, leaves it or goes back to the start, and starts the pause timing again if asked.
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Shell_LoadSceneWithTransition(Tag a, Tag b, bool flag);
 struct Snd { void f712180(int a, int b); };

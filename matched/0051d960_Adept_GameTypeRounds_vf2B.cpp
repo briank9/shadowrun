@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns whether the state of the round is 3, 4 or 5.
 // Adept::GameTypeRounds::vf2B: returns 1 when field +0xa8 is 3, 4 or 5, else 0. Each case returns separately (jump table, dword entries).
 struct GameTypeRounds {
   char pad_0[0xa8];

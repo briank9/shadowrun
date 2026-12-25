@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x3_Multiply
+// DOES: [Math] Multiplies two matrices that turn and shift (four rows of three values).
 // FUNCTION: 0x004fac50
 struct Mat4x3 {
     float m[4][3];

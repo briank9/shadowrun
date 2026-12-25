@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Creates a small object of 20 bytes with five values, on the heap for file work.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_heap2;

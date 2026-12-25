@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a vector of four floats to another one multiplied by a number.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct V4 {
     float x, y, z, w;

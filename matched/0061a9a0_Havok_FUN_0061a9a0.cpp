@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::CollidableModel::Create
+// DOES: [Physics] Creates the model of a collision object (0x88 bytes) in the given memory pool.
 extern "C" void* __cdecl DM_Mem_Alloc88(unsigned int size, int tag);
 extern int g_88arg;                                     // 0x1279fb8
 struct Base88 {

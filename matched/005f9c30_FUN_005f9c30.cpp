@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Rates a cell by chance: a random number from 0 to 999, and if it is above zero also twice the value at offset 0x18 plus 200.
 extern "C" __declspec(dllimport) unsigned long __stdcall rand(void);
 
 struct Obj {

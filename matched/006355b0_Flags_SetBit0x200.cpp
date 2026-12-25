@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets or removes the mark 0x200 of a session and tells LIVE about the change; does nothing if it is already right.
 struct Obj {
   char pad_0[0x2e4];
   int value;

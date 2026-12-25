@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::RayCasterAllHits::~RayCasterAllHits
+// DOES: [Physics] Destroys a ray test that collects all hits.
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 0060db70
 struct Tech { virtual ~Tech() {} };

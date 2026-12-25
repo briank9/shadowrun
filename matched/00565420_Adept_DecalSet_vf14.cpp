@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sorts an object into the list of its drawing mode when a mode is given, else passes it on to virtual function 19.
 struct Vec { void PushBack(void* p); };
 struct Owner { char pad[0x2e0]; Vec** lists; };
 bool Util_IsNull(int x);

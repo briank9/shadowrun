@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Canvas::~Canvas
+// DOES: [Rendering] Destroys a drawing area with the object at offset 0x18.
 namespace Elemental {
 struct Base {
     virtual void Draw();

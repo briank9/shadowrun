@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether two vectors differ in at least one of the three axes.
 struct Vec3 {
     float x, y, z;
     bool operator==(const Vec3& v) const {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Frees the five buffers of the data of a room.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 struct Buffer {

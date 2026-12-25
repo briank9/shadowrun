@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a change of the connection data with its key.
 namespace Netlib {
 struct Transaction {
   virtual ~Transaction() {}

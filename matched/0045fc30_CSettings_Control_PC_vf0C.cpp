@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Keyboard and mouse settings, answer of a question box: moves the state at offset 0x1f0 on, 3 to 4 or 6 to 5 for yes, 3 to 5 for no.
 struct Event { int type; };
 struct Base { int vf0C(Event *, int *); };
 struct ControlPC : Base {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0%, 68/68 bytes)
+// DOES: [Menus] Returns whether the text of the filter occurs in the name of an entry; false when the filter is empty or blank.
 // FUNCTION: 0x00456a60
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Sub34 { bool Test(); };

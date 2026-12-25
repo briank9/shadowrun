@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Tells LIVE about a user who joined: as a local player if it is one of this machine, else as a remote player.
 struct Sess { void Create(char* a, char* b); void Reset(char* a); };
 struct Base { char pad_0[0x44]; int id; };
 struct DyconetConnection {

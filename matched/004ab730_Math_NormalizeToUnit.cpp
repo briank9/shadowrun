@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Brings a position in an animation into the range from 0 to 1; values very near to 0 or 1 become exactly 0 or 1.
 // FLAGS: /Od /Gy /arch:SSE2
 bool __cdecl Math_IsWithinTolerance(float a, float b);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns whether the state of the round is 1 to 5 or 7.
 // FUNCTION: 0051d9a0
 struct Obj {
     char pad[0xa8];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the distance of a point from a light; 0 for a light without falloff.
 #include <math.h>
 struct Vec3 { float x, y, z;
     Vec3() {}

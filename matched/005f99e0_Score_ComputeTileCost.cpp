@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Rates a cell: 1000 in mode 1, else 500 with extra points for low cover values, minus a penalty and half the distance.
 // Score_ComputeTileCost: 1000 for mode 1, otherwise a linear cost in double precision, returned as float.
 
 // FUNCTION: 005f99e0

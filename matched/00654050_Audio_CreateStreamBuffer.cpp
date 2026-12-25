@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Starts measuring the connection to a server; returns whether that worked.
 int __stdcall Ordinal_70(int, void*, void*, void*, int, int, int, int, int, int, int, void*);   // 0xbbb31a
 struct Audio {
   char pad[0x28];

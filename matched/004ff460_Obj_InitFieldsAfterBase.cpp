@@ -1,4 +1,6 @@
 // STATUS: MATCH (via tools/match/ltcg.py; _ReadWriteBarrier after the int zero stores keeps the FLT_MAX load below them)
+// NAME: Adept::Sector::Sector
+// DOES: [Map] Creates a sector: the part of a cell of the map, empty lists, and an empty box.
 // NOTE: the static is initialised with 1e30f here but the original loads 0.0 from that address; it matches only
 // because constant addresses are masked. The true source uses a different constant (extern const failed without LTCG).
 extern const float g_float_00f1b18c;   // 0.0f (00000000)

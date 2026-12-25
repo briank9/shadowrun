@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Looks up a 64-bit key in the table of texts; gives out the end of the table when it is not there.
 struct Node {
     char pad[16];
     int key;

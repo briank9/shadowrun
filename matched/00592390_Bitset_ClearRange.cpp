@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Bots] Marks all bot names as free.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

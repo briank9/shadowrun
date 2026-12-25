@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Returns the time that remains of a stopwatch or a timer, without the time it was stopped.
 // FLAGS: /O2 /Gy
 struct Clock { char pad[0x30]; double now; };
 extern Clock* g_clock;

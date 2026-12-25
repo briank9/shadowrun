@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Rounds the five counts of an animation data set up so that every block of values fills whole groups of 128 bytes.
 // FUNCTION: 00471190
 void Util_RoundUpPacked5(unsigned int* a, unsigned int* b, unsigned int* c, unsigned int* d, unsigned int* e)
 {

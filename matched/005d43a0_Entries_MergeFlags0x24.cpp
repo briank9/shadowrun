@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 36-byte entries with one value, with a function for each entry (copies 32 bytes from the given record to the object and returns the object).
 #include <new>
 struct Payload {
     int data[8];

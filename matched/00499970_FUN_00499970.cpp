@@ -1,4 +1,5 @@
 // STATUS: MATCH (from twin 0085c4d0)
+// DOES: [Files] Creates the command that reads a range of a file that is mapped into memory in chunks.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_heap2;

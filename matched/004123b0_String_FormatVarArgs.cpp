@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Writes a formatted text (printf style) into a counted text, which gets the needed length.
 #include <stdarg.h>
 extern "C" __declspec(dllimport) int __cdecl _vscprintf(const char*, va_list);
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf_s(char*, unsigned, unsigned, const char*, va_list);

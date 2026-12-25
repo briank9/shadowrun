@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets up an empty growable list with room for n entries of 12 bytes; returns false when n is 0.
 struct Vec {
     int pad0;
     char* b; char* e; char* c;

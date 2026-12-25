@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns 1 when two vectors differ by no more than the given tolerance in each of the three axes, else 0.
 struct Vec3 {
     float x, y, z;
     int IsWithinExtent(const Vec3& p, const Vec3& ext) const;

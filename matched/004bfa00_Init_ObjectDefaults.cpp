@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up an empty animation player and gives it two clips.
 struct Pair { int a, b; void Set() { a = 0; b = 2; } };
 struct O {
   int f0, f4, f8, fc;

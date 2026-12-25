@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the state classes with the two given names (empty means none) and forces the AI character into them.
 struct String {
   bool IsBlankWide() const;
 };

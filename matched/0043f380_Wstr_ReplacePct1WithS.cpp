@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Replaces every %1 in a wide text by %s, so that it can be used as a printf format.
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 struct String {
     wchar_t* text;

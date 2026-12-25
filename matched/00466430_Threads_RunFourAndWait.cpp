@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Starts four threads that test the memory system and waits until all of them are done.
 // Threads_RunFourAndWait: four worker thread objects on the stack (EH vector ctor/dtor iterators), start each one,
 // then wait for all of them.
 typedef void* HANDLE;

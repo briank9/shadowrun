@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 24-byte entries in empty memory as copies of one value; used by Array_ConstructRange and Record24Array_PushBack.
 struct Rec {
   int a, b, c, d, e;
   char f;

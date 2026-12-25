@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Adds the product of two vectors, value by value, to this one (four values).
 // FUNCTION: 0061b8a0
 struct Vec4 {
     float x, y, z, w;

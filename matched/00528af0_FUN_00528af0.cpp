@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::EventSite::Create
+// DOES: [Objects] Creates a place for events on an object (0x60 bytes) in the given memory pool.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <intrin.h>
 namespace sr {

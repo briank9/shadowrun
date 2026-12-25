@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the tables with 255 kinds of network messages: names (UNKNOWN), counters and marks.
 extern void Init_004f6df0();
 extern void Init_004f5d20();
 extern int values[255], flags[255], defaults[255];

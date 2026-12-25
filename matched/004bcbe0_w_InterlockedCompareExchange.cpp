@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Compiler helper of the read queue: marks a block of a file as busy with one safe exchange of its state; it works on registers of the calling function.
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long exch, long comp);
 
 // FUNCTION: 004bcbe0

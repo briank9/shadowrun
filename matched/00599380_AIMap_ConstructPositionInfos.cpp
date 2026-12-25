@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Fills raw memory with n copies of a place of the AI map.
 namespace gaia {
 struct AIMap_PositionInfo {
     virtual ~AIMap_PositionInfo();

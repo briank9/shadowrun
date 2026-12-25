@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Removes a number from the list of objects that a character ignores.
 // FLAGS: /O2 /Gy /EHsc /MD
 struct Entry { unsigned short id; unsigned char pad[0x32]; };
 struct CharacterPhantomGlue { unsigned char pad[0x90]; unsigned m_mask; Entry* m_entries; void vf24(const unsigned short& rId); };

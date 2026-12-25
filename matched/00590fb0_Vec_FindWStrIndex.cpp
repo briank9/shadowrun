@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Bots] Finds the place of a name in the list of bot names; returns -1 if it is not there.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

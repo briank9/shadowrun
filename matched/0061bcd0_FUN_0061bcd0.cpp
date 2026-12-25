@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Gives a vector of four values the length 1; the zero vector stays zero.
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
 

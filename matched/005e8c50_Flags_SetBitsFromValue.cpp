@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets a path point: copies the place of the cell and takes the lowest four mark bits from the second argument.
 typedef unsigned Flags;
 struct Record {
     int fields[8];

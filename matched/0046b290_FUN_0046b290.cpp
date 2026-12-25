@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Random_NextLocked
+// DOES: [Core] Returns the next random number of a table of 370 values, under a lock.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern char g_rngLock[];

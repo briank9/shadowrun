@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a record of a shader description with three counted texts.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;

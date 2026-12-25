@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Plays a sound by its name for a given sound object: posts the event Play_ with the name added; does nothing without a name.
 void Snw(wchar_t* buf, unsigned count, const wchar_t* fmt, ...);
 
 struct Sound {

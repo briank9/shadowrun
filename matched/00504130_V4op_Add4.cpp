@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a vector of four floats to the sum of two vectors.
 // FUNCTION: 00504130
 struct V4op {
     float v[4];

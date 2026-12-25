@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns 1 divided by the length of a vector of four values, or 0 for the zero vector.
 #include <math.h>
 struct Vec4 { float x, y, z, w; float InvLen() const; };
 // FUNCTION: 0061bc40

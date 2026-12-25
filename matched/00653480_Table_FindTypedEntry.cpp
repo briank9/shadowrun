@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the value of a search result with a given key and the type 4; returns false if there is none.
 struct Entry { int key; int pad[1]; char type; char p2[11]; int val; };
 struct Tbl { char pad[0x4c]; unsigned count; int pad2; Entry* ents; };
 // FUNCTION: 00653480

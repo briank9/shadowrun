@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Calculates a point of a smooth curve between two values with their slopes (cubic Hermite curve).
 struct Curve {
     float p[4];
     float Eval(float t) const;

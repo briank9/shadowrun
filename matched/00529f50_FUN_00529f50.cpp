@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Runs after a resource was loaded: lets it finish its work, or tells it that nobody waits for it any more; returns 0.
 // FLAGS: /O2 /Gy
 // NAME: FUN_00529f50
 struct Obj34 { bool Check(); };

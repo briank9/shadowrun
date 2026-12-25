@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0%, 183/183B)
+// DOES: [Physics] Returns the direction of the surface at one hit of a ray, with length 1.
 // FUNCTION: 0x0060c3d0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>

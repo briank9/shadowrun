@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes four movement values of a character on to its movement states.
 // FUNCTION: 00629350
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct hkBool { char m; __forceinline hkBool(bool b) : m((char)b) {} };

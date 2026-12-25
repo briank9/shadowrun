@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Rates an area in a place search by chance, from 0 to 999, if one of its blocks has cells of the wanted zone; else gives -1.
 struct RuleSet { char p[0x384]; RuleSet(const RuleSet& o); int ResolveDamageCode(unsigned id, const unsigned& flags) const; };
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 struct List { char pad[0x18]; RuleSet* data; __forceinline RuleSet* Get(short i) { return &data[i]; } };

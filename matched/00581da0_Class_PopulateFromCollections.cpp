@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Fills a shader description with all values and then with all techniques of an effect.
 struct Collections {
     void* GetFirst(unsigned);
     void* GetSecond(unsigned);

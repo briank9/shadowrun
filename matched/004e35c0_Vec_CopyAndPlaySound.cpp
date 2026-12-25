@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Copies a list of up to 20 sound names and plays the sounds one after the other.
 struct Vector {
     void* allocator;
     int* first;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XUI::CSRScoreBoard::~CSRScoreBoard
+// DOES: [Menus] Destructor of the scoreboard screen: clears the global pointer to it, destroys the statistics of both teams and runs the base class.
 struct Base {
     virtual ~Base();
     char pad[0x74];

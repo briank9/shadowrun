@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Looks for a control by name in all children of a menu object, level by level into depth; returns 0 when found, else error 0x80300017.
 typedef unsigned Handle;
 void __stdcall GetFirstChild(Handle parent, Handle *out);
 void __stdcall GetNextSibling(Handle node, Handle *out);

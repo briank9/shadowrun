@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a record of 136 bytes, whose first 0x38 bytes have an own copy function.
 struct Base {
     char bytes[0x38];
     Base& operator=(const Base&);

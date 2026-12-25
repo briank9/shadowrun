@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::TonemapControl::~TonemapControl
+// DOES: [Rendering] Destroys the object that controls brightness and color of the picture.
 namespace Elemental {
 struct Control {
     virtual ~Control();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets a global object of the physics engine and gives up the reference to the old one.
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
     unsigned short sizeAndFlags;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies all four values of this vector with a factor.
 struct Vec4 {
     float x, y, z, w;
     void Scale(float s);

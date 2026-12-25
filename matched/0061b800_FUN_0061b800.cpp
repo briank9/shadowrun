@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Adds a vector times a factor to this one (four values).
 // FUNCTION: 0061b800
 struct Vec4_0061b800 {
     float x, y, z, w;

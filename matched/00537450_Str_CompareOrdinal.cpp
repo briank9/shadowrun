@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Str_IsLess_00537450
+// DOES: [Text] Returns whether a text comes before another one in the order of the character codes.
 #include <string.h>
 #pragma intrinsic(strcmp)
 

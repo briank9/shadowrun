@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies a 4x4 matrix of the physics engine into a 4x3 matrix of the game and leaves out the fourth column.
 // FLAGS: /O2 /Gy
 struct Vec4 {
     float x, y, z, w;

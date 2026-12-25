@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes an object from the list at offset 0x40 under a lock.
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

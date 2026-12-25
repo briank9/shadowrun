@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Looks at the first two bytes of a text file: returns 2 for wide text (mark 0xfeff), else goes back and returns 1.
 struct Stream {
     virtual void v0();
     virtual void v1();

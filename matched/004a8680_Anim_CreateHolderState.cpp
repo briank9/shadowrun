@@ -1,4 +1,5 @@
 // STATUS: MATCH /Od /Ob1 build + inline throwing class operator new (the 004a8700 fix, family sweep)
+// DOES: [Animation] Creates a state that holds an animation (0x3c bytes).
 // FLAGS: /Od /Ob1 /EHsc /Gy
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

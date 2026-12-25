@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the material number of an object (0xffff means none) for one of its parts, or for all parts when the number is -1 or -2.
 struct Object {
     char pad[0x1D0];
     unsigned short value;

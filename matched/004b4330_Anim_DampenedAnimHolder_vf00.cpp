@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::DampenedAnimHolder::DeletingDestructor
+// DOES: [Animation] Destructor of the player of a dampened animation: frees its buffer, runs the base class and frees the object if asked.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 struct Base { int pad[0x21]; virtual ~Base(); };

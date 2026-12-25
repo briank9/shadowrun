@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Signs out: destroys the current sign-in object, if there is one, and sets the state to none (4).
 // FILLER: _ReadWriteBarrier() (no code) between the state test and the table read keeps the second read of m_state.
 #include <intrin.h>
 void Net_LockEnter(); void Network_CheckLockHoldTime();

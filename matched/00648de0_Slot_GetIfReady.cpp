@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the record of the machine at a given place of a list, or null if the place is unset or the machine is gone.
 // Slot_GetIfReady: __thiscall on the context (owner at +0xe28), two stack args.
 struct Sub {
   char ScanForKey(void* key);

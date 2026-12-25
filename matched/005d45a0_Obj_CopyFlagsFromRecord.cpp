@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies a path point: the place of the cell and the lowest four mark bits.
 struct Record {
     char pad[0x20];
     unsigned a : 1;

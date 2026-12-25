@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::RayCasterAllHits::RayCasterAllHits
+// DOES: [Physics] Creates a ray test that collects all hits.
 // FLAGS: /O2 /Gy
 struct Base { Base(int a, int b, int c, int d); virtual ~Base(); char pad[0x4c]; };
 struct Coll { Coll(); virtual void v0(); char pad[0x31c]; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Math_SolveQuadratic
+// DOES: [Math] Solves a quadratic equation: gives out the middle of the two solutions and half their distance; -1 as distance when there is none.
 #include <math.h>
 #pragma intrinsic(fabs)
 extern const float g_negz; extern const float g_eps;

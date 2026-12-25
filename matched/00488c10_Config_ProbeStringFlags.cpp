@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a yes or no value from a text: true, yes and one more word mean yes, all others no; always returns true.
 extern const char first[], second[], third[];
 extern bool probe(const char* value, const char* name);
 

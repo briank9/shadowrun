@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Reads three numbers from one line of a text; returns false if the line does not hold three.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t*, const wchar_t*, ...);
 extern const wchar_t format[];
 struct Args { int pad[2]; const wchar_t** strings; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Moves a point from the world into the space of a matrix that turns and moves it.
 // FUNCTION: 0x0060c5b0
 struct Vec4_0060c5b0 {
     float x, y, z, w;

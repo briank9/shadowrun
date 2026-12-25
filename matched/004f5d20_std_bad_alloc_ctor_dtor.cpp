@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: NetworkCounterTable_AddRef
+// DOES: [Network] Counts the users of the table of network counters and creates the table for the first one.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

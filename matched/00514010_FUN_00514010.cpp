@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x3_TransformPoint
+// DOES: [Math] Moves a point by a matrix that turns and shifts (four rows of three values).
 // FUNCTION: 0x00514010
 struct Vec4_00514010 { float x, y, z, w; };
 struct Mat3x4_00514010 { float m[12]; };

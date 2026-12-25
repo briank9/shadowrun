@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the data of a machine or session: two names with their numbers and several blocks of values.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct A { int x; bool dirty; char pad_5[0x43]; void Clean() { dirty = false; } A& operator=(const A& o) { Clean(); return *this; } };
 struct B { int a, b; };

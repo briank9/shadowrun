@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the 5-bit number at offset 0x44 into a message or reads it from one, depending on the mode.
 // Thiscall (unused, p): mode = this->+4; if (mode == 2) H1(p ? p + 0x44 : 0) else H2(p ? p + 0x44 : 0).
 // H1/H2 are stdcall helpers with one pointer arg.
 void __stdcall H1_640240(void* p);

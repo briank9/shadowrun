@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Notes the sound engine event that stops a sound: Stop_ with the name of the sound.
 int format(wchar_t*, unsigned, const wchar_t*, ...);
 unsigned EventNameToID(const wchar_t*);
 struct Audio {

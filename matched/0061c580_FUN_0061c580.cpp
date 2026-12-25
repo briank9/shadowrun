@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 64 bytes from the given record to the object and returns the object.
 // 4x4 float matrix assignment: reads all 16 floats, then writes them; returns this.
 struct __declspec(align(16)) Vec4 {
   float x, y, z, w;

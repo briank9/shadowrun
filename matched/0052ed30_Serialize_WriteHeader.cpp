@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the head of the start data of an object: the number of its class, one value, and the reference at offset 0x10.
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();

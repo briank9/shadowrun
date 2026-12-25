@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Sphere_Intersects
+// DOES: [Math] Returns whether two balls touch or overlap.
 extern const float g_eps; // 1e-4
 
 struct Vec3 {

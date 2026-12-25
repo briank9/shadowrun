@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Finds the global object of the world by its name world or w; returns null for all other names.
 // FUNCTION: 0x004eb040
 #include <string.h>
 #pragma intrinsic(wcscmp)

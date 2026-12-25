@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the number of a value of an AI character by its name, such as health, alive, panic or combat; gives out -1 for unknown names.
 char Ustr_Compare(const wchar_t* a, const wchar_t* b);
 namespace gaia {
 struct Encounter { unsigned vf58(const wchar_t* s, unsigned* p); };

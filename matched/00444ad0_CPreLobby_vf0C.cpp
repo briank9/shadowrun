@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Lobby, answer of a question box: with yes the player leaves the match and the party, and the program goes back to the start of the menus.
 struct Context { char pad[0xb4]; bool enabled; };
 extern Context* g_context;
 void Prepare();

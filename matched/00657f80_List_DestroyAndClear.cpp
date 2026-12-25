@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the list of search results.
 struct ListBase {
     ~ListBase();
 };

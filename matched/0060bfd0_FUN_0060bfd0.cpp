@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the direction of the surface at one hit of a ray, with length 1.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 #pragma intrinsic(sqrt)

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Calculates the vector for two angles and a length, given as pitch, yaw and length.
 #include <math.h>
 
 struct Angles { float pitch; float yaw; float radius; };

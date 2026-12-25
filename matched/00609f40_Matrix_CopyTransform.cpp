@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies a 4x3 matrix of the game into a 4x4 matrix of the physics engine and fills the fourth column with 0, 0, 0 and 1.
 struct Vec3 { float x, y, z; };
 struct Vec4 {
   float x, y, z, w;

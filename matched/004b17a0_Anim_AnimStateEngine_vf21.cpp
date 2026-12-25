@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Chooses the next transition of the animation engine, makes it the present one and starts it; returns false when there is no new one.
 // FILLER: one _ReadWriteBarrier() in the "blocked" exit of Pick keeps its own epilogue; without it cl jumps to the shared one (58.1%)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void _ReadWriteBarrier(void);

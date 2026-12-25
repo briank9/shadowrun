@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Adds a vector times a factor to another vector and stores the result.
 // FUNCTION: 005d9290
 struct V3ma {
     float v[3];

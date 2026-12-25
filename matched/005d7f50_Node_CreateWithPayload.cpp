@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL map<unsigned __int64, vector<E>>::_Buynode, game global new/delete inline; scored symbol on FUNCTION line)
+// DOES: [Containers] Inserts a pair of a 64-bit key and a list into a sorted tree.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>

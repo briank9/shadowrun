@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Unpacks the key of a cell into a place of a cell and also looks up its position in the grid.
 struct Fields { int type, index, a, b, c; };
 struct Entry {
     char storage[64];

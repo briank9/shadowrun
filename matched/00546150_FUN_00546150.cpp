@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies n values into a list from the given place on, but only to places whose number in a second list is 0 or less.
 struct Q { int* Y; char pad[4]; int* X;
   void Fill(int start, const int* src, int n);
 };

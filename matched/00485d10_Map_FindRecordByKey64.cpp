@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Finds the record of a resource by its 64-bit key; returns null when it is not there.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>

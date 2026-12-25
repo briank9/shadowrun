@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Effect_CommitChanges
+// DOES: [Rendering] Sends changed shader values of an effect to the graphics card; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     unsigned state;
     bool active, save, restore;

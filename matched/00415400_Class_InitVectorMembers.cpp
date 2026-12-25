@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Constructor of the part that the control settings screens share: sets the first value to 9 and creates two arrays of four entries.
 struct Entry {
     int data[2];
     Entry();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Stores a float and a text under a name in a table.
 extern void* g_heap_11e86d8;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

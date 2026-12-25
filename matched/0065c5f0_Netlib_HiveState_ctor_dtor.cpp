@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::DyconetHiveState::~DyconetHiveState
+// DOES: [Network] Destroys the state of a store of shared data with its two lists.
 namespace Netlib {
 struct HiveState {
     virtual void Update();

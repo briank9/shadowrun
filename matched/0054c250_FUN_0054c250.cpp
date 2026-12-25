@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads a record of 20 bytes and one more value, which is not used, from a stream.
 struct SR_Stream {
     virtual void v0();
     virtual void v1();

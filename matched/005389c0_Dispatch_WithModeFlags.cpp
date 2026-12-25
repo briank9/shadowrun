@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Locks the next part of a vertex or index buffer for writing; starts again at the beginning, with the old content thrown away, when it is full.
 struct Buf {
   char pad_0[0xc];
   unsigned short w0c, w0e;

@@ -1,5 +1,6 @@
 // FUNCTION: 0x0061b690
 // STATUS: MATCH (100.0%)
+// DOES: [Math] Subtracts a vector of four values from this one.
 struct Vec4 {
     float x, y, z, w;
     void Sub(const Vec4* o);

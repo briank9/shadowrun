@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a packed value of the given number of bits back into a whole number between a lower and an upper limit.
 // FUNCTION: 004883d0
 unsigned Rand_PickInRangeMask(unsigned v, unsigned lo, unsigned hi, int bits) {
     if (bits == 32) return v;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Registers the class of the menu screen Vignette2 and stores the path of its file Vignette2.xur.
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* d, unsigned int n, const wchar_t* s);
 extern "C" __declspec(dllimport) int __cdecl wcscat_s(wchar_t* d, unsigned int n, const wchar_t* s);
 int Xui_HasSceneClass();

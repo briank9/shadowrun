@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Action_Migrate::Action_Migrate
+// DOES: [Scripts] Creates the script action that moves AI characters to another group.
 namespace gaia {
 struct Action {
   char pad[0x54];

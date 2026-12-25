@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Counts the users of a part of the engine and sets it up for the first one.
 extern int g_refs;
 void Init_OnceFirstRefEvent(float, float, int);
 void InitA();

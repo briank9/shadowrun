@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::NetworkAddress::NetworkAddress_00453ee0
+// DOES: [Network] Copies a network address: the 64-byte name, two flags and 36 bytes of address data.
 extern "C" void * __cdecl memcpy(void *, const void *, unsigned);
 namespace Netlib {
 struct Moniker {

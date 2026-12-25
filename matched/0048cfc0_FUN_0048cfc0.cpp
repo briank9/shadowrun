@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::ClientUser::ClientUser
+// DOES: [Files] Creates the object that receives the answers of the Source Depot server: text, errors and results are collected in empty lists.
 // FLAGS: /O2 /Gy
 struct __declspec(novtable) A { virtual void a(); };
 struct __declspec(novtable) B { virtual void b(); };

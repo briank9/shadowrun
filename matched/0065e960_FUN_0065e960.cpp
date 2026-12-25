@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns whether two texts are equal.
 // FLAGS: /O2 /Oi /Gy /EHsc /arch:SSE2 /GS-
 #include <string.h>
 struct StrObj {

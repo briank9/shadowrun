@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Action_Timer::~Action_Timer
+// DOES: [Scripts] Destroys the script action for timers.
 // FLAGS: /O2 /Gy /EHsc
 
 struct StrPair {

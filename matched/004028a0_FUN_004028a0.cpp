@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix_SetIdentity3x4
+// DOES: [Math] Sets a matrix of three rows and four columns to the identity matrix.
 // FUNCTION: 004028a0
 struct Mat34 {
   float m[12];

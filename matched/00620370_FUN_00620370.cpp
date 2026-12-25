@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the place of a text in a list of texts, or -1 if it is not there.
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00620370
 #include <string.h>

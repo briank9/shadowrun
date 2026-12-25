@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::ScriptStringTable::ScriptStringTable
+// DOES: [Scripts] Creates an empty table for the texts of mission scripts.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

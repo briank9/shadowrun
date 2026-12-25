@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Destroys all entries of a settings page and forgets the present entry.
 extern void* g_heap;
 void __stdcall Free(void*, void*);
 struct Entry { ~Entry(); void operator delete(void* p) { Free(p, g_heap); } };

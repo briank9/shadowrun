@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the box of a weapon model; when the bit of the given number is set, it looks for a part of the weapon without this bit.
 namespace Adept {
 struct WeaponElement {
     char data[0x40];

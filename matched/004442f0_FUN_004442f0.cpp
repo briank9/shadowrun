@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes the best player record (0x150 bytes) from a heap and puts it at the end, as one step of the sort of the statistics.
 // FLAGS: /O2 /Gy /EHsc
 // FILLER: J_ (x ? x : x) makes no code; it keeps the second last - 1 as its own lea.
 // FUNCTION: 004442f0

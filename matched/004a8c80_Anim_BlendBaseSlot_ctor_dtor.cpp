@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Anim::BlendBaseSlot::~BlendBaseSlot
+// DOES: [Animation] Destructor of a slot of an animation mix: tells the animation in it that it is given up.
 struct Base {
     virtual ~Base();
     int pad;

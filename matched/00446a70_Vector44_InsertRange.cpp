@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 std::vector<E44>::_Insert_n from the real <vector>, noinline allocator::allocate)
+// DOES: [Containers] Inserts n copies of a record of 44 bytes into a growable list; moves the records to new memory if needed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

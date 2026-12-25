@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Group::~Group
+// DOES: [Rendering] Destroys a group of scene objects and lets go of all its members.
 namespace Elemental {
 struct Base {
     virtual ~Base();

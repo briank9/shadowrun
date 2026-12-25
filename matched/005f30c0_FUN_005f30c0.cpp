@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Prepares an empty list for n entries of 40 bytes; returns false when n is zero and raises an error when n is too large.
 struct Vec {
     int pad0;
     char* b; char* e; char* c;

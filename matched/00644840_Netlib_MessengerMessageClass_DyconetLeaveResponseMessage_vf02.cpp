@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an answer to a request to leave and reads it from the received data; returns null if the data is broken.
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;

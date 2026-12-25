@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the menu screen CPublicMatch_Connecting for a control handle and hands it out; returns 0, or the out of memory error code.
 // XUI class factory (no-EH form, template 0041a150): *ppvObj = 0; new T (0x35168 bytes, game heap, nothrow ctor).
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

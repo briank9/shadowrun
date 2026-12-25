@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the angle for a cosine; values beyond 1 or -1 give 0 or pi.
 #include <math.h>
 #pragma intrinsic(fabs)
 // FUNCTION: 0061b5f0

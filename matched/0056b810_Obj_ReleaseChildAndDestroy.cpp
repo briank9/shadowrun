@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives up the picture and the reference of the settings for brightness and color.
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void Release();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a vector of four floats to the negative of another one.
 struct V4 {
     float x, y, z, w;
     V4* Neg(const V4* s);

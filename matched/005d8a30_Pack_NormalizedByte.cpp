@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores a value as a fraction of its range in one byte (0 to 127, rounded up), with bit 7 as an extra mark.
 
 struct NormByteDst {
     // FUNCTION: 005d8a30

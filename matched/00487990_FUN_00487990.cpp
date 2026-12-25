@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Loads the public key that is used to check signatures; when that fails, the program ends, unless the caller only tries it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) int __stdcall reg_fn(int a, const char* b, int c, int d, int e, void* f);
 extern "C" void __cdecl fallback_fn(int flag);

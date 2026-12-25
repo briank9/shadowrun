@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Registers an additional font for the menus from five values.
 struct Packed5 {
   int a;
   int b;

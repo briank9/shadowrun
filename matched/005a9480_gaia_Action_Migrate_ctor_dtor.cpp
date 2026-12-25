@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Action_Migrate::~Action_Migrate
+// DOES: [Scripts] Destroys the script action that moves AI characters to another group.
 namespace gaia {
 struct Action {
     virtual void Execute();

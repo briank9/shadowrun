@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies the cover rating of an area: three numbers, 16 entries of three values and a counter.
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3&);

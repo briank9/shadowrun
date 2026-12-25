@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Prepares the values of a spot light: turns both angles from degrees into the cosine of half the angle and copies the other two.
 #include <math.h>
 
 // FUNCTION: 00548030

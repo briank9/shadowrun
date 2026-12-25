@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 26 bytes from the given record to the object and returns the object.
 struct Rec {
     float f0, f4;
     int i8, ic;

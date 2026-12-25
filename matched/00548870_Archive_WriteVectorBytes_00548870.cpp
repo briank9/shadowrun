@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a list of bytes to a stream: first the count, then every byte.
 struct Archive {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

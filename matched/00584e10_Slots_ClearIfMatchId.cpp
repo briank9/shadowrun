@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Removes the notes about an AI query with the given number from both tables, under a lock.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 00584e10
 struct Lock { char pad[24]; };

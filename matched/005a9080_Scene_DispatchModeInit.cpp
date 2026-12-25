@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Passes the order 1 of an encounter action on to its target: an encounter, a platoon or a squad.
 struct Target {
   void ForEach5(int a);
   void ForEach6(int a);

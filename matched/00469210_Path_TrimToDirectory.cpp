@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Cuts a file path down to its folder: removes everything from the first { on and then the part after the last backslash.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <wchar.h>
 

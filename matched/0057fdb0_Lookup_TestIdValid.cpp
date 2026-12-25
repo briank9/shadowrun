@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads the text of an annotation of a shader value by name; returns false when there is none or it cannot be read.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 struct Obj {
   char pad[0x1c];

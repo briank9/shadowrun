@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the address or one of the two numbers of a machine has changed.
 extern int compare(const void*, const void*, unsigned);
 struct Record {
     char pad[0x88];

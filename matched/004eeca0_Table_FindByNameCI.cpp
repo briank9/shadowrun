@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds an entry of 12 bytes by its name, without a difference between upper and lower case; returns null if there is none.
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
 struct Entry {

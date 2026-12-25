@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies 44 bytes from the given record (offset 0x10) to the object (offset 0x10); used by Elemental::Light::GetReachBox.
 struct State {
     float values[11];
     void CopyFrom(const State& source);

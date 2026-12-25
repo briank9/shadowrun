@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the strength of a light at the place of an object; always 1 for a light without falloff.
 struct Vec3 { float x, y, z; };
 struct Probe {
     char pad[0x40];

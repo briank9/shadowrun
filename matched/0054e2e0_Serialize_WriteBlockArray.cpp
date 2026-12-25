@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a list of blocks of 128 bytes to a stream: first the count, then every block.
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void Reserve(unsigned);

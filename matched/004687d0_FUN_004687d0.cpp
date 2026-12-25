@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x3_ToText_004687d0
+// DOES: [Core] Writes a matrix of twelve floats as text, separated by blanks.
 // FUNCTION: 0x004687d0
 struct Str_004687d0 {
     char* buf;

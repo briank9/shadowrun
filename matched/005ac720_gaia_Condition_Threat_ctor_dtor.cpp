@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Condition_Threat::Condition_Threat
+// DOES: [Scripts] Creates the script condition that asks for an opponent.
 namespace gaia {
 struct Condition {
   char pad[0x68];

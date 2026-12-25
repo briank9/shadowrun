@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Calculates the color of an object: its own color multiplied by the color of the object above it, if there is one.
 struct Vec4 {
     float x, y, z, w;
     void Mul(const Vec4& a, const Vec4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }

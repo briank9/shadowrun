@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys a menu object if it is not null: gives up the text at offset 0x78 and frees the memory; returns 0.
 extern void* g_heap;
 extern void* g_heap2;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

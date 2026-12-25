@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a slot for a set of animations of which one is chosen by chance.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Destructor of an animation record of 24 bytes, or of an array of them; frees the record or array if asked.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                                  // 0x011e86d8
 struct E004c01c0;

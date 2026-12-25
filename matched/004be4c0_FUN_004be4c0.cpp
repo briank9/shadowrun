@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Vec4_SetProduct
+// DOES: [Math] Sets a vector of four floats to the product of two vectors, value by value.
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     Vec4* Mul(const Vec4& a, const Vec4& b);

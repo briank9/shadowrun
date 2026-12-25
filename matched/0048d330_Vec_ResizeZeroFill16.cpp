@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the number of 16-byte entries of a list; new entries start as zero.
 struct Elem16 {
   int a, b, c, d;
   Elem16() { a = 0; b = 0; d = 0; c = 0; }

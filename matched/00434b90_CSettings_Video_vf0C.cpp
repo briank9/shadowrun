@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Video settings, answer of a question box: 1 drops the changes and leaves the screen or opens the advanced page; else the changes are sent to the game.
 extern "C" void __cdecl Cfg_Apply(void* p);
 void Ui_Report(int code, void* p, int n, int x);
 int Screen_SwitchWithTransition(int a, int b, bool flag);

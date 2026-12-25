@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 8-byte entries with copies of one value.
 struct Record {
     volatile int value;
     unsigned a : 1;

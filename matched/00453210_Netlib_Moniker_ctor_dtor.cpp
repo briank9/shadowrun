@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::KeyPair::KeyPair_00453210
+// DOES: [Network] Copies a pair of keys of a network session: the 64-byte name, the 8 + 2 bytes and the 18 bytes after it.
 namespace Netlib {
 struct Moniker {
   virtual void v00();

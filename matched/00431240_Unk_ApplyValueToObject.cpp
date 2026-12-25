@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds a property of a menu object by its name and sets it to a float; does nothing when the object has no such property.
 struct Variant {
     int fields[5];
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Packs a whole number between a lower and an upper limit into the given number of bits; with 32 bits it is taken as it is.
 // FUNCTION: 00488330
 int Math_ScaleToRange(int v, int lo, int hi, int bits)
 {

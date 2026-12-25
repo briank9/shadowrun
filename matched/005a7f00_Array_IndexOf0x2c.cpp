@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Inserts a script value (44 bytes) at a place in a growable list and gives out its new place.
 // Array_IndexOf0x2c: index of an element in a 0x2c-stride array (begin at +4, end at +8), then inserts a range
 struct Array44 {
   int pad_0;

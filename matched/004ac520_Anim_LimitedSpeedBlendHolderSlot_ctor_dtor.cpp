@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a slot of an animation mix by speed whose playing speed is limited.
 struct Slot {
     virtual ~Slot();
     int pad[6];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Calculates the inverse of a rotation (quaternion); a zero quaternion stays zero.
 extern const float g_one;
 extern const float g_zero;
 

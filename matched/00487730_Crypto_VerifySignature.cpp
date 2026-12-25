@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Checks the digital signature (128 bytes, SHA-1) of a block of data with the public key of the game.
 typedef unsigned char Byte;
 typedef unsigned long Handle;
 extern "C" {

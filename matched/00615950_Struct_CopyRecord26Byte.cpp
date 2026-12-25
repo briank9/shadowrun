@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 15 values of a 51-byte record from the given record to the object and returns the object; used by Havok::RigidBodyGlue::ResizeContacts and Havok::RigidBodyGlue::RigidBodyGlue.
 struct Record {
     unsigned short id;
     float x, y;

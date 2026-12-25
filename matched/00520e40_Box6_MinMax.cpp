@@ -1,4 +1,5 @@
 // STATUS: MATCH (190/190 bytes, VS2005)
+// DOES: [Math] Sets a box to the smallest box that contains two other boxes.
 // FUNCTION: 0x00520e40
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Box6 {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the four data sets for blending animations and gets the memory for the channels of each of them.
 struct Channel { void Init(int a, int b, int c, int d, int e); };
 Channel* Channel_Create(int n);
 struct ChannelSet {

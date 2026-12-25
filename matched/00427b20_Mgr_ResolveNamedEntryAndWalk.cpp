@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds a control of the screen by its name, first directly, then in all children; does nothing when it is already known.
 int __stdcall Find(int, int, int*);
 struct Mgr {
     int pad;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Mixer::~Mixer
+// DOES: [Audio] Destroys the sound mixer, lets go of all objects in its two lists and clears the global pointer to it.
 namespace DirectX {
 struct Channel {
     int pad[4];

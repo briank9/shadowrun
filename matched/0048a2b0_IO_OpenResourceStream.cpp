@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the name of a resource that is given by its key.
 namespace IO {
 struct Key { unsigned lo, hi; };
 struct Resource {

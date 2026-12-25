@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Shows the text 0x71 of the program resources in a message box and ends the program at once.
 extern "C" {
     __declspec(dllimport) void* __stdcall GetModuleHandleA(const char*);
     __declspec(dllimport) int __stdcall LoadStringW(void*, unsigned, wchar_t*, int);

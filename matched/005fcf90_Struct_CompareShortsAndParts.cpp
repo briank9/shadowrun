@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether two blocks of the AI map are equal in all numbers and both parts.
 struct FirstPart {
   char data[0x20];
   bool operator==(const FirstPart& other) const;

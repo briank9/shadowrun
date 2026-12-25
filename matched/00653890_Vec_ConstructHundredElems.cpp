@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a list of 100 free entries with pointers to them.
 struct Elem {
     int d[0x18];
     Elem();

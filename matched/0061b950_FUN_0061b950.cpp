@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Subtracts a vector times a factor from this one (four values).
 // FUNCTION: 0061b950
 struct Vec4_0061b950 {
     float x, y, z, w;

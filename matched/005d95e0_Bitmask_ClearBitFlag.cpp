@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Removes everything that a block of the AI map holds under a given bit number (0 to 15).
 struct State {
     void Set(int bit, unsigned value);
     void Reset(int bit);

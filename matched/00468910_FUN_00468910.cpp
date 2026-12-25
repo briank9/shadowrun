@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x4_ToText_00468910
+// DOES: [Core] Writes a matrix of sixteen floats as text, separated by blanks.
 // FUNCTION: 0x00468910
 struct CBuf {
     char* data;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 36-byte entries to another place with a function for each entry (copies 32 bytes from the given record to the object and returns the object).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Entry {
     int d[8];

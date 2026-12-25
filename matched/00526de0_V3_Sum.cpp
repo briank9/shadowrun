@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a vector to the sum of two vectors.
 struct V3 {
     float x, y, z;
     V3* Sum(const V3* a, const V3* b);

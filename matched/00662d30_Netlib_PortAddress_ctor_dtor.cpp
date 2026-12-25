@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty table with 32 addresses and 512 numbers.
 #include <string.h>
 struct Address {
     virtual void Process();

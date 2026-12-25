@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Notes the address of a machine: its name and three numbers.
 struct Table { void CopyEntry(void* src, void* dst); };
 extern Table g_table;
 struct Src { char pad[0x44]; int a; int b; int c; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::IndexedPrimitive::DrawStep
+// DOES: [Rendering] Draws the object with its own index and vertex data.
 struct Node; struct Rec;
 namespace Elemental {
 struct IndexedPrimitive {

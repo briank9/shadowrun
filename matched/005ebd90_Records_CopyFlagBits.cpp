@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 8-byte entries, first to last, to another place and returns the end of the copy.
 #include <new>
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

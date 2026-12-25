@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CToast::DeletingDestructor
+// DOES: [Menus] Destructor of the message box at the edge of the screen: clears the global pointer to it, gives up its text and frees the object if asked.
 struct CToast {
     const void* vtable;
     char pad[0x58];

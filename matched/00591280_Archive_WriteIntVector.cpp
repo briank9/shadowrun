@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a list of 4-byte values to a stream: first the count, then every value.
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void reserve(int);

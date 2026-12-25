@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the start and the end of a ray in a list of rays with 64 bytes each.
 struct V4 {
   float x, y, z, w;
   V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

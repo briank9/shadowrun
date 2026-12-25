@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Advanced video settings: shows the help text when one of the four controls has the focus, else leaves the message to the base class.
 extern int __stdcall Active(int);
 struct Settings {
     char pad[0x54];

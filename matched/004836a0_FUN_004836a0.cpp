@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets memory of the given size from the heap of the file system, and raises an out of memory error when there is none.
 // FLAGS: /O2 /Gy /EHsc /MD
 // FUNCTION: 0x004836a0
 #include <new>

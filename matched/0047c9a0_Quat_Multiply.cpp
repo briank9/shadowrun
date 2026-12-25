@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies two rotations (quaternions): the second one times the first one.
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
     Quat() {}

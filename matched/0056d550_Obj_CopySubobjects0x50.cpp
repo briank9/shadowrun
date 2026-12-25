@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the settings for brightness and color from up to three sources: a blend of the first two, then a blend with the third one.
 struct Source;
 struct Obj {
     char pad[0x154];

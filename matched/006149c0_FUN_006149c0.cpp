@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::SkeletonGlue::Create
+// DOES: [Physics] Creates a physics skeleton (0x40 bytes) in the given memory pool.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 006149c0
 inline void* operator new(unsigned, void* p) throw() { return p; }

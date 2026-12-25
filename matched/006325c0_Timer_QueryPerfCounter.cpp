@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the time since a start point in milliseconds, measured with the exact clock of the computer.
 #include <windows.h>
 extern LARGE_INTEGER start;
 

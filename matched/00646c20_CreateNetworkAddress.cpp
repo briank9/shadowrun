@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the change that adds a machine to the session: its name, a text, its network address and an index.
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::BSPTree::DeletingDestructor
+// DOES: [Physics] Destructor of a tree that divides a level by planes: frees both lists and the object if asked.
 // Adept::BSPTree::vf00: scalar deleting destructor: own vptr, free the buffers at +0x48/+0x40, out-of-line base
 // dtor, game-heap delete.
 extern void* g_heap;                                   // DAT_011e86d8

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up the global table of handles: all places are chained as free.
 extern volatile __int64 entries[4092];
 extern volatile int head, tail;
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies 48 bytes from the given record to the object (offset 0x120); virtual function 27 of Elemental::FramePrimitive and 1 more class.
 // Adept::SectorMap::vf16: set the 3x4 float transform at +0x120 (member-wise copy).
 struct Mat3x4 {
   float m[12];

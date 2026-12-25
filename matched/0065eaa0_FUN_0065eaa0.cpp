@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns whether a text comes before another one in the alphabet.
 // FLAGS: /O2 /Gy
 #include <string.h>
 #pragma intrinsic(strcmp)

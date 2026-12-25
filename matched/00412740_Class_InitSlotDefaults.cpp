@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the 32-bit value at offset 0 of the object to 6, sets the 32-bit values at 32 places from offset 0x34eec to 0x34f68 of the object to 4 and returns the object.
 struct ClassObj {
     int header;
     char pad_4[0x34eec - 4];

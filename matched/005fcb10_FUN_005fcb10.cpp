@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a block of the AI map to a binary file.
 
 struct Piece {
     void Step(int a);

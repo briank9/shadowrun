@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies 72 bytes from the given record to the object and returns the object; used by Array80_ResizeKeep.
 // FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 0053acb0 ??4S72@@QAEAAU0@ABU0@@Z
 struct P { __int64 v[6]; };

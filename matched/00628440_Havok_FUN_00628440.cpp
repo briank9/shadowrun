@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Adds a vector times a factor to another one and stores the result (four values).
 struct V4 {
     float x, y, z, w;
     void MulAdd(const V4* p, const V4* q, float s);

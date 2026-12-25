@@ -1,4 +1,5 @@
 // STATUS: MATCH (32-loop unrolled x4 by cl; Link array starts at +0x204, flag at Link+4)
+// DOES: [Network] Copies the indices of 32 machines from a voice message and clears their names.
 struct B { int v; };
 struct A { int p[0x11]; };
 struct E : A, B {};

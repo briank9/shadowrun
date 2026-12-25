@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Controller settings: shows the help text when one of its controls has the focus, else leaves the message to the base class.
 extern int __stdcall Active(int);
 struct ControlXbox {
     char pad[0x54];

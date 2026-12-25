@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how important an opponent is by the squared distance at offset 0x20c: 500 up to 10 units away, then 400, 300, 200 and 100, and only 50 beyond 100 units.
 namespace gaia {
 struct Threat {
     char pad[0x20c];

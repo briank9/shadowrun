@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x4_TransformPoint
+// DOES: [Math] Multiplies a point (with 1 as fourth value) by a 4x4 matrix.
 // FUNCTION: 0x0053dea0
 struct Vec3 { float x, y, z; };
 struct Vec4 { float x, y, z, w; };

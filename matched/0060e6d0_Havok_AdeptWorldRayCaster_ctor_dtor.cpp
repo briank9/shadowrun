@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Casts a ray through the physics world and tells the ray object that it is done.
 struct RayQuery { virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0c(); virtual int vf10(); int m_04[3]; int m_10[1]; };
 struct WorldInner { int pad0[0x54 / 4]; void* m_54; int pad58[0x14 / 4]; void* m_6c; };
 struct RayCasterBase { int pad4[0x3c / 4]; int m_40; int m_44; RayCasterBase() : m_40(0), m_44(0) {} virtual ~RayCasterBase() {} virtual float addBroadPhaseHandle(const void* handle, int castIndex) = 0; };

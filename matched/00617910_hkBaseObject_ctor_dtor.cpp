@@ -1,4 +1,5 @@
 // STATUS: MATCH (free __fastcall with static_cast<B4*..B0*> emits exact null-checked vptr resets, 84/84B)
+// DOES: [Physics] Destroys the base part of a collision filter: sets the five vtables back.
 // FLAGS: /O2 /Gy /EHsc /MD
 struct B0 { int v0; int x0; };
 struct B1 { int v1; };

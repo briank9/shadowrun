@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes the eleven floats of a transform as text, separated by blanks.
 struct WBuf {
     wchar_t* data;
     void Reserve(int n);

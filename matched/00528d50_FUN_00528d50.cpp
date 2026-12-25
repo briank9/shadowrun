@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::IKSite::Create
+// DOES: [Animation] Creates a place that a limb is pulled to (0x70 bytes) in the given memory pool, with weight 0.
 extern void* g_ptr_127940c;
 void* __cdecl Alloc_46dc70(unsigned int size, unsigned int arg);
 extern char g_vt_f22174[];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Raises the level of a feeling if the new one is higher, and notes who caused it now and who caused it first.
 struct Source { char pad[0x16c]; unsigned short tag; };
 struct Tracker {
     char pad[0x10];

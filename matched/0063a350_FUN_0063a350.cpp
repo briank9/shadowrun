@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty record of a session with two key pairs.
 // FLAGS: /O2 /Gy
 // FUNCTION: 0063a350
 struct EvB { virtual void v0(); bool set; EvB() : set(false) {} };

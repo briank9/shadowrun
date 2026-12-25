@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether two sets of marks differ in one of their lowest four bits.
 struct Flags {
   unsigned bits;
   bool operator==(const Flags& rhs) const {

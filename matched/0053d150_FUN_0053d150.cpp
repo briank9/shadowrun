@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Box_AddPoint
+// DOES: [Math] Widens a box (two corners) so that it contains the given point.
 struct Vec3 {
     float x, y, z;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::RecordCommand::RecordCommand
+// DOES: [Files] Creates the command that reads part of a file and writes a record of it with a second time or number.
 extern long g_count;
 __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 struct Command {

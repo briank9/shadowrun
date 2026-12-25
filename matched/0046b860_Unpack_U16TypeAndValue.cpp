@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Splits a packed 16-bit value: with the top bit set it is kind 4 with 15 bits, else a kind from 0 to 3 with a value of 13 bits.
 
 struct U16Packed {
     unsigned short v;

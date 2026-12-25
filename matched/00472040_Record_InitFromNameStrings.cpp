@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates a log channel: copies its short name (31 characters) and its full name (63 characters) and sets level 3.
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char*, unsigned, const char*, unsigned);
 struct Record {
     int a, b;

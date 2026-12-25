@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Turns the state of a round into the number that the network messages use.
 // FUNCTION: 0051d840
 int __stdcall Lookup_MapEnumToCode(int value) {
     switch (value) {

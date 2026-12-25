@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Inverts a matrix that only turns and shifts: swaps rows and columns of the rotation and turns the shift back.
 // FUNCTION: 004cdf60
 float* Mat34_InvertRigid(float* d, const float* s)
 {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the distance between two points; a height upwards counts 1.5 times and a height downwards half.
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)

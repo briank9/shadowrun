@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ConfigFile::ConfigFile_FromFile
+// DOES: [Data] Creates a settings file object and reads its contents from a file.
 struct Entry {
     int value;
     Entry() : value(0) {}

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Stores the state from which a transition starts and its number; -1 when there is none.
 // FLAGS: /Od /Gy
 
 struct LinkedNodeObj {

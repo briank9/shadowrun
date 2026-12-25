@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets memory for n entries of 64 bytes, and raises an out of memory error when there is none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Game STL allocator<T>::allocate(n) for a 64-byte T: Mem_AllocWithTlsHeap + throw bad_alloc.
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: RequestQueue_IsEmptyLocked
+// DOES: [Files] Returns, under a lock, whether the request queue is empty.
 struct CriticalSection { int state[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

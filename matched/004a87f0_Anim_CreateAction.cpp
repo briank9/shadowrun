@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates an animation action (0xb0 bytes).
 // /Od module built with /Ob1: the inline (throwing) class operator new is not expanded, but the failed inline attempt leaves 4 dead temps in the frame.
 // FLAGS: /Od /Ob1 /EHsc
 #include <new>

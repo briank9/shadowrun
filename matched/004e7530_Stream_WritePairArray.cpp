@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a list of pairs of values (8 bytes) to a stream: first the count, then every value.
 struct Stream {
     virtual void vf0();
     virtual void vf1();

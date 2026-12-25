@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sorts the player records of both teams for the scoreboard.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

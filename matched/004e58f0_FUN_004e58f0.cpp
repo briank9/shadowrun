@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%, 169/169 bytes)
+// NAME: Vec3_SetNormalized
+// DOES: [Math] Sets a vector to another vector scaled to length 1.
 // FUNCTION: 0x004e58f0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Teams] Returns whether two teams differ as enemies: 0xfc is the enemy of all, 0xfd and 0xfe are the enemy of nobody.
 struct Code {
     int value;
     bool operator!=(const Code& other) const;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Bot match screen: the first button leaves the screen, the second one opens the choice of the bot level; the rest goes to the base class.
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Shell_LoadAndTransition(int a, Tag b, bool flag);
 extern char g_flag;

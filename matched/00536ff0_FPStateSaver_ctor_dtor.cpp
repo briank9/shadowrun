@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds a technique of an effect; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     int state;
     bool saved, enabled, restored;

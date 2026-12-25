@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Quat_MultiplyReversed
+// DOES: [Math] Multiplies two rotations (quaternions): the second one times the first one.
 // Quaternion product out = a * b (computed in double).
 struct Quat { float x, y, z, w; };
 

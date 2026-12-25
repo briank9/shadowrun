@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets up the empty data of a room: position zero, empty lists, and six factors of 1.
 // Obj_ResetTransformDefaults: constructor - zeroes the int block, position from a static zero vector,
 // six floats set to the constant 1.0.
 extern const float g_one;

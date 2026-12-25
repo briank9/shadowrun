@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns how strong a light is at a distance: 1 up to the inner radius, 0 from the outer radius on, with a square curve between them.
 // FUNCTION: 0x00548b40
 struct Obj_00548b40 {
     int pad[2];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the start and end of the part of an animation that is played (0 to 1); an end of -1 means 1, and the end is never before the start.
 struct AnimTimeHolder {
     char pad_0[0x88];
     float m_start;

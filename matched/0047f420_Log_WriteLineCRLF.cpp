@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a line of text and a line end into the log file; does nothing without a log file.
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);
 struct File { void Write(const char*, unsigned); };
 struct String { const char* data; const char* Data() const { return data; } };

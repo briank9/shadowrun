@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::DyconetTimeSyncResponseMessage::Serialize
+// DOES: [Network] Reads or writes the answer with the shared time: the common part and three times at offsets 0x68, 0x78 and 0x80.
 struct T1 { int a, b, c, d; };
 struct T2 { int a, b; };
 struct Stream { int x; int mode; void Read(T1* v); void Write(T1* v); void Read(T2* v); void Write(T2* v); };

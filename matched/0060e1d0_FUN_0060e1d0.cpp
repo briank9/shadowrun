@@ -1,5 +1,6 @@
 // FUNCTION: 0x0060e1d0
 // STATUS: MATCH (100.0%)
+// DOES: [Math] Adds a vector of four values to this one.
 struct Vec4 {
     float x, y, z, w;
     void Add(const Vec4* o);

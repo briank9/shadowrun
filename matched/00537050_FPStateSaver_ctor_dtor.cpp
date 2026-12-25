@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Effect_FindNextValidTechnique
+// DOES: [Rendering] Returns the next usable technique of an effect; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     virtual ~FPStateSaver() {}
     unsigned state;

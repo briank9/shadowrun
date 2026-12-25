@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRSmartlinkHUD::CSRSmartlinkHUD
+// DOES: [HUD] Creates an object of the class CSRSmartlinkHUD: runs the constructor of CSRInGameScene and sets the start values of its 9 fields; used by CSRSmartlinkHUD::CreateInstance.
 struct HUD {
     HUD();
     virtual void vf00();

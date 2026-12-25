@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns 1 when a point lies on the positive side of a plane, else 0.
 struct V4f { float x, y, z, w; };
 extern float g_f1b18c;
 struct Plane4 {

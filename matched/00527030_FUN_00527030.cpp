@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Gives out the six floats from offset 0x44 of the 96-byte record with the given number in the table at offset 0x220.
 struct Elem96 { char pad0[0x44]; float f0, f1, f2, f3, f4, f5; int tail; };
 struct Owner {
   char pad0[0x220];

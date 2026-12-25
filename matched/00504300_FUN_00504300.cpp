@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the floats at 9 places from offset 4 to 0x2c of the object to zero and sets the floats at offsets 0, 0x14 and 0x28 of the object to 1.
 extern const float g_k5;
 struct Zs {
     float m[12];

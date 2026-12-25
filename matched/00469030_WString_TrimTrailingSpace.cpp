@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Removes blanks and tabs at the end of a wide text; a text with other users is copied first.
 extern "C" __declspec(dllimport) size_t __cdecl wcsnlen(const wchar_t*, size_t);
 
 struct WString {

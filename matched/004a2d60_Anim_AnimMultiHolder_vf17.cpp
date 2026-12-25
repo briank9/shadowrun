@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes the call with its four arguments to the same virtual function (23) of all animations of the set.
 // Anim::AnimMultiHolder::vf17: forward the four arguments to slot 23 of each holder's inner object.
 struct Inner {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();

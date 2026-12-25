@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Finds the number of a value of the round by its name: phase_time_left 0, phase_time 1, game_time 2, round_time 3; else asks the base class.
 char Ustr_Compare(const void* a, const wchar_t* b);
 namespace Adept {
 struct GameType { int vf3E(const void* name, int* out); };

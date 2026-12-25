@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether a 64-bit key comes before another one.
 struct Key {
     __int64 first;
     __int64 second;

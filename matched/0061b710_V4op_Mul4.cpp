@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies two vectors value by value (four values).
 // FUNCTION: 0061b710
 struct V4op {
     float v[4];

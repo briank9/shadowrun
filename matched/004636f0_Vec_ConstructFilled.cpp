@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates a growable list with n copies of a 4-byte value.
 // Vec_ConstructFilled: VS2005 std::vector<E>::_Construct_n(count, val) from the real <vector>
 // (_Buy, then _Ufill inside try/catch(...){ _Tidy(); throw; }); std::allocator (out-of-line _Allocate).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD

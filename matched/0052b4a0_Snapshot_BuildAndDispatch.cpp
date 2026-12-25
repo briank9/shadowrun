@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Places a joint: takes over a matrix, turns it so that one axis points along the given direction, and hands it to the joint.
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3(const V3& o) : x(o.x), y(o.y), z(o.z) {} V3& operator=(const V3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct __declspec(align(16)) Frame { float m[12]; Frame() {} V3 GetPos() const { return V3(m[9], m[10], m[11]); } void SetPos(const V3& p) { m[9]=p.x; m[10]=p.y; m[11]=p.z; } Frame(const Frame& o) { m[0]=o.m[0]; m[1]=o.m[1]; m[2]=o.m[2]; m[3]=o.m[3]; m[4]=o.m[4]; m[5]=o.m[5]; m[6]=o.m[6]; m[7]=o.m[7]; m[8]=o.m[8]; SetPos(o.GetPos()); } void BuildOrthonormalFrame(const void* axis, int a, int b, int c); };
 struct Snapshot {

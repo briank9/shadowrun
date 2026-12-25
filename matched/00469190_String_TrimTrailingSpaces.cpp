@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Removes blanks and tabs at the end of a text (one byte per character); a text with other users is copied first.
 
 extern "C" __declspec(dllimport) size_t strnlen(const char* s, size_t maxlen);
 void __stdcall Str_Unshare(char* s);

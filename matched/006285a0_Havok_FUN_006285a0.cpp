@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the standard values for creating a character in the physics world, such as y as the upward axis and 90 degrees as the steepest slope.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Vec4 { float x, y, z, w; Vec4() {} __forceinline Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
  __forceinline void set(float a, float b, float c, float d = 0.0f) { x = a; y = b; z = c; w = d; } };

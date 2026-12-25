@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Keyboard and mouse settings: stores the new state of one of five check boxes; the rest goes to the base class.
 struct Screen {
     char pad0[0x180];
     unsigned id180; unsigned id184; unsigned id188; unsigned id18c;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Stores the area of a player on the divided screen, for the given number of players and the given place.
 struct Entry {
     unsigned a, b, c, d;
     char reserved[64];

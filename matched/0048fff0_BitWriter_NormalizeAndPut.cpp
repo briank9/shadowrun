@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a float between two limits, packed into the given number of bits.
 unsigned Float_NormalizeToBits(float v, float lo, float hi, int bits);
 
 struct BitWriter {

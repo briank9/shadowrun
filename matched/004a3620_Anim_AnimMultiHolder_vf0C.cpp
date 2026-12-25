@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Prepares all animations of a random set with the three given values and picks the first one to play.
 struct Inner {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

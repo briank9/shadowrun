@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Tells a menu list how many maps there are; 0 when the data is not ready.
 // List count callback for the same data as Menu_ResolveItemData (00439010).
 struct MenuData {
   char pad_0[0x214];

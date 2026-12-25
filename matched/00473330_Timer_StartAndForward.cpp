@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Notes the present time as start time and starts the thread.
 __int64 w_QueryPerformanceCounter();
 double Math_ScaleInt64ToFloat(const __int64& ticks);
 

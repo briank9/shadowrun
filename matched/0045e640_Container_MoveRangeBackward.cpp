@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 24-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy; used by CreditsSections_MoveBackward.
 struct D { int x[4]; void Assign(const D* o); };
 struct R { int a, b; D d; };
 // FUNCTION: 0045e640

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 8-byte entries in empty memory as copies of one value.
 #include <new>
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

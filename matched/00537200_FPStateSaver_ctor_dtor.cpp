@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Effect_BeginPass
+// DOES: [Rendering] Begins a pass of an effect and notes the effect as the active one; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     virtual ~FPStateSaver() {}
     unsigned state;

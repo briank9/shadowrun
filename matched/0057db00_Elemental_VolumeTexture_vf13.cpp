@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::VolumeTexture::GetMemorySize
+// DOES: [Rendering] Returns the memory that a volume texture needs, and a seventh more when it has smaller versions.
 extern int Texture_FourCCToBlockSize(int fourcc);
 
 namespace Elemental {

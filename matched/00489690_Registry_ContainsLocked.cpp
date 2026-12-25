@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Returns, under a lock, whether a resource with the given key exists in a package.
 struct CriticalSection {};
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

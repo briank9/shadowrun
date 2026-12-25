@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::CameraState::Create
+// DOES: [Rendering] Creates the drawing states of a camera with the default values in the given memory pool.
 inline void* operator new(unsigned, void* p) { return p; }
 struct Base {
   int d[0xf];

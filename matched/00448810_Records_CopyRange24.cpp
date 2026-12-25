@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 24-byte entries, first to last, to another place and returns the end of the copy.
 struct Rec {
   int a, b, c, d, e;
   char f;

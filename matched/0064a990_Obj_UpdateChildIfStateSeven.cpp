@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Passes two numbers of a keep-alive message on to the record of the machine that sent it, if the connection is up (state 7).
 struct Child { void Set(int, int); };
 struct Map { bool Contains(int*); Child* Find(int*); };
 struct Data { int pad[2]; Map* map; };

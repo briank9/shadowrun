@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes the eleven floats of a transform as text, separated by blanks.
 // FUNCTION: 0x00468b70
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
 

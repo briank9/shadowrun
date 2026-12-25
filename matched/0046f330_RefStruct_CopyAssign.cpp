@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a record of ten values; the text at offset 0x20 gets one more user.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 struct String {

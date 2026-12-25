@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty ring of 1024 entries.
 struct Table {
     int f0;
     int f4;

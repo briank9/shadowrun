@@ -1,4 +1,6 @@
 // STATUS: MATCH (twin of 00453c00 with the string at +0x8 instead of +0x128)
+// NAME: ServerList_NameGreater
+// DOES: [Menus] Order of the server list by name, Z to A; servers that answer always come before those that do not.
 // FLAGS: /O2 /Gy
 #include <wchar.h>
 #pragma intrinsic(wcscmp)

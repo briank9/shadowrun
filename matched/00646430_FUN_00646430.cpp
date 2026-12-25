@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the 64-bit number at offset 0x48 into a message, with one bit in front that tells whether it is unset.
 struct I64 { unsigned lo; unsigned hi; };
 struct Q {
   void __thiscall Test(bool* ok);

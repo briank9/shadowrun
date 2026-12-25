@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Advanced controller settings: shows the help text when one of its two controls has the focus, else leaves the message to the base class.
 extern int __stdcall IsActive(void*);
 struct CSettings_Control_Xbox_Advanced {
     char reserved[0x5c];

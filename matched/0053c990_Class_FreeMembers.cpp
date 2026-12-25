@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destructor of a list with two buffers; frees the object if asked.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 struct T {

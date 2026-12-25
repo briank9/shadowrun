@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the material notes of a shape and of all shapes inside it.
 // FUNCTION: 0062e280
 // FLAGS: /O2 /Gy
 struct Node; struct ChildEntry { Node* m_node; char m_pad[0xc]; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether two floats differ by at most the given tolerance.
 #include <math.h>
 #pragma intrinsic(fabs)
 

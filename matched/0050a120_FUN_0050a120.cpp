@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Copies 16 bytes from the given record to the object, copies 16 bytes from the second argument to the object (offset 0x10), copies 12 bytes from the third argument to the object (offset 0x20) and returns the object.
 struct Cpy {
     float a[4];
     float b[4];

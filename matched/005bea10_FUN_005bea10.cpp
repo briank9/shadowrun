@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores the given values at offsets 4, 0xc and 8 of the object, sets the vtable of the object, copies 28 bytes from the fourth argument to the object (offset 0x10) and returns the object.
 struct B24 { __int64 a, b, c; };
 struct Src4 { B24 body; int e24; };
 struct Obj3 {

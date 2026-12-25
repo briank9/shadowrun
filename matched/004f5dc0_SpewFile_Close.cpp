@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Closes the file for debug messages: writes the time as last line, closes the file and marks it as closed.
 struct SystemTime {
     unsigned short year, month, weekday, day, hour, minute, second, milliseconds;
 };

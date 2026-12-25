@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Goes on calculating a CRC-32 checksum over a block of bytes.
 extern unsigned int g_crcTable[256];
 // FUNCTION: 00487af0
 unsigned int Crc32_Update(const unsigned char* buf, unsigned int n, unsigned int* crc) {

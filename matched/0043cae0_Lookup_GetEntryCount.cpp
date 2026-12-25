@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Tells a menu list how many maps belong to the game type of the request; 0 when the data is not ready.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FILLER: no-code knob: J_(x) is x ? x : x, it stops the value being folded into its use
 struct Entry { int pad; int *begin, *end; };

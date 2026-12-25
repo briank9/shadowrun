@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies a cell key with its lowest four mark bits; the other bits of the target stay unchanged.
 struct Rec {
   int value;
   unsigned a : 1;

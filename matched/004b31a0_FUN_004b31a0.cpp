@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates an object of the class Anim::AnimTimeHolder: runs the constructor of Anim::AnimHolder and sets the start values at offsets 0x84, 0x88, 0x80 and 0x8c.
 // FLAGS: /O2 /Gy /arch:SSE2
 // NAME: FUN_004b31a0
 // FUNCTION: 004b31a0

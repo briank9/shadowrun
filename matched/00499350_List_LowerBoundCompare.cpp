@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the first entry of a sorted linked list that does not come before the given value, by binary search with a comparison function.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

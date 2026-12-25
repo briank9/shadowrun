@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Turns an angle into a side: 1 for up to 45 degrees from straight ahead, else 0.
 struct Direction {
     volatile int value;
     int quantize(const float&);

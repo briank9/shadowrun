@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether one of the 16 cells of a block belongs to a zone; also accepts cells marked as open if the flags allow it.
 struct Table {
     unsigned reserved[2];
     unsigned short slots[16];

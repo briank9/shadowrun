@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Takes the smaller value of two vectors for each of the four values.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct V4 {
   float x, y, z, w;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the two arrays of four counted entries at offsets 0xa4 and 0xc4 of a control settings screen.
 struct Entry {
     int data[2];
     ~Entry();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::CubeTexture::GetMemorySize
+// DOES: [Rendering] Returns the memory that a cube texture needs: six sides, and a third more when it has smaller versions.
 extern int Texture_FourCCToBlockSize(int fourcc);
 
 namespace Elemental {

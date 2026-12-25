@@ -1,6 +1,7 @@
 // FUNCTION: 0x00504270
 // NAME: Mat3x4_CopyFrom
 // STATUS: MATCH
+// DOES: [Physics] Copies 48 bytes from the given record to the object.
 // FLAGS: /O2 /Gy
 struct Mat3x4 {
     float m[12];

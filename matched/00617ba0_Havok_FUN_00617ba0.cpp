@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates a collision filter of kind 0.
 // FUNCTION: 00617ba0
 struct hkBaseObject { virtual ~hkBaseObject(); };
 struct __declspec(novtable) hkRef : hkBaseObject { unsigned short m_memSize; short m_ref; hkRef() : m_ref(1) {} };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::WSoundInstance::Create
+// DOES: [Audio] Creates the record of a sound that is playing, with no event yet.
 namespace Adept {
 struct Allocator;
 extern int g_type;

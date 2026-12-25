@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the next bit of a message without moving on; sets the error mark if there is none left.
 // BitStream::ReadBool(bool* out) (thiscall, ret 4): sets the overrun flag at +0x31 when fewer than one bit is left
 // (end - pos < 1, unsigned); otherwise reads one bit at pos, stores it as a bool and advances pos.
 struct BitStream {

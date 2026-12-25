@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x3_InverseTransformPoint
+// DOES: [Math] Moves a point back from the space of a matrix that turns and shifts into the space of its object.
 // Inverse-transform a point by a 3x3 rotation + translation (computed in double).
 // The loop form with named refs (t and *p outside the loop, row ref inside) decides the mulsd roles.
 struct Vec3 { float x, y, z; };

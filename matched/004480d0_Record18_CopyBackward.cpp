@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns dst; loop test written first != last)
+// DOES: [Containers] Copies a range of 24-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy; used by Record24_CopyBackward.
 
 // FUNCTION: 004480d0
 int* __cdecl Record18_CopyBackward(int first, int last, int* dst)

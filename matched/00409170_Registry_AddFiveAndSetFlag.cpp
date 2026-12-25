@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Registers a font for the menus from five values, and notes at offset 0x34 that it worked; returns the error code on failure.
 struct Record {
     int a, b, c;
     float size;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the internet address of a machine into a message.
 struct Obj {
   void A(char* p);   // 0x65cc60
   void B(char* p);   // 0x63ae60

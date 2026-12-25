@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a vector of four floats to the difference of two vectors.
 // FUNCTION: 005041b0
 struct V4op {
     float v[4];

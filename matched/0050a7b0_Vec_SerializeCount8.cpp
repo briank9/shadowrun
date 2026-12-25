@@ -1,5 +1,6 @@
 // FUNCTION: 0x0050a7b0
 // STATUS: MATCH (100.0%)
+// DOES: [Files] Writes a list of 8-byte entries to a stream: first the count, then every entry.
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void Reserve(int bytes);

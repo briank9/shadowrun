@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a record with three values, a copy of the given data and a mark; the last byte starts as zero.
 struct Sub { int d[2]; void Init(const int* p); };
 struct Obj {
   int a0, a1, a2;                        // +0x00 .. +0x08

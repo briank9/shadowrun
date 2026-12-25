@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Takes the first free of the 64 places of a block of hidden numbers and returns its number times 4.
 struct Slots {
     __int64 used;
     int allocate();

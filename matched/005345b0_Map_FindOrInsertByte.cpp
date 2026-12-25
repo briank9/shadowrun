@@ -1,4 +1,5 @@
 // STATUS: MATCH (std::map<unsigned char,V20>::operator[], _SECURE_SCL 0)
+// DOES: [Rendering] Returns the entry with the given one-byte key of a sorted tree and creates an empty one if there is none.
 #define _SECURE_SCL 0
 #include <map>
 

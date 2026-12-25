@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears a global record with two keys: two bytes and 8 bytes, two bytes and 16 bytes.
 struct Bytes8 { unsigned char data[8]; };
 struct Bytes16 { unsigned char data[16]; };
 struct Keys {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ServerList_Flag10Less
+// DOES: [Menus] Order of the server list by bit 0x10 of the flags, clear before set; servers that answer always come before those that do not.
 // sibling sort predicate of 00453c00: bool locals for bit 6, int return, single || / && expression
 // FLAGS: /O2 /Gy
 struct SObj {

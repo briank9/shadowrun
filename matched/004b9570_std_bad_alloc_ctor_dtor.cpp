@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the memory pool for animation objects, with blocks of 32 bytes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* __stdcall Allocate(unsigned, void*);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the material number of a shape (0xffff means none) for one of its parts, or for all parts when the number is -1 or -2.
 // FILLER: the if/else with two _ReadWriteBarrier() emits no code; it uses the bit mask before the store, so both branches keep one shared shift
 // FUNCTION: 00519860
 // FLAGS: /O2 /Gy

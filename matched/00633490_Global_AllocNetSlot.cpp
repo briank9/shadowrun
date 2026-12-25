@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the root of the log channels with empty names and switches it off.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 15 values of a 68-byte record from the given record to the object and returns the object.
 struct State {
     float a, b, c, d, e;
     int value;

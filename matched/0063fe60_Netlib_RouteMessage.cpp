@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::TransferAuthorityRequestMessage::Serialize
+// DOES: [Network] Reads or writes the request for the control over shared data: the common part and the two values at offsets 0x10 and 0x14.
 struct T { int d; };
 struct Stream { int x; int mode; void Read(T* v); void Write(T* v); void Read(T* v, int n); void Write(T* v, int n); };
 inline void Ser(Stream* s, T* v) { if (s->mode == 2) s->Read(v); else s->Write(v); }

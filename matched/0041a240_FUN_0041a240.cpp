@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the menu screen CPrivateLobby for a control handle and hands it out; returns 0, or the out of memory error code.
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_uiHeap;

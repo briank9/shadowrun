@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Bstr_FromText
+// DOES: [Text] Makes a Windows text (BSTR) from a text with one byte per character.
 extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int flags, unsigned int bytes);
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int cp, unsigned int flags, const char* src, int srcLen, wchar_t* dst, int dstLen);
 extern "C" __declspec(dllimport) int __cdecl _getcwd(char* buf, int maxlen);

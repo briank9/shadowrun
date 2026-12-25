@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Inserts a read command into a list that is sorted, and adds a reference to the command.
 // FLAGS: /O2 /Gy
 // FUNCTION: 00499910
 struct Ref { int a; int rc; }; struct Node { Node* next; Node* prev; Ref* val; };

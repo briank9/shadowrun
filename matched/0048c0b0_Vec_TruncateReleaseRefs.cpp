@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Shortens a list of counted texts to the given length and gives up the removed texts.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void __stdcall Free(void*, unsigned);
 extern unsigned pool;

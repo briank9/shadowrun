@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Blends four pairs of rotations (quaternions) with one common weight.
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
     Quat& Slerp(const Quat& a, const Quat& b, float t);

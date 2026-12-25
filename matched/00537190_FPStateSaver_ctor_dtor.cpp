@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Effect_End
+// DOES: [Rendering] Ends the use of an effect and clears its global mark; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     virtual ~FPStateSaver() {}
     unsigned state;

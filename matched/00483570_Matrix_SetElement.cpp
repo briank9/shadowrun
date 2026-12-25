@@ -1,4 +1,5 @@
 // STATUS: MATCH (real VS2005 vector<Row>; Row = vector<int> with a reserve(0x80) ctor)
+// DOES: [Network] Stores a number in the global table of lists at the given list (from 1) and place; the table and the list grow if needed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

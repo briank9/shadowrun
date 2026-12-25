@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::DifficultyEntry::Save
+// DOES: [Bots] Saves an entry of the difficulty settings: the base part and, for old versions, both values and both marks.
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();

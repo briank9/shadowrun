@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the soldiers of a squad: a random number between the lowest and the highest one; only the first one can be special.
 int Random();
 struct Spawner {
     struct Table {

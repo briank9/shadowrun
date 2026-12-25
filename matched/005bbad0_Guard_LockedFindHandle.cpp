@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Finds an encounter by its name; returns null for an empty name.
 struct Name { bool IsBlank() const; };
 struct Registry { void Release(); void* Find(const Name*, bool); };
 extern Registry* g_registry;

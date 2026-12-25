@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::gaiaWorldModel::gaiaWorldModel
+// DOES: [Physics] Creates the physics model of the world and sets three pairs of values to their default.
 struct WorldModel {
     WorldModel(int);
     virtual void Init();

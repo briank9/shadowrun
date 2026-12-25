@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Changes the number of bytes in an array of the physics engine and fills new ones with a given value.
 struct hkArrayUtil { static void _reserve(void* array, int numElem, int sizeElem); };
 struct hkArrayC {
   char* m_data;

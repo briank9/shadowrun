@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Passes all vectors of a material with their numbers on to the values of a shader.
 // Havok/XUI-style loop: for each of count entries, call arg2->Process(arg1, (ushort)arr[i], base + 16*i) (thiscall, 3 args); returns true.
 struct Tgt55 {
     void Process(int a, unsigned short w, char* p);

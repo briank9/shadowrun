@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes the cover rating of an area as text: one line with four numbers, then its 16 entries.
 struct Output {
     int reserved[2];
     wchar_t** strings;

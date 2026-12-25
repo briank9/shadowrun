@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Cuts a file path (one byte per character) down to the part after the last backslash; a > in that part ends the text.
 extern "C" __declspec(dllimport) char* __cdecl strrchr(const char* s, int c);
 void __stdcall Str_Unshare(char* s);
 struct FileName {

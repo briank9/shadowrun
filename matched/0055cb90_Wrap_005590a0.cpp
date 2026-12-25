@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds an object to the list for drawing shadows, with the world and screen matrix from the shader values.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Lookup {
     int __thiscall get1(void* self);

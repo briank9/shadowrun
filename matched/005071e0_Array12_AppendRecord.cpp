@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL instantiation: std::vector<Rec12>::push_back; scored symbol on the FUNCTION line)
+// DOES: [Containers] Adds an entry of 12 bytes at the end of a growable list; moves the entries to new memory if needed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

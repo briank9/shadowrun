@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::WSoundInstance::~WSoundInstance
+// DOES: [Audio] Destroys the record of a sound that is playing, with its list of events.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 struct Base {

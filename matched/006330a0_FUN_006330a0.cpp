@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks LIVE whether there is an update for the game and keeps its download path; returns whether that worked.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" int __stdcall fn_bbb3bc(void* info);
 extern "C" void __cdecl fn_636b70(void* dst, const void* src, int n);

@@ -1,5 +1,7 @@
 // FUNCTION: 0x00615360
 // STATUS: MATCH
+// NAME: Havok::RigidBodyGlue::ScaleVelocity
+// DOES: [Physics] Scales the speed of a rigid body for each axis by a given vector and activates the body.
 // FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE2
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;

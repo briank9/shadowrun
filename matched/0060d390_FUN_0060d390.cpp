@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates a list with room for eight hits of a ray, all empty with the fraction 1.
 // FUNCTION: 0x0060d390
 struct Elem_0060d390 {
     char pad0[0x10];

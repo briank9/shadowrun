@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the distance of an object from a light; 0 for a light without falloff.
 struct Vec3 { float x, y, z; };
 struct Probe {
     char pad[0x40];

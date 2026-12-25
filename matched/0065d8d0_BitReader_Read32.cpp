@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the next 32 bits of a message without moving on; sets the error mark if there are too few bits left.
 struct Reader {
     int reserved[2];
     unsigned char* bytes;

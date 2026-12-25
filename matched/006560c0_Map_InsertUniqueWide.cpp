@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Adds the name of a friend to the end of the search list, unless the same name is already in it.
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };

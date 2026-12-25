@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the collision filter of the game (kind 2).
 // FUNCTION: 00617d50
 struct hkBaseObject { virtual ~hkBaseObject(); };
 struct __declspec(novtable) hkRef : hkBaseObject { unsigned short m_memSize; short m_ref; hkRef() : m_ref(1) {} };

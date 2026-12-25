@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates an animation mix with weights (0x88 bytes).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies a vector of four values with a factor and stores the result.
 struct V4 {
   float x, y, z, w;
   void Scale(float s, const V4* in);

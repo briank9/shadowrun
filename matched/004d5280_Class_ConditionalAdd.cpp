@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Transfers a number that is often empty: one bit tells whether it is 0x80000000, and only another value is transferred in full.
 struct Bitstream {
   void* vptr;
   int mode;

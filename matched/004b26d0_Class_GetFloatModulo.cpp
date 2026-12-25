@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the time of an animation within its loop: the remainder of the playing time (offset 0x2c) and the length (offset 0x3c); 0 before the first end.
 #include <math.h>
 struct C {
   char pad_0[0x2c];

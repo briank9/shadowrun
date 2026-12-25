@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes an object out of the table at offset 0x1c8 and tells it that it has no owner any more.
 struct Vo_005181b0 { void Fail(int z); };
 struct Own_005181b0 {
   char pad_0[0x1c8];

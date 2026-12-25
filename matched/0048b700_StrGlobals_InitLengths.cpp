@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Stores the main folder of the game as wide text and as text with one byte per character, with their lengths.
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);
 extern const wchar_t** g_wide;

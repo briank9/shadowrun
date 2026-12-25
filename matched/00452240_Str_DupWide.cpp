@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Makes a copy of a wide text on the game heap; the result is null for an empty text; returns an error code without memory.
 extern "C" __declspec(dllimport) int __stdcall lstrlenW(const wchar_t*);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned, const wchar_t*);
 

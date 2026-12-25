@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the path of the log folder: the main folder of the game with Logs added.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
 extern int g_heap;

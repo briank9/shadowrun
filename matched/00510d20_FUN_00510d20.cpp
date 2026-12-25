@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks virtual function 4 for a block of up to 256 bytes and writes it to a receiver.
 // FLAGS: /O2 /Gy /GS-
 struct Sink {
     void Write(const void* buf, int count);

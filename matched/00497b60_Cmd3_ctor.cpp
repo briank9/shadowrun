@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PreloadCommand::PreloadCommand
+// DOES: [Files] Creates the command that loads part of a file ahead of time.
 // FUNCTION: 00497b60
 extern long g_count;
 __declspec(dllimport) long __stdcall InterlockedIncrement(long*);

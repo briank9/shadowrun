@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Turns four packed 16-bit values into floats from -1 to 1.
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
 };

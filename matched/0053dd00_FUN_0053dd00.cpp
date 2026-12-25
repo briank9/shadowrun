@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x4_TransformVec4
+// DOES: [Math] Multiplies a vector of four floats by a 4x4 matrix.
 // Row vector times 4x4 matrix: out = v * M (computed in double).
 struct Vec4 { float x, y, z, w; };
 struct Mat44 { float m[4][4]; };

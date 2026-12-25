@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Writes a GUID as text of five hexadecimal numbers in braces.
 struct String;
 void Str_FormatAppend(String* out, const char* format, ...);
 struct Guid {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Begins a log entry and writes its text, when one of the outputs of the channel is on and the level of the entry is high enough.
 struct Info { char pad0[9]; char a; char b; char c; char pad1[0x60]; int limit; };
 struct Timer {
     Info* info;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Blends between two vectors of four values: the factor 0 gives the first and 1 the second.
 struct Vec4h {
     float x, y, z, w;
     void Lerp(const Vec4h* a, const Vec4h* b, float t);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns whether a counted wide text comes before another one in the order of the character codes.
 #include <wchar.h>
 #pragma intrinsic(wcscmp)
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes four floats as text, separated by blanks.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) int __cdecl swprintf_s(wchar_t* buf, unsigned int n, const wchar_t* fmt, ...);
 struct WString {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destructor of an 8-byte entry, or of an array of them, that needs no other work on the entry itself; frees the entry or array if asked.
 // FLAGS: /O2 /Gy /EHsc
 extern void* g_heap_404460;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns whether a counted text (one byte per character) differs from another text.
 #include <string.h>
 #pragma intrinsic(strcmp)
 

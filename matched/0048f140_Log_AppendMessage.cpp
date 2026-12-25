@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Puts a file name on the list of settings files that are being read; reports a circular reference when 99 are open.
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char*, unsigned, const char*, unsigned);
 struct Log {
     char pad[0x214];

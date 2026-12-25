@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the middle of a box: half of the sum of its two corners.
 extern const float g_mixScale;
 struct Mix6 {
     float m[6];

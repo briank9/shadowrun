@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Shows a message box with title and text from the resources of a module; additional text is added at the end if it fits.
 struct HINSTANCE__; typedef HINSTANCE__* HINSTANCE;
 struct HWND__; typedef HWND__* HWND;
 extern "C" __declspec(dllimport) int __stdcall LoadStringW(HINSTANCE, unsigned int, wchar_t*, int);

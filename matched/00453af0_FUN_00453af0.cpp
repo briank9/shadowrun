@@ -1,4 +1,6 @@
 // STATUS: MATCH (static inline int cmp_hi helper plus boolean || return matches sbb/neg and block order)
+// NAME: ServerList_PlayersLess
+// DOES: [Menus] Order of the server list by the two player numbers, lowest first; servers that answer always come before those that do not.
 struct Rec { char pad[0x140]; unsigned char lo; unsigned char hi; char pad2[2]; unsigned char flags; };
 
 static inline int cmp_hi(Rec* a, Rec* b) {

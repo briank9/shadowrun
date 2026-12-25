@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the prepared triangles of a patch of the surface; does nothing when there are none.
 extern int Table_GetIdAndFlag(int, int, int*);
 extern void Wrap_CallWithDefaults(void*, int, int, int, int, void*, int, int, int, int);
 namespace Elemental {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves a value up in a heap of 4-byte entries until its parent does not come before it, and stores it there.
 struct Iterator {
     int* ptr;
     Iterator operator+(int i) { Iterator it = {ptr + i}; return it; }

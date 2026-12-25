@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a copy of the network address of a machine.
 namespace Netlib {
 struct NameBase {
     virtual void vf00();

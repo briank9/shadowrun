@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Widens a box (lowest and highest corner at offset 0x6c) so that it contains the given point.
 struct Bounds {
     char pad_0[0x6c];
     float mn0, mn1, mn2, mx0, mx1, mx2;

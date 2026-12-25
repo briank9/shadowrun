@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty table with room for 25 lists of numbers.
 struct Vector {
     void* owner;
     int* first;

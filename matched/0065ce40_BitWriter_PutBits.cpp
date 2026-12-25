@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes up to eight bits into a byte array at the current place and moves the place on.
 typedef unsigned char byte;
 struct BitWriter {
     int pad[2];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Creates the command that reads a large range of a file.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_heap;

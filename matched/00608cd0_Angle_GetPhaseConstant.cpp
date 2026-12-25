@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the angle for a side: 60 degrees for 0, straight ahead for 1 and -60 degrees for 2.
 struct Value {
     float x;
     Value(float x) : x(x) {}

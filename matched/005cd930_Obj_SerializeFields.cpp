@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Writes a timer to a stream: five times of 8 bytes, a number and a mark.
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void v4(); virtual void v5();

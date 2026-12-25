@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Switches a script condition on or off: adds it to the watching list of its trigger or removes it, and empties its own list when switched on.
 // FUNCTION: 005b1920
 // FLAGS: /O2 /Gy
 struct Vec4 { float x, y, z, w; };

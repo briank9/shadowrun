@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Frees all entries of the list at offset 0x84 of an area and empties the list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

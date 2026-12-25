@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Calls virtual function 7 of each of the four objects of a set that is present.
 struct Ref {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns whether the text of an object equals a given one.
 // FUN_0065ea00 (0065ea00)
 #include <string.h>
 #pragma intrinsic(strcmp)

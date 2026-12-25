@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::CinemaTrigger::CinemaTrigger
+// DOES: [Scripts] Creates a trigger that starts a cinema scene.
 namespace gaia {
 struct Trigger {
     Trigger(int);

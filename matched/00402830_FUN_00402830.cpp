@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix_SetIdentity3x3
+// DOES: [Math] Sets a 3x3 matrix with four floats per row to the identity matrix.
 extern const float kZero, kOne;
 struct M3 { float m[12]; M3& Set(); };
 // FUNCTION: 00402830

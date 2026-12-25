@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a static record and fills its 4 floats with a constant the first time it is called.
 extern unsigned int g_flags_1279b30;
 extern float g_vals_1279b20[4];
 extern const float g_init_f1b190;

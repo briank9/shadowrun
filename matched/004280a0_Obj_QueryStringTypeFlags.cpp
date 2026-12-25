@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Answers a menu message with whether the inner object of the control has the input focus.
 extern int __stdcall getString(void*, const wchar_t**);
 extern int __stdcall hasType(const wchar_t*);
 struct Object {

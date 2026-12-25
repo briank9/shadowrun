@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the number of an animation state as text; its name for messages.
 struct WString {
     wchar_t* text;
     WString() : text(0) {}

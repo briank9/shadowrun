@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads the value of an annotation of a technique of an effect by name; returns false when there is none or it cannot be read.
 struct Entry;
 struct Query {
     Entry* lookup(int key, int index);

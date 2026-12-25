@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Reads a cell of the AI map from a line of a text file (23 floats); always returns true.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);
 
 struct TextLines {

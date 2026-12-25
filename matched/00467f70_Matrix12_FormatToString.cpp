@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x3_ToText
+// DOES: [Core] Writes a matrix of twelve floats as text, separated by blanks.
 struct WBuf {
     wchar_t* data;
     void Reserve(int n);

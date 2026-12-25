@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Effect_SetTexture
+// DOES: [Rendering] Gives a texture to an effect; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     virtual ~FPStateSaver() {}
     unsigned state;

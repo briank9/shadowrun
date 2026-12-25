@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Destroys a record of an animation: tells the object at offset 0x14 that it is given up and releases both counted references.
 struct Member {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();

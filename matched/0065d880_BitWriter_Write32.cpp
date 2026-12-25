@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a 32-bit number from a message; sets the error mark if there are too few bits left.
 // FLAGS: /O2 /Gy
 struct BitReader {
     char pad0[8];

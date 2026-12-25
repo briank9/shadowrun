@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Adds two vectors of four floats.
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
 };

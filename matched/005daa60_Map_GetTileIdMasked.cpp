@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the zone number (lowest 12 bits) of a cell of the AI map.
 struct Inner { char pad_0[0x18]; char* p18; };
 struct Mid { Inner* inner; };
 struct G { char pad_0[0x3c0]; Mid* m; };

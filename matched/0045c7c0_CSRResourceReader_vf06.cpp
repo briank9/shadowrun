@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRResourceReader::Read
+// DOES: [Files] Reads up to the asked number of bytes from a resource in memory at the present position and tells how many there were.
 #include <string.h>
 
 struct CSRResourceReader {

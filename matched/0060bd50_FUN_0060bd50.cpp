@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Always returns the zero vector; the speed of the body is read, but the result is not used.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Finds the last place of a character in a wide text; returns -1 if it does not occur.
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 
 struct WString {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an action: the part of the transition and, for old versions, one more value at offset 0xac.
 // FLAGS: /Od /Gy /EHsc /arch:SSE2
 struct Ctx { bool HasEntries(); };
 void Wrap(Ctx* c, void* field);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets or clears the mark of the map with the given place in the list of a game type.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

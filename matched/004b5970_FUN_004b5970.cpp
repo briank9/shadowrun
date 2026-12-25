@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: HiddenNumberPool::Clear
+// DOES: [Data] Destroys all blocks of the pool of hidden numbers.
 struct Ent { char pad0[8]; void* f8; };
 struct Arr { Ent** data; int count; };
 extern Arr* g_arr;                 // 0x1277afc

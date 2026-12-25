@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::EntityModel::EntityModel
+// DOES: [Data] Creates an object of the class Adept::EntityModel: runs the constructor of Adept::Component::Model and sets the start values of its 8 fields.
 struct ComponentModel {
   int pad[0x11];
   ComponentModel(int a);

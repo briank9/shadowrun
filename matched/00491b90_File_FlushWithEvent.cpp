@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes all collected data of a spooler to disk and waits until this is done.
 typedef void* HANDLE;
 extern "C" {
     __declspec(dllimport) int __stdcall SetEvent(HANDLE);

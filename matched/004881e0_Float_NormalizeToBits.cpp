@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Packs a float between a lower and an upper limit into the given number of bits; with 32 bits the float is taken as it is.
 // Quantise v in [lo, hi] to an unsigned with `bits` bits (bits == 32: raw float bits).
 
 // FUNCTION: 004881e0

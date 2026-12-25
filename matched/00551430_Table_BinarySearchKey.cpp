@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds the value of a key in a sorted table by binary search; returns -1 if the key is not there.
 struct Entry {
     int value;
     int key;

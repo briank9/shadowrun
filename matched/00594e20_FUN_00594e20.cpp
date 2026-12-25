@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Destructor of a grid of the AI map, or of an array of them; frees the memory if asked.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                                  // 0x011e86d8
 struct E00594e20;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the shared clock of the session, if the connection is up (state 7), else sets the time to none.
 struct Pair {
     int a; unsigned b;
     Pair() : a(0), b(0x80000000u) {}

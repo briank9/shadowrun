@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Shape::Shape
+// DOES: [Physics] Creates an empty shape without parts.
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Base {
   Base(int a);

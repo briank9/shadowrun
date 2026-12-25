@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::ComponentClassData::ComponentClassData
+// DOES: [Core] Creates an object of the class Adept::ComponentClassData: runs the constructor of Adept::ReceiverClassData and sets the start value at offset 0x40.
 namespace Adept {
 struct ReceiverClassData {
     virtual void vf00();

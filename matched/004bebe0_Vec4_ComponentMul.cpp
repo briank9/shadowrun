@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies two vectors of four floats, value by value.
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
 };

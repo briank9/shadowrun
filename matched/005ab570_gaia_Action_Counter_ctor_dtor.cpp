@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Action_Counter::~Action_Counter
+// DOES: [Scripts] Destroys the script action for counters with its three script values.
 namespace gaia {
 struct Value {
     char pad[0x2c];

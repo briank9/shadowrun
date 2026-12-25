@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a log channel with a name and a second text; it is switched on and has level 3.
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char*, unsigned, const char*, unsigned);
 struct Session {
     int a, b;

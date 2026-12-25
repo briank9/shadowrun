@@ -1,4 +1,5 @@
 // STATUS: MATCH (__declspec(novtable) eliminates vptr store in deleting destructor)
+// DOES: [AI] Destructor of an object with ten entries of 24 bytes, or of an array of them; frees the memory if asked.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 00596a80 ??_EObj_00596a80@@UAEPAXI@Z
 extern void* g_heap_011e86d8;

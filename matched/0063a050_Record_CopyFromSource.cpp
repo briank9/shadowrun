@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies 2 values of a 8-byte record from the given record to the object, sets the byte at offset 0xc of the object to zero, copies 28 bytes from the given record (offset 0x4c) to the object (offset 0x4c) and returns the object.
 struct Field10 { unsigned short data[5]; };
 struct Field18 { unsigned short data[9]; };
 struct Record {

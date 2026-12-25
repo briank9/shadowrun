@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the bytes per second of a kind of network message; the rate is calculated again after the set interval.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 struct Stat { int f00; unsigned m_cur, m_prev, m_rate, m_lastTime, m_interval;  };

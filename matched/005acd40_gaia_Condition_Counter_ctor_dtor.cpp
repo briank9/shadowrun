@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Condition_Counter::~Condition_Counter
+// DOES: [Scripts] Destroys the script condition that compares a counter.
 namespace gaia {
 struct Condition {
   virtual ~Condition();

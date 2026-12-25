@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Advanced video settings: shows the help text when one of the four controls gets the focus, else leaves the message to the base class.
 struct CSRLogo {
     void Obj_SetIndexedName(void* handle);
     int vf04(void* handle, void* notify, int* handled);

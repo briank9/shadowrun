@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the floats at 9 places from offset 4 to 0x2c of the object to zero and stores the given values at offsets 0, 0x14 and 0x28 of the object.
 struct Matrix {
     float m[3][4];
     void Obj_InitThreeFields(float, float, float);

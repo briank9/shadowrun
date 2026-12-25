@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys the five critical sections and the manager object of the object system at shutdown.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

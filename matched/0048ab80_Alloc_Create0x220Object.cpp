@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Heap::Create
+// DOES: [Memory] Creates a heap object; returns null when there is no memory.
 // FLAGS: /O2 /Gy /EHsc
 struct Sync220 {
   char pad_0[0x220];

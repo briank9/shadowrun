@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Group::Group
+// DOES: [Rendering] Creates an empty group of scene objects.
 namespace Elemental {
 struct Base {
     Base(unsigned);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Matrix4x4_Set
+// DOES: [Math] Sets all sixteen floats of a matrix to the given values.
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     Vec4() {}

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the first entry whose class matches the given name; returns null if there is none.
 struct Tag { bool Matches(const char*); };
 struct Entry { int pad[2]; Tag* tag; };
 struct Table {

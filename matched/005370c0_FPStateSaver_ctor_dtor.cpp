@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Effect_IsTechniqueValid
+// DOES: [Rendering] Returns whether the graphics card can run a technique of an effect; protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     virtual ~FPStateSaver() {}
     unsigned state;

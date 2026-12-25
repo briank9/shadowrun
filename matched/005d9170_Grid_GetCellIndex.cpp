@@ -1,4 +1,5 @@
 // STATUS: MATCH - second read goes through a __restrict local, so cl does not reuse the first load
+// DOES: [AI] Returns the index of a cell in a grid from its three coordinates, or -1 if it lies outside.
 struct Grid {
     int pad_0[5];
     int width;

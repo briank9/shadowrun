@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Sets up the camera of a shadow so that it just sees a ball from the given distance; returns false when it is inside the ball.
 #include <math.h>
 
 extern const float kArcEps;

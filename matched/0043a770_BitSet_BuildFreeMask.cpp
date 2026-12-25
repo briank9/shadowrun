@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Collects the numbers of all maps that are not chosen as bits and sends them to the game as the maps the player does not want.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Build a mask of the clear entries of a std::vector<bool> (+0x238) and send it (0x73f190) to the handle at +0x24c.
 #define _SECURE_SCL 0

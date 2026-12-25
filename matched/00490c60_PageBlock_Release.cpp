@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys a memory page: gives up its text and hands the page back to Windows if asked.
 #include <windows.h>
 
 extern void __stdcall Free(void*, void*);

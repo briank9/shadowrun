@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a float between two limits that was packed into the given number of bits.
 float Interp_MaskFraction(unsigned value, float a, float b, int bits);
 
 struct Archive {

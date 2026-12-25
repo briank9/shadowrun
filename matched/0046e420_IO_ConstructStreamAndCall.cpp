@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Opens a resource by its number, creates the object that is stored in it, and closes the resource again.
 namespace IO {
 struct Stream {
   int data[14];

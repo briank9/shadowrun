@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Action::~Action
+// DOES: [Scripts] Destroys the base part of a script action with its script value.
 // FLAGS: /O2 /Gy /EHsc
 
 struct StrPair {

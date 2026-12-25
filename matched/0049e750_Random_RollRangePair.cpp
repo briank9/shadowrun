@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates a random test case of whole numbers: a lower and an upper limit and a value between them.
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8
 struct RangePair {

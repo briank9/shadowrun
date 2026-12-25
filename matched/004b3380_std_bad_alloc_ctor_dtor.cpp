@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the player of an animation (0x80 bytes) on the heap for animations.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

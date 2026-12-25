@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a 4x4 matrix and the eight floats after it.
 // FLAGS: /O2 /Gy
 struct X_00540920 {
   char pad_0[0x40];

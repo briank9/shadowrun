@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Sets a script value to a new text and forgets the object, kind and number that were found for the old one.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;

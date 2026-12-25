@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds an object to the list for drawing the depth picture, with the world and screen matrix from the shader values.
 struct Builder;
 struct Source {
     int First(Builder* owner);

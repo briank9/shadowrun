@@ -1,4 +1,5 @@
 // STATUS: MATCH (std::map<int,vector<int>> walk + std::find; needs _SECURE_SCL 0)
+// DOES: [Menus] Finds the action that a key belongs to in the table of key settings; returns 0 when no action uses the key.
 #define _SECURE_SCL 0
 #include <map>
 #include <vector>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether two vectors differ by no more than the given tolerance in each of the three axes.
 
 inline float FAbs(float f)
 {

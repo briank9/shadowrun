@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Random_Init
+// DOES: [Core] Starts the random number generator: fills its table, sets the factor for floats and opens the random source of Windows.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

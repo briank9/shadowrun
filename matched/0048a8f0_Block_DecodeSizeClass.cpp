@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Reads the size of a memory block from its header: a power of two from the bits 24 to 27, for small and for large blocks.
 struct Block {
     unsigned flags;
     unsigned DecodeSizeClass() const;

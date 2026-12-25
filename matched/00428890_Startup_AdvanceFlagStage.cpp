@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Goes to the next step of the start of the game: opening movie, then the notices, then the last step; a failed step goes on at once.
 extern bool g_first, g_second, g_last;
 void Start(int);
 bool Continue(int);

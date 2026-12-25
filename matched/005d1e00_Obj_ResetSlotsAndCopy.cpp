@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a copy of an area of the AI map with its 16 blocks.
 struct State { int data[8]; State(); };
 struct Detail { int data[4]; Detail(); };
 struct Handle { short value; Handle() : value(0) {} };

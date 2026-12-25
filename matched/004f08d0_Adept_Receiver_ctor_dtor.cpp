@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Receiver::Receiver
+// DOES: [Objects] Creates an object that can receive messages, with an empty list of receivers.
 #define _SECURE_SCL 0
 #include <vector>
 

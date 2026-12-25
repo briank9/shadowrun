@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Passes the cells of a grid on to the 16 blocks of an area; does this only when the blocks are not all equal to the first one.
 // FILLER: the table pointer is declared volatile so that it is read before the kind (no-code knob, as in 005e8330)
 // FLAGS: /O2 /Gy
 struct Kind { int type; int row; int id; };

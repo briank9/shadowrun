@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the square of the distance between two points; a height upwards counts 1.5 times and a height downwards half.
 #include <math.h>
 struct Vec3 {
   float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Menu_LoadTexture
+// DOES: [Menus] Loads a texture for the menus: first asks the HUD manager, if there is one, and else decodes the picture data from memory with D3DX.
 // FLAGS: /O2 /Gy
 struct M { bool Fn1(int a, int b, int c); };
 extern M* g_m;

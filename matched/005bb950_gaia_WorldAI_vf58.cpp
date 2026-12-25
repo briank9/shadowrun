@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Finds the number of a value of the mission by its name: timer1 to timer8, worldtimer or coretimer; else asks the encounter.
 char Ustr_Compare(const wchar_t* a, const wchar_t* b);
 namespace gaia {
 struct Encounter { unsigned vf58(const wchar_t* s, unsigned* p); };

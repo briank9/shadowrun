@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a vector to a blend of two vectors with the given weight of the second one.
 // FUNCTION: 004fab70
 struct Vec3 {
     float x, y, z;

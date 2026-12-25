@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destructor of a 12-byte entry with a counted reference, or of an array of them; frees the entry or array if asked.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                                  // 0x011e86d8
 struct E005719f0;

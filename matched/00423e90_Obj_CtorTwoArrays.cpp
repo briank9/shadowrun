@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates an empty set of statistics for two teams: two entries of 16 bytes, two of 8 bytes, with the count and the flag at zero.
 struct First {
     int data[4];
     First();

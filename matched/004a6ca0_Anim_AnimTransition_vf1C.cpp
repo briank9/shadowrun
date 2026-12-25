@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether a transition blocks another state: another transition without permission is let through; else the rule of the base class decides.
 // FLAGS: /Od /Gy
 extern int g_type;
 struct Object { bool isA(int); };

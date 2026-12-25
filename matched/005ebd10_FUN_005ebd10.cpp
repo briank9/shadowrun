@@ -1,4 +1,5 @@
 // STATUS: MATCH (direct p->a..d = s->a..d instead of Record::Copy(p, s) fixes first XOR operand order)
+// DOES: [Containers] Creates a copy of a cell key with its four mark bits in raw memory; does nothing if the memory is null.
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 struct Record {

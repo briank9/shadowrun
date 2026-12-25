@@ -1,4 +1,5 @@
 // STATUS: MATCH (bool flag field with two separate if (flag) blocks)
+// DOES: [Game modes] Each frame: counts the remaining time of the round down while the clock is running, and reports the end of the time at 0.
 struct Timer { char pad[0x40]; double dt; };
 extern Timer* g_timer;
 struct Base {

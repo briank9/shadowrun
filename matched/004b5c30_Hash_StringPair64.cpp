@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Calculates the 64-bit key of a resource name: two hash values, the second one started with the first.
 __forceinline unsigned Hash(unsigned h, const char* p)
 {
     char c;

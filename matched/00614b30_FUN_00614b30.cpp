@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the class object of the rigid bodies and two more global physics objects.
 struct A1 { virtual ~A1(); };
 struct B2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual ~B2(); };
 struct C3 { virtual ~C3(); };

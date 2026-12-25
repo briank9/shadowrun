@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies a rotation (quaternion) by the rotation of a matrix.
 struct Mat34 { float m[12]; };
 struct __declspec(align(16)) Quat {
     float x, y, z, w;

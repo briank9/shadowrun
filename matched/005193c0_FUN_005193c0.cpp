@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::ChoppedElement::Create
+// DOES: [Rendering] Creates a shape that can be cut into pieces (0x160 bytes) in the given memory pool.
 inline void* operator new(unsigned, void* p) { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_arg;

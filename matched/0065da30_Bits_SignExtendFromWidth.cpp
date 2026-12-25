@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a number with a sign from a message, with a given number of bits.
 struct Reader {
     void Read(unsigned*, unsigned);
     void Signed(int* out, unsigned width);

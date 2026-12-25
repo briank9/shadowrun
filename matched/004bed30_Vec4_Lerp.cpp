@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Blends two vectors of four floats, with an own weight for each value.
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
 };

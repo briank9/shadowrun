@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a change of the data of a machine of kind 2: its index and two more numbers.
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); };
 extern IAlloc* g_alloc;

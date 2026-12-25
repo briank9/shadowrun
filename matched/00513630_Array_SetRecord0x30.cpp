@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Replaces the matrix with the given number in the list of joint positions.
 struct Vector {
   float x, y, z;
   Vector& operator=(const Vector& src) {

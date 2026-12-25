@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Draws additional debug pictures in blue-green when this is switched on.
 struct Color {
     float r, g, b, a;
     Color(float r_, float g_, float b_, float a_) : r(r_), g(g_), b(b_), a(a_) {}

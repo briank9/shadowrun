@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Puts a condition of a trigger into the list at offset 0x98 after taking it out of its old place.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

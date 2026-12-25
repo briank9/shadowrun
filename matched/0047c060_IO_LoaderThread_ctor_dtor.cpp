@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: IO::LoaderThread::~LoaderThread
+// DOES: [Files] Destroys the thread that loads resources, with its work queue.
 namespace IO {
 struct Thread {
     virtual ~Thread();

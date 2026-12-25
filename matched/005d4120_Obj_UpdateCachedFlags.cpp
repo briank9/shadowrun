@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Cancels a path request: gives it back to the path manager, or, when it is already being calculated (state 1), sets the marks that stop its searches.
 struct Obj {
     char pad0[0xb0]; int f_b0;
     char pad1[0x164-0xb4]; int f_164;

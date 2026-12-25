@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a copy of a cell key with its lowest four mark bits.
 struct Rec2 {
   volatile unsigned value;
   unsigned flags;

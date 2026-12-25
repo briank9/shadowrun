@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Asks for a resource to be loaded and puts the request into the given queue of things to wait for.
 struct Entry { int f0; int value; };
 struct Ref {
   Entry* p;

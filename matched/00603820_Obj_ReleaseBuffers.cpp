@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Frees the memory at offset 0x14 and empties the list at offset 4 with its own memory.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 struct List {

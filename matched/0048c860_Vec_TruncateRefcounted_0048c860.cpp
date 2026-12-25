@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Shortens a list of 12-byte entries to the given length and gives up the text at offset 4 of each removed entry.
 extern void* g_heap;
 extern void __stdcall release(void*, void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);

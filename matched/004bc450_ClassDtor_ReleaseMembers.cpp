@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys an object with a counted text at offset 0xc0, a buffer that it may own at offset 0x24 and a buffer at offset 8.
 extern void* g_heap;
 extern void __stdcall release(void*, void*) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);

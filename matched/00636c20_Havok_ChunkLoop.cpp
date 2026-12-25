@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether any byte of a block is not zero, checked in pieces of 256 bytes.
 // FUNCTION: 00636c20
 extern char Havok_Obj_f33008[];
 int __cdecl Havok_Chunk_636b90(void* obj, unsigned char* p, unsigned int n);

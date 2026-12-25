@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Copies the text value of a settings entry into the given text; always returns true.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

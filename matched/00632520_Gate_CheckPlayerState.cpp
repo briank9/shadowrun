@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether a session of a given kind may be started now; kind 3 always may, kinds 0 and 1 only when the network is ready and fewer than four are running.
 struct Player { char pad[0x44]; bool blocked; };
 struct Counts { char pad[0x1c]; unsigned a, b; };
 struct State { char pad[0x14]; int mode; };

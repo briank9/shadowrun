@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies a block of the AI map with its four numbers and two parts.
 struct A { char d[0x20]; A& operator=(const A& o); };
 struct B { char d[0x10]; B& operator=(const B& o); };
 struct Hdr {

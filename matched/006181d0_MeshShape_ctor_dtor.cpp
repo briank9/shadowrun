@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the vtable of a mesh shape that keeps its own data, by creating one on the stack.
 #include <new>
 struct FinishFlag { int finishing; FinishFlag(int f) : finishing(f) {} };
 struct hkStorageMeshShape {

@@ -1,5 +1,7 @@
 // FUNCTION: 0x00441af0
 // STATUS: MATCH (100.0%)
+// NAME: PlayerStats_ComesBefore
+// DOES: [Menus] Order of two players in the statistics: entries with flag 0x14a last, then those with flag 0x14c last, then higher score first, then by name.
 struct Obj {
     char pad[0xa4];
     int m_a4;

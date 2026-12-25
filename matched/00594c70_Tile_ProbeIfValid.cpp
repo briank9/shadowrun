@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the cell of the AI map for a point and then an open cell near it; returns false when there is none.
 struct Id { int a; int b; };
 struct Tile { char pad[0x40]; bool Probe(Id* x, Id* y); };
 struct Map { char pad[0x30]; struct { Tile* t; int n; } lv[1];

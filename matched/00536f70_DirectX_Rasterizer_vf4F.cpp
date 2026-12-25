@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Releases an effect (shader program); protects the settings of the floating point unit during the call.
 struct FPStateSaver {
     int state;
     bool saved, enabled, restored;
