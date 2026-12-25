@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Lets go of the texts of a script variable in a tree entry; the variable is at offset 0xc.
 struct Sub {
     void Call();
 };

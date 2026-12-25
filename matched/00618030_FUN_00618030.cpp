@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: MeshShape::MeshShape
+// DOES: [Physics] Creates an object of the class MeshShape: runs the constructor of hkStorageMeshShape and sets its vtables.
 void __stdcall SetFieldOff4_5148(int);
 extern char g_unl5148_vt0[];
 extern char g_unl5148_vt10[];

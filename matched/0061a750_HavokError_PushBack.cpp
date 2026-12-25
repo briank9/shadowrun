@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds an entry to the list at offset 0x14; virtual function 6 of HavokError.
 // HavokError::PushBack: hkArray<int> (at +0x14) pushBack: grow by the cdecl hkArrayUtil::_reserveMore when full.
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 struct hkArray {

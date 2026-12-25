@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::MoverAI::SetCharacterByName
+// DOES: [AI] Gives the AI the character with the given name; does nothing for a blank name. Virtual function 135 of gaia::MoverAI and 2 more classes.
 
 char __fastcall Str_IsBlankWide(const wchar_t* s);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the 32-bit value at offset 0 of the result object to zero and copies the 32-bit value at offset 4 of the object to offset 4 of the result object and returns it.
 // FUN_005eac20: thiscall, writes {0, this->m_04} into the hidden-return pair.
 struct Pair8 {
   int lo;

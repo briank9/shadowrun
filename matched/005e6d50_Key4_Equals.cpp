@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::AIMap::Cell::Equals
+// DOES: [AI] Returns whether two places of cells are equal in all five numbers.
 // FUNCTION: 005e6d50
 struct Key4 {
     int f0, f1, f2, f3, f4;

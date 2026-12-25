@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Runs the function stored at offset 0x18 once, if there is one, and remembers that at offset 0x14.
 // Callback_RunOnce: if not yet done (+0x14 == 0) and a callback is stored at +0x18, calls it (cdecl) and sets done.
 struct CallbackHolder {
   char pad_0[0x14];

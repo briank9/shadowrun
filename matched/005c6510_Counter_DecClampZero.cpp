@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the number at offset 0xb0 down, but not below zero.
 // FUNCTION: 005c6510
 struct Counter {
     char pad_0[0xb0];

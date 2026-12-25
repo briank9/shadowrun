@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes 4 bytes to a stream (virtual function 7 of the stream); the object is their address; used by gaia::AIMap::Cover::WriteBinary.
 // Wrap_VirtualCall_1C: thiscall; calls virtual slot 7 (+0x1c) of the argument object with (this, 4).
 struct Iface {
   virtual void vslot0();

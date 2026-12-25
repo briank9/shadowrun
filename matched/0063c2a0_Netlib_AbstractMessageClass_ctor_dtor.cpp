@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a kind of network message and frees its name at offset 8.
 namespace Netlib {
 struct AbstractSub {
     void Notify_SendCode13IfSet();

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: D04)
+// DOES: [Containers] Changes the number of entries of an array of bytes; at least doubles its room when it grows.
 // hkArray<T>::setSize(n) for a 0x1-byte T: inline reserve (grow to max(n, 2 * capacity)), then m_size = n.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };
 struct Elem { char v[1]; };               // sizeof 0x1

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Enters the critical section at offset 0x538 of the object; used by gaia::PathManager::Run.
 // FUNCTION: 005d1a40
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 

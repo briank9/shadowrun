@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 40-byte entries, first to last, to another place: an area of the path search with a value.
 // FUNCTION: 005f2a10
 struct Rec28 {
     char pad_0[0x24];

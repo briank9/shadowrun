@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the byte at offset 0x442 of the object.
 struct Obj_442 {
   char pad_0[0x442];
   unsigned char field_442;

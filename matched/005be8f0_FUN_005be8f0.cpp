@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the 32-bit value at offset 0xb0 of the object is greater than zero.
 struct S5be {
   char pad_0[0xb0];
   int f_b0;

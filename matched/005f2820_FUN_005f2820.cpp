@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies an area of the path search and the value at offset 0x24 behind it.
 struct Src { int pad[9]; float f24; };
 struct Obj {
   int pad[9];

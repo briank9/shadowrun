@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the first object of the list at offset 0x8c.
 struct Sub {
     void Clear(int v);
 };

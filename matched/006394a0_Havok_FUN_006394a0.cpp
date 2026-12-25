@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether a value for the given user property waits to be sent to LIVE.
 struct Map6394 {
   char pad[0x60];
   int* FindP(int* a, int key);

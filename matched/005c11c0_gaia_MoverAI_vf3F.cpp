@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::MoverAI::SetTeam
+// DOES: [AI] Fills the shared AI message at 0x127926c with the number 0x11 and the new team and lets the object handle it through virtual function 14; virtual function 63 of gaia::MoverAI and 2 more classes.
 struct Rec { int f0; int f4; int f8; int fc; int f10; };
 extern Rec* g_rec_005c11c0;
 struct MoverAI {

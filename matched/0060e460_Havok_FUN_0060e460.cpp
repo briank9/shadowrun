@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// NAME: hkWorldRayCaster::hkWorldRayCaster
+// DOES: [Physics] Creates an object of the class hkWorldRayCaster: sets the 32-bit values at offsets 0x40 and 0x44 of the object to zero.
 extern char g_ref_0_0;
 struct S {
     void* f_0;

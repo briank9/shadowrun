@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies an area of the AI map with its 16 parts of 56 bytes and the counter at offset 0x380.
 // FLAGS: /O2 /Gy
 struct Block {
   char pad_0[0x38];

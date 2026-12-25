@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the 64-bit number at offset 0x50 is set.
 struct Value {
     char pad_0[0x50];
     int f50;

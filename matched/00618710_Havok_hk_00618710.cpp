@@ -1,4 +1,5 @@
 // STATUS: MATCH (new file, unused first param, ret 8)
+// DOES: [Physics] Stores the first filter number of the object and gives the body the new filter, if there is one.
 struct Target {
     char pad[0x2c];
     unsigned val;

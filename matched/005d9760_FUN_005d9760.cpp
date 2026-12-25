@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0%, 19/19 bytes)
+// DOES: [Core] Sets or clears the bit 4 of the first value of the object.
 // FUNCTION: 0x005d9760
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct S5d9 {

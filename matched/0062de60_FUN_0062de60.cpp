@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the byte at offset 0x11 of the object to 1 and writes the given value to the 16-bit value at offset 8 of the object.
 struct Rec62 {
     char pad_0[8];
     short s8;

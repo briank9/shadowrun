@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Drives the ragdoll at offset 0x8c towards a pose, if the character has one; virtual function 42 of Havok::CharacterPhantomGlue and 1 more class.
 // FLAGS: /O2 /Gy
 struct Inner_628310 {
     void set(int a, int b, float c);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the out pointer)
+// DOES: [Physics] Returns whether the 32-bit value at offset 0x60 of the object is not zero through the address in the first argument.
 struct S {
   char pad_0[0x60];
   int f_60;

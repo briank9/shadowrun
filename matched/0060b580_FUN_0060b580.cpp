@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets a collector for the nearest hit back: the largest distance (1), no hit and no part of a shape.
 // FUN_0060b580 (30 bytes, Havok): init: f10 = 1.0f, i14 = -1, i40 = 0, i20 = -1
 extern const float g_one;
 struct H {

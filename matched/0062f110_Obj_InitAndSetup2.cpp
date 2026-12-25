@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::PeekBits2
+// DOES: [Network] Reads a number of 2 bits from a message without moving on in it.
 struct ObjInit {
     void Init(unsigned* p, int k);
     void Setup(int k);

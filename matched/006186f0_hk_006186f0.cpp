@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the second filter number of the object and gives the body the new filter, if there is one.
 struct Inner_6186f0 {
     char pad[0x2c];
     unsigned int f2c;

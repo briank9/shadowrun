@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::KeyPair::MakeRandom
+// DOES: [Network] Fills the two parts of the key at offsets 0x44 and 0x4e with random numbers of 8 and 16 bytes.
 // FUNCTION: 00633a20
 struct SubA {
     void Fn44();

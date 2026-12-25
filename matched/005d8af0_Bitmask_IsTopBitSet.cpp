@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the top bit of the chosen byte of the object.
 struct Bitmask {
     unsigned char IsTopBitSet(int index);
 };

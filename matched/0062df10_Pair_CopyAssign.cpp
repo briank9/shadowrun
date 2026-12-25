@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Sets the byte at offset 0x10 of the object to 1 and copies 8 bytes from the given record to the object; used by Havok_GetShape.
 struct Pair {
     int v0;
     int v1;

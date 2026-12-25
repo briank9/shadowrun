@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 32-byte entries to another place with a function for each entry (calls CopyFrom_8Dwords).
 struct Elem32 { int d[8]; void AssignRefcounted(int src); };
 // FUNCTION: 005d20e0
 int __cdecl Range32_Assign(int first, int last, int dst)

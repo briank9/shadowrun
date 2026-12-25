@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the 16-bit value of the chosen entry of an array of 2-byte entries, whose pointer is at offset 4 of the object behind the pointer at offset 0x20.
 // Short element read: this->obj->tbl[i], obj at +0x20, tbl at +4 of obj.
 struct Ob {
     int pad_0;

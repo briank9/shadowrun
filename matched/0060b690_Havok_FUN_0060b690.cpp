@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the float at offset 4 of the object to 1.
 struct V {
     float f0;
     float f4;

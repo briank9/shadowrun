@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XLive_OnDestroyDevice
+// DOES: [Rendering] Tells the LIVE library that the drawing device goes away (XLiveOnDestroyDevice), if it knows of one.
 // FUNCTION: 00632fc0
 void Ordinal_5006();
 

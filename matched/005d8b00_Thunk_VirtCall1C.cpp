@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes 2 bytes to a stream (virtual function 7 of the stream); the object is their address.
 struct Obj;
 
 struct Thunk {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the place of a value in the list at offset 0xac, or the number of entries when the list does not have it.
 struct Arr5010 {
     char pad_0[0xac];
     int* first;

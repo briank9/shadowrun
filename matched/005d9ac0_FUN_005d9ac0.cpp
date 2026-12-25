@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether a number is in the list of 16-bit numbers at offset 0x28.
 // Thiscall search: true if the int value occurs among the first count short entries (items at +0x28, count at +0x2c).
 struct ShortSet9ac0 {
     char pad_0[0x28];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives a piece of the thread memory of the physics engine back; calls virtual function 6 when the block is empty then.
 struct Obj {
     virtual void s0();
     virtual void s1();

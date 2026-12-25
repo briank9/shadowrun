@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::MovePoint::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::MovePoint: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0059cd70
 struct GlobalObj {
     virtual void Release(int flags);

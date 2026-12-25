@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the handle to 0xff, the value for none.
 struct Class_SetHandle_Obj {
     int value;
     Class_SetHandle_Obj* Class_SetHandle(int v);

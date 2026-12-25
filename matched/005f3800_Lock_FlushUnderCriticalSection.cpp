@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Empties the list of areas of the path search under its lock (offset 0x10).
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct FlushObj {

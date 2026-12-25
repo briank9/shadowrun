@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies 32 bytes from the given record to the object and returns the object.
 // FUNCTION: 005e6eb0
 struct K8 {
     int a0, a4, a8, ac, a10;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Platoon::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::Platoon: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005a2170
 struct GlobalObj {
     virtual void Release(int flags);

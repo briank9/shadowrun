@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Calls virtual function 56 of every object of the list at offset 0x100; virtual function 112 of gaia::AI and 14 more classes.
 typedef void (__thiscall *VFn0)(void*);
 
 namespace gaia {

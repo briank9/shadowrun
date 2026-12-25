@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the place the given number of 32-byte entries behind an iterator.
 // thiscall with (int* out, int n): *out = this->base + (n << 5); ret 8. The out pointer join (out ? out : out) puts it in eax.
 struct Ix5 {
     int base;                                          // +0x00

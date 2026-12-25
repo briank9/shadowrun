@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Search::Cancel
+// DOES: [AI] Cancels a path search: tells it to stop when it has started already, else hands it to the path manager to cancel.
 struct Obj {
   char pad0[0x1a0];
   volatile int state;

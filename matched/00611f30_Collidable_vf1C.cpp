@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::Collidable::StartLoading
+// DOES: [Physics] Starts to load the object as a game object and then its physics part; virtual function 28 of Havok::Collidable.
 namespace Havok {
 struct Collidable {
     void helper1();

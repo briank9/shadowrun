@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the user number and the two values behind it, without the text form.
 struct CopyStateObj {
     char pad_0[4];
     char f4;

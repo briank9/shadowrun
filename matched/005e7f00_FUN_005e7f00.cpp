@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the area of the AI map is empty: the first number of all its 16 parts is 0xffff.
 struct Tab5e7f00 {
   char pad_0[4];
   struct Ent {

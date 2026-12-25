@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Creates a text with a length and copies the given characters into it, at most as many as the second argument says.
 // thiscall: short field zeroed at +2, then member call with (p, q), return this.
 struct Rec {
     char pad_0[2];

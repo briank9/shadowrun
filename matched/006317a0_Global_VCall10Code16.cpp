@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives memory back to the memory object of the network library (memory category 0x16).
 // Global_VCall10Code16: calls virtual slot 4 (+0x10) of the global object with (param, MemTag(0x16)).
 struct MemTag {
   int v;

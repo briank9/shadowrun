@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Fills the 8 bytes of the object with a random number; tries again when the result is the value for unset.
 struct Prov {
     void Gen(int n, void* p);
 };

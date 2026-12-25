@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an entry as a copy of the given one: an area of the path search and a value.
 // FUNCTION: 005f2e00 ??0AIMap_PositionInfo@gaia@@QAE@PAUSrc@@@Z
 struct Sub { Sub(int v) throw(); };
 struct Src { char pad_0[0x24]; float f24; };

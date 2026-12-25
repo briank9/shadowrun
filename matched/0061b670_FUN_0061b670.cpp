@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given values at offsets 0, 4, 8 and 0xc of the object.
 struct V4 {
     float x, y, z, w;
     void Set(float v);

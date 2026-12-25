@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00887340)
+// NAME: gaia::CinemaTrigger::Create
+// DOES: [Core] Creates an object of the class gaia::CinemaTrigger: gets 240 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_01279d68;
 void* Mem_Alloc(unsigned int size, int tag);
 

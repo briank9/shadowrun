@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Hands the value at offset 0x10 of the argument to the object at offset 0x1d8, which marks it as new; virtual function 38 of gaia::MoverAI and 2 more classes.
 namespace gaia {
 struct Node {
     char pad_0[0x10];

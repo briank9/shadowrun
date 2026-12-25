@@ -1,4 +1,6 @@
 // STATUS: MATCH (first body store volatile keeps the vptr store first)
+// NAME: gaia::AIBlackboard::AIBlackboard
+// DOES: [AI] Creates an object of the class gaia::AIBlackboard: sets the 32-bit values at offsets 0xc, 0x10 and 0x14 of the object to zero, stores the given value at offset 4 of the object.
 namespace gaia {
 struct AIBlackboard {
     void* owner;

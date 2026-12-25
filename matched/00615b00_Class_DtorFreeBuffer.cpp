@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::RigidBodyGlue::~RigidBodyGlue
+// DOES: [Physics] Destroys an object of the class Havok::RigidBodyGlue: sets the vtable and frees the memory that the pointer at offset 0x2c refers to, then runs the destructor of the base class.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 struct Buf {

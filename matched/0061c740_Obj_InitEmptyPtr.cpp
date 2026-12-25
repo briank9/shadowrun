@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates an empty record: no pointer, an empty helper object at offset 4 and the flag at offset 8 set.
 struct ObjHelper {
     int h;
     void Init();

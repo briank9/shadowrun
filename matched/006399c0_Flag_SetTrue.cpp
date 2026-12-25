@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the byte at offset 0 of the object to 1; used by Netlib_Startup.
 struct Flag_Obj {
     void Flag_SetTrue();
 };

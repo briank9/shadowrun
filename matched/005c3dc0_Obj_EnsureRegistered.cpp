@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Adds an object to the list at offset 0x274, unless it is in it already.
 struct PoolTable { bool FindByHandle16(unsigned h); void InsertAfterNodeB(unsigned h); };
 struct PoolOwner {
     char pad_0[0x274];

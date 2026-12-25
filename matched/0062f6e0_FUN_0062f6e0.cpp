@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::PeekBits63
+// DOES: [Network] Reads a 64-bit number of 63 bits from a message without moving on in it.
 struct Pt8 { int lo; int hi; };
 void __stdcall Sub_65d760(Pt8* p, int n);
 

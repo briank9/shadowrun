@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the one of the eight directions that is nearest to an angle.
 struct Dir {
   int v;
   int Angle_QuantizeDirection(float* p);

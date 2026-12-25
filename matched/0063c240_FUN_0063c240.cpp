@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_5317: conditional member init, byte flag cleared, vptr last, returns this)
+// NAME: Netlib::DyconetConnectionIdentifier::DyconetConnectionIdentifier_Random
+// DOES: [Network] Creates a connection identifier, with a random 64-bit number when the argument is true.
 struct Sub { int pad_0; void Init(); };
 struct Y {
     void* vptr;

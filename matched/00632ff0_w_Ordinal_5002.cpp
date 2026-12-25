@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XLive_Render
+// DOES: [Rendering] Lets the LIVE library draw its own pictures over the game (XLiveRender), if it knows a drawing device.
 // FLAGS: /O1 /Gy
 void Ordinal_5002();
 

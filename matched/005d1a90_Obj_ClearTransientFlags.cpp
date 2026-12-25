@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the values at offsets 0x1a0 and 0x559 of the object to zero; used by gaia::PathManager::AddSearch.
 struct Obj {
     char pad_0[0x1a0];
     int field_1A0;

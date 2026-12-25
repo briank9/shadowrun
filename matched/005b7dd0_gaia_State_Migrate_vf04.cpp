@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::State::Reset
+// DOES: [AI] Sets the byte at offset 0x3c of the object to zero; virtual function 4 (Reset) of gaia::State and 63 more classes.
 namespace gaia {
 struct State_Migrate {
   char pad_4[0x38];

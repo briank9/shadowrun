@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: I21)
+// DOES: [Physics] Takes a piece of thread memory of the physics engine for the given number of 48-byte entries.
 // hkThreadMemory stack allocation of n 0x30-byte elements (E15 with other element sizes).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

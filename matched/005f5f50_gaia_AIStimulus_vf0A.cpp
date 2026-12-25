@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 0x492 of the given record to 1; virtual function 10 of gaia::AIStimulus.
 namespace gaia {
 struct AIStimulus {
     char pad_0[0x492];

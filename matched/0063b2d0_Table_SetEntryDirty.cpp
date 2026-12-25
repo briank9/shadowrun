@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the value at offset 0xb34 of the chosen 52-byte entry and marks these values as changed (offset 0xb99).
 // Table_SetEntryDirty: this->entry[idx] (0x34-byte stride, entries start at +0xb34) = value; dirty(+0xb99) = 1.
 struct TableObj {
   char pad_0[0xb34];

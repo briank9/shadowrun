@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Squad::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::Squad: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005a3900
 struct GlobalObj {
     virtual void Release(int flags);

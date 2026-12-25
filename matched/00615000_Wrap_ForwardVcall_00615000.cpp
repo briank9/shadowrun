@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Wakes a body up and calls virtual function 16 of its motion (offset 0xa0).
 // hkpRigidBody::applyLinearImpulse(imp) { activate(); getRigidMotion()->applyLinearImpulse(imp); }
 struct V4 { float x, y, z, w; };
 struct Motion {

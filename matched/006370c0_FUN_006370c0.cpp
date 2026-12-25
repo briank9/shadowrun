@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates a record of the two given values and adds it to the list at offset 4 of the given object.
 struct Pair8 { int a; int b; };
 extern void* __cdecl Mem_NewNoThrow8(unsigned int size) throw();
 struct ListPtrIface { void PushBack(const int& v); };

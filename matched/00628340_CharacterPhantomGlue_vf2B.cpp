@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Updates the pose of the ragdoll at offset 0x8c, if the character has one; virtual function 43 of Havok::CharacterPhantomGlue and 2 more classes.
 // FLAGS: /O2 /Gy
 struct Inner_628340 {
     void set(int a, float b);

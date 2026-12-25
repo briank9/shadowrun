@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Search::Lock
+// DOES: [Core] Waits for the lock of a path search, counts it and notes the thread.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_index;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::AIEmotion::DeletingDestructor
+// DOES: [AI] Destroys the mood of an AI and frees its memory if asked to; virtual function 0 of gaia::AIEmotion.
 extern int g_aiemotion_free_tag;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
 

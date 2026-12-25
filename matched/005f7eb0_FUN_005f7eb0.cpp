@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6933: thiscall, 3 stack args, word from optional source + Vec3 copy)
+// DOES: [AI] Notes the number of a character (offset 0x16c of it, zero for none), a place and a value.
 // FUN_005f7eb0: this->word18 = p ? p->w16c : 0; this->vec1c = v[0..2]; this->dw28 = arg.
 struct Src { char pad_0[0x16c]; unsigned short w16c; };
 struct Dst {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F40)
+// DOES: [Text] Turns all capital letters of a text into small ones; the buffer has 256 characters.
 // cdecl forwarder to the CRT import _strlwr_s, arguments reordered / constants added.
 extern "C" __declspec(dllimport) int __cdecl _strlwr_s(char*, unsigned int);
 

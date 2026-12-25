@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Clears the low 4 bits of the first 32-bit value of the object and returns the object.
 struct S {
     int f_0;
     S* FUN_005ce9c0();

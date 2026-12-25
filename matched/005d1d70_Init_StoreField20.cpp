@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a place of a cell as a copy of the given one, with a value.
 struct BoundsObj {
     char pad_0[0x20];
     float f20;

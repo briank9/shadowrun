@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Rates the chosen link (24 bytes each, from offset 8 on) for the given list of cells; only passes on the call.
 namespace gaia {
 struct AIMap_PositionInfo {
     char pad_0[0x18];

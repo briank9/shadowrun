@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::AIMap::PositionInfo::~PositionInfo
+// DOES: [AI] Destroys an area of the path search and frees its list.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* g_memTag;
 

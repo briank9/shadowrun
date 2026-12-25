@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Writes the three numbers of the object as text into the next entry of a list of texts and counts it.
 
 int FormatWideStringAlloc(void* dst, const wchar_t* fmt, ...);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the first float of the object; used by gaia::MissCineCoreAI::GetProperty and gaia::MissCineCoreAI::Save.
 struct FloatHolder {
     float Get_FloatValue();
 };

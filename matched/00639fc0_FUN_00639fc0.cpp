@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // STATUS: MATCH
+// DOES: [Network] Creates a list entry of a 10-byte key part, a copy of the given session key record and two links.
 // Member init: 10-byte packed key copied from src, a sub-object built by an out-of-line thiscall, two trailing dwords, returns this.
 #pragma pack(push, 2)
 struct Key10 { __int64 a; short b; };

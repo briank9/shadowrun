@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E20)
+// NAME: gaia::Action_Alignment::Action_Alignment
+// DOES: [Core] Creates an object of the class gaia::Action_Alignment: runs the constructor of gaia::Action and sets the start value at offset 0x60.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 1 immediate member store(s).
 struct Base {
     Base(int x);

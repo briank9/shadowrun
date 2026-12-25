@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Remembers a lock and enters it; the constructor of a guard.
 // FUNCTION: 0060a250
 struct LockObj {
     void LockWithTrace();

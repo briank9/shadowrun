@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Tells the mood of an AI about the event 0xa with the given value; virtual function 19 of gaia::AIStimulus and 1 more class.
 struct Target {
   virtual void d0();
   virtual void d1();

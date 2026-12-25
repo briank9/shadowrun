@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Action::Update
+// DOES: [Scripts] Runs the function of the base class and returns the flag at offset 0x50, which says whether the action is active; virtual function 50 of gaia::Action and 23 more classes.
 namespace Adept {
 struct AIInterface {
     void vf32();

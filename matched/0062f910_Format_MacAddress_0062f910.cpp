@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Adds the 8 bytes from offset 1 on to a text, as two hexadecimal digits each with colons between them.
 void __cdecl Str_FormatAppend(void* dst, const char* fmt, ...);
 
 struct MacAddr {

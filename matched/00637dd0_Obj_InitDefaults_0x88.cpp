@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the answer of the object back: the flag at offset 0x88 is set, the address at offset 0x48 becomes unset with the port kind 4.
 struct InitDefaultsObj {
     char pad_0[4];
     char f4;

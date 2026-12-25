@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::TriggerList::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::TriggerList: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005b46d0
 struct GlobalObj {
     virtual void Release(int flags);

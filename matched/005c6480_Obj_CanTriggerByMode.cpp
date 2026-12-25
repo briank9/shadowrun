@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [AI] Returns whether one of the two targets can be used: while the flag at offset 0x78 is set, that at offset 0x44 unless the argument is 1, or that at offset 0x40 unless it is 0.
 struct Obj {
   int pad0[0x10];
   int a40;

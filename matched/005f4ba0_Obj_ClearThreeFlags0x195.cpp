@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the bytes at offsets 0x195, 0x196 and 0x197 of the object to zero; used by gaia::MoverAI::SetBlocked.
 struct Obj {
     char pad_0[0x195];
     unsigned char flag_195;

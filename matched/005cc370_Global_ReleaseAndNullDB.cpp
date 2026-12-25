@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Difficulty::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::Difficulty: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005cc370
 struct GlobalObj {
     virtual void Release(int flags);

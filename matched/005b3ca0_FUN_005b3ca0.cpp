@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 00974a60
+// DOES: [AI] Part of sorting the actions of a cut scene: moves the first entry of a heap out and repairs the heap.
 // FLAGS: /O2 /Gy /EHsc
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

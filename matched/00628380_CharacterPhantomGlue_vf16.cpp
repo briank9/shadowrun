@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::CharacterPhantomGlue::GetVelocities
+// DOES: [Physics] Returns the speed of the character from its physics object at offset 0x48; virtual function 22 of Havok::CharacterPhantomGlue and 2 more classes.
 struct Inner_628380 {
     void* get();
 };

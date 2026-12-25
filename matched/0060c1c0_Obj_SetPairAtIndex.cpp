@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the start and the end of the chosen ray of a group.
 // Obj_SetPairAtIndex: two Struct_CopyWithZeroTail calls at base + idx*0x40 and base + idx*0x40 + 0x10.
 extern "C" void Struct_CopyWithZeroTail(char* dst, int v);
 

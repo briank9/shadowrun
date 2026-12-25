@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 0x280 of the object to 1 and sets the 32-bit value at offset 0x198 of the object to zero; used by gaia::Platoon::MarkSquads and gaia::Action_Encounter::MarkSquads.
 // Obj_SetFlagResetCounter: sets the byte at +0x280 to 1 and the dword at +0x198 to 0.
 struct Obj {
   char pad_0[0x198];

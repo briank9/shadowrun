@@ -1,4 +1,5 @@
 // STATUS: MATCH (if/else assigning n then return (n == 0))
+// DOES: [Containers] Returns whether a list of 36-byte entries is empty.
 // FUNCTION: 005d4230
 struct Ring4230 {
     int pad_0; int first; int end;

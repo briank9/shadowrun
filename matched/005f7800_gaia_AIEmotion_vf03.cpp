@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores a value at offset 0xc of the mood when it differs from the present one; virtual function 3 of gaia::AIEmotion.
 namespace gaia {
 struct AIEmotion {
     char pad_0[0xc];

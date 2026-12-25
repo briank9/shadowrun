@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores a reference to an object, or none, in an entry of the array at offset 0x264.
 struct SlotNode { char pad_0[4]; unsigned value_4; };
 struct SlotTable {
     char pad_0[0x264];

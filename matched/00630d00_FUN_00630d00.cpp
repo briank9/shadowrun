@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a set key part: marks it as set and copies the given number of bytes to offset 1.
 // FUNCTION: 00630d00
 #include <string.h>
 #pragma intrinsic(memset)

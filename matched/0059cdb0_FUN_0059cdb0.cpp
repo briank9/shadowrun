@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H31)
+// NAME: gaia::MovePoint::MovePoint
+// DOES: [AI] Creates an empty point of a route.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores in ref form keep the order; float zeros through xorps, literals from the exe).
 struct Base {

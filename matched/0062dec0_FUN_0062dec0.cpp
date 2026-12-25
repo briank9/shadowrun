@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates an empty note about the material of a shape; the kind is 3 and all flags are off.
 extern int g_1277b08;
 extern int g_1277b0c;
 struct C6796 {

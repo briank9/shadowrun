@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Switches on the filter for the chosen ray of a group and stores the filter of two 16-bit numbers.
 struct Node { char pad[0x20]; char flag; char p2[3]; unsigned v; char p3[0x18]; };
 struct AIMap {
     char pad_0[8];

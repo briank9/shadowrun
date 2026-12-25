@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Core] Returns the first byte of the object.
 struct S {
     char f_0;
     int Havok_FUN_00614bd0();

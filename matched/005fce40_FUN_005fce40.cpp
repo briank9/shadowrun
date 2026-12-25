@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the bit with the given number in the first 16-bit value and returns the object.
 // FUN_005fce40: thiscall, sets bit n of a 16-bit field (n in the stack arg).
 struct Flags16 {
   unsigned short bits;

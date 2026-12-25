@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0061db90)
+// DOES: [Physics] Puts a block into the list of free blocks of the present thread (one size of the memory of the physics engine); makes room first when the list is full.
 extern int DAT_0195b754;
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 

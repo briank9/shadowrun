@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::PeekBits32
+// DOES: [Network] Reads a 64-bit number of 32 bits from a message without moving on in it.
 struct ObjInitB {
     void Init(unsigned* p, int k);
     void Setup(int k);

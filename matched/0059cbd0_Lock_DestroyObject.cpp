@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a list of 40-byte records with its lock at offset 0x10 and frees its memory if asked to.
 // Lock_DestroyObject: DeleteCriticalSection(+0x10) (IAT), destroy the member vector, then free this with the global tag when flag bit 0 is set. Returns this.
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);   // [0x198b11c]
 extern int g_freeTag;                                  // DAT_011e86d8

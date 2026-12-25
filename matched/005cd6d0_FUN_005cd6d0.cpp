@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the object that the reference at offset 0x118 of the player with the given number points to, or null when there is no such player.
 // cdecl(p): g->Find(p); if found, return the Fn() of its member at +0x118 (lea + tail jmp), else 0.
 // FUNCTION: 005cd6d0
 struct Inner005cd6d0 { int x; int Fn(); };

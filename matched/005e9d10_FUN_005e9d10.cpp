@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of one entry of an array of 36-byte entries, whose pointer is at offset 4 of the object.
 struct Table36b {
     char pad_0[4];
     int* base;

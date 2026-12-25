@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates an object of the class hkShapeCollectionFilter on the stack and drops it again, so that the linker keeps its vtable.
 // ported from sister 00eaa0e0: the ctor flag is a one-int struct passed by value (xor eax,eax; push eax),
 // the object is an align(16) local and its first field is read back (returned)
 struct Flag { int v; };

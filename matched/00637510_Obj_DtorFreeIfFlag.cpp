@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Deleting destructor: destroys the part at offset 4 and frees the memory.
 struct Lst {
     void ClearNodes();
 };

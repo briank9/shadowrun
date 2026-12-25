@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib_LogChannel_PassLevelDown
+// DOES: [Debug] Hands the level of a channel of the network log down to all channels below it that take the level of their parent.
 struct TsNode {
   TsNode* child;                                       // +0x00
   TsNode* next;                                        // +0x04

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XLive_OnCreateDevice
+// DOES: [Rendering] Tells the LIVE library that a drawing device was created (XLiveOnCreateDevice), when LIVE is in use, and remembers it.
 // FUNCTION: 00632fa0
 void __stdcall Ordinal_5005(int a, int b);
 

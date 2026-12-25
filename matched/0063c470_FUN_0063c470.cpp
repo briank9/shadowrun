@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two hardware addresses are equal: the same 6 bytes, or both unset.
 int __cdecl FUN_00636b90(const void* a, const void* b, unsigned n);
 struct Obj {
     char pad_0[0x44];

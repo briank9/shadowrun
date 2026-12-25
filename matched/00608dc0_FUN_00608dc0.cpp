@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Subtracts a number from the first float of the object and returns the object.
 // FUNCTION: 00608dc0
 struct FB {
     float v;

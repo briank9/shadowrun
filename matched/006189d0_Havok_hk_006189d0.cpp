@@ -1,4 +1,5 @@
 // STATUS: MATCH 100.0% (40/40 bytes) agent=g7
+// DOES: [Physics] Creates the base part of a link between a game object and its body: no body yet and all flags at their start.
 // FUNCTION: 0x006189d0
 // FLAGS: /O2 /Gy
 struct Base_6189d0 {

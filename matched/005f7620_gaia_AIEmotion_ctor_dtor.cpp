@@ -1,4 +1,6 @@
 // STATUS: MATCH (not a ctor: void Init() writing the vptr (no return this))
+// NAME: gaia::AIEmotion::~AIEmotion
+// DOES: [AI] Destroys an object of the class gaia::AIEmotion: sets the 16-bit values at offsets 0x1c and 0x14 of the object to zero.
 extern void* AIEmotion_vftable;
 struct AIEmotion {
   void* vptr;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_4953: init of 0x57-byte object with vptr at +8 between member stores, returns this)
+// DOES: [Network] Creates an empty record for a session key; both parts of the key are unset.
 extern char D_vftable[];
 struct D {
     char a;

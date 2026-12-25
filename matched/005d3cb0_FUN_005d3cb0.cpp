@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template bitget)
+// DOES: [Core] Returns bit 3 of the first 32-bit value of the object.
 struct S {
     unsigned int f_0;
     unsigned int FUN_005d3cb0();

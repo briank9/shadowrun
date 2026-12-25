@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the first 16-bit value of the object is zero.
 struct S {
     short f_0;
     int FUN_005e7720();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the material at a place of a physics shape.
 void __cdecl TlsPool_AllocBlock(int, int, int*, int);
 
 // FUNCTION: 0062e6d0

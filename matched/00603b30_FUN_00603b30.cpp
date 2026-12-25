@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty set with a hash table.
 // stdext::hash_map default ctor: _Mybase(key_compare(), allocator_type()) -> both empty temps share one byte slot
 #define _SECURE_SCL 0
 #include <hash_map>

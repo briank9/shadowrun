@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::UserConstants::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::UserConstants: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005cc880
 struct GlobalObj {
     virtual void Release(int flags);

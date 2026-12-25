@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::BadgerCharacterStateInAir::BadgerCharacterStateInAir
+// DOES: [Physics] Creates an object of the class Havok::BadgerCharacterStateInAir: runs the constructor of the base class and sets the start value at offset 0x10.
 // FLAGS: /O2 /arch:SSE2 /Gy
 struct hkCharacterStateInAir {
     unsigned char m_pad[0xc];

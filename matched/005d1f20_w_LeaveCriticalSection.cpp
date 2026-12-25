@@ -1,4 +1,6 @@
 // STATUS: MATCH (volatile re-read of count after the decrement)
+// NAME: gaia::Search::Unlock
+// DOES: [Core] Leaves the lock of a path search and forgets the thread when it was the last time.
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct CSOwner {
   char pad_0[0x520];

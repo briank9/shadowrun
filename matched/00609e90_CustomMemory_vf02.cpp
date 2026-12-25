@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CustomMemory::FreeBlocks
+// DOES: [Memory] Frees a number of memory blocks of the physics engine; virtual function 2 of CustomMemory.
 extern void* g_heap;                                    // DAT_01279f2c
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 struct CustomMemory {

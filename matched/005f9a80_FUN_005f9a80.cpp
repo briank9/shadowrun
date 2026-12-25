@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a cost: 5000 minus twice the second argument, minus the first.
 // FLAGS: /O2 /Gy /EHsc
 extern const double g_k5f9a80;   // 5000.0 (.rdata constant)
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Calls virtual function 4 (reset) of the two objects behind the pointers at offsets 0xec and 0xf0, as far as they exist; virtual function 114 of gaia::AI and 14 more classes.
 struct Obj {
   void (__thiscall **vt)(Obj*);
 };

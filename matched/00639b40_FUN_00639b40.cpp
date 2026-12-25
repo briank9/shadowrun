@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets an address from three parts: the value at offset 0x44, the 64-bit number at offset 0x48 and the value at offset 0x50.
 struct Pair { int x; int y; };
 struct S {
     char pad_0[4];

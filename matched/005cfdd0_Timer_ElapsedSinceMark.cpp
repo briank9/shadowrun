@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the time since the moment stored at offset 0x498 by the clock at offset 0x14, or zero when no moment is stored.
 struct TimerLookup {
     char* GetHandleValue();
 };

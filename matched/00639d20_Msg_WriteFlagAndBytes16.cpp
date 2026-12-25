@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a key part into a message: one bit for its flag, then 16 bytes.
 struct BitWriter {
     void Append(int bit);
     void WriteByte(int v);

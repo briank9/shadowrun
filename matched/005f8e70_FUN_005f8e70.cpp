@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Works out the horizontal length of the vector at offset 0x6c, keeps it at offset 0x10 and marks it as known.
 // Thiscall update: out = sqrt(x*x + y*y), the sum rounded to float and the sqrt done in double; out at +0x10,
 // flag byte at +0x1f set to 1. x at +0x6c, y at +0x74.
 #include <math.h>

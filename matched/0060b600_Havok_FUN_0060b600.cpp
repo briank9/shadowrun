@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets a collector for the nearest hit and the object of the hit back.
 extern const float g_f0b038;
 struct H60_b600 {
     char pad_0[0x10];

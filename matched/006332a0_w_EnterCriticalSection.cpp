@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Enters the critical section at the 32-bit value at offset 4 of the object.
 // FUNCTION: 006332a0
 struct CRITICAL_SECTION_;
 __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);

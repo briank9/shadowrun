@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Reads the 16 bytes of the object from a stream, one after the other.
 struct Iface {
     virtual void v0(void);
     virtual void v1(void);

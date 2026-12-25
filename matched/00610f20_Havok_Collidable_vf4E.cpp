@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the byte at offset 0x88 of the object; virtual function 78 of Havok::Collidable and 5 more classes.
 // Owner class unknown: a thiscall getter for the byte at offset 0xa4.
 struct FUN_004a3860_Owner {
     char pad_0[0x88];

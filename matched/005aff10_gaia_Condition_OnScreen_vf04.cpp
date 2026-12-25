@@ -1,4 +1,6 @@
 // STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0% not tried yet)
+// NAME: gaia::Condition_OnScreen::Reset
+// DOES: [Scripts] Sets the result back to its start value and empties the list; virtual function 4 of gaia::Condition_OnScreen.
 struct Condition_OnScreen {
     char pad_0[0x20];
     char f20;

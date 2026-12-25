@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::LogChannel::SetLevel
+// DOES: [Debug] Gives a channel of the network log its own level and hands it down to the channels below.
 extern int g_153b58c;
 void Fcall633210(int a, int b);
 struct X633750 {

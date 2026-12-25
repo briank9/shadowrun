@@ -1,4 +1,5 @@
 // STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0% not tried yet)
+// DOES: [AI] Takes an object out of the list at offset 0x8c; virtual function 80 of gaia::AI and 10 more classes.
 struct Squad_Target {
     void Target(void);
 };

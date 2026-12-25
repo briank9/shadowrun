@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an iterator over a list of objects and sets it to the first object that still exists.
 // Twin of 005b5ef0 with one extra (unused) stack argument: ret 8.
 struct InitObj {
   void* a;

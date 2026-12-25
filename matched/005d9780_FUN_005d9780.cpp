@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given values at offsets 0 and 4 of the object.
 struct Pair8b {
     int lo;
     int hi;

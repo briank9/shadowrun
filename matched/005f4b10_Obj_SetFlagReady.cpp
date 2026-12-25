@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 0x192 of the object to 1; used by sr::State_Melee::Update and sr::Bot_Melee::Update.
 struct Obj {
   char pad_0[0x192];
   bool field_192;

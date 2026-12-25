@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [AI] Clears the flag at offset 0x191 when the time at offset 0x1c8 has passed, or while the flag at offset 0x178 of the AI world is set.
 struct Clock { char pad0[0x30]; double t; };
 struct Global { char pad0[0x178]; char flag; };
 extern Global* g_glob;

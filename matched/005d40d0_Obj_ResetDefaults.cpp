@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::AIMap::PathFinder::BeginRequest
+// DOES: [AI] Takes over the waiting request of a path finder as the present one (offset 0xb4) and marks it as started.
 struct StateSub {
     void CopyFrom(void* owner);
 };

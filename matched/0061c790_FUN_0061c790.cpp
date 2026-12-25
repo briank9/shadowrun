@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the 32-bit value at offset 0x30 of the object to zero and sets the floats at offsets 0x2c and 4 of the object to 3.40282e+38.
 // thiscall: two float fields (+4, +0x2c) get the extern const float constant, int at +0x30 is zeroed.
 extern const float g_hk_f2a7a4;
 struct Flt61 {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns through the first argument whether two layers may touch: tests a bit in the table at offset 0x110.
 struct Bits5415 {
   char pad[0x110];
   int t[16];

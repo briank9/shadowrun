@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen: bool B11)
+// DOES: [Core] Returns whether the 32-bit value at offset 4 of the object equals the 32-bit value at offset 4 of the given record.
 // FUN_005ea1e0 (20 bytes), see tools/match/gen_bool.py
 struct T {
     char pad_0[0x4];

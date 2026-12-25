@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Stores the opposite rotation of a quaternion: turns the signs of the first three numbers over.
 // Havok: this = negated copy of *src (x,y,z negated via -0.0 subss; w copied).
 struct hkVec4Neg {
   float x, y, z, w;

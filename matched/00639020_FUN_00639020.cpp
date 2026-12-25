@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the given record to offset 0x18 and marks it as set at offset 0x10.
 struct Inner00639020 { void Target637ef0(); };
 struct S00639020 {
     char pad_0[0x10];

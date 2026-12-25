@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CustomMemory::FreeBlock
+// DOES: [Memory] Frees one memory block of the physics engine, unless it is null; virtual function 4 of CustomMemory.
 // CustomMemory::vf04: __thiscall with 3 stack args (ret 0xc, this unused); frees the first arg via Mem_FreeOrRelease(p, global) when p is non-null.
 void __stdcall Mem_FreeOrRelease(void* p, void* ctx);
 

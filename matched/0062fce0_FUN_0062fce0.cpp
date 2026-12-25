@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::UserIdentifier::UserIdentifier_Random
+// DOES: [Network] Creates a user identifier, with a random 64-bit number when the argument is true.
 // FUNCTION: 0062fce0 ??0Obj62@@QAE@_N@Z
 struct Sub48 {
     void Init();

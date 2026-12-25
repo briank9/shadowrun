@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the number at offset 0x30 is above zero.
 struct S {
     char pad_0[0x30];
     unsigned f_30;

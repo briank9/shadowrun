@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two addresses differ in the user number (offset 0x48) or the value at offset 0x50.
 struct Unl6894_K {
     char pad_0[0x48];
     int k48;

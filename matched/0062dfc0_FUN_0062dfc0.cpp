@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_4949: flag-conditional game free with global tag, returns this)
+// DOES: [Core] Deleting destructor of a class with nothing to clean up: frees the memory of the object if asked to.
 extern int g_xuiModuleTag;
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 struct S {

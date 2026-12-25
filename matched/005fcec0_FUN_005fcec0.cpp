@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template bitget)
+// DOES: [AI] Returns the bits 0x1fff of the first 32-bit value of the object shifted right by 18 bits.
 struct S {
     unsigned int f_0;
     unsigned int FUN_005fcec0();

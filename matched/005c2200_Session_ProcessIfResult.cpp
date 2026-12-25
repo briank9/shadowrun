@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::MoverAI::MakeThreatKnown
+// DOES: [AI] Marks an opponent as known, if the AI has an entry for them.
 struct Body {
   void UpdateStep();
 };

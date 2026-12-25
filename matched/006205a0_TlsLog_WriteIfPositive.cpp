@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees an array in the memory of the physics engine, unless the array does not own its memory (negative size at offset 8).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex_00620570;
 struct Pool_00620570 {

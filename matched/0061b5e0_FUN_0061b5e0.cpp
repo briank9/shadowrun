@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the given value without its sign.
 #include <math.h>
 #pragma intrinsic(fabs)
 

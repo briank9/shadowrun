@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns an entry of the chosen chain of the blackboard: the one after the given number of steps, or null when the chain is shorter. Virtual function 1 of gaia::AIBlackboard and 1 more class.
 // gaia::AIBlackboard::vf01: resizes the per-index vector, then walks the chain at begin[p2] up to p3 steps.
 struct Vec8 {
   int pad_0;

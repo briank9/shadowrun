@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D18)
+// NAME: Netlib::Bitstream::PeekBits12
+// DOES: [Network] Reads a number of 12 bits from a message without moving on in it.
 // *out = 0; this->A(out, 12); this->B(12).
 struct X {
     void A(int* out, int n);

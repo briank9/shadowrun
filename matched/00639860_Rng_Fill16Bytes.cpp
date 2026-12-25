@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib_KeyPart16_MakeRandom
+// DOES: [Network] Fills a key part of 16 bytes with random bytes and marks it as set.
 struct CryptProvider {
     void Gen(int n, unsigned char* buf);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Opens the LIVE menu of the computer (XShowGuideUI) once; does nothing when it has been opened by this object before.
 void __stdcall Ordinal_5215(int x);
 
 struct PoolOwner {

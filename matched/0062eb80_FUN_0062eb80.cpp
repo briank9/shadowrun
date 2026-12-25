@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E16)
+// NAME: Netlib::Bitstream::WriteBits9
+// DOES: [Network] Writes a number with 9 bits into a message.
 // forwarder: this passes through in ecx, G(a, 9).
 struct X { void G(int a, int n); void F(int a); };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Condition_Exist::Condition_Exist
+// DOES: [Core] Creates an object of the class gaia::Condition_Exist: runs the constructor of gaia::Condition and sets the start values at offsets 0x69 and 0x68.
 struct Base5 {
     Base5(void* a);
     virtual void Vf0();

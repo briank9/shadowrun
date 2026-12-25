@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Timer::Stop
+// DOES: [Scripts] Stops a timer of the mission script at the present time, if it is running.
 struct Src {
   char pad_0[0x30];
   double field_30;

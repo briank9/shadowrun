@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Wakes a body up and calls virtual function 19 of its motion (offset 0xa0).
 // hkpRigidBody::applyForce forwarder: activate(); getRigidMotion()->v19(...) (stack args forwarded by the tail jmp)
 struct V4 { float x, y, z, w; };
 // 4-byte wrapper (hkSimdReal-like): a plain float by value is reloaded/re-pushed via fld/fstp (21.4%)

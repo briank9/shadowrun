@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [AI] Returns the 32-bit value at offset 0x4b0 of the object.
 struct S {
     char pad_0[0x4b0];
     int f_4b0;

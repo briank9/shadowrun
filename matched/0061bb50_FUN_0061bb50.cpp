@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
 // STATUS: MATCH
+// DOES: [Math] Stores a vector of four numbers with all signs turned over.
 // Thiscall: this->v[i] = K - in->v[i] for four floats, K = global float constant (loaded first).
 extern const float g_k_61bb50;
 struct Vec4_61bb50 {

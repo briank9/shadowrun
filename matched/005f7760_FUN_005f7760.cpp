@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the given bits in the value at offset 0x20.
 struct Unk_005f7760 {
     char pad_0[0x20];
     unsigned int field_20;

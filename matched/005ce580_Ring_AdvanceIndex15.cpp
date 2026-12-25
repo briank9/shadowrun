@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Moves the global step number of the AI (0x1279de8) on by one; begins again at 0 after 14.
 // FUNCTION: 005ce580
 extern int DAT_01279de8;
 

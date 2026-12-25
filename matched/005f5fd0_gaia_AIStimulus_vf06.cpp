@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether a number is in the list of five 16-bit numbers at offset 0x40; virtual function 6 of gaia::AIStimulus and 1 more class.
 namespace gaia {
 struct AIStimulus {
     char pad_0[0x40];

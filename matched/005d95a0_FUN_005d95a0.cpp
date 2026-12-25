@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [AI] Returns the top bit of the chosen byte of the list at offset 0x28.
 struct M { void Call(); };
 struct S {
     char pad_0[0x28];

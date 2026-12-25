@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the time since the moment stored at offset 0x28, or zero while the flag at offset 0x178 of the AI world is set.
 // Timer_GetElapsed: returns (global time - this->stamp) as float, or 0 when the flag byte is set.
 struct FlagHolder { char pad_0[0x178]; unsigned char b178; };
 struct TimeHolder { char pad_0[0x30]; double t30; };

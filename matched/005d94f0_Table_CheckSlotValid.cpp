@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether a cell of a block can be used: its bit in the first value is set and its zone code is not 0xfff.
 struct Table {
   unsigned short words[1];
   int CheckSlotValid(int slot);

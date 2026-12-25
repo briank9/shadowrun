@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Condition_Exist::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::Condition_Exist: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005ac150
 struct GlobalObj {
     virtual void Release(int flags);

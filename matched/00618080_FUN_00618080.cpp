@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00595050)
+// DOES: [Physics] Gives an object back to the memory of the physics engine that belongs to the present thread.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_tls_index_595050;
 struct PoolOwner {

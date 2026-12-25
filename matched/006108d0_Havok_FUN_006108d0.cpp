@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// NAME: Havok::WorldModel::Create
+// DOES: [Physics] Creates an object of the class Havok::WorldModel: gets 120 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 // Factory: allocate 0x78 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (0 member store(s) around the vptr store).
 extern int g_ctorArg;

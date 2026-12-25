@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Marks the lock as free of an owner (-1 at offsets 0x28 and 0x2c) and leaves it (critical section at offset 0xc).
 // FUN_00609d40 (20 bytes): two stores of -1, then return the result of a stdcall import on &member
 extern "C" __declspec(dllimport) int __stdcall FUN_00609d40_import(void*);
 struct S {

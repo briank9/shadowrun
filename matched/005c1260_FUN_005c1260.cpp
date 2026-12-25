@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies 28 bytes from the given record to the object and returns the object.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct V3 { int x, y, z; };
 struct Blk { V3 p; int c; float e; int f, g; Blk& operator=(const Blk& o); };

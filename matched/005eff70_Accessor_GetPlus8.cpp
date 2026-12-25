@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the address of the part at offset 8 of the object.
 struct Accessor_GetPlus8_Obj {
     void* Accessor_GetPlus8();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds a value in the array at offset 0x10 and returns its index, or -1.
 struct Tbl612450 {
   int count;
   char pad_4[0xc];

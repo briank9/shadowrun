@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies a place of a cell with its value.
 struct Src { int pad[8]; float f20; };
 struct Obj {
   int pad[8];

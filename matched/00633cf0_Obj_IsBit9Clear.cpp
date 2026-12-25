@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the bit 0x200 of the value at offset 0x464 is clear.
 struct Obj {
     char pad_0[0x464];
     unsigned int field_464;

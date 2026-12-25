@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets the bits 0x4000 in the 16-bit value of the chosen entry of the array of 2-byte entries that starts at the object.
 struct Flags {
     void SetBit14AtIndex(int index);
 };

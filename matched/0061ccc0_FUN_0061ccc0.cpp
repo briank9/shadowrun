@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter2)
+// DOES: [Core] Returns the first 32-bit value of the object behind the pointer at offset 8.
 struct T;
 struct S {
     char pad_0[0x8];

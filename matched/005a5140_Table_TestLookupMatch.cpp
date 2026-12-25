@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether a place in the array at offset 0x264 is free or already belongs to the given object; false for a negative number.
 struct Slot {
     int Lookup();
 };

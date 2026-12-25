@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the value at offset 8 of the first entry of the list that the pointer at offset 8 leads to, or zero when there is none.
 struct Node61 {
     char pad_0[8];
     int v;

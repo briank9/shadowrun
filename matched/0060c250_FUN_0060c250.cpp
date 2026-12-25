@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores three values at offsets 0x30 to 0x38 of the chosen ray of a group.
 struct S {
     char pad[8];
     char* base;

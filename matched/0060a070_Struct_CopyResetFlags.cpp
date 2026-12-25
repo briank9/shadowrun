@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Turns a box given by two vectors of three numbers into the form of the physics engine with four numbers; the fourth ones are zero.
 // FUNCTION: 0060a070
 struct Pair32 {
     float f0, f1, f2, f3, f4, f5, f6, f7;

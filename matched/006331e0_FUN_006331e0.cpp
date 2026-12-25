@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Frees all channels below a channel of the network log, with everything below them.
 void Holder_FreeNode(void* p);
 struct Holder2 {
   Holder2* first;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the sum of the argument plus 0xd times 0x10 and the object.
 struct S {
     char* FUN_005a38f0(int i);
 };

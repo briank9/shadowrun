@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [AI] Copies the place of a cell of the AI map (32 bytes) to offset 0x20 of the object.
 struct M { void Call(); };
 struct S {
     char pad_0[0x20];

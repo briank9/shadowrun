@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns one of two records: that at offset 0x200 when both flags at offsets 0x442 and 0x444 are off, else that at offset 0x170.
 struct BufferGetter {
     char pad_0[0x170];
     char buf_170[0x90];

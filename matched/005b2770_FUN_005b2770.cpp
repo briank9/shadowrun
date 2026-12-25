@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Returns whether the present time is later than the start time at offset 0x60 plus the time at offset 0x50.
 struct G30 { char pad[0x30]; double d30; };
 extern G30* g_cfg_5b;
 struct Obj5b {

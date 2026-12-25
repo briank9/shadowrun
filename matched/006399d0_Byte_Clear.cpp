@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the byte at offset 0 of the object to zero; used by Netlib_Shutdown.
 struct Byte_Obj {
     void Byte_Clear();
 };

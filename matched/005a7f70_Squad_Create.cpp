@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Squad::Create
+// DOES: [AI] Creates an object of the class gaia::Squad: gets 872 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 namespace gaia {
 struct Squad {
     Squad* ctor_dtor(int x);

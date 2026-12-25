@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Reads a script value from a stream and returns the stream; clears the old value first.
 struct RefObj {
   void Class_ReleaseRefAndCleanup();
 };

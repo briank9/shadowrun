@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XLive_Shutdown
+// DOES: [Network] Shuts down the LIVE library (XLiveUninitialize), if it was started.
 void Ordinal_5003(void);
 
 struct WOrdinal {

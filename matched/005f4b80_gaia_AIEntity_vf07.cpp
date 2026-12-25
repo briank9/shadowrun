@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 0x19a of the object to 1; virtual function 7 of gaia::AIEntity.
 namespace gaia {
 struct AIEntity {
   char pad_4[0x196];

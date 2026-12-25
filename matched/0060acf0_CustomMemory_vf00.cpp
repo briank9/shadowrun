@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CustomMemory::DeletingDestructor
+// DOES: [Memory] Destroys the memory object of the physics engine and frees it if asked to; virtual function 0 of CustomMemory.
 extern void (__cdecl* g_free_60acf0)(void*);
 struct CustomMemory {
     void cleanup();

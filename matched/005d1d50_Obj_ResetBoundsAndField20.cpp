@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty place of a cell with a value of zero.
 // FUNCTION: 005d1d50
 struct BoundsObj {
     char pad_0[0x20];

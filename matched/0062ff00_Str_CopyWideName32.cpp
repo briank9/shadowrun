@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Copies a wide text into the buffer of 32 characters at the start of the object, clears the rest and returns the object.
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* dst, unsigned int dstCount, const wchar_t* src, unsigned int count);
 void* __cdecl Zero_Bytes(void* p, int c, unsigned int n);
 

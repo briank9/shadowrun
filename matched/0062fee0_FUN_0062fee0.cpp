@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F26)
+// DOES: [Text] Turns a text into wide text in a buffer of 32 characters.
 // cdecl forwarder to the CRT import mbstowcs_s, arguments reordered / constants added.
 extern "C" __declspec(dllimport) int __cdecl mbstowcs_s(unsigned int*, wchar_t*, unsigned int, const char*, unsigned int);
 

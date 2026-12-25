@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets the 32-bit value at offset 0x10 of the object to 1, sets the 32-bit value at offset 0x18 of the object to 0x10, sets the 32-bit value at offset 0x1c of the object to zero and returns the object.
 struct S {
     char pad_0[0x10];
     int f_10;

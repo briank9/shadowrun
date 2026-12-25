@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Returns the time at offset 0x5c when the kind of the action at offset 0x58 is 1, else 0.0; virtual function 56 of gaia::Action_Delay.
 namespace gaia {
 struct Action_Delay {
     char pad_0[0x58];

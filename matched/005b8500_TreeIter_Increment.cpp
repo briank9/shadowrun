@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the last entry below a given entry of a sorted tree by following the right links; the end entry is marked by the byte at offset 0x19; used by TextTree_EraseAt.
 struct TreeIterNode {
     char pad_0[8];
     TreeIterNode* link_8;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the LIVE address of a machine into a message: one bit for the flag at offset 0x45, then the address at offset 0x46.
 void __stdcall Helper63(int a);
 
 struct Outer {

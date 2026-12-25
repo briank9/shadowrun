@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a part of an area of the AI map as a copy of the given one.
 struct Sub8 { void Init(); };
 struct Sub28 { void Init(); };
 struct X {

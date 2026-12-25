@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Search::TryLock
+// DOES: [Core] Tries to enter the lock of a path search without waiting; when that works, counts it, notes the thread and returns true.
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned idx);
 extern unsigned g_tls_idx;                       // 0x1268dec

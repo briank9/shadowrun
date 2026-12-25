@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Action_Timer::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::Action_Timer: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005abd00
 struct GlobalObj {
     virtual void Release(int flags);

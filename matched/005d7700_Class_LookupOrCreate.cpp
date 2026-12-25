@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns an AI object by its number, from the store of ready objects or newly loaded, and adds it to the live objects of the world.
 // FLAGS: /O2 /Gy
 struct Res;
 struct G { void* vt; __forceinline void Created(Res* r) { ((void (__thiscall*)(G*, Res*))(*(void***)this)[61])(this, r); } };

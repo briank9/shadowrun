@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given value at offset 0x1c0 of the object and sets the byte at offset 0x198 of the object to 1.
 // Obj_SetPendingValueFlag: stores the float argument at +0x1c0 and sets the byte flag at +0x198 to 1.
 struct PendingObj {
   char pad_0[0x198];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an array with the given number of 48-byte entries in the memory of the physics engine.
 extern void* Unl6894_gHeap2;
 __declspec(dllimport) void* __stdcall Unl6894_GetHeap2(void* h);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// NAME: Havok::AdeptWorldRayCaster::AdeptWorldRayCaster
+// DOES: [Core] Creates an object of the class Havok::AdeptWorldRayCaster: sets the 32-bit values at offsets 0x40 and 0x44 of the object to zero.
 extern char g_ref_0_0;
 struct S {
     void* f_0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the values at offsets 0x1c8 and 0x191 of the object to zero; used by sr::State_Panic::Enter.
 // Reset_ClearPairFields: thiscall, zeroes the double at +0x1c8 and the byte at +0x191.
 struct Reset {
   char pad_0[0x191];

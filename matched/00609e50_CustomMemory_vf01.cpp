@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CustomMemory::AllocateBlocks
+// DOES: [Memory] Gets a number of memory blocks of one size for the physics engine and stores their addresses; virtual function 1 of CustomMemory.
 extern int DAT_01279f2c;
 void* __stdcall Mem_AllocWithTlsHeap(int, int);
 

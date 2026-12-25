@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes the 16 16-bit values of the object to a stream, one after the other.
 struct Iface {
     virtual void v0(void);
     virtual void v1(void);

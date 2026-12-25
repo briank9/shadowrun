@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns one of two records: that at offset 0x110 when both flags at offsets 0x442 and 0x444 are off, else that at offset 0xe0.
 struct SubobjClass {
     char pad_0[0xe0];
     char sub_e0[0x30];

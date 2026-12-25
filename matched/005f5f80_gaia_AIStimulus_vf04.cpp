@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the number at offset 0x10 divided by the second argument is at least the first one; false when the second is 0.1 or less. Virtual function 4 of gaia::AIStimulus and 1 more class.
 struct AIStimulus {
     char pad_0[0x10];
     float f10;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the length whose square is at offset 0xc; works out the square root only once and keeps it at offset 8.
 #include <math.h>
 #pragma intrinsic(sqrt)
 

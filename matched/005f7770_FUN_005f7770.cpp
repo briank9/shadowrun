@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6603)
+// DOES: [AI] Returns the highest of the lowest five bits that is set in the value at offset 0x20, or zero.
 // thiscall: highest of bits 0..4 set in the word at +0x20, returned as 1 << bit (0 if none).
 struct S {
   char pad_0[0x20];

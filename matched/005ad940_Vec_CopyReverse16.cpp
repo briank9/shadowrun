@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the dst pointer (copy_backward style))
+// DOES: [Containers] Copies a range of 16-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy; used by Record16_CopyBackward.
 // FLAGS: /O2 /Gy /EHsc
 struct Ent16 {
   float a;

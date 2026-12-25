@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies the lowest four bits of a value into the marks at offset 0x20.
 struct FlagsHolder {
     char pad_0[0x20];
     unsigned f;

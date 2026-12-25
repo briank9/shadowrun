@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XLive_OnResetDevice
+// DOES: [Rendering] Tells the LIVE library that the drawing device was reset (XLiveOnResetDevice), if it knows of one.
 struct Ord5007Holder {
     char pad_0[1];
     char flag_1;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes an object out of the list at offset 0x164 and clears its flag at offset 0x1d.
 struct Sub { void Free(void* p); };
 struct Blob { char pad_0[0x1d]; unsigned char b; };
 struct Owner {

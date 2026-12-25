@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game logic] Stores a reference to an object at offset 0x70: the number at offset 4 of the given object, or zero when there is none; virtual function 55 of gaia::Trigger and 1 more class.
 // gaia::CinemaTrigger::vf37
 struct Src {
     char pad_0[4];

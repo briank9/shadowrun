@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the four numbers at offsets 4 to 0x10 are all less than those of the given place of a cell.
 // Thiscall, one pointer arg: returns 1 only if all four ints of this (+4..+0x10) are less than the other's.
 struct Box6dd0 {
     int pad_0;

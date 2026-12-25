@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Leaves the critical section at the 32-bit value at offset 4 of the object.
 // FUNCTION: 006332b0
 struct CRITICAL_SECTION_;
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

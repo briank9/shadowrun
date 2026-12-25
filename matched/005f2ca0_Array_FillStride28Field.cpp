@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 40-byte entries with copies of one value: an area of the path search with a value.
 struct Elem28 {
     char pad_0[0x24];
     float f24;

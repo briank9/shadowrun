@@ -1,5 +1,6 @@
 // FUNCTION: 0x005b8f90
 // STATUS: MATCH (100.0%)
+// DOES: [Text] Creates a record of a shared text as the key and a value of a number and a second shared text; counts one more user of each text.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct RefStr {
     char* m_ptr;

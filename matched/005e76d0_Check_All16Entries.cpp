@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether two areas of the AI map have equal contents in all 16 parts.
 struct Ent {
     char pad_0[0x38];
     bool Wrap_NotHelperResult(int p);

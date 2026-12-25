@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives memory back to the memory object of the network library (memory category 0x1e).
 // Config_SetValue30: calls virtual slot 4 (+0x10) of the global object with (param, MemTag(0x1e)).
 struct MemTag {
   int v;

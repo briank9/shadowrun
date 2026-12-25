@@ -1,4 +1,5 @@
 // STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0% not tried yet)
+// DOES: [AI] Sets the 16-bit values at offsets 0x1c and 0x14 of the object to zero; virtual function 2 of gaia::AIEmotion and 1 more class.
 struct AIEmotion {
     char pad_0[0x14];
     short f14;

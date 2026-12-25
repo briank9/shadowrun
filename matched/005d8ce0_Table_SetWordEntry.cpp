@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Writes the second argument to one entry of the array of 2-byte entries that starts at the object.
 // Stores a 16-bit value at word index idx of the table at this.
 struct WordTable {
   void SetWordEntry(int idx, unsigned short v);

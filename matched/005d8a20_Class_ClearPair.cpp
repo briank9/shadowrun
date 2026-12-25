@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the 8-byte values at offsets 0 and 8 of the object to zero and returns the object.
 // Zeroes the 16-byte block at this with pxor + two movq stores (_mm_storel_epi64) and returns this.
 #include <emmintrin.h>
 struct ClearPair {

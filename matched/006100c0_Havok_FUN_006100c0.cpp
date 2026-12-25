@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::CharacterPhantomCollector::CharacterPhantomCollector
+// DOES: [Physics] Creates a collector for the contact points of a character.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct __declspec(align(16)) Hit { float data[12]; };
 struct Arr { Hit* d; int n, c; Hit st[8]; __forceinline Arr() : d(st), n(0), c(0x80000008) {} };

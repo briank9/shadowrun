@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Queues the text about what a user is doing (property 0x8001) to be sent to LIVE.
 namespace Netlib {
 struct UserIdentifier {
     void ctor_dtor(int a, int* tag, int c);

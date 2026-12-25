@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether two blocks of 16 16-bit values are equal.
 struct WstrBuf {
     bool CompareFixed16(int p);
 };

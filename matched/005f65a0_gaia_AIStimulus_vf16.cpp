@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether less than the given time has passed since the moment at offset 0x28; virtual function 22 of gaia::AIStimulus and 1 more class.
 namespace gaia {
 struct AIStimTarget {
     char pad_0[0x30];

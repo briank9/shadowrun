@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the 32-bit value at offset 0x14 of the object to zero and sets the float at offset 4 of the object to 3.40282e+38.
 struct Rec_0060eba0 {
   char pad[4];
   float f4;

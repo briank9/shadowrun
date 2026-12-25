@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [Network] Writes the 8 bytes from offset 1 of the argument on into a message.
 struct BitWriter {
   void WriteByte(int v);
   void Wrap_CallD4C0(int v);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the 16-bit value at offset 4 of the object equals 0xffff.
 struct S5e7 {
   char pad_0[4];
   unsigned short f_4;

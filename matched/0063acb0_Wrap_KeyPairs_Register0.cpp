@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Registers the key of a session with LIVE; the last argument is zero.
 void __stdcall KeyPairs_Register(int a, int b);
 
 // FUNCTION: 0063acb0

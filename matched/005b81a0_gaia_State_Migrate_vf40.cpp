@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::State::GetDebugText
+// DOES: [AI] Adds the name of the state and a fixed text to a text for the debug display; virtual function 64 of gaia::State and 71 more classes.
 namespace gaia {
 struct SharedStr {
     void Assign(int v);

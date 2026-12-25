@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Calls virtual function 63 of the two objects behind the pointers at offsets 0xec and 0xf0, as far as they exist; virtual function 41 of gaia::MoverAI and 2 more classes.
 namespace gaia {
 struct MoverAI {
   char pad_0[0xec];

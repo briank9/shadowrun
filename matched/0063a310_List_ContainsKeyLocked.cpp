@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::KeyPairs::Contains_0063a310
+// DOES: [Network] Returns whether the list of registered session keys has the given key; looks under the lock at offset 0x100.
 struct Finder {
   void Find(int* out, int key);
 };

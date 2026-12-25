@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether two blocks of 16 bytes are equal.
 // Mem_CompareBlock16
 struct Blk {
   bool Cmp16(char* p);

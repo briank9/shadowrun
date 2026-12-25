@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: C11)
+// DOES: [Physics] Creates a list with room for 8 vectors inside the object and the given number of used entries.
 // hkInplaceArray<T, 8>(int size) ctor: hkArray(m_storage, size, 8) -> data = inline storage (+0x10),
 // size, capacity 8 | DONT_DEALLOCATE_FLAG.
 struct __declspec(align(16)) Elem { float v[4]; };   // hkVector4-like: storage padded to +0x10

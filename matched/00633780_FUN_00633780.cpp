@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_4749: sets dirty flag, then Tree_PropagateTimestamp(g_root, 0))
+// NAME: Netlib::LogChannel::InheritLevel
+// DOES: [Debug] Lets a channel of the network log take the level of its parent and hands that down.
 // FUNCTION: 00633780
 struct TsNode;
 void __cdecl Tree_PropagateTimestamp(TsNode* node, TsNode* parent);

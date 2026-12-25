@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores a team number in the first free place of a list of 20; does nothing for the special values 0xfe and 0xff. Free places hold 0xff.
 struct CodeList {
     char pad_0[0x34];
     int slots[20];

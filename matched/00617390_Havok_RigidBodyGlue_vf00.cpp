@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Havok::RigidBodyGlue::DeletingDestructor
+// DOES: [Physics] Destroys the link between a game object and its body and frees its memory if asked to; virtual function 0 of Havok::RigidBodyGlue.
 // FUNCTION: 00617390 ??_GRigidBodyGlue@@UAEPAXI@Z
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

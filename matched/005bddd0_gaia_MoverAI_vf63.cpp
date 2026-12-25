@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::MoverAI::IsAnyoneAlive
+// DOES: [AI] Returns the byte at offset 0x16d of the object behind the pointer at offset 0x1d8; virtual function 99 (IsAnyoneAlive) of gaia::MoverAI and 2 more classes.
 namespace gaia {
 struct MoverSub {
     char pad_0[0x16d];

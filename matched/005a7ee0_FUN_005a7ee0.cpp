@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Passes the given value and a zero on to FUN_005a7320.
 struct Tag {
     int v;
     Tag(int x) : v(x) {}

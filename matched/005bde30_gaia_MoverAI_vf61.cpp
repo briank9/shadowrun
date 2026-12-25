@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the float at offset 0x13c minus the one at offset 0x140 of the object at offset 0x1d8; virtual function 97 of gaia::MoverAI.
 // gaia::MoverAI::vf61
 struct MoverData {
     char pad_0[0x138];

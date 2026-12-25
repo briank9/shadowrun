@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how many members a squad has or, while the flag at offset 0x2b1 is set, the planned number at offset 0x18c; virtual function 92 of gaia::Squad and 1 more class.
 // gaia::Squad::vf5C
 struct Pool {
     int ReleaseInactiveNodes();

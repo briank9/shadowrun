@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies the first 32-bit value of the given record to offset 0x1c4 of the object and sets the byte at offset 0x199 of the object to 1.
 struct Obj {
   char pad_0[0x199];
   char field_199;

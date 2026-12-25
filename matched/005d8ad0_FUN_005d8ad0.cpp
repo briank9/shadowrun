@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether all 16 bytes of the object are equal.
 struct R5d8ad0 {
   bool Same16();
 };

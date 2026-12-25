@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Hands a value out through the last argument for the property 0x16; does nothing for all others. Virtual function 90 of gaia::MissCineCoreAI.
 // gaia::MissCineCoreAI::vf5A
 struct CineTarget {
     void SetFirstDword(float v);

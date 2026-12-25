@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Calls virtual function 5 of the object behind the pointer at offset 0x1d8; virtual function 134 of gaia::MoverAI and 2 more classes.
 namespace gaia {
 struct MoverAI {
     char pad_0[0x1d8];

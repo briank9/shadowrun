@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: hkClosestCdPointCollector::hkClosestCdPointCollector
+// DOES: [Physics] Creates an object of the class hkClosestCdPointCollector: sets the 32-bit value at offset 0x30 of the object to zero, sets the floats at offsets 0x2c and 4 of the object to 3.40282e+38.
 // 0.5f is a placeholder float literal for the constant at 0x00f2a7a4; using a literal hoists the constant load before the vptr store.
 struct Tm61 {
     Tm61();

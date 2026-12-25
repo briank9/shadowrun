@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Looks up a key in a table of the Havok manager under its lock and takes the entry out.
 struct Table {
     void LookupLocked(int a, int b);
 };

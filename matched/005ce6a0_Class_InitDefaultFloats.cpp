@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the float at offset 0x458 of the object to -1, sets the 32-bit value at offset 0x4b0 of the object to zero, sets the byte at offset 0x495 of the object to 1 and sets the float at offset 0x460 of the object to 1.
 struct Cls {
   char pad_0[0x458];
   float f458;

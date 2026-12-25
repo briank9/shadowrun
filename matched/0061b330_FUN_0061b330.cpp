@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: C07)
+// DOES: [Containers] Makes sure that an array of 48-byte entries has room for the given number of entries; at least doubles its room when it grows.
 // hkArray<T>::reserve(n) for a 0x30-byte T: grow to max(n, 2 * capacity) through hkArrayUtil::_reserve.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };
 struct Elem { int v[12]; };               // sizeof 0x30

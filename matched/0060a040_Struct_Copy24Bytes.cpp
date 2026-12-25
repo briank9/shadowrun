@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 12 bytes from the second argument (offset 0x10) to the given record (offset 0xc) and copies 12 bytes from the second argument to the given record.
 // Struct_Copy24Bytes
 
 // FUNCTION: 0060a040

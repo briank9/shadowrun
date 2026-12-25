@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Wakes a body up and calls virtual function 18 of its motion (offset 0xa0).
 // hkpRigidBody::applyAngularImpulse forwarder: activate(); getRigidMotion()->v18(...) (stack args forwarded by the tail jmp)
 struct V4 { float x, y, z, w; };
 struct Motion {

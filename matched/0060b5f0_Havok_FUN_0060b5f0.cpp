@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets the values at offsets 0x20 and 0x24 of the object to zero and returns the object.
 struct S {
     char pad_0[0x20];
     char f_20;

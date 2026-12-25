@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: GameSession_ShutdownAll
+// DOES: [Network] Shuts down all four game sessions (0x153b788) that are in use.
 // FUNCTION: 00636b00
 struct Slot {
   char active_0;

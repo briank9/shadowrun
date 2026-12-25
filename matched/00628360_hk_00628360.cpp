@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes the given value to the byte at offset 0xac of the object and writes the given value to the byte at offset 0x19 of the object behind the pointer at offset 0x50.
 namespace Havok {
 struct Child_00628360 {
     char pad[0x19];

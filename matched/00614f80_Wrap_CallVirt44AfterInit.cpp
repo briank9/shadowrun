@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Wakes a body up and calls virtual function 17 of its motion (offset 0xa0).
 // hkpRigidBody::applyPointImpulse(imp, p) { activate(); getRigidMotion()->applyPointImpulse(imp, p); }
 // the stack args are forwarded by the tail jmp: without parameters the slot load is hoisted (61.5%)
 struct V4 { float x, y, z, w; };

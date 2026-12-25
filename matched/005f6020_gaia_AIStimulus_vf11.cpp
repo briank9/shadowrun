@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Tells the mood of an AI about the event 8; virtual function 17 of gaia::AIStimulus and 1 more class.
 namespace gaia {
 struct Target {
     void** vptr;

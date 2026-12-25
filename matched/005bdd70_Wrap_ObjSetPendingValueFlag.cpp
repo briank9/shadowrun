@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Hands a number to the object at offset 0x1d8, which stores it and marks it as new.
 struct Target1d8 {
   void Set(float v);
 };

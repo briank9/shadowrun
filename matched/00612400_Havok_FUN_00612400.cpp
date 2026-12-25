@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00488c70)
+// NAME: Havok::SkeletonGlue::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Havok::SkeletonGlue: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00612400
 struct GlobalObj {
     virtual void Release(int flags);

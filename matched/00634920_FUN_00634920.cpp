@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Switches on or off that this machine answers the connection tests of others (listener at 0x10fc8e0).
 // Tail-jumps to the thiscall Network_SetQosListen (0x668800) with the global object as this.
 struct NetQos634920 {
   void FUN_00668800(char c);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template indexbig)
+// DOES: [Containers] Returns the address of one entry of an array of 352-byte entries, whose pointer is at offset 0x30 of the object.
 struct E { int b[88]; };
 struct S {
     char pad_0[0x30];

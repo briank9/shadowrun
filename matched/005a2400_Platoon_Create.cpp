@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Platoon::Create
+// DOES: [AI] Creates an object of the class gaia::Platoon: gets 504 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 namespace gaia {
 struct Platoon;
 struct Platoon {

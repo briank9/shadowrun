@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sends the members of a platoon to the next squads as soon as the group is weakened enough, and remembers that at offset 0x17b.
 // FUNCTION: 005a36f0
 char __stdcall Query_CheckRatioThreshold(void* p, int v);
 

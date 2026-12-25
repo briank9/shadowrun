@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Sets the byte at offset 0xa of the object to 1.
 struct S {
     char pad_0[0xa];
     char f_a;

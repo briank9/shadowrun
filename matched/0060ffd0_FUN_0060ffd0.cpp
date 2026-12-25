@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: hkAllCdPointCollector::hkAllCdPointCollector
+// DOES: [Physics] Creates a collector for all contact points, with room for 8 of them inside the object.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct __declspec(align(16)) Hit { float data[12]; };
 struct Arr { Hit* d; int n, c; Hit st[8]; __forceinline Arr() : d(st), n(0), c(0x80000008) {} };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Copies a record of a number and a shared text and counts one more user of the text.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* p);
 struct FloatPtrPair {
     float f;

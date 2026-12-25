@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the kind of cover (2 bits) for one direction in the cover value of a cell; the two yes/no values above them go out through the second and third argument, when given.
 struct UintPairHolder {
   unsigned bits;
   unsigned Get(int p, unsigned* a, unsigned* b);

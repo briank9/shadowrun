@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Marks a cell of a block as empty: clears its bit at offset 4 and sets its zone code to 0xfff.
 struct Sub5415 { int d; void Fn(int a, int b); };
 struct Obj5415 {
   char pad[4];

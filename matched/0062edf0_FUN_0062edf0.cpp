@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E17)
+// NAME: Netlib::Bitstream::ReadBits9
+// DOES: [Network] Reads a number of 9 bits from a message.
 // `*out = 0; G(out, 9);` with this passing through in ecx.
 struct X { void G(int* a, int n); void F(int* a); };
 

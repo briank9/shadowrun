@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores four yes/no values in the lowest four bits of the first value and returns the object.
 // FUNCTION: 005e9ed0
 struct Flags4 {
     unsigned int f0 : 1;

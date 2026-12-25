@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: HavokError::IsError
+// DOES: [Physics] Returns whether a message is a real error (kind 2 or 3) and switched on; virtual function 2 of HavokError.
 struct HavokError {
     virtual void s0();
     virtual void s1();

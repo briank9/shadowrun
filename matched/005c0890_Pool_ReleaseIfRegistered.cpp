@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Takes an object out of the list at offset 0x274, if it is in it.
 struct PoolTable { bool FindByHandle16(unsigned h); void ReleaseNodeByKey(unsigned h); };
 struct PoolOwner {
     char pad_0[0x274];

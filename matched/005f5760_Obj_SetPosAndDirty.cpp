@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies 12 bytes from the given record to the object (offset 0x1a8) and sets the byte at offset 0x196 of the object to 1; used by gaia::MoverAI::UpdateMovementAndTurn.
 struct Vec3f {
     float x, y, z;
 };

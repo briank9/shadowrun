@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies a ray hit with the object it belongs to.
 struct Src2 { char pad_0[0x50]; int v50; };
 struct Dst2 {
   char pad_0[0x50];

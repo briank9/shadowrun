@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Compares two opponent records for sorting: true when the priority at offset 0x4b0 is higher, or when it is equal and the value at offset 0x45c is less than the one at offset 0x458 of the other.
 struct SortKey {
   char pad_0[0x458];
   float f458;

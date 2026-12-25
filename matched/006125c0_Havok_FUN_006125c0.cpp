@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given value at offset 0 of the object and sets the 32-bit value at offset 4 of the object to zero.
 struct S {
   unsigned int f_0;
   unsigned int f_4;

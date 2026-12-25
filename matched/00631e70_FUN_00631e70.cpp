@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: BitstreamTest_RunAll
+// DOES: [Debug] Runs the test of the packing of network messages 1000 times.
 void __cdecl Helper631da0(int i);
 
 // FUNCTION: 00631e70

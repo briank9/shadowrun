@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns one of the eight directions as polar coordinates: the angle to the side, no angle up and the length 1.
 // Wrap_InitVec2ZeroOne
 float* __stdcall Angle_FromEnumRadians(float* out);
 

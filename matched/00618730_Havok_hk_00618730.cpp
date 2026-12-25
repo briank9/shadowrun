@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores both filter numbers of the object and gives the body the new filter, if there is one.
 struct Target {
     char pad[0x2c];
     unsigned val;

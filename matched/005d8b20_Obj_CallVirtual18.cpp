@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads 2 bytes from a stream (virtual function 6 of the stream); the object is their address; used by gaia::AIMap::Block::ReadCodesBinary and gaia::AIMap::Block::ReadBinary.
 // Obj_CallVirtual18: thiscall on a helper; calls virtual slot 6 (+0x18) of the stack object with (this, 2).
 struct Iface {
   virtual void vslot0();

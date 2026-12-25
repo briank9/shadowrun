@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: HavokError::SetEnabled
+// DOES: [Physics] Switches a kind of error message off by its number, or on again; virtual function 3 of HavokError.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct HavokHashSet {
     void Insert(int key, int value);

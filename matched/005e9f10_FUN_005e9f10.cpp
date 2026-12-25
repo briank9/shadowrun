@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted batch unlisted_3566)
+// DOES: [Core] Stores a value, clears the low 4 bits of the second value and returns the object.
 struct S {
     void* f_0;
     int f_4;

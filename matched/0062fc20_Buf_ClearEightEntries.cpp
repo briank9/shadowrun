@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads 8 bytes from a message to offset 1 of the argument on and clears the flag in front of them, which marks the key part as set.
 struct Bitstream {
   void ReadBit(char* p);
   void Buf_ClearEightEntries(char* buf);

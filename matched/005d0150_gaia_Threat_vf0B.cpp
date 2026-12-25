@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Looks up the object that the handle at offset 0x18 stands for, but makes no use of it; virtual function 11 of gaia::Threat.
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_handles[];                        // 0x011e8cf0
 

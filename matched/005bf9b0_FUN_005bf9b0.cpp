@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies 28 bytes from the given record to the object and returns the object.
 // Copy assignment of a 0x1c-byte record (returns *this): dword/float/int fields copied with an explicit memberwise
 // operator= (float fields go through x87 fld/fstp).
 struct Rec6896 {

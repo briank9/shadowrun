@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Wakes a body up and calls virtual function 15 of its motion (offset 0xa0).
 // hkpRigidBody forwarder (motion slot 0x3c): activate(); getRigidMotion()->v15(...) (stack args forwarded by the tail jmp)
 struct V4 { float x, y, z, w; };
 struct Motion {

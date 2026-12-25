@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an entry of an area of the path search and a value.
 struct Inner {
     Inner(int x);
 };

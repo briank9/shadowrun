@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a 64-bit number that is unset at first and then fills it from the argument.
 // thiscall: zero the 8-byte value (low dword 0, high 0x80000000), call a member with the arg, return this.
 struct Ctr64 {
     int lo;

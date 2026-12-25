@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the constant 9999; virtual function 139 of gaia::MoverAI.
 struct MoverAI {
   float vf8B();
 };

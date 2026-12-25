@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Changes the kind of motion of the body to 7 and sets the flag at offset 0x20; virtual function 31 of Havok::RigidBodyGlue.
 // FLAGS: /O2 /Gy
 struct Body {
     void Cmd_SendFlagsOrUpdateMotion(int a, int b, int c);

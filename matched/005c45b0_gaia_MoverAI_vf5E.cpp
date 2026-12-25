@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::MoverAI::GetTotalHealthShare
+// DOES: [AI] Returns the result of virtual function 93 of the object itself; virtual function 94 of gaia::MoverAI and 2 more classes.
 namespace gaia {
 struct MoverAI {
     void *vtable_ptr;

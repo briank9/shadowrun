@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies 12 bytes from the given record to the object (offset 0x1b4) and sets the byte at offset 0x197 of the object to 1.
 struct Vec3f {
     float x, y, z;
 };

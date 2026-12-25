@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the values at 7 places from offset 0 to 0x20 of the object to zero and returns the object; used by gaia::MissCineCoreAI::MissCineCoreAI and gaia::WorldAI::WorldAI.
 struct ZeroObj {
     double d_00;
     double d_08;

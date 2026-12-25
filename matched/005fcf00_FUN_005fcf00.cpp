@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [AI] Returns the byte at offset 0x16 of the object.
 struct S {
     char pad_0[0x16];
     char f_16;

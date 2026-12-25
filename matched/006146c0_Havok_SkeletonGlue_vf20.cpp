@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores a reference to an object at offset 0x14: the number at offset 4 of the given object, or zero when there is none; virtual function 32 of Havok::SkeletonGlue and 3 more classes.
 // gaia::CinemaTrigger::vf37
 struct Src {
     char pad_0[4];

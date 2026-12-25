@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template gvcallref)
+// DOES: [Memory] Gets memory of the given size from the memory object of the network library (memory category 0x10).
 struct R { int v; R(int x) : v(x) {} R(const R&); };
 struct S {
     virtual void v00();

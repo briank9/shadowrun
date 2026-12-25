@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Frees the memory behind the pointer at offset 8 of the given object, if any, and clears the pointer first.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* g_tag_11e86d8;
 struct OwnedPtrHolder {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes a piece of the thread memory of the physics engine, rounded up to 16 bytes; calls virtual function 5 when the present block is too small.
 // Havok 16-byte aligned bump allocator: returns the old cursor, or defers to the virtual slow path.
 struct BumpAlloc {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();

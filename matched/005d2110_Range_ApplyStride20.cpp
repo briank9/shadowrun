@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 32-byte entries with one value, with a function for each entry (calls CopyFrom_8Dwords).
 struct Elem20 {
     void CopyFrom8(int a);
 };

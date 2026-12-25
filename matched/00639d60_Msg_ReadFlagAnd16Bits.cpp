@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a key part from a message: one bit for its flag, then 16 bytes.
 struct BitReader {
     void ReadBool(unsigned char* p);
     void ReadBit(unsigned char* p);

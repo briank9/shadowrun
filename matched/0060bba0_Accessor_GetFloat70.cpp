@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the float at offset 0x70 of the object; used by sr::Biped::FootIkRaycastInterface::castRay.
 struct Accessor_GetFloat70_Obj {
     float Accessor_GetFloat70();
 };

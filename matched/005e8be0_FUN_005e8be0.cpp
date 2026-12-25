@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns bit 1 of the first 32-bit value of the object.
 // FUNCTION: 005e8be0
 struct Obj005e8be0 {
   unsigned v;

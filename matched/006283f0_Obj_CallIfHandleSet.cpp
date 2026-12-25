@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns whether the ragdoll at offset 0x8c is active (one of the states 2 to 4); false without a ragdoll.
 // Obj_CallIfHandleSet: if the handle at +0x8c is set, returns its HasActiveStateFlag result, else 0 (tail jump).
 struct Handle {
   unsigned char HasActiveStateFlag();

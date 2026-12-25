@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::AIEntity::~AIEntity
+// DOES: [AI] Destroys an object of the class gaia::AIEntity; used by sr::srAIEntity::~srAIEntity.
 extern void* vt_0xf2e3ac;
 
 struct AIEntity {

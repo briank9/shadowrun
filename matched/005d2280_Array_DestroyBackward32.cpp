@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 32-byte entries backwards, last to first, with a function for each entry (calls CopyFrom_8Dwords).
 // Array_DestroyBackward32
 struct Elem32 {
   int v[8];

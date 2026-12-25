@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00488c70)
+// NAME: Havok::World::Model::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Havok::World::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00610870
 struct GlobalObj {
     virtual void Release(int flags);

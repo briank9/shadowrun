@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::Search::Delete
+// DOES: [AI] Deletes a path search: through the path manager when there is one, else directly.
 extern struct Sub* g_flag_005d2890;
 extern int g_tag_005d2890;
 void __stdcall Mem_FreeOrRelease(void* p, int tag);

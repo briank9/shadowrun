@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the address of the part at offset 0x9c for the kinds 1, 3 and 4, and that at offset 0x40 for all others.
 // Actor_GetStatePtr: state 1, 3 or 4 selects sub-object index 1, anything else index 0 (stride 0x5c, base +0x40). Returns the sub-object pointer.
 struct SubState {
   int pad[0x17];                                       // 0x5c bytes

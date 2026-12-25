@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the time in milliseconds since the computer was started, as a 64-bit number.
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 struct TimeStamp {

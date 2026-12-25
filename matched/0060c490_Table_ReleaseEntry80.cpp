@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the callee's result (add esp,4 not pop ecx))
+// DOES: [Physics] Returns the game object of the body that the chosen ray of a group has hit (128 bytes for each result).
 int __cdecl Check_MatchTypeAndDispatch(int v);
 struct Table {
   char pad_0[0x10];
