@@ -4939,4 +4939,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - Related, for registers: eax, ecx and edx are handed out in turn as scratch registers. A named pointer or an inline accessor (`g_screen->Current()`) uses up one turn without any code and shifts everything after it; this solves leftovers where only ecx and edx are swapped (00715b30, PR 2736).
 - Find the size of the shift with a test: insert 0 to 9 dummy constants, only as a test. If one count gives 100%, replace the constants with that many used named references (0053f4b0: one constant, replaced by `const Projection* p` and `const Mat4& m`). Consecutive numbers cross a pack boundary together: if two terms always flip at the same count, constants alone cannot separate them (006db8a0).
 - Two searches on the same address must not share a compile folder: the scores get mixed up. Confirm with check.py before installing.
+- THE EXACT KEYS (Dec 25, SP1, /arch:SSE2; every one of 217 pairs in 00565c60 and 0088a1f0 explained). Key = depth * 2^24 + node count * 2^16 + hash, larger key first. Hashes, all mod 65536:
+  - float or int variable: 32 * number; register temporary: 64 * number.
+  - `[p]` with a named pointer: 8 + 8192 * number of p; a load through a shared address temporary: 8 + 16384 * its number; an address used only once: the key of the address expression, one level deeper, so it ranks higher.
+  - float to double: + 0x1d. Product: first + 2 * second + 0x33; sum: first + 2 * second + 0x31, with the operands in their sorted order.
+  - Equal keys: the order of the previous sort is reversed.
+  So you can calculate which number a variable needs instead of searching for it. The maintainers have a tool that prints the keys and numbers (why.py); ask for its output in the PR if you are stuck.
 - Work it out first: list the symbol numbers of the two operands, see which one has to be larger, and choose the change that does it.
