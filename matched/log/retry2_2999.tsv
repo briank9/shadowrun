@@ -1,0 +1,1 @@
+00bd4f80	93.5	0	254	/O2 /Gy /EHsc /arch:SSE2	unchanged: 55 single edits and 130 pairs of the quaternion product and blend; naming one cross component gives 55 wrong rows (from 59) but 3 bytes too long (81.6%); operand order inside the blend does not change the code; left: load of the bone rotation x before a store, which swaps xmm4 and xmm5
