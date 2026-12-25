@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.88% (same size, 1 of 508 instruction pairs left); left: operand order of ang0.z + lin.z in the first relative velocity (0xc097fb)
+// STATUS: MATCH
 // DOES: [Physics] Contact solver friction step for one body pair: solves two tangential rows and one twist row together, limits the impulse to the friction maximum, applies it to both bodies and adds it to the totals (total[3] = how much was clipped).
 // NOTE: same rows and bodies as 00c08fa0, 00c07aa0, 00c084c0. The Indexed/Loop/Mixed helper copies only set x87 operand order.
 // FLAGS: /O2 /Gy
@@ -22,6 +22,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setMul4Loop(const hkSimdReal& rs, const hkVector4& a) { float r = rs; for (int i = 0; i < 4; i++) (*this)(i) = r * a(i); }
     __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
     __forceinline void setSub4Mixed(const hkVector4& a, const hkVector4& b) { x = a(0) - b.x; (*this)(1) = a.y - b.y; (*this)(2) = a.z - b.z; (*this)(3) = a.w - b.w; }
+    __forceinline void setMul4Mixed(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; (*this)(2) = a.z * b.z; (*this)(3) = a.w * b.w; }
     __forceinline float& operator()(int i) { return (&x)[i]; }
     __forceinline const float& operator()(int i) const { return (&x)[i]; }
     __forceinline hkSimdReal getSimdAt(int i) const { return (&x)[i]; }
@@ -48,8 +49,8 @@ static __forceinline float invLength(float l2) { return 1.0f / sqrtf(l2); }
 static __forceinline float getRelVelFirst(const ContactRow& jac, const BodyVelocityAccumulator* mA, const BodyVelocityAccumulator* mB)
 {
     hkVector4 lin; lin.setSub4Mixed(mA->m_linearVel, mB->m_linearVel);
-    hkVector4 ang0; ang0.setMul4(mA->m_angularVel, jac.m_angular[0]);
-    hkVector4 ang1; ang1.setMul4(mB->m_angularVel, jac.m_angular[1]);
+    hkVector4 ang0; ang0.setMul4Mixed(mA->m_angularVel, jac.m_angular[0]);
+    hkVector4 ang1; ang1.setMul4Mixed(mB->m_angularVel, jac.m_angular[1]);
     lin.setMul4(jac.m_linear0, lin);
     ang0.add4(ang1); ang0.add4(lin); return ang0.horizontalAdd3();
 }

@@ -4842,6 +4842,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSON: INLINE SETTERS MOVE A MEMBER TO A HIGHER NUMBER (Dec 25, 0096eca0 matched, 6,111 bytes)
 - Variables are numbered in the order the compiler meets them: first in the text of the function itself, then in the inlined bodies. A struct member written directly gets a low number, the same member first written by an inline setter a high one. For a swapped pair of member variables, try setter against direct write at the first place where that member is written (here `move.SetX()` and `move.SetY()`, 9 wrong rows -> 100%).
+- More exactly (00c09730, 2 wrong rows -> 100%, no filler): y, z and w of a local vector do not get their numbers together with the vector. Each gets the next free number where the compiler first meets it by its plain name (`y`, `v.y`). An access by index, `(*this)(2)` or `(&x)[2]`, does not count there; that component is numbered at its next plain access.
+- So for a swapped pair of components: read the numbers, see which component has to be numbered first, and write the other one by index in the earlier inline function. About 550 variants without this idea had failed, one batch of 37 with it solved it.
 
 ## LESSON: A SECOND XOR FOR A REGISTER THAT IS ALREADY ZERO (Dec 25, 0086e480 matched, one marked filler)
 - `xor ebx,ebx` twice: one of the zeros came through a small struct copy (`Values v = { a, b }; ev->values = v;`). An 8-byte struct copy is split up late, so its zeros are values of their own with their own xor.
