@@ -1,4 +1,4 @@
-// STATUS: 66.9% same length to 6 bytes, frame size right; left: slot of fcpA (ours has its own at +0xcc, the original shares +0x34 and keeps fcpB alone at +0xbc), register of the copied point in the second corner loop
+// STATUS: 98.6% (exact length); left: operand order of the stored contact copy (rows 798-814) and of one dot product (row 2007), place of one add in the refresh loop, home of the smallest contact distance
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Refreshes the contact points between two boxes, then looks for a new closest point and adds the corners around it.
 // NOTE: hkpBoxBoxCollisionDetection::calcManifold (class of 00b02bd0, 00b026b0); numbered helpers are one copy per call site and emit no extra code.
@@ -361,7 +361,6 @@ struct Contact {
 struct hkpFeatureContactPoint { hkUint8 m_featureIdA, m_featureIdB; hkUint16 m_contactPointId; };
 struct hkContactPoint { hkVector4 m_position, m_separatingNormal; __forceinline void setDistance(hkReal d) { m_separatingNormal(3) = d; } };
 struct hkpProcessCdPoint { hkContactPoint m_contact; hkUint32 m_contactPointId; };
-__forceinline void bump(hkpProcessCdPoint*& p) { p++; }
 struct hkpProcessCollisionOutput { hkpProcessCdPoint* m_firstFreeContactPoint; void* m_constraintOwner; char pad08[8]; hkpProcessCdPoint m_contactPoints[256];
     __forceinline hkpProcessCdPoint& addPoint() { hkpProcessCdPoint* p = m_firstFreeContactPoint; m_firstFreeContactPoint += 1; return *p; } };
 extern const hkVector4 g_cornerSigns[8]; // 0xfea630
@@ -511,6 +510,7 @@ struct hkpBoxBoxCollisionDetection {
     hkBool calcContact(Contact& contact) const;                                                 // 0xafdda0
     int checkIntersection(const hkVector4& tolerance) const;                                    // 0xafcd60
     int findClosestPoint(hkpBoxBoxManifold& m, hkpFeatureContactPoint& fcp, Contact& c) const;  // 0xafe920
+    void addVerticesB(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpB, hkUint32 maskB, hkReal minDist, Contact& contact); void addVerticesA(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpA, hkUint32 maskA, hkReal minDist, Contact& contact); void addAdditionalPoints(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpB, Contact& contact); void addAdditionalPointsR(hkpBoxBoxManifold& manifold, const hkpFeatureContactPoint& fcpC, Contact& contact);
     void checkCompleteness(hkpBoxBoxManifold& m, int planeMaskA, int planeMaskB) const;         // 0xafc8a0
     void calcManifold(hkpBoxBoxManifold& manifold);
     __forceinline int tryToAddPoint(hkpBoxBoxManifold& manifold, const Contact& contact, hkpFeatureContactPoint& fcp);
@@ -1042,11 +1042,48 @@ __declspec(noinline) int hkpBoxBoxCollisionDetection::findClosestPoint(hkpBoxBox
 {
     return ((closest::hkpBoxBoxCollisionDetection*)this)->findClosestPoint((const closest::hkpBoxBoxManifold&)m, (closest::hkpFeatureContactPoint&)fcp, (closest::Contact&)c);
 }
-__forceinline hkUint8 makeFid(const hkVector4& v, const hkReal& sign) { const int m = signsOf(v).getMask(~1); return (hkUint8)((m * 16) | topBit8(sign)); }
+__forceinline hkUint8 makeFid(const hkVector4& v, hkReal sign) { const int m = signsOf(v).getMask(~1); return (hkUint8)((m << 4) | ((*(const hkUint32*)&sign >> 28) & 8)); }
 __forceinline const hkReal& hkMinR(const hkReal& a, const hkReal& b) { return a < b ? a : b; }
+__forceinline void hkpBoxBoxCollisionDetection::addVerticesB(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpB, hkUint32 maskB, hkReal minDist, Contact& contact)
+{
+    for (int i = 0; i < 7; i++)
+    {
+        const hkUint32 bits = g_vertexMasks[i];
+        if ((hkUint16)(bits & maskB)) continue;
+        hkpFeatureContactPoint f = fcpB; const hkUint8 idB = (hkUint8)((hkUint8)(bits ^ fcpB.m_featureIdB) | (f.m_featureIdB & 0xf)); f.m_featureIdB = idB;
+        if (manifold.findInManifold(f)) continue;
+        contact.featureA = f.m_featureIdA;
+        double b0, b1, b2; const hkReal sgn = getVertexOfBW(contact, idB, b0, b1, b2);
+        if (insideA(contact))
+        {
+            const int c = contact.featureA; contact.distance = contact.pointA(c) * sgn - m_radiusA(c);
+            if (contact.distance >= minDist - 1.1920928955078125e-7) tryToAddPointB(manifold, contact, f, b0, b1, b2, -sgn);
+        }
+    }
+}
+__forceinline void hkpBoxBoxCollisionDetection::addVerticesA(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpA, hkUint32 maskA, hkReal minDist, Contact& contact)
+{
+    for (int i = 0; i < 7; i++)
+    {
+        const hkUint16 bits = g_vertexMasks[i];
+        if ((hkUint16)(bits & maskA)) continue;
+        hkpFeatureContactPoint f = fcpA; const hkUint8 idB = (hkUint8)((hkUint8)(bits ^ fcpA.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpA) / 256) & 0xf)); f.m_featureIdB = idB;
+        if (manifold.findInManifold(f)) continue;
+        contact.featureA = f.m_featureIdA;
+        double b0, b1, b2; const hkReal sgn = getVertexOfAW(contact, idB, b0, b1, b2);
+        if (insideB(contact))
+        {
+            const hkReal s = -sgn;
+            const int c = contact.featureA; contact.distance = contact.pointA(c) * s - m_radiusA(c);
+            if (contact.distance >= minDist - 1.1920928955078125e-7) tryToAddPointA(manifold, contact, f, b0, b1, b2, s);
+        }
+    }
+}
 // FUNCTION: 00aff990
 void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
 {
+    hkReal v;   // both the opposite face distance and, later, the smallest contact distance
+    hkReal d;
     const hkReal& zu1 = g_unusedReal; const hkReal& zu2 = g_unusedReal;
         initWorkVariables();
     hkpProcessCdPoint* firstPoint = m_result->m_firstFreeContactPoint;
@@ -1124,10 +1161,9 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
             hkReal minDist = firstPoint[0].m_contact.m_separatingNormal.w;
             for (int i = manifold.getNumPoints() - 1; i > 0; i--)
             {
-                const hkReal d = firstPoint[i].m_contact.m_separatingNormal.w;
-                minDist = minDist < d ? minDist : d;
+                d = firstPoint[i].m_contact.m_separatingNormal.w; minDist = minDist < d ? minDist : d;
             }
-            hkVector4 tol; tol.setAll(minDist - m_tolerance4.x * 0.05f);
+            hkVector4 tol; minDist -= m_tolerance4.x * 0.05f; tol.setAll(minDist);
             hit = checkIntersection(tol);
         }
         else
@@ -1161,8 +1197,8 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
                 const hkpProcessCdPoint& ct = m_result->m_contactPoints[base + i];
                 if (ct.m_contact.m_separatingNormal.dot3Z_4(wN) < 0.95f)
                 {
-                    const hkpProcessCdPoint& last = m_result->m_firstFreeContactPoint[-1];
-                    hkpProcessCdPoint& cp = m_result->m_contactPoints[base + i]; cp.m_contact.m_position = last.m_contact.m_position;
+                    const hkpProcessCdPoint* last_ = m_result->m_firstFreeContactPoint - 1; const hkpProcessCdPoint& last = *last_;
+                    const int at = base + i; hkpProcessCdPoint& cp = m_result->m_contactPoints[at]; cp.m_contact.m_position = last.m_contact.m_position;
                     cp.m_contact.m_separatingNormal = last.m_contact.m_separatingNormal;
                     cp.m_contactPointId = last.m_contactPointId;
                     if (manifold.m_contactPoints[i].m_featureIdA <= 6) manifold.m_faceVertexFeatureCount--;
@@ -1203,46 +1239,44 @@ void hkpBoxBoxCollisionDetection::calcManifold(hkpBoxBoxManifold& manifold)
         if (absB.z > absB(ib)) { ib = 2; maskB = 0x20; }
         if (absA(ia) < 0.98f) return;
         { const hkReal& mb = absB(ib); if (mb < 0.98f) return; }
-        const hkReal dB = m_dinB(ib);
         fcpA.m_contactPointId = 0;
-        const hkReal dA = m_dinA(ia);
-fcpB.m_featureIdB = makeFid(nB, dA); fcpA.m_featureIdB = makeFid(nA, dB);
+        v = m_dinB(ib); fcpB.m_featureIdB = makeFid(nB, m_dinA(ia)); fcpA.m_featureIdB = makeFid(nA, v);
         fcpB.m_featureIdA = (hkUint8)ia;
         fcpA.m_featureIdA = (hkUint8)(ib + 4);
     }
-    hkReal minDist = 1.0f;
+    v = 1.0f;
     for (int i = 0; i < manifold.getNumPoints(); i++)
     {
-        const hkReal d = m_result->m_contactPoints[base + i].m_contact.m_separatingNormal.w;
-        if (d < minDist) minDist = d;
+        d = m_result->m_contactPoints[base + i].m_contact.m_separatingNormal.w;
+        if (d < v) v = d;
     }
     for (int i = 0; i < 7; i++)
     {
         const hkUint32 bits = g_vertexMasks[i];
         if ((hkUint16)(bits & maskB)) continue;
-        hkpFeatureContactPoint f = fcpB; f.m_featureIdB &= 0xf; f.m_featureIdB |= (hkUint8)(fcpB.m_featureIdB ^ bits); const hkUint8 idB = f.m_featureIdB;
+        hkpFeatureContactPoint f = fcpB; const hkUint8 idB = (hkUint8)((hkUint8)(bits ^ fcpB.m_featureIdB) | (f.m_featureIdB & 0xf)); f.m_featureIdB = idB;
         if (manifold.findInManifold(f)) continue;
         contact.featureA = f.m_featureIdA;
-        double b0, b1, b2; const hkReal sgn = getVertexOfBW(contact, f.m_featureIdB, b0, b1, b2);
+        double b0, b1, b2; const hkReal sgn = getVertexOfBW(contact, idB, b0, b1, b2);
         if (insideA(contact))
         {
             const int c = contact.featureA; contact.distance = contact.pointA(c) * sgn - m_radiusA(c);
-            if (contact.distance >= minDist - 1.1920928955078125e-7) tryToAddPointB(manifold, contact, f, b0, b1, b2, -sgn);
+            if (contact.distance >= v - 1.1920928955078125e-7) tryToAddPointB(manifold, contact, f, b0, b1, b2, -sgn);
         }
     }
     for (int i = 0; i < 7; i++)
     {
-        const hkUint32 bits = g_vertexMasks[i];
+        const hkUint16 bits = g_vertexMasks[i];
         if ((hkUint16)(bits & maskA)) continue;
-        hkpFeatureContactPoint f = fcpA; const hkUint8 idB = (hkUint8)((f.m_featureIdB & 0xf) | (f.m_featureIdB ^ bits)); f.m_featureIdB = idB;
+        hkpFeatureContactPoint f = fcpA; const hkUint8 idB = (hkUint8)((hkUint8)(bits ^ fcpA.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpA) / 256) & 0xf)); f.m_featureIdB = idB;
         if (manifold.findInManifold(f)) continue;
         contact.featureA = f.m_featureIdA;
-        double b0, b1, b2; const hkReal sgn = getVertexOfAW(contact, f.m_featureIdB, b0, b1, b2);
+        double b0, b1, b2; const hkReal sgn = getVertexOfAW(contact, idB, b0, b1, b2);
         if (insideB(contact))
         {
             const hkReal s = -sgn;
             const int c = contact.featureA; contact.distance = contact.pointA(c) * s - m_radiusA(c);
-            if (contact.distance >= minDist - 1.1920928955078125e-7) tryToAddPointA(manifold, contact, f, b0, b1, b2, s);
+            if (contact.distance >= v - 1.1920928955078125e-7) tryToAddPointA(manifold, contact, f, b0, b1, b2, s);
         }
     }
     if (manifold.m_faceVertexFeatureCount >= 4)
