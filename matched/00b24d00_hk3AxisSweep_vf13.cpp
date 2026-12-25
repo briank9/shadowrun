@@ -1,4 +1,5 @@
-// STATUS: 99.4% same length; left: load order of two pairs of stack loads in the collect loop (list data/size, end/node pointer), as in 00b20630
+// STATUS: MATCH
+// FILLER: one unused read of the list size (numFound); it fixes two swapped stack loads
 // DOES: [Physics] Broad phase query: finds every object whose box overlaps a given box and writes their sorted end points per axis into a list block.
 // NAME: hk3AxisSweep query of one box (virtual slot 13)
 // NOTE: the body of 0xb23d00 (00b23d00 is a match) has to be visible: the compiler then knows that it does not change the found list.
@@ -230,23 +231,29 @@ __declspec(noinline) void hk3AxisSweep::collectEndPoints(const hkArray<const Nod
 // FUNCTION: 00b24d00
 void hk3AxisSweep::vf13(const hkAabb& aabb, EndPointList* out)
 {
-    hkLocalArray<const Node*> found(nodes.size);
+    const int& numNodes = nodes.size;
+    hkLocalArray<const Node*> found(numNodes);
     {
         int count = nodes.size;
-        unsigned* bits = (unsigned*)hkThreadMemory::getInstance().allocate((count >> 5) * 4 + 32);
+        unsigned* mem = (unsigned*)hkThreadMemory::getInstance().allocate((count >> 5) * 4 + 32);
+        unsigned* const& bits = mem;   // read through the reference: decides the reload order at the end of the scan loop
         hkVector4* block = (hkVector4*)bits;
-        for (int i = count >> 7; i >= 0; --i) (block++)->setZero4();
+        const int numBlocks = count >> 7;
+        for (int i = numBlocks; i >= 0; --i) (block++)->setZero4();
 
         struct { Quantized lo, hi; } range;
+        const hkAabb& queryBox = aabb;
         Quantized& lo = range.lo; Quantized& hi = range.hi;
-        convert(aabb, lo, hi);
+        convert(queryBox, lo, hi);
         sweep(bits, lo, hi);
 
         struct { Bounds b; } bx; Bounds& box = bx.b;
         y.range(lo.y, hi.y, box.min.y, box.max.y); z.range(lo.z, hi.z, box.min.z, box.max.z);
+        const int numFound = found.size;   // FILLER: puts the reload of the found list pointer before the reload of its size
+        const unsigned* end = bits + (nodes.size >> 5);
         const unsigned* it = bits;
         const Node* row = nodes.data;
-        const unsigned* end = it + (nodes.size >> 5) + 1;
+        end++;
         for (; it < end; row += 32, it++)
         {
             unsigned mask = *it;
