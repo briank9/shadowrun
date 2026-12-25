@@ -4837,6 +4837,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - First function solved with the instruction order rule: 00404ca0 (95.7 -> 100%, one marked filler). A push came too late; four single messages became one array `m[4]` and each pair of ints one 64-bit time value, which gave the push the right priority.
 - 0067dd10 (96.3 -> 100%, no filler): `add eax,0x98` came two instructions too early. The message type is a plain `typedef unsigned char`, not a struct around one byte. A one-byte struct used for a type or flag is worth replacing first.
 
+## LESSON: FLDCW ONE OR TWO PLACES TOO EARLY (Dec 25, 0065b1b0)
+- Pattern: `fistp qword [slot]; mov reg,[slot]; push ...; fldcw`, and in ours the fldcw comes too early. The conversion is not the cause (over 1,500 variants of it changed nothing), another local is.
+- Why: a store followed by a load of the same stack temporary costs one step, but none if that slot is shared with a local whose ADDRESS IS TAKEN. The original then runs one step ahead and the fldcw comes later.
+- Fix: find the local that shares the slot in another branch or block, and make it a small class with constructor and Get(), or pass it by reference. In 0065b1b0 these were the 64-bit time and latency values; the matched 0065c770 and 0066df20 have such a slot too.
+
 ## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
 - collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).
 - 00af6b00 (99.7 -> 100%, no filler), the first one solved with the stack slot rule: one buffer had a reference too many. The Havok timer assembly counts as a reference to every address-taken local that is visible there, so the second 512-byte buffer had to be a local of an inlined helper.
