@@ -51693,7 +51693,7 @@ address	name	size	file
 00a0e940	Wwise_FUN_00a0e940	14	Shadowrun_exe_0049.c
 00a0e950	Wwise_FUN_00a0e950	1	Shadowrun_exe_0049.c
 00a0e960	Wwise_FUN_00a0e960	17	Shadowrun_exe_0049.c
-00a0e989	Wwise::FUN_00a0e989	139	Shadowrun_exe_0049.c
+00a0e980	Wwise::GenParams_Init	148	Shadowrun_exe_0049.c
 00a0ea20	Wwise::w_DeleteCriticalSection	25	Shadowrun_exe_0049.c
 00a0ea40	Wwise::Obj_CopyStateFields	172	Shadowrun_exe_0049.c
 00a0eaf0	Wwise_FUN_00a0eaf0	492	Shadowrun_exe_0049.c

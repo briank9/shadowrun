@@ -5011,6 +5011,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `[p]` with a named pointer: 8 + 8192 * number of p; a load through a shared address temporary: 8 + 16384 * its number; an address used only once: the key of the address expression, one level deeper, so it ranks higher.
   - float to double: + 0x1d. Product: first + 2 * second + 0x33; sum: first + 2 * second + 0x31, with the operands in their sorted order.
   - Equal keys: the order of the previous sort is reversed.
+  - cl 13.10 (Wwise): the rules for instruction order (2,034 of 2,034 regions) and stack slots (28 of 29 functions) hold there as well.
   - cl 13.10 (Wwise) sorts by the same rule; a product adds 0x30 instead of 0x33, a sum 0x2e instead of 0x31 (2,312 of 2,348 pairs in 60 matched files; the others are mostly integer sums such as x + x*4).
   So you can calculate which number a variable needs instead of searching for it. The maintainers have a tool that prints the keys and numbers (why.py); ask for its output in the PR if you are stuck.
 - Work it out first: list the symbol numbers of the two operands, see which one has to be larger, and choose the change that does it.
