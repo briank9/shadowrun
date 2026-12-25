@@ -1,9 +1,10 @@
-// STATUS: 99.6% (left: load order of manifold size and userPlanes, add4 normal y and mul4 normal y x87 operand order)
+// STATUS: MATCH
+// DOES: [Physics] Finds whether a character controller stands on something, slides or has no support along a direction, and averages the normal and velocity of the surfaces that hold it.
+// NAME: hkCharacterProxy::checkSupportWithCollector (Havok name)
+// NOTE: twin of 00b5c2e0 (checkSupport). add4Normal, mul4Normal and mul4Velocity are add4 and mul4 written once more, because the operand order differs per call.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // COMPILER: RTM
-// NOTE: no-code knobs: J_() on constraints.m_data in the first loop and the reference q in mul4 set operand order; _ReadWriteBarrier() in hkTimerCmd keeps the store of the name first.
 #include <math.h>
-#include <intrin.h>
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -29,12 +30,13 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal dot3b(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
     __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
     __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
-    __forceinline void mul4(hkReal r) { x *= r; { hkReal& q = y; q *= r; } z *= r; w *= r; }
+    __forceinline void mul4(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
     __forceinline hkReal lengthInverse3() const { hkReal l2 = x * x + y * y + z * z; return l2 ? hkMath::sqrtInverse(l2) : 0; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
-    __forceinline void add4n(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline void mul4n(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
-    __forceinline void normalize3n() { mul4n(lengthInverse3()); }
+    __forceinline void normalize3Normal() { mul4Normal(lengthInverse3()); }
+    __forceinline void add4Normal(const hkVector4& a) { { const float u = a.x; x += u; } (*this)(1) += a(1); z += a.z; w += a.w; }
+    __forceinline void mul4Normal(hkReal r) { x *= r; (*this)(1) *= r; { hkReal& q = z; q *= r; } (*this)(3) *= r; }
+    __forceinline void mul4Velocity(hkReal r) { const float& s = r; x = s * x; (*this)(1) *= s; z *= s; w *= s; }
     __forceinline hkReal lengthInverse3b() const { hkReal l2 = x * x + (y * y + z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
     __forceinline void normalize3b() { mul4(lengthInverse3b()); }
     __forceinline int compareLessThanEqual4(const hkVector4& a) const {
@@ -228,26 +230,31 @@ struct hkCharacterProxyListener {
     virtual void processConstraintsCallback(const hkArray<hkRootCdPoint>& manifold, hkSimplexSolverInput& input);
 };
 
-struct hkMonitorStream {
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-};
-struct hkTimerCommand { const char* m_name; unsigned int m_time0; unsigned int m_time1; };
-
-__forceinline void hkTimerCmd(const char* name) {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_hkMonitorTls);
-    hkTimerCommand* h = (hkTimerCommand*)s->m_end;
-    if ((char*)h < s->m_capacityMinus16) {
-        h->m_name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        h->m_time0 = t;
-        s->m_end = (char*)(h + 1);
+// one named, timed entry of the per-thread profiling buffer
+struct TimerCommand {
+  const char* m_name;
+  unsigned int m_time0;
+  unsigned int m_time1;
+  __forceinline void setTime() {
+    unsigned int ticks;
+    // INLINE ASM: Havok timer
+    __asm {
+      rdtsc
+      mov dword ptr [ticks], eax
     }
-}
-
+    m_time0 = ticks;
+  }
+};
+struct hkMonitorStream {
+  char* m_start; char* m_end; char* m_capacity; char* m_limit;
+  static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_hkMonitorTls); }
+  __forceinline char* getEnd() { return m_end; }
+  __forceinline char* getLimit() { return m_limit; }
+  __forceinline bool memoryAvailable() { return getEnd() < getLimit(); }
+  __forceinline void setEnd(char* p) { m_end = p; }
+};
+#define timerCommand(NAME) { hkMonitorStream& stream = hkMonitorStream::getInstance(); if (stream.memoryAvailable()) { \
+  TimerCommand* h = reinterpret_cast<TimerCommand*>(stream.getEnd()); h->m_name = NAME; h->setTime(); stream.setEnd((char*)(h + 1)); } }
 struct AW { LA<hkSurfaceConstraintInfo>* p; };
 static __declspec(noinline) bool addMaxSlopePlane(hkReal maxSlopeCos, const hkVector4& up, int index, AW wa)
 {
@@ -298,7 +305,7 @@ struct Frame {
 // FUNCTION: 00b5ba00 ?checkSupportWithCollector@hkCharacterProxy@@QAEXABUhkVector4@@AAUhkSurfaceInfo@@AAUhkAllCdPointCollector@@@Z
 void hkCharacterProxy::checkSupportWithCollector(const hkVector4& direction, hkSurfaceInfo& ground, hkAllCdPointCollector& startPointCollector)
 {
-    hkTimerCmd("TtcheckSupport");
+    timerCommand("TtcheckSupport");
 
     if (m_refreshManifoldInCheckSupport)
     {
@@ -311,7 +318,7 @@ void hkCharacterProxy::checkSupportWithCollector(const hkVector4& direction, hkS
     {
         for (int i = 0; i < m_manifold.getSize(); i++)
         {
-            extractSurfaceConstraintInfo(m_manifold[i], J_(constraints.m_data)[i], 0.0f);
+            extractSurfaceConstraintInfo(m_manifold[i], J_(constraints.m_data)[i], 0.0f); // FILLER: J_ sets the operand order of the products with direction.y
             AW w = { &constraints };
             addMaxSlopePlane(m_maxSlopeCosine, m_up, i, w);
         }
@@ -332,7 +339,7 @@ void hkCharacterProxy::checkSupportWithCollector(const hkVector4& direction, hkS
         input.m_position.setZero4();
         input.m_constraints = constraints.begin();
         input.m_numConstraints = constraints.getSize();
-        input.m_velocity = direction;
+        const hkVector4& dir = direction; input.m_velocity = dir;
         input.m_deltaTime = 1.0f / 60.0f;
         input.m_minDeltaTime = 1.0f / 60.0f;
         input.m_upVector = m_up;
@@ -357,7 +364,7 @@ void hkCharacterProxy::checkSupportWithCollector(const hkVector4& direction, hkS
     ground.m_surfaceVelocity.setZero4();
     ground.m_surfaceNormal.setZero4();
 
-    hkVector4& eqt = f.eqt; eqt.setSub4(output.m_velocity, direction); eqt.setAbs4(eqt);
+    f.eqt.setSub4(output.m_velocity, direction); hkVector4& eqt = f.eqt; eqt.setAbs4(eqt);
     hkVector4 eqe; eqe.setAll3(1e-3f);
     if ((eqt.compareLessThanEqual4(eqe) & 0xe) == 0xe)
     {
@@ -365,7 +372,8 @@ void hkCharacterProxy::checkSupportWithCollector(const hkVector4& direction, hkS
     }
     else
     {
-        if (output.m_velocity.lengthSquared3() < .001f)
+        const hkReal len2 = output.m_velocity.lengthSquared3();
+        if (len2 < .001f)
         {
             ground.m_supportedState = 2;
         }
@@ -373,7 +381,7 @@ void hkCharacterProxy::checkSupportWithCollector(const hkVector4& direction, hkS
         {
             output.m_velocity.normalize3();
             hkReal angleSin = output.m_velocity.dot3(direction);
-            hkReal cosSqr = 1 - angleSin * angleSin;
+            hkReal cosSqr = -angleSin * angleSin + 1;
             if (cosSqr < m_maxSlopeCosine * m_maxSlopeCosine)
             {
                 ground.m_supportedState = 1;
@@ -391,22 +399,22 @@ void hkCharacterProxy::checkSupportWithCollector(const hkVector4& direction, hkS
         {
             if ((f.interactions[i].m_touched) && hkReal(constraints[i].m_plane.dot3(direction)) < -.08f)
             {
-                ground.m_surfaceNormal.add4n(constraints[i].m_plane);
-                ground.m_surfaceVelocity.add4(f.storedVelocities[i]);
                 numTouching++;
+                ground.m_surfaceNormal.add4Normal(constraints[i].m_plane);
+                ground.m_surfaceVelocity.add4(f.storedVelocities[i]);
             }
         }
         if (numTouching > 0)
         {
-            ground.m_surfaceNormal.normalize3n();
-            ground.m_surfaceVelocity.mul4(1 / (hkReal)numTouching);
+            ground.m_surfaceNormal.normalize3Normal();
+            ground.m_surfaceVelocity.mul4Velocity(1 / (hkReal)numTouching);
         }
         else
         {
             ground.m_supportedState = 0;
         }
     }
-    hkTimerCmd(g_timerEnd);
+    timerCommand(g_timerEnd);
     f.storedVelocities.fini();
     f.interactions.fini();
     constraints.fini();

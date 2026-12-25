@@ -1,4 +1,4 @@
-// STATUS: 99.2% x87 operand order of one cross term (cross.z) and int-copy scheduling of rb velocity loads differ
+// STATUS: PARTIAL 99.47% (same size); left: when the integer copies of the rb velocity are loaded (two places)
 // DOES: [Animation] Drives the rigid bodies of a ragdoll towards the bone positions and rotations of an animation pose by setting their linear and angular velocities.
 // NAME: hkaKeyFrameHierarchyUtility::applyKeyFrame (Havok name)
 // FLAGS: /O2 /Gy /GS-
@@ -63,7 +63,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {
     x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
   }
-  __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+  __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; (*this)(2) += a.z; w += a(3); }
   __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
   __forceinline void mul4(hkReal r) { const hkReal s = r; x *= s; y *= s; z *= s; w *= s; }
   __forceinline void setMul4(hkReal r, const hkVector4& a) { const hkReal s = r;
@@ -105,11 +105,11 @@ __forceinline void setRotatedDir(hkVector4& out, const hkQuaternion& q, const hk
   const hkReal qw = q.m_vec.w;
   hkVector4 factor;
   factor.x = qw * qw + minusHalf.x;
-  factor.y = qw * qw + minusHalf.y;
+  factor(1) = qw * qw + minusHalf.y;
   factor.z = qw * qw + minusHalf.z;
   factor.w = qw * qw + minusHalf.w;
   hkVector4 result; for (int i = 0; i < 4; i++) result(i) = d(i) * factor(i);
-  const hkReal dot = pq[0] * d.x + pq[1] * d.y + pq[2] * d.z;
+  const hkReal dot = pq[0] * d.x + (pq[1] * d.y) + (pq[2] * d.z);
   result.x += dot * pq[0]; result.y += dot * pq[1]; result.z += dot * pq[2]; result.w += dot * pq[3];
   hkVector4 cross;
   cross.x = pq[1] * d.z - pq[2] * d.y;

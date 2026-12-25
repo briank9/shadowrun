@@ -1,4 +1,4 @@
-// STATUS: 98.8% exact size; left: x order of one vector sum, two products of the second angle and [eax+ecx] against [ecx+eax] where m_lastResults is copied
+// STATUS: PARTIAL 99.60% (same size); left: one product of the second angle and [eax+ecx] against [ecx+eax] twice where m_lastResults is copied
 // FLAGS: /O2 /Gy
 // NAME: hkRagdollMotorConstraint_buildJacobian
 // DOES: [Physics] Runs the three motors of a ragdoll joint: for each axis it measures the current and the wanted angle between the two bodies, asks the motor for its strength, and writes a solver row that turns the joint toward the wanted angle.
@@ -13,14 +13,14 @@ struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void operator=(const hkVector4& v) { x = v(0); y = v.y; z = v.z; w = v.w; }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
   __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a(3); }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; (*this)(1) = (a.y * b.y); z = a.z * b.z; w = a.w * b.w; }
   __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
   __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); x = nx; y = ny; z = nz; w = 0.0f; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = b(1) * a(0) - a(1) * b(0); x = nx; (*this)(1) = ny; z = nz; w = 0.0f; }
   __forceinline hkSimdReal dot3(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a(1) + (*this)(2) * a(2); }
   __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
   __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }

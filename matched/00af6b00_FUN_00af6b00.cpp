@@ -1,5 +1,4 @@
-// STATUS: 98.1% Havok contact manager, process potential contacts; same size, 21 instruction rows differ; left: stack slot order (ids/buf1 swapped), push order of the addContactPoint call
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: PARTIAL 99.70% (same size, 6 rows left); left: the stack slots of ids and buf1 are swapped
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Processes new contact points: drops duplicates, welds conflicting pairs, then commits or discards each contact.
@@ -51,7 +50,7 @@ struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = b; } __forc
 struct hkShape { void* vt; int m_refs; int m_userData; int m_type; hkReal m_radius; };
 struct hkCdBody {
     const hkShape* m_shape; unsigned int m_shapeKey; const void* m_motion; const hkCdBody* m_parent;
-    __forceinline hkCdBody(const hkCdBody* parent) { m_parent = parent; m_motion = J_(parent->m_motion); }
+    __forceinline hkCdBody(const hkCdBody* parent) { m_parent = parent; m_motion = parent->m_motion; }
     __forceinline hkCdBody(const hkCdBody* parent, const hkShape* s, unsigned int key) { m_parent = parent; m_motion = parent->m_motion; m_shape = s; m_shapeKey = key; }
     __forceinline void setShape(const hkShape* s, unsigned int key) { m_shape = s; m_shapeKey = key; }
 };
@@ -138,13 +137,9 @@ void processPotentialContacts(hkAgentInput& in, hkShapeContainer* container, hkC
         }
         if (conflict) { conflicts[numConflicts] = (hkUint16)idx; numConflicts++; }
         {
-            hkContactRef& ref = info->m_potentials[idx];
-            hkAgentEntry* entry = ref.m_agentEntry;
-            const hkShape* child = container->getChildShape(entry->m_key, buf0);
-            hkCdBody body(in.m_bodyB);
-            body.setShape(child, entry->m_key);
-            hkContactPoint& cpt = ref.m_contactPoint->m_contact;
-            hkUint16 nid = in.m_contactMgr->addContactPoint(*in.m_bodyA, body, *in.m_input, output, 0, cpt);
+            hkContactRef& ref = info->m_potentials[idx]; hkAgentEntry* entry = ref.m_agentEntry; const hkShape* child = container->getChildShape(entry->m_key, buf0);
+            hkCdBody body(in.m_bodyB); hkContactPoint& cpt = ref.m_contactPoint->m_contact; body.setShape(child, entry->m_key); const hkCollisionInput& input = *in.m_input; const hkCdBody& bodyA = *in.m_bodyA;
+            hkUint16 nid = in.m_contactMgr->addContactPoint(bodyA, body, input, output, 0, cpt);
             hkUint16& id = ids[idx]; id = nid;
             if (id != 0xffff) in.m_contactMgr->reserveContactPoints(-1);
         }

@@ -1,7 +1,9 @@
 // STATUS: PARTIAL (97.1%), exact length; left: stack slots of the temporaries and two register pairs
+// DOES: [Physics] Walks a compressed collision tree (MOPP) node by node, asks a modifier object which shapes to remove, and marks branches whose shapes can all go.
+// NAME: hkpMoppModifyVirtualMachine::queryRec (Havok name)
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
 // Notes: hkpMoppModifyVirtualMachine::queryRec, sister of 00b361b0/00b368b0/00b36550. Every split case reads the two limits, then the low
-// side (qHi) before the high side (qLo). Old filler: one join on the PROPERTY8 value, as in the sisters.
+// side (qHi) before the high side (qLo).
 struct hkOstream {
     void* vptr;
     void* writer;
