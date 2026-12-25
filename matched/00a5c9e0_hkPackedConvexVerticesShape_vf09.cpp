@@ -50,9 +50,9 @@ const hkSphere* hkPackedConvexVerticesShape::getCollisionSpheres(hkSphere* spher
     hkVector4* s = &sphereBuffer->m_pos;
     int num = (*(const unsigned*)&m_aabbMin.w & 0xc0ffffff) + 3 >> 2;
     hkVector4 scale;
-    scale.x = m_aabbExtents.x * (1.0 / 255.0);
-    scale.y = m_aabbExtents.y * (1.0 / 255.0);
-    scale.z = m_aabbExtents.z * (1.0 / 255.0);
+    scale.x = m_aabbExtents.x * (double)(1.0f / 255.0f);
+    scale.y = m_aabbExtents.y * (double)(1.0f / 255.0f);
+    scale.z = m_aabbExtents.z * (double)(1.0f / 255.0f);
     hkReal ox = m_aabbMin.x, oy = m_aabbMin.y, oz = m_aabbMin.z;
     for (int i = 0; i < num; i++) {
         hkVector4 v0, v1, v2, v3;

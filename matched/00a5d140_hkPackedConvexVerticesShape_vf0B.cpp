@@ -81,9 +81,9 @@ void hkPackedConvexVerticesShape::getSupportingVertex(const hkVector4& direction
     int j = (maxDot(i0) >= maxDot(i1)) ? i0 : i1;
     int best = (int)L.bestIndex(j);
     hkVector4 scale;
-    scale.x = m_aabbExtents.x * (1.0 / 255.0);
-    scale.y = m_aabbExtents.y * (1.0 / 255.0);
-    scale.z = m_aabbExtents.z * (1.0 / 255.0);
+    scale.x = m_aabbExtents.x * (double)(1.0f / 255.0f);
+    scale.y = m_aabbExtents.y * (double)(1.0f / 255.0f);
+    scale.z = m_aabbExtents.z * (double)(1.0f / 255.0f);
     hkVector4 v;
     const hkUint8* p = (const hkUint8*)this + ((best & 3) + ((unsigned)best >> 2) * 12) + 0x40;
     v(0) = hkReal(p[0]);
