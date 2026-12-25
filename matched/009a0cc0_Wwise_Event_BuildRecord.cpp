@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sends one block of monitoring data to the profiler: counts the entries whose first slot is in use, then writes a record per entry (id, a value, its four slots and a flag for each slot) into a ring buffer and signals the reader.
+// FILLER: J_() makes no code; on buckets, on the size and on this it only decides which registers they get.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 typedef void* HANDLE;
