@@ -4624,6 +4624,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A local vector of 16 bytes or less can share stack slots with others; a 32-byte struct made of two cannot.
 - Sixteen functions at 99.1 to 99.9% gave no match in 2.2 hours and about 30,000 variants: with one or two rows left, more variants of the wrong statement are no use. Look for a fact (types, callers, matched code with the same bytes) or take another function.
 
+## LESSONS: STRING LOOPS AND REFERENCE COUNTS (Dec 25, 0059b960 matched)
+
+- Wrong scratch registers in string loops: rewrite the function in the form of a matched sibling (here 005a2d90): one string class for all loops, `while (e = it.Next())`, a named `text` local.
+- Assign() of the string class keeps the counter pointer in a local: `long* count = RefCount(); InterlockedIncrement(count);`.
+- Release without filler: `if (InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(Rc(), g_heap);` calls the accessor twice and replaces the old J_ join (006c30e0).
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
