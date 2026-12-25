@@ -1,9 +1,12 @@
-// STATUS: 92.5% left: operand order of the dot product (the original multiplies into the c factors, ours into v), which also swaps c.x and c.y in xmm2/xmm3
+// STATUS: 94.7% left: in the dot product the original multiplies into the c factors and converts them later, ours multiplies into v (10 rows)
 // DOES: [Gameplay] When the given up vector is not the default (0,1,0), removes its share from the stored vector and writes that vector, turned by the matrix of the inner object, to the output field.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    float X() const { return x; }
+    float Y() const { return y; }
+    float Z() const { return z; }
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
     Vec3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
@@ -44,7 +47,7 @@ struct Obj {
 void Obj::SetUp(const Vec3& v) {
     static const Vec3 kDefault(0.0f, 1.0f, 0.0f);
     if (v != kDefault) {
-        Vec3 n(v); Vec3 c(cur); float d = c.Dot(v); cur.SetSub(c, n * d);
+        Vec3 n(v); Vec3 c; c.y = cur.Y(); c.x = cur.X(); c.z = cur.Z(); float d = c.Dot(v); cur.SetSub(c, n * d);
         const Mat3x3& m = inner.Resolve()->mat;
         Mul(out, m, cur);
     }
