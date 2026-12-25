@@ -1,4 +1,4 @@
-// STATUS: 22.4% room reverb 5.1 with dry/wet mix, rebuilt from the matched relatives (009e4f30 ring, 009e50b0 taps, 009e64e0 tank, 00a08a00 ramps/filters) without no-code knobs; 3540 of 4511 instruction rows agree with stack slots masked, 4142 with registers masked too; left: which of ebx/edi/esi holds the frame count and which tap pointer is spilled, slot numbers
+// STATUS: 29.4% room reverb 5.1 with dry/wet mix, rebuilt from the matched relatives (009e4f30 ring, 009e50b0 taps, 00a08a00 tank/ramps/filters), no filler; 29.4% by bytes, 3744 of 4511 rows agree with stack slots masked, 3929 with registers masked too (the older version had 22.4% by bytes and 3236 rows by the same count: do not go back to it for the score); left: operand order of some multiplies/adds, block-loop registers around the frames-left counter, reload orders, alignment nops
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -97,9 +97,8 @@ struct LowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uFrames;
         while (pBuf < pEnd) {
-            float f = *pBuf;
-            f *= fB0;
-            f += fMem * fA1;
+            float f = fB0 * *pBuf;
+            f += fA1 * fMem;
             *pBuf++ = f;
             fMem = f;
         }
@@ -171,71 +170,74 @@ struct StereoCombTank {
     float* m_pAllPassEnd[8];             // +0x1d8
     float* m_pAllPassCur[8];             // +0x1f8
 
-    __forceinline void CombFirst(unsigned long c, float* pIn, float* pOut, unsigned long uFrames) {
+    __forceinline void CombFirst(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
         float fIn = m_fCombIn[c];
-        float* pC = m_pCombCur[c];
-        float* pEnd = m_pCombEnd[c];
         float fFb = m_fCombFeedback[c];
-        unsigned long uAvail = pEnd - pC;
-        unsigned long uRun = uAvail;
-        unsigned long i;
-        if (uFrames <= uAvail) uRun = uFrames;
+        float* pC = m_pCombCur[c];
+        unsigned long uRun = m_pCombEnd[c] - pC;
+        float* pEnd = m_pCombEnd[c];
+        if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
-                *pOut = *pC = f;
+                *pC = f;
+                *pOut = f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
-            for (i = 0; i < uRun; ++i) {
+            for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
-                *pOut = *pC = f;
+                *pC = f;
+                *pOut = f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
-            for (i = 0; i < uRun; ++i) {
+            unsigned long uLeft = uFrames - uRun;
+            unsigned long uRun2 = pEnd - pC;
+            if (uRun2 >= uLeft) uRun2 = uLeft;
+            for (unsigned long i = 0; i < uRun2; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
-                *pOut = *pC = f;
+                *pC = f;
+                *pOut = f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         }
     }
-    __forceinline void CombAdd(unsigned long c, float* pIn, float* pOut, unsigned long uFrames) {
+    __forceinline void CombAdd(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
         float fIn = m_fCombIn[c];
         float* pC = m_pCombCur[c];
-        float* pEnd = m_pCombEnd[c];
         float fFb = m_fCombFeedback[c];
+        float* pEnd = m_pCombEnd[c];
         unsigned long uRun = pEnd - pC;
-        unsigned long i;
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
-            for (i = 0; i < uRun; ++i) {
-                float fY = *pC;
-                float f = *pIn * fIn;
-                f += fFb * fY;
+            for (unsigned long i = 0; i < uRun; ++i) {
+                float fA = *pIn * fIn;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
         } else {
-            for (i = 0; i < uRun; ++i) {
-                float fY = *pC;
-                float f = *pIn * fIn;
-                f += fFb * fY;
+            for (unsigned long i = 0; i < uRun; ++i) {
+                float fA = *pIn * fIn;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            uRun = ((unsigned long)(pEnd - pC) < uFrames - uRun ? (unsigned long)(pEnd - pC) : uFrames - uRun);
-            for (i = 0; i < uRun; ++i) {
-                float fY = *pC;
-                float f = *pIn * fIn;
-                f += fFb * fY;
+            unsigned long uRun2 = pEnd - pC;
+            if (uRun2 >= uFrames - uRun) uRun2 = uFrames - uRun;
+            for (unsigned long i = 0; i < uRun2; ++i) {
+                float fA = *pIn * fIn;
+                float fB = fFb * *pC;
+                float f = fA + fB;
                 *pC = f;
                 *pOut += f;
                 ++pOut; ++pIn; ++pC;
@@ -301,11 +303,11 @@ struct StereoCombTank {
                 PrefetchRing((const char*)m_pCombStart[i], p, (const char*)m_pCombEnd[i], uBytes);
             }
         }
-        CombFirst(0, pIn, pOutL, uFrames);
-        CombFirst(8, pIn, pOutR, uFrames);
+        CombFirst(pIn, pOutL, uFrames, 0);
+        CombFirst(pIn, pOutR, uFrames, 8);
         for (unsigned long c = 1; c < 8; ++c) {
-            CombAdd(c, pIn, pOutL, uFrames);
-            CombAdd(c + 8, pIn, pOutR, uFrames);
+            CombAdd(pIn, pOutL, uFrames, c);
+            CombAdd(pIn, pOutR, uFrames, c + 8);
         }
         if (!bSkipPrefetch) {
             unsigned long uBytes = m_uBlock * 2 * sizeof(float);
@@ -356,7 +358,9 @@ struct RingBuf {
             if (p == pEnd) p = m_pStart;
             uDone += uRem;
             uRem = (unsigned long)(pEnd - p);
-            uBlock = (uRem < in_uFrames - uDone) ? uRem : in_uFrames - uDone;
+            unsigned long uLeft = in_uFrames - uDone;
+            uBlock = uRem;
+            if (uRem >= uLeft) uBlock = uLeft;
         }
         m_pCur = p;
     }
@@ -370,33 +374,33 @@ struct DelayFilter {
     unsigned long m_uStep[5]; // 0x20..0x30
     unsigned long m_uRem;  // 0x34
     unsigned long m_uIdx;  // 0x38
-    __forceinline void Process(float* io_pBuf, unsigned long in_uFrames) {
-        float* in_pSrc = io_pBuf;
-        float* out_pDst = io_pBuf;
-        unsigned long i;
-        TapGains cs = *(TapGains*)g_fTapGain;
-        float* c = cs.g;
+    __forceinline void Process(float* in_pSrc, float* out_pDst, unsigned long in_uFrames) {
+        float c[5];
         float* p[5];
-        memcpy(p, m_pTap, sizeof(p));
+        unsigned long i;
+        for (i = 0; i < 5; i++) {
+            p[i] = m_pTap[i];
+            c[i] = g_fTapGain[i];
+        }
         unsigned long uRem;
         if (m_uRem > in_uFrames) {
             unsigned long uCount = in_uFrames;
             do {
-                float t[5];
-                t[4] = *p[0] * c[4];
+                float t[2];
+                t[0] = *p[0] * c[4];
                 float fIn = *in_pSrc++;
                 *p[0] = fIn;
-                t[3] = *p[4]++ * c[3];
-                t[0] = *p[1] * c[0];
-                t[0] += *p[2] * c[1];
-                t[0] += *p[3] * c[2];
-                t[0] += t[3];
-                t[0] += t[4];
-                *out_pDst++ = t[0];
+                float a1 = *p[1] * c[0];
+                float a2 = *p[2] * c[1];
+                float a3 = *p[3] * c[2];
+                t[1] = *p[4] * c[3];
+                float f = a1 + a2 + a3 + t[1] + t[0];
                 p[0]++;
                 p[1]++;
                 p[2]++;
                 p[3]++;
+                p[4]++;
+                *out_pDst++ = f;
             } while (--uCount);
             m_uRem -= in_uFrames;
         } else {
@@ -405,21 +409,21 @@ struct DelayFilter {
             while (uDone < in_uFrames) {
                 unsigned long uCount = uRem;
                 do {
-                    float t[5];
-                    t[4] = *p[0] * c[4];
+                    float t[2];
+                    t[0] = *p[0] * c[4];
                     float fIn = *in_pSrc++;
                     *p[0] = fIn;
-                    t[3] = *p[4]++ * c[3];
-                    t[0] = *p[1] * c[0];
-                    t[0] += *p[2] * c[1];
-                    t[0] += *p[3] * c[2];
-                    t[0] += t[3];
-                    t[0] += t[4];
-                    *out_pDst++ = t[0];
+                    float a1 = *p[1] * c[0];
+                    float a2 = *p[2] * c[1];
+                    float a3 = *p[3] * c[2];
+                    t[1] = *p[4] * c[3];
+                    float f = a1 + a2 + a3 + t[1] + t[0];
                     p[0]++;
                     p[1]++;
                     p[2]++;
                     p[3]++;
+                    p[4]++;
+                    *out_pDst++ = f;
                 } while (--uCount);
                 uDone += uRem;
                 m_uRem -= uRem;
@@ -432,10 +436,11 @@ struct DelayFilter {
                     if (idx == 5) m_uIdx = 0;
                 }
                 unsigned long uLeft = in_uFrames - uDone;
-                uRem = m_uRem < uLeft ? m_uRem : uLeft;
+                uRem = m_uRem;
+                if (uRem >= uLeft) uRem = uLeft;
             }
         }
-        memcpy(m_pTap, p, 20);
+        for (i = 0; i < 5; i++) m_pTap[i] = p[i];
     }
 };
 
@@ -516,22 +521,22 @@ long RoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
         __m128 vScale = _mm_load1_ps(&fScale);
         do {
             unsigned long n = (uLeft < 32 ? uLeft : 32);
-            uLeft -= n;
 
             m_pRing1[0].SwapCopyRange(p0, m_pBuf[0], n);
-            m_pTaps[0].Process(m_pBuf[0], n);
+            m_pTaps[0].Process(m_pBuf[0], m_pBuf[0], n);
             m_pRing2[0].SwapCopyRange(m_pBuf[0], m_pBuf[1], n);
+            uLeft -= n;
             m_pRing1[1].SwapCopyRange(p1, m_pBuf[2], n);
-            m_pTaps[1].Process(m_pBuf[2], n);
+            m_pTaps[1].Process(m_pBuf[2], m_pBuf[2], n);
             m_pRing2[1].SwapCopyRange(m_pBuf[2], m_pBuf[3], n);
             m_pRing1[2].SwapCopyRange(p2, m_pBuf[4], n);
-            m_pTaps[2].Process(m_pBuf[4], n);
+            m_pTaps[2].Process(m_pBuf[4], m_pBuf[4], n);
             m_pRing2[2].SwapCopyRange(m_pBuf[4], m_pBuf[5], n);
             m_pRing1[3].SwapCopyRange(p4, m_pBuf[6], n);
-            m_pTaps[3].Process(m_pBuf[6], n);
+            m_pTaps[3].Process(m_pBuf[6], m_pBuf[6], n);
             m_pRing2[3].SwapCopyRange(m_pBuf[6], m_pBuf[7], n);
             m_pRing1[4].SwapCopyRange(p5, m_pBuf[8], n);
-            m_pTaps[4].Process(m_pBuf[8], n);
+            m_pTaps[4].Process(m_pBuf[8], m_pBuf[8], n);
             m_pRing2[4].SwapCopyRange(m_pBuf[8], m_pBuf[9], n);
 
             unsigned long uVec = n >> 2;
@@ -541,7 +546,7 @@ long RoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
                 float* s2 = m_pBuf[5];
                 float* s3 = m_pBuf[7];
                 float* s4 = m_pBuf[9];
-                                for (unsigned long i = uVec; i != 0; --i) {
+                for (unsigned long i = uVec; i != 0; --i) {
                     _mm_store_ps(s0, _mm_mul_ps(_mm_add_ps(_mm_load_ps(s4), _mm_add_ps(_mm_load_ps(s3), _mm_add_ps(_mm_load_ps(s2), _mm_add_ps(_mm_load_ps(s1), _mm_load_ps(s0))))), vScale));
                     s0 += 4; s1 += 4; s2 += 4; s3 += 4; s4 += 4;
                 }
@@ -588,41 +593,41 @@ long RoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
                 float fCtr = 0.0f;
                 __m128 vCtr = _mm_load1_ps(&fCtr);
                 for (; uVec != 0; --uVec) {
-                    __m128 vL = _mm_mul_ps(vLevel, _mm_load_ps(pL)); pL += 4; 
-                    __m128 vR = _mm_mul_ps(vLevel, _mm_load_ps(pR)); pR += 4; 
+                    __m128 vL = _mm_mul_ps(vLevel, _mm_load_ps(pL)); pL += 4;
+                    __m128 vR = _mm_mul_ps(vLevel, _mm_load_ps(pR)); pR += 4;
                     __m128 vA = _mm_add_ps(_mm_mul_ps(vWB, vL), _mm_mul_ps(vWA, vR));
                     __m128 vB = _mm_add_ps(_mm_mul_ps(vWB, vR), _mm_mul_ps(vWA, vL));
                     _mm_store_ps(p0, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_add_ps(vA, _mm_mul_ps(_mm_load_ps(e0), vRev)), vWet), _mm_mul_ps(_mm_load_ps(p0), vDry)), vGain));
-                    p0 += 4; e0 += 4; 
+                    p0 += 4; e0 += 4;
                     _mm_store_ps(p1, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_add_ps(vB, _mm_mul_ps(_mm_load_ps(e1), vRev)), vWet), _mm_mul_ps(_mm_load_ps(p1), vDry)), vGain));
-                    p1 += 4; e1 += 4; 
+                    p1 += 4; e1 += 4;
                     _mm_store_ps(p2, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(vCtr, vR), _mm_mul_ps(vCtr, vL)), _mm_mul_ps(_mm_load_ps(e2), vRev)), vWet), _mm_mul_ps(_mm_load_ps(p2), vDry)), vGain));
-                    p2 += 4; e2 += 4; 
+                    p2 += 4; e2 += 4;
                     _mm_store_ps(p4, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_add_ps(vA, _mm_mul_ps(_mm_load_ps(e3), vRev)), vWet), _mm_mul_ps(_mm_load_ps(p4), vDry)), vGain));
-                    p4 += 4; e3 += 4; 
+                    p4 += 4; e3 += 4;
                     _mm_store_ps(p5, _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_add_ps(vB, _mm_mul_ps(_mm_load_ps(e4), vRev)), vWet), _mm_mul_ps(_mm_load_ps(p5), vDry)), vGain));
-                    p5 += 4; e4 += 4; 
-                    
+                    p5 += 4; e4 += 4;
+
                 }
             }
             for (; uRest != 0; --uRest) {
-                float fL = *pL * fLevel; ++pL; 
-                float fR = *pR * fLevel; ++pR; 
+                float fL = *pL * fLevel; ++pL;
+                float fR = *pR * fLevel; ++pR;
                 float fA = fR * fWA + fL * fWB;
                 float fB = fL * fWA + fR * fWB;
                 *p0 = ((*e0 * fRev + fA) * fWet + *p0 * fDry) * fGain;
-                ++p0; ++e0; 
+                ++p0; ++e0;
                 *p1 = ((*e1 * fRev + fB) * fWet + *p1 * fDry) * fGain;
-                ++p1; ++e1; 
+                ++p1; ++e1;
                 float fC = fR * 0.5f;
-            fC += fL * 0.5f;
-            *p2 = ((fC + *e2 * fRev) * fWet + *p2 * fDry) * fGain;
-                ++p2; ++e2; 
+                fC += fL * 0.5f;
+                *p2 = ((fC + *e2 * fRev) * fWet + *p2 * fDry) * fGain;
+                ++p2; ++e2;
                 *p4 = ((*e3 * fRev + fA) * fWet + *p4 * fDry) * fGain;
-                ++p4; ++e3; 
+                ++p4; ++e3;
                 *p5 = ((*e4 * fRev + fB) * fWet + *p5 * fDry) * fGain;
-                ++p5; ++e4; 
-                
+                ++p5; ++e4;
+
             }
         } while (uLeft != 0);
     }

@@ -4586,6 +4586,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - Store order or registers of a small constructor will not fit: give the member object its own constructor with default values and let the outer constructor set it again with `Set()` or `Reset()`. The first stores are dead and vanish, but they decide registers and order. This is real code, not filler: try it in every open constructor before you permute assignments.
 
+## LESSONS: LARGE WWISE REVERBS (Dec 25, 009ec730, 009fd1f0, 009f07d0, 00a014d0: 5,677 to 2,318 wrong rows)
+
+- Build these functions from the text of matched relatives: ring from 009e4f30, tap loop from 009e50b0, combs, ramps and filters from 00a08a00 (channel index as the last parameter). Not tried yet in 009e7930, 009e99e0, 009f8040, 009fa290.
+- `uLeft -= n` at the END of the block loop puts the frame count into the right register. The second ring block is `(uRem < in_uFrames - uDone) ? uRem : in_uFrames - uDone` in the 7.1 versions.
+- cl 13.10: the operand order depends on the number of locals before a loop and mostly repeats every 8. Dummy locals measure how many are missing and where; then find the real code (reusing `i` instead of a new `idx` fixed all five channels of 009ec730). Do not hand in the dummies.
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.
