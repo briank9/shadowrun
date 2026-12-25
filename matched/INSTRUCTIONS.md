@@ -4568,6 +4568,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSONS: TIME STAMPS ARE ONE 64-BIT VALUE (Dec 25, 00664100, 98.5 to 100%)
 
 - The network time stamp (w_timeGetTime, 0x6325a0) is one `unsigned __int64`, not a `{lo, hi}` pair. A sum is cut back to 32 bits: `TimeStamp t((now.v + delay) & 0xffffffff)` with an unsigned delay. That gives `add edx,edi; add edx,[now]; mov ebx,edx` and a zero high half, which no 32-bit form gave in 1,900 tries.
+- The class holds only the one 64-bit member, no lo/hi union. In 00664580 (94.3 to 100%) the queue is also its own SortedArray member whose `Top()` reads `count` and `e[count - 1]` directly, without locals.
 - Look for dead stores or loads of a high half (value+4) in other network functions: they point to the same class.
 
 ## LESSONS: SIGNATURES OF CALLEES (Dec 25, 007fca00, 98.0 to 100%)
