@@ -4698,6 +4698,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Different accessors per place in our files only stand in for those missing symbols. Look for natural code at the front of the function that brings them: real std containers, real bodies of inline helpers, constructors.
 - Compare the add order of every stored sum, not only the wrong rows. When one spill shifts many slots, count that region with the slots hidden.
 
+## LESSONS: WWISE REVERB LOCALS (Dec 25, 009e99e0 from 1,243 to 211 wrong rows, 009e7930 from 518 to 101)
+
+- SetTarget of a ramp has a named `float fAbs = fabsf(fDiff);`: one local per ramp, and the dummies before the block loop are no longer needed. It helped in 009e7930, 009f8040, 009e99e0 and 009fa290; in 009ec730 it makes things worse.
+- A helper takes an input and an output pointer: pass the same buffer twice, do not write a version with one pointer.
+- A separate block pointer (`pBufCur = pBuf`) can be the last missing local.
+- Operand forms in unrolled loops also shift with the amount of code before them (steps of about 150 to 200 statements).
+- Large functions: greedy search on the count of wrong rows, 1 to 3 text choices changed at a time, beats keeping the best variant per section.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
