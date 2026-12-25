@@ -4563,7 +4563,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.
-- Matched examples: 0077d7f0, 00529e90, 00798cb0. Try it in every open file with an inline handle lookup.
+- Matched examples: 0077d7f0, 00529e90, 00798cb0. The plain read alone was tested in 23 open files and changed nothing (0088aaf0 got worse): it needs the direct call as well, and the late copy as the symptom.
 
 ## LESSONS: Havok, third round (Dec 25)
 
