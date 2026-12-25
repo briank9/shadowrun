@@ -4837,6 +4837,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - First function solved with the instruction order rule: 00404ca0 (95.7 -> 100%, one marked filler). A push came too late; four single messages became one array `m[4]` and each pair of ints one 64-bit time value, which gave the push the right priority.
 - 0067dd10 (96.3 -> 100%, no filler): `add eax,0x98` came two instructions too early. The message type is a plain `typedef unsigned char`, not a struct around one byte. A one-byte struct used for a type or flag is worth replacing first.
 
+- As a test only, add 0 to 35 unused locals: if the number of wrong orders drops sharply at one count, replace the test locals with that many natural, used names. If the same two pairs survive every form, stop: the wrong number then belongs to one component, so change where that one is first named.
+- All orders right is not yet a match: in 0096ba50 all 136 are right, and one load and two xmm registers still differ. Score each region of a large function separately.
 - 00565c60 (98.9 -> 100%, no filler), the same way: product `l.m[i][k]*r.m[k][j]`; the keys said l and r need numbers 14 and 13 and the address temporaries must move by 3. Five more named variables, and `flags` read twice instead of through a local, gave that.
 - 007c6250 (98.0 -> 100%, 36 wrong rows, no filler): two matrices are filled in different ways, the first by a method that writes `rot.m[0][0]`, the second by the constructor with `rot[0][0]`. If two similar blocks in one function differ in operand order, two different helpers are likely.
 
