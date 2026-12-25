@@ -4915,7 +4915,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
    a byte value (bool, char, setcc) that lives across calls can only use ebx, so a pointer or int then gets ebp instead of ebx.
 5. In memory: savings (2 per reference, times W, minus 2 per load or store at the edges) below 1, or no register left. Then it is split into short pieces per block or stays in its slot; a parameter is the cheapest victim.
 Not relevant: declaration order, names, symbol numbers, type (except byte), const.
-Checked: order of service 98.5% (4,104 of 4,168 neighbouring pairs in 240 matched files; the rest are split pieces put back into the list); ties 1,457 of 1,457; esi goes to the highest priority in about 98% of the functions with saved registers. Measured with SP1 only; RTM and cl 13.10 (Wwise) are untested, and nobody has yet measured how often all registers of a function come out right.
+Checked: order of service 98.5% (4,104 of 4,168 neighbouring pairs in 240 matched files; the rest are split pieces put back into the list); ties 1,457 of 1,457; esi goes to the highest priority in about 98% of the functions with saved registers. cl 13.10 (Wwise) uses the same priorities (1,788 of 1,789 values in 60 files) and serves them in falling order in 95% of the neighbouring pairs; the first free register is taken in 76% of the choices, the rest is not explained yet. RTM is untested.
 Weights measured with small tests (all other things equal): if/else arm 0.5, `a && b` or else-if arm 0.25, loop 2 per level when the test is < or >, 1 when it is == or != 0; code after an early `return` keeps full weight.
 
 | symptom | change in the source |
@@ -5000,5 +5000,6 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `[p]` with a named pointer: 8 + 8192 * number of p; a load through a shared address temporary: 8 + 16384 * its number; an address used only once: the key of the address expression, one level deeper, so it ranks higher.
   - float to double: + 0x1d. Product: first + 2 * second + 0x33; sum: first + 2 * second + 0x31, with the operands in their sorted order.
   - Equal keys: the order of the previous sort is reversed.
+  - cl 13.10 (Wwise) sorts by the same rule; a product adds 0x30 instead of 0x33, a sum 0x2e instead of 0x31 (2,312 of 2,348 pairs in 60 matched files; the others are mostly integer sums such as x + x*4).
   So you can calculate which number a variable needs instead of searching for it. The maintainers have a tool that prints the keys and numbers (why.py); ask for its output in the PR if you are stuck.
 - Work it out first: list the symbol numbers of the two operands, see which one has to be larger, and choose the change that does it.
