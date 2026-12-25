@@ -1,9 +1,10 @@
-// STATUS: 81.7% the contact loop now keeps its own Kind (it no longer overwrites the one of the hits loop). Same instructions except: contacts dtor's 3 zero stores are dropped (dead), scratch regs of the last team pair rotated, scalar stack slots permuted
+// STATUS: PARTIAL, 9 wrong rows, 3 of them real (was 90 and 11), exact length, no filler; left: the high half of the second handle check takes the zero that is already in esi, the original clears ebx for it
 // DOES: [Combat] Handles what an attack motion touched: creates a hit effect and an aim record for every character it struck, reports hits between players to the orders system, and spawns the separate surface effect once when a surface contact is pending.
 // FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
+// The surface effect uses the kind of the contact that was checked last (it is stored into first). The callback gets the motion object.
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); void ExtUse(void*);   // 0x466680
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;
 
 struct StrBuf {
@@ -82,7 +83,7 @@ extern int g_callbackHeap;
 struct Callback {
     int data[3];
     static void* operator new(unsigned, int*);
-    Callback(unsigned, int);
+    Callback(struct Motion*, int);
 };
 struct OrderFormsrEvent {
   virtual void v0(); virtual void v1();
@@ -140,7 +141,7 @@ struct Actor {
     int color;
     char pad84[0xf90 - 0x84];
     PlayerRef player;
-    __declspec(noalias) void ProbeBodyPairs(Vector<unsigned>&, Vector<Contact>&, void*, void*);
+    void ProbeBodyPairs(Vector<unsigned>&, Vector<Contact>&, void*, void*);
     Pair GetPair(int);
     Pair GetOtherPair(int);
     bool Active();
@@ -183,7 +184,6 @@ void Motion::Motion_UpdateLargeState(int index, void* context, bool busy)
 
     Vector<unsigned> hits;
     Vector<Contact> contacts;
-    if (0) ExtUse(&hits);
     actor->ProbeBodyPairs(hits, contacts, data4b8, data4cc);
     Kind first;
     bool have = false;
@@ -218,7 +218,7 @@ probe:
             OrderFormsrEvent* event = new OrderFormsrEvent(pair, kind, 3, 0, matrix, 0, 0, Order_Callback);
             Vec3 src = actor->GetMatrix().Position();
             Vec3 dst = other->GetMatrix().Position();
-            event->callback = new (&g_callbackHeap) Callback(kind.value, 1);
+            event->callback = new (&g_callbackHeap) Callback(this, 1);
             if (busy) event->SetTarget(0, other, actor, 0, 0, context, 0, 1, 0);
             else event->SetTarget(0, other, actor, context, 0, 0, 0, 1, 0);
             event->color = actor->color;
@@ -261,9 +261,8 @@ probe:
         bool found = false;
         Contact* it = contacts.begin;
         while (it != contacts.end && !found) {
-            unsigned v = *it->p;
-            Kind k; k = Wrap_CallWithValue(v, it->index);
-            unsigned code = (k.value >> 2) & 0xffff;
+            unsigned* p = it->p; int n = it->index; unsigned v = *p; first = Wrap_CallWithValue(v, n);
+            unsigned code = (first.value >> 2) & 0xffff;
             if (code != 14 && code != 13) found = true;
             ++it;
         }

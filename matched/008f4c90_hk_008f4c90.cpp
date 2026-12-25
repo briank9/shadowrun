@@ -1,11 +1,12 @@
-// STATUS: 14.9% by bytes, but only 57 wrong rows (the older version had 91.0% and 74); left: ebx and edi swapped between origin and the list position, the shared push of &ray before the branch
+// STATUS: PARTIAL, 28 wrong rows, 12 without registers (was 57 and 13); ebx and edi are right now. Left: the shared push of &ray before the branch
 // FUNCTION: 008f4c90
 // NAME: TargetFinder::Collect
 // DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for
 // their distance, and in line of sight. Each one goes into the list with its hit point, distances and offset from the ray.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: Vec3::Length has a visible, not inlined body on purpose: a hidden callee makes cl treat the candidate as escaped.
-// NOTE: left: ebx and edi swapped in the loop, the push of &ray before the branch, the order of a few stack slots, one load order.
+// NOTE: left: cl hands out scratch registers in turn (edx, eax, ecx), and moves the push up only if both arms get the same one.
+// The first arm must use two more scratch values that leave no code (a probe with two extra copies there gives the push and the later eax, ecx).
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 struct Vec3 {
@@ -49,7 +50,8 @@ template <class T> struct Handle {
     unsigned h;
     __forceinline T* Lookup() const { return Resolve((HandleEntry<T>*)&g_HandleTable[h & 0xffff], h); }
     __forceinline T* LookupEarly() const { return ResolveEarly((HandleEntry<T>*)&g_HandleTable[h & 0xffff], h); }
-    T* Get();
+    T* Get();                                      // 0x4ce200, 0x6fd750
+    __forceinline T* Ptr() { return Get(); }
 };
 struct ActorRef {
     Actor* volatile obj; volatile unsigned tag;
@@ -162,9 +164,9 @@ if (actor == self) continue;        if (actor->IsDead()) continue;
         c.source = actor;
         c.visible = actor->IsVisible(prop) != 0;
         c.charged = actor->charge >= 1.0f;
-        Vec3 pos; { const Xform* x = c.actor->xform.Get(); pos.x = x->pos.x; pos.y = x->pos.y; pos.z = x->pos.z; }
+        Vec3 pos; { const Xform* x = c.actor->xform.Ptr(); pos.x = x->pos.x; pos.y = x->pos.y; pos.z = x->pos.z; }
         Vec3 a, b; float radius;
-        Prop* body = c.source->prop.Get();
+        Prop* body = c.source->prop.Ptr();
         c.source->GetCapsule(body, &a, &b, &radius);
 Vec3 mid; mid.SetAdd(b, a); mid.Scale(0.5f); Vec3 to = mid - origin; to.Scale(1.0f / to.LengthInl());        c.cosAngle = dir.Dot(to);
         if (!(c.cosAngle > 0.6f)) continue;
@@ -175,7 +177,7 @@ c.rayPoint.SetAddMul(origin, dir, c.distance);c.perp.SetSub(c.point, c.rayPoint)
         if (!IsZero(c.angle)) c.perp.Scale(1.0f / c.angle);
         if (!(c.angle < c.distance * range)) continue;
 
-        Hull* hull = self->hull.Get();
+        Hull* hull = self->hull.Ptr();
 Vec4 from, end; Vec4_FromVec3(&from, &origin); Vec4_FromVec3(&end, &c.point); ClosestHitCollector ray(2, hull->Id(), from, end);if (self->needsHit != 0) { if (!g_world->CastRay(&ray)) goto next; if (ray.HitActor() != c.source) goto next; } else { if (g_world->CastRay(&ray) && ray.HitActor() != c.source) goto next; } out->push_back(c); next: ;
     }
 }

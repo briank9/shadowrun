@@ -4856,6 +4856,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSON: FIRST FUNCTION WORKED OUT WITH THE REGISTER RULE (Dec 25, 00b2ae90, 39 -> 2 wrong rows, no filler)
 - hullA and hullB were swapped. Reading `hullB.m_edges` again through small inline getters in the inner branch gave hullB more references and so the higher priority. A branch with its own `return` instead of a shared end moved i0 to ebx.
+- An inline wrapper around an out-of-line getter (`Ptr() { return Get(); }`) gives the address `lea ecx,[obj+off]` a value of its own. That is one candidate more in the block and raises the priority of everything used there. One more named, used local in a loop body does the same (008f4c90 57 -> 28 wrong rows, 00897f20 90 -> 9, no filler).
+- The common start of two branches is moved up only after the registers are given, so both branches must get the same scratch register; these rotate edx, eax, ecx.
 - A constant kept in a register is a candidate too: `n == 4` next to other uses of 3 and 4 changes the number of candidates in the block, and with it every priority there.
 
 ## LESSON: A LOAD TOO EARLY BEFORE A CALL (Dec 25, 007bb910 98.0 -> 100%, no filler; 006c6b60 matched, one marked filler)
