@@ -1857,3 +1857,78 @@ hard_1855	00b5ba00	Havok::hk_00b5ba00	2259	99.6%, 5 tries; MATCH
 hard_1856	007b2e90	Havok::hk_007b2e90	788	99.5%, 5 tries; MATCH
 hard_1857	008cfe30	Vec_ComputeNormalize	1248	99.0%, 7 tries; MATCH
 hard_1858	0090f600	Collision_TestSweep	5348	90.8%, 7 tries; same size (5348), 19 wrong rows: the active arm passes `active` (cvtsi2ss) where the original has fld1 (exact with hud->GetColor directly and a literal 1, but then the hud load is hoisted above the other three arms, 16 bytes short: matched/scra
+hard_1859	00980ca0	sr::BipedVisualUpdate::vf03	1334	99.7%, improved from 97.3, 6 tries; MATCH
+hard_1860	007c6250	Havok::hk_007c6250	5075	98.0%, improved from 89.6, 5 tries; MATCH
+hard_1861	0096eca0	std::bad_alloc::ctor_dtor	6111	97.4%, improved from 97.0, 6 tries; MATCH
+hard_1862	0064a9e0	Netlib::DyconetConnectionIndex::ctor_dtor	1077	95.9%, improved from 95.1, 7 tries; MATCH
+hard_1863	00a0e980	Wwise::GenParams_Init	148	NOFILE, 0 tries
+hard_1864	00624010	hkClosestCdPointCollector::ctor_dtor	5062	99.6%, 4 tries; MATCH
+hard_1865	00a94830	hkSimpleClosestContactCollector::ctor_dtor	1115	98.4%, 4 tries; MATCH
+hard_1866	00b18ab0	Havok::hk_00b18ab0	1721	99.4%, 5 tries; MATCH
+hard_1867	00b24d00	hk3AxisSweep::vf13	1772	99.4%, 5 tries; MATCH
+hard_1868	009a4e30	Wwise::Unk_LockedCompute	891	99.1%, 5 tries; MATCH
+hard_1869	008f6910	Obj_ResolveOrCreateLinked	316	98.7%, 5 tries; MATCH
+hard_1870	005ee1e0	AIMap_EvaluateCandidates	1647	98.5%, 5 tries; MATCH
+hard_1871	00af6b00	Havok::FUN_00af6b00	2032	98.1%, 5 tries; MATCH
+hard_1872	007254e0	Biped_AdjustInventoryWeapon	1154	97.6%, 5 tries; MATCH
+hard_1873	00b75b31	FUN_00b75b31	99	84.5%, 5 tries; MATCH
+hard_1874	00660d60	Str_CompareBytes8	158	80.2%, 5 tries; MATCH
+hard_1875	0060b700	Havok_FUN_0060b700	44	77.3%, 5 tries; MATCH
+hard_1876	0042ef10	Netlib::PortAddress::ctor_dtor	37	75.7%, 5 tries; MATCH
+hard_1877	00aff990	Havok::Havok_ProcessContactManifold	8404	66.9%, 5 tries; MATCH
+hard_1878	009774a0	Weapon_CheckBulletBaitMode	218	36.1%, 5 tries; MATCH (real size 218; the function table had 604, which reached into 00977580)
+hard_1879	00c09730	Havok::Physics_SolveConstraintPair	1679	99.9%, 6 tries; MATCH
+hard_1880	00ae7cf0	Havok::Physics_QueryBoundsTrace	1414	99.8%, 6 tries; MATCH
+hard_1881	00adb4e0	Havok::Havok_SolveBatchedRows	3172	99.4%, 6 tries; MATCH
+hard_1882	0065b1b0	Net_UpdateBandwidthTest	1108	99.2%, 6 tries; MATCH
+hard_1883	009ce650	Wwise::MemoryMgr_FreeList	212	99.1%, 6 tries; MATCH
+hard_1884	0068bc90	Netlib::UserIdentifier::ctor_dtor	1385	99.0%, 6 tries; MATCH
+hard_1885	00709ad0	Net_HandleSessionAction	791	99.0%, 6 tries; MATCH
+hard_1886	00b1b430	Havok::Physics_BroadPhaseUpdate	2138	99.0%, 6 tries; MATCH
+hard_1887	0046b9c0	Class_InitLockBuckets	264	98.1%, 6 tries; MATCH
+hard_1888	007bb910	Vec1c_AssignCopy	640	97.7%, 6 tries; MATCH
+hard_1889	00996100	Wwise::AK_InitMemoryPool	312	97.4%, 6 tries; MATCH
+hard_1890	009ce350	Wwise::Voice_StartOrKill	364	97.3%, 6 tries; MATCH
+hard_1891	00b36c30	Havok::Opcode_ProcessStream	2204	97.1%, 6 tries; MATCH
+hard_1892	00997e10	Wwise::Bank_Unload	468	97.0%, 6 tries; MATCH
+hard_1893	0067dd10	PCNetwork::WrapperMessage::ctor_dtor	349	96.3%, 6 tries; MATCH
+hard_1894	00607850	gaia::AIMap_GridPath::vf01	2139	95.7%, 6 tries; MATCH
+hard_1895	007ad770	FUN_007ad770	642	94.7%, 6 tries; MATCH
+hard_1896	004d82f0	Voice_TryPlayLine	1218	94.3%, 6 tries; MATCH
+hard_1897	009427d0	Player_UpdateSpeedScale	428	93.3%, 6 tries; MATCH
+hard_1898	00bb31b6	Thunk_GlobalResetOnce	10	90.9%, 6 tries; MATCH (real size 10; the function table had 11, one byte of the next function)
+hard_1899	009e50b0	Wwise::Filter_ProcessDelayLine	551	88.4%, 6 tries; MATCH
+hard_1900	00b26970	Havok::Broadphase_CollectBitmaskPairs	573	83.2%, 6 tries; MATCH
+hard_1901	00ba2ef7	Geom_SegmentsIntersect	281	52.7%, 6 tries; MATCH
+hard_1902	006c87f0	PixelStorm::AreaGlowRenderer::vf13	1790	99.7%, 7 tries; MATCH
+hard_1903	00559370	Obj_InitFromParamList	1683	99.6%, 7 tries; MATCH
+hard_1904	005da810	Map_NavigateNeighborCell	198	99.0%, 7 tries; MATCH
+hard_1905	007048e0	Mesh_BuildGridVertices	918	98.7%, 7 tries; MATCH
+hard_1906	006b2ba0	Timing_UpdateFrameDelta	2145	98.6%, 7 tries; MATCH (last resort filler: J_ on two memcpy arguments and the conditional in Script::World, both only move register picks)
+hard_1907	00664100	Sim_EnqueuePacketWithLoss	795	98.5%, 7 tries; MATCH
+hard_1908	00b60530	Havok::Geom_ComputeTriangleNormals	1063	98.0%, 7 tries; no filler)
+hard_1909	00a107d0	Wwise_FUN_00a107d0	400	97.5%, 7 tries; MATCH
+hard_1910	0059b960	Cache_RefreshRefFields	803	96.8%, 7 tries; MATCH
+hard_1911	00812600	sr::Bot_Purchase::vf33	1316	96.7%, 7 tries; MATCH
+hard_1912	00404ca0	Netlib::UserIdentifier::ctor_dtor	254	95.7%, 7 tries; MATCH
+hard_1913	00664580	Sprocket_ComputeBandwidthDelay	784	94.3%, 7 tries; MATCH
+hard_1914	0086e480	sr::TreeOfLife::vf37	516	93.6%, 7 tries; MATCH
+hard_1915	00ad9c60	hkDeferredConstraintOwner::ctor_dtor	1129	92.6%, 7 tries; MATCH
+hard_1916	00490fe0	Generic::TextLogger::vf01	507	86.5%, 7 tries; MATCH
+hard_1917	00ae4580	Havok::Bounds_ComputeTransformedAABB	1118	80.2%, 7 tries; MATCH
+hard_1918	007a6640	Obj_InitTrackingState	52	76.9%, 7 tries; MATCH
+hard_1919	009acd10	Wwise::Pool_PickRandomActiveEntry	882	57.1%, 7 tries; MATCH
+hard_1920	00565c60	Adept::ChoppedElement::vf17	1549	98.9%, 8 tries; MATCH
+hard_1921	00812de0	sr::Bot_Flag::vf3B	2326	98.1%, 8 tries; MATCH
+hard_1922	00805170	Actor_TryStartAction	800	97.0%, 8 tries; MATCH
+hard_1923	00554760	Mat4_MultiplyTransformPair	1031	96.3%, 8 tries; MATCH
+hard_1924	00b8774a	Config_ParseMemorySectionPath	399	90.2%, 8 tries; MATCH
+hard_1925	00951e80	Net_LogSessionDetails	660	88.0%, 8 tries; MATCH
+hard_1926	00745e50	Session_BuildUserList	908	63.1%, 8 tries; MATCH
+hard_1927	0066a800	Net_SerializeAndSendBitstream	1046	60.3%, 8 tries; MATCH
+hard_1928	00671430	Netlib_InsertInboundFragment	1217	55.5%, 8 tries; MATCH
+hard_1929	00944f80	Biped_TryCreateProjectileChange	694	51.9%, 8 tries; MATCH
+hard_1930	006512c0	Netlib::DyconetConnection::vf06	6181	48.2%, 8 tries; MATCH
+hard_1931	00bc3110	Radix_SortIndicesByBytes	701	96.0%, 9 tries; MATCH
+hard_1932	006c8420	PixelStorm::AreaGlowRenderer::vf14	968	95.6%, 9 tries; MATCH
+hard_1933	00603e70	std::bad_alloc::ctor_dtor	413	73.4%, 9 tries; MATCH
