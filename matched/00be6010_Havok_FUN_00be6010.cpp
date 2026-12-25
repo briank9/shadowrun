@@ -1,83 +1,112 @@
-// STATUS: 8.1% hkSolverBuildJacobianFromAtoms: all 27 atom cases written, simple atoms (0-13,17,23,25) decoded from asm; angular limit/motor/ragdoll/pulley/viscous/moving-surface atoms are approximations; frame 0x724-ish vs 0x934 so stack offsets differ everywhere
+// STATUS: 97.0% hkSolverBuildJacobianFromAtoms: all 27 atom cases checked against the assembly; 153 of 3,995 rows differ (was 3,932), 81 of them more than stack slots and x87 operand order
+// NAME: hkSolverBuildJacobianFromAtoms
+// DOES: [Physics] Havok joints: walks the list of building blocks ("atoms") of a joint, such as pivots, limits, friction and motors, and writes the solver rows for each of them.
+// NOTE: needs the VS2005 RTM compiler: with SP1 the loop constants of the matrix products are not kept on the FP stack.
+// left: order of x87 loads and stack slots; ragdoll motor (19) and pulley (20) schedule differently in places
+// COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
-// Havok 4.5 hkSolverBuildJacobianFromAtoms(atoms, sizeOfAllAtoms, in, out): walks the constraint atoms (16-bit
-// type, 27 types, jump table) and builds the jacobian schemas; modifier atoms recurse into their child atoms.
-// Block order in the exe = case order below (16 before 15). The math-heavy atoms (angular limits, motors,
-// ragdoll motor, pulley, moving surface) are approximations.
+// Havok 4.5 hkSolverBuildJacobianFromAtoms(atoms, sizeOfAllAtoms, in, out). Block order in the exe = case order
+// below (16 before 15). The bodies of the larger atoms are the same as in the stand-alone functions 00be3510 (14),
+// 00be3700 (15), 00be3960 (16), 00be3b60 (18), 00be3ff0 (19), 00be4f80 (20), 00be57a0 (23), 00be59d0 (24),
+// 00be5c00 (26) and 00be5eb0 (11).
 #include <math.h>
-#pragma intrinsic(sqrt)
 typedef float hkReal;
+namespace hkMath {
+    __forceinline hkReal sqrt(hkReal r) { return sqrtf(r); }
+    __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
+}
+struct hkMatrix3;
+struct hkSimdReal { hkReal m_real; };
 
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void mul4(const hkReal& s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-        w = 0.0f;
+        const hkReal nx = a(1) * b(2) - a(2) * b(1);
+        const hkReal ny = a(2) * b(0) - a(0) * b(2);
+        const hkReal nz = a(0) * b(1) - a(1) * b(0);
+        x = nx; y = ny; z = nz; w = 0.0f;
     }
     __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal horizontalAdd3() const { return x + y + z; }
     __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
+    __forceinline hkReal lengthInverse3() const { const hkReal l2 = lengthSquared3(); if (l2 != 0.0f) return hkMath::sqrtInverse(l2); return 0.0f; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
     __forceinline hkReal normalizeWithLength3() {
-        hkReal len = (hkReal)::sqrt(lengthSquared3());
+        hkReal len = length3();
         hkReal inv = 1.0f / len;
         mul4(inv);
         return len;
     }
+    __forceinline void setRotatedDir(const hkMatrix3& r, const hkVector4& v);
 };
 
-struct hkRotation {
-    hkVector4 c0, c1, c2;
+struct hkMatrix3 { hkVector4 c0, c1, c2; };
+struct hkRotation : hkMatrix3 {
+    __forceinline hkRotation() {}
+    __forceinline hkRotation(const hkRotation& o) { c0 = o.c0; c1 = o.c1; c2 = o.c2; }
+};
+__forceinline void hkVector4::setRotatedDir(const hkMatrix3& r, const hkVector4& v) {
+    const hkReal vx = v.x;
+    const hkReal vy = v.y;
+    const hkReal vz = v.z;
+    x = r.c0.x * vx + r.c1.x * vy + r.c2.x * vz;
+    y = r.c0.y * vx + r.c1.y * vy + r.c2.y * vz;
+    z = r.c0.z * vx + r.c1.z * vy + r.c2.z * vz;
+    w = 0.0f;
+}
+struct hkTransform { hkVector4 col[3]; hkVector4 t; };
+
+struct BodyInfo {                                       // hkpVelocityAccumulator, 128 bytes
+    char type;
+    bool isFixed;                                       // core space equals world space
+    char pad_2[0xe];
+    hkVector4 velocity;                                 // +0x10
+    hkVector4 angVelocity;                              // +0x20
+    hkVector4 invMasses;                                // +0x30
+    hkVector4 centerOfMass;                             // +0x40
+    hkMatrix3 rot;                                      // +0x50
+    BodyInfo& operator=(const BodyInfo& o);             // 00ad4a70
+};
+struct SolverResults {
+    hkReal impulse, data;
+    __forceinline SolverResults() { impulse = 0.0f; data = 0.0f; }
 };
 
-struct hkTransform {
-    hkVector4 col[3];
-    hkVector4 t;
-};
-
-struct BodyInfo {                // 128 bytes (Copy_Struct128)
-    char pad_0;
-    char isFixed;
-    char pad_2[0x2e];
-    hkVector4 invInertia;
-    char pad_40[0x10];
-    hkRotation rot;
-    BodyInfo& operator=(const BodyInfo& o);
-};
-
-struct Out;
+struct Out { char* schemas; };
 struct QueryIn;
 typedef void (*BuildFunc)(void* data, QueryIn* in, Out* out);
 
 struct QueryIn {
-    hkReal f0;
-    hkReal f4;
-    char pad_8[0x18];
-    hkReal f20;
+    hkReal deltaTime;
+    hkReal substepDeltaTime;
+    hkReal rhsFactor;                                   // +0x08
+    char pad_c[0x14];
+    hkReal virtMassFactor;                              // +0x20
     char pad_24[0xc];
-    BodyInfo* bodyA;
-    BodyInfo* bodyB;
+    const BodyInfo* bodyA;                              // +0x30
+    const BodyInfo* bodyB;
     const hkTransform* transformA;
     const hkTransform* transformB;
     hkReal f40;
     hkReal f44;
     char pad_48[4];
-    char* runtime;
-    int f50;
-    int f54;
+    char* runtime;                                      // +0x4c
+    int indexA;
+    int indexB;
     char* f58;
     int f5c;
-};
-
-struct Out {
-    char* schemas;
 };
 
 struct hkBool { char m; hkBool(bool b) : m(b) {} };
@@ -107,7 +136,7 @@ struct SoftContactAtom { ModifierAtom m; hkReal tau; hkReal maxAcceleration; };
 struct MassChangerAtom { ModifierAtom m; };
 struct ViscousAtom { ModifierAtom m; hkReal velocityFactor; hkReal angularFactor; };
 struct MovingSurfaceAtom { ModifierAtom m; hkVector4 velocity; };
-struct ContactAtom { unsigned short type; unsigned short numContactPoints; unsigned short numReservedContactPoints; char pad[0x28]; hkVector4 f40; };
+struct ContactAtom { unsigned short type; unsigned short sizeOfAllAtoms; unsigned short numContactPoints; unsigned short numReservedContactPoints; char pad[0x38]; hkVector4 normal; };
 struct ContactPoint { char pad[0x1c]; hkReal distance; };
 struct ContactProps { char pad[0x10]; hkReal maxImpulse; };
 
@@ -115,17 +144,27 @@ struct Info3 { hkVector4 a; hkVector4 b; hkVector4 c; };
 struct Info3f { hkVector4 a; hkVector4 b; hkVector4 c; hkReal f0; hkReal f1; };
 struct FricInfo { hkVector4 pivot; hkVector4 axis; hkReal maxForce; char* runtime; };
 struct AngFricInfo { const hkVector4* axes; char* runtime; hkReal maxTorque; int numAxes; };
-struct MotorIn { int a; const QueryIn* in; int r0; int r1; hkReal deltaTarget; hkReal positionError; };
-struct MotorOut { hkReal f[8]; };
+struct MotorIn { hkReal virtualMass; const QueryIn* in; SolverResults last; hkReal deltaTarget; hkReal positionError; };
+struct MotorOut { hkReal position, velocity, maxForce, minForce, tau, damping; };
 struct AngInfo { hkVector4 axis; hkReal min; hkReal max; hkReal angle; hkReal tau; };
+#define ANGULAR_DIAG \
+    __forceinline hkReal getAngularDiag(const BodyInfo& a, const BodyInfo& b) const { \
+        hkVector4 t0; t0.setMul4(angular[0], angular[0]); \
+        hkVector4 t1; t1.setMul4(angular[1], angular[1]); \
+        t0.mul4(a.invMasses); \
+        t1.mul4(b.invMasses); \
+        t0.add4(t1); \
+        return t0.horizontalAdd3(); \
+    }
+struct AngJacobian { hkVector4 angular[2]; ANGULAR_DIAG };
+struct Lin2Jacobian { hkVector4 linear[2]; hkVector4 angular[2]; ANGULAR_DIAG };
 
-extern const hkVector4 g_vectorX;
+extern const hkVector4 g_vectorX;   // 0x1164200
 extern const float g_epsF;          // 1.1920929e-07 (0xf30dc4)
-
-extern const float g_tabNextAxis[];
-extern const float g_angleOfs[];
-extern const float g_angleSign[];
-extern const unsigned char g_nextOfs[];
+extern const float g_angleSign[];   // 0xff6bc0
+extern const float g_angleOfs[];    // 0xff6bb8
+extern const float g_axisSign[];    // 0xff6bc4
+extern const unsigned char g_nextOfs[];   // 0xff6ba0
 
 void BuildBallSocket(const QueryIn& in, const hkTransform& a, const hkTransform& b, Out& out);
 void BuildStiffSpring(const Info3& info, const QueryIn& in, Out& out, hkReal delta);
@@ -133,60 +172,45 @@ void BuildLinear(const Info3& info, const QueryIn& in, Out& out);
 void BuildLinearSoft(const Info3f& info, const QueryIn& in, Out& out);
 void BuildLinearLimit(const Info3f& info, const QueryIn& in, Out& out);
 void BuildLinearFriction(const FricInfo& info, const QueryIn& in, Out& out);
-void MotorPrepare(const hkVector4& axis, const hkVector4& pivot, const QueryIn& in, char* schema, MotorIn& mi);
-void MotorCalc(void* motor, const MotorIn& mi, MotorOut& mo);
-void MotorBuild(const MotorOut& mo, const QueryIn& in, char* schema, Out& out);
+void MotorPrepare(const hkVector4& axis, const hkVector4& pivot, const QueryIn& in, char* schema, MotorIn* mi);
+void MotorCalc(void* motor, MotorIn* mi, MotorOut* mo);
+void MotorBuild(MotorOut* mo, const QueryIn& in, char* schema, Out& out);
 void BuildAngular(const Info3& info, const QueryIn& in, Out& out);
 void BuildAngularFriction(const AngFricInfo& info, const QueryIn& in, Out& out);
-void RagdollMotorGetAngles(hkVector4* out, const hkTransform& a, const void* target);
+void MatrixMul(hkRotation& out, const hkTransform& a, const hkRotation& b);   // 00b41c70
 void ContactBuild(const Atom* c, const QueryIn& in, hkBool first, Out& out);
 void ViscousClear(void* p);
 void WriteTwoVec4(const hkVector4& a, const hkVector4& b, Out& out);
-void WriteType16(const hkVector4& v, unsigned f, Out& out);
+void WriteType16(const hkVector4& v, int flip, Out& out);
 hkReal Atan2Approx(hkReal y, hkReal x);
 void hkSolverBuildJacobianFromAtoms(const Atom* atoms, int size, const QueryIn* pin, Out* out);
 
-static __forceinline void SetRotatedDir(hkVector4& o, const hkRotation& r, const hkVector4& b)
+static __forceinline void SetTransformedPos(hkVector4& o, const hkTransform& t, const hkVector4& v)
 {
-    hkReal v0 = b.x;
-    hkReal v1 = b.y;
-    hkReal v2 = b.z;
-    o.x = r.c0.x * v0 + r.c1.x * v1 + r.c2.x * v2;
-    o.y = r.c0.y * v0 + r.c1.y * v1 + r.c2.y * v2;
-    o.z = r.c0.z * v0 + r.c1.z * v1 + r.c2.z * v2;
-    o.w = 0.0f;
+    hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+    o(0) = t.col[0](0) * v0 + t.col[1](0) * v1 + t.col[2](0) * v2 + t.t(0);
+    o(1) = t.col[0](1) * v0 + t.col[1](1) * v1 + t.col[2](1) * v2 + t.t(1);
+    o(2) = t.col[0](2) * v0 + t.col[1](2) * v1 + t.col[2](2) * v2 + t.t(2);
+    o(3) = 0;
 }
 
-static __forceinline void SetTransformedPos(hkVector4& o, const hkTransform& t, const hkVector4& b)
+static __forceinline const hkReal& el(const hkVector4* m, int r, int c) { return m[c](r); }
+
+static __forceinline void setMul3(hkVector4& o, const hkRotation& r, const hkVector4& v)
 {
-    hkReal v0 = b.x;
-    hkReal v1 = b.y;
-    hkReal v2 = b.z;
-    o.x = t.col[1].x * v1 + t.col[0].x * v0 + t.col[2].x * v2 + t.t.x;
-    o.y = t.col[0].y * v0 + t.col[1].y * v1 + t.col[2].y * v2 + t.t.y;
-    o.z = t.col[0].z * v0 + t.col[1].z * v1 + t.col[2].z * v2 + t.t.z;
-    o.w = 0.0f;
+    hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+    o(0) = r.c0(0) * v0 + r.c1(0) * v1 + r.c2(0) * v2;
+    o(1) = r.c0(1) * v0 + r.c1(1) * v1 + r.c2(1) * v2;
+    o(2) = r.c0(2) * v0 + r.c1(2) * v1 + r.c2(2) * v2;
+    o(3) = 0;
 }
 
 static __forceinline void MulRot4(hkTransform& out, const hkTransform& a, const hkVector4* b)
 {
-    hkRotation r;
-    r.c0 = a.col[0];
-    r.c1 = a.col[1];
-    r.c2 = a.col[2];
-    hkReal r00 = a.col[0].x, r10 = a.col[0].y, r20 = a.col[0].z;
-    hkReal r01 = a.col[1].x, r11 = a.col[1].y, r21 = a.col[1].z;
-    hkReal r02 = a.col[2].x, r12 = a.col[2].y, r22 = a.col[2].z;
-    hkVector4* o = &out.col[0];
+    hkRotation unaliased = *(const hkRotation*)&a;
     int i = 4 - 1;
     do
-    {
-        hkReal v0 = b[i].x; hkReal v1 = b[i].y; hkReal v2 = b[i].z;
-        o[i].x = r00 * v0 + r01 * v1 + r02 * v2;
-        o[i].y = r10 * v0 + r11 * v1 + r12 * v2;
-        o[i].z = r20 * v0 + r21 * v1 + r22 * v2;
-        o[i].w = 0.0f;
-    }
+        setMul3(out.col[i], unaliased, b[i]);
     while (--i >= 0);
 }
 
@@ -205,10 +229,12 @@ static __forceinline void CopyT(hkTransform& o, const hkTransform& a)
 static __forceinline void EmitHeader(QueryIn* s, Out* e, char* f, unsigned char c)
 {
     float* pf = (float*)e->schemas;
+    int k = s->indexB;
+    int j = s->indexA;
+    *pf = (float)(*pf + 1.1920928955078125e-7);
+    ((short*)pf)[2] = (short)j;
     *(char**)(pf + 2) = f;
-    *(short*)(pf + 1) = (short)s->f50;
-    *(short*)((char*)pf + 6) = (short)s->f54;
-    *pf = *pf + 1.1920928955078125e-7;
+    ((short*)pf)[3] = (short)k;
     *(unsigned char*)pf = 1;
     *((unsigned char*)pf + 1) = c;
     e->schemas = (char*)(pf + 4);
@@ -218,9 +244,9 @@ static __declspec(noinline) void Emit(QueryIn* s, Out* e, char* f, unsigned char
 {
     float* pf = (float*)e->schemas;
     float cur = *pf;
-    int v54 = s->f54;
+    int v54 = s->indexB;
     float nv = cur + 1.1920928955078125e-7;
-    *(short*)(pf + 1) = (short)s->f50;
+    *(short*)(pf + 1) = (short)s->indexA;
     *pf = nv;
     *(char**)(pf + 2) = f;
     unsigned char cc = c;
@@ -248,55 +274,215 @@ static __forceinline const Atom* FindContact(const Atom* c)
 
 static __forceinline void BuildChild(const ModifierAtom* m, QueryIn& inCopy, Out* out)
 {
-    if (m->child->type == 0x16)
-        ContactBuild(m->child, inCopy, hkBool(true), *out);
+    int childSize = m->childSize;
+    const Atom* child = m->child;
+    if (child->type == 0x16)
+        ContactBuild(child, inCopy, hkBool(true), *out);
     else
-        hkSolverBuildJacobianFromAtoms(m->child, m->childSize, &inCopy, out);
+        hkSolverBuildJacobianFromAtoms(child, childSize, &inCopy, out);
 }
 
-static __forceinline void RotateDir(hkVector4& o, const hkRotation& r, const hkVector4& v)
+// 00be2be0, without the inverse
+static __forceinline hkReal angularBegin(const hkVector4& axis, const QueryIn& in, AngJacobian* jac)
 {
-    hkReal v0 = v.x;
-    hkReal v1 = v.y;
-    hkReal v2 = v.z;
-    o.x = r.c1.x * v1 + r.c0.x * v0 + r.c2.x * v2;
-    o.y = r.c0.y * v0 + r.c1.y * v1 + r.c2.y * v2;
-    o.z = r.c0.z * v0 + r.c1.z * v1 + r.c2.z * v2;
-    o.w = 0.0f;
+    const BodyInfo* a = in.bodyA;
+    const BodyInfo* b = in.bodyB;
+    if (a->isFixed) jac->angular[0] = axis;
+    else jac->angular[0].setRotatedDir(a->rot, axis);
+    if (b->isFixed) jac->angular[1].setNeg4(axis);
+    else {
+        hkVector4 neg; neg.setNeg4(axis);
+        jac->angular[1].setRotatedDir(b->rot, neg);
+    }
+    const hkReal sum = jac->getAngularDiag(*a, *b);
+    return hkReal(sum + 1.1920928955078125e-07);
 }
 
 static __forceinline void BuildAngLimit(const AngInfo& info, const QueryIn& in, Out* out)
 {
-    char* s = out->schemas;
-    hkVector4* j = (hkVector4*)s;
-    if (in.bodyA->isFixed)
-        j[0] = info.axis;
-    else
-        RotateDir(j[0], in.bodyA->rot, info.axis);
-    hkVector4 n;
-    n.setNeg4(info.axis);
-    if (in.bodyB->isFixed)
-        j[1] = n;
-    else
-        RotateDir(j[1], in.bodyB->rot, n);
-    hkVector4 a, b;
-    a.x = j[0].x * j[0].x; a.y = j[0].y * j[0].y; a.z = j[0].z * j[0].z;
-    b.x = j[1].x * j[1].x; b.y = j[1].y * j[1].y; b.z = j[1].z * j[1].z;
-    a.x *= in.bodyA->invInertia.x; a.y *= in.bodyA->invInertia.y; a.z *= in.bodyA->invInertia.z;
-    b.x *= in.bodyB->invInertia.x; b.y *= in.bodyB->invInertia.y; b.z *= in.bodyB->invInertia.z;
-    out->schemas = s + 0x30;
-    a.x += b.x; a.y += b.y; a.z += b.z;
-    hkReal tau = info.tau;
-    hkReal m = a.x + a.y + a.z;
-    m = m + 1.1920928955078125e-7;
-    ((hkReal*)s)[3] = tau / m;
-    hkReal f = -in.f4;
-    ((hkReal*)s)[7] = info.angle * f;
-    ((hkReal*)s)[8] = info.min * f * tau;
-    ((hkReal*)s)[9] = info.max * f * tau;
-    ((hkReal*)s)[10] = tau;
-    *(hkReal*)s = *(hkReal*)s + 1.1920928955078125e-7;
-    *s = 0xc;
+    AngJacobian* jac = (AngJacobian*)out->schemas;
+    hkReal diag = angularBegin(info.axis, in, jac);
+    out->schemas = (char*)jac + 0x30;
+    hkReal* s = (hkReal*)jac;
+    const hkReal tau = info.tau;
+    s[3] = tau / diag;
+    const hkReal f = -in.rhsFactor;
+    s[7] = info.angle * f;
+    s[8] = info.min * f * tau;
+    s[9] = info.max * f * tau;
+    s[10] = tau;
+    s[0] = hkReal(s[0] + 1.1920928955078125e-07);
+    *(unsigned char*)s = 0xc;
+}
+
+static __forceinline void motorBegin(const hkVector4& axis, const QueryIn& in, AngJacobian* jac, hkReal* virtMass)
+{
+    hkReal inv = 1.0f / angularBegin(axis, in, jac);
+    jac->angular[0].w = inv;
+    *virtMass = inv;
+}
+
+// 00be3010
+static __forceinline void motorEnd(const MotorOut& mo, const QueryIn& in, AngJacobian* jac, Out* out)
+{
+    jac->angular[1].w = in.rhsFactor * mo.position;
+    hkReal* record = (hkReal*)out->schemas;
+    record[0] = hkReal(record[0] + 1.1920928955078125e-07);
+    *(unsigned char*)record = 14;
+    record += 16;
+    record[-8] = mo.maxForce * in.substepDeltaTime;
+    record[-7] = mo.minForce * in.substepDeltaTime;
+    out->schemas = (char*)record;
+    record[-6] = mo.velocity;
+    record[-5] = mo.tau;
+    record[-4] = mo.damping;
+}
+
+// 00be3510
+static __forceinline int angLimitBegin(const QueryIn& q, const hkVector4* A, const hkVector4* B, AngInfo& o, const AngLimitAtom* atom)
+{
+    if (atom->isEnabled) {
+        int axis = atom->limitAxis;
+        int o1 = g_nextOfs[axis + 1];
+        int o2 = g_nextOfs[axis + 2];
+        o.tau = q.f40 * atom->angularLimitsTauFactor;
+        o.axis = A[axis];
+        hkVector4 a1, cr; a1 = *(const hkVector4*)((const char*)A + o1);
+        hkVector4 b2; b2 = *(const hkVector4*)((const char*)B + o2);
+        hkVector4 bx; bx = B[axis];
+        o.min = atom->minAngle;
+        o.max = atom->maxAngle;
+        cr.setCross(b2, bx);
+        o.angle = Atan2Approx(a1.dot3(b2), a1.dot3(cr));
+        hkReal target = -1.0 * ((hkReal*)q.runtime)[1];
+        while (target - o.angle > 3.14159265358979323846) o.angle += 6.28318530717958647692;
+        while (o.angle - target > 3.14159265358979323846) o.angle -= 6.28318530717958647692;
+        return 0;
+    }
+    return 1;
+}
+
+// 00be3960
+static __forceinline int coneLimitBegin(const QueryIn& q, const hkVector4* A, const hkVector4* B, const ConeLimitAtom* atom, AngInfo& o)
+{
+    const hkVector4& a = A[atom->twistAxisInA];
+    const hkVector4& b = B[atom->refAxisInB];
+    hkVector4 c;
+    c.setCross(a, b);
+    hkReal lenSq = c.lengthSquared3();
+    if (lenSq < 1.1920928955078125e-07f)
+        return 1;
+    unsigned sel = atom->angleMeasurementMode;
+    hkReal cosA = a.dot3(b);
+    hkReal sinA = (hkReal)::sqrt((double)lenSq);
+    hkReal ang = Atan2Approx(sinA, cosA) * g_angleSign[sel] + g_angleOfs[sel];
+    const float* sign = g_axisSign - atom->angleMeasurementMode;
+    o.tau = q.f40 * atom->angularLimitsTauFactor;
+    c.mul4(1.0f / sinA);
+    o.axis.setMul4(*sign, c);
+    o.angle = ang;
+    o.min = atom->minAngle;
+    o.max = atom->maxAngle;
+    return 0;
+}
+
+// angle about the axis halfway between the two twist axes; halfLen is the cosine of half the swing
+static __forceinline void twistAngle(const hkVector4& a, const hkVector4& b, const hkVector4& c, const hkVector4& d,
+                                     hkVector4& axis, hkReal& angle, hkReal& halfLen)
+{
+    hkVector4 t;
+    t.setAdd4(a, b);
+    hkReal len = t.length3();
+    if (len > 1e-16) {
+        halfLen = len * 0.5;
+        t.mul4(1.0f / len);
+    } else {
+        halfLen = 0.0f;
+        t = b;
+    }
+    hkVector4 f[3];
+    f[0] = t;
+    f[1].setCross(t, d);
+    f[2].setCross(f[1], t);
+    hkReal sn = c.dot3(f[1]);
+    hkReal cs = c.dot3(f[2]);
+    angle = Atan2Approx(sn, cs);
+    axis = f[0];
+}
+
+static __forceinline void calcAngle(const hkVector4& tA, const hkVector4& tB, const hkVector4& perpA, const hkVector4& perpB,
+                                    hkVector4& axis, hkReal& angle)
+{
+    axis.setAdd4(tA, tB);
+    hkReal len = axis.length3();
+    if (len > 1e-16f) axis.mul4(1.0f / len);
+    else axis = tB;
+    hkVector4 f[3];
+    f[0] = axis;
+    f[1].setCross(axis, perpB);
+    f[2].setCross(f[1], f[0]);
+    const hkReal s = perpA.dot3(f[1]);
+    const hkReal c = perpA.dot3(f[2]);
+    angle = Atan2Approx(s, c);
+}
+
+struct PulleyInfo { hkVector4 pivA, pivB, fixA, fixB; hkReal ropeLength, leverageOnBodyB; };
+struct PulleyRow { hkVector4 unused, pivA, pivB, dirA, dirB, fixA, fixB; hkReal ropeLength, leverageOnBodyB, rhsFactor, virtMassFactor; };
+
+static __forceinline void setAngular(hkVector4& o, const BodyInfo& body, const hkVector4& v)
+{
+    if (body.isFixed) { o.x = v.x; o.y = v.y; o.z = v.z; o.w = 0.0f; }
+    else o.setRotatedDir(body.rot, v);
+}
+
+static __forceinline void pulleyBuild(const PulleyRow& r, const BodyInfo& a, const BodyInfo& b, Lin2Jacobian* jac, Out* out)
+{
+    hkVector4 linB; linB.setMul4(r.leverageOnBodyB, r.dirB);
+    jac->linear[0] = r.dirA;
+    jac->linear[1] = linB;
+    hkVector4 rA; rA.setSub4(r.pivA, a.centerOfMass);
+    hkVector4 rB; rB.setSub4(r.pivB, b.centerOfMass);
+    { hkVector4 c; c.setCross(rA, r.dirA); setAngular(jac->angular[0], a, c); }
+    { hkVector4 c; c.setCross(linB, rB); setAngular(jac->angular[1], b, c); }
+    const hkReal lev2 = r.leverageOnBodyB * r.leverageOnBodyB;
+    const hkReal linDiag = hkReal(lev2 * b.invMasses.w + a.invMasses.w + 1.1920928955078125e-07);
+    const hkReal diag = linDiag + jac->getAngularDiag(a, b);
+    jac->angular[0].w = r.virtMassFactor / diag;
+    hkVector4 dA; dA.setSub4(r.fixA, r.pivA);
+    hkVector4 dB; dB.setSub4(r.pivB, r.fixB);
+    const hkReal length = dA.length3() + dB.length3() * r.leverageOnBodyB;
+    hkReal error = length - r.ropeLength;
+    jac->linear[0].w = error * r.rhsFactor;
+    jac->linear[0].x = hkReal(jac->linear[0].x + 1.1920928955078125e-07);
+    out->schemas = (char*)(jac + 1);
+    *(unsigned char*)jac = 10;
+}
+
+static __forceinline void pulleyBegin(const PulleyInfo& info, const QueryIn& in, Out* out)
+{
+    Lin2Jacobian* jac = (Lin2Jacobian*)out->schemas;
+    PulleyRow r;
+    r.dirA.setSub4(info.fixA, info.pivA);
+    r.dirB.setSub4(info.pivB, info.fixB);
+    if (r.dirA.lengthSquared3() > 1.1920929e-07f) r.dirA.normalize3();
+    else r.dirA = g_vectorX;
+    if (r.dirB.lengthSquared3() > 1.1920929e-07f) r.dirB.normalize3();
+    else r.dirB.setNeg4(g_vectorX);
+    r.pivA = info.pivA;
+    r.pivB = info.pivB;
+    r.fixA = info.fixA;
+    r.fixB = info.fixB;
+    r.ropeLength = info.ropeLength;
+    r.leverageOnBodyB = info.leverageOnBodyB;
+    r.rhsFactor = in.rhsFactor;
+    r.virtMassFactor = in.virtMassFactor;
+    pulleyBuild(r, *in.bodyA, *in.bodyB, jac, out);
+}
+
+static __forceinline void addRuntime(QueryIn& in, int n)
+{
+    in.runtime += n;
+    in.f58 += n;
 }
 
 // FUNCTION: 00be6010 ?hkSolverBuildJacobianFromAtoms@@YAXPBUAtom@@HPBUQueryIn@@PAUOut@@@Z
@@ -314,6 +500,8 @@ void hkSolverBuildJacobianFromAtoms(const Atom* atoms, int size, const QueryIn* 
     while (p < end)
     {
         int n;
+        AngInfo limitInfo;
+        int ignoreRow;
 again:
         switch (((const Atom*)p)->type)
         {
@@ -327,7 +515,8 @@ again:
             a->func(a->data, &in, out);
             p += sizeof(BridgeAtom);
             n = 0xc3500;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 2:
         {
@@ -359,7 +548,8 @@ again:
             BuildBallSocket(in, localA, localB, *out);
             p += 2;
             n = 0x18;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         case 6:
         {
             const StiffSpringAtom* a = (const StiffSpringAtom*)p;
@@ -372,11 +562,15 @@ again:
             if (len > 0.0f)
                 info.c = d;
             else
+            {
                 info.c = g_vectorX;
+                len = 0.0f;
+            }
             BuildStiffSpring(info, in, *out, a->length - len);
             p += 8;
             n = 8;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 7:
         {
@@ -388,7 +582,8 @@ again:
             BuildLinear(info, in, *out);
             p += 4;
             n = 8;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 8:
         {
@@ -402,7 +597,8 @@ again:
             BuildLinearSoft(info, in, *out);
             p += 0xc;
             n = 8;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 9:
         {
@@ -416,7 +612,8 @@ again:
             BuildLinearLimit(info, in, *out);
             p += 0xc;
             n = 8;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 10:
         {
@@ -434,51 +631,53 @@ again:
                 WriteNop(out, 1);
             p += 8;
             n = 8;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 11:
         {
             const LinMotorAtom* a = (const LinMotorAtom*)p;
-            char* initialized = in.runtime + a->initializedOffset;
-            hkReal* prevTarget = (hkReal*)(in.runtime + a->previousTargetPositionOffset);
-            if (a->isEnabled && a->motor)
+            bool& initialized = *(bool*)(in.runtime + a->initializedOffset);
+            hkReal& prevTarget = *(hkReal*)(in.runtime + a->previousTargetPositionOffset);
+            void* motor;
+            if (a->isEnabled && (motor = a->motor) != 0)
             {
-                if (!*initialized)
-                    *prevTarget = a->targetPosition;
-                MotorIn mi;
-                mi.r0 = 0;
-                mi.r1 = 0;
+                if (!initialized)
+                    prevTarget = a->targetPosition;
                 char* schema = out->schemas;
-                MotorPrepare(localB.col[a->motorAxis], localA.t, in, schema, mi);
-                mi.in = &in;
-                mi.r0 = ((int*)in.runtime)[0];
-                mi.r1 = ((int*)in.runtime)[1];
+                const hkVector4& axis = localB.col[a->motorAxis];
+                MotorIn mi;
+                MotorPrepare(axis, localA.t, in, schema, &mi);
                 hkVector4 d;
                 d.setSub4(localA.t, localB.t);
-                mi.deltaTarget = a->targetPosition - *prevTarget;
-                hkReal pos = d.dot3(localB.col[a->motorAxis]);
-                mi.positionError = *prevTarget - pos;
+                mi.in = &in;
+                mi.last = *(SolverResults*)in.runtime;
+                mi.deltaTarget = a->targetPosition - prevTarget;
+                mi.positionError = prevTarget - localB.col[a->motorAxis].dot3(d);
                 MotorOut mo;
-                MotorCalc(a->motor, mi, mo);
-                MotorBuild(mo, in, schema, *out);
-                if (*prevTarget != a->targetPosition || !*initialized)
+                MotorCalc(motor, &mi, &mo);
+                MotorBuild(&mo, in, schema, *out);
+                if (prevTarget != a->targetPosition || !initialized)
                 {
-                    *prevTarget = a->targetPosition;
-                    *initialized = 1;
+                    prevTarget = a->targetPosition;
+                    initialized = true;
                 }
             }
             else
                 WriteNop(out, 1);
             p += 0x10;
             n = 8;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 12:
         {
             const Ang2dAtom* a = (const Ang2dAtom*)p;
             int f = a->freeRotationAxis;
-            const hkVector4* p1 = (const hkVector4*)((const char*)&localB + g_nextOfs[f + 1]);
-            const hkVector4* p2 = (const hkVector4*)((const char*)&localB + g_nextOfs[f + 2]);
+            int o1 = g_nextOfs[f + 1];
+            int o2 = g_nextOfs[f + 2];
+            const hkVector4* p1 = (const hkVector4*)((const char*)&localB + o1);
+            const hkVector4* p2 = (const hkVector4*)((const char*)&localB + o2);
             Info3 info;
             info.a = localA.col[f];
             info.c = *p1;
@@ -489,7 +688,8 @@ again:
             BuildAngular(info, in, *out);
             p += 4;
             n = 0x10;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 13:
         {
@@ -502,125 +702,42 @@ again:
                 info.c = *(const hkVector4*)((const char*)&localB + g_nextOfs[i + 2]);
                 BuildAngular(info, in, *out);
             }
-            n = a->numConstrainedAxes * 8;
             p += 4;
-            goto addRuntime;
+            addRuntime(in, a->numConstrainedAxes * 8);
+            break;
         }
         case 14:
         {
-            const AngLimitAtom* a = (const AngLimitAtom*)p;
-            AngInfo info;
-            int skip;
-            if (a->isEnabled)
-            {
-                int ax = a->limitAxis;
-                info.tau = a->angularLimitsTauFactor * in.f40;
-                info.axis = localA.col[ax];
-                const hkVector4& u = *(const hkVector4*)((const char*)&localA + g_nextOfs[ax + 1]);
-                const hkVector4& v = *(const hkVector4*)((const char*)&localB + g_nextOfs[ax + 2]);
-                hkVector4 c;
-                c.setCross(localB.col[ax], v);
-                info.min = a->minAngle;
-                info.max = a->maxAngle;
-                hkReal sn = c.dot3(u);
-                hkReal cs = v.dot3(u);
-                info.angle = Atan2Approx(sn, cs);
-                hkReal center = ((hkReal*)in.runtime)[1] * -1.0;
-                hkReal lo = info.min;
-                if (lo - center > 3.1415927410125732)
-                {
-                    do { lo -= 6.2831854820251465; } while (lo - center > 3.1415927410125732);
-                }
-                while (lo - center < -3.1415927410125732)
-                    lo += 6.2831854820251465;
-                info.min = lo;
-                skip = 0;
-            }
-            else
-                skip = 1;
+            ignoreRow = angLimitBegin(in, localA.col, localB.col, limitInfo, (const AngLimitAtom*)p);
             p += 0x10;
             in.runtime += 8;
             in.f58 += 8;
-            if (skip)
-            {
-                WriteNop(out, 1);
-                break;
-            }
-            BuildAngLimit(info, in, out);
-            break;
+            goto angLimit;
         }
         case 16:
         {
-            const ConeLimitAtom* a = (const ConeLimitAtom*)p;
-            AngInfo info;
-            int skip;
-            const hkVector4& ta = localA.col[a->twistAxisInA];
-            const hkVector4& rb = localB.col[a->refAxisInB];
-            hkVector4 c;
-            c.setCross(ta, rb);
-            hkReal l2 = c.lengthSquared3();
-            if (l2 < g_epsF)
-                skip = 1;
-            else
-            {
-                int mode = a->angleMeasurementMode;
-                hkReal len = (hkReal)::sqrt(l2);
-                hkReal ang = Atan2Approx(len, ta.dot3(rb));
-                info.angle = ang * g_angleSign[mode] + g_angleOfs[mode];
-                info.tau = a->angularLimitsTauFactor * in.f40;
-                hkReal inv = 1.0f / len;
-                c.mul4(inv);
-                info.axis = c;
-                info.min = a->minAngle;
-                info.max = a->maxAngle;
-                skip = 0;
-            }
+            ignoreRow = coneLimitBegin(in, localA.col, localB.col, (const ConeLimitAtom*)p, limitInfo);
             p += 0x14;
             in.runtime += 8;
             in.f58 += 8;
-            if (skip)
-            {
-                WriteNop(out, 1);
-                break;
-            }
-            BuildAngLimit(info, in, out);
-            break;
+        angLimit:
+            if (ignoreRow) { WriteNop(out, 1); break; }
+            goto angRow;
         }
         case 15:
         {
             const TwistLimitAtom* a = (const TwistLimitAtom*)p;
-            AngInfo info;
-            info.min = a->minAngle;
-            info.max = a->maxAngle;
-            const hkVector4& tb = localB.col[a->twistAxis];
-            const hkVector4& ta = localA.col[a->twistAxis];
-            const hkVector4& rb = localB.col[a->refAxis];
-            const hkVector4& ra = localA.col[a->refAxis];
-            hkVector4 t;
-            t.setAdd4(ta, tb);
-            hkReal len = (hkReal)::sqrt(t.lengthSquared3());
-            hkReal sc;
-            if (len > 1.0000000168623835e-16)
-            {
-                sc = 0.5 * len;
-                t.mul4(1.0f / len);
-            }
-            else
-            {
-                sc = 0.0f;
-                t = tb;
-            }
-            hkVector4 c;
-            c.setCross(t, rb);
-            hkVector4 d;
-            d.setCross(c, t);
-            info.angle = Atan2Approx(c.dot3(ra), d.dot3(ra));
-            in.runtime += 8;
+            limitInfo.min = a->minAngle;
+            limitInfo.max = a->maxAngle;
+            hkSimdReal halfLen;
+            twistAngle(localA.col[a->twistAxis], localB.col[a->twistAxis], localA.col[a->refAxis], localB.col[a->refAxis],
+                       limitInfo.axis, limitInfo.angle, halfLen.m_real);
+            limitInfo.tau = in.f40 * a->angularLimitsTauFactor * halfLen.m_real * halfLen.m_real;
             p += 0x14;
+            in.runtime += 8;
             in.f58 += 8;
-            info.axis = t;
-            info.tau = a->angularLimitsTauFactor * in.f40 * sc * sc;
-            BuildAngLimit(info, in, out);
+        angRow:
+            BuildAngLimit(limitInfo, in, out);
             break;
         }
         case 17:
@@ -637,58 +754,52 @@ again:
             }
             else
             {
-                float* s = (float*)out->schemas;
-                *s = *s + 1.1920928955078125e-7;
-                ((unsigned char*)s)[4] = a->numFrictionAxes;
+                char* s = out->schemas;
+                s[4] = a->numFrictionAxes;
+                *(hkReal*)s = hkReal(*(hkReal*)s + 1.1920928955078125e-7);
                 *(unsigned char*)s = 3;
-                out->schemas = (char*)(s + 4);
+                out->schemas = s + 0x10;
             }
             p += 0xc;
             n = a->numFrictionAxes * 8;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 18:
         {
             const AngMotorAtom* a = (const AngMotorAtom*)p;
             char* initialized = in.runtime + a->initializedOffset;
             hkReal* prevTarget = (hkReal*)(in.runtime + a->previousTargetAngleOffset);
-            if (a->motor && a->isEnabled)
+            void* motor = a->motor;
+            if (motor && a->isEnabled)
             {
-                int ax = a->motorAxis;
-                const hkVector4& u = *(const hkVector4*)((const char*)&localB + g_nextOfs[ax + 1]);
-                const hkVector4& v = *(const hkVector4*)((const char*)&localB + g_nextOfs[ax + 2]);
-                const hkVector4& w = *(const hkVector4*)((const char*)&localA + g_nextOfs[ax + 1]);
-                hkVector4 c;
-                c.setCross(localB.col[ax], v);
-                hkReal angle = Atan2Approx(c.dot3(w), u.dot3(w));
+                int axis = a->motorAxis;
+                const hkVector4& a1 = *(const hkVector4*)((const char*)&localA + g_nextOfs[axis + 1]);
+                const hkVector4& b2 = *(const hkVector4*)((const char*)&localB + g_nextOfs[axis + 2]);
+                const hkVector4& bx = localB.col[axis];
+                hkReal sine = a1.dot3(b2);
+                hkVector4 cross;
+                cross.setCross(b2, bx);
+                hkReal angle = Atan2Approx(sine, a1.dot3(cross));
                 if (a->correspondingAngLimitSolverResultOffset)
                 {
-                    hkReal ref = *(hkReal*)(in.runtime + a->correspondingAngLimitSolverResultOffset);
-                    while (angle - ref > 3.1415927410125732)
-                        angle -= 6.2831854820251465;
-                    while (angle - ref < -3.1415927410125732)
-                        angle += 6.2831854820251465;
+                    hkReal reference = -1.0 * ((const hkReal*)(in.runtime + a->correspondingAngLimitSolverResultOffset))[1];
+                    while (reference - angle > 3.1415927410125732) angle += 6.2831854820251465;
+                    while (angle - reference > 3.1415927410125732) angle -= 6.2831854820251465;
                 }
                 if (!*initialized)
-                    *prevTarget = a->targetAngle;
+                    *prevTarget = angle;
                 MotorIn mi;
+                AngJacobian* jac = (AngJacobian*)out->schemas;
+                const hkVector4& dir = localA.col[a->motorAxis];
+                motorBegin(dir, in, jac, &mi.virtualMass);
                 mi.in = &in;
-                mi.r0 = ((int*)in.runtime)[0];
-                mi.r1 = ((int*)in.runtime)[1];
+                mi.last = *(const SolverResults*)in.runtime;
                 mi.deltaTarget = a->targetAngle - *prevTarget;
                 mi.positionError = *prevTarget - angle;
                 MotorOut mo;
-                MotorCalc(a->motor, mi, mo);
-                char* s = out->schemas;
-                out->schemas = s + 0x40;
-                hkVector4* j = (hkVector4*)s;
-                if (in.bodyA->isFixed)
-                    j[0] = localA.col[ax];
-                else
-                    RotateDir(j[0], in.bodyA->rot, localA.col[ax]);
-                ((hkReal*)s)[12] = mo.f[0];
-                ((hkReal*)s)[13] = mo.f[1];
-                *s = 0xe;
+                MotorCalc(motor, &mi, &mo);
+                motorEnd(mo, in, jac, out);
                 if (*prevTarget != a->targetAngle || !*initialized)
                 {
                     *prevTarget = a->targetAngle;
@@ -699,92 +810,68 @@ again:
                 WriteNop(out, 1);
             p += 0x14;
             n = 8;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 19:
         {
             const RagdollMotorAtom* a = (const RagdollMotorAtom*)p;
-            char* initialized = in.runtime + a->initializedOffset;
+            bool* initialized = (bool*)(in.runtime + a->initializedOffset);
             hkReal* prev = (hkReal*)(in.runtime + a->previousTargetAnglesOffset);
             if (a->isEnabled)
             {
-                hkVector4 angles[3];
-                RagdollMotorGetAngles(angles, localA, &a->target);
-                int ax0[3] = { 1, 2, 0 };
-                int ax1[3] = { 0, 1, 2 };
+                hkRotation target; MatrixMul(target, *in.transformB, a->target);
+                MotorIn mi;
+                mi.in = &in;
+                const int twistAxis[3] = { 0, 1, 2 };
+                const int perpAxis[3] = { 1, 0, 0 };
                 for (int i = 0; i < 3; i++)
                 {
                     void* motor = a->motors[i];
                     if (motor)
                     {
-                        const hkVector4& u = localB.col[ax1[i]];
-                        const hkVector4& v = localB.col[ax0[i]];
-                        hkVector4 c;
-                        c.setCross(u, v);
-                        hkReal len = (hkReal)::sqrt(c.lengthSquared3());
-                        hkReal angle = Atan2Approx(len, u.dot3(v));
-                        if (!*initialized)
-                            prev[i] = angle;
-                        MotorIn mi;
-                        mi.in = &in;
-                        mi.r0 = ((int*)in.runtime)[2 * i];
-                        mi.r1 = ((int*)in.runtime)[2 * i + 1];
-                        mi.deltaTarget = angles[i].x - prev[i];
-                        mi.positionError = prev[i] - angle;
+                        hkVector4 axisCur, axis;
+                        hkSimdReal angle;
+                        hkSimdReal targetAngle;
+                        calcAngle(localA.col[twistAxis[i]], localB.col[twistAxis[i]], localA.col[perpAxis[i]], localB.col[perpAxis[i]], axisCur, angle.m_real);
+                        calcAngle((&target.c0)[twistAxis[i]], localB.col[twistAxis[i]], (&target.c0)[perpAxis[i]], localB.col[perpAxis[i]], axis, targetAngle.m_real);
+                        if (!initialized[i]) { prev[i] = angle.m_real; initialized[i] = true; }
+                        AngJacobian* jac = (AngJacobian*)out->schemas;
+                        motorBegin(axis, in, jac, &mi.virtualMass);
+                        mi.last = ((const SolverResults*)in.runtime)[i];
+                        mi.deltaTarget = targetAngle.m_real - prev[i];
+                        mi.positionError = prev[i] - angle.m_real;
                         MotorOut mo;
-                        MotorCalc(motor, mi, mo);
-                        char* s = out->schemas;
-                        out->schemas = s + 0x40;
-                        hkVector4* j = (hkVector4*)s;
-                        if (in.bodyA->isFixed)
-                            j[0] = c;
-                        else
-                            RotateDir(j[0], in.bodyA->rot, c);
-                        *s = 0xe;
-                        prev[i] = angles[i].x;
+                        MotorCalc(motor, &mi, &mo);
+                        motorEnd(mo, in, jac, out);
+                        if (prev[i] != targetAngle.m_real) prev[i] = targetAngle.m_real;
                     }
                     else
                         WriteNop(out, 1);
                 }
-                *initialized = 1;
             }
             else
                 WriteNop(out, 3);
             p += 0x50;
             n = 0x18;
-            in.runtime += n;
-            in.f58 += n;
+            addRuntime(in, n);
             break;
         }
         case 20:
         {
             const PulleyAtom* a = (const PulleyAtom*)p;
-            char* s = out->schemas;
-            hkVector4 fa = a->fixedPivotA;
-            hkVector4 fb = a->fixedPivotB;
-            hkVector4 da, db;
-            da.setSub4(fa, localA.t);
-            db.setSub4(localB.t, fb);
-            hkReal la = da.lengthSquared3();
-            hkReal lb = db.lengthSquared3();
-            if (la > g_epsF)
-                da.mul4(1.0f / (hkReal)::sqrt(la));
-            if (lb > g_epsF)
-                db.mul4(1.0f / (hkReal)::sqrt(lb));
-            hkVector4* j = (hkVector4*)s;
-            j[0] = da;
-            j[1] = db;
-            hkReal len = (hkReal)::sqrt(la);
-            len = len * a->leverageOnBodyB;
-            hkReal len2 = (hkReal)::sqrt(lb);
-            hkReal total = len2 + len;
-            out->schemas = s + 0x40;
+            PulleyInfo info;
+            info.pivA = localA.t;
+            info.pivB = localB.t;
+            info.fixA = a->fixedPivotA;
+            info.fixB = a->fixedPivotB;
+            info.ropeLength = a->ropeLength;
+            info.leverageOnBodyB = a->leverageOnBodyB;
+            pulleyBegin(info, in, out);
             p += 0x40;
             n = 8;
-            ((hkReal*)s)[3] = (total - a->ropeLength) * in.f4;
-            *(hkReal*)s = *(hkReal*)s + 1.1920928955078125e-7;
-            *s = 0xa;
-            goto addRuntime;
+            addRuntime(in, n);
+            break;
         }
         case 23:
         {
@@ -792,19 +879,18 @@ again:
             out->schemas -= 16;
             hkReal f = a->tau;
             QueryIn inCopy = in;
-            inCopy.f20 = in.f20 * f;
+            inCopy.virtMassFactor = in.virtMassFactor * f;
             inCopy.f40 = in.f40 * f;
             inCopy.f44 = in.f44 * f;
             const ContactAtom* c = (const ContactAtom*)FindContact(a->m.child);
+            int count = c->numContactPoints;
             ContactProps* props = (ContactProps*)((char*)c + 0x30 + c->numReservedContactPoints * 0x20);
             const ContactPoint* cp = (const ContactPoint*)((const char*)c + 0x30);
-            for (int i = 0; i < c->numContactPoints; i++)
+            for (int i = 0; i < count; i++)
             {
-                hkReal d = cp[i].distance;
-                hkReal v = in.f4 * a->maxAcceleration * in.f0 / a->tau;
-                v = v + d;
-                if (props[i].maxImpulse > v)
-                    props[i].maxImpulse = v;
+                hkReal distance = cp[i].distance;
+                hkReal offset = a->maxAcceleration * in.substepDeltaTime * in.deltaTime / a->tau;
+                if (distance + offset < props[i].maxImpulse) props[i].maxImpulse = distance + offset;
             }
             BuildChild(&a->m, inCopy, out);
             p += 0x30;
@@ -827,45 +913,41 @@ again:
             hkReal fA = a->velocityFactor;
             hkReal fB = a->angularFactor;
             QueryIn inCopy = in;
+            const Atom* child = a->m.child;
             int childSize = a->m.childSize;
             out->schemas -= 16;
-            const Atom* child = a->m.child;
             Emit(&inCopy, out, 0, 0);
-            hkVector4 tA = in.transformA->t;
-            hkVector4 tB = in.transformB->t;
-            BodyInfo bA = *(const BodyInfo*)in.transformA;
-            BodyInfo bB = *(const BodyInfo*)in.transformB;
+            hkVector4 savedA = in.bodyA->invMasses;
+            hkVector4 savedB = in.bodyB->invMasses;
+            BodyInfo bA = *in.bodyA;
+            BodyInfo bB = *in.bodyB;
+            inCopy.bodyA = &bA;
+            inCopy.bodyB = &bB;
             hkVector4 sA, sB;
-            sA.setMul4(fA, tA);
-            inCopy.transformA = (const hkTransform*)&bA;
-            inCopy.transformB = (const hkTransform*)&bB;
-            sB.setMul4(fB, tB);
-            bA.invInertia.mul4(fA);
-            bB.rot.c0.mul4(fB);
+            sA.setMul4(fA, savedA);
+            sB.setMul4(fB, savedB);
+            bA.invMasses.mul4(fA);
+            bB.invMasses.mul4(fB);
             WriteTwoVec4(sA, sB, *out);
             if (child->type == 0x16)
                 ContactBuild(child, inCopy, hkBool(true), *out);
             else
                 hkSolverBuildJacobianFromAtoms(child, childSize, &inCopy, out);
-            WriteTwoVec4(tA, tB, *out);
+            WriteTwoVec4(savedA, savedB, *out);
             p += 0x30;
             break;
         }
         case 26:
         {
             const MovingSurfaceAtom* a = (const MovingSurfaceAtom*)p;
-            hkVector4 v;
-            v.z = a->velocity.z;
-            v.x = a->velocity.x;
-            v.y = a->velocity.y;
-            v.w = a->velocity.w;
+            hkVector4 v = a->velocity;
             QueryIn inCopy = in;
             const ContactAtom* c = (const ContactAtom*)a->m.child;
             out->schemas -= 16;
             Emit(&in, out, (char*)c + 0x30 + c->numReservedContactPoints * 0x20, 0x14);
-            bool isB = in.f50 == 0;
+            bool flip = in.indexA == 0;
             BodyInfo tmp;
-            if (!isB)
+            if (!flip)
             {
                 tmp = *in.bodyA;
                 in.bodyA = &tmp;
@@ -873,34 +955,27 @@ again:
             else
             {
                 tmp = *in.bodyB;
-                v.x = -v.x;
                 in.bodyB = &tmp;
-                v.y = -v.y;
-                v.z = -v.z;
+                v.x = -v.x; v.y = -v.y; v.z = -v.z;
             }
-            hkVector4 nrm = c->f40;
+            hkVector4 nrm = c->normal;
             hkVector4 r;
             hkReal dd = nrm.dot3(v);
-            r.x = v.x - nrm.x * dd;
-            r.y = v.y - nrm.y * dd;
-            r.z = v.z - nrm.z * dd;
-            r.w = v.w - nrm.w * dd;
+            r.x = v.x - dd * nrm.x;
+            r.y = v.y - dd * nrm.y;
+            r.z = v.z - dd * nrm.z;
+            r.w = v.w - dd * nrm.w;
             r.setNeg4(r);
-            unsigned fl = !isB;
-            WriteType16(r, fl, *out);
-            tmp.invInertia.add4(r);
+            WriteType16(r, flip != 0, *out);
+            tmp.velocity.add4(r);
             ContactBuild((const Atom*)c, inCopy, hkBool(false), *out);
             r.setNeg4(r);
-            WriteType16(r, fl, *out);
+            WriteType16(r, flip != 0, *out);
             p += 0x30;
             break;
         }
         default:
             break;
         }
-        continue;
-addRuntime:
-        in.runtime += n;
-        in.f58 += n;
     }
 }
