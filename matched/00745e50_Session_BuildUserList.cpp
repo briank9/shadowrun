@@ -1,4 +1,4 @@
-// STATUS: 63.1% 908 bytes. Player info reload differs in the two flag tests and shifts the inner loop by one byte.
+// STATUS: MATCH
 extern "C" int __cdecl wcscmp(const wchar_t*, const wchar_t*);
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -16,6 +16,7 @@ template <class Ch> struct String {
     String(const String& o) : s(o.s) {
         if (s) InterlockedIncrement(Rc());
     }
+    const Ch* c_str() const { return s; }
     ~String() throw() {
         if (s) {
             if (InterlockedDecrement(Rc()) == 0) Free(Rc());
@@ -30,6 +31,8 @@ template <class Ch> struct String {
 typedef String<wchar_t> WS;
 typedef String<char> Utf8;
 WS String_AssignFromUtf8(const Utf8&);
+inline void CopyText(wchar_t* d, unsigned n, const wchar_t* s) { wcscpy_s(d, n, s); }
+inline void CopyText(wchar_t* d, unsigned n, const WS& s) { wcscpy_s(d, n, s.s); }
 int __cdecl w_vswprintf_s(wchar_t*, const wchar_t*, ...);
 extern const wchar_t g_rankFormat[];
 
@@ -43,12 +46,20 @@ struct PlayerInfo {
     char active, gone;
     int rank;
 };
-struct Player { char pad[0x18]; PlayerInfo* info; PlayerInfo& Get() { return *info; } };
+struct Player {
+    char pad[0x18];
+    PlayerInfo* info;
+    bool Gone() const { return info->gone != 0; }
+    ObfField& Name() const { return info->name; }
+    int Rank() const { return info->rank; }
+};
+struct PlayerRef { Player* p; };
 struct PlayerVec {
     int alval;
-    Player** first;
-    Player** last;
-    Player*& at(const int& i) const { return first[i]; }
+    PlayerRef* first;
+    PlayerRef* last;
+    PlayerRef& at(const int& i) const { return first[i]; }
+    Player*& Get(const int& i) const { return first[i].p; }
     int size() const { return first == 0 ? 0 : last - first; }
 };
 struct UserList {
@@ -58,6 +69,7 @@ struct UserList {
     wchar_t descriptions[100][60];
     int index[200];
     int count;
+    wchar_t* DescAt(int i) { return descriptions[i]; }
 };
 
 // FUNCTION: 00745e50
@@ -66,19 +78,18 @@ void __stdcall Session_BuildUserList(PlayerVec* players, UserList* out)
     out->count = 0;
     int n = players->size();
     for (int i = 0; i < n; ++i) {
-        if (!players->at(i)->info->gone && players->at(i)->Get().active) {
-            WS key(players->at(i)->info->name.Decode());
+        if (!players->Get(i)->Gone() && players->at(i).p->info->active) {
+            WS key(players->at(i).p->info->name.Decode());
             for (int j = 0; j < out->count; ++j) {
-                WS other(players->at(out->index[j])->info->name.Decode());
+                WS other(players->Get(out->index[j])->info->name.Decode());
                 if (!(key != other.s)) goto next;
             }
-            WS name(players->at(i)->info->name.Decode());
-            Player* const& current = players->at(i);
-            Utf8 detail(current->info->description);
-            wcscpy_s(out->names[out->count], 0x104, name.s);
-            Player* const& ranked = players->at(i);
-            w_vswprintf_s(out->ranks[out->count], g_rankFormat, ranked->info->rank);
-            wcscpy_s(out->descriptions[out->count], 60, String_AssignFromUtf8(detail).s);
+            WS name(players->at(i).p->Name().Decode());
+            Utf8 detail(players->at(i).p->info->description);
+            CopyText(out->names[out->count], 0x104, name);
+            Player* const& ranked = players->at(i).p;
+            w_vswprintf_s(out->ranks[out->count], g_rankFormat, ranked->Rank());
+            CopyText(out->DescAt(out->count), 60, String_AssignFromUtf8(detail).c_str());
             out->index[out->count] = i;
             ++out->count;
         }

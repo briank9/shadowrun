@@ -4630,6 +4630,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Assign() of the string class keeps the counter pointer in a local: `long* count = RefCount(); InterlockedIncrement(count);`.
 - Release without filler: `if (InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(Rc(), g_heap);` calls the accessor twice and replaces the old J_ join (006c30e0).
 
+## LESSONS: LOW BYTE SCORE, RIGHT CODE (Dec 25, 00745e50 from 63.1% to a match)
+
+- Count the wrong rows with registers and stack slots masked. If only a few are left, the logic is right and one fact decides the registers, however low the byte score is.
+- 00745e50: list elements read through accessors for the element AND its fields (`Get(i)->Gone()`, `ranked->Rank()`), and the text copy moved into a small inline helper: 28 wrong rows to 0.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
