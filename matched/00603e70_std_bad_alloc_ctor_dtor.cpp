@@ -1,4 +1,4 @@
-// STATUS: 73.4% GetCost takes (const unsigned& id, const Src* const& src) -> right length; still this/src esi<->edi swapped, id hoisted to ebp at entry (orig reloads it per call path), vcall paths merged A+B instead of B+C
+// STATUS: MATCH
 // DOES: [AI] A* search: works out the cost of a node from its parent, and unless the node is already in the open set, allocates a search node with its costs and parent and inserts it.
 // NAME: gaia::AIUtil_AStar::Push
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -52,6 +52,7 @@ struct Src {
   int pad4;
   float w;
   int* ref;
+  int Id() const { return id; } bool HasRef() const { return ref != 0; } int Ref() const { return *ref; }
 };
 
 struct Node {
@@ -80,17 +81,13 @@ struct AIUtil_AStar {
   char pad_24[0x30 - 0x24];
   Map maps[1];       // 0x30, stride 0x28
   void Push(unsigned id, const Src* src, int k);
-  __forceinline float GetCost(const unsigned& id, const Src* const& src, float* w, int k) {
-    float r;
+  __forceinline float GetCost(unsigned id, const Src* src, float* w, int k) {
     if (src) {
       *w = src->w;
-      if (src->ref)
-        r = Cost(id, src->id, *src->ref, w, k);
-      else
-        r = Cost(id, src->id, -1, w, k);
-    } else
-      r = Cost(id, -1, -1, w, k);
-    return r;
+      if (src->HasRef()) return Cost(id, src->Id(), src->Ref(), w, k);
+      return Cost(id, src->Id(), -1, w, k);
+    }
+    return Cost(id, -1, -1, w, k);
   }
 };
 

@@ -4604,6 +4604,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Unrolled bit loops: the order and number of field reads in the first blocks decide the pointer offset (00b26970).
 - Callee bodies did not help in 00bb2518, 00bc3110, 00b2ae90 and 00bd7c50.
 
+## LESSONS: ALL FIELDS THROUGH GETTERS (Dec 25, 00603e70, 73.4 to 100%)
+
+- When several call paths should merge, or `this` and an argument sit in each other's registers: let the inline helper take its arguments by value and read ALL fields of the argument list through getters (`HasRef()`, `Id()`, `Ref()`) together. One getter at a time showed nothing.
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.
