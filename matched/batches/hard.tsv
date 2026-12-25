@@ -1850,3 +1850,5 @@ hard_1848	00404ca0	Netlib::UserIdentifier::ctor_dtor	254	95.7%, 6 tries; only pu
 hard_1849	00687630	PCNetwork::TeamIdentifier::ctor_dtor	1232	99.8%, 7 tries; exact size, every instruction right; left: the two zero stores of sA and sB before CollectUserStats are in swapped order
 hard_1850	007bb1e0	sr::Biped::vfBF	1333	98.4%, 7 tries; no filler. Left: id/src in each other's registers (ebx/ebp, whole function) and the operand order of the amount+total addsd
 hard_1851	00805170	Actor_TryStartAction	800	97.0%, 7 tries; only the second o->anim load (ebp, for f178) is scheduled before the fld1 arg push instead of after the vtable load
+hard_1852	006f26e0	std::bad_alloc::ctor_dtor	1743	99.9%, 7 tries; MATCH
+hard_1853	00c0c220	Havok::Anim_EvaluateChannelSet	22064	22.0%, 7 tries; hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2); same jump table layout. Knobs: hkSimdReal typedef, case 3 = goto L_skip, Schema_GetType result in a NAMED local `SchemaType ty` (for(;;) + 

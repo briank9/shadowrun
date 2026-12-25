@@ -4,6 +4,12 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2738: hard_1776: 00c0c220 round logged
+
+- **Taking a scalar's address:** `&d`, or a reference to it, moves the scalar out of the low scalar zone into the high vector area (esp+0x64c) and grows the frame by 16. This can't be used to split one shared scalar slot into two.
+- **Unnamed temps:** an unnamed hidden-pointer struct temp always lands in the vector zone, even at a single site. Mixing temps and named locals per site can't give the original's `cmp byte [eax]` together with its scalar-zone slots (best 20.1% over 55 combinations).
+- **Length is not a target:** in case 7, `-(min - r)` instead of `r - min` gives the exact length (22064 B) but a much lower byte score (17.0%).
+
 ## PR 2737: hard: 00c0c220 to 22.0%
 
 - **No else:** when the then-path ends in a `jmp` into the middle of the else-path's code (just past an `fstp st(0)`), the source has no else. The second test (`e = r - max; if (e < 0)`) also runs after the first block (cases 12 and 7).
