@@ -1,10 +1,14 @@
-// STATUS: 52.4% Same column-wise double-precision product; SSE2 scheduling/operand roles differ from r10 on (a11 product first, col1+ a vs b mulsd dest).
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-struct Mat43 { float m[4][3]; __forceinline float operator()(int i, int j) const { return m[i][j]; } __forceinline const float* operator[](int i) const { return m[i]; } };
+// STATUS: MATCH
+// FILLER: __declspec(noalias) on append keeps the frame and the order of the product (9.4% without it, also with the real body of append in this file)
+// The matrix product is a member of the 4x3 matrix, all 16 elements written the same way: m[r][k] * b(k, c). As a member the
+// left matrix keeps its low symbol number although the right one is computed first, which decides the xmm registers.
 struct __declspec(align(16)) Mat44 {
     float m[4][4];
-    __forceinline float operator()(int i, int j) const { return m[i][j]; }
-    __forceinline const float* operator[](int i) const { return m[i]; }
+    const float& operator()(int row, int col) const { return m[row][col]; }
+};
+struct Mat43 {
+    float m[4][3];
+    void MultiplyTo(Mat44& r, const Mat44& b) const;
 };
 struct Transform {
     Mat44 matrix;
@@ -20,42 +24,29 @@ struct Entry;
 struct Group {
     char pad_0[0x18];
     Entry* entry;
-    Entry* append(Pool*, unsigned short, const Mat44&);     // 0x5524f0
+    __declspec(noalias) Entry* append(Pool*, unsigned short, const Mat44&);     // 0x5524f0  FILLER: noalias, for the frame and the order of the product
     bool Mat4_TransformAndClip(Pool*, int);
 };
 
-// The left matrix has an implicit fourth column (0, 0, 0, 1).
-__forceinline void Multiply(Mat44& r, const Mat43& a, const Mat44& b)
+// This matrix has an implicit fourth column (0, 0, 0, 1).
+__forceinline void Mat43::MultiplyTo(Mat44& r, const Mat44& b) const
 {
-    const float b10 = b(1,0);
-    const float a01 = a.m[0][1];
-    const float b00 = b(0,0);
-    const float a00 = J_(a.m[0][0]);
-    const float b20 = b(2,0);
-    r.m[0][0] = a00 * b00 + a01 * b10 + a.m[0][2] * b20;
-    r.m[1][0] = a.m[1][0] * b00 + a.m[1][1] * b10 + a.m[1][2] * b20;
-    r.m[2][0] = a.m[2][0] * b00 + a.m[2][1] * b10 + a.m[2][2] * b20;
-    { float& q = r.m[3][0]; q = (double)(a.m[3][0] * b00) + a.m[3][1] * b10 + a.m[3][2] * b20 + b[3][0]; }
-
-    const float b01 = b(0,1);
-    const float b11 = b(1,1);
-    r.m[0][1] = b01 * a00 + b11 * a01 + b(2,1) * a.m[0][2];
-    r.m[1][1] = (double)(b01 * a.m[1][0]) + b11 * a.m[1][1] + (double)(b(2,1) * a.m[1][2]);
-    r.m[2][1] = b(0,1) * a.m[2][0] + b(1,1) * a.m[2][1] + b(2,1) * a.m[2][2];
-    r.m[3][1] = b(0,1) * a.m[3][0] + b(1,1) * a.m[3][1] + b(2,1) * a.m[3][2] + b(3,1);
-
-    r.m[0][2] = b(0,2) * a00 + b(1,2) * a01 + b(2,2) * a.m[0][2];
-    r.m[1][2] = b(0,2) * a.m[1][0] + b(1,2) * a.m[1][1] + b(2,2) * a.m[1][2];
-    r.m[2][2] = b(0,2) * a.m[2][0] + b(1,2) * a.m[2][1] + b(2,2) * a.m[2][2];
-    r.m[3][2] = b(0,2) * a.m[3][0] + b(1,2) * a.m[3][1] + b(2,2) * a.m[3][2] + b(3,2);
-
-    const float b03 = b(0,3);
-    const float b13 = b(1,3);
-    const float b23 = b(2,3);
-    r.m[0][3] = b03 * a00 + b13 * a01 + b23 * a.m[0][2];
-    r.m[1][3] = b03 * a.m[1][0] + b13 * a.m[1][1] + b23 * a.m[1][2];
-    r.m[2][3] = b03 * a.m[2][0] + b13 * a.m[2][1] + b23 * a.m[2][2];
-    r.m[3][3] = b03 * a.m[3][0] + b13 * a.m[3][1] + b23 * a.m[3][2] + b(3,3);
+    r.m[0][0] = (float)(m[0][0] * b(0, 0) + m[0][1] * b(1, 0) + m[0][2] * b(2, 0));
+    r.m[1][0] = (float)(m[1][0] * b(0, 0) + m[1][1] * b(1, 0) + m[1][2] * b(2, 0));
+    r.m[2][0] = (float)(m[2][0] * b(0, 0) + m[2][1] * b(1, 0) + m[2][2] * b(2, 0));
+    r.m[3][0] = (float)(m[3][0] * b(0, 0) + m[3][1] * b(1, 0) + m[3][2] * b(2, 0) + b(3, 0));
+    r.m[0][1] = (float)(m[0][0] * b(0, 1) + m[0][1] * b(1, 1) + m[0][2] * b(2, 1));
+    r.m[1][1] = (float)(m[1][0] * b(0, 1) + m[1][1] * b(1, 1) + m[1][2] * b(2, 1));
+    r.m[2][1] = (float)(m[2][0] * b(0, 1) + m[2][1] * b(1, 1) + m[2][2] * b(2, 1));
+    r.m[3][1] = (float)(m[3][0] * b(0, 1) + m[3][1] * b(1, 1) + m[3][2] * b(2, 1) + b(3, 1));
+    r.m[0][2] = (float)(m[0][0] * b(0, 2) + m[0][1] * b(1, 2) + m[0][2] * b(2, 2));
+    r.m[1][2] = (float)(m[1][0] * b(0, 2) + m[1][1] * b(1, 2) + m[1][2] * b(2, 2));
+    r.m[2][2] = (float)(m[2][0] * b(0, 2) + m[2][1] * b(1, 2) + m[2][2] * b(2, 2));
+    r.m[3][2] = (float)(m[3][0] * b(0, 2) + m[3][1] * b(1, 2) + m[3][2] * b(2, 2) + b(3, 2));
+    r.m[0][3] = (float)(m[0][0] * b(0, 3) + m[0][1] * b(1, 3) + m[0][2] * b(2, 3));
+    r.m[1][3] = (float)(m[1][0] * b(0, 3) + m[1][1] * b(1, 3) + m[1][2] * b(2, 3));
+    r.m[2][3] = (float)(m[2][0] * b(0, 3) + m[2][1] * b(1, 3) + m[2][2] * b(2, 3));
+    r.m[3][3] = (float)(m[3][0] * b(0, 3) + m[3][1] * b(1, 3) + m[3][2] * b(2, 3) + b(3, 3));
 }
 
 // FUNCTION: 005535c0
@@ -63,7 +54,7 @@ bool Group::Mat4_TransformAndClip(Pool* pool, int index)
 {
     if (index) {
         Mat44 r;
-        Multiply(r, pool->local, pool->transforms[index].matrix);
+        pool->local.MultiplyTo(r, pool->transforms[index].matrix);
         entry = append(pool, 3, r);
         if (!entry) return false;
     }

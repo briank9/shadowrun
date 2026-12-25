@@ -1,0 +1,1 @@
+005e3f10	99.8	0	101	/O2 /Gy /EHsc /arch:SSE2	unchanged: order of two reloads (delta.x, delta.z) after current = g_invalidPosition in the second loop; the forms of the four delta assignments flip the first loop only

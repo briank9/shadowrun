@@ -1,4 +1,5 @@
-// STATUS: 89.1% partial: layout, registers and calls match; left: the operand order of the products and one double to float conversion that comes after the join
+// STATUS: 93.3% all operand roles right; left: 6 rows, the double to float conversion of the hold timer sits in the branches in the original
+// NOTE: writing the hold timer as two calls (if (force) call(a); else call(b);) gives those 6 rows exactly, but then the constant 1 takes ebx from the second linked object.
 struct Ai { void UpdateActionState(bool b); };
 struct H { Ai* Get(); int d; };                          // 0x7aba60
 struct Data { char pad_0[0x3a4]; float f3a4; float f3a8; };
@@ -41,11 +42,13 @@ void Player::UpdateSpeedScale(bool force)
     float scale = 1.0f;
     bool a = IsStateNotThree(0x13);
     bool b = GetFlag2C(0x13);
-    if (a && !CheckReady()) {
+    bool scaled = a && !CheckReady();
+    if (scaled) {
         Tab* t = Lookup(0x13);
         scale = b ? t->f13c : t->ffc;
     }
-    Ai* e1 = h35c[idx].Get();
+    int slot = idx;
+    Ai* e1 = h35c[slot].Get();
     Ai* e2 = h7fc[idx].Get();
     Obj* o = arr[sel].Get();
     if (o) {

@@ -1,0 +1,1 @@
+009427d0	93.3	0	160	/O2 /Gy /EHsc /arch:SSE2	improved from 89.1%: named index and named condition shift the address temps, product operand order now right; left: conversion of the hold timer (two-call form is exact there but loses ebx to the constant 1)
