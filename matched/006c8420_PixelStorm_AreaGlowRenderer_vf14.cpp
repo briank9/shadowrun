@@ -1,4 +1,4 @@
-// STATUS: 83.5% everything from the origin subtraction on matches; left: load order and temporaries inside the two inlined point transforms
+// STATUS: 95.6% exact size, 8 wrong rows; left: p.x is converted too early in rows 0 and 1 of the first transform, one load order, and the stack slots of origin and hit are swapped
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* p);
 
@@ -18,7 +18,10 @@ struct Vec3 {
 struct Mat34 {
     float m[4][3];
     float At(int i, int j) const { return m[i][j]; }
-    __forceinline Vec3 Transform(Vec3 p) const { return Vec3(At(0,0) * p.x + At(1,0) * p.y + At(2,0) * p.z + At(3,0), At(0,1) * p.x + At(1,1) * p.y + At(2,1) * p.z + At(3,1), At(0,2) * p.x + At(1,2) * p.y + At(2,2) * p.z + At(3,2)); }
+    const float& operator()(int i, int j) const { return m[i][j]; }
+    // Same formula twice; only the accessor (value or reference) differs per row, it decides the operand order.
+    __forceinline Vec3 TransformLocal(Vec3 p) const { return Vec3(At(0,0) * p.x + At(1,0) * p.y + At(2,0) * p.z + At(3,0), At(0,1) * p.x + At(1,1) * p.y + At(2,1) * p.z + At(3,1), (*this)(0,2) * p.x + (*this)(1,2) * p.y + (*this)(2,2) * p.z + At(3,2)); }
+    __forceinline Vec3 TransformWorld(Vec3 p) const { return Vec3((*this)(0,0) * p.x + (*this)(1,0) * p.y + (*this)(2,0) * p.z + (*this)(3,0), (*this)(0,1) * p.x + (*this)(1,1) * p.y + At(2,1) * p.z + At(3,1), At(0,2) * p.x + At(1,2) * p.y + At(2,2) * p.z + At(3,2)); }
 };
 struct __declspec(align(16)) Ray { Vec3 dir; float len; Vec3 origin; };
 struct HitInfo { int data[7]; };  // Opaque callback output, size inferred from the frame.
@@ -55,7 +58,7 @@ void PixelStorm::AreaGlowRenderer::vf14(Particle* part, float* data, UpdateCtx* 
         Vec3* sample = &g_samples->samples[index];
         Vec3 p(*sample);
         // Transform the sample into world space before building the ray.
-        Vec3 point = m->Transform(((Mat34*)(data + 4))->Transform(p));
+        Vec3 point = m->TransformWorld(((Mat34*)(data + 4))->TransformLocal(p));
         Vec3* pos = ctx->holder->pos;
         Vec3 origin(*pos); Vec3 d = point - *pos;
         float len = d.Length(); float inv = g_one / len; Vec3 n = d * inv; 
