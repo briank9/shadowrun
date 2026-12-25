@@ -4475,6 +4475,16 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Row diffs hide wrong jump targets: compare the raw bytes (check.py) before you call something done.
 - Nested small inline steps move the numbers of address temporaries: 006f26e0 went from 99.9 to 100% when Release used Valid and Free, and Set called AddRef, which calls Retain.
 
+## LESSONS: HAVOK, LAST ROWS (Dec 24)
+- Sort swapped x87 rows into two kinds first. Add 0 to 2048 initialised dummy locals, only as a test. If the row flips, it follows the symbol numbers (period 8, wrap at 2048). If it never flips, pads are useless: a named reference (`const hkVector4& dir = direction;`) or another helper body earlier in the function moved such rows (00b5ba00).
+- The form of the timer matters far away from it: the approved asm timer instead of `__rdtsc` plus a barrier changed the load order of a later integer sum (00b5ba00).
+- Look for the same statement in a matched twin first and compare its load order: 00b5c2e0 gave the solution for 00b5ba00.
+- Vary one component at a time, with one helper copy per call. Good forms are `x`, `(*this)(0)`, a named float and a named reference. Reduce the match afterwards; most changes turn out not to be needed.
+- Stack slots swapped although everything else is right: make the test an inline member and write the loop as `for (;;) { if (n == head) break; ... }` with one shared exit block (007b2e90).
+- Normalize that keeps its three products as doubles until the end fixed the registers in 008cfe30.
+- Function-wide float locals that several places share change how cl shares stack slots: 00aff990 went from 66.9 to 98.6%.
+- No use, do not repeat: 00c09730 (about 10,000 forms, one row left).
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.
