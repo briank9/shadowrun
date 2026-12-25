@@ -1,4 +1,6 @@
-// STATUS: 98.0% real std::set (erase 0x8b2370) + unsigned refcount compare; only stack slots differ: Erase result temp and Resolve copy swapped (orig temp 0x14, this 0x18, copy 0x1c)
+// STATUS: MATCH
+// NOTE: the member set is a real std::set (erase 0x8b2370)
+// FILLER: IteratorState& it = state keeps the iterator state in memory (its stores vanish without it)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <set>
@@ -132,15 +134,15 @@ struct srCinema : gaia::gaiaCinema {
 // FUNCTION: 008b2900
 srCinema::~srCinema() {
   IteratorState state;
-  volatile IteratorState& it = state;
+  IteratorState& it = state;  // FILLER: keeps the state in memory
   Range tmp;
   Range& r = *tree.Begin(&tmp);
   Tree* owner = r.owner;
   it.owner = owner;
   if (owner) {
     Node* cur = r.cur;
-    Node* end = owner->Head();
     it.cur = cur;
+    Node* end = owner->Head();
     it.end = end;
     while (cur != end) {
       delete cur->value;

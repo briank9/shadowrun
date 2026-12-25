@@ -1,0 +1,1 @@
+008b2900	100.0	0	60	SP1 /O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: improved from 98.0%: the iterator state is not volatile (that reference had moved the slots of the erase result and the handle copy); cur is stored before end is read; one marked filler, the plain reference to the state (20.4% without it)

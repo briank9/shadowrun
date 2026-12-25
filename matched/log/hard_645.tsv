@@ -1,0 +1,1 @@
+00b18ab0	99.4	0	125	SP1 /O2 /Gy	unchanged: Havok loop form HK_FOR_ALL_AGENT_ENTRIES with hkArray sectors gives the same code without the volatile member (matched/scratch/lib3/b18ab0_macro.cpp); 0 to 31 extra locals, order, scope and form of bodyA and bodyB, 11 flag sets with SP1 and RTM never move the two slots or the reload of i before track

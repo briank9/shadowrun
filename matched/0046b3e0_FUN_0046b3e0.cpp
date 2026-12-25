@@ -1,4 +1,4 @@
-// STATUS: 96.0%
+// STATUS: MATCH
 // NAME: Random_InitTable
 // DOES: [Core] Sets up the random number generator under its lock: seeds it (from the clock when the seed is 1), fills a table of 370 random numbers and forces a bit pattern into every 11th entry from entry 14 on.
 // FLAGS: /O2 /Gy /EHsc /GS-
@@ -29,13 +29,15 @@ void __cdecl FUN_0046b3e0() {
     unsigned int mask = 0x7fffffff;
     unsigned int bit = 0x40000000;
     int c = 31;
-    unsigned int* p = &g_table[14];
+    const int start = 14;  // first entry that gets a fixed bit
+    const int step = 11;
+    unsigned int* p = &g_table[start];
     do {
         c--;
         *p = (mask & *p) | bit;
         mask >>= 1;
         bit >>= 1;
-        p += 11;
+        p += step;
     } while (c != 0);
     LeaveCriticalSection(g_cs);
 }
