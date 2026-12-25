@@ -4,6 +4,182 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2729: Match 00bbe940 (10 hard batches)
+
+- 00bbe940: a returned struct can be the stack slot itself. Writing the rotated direction straight into `r.direction` instead of a local gave the exact frame (0x44 -> 0x38).
+- 00bbe940: a struct returned by value from an inline helper changes the symbol numbers of its members, and the first touch of its fields decides them; even dead stores in an inline default constructor count.
+- The operand sort described in #2721 also shows up in SSE2 code (00bbe940, 00907a10): of two float variables, the one with the larger number is the destination of `mulsd`. This fits every pair compared by hand; it was not tested more widely.
+- 004e0f40 (open): RTM, /EHa, /Ob1, /GS-, /fp:fast and /Ox all compile the same there, so it is not a flag problem.
+- 0065c120 (open): only a signed distance or `base + 1` produced a copy of the low half before the test, each with the wrong compare or jump.
+- 004ffb60 (open): a literal 1.0f always became a double constant; a global was always loaded separately with `movss`.
+
+## PR 2728: Logs for 8 large Havok functions (8 hard batches)
+
+- 00bf06c0: accumulator indexes passed by value as `hkPadSpu<unsigned int>` to an init function give the exact header writes; one shared exit fits better than early returns. A natural version has 205 instead of 587 wrong rows, at a lower byte score.
+- 00b2ae90: `lengthSquared3` returning double, with all three lengths in the same form, fixes the x87 rows.
+- 00aea4c0: reading the next opcode as a byte and writing the 24-bit decode in place removes 9 rows.
+- 00ae4580: the scale argument of `setMul4`/`addMul4` is double, and the half extents go through a float before `* 0.5f`.
+- 00aa98b0: if/else, goto, switch, a loop with break and inline members all put the common tail after the agents branch.
+- 00a67d20: `/Ox`, `/Og` and `/arch:SSE` do not change the loop padding.
+
+## PR 2727: Match 3 Havok functions (12 hard batches)
+
+- 00a601a0: computing the page pointer directly after the page number, before `idx = (key & 0xff) + 1`, gives the order of the address sum and the registers.
+- 00a436f0: a const reference to the index, declared at the top of the block and used by both branches, gives `[edi+esi]` instead of `[esi+edi]`.
+- 00c1f4c0: a helper that takes `step` by reference, with the pow result kept as a `double` local and passed as `float(kk)`, gives the extra float slot.
+- 00a5d140 (open): a tie near the start of the function depends on the number of front-end temporaries modulo 4: 4, 8, 12 or 16 dummy locals change nothing, 1 to 3 change 26 more rows. Locals without an initial value do not count.
+- 00bef4e0 (open): the scale parameter as `double` instead of `float` cut the wrong rows from 17 to 13; naming the scale as a local float gave 9.
+- 00ad43a0 (open): `max2(0, left)` is better than `max2(left, 0)`; `goto`, `for` and `while` forms of the retry loops give the same code.
+- 00b87a87 (open): declaring an address-taken copy only inside the block that uses it gives the right registers, but the compiler may then reuse a dead parameter's slot.
+
+## PR 2726: Match gaia_AIEntity_vf02 (5 hard batches)
+
+- 005f55a0: if only one component of a static vector is kept over its init-guard branch, that component is read in both arms of a later if/else. Writing `y = p.y` in both arms took it from 54 to 93. Storing with `v = Vec3(x, y, z)` instead of member by member gave the match.
+- 0077e310 (open): x87 stores to a double stack slot do not give `and esp,-8`; an SSE2 store of a double to the stack does. `__declspec(align(8))` on a local also aligns the frame, but reserves ebp.
+- 004dd040 (open): near the end the original loads r twice and has an unused `add eax,8`; the address of `r->read` is formed there but never used.
+
+## PR 2725: Improve 2 Havok functions (9 hard batches)
+
+- 00b0d7c0, x87 order: parentheses count. `(x * a(0)) + (y * a(1)) + (z * a(2))` and the same text without parentheses compile differently (81 against 132 wrong rows). Try both with each accessor form (`.x` and `(0)`).
+- 00bf5d30: a `const hkVector4*` to the first row, then `an[1]` and `an[2]`, gives that row its own pointer.
+- 00a9def0 (open): an aggregate copy of the shaft vector followed by the stock buildOrthonormal gives the mixed 0x20/0xa0 addressing.
+- 00bee170 (open): row values held in named doubles stay on the x87 stack across the inner loop, but their order moves the pointer base.
+- 00b1bcb0 (open): `act[1] = activated.getSize() > 1 ? activated[1] : 0` gives the original block layout; the `if` form does not.
+
+## PR 2724: Match Havok GskLinearCast (4 hard batches)
+
+- 00b07ea0: the large switch loop is the already matched 00b0b5a0, inlined. Search the matched files for the same switch first.
+- 00b07ea0, x87 operand order: symbol numbers are handed out in packs of 32. Reading components with the stock accessor `operator()(int)` in the inlined vector helpers adds whole packs without changing the code, and moves the numbers of late scalars past the wrap at 2048. That set the last five pairs.
+- 00b07ea0: a `0.0f` test with the same copy in both arms leaves the dead `fcomp/fnstsw`. `(r+eps)*(r+eps)` in one double expression avoids a store. `int n = m; n++; m = n;` gives `mov/add/mov` instead of `add [mem],1`.
+- 00b13700: the original clears `m_10` before it reads the dimensions, and does the `m_angA` cross product before `m_angB`.
+- 00c1f810: `max2(0.0001f, r)` fits the original compare better than `max2(r, 0.0001f)`.
+
+## PR 2723: Match 3 functions, improve 1 (19 hard batches)
+
+- 00ba6b7f: a shift count held in a variable stops cl from sharing `x >> 2` between terms. The order of the loop updates sets the slots.
+- 00ac1bc0: a member set by an `init(type)` call after a default constructor that zeroes it makes the parameter load late and keeps the zero register in ebx.
+- 00aa3080: reading a local back through a `const T&` leaves its dead store in place.
+- 00a424a0: declaration order and scope did not change stack slots, but the number of real memory reads of an object did. Moving code into a nested inline helper gives its locals later symbol numbers, which flips x87 pairs.
+- 00ba5d26 (open): late pushes, and a result constant loaded before Release, come from a smart pointer whose destructor releases.
+- 00a62150 (open): the parameter order of a static noinline helper decides the caller's registers.
+- 0070f0c0 (open): `if (--g_check <= 0)` on a plain global halves the wrong rows (29 -> 14), at a lower byte score.
+- 00507d60 (open): storing the outside flags as 0/1 in a `char[3]` and testing the stored flag gives the original `lea`/`xor` pair.
+- 006654a0 (open): one direct read of `stopped` instead of the getter moves `this` from ebx to edi in the whole function.
+- 006512c0 (open): the elapsed-time helper must copy `*this` and then change the copy; building the result from an empty Tick is 16 bytes too short.
+- 008f55a0 (open): 26 wrong rows score only 62.4, because one wrong slot shifts all later code by 3 bytes.
+
+## PR 2722: Improve 4 very large Havok functions (4 hard batches)
+
+- 00be6010 is VS2005 RTM: loop constants stay on the FP stack (structure rows 1,802 -> 753). The solver sisters give the same bytes with both compilers.
+- 00be6010: write the "advance runtime" additions in every case; the compiler merges them itself, a shared label is wrong.
+- 00be6010: a copy constructor on the rotation type, but a plain matrix in the body struct (16.6 -> 33.9).
+- 00be6010: `(hkReal)::sqrt((double)x)` and `sqrtf(x)` store the result differently; the first fixed case 16 (43.9 -> 75.7).
+- 00be6010: index small const tables directly in the call, not through int locals.
+- 00c02460: case 3 is a jump into the tail of the loop header. Byte temporaries bound to a reference are packed; named or addressed ones get their own 16 bytes.
+- 00c11850: members need `__forceinline` in very large functions, and component masks written as separate statements stop delayed ORs (integration part 174 -> 49 wrong rows).
+- x87 operand order: a register temporary has the key 64 * number mod 65536, so its order depends on its number mod 1024. That explains flips far from any edit.
+
+## PR 2721: Match 2 Havok functions, improve 3, x87 operand order explained (13 hard batches)
+
+- cl sorts the operands of every `+` and `*` itself, larger key first. The source order counts only when two keys are equal.
+- The key compares tree depth, then the number of nodes, then a 16-bit hash.
+- Hash of a plain `[pointer]`: the pointer's symbol number mod 8. Of a shared address (`&v.y` used twice): the number of the temporary mod 4. Of `[pointer+offset]` or a float variable: the higher number usually wins.
+- Symbol numbers: parameters from the last to the first (`this` is 1 in a member function), then the locals, then the variables of inlined calls in call order. References and objects are numbered by declaration, plain float and double locals by first use; a reused variable keeps its low number.
+- So a pair flips without filler when a named reference is moved, removed or added, a variable is reused or no longer reused, a helper is split as in stock Havok, or separate locals replace an array. This explains why an unused symbol anywhere before has an effect with period 8.
+- A product's hash depends on both factors, so changing one factor can also reorder the sum (00ae23c0).
+- 00c1bb70: the declaration order of the column references decides the products of whole columns.
+- 00a3d7a0: a named reference to an inner struct can flip all three products of a rotation.
+- RTM sorts the same way as SP1 (00ae16a0).
+- Limit: some pairs are tied to each other, so one cannot be moved alone (00bef750, 00ae16a0).
+
+## PR 2720: hard: 00c0c220 to 19.3%, 0095bc00 loop study
+
+- **1-byte struct return (00c0c220):** a 1-byte non-POD struct returned through a hidden pointer gets a 16-byte temp slot among the vectors. Storing the result in a named local (`SchemaType ty = f(p); if (ty.m_t != N) break;`) packs it among the scalars, as in the original.
+- **Next-type read (00c0c220):** `mov al,[ecx+0x18]; add ebx,0x30; add ecx,0x30; cmp al,0xf` reads the next type before the pointer moves. It comes from `t = schemas[0x30]; schemas += 0x30; } while (t == 0xf);`.
+- **Per-call J_ (00c0c220):** J_ placement controls frame size and slot order across the whole function. A copy of each helper with and without J_, chosen per call line by a greedy search over singles and pairs, gained +1.6 points over sweeping only the helper bodies.
+- **Instruction fix that loses bytes (00c0c220):** a case can be right as instructions and still cost bytes. A case 22 rewrite raised insn alignment from 62.8% to 67.3% but cut the byte score from 19.3% to 15.6%, because it moves slots elsewhere.
+- **Per-case lengths (00c0c220):** matched/scratch/retry2_3091_seg.py reads the obj's jump table through the `$LN` labels and gives per-case lengths.
+- **Fold plus dead lea (0095bc00):** in a byte read-modify-write loop, `op [base+idx]` followed by a dead `lea/add reg,[base+idx]` appears only when another memory access follows the op. About 70 natural forms of `if (a[i]&4){a[i]|=2;a[i]&=~4;}` compile the same: refs, pointers, helpers, a bitfield, index types and loop shapes. With a `(short)` index the or no longer shares its address with the test.
+- **Not just the loop (0095bc00):** there are also three ±18-byte gaps in the SSE2 register allocation of the PUT_BONE setMul blocks, so fixing the loop alone would not realign the rest. ref/havok-5.1 has no hkaPose source to copy.
+
+## PR 2719: Improve 3 large Havok functions (6 hard batches)
+
+- 00a459e0: reference components as `const double` locals before the loop gave the original 0x364 frame and its qword spill slots. Copying them into an `hkVector4` made the compiler unroll the loop in small tests.
+- 00a459e0: `if (!(x < t)) x = t;` skips the store when the old value is kept. It is only correct in place; as `setMin4(a, b)` with the target aliasing `b` the result is wrong.
+
+## PR 2718: Match 1 function, improve 8 large ones (9 hard batches)
+
+- 00405aa0: check whether a called function really uses `this`. `mov ecx,[x]; test ecx,ecx; je; call` was a volatile flag check, not a member call; that fixed the register order of the whole loop.
+- 00405aa0: a buffer that looks `volatile` can be part of a struct that is passed on; without `volatile`, small locals pack into low slots again.
+- 00405aa0: few wrong rows but a low byte score: look for the row where the offsets start to differ. One register swap (`mov eax,[abs]` 5 bytes, `mov ecx,[abs]` 6) moved about 1,200 bytes.
+- 00979dd0: copying one Vec3 member by member instead of with `=` put nearly all remaining stack slots right.
+- 00979dd0: computing X, Y, Z into locals and storing them afterwards gave the original's early store of x and shared stores of y and z.
+- 007c1570: reading a matrix through a `const float& operator()(r,c) const` accessor changes the operand order in SSE2 products (75.7 -> 84.9 alone). Giving each axis its own block and `step` moved the short temporaries.
+- 009f5660 (cl 13.10): `n = 1.0f / a0` as its own variable, then `n * b1`, makes the compiler copy n for every product. The order of independent lines in one switch case decides the xmm numbers in the other cases. A cosine used once is moved to its use, even past a call; used twice, it is stored where it is written.
+- Reverbs (cl 13.10): collect the running sum in the array element itself (`t[0] = a; t[0] += b;`). Read `m_pCur` before `m_pEnd` in the ring swap. Pass the frame count to the prefetch helper instead of reading the member twice. Write `R * 0.5f + L * 0.5f` in steps with `+=`, or cl turns it into `(R + L) * 0.5f`.
+
+## PR 2717: Match 1 function, improve 4 (8 hard batches)
+
+- 004b17a0: an exit keeps its own epilogue only if its block is not empty. A real statement or a barrier does that; dead code does not.
+- 004b17a0: the same reset written in the early-out arm and after it (cl merges them) decides which register holds 0.
+- 0087de90: if both arms of a branch start with the same code, cl hoists it between the compare and the jump. Write the whole expression in each arm (131 -> 58 wrong rows).
+- 0087de90: a plain copy of a loop variable shares its slot; a real multiply by a step constant keeps two slots.
+- 0087de90 (open): the reload order at the loop top followed only the number of field-by-field Vec3 copies.
+- 004fe1f0: `s[i]` and `s.y` are different expressions for cl. Reading the first four planes by index and the rest by name took 169 wrong rows to 2.
+- 00903c80 (open): comparing a float with a literal gives `comiss`; comparing it with a variable gives `cvtss2sd` plus `comisd`.
+- 00514380: `a[r][c]` through operator[] and `a.m[r][c]` give different SSE2 register roles; swapping the two factors changes nothing.
+- 00897f20 (open): destructor stores of a local passed by reference survive only while a later call may read it; `noalias` on the callee removes them.
+- 00508340 (open): the registers in an inlined matrix product depend on how the result is used later. A `movq` struct argument means Vec3 has an implicit copy constructor.
+- 007b97d0: a double difference in a named local before the compare swaps xmm0 and xmm1 to the original order.
+
+## PR 2716: Log and lessons for hard_1698 (004c1a00 filler search)
+
+- **Wrong rows against Pad depth:** without the Pad, 67 instruction rows are wrong; with depth 62, 43. The count does not change steadily with depth:
+  - depths 1-2 change nothing;
+  - it gets worse in steps up to depth 14-15 (106 wrong);
+  - it recovers at depths 27-31 (44 wrong at 30).
+- **Natural forms:** these fall short of the Pad, at 66-80 wrong rows:
+  - one copy per inlined helper (`float eps = g_eps;`, a used `const Quat& a = *this;`);
+  - zero copies in MaxWeight;
+  - Blend weight copies.
+
+  Combining them does not add up (best 66).
+- **No effect:** a name that cl folds into an expression changes nothing, for example a named squared length, a result temporary, or const refs to events and counts. Only copies of globals, parameters or references move the result.
+- **Keep the loops inline:** moving the pos/scale, rotation or float loops into helpers changes the loop structure (207 to 1500 wrong rows). The original keeps all five loops inline in one body.
+
+## PR 2715: 00b0eb80 hkGskManifold verifyAndGetPoints 71.3% to 74.3%
+
+- **The 16 missing bytes are spread out.** A per-case scan, which uses the jump table to find case starts in both builds, puts cases 5, 6, 7 and 9 at exactly the right size. The shortfall is in x87 forms:
+
+  | Where | Bytes short |
+  |---|---|
+  | case 10 interpolate | 4 |
+  | case 13 | 4 |
+  | accept-tail dot | 6 |
+  | compaction `js; jmp; npad` | 2 |
+
+  The scan tool is `matched/scratch/hard_1690_reg.py`.
+- **2 bytes per swap:** `fld [m]; fmul st,st(k)` against `fld st(k); fmul [m]` changes the length by 2 bytes. On a 5.8 KB function, that moves the byte score by tens of percent.
+- **The gain this round:** use Havok's FPU `setAddMul4` in trianglePoint (`x = a.x + r * b.x`, with no scalar copy). The caller's contact-output addMul must keep the copy form.
+- **Helper forms count, even where operand order doesn't.** A parenthesized dot3, Havok's `setInterpolate4` and an accessor setCross cut wrong instruction rows from 135 to 83. They also change the length, so the byte score falls to 31-50%. These drafts are worth keeping for a round that targets rows: `hard_1690_d.cpp` and the generator `hard_1690_cd.py`.
+- **Search the cases together.** Changing one case's helpers changes other cases through shared frame slots and fail tails, so search jointly or by coordinate descent (`hard_1690_descend.py`).
+- **No source effect:**
+  - edge-edge interpolate: 49 forms give identical bytes;
+  - the edge-edge mask register: 48 OR orders, a struct, a comparison type and a switch.
+- **Compaction loop:** do-while, while and up-counting forms do not produce `js; jmp; npad`. One `for` form gives the right size only by coincidence, so it is not installed.
+
+## PR 2714: Improve 7 large functions (7 hard batches)
+
+- 007b6a20: two objects in separate scopes share a stack slot only when their class sizes are right. A collector of 0x1a4 instead of 0x1a0 stopped the sharing; take class sizes from matched files first.
+- 007b6a20: a `volatile` local turns off stack slot sharing for the function. `T* const& x = f()` also reloads from memory, but sharing still works.
+- 007b6a20: a "Frame" struct that forces slots costs more rows than real locals in their own scopes.
+- 00bf6bb0: the strength-reduced base register follows an explicit sub-struct pointer (`const MotorInfo* m = &f->m`) when it is used for every field (74 wrong rows -> 10).
+- 00bf6bb0: writing the same helper with index forms instead of members changes the x87 load order everywhere it is inlined.
+- 008f7160: a vector class with a user-written copy gives four movss copies; a plain struct gives movdqa. A box test in its own inline function drops the dead stores of its locals.
+- 009553e0: `b = flag && !handle.Resolve();` gives the shared "true" block; the if/else form gives `sete` twice.
+- 009553e0 (open): a 4-byte struct with only its first byte written is loaded as a dword and kept in a register.
+- 00626b60: build a rotation in its own local and copy it at the end; a user copy constructor on a small struct explains extra copies.
+
 ## PR 2713: Match 1 function, improve 1 (9 hard batches)
 
 - 005d9f20: `movaps` copies plus `cvtss2sd` came from two size structs filled member by member (both heights, then both widths), while the x range reads the source directly.
