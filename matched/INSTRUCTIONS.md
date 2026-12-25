@@ -4547,6 +4547,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - After a new base version is installed, compile the best saved variant once before you start a copied search script: one run counted 12,864 failed compiles as variants.
 - No use, do not repeat: 0092f040, 006cb9b0, 006cdf00, 004c4340, 008be180, 00964f70 (400 to 5,000 forms each).
 
+## LESSONS: WWISE EXITS, LOCKS AND ITERATORS (Dec 25, cl 13.10)
+
+- Error paths: an error only sets the result, the next step runs under `if (res == 1)`, and the last else holds the error signal. No early returns. This put the pops of the exit in the right order (00996100, 97.4 to 100%).
+- Use a lock object with a destructor (AkAutoLock), not explicit Lock and Unlock, and list or array iterators with Begin() and End(), not pointers or indexes. This fixed the reloads after the loops (009a4e30, 99.1 to 100%).
+- Both files lost an old barrier or knob this way.
+- Before you search variants of a stuck function, compare its size with the function table: 009774a0 and 00bb31b6 were complete, only their size in src/Shadowrun_exe_functions.tsv was wrong. A `ret` followed by `cc` bytes in the middle of the "original" is the sign.
+
 ## LESSONS: HAVOK, LAST ROWS, SECOND PART (Dec 25)
 - An accessor that calls another accessor (`at(i)` that calls `operator()(i)`, or `self()`) in operator=, setAddMul4, setMul4 or add4 moves the numbers of address temporaries without filler (00a94830, 98.4 to 100%).
 - Do the test with dummy locals also right before a named reference, not only at the start of the function: rows that "never flip" can flip there. Then put a used named reference at that place.

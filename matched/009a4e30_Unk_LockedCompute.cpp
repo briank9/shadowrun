@@ -1,6 +1,5 @@
-// STATUS: 99.1% only the order of the two reloads of this and pfVal after the loops differs (two pairs)
+// STATUS: MATCH
 // DOES: [Audio] Sets a game parameter (RTPC) to a new value for one game object or for all, and passes it on to every sound property, switch group and layer that depends on it.
-// NOTE: Tn(pBegin) (returns its argument) is a no-code knob that keeps the copy of pBegin before the first compare; not from the original.
 // FUNCTION: 009a4e30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -60,17 +59,36 @@ struct NodeTarget {
     void ApplyCurveModeSwitch(void* pEntry, unsigned long uParamId, unsigned long uRTPCId, float fVal, void* pGameObj, GameObjArray* pExcept);
 };
 
-struct CIt { CurveItem20* p; bool operator!=(const CIt& o) const { return p != o.p; } CIt& operator++() { ++p; return *this; } CurveItem20* operator->() const { return p; } };
-__forceinline CIt MkIt(CurveItem20* q) { CIt i; i.p = q; return i; }
-template<class T> inline T Tn(T x) { return x ? x : x; }
+struct CurveIter {
+    CurveItem20* p;
+    bool operator!=(const CurveIter& o) const { return p != o.p; }
+    CurveIter& operator++() { ++p; return *this; }
+    CurveItem20* operator->() const { return p; }
+};
+template<class T> struct ListIter {
+    T* pItem;
+    ListIter& operator++() { pItem = pItem->pNext; return *this; }
+    T* operator->() const { return pItem; }
+    bool operator!=(const ListIter& o) const { return pItem != o.pItem; }
+};
+template<class T> struct ListBare {
+    T* m_pFirst;
+    ListIter<T> Begin() { ListIter<T> i; i.pItem = m_pFirst; return i; }
+    ListIter<T> End() { ListIter<T> i; i.pItem = 0; return i; }
+};
+struct CurveArray {
+    CurveItem20* m_pItems;
+    CurveItem20* m_pEnd;
+    CurveIter Begin() { CurveIter i; i.p = m_pItems; return i; }
+    CurveIter End() { CurveIter i; i.p = m_pEnd; return i; }
+};
 struct RTPCEntry {
     void* pTarget;            // +0x00
     unsigned long uParamId;   // +0x04
     void* pGameObj;           // +0x08
     unsigned long eType;      // +0x0c
     unsigned long pad10;      // +0x10
-    CurveItem20* pBegin;      // +0x14
-    CurveItem20* pEnd;        // +0x18
+    CurveArray curves; // +0x14
 };
 
 struct RTPCEntryNode {
@@ -94,7 +112,7 @@ struct SwitchEntryNode {
     unsigned long uRTPCId;    // +0x08
     ConversionTable curve;    // +0x0c
     unsigned char pad0[0x0b]; // +0x0d..+0x17
-    SwitchSubNode* pSubs;     // +0x18
+    ListBare<SwitchSubNode> pSubs;     // +0x18
 };
 
 struct LayerTarget {
@@ -112,35 +130,45 @@ struct RTPCValueTable {
     float* Set(unsigned long uRTPCId, void* pGameObj);
 };
 
+struct CAkLock {
+    unsigned char cs[24];
+    void Lock() { EnterCriticalSection(cs); }
+    void Unlock() { LeaveCriticalSection(cs); }
+};
+struct AutoLock {
+    CAkLock& m_l;
+    AutoLock(CAkLock& l) : m_l(l) { m_l.Lock(); }
+    ~AutoLock() { m_l.Unlock(); }
+};
 struct CAkRTPCMgr {
     unsigned long pad0;               // +0x00
     RTPCValueTable m_RTPCValues;      // +0x04
     unsigned char pad1[0x107];        // +0x05..+0x10b
-    RTPCEntryNode* m_listEntries;     // +0x10c
+    ListBare<RTPCEntryNode> m_listEntries;     // +0x10c
     unsigned char pad2[0x3c];         // +0x110..+0x14b
-    SwitchEntryNode* m_listSwitches;  // +0x14c
+    ListBare<SwitchEntryNode> m_listSwitches;  // +0x14c
     unsigned char pad3[0x1c];         // +0x150..+0x16b
-    LayerSubNode* m_listLayers;       // +0x16c
+    ListBare<LayerSubNode> m_listLayers;       // +0x16c
     unsigned char pad4[0x1c];         // +0x170..+0x18b
-    unsigned char m_csLock[24];       // +0x18c
+    CAkLock m_csLock;       // +0x18c
 
     void CollectMatchingIds(unsigned long uRTPCId, GameObjArray* pOut);
     long SetRTPCInternal(unsigned long in_RTPCid, float in_Value, void* in_GameObj);
 };
 
 long CAkRTPCMgr::SetRTPCInternal(unsigned long in_RTPCid, float in_Value, void* in_GameObj) {
-    EnterCriticalSection(m_csLock);
+    AutoLock lock(m_csLock);
 
     float* pfVal = m_RTPCValues.Find(in_RTPCid, in_GameObj);
     if (pfVal == 0 || *pfVal != in_Value) {
         GameObjArray exceptArray;
         bool bExceptCollected = false;
 
-        RTPCEntryNode* pNode; for (pNode = m_listEntries; pNode != 0; pNode = pNode->pNext) {
+        for (ListIter<RTPCEntryNode> pNode = m_listEntries.Begin(); pNode != m_listEntries.End(); ++pNode) {
             RTPCEntry* pEntry = &pNode->entry;
-            CurveItem20* pBegin = pEntry->pBegin;
-            CurveItem20* pEnd = pEntry->pEnd;
-            for (CurveItem20* pCur = Tn(pBegin); pCur != pEnd; ++pCur) {
+            CurveIter pBegin = pEntry->curves.Begin();
+            CurveIter itEnd = pEntry->curves.End();
+            for (CurveIter pCur = pEntry->curves.Begin(); pCur != itEnd; ++pCur) {
                 if (pCur->uRTPCId == in_RTPCid) {
                     void* pEntryObj = pEntry->pGameObj;
                     if (in_GameObj == pEntryObj || in_GameObj == 0 || pEntryObj == 0) {
@@ -150,7 +178,7 @@ long CAkRTPCMgr::SetRTPCInternal(unsigned long in_RTPCid, float in_Value, void* 
                             if (in_GameObj == 0 || eType != 1) {
                                 NodeTarget* pTarget = (NodeTarget*)pEntry->pTarget;
                                 if (pTarget->m_uActiveCount != 0) {
-                                    for (CurveItem20* pIt = pEntry->pBegin; pIt != pEntry->pEnd; ++pIt) {
+                                    for (CurveIter pIt = pEntry->curves.Begin(); pIt != pEntry->curves.End(); ++pIt) {
                                         if (pIt->uRTPCId == in_RTPCid) {
                                             fAcc += pIt->curve.Convert(in_Value);
                                         }
@@ -174,7 +202,7 @@ long CAkRTPCMgr::SetRTPCInternal(unsigned long in_RTPCid, float in_Value, void* 
                         } else {
                             NodeTarget* pTarget = (NodeTarget*)pEntry->pTarget;
                             if (pTarget->IsActive()) {
-                                for (CurveItem20* pIt = pEntry->pBegin; pIt != pEntry->pEnd; ++pIt) {
+                                for (CurveIter pIt = pEntry->curves.Begin(); pIt != pEntry->curves.End(); ++pIt) {
                                     if (pIt->uRTPCId == in_RTPCid) {
                                         fAcc += pIt->curve.Convert(in_Value);
                                     }
@@ -193,11 +221,11 @@ long CAkRTPCMgr::SetRTPCInternal(unsigned long in_RTPCid, float in_Value, void* 
         }
 
         if (in_GameObj != 0) {
-            for (SwitchEntryNode* pSw = m_listSwitches; pSw != 0; pSw = pSw->pNext) {
+            for (ListIter<SwitchEntryNode> pSw = m_listSwitches.Begin(); pSw != m_listSwitches.End(); ++pSw) {
                 if (pSw->uRTPCId == in_RTPCid) {
                     unsigned long uNewSwitch = pSw->curve.ConvertSwitch(in_Value);
                     if (pfVal == 0 || pSw->curve.ConvertSwitch(*pfVal) != uNewSwitch) {
-                        for (SwitchSubNode* pSub = pSw->pSubs; pSub != 0; pSub = pSub->pNext) {
+                        for (ListIter<SwitchSubNode> pSub = pSw->pSubs.Begin(); pSub != pSw->pSubs.End(); ++pSub) {
                             pSub->pReceiver->SetSwitch(uNewSwitch, in_GameObj);
                         }
                     }
@@ -205,7 +233,7 @@ long CAkRTPCMgr::SetRTPCInternal(unsigned long in_RTPCid, float in_Value, void* 
             }
         }
 
-        for (LayerSubNode* pLayer = m_listLayers; pLayer != 0 && pLayer->uRTPCId <= in_RTPCid; pLayer = pLayer->pNext) {
+        for (ListIter<LayerSubNode> pLayer = m_listLayers.Begin(); pLayer != m_listLayers.End() && pLayer->uRTPCId <= in_RTPCid; ++pLayer) {
             if (pLayer->uRTPCId == in_RTPCid) {
                 pLayer->pLayer->OnRTPCChanged(in_GameObj, in_Value);
             }
@@ -219,14 +247,11 @@ long CAkRTPCMgr::SetRTPCInternal(unsigned long in_RTPCid, float in_Value, void* 
             float* pNew = m_RTPCValues.Set(in_RTPCid, in_GameObj);
             if (pNew != 0) {
                 *pNew = in_Value;
-                LeaveCriticalSection(m_csLock);
-                return 1;
+                            return 1;
             }
-            LeaveCriticalSection(m_csLock);
-            return 2;
+                    return 2;
         }
     }
 
-    LeaveCriticalSection(m_csLock);
     return 1;
 }
