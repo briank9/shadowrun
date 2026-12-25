@@ -4553,6 +4553,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - Error paths: an error only sets the result, the next step runs under `if (res == 1)`, and the last else holds the error signal. No early returns. This put the pops of the exit in the right order (00996100, 97.4 to 100%).
 - Use a lock object with a destructor (AkAutoLock), not explicit Lock and Unlock, and list or array iterators with Begin() and End(), not pointers or indexes. This fixed the reloads after the loops (009a4e30, 99.1 to 100%).
+- Volume code in the effect plug-ins: use the inline helpers of the matched sibling 00a0e130 (GetGain with powf, SetTarget of the ramp with fabsf), not `(float)pow(...)` written out. That also put the xmm registers of a later loop right (00a107d0, 97.5 to 100%). Wrong xmm numbers in a loop can come from code before the loop.
 - Both files lost an old barrier or knob this way.
 - Before you search variants of a stuck function, compare its size with the function table: 009774a0 and 00bb31b6 were complete, only their size in src/Shadowrun_exe_functions.tsv was wrong. A `ret` followed by `cc` bytes in the middle of the "original" is the sign.
 

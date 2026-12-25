@@ -1,10 +1,11 @@
-// STATUS: 97.5% only xmm numbering left in the loop: the sample sits in xmm1 and the 2^-31 constant in xmm2 (original xmm0, xmm1)
+// STATUS: MATCH
 // FUNCTION: 00a107d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 
 #include <math.h>
 
+static __forceinline float DbToLin(float fDb) { return powf(10.0f, fDb * 0.05f); }
 struct CAkNoiseParams {
     virtual void V0();
     virtual void V4();
@@ -16,9 +17,9 @@ struct CAkNoiseParams {
 
     unsigned char pad[0x18];
     float m_fGain;
+    __forceinline float GetGain() { LockParams(); float f = m_fGain; UnlockParams(); return DbToLin(f); }
 };
 
-inline float MulS(float a, float b) { a *= b; return a; }
 struct CAkRamp {
     float m_fRampStep;                // +0x0
     float m_fRampInc;                 // +0x4
@@ -27,6 +28,13 @@ struct CAkRamp {
     unsigned long m_uRampCount;       // +0x10
     unsigned long m_uRampLength;      // +0x14
 
+    __forceinline void SetTarget(float fTarget) {
+        m_fTargetGain = fTarget;
+        float fDiff = fTarget - m_fCurrentGain;
+        m_uRampCount = 0;
+        m_uRampLength = (unsigned long)(fabsf(fDiff) / m_fRampStep);
+        m_fRampInc = (fDiff > 0.0f) ? m_fRampStep : -m_fRampStep;
+    }
     float Tick() {
         if (m_uRampCount >= m_uRampLength) {
             m_fCurrentGain = m_fTargetGain;
@@ -58,42 +66,30 @@ struct CAkNoiseGen {
     unsigned long m_u134;             // +0x134
     CAkRamp m_ramp;                   // +0x138
 
-    float ProcessEnv() {
+    void Execute(float* out_pfBuf, unsigned long in_uNumFrames);
+};
+
+void CAkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
+    m_ramp.SetTarget(m_pParams->GetGain());
+
+    unsigned long uRemaining = in_uNumFrames;
+    while (uRemaining != 0) {
+        m_uSeed = m_uSeed * 0xbb38435 + 0x3619636b;
+        float s = (float)(int)m_uSeed * (1.0f / 2147483648.0f);
         if (m_uEnvCounter >= m_uEnvDur[m_uEnvStage]) {
             m_uEnvCounter = 0;
             m_uEnvStage++;
         }
         m_fEnvVal += m_fEnvInc[m_uEnvStage];
         m_uEnvCounter++;
-        return m_fEnvVal;
-    }
-
-    void Execute(float* out_pfBuf, unsigned long in_uNumFrames);
-};
-
-void CAkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
-    CAkNoiseParams* pParams = m_pParams;
-    pParams->LockParams();
-    float fGainDB = pParams->m_fGain;
-    pParams->UnlockParams();
-
-    float fTargetGain = (float)pow(10.0, (double)(fGainDB * 0.05f));
-    m_ramp.m_fTargetGain = fTargetGain;
-    float fDiff = fTargetGain - m_ramp.m_fCurrentGain;
-    m_ramp.m_uRampCount = 0;
-    m_ramp.m_uRampLength = (unsigned long)(fabs((double)fDiff) / m_ramp.m_fRampStep);
-    m_ramp.m_fRampInc = (fDiff > 0.0f) ? m_ramp.m_fRampStep : -m_ramp.m_fRampStep;
-
-    unsigned long uRemaining = in_uNumFrames;
-    while (uRemaining != 0) {
-        m_uSeed = m_uSeed * 0xbb38435 + 0x3619636b;
-        float fSample = (float)(int)m_uSeed * (1.0f / 2147483648.0f);
-        float s2 = MulS(fSample, ProcessEnv()); s2 = MulS(s2, m_ramp.Tick()); *out_pfBuf++ = s2;
-
+        s *= m_fEnvVal;
+        s *= m_ramp.Tick();
+        *out_pfBuf++ = s;
         m_uSamplePos++;
         if (m_uSamplePos >= m_uLoopLen) {
             m_uSamplePos = 0;
-            m_uEnvStage = 0; m_uEnvCounter = 0;
+            m_uEnvStage = 0;
+            m_uEnvCounter = 0;
         }
         uRemaining--;
     }
