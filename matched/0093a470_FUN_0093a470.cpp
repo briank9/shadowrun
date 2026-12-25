@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0% byte-identical)
+// DOES: [Network] Creates an empty change record of 0x20 bytes with the next serial number.
 // FUNCTION: 0093a470
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

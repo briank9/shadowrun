@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 004311e0
+// DOES: [Menus] Finds a property of a menu object by its name and sets it to the given value; does nothing when the object has no such property.
 struct Value { int data[5]; };
 extern void __stdcall Init(Value*);
 extern int __stdcall Find(void*, int, int*);

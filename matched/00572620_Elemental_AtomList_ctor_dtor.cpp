@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a scene object of 0x80 bytes in the given memory pool, with two empty fields after the part of its base class.
 void* operator new(unsigned int size, int align);   // 0x46dc70
 extern int g_arg;   // 0x01279b90
 namespace Elemental {

@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0098cba0
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Looks up an entry by its number in a hash table with 31 chains under a lock, and adds a reference to it; returns null if there is none.
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);

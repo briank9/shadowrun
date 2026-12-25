@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Subtracts another vector from the vector.
 // FUNCTION: 005d9310
 struct Vec3_005d9310 {
     float x, y, z;

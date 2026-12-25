@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the small Direct3D object that belongs to a texture, and returns it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

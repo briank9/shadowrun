@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0%, 169/169 bytes)
+// DOES: [Math] Sets a vector to another vector scaled to length 1.
 // FUNCTION: 0x004e68d0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>

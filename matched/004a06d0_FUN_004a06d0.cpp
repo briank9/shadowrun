@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a vector to another vector divided by a number.
 struct Vec3 {
   float x;
   float y;

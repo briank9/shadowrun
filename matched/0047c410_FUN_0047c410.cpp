@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns 1 when two floats differ by at most the given tolerance, else 0.
 // FUNCTION: 0047c410
 int Float_NearEqual(float a, float b, float epsilon) {
     union Bits { float f; unsigned bits; } diff, abs;

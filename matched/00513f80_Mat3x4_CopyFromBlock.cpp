@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Copies a matrix of three rows and four columns; the source is read completely before the last two rows are written.
 struct Mat3x4 {
   int m[12];
   Mat3x4* CopyFromBlock(const int* o);

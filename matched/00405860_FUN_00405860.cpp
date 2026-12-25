@@ -1,4 +1,5 @@
 // STATUS: MATCH (Hk_Link4046 takes t0, t1 as __cdecl)
+// DOES: [Core] Entry of a thread that uses the physics engine: stores its thread data, sets up the physics memory, does the work, and frees the memory again.
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall Hk_Imp4046(void* g, int a);
 extern void* g_hk4046;

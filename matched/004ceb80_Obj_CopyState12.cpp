@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Copies a matrix of three rows and four columns (twelve floats).
 // Mat3x4_CopyFrom: member-wise copy assignment of a 3x4 float matrix; returns this.
 struct Mat3x4 {
   float m[12];

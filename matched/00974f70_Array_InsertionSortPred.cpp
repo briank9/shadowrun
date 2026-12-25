@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 005b4040
+// DOES: [Containers] Sorts a short list of 4-byte entries by insertion; a given function compares two entries.
 // Array_InsertionSortPred: VS2005 std::_Insertion_sort over a raw pointer range of 4-byte elements with a
 // by-value function-pointer predicate (std::_Rotate 0x9743d0 out of line).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD

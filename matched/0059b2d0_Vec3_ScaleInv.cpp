@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Divides the vector by a number.
 // FUNCTION: 0059b2d0
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Asks the animation state of the character a question about its state; returns false when no weapon is present in the slot in use.
 // FUN_00940230: while the slot index (+0x833) is below 4, look up the local player's object and the handle in slot
 // [index] (+0x838); with both, tail-call the player check; false otherwise.
 struct Target;

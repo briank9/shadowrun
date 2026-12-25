@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Reads three values from a text: the second and first angle in degrees, stored in radians, then a third value stored unchanged; returns whether all were found.
 // partial: 85.3%. Remaining diff: SSE2 load order of the first double product (x87-free), constant reloaded into xmm0 after the float load.
 typedef int (*GFn)(void*, const void*, float*, void*, float*);
 extern GFn g_fnp;

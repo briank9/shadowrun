@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destructor of a counted reference, or of an array of them: gives the reference up, and frees the reference or array if asked.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                                  // 0x011e86d8
 struct E005126a0;

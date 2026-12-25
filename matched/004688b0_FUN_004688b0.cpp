@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Reads a matrix of twelve floats from a text; returns whether all twelve were found.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t*, const wchar_t*, ...);
 
 struct String { const wchar_t* text; };

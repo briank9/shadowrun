@@ -1,5 +1,6 @@
 // FUNCTION: 0x00609700
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Turns a number from 0 to 7 into the number to use: 0 becomes 1, 1 to 7 stay, and all others become 0.
 int hk_00609700(int x) {
     switch (x) {
     case 0:

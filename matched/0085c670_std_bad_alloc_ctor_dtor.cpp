@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a network update object of 0x280 bytes on the game heap with the three given values.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

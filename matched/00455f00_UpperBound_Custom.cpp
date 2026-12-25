@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL, nested sink sss; scored symbol on the FUNCTION line)
+// DOES: [Containers] Finds the first of the sorted 4-byte entries that does not come before the given value, by binary search; a given function compares two entries.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

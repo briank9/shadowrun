@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Sets up a list with a pool of entries of 12 bytes, all chained as free; returns 1, or 2 when there is no memory.
 // FUNCTION: 0x0098e0d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

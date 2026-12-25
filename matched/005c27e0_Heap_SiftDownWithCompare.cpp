@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL, nested sink sv; scored symbol on the FUNCTION line)
+// DOES: [Containers] Fills the hole at a position of a heap of 4-byte entries: moves entries up into it and puts the given value into its place; a given function compares two entries.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

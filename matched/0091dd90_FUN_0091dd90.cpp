@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets up an empty growable list with room for n entries of 4 bytes; returns false when n is 0.
 // FUNCTION: 0091dd90
 __declspec(noreturn) void ThrowLenU();
 struct VecU {

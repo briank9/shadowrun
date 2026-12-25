@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys two global objects at shutdown, the first one with the memory that it holds, and sets both pointers to null.
 // Global_ReleaseSingleton_1942130: free the global buffer holder (its buffer first) and delete the global object.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

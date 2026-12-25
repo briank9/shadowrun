@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destructor of an 8-byte entry, or of an array of them, that owns the memory at its first pointer; also frees the entry or array if asked.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 struct Buf {

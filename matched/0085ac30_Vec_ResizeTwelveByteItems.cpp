@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 00506df0
+// DOES: [Containers] Changes the number of 12-byte entries in a growable list: removes entries at the end, or adds copies of the given entry.
 // stock VS2005 vector<12-byte>::resize(n,val); erase inlined (forceinline specialization) with an out-of-line copy call (noinline helper), which keeps this in esi
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Inserts copies of a range of entries of a linked list before the given entry of the list.
 // std::list<T>::_Insert(where, first, last, forward_iterator_tag) (VS2005 STL, _SECURE_SCL 0):
 // inserts copies of [first,last) before where; on exception erases what was inserted and rethrows.
 #define _SECURE_SCL 0

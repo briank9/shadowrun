@@ -1,4 +1,5 @@
 // STATUS: MATCH (from twin 0093a470)
+// DOES: [Network] Creates an empty change record of 0x14 bytes with the next serial number.
 // FUNCTION: 009398c0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

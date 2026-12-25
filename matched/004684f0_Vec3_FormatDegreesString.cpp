@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes three values as text: the second and first angle converted from radians to degrees, then the third value unchanged.
 extern "C" __declspec(dllimport) int __cdecl swprintf_s(wchar_t*, unsigned, const wchar_t*, ...);
 struct String {
     wchar_t* text;

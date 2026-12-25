@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Reads a matrix of sixteen floats from a text; returns whether all sixteen were found.
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t*, const wchar_t*, ...);
 extern const wchar_t format[];
 struct Matrix { float values[4][4]; };

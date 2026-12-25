@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a heap object that holds one counted text (the text is freed with its last holder) and sets the pointer to null.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

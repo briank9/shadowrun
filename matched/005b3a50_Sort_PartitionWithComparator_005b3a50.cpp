@@ -1,4 +1,5 @@
 // STATUS: MATCH (real VS2005 std::_Unguarded_partition, vector<T*> iterator, fn-ptr predicate by value)
+// DOES: [Containers] Splits a list of 4-byte entries around a middle value, as one step of the library quick sort; a given function compares two entries.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL, nested sink sv; scored symbol on the FUNCTION line)
+// DOES: [Containers] Sorts a short list of 4-byte entries by insertion; a given function compares two entries.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

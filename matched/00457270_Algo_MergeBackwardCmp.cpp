@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL, nested sink sss; scored symbol on the FUNCTION line)
+// DOES: [Containers] Merges two sorted lists of 4-byte entries into one, back to front; a given function compares two entries.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

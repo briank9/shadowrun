@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 00637c70
+// DOES: [Network] Creates a network user identifier from another one, with two additional values.
 namespace Netlib {
 struct Index {
     int first, second;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Puts the middle one of several samples into the middle of a list of records of 0x150 bytes, as start of the quick sort; a given function compares two records.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // VS2005 std::_Median for vector<0x150-byte record>::iterator with a function-pointer predicate (sink instantiation).
 #define _SECURE_SCL 0

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a vector to another vector multiplied by a number.
 struct V3 {
     float x, y, z;
     V3* ScaleFrom(const V3* a, float s);

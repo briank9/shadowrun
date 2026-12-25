@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Scales a quaternion to length 1; a zero quaternion stays zero.
 #include <math.h>
 
 struct Quat {

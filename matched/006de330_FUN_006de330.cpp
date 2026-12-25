@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a particle emitter of 0x68 bytes in the given memory pool, with eight empty fields after the part of its base class.
 extern "C" char FUN_006de330_vftable[];
 extern int g_006de330_arg;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

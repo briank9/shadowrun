@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Adds another vector to the vector.
 // FUNCTION: 0056e120
 struct Vec3_0056e120 {
     float x, y, z;

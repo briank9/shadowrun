@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes a 2D transform of six floats as text, column by column.
 struct WBuf {
     wchar_t* data;
     void Reserve(int n);

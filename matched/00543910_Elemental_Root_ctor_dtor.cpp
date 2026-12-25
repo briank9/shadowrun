@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a scene element of 0xd0 bytes in the given memory pool, with two empty fields after the part of its base class.
 // Elemental::Root::ctor_dtor (00543910): factory: class operator new(size, pool) (cdecl), base ctor with the global
 // context, own vptr, two fields cleared.
 void* Pool_Alloc(unsigned size, void* pool);

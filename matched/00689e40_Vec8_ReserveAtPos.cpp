@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 std::vector<E> insert(it,val) from the real <vector>, std::allocator + Mem_FreeOrRelease deallocate)
+// DOES: [Containers] Inserts an 8-byte entry at a place in a growable list and returns the new place of the entry.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

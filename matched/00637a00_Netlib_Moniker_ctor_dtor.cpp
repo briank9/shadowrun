@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a network user identifier: the two parts of the index, the 64-byte name and the two values after it.
 namespace Netlib {
 struct Index {
     int first, second;

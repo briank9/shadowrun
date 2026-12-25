@@ -1,4 +1,5 @@
 // STATUS: MATCH (std::_Allocate<0x4-byte T>, game operator new inlined)
+// DOES: [Memory] Gets memory for n entries of 4 bytes, and raises an out of memory error when the size is too large or there is none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes three angles as text in degrees, in the order second, first, third; they are stored in radians.
 extern "C" __declspec(dllimport) int __cdecl swprintf_s(wchar_t*, unsigned, const wchar_t*, ...);
 struct String {
     wchar_t* text;

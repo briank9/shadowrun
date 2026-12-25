@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a text to a stream: first its length, then the characters with the closing zero if the text is not empty.
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);
 
 struct String { const char* s; };

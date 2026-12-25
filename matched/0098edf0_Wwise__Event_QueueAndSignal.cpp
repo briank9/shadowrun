@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10; + MsgReserve ctor body defined in the TU so res does not escape and the sz load is hoisted over the last store)
+// DOES: [Audio] Puts a command with six given values into the queue of the sound engine and wakes its thread.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);

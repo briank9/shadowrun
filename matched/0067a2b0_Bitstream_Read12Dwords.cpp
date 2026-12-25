@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Transfers a matrix of twelve floats as 32-bit values through a bit stream.
 struct Vec3 { float x, y, z; };
 struct Mat43 { Vec3 r[4]; };
 

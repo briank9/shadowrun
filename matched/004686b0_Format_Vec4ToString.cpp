@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes four floats as text, separated by blanks.
 extern "C" __declspec(dllimport) int __cdecl swprintf_s(wchar_t*, unsigned, const wchar_t*, ...);
 struct String { wchar_t* text; void Reserve(int); };
 

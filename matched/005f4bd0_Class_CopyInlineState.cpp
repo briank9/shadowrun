@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies eleven floats from another object.
 struct InlineState {
   float values[11];
   InlineState& operator=(const InlineState& src);

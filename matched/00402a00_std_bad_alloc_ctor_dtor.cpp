@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 004029a0
+// DOES: [Memory] Gets memory of the given size from the given heap, and raises an out of memory error when there is none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

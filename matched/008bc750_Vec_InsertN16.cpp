@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Inserts n copies of a list into a growable list of lists of 4-byte entries; moves the entries to new memory if needed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Asks the grid cell with the given number a question; cells of kind 1, 3 and 4 are in the second list, all others in the first.
 struct Q { int type; int idx; };
 struct Elem { char d[0x40]; bool F(Q* q); };
 struct Ent { Elem* p; int x; };

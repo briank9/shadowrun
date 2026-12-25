@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Changes the size of a buffer when it differs from the present one; the old content is lost, and a size of 0 or less frees the buffer.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

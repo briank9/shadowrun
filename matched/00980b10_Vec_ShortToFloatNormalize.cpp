@@ -1,4 +1,5 @@
 // STATUS: MATCH (local aligned Vec4 t written lane-by-lane to out)
+// DOES: [Math] Turns four packed 16-bit values into floats from -1 to 1.
 // FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 00980b10
 struct __declspec(align(16)) Vec4_00980b10 {

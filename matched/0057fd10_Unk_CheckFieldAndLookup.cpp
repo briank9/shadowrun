@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads the value of an annotation of an effect part by name; returns false when there is none or it cannot be read.
 struct Record {
     char pad[0x1c];
     unsigned count;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sends a record of five values to the visual of a control; returns the error code when that fails, else 0.
 struct Record { int fields[5]; };
 extern int __stdcall FindItem(void*, void**);
 extern int __stdcall Apply(void*, Record*);

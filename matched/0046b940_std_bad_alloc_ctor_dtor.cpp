@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets memory of the given size from the game heap, and raises an out of memory error when there is none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Class-level operator new: Mem_AllocWithTlsHeap(size, heap), throws bad_alloc on null.
 #include <new>

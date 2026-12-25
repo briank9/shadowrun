@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets up an empty growable list with room for n entries of 48 bytes; returns false when n is 0.
 struct E48 { int a[12]; };
 E48* __stdcall AllocE48(unsigned n);
 void ThrowLength();

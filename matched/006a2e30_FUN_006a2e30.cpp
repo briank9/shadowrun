@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Transfers three 64-bit values through a stream: reads them in mode 2, writes them in all other modes.
 // FLAGS: /O2 /Gy /EHsc
 struct T { int a, b; };
 struct Stream { int x; int mode; void Read(T* v); void Write(T* v); };

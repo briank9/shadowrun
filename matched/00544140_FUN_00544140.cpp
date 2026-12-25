@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets all twelve floats of a matrix to the given values.
 // FUNCTION: 00544140
 struct M12 {
   float v[12];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets a matrix to a pure shift by the given vector.
 struct Vec3 { float x, y, z; };
 extern const float kZero, kOne;
 struct Mat4 {

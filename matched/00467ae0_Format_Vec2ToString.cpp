@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes a 2D vector as text, separated by a blank.
 extern "C" __declspec(dllimport) int __cdecl swprintf_s(wchar_t*, unsigned, const wchar_t*, ...);
 
 struct WString {

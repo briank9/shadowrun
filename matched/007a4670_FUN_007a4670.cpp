@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes 16 bytes and then 12 bytes of a record to a stream, followed by a zero float.
 struct Stream {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Sets the three rows of a matrix (four floats each) from three vectors.
 struct Vec4 {
     float x, y, z, w;
     void Assign(const Vec4& src) {

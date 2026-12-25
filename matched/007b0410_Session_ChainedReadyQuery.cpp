@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 007b0380
+// DOES: [Weapons] Returns the rounds in reserve of the weapon in the slot in use, or 0 when there is no weapon or it has no kind.
 struct Object {
     int Ready();
     int Query();

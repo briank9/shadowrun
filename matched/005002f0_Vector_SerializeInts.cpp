@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a list of 4-byte values to a stream: first the count, then every value.
 // IntArray_Serialize: write the count (4 bytes, slot 7), reserve count*4 bytes (slot 4), then each element (4 bytes
 // each, slot 7); returns the stream.
 struct Stream {
