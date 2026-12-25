@@ -4489,6 +4489,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - A temporary that is passed to a call that may throw cannot share a stack slot with an object that has a destructor. So when a temporary lies in the wrong slot, try `throw()` on or off for each callee before you change scopes. 0045e690 went from 99.8 to 100% with `throw()` on the pair's operator= that std::vector::erase calls: cl then knows that erase() cannot throw.
 
+## LESSONS: dynamic_cast AND A GETTER AGAINST HOISTED LOADS (Dec 24)
+
+- Write a real `dynamic_cast` on declared classes, not a hand-written call of __RTDynamicCast in an inline helper: it sets the push order (0068bc90, 99.0 to 100%).
+- cl moved a common `lea ecx,[...]` above a test, although the original has it in each arm. A small inline getter on the result (`dynamic_cast<GameClient*>(FindClient(cid))->GetPipe()` instead of `->pipe`) uses up one scratch register turn and stopped that. After it an if/else with two result objects shared one slot.
+- Not tested yet: 0090f600 has the same problem (PR 2739, the common `mov ecx,[esi+0x18]` is moved above the branch).
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.

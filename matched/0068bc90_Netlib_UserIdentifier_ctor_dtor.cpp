@@ -1,12 +1,5 @@
-// STATUS: 99.0% left: frame 0x60 too big, the two VoteResult objects do not share a slot (when they share one, cl hoists `lea ecx,[result]` above the test, 93.4%); scratch registers rotated by one in both arms
+// STATUS: MATCH
 // DOES: [Network] Counts the votes of a player vote after 10 seconds, picks the winner, sends the result to all clients and removes the vote.
-extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
-extern char Netlib_User_RTTI_Type_Descriptor[];
-extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
-extern char Netlib_DyconetClient_RTTI_Type_Descriptor[];
-extern char PCNetwork_GameClient_RTTI_Type_Descriptor[];
-
-template<class T> inline T J_(T x) { return x ? x : x; }
 struct Clock { unsigned low, high; Clock() : low(0), high(0x80000000) {} };
 struct Session {
     char pad[0x58];
@@ -45,6 +38,9 @@ struct Team { int value; };
 struct TeamName { char name[0x44]; };
 struct TeamInfo : TeamName, Team {};
 __forceinline Team* GetTeam(TeamInfo* t) { return t; }
+struct Pipe;
+namespace Netlib { struct User { virtual void v(); }; struct DyconetClient { virtual void v(); }; }
+namespace PCNetwork { struct GameUser : Netlib::User { virtual void v(); }; struct GameClient : Netlib::DyconetClient { virtual void v(); char pad[0xb04]; Pipe* pipe; Pipe* GetPipe() { return pipe; } }; }
 struct GameUser {
     char pad[0x58];
     UserIdentifier id;
@@ -62,15 +58,9 @@ struct VoteResult {
 struct Pipe {
     void Send(VoteResult*);                      // 0x66a800
 };
-struct GameClient { char pad[0xb08]; Pipe* pipe; };
-inline GameUser* CastUser(void* u) {
-    return (GameUser*)__RTDynamicCast(u, 0, Netlib_User_RTTI_Type_Descriptor,
-                                     PCNetwork_GameUser_RTTI_Type_Descriptor, 0);
-}
-
 struct Node {
     char pad[0x50];
-    void* user;
+    Netlib::User* user;
     Node* next;
 };
 struct Users {
@@ -126,9 +116,9 @@ struct VoteManager {
     Clock GetTickStamp();                       // 0x641480
     bool IsActive();                            // 0x63d190
     bool HasUser(const UserIdentifier&);        // 0x63d930
-    void* FindUser(const UserIdentifier&);      // 0x63d940
+    Netlib::User* FindUser(const UserIdentifier&);      // 0x63d940
     bool HasClient(const UserIdentifier&);      // 0x641a60
-    void* FindClient(const UserIdentifier&);    // 0x641a70
+    Netlib::DyconetClient* FindClient(const UserIdentifier&);    // 0x641a70
     Users* GetUsers();                          // 0x63d950
     void SendTransaction(void*);                // 0x64edf0
     void CountUsers(int*, int);                 // 0x684cc0
@@ -136,7 +126,7 @@ struct VoteManager {
     void RequestLeave(const UserIdentifier&);   // 0x64e850
     void UpdateVote();
     __forceinline bool Has(UserIdentifier id) { return HasUser(id); }
-    __forceinline GameUser* Find(UserIdentifier id) { return CastUser(FindUser(id)); }
+    __forceinline GameUser* Find(UserIdentifier id) { Netlib::User* user = FindUser(id); return (GameUser*)dynamic_cast<PCNetwork::GameUser*>(user); }
 };
 
 // FUNCTION: 0068bc90
@@ -199,18 +189,18 @@ void VoteManager::UpdateVote()
         Users* users = GetUsers();
         Node* node = users->first;
         while (node != &users->end) {
-            GameUser* user = CastUser(node->user);
+            GameUser* user = (GameUser*)dynamic_cast<PCNetwork::GameUser*>(node->user);
             node = node->next;
-            if (HasClient(user->client)) {
-                Pipe* pipe = ((GameClient*)__RTDynamicCast(FindClient(user->client), 0, Netlib_DyconetClient_RTTI_Type_Descriptor,
-                                                          PCNetwork_GameClient_RTTI_Type_Descriptor, 0))->pipe;
+            const UserIdentifier& cid = user->client;
+            if (HasClient(cid)) {
+                Pipe* pipe = dynamic_cast<PCNetwork::GameClient*>(FindClient(cid))->GetPipe();
                 if (!winner) {
                     VoteResult result(pipe, UserIdentifier());
                     pipe->Send(&result);
-                    continue;
-                }
-                    VoteResult result(pipe, *J_(&winner->id));
+                } else {
+                    VoteResult result(pipe, winner->id);
                     pipe->Send(&result);
+                }
             }
         }
         if (winner) {
@@ -218,7 +208,7 @@ void VoteManager::UpdateVote()
             Users* others = GetUsers();
             Node* next = others->first;
             while (next != &others->end) {
-                GameUser* user = CastUser(next->user);
+                GameUser* user = (GameUser*)dynamic_cast<PCNetwork::GameUser*>(next->user);
                 next = next->next;
                 if (user->group.token == id.token) {
                     removed.push_back(user->id.GetKey());
