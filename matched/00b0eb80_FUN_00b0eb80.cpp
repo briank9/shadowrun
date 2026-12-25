@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (42.8% of the bytes, 46 wrong rows; was 74.3%, 120 rows), exact length now (5854), no filler; the loop guard `if (i < count)` before the for makes the lea/store of the first contact point address come after the jae as in the original; the byte percent is lower because an instruction that sits a few rows too early shifts the bytes after it; the vector class has one form per helper except the two addMul; left: x87 operand order in some dot products and cross products
+// STATUS: PARTIAL (71.7% of the bytes, 60 insndiff rows incl. the 19 jump-table/data rows, was 42.8% and 73), exact length (5854), no filler; normalize3 gets its scale from a by-value helper invLen() (fixes the x component of mul4 in cases 7 and 13); the accept tail reads `r.normal.dotT(r.diff)` (y and z products right); left: x component of that dot and of the case 13 n.dot3(diff), interpolate operand order in edge-edge, cross/dot operand roles in some cases, edge-edge mask register
 // DOES: [Physics] Checks every stored contact point between two convex shapes against their current positions: writes out the points that still hold and removes the ones that do not.
 // hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
 // vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
@@ -27,11 +27,14 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void mul4(hkReal r) { const hkReal& s = r; x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void normalize3() {
-        hkReal len2 = lengthSquared3();
+    static __forceinline hkReal invLen(hkReal len2) {
         hkReal inv;
         if (len2 != 0.0f) { hkReal l = sqrtf(len2); inv = 1.0f / l; } else inv = 0.0f;
-        mul4(inv);
+        return inv;
+    }
+    __forceinline void normalize3() {
+        hkReal len2 = lengthSquared3();
+        mul4(invLen(len2));
     }
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
@@ -280,7 +283,7 @@ void hkGskManifold_verifyAndGetPoints(hkpGskManifold& manifold, const hkpGskMani
 
         if (fail.m_enum == 0)
         {
-            hkReal dist = normal.dotT(diff) - work.m_radiusB;
+            hkReal dist = r.normal.dotT(r.diff) - work.m_radiusB;
             hkReal negDist = -dist;
             dist = dist - work.m_radiusA;
             if (dist < work.m_keepContact)
