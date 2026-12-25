@@ -4682,6 +4682,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - An event or message block is wrong: find the small function that builds it and inline a copy (0086e480: 0086e260, 9 wrong rows to 1 missing instruction).
 - Handle pool, once more: read the serial into a local before the store; that decides the store order.
 
+## LESSONS: REAL STD CONTAINERS INSTEAD OF HAND-WRITTEN ONES (Dec 25, 004d82f0 matched, 54 wrong rows to 0)
+
+- Two callee-saved registers swapped through the whole function, and the file has its own MapNode, ListNode or Vec struct: use the real `std::map`, `std::list` or `std::vector` of VS2005 with the game's allocator, as in a matched sibling (`std::map<Client*, unsigned, less, GameAlloc>`, see 004d79e0).
+- Declare the iterator first, then assign it. Put a bit test into an inline `HasBit(v, b)`.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.

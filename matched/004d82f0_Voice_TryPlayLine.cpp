@@ -1,8 +1,39 @@
-// STATUS: 94.3% volatile static cache, repeater local inside the log macro, right size; left: ebx and edi swapped between dst and its id
+// STATUS: MATCH
 // DOES: [Audio] Routes voice chat from one client to another, directly or through a repeater client, and marks the receiver in the voice map. Logs missing or used repeaters at most every 5 seconds.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// NOTE: J_() is a no-code helper that only steers register choice
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+#define _SECURE_SCL 0
+#include <map>
+#include <new>
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -58,7 +89,7 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
     } \
     CritSection_ReleaseRef(); \
   } \
-  if (log->EN()) { Client* r = J_(rep); Log_PrintFormatted(log, __VA_ARGS__); } \
+  if (log->EN()) { Client* r = rep; Log_PrintFormatted(log, __VA_ARGS__); } \
 }
 
 struct Named {
@@ -86,24 +117,7 @@ struct Router {
   Client* FindRepeater(Client* src, Client* dst);   // 0x648de0
 };
 
-struct MapNode { MapNode* l; MapNode* p; MapNode* r; Client* key; unsigned val; };
-struct MapIter {
-  MapNode* n;
-  MapIter(MapNode* x) : n(x) {}
-  bool operator==(const MapIter& o) const { return n == o.n; }
-  MapNode* operator->() const { return n; }
-};
-struct VoiceMap {
-  int comp;
-  MapNode* head;               // +4
-  unsigned size;
-  MapIter find(Client* const& k);           // 0x4d5700
-  unsigned& operator[](Client* const& k);   // 0x4d7160
-  MapIter end() { return MapIter(head); }
-};
-
-template<class T> inline const T& Min(const T& a, const T& b) { return b < a ? b : a; }
-
+typedef std::map<Client*, unsigned, std::less<Client*>, GameAlloc<std::pair<Client* const, unsigned> > > VoiceMap;
 struct Timer { char pad_0[0x30]; double now; };
 extern Timer* g_timer;         // 0x126deec
 
@@ -113,11 +127,11 @@ struct VoiceMgr {
   void TryPlayLine(Router* router, Client* src, Client* dst, VoiceMap* m);
 };
 
+inline bool HasBit(unsigned v, unsigned b) { return (v & (1 << b)) != 0; }
 // FUNCTION: 004d82f0
 void VoiceMgr::TryPlayLine(Router* router, Client* src, Client* dst, VoiceMap* m) {
   Client* rep = router->FindRepeater(src, dst);
-  unsigned a = src->id;
-  unsigned b = dst->id;
+  unsigned a = src->id; unsigned b = dst->id;
   unsigned idx = a * 32 + b;
   if (idx > 0x3ff) idx = 0x3ff;
   double now = g_timer->now;
@@ -144,10 +158,7 @@ void VoiceMgr::TryPlayLine(Router* router, Client* src, Client* dst, VoiceMap* m
       times[idx] = now;
     }
   }
-  MapNode* n = m->find(rep).n;
-  if (MapIter(n) == m->end()) {
-    (*m)[rep] = 1 << b;
-  } else {
-    if (!(n->val & (1 << b))) (*m)[rep] = n->val | (1 << b);
-  }
+  VoiceMap::iterator it; it = m->find(rep);
+  if (it == m->end()) (*m)[rep] = 1 << b;
+  else if (!HasBit(it->second, b)) (*m)[rep] = it->second | (1 << b);
 }
