@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destructor: sets the vtable and frees the memory that the pointer at offset 0xc refers to.
 // FLAGS: /O2 /Gy
 void __stdcall Mem_FreeOrRelease(void* p, unsigned int tag);
 extern char CStatsList_vftable;

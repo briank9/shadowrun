@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00409420)
+// DOES: [Network] Returns whether a 64-bit network identifier is not set (it holds the reserved value 0x80000000 00000000).
 struct Obj {
   char pad_0[0x48];
   int field_48;

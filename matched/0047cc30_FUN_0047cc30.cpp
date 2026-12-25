@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Shared] Copies 16 bytes from the object to the given record.
 // FUNCTION: 0047cc30
 struct Vec4 {
     float x, y, z, w;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys a linked list: removes all entries and frees the start entry.
 // Calls List::Clear on the first member (empty, so it sits at +0), then frees the pointer at +4.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

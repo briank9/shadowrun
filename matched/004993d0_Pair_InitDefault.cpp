@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty linked list: gets its start entry, sets the count to zero.
 // FLAGS: /O2 /Gy
 unsigned int __cdecl std_bad_alloc_ctor_dtor();
 

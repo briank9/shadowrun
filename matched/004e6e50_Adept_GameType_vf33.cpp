@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the given value to 0xff and returns it.
 // Adept::GameType::vf32: calls a helper on the object with 0xff, returns the object (stdcall, 1 arg).
 struct GameType {
   void Helper(int v);

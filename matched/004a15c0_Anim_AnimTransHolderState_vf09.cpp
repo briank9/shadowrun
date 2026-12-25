@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Stores a fixed text in the given text object and returns that object.
 // FUNCTION: 004a15c0
 struct StrObj {
     void AssignCStr(const char* s);

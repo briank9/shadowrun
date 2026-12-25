@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00409340)
+// DOES: [Core] Stores a reference to an object at offset 0: the number at offset 4 of the given object, or zero when there is none.
 // FUN_004cae20: operator=-style assign of (p ? p->value : 0); returns *this.
 struct Src { int pad_0; int value; };
 struct Ref {

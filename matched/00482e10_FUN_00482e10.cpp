@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: C03)
+// DOES: [Containers] Passes its arguments on unchanged to a copy function for a range of entries; a compiler helper.
 // std::_Uninit_move<T*, T*, allocator<T>, _Undefined_move_tag> (VS2005 SP1 xmemory): "move" falls back to copy, a
 // tail jump into _Uninit_copy(first, last, dest, al, _Ptr_cat(first, dest), _Range_checked_iterator_tag()).
 // T is a non-scalar element (the callee copy-constructs each element).

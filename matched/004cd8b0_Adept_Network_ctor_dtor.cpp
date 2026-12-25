@@ -1,4 +1,5 @@
 // STATUS: MATCH (plain void member: vptr via extern vtable symbol; no this return here)
+// DOES: [Shared] Sets the vtable of the object and sets a global 32-bit value to zero.
 extern int g_network_static_flag;
 extern void* Network_vftable[];
 

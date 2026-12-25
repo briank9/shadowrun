@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destructor: frees the memory that the pointer at offset 0xc refers to and sets the vtables of the class and of its base class.
 // Destructor: vptr = DynamicStream vtable, frees the buffer at +0xc with the global heap tag, vptr = Stream vtable.
 extern char vftable_DynamicStream[];
 extern char vftable_Stream[];

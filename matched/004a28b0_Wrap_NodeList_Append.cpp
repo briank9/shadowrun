@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Passes its argument on to a function of the object.
 // Forwards one float argument to NodeList_Append (stdcall, the callee pops the argument).
 void __stdcall NodeList_Append(float v);
 

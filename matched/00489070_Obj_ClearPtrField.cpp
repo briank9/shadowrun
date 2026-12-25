@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the 32-bit value at offset 0 of the object to zero and returns the object.
 // Writes 0 to the first dword of the object (this) and returns this in eax.
 // FUNCTION: 00489070
 struct Obj {

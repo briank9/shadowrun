@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a static record and fills its 3 floats with a constant the first time it is called.
 // Static_GetInitBlock: function-local static 3-float vector, every component initialised from one constant.
 extern const float g_initValue;                       // 0xf1b18c
 struct Vec3 {

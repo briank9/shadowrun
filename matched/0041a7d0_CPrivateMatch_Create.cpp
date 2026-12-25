@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates an object of a menu screen: gets 124 bytes, runs the constructor, stores the handle and gives the object out; returns an out-of-memory error if that fails.
 // XUI class factory (no-EH form, template 0041a150): *ppvObj = 0; new T (0x7c bytes, game heap, nothrow ctor).
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

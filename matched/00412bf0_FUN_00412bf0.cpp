@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E09)
+// DOES: [Menus] Destroys an object of a menu screen: sets its vtable, clears the global pointer to it and frees its memory; does nothing for null. Always returns zero.
 // `delete p; return 0;` for a polymorphic class with a NON-virtual inline dtor (vptr reset + clearing its static
 // instance pointer) and a class operator delete freeing to the second heap.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

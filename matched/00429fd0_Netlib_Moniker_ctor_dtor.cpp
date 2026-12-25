@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a network identifier with a 64-bit number (offset 0x48): the number, the 64-byte text and the vtable.
 // Netlib::Moniker copy ctor (0x00429fd0): key copied through a null-checked pointer, base vptr, 64-byte data copy, own vptr.
 #include <string.h>
 #pragma intrinsic(memcpy)

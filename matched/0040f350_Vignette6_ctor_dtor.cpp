@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor: sets the vtable, clears a global pointer, destroys the rest of the object and frees the memory if asked to.
 // Vignette1::ctor_dtor: scalar deleting destructor: clear the singleton, out-of-line base dtor, free with the UI heap.
 extern void* g_uiHeap;                                 // DAT_011e18b8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E06)
+// DOES: [Containers] Copies a range of entries backwards: a helper that only passes the range on to the copy function for this kind of entry.
 // std::_Move_backward_opt<T*, T*, random_access_iterator_tag, _Undefined_move_tag> (VS2005 SP1 xutility): tail jump
 // into _Copy_backward_opt(first, last, dest, cat, _Ptr_cat(first, dest), _Range_checked_iterator_tag()); both tags
 // come from one empty local. T has an inline (refcounting) operator= so _Copy_backward_opt stays out of line.

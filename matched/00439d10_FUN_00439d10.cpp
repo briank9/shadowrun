@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an iterator over single bits one bit back, to the last bit of the previous 32-bit value where needed.
 struct Cursor {
   char* p;
   int n;

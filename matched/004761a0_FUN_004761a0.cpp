@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00bd9170)
+// DOES: [Containers] Returns the address of one entry of an array of 2-byte entries, whose pointer is the first value of the object.
 struct Index2 {
     short* base;
     short* GetWordPtr(int i);

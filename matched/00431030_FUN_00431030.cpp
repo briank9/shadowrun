@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes the handle at the start of the object to a function of the menu system and returns its result.
 void __stdcall DestroyPoolLike(long a);
 
 struct S {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a number of new 24-byte entries with copies of one value and returns the end of the filled part.
 // Array_GetSlotAddr_00449440: VS2005 vector::_Ufill(ptr, count, val): unchecked_uninitialized_fill_n with the
 // container allocator, returns ptr + count (24-byte elements).
 struct Ty { int v[6]; };

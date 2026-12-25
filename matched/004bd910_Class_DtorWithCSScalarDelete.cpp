@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys a linked list that is protected by a critical section: deletes the critical section, removes all entries and frees the start entry.
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" void __stdcall Mem_FreeOrRelease(void* p, int tag);
 extern int g_memFreeTag;

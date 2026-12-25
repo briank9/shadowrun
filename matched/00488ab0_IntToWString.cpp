@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Turns a whole number into a wide text with ten as the base: gets room for 33 characters and writes it there.
 extern "C" __declspec(dllimport) int _itow_s(int value, wchar_t* buffer, unsigned int size, int radix);
 struct WStrBuf {
     wchar_t* data;

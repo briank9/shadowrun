@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads 4 bytes from a stream (virtual function 6 of the stream); the second argument is their address.
 // Wrap_VCall18: calls virtual slot 6 (offset 0x18) on p with (a, 4).
 struct VObj {
   virtual void vf0();

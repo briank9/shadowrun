@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Returns the first 32-bit value of the object behind the pointer at offset 4 plus 8.
 struct Q { int v; };
 struct S {
     char pad_0[4];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a number of new 4-byte entries with copies of one value and returns the end of the filled part.
 // Array_GetSlotAddr_0043ad80: VS2005 vector::_Ufill(ptr, count, val): unchecked_uninitialized_fill_n with the
 // container allocator, returns ptr + count.
 typedef int Ty;

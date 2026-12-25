@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives out the address of an entry of a global table of 1,048-byte records when its number is valid, and marks the message as handled; always returns zero.
 // FUNCTION: 00430330 ?Pool_TryAcquireEntry@@YGHPAUPool@@PAH@Z
 
 struct Pool {

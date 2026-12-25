@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: D07)
+// DOES: [Containers] Puts a new entry into a linked list in front of a given place and counts it.
 // std::list<T>::_Insert(where, val) (_SECURE_SCL 0: the iterator is the node pointer): _Buynode and _Incsize
 // out of line, then link the new node before `where`.
 struct Node { Node* next; Node* prev; int val; };

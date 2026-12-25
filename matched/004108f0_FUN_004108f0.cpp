@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: H59)
+// DOES: [Containers] Returns the block of a queue at which an iterator stands; each block holds one entry and the block table is used as a ring.
 // VS2005 deque iterator operator* with _DEQUESIZ 1 (elements of 16+ bytes): block = off; wrap at the map size;
 // return map[block] (the element pointer).
 struct E { int d[5]; };

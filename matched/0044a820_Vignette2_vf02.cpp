@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Start of a menu screen: stores the global pointer to it, makes it the active screen and runs the start function of its base class.
 // CPrivateMatchSysLink::vf02: publish this as the current session, register it with the global manager, then
 // forward both arguments to the member handler.
 struct Mgr { void Register(void* s, int a, int b); };

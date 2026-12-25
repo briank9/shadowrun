@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys an object of the menu system: runs its destructor and frees its memory, unless it is null; always returns zero.
 extern int g_csrBasicTag;
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 struct CSRBasicTrainingLoading { void ctor_dtor(); };

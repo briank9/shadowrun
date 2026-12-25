@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor: frees the memory that the pointer at offset 8 refers to, if any, and then the object itself if asked to.
 // Obj_FreeBufferAndMaybeDelete: scalar deleting destructor (no vtable store): free the buffer at +8, game-heap delete.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

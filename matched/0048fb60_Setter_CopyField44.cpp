@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the 32-bit number of a network identifier (offset 0x44) from another one and clears its stored text.
 struct Setter {
     char pad_0[4];
     char b4;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the byte at offset 4 of the object to 1.
 namespace Adept {
 struct Network {
   char field_4;

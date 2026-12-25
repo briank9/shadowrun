@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor: sets the vtable, clears a global pointer, destroys the part at offset 0x58 and frees the memory if asked to.
 // CSettings_Control_Xbox_Buttons::ctor_dtor (00413750): scalar deleting destructor: clear the singleton, destroy the
 // member at +0x58, free with the UI heap when bit 0 of the flag is set.
 extern void* g_uiHeap;                                 // DAT_011e18b8

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00447b30)
+// DOES: [Core] Returns whether two pairs of 32-bit values (or two 64-bit values) are equal.
 // FUNCTION: 00492a00
 struct Pair {
     int a;

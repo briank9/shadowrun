@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_2318) same shape as 004275c0
+// DOES: [Menus] Passes the handle at the start of the object to a function of the menu system and returns its result.
 long __stdcall PoolDestroy(long code);
 
 struct S {

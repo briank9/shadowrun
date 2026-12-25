@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty sorted tree: gets its end entry, marks it, links it to itself and sets the count to zero.
 // FUNCTION: 004e9ca0
 struct LNode { LNode* a; LNode* b; LNode* c; char pad_c[0x15 - 0xc]; unsigned char isnil; };
 struct List {

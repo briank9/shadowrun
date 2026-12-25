@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_3897: twin of 00442040)
+// DOES: [Containers] Adds the given value times 0x150 to the first 32-bit value of the object (moves an iterator) and returns the object.
 struct S { int v; S* Add(int n); };
 
 // FUNCTION: 00442690

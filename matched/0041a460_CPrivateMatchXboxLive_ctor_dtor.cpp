@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor: runs the constructor of the base class, sets the vtable and returns the object.
 // FUNCTION: 0041a460
 struct CSRScoreBoardBase {
     CSRScoreBoardBase();

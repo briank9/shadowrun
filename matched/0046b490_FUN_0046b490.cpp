@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 004a11d0)
+// DOES: [Core] Registers a class of the game: passes the values on to the constructor of the class entry, stores the function that creates objects at offset 0x20 and sets the vtable.
 // FLAGS: /O2 /Gy
 namespace Connect {
 struct NodeLiteBase {

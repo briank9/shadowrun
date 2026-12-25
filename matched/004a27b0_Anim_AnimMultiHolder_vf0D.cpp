@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes both arguments on to virtual function 33 of the object, with zero as the third one.
 namespace Anim {
 struct AnimMultiHolder {
     void* vfptr;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destructor of a C++ library exception with a text: destroys the text and the base part.
 // std::logic_error::~logic_error: writes the logic_error vtable, destroys the std::string member at +0xc
 // (imported dtor, called), then tail-jumps to the imported std::exception dtor.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2

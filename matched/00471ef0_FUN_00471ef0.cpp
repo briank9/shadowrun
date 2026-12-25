@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00471e30)
+// DOES: [Data] Writes 4 bytes to a stream (virtual function 7 of the stream); they are the second argument itself.
 // FUN_00471ef0: stores the byte on the stack and calls the stream's virtual slot 7 with (&byte, 4).
 struct Stream {
   virtual void s0();

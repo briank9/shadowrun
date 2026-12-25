@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Destructor: sets the vtable and runs the destructor of the base class.
 // FLAGS: /Od /Oy- /Gy
 namespace Anim {
 struct AnimState {

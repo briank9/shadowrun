@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the next lower whole number of a given number (floor).
 // FLAGS: /O2 /Gy /EHsc
 double floor(double x);
 // FUNCTION: 00488570

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Always returns 1.
 // FLAGS: /O2 /Gy
 
 struct hkSocket {

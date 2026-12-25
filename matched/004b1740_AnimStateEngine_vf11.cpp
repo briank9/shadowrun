@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a transition between two animations and stores the value at offset 4 of the given object, or zero without one, at its offset 0x20.
 // Anim::AnimStateEngine::vf11: create a transition (cdecl, 2 args), then store this->field_4 (or 0 when this is null) into result+0x20.
 int* __cdecl Anim_CreateTransitionApply(int a, int b);
 

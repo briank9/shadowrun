@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6777: shift the tail of an int array down by one, decrement count)
+// DOES: [Containers] Removes the entry at a given position of an array of 4-byte values: moves the later ones forward and counts down.
 struct Arr {
     int count;
     int reserved;

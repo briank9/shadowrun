@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the bit with the given number is set in a 64-bit set of flags.
 struct BitFlags {
   unsigned bits;
   __declspec(noinline) int TestMaskBit(const int* pshift);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two network identifiers with a 32-bit number (offset 0x44) are different.
 
 struct Obj {
     char pad_0[0x44];

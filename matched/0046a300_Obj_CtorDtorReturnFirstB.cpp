@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Creates a new text by joining the text at the start of the second argument with the third argument; returns the new text.
 struct Thing {
     void CtorDtor(int a, int b);
 };

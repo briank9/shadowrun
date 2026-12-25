@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles a menu message with a function that takes three arguments, unless it was already handled; always returns zero.
 struct CSRLogo {
   int vf0A(unsigned int a, unsigned int b, int* c);
 };

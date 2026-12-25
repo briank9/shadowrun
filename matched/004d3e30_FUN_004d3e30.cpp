@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: D08)
+// DOES: [Containers] Fills a new entry of a sorted tree: stores the three links, copies the 8 bytes of the value and sets the two marks (colour and end entry).
 // Field-wise ctor of a small struct from its arguments (init list in member order; struct copies memberwise).
 struct P { int x, y; };
 struct S {

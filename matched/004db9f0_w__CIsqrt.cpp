@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the length of a vector of three floats.
 // FLAGS: /O2 /Gy /EHsc
 #include <math.h>
 

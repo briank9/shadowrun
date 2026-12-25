@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Destructor of a file command: sets the vtable and counts down (thread safe) a global number.
 // IO::ReadCommand::ctor_dtor: stores the ReadCommand vtable, then InterlockedDecrement on a global object counter.
 // Destructor shape with a virtual dtor (the vtable store is generated from the class).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

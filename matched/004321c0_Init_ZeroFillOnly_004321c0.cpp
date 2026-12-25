@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sends a menu message with a fixed number: prepares the message record on the stack and passes it on.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

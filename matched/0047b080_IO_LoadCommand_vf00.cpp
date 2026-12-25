@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Deleting destructor of a file command: sets the vtable, counts down (thread safe) a global number and frees the memory if asked to.
 // IO::LoadCommand::vf00: scalar deleting destructor: dtor drops the global live-command count; game-heap delete.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

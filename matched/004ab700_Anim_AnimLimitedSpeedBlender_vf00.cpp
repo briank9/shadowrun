@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor: sets the vtable, destroys the rest of the object and frees the memory if asked to.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 struct FramePrimitive {

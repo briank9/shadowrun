@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template ptrjmp)
+// DOES: [Core] Passes one argument on to a function of the object behind the pointer at offset 0xe4.
 struct M { void Call(); };
 struct S {
     char pad_0[0xe4];

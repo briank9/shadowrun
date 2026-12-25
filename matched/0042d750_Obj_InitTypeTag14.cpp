@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Clears a message record of 20 bytes and stores its size (0x14) and the message number.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

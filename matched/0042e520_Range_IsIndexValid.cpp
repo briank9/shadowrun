@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether an entry of a menu list is on the screen: its number is compared with the first visible entry and the number of visible entries.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

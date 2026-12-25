@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor of an object with a critical section at its start: deletes the critical section and frees the memory if asked to.
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* DAT_011e86d8;

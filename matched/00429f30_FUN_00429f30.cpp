@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: G17)
+// DOES: [Menus] Sends the handle at the start of the object together with the object to a function of the menu system and returns its result.
 // member forwarder `return Wrap(m_h, v)` into a static noinline helper compiled in the same file: cl gives the
 // static callee its own convention (v in eax, h on the stack). The helper body is a stand-in with the same
 // shape as the real callees (Wrap_* message builders): it only has to make cl pick that convention.

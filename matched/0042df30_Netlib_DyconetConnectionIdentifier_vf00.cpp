@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a network identifier as text into the buffer of the object; an identifier that is not set gets its own text.
 // Netlib::DyconetIdentifier::vf00_dup: format the 64-bit id into this (cdecl formatter); the invalid id
 // (0x8000000000000000) uses its own format.
 extern const char g_fmtInvalid[];                     // 0xf0aff8

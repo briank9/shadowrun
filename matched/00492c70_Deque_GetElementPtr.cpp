@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of the first entry of a queue; the blocks hold four 4-byte entries each.
 // Deque element address: block index = offset>>2, wrapped by the block count; result = block[idx] + (offset&3)*4.
 // A local copy of offset is loaded first (edx); idx = off>>2, lo = off&3.
 struct Deque {

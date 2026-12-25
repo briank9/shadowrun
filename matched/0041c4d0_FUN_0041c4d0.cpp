@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an iterator to the next or previous entry and returns a copy of its old position.
 struct Iter {
     void* p;
     Iter(void* x) : p(x) {}

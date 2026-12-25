@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Shared] Writes the given value to the byte at offset 0x38 of the object.
 struct S {
     char pad_0[0x38];
     char f_38;

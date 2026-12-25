@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Copies 16 bytes from the given record to the object and returns the object.
 // FUNCTION: 004025c0
 struct Vec4 {
     float x, y, z, w;

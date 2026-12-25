@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two network identifiers with a 64-bit number (offset 0x48) are the same.
 struct Pos {
     char pad_0[0x48];
     int x;

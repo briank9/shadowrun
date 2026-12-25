@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Math] Returns the length of a vector of three floats.
 #include <math.h>
 
 struct Vec3F {

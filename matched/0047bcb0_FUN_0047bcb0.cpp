@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00486ee0)
+// DOES: [Containers] Adds an entry to the end of a queue, unless it is zero, and returns the object.
 struct Obj {
     int pad_0;
     Obj* ReleaseInnerPtr(int* p);

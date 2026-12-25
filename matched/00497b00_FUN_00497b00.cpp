@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Core] Passes the call on to the part at offset 0x1c of the object.
 struct M { void Call(); };
 struct S {
     char pad_0[0x1c];

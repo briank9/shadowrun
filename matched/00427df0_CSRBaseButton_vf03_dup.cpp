@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Stores a text of the menu system in the shared text at offset 8 of the object, marks the message as handled and returns zero.
 // FLAGS: /O2 /Oy /Gy /EHsc /arch:SSE2
 struct Inner {
   void Fn(unsigned int v);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: H30)
+// DOES: [Core] Returns whether two pairs of 32-bit values are equal.
 // `bool operator!=(const P& o) const { return !(*this == o); }` with an inline two-field operator==.
 struct P {
     int a, b;

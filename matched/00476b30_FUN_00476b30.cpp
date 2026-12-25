@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template testzero)
+// DOES: [Shared] Returns whether the 32-bit value at offset 0xc of the object is zero.
 struct S {
     char pad_0[0xc];
     int f_c;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Copies a pointer to shared data and counts one more user of the data (thread safe).
 // FUNCTION: 0042ec20
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* p);
 struct Holder {

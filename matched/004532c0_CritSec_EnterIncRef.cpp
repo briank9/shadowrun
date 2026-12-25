@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Enters the critical section at the start of the object and counts how often it is held (offset 0x18).
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* p);

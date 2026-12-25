@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Constructor of a picture story: runs the common constructor, sets the vtable and sets the byte at offset 0x24.
 // FLAGS: /O2 /Gy
 struct BaseVignette {
   void ctor_dtor();

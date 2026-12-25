@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Compiler helper of a memset call: clears a record and sets its size and number; it works on registers of the calling function.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

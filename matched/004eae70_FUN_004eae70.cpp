@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template vcallwrap)
+// DOES: [Data] Writes 48 bytes to a stream (virtual function 7 of the stream); the second argument is their address.
 struct S {
     virtual void v00();
     virtual void v01();

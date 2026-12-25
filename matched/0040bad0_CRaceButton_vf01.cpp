@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the menu message with code 0x802 with a function of the object; ignores all others.
 // CXUIBaseSpinnerArrow::vf01: thiscall-style virtual with one stack arg (msg). If msg->type (+4) == 0x802 it tail-calls
 // Obj_ForwardRecordViaHandle with the same argument; otherwise returns 0.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2

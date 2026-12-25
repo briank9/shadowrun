@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns a random float: takes 24 bits of the next random number and multiplies them with a constant.
 // FUNCTION: 004662a0
 int Rand_NextWord();
 extern const float g_randScale;
