@@ -1238,7 +1238,7 @@ STACK SLOTS (family 2, 6 matches):
 - ONE volatile access (a param read once, or one store to a global/member) turns OFF VS2005 stack packing for the
   whole function: every local/temp gets its own slot. Fixes "two temps share a slot the original keeps separate"
   (the bad_alloc family). Not for /Od or /O1; a volatile cast on an ordinary local does nothing.
-- Slot order: esp+0 upward, most-used first (uses left after optimisation; reads/address-takes count, stores barely);
+- (The full rule is in HOW CL PLACES LOCALS ON THE STACK, Dec 25; it replaces the notes below.) Slot order: esp+0 upward, most-used first (uses left after optimisation; reads/address-takes count, stores barely);
   ties to the earlier last use. Declaration order and names do not matter.
   CONFLICT (Dec 16, contributor PRs - evidence on both sides, not resolved): PR #8 says float local DECLARATION order
   set their slots (005ca110); big_839 says SIZE decides the dead-param-slot local (006b1950); PR #279 saw FIRST-USE
@@ -4363,7 +4363,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Left: 00a0a500 (2 rows, reload order of three channel pointers in the scalar mix loop), 00a07020 (about 36 rows, low-pass tail loop and final mix), 009e64e0 (about 55 rows, the loop over combs 1-7), 009e7930 (delay line and diffuser need the right source form). Next steps: matched/scratch/hard_reverb3/notes.md.
 
 ## LESSONS: STACK SLOT ORDER (Dec 24; 008122c0 99.5 -> 100%)
-- Slots go by references divided by size: count how often a variable is used, divide by its bytes, and sort. The lowest value gets the lowest address. All variables that share a slot count together. Ties are not decided by this.
+- (Corrected on Dec 25, see HOW CL PLACES LOCALS ON THE STACK.) Slots go by references divided by size: count how often a variable is used, divide by its bytes, and sort. The HIGHEST value gets the lowest address, and only if there are more than 128 bytes of slots. All variables that share a slot count together. Ties are not decided by this.
 - So two swapped slots often mean a wrong object size. In 008122c0 the second candidate (16 bytes) and the iterator (12 bytes) had been written as one 28-byte union; as two objects with their natural sizes the slots were right.
 - 008f23a0 (99.1 -> 100%, no filler): three work vectors sit in one 36-byte local struct and are filled through out-parameters. With `operator-` the returned temporaries get the slots and the struct has no effect.
 - 008720a0 (99.2 -> 100%, no filler): sine and cosine in one struct, the handle lookup's entry as a local of the inline lookup (one per call, so it can share a slot) and the lookup body written once instead of as a nested inline. That replaced the hand-made slot structs. A float in its own one-member class with a constructor fixed the last xmm operand roles.
@@ -4832,6 +4832,28 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A clamp that takes its value by const reference keeps the store before the compare.
 - Count wrong rows as well as the score: a draft that is 1 byte longer scores about 55% and can still be the best one (006851c0: 4 wrong rows, keep file in matched/scratch/hard_order).
 - No use, do not repeat: 00713150, 0059b960 and 00896190 (1,200 forms each), 007bb910 (5,000).
+
+## HOW CL PLACES LOCALS ON THE STACK (Dec 25; read this before any slot search)
+Worked out from how the compiler itself behaves (SP1 and RTM are the same) and checked against 361 matched files: with cl's own reference counts the rule gives the exact slot order of 413 of 414 functions (99.8%; 1,621 of 1,622 neighbouring pairs). Declaration order, names and symbol numbers play no part.
+1. Count: every operand in the final instructions that names a local or a spilled value (load, store, `lea`, push; `add [x],r` counts 2). No weight for loops. The count is taken BEFORE equal code tails are merged and before scheduling, so it can be higher than what the listing shows.
+2. List: smallest size first; same size: more references first; equal: who reached that count first in code order.
+3. Each local in that order takes a dead parameter slot if one fits (size <= 4) and is free, else the newest slot that is free and at least half its size (the slot grows), else a new slot. All members of a slot add up their references.
+4. More than 128 bytes of slots (or a /GS buffer): the slots are sorted by 1000 * references / size of the largest member, the HIGHEST value at the LOWEST address. The sort is an unstable quicksort: ties depend on all the others. (The note from Dec 24 had it the wrong way round.)
+5. 128 bytes or less: no sort. The slots stay in the order they were made: small objects low, large ones high.
+6. Free: two locals can share if neither is live where the other is written. A local whose address was taken is live at every call, except in disjoint `{ }` blocks (also blocks of inlined functions). A parameter slot is free only when the parameter is not read after the first write or call of the local.
+7. Locals with a destructor do not share with one that is alive at a call that can throw. A volatile access anywhere in the function switches off sharing by block for address-taken locals; spilled values still share.
+8. With 112 bytes or more of slots, dead parameter slots are not used at all (tested: 108 yes, 112 no).
+9. Spilled registers (tvN), int/float conversion temporaries, saved call results and returned structs ($T) are ordinary members of this list: 2 references for a spill with one reload.
+
+| symptom | change in the source |
+|---|---|
+| a slot too high (address), key too low | one more counted reference: value reached through one more arm (merged later), read back instead of kept in a register, object of a smaller size |
+| two equal keys swapped | change any count or the number of slots before them; ties fall by the quicksort, not by the locals themselves |
+| 16 byte objects between 4 byte ones | sorted function (> 128 bytes): compare 1000 * refs / size, not the size |
+| sizes in rising order but ours is not | the original has 128 bytes or less, or ours counts one object too much |
+| a local sits in its own slot instead of a shared one | it needs its own `{ }` block or an inlined function; or a volatile access is in the way |
+| parameter slot not used | the parameter is read again after the first call, or the frame is 112 bytes or more |
+How to use it: get our listing with /FAs, count the references of each local by hand (mind point 1), sort by the rule and compare with the offsets in the original. The first local that breaks the order has a wrong count, size or scope. (The maintainers have a tool that prints cl's own counts, slots.py; ask for its output in the PR if you are stuck.)
 
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
