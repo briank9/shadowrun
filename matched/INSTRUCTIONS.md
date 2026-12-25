@@ -4547,6 +4547,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - After a new base version is installed, compile the best saved variant once before you start a copied search script: one run counted 12,864 failed compiles as variants.
 - No use, do not repeat: 0092f040, 006cb9b0, 006cdf00, 004c4340, 008be180, 00964f70 (400 to 5,000 forms each).
 
+## LESSONS: HAVOK, LAST ROWS, SECOND PART (Dec 25)
+- An accessor that calls another accessor (`at(i)` that calls `operator()(i)`, or `self()`) in operator=, setAddMul4, setMul4 or add4 moves the numbers of address temporaries without filler (00a94830, 98.4 to 100%).
+- Do the test with dummy locals also right before a named reference, not only at the start of the function: rows that "never flip" can flip there. Then put a used named reference at that place.
+- In a search keep the best variant for each set of wrong rows and look for sets that exclude each other. That shows early that a group of changes cannot work.
+- Slots of loop counters that the compiler makes itself (0x20*i, 3*i) and pure instruction order did not react to any source form.
+- No use, do not repeat: 00be3ff0 (more than 10,000 forms), 00af6b00 and 00bed6f0 (about 600 each), 00b45780 (560), 00b2ca40 (1,000), 00c09730. Best one to continue: 00b15a80, a draft has the id block and the tail right, left are the pops of the two skip exits.
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.
