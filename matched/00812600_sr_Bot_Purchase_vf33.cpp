@@ -1,5 +1,6 @@
-// STATUS: 96.7% noalias on Iter::operator= fixed most registers. Left: market spill slot sits below the options iterator (orig: options 0x40, market 0x4c), and item is held in eax instead of edi.
-template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+// STATUS: MATCH
+// DOES: [AI] Lets a bot in the purchase state work through its shopping plan: takes the better scored of the next weapon option and the next item pair, buys it when it can pay for it, and waits when it has to save up.
+// NOTE: Iter::operator= and Table::Begin are given with their bodies (noinline), so the compiler knows that they do not keep the address of the iterators.
 struct Key {
     int lo, hi;
     Key(const Key& o) : lo(o.lo), hi(o.hi) {}
@@ -23,12 +24,12 @@ struct Identifier : IdPair, IdHead {
 };
 
 template<class T> struct Iter {
-    void* volatile list;
+    void* list;
     T* cur;
     T* end;
     Iter() { cur=0; end=0; list=0; }
-    __declspec(noinline) Iter& operator=(const Iter& o) { void* n = o.list; list = n; if (n) { cur = o.cur; end = ((T**)n)[2]; } return *this; }
-    __forceinline T* Current() const volatile { return cur; }
+    __declspec(noinline) Iter& operator=(const Iter& o) { list = o.list; if (list) { cur = o.cur; end = ((T**)list)[2]; } return *this; }
+    __forceinline T* Current() const { return cur; }
 };
 template<class T> struct Table {
     int data[6];
@@ -167,7 +168,7 @@ void Bot_Purchase::vf33()
     idle = true;
     delayed = false;
     do {
-        Option* last = Tn(options.end); Option* item = Tn(options.cur);
+        Option* last = options.end; Option* item = options.cur;
         PairOption* entry;
         PairOption* other;
         if (item == last && (entry = pairs.Current()) == pairs.end) {
@@ -208,7 +209,7 @@ void Bot_Purchase::vf33()
         if (item != last)
             entry = pairs.Current();
         // Keep the second score comparison for unordered values.
-        if (Tn(item) != last) {
+        if (item != options.end) {
             if (!(item->score < entry->score))
                 continue;
             entry = pairs.Current();
