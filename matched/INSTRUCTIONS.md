@@ -4654,7 +4654,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSONS: UNROLLED LOOPS INDEX ONE POINTER (Dec 25, 00b26970 matched, 19 wrong rows to 0)
 
-- The loop pointer has a base like 0x24 where ours has 0x1c: index one pointer everywhere (`p[0]`, `p[1]`, `p[2]`, `p[3]`) instead of making a new `node = c + k` per step or passing `cur + k` to a helper. Found in the matched 00b24d00, which has the same loop.
+- The loop pointer has a base like 0x24 where ours has 0x1c: index one pointer everywhere (`p[0]`, `p[1]`, `p[2]`, `p[3]`) instead of making a new `node = c + k` per step or passing `cur + k` to a helper. Found in the matched 00b24d00, which has the same loop. 00b26bb0 (still open) shows the same 0x24 against 0x1c: use `p[k].isDisjointYZ(query)`, `p[k].isMarker()` and `p[k].m_handle` in the loop there instead of `collect(cur + k, ...)`.
 
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
