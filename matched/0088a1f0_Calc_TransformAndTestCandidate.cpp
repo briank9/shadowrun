@@ -1,4 +1,4 @@
-// STATUS: 99.6% one plain row product for both matrix products; left: in l *= n->local the first element of the z column adds its x and y products the other way round, and one addsd in the next element is one row late
+// STATUS: 99.7% one plain row product for both matrix products; left: in l *= n->local the first element of the z column adds its x and y products the other way round, and the z product of the second element has its operands swapped
 // DOES: [Physics] Sets a target's transform from two sites: takes the second site's local matrix up its parent chain, inverts it, multiplies it with the first site's world matrix and hands the result to the target; does nothing if any of the three is gone.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 0088a1f0
@@ -61,21 +61,22 @@ struct Mat43 {
   __forceinline Vec3& operator[](int i) { return r[i]; }
   __forceinline const Vec3& operator[](int i) const { return r[i]; }
   __forceinline const float& operator()(int i, int j) const { return r[i][j]; }
+  __forceinline const Vec3& Row(int i) const { return r[i]; }
   static __forceinline void Mul(Mat43& o, const Mat43& a, const Mat43& b) {
     const Vec3& a0 = a.r[0]; const Vec3& a1 = a.r[1]; const Vec3& a2 = a.r[2]; const Vec3& a3 = a.r[3];
     Vec3& o0 = o.r[0]; Vec3& o1 = o.r[1]; Vec3& o2 = o.r[2]; Vec3& o3 = o.r[3];
-    o0[0] = b[0][0] * a0.x + b[1][0] * a0.y + b[2][0] * a0.z;
-    o1[0] = b[0][0] * a1.x + b[1][0] * a1.y + b[2][0] * a1.z;
-    o2[0] = b[0][0] * a2.x + b[1][0] * a2.y + b[2][0] * a2.z;
-    o3[0] = b[0][0] * a3.x + b[1][0] * a3.y + b[2][0] * a3.z + b[3][0];
-    o0[1] = b[0][1] * a0.x + b[1][1] * a0.y + b[2][1] * a0.z;
-    o1[1] = b[0][1] * a1.x + b[1][1] * a1.y + b[2][1] * a1.z;
-    o2[1] = b[0][1] * a2.x + b[1][1] * a2.y + b[2][1] * a2.z;
-    o3[1] = b[0][1] * a3.x + b[1][1] * a3.y + b[2][1] * a3.z + b[3][1];
-    o0[2] = b[0][2] * a0.x + b[1][2] * a0.y + b[2][2] * a0.z;
-    o1[2] = b[0][2] * a1.x + b[1][2] * a1.y + b[2][2] * a1.z;
-    o2[2] = b[0][2] * a2.x + b[1][2] * a2.y + b[2][2] * a2.z;
-    o3[2] = b[0][2] * a3.x + b[1][2] * a3.y + b[2][2] * a3.z + b[3][2];
+    o0[0] = b[0][0] * a(0, 0) + b[1][0] * a.Row(0)[1] + b[2][0] * a0.z;
+    o1[0] = b[0][0] * a(1, 0) + b[1][0] * a.Row(1)[1] + b[2][0] * a1.z;
+    o2[0] = b[0][0] * a(2, 0) + b[1][0] * a.Row(2)[1] + b[2][0] * a2.z;
+    o3[0] = b[0][0] * a(3, 0) + b[1][0] * a.Row(3)[1] + b[2][0] * a3.z + b[3][0];
+    o0[1] = b[0][1] * a(0, 0) + b[1][1] * a.Row(0)[1] + b[2][1] * a0.z;
+    o1[1] = b[0][1] * a(1, 0) + b[1][1] * a.Row(1)[1] + b[2][1] * a1.z;
+    o2[1] = b[0][1] * a(2, 0) + b[1][1] * a.Row(2)[1] + b[2][1] * a2.z;
+    o3[1] = b[0][1] * a(3, 0) + b[1][1] * a.Row(3)[1] + b[2][1] * a3.z + b[3][1];
+    o0[2] = b[0][2] * a(0, 0) + b[1][2] * a.Row(0)[1] + b[2][2] * a0.z;
+    o1[2] = b[0][2] * a(1, 0) + b[1][2] * a.Row(1)[1] + b[2][2] * a1.z;
+    o2[2] = b[0][2] * a(2, 0) + b[1][2] * a.Row(2)[1] + b[2][2] * a2.z;
+    o3[2] = b[0][2] * a(3, 0) + b[1][2] * a.Row(3)[1] + b[2][2] * a3.z + b[3][2];
   }
   __forceinline Mat43& operator*=(const Mat43& b) { const Mat43 s(*this); Mul(*this, s, b); return *this; }
 };
