@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Exchanges two 12-byte records.
 struct S74 { double d; int i; };
 
 // FUNCTION: 0074db50

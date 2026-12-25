@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Gives the bot behaviour to an AI and sets the mark at offset 0xaf of that AI.
 struct State_Migrate {
   void vf35(int param_2);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a direction from a viewer to a point: clears it first and then works it out from the two arguments.
 // FUNCTION: 00815210
 struct InitPair {
     void Transform_InitIdentity();

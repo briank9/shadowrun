@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the version of the base class, which does nothing useful here, and always returns 1.
 namespace Adept {
 struct AIInterface {
   virtual bool vf32();

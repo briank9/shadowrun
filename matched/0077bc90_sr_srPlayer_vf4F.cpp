@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server for a change of this player: passes the object and the arguments on to the function that sends the message.
 // Forwards (this, a, b) to the global manager's thiscall member at 0x721850; callee cleans (ret 8).
 struct Mgr {
   void Call(void* p, int a, int b);

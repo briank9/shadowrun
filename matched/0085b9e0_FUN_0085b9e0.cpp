@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template listnext)
+// DOES: [Shared] Copies the 32-bit value at offset 4 of the object behind the pointer at offset 0 to offset 0 of the object and returns the object.
 struct Node;
 struct Node {
     char pad_0[0x4];

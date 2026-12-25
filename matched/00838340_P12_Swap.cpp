@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 008386c0
+// DOES: [Shared] Exchanges two records of 12 bytes and returns the given record.
 // FUNCTION: 00838340
 #pragma pack(push, 4)
 struct P12 { long long lo; int hi; };

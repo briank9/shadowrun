@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0075b080)
+// DOES: [Teams] Finds the team with a given alignment and returns the result of a function that counts something for it, or 0 when there is no such team.
 int __stdcall Table_FindLevelEntry(int p);
 
 struct WrapCache {

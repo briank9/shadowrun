@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns whether the float at offset 0x674 of a character is above zero; without an argument it takes the character referred to at offset 0x1c.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
 extern const float g_threshold;
 

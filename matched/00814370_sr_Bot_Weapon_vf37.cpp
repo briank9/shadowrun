@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the start or stop function of the base class and clears the two bytes at offsets 0x44 and 0x45.
 namespace gaia { struct State_nullLower { void vf36(); }; }
 namespace sr {
 struct Bot_Weapon : public gaia::State_nullLower {

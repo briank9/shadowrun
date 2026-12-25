@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of entries: a helper that only passes the range on to the copy function and adds empty tag values.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 void __cdecl Copy_FlaggedRecords(int a, int b, int c, int d, int e, int f);
 

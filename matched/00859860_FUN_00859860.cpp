@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads 12 bytes from a stream (virtual function 6 of the stream); the object is their address.
 // thiscall; calls virtual slot 6 (+0x18) of the first stack argument with (this, 0xc). Three stack args (ret 0xc).
 struct Iface {
   virtual void vslot0();

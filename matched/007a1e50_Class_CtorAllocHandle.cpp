@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty linked list: gets its start entry, sets the count to zero and the value at offset 0xc to -1.
 // FLAGS: /O2 /Gy
 void* Node_AllocSentinel();
 

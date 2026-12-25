@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00471360)
+// DOES: [Data] Writes 4 bytes to a stream (virtual function 7 of the stream); the second argument is their address.
 // FUN_0082f9c0: calls virtual slot 1C of p with (7, 4), the callee cleans up its stack args.
 struct VObj {
   virtual void vf0();

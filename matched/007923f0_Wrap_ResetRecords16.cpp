@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys a range of entries: a helper that only passes the range on to the function for this kind of entry.
 // Wrap_ReleaseRefArrayRange: VS2005 vector::_Destroy(first, last) -> _Destroy_range(first, last, alval, _Ptr_cat).
 struct Ty;
 struct _Nonscalar_ptr_iterator_tag {};

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server for a change of this player: passes the object and the arguments on to the function that sends the message.
 struct NetObj {
     void SendControlMapping(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e);
 };

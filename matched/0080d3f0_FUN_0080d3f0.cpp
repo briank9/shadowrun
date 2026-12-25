@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template vcallwrap)
+// DOES: [Data] Reads 12 bytes from a stream (virtual function 6 of the stream); the second argument is their address.
 struct S {
     virtual void v00();
     virtual void v01();

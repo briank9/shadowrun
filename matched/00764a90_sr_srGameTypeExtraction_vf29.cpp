@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the opposite of the answer of virtual function 26 of the object to the same question.
 struct srGameTypeDeathMatch {
   void** vftable;
   bool vf29(int param_2);

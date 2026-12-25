@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Passes one argument on to a function of the object behind the pointer at offset 0x1d8.
 // FUNCTION: 00770030
 struct SoundEngine {
   void RenderAudio_dup();

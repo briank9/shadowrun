@@ -1,5 +1,6 @@
 // STATUS: draft
 // STATUS: MATCH
+// DOES: [Shared] Returns the 32-bit value at offset 4 of the object behind the pointer at offset 4 plus 8.
 struct Mid {
     char pad_0[0x4];
     char* f_4;

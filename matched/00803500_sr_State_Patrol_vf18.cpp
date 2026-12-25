@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls a function of the object.
 namespace sr {
 struct Anim {
   void Anim_UpdateRandomizedValue();

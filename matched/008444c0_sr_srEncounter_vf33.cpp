@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Runs the step of the base class, then virtual function 66, and only if that returns true the last step of this class.
 struct gaia_Encounter {
     void vf33();   // non-virtual base call
 };

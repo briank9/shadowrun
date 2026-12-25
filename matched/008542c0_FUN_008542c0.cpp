@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template vecsize)
+// DOES: [Containers] Returns the number of 16-byte entries of an array, or 0 when it has no memory (start pointer at offset 4, end pointer at offset 8).
 struct E { char b[16]; };
 struct S {
     char pad_0[0x4];

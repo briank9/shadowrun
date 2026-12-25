@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0% byte-identical, 52 bytes)
+// DOES: [AI] Constructor of a bot behaviour: runs the base constructor, sets the vtable and sets the values at offsets 0x24 (0), 0x34 (2) and 0x2c (a constant).
 // FUNCTION: 0x0081fb20
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern const float g_0081fb20_c;

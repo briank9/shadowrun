@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor: destroys the object with its destructor and frees the memory if asked to.
 // Dtor_ScalarDeleting_00404200: scalar deleting destructor shape. Calls the base cleanup (DestroyRefFields),
 // then frees the object with the game heap when bit 0 of the flag argument is set. Returns this.
 // FLAGS: /O2 /Gy

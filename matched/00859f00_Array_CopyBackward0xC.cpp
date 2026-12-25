@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 00859a80
+// DOES: [Containers] Copies a range of 12-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy.
 // copy_backward of 0xc-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
 // template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
 struct T {

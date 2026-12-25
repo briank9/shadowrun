@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E04)
+// DOES: [Shared] Copies 3 values of a 16-byte record from the given record to the object and returns the object.
 // user copy ctor copying 3 field(s) member by member in the init list (x87 fld/fstp for float/double).
 struct S {
     int f_0;

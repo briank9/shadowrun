@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0045ecb0)
+// DOES: [Containers] Passes its four arguments on to a copy function for a range of entries and adds empty tag values; a compiler helper.
 void __cdecl Array24_CopyRangeConstruct(int a, int b, int c, int d, int e, int f);
 // FUNCTION: 00756700
 void FUN_00756700(int a, int b, int c, int d) {

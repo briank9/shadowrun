@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns whether the float at offset 0x6c0 of the given record is above zero.
 // FUNCTION: 007d1470
 int __stdcall Biped_vf7A(const char* obj)
 {

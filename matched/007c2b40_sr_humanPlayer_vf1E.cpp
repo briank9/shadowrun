@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Passes the call on to the object behind the pointer at offset 0x54c, if there is one.
 struct BufTail {
     void Buf_CopyTailDwords32();
 };

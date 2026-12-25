@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 12-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy.
 // FLAGS: /O2 /Gy
 #define _SECURE_SCL 0
 #include <algorithm>

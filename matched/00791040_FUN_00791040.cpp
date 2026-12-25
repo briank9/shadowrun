@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0043b2e0)
+// DOES: [Containers] Copies a range of entries into empty memory: a helper that only passes the range on to the copy function for this kind of entry.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 4-byte entries to another place with memmove_s, so that the ranges may overlap, and returns the end of the copy.
 // w_memmove_s: VS2005 _Copy_opt for scalar pointers (callee-pop after LTCG): result = dest + (last-first);
 // memmove_s the range when it is not empty.
 #include <stddef.h>

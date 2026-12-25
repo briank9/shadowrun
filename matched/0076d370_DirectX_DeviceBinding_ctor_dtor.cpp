@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destructor: sets the vtable and lets go of the shared data at offset 4, which is freed after its last user.
 // DirectX::DeviceBinding::ctor_dtor: destructor: own vptr, release the ref-counted name at +4.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

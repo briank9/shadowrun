@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 007f5640)
+// DOES: [Data] Loads an object from a stream and returns the result only when the version (offset 0xc) is zero or less, otherwise 0.
 struct ResourceCount {
     char pad_0[0xc];
     int count;     // +0xc

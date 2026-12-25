@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Copies 3 values of a 12-byte record from the given record to the object and returns the object.
 struct Tri7fc2c0 {
   char a;
   int b;

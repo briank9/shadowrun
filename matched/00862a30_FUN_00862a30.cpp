@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a protected 32-bit value: either from a buffer of the LIVE library (function 5020 of xlive.dll) or by removing the scrambling with a second value.
 // Same shape as 00753de0 (thiscall W::w_Pick): if (f4) Ordinal_5020(f0c, f10, &out) else xor-select of f0/f14.
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 struct W {

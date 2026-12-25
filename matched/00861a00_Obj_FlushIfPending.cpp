@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Passes one argument on to a function of the object that the first pointer refers to, if there is one.
 // Obj_FlushIfPending: thiscall with one stack arg. Loads this->pending; if set, tail-jumps to the
 // notify member of the pending object (with the same stack arg).
 struct Pending {

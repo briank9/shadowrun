@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 007a48b0)
+// DOES: [Math] Reads or writes an object made of four lists, at offsets 0, 8, 0x10 and 0x18, with a stream and returns the stream.
 // FUNCTION: 007a4a30
 void __cdecl Vec_ResizeElems72(void* v, int n);
 void __cdecl Vec_ResizeStride12(void* v, int n);

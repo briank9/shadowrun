@@ -1,4 +1,5 @@
 // STATUS: MATCH (autostub)
+// DOES: [Shared] Always returns zero.
 // sr::srGameTypeDeathMatch::vf9E
 struct S_00761380 { int vf9E(int); };
 // FUNCTION: 00761380

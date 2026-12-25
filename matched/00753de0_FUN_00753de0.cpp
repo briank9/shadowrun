@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a protected 32-bit value: either from a buffer of the LIVE library (function 5020 of xlive.dll) or by removing the scrambling with a second value.
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 struct W {
     unsigned int f0;

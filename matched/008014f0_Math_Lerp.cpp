@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns a random float between two given limits.
 // FLAGS: /O2 /Gy
 // FUNCTION: 008014f0
 extern int R(); extern const float s;

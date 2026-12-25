@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00ae29b0)
+// DOES: [Shared] Returns the 32-bit value at offset 0xe8 of the object.
 struct Obj_GetField0xE8_T {
     unsigned int Get();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL instantiation; scored symbol on the FUNCTION line)
+// DOES: [Containers] Copies a range of 56-byte entries, first to last, to another place and returns the end of the copy.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

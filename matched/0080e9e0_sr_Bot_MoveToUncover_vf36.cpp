@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Runs the function of the base class and then a second function for the same object.
 // FUNCTION: 0080e9e0
 void Game_FrameUpdate();
 

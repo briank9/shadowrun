@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E20)
+// DOES: [AI] Constructor of a bot behaviour: runs the base constructor, sets the vtable and sets the value at offset 0x24 to 3.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 1 immediate member store(s).
 struct Base {
     Base(int x);

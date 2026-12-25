@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor of an object that holds a reference: sets the vtable and stores the number at offset 4 of the given object, or zero when there is none.
 namespace sr {
 struct SrcInfo {
     char pad_0[4];

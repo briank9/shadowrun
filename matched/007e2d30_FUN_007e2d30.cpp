@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the floats at offsets 0 and 4 of the object to zero and returns the object.
 struct V2 {
     float x;
     float y;

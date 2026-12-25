@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Passes two arguments on to a function of the game session (0x193e520) while it is in a match (state 7).
 struct Auth {
   void Authorize(unsigned long a, unsigned long b);
 };

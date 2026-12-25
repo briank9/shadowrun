@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template floatcopy)
+// DOES: [Shared] Copies 24 bytes from the given record to the object and returns the object.
 struct S {
     float f_0;
     float f_4;

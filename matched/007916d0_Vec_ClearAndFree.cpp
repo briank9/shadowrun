@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the storage of a given list, if any, and sets its three pointers at offsets 4, 8 and 0xc to null.
 // Buf_ReleaseAndClear: VS2005 vector<T>::_Tidy for a vector passed by pointer (buffer on the game heap).
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

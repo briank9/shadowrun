@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the exclusive or of two values at the start of the object, a way to scramble a number.
 // Thiscall: *out = (~b & a) | (~a & b) with two stack args, ret 8.
 struct Bits {
   unsigned v;

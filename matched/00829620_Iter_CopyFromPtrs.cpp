@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies an iterator of a linked list or tree: takes over the container, and if there is one also the entry and the next link.
 // FUNCTION: 00829620
 struct Iter {
     int a;

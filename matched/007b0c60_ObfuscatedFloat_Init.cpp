@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an object with a scrambled number: sets up the number at offset 8 and marks it at offset 4.
 struct ObfuscatedTypeOf_int {
   void ctor_dtor();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Calls the stop function of the base class if the behaviour is active (byte at offset 0x28).
 namespace gaia {
 struct State_nullLower {
   void vf37();

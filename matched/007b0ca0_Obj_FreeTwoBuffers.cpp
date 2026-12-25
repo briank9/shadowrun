@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory behind the pointers at offsets 8 and 0 of the object, each only if it is not null.
 // Obj_FreeBuffers2: destructor of a holder with two heap buffers (+0x00, +0x08); members are destroyed in reverse order.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
