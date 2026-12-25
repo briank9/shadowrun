@@ -1,4 +1,5 @@
 // STATUS: 69.1% left: p sits in eax instead of ecx and the result has its own stack slot instead of the argument slot; the original holds eax free for the square root bit trick (probably inline assembly there)
+// DOES: [Movement] Returns the length of the vector at +0xc6c and +0xc74 after each part is divided by its limit from the parameter set (own limits for forward and back), by a fast square root estimate, divided by one more parameter.
 struct Params {
   char pad[0x504];
   float f504;

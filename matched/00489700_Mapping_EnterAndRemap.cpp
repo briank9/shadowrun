@@ -1,4 +1,5 @@
-// STATUS: 80.4% - unneeded volatile removed; original keeps data in eax and pushes data/size/flags before the blk branch (dword load + and 0xffff); ours narrows to movzx and reloads data per branch
+// STATUS: 90.6% (was 80.4%), exact length; left: scratch registers before the append/alloc branch (original: data in eax, flags in edx, block in ecx) and in the copy at the end
+// NOTE: the text pointer is read through a getter and the flags argument is an int, both found from the code; volatile on the block pointer and on the block flags is a no-code knob that forces the reloads.
 // DOES: [Memory] Under the owner's lock, rewinds a stream, reports data over 0xff0000 bytes, then appends it to the existing block or allocates a new one, and copies the block's flags, position and size into the mapping.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
@@ -28,16 +29,16 @@ struct Block {
   int d1c;          // 0x1c
   char pad20[0x10];
   volatile int d30; // 0x30
+  int Pos() const { return d18; }
+  const char* Text() const { return (const char*)this + 0x36; }
 };
 
 struct Owner {
   char pad0[0x144];
   _CRITICAL_SECTION cs;
-  Block* Alloc(int a, int b, const char* name, int data, unsigned size, unsigned flags); // 0x4875a0
-  void Append(Block* blk, int data, unsigned size, unsigned flags);                       // 0x484660
+  Block* Alloc(int a, int b, const char* name, int data, unsigned size, int flags); // 0x4875a0
+  void Append(Block* blk, int data, unsigned size, int flags);                       // 0x484660
 };
-
-struct Fl { unsigned short id; unsigned short gen; };
 
 struct Mapping {
   int pad0[3];
@@ -50,8 +51,10 @@ struct Mapping {
   int a24;          // 0x24
   const char* name; // 0x28
   Block* volatile blk; // 0x2c
-  unsigned flags; // 0x30
+  unsigned id : 16; // 0x30
+  unsigned gen : 16;
   Owner* owner;     // 0x34
+  const char* Name() const { return name; }
   void EnterAndRemap(Stream* s);
 };
 
@@ -61,26 +64,23 @@ void Mapping::EnterAndRemap(Stream* s)
   Owner* o = owner;
   ScopedLock lock(&o->cs);
   s->Reset(0);
-  unsigned size;
-  int data;
-  data = s->data;
+  int data = s->data;
   s->pos = -20;
-  size = s->size;
+  unsigned size = s->size;
   if (size > 0xff0000) {
-    if (Debug_Report(L"%S is bigger than %d", name, 0xff0000))
+    if (Debug_Report(L"%S is bigger than %d", Name(), 0xff0000))
       __debugbreak();
   }
-  unsigned f = flags & 0xffff;
   Block* cur = blk;
-  if (cur)
-    o->Append(cur, data, size, f);
-  else {
-    Block* b = o->Alloc(a20, a24, name, data, size, f);
+  if (cur) {
+    o->Append(cur, data, size, id);
+  } else {
+    Block* b = o->Alloc(a20, a24, Name(), data, size, id);
     blk = b;
-    name = (const char*)b + 0x36;
+    name = b->Text();
   }
-  *(volatile unsigned short*)&flags = (unsigned short)blk->d30;
-  int v = blk->d18;
+  id = blk->d30;
+  int v = blk->Pos();
   c10 = v;
   c0c = v;
   d18 = blk->d1c;

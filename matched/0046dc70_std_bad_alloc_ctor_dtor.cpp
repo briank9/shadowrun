@@ -1,5 +1,5 @@
-// STATUS: 99.0% 4 instructions left: the second pack step uses xor/xor where the original has xor/or
-// NOTE: the volatile accesses to the slot, the packed value and the counter are no-code knobs that force the reloads seen in the original.
+// STATUS: 98.0% by bytes, 1 instruction in the wrong place (the older version had 99.0% and 4 wrong instructions); left: the low half of the packed value is stored one instruction too late
+// NOTE: the volatile accesses to the packed value, the slot and the counter are no-code knobs that force the reloads seen in the original. The body is the same as Cache_PushSlotLocked (0046da50), here inlined.
 // DOES: [Core] Allocates an object, takes a free slot from a handle pool under its lock and links the object and its new handle.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
@@ -10,12 +10,15 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION);
 typedef unsigned __int64 u64;
 struct Obj;
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-struct H2 { unsigned lo, hi; };
-static __forceinline u64 Or(u64 a, u64 b) { return a | b; }
-template<class T> inline T Tn(T x) { return x ? x : x; }
-struct Slot { u64 v; Slot() {} __forceinline void SetKey(unsigned k) { v = (v & 0xFFFFFFFFULL) | ((u64)k << 32); } __forceinline void SetPtr(void* p) { u64 r = (*(volatile u64*)&v); r &= 0xFFFFFFFF00000000ULL; r |= ((__int64)(int)p & 0xFFFFFFFFULL); (*(volatile u64*)&v) = r; } };
+struct Slot {
+    u64 v;   // low half: object pointer or next free slot, high half: handle
+    __forceinline void SetKey(unsigned k) { v = (v & 0xFFFFFFFFULL) | ((u64)k << 32); }
+    __forceinline void SetPtr(void* p) {
+        u64 b = (__int64)(int)p & 0xFFFFFFFFULL;
+        u64 a = (*(volatile u64*)&v) & 0xFFFFFFFF00000000ULL;
+        (*(volatile u64*)&v) = b | a;
+    }
+};
 struct Pool {
     int cs[6];
     int pad_18;
@@ -37,10 +40,7 @@ struct PackOut {
     unsigned EncodeWordPair(unsigned short p1, int p2, unsigned short p3);
 };
 struct Obj { int pad_0; PackOut h; };
-// FUNCTION: 0046dc70
-Obj* Pool_CreateObject(unsigned int size, int bucket) {
-    Obj* obj = (Obj*)Mem_AllocWithTlsHeap(size, g_heap);
-    if (obj == 0) throw std::bad_alloc();
+static __forceinline void Cache_PushSlotLocked(Obj* obj, int bucket) {
     Pool* p = g_pools[bucket];
     ScopedLock lock(p);
     Slot* s = p->head;
@@ -48,9 +48,20 @@ Obj* Pool_CreateObject(unsigned int size, int bucket) {
     p->head = (Slot*)(int)*(volatile u64*)s;
     if (p->head == 0) p->tail = 0;
     unsigned short c = *(volatile unsigned short*)&p->counter;
-    unsigned hd = obj->h.EncodeWordPair(c, bucket, (unsigned short)idx); Slot e; e.SetKey(hd); e.SetPtr(obj);  u64 t = *(volatile u64*)&e; *(volatile u64*)s = t;
+    unsigned hd = obj->h.EncodeWordPair(c, bucket, (unsigned short)idx);
+    Slot e;
+    e.SetKey(hd);
+    e.SetPtr(obj);
+    s->v = *(volatile u64*)&e.v;
     c = c + 1;
     if (c >= 0xfff1) c = 1;
     p->counter = c;
+}
+
+// FUNCTION: 0046dc70
+Obj* Pool_CreateObject(unsigned int size, int bucket) {
+    Obj* obj = (Obj*)Mem_AllocWithTlsHeap(size, g_heap);
+    if (obj == 0) throw std::bad_alloc();
+    Cache_PushSlotLocked(obj, bucket);
     return obj;
 }
