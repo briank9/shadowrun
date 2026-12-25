@@ -1,7 +1,8 @@
-// STATUS: 99.5% by bytes, 3 wrong rows (older version 99.6% and 5); left: operand order of a[0][1] * b[1][2]
+// STATUS: MATCH
 // Fills one render item: object id, a value pair and a colour from GetParameters, time and frame time, white, then the
 // matrices: identity, local-to-world * view-projection, local-to-world, and the position. Submits it if a callback is given.
-// The mixed accessors in Project only steer cl's operand order; the math is one plain 4x3 * 4x4 product.
+// The number of named references matters: cl orders the operands of the matrix product by symbol number, and
+// the first row of the matrix must get the last three numbers of the first pack of 32.
 // DOES: [Rendering] Fills one render item: object id, parameters, time, colour, matrices and position, and submits it.
 struct Vec2 { float x, y; };
 struct Vec3 { float x, y, z; };
@@ -19,51 +20,37 @@ struct Clock { char pad[0x30]; double time, pad38, delta;
     float Time() const { return (float)time; }
     float Delta() const { return (float)delta; } };
 extern Clock* g_clock; // 0x126deec
-struct Row3 {
-    float x, y, z;
-    const float& operator[](int i) const { return (&x)[i]; }
-    float Z() const { return z; }
-};
+struct Row3 { float x, y, z; };
 struct Row4 {
     float x, y, z, w;
     const float& operator[](int i) const { return (&x)[i]; }
-    float Z() const { return z; }
 };
 struct __declspec(align(16)) Mat44 {
-    Row4 r[4];
-    const Row4& Row(int i) const { return r[i]; }
+    union { Row4 r[4]; float m[4][4]; };
     const Row4& operator[](int i) const { return r[i]; }
-    const float& operator()(int i, int j) const { return r[i][j]; }
-    float Get(int i, int j) const { return r[i][j]; }
-    float GetP(int i, int j) const { return (*this)(i, j); }
 };
 struct Mat43 {
-    Row3 r[4];
-    const Row3& Row(int i) const { return r[i]; }
-    const Row3& operator[](int i) const { return r[i]; }
-    const float& operator()(int i, int j) const { return r[i][j]; }
-    float Get(int i, int j) const { return r[i][j]; }
-    float GetP(int i, int j) const { return (*this)(i, j); }
+    union { Row3 r[4]; float m[4][3]; };
 };
 const Mat43& Identity(); // 0x5451f0
 
 __forceinline void Project(Mat44& out, const Mat43& a, const Mat44& b) {
-    { float& e = out.r[0].x; e = a[0][0] * b.Get(0,0) + a[0][1] * b.Get(1,0) + a[0][2] * b.Get(2,0); }
-    { float& e = out.r[1].x; e = a[1][0] * b.Get(0,0) + a[1][1] * b.Get(1,0) + a[1][2] * b.Get(2,0); }
-    out.r[2].x = a[2][0] * b.Get(0,0) + a[2][1] * b.Get(1,0) + a[2][2] * b.Get(2,0);
-    { float& e = out.r[3].x; e = a[3][0] * b.Get(0,0) + a[3][1] * b.Get(1,0) + a[3][2] * b.Get(2,0) + b.Get(3,0); }
-    out.r[0].y = a[0][0] * b.Get(0,1) + a[0][1] * b.Get(1,1) + a[0][2] * b.Get(2,1);
-    out.r[1].y = b(0,1) * a[1][0] + b(1,1) * a[1][1] + b(2,1) * a[1][2];
-    out.r[2].y = b(0,1) * a[2][0] + b(1,1) * a[2][1] + b(2,1) * a[2][2];
-    out.r[3].y = b(0,1) * a[3][0] + b(1,1) * a[3][1] + b(2,1) * a[3][2] + b(3,1);
-    out.r[0].z = b.Row(0)[2] * a.r[0].x + a.Row(0).y * b.GetP(1,2) + (double)(b.r[2].z * a.r[0].z);
-    out.r[1].z = (double)(a[1][1] * b(1,2)) + a[1][0] * b(0,2) + a[1][2] * b(2,2);
-    out.r[2].z = (double)(a[2][1] * b(1,2)) + a[2][0] * b(0,2) + a[2][2] * b(2,2);
-    out.r[3].z = (double)(a[3][1] * b(1,2)) + a[3][0] * b(0,2) + a[3][2] * b(2,2) + b(3,2);
-    out.r[0].w = a.GetP(0,0) * b.Get(0,3) + a(0,1) * b.Get(1,3) + a.GetP(0,2) * b.Row(2).w;
-    out.r[1].w = a.GetP(1,0) * b.Get(0,3) + a(1,1) * b.Get(1,3) + a.GetP(1,2) * b.Row(2).w;
-    out.r[2].w = a.GetP(2,0) * b.Get(0,3) + a(2,1) * b.Get(1,3) + a.GetP(2,2) * b.Row(2).w;
-    out.r[3].w = a.GetP(3,0) * b.Get(0,3) + a(3,1) * b.Get(1,3) + a.GetP(3,2) * b.Row(2).w + b.Get(3,3);
+    out.m[0][0] = a.m[0][1] * b[1][0] + a.m[0][0] * b[0][0] + a.m[0][2] * b[2][0];
+    out.m[1][0] = a.m[1][1] * b[1][0] + a.m[1][0] * b[0][0] + a.m[1][2] * b[2][0];
+    out.m[2][0] = a.m[2][1] * b[1][0] + a.m[2][0] * b[0][0] + a.m[2][2] * b[2][0];
+    out.m[3][0] = a.m[3][1] * b[1][0] + a.m[3][0] * b[0][0] + a.m[3][2] * b[2][0] + b[3][0];
+    out.m[0][1] = a.m[0][1] * b[1][1] + a.m[0][0] * b[0][1] + a.m[0][2] * b[2][1];
+    out.m[1][1] = a.m[1][1] * b[1][1] + a.m[1][0] * b[0][1] + a.m[1][2] * b[2][1];
+    out.m[2][1] = a.m[2][1] * b[1][1] + a.m[2][0] * b[0][1] + a.m[2][2] * b[2][1];
+    out.m[3][1] = a.m[3][1] * b[1][1] + a.m[3][0] * b[0][1] + a.m[3][2] * b[2][1] + b[3][1];
+    out.m[0][2] = a.m[0][1] * b[1][2] + a.m[0][0] * b[0][2] + a.m[0][2] * b[2][2];
+    out.m[1][2] = a.m[1][1] * b[1][2] + a.m[1][0] * b[0][2] + a.m[1][2] * b[2][2];
+    out.m[2][2] = a.m[2][1] * b[1][2] + a.m[2][0] * b[0][2] + a.m[2][2] * b[2][2];
+    out.m[3][2] = a.m[3][1] * b[1][2] + a.m[3][0] * b[0][2] + a.m[3][2] * b[2][2] + b[3][2];
+    out.m[0][3] = a.m[0][1] * b[1][3] + a.m[0][0] * b[0][3] + a.m[0][2] * b[2][3];
+    out.m[1][3] = a.m[1][1] * b[1][3] + a.m[1][0] * b[0][3] + a.m[1][2] * b[2][3];
+    out.m[2][3] = a.m[2][1] * b[1][3] + a.m[2][0] * b[0][3] + a.m[2][2] * b[2][3];
+    out.m[3][3] = a.m[3][1] * b[1][3] + a.m[3][0] * b[0][3] + a.m[3][2] * b[2][3] + b[3][3];
 }
 struct __declspec(align(16)) Parameters {
     int pad0[0xd8/4];
@@ -125,29 +112,38 @@ void Obj::InitFromParamList(Range* range, Callback* callback)
     {
         Parameters params;
         GetParameters(params);
-        range->AddPoint(this, 0x39, params.pair);
-        range->AddColor(this, 0x3a, params.Color());
+        const Parameters& p = params;
+        const Vec2& pair = p.pair;
+        range->AddPoint(this, 0x39, pair);
+        const Vec4& color = p.color;
+        range->AddColor(this, 0x3a, color);
     }
     {
     Vec4 times;
-    times.x = (float)g_clock->time;
-    times.y = (float)g_clock->delta;
+    const Clock& clock = *g_clock;
+    times.x = (float)clock.time;
+    times.y = (float)clock.delta;
     times.z = 0.0f;
     times.w = 1.0f;
     range->AddVector(this, 0x10, times);
     }
-    range->AddColor(this, 0xc, White());
+    const Vec4& white = White();
+    range->AddColor(this, 0xc, white);
 
-    __declspec(align(16)) Mat43 local = GetTransform();
+    const Mat43& world = GetTransform();
+    __declspec(align(16)) Mat43 local = world;
     Mat44 product;
     Project(product, local, *viewProjection);
 
-    range->SetIdentity(this, Identity());
+    const Mat43& identity = Identity();
+    const Vec3& pos = position;
+    range->SetIdentity(this, identity);
     range->SetProduct(this, product);
     range->SetTransform(this, local);
-    range->AddPosition(this, 4, position);
+    range->AddPosition(this, 4, pos);
     if (callback) {
-        g_manager->Submit(this, range);
+        Manager* manager = g_manager;
+        manager->Submit(this, range);
         callback->Submit(this, range);
     }
 }
