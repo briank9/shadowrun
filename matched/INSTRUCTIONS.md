@@ -4869,6 +4869,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSONS: hkLocalBuffer IS 8 BYTES; FIXED-SIZE BYTE ARRAYS (Dec 25, 00624010 5,062 bytes and 00660d60 matched, no filler)
 - hkLocalBuffer is a data pointer plus a debug size, 8 bytes, not a 16-byte aligned struct and not only a pointer. It is placed before the 16-byte vectors, and two plain velocity vectors then grow into its slots. That was the 0x10 too much in the frame of 00624010.
+- Tip for whoever holds 00626b60: it is the sister of 00624010. Restart from the types and helpers of the matched 00624010; changing only the buffer size in the old draft makes it worse.
 - A local that must not share a slot with a vector of an inner block is declared outside that block. The order of two equal spills follows the order of the assignments (`bB = b` before `pB = p`).
 - `memcmp` result in ecx with `xor eax,eax; sete al`: compare a fixed-size byte array class, `Size() == o.Size() && memcmp(Data(), o.Data(), Size()) == 0`, returned as bool (00660d60).
 
