@@ -1,4 +1,4 @@
-// STATUS: 98.1% Same size, frame slots match. Left: else-branch actor vptr load (mov edx,[esi]) not hoisted above the target stores (noalias, restrict, barriers, copy forms, joins all tried).
+// STATUS: MATCH
 // DOES: [Bots] Scores how much a bot wants to go for the flag or artifact: gives 0 when its own team has it safely or a leader is elsewhere, more when the flag is close to the bot or to a base, and more in the last 50 seconds.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -167,76 +167,78 @@ float Bot_Flag::vf3B() {
     Game* game = g_game;
     if (!(game->type->IsAncestorOf(g_typeA) || game->type->IsAncestorOf(g_typeB) ||
           game->type->IsAncestorOf(g_typeC)) || !game->IsReady()) return 0;
-    Flag* flag = game->GetFlag(0)->Lookup();
-    if (!flag) return 0;
-    int team = actor->GetColor().v;
-    if (team == game->GetColor().v && !flag->HasCarrier()) return 0;
-    if (game->type->IsAncestorOf(g_typeC) && game->Remaining() > 30.0) return 0;
+    { // own scope, as in the original: it decides where actor's vtable is loaded
+        Flag* flag = game->GetFlag(0)->Lookup();
+        if (!flag) return 0;
+        int team = actor->GetColor().v;
+        if (team == game->GetColor().v && !flag->HasCarrier()) return 0;
+        if (game->type->IsAncestorOf(g_typeC) && game->Remaining() > 30.0) return 0;
 
-    Vec3 target;
-    if (flag->HasCarrier()) {
-        Color color = actor->GetColor();
-        Biped* carrier = flag->carrier.Get();
-        Player* player = carrier->player.Get();
-        if (player) color = player->color;
-        int carrierTeam = color.v;
-        if (carrierTeam != actor->GetColor().v) return 0;
-        Area* area = game->Lookup(color);
-        if (!area) return 0;
-        target = area->Front();
-    } else {
-        target = flag->GetTransform().pos;
-        Area* area = game->Lookup(actor->GetColor());
-        bool blocked;
-        Status* status = actor->status;
-        if (status->FindContaining(target, 6, blocked)) {
-            if (blocked || !area) return 0;
-            if (TooFar(area->Front() - target, area)) return 0;
+        Vec3 target;
+        if (flag->HasCarrier()) {
+            Color color = actor->GetColor();
+            Biped* carrier = flag->carrier.Get();
+            Player* player = carrier->player.Get();
+            if (player) color = player->color;
+            int carrierTeam = color.v;
+            if (carrierTeam != actor->GetColor().v) return 0;
+            Area* area = game->Lookup(color);
+            if (!area) return 0;
+            target = area->Front();
+        } else {
+            target = flag->GetTransform().pos;
+            Area* area = game->Lookup(actor->GetColor());
+            bool blocked;
+            Status* status = actor->status;
+            if (status->FindContaining(target, 6, blocked)) {
+                if (blocked || !area) return 0;
+                if (TooFar(area->Front() - target, area)) return 0;
+            }
         }
-    }
 
-    if (leaderPos != Vec3_GetFloatMaxStatic() && Dist_WeightedSquared(leaderPos, target) > 225.0) {
-        EntryFinder* finder = g_entryFinder;
-        if (finder->Find(target, 0.0f, 0) != actor->entry.Get()) return 0;
-    }
-    if (flag->HasCarrier()) {
-        Biped* carrier = flag->carrier.Get();
-        Player* player = carrier->player.Get();
-        if (player == actor->target.Get()) {
-            double d = (target - pos).Length();
-            if (d < 30.0) { float w = weight; return actor->ScaleIfActive(this, w * 2.5, target); }
-            float w = weight;
-            return actor->ScaleIfActive(this, w * 1.2, target);
+        if (leaderPos != Vec3_GetFloatMaxStatic() && Dist_WeightedSquared(leaderPos, target) > 225.0) {
+            EntryFinder* finder = g_entryFinder;
+            if (finder->Find(target, 0.0f, 0) != actor->entry.Get()) return 0;
         }
-    }
+        if (flag->HasCarrier()) {
+            Biped* carrier = flag->carrier.Get();
+            Player* player = carrier->player.Get();
+            if (player == actor->target.Get()) {
+                double d = (target - pos).Length();
+                if (d < 30.0) { float w = weight; return actor->ScaleIfActive(this, w * 2.5, target); }
+                float w = weight;
+                return actor->ScaleIfActive(this, w * 1.2f, target);
+            }
+        }
 
-    Transform* tr = flag->Current(flag->object.Resolve());
-    Vec3 flagPos = tr->pos;
-    float distance = (flagPos - pos).Length();
-    if (actor->status->Check(5.0f)) distance *= 2.0;
-    Area* home = game->Lookup(actor->GetColor());
-    if (home) {
-        float d = (double)Vec3_DistanceAbsY(flagPos, home->Front()) - home->Extent().Length();
-        if (d < 30.0) actor->ScaleIfActive(this, (30.0 - d) * weight / 5.0, target);
-    }
-    if (game->type->IsAncestorOf(g_typeB)) {
-        Color other;
-        other.Set(actor->GetColor().v == 0);
-        Area* away = game->Lookup(other);
-        if (away) {
-            float d = (double)Vec3_DistanceAbsY(flagPos, away->Front()) - away->Extent().Length();
+        Transform* tr = flag->Current(flag->object.Resolve());
+        Vec3 flagPos = tr->pos;
+        float distance = (flagPos - pos).Length();
+        if (actor->status->Check(5.0f)) distance *= 2.0;
+        Area* home = game->Lookup(actor->GetColor());
+        if (home) {
+            float d = (double)Vec3_DistanceAbsY(flagPos, home->Front()) - home->Extent().Length();
             if (d < 30.0) actor->ScaleIfActive(this, (30.0 - d) * weight / 5.0, target);
         }
+        if (game->type->IsAncestorOf(g_typeB)) {
+            Color other;
+            other.Set(actor->GetColor().v == 0);
+            Area* away = game->Lookup(other);
+            if (away) {
+                float d = (double)Vec3_DistanceAbsY(flagPos, away->Front()) - away->Extent().Length();
+                if (d < 30.0) actor->ScaleIfActive(this, (30.0 - d) * weight / 5.0, target);
+            }
+        }
+        if (game->Remaining() < 50.0 && !flag->HasCarrier()) {
+            float w = weight;
+            return actor->ScaleIfActive(this, w * ((50.0 - float(game->Remaining())) / 10.0 + 3.0), target);
+        }
+        if (distance < 30.0) {
+            float w = weight;
+            return actor->ScaleIfActive(this, (30.0 - distance) * w / 5.0, target);
+        }
+        float base = weight;
+        return actor->ScaleIfActive(this, base, target);
     }
-    if (game->Remaining() < 50.0 && !flag->HasCarrier()) {
-        float w = weight;
-        return actor->ScaleIfActive(this, w * ((50.0 - float(game->Remaining())) / 10.0 + 3.0), target);
-    }
-    if (distance < 30.0) {
-        float w = weight;
-        return actor->ScaleIfActive(this, (30.0 - distance) * w / 5.0, target);
-    }
-    float base = weight;
-    return actor->ScaleIfActive(this, base, target);
 }
 }
