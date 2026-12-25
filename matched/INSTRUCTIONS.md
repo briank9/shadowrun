@@ -4462,4 +4462,6 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - The hash of a product depends on both factors, so changing one factor can also reorder the sum around it.
 - Some pairs are tied to each other and cannot be moved alone.
 - Worked example (0046b3e0, PR 2731): the hash of a plain `[p]` is 8192 * symbol number mod 65536. With `p` as symbol 8 instead of 6 it wraps to 0, so in `mask & *p` the mask comes first; two named constants declared before `p` were enough. The sort holds for `&` as well.
+- The number can wrap round at 16 bits (00b2e2f0, PR 2733, traced with RTM): one kind of product sorts by `96 * id + 138` mod 65536. `sum.x` had id 475 and `sum.y` 731, so y wrapped and came after x. Scaling the normal in place moved `sum.x` past the same wrap. Small variables get their ids in packs (449 to about 479, then 704 and up), so one extra used local can push a later variable into the next pack.
+- SSE2 matrix products: an accessor that returns a value and one that returns `const float&` sort differently. Choosing between the two term by term took 006c8420 from 59 to 8 wrong rows (PR 2732); named, used references to single components finished 007b59c0.
 - Work it out first: list the symbol numbers of the two operands, see which one has to be larger, and choose the change that does it.
