@@ -4497,6 +4497,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - cl moved a common `lea ecx,[...]` above a test, although the original has it in each arm. A small inline getter on the result (`dynamic_cast<GameClient*>(FindClient(cid))->GetPipe()` instead of `->pipe`) uses up one scratch register turn and stopped that. After it an if/else with two result objects shared one slot.
 - Not tested yet: 0090f600 has the same problem (PR 2739, the common `mov ecx,[esi+0x18]` is moved above the branch).
 
+- To count how many scratch register turns are missing, insert throwaway volatile reads as a test, then replace them by inline getters or named pointers.
+- A wrong string or constant can hide in a file at 99.8% (0045e690: the separators are "\t\n", not a space). Compare the strings by hand before you search variants; constcheck.py skips files that do not match yet.
+- Still open after 200 to 1,250 forms each, do not repeat the same searches (notes in the batch log lines): 008f6910, 006c30e0, 007048e0, 0065b1b0, 0055f3c0, 006f3be0, 006c38b0, 00664100, 008e7790.
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.
