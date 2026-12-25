@@ -4543,7 +4543,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - cl counts a macro written as `do { ... } while (0)` as a loop. Then it does not keep the constant 0 (or 1) in ebx, esi or edi through the function. Write the log macros as a plain `{ ... }` block: in 006512c0 this alone gave 43.7 to 82.4%.
 - Then replace stand-ins and volatile reads by getters (`Name()`, `GetConduit()`, `Token()`), and write range tests as `value >= 0 && value < 4`.
-- Lazy log macro (`if (!g_x) g_x = Create(...)`): declare the log pointers as `static LogObj* volatile g_x`, the usual form in our matched log functions, not as `extern LogObj*`. With that and an inline `GetConduit()` in the loop condition, 0066a800 went from 60.3 to 100%; "the constant 1 is not in ebx" was only a symptom.
+- Lazy log macro (`if (!g_x) g_x = Create(...)`): declare the log pointers as `static LogObj* volatile g_x`, the usual form in our matched log functions, not as `extern LogObj*`. With that and an inline `GetConduit()` in the loop condition, 0066a800 went from 60.3 to 100%; "the constant 1 is not in ebx" was only a symptom. Test both forms: the change alone does nothing in seven other open files and makes 0064b600, 0065c120 and 006654a0 worse, so there the reads are kept in registers or other tricks have to go first.
 - Test this first in every open file whose macros use do/while(0), above all when a constant or `this` sits in the wrong register.
 
 ## LESSONS: Havok, third round (Dec 25)
