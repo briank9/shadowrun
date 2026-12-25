@@ -4692,6 +4692,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Several `lea eax; push eax` in a row where ours rotates eax, ecx and edx: name the pointers at the top of the block before (`int* slots = &msg->slots; int* kind = &msg->field11c;`) and use them in the call. A pointer carried across blocks is rebuilt into eax each time.
 - A lea comes too late, after the stores of a constructor: declare the pointer before the object (`Address* addr = ...;` before `Index index;`).
 
+## LESSONS: ONE MATRIX PRODUCT, RIGHT SYMBOL COUNT (Dec 25, 008e00d0, 0088aaf0, 0096c5f0, 0096ba50)
+
+- One uniform product with an out parameter, `Mul(out, a, b)`, written column by column (`r[i][j] = a[i][0]*b[0][j] + a[i][1]*b[1][j] + a[i][2]*b[2][j]`, plus `b[3][j]` for row 3), gives nearly all add orders of the original, if the right number of symbols comes before it inside the function (008e00d0: 54 to 63 are missing at the front).
+- Different accessors per place in our files only stand in for those missing symbols. Look for natural code at the front of the function that brings them: real std containers, real bodies of inline helpers, constructors.
+- Compare the add order of every stored sum, not only the wrong rows. When one spill shifts many slots, count that region with the slots hidden.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
