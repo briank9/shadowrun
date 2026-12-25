@@ -1,6 +1,6 @@
 // STATUS: 97.6% left: x87 operand order in the split interpolations (y,z) and scale mul4 (y,z,w); byte-read register choice in 0x29 and 0x53; this-load order in terminal; one filler
-// DOES: [Physics] Follows a ray through the compact MOPP bounding tree of a collision mesh, cutting the ray at each split, and reports the triangles that the ray may hit.
-// NAME: hkpMoppLongRayVirtualMachine::queryRayOnTree (Havok name)
+// DOES: [Physics] Follows a moving box (AABB cast) through the compact MOPP bounding tree of a collision mesh, cutting its path at each split, and reports the triangles that the box may hit.
+// NAME: hkMoppAabbCastVirtualMachine::queryAabbOnTree (class from the source path in its error message; method name is a guess)
 // FLAGS: /O2 /Gy /GS-
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline float Pad(float a) { float q = a; return q; }
