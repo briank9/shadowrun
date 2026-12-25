@@ -1,5 +1,4 @@
-// STATUS: 71.8% foot placement IK, first half. SP1, not RTM. Left (28 of 722 rows): entry of the miss branch, register copy of the offset there, frame 0xd4 instead of 0xe4 (slot order).
-// Foot placement IK. Query the ankle and toe, blend contact height and clamp the goal.
+// STATUS: PARTIAL 3 of 722 rows left (was 64), 3126 of 3125 bytes, all stack slots right (43.8% by address only because one byte shifts the rest); left: the miss branch keeps the offset as a double here, as a float copy in the original
 // DOES: [Animation] Places a character foot on the ground: casts a ray at ankle and toe, blends the contact height and stores the target position and slope.
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -13,6 +12,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3); }
     __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
     __forceinline void addMul(hkReal r, const hkVector4& a) { v[0] += r * a.v[0]; v[1] += r * a.v[1]; v[2] += r * a.v[2]; v[3] += r * a.v[3]; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { v[0] = a.v[0] + r * b.v[0]; v[1] = a.v[1] + r * b.v[1]; v[2] = a.v[2] + r * b.v[2]; v[3] = a.v[3] + r * b.v[3]; }
     __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
     __forceinline hkReal dot(const hkVector4& a) const { return v[0] * a.v[0] + v[1] * a.v[1] + v[2] * a.v[2]; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
@@ -112,60 +112,69 @@ void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaP
     hkVector4 target;
     hkBool active = bool(input.enabled);
     hkReal actual, smooth;
-    if (active) {
-        hkVector4 toeMS, toeWS;
-        toeMS.setTransformedPos(foot,toe);
-        toeWS.setTransformedPos(input.world,toeMS);
-        if (!cast(input.raycast,sourceWS,toeWS,contact,surface)) active = false;
-    }
     hkReal& error = out.error;
     if (!active) {
         out.hit = false;
+        const double shift = offset;
         surface = previousNormal;
-        const hkReal shift = offset;
         target = source;
-        target.addMul4(offset,up);
-        actual = upWS.dot(sourceWS);
-        actual += shift;
-        actual -= originalHeight;
+        target.addMul4(shift,up);
+        actual = sourceWS.dot3(upWS) + shift - originalHeight;
         smooth = actual;
         error = 0.0f;
     } else {
-        out.hit = true;
-        actual = upWS.dot(contact);
-        error = actual - (input.world.translation.dot(upWS) + ground);
-        surface(3) = 0.0f;
-        contact.addMul(-actual,upWS);
-
-        hkReal gain = 1.0f - (originalHeight - footPlanted) / (footRaised - footPlanted);
-        if (gain < input.raised) gain = input.raised;
-        if (gain > input.planted) gain = input.planted;
-        if (weight == 0.0f) {
+        hkVector4 toeMS, toeWS;
+        toeMS.setTransformedPos(foot,toe);
+        toeWS.setTransformedPos(input.world,toeMS);
+        if (!cast(input.raycast,sourceWS,toeWS,contact,surface)) {
+            active = false;
+            out.hit = false;
+            const double shift = offset;
+            surface = previousNormal;
+            target = source;
+            target.addMul4(shift,up);
+            actual = sourceWS.dot3(upWS) + shift - originalHeight;
             smooth = actual;
-        } else {
-            hkReal speed = actual < previousHeight ? input.descending : input.ascending;
-            speed *= gain;
-            smooth = previousHeight + speed * (actual - previousHeight);
-        }
-        contact.addMul(smooth,upWS);
-        target.setTransformedPos(inverse,contact);
-        const hkReal upper = maxHeight;
-        target.addMul(originalHeight - ground,up);
-        hkReal h = target.dot(upMS);
-        if (h > upper) {
-            hkReal d = upper - h;
-            target.addMul(d,upMS);
-            error = d;
-        } else if (h < minHeight) {
-            hkReal d = minHeight - h;
-            target.addMul4(d,upMS);
-            error = d;
-        } else {
             error = 0.0f;
+        } else {
+            out.hit = true;
+            actual = upWS.dot(contact);
+            const hkVector4& origin = input.world.translation;
+            error = actual - (upWS.dot(origin) + ground);
+            surface(3) = 0.0f;
+            hkVector4 ground4; ground4.setAddMul4(contact, upWS, -actual);
+
+            hkReal gain = 1.0f - (originalHeight - footPlanted) / (footRaised - footPlanted);
+            if (gain < input.raised) gain = input.raised;
+            if (gain > input.planted) gain = input.planted;
+            if (weight == 0.0f) {
+                smooth = actual;
+            } else {
+                hkReal speed = actual < previousHeight ? input.descending : input.ascending;
+                speed *= gain;
+                smooth = previousHeight + speed * (actual - previousHeight);
+            }
+            contact.setAddMul4(ground4, upWS, smooth);
+            hkVector4 goalMS; goalMS.setTransformedPos(inverse,contact);
+            target = goalMS;
+            const hkReal upper = maxHeight;
+            target.addMul(originalHeight - ground,up);
+            hkReal h = target.dot(upMS);
+            if (h > upper) {
+                hkReal d = upper - h;
+                target.addMul(d,upMS);
+                error = d;
+            } else if (h < minHeight) {
+                hkReal d = minHeight - h;
+                target.addMul4(d,upMS);
+                error = d;
+            } else {
+                error = 0.0f;
+            }
+            hkVector4 delta;
+            delta.setSub4(target,source);
+            offset = delta.dot(upMS);
         }
-        hkVector4 delta;
-        delta.setSub4(target,source);
-        offset = delta.dot(upMS);
     }
     enabled = active;
     previousNormal = normal;

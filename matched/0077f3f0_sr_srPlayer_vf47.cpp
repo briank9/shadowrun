@@ -1,26 +1,12 @@
-// STATUS: 92.8%, 81 wrong rows, nearly all stack slots (7 without them; the older version had 90.1% and 109). Left: order of the spill slots (self is counted higher than a, b and state)
+// STATUS: PARTIAL 28 of 428 rows left (was 81), 1491 of 1493 bytes, every stack slot right (about 22% by address because of the 2 bytes); left: register order (eax/ecx/edx) at the start, at the Query call and at two calls
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: more knobs: the first field pair of Resolve is copied to an 8 byte aligned local (gives the hole in the frame), and Query is called through an explicit vtable pointer read (load before the zero stores).
-// NOTE: the volatile accesses to self are a no-code knob: they keep this in its stack slot (the original spills it by itself); not from the original.
+// NOTE: left of the no-code knobs: self is stored once and read once (before TestFlag) through a volatile access; not from the original, which spills this by itself.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile struct __declspec(align(8)) HandleEntry3 { Obj* obj; unsigned tag; } e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
 
-__forceinline Obj* ResolveR(const unsigned& h) { return Resolve(&g_HandleTable[h & 0xffff], h); }
-__forceinline Obj* ResolveM(volatile unsigned* h) { return Resolve(&g_HandleTable[*h & 0xffff], *h); }
 __forceinline Obj* ResolveH(HandleEntry* p, unsigned h) {
   HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag;
   volatile struct __declspec(align(8)) HandleEntry3 { Obj* obj; unsigned tag; } e; e.obj = o; unsigned hh = h; e.tag = t;
@@ -136,7 +122,6 @@ struct srPlayer {
   virtual void v64();
   virtual void v65();
   virtual Obj* Query(const Vec3& pos, int& a, int& b, bool& alt);
-  __forceinline Obj* Ask(const Vec3& pos, int& a, int& b, bool& alt) { a = 0; b = 0; alt = false; return Query(pos, a, b, alt); }
   char pad4[0x10 - 4];
   unsigned id;
   char pad14[0x11c - 0x14];
@@ -151,7 +136,7 @@ struct srPlayer {
 // FUNCTION: 0077f3f0
 void srPlayer::vf47()
 {
-  srPlayer* self = this; *(srPlayer* volatile*)&self = self; Obj* actor = Resolve(&g_HandleTable[self->h & 0xffff], self->h);
+  srPlayer* self; *(srPlayer* volatile*)&self = this; Obj* actor = ResolveH(&g_HandleTable[h & 0xffff], h);
   if (!actor) return;
   __declspec(align(16)) State* found = actor->state.Get();
   State* state = 0;
@@ -170,18 +155,18 @@ void srPlayer::vf47()
   pos.y = transform.pos.y;
   pos.z = transform.pos.z;
   Director* director = g_director;
-  bool flagged = false; bool typeTwo = false; bool special = false;
+  bool typeTwo = false; bool flagged = false; bool special = false;
   if (director->IsActive()) {
      Target* t = director->GetHandle(0)->Get();
     if (!t) return;
     if (director->CheckPlayer(&self->id)) special = true;
     if (director->tree->IsAncestorOf(g_nodeA)) {
-      Id& playerRel = ((srPlayer* volatile&)self)->rel;
+      Id& playerRel = self->rel;
       if (t->rel.IsTypeTwo(playerRel)) typeTwo = true;
       else if (t->rel.TestFlag(playerRel)) flagged = true;
     } else if (director->tree->IsAncestorOf(g_nodeB)) {
       if (t->HasValidHandle()) {
-        if (((srPlayer* volatile&)self)->rel.IsTypeTwo(Id(director->GetId()))) typeTwo = true;
+        if (self->rel.IsTypeTwo(Id(director->GetId()))) typeTwo = true;
         else if (((srPlayer* volatile&)self)->rel.TestFlag(Id(director->GetId()))) flagged = true;
       } else {
         typeTwo = true;
