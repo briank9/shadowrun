@@ -135,7 +135,7 @@ bool Biped::TryCreateProjectileChange(int a, Target* t) {
   if (Flag3()) return false;
   if (IsBusy(a)) return false;
   if (IsValueBelowThreshold(a)) return false;
-  if (f984 > 0.05) return false;
+  if (f984 > (double)0.05f) return false;
   if (t->tree->IsAncestorOf(g_node_d38)) {
     if (t->c80.CheckEntryFlag(&c80)) return false;
     Resolved* r = Handle450(t->h450).ResolvePtr();

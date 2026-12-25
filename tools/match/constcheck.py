@@ -21,15 +21,20 @@ Usage:
         -> matched/scratch/constcheck_report.tsv  (file, addr, offset, kind, symbol, ours, original)
            batch mode compiles up to --per files per cl call (sink.compile_many) in --jobs parallel VM calls,
            grouped by // FLAGS; RTM files are compiled one by one.
+  python3 -I tools/match/constcheck.py --partial matched/<file>.cpp [...]
+        -> also checks functions that are not a byte match yet: our instructions are lined up with the original's
+           (registers and stack slots ignored) and the literals of the lines that pair up are compared. A line with
+           "order?" has its value somewhere else among the differences: probably only the operand order, not the value.
 """
-import argparse, os, re, shutil, struct, sys, uuid
+import argparse, difflib, os, re, shutil, struct, sys, uuid
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from check import parse, wants_rtm, compile_rtm, DEFAULT_FLAGS, EXE   # noqa: E402
-from compare import load_funcs                                         # noqa: E402
+from compare import load_funcs, find_orig                              # noqa: E402
+from info import disasm_exe, disasm_obj                                # noqa: E402
 from pecoff import PE, COFF                                            # noqa: E402
 from sink import score_obj, compile_many                               # noqa: E402
 import cl2005                                                          # noqa: E402
@@ -171,7 +176,49 @@ def check_function(coff, syms, pe, va, fsym, exe_bytes):
     return out
 
 
-def check_obj(src, obj, pe, table):
+def _rows(txt, obj):
+    """objdump text -> [(key for lining up, [relocation offsets] or [addresses inside the image])]"""
+    rows = []
+    for l in txt.splitlines():
+        m = re.match(r'\s*([0-9a-f]+):\s*(.*)', l)
+        if not m: continue
+        if m.group(2).startswith('IMAGE_REL'):
+            if rows: rows[-1][1].append(int(m.group(1), 16))
+            continue
+        t = re.sub(r'\s+', ' ', m.group(2).split(' <')[0]).strip()
+        if t: rows.append([t, []])
+    out = []
+    for t, rel in rows:
+        t = re.sub(r'^(j[a-z]+|call|loop[a-z]*) .*', r'\1', t)
+        if not obj: rel = [int(h, 16) for h in re.findall(r'0x([0-9a-f]+)', t) if 0x400000 <= int(h, 16) < 0x2000000]
+        t = re.sub(r'\[[^\]]*\b(esp|ebp)\b[^\]]*\]', '[S]', t)
+        if rel: t = re.sub(r'0x[0-9a-f]+', 'A', t)
+        t = re.sub(r'\bxmm\d\b', 'X', re.sub(r'\be?[abcd][xlh]\b|\be?(si|di|bp)\b', 'R', t))
+        out.append((t, rel))
+    return out
+
+
+def check_partial(coff, syms, pe, obj, va, fsym, size):
+    """check_function for a function that is not a byte match: the original's addresses come from the lined-up rows"""
+    ours, orig = _rows(disasm_obj(obj, fsym), True), _rows(disasm_exe(va, size), False)
+    fbytes, _ = coff.func_bytes(fsym)
+    start = coff.symbols[fsym][1]
+    fake = bytearray(b'\xff' * len(fbytes))          # 0xffffffff = no partner: dropped below
+    sm = difflib.SequenceMatcher(None, [k for k, _ in ours], [k for k, _ in orig], autojunk=False)
+    for i, j, n in sm.get_matching_blocks():
+        for k in range(n):
+            a, b = ours[i + k][1], orig[j + k][1]
+            if ours[i + k][0].startswith(('j', 'call')) or len(a) != len(b): continue
+            for off, addr in zip(a, b): struct.pack_into('<I', fake, off - start, addr)
+    rows = []
+    for off, kind, oname, o, e in check_function(coff, syms, pe, va, fsym, bytes(fake)):
+        if kind in ('float', 'double', 'xmm', 'string', 'wstring') and 'not in the exe' not in e:
+            rows.append((off, kind, oname, o, e))
+    have = {o for _, _, _, o, _ in rows}
+    return [(off, kind, oname, o, e + ('  order?' if e.rsplit(' @', 1)[0] in have else '')) for off, kind, oname, o, e in rows]
+
+
+def check_obj(src, obj, pe, table, partial=False):
     """-> (rows, notes): rows = [(va, offset, kind, symbol, ours, original)], notes = functions not checked"""
     funcs, _ = parse(src)
     coff = COFF(obj)
@@ -181,6 +228,9 @@ def check_obj(src, obj, pe, table):
         want = dict(funcs).get(va)
         if want and want in coff.symbols:
             fsym = want
+        if partial and sc != 100.0 and fsym:
+            for r in check_partial(coff, syms, pe, obj, va, fsym, max(elen, find_orig(table, f'{va:08x}')[1])): rows.append((va, *r))
+            notes.append(f'{va:08x} not a byte match now ({sc:.1f}%): only lined-up rows checked'); continue
         if sc != 100.0 or not fsym:
             notes.append(f'{va:08x} not a byte match now ({sc:.1f}%): not checked'); continue
         eb, _ = pe.func_bytes(va, olen)
@@ -285,6 +335,7 @@ def main():
     ap.add_argument('--per', type=int, default=30, help='files per cl call in --all (max 30)')
     ap.add_argument('--jobs', type=int, default=2, help='parallel cl calls in --all (the VM is shared)')
     ap.add_argument('--limit', type=int, help='--all: only the first N files (testing)')
+    ap.add_argument('--partial', action='store_true', help='also check functions that are not a byte match yet')
     a = ap.parse_args()
     if a.all:
         return run_all(min(a.per, 30), max(a.jobs, 1), a.limit)
@@ -297,7 +348,7 @@ def main():
             made = compile_one(src, os.path.join(d, 'out.obj'))
             if not made:
                 print(f'{src}: COMPILE FAILED'); bad += 1; continue
-            rows, notes = check_obj(src, made, pe, table)
+            rows, notes = check_obj(src, made, pe, table, a.partial)
         finally:
             shutil.rmtree(d, ignore_errors=True)
         for n in notes: print(f'{src}: {n}')

@@ -4556,7 +4556,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - For any SSE vector or matrix leftover read "HOW CL ORDERS THE OPERANDS" FIRST: it moved three functions that had resisted hundreds of forms. Name the components (`const float& vx = v.x`) in all rows or only some, then choose per term between a by-value getter and the plain member, and put the formula in an inline helper that takes `const Vec3& p`.
 - Check the argument counts of virtual calls: arguments pushed early may belong to the next call (00805170).
 - An inline getter uses one scratch register turn and can replace `J_` / `Tn`.
-- constcheck skips files below 100%: compare their constants by hand (00805170 had three wrong ones at 97%).
+- Wrong constants in files below 100% (00805170 had three at 97%): `python3 -I tools/match/constcheck.py --partial matched/<file>.cpp` lines our instructions up with the original and compares the literals. Run it BEFORE you work on registers or operand order; "order?" means that only the order differs.
 - Rank variants by differing instructions, frame size and length: the base for the 99.1% of 006c6b60 had a lower byte score than the installed file.
 - Stack slots: scalars go below aggregates. In 006c8420 place, type and name of the locals had no effect (1,150 forms, do not repeat).
 
