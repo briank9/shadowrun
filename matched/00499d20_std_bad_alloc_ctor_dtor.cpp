@@ -1,8 +1,7 @@
-// STATUS: 98.8% improved from 59.1%: &chunks[j] + J_(c->flags + 1), volatile item read, J_(MakeReadCommand), Insert with named head->next + key locals; left: rem imul scheduled after the chunks load (4 insns, inert to ~400 source/join variants)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Data] Submits a read of a mapped file: queues a read for every 320 KiB chunk of the range that is not loaded yet, starts it or raises its priority, and completes the request at once when everything is already loaded.
 // NAME: MappedFile::SubmitRead
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
 
 struct _CRITICAL_SECTION { int d[6]; };
@@ -20,7 +19,7 @@ struct ScopedLock {
 };
 
 struct WordCell {
-  unsigned value;
+  volatile unsigned value;
   unsigned AddMask(int n);           // 004bcb60
 };
 
@@ -80,9 +79,10 @@ struct Waiter {
 };
 
 struct Chunk {
-  unsigned flags;
-  ReadCommand* item;                        // +0x04
+  volatile unsigned flags;
+  ReadCommand* volatile item;                        // +0x04
   int pad[8];
+  unsigned AddRef() { unsigned n = flags + 1; flags = n; return n & 0x3fff; }
 };
 
 struct Request {
@@ -101,7 +101,7 @@ struct MappedFile {
   int pad_14[5];
   Waiter* waiter;         // +0x28
   _CRITICAL_SECTION cs;   // +0x2c
-  Chunk* At(int i) { return J_(&chunks[i]); }
+  Chunk* At(int i) { return &chunks[i]; }
   void SubmitRead(Request* req);
 };
 
@@ -109,37 +109,39 @@ struct MappedFile {
 void MappedFile::SubmitRead(Request* req)
 {
   unsigned i0 = req->addr / 0x50000;
-  unsigned i1 = (req->addr + req->size - 1) / 0x50000;
+  unsigned end = req->addr + req->size - 1;
+  unsigned i1 = end / 0x50000;
   ScopedLock lock(&cs);
   // Each 320 KiB chunk stores the mapped base address in the upper 16 bits.
   unsigned rem = req->addr - i0 * 0x50000;
-  Chunk* first = At(i0);
+  Chunk* first = &chunks[i0];
   req->mappedAddr = (first->flags & 0xffff0000) + rem;
   Chunk* pending = 0;
   Chunk* previous = 0;
   for (unsigned j = i0; j <= i1; j++) {
     Chunk* c = &chunks[j];
-    c->flags = J_(c->flags + 1);
-    switch (*(volatile unsigned*)&c->flags & 0xc000) {
+    c->AddRef();
+    switch (c->flags & 0xc000) {
     case 0:
-      *(volatile unsigned*)&c->flags = J_((*(volatile unsigned*)&c->flags & 0xffff7fff) | 0x4000);
+      { unsigned f = c->flags; f = (f & 0xffff7fff) | 0x4000; c->flags = f; }
       // Fall through to queue the read.
     case 0x4000:
     case 0x8000:
       previous = pending;
       pending = c;
-      if (!*(ReadCommand* volatile*)&c->item)
-        c->item = J_(MakeReadCommand(this, j, req->priority));
+      if (!c->item)
+        c->item = MakeReadCommand(this, j, req->priority);
     }
   }
   // Link this request to the last pending read, or complete it immediately.
   req->previous = previous;
   if (pending) {
-    pending->item->AddRequest(req);
+    RequestList& list = pending->item->requests;
+    list.Insert(req);
     ++req->refs;
     for (unsigned i = i0; i <= i1; i++) {
       Chunk* c = At(i);
-      while ((*(volatile unsigned*)&c->flags & 0xc000) != 0xc000) {
+      while ((c->flags & 0xc000) != 0xc000) {
         ReadCommand* it = c->item;
         it->cell.AddMask(1);
         unsigned v = it->cell.value;
@@ -147,7 +149,7 @@ void MappedFile::SubmitRead(Request* req)
         unsigned cmp;
         do {
           cmp = v & 0xfff8ffff;
-          v = InterlockedCompareExchange((long volatile*)&it->cell.value, (v & 0xfff9ffff) | 0x10000, cmp);
+          v = InterlockedCompareExchange((volatile long*)&it->cell.value, (v & 0xfff9ffff) | 0x10000, cmp);
           if (v == cmp) {
             LeaveCriticalSection(&cs);
             WaitTime t;
