@@ -4608,6 +4608,16 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - When several call paths should merge, or `this` and an argument sit in each other's registers: let the inline helper take its arguments by value and read ALL fields of the argument list through getters (`HasRef()`, `Id()`, `Ref()`) together. One getter at a time showed nothing.
 
+## LESSONS: SMALL SYMPTOMS AND THEIR CAUSES (Dec 25, five of sixteen matched)
+
+- A value is read again from the stack: no volatile needed. `int r = n; if (...) r = k + n; return r;` in an inline member did it and fixed all other slots too (006b2ba0).
+- A load before a double compare instead of a memory operand: a small class with a copy constructor, passed by value to `operator>`.
+- `mov ecx,[m]; cmp eax,ecx` instead of `cmp eax,[m]`: the two fields were copied as one small struct.
+- Two registers swapped through the whole function: the cause can be far away. In 00815ad0 it was how the scaling at the end of the loop was written.
+- Which slot is missing: list the stack offsets in the order of their first use and compare them with the original; a temporary probe array shows where the missing item sits (remove it afterwards).
+- Take old volatile fields, barriers and pins out TOGETHER and rebuild; one at a time looks worse.
+- Unused locals at the top (0 to 516) never helped in 00565c60, 0054bab0, 006df570, 006c30e0, 007bb910, 007bb1e0, 0059b960, 00765180, 007c6250: the number of symbols alone is not the cause there.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
