@@ -4670,6 +4670,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Two slots look swapped and nothing turns them round: check whether the two objects have other sizes that add up to the same total (28 + 12 instead of 12 + 28). Take a spilled offset as a MEMBER of a larger temporary.
 - 006c8420: the spilled floats were at +0x10 of an unaligned 28-byte temporary ray that is copied into the 16-byte aligned one (`Ray r(RaySegment(*pos, point));`), and the ray test returns a 12-byte Vec3 (as in the matched 006e9f10).
 
+## LESSONS: LOOP COUNTS AND LOOP PADDING (Dec 25)
+
+- A loop count is read a second time just before the loop: the condition reads the field directly (`i < h->numPrims`), without a local (00b0e9e0).
+- RTM compiler: a loop stays unaligned when an x87 value is live across it, when it contains a call or an inner loop, or when more than 7 to 8 bytes of padding are needed.
+- A difference between `[8*eax + A]` and `[8*eax]` in a row list is not real, only an address the list could not name.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.

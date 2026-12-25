@@ -1,4 +1,4 @@
-// STATUS: 74.6% by bytes, but only 12 wrong rows (the older version had 89.0% and 15); left: scaleX must load before the sum; the sum is sign-extended once
+// STATUS: 92.3% by bytes, right size, 10 wrong rows, all in the bounds block at the end (the older version had 74.6% and 12); left: scaleX has to load before the sum, and left + shift is added untruncated and sign-extended once
 // FLAGS: /O1 /Oy- /Gy
 // FUNCTION: 00bb2518
 #include <string.h>
@@ -10,13 +10,14 @@ struct Face {
     char table[0x2ac - 0x130];
     unsigned flags;
 };
+struct Matrix { int a, b, c, d; };
 struct Font {
     Face* face;
     char pad4[8];
     unsigned flags;
     float skew, boldX, boldY;
     int valid;
-    int scaleX, m1, m2, scaleY;
+    Matrix m;
     char pad30[0x14];
     Byte* data;
     unsigned capacity;
@@ -30,17 +31,7 @@ Word __stdcall Table_GetEntryClamped(void*, unsigned);
 void __stdcall Free(void*);
 Byte* __stdcall Alloc(unsigned);
 
-static __forceinline void MulI(const int* m, int x, int y, int& ox, int& oy) { ox = x * m[0]; oy = y * m[3]; }
-static __forceinline void MulS(const int* m, short x, short y, int& ox, int& oy) { ox = x * m[0]; oy = y * m[3]; }
-static __forceinline int F16(int v) { return v >> 16; }
-static __forceinline int C16(int v) { return (v + 0xffff) >> 16; }
-static __forceinline int FMul(int v, int s) { return (v * s) >> 16; }
-static __forceinline int CMul(int v, int s) { return (v * s + 0xffff) >> 16; }
-struct Box { short x, y, w, h; };
-struct BoxI { int x, y, w, h; };
-static __forceinline void Mul(const int* m, int x, int y, int& ox, int& oy) { ox = x * m[0]; oy = y * m[3]; }
-#define Read(p) (((p)[0] <\
-< 8) | (p)[1])
+#define Read(p) (((p)[0] << 8) | (p)[1])
 
 static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned code) {
     if (!font || !font->face || !code) return 0x80000006;
@@ -71,10 +62,10 @@ static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned c
         bool b_ = font->code && bytes; if (b_) {
             const Byte* data = font->data;
             int shift = 0;
-            Word left = Read(data + 2);
-            Word bottom = Read(data + 4);
-            Word right = Read(data + 6);
-            Word top = Read(data + 8);
+            short left = Read(data + 2);
+            short bottom = Read(data + 4);
+            short right = Read(data + 6);
+            short top = Read(data + 8);
             if (!(font->face->flags & 2))
                 shift = (Word)(Table_GetEntryClamped(font->face->table, glyph) - left);
             if (font->flags & 1) {
@@ -85,7 +76,19 @@ static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned c
                 right += (Word)(int)ceil(font->boldX * 2.0);
                 top += (Word)(int)ceil(font->boldY * 2.0);
             }
-int x0, y0, x1, y1; Word x = left + shift; MulI(&font->scaleX, x, ((short)(0 - top)), x0, y0); int h = (short)(-(short)bottom - (short)-top); MulI(&font->scaleX, x + (short)(shift - x + right), ((short)(0 - top)) + h, x1, y1); x0 >>= 16; y0 >>= 16; x1 = (x1 + 0xffff) >> 16; y1 = (y1 + 0xffff) >> 16; font->x = x0; font->y = y0; font->width = x1 - x0; font->height = y1 - y0;
+            unsigned x = left + shift;
+            int y = -top;
+            int h = top - bottom;
+            int w = right + shift - x;
+            const Matrix& m = font->m;
+            int x0 = (short)x * m.a;
+            int y0 = y * m.d;
+            int x1 = ((short)x + (short)w) * m.a;
+            int y1 = (y + (short)h) * m.d;
+            x0 >>= 16; y0 >>= 16;
+            x1 = (x1 + 0xffff) >> 16; y1 = (y1 + 0xffff) >> 16;
+            font->x = x0; font->y = y0;
+            font->width = x1 - x0; font->height = y1 - y0;
         } else {
             font->x = 0; font->y = 0; font->width = 0; font->height = 0;
             if (font->capacity > 0)
