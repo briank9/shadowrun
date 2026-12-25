@@ -4833,6 +4833,29 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Count wrong rows as well as the score: a draft that is 1 byte longer scores about 55% and can still be the best one (006851c0: 4 wrong rows, keep file in matched/scratch/hard_order).
 - No use, do not repeat: 00713150, 0059b960 and 00896190 (1,200 forms each), 007bb910 (5,000).
 
+## HOW CL ORDERS INDEPENDENT INSTRUCTIONS (Dec 25; read this when one instruction sits in the wrong place)
+Checked by simulation: the exact order in 4,028 of 4,028 regions (37,957 instructions, 55 matched files), tie-breaker included. It explains the order for a given source; which source gives the right links you still have to find.
+1. When: once, at the very end, after registers and stack slots are fixed. A region runs from a label or jump to the next one, at most 81 instructions; it goes on across calls.
+2. A must come before B when: B reads a register A writes; B overwrites a register (or flags) A reads or writes; both touch memory that may be the same (load/load never); both are pushes; one is a call. `add r,imm` and `lea` next to `[r+disp]` is a soft limit: they may pass each other, the offset is corrected.
+3. Priority P = H + S + 32 if the instruction READS memory (loads, `fld [m]`, `add r,[m]`; not lea, not push r).
+   H = longest chain from it to the end of the region: 1 per step, plus the result latency on real register links (mov, lea, add 1; imul about 10; x87 3 to 5; 0 for memory, overwrite and push order links).
+   S = number of ALL later instructions in the region that must wait for it (not only the next one).
+   What the jump at the end of the region needs (the cmp or test) gets a huge bonus: it goes out as soon as its own inputs are ready, so other instructions can end up between it and the jump.
+4. Each step takes the ready instruction with the highest P; equal P: the one that came first before scheduling (source order after inlining). Ready = its inputs are finished; if the best is still waiting for a latency, the next best one goes first. One integer instruction and one x87/SSE instruction per step.
+5. "May be the same memory": the same base symbol -> offsets are compared, so no link; different base symbols -> always linked. Types, const and field names do not count. A pointer used ONCE (inline this, parameter, single getter) is folded into its parent symbol; a pointer or reference used twice or more, or any named `T& r`, is a symbol of its own. Globals and locals whose address did not escape are known.
+6. So one instruction in the wrong place = its P is off by a small number. It is not a matter of the statement itself: S counts every later instruction linked to it, also far below and across calls, and a region limit of 81 can cut the chain.
+| symptom | change in the source |
+|---|---|
+| X too late | give X more followers: later stores through ANOTHER symbol (named pointer, inline member called on a sub-object, element of an array) instead of direct members; or fewer links on its rival |
+| X too early | the other way round: plain members, one object, copies through a local; or make the rival's group a multi-field one through one pointer |
+| load too early (above stores) | it is not linked to them: read it through another symbol than the stores (reference, getter used twice), or write the stores through a named reference |
+| load too late (below stores) | it is linked: same symbol for both, or a local that does not escape (callee body visible) |
+| push of a constant too early/late | pushes are one chain; compare P with the stores next to it: arrays of members (`Msg m[4]`), one 64-bit member instead of two ints, or one store more or less between them |
+| add r,imm too early | r is read by fewer instructions after it than in the original, or its user is a load (+32) |
+| fldcw, fld, cvtss2sd swapped | both read memory (+32): count chain and followers; a conversion temporary stored through another symbol changes S |
+| everything after some point shifted | count the instructions from the last label: over 81 the region is cut there |
+How to use it: mark the region (label or jump to the next one), count chain and followers for the wrong instruction and for the one it should pass, and change the links as in the table. The maintainers have a tool that prints these numbers (sch.py); ask for its output in the PR if you are stuck.
+
 ## HOW CL PLACES LOCALS ON THE STACK (Dec 25; read this before any slot search)
 Worked out from how the compiler itself behaves (SP1 and RTM are the same) and checked against 361 matched files: with cl's own reference counts the rule gives the exact slot order of 413 of 414 functions (99.8%; 1,621 of 1,622 neighbouring pairs). Declaration order, names and symbol numbers play no part.
 1. Count: every operand in the final instructions that names a local or a spilled value (load, store, `lea`, push; `add [x],r` counts 2). No weight for loops. The count is taken BEFORE equal code tails are merged and before scheduling, so it can be higher than what the listing shows.
