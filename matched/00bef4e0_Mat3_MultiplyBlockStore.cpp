@@ -1,5 +1,5 @@
 // STATUS: 97.5%, 6 wrong rows, no dummies (an older version with dummies had 98.4% and 4)
-// NOTE: the unused references (dh2_, dp0_) and the Pad() block make no code of their own; they only change x87 operand order.
+// NOTE: volatile on the offsets parameter only forces the reloads seen in the original; the natural form is still open.
 // DOES: [Physics] Fills one 3x3 part of the four blocks of a 6x6 matrix from pairs of constraint rows, weighted by the inverse masses of a body.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
