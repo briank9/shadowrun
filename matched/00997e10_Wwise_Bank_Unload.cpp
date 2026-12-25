@@ -1,5 +1,4 @@
-// STATUS: 97.0% (468/468B, only left: in the two error branches the result sits in edi and the bank id in esi, original the other way round)
-// NOTE: the bank id parameter is volatile because the original reads it from the stack again in every round of the search loop.
+// STATUS: MATCH
 // DOES: [Audio] Unloads a sound bank by id under the lock: removes it from the bank array, releases it and posts the follow-up event. Reports an error when the id is unknown or it is the initialization bank with other banks still loaded.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -64,7 +63,7 @@ struct Array_997e10 {
     Iter_997e10 Begin() { Iter_997e10 it; it.pItem = m_pItems; return it; }
     Iter_997e10 End() { Iter_997e10 it; it.pItem = m_pEnd; return it; }
     unsigned int Length() { return m_pEnd - m_pItems; }
-    Iter_997e10 FindEx(const volatile int& key) {
+    Iter_997e10 FindEx(const int& key) {
         Iter_997e10 it = Begin();
         Iter_997e10 itEnd = End();
         while (it != itEnd) { if (it.pItem->id == key) break; ++it; }
@@ -87,21 +86,58 @@ struct Lock_997e10 {
     void Unlock() { LeaveCriticalSection(&cs); }
 };
 
+struct BankCallback_997e10 {
+    unsigned int f0;
+    void (__cdecl* fn)(unsigned int, unsigned int, unsigned int, unsigned int);
+    unsigned int f8;
+    unsigned int fc;
+};
+struct PendingNode_997e10 {
+    PendingNode_997e10* pNext;
+    unsigned int val4;
+};
+struct PendingList_997e10 {
+    PendingNode_997e10* m_pFirst;
+    void RemoveAll();
+};
+
 struct BankMgr_997e10 {
     int pad0;
     Lock_997e10 lock;       // 0x4
-    char pad1c[0x104 - 0x1c];
+    char pad1c[0xa0 - 0x1c];
+    Lock_997e10 lockCb;     // 0xa0
+    PendingList_997e10 pending; // 0xb8
+    char padbc[0x104 - 0xbc];
     Array_997e10 list;      // 0x104
 
     const void* Lookup(int id);               // 0x996f20
-    void Callback(volatile int* pid, int sz);          // 0x997d20
-    int Unload(volatile int id, int p2, int p3, ExtraParams_997e10 extra);
+    void Callback(BankCallback_997e10* pEntry, unsigned int p2); // 0x997d20
+    int Unload(int id, int p2, int p3, ExtraParams_997e10 extra);
     __forceinline void ReportFailure(int id) { Event_PostWideString_997e10(id, -1, 0x1fc, Lookup(id)); }
-    __forceinline void ReportFailureCode(int code, int id) { Event_PostWideString_997e10(id, -1, code, Lookup(id)); }
 };
 
+// 00997d20: the original compiler saw this body; it knows that id is only read
+__declspec(noinline) void BankMgr_997e10::Callback(BankCallback_997e10* pEntry, unsigned int p2) {
+    if (pEntry->fn != 0) {
+        bool bCall = true;
+        lockCb.Lock();
+        for (PendingNode_997e10* p = pending.m_pFirst; p != 0; ) {
+            if (p->val4 == pEntry->f8) {
+                pEntry->f8 = 0;
+                bCall = false;
+                break;
+            }
+        }
+        pending.RemoveAll();
+        lockCb.Unlock();
+        if (bCall) {
+            pEntry->fn(pEntry->f0, p2, pEntry->fc, pEntry->f8);
+        }
+    }
+}
+
 // FUNCTION: 00997e10
-int BankMgr_997e10::Unload(volatile int id, int p2, int p3, ExtraParams_997e10 extra) {
+int BankMgr_997e10::Unload(int id, int p2, int p3, ExtraParams_997e10 extra) {
     int res = 1;
     lock.Lock();
     Iter_997e10 it = list.FindEx(id);
@@ -111,10 +147,8 @@ int BankMgr_997e10::Unload(volatile int id, int p2, int p3, ExtraParams_997e10 e
             lock.Unlock();
             res = 2;
             Log_PostMonitorWideMsg_997e10((const unsigned short*)L"Impossible to unload initialization bank while others banks are still loaded", g_f0d35c);
-            {
-int k = id; Event_PostWideString_997e10(k, -1, 0x1fc, Lookup(k));
-                Callback(&id, 4);
-            }
+            ReportFailure(id);
+            Callback((BankCallback_997e10*)&id, 4);
         } else {
             list.Erase(it);
             lock.Unlock();
@@ -136,10 +170,8 @@ int k = id; Event_PostWideString_997e10(k, -1, 0x1fc, Lookup(k));
         lock.Unlock();
         res = 2;
         Cmd_QueueAndSignal_997e10(0x1fc);
-        {
-int k = id; Event_PostWideString_997e10(k, -1, 0x1fc, Lookup(k));
-            Callback(&id, 4);
-        }
+        ReportFailure(id);
+        Callback((BankCallback_997e10*)&id, 4);
     }
     return res;
 }
