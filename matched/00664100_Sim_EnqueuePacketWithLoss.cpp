@@ -1,4 +1,4 @@
-// STATUS: 98.5% only the pop-time add differs: original adds now.lo from memory into edx then copies to ebx (ours mov ebx,[now]; add ebx,edx)
+// STATUS: MATCH
 // DOES: [Network] Simulates a bad connection: drops a packet at random or when the queue is full, otherwise queues it for delivery after a random delay.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -32,7 +32,8 @@ extern LogObj* g_simLog4;
         GetCS()->Leave(); \
     }
 
-struct TimeStamp { unsigned lo, hi; TimeStamp() {} TimeStamp(unsigned ms) : lo(ms), hi(0) {} unsigned Ms() const { return lo; } };
+// milliseconds in 64 bits; sums are cut back to 32 bits
+struct TimeStamp { unsigned __int64 v; TimeStamp() {} TimeStamp(unsigned __int64 ms) : v(ms) {} };
 TimeStamp __cdecl w_timeGetTime(void);
 
 struct Packet {
@@ -86,11 +87,8 @@ void SimQueue::Enqueue(Packet* p)
         bytesF = 0.0f;
         start = w_timeGetTime();
     }
-    int mn = minDelay;
-    int delay = rand() % (maxDelay - mn + 1) + mn;
-    TimeStamp t;
-    t.lo = delay + *(volatile int*)&now.lo;
-    t.hi = 0;
+    unsigned delay = rand() % (maxDelay - minDelay + 1) + minDelay;
+    TimeStamp t((now.v + delay) & 0xffffffff);
     SIMLOG(l, g_simLog4, 0)
     if (l->level >= l->cfg->level)
         Log_FormatMessage(l, "packet #%d placed in simulation %s queue with pop time %u", p->Id(), receive == 0 ? "send" : "receive", t);

@@ -4565,6 +4565,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - One wrong register or slot at the start costs most of the byte score. Rank versions by wrong rows and install the one with clearly fewer wrong rows, even if its byte score is lower; write both numbers in the STATUS line (00560770: 12 instead of 35 rows, 46.7 instead of 59.3%).
 - `operator-` with const reference operands can fix a vector block and the frame size at once (00865100).
 
+## LESSONS: TIME STAMPS ARE ONE 64-BIT VALUE (Dec 25, 00664100, 98.5 to 100%)
+
+- The network time stamp (w_timeGetTime, 0x6325a0) is one `unsigned __int64`, not a `{lo, hi}` pair. A sum is cut back to 32 bits: `TimeStamp t((now.v + delay) & 0xffffffff)` with an unsigned delay. That gives `add edx,edi; add edx,[now]; mov ebx,edx` and a zero high half, which no 32-bit form gave in 1,900 tries.
+- Look for dead stores or loads of a high half (value+4) in other network functions: they point to the same class.
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.
