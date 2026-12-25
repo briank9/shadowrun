@@ -1,4 +1,5 @@
-// STATUS: 96.1% J_ helpers gone (each getter such as GetRoster() or Name() uses one scratch register turn); left: lea of &msg->address should come before the first branch, and &msg->slots / &msg->field11c should both be loaded into eax (6 instructions). FILLER: 2 volatile reads (list, u.old) that keep the stack slots.
+// STATUS: MATCH
+// FILLER: two volatile reads (u.old and list) that keep the two pointers in their stack slots; every plain form gives 21 wrong rows.
 // DOES: [Network] Handles a request to join a game session: checks that the player is allowed and there is room (32 at most), gives them a free slot number, and sends back an accept or refuse reply.
 // NAME: DyconetConnection::HandleJoinRequest (own name)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -139,13 +140,15 @@ struct DyconetConnection {
 // FUNCTION: 0064a9e0
 void DyconetConnection::HandleJoinRequest(JoinMsg* msg)
 {
+    Address* addr = &msg->address;
     Index index;
     User* user = &msg->user;
     int status;
     OldRes u;
     bool enabled = active;
     if (enabled) {
-        Address* addr = &msg->address;
+        int* slots = &msg->slots;
+        int* kind = &msg->field11c;
         if (CanJoin()) {
             Roster* list = repl->roster;
             if (list->HasAddress(addr)) {
@@ -166,7 +169,7 @@ void DyconetConnection::HandleJoinRequest(JoinMsg* msg)
                             if (next.value == 0x80000000) ++next;
                         }
                         index.CopyFrom(next);
-                        repl->AddTransactionLogged(CreateNetworkAddress(user, &msg->slots, &msg->field11c, addr, &index));
+                        repl->AddTransactionLogged(CreateNetworkAddress(user, slots, kind, addr, &index));
                         status = 0;
                     }
                 } else {

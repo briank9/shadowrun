@@ -4687,6 +4687,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Two callee-saved registers swapped through the whole function, and the file has its own MapNode, ListNode or Vec struct: use the real `std::map`, `std::list` or `std::vector` of VS2005 with the game's allocator, as in a matched sibling (`std::map<Client*, unsigned, less, GameAlloc>`, see 004d79e0).
 - Declare the iterator first, then assign it. Put a bit test into an inline `HasBit(v, b)`.
 
+## LESSONS: NAMED POINTERS TO MEMBERS (Dec 25, 0064a9e0 matched)
+
+- Several `lea eax; push eax` in a row where ours rotates eax, ecx and edx: name the pointers at the top of the block before (`int* slots = &msg->slots; int* kind = &msg->field11c;`) and use them in the call. A pointer carried across blocks is rebuilt into eax each time.
+- A lea comes too late, after the stores of a constructor: declare the pointer before the object (`Address* addr = ...;` before `Index index;`).
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
