@@ -1,0 +1,1 @@
+00c19c40	97.8	0	864	/O2 /Gy	improved from 26.8% (97.6% after the second pass); no fillers. Skip loop as an inline helper, both accumulator pointers set in one inline helper, scale read first in case 20; length, stack slots and jump targets exact; wrong rows 1518 to 128 of 1546 (406 to 96 masked). Left: x87 operand orders by variable id
