@@ -4835,6 +4835,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSON: A PUSH IN THE WRONG PLACE (Dec 25)
 - First function solved with the instruction order rule: 00404ca0 (95.7 -> 100%, one marked filler). A push came too late; four single messages became one array `m[4]` and each pair of ints one 64-bit time value, which gave the push the right priority.
+- 0067dd10 (96.3 -> 100%, no filler): `add eax,0x98` came two instructions too early. The message type is a plain `typedef unsigned char`, not a struct around one byte. A one-byte struct used for a type or flag is worth replacing first.
 
 ## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
 - collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).

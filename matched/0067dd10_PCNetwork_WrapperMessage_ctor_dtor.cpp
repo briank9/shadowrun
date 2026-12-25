@@ -1,15 +1,10 @@
-// STATUS: 96.3% registers, frame and calls equal; left: add eax,0x98 (address of the source block) is scheduled two instructions too early
+// STATUS: MATCH
 // DOES: [Network] Records traffic statistics for a packet and, if the connection is free and enough time has passed (or it is forced), sends it wrapped in a WrapperMessage.
 // NAME: Net_SendPacketThrottled (own name)
 // Sends a WrapperMessage built on the stack (ctor 0x67d130, inline dtor frees buf).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // 0x11e86d8
 
-// NOTE: Tn (x ? x : x) and BAR (compiler barrier in both arms) are no-code knobs for the register choice.
-template<class T> __forceinline T Tn(T x) { return x ? x : x; }
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-#define BAR(x) if(x){_ReadWriteBarrier();}else{_ReadWriteBarrier();}
 struct Stats { void Add(int id, int n); };   // 0x4f5940
 Stats* GetStats();                          // 0x4f3da0
 
@@ -17,9 +12,8 @@ struct Hd { int v; };
 struct Pad44 { int pad[0x44 / 4]; };
 struct Src : Pad44, Hd { };
 
-struct MsgType { unsigned char v; };
-__forceinline MsgType TypeOf(const unsigned char* d) { MsgType t; t.v = *d; return t; }
-
+typedef unsigned char MsgType;   // a plain byte: a struct around it moves the address add
+inline MsgType TypeOf(const unsigned char* d) { return *d; }
 namespace PCNetwork {
 struct WrapperMessage {
     char pad_4[0xac];
@@ -57,6 +51,7 @@ struct Owner {
     int statId;
     char pad_e0[0xb04 - 0xe0];
     Peer* peer;
+    int StatId() { return statId; }
     Peer* GetPeer() { return peer; }
 };
 
@@ -72,11 +67,12 @@ void Sender::SendPacket(Owner* o, Packet* p, bool force, int a4, int a5)
     unsigned sz = p->ComputeBitmapSize();
     st->Add(0x100, 1);
     st->Add(0x101, sz);
-    st->Add(Tn(o->statId), sz);
+    st->Add(o->StatId(), sz);
     unsigned char* d = p->Data();
-    st->Add(TypeOf(d).v + 0x12c, 1);
-    Peer* peer = o->GetPeer(); Channel* c = &peer->channel; BAR(peer)
-    if (!c->IsBusy()) {
+    st->Add(TypeOf(d) + 0x12c, 1);
+    Channel* c = &o->GetPeer()->channel;
+    bool busy = c->IsBusy();
+    if (!busy) {
         if (force || c->timer.Elapsed() > 0.5) {
             PCNetwork::WrapperMessage m(TypeOf(d), &g->src, d, sz);
             c->Send(&m); 
