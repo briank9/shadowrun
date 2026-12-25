@@ -1,0 +1,1 @@
+00c02460	17.8	0	56	/O2 /Gy	improved from 16.1%: cases ported from sister 00bf6bb0, frame 0xcc4 right, wrong rows 3266 -> 839 of 4891; left: x87 load order, second pair copy placement, cmp through returned pointer

@@ -1,0 +1,1 @@
+00c11850	21.5	0	30	/O2 /Gy	improved from 14.8%: cases ported from 00bf6bb0, loops and integration rewritten, frame 0xd64 right, wrong rows 3702 -> 1777 of 5738; left: case 15/16 block position, x87 load order

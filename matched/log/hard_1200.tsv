@@ -1,0 +1,1 @@
+00bfc200	14.1	0	2	/O2 /Gy	improved from 10.1%: same body as 00c11850 plus start check, frame 0xd64 right, wrong rows 3762 -> 1811 of 5733; left: case 15/16 block position, x87 load order
