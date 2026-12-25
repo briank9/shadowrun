@@ -4546,6 +4546,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Lazy log macro (`if (!g_x) g_x = Create(...)`): declare the log pointers as `static LogObj* volatile g_x`, the usual form in our matched log functions, not as `extern LogObj*`. With that and an inline `GetConduit()` in the loop condition, 0066a800 went from 60.3 to 100%; "the constant 1 is not in ebx" was only a symptom. Test both forms: the change alone does nothing in seven other open files and makes 0064b600, 0065c120 and 006654a0 worse, so there the reads are kept in registers or other tricks have to go first.
 - Test this first in every open file whose macros use do/while(0), above all when a constant or `this` sits in the wrong register.
 
+## LESSONS: LOCK AROUND A POP LOOP (Dec 25, 00490fe0, 86.5 to 100%)
+
+- When the inner loop looks rotated or has a `jmp` back to a single Enter call: take the lock before the loop and again at the end of its body, `Enter; while (Page* p = list.Take()) { Leave; ... Enter; }`, not at the top of a `for (;;)`. cl merges the two Enter calls into one.
+- The loop shape also decides whether the constant 0 goes into ebx.
+
 ## LESSONS: Havok, third round (Dec 25)
 
 - Two stack slots of equal weight are swapped: look for one variable used in two roles and split it, or put a `{ }` block around one local and everything after it (00ae7cf0).

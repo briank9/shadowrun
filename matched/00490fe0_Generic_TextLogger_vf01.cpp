@@ -1,4 +1,4 @@
-// STATUS: 86.5% inner pop loop rotated (Enter+size test duplicated at the bottom); unrotated forms (Next()/hkBool, scratch big_1994_tl_v6/v7) keep 0 in ebx or cache LeaveCriticalSection in ebp
+// STATUS: MATCH
 // DOES: [Core] Writer thread of the text log: waits for filled pages, writes them to the log file and switches to a new file when a page asks for it.
 // Generic::TextLogger::vf01 (0x490fe0): writer thread. Waits for the event, pops filled pages off the spooler list,
 // writes them to the log file, reopens the file when a page carries a new file name, then frees the page.
@@ -42,7 +42,7 @@ struct WS {
 };
 
 struct Page {
-  unsigned long used;
+  volatile long used;                            // writers reserve space with InterlockedCompareExchange
   long refs;
   WS name;
   char data[4];
@@ -53,6 +53,7 @@ struct PageList {
   int alnod;
   Node* head;
   unsigned size;
+  Page* Take() { if (size == 0) return 0; return PopFront(); }
   Page* PopFront() {
     Node* h = head;
     Node* n = h->next;
@@ -100,13 +101,10 @@ int TextLogger::Run() {
   while (!stop) {
     LeaveCriticalSection(&cs);
     WaitForSingleObject(event, 0xffffffff);
-    for (;;) {
-      EnterCriticalSection(&cs);
-      if (full.size == 0) break;
-      Page* p = full.PopFront();
-      if (!p) break;
+    EnterCriticalSection(&cs);
+    while (Page* p = full.Take()) {
       LeaveCriticalSection(&cs);
-      unsigned long len = *(volatile unsigned long*)&p->used;
+      unsigned long len = p->used;
       if (!noWrite) {
         unsigned long written;
         WriteFile(hFile, p->data, len, &written, 0);
@@ -124,9 +122,10 @@ int TextLogger::Run() {
         }
       }
       while (writers != 0) {}
-      p->name.~WS();
+      p->~Page();
       VirtualFree(p, 0x10000, 0x4000);
       VirtualFree(p, 0, 0x8000);
+      EnterCriticalSection(&cs);
     }
     SetEvent(doneEvent);
   }
