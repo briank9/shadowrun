@@ -4833,6 +4833,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Count wrong rows as well as the score: a draft that is 1 byte longer scores about 55% and can still be the best one (006851c0: 4 wrong rows, keep file in matched/scratch/hard_order).
 - No use, do not repeat: 00713150, 0059b960 and 00896190 (1,200 forms each), 007bb910 (5,000).
 
+## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
+- collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).
+- Restart from the matched helper of a sister (here 00b18550, with its own `in` object per case) instead of repairing an old draft. A named reference that is really used (`hkVector4& sepNormal`) replaced the last dummies.
+
 ## HOW CL ORDERS INDEPENDENT INSTRUCTIONS (Dec 25; read this when one instruction sits in the wrong place)
 Checked by simulation: the exact order in 4,028 of 4,028 regions (37,957 instructions, 55 matched files), tie-breaker included. It explains the order for a given source; which source gives the right links you still have to find.
 1. When: once, at the very end, after registers and stack slots are fixed. A region runs from a label or jump to the next one, at most 81 instructions; it goes on across calls.
