@@ -1,46 +1,48 @@
-// STATUS: 95.6% (62.6% -> 95.6%)
-// DOES: [AI] Returns a 4-bit sequence number: the default value, or the one stored for this slot when the state object is available; reads it under the lock.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: Not matched, registers only. J_ (x ? x : x) and _ReadWriteBarrier() make no code; they steer order and registers.
-// FUNCTION: 005f0700
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-struct Sequence {
-    unsigned value : 4;
-    unsigned other : 28;
+// DOES: [AI] Returns the four flag bits of the present path point, or the default flags when the path is not available; reads them under the path's lock.
+// NAME: gaia::AIMovement::GetPointFlags
+struct PointFlags {
+    unsigned a : 1;
+    unsigned b : 1;
+    unsigned c : 1;
+    unsigned d : 1;
+    PointFlags& operator=(const PointFlags& o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; }
 };
-extern Sequence initial;
-struct Record {
-    int reserved[8];
-    Sequence seq;
-};
-struct State {
-    char reserved[0xa4c];
-    Record* slots;
-    bool Available();
-    void Lock();
-    void Unlock();
-};
-struct Slot {
-    int type;
-    char reserved[0x4c];
-    int index;
-    char padding[0x20];
-    State* normal;
-    State* special;
-    Sequence* ReadSeqWithLock(Sequence*);
+extern const PointFlags g_defaultPointFlags;     // 0x1279e9c
+
+struct PathPoint {
+    int cell[8];
+    PointFlags flags;                            // +0x20
 };
 
-Sequence* Slot::ReadSeqWithLock(Sequence* result) {
-    Sequence value = initial;
-    int kind = type;
-    *result = value;
-    State* state = kind == 6 ? special : normal;
-    if (state->Available()) {
-        state->Lock();
-        int i = index; unsigned o = *(unsigned*)result; _ReadWriteBarrier(); int m = i * 9; if ((int)(i) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); unsigned q = *(unsigned*)J_((char*)state->slots + m * 4 + 0x20); *(unsigned*)result ^= (o ^ q) & 0xf;
-        state->Unlock();
+struct Path {
+    char pad_0[0xa4c];
+    PathPoint* points;                           // +0xa4c
+    bool TryEnterWithTls();                      // 0x5d4020
+    void Update();                               // 0x5d3b30
+    void Leave();                                // 0x5d40a0
+};
+
+struct Movement {
+    volatile int type;                           // volatile as in the other functions of this class (005f0760, 005f16e0)
+    char pad_4[0x4c];
+    int index;                                   // +0x50
+    char pad_54[0x20];
+    Path* normal;                                // +0x74
+    Path* special;                               // +0x78
+    PointFlags GetPointFlags();
+};
+
+// FUNCTION: 005f0700
+PointFlags Movement::GetPointFlags()
+{
+    PointFlags flags = g_defaultPointFlags;
+    Path* path = type == 6 ? special : normal;
+    if (path->TryEnterWithTls()) {
+        path->Update();
+        flags = path->points[index].flags;
+        path->Leave();
     }
-    return result;
+    return flags;
 }
