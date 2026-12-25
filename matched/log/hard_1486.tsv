@@ -1,0 +1,1 @@
+00b60530	98.0	0	152	SP1 /O2 /Gy	unchanged: 100 positions and forms of the three vertex references and index loads; the original loads the third index between the first sum and its store, ours before the sum or after the store; flags and RTM give the same code

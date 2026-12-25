@@ -1,0 +1,1 @@
+00a436f0	100.0	0	65	SP1 /O2 /Gy	MATCH: improved from 98.9%: the model pose reference of the bone is declared at the top of the block, before the parent index, and used by both branches; one marked filler reference

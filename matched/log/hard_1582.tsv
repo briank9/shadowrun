@@ -1,0 +1,1 @@
+00c1f4c0	100.0	0	76	SP1 /O2 /Gy	MATCH: improved from 99.4%: the table helper takes the step by reference and the ratio is a double local passed as float; no filler

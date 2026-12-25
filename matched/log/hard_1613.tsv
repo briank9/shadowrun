@@ -1,0 +1,1 @@
+00b8774a	90.2	0	125	SP1 /O1 /Oy- /Gy	unchanged: 4 wrong rows, the object is not kept in edi over the last call; every form with an object local gives that copy but takes esi away from the out parameter (68 rows)

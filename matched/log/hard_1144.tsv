@@ -1,0 +1,1 @@
+00b75b31	84.5	0	85	SP1 /O1 /Gy	unchanged: loop end jumps to its own exit instead of back to the shared je at the top; 26 flag runs give no gain; endless loop with break gives 8 instead of 9 rows but fewer bytes
