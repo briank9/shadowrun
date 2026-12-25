@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the text at offset 0x40; virtual function 4 of TnT::CUploadFileRequest.
 // TnT::CUploadFileRequest::vf04: small-string accessor for the third string member (+0x40, capacity +0x54).
 struct CUploadFileRequest {
   char pad_0[0x40];

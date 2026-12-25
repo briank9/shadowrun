@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores the given value at offset 0 of the object, enters the critical section at the given value and returns the object.
 extern "C" __declspec(dllimport) void __stdcall Imp_0198b27c(int);
 struct K {
     int v;

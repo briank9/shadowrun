@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDResurrection::UnregisterClass
+// DOES: [HUD] Takes back the registration of the class sr::HUDResurrection: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 009064e0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Exchanges 8 bytes between the object and the given record.
 // two std::swap-style member swaps through an inline reference template
 template<class T> inline void Sw(T& a, T& b) { T t = a; a = b; b = t; }
 struct Pr {

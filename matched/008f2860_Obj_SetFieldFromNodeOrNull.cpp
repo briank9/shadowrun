@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Stores a reference to an object at offset 0xc: the number at offset 4 of the given object, or zero when there is none; used by sr::humanPlayer::LoadCameraManager.
 struct Obj {
   char pad_0[0xc];
   int field_c;

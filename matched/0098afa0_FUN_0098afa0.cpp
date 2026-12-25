@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Adds 1 to the 32-bit value at offset 4 of the object and returns the new value.
 // FLAGS: /O1 /Gy
 // FUNCTION: 0098afa0
 struct S {

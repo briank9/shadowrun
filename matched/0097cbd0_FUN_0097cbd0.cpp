@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: field-by-field equality chain, order +4,+8,+0,+9,+10; returns 0 if equal)
+// DOES: [Network] Returns whether two records differ in one of their two values or three flags.
 // FUNCTION: 0097cbd0
 struct Rec {
     int f0;                                            // +0

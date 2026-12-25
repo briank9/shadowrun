@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Does nothing; an empty function; virtual function 4 of sr::StateOfTheWorldChange.
 namespace sr {
 struct StateOfTheWorldChange {
   void vf04();

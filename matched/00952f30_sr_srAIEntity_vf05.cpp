@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAIEntity::ReleaseCharacter
+// DOES: [AI] Lets go of the character and clears the value at offset 0x1d0; virtual function 5 of sr::srAIEntity.
 namespace gaia {
 struct AIEntity {
     void vf05();

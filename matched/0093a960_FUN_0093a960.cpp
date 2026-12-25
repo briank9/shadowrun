@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template listnext)
+// DOES: [Network] Copies the first 32-bit value of the object behind the pointer at offset 4 to offset 4 of the object and returns the object.
 struct Node;
 struct Node {
     Node* f_0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Adds a line to a text field of the HUD, with one colour for both values and the time -1.
 struct EvObj {
   void Events_InsertSortedEntry(int* a, int* b, int* c, double k, int e, double f);
   void Wrap_Forward009082d0(int* p1, int* p2, int p3, double d);

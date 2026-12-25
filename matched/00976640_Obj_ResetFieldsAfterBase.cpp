@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Sets the 126 bytes of a record of the achievements to zero.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct ObjResetBase {

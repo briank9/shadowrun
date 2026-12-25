@@ -1,4 +1,5 @@
 // STATUS: MATCH (combined guard returning 1 before shared return 0)
+// DOES: [Network] Returns whether uploading is on (offset 0xaf) and either the flag at offset 0xb5 is set, or virtual function 3 returns true and the flag at offset 0xb0 is clear; virtual function 13 of TnT::UploadManagerBase and 1 more class.
 
 struct LspUploadManager {
     virtual void s0();

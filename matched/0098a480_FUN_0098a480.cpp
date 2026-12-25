@@ -1,4 +1,6 @@
 // STATUS: MATCH (extern vtable symbol instead of literal vptr)
+// NAME: _com_error::_com_error
+// DOES: [Core] Creates a COM error from a number and an object with more information; counts one more user of that when asked to.
 extern char g_vt_f62dcc;
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Obj98a480 {

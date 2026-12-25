@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAggregateStaticPrimitive::UnregisterClass
+// DOES: [Rendering] Takes back the registration of the class sr::srAggregateStaticPrimitive: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008d6f80
 struct GlobalObj {
     virtual void Release(int flags);

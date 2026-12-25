@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Takes the record of a loaded DLL out of the linked list and frees its memory if asked to.
 // FLAGS: /O1 /hotpatch
 // FUNCTION: 0x00988fba
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* h);

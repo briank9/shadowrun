@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the address of the entry with the number at offset 0x364: from the array at offset 0x7fc while the state at offset 0xf98 is 2 or 3, else from the one at offset 0x35c.
 struct BufSel {
   char pad_0[0x35c];
   int* buf_35c;

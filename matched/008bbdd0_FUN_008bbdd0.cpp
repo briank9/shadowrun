@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Exchanges 12 bytes between the object and the given record.
 // Field swap of 3 dwords between this and the arg; the helper swaps this-field first.
 // FUNCTION: 008bbdd0
 struct Sw_8bbdd0 {

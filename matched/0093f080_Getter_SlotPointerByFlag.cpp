@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the address of the other weapon slot of a character: slot 1 when the present number is 0, else slot 0.
 struct SlotObj {
     char pad_0[0x833];
     char flag;   // +0x833

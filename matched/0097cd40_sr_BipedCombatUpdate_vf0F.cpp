@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedCombatUpdate::IsDue
+// DOES: [Network] Returns whether the update must be sent now; false while the flag at offset 0x27d is set; virtual function 15 of sr::BipedCombatUpdate.
 struct NetUpdate {
   unsigned char vf0F(int a, int b);
 };

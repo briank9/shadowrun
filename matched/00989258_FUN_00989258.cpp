@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Tells how to go on after an error while an array is destroyed: runs 0x989e24 for a C++ error, else returns 0.
 // FLAGS: /O1 /Gy
 #include <windows.h>
 #include <excpt.h>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Runs all functions of the list from 0x1050348 to 0x1050448, one after the other.
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
 typedef void (*CallbackFn)();
 extern CallbackFn g_callbackTable_1050348[];

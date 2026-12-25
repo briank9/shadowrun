@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Sets the place of a listener; the order goes into the queue of the sound thread.
 // FUNCTION: 0x0098b380
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

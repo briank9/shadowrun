@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Lets go of the objects of the cut scene: calls virtual function 15 (UnloadObjects); virtual function 19 of sr::srCinema.
 struct srCinema {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

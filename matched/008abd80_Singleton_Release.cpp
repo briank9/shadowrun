@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ReplyControlEntry::UnregisterClass
+// DOES: [Audio] Takes back the registration of the class sr::ReplyControlEntry: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008abd80
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 16-byte entries, first to last, to another place and returns the end of the copy; used by Record16Array_Assign.
 // FUNCTION: 008bb5b0
 struct QW {
     double d;

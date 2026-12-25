@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether two records differ in one of their two bytes.
 // FLAGS: /O2 /Gy /EHsc
 struct P2 { unsigned char c0, c1; int Eq(const P2* o); };
 // FUNCTION: 0097cc50

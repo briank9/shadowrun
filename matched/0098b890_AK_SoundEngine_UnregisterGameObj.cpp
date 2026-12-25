@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Takes back the registration of a sound object; the order goes into the queue of the sound thread. Returns an error for the number zero.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Queue {

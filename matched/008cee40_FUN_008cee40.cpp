@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Stops the effect at offset 0x3c0 at once.
 struct Sub {
     void Set(int v);
 };

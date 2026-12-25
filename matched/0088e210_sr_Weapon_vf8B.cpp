@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the entry of the table at offset 0x3d4 for the part with the given name, or zero when its number is lower than the one at offset 0x154; virtual function 139 of sr::Weapon.
 struct Weapon {
     char pad_0[0x154];
     int f154;

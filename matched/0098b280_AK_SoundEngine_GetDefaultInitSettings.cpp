@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Fills in the usual start settings of the sound library.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct AkInitSettings {

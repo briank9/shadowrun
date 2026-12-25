@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the bit 1 in the flags for the given object.
 void __stdcall Flags_SetBitForObject(int obj, int bit, int a, int b);
 
 // FUNCTION: 00982500

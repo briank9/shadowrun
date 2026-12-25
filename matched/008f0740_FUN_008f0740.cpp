@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores 1 divided by the given number at offset 0x2c.
 struct Fz {
     char pad_0[0x2c];
     float f2c;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether the target state of the animation is 13, 14 or 64; without a value at offset 0x64 the present state counts too.
 int Wrap_VCall74NullGuard();
 struct AnimState {
   char pad_0[0x64];

@@ -1,4 +1,5 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// DOES: [Audio] Takes the first free entry of a store, hangs it at the end of the list, counts it and returns the address of its value.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Q98e340 {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls function 4 of xlive.dll with the value at offset 0x6c and returns whether the result is not -1; false when the flag at offset 0xb1 is clear.
 // Returns false when the flag byte at +0xb1 is clear; otherwise returns Ordinal_4(+0x6c) != -1.
 int __stdcall Ordinal_4(int index);
 

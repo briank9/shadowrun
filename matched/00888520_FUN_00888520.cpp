@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Weapons] Returns the byte at offset 0xbdc of the object.
 struct S {
     char pad_0[0xbdc];
     char f_bdc;

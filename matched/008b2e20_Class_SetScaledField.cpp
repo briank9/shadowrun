@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the float at offset 0x2c of the object at offset 0x18 to its float at offset 0x3c times the given one; does nothing without that object.
 struct Scaled {
     char pad_0[0x2c];
     float f2c;

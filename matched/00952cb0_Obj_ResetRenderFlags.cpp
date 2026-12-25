@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 0x416 of the object to 1 and sets the values at offsets 0x418 and 0x44e of the object to zero; used by sr::Bot_SmartLink::Shutdown and sr::Bot_SmartLink::Update.
 struct Obj {
   char pad_0[0x416];
   char field_416;

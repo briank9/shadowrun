@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns whether the array at offset 0x2c has the given value.
 struct DwordArray {
   char pad_0[0x2c];
   int* data;

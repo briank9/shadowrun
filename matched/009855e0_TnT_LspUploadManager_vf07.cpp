@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Uploads one queued item to the server and lets go of the session after that; false when the flag at offset 0xb6 is set or there is no address; virtual function 7 of TnT::LspUploadManager.
 struct UploadManagerBase {
   char pad_0[0xb6];
   bool flag_b6;

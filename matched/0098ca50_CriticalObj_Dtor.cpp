@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys an object of 60 bytes of the sound library with its lock and hands its memory back if asked to, which does nothing in this version.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);

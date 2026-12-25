@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 7 of the given object; virtual function 1 of TnT::CUploadFileRequest.
 namespace TnT {
 struct Dispatch07 {
     virtual void f0();

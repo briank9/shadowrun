@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns whether the health of the object is above the limit at offset 0xa4 of the given settings; true when their flag at offset 0x8d is clear.
 float Prop_ReadFloat0x284();
 
 struct ThresholdObj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::FacialExpression::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class Adept::FacialExpression: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008c6770
 struct GlobalObj {
     virtual void Release(int flags);

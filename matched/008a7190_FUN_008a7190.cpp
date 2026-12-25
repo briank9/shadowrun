@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the number of 16-byte entries of a list.
 struct V4 { double a; double b; };
 struct Arr16 {
   int ResizeEntries16(unsigned n, V4 v);

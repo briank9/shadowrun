@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Stores the given values at offsets 0xf0 and 0xf4 of the object.
 struct Setter {
   char pad_0[0xf0];
   int i;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Asks for an animation state; looks up the target state first when there is no present one, without using it.
 int Wrap_VCall74NullGuard();
 namespace Anim {
 struct AnimStateEngine {

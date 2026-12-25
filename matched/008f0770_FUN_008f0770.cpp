@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given values at offsets 0x24 and 0x28 of the object.
 struct Class {
     char pad_0[0x24];
     float f24;

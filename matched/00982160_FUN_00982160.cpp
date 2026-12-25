@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the values at offsets 1, 2, 3, 4, 0 and 0x20 of the object to zero.
 // FUN_00982160 (20 bytes): zero five bytes at +0..+4 and a dword at +0x20
 struct S {
     unsigned char b0;

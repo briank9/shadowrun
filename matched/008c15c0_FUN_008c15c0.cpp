@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: thiscall Set(Src*, byte): if/else stores of f_b0 and the byte field)
+// DOES: [Animation] Stores a reference to an object at offset 0xb0, or none, and a flag at offset 0xac.
 struct Src { char pad_0[4]; int f4; };
 struct Obj {
     char pad_0[0xac];

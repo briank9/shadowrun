@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedResurrectionChange::~BipedResurrectionChange
+// DOES: [Network] Destroys the change "resurrection" of the match state and frees its list of numbers.
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Puts an order with the given values into the queue of the sound thread.
 // FUNCTION: 0x0098b4b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

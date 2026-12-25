@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the storage of a list, if any, and sets its three pointers at offsets 0x38, 0x3c and 0x40 to null.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

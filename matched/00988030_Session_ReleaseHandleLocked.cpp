@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Lets go of the session handle at offset 8 with function 63 of xlive.dll and clears the values, under the lock at 0x195aa80.
 #include <string.h>
 #pragma intrinsic(memset)
 extern "C" {

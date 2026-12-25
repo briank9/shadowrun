@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0098b350
 // STATUS: MATCH
+// DOES: [Audio] Sets which listeners hear a sound object; the order goes into the queue of the sound thread.
 
 struct Item {
     unsigned short pad0;

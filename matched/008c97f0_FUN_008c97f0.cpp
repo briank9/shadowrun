@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F11)
+// DOES: [Physics] Copies 28 bytes from the given record to the object and returns the object.
 // user operator= copying 7 field(s) member by member (float/double through x87 fld/fstp), returns *this.
 struct S {
     float f_0;

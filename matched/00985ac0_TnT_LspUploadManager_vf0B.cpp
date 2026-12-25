@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Switches uploading on; when virtual function 3 returns false also resets the event at offset 0x9c and sets the one at offset 0xa0; virtual function 11 of TnT::UploadManagerBase and 1 more class.
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* h);
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void*);
 

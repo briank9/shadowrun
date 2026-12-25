@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the dst end pointer)
+// DOES: [Containers] Copies a range of 16-byte entries, first to last, to another place and returns the end of the copy.
 struct DblIntElem {
     double d;
     int i;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets a switch of a sound object; the order goes into the queue of the sound thread.
 // AK::SoundEngine::SetSwitch
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

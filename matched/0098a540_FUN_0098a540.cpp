@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: _com_error::_com_error_0098a540
+// DOES: [Core] Copies a COM error and counts one more user of the object with more information.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Src540 { void* vt; void* f4; void* f8; };
 typedef void (__stdcall *FP540)(void*);

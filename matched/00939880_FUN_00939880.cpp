@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0093a430
+// NAME: sr::EntityAlignmentChange::EntityAlignmentChange_00939880
+// DOES: [Network] Creates an empty change "team of an object" of the match state and gives it the next number.
 // FUNCTION: 00939880
 extern int g_idCounter;
 inline void* operator new(unsigned int, void* p) { return p; }

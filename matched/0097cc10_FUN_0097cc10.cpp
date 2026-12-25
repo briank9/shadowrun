@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 11 bytes from the given record (offset 4) to the object (offset 4) and returns the object.
 // FUNCTION: 0097cc10 ??4T@@QAEAAU0@ABU0@@Z
 struct T {
     int a;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the address of the present weapon slot of a character, or null when its number is 4 or more.
 struct Slots {
     char pad_0[0x833];
     unsigned char index_833;

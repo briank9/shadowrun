@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the arrays (offset 0x38) of all 68-byte records of a range and clears their pointers.
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

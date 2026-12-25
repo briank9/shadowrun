@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether one of the given bits is set in the value at offset 0x48.
 // FUNCTION: 008f94b0
 struct S {
     char pad_0[0x48];

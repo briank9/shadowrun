@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Starts to show a marker for a call-out: stores its kind and the present time and copies the float at offset 0x1d4 to offset 0xbc.
 extern char* DAT_0126deec;
 struct StateInitB {
   char pad_0[0xb0];

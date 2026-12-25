@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the number of texts of a list.
 // vector<RefPtr>::resize(n) -> resize(n, T()) with by-value T that has a dtor (thiscall, ecx passed through)
 struct RefPtr {
     int* p;

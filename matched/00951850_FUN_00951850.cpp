@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns whether the drawing list 23 of a snapshot has entries, and if so switches the drawing device to the kind 0.
 // FUNCTION: 00951850
 struct Mgr { int Check(int x); };
 struct Snd {

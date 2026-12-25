@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Runs virtual function 8 of the base class and lets go of the session after that; false when there is no address; virtual function 8 of TnT::LspUploadManager.
 // FUNCTION: 00985620
 struct UploadManagerBase {
     unsigned char vf08(int p);

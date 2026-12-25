@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Counts one user less for the chosen 24-byte entry of the array at offset 0x3c; does nothing for -1.
 struct Slot {
   char pad_0[0x3c];
   int field_3c;

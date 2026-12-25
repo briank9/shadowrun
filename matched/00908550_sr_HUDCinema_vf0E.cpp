@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDCinema::SetVisible
+// DOES: [HUD] Shows or hides the element for cut scenes; when shown, clears the values at offsets 0xec and 0xf0; virtual function 14 of sr::HUDCinema.
 struct HUDElement {
     char pad_0[0xec];
     void vf0E(int x);

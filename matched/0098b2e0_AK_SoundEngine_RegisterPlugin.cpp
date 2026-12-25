@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Registers a plug-in of the sound library.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 void Callee();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Does nothing; an empty function; virtual function 18 of TnT::UploadManagerBase.
 namespace TnT {
 struct UploadManagerBase {
   void vf12();

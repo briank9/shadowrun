@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srMissCineCoreAI::GetPropertyId
+// DOES: [AI] Returns the number of a property by its name: 23 for "bodyclear", else what the base class finds; virtual function 88 of sr::srMissCineCoreAI and 2 more classes.
 char Ustr_Compare(const wchar_t* a, const wchar_t* b);
 namespace gaia {
 struct MissCineCoreAI { unsigned vf58(const wchar_t* s, unsigned* p); };

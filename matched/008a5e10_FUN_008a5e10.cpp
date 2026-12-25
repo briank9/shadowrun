@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Calls sr::OrderFormsrEvent::ApplyToEvent, then notes the effect of a spoken line; returns the result of the first call.
 struct Mgr {
     void Do(int a, int b);
 };

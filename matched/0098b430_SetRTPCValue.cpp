@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets a parameter of the game that changes sounds; the order goes into the queue of the sound thread.
 // AK::SoundEngine::SetRTPCValue
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

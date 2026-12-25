@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Hands the first value of the object on to Obj_SetSlotValueDirty for the slot 0 of the object from the table at 0x153cdc0.
 struct SlotTarget {
     void SetSlotValueDirty(int slot, int value);
 };

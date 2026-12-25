@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Stores a reference to an object at offset 0xac: the number at offset 4 of the given object, or zero when there is none.
 struct Obj {
     char pad_0[0xac];
     int fac;

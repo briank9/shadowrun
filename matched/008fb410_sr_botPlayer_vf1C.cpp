@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Bots] Copies 24 bytes from the given record to the object (offset 0x548); virtual function 28 of sr::botPlayer.
 struct botPlayer {
   char pad_0[0x548];
   unsigned field_548[6];                               // +0x548

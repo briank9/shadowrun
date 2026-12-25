@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 0x416 of the object to 1, writes the given value to the 16-bit value at offset 0x418 of the object and sets the byte at offset 0x44e of the object to 1.
 // FUNCTION: 00952c90
 struct Obj {
     char pad0[0x416];

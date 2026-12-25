@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 52-byte entries with one value, with a function for each entry (calls Record_AssignWithRefcountedStr).
 struct Record {
     char pad_0[0x34];
     void AssignWithRefcountedStr(int v);

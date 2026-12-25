@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Condition_Device::Evaluate
+// DOES: [Game logic] Mission script condition: stores whether the state of the device (offset 0x78) is 5 when the flag at offset 0x68 is set, else whether it is 8; virtual function 51 of sr::Condition_Device.
 struct StateOut {
     char pad_0[0x78];
     int v78;

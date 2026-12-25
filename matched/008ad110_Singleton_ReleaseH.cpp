@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::DialogueControl::UnregisterClass
+// DOES: [Audio] Takes back the registration of the class sr::DialogueControl: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008ad110
 struct GlobalObj {
     virtual void Release(int flags);

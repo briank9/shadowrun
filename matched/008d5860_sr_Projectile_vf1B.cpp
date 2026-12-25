@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Projectile::SwitchOff
+// DOES: [Weapons] Switches the projectile off and sets the collision group of its bodies again; virtual function 27 of sr::Projectile.
 namespace sr {
 struct Projectile {
   char pad_0[4];

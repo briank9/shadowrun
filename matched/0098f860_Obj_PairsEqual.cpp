@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns whether the two values at offset 0xc equal the two at offset 0x14.
 // Thiscall: returns 1 when fields +0xc == +0x14 and +0x10 == +0x18, else 0.
 struct Obj {
   char pad_0[0xc];

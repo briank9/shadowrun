@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srMissionDeathMatch::UnregisterClass
+// DOES: [Map] Takes back the registration of the class sr::srMissionDeathMatch: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008b3ea0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Stores a reference to an object at offset 0x60, or none, and a flag at offset 0x64.
 struct LinkRec { int x; unsigned next; };
 struct LinkOwner {
     char pad_0[0x60];

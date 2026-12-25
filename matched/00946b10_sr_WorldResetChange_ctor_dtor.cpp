@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::WorldResetChange::WorldResetChange_00946b10
+// DOES: [Game Mode] Creates an object of the class sr::WorldResetChange: runs the constructor of the base class and sets the start value at offset 4; used by ObjectManager_QueueWorldReset.
 extern int WorldResetChange_vftable;
 namespace sr {
 struct StateOfTheWorldChange {

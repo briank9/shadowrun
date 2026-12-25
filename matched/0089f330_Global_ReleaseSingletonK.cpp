@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::LoadOutPref::UnregisterClass
+// DOES: [Bots] Takes back the registration of the class sr::LoadOutPref: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0089f330
 struct GlobalObj {
     virtual void Release(int flags);

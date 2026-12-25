@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Map] Sets the 32-bit value at offset 0xc8 of the object to zero, sets the 32-bit value at offset 0xcc of the object to 0x32 and returns the object.
 struct S {
     char pad_0[0xc8];
     int f_c8;

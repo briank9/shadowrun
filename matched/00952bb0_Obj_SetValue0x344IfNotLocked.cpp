@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Asks the character to use something: stores its number at offset 0x344 and sets the flag at offset 0x360, unless the flag at offset 0x1e4 is set.
 // FUNCTION: 00952bb0
 struct Obj {
     char pad0[0x1e4];

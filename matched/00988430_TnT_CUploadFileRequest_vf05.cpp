@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the text at offset 0x5c, or null when the flag at offset 0x7c is set; virtual function 5 of TnT::CUploadFileRequest.
 namespace TnT {
 struct CUploadFileRequest {
   char pad_0[0x5c];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Destroys the object at 0x1959e4c, frees its memory and clears the global pointer.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_011e86d8;
 struct RelObj {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns the value at offset 0xd0 of the object at offset 0x34, or -1 without that object.
 // FUNCTION: 0x0098fcc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether the present animation state can go on: true without one; when its flag at offset 0x2d is clear and its virtual function 11 returns at least 1, sets it to 0 and returns true; else false.
 typedef float (__thiscall *FGet)(void* self);
 typedef void (__thiscall *FSet)(void* self, float f, int i);
 

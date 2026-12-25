@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the average of a list of floats: their sum divided by the number at offset 4.
 struct Stat {
   int pad[1];
   int n;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SimpleMesh::Release
+// DOES: [Map] Takes the mesh out of its map sector and destroys it; virtual function 7 of sr::SimpleMesh and 2 more classes.
 struct TestNode {
     virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3();
     virtual void t4(); virtual void t5(); virtual void t6();

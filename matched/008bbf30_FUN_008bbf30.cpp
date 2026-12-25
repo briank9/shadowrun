@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Exchanges two records of 12 bytes.
 struct Swp3Node {
     int f0;
     int f4;

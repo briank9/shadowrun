@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Makes sure that a list has a free entry: gets memory for one when there is none and fewer than the limit at offset 0x10 are in use; returns whether that worked.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 namespace AK { namespace MemoryMgr { void* Malloc(long pool, unsigned long size); } }

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the precision of the floating-point unit to 53 bits; reports an error to the C library when that fails.
 // FLAGS: /O1 /Gy
 int __cdecl _controlfp_s(unsigned int* cur, unsigned int newval, unsigned int mask);
 void __cdecl _invoke_watson(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int);

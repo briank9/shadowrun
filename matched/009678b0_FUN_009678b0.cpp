@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the state of a character for turning on the spot, without the direction.
 int __stdcall Item_ClassifyPickupType(unsigned char* out);
 
 // FUNCTION: 009678b0

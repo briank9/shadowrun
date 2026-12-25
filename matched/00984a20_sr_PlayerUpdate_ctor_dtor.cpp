@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::PlayerUpdate::PlayerUpdate
+// DOES: [Network] Creates the update about a player (kind 10) with two empty values.
 namespace Netlib {
 struct DyconetConnectionIdentifier {
     virtual void BaseVf();

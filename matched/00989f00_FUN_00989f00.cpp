@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Runs all functions of the list from 0x1050550 to 0x1050650, one after the other.
 // FLAGS: /O1 /Gy
 typedef void (*InitFn)(void);
 extern InitFn g_initBegin;

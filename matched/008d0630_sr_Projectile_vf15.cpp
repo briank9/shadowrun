@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Projectile::OnRemoved
+// DOES: [Weapons] Takes the projectile out of the game; does nothing when its number is of the kind 1 and the flag at offset 0x10d of the object manager is clear; virtual function 21 of sr::Projectile.
 // FILLER: no-code knob: PRI(m) is an if/else with _ReadWriteBarrier() in both arms; it emits nothing and stops the two bit tests being merged.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);

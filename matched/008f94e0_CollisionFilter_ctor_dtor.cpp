@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CollisionFilter::CollisionFilter
+// DOES: [Physics] Creates the filter that decides which objects can hit each other.
 struct CfBase0 {
     CfBase0();
     virtual void b0();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Adds a line to a text field of the HUD, with the entry of its window chosen by offset 0xb8 for both values and the time -1.
 struct Index {
     unsigned Get(int i);
 };

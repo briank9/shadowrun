@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given value at offset 4 of the object, copies the global 32-bit value at 0x195aac8 to offset 0 of the object, sets the global 32-bit value at 0x195aac8 to the object and returns the object.
 // FLAGS: /O1 /Gy
 // Thiscall taking one int: stores it at +4, links this into the global list head (old head stored at +0); returns this.
 struct ListNode {

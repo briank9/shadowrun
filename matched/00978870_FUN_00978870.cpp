@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds a time to the one at offset 4 while that is less than the one at offset 8, and notes that the value must be worked out again.
 // The same shape as 00978740: `if (f4 < f8) { f4 += d; b0 = 1; }` (thiscall, one float arg).
 struct Obj978870 {
     unsigned char b0;     // +0x00

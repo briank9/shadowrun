@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Sets the values at offsets 4, 8, 0, 9 and 0xa of the object to zero and returns the object.
 struct S {
     int f_0;
     int f_4;

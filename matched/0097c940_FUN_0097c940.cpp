@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the values at 12 places from offset 5 to 0xe of the object to zero.
 // FUNCTION: 0097c940
 struct hkZ15 {
     int d0;

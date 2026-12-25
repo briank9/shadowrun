@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores two results in the given record and sets its event, so that the waiting thread goes on; does nothing without a record.
 // FUNCTION: 0098b970
 struct hkIOSet {
     int a;

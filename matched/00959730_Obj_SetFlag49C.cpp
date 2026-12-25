@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Writes the given value to the byte at offset 0x49c of the object and writes whether the given value is not zero to the byte at offset 0x490 of the object.
 struct Obj {
     char pad_0[0x490];
     unsigned char flag_490;

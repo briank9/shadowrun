@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0052d400)
+// NAME: sr::ReplyControl::Create
+// DOES: [Data] Creates an object of the class sr::ReplyControl: gets 28 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 void* __cdecl Alloc_0x6c(unsigned size, int tag);
 extern int DAT_01959df4;
 namespace sr {

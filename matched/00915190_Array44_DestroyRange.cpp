@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 68-byte entries backwards, last to first, with a function for each entry.
 struct Elem44 {
   char pad_0[0x44];
   void CopyStateStruct(int x);                      // 0x914e50 (thiscall, ret 4)

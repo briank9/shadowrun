@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Plays a sound event by its number, without a function that is called back.
 // FUNCTION: 0x0098d760
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

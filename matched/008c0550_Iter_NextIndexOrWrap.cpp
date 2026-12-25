@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the number after the one at offset 0x28; at the end (count at offset 0x1c) goes back to 1 when the flag at offset 0x25 is set, else to 0.
 struct Iter {
     char pad_0[0x1c];
     int limit;

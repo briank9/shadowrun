@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BurnCamera::CollectDrawCommands
+// DOES: [Camera] Copies the value at offset 0x450 to offset 0x448 and collects what the camera has to draw; virtual function 39 of sr::BurnCamera.
 struct Elemental_Camera {
     void vf27();
 };

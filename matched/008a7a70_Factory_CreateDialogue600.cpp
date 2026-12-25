@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Dialogue::Create
+// DOES: [Loading] Creates an object of the class sr::Dialogue: gets 600 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_01959dec;
 void* Mem_Alloc(unsigned int size, int tag);
 

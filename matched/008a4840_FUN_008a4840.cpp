@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Notes the present time at offset 0x280, a reference to an object at offset 0x288, or none, and with an object also a value at offset 0x28c.
 // FUNCTION: 008a4840
 struct Cfg { char pad_0[0x30]; double d30; };
 extern Cfg* g_cfg_8a;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Stores a flag at offset 0x208, unless the pair of values at offset 0x210 is the shared empty pair at 0x1277b08.
 extern int g_1277b08;
 extern int g_1277b0c;
 struct Obj {

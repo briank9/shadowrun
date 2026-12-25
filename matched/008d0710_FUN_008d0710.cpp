@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the flag at offset 0x386 and stores a reference to an object at offset 0x3d4, or none.
 struct Obj710 {
     char pad_0[0x386];
     unsigned char flag_386;

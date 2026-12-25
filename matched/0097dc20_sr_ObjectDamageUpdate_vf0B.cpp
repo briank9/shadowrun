@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ObjectDamageUpdate::ResetClient
+// DOES: [Network] Forgets what a client has received and clears its value at offset 0x288; virtual function 11 of sr::ObjectDamageUpdate.
 struct NetUpdate {
   virtual void vf0B(int p);
 };

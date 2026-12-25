@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the byte at offset 0x7d of the object.
 struct Getter {
   char pad_0[0x7d];
   unsigned char field_7d;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: G10)
+// DOES: [Core] Copies 4 values of a 20-byte record from the second argument to the given record; does nothing when the first argument is null.
 // `if (p) copy 4 fields of *v into *p` member by member (x87 fld/fstp for float/double).
 struct T {
     int f_0;

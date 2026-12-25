@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAggregateDebrisPrimitive::~srAggregateDebrisPrimitive
+// DOES: [Rendering] Destroys an object of the class sr::srAggregateDebrisPrimitive: sets the vtable and frees the memory that the pointer at offset 0xf0 refers to, then runs the destructor of the base class.
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Weapon::OnModelChanged
+// DOES: [Weapons] Reacts to a new model: sets the flag at offset 0x422 and sends a message about the change; virtual function 87 of sr::Weapon.
 struct VTV {
     void vf57(int a);
 };

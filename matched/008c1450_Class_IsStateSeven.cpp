@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether the present animation state has the number 7.
 struct Class {
   int Wrap_VCall74NullGuard();
   int Obj_GetActiveIndex();

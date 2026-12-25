@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the kind to 2, stores a reference to an object at offset 8, or none, and a vector at offset 0x24, and clears the flag at offset 0x30.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Ev978a {
   int type;

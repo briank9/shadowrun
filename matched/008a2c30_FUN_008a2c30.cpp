@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Sorts all 32-byte equipment entries of the list.
 struct E32 { char d[32]; };
 void __cdecl RangeOp(E32* first, E32* last, int n);
 

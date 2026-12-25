@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: H04)
+// DOES: [Core] Sets the byte at offset 0xe5 of the object to 1 and stores the given value at offset 0xe8 of the object.
 // float setter that marks dirty first: dirty(+0xe5) = 1; f(+0xe8) = v.
 struct X {
     char pad_0[0xe5];

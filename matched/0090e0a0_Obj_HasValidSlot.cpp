@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns whether the chosen entry of the wheel has a value at offset 0x20 of its table entry that is not -1; false when the wheel is not shown or nothing is chosen.
 struct TabEntry48 { char* base; char pad_4[44]; };
 extern TabEntry48 DAT_011062c4[];
 struct SlotObjB {

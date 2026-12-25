@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedPositionUpdate::ResetClient
+// DOES: [Network] Forgets what a client has received and empties its record at offset 0x2b0; virtual function 11 of sr::BipedPositionUpdate.
 // FUNCTION: 00981b80
 struct Ctx {
   char pad_0[0x44];

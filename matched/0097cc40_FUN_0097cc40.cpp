@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Sets the bytes at offsets 0 and 1 of the object to zero.
 struct S {
     char f_0;
     char f_1;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen: bool B16)
+// DOES: [Player] Returns whether the flag at offset 0x615 or the one at offset 0x617 is set.
 // FUN_0093efd0 (16 bytes), see tools/match/gen_bool.py
 struct S {
     char pad_0[0x615];

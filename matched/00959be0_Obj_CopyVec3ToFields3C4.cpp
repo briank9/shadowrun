@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Characters] Copies 12 bytes from the given record to the object (offset 0x3c4) and copies 12 bytes from the given record to the object (offset 0x3d0); used by sr::Biped::SetTransform.
 struct Obj {
   char pad_0[0x3c4];
   float f3c4, f3c8, f3cc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srGameTypeMasterEntry::Save
+// DOES: [Game logic] Saves the entry: writes the version and, when that is 0 or less, the 8 bytes at offset 0x10 and the reference to the game mode; virtual function 2 of sr::srGameTypeMasterEntry.
 // ported from sister vf02 serializers (00832740, 0058b550): size-word writer is a base-class thiscall member
 struct HdrB { char pad_0[0xc]; int count; };
 struct SerB {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Condition_BindingMenu::UnregisterClass
+// DOES: [Game logic] Takes back the registration of the class sr::Condition_BindingMenu: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00899a20
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Turns the pointer to the second part of the object into the pointer to its start and destroys the object with Wwise_Sync_DestroyAndFree.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // Multiple-inheritance adjustor thunk: D overrides a virtual declared in both bases; the slot in the

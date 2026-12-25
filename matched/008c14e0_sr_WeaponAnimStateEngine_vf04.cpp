@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::WeaponAnimStateEngine::Reset_008c14e0
+// DOES: [Animation] Sets the animation of a weapon back and clears the four values from offset 0x90 on; virtual function 4 of sr::WeaponAnimStateEngine.
 namespace Anim {
 struct AnimStateEngine {
     char pad_0[0x90];

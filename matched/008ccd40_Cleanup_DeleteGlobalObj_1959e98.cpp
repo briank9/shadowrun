@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srBiped::UnregisterClass
+// DOES: [Characters] Takes back the registration of the class sr::srBiped: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008ccd40
 struct GlobalObj {
     virtual void Release(int flags);

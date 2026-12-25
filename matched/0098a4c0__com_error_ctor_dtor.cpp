@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: _com_error::~_com_error
+// DOES: [Core] Destroys a COM error: lets go of the object with more information and frees the text.
 // _com_error::ctor_dtor
 extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap(void);
 extern "C" __declspec(dllimport) int __stdcall HeapFree(void* h, unsigned long flags, void* mem);

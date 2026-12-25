@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::MagicEffectsUpdate::~MagicEffectsUpdate
+// DOES: [Network] Destroys the update about the effects of magic.
 extern void* g_vtMagicEffectsUpdate;
 
 namespace sr {

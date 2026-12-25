@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Does nothing; an empty function; virtual function 0 of sr::WeaponDamageCallback.
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_handleTable[];
 

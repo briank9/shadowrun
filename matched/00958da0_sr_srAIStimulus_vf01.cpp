@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAIStimulus::Reset
+// DOES: [AI] Sets the stimulus back: the flag at offset 0x68 off and the time at offset 0x6c to -10; virtual function 1 of sr::srAIStimulus.
 extern float g_f0b098;
 
 namespace sr {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Under the lock at offset 0x80, returns whether the value at offset 0x14 is zero.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

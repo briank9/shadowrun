@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Copies 16 bytes from the given record to the object (offset 0xc0); used by sr::Action_HUD::Execute.
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 009086a0
 struct Obj {

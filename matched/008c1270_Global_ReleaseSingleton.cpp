@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::WeaponAnimTransitionState::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class sr::WeaponAnimTransitionState: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008c1270
 struct GlobalObj {
     virtual void Release(int flags);

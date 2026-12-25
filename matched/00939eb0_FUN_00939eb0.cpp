@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedSlaveChange::BipedSlaveChange_00939eb0
+// DOES: [Network] Creates an empty change "tech and magic of a character" of the match state and gives it the next number.
 // FUNCTION: 00939eb0
 extern int g_idCounter;
 inline void* operator new(unsigned int, void* p) { return p; }

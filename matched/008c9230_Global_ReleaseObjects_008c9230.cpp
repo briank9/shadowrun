@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Destroys the global object that listens for items to pick up and the class entry of sr::BipedGlue and clears both pointers.
 // Global_ReleaseObjects_008c9230 (008c9230)
 struct A {
   virtual void vf00();

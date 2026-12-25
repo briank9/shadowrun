@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H09)
+// NAME: sr::Condition_Weapon::Condition_Weapon
+// DOES: [Core] Creates an object of the class sr::Condition_Weapon: runs the constructor of gaia::Condition and sets the start values at offsets 0x6c, 0x70 and 0x68.
 // Derived ctor: base ctor out of line; the stores before the vptr store belong to a novtable middle class (its ctor
 // BODY, in asm order: an init list would follow declaration order), the rest are the derived ctor body (ref form).
 struct Base {

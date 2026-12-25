@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the bit 4 in the flags for the given object, with a value, and marks its slots as changed.
 struct Obj {
     void SetBitForObject(int a, int bit, int val, int b);
     void SetDirtyFlagsForSlots(int a, int v);

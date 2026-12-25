@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns whether the weapon can be reloaded; false in the state 7 or when it has no ammunition.
 struct Holder {
     void* GetValueByHandle8();
 };

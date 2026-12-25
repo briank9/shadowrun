@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game logic] Fills an entry: two values and a copy of the given reference to a game mode and its maps.
 void* __cdecl FUN_51ef80(int n);
 struct FUN8bcf70_Child {
   int Init(int c);

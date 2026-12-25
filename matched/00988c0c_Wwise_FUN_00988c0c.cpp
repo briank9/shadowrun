@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns the length of a text.
 // FLAGS: /O1 /Gy
 // __stdcall strlen-style byte walk (inc/loop under /O1), returns length.
 // FUNCTION: 00988c0c

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedBleedOutChange::BipedBleedOutChange_0093a050
+// DOES: [Network] Creates an empty change "character bleeds out" of the match state, with four zeros, and gives it the next number.
 // FILLER: no-code knob: PRI(n) is an if/else with _ReadWriteBarrier() in both arms, it only raises the register priority of n.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);

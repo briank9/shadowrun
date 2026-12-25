@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F17)
+// DOES: [Core] Stores the given values at offsets 0x40, 0x44 and 0x48 of the object.
 // setter storing its arguments (and constants) into fields, in asm store order.
 struct X {
     char pad_0[0x40];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Looks at an error that nothing has handled: runs 0x989e24 when it is a C++ error; always returns 0.
 struct ExcRec989 {
     unsigned code;
     char pad4[0xc];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the float at offset 0x88 of the object to zero.
 struct S {
     char pad_0[0x88];
     float f_88;

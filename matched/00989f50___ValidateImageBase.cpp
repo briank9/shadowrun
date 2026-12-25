@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether an address is the start of a valid 32-bit Windows program file in memory.
 typedef unsigned char* PBYTE;
 typedef int BOOL;
 

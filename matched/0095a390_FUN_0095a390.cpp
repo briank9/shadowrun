@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the given bits in the chosen byte of the array at offset 0x1c.
 template<class T> inline T J_(T x){ return x ? x : x; }
 
 struct S {

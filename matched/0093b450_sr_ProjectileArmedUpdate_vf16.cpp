@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ProjectileArmedUpdate::UpdatePriority
+// DOES: [Network] Works out how urgent the update of a projectile is; when the flag at offset 0x278 is set takes the fixed value at 0x110447c, unless it is zero now; virtual function 22 of sr::ProjectileArmedUpdate.
 extern int g_0110447c;
 struct NetUpdate {
     char pad_0[0x60];

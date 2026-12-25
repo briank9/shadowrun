@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Starts a thread, held at first if asked to, and stores its handle; returns 1 when that worked, else 2.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(

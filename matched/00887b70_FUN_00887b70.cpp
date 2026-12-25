@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Hands out the two floats of the object in order: the smaller one through the first argument, the larger one through the second.
 struct PairF {
   float a;
   float b;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the array at offset 0x38 of the given record and clears its three pointers.
 // cdecl twin of Obj_FreeMember0x38AndZero (00914ed0, stdcall): free the +0x38 pointer if set, zero +0x38/+0x3c/+0x40.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

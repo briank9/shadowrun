@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a table of function addresses; its length is that of the table that ends with a zero.
 // register-arg static __stdcall: dst in eax, src on stack (ret 4); same-file noinline + caller
 // FUNCTION: 00988cd2 ?CopyImports@@YGXPAHPAD@Z
 // FLAGS: /O1 /Gy /hotpatch

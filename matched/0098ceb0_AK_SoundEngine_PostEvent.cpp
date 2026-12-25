@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Plays a sound event by its name; writes a message and goes on with the number -1 when the name is unknown.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Bank {

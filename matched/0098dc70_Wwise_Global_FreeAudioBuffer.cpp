@@ -1,4 +1,5 @@
 // STATUS: MATCH (vfunc(1) call)
+// DOES: [Audio] Destroys the sound thread object at 0x195aee0, frees its memory and clears the global pointer.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 namespace AK { namespace MemoryMgr { void Free(int pool, void* p); } }

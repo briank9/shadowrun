@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes over the array of another list and leaves that one empty; frees the own array first.
 extern int g_vecFreeTag;
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 

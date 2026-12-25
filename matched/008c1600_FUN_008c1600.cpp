@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// NAME: sr::WeaponAnimTransitionState::WeaponAnimTransitionState
+// DOES: [Animation] Creates an object of the class sr::WeaponAnimTransitionState: runs the constructor of Anim::AnimTransition and sets the start values at offsets 0xb0 and 0xac.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 2 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

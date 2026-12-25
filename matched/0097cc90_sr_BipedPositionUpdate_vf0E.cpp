@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the size of the update for sending, plus 1 when the flag at offset 0x10d of the object manager is clear; virtual function 14 of sr::BipedPositionUpdate.
 struct PhysGlobal {
     char pad_0[0x10d];
     char flag_10d;

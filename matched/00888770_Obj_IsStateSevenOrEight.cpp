@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns whether the state of the weapon (offset 0x78) is 7 or 8.
 struct Obj {
   char pad_0[0x78];
   int field_78;

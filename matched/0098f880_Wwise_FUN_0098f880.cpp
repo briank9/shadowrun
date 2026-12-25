@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Lets a held thread run; always returns 1.
 __declspec(dllimport) void __stdcall Wwise_Imp_0198b13c(void* a);
 
 // FUNCTION: 0098f880

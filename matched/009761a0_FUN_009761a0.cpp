@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sorts a range of pointers with a given function that compares two of them.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

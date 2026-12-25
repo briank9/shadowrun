@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores the name of the server and the number of its port (offset 0xac) and clears the flag at offset 0xb4; virtual function 2 of TnT::LspUploadManager.
 // FUNCTION: 00985460 ?vf02@LspUploadManager@TnT@@QAE_NHPBDG@Z
 namespace TnT {
 

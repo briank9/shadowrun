@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ComboSlot::ComboSlot
+// DOES: [Animation] Creates an object of the class sr::ComboSlot: runs the constructor of the base class and sets the start values of its 5 fields.
 struct Base8c0080 {
     virtual ~Base8c0080();
     Base8c0080(int p);

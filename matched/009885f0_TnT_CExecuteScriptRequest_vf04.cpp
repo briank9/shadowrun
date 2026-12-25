@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the text at offset 0x40, or null when the flag at offset 0x58 is set; virtual function 4 of TnT::CExecuteScriptRequest.
 namespace TnT {
 struct CExecuteScriptRequest {
   char pad_0[0x40];

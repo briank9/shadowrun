@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 139 of the object that the first value points to.
 namespace wrap {
 struct Owned {
     void __thiscall Call22C();

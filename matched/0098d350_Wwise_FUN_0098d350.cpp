@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Frees all memory of the store at 0x1106ddc.
 struct Mgr {
     int Wwise_FUN_0098d2e0();
 };

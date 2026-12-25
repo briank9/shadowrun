@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates a change over time with empty limits at offset 0x30, the time zero and the flag at offset 0 set.
 struct InitHelper {
     void InitBoundsDefault();
 };

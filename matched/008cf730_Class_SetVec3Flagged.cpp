@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Sets the byte at offset 0x9c of the object to 1 and copies 12 bytes from the given record to the object (offset 0x90); used by FireShell.
 // FLAGS: /O2 /Gy /EHsc
 struct Vec3Flagged {
     char pad_0[0x90];

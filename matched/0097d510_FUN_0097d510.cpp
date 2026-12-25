@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number with 2 bits into a message.
 struct Bs9 {
   char pad_0[4];
   void WriteBits9(int* p, int n);

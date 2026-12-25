@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Copies 12 bytes from the given record to the object (offset 0x3dc).
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00953130
 struct Vec3 {

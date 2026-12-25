@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srPlayerAI::FinishStep
+// DOES: [AI] Calls virtual function 2 of the object at offset 0x184, then finishes the step of the base class; virtual function 51 of sr::srPlayerAI.
 // sr::srPlayerAI::vf33: calls virtual slot 2 on the child object at +0x184, then tail-calls this->Finish().
 namespace sr {
 struct Child {

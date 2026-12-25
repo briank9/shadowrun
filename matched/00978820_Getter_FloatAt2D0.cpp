@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Returns the present value of a change over time (offset 0x2d0); works it out again first when the flag at offset 0x2c4 is set.
 // Returns the float at +0x2d0 after calling a lerp on the sub-object at +0x2c4 when its flag byte is set.
 struct Lerper {
   char flag;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Takes a record out of the linked list of the DLLs that were loaded when first needed (0x195aac8).
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
 struct ULI {
     int next;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ReloadComboHolder::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class sr::ReloadComboHolder: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008bf540
 struct GlobalObj {
     virtual void Release(int flags);

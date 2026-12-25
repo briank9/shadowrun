@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the 32-bit value at offset 4 of the object behind the pointer at offset 4 plus 8.
 struct Inner {
     char pad_0[4];
     char* f_4;

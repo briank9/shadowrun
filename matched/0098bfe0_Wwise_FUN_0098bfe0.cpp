@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E30)
+// DOES: [Audio] Returns whether an address lies outside of the block of 48-byte entries at offset 0x18.
 // Wwise pool: 0 when p lies inside [base, base + n) of 0x30-byte blocks, else 1.
 struct T { int v[12]; };
 struct A { char pad[0x14]; unsigned n; T* base; int IsOut(T* p); };

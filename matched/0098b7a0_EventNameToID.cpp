@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns the number of a sound event by its name; writes a message and returns -1 when it is unknown.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 typedef unsigned short wchar_t;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given values at offsets 0 and 4 of the object and returns the object.
 // Stores two dword arguments into this and returns this.
 struct P2 {
     int a;

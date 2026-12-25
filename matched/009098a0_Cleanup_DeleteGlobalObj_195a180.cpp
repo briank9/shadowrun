@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDVision::UnregisterClass
+// DOES: [HUD] Takes back the registration of the class sr::HUDVision: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 009098a0
 struct GlobalObj {
     virtual void Release(int flags);

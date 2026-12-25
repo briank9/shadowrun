@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Stores a place at offset 0x3d0, when the health of the object is above the limit of the given settings or these have none.
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00959ba0
 struct CopyVecClass {

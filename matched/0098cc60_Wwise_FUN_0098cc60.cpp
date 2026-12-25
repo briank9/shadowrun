@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E29)
+// DOES: [Audio] Returns the address of the value for the given key in an array of 8-byte entries, or null.
 // Wwise AkKeyArray::Exists: linear search by key over 0x8-byte entries, -> &item or 0.
 struct E {
     int key;

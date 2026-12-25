@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the kind to 1 and stores a reference to an object at offset 8, or none.
 struct N {
     int f0;
     int f4;

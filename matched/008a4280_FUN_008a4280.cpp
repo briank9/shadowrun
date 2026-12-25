@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns this)
+// DOES: [Containers] Moves an iterator over 24-byte entries on by the given number of entries and returns it.
 struct S {
     int f_0;
     S* FUN_008a4280(int n);

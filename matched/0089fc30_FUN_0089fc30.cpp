@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 7 values of a 32-byte record from the given record to the object and returns the object.
 // Copy assignment (returns *this) of a 0x20-byte record: float +0, int +4, int +8, int +0x10, int +0x14, float +0x18,
 // int +0x1c; the float fields are copied through x87 with an explicit memberwise operator=.
 struct Rec89fc30 {

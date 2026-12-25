@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns false only when the value at offset 0x54 is -1 or -2 and the one at offset 0x64 is zero, else true.
 struct IdleObj {
     char pad_0[0x54];
     int state;   // +0x54

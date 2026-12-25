@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Clears the flag at offset 0x330, if it is set.
 struct Class {
     char pad_0[0x330];
     char pending;

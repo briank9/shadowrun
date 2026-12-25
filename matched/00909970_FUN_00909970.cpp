@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Stores a given pair of floats times a number in the object and returns it.
 struct V909 {
     float x;
     float y;

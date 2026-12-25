@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 20-byte entries, first to last, to another place and returns the end of the copy.
 // FLAGS: /O2 /Gy
 // ported from sister 008b7320 (_Uninit_copy: placement new + copy ctor, returns _Dest)
 struct Rec {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Takes the number of an object, or zero without one, out of the list at offset 0x85c.
 // FLAGS: /O2 /Gy
 struct Item { int pad; int key; };
 struct KeyList { void EraseByKey(const int& key); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Sets the 32-bit values at offsets 0x314, 0x31c, 0x318 and 0x320 of the object to zero.
 struct Obj {
   char pad_0[0x314];
   int field_314;

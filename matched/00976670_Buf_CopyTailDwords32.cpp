@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Copies the 126 bytes from offset 0x7e to the start of the object.
 #pragma pack(push, 2)
 struct Tail126 {
   int dwords[0x1f];

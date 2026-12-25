@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record of a zero, a reference to an object, or none, and a float at offset 0x10.
 struct Src531 { int pad0; int x; };
 struct Rec531 {
     int a;

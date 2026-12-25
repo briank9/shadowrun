@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Writes a line about picking a weapon up into the log and sends a message with the value 1 for it to the server; virtual function 158 of sr::Biped and 1 more class.
 // FUNCTION: 0093f0d0
 void Log_BipedWeaponSlotMismatch(const char* what, void* self, int a, int b);
 

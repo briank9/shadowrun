@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether the 32-bit value at offset 0x34 of the object is not zero.
 // FUNCTION: 008c53b0
 struct S {
   char pad_0[0x34];

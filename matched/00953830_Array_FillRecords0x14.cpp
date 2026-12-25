@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 20-byte entries with copies of one value.
 struct Rec14 {
     int a;
     int b;

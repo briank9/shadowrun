@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HardcodedProfileList::UnregisterClass
+// DOES: [Player] Takes back the registration of the class sr::HardcodedProfileList: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008fad40
 struct GlobalObj {
     virtual void Release(int flags);

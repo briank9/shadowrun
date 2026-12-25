@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::WorldResetChange::WorldResetChange
+// DOES: [Network] Creates an empty change "world set back" of the match state and gives it the next number.
 // FUNCTION: 00939f80
 extern int g_idCounter;
 inline void* operator new(unsigned int, void* p) { return p; }

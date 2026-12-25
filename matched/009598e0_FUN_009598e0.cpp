@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the byte at offset 0x9cb of the object as a float.
 // FUNCTION: 009598e0
 struct S {
     char pad_0[0x9cb];

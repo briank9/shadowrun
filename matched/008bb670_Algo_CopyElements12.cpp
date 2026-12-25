@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 16-byte entries in empty memory as copies of one value; used by Vec_EmplaceIndex16.
 struct Rec12 {
     double d;
     int i;

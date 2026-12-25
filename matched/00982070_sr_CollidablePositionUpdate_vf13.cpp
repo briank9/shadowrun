@@ -1,4 +1,5 @@
 // STATUS: MATCH (autostub)
+// DOES: [Network] Always returns 0x11; virtual function 19 of sr::CollidablePositionUpdate.
 // sr::CollidablePositionUpdate::vf13
 struct S_00982070 { int vf13(); };
 // FUNCTION: 00982070

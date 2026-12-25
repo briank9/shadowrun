@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 32-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy through the first argument.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 008a0590
 struct R { float f[8]; }; struct E {}; struct T1 { unsigned char v; T1() : v(0) {} };

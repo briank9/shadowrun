@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_3628: store if not above max)
+// DOES: [Core] Stores a number at offset 0x14, unless it is larger than the one at offset 0x18 (compared without sign).
 struct S {
     char pad_0[0x14];
     unsigned f_14;

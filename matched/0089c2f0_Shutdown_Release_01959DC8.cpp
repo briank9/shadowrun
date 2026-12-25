@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Condition_Equipment::UnregisterClass
+// DOES: [Game logic] Takes back the registration of the class sr::Condition_Equipment: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0089c2f0
 struct GlobalObj {
     virtual void Release(int flags);

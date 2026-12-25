@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the state of the weapon to 8 and makes it not active.
 struct ModeObj {
     void ApplyModeEight();
     void SetActiveFlag(int v);

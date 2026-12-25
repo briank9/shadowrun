@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Returns whether the 32-bit value at offset 0xc of the object is zero.
 struct S {
     char pad[12];
     void* f_c;

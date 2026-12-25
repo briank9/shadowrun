@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given value at offset 0 of the object, copies 8 bytes from the second argument to the object (offset 0x10), stores the given values at offsets 4, 8, 0x18 and 0x1c of the object and returns the given value.
 struct PairI2 { int lo; int hi; };
 
 struct RecF {

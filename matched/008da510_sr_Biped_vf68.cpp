@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether no animation is playing any more; true without animation states; virtual function 104 of sr::Object and 6 more classes.
 struct Visibility { char Check(); };
 typedef void* (__thiscall *VfnPtr)(void*);
 struct BipedV {

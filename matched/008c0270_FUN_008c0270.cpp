@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Stores a value in the given character by the kind at offset 0x38: at offset 0x61c for 1 and 3, at offset 0x618 for 2; does nothing for all others.
 struct Unl6894_U3_T {
     char pad_0[0x618];
     int f618;

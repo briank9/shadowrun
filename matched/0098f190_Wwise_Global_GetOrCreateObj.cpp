@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Returns the sound thread object at 0x195aee0 and creates it the first time; null when there is no memory.
 // FUNCTION: 0x0098f190
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

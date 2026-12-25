@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00924f70)
+// DOES: [Containers] Fills a range of 48-byte entries with one value, with a function for each entry (makes a list entry of the buy screen equal to another one).
 struct Entry48 {
     char pad_0[0x30];
     void CopyAssignRefCounted(int v);

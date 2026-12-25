@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 52-byte entries backwards, last to first, with a function for each entry (calls Record_AssignWithRefcountedStr).
 struct Rec34 {
     void Assign(int src);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Tech] Sets the values at offsets 0x180 and 0x184 of the object to zero; used by sr::Vision::ShowScreenEffect.
 struct Obj {
   char pad_0[0x180];
   int field_180;

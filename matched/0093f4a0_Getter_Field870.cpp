@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the 32-bit value at offset 0x870 of the object; used by sr::srPlayer::SaveEquipment and sr::BipedProjectileChange::QueueAll.
 struct Getter_Field870_T {
     unsigned int Get();
 };

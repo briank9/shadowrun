@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Lets the announcer speak about the event 108 of a player, when the object for spoken lines is there.
 int __stdcall Global_Probe_A();
 int __stdcall Global_Probe_B(int mode, char* a, char* b);
 

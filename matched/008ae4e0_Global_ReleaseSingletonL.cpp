@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::VocalizationTable::UnregisterClass
+// DOES: [Audio] Takes back the registration of the class sr::VocalizationTable: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008ae4e0
 struct GlobalObj {
     virtual void Release(int flags);

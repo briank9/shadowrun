@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0098b6b0
 // STATUS: MATCH
+// DOES: [Audio] Sets the loudness of a sound environment; the order goes into the queue of the sound thread.
 
 struct Item {
     unsigned short pad0;

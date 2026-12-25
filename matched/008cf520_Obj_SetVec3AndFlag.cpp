@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the byte at offset 0x444 of the object to 1 and copies 12 bytes from the given record to the object (offset 0x430); used by sr::OrderFormProjectile::ApplyToProjectile.
 // FLAGS: /O2 /Gy /EHsc
 struct Vec3Obj {
     char pad_0[0x430];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedPositionUpdate::OnVersionLost
+// DOES: [Network] Notes for each of the 32 clients whose last update had the given number that it was lost and must be sent again; virtual function 10 of sr::BipedPositionUpdate.
 // FUNCTION: 0097ccb0
 namespace sr {
 struct BipedPositionUpdate {

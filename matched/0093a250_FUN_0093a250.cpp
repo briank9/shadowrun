@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::WeaponAmmoChange::WeaponAmmoChange
+// DOES: [Network] Creates an empty change "ammunition of a weapon" of the match state and gives it the next number.
 // FUNCTION: 0093a250
 extern int g_idCounter;
 inline void* operator new(unsigned int, void* p) { return p; }

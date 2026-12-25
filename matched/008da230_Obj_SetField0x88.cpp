@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Stores the given value at offset 0x88 of the object; used by sr::srEvent::SpawnObjects.
 struct Obj {
     char pad_0[0x88];
     float field_88;

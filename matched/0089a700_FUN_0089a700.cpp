@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E20)
+// NAME: sr::Condition_GameType::Condition_GameType
+// DOES: [Game logic] Creates an object of the class sr::Condition_GameType: runs the constructor of gaia::Condition and sets the start value at offset 0x68.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 1 immediate member store(s).
 struct Base {
     Base(int x);

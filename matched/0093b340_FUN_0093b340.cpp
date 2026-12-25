@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether two records differ in one of their three first bytes or in the value at offset 4.
 struct Key {
     unsigned char b0;
     unsigned char b1;

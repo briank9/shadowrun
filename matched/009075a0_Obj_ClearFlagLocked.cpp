@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Under the lock at offset 0xd8 sets the first value of the list at offset 0xd0 to 0, if it is 1.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

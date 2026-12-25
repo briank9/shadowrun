@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns whether the 32-bit value at offset 0xb0 of the object is zero; used by sr::humanPlayer::GetWheelSelection.
 struct Obj {
   char pad_0[0xb0];
   int field_b0;

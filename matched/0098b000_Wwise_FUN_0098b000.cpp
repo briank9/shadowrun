@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Tells the sound thread that the present part of its command buffer is filled, when there is one.
 // FUNCTION: 0098b000
 struct hkSubInit { void Init(int a, int b); };
 struct hkEng {

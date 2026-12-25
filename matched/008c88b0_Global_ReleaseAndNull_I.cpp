@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Achievements::UnregisterClass
+// DOES: [Player] Takes back the registration of the class sr::Achievements: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008c88b0
 struct GlobalObj {
     virtual void Release(int flags);

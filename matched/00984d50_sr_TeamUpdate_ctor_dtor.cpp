@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::TeamUpdate::TeamUpdate
+// DOES: [Network] Creates the update about a team (kind 11) with an empty value.
 // FUNCTION: 00984d50
 namespace Netlib {
 struct DyconetConnectionIdentifier {

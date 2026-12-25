@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Starts the background thread for the session at offset 0xbc with the value at offset 0xb8; virtual function 18 of TnT::LspUploadManager.
 struct Thread {
   void Start(int arg);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns true when the wheel is not shown (offset 0xc), nothing is chosen (offset 0xb4 is -1) or the value at offset 0xb0 is zero.
 struct S {
   char p0[0xc];
   unsigned char f0c;

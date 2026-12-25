@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::sitAware::UnregisterClass
+// DOES: [HUD] Takes back the registration of the class sr::sitAware: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008b8d70
 struct GlobalObj {
     virtual void Release(int flags);

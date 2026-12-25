@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0093a430
+// NAME: sr::ObjectGroupIDChange::ObjectGroupIDChange_00939950
+// DOES: [Network] Creates an empty change "group number of an object" of the match state and gives it the next number.
 // FUNCTION: 00939950
 extern int g_idCounter;
 inline void* operator new(unsigned int, void* p) { return p; }

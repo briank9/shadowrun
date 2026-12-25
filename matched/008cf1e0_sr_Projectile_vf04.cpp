@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Projectile::Shutdown
+// DOES: [Weapons] Shuts the projectile down and stops its effect at offset 0x3c0 at once; virtual function 4 of sr::Projectile.
 namespace sr {
 struct ProjSub {
   void Attach(int a);

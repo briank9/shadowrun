@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0093a430
+// NAME: sr::BipedProjectileChange::BipedProjectileChange
+// DOES: [Network] Creates an empty change "projectiles of a character" of the match state and gives it the next number.
 // FUNCTION: 00939d10
 extern int g_idCounter;
 inline void* operator new(unsigned int, void* p) { return p; }

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Deletes the critical section at offset 0x2c of the object and deletes the critical section at offset 0x14 of the object.
 // FUNCTION: 0x0098dbf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

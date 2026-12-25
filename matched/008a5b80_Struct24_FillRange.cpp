@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 24-byte entries with copies of one value.
 struct Struct24 {
     unsigned int f[6];
 };

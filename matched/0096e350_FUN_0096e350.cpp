@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether the animation class of the character is 5 or the present animation is busy with an action.
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Inner96e350 { bool Fn4af7d0(); };
 struct Slot96e350 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::WeaponAnimStateEngine::~WeaponAnimStateEngine
+// DOES: [Animation] Destroys an object of the class sr::WeaponAnimStateEngine: sets the vtable and frees the memory that the pointer at offset 0xe0 refers to, then runs the destructor of the base class.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 struct Buf {

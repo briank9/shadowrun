@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E20)
+// NAME: sr::ShadowCamera::ShadowCamera
+// DOES: [Lights] Creates a camera for drawing shadows, with zero at offset 0x450.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 1 immediate member store(s).
 struct Base {
     Base(int x);

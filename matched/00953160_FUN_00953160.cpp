@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record of a reference to an object, or none, a zero, two values and a float.
 // FUNCTION: 00953160
 struct Node { char pad_0[4]; int f4; };
 struct Cell {

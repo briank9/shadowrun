@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Projectile::ApplyImpulse
+// DOES: [Physics] Passes a push on to the body in the physics world; virtual function 84 of sr::Projectile.
 namespace Havok {
 struct Collidable {
   void vf54(int a, int b, float c);

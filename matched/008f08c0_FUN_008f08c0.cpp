@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Starts a change of a float over time: stores the start value, the end value and the length, sets the time to zero and the flag at offset 0.
 struct FloatBox {
     unsigned char f0;
     char pad1[3];

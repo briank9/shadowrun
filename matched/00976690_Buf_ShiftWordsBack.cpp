@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Copies the 16-bit values 6 to 49 from offset 0x7e back to the start of the object, unless the argument is true.
 struct WordBuf {
     char pad_0[0x7e];
     void ShiftWordsBack(char flag);

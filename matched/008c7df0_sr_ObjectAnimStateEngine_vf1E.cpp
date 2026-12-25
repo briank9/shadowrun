@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the pose of the object to a pose tree: opens a branch with the weight 1, runs the step of the base class and closes it; virtual function 30 of sr::ObjectAnimStateEngine.
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 008c7df0
 struct Obj {

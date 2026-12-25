@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record with the start values 0, 9999, 0 and -1.
 struct S89f350 {
     float f_0;
     int f_4;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Plays the sound with the event name at offset 0x17c, if there is a sound manager.
 struct AudioMgr {
   void PostPlayEventName(int a, int b);
 };

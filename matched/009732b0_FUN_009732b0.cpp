@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the value at offset 0x150 of the given object is 1 to 4 and the bit 18 at offset 0x84 is clear.
 struct P {
     char pad_0[0x84];
     unsigned f84;

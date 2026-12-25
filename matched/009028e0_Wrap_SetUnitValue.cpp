@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the marker of the HUD with the given number, with the value 1.
 int __stdcall List_FindByKey(int key);
 struct Phys {
     void ApplyPenetrationResponse(int id, float v);

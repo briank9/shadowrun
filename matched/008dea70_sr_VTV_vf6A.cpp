@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the entry of the table at offset 0x160 for the part with the given name, or zero when its number is lower than the one at offset 0x154; virtual function 106 of sr::Object and 3 more classes.
 struct VTV {
     char pad_0[0x154];
     int f154;

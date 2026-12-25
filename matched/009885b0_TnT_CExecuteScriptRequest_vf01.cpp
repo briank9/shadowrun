@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 8 of the given object; virtual function 1 of TnT::CExecuteScriptRequest.
 namespace TnT {
 struct Dispatch08 {
     virtual void f0();

@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// DOES: [Audio] Waits for several Windows events, for one or for all of them, with a time limit.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0098d960

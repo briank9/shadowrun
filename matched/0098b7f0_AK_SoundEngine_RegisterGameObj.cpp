@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0098b7f0
 // STATUS: MATCH
+// DOES: [Audio] Registers a sound object; the order goes into the queue of the sound thread. Returns 2 for the number zero.
 struct QueueMsg {
     short pad0;
     short type;

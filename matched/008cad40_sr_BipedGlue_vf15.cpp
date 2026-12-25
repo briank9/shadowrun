@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedGlue::SetTransform_008cad40
+// DOES: [Physics] Puts the character in the physics world at a new place and moves the three areas around him; virtual function 21 of sr::BipedGlue.
 struct HkGlue {
   void vf15(int a, int b, int c, int d);
 };

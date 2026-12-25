@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the flag at offset 0x830 of the given character when the flag at offset 0x28 is set, else the one at offset 0x831.
 // thiscall Pick(obj*): returns p->b830 when this->flag28 is set, else p->b831.
 struct Pick008bf590Arg {
   char pad_0[0x830];

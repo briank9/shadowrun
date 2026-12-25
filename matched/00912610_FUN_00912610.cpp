@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 006b57f0)
+// NAME: sr::HUDBinding::Create
+// DOES: [HUD] Creates an object of the class sr::HUDBinding: gets 720 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_0195a1a4;
 void* __cdecl Mem_AllocTagged(unsigned int size, int tag);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 48-byte entries backwards, last to first, with a function for each entry (makes a list entry of the buy screen equal to another one).
 struct Elem30 {
   char pad_0[0x30];
   void CopyAssignRefCounted(int x);                 // 0x923fd0 (thiscall, ret 4)

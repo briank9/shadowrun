@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether the float of the object is less than the given one.
 struct FC {
     float v;
     int FUN_008dada0(const float* p) const;

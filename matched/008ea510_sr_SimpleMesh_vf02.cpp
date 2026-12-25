@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SimpleMesh::Save
+// DOES: [Map] Saves the mesh; when the version is 0 or less also writes 48 bytes from offset 0x90 of the object of the reference at offset 0x34; virtual function 2 of sr::SimpleMesh.
 struct HdrB { char pad_0[0xc]; int count; };
 struct SerB { int pad_0; };
 typedef void (__thiscall *WriteFn)(void* self, void* p, int n);

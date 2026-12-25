@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template incfield)
+// DOES: [Core] Adds 1 to the 32-bit value at offset 0xd4 of the object.
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
 struct S {
     char pad_0[0xd4];

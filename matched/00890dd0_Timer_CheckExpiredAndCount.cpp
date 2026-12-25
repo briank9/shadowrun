@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns whether at least one second has passed since the time at offset 0x470 and the weapon has rounds in reserve.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NAME: Timer_CheckExpiredAndCount
 struct Clock { double Now(); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Stores the given values at offsets 0xc, 0, 4 and 8 of the object.
 struct Quad4 {
   float f0;
   int f1;

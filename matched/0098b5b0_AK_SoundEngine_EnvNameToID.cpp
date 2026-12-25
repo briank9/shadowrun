@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns the number of a sound environment by its name, or -1 when there is no list of environments.
 // FUNCTION: 0x0098b5b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

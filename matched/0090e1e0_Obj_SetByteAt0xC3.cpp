@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Writes the given value to the byte at offset 0xc3 of the object.
 // Stores a byte argument at offset 0xC3 of a __thiscall object.
 // FUNCTION: 0090e1e0
 struct ObjC3 {

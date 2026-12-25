@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ObjectAnimStateEngine::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class sr::ObjectAnimStateEngine: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008c7bc0
 struct GlobalObj {
     virtual void Release(int flags);

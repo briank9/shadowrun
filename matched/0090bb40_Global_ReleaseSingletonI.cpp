@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDReticle::UnregisterClass
+// DOES: [HUD] Takes back the registration of the class sr::HUDReticle: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0090bb40
 struct GlobalObj {
     virtual void Release(int flags);

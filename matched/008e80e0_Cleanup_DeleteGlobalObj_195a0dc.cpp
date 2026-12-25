@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::DebrisMesh::UnregisterClass
+// DOES: [Map] Takes back the registration of the class sr::DebrisMesh: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008e80e0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted batch unlisted_3636)
+// DOES: [Core] Sets the values at offsets 0 and 8 of the object to zero.
 #include <string.h>
 #pragma intrinsic(memset)
 struct S {

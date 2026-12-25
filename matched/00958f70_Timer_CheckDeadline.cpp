@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether less than one second has passed since the time at offset 0x6c.
 struct TimerT {
     char pad_00[8];
     char* p8;

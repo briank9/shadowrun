@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// NAME: sr::StaticMesh::StaticMesh
+// DOES: [Core] Creates an object of the class sr::StaticMesh: runs the constructor of sr::SimpleMesh and sets the start values at offsets 0x38, 0x3c and 0x40.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00bc0b60)
+// DOES: [Containers] Takes the 4-byte entry at the given place out of an array and returns the place through the first argument.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

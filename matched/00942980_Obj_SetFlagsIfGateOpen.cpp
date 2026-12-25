@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Stores a flag at offsets 0x830 and 0x831 while the character reloads; else only when the first argument is true, after Player_UpdateSpeedScale.
 char __stdcall Gate_CheckAndCall(int v);
 
 struct GateObj {

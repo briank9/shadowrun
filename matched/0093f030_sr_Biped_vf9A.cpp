@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the number of the weapon slot at offset 0x834, or of the present one (offset 0x833) when that is 7; virtual function 154 of sr::Biped and 1 more class.
 struct Biped {
     char pad_0[0x833];
     char field_833;

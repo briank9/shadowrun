@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the array of the given object (offset 4) and clears its three pointers.
 // FUNCTION: 008bbf60
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

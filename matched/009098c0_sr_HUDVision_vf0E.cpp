@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDVision::SetVisible
+// DOES: [HUD] Shows or hides the element for enhanced vision; when shown, sets the value at offset 0x180 to 4 and the one at offset 0x184 to 0; virtual function 14 of sr::HUDVision.
 struct HUDElement {
     char pad_0[0x180];
     void vf0E(int x);

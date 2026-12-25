@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::EntityRemovedChange::EntityRemovedChange_00947130
+// DOES: [Network] Creates a change "object removed" of the match state for the given object: stores its 16-bit number and sets the flag at offset 4.
 namespace sr {
 struct StateOfTheWorldChange {
     StateOfTheWorldChange() throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0093a430
+// NAME: sr::EntityRemovedChange::EntityRemovedChange
+// DOES: [Network] Creates an empty change "object removed" of the match state and gives it the next number.
 // FUNCTION: 009397b0
 extern int g_idCounter;
 inline void* operator new(unsigned int, void* p) { return p; }

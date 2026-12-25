@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of the reference at offset 0x64.
 struct TableRef {
   void TableRef_ReleaseEntry();
 };

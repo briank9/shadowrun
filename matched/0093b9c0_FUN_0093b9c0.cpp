@@ -1,4 +1,5 @@
 // STATUS: MATCH (direct in.v4() and in.v5() calls after f1d4=f1ac; b272=1)
+// DOES: [Network] Ends the packed update: notes its length at offset 0x1d4, sets the flag at offset 0x272 and calls virtual functions 4 and 5 of the part at offset 0x198.
 // FUNCTION: 0093b9c0
 struct Inner93 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); };
 struct Outer93 {

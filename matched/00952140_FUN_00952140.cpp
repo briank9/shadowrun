@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number into a message: one bit for whether it is the empty value 0x80000000 and, if not, the number with 5 bits.
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Obj952140 {
     void Fn65cc60(unsigned char* flag);

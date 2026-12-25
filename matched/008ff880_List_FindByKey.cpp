@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns the object with the given number (offset 0) from the array of pointers at offset 0xb4, or null.
 struct Item {
     int key;
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns whether the bits 0x7ffc0000 of the first 32-bit value of the given record equals 0x240000; virtual function 50 of sr::BipedGlue.
 namespace sr {
 struct BipedGlue {
     bool vf32(unsigned int* p);

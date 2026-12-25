@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the byte at offset 0x51 of the object to 1 and writes the given value to the byte at offset 0x52 of the object.
 struct S {
     char pad_0[0x51];
     unsigned char f_51;

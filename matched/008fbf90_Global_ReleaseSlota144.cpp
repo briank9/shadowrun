@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Difficulty::UnregisterClass
+// DOES: [Bots] Takes back the registration of the class sr::Difficulty: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008fbf90
 struct GlobalObj {
     virtual void Release(int flags);

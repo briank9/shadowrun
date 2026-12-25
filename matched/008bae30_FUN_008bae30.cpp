@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 008bb5e0)
+// DOES: [Containers] Fills a range of 16-byte entries with copies of one value.
 // FUNCTION: 008bae30
 struct Pair {
   double d;

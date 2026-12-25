@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Passes an error on to the common error handling of the C library, with the security value at 0x1106d90.
 // FLAGS: /O1 /Gy
 extern char g_c989998_str;
 extern char g_c989998_obj;

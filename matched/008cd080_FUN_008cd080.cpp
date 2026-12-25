@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::MotionVariant::MotionVariant
+// DOES: [Animation] Creates an object of the class sr::MotionVariant: runs the constructor of the base class and sets the start values of its 6 fields.
 // FILLER: J_ returns its value unchanged and makes no code of its own: it only sets the order of the stores.
 // FLAGS: /O2 /Gy /arch:SSE2
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

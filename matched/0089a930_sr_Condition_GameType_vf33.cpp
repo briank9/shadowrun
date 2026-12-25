@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game logic] Writes whether the 32-bit value at offset 0xa8 of the current game type (0x127905c) equals the 32-bit value at offset 0x68 of the object to the byte at offset 0x21 of the object; virtual function 51 of sr::Condition_GameType.
 // Thiscall: sets the bool at +0x21 to whether the int at +0xa8 of the global object equals this->field_68.
 struct Other {
   char pad_0[0xa8];

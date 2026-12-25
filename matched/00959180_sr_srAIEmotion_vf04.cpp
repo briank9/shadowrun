@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAIEmotion::OnEvent
+// DOES: [AI] Reacts to an event: sets the bit 0x2000 for the event 15, else runs the base class; virtual function 4 of sr::srAIEmotion.
 struct FlagsHost {
     void OrWithState(int a);
 };

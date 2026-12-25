@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes the 4-byte entry that the given iterator points to out of its list; the iterator then points to the one after it.
 #include <stddef.h>
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, size_t dstSize, const void* src, size_t count);
 struct EndHolderB { char pad_0[8]; int end; };

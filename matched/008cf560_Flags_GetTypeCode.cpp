@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns 1 when the kind in the bits 13 and 14 of the object number (offset 4) is 1 and its top bit is clear, else 0.
 struct FlagObj {
     char pad_0[4];
     unsigned short flags;   // +0x4

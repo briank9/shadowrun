@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Puts an order into the queue of the sound thread under its lock: stores the kind of the order and copies the record.
 // FUNCTION: 0x0098faf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 20-byte entries, first to last, to another place and returns the end of the copy; used by sr::Dialogue::StopSpeaker.
 // ported from sister 008b7320 family: _Copy_opt-style loop (no null check), memberwise operator=, returns _Dest
 struct Rec {
   int a, b, c, d, e;

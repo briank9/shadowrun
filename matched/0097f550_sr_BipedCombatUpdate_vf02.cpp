@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Notes for the given number whether the character has the spell 4 (offset 0x289) and clears the flag at offset 0x272; virtual function 2 of sr::BipedCombatUpdate.
 // FUNCTION: 0097f550
 namespace sr {
 struct Registry {

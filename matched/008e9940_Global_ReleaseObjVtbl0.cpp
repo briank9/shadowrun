@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::StaticMesh::UnregisterClass
+// DOES: [Map] Takes back the registration of the class sr::StaticMesh: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008e9940
 struct GlobalObj {
     virtual void Release(int flags);

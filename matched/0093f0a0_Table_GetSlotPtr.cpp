@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the address of the weapon slot with the given number, or null for 4 and more.
 struct SlotTable {
   char pad_0[0x838];
   int Table_GetSlotPtr(unsigned char idx);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the flag at offset 0x614 or the one at offset 0x616 is set.
 // FUNCTION: 0093efc0
 struct Flags {
   char pad_0[0x614];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Stores a flag at offset 0x830 of the given character when the flag at offset 0x28 is set, else at offset 0x831.
 struct Target830 {
     char pad[0x830];
     unsigned char a;

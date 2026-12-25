@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F30)
+// DOES: [Core] Copies 8 bytes from the object (offset 0x110) to the result object and returns it.
 // getter returning an 8-byte member struct by value (user ctor -> hidden pointer) from +0x110.
 struct S { int a, b; S() {} };
 struct X {

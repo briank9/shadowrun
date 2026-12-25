@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Finds the 8-byte entry with the given key in an array and returns its place through the first argument, or the end.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Ent { unsigned key; unsigned val; };

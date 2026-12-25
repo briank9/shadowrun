@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Takes the product of two numbers off the float of the object and returns whether it is now zero or less.
 struct FVal {
   float v;
   // FUNCTION: 008dadd0

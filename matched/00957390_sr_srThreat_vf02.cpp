@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srThreat::GetKindText
+// DOES: [AI] Returns the text for a kind of threat: "hologram" for 7, "minion" for 8, "zombie" for 9, else that of the base class; virtual function 2 of sr::srThreat.
 namespace gaia {
 struct Threat {
     wchar_t* vf02(int t);

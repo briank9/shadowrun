@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::MotionVariantData::UnregisterClass
+// DOES: [Animation] Takes back the registration of the class sr::MotionVariantData: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 008cd730
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the given value at offset 0x324 of the object; used by sr::ObjectManager::SetEntityGroupId and sr::ObjectGroupIDChange::Apply.
 // Stores its int argument at offset 0x324 of a __thiscall object.
 // FUNCTION: 008da1f0
 struct Obj324 {

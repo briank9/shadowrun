@@ -1,5 +1,6 @@
 // FUNCTION: 009154f0
 // STATUS: MATCH
+// DOES: [Containers] Fills empty memory with the given number of copies of one 68-byte entry and returns the end.
 
 #include <vector>
 

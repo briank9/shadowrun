@@ -1,4 +1,5 @@
 // STATUS: MATCH 100.0% (44/44B)
+// DOES: [Containers] Part of sorting pointers: takes the first entry out of a heap and puts another one in its place.
 // FLAGS: /O2 /Gy /EHsc
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

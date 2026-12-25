@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the byte at offset 0xac of the object to 1 and stores the given value at offset 0xb0 of the object.
 struct S {
     char pad_0[0xac];
     unsigned char f_ac;

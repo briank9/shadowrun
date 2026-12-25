@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores a number at offset 0x408 and sets the flag at offset 0x405, unless the flag at offset 0x1e4 is set.
 // FUNCTION: 00952bd0
 struct Cls {
     char pad0[0x1e4];

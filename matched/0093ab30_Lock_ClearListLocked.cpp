@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Empties a list under its lock at offset 0xc.
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct ListSentinel {

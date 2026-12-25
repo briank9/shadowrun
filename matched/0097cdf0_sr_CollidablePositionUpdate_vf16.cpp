@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::CollidablePositionUpdate::UpdatePriority
+// DOES: [Network] Works out how urgent the update of an object is; when the flag at offset 0x6c8 is set takes the fixed value at 0x110447c, unless it is zero now; virtual function 22 of sr::CollidablePositionUpdate.
 extern int g_0110447c;
 struct NetUpdate {
     char pad_0[0x60];

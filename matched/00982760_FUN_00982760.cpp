@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the values at offsets 0 and 8 of the object to zero and returns the object.
 #include <string.h>
 #pragma intrinsic(memset)
 struct Obj { char q[8]; short s; Obj* FUN_00982760(); };
