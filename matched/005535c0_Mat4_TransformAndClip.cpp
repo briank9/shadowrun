@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Multiplies the matrix of a drawing pool by the chosen transform and adds the result to the drawing list; returns false when there is no entry for it, and does nothing for transform 0; used to draw particle layers and tracers.
 // FILLER: __declspec(noalias) on append keeps the frame and the order of the product (9.4% without it, also with the real body of append in this file)
 // The matrix product is a member of the 4x3 matrix, all 16 elements written the same way: m[r][k] * b(k, c). As a member the
 // left matrix keeps its low symbol number although the right one is computed first, which decides the xmm registers.
