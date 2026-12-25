@@ -1,4 +1,4 @@
-// STATUS: 71.3% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 255 wrong rows with stack slots masked, before 326; 71.3% by bytes, before 50.7%; left: ring copy loops per channel, block pointer registers, tap products, a few comb loads and the 5.1 mix)
+// STATUS: 71.7% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 249 wrong rows with stack slots masked, before 326; 71.7% by bytes, before 50.7%; left: ring and comb operand orders, mix registers, a few block pointers)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -430,8 +430,7 @@ struct DelayFilter {
                     if (i == 5) m_uIdx = 0;
                 }
                 unsigned long uLeft = uFrames - uDone;
-                uRem = m_uRem;
-                if (uRem >= uLeft) uRem = uLeft;
+                uRem = m_uRem < uLeft ? m_uRem : uLeft;
             }
         }
         for (i = 0; i < 5; i++) m_pTap[i] = p[i];
@@ -563,13 +562,13 @@ long RoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
             float fWA = fWidth * 0.5f;
             fWA += 0.5f;
             unsigned long uRest = n - uVec * 4;
-            float* pL = m_pRev[0];
-            float* pR = m_pRev[1];
             float* e0 = m_pBuf[0];
             float* e1 = m_pBuf[1];
             float* e2 = m_pBuf[2];
             float* e3 = m_pBuf[3];
             float* e4 = m_pBuf[4];
+            float* pL = m_pRev[0];
+            float* pR = m_pRev[1];
             __m128 vGain = _mm_load1_ps(&fGain);
             __m128 vRev = _mm_load1_ps(&fRev);
             __m128 vLevel = _mm_load1_ps(&fLevel);

@@ -4843,6 +4843,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSON: A SECOND XOR FOR A REGISTER THAT IS ALREADY ZERO (Dec 25, 0086e480 matched, one marked filler)
 - `xor ebx,ebx` twice: one of the zeros came through a small struct copy (`Values v = { a, b }; ev->values = v;`). An 8-byte struct copy is split up late, so its zeros are values of their own with their own xor.
 
+## LESSONS: LARGE WWISE REVERBS, SECOND ROUND (Dec 25, eight functions, still open; cl 13.10)
+- `cmp; jae; mov; cmp; jne` in the first comb: `uRun = (uAvail < uFrames ? uAvail : uFrames); if (uFrames == uRun)`. With the operands of the last test turned round, cl removes it.
+- A separate output pointer (`float* pOut = pBuf;` before the vector loop, `pBuf = pOut;` after it) was most of the gain in 009f8040 (307 -> 191 wrong rows) and helps the start of 009fa290; in 009e7930, 009e99e0, 009ec730 and 009f07d0 it makes things worse.
+- One local more or less changes the operand order in all later sections. Fix from front to back and judge a change by the total.
+- Copy the best forms of the nearest relative as a start, then test each one again: they do not carry over as a whole.
+
 ## LESSON: ONE UNIFORM MATRIX PRODUCT, THEN COUNT THE NAMES BEFORE IT (Dec 25, 00559370 99.5 -> 100%, no filler)
 - Write the product the same way for every element (here `a.m[i][1]*b[1][j] + a.m[i][0]*b[0][j] + a.m[i][2]*b[2][j]`), not with another accessor per statement.
 - The members of a local matrix get their numbers in order of first use, in packs of 32. The original had row 0 in the first pack and rows 1 to 3 in a later one, so exactly eight more named variables had to exist before the product. Named, used references in the caller (clock, color, world, position, manager ...) gave them.

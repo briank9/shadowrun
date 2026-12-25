@@ -1,4 +1,4 @@
-// STATUS: 17.1% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 162 wrong rows with stack slots masked, before 211; 17.1% by bytes, before 45.5%; left: registers of the buffer pointer around the tail, a few comb loads, ring loops, low-pass and mix registers)
+// STATUS: 31.0% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 159 wrong rows with stack slots masked, before 211; 31.0% by bytes, before 45.5%; left: registers of the buffer pointer around the tail, a few comb loads, ring loops, low-pass and mix registers)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -26,7 +26,7 @@ struct IStereoReverbParams {
     __forceinline float GetDecayTime() { Lock(); float f = m_fDecayTime; Unlock(); return f; }
     __forceinline float GetWidth() { Lock(); float f = m_fWidth; Unlock(); return f; }
     __forceinline float GetCutoff() { Lock(); float f = m_fCutoff; Unlock(); return f; }
-    __forceinline float GetOutputGain() { Lock(); float f = m_fOutputDb; Unlock(); return powf(10.0f, f * 0.05f); }
+    __forceinline float GetOutputGain() { Lock(); float f = m_fOutputDb; Unlock(); return (float)pow(10.0, (double)(f * 0.05f)); }
     float GetFrontGain(); // 009e0f20
     float GetRearGain();  // 009e0e70
 };
@@ -308,10 +308,9 @@ struct StereoReverbDelayLine {
         float* pEnd = m_pEnd;
         unsigned long uRem = (unsigned long)(pEnd - p);
         unsigned long uBlock;
-        unsigned long uDone;
+        unsigned long uDone = 0;
         if (uRem < uFrames) {
             uBlock = uRem;
-            uDone = 0;
         } else {
             unsigned long n = uFrames;
             do {
