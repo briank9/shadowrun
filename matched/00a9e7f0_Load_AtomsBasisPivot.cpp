@@ -1,4 +1,4 @@
-// STATUS: 63.1% by bytes, but only 43 wrong rows (the older version had 69.4% and 87); plain inlines of 00a9c840; left: load order of the vector parts in lengthInverse3
+// STATUS: 63.0% by bytes, but only 38 wrong rows (the older version had 63.1% and 43); vector lengths return a small float class; left: load order of the vector parts in lengthInverse3 (3313/3305 bytes)
 // DOES: [Physics] Converts a wheel constraint saved in an older Havok format to the new one: suspension frame and travel limits, spring strength and damping, axle and steering directions.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /EHsc
@@ -7,7 +7,10 @@ typedef float hkReal;
 namespace hkMath {
   inline hkReal fabs(hkReal r) { return fabsf(r); }
   __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
 }
+struct hkVector4; 
+struct hkSimd { hkReal m; __forceinline hkSimd() {} __forceinline hkSimd(hkReal r) : m(r) {} __forceinline operator hkReal() const { return m; } };
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   hkVector4() {}
@@ -16,33 +19,26 @@ struct __declspec(align(16)) hkVector4 {
   const hkReal& operator()(int i) const { return (&x)[i]; }
   void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   void setZero4() { x = y = z = w = 0.0f; }
-  hkReal length3() const { return hkMath::sqrt(x * x + y * y + z * z); }
-  hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+  __forceinline hkSimd lengthSquared3() const { return x * x + y * y + z * z; }
+  __forceinline hkSimd length3() const { return hkMath::sqrt(lengthSquared3()); }
   void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
-  __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); hkReal inv; if (l2 != 0.0f) inv = 1.0f / hkMath::sqrt(l2); else inv = 0.0f; return inv; }
-  __forceinline void normalize3() {
-    hkReal l2 = lengthSquared3();
-    hkReal inv;
-    if (l2 != 0.0f) inv = 1.0f / hkMath::sqrt(l2);
-    else inv = 0.0f;
-    mul4(inv);
-  }
+  __forceinline hkSimd lengthInverse3() const { hkReal l2 = lengthSquared3(); hkReal inv; if (l2 != 0.0f) inv = 1.0f / hkMath::sqrt(l2); else inv = 0.0f; return inv; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
   void setCross(const hkVector4& v1, const hkVector4& v2) {
-    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
-    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
-    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
-    (*this)(0) = nx; (*this)(1) = ny; (*this)(2) = nz; (*this)(3) = 0.0f;
+    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1); const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2); const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+    set(nx, ny, nz, 0.0f);
   }
 };
-struct hkRotation {
-  hkVector4 col[3];
-  hkVector4& getColumn(int i) { return col[i]; }
-  __forceinline void setCols(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2) { col[0] = c0; col[1] = c1; col[2] = c2; }
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2; hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  __forceinline void setCols(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2) { getColumn(0) = c0; getColumn(1) = c1; getColumn(2) = c2; }
   __forceinline void setIdentity() {
     hkVector4 zero; zero.setZero4();
-    col[0] = zero; col[1] = zero; col[2] = zero;
-    col[0](0) = 1.0f; col[1](1) = 1.0f; col[2](2) = 1.0f;
+    getColumn(0) = zero; getColumn(1) = zero; getColumn(2) = zero;
+    getColumn(0)(0) = 1.0f; getColumn(1)(1) = 1.0f; getColumn(2)(2) = 1.0f;
   }
+};
+struct hkRotation : hkMatrix3 {
   void setMul(const hkRotation& a, const hkRotation& b);                           // 0xb41d70
 };
 struct hkTransform { hkRotation rot; hkVector4 trans; };
@@ -52,9 +48,7 @@ __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVec
   int min = 0;
   int ok1 = 1;
   int ok2 = 2;
-  hkReal a0 = hkMath::fabs(vectorIn(0));
-  hkReal a1 = hkMath::fabs(vectorIn(1));
-  hkReal a2 = hkMath::fabs(vectorIn(2));
+  hkReal a0 = hkMath::fabs(vectorIn(0)); hkReal a1 = hkMath::fabs(vectorIn(1)); hkReal a2 = hkMath::fabs(vectorIn(2));
   if (a1 < a0) {
     ok1 = 0;
     min = 1;
@@ -65,26 +59,15 @@ __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVec
     min = 2;
   }
   biVectorOut.setZero4();
-  biVectorOut(ok1) = vectorIn(ok2);
-  biVectorOut(ok2) = -vectorIn(ok1);
+  biVectorOut(ok1) = vectorIn(ok2); biVectorOut(ok2) = -vectorIn(ok1);
 }
 __forceinline void buildOrthonormal(const hkVector4& dir, hkRotation& out)
 {
-  out.getColumn(0) = dir;
-  calculatePerpendicularVector(dir, out.getColumn(1));
-  out.getColumn(1).normalize3();
-  out.getColumn(2).setCross(dir, out.getColumn(1));
+  out.getColumn(0) = dir; calculatePerpendicularVector(dir, out.getColumn(1)); out.getColumn(1).normalize3(); out.getColumn(2).setCross(dir, out.getColumn(1));
 }
 __forceinline void buildOrthonormal(const hkVector4& dir, const hkVector4& dir2, hkRotation& out)
 {
-  out.getColumn(0) = dir;
-  out.getColumn(2).setCross(dir, dir2);
-  if (out.getColumn(2).length3() < 1.1920928955078125e-07f) {
-    buildOrthonormal(dir, out);
-    return;
-  }
-  out.getColumn(2).normalize3();
-  out.getColumn(1).setCross(out.getColumn(2), dir);
+  out.getColumn(0) = dir; out.getColumn(2).setCross(dir, dir2); if (out.getColumn(2).length3() < 1.1920928955078125e-07f) { buildOrthonormal(dir, out); return; } out.getColumn(2).normalize3(); out.getColumn(1).setCross(out.getColumn(2), dir);
 }
 
 struct hkClassMember;
