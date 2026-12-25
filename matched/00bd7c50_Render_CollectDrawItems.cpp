@@ -1,5 +1,5 @@
-// STATUS: 60.6% right length; left: frame 0x50 instead of 0x5c (key and the short ids share the dead slot of parameter a, the original gives that slot to the loop offset)
-// NOTE: with "if (!b) b = &lb;" as well every instruction but the frame size and one index order is right (5 of 184 rows), but it is 9 bytes short and scores 28.9%.
+// STATUS: 28.9% by bytes, 68 wrong rows, no filler (the older version had 60.6% and 86); the original shares no stack slots in this function, the reason is not known
+// NOTE: with a volatile first extra field in SetB (`volatile int x`) cl shares no slots either, and only 2 rows are wrong (99.7%): the element address is [offset + elems] instead of [elems + offset], twice
 // DOES: [Rendering] Goes through a list of keyed elements, looks up the object behind each key and sorts new ones into an id list or a key/value list, marking repeats in two lookup maps.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
@@ -43,7 +43,7 @@ struct IdVec { void push_back(const unsigned& v); };   // 0xbd7be0
 struct KVVec { void push_back(const KV& v); };         // 0xbd7b20
 
 struct SetA : MapA { int x, y; SetA() : x(0), y(0) {} __forceinline bool Has(const unsigned& k) { return find(k) != end(); } __forceinline bool HasN(const unsigned& k) { return find(k)._Mynode() != end()._Mynode(); } __forceinline bool HasE(const unsigned& k) { iterator e = end(); iterator it = find(k); return it != e; } __forceinline bool HasI(const unsigned& k) { iterator it = find(k); return it != end(); } };
-struct SetB : MapB { int x, y; SetB() : x(0), y(0) {} __forceinline bool Has(const unsigned short& k) { return find(k) != end(); } __forceinline bool HasN(const unsigned short& k) { return find(k)._Mynode() != end()._Mynode(); } __forceinline bool HasE(const unsigned short& k) { iterator e = end(); iterator it = find(k); return it != e; } __forceinline bool HasI(const unsigned short& k) { iterator it = find(k); return it != end(); } };
+struct SetB : MapB { int x; int y; SetB() : x(0), y(0) {} __forceinline bool Has(const unsigned short& k) { return find(k) != end(); } __forceinline bool HasN(const unsigned short& k) { return find(k)._Mynode() != end()._Mynode(); } __forceinline bool HasE(const unsigned short& k) { iterator e = end(); iterator it = find(k); return it != e; } __forceinline bool HasI(const unsigned short& k) { iterator it = find(k); return it != end(); } };
 
 struct Thing { int f0; unsigned id; unsigned short Id() const { return (unsigned short)id; } };
 Thing* Check_MatchTypeAndDispatch(unsigned key);
@@ -60,28 +60,24 @@ struct Collector {
 // FUNCTION: 00bd7c50
 void Collector::Collect(IdVec* ids, KVVec* pairs, SetA* a, SetB* b)
 {
-  unsigned key;
-  unsigned val;
-  unsigned id;
-  unsigned short u;
-  int i;
+  unsigned key; unsigned val; unsigned id; unsigned short u; int i;
   SetA la;
   SetB lb;
   if (!a) a = &la;
-  SetB* pb = b ? b : &lb;
+  if (!b) b = &lb;
   for (i = 0; i < count; i++) {
     key = elems[i].key;
     val = elems[i].val;
     Thing* t = Check_MatchTypeAndDispatch(key);
     bool found = a->find(key)._Mynode() != a->end()._Mynode();
-    if (found || (t && pb->find(t->Id())._Mynode() != pb->end()._Mynode())) {
+    if (found || (t && b->find(t->Id())._Mynode() != b->end()._Mynode())) {
       (*a)[key] = 1;
-      if (t) (*pb)[t->Id()] = 1;
+      if (t) (*b)[t->Id()] = 1;
     } else {
       (*a)[key] = 0;
       if (t) {
         id = t->id; ids->push_back(id);
-        u = (unsigned short)t->id; (*pb)[u] = 0;
+        u = (unsigned short)t->id; (*b)[u] = 0;
       } else {
         pairs->push_back(KV(key, val));
       }

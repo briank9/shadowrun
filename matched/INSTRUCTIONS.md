@@ -4706,6 +4706,17 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Operand forms in unrolled loops also shift with the amount of code before them (steps of about 150 to 200 statements).
 - Large functions: greedy search on the count of wrong rows, 1 to 3 text choices changed at a time, beats keeping the best variant per section.
 
+## LESSONS: SEQUENCE NUMBERS AND ONE LOG MACRO (Dec 25, 00671430 matched, 41.2% to 100%)
+
+- Sequence numbers are a small class whose operators build on each other: `!=` calls `==`, `>=` calls `<`, `+` works on a copy, `-` goes through a local. Plain unsigned gave the wrong scratch registers (3,000 forms had failed).
+- ONE log macro for all logs of a function, with `if (p->IsOn())`, where IsOn reads the level through `Threshold()` with a named int. Different macros per log only imitate this. Symptom: some checks are `cmp [p+8],eax`, others `cmp edx,[cfg+20c]` in the same function.
+- Open files with the same log class: 0064b600, 0065c120, 006654a0.
+
+## LESSONS: NO SLOT SHARING IN THE ORIGINAL (Dec 25, 00bd7c50)
+
+- Our frame is too small and our locals land in dead parameter slots: as a quick TEST make one stored field volatile. If the rows collapse (86 to 2 in 00bd7c50), the original shares no slots at all in this function. 24 flag sets, try blocks and other volatile places did not explain it there. The volatile itself is filler: use it only to see what else is wrong.
+- Two saved pointers with equal reference counts in the wrong order (00b18ab0, 00ad9c60): still open; one answer may solve both.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
