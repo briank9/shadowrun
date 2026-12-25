@@ -1,0 +1,1 @@
+005f55a0	100.0	0	247	default	MATCH: improved from 54.1%: y of the source vector is read in both arms of the length test (then and else), so cl loads it before the test and keeps it over the static's guard branch; the result is stored with v = Vec3(x, y, z)

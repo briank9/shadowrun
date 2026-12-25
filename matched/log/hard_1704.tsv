@@ -1,0 +1,1 @@
+00656750	49.3	0	41	default	unchanged: same 4 rows; 41 more trunk forms (zero plus 4, loops, struct returns, default arguments, late second use). cl writes lea reg,[zero+K] only when the constant is assigned to a variable that has a second assignment on another path (0057e2d0: Min-style clamp), a constant kept in a register because of a second use gives mov edi,4
