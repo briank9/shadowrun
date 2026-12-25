@@ -1,6 +1,5 @@
-// STATUS: 95.3% exact length; left: x87 operand order in the first normalize and at a few places in the six-plane part for a line
+// STATUS: 56.8% of the bytes, 31 wrong rows (before 95.3% and 61 rows), 4586/4598 bytes; one vector class for all places. Left: x87 operand order in the plane-sum length, the second normal and the six-plane part
 // DOES: [Physics] Computes the plane of every triangle of a convex hull; detects a flat hull and adds its border planes, and makes six planes around a hull that is only a line or a point.
-// NOTE: normalize3B, dot3B and so on are copies of one vector helper with another operand order; they emit no extra code.
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt, fabs)
@@ -17,48 +16,17 @@ struct hkBool {
 };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b(0); y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void normalize3() { const float l = x * x + y * y + z * z; hkSimdReal q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; float r = q; (*this)(0) *= r; y *= r; z *= r; w *= r; }
-    __forceinline void setSub4B(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void normalize3B() { const float l = x * x + y * y + z * z; const float q = l != 0.0f ? hkReal(hkMath::sqrtInverse(l)) : hkReal(0.0f); const double r = q; (*this)(0) *= r; (*this)(1) *= r; z *= r; w *= r; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const float n0 = a(1) * b(2) - a(2) * b(1); const float n1 = a(2) * b(0) - a(0) * b(2); const float n2 = a(0) * b(1) - a(1) * b(0); set(n0, n1, n2, 0.0f); }
-    __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline void normalize3C() { const float l = x * x + y * y + z * z; const float q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; const float& r = q; x *= r; y = y * r; z *= r; w *= r; }
-    __forceinline hkSimdReal dot3(const hkVector4& a) const { return x * a(0) + a.y * y + z * a(2); }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b.x; y = a.y + b.y; z = a.z + b.z; w = a(3) + b.w; }
-    __forceinline float lengthSquared4() const { return x * x + y * y + z * z + w * w; }
-    __forceinline void setSub4C(const hkVector4& a, const hkVector4& b) { x = a(0) - b(0); y = a.y - b.y; z = a(2) - b(2); w = a.w - b.w; }
-    __forceinline void setSub4D(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; (*this)(1) = a(1) - b(1); (*this)(2) = a.z - b(2); w = a.w - b.w; }
-    __forceinline void normalize3D() { const float l = x * x + y * y + z * z; const float q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; const float r = q; x *= r; y = y * r; z *= r; w *= r; }
-    __forceinline float dot3B(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline void setSub4E(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a(1) - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setCrossB(const hkVector4& a, const hkVector4& b) { const double n0 = a(1) * b(2) - a(2) * b(1); const double n1 = a(2) * b(0) - a(0) * b(2); const double n2 = b(1) * a(0) - b(0) * a(1); set(n0, n1, n2, 0.0f); }
-    __forceinline void normalize3E() { const float l = x * x + y * y + z * z; const float q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; const float r = q; x *= r; y *= r; z *= r; w *= r; }
-    __forceinline void setSub4F(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a(2) - b(2); w = a.w - b.w; }
-    __forceinline void setSub4G(const hkVector4& a, const hkVector4& b) { x = a.x - b(0); y = a.y - b.y; z = a.z - b.z; (*this)(3) = a(3) - b.w; }
-    __forceinline void setCrossC(const hkVector4& a, const hkVector4& b) { const float n0 = a(1) * b(2) - a(2) * b(1); const float n1 = a.z * b(0) - a.x * b(2); const float n2 = a(0) * b(1) - a(1) * b(0); set(n0, n1, n2, 0.0f); }
-    __forceinline void normalize3F() { const float l = x * x + y * y + z * z; const float q = (l == 0.0f) ? 0.0f : hkMath::sqrtInverse(l); const float r = q; x *= r; y *= r; z *= r; w *= r; }
-    __forceinline void setCrossD(const hkVector4& a, const hkVector4& b) { const float n0 = b(2) * a(1) - a(2) * b(1); const float n1 = a(2) * b(0) - a(0) * b(2); const float n2 = a(0) * b(1) - a(1) * b(0); set(n0, n1, n2, 0.0f); }
-    __forceinline void normalize3G() { const float l = (*this)(0) * (*this)(0) + y * y + z * z; const float q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; const float r = q; x *= r; (*this)(1) = r * (*this)(1); z = r * z; w *= r; }
-    __forceinline float dot3C(const hkVector4& a) const { return x * a.x + y * a.y + a(2) * z; }
-    __forceinline void setCrossE(const hkVector4& a, const hkVector4& b) { const float n0 = a(1) * b(2) - a(2) * b(1); const float n1 = a(2) * b(0) - a(0) * b(2); const float n2 = a.x * b.y - b.x * a.y; set(n0, n1, n2, 0.0f); }
-    __forceinline void normalize3H() { const float l = x * x + y * y + z * z; const float q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; const float r = q; x *= r; y *= r; (*this)(2) = (*this)(2) * r; w *= r; }
-    __forceinline hkSimdReal dot3D(const hkVector4& a) const { return (*this)(0) * a.x + z * a.z + (*this)(1) * a.y; }
-    __forceinline void setSub4H(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; (*this)(3) = a(3) - b.w; }
-    __forceinline void setCrossF(const hkVector4& a, const hkVector4& b) { float n0 = a(1) * b(2) - a(2) * b(1); float n1 = b(0) * a(2) - a(0) * b(2); float n2 = b.y * a(0) - a(1) * b.x; set(n0, n1, n2, 0.0f); }
-    __forceinline float dot3E(const hkVector4& a) const { return (*this)(0) * a(0) + y * a.y + z * a.z; }
-    __forceinline void setAdd4B(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a(3) + b(3); }
-    __forceinline hkSimdReal dot3F(const hkVector4& a) const { return a(0) * (*this)(0) + y * a.y + z * a.z; }
-    __forceinline void setCrossG(const hkVector4& a, const hkVector4& b) { const double n0 = a(1) * b(2) - a(2) * b(1); const double n1 = b(0) * a(2) - a(0) * b(2); const double n2 = a(0) * b(1) - a(1) * b(0); set(n0, n1, n2, 0.0f); }
-    __forceinline void normalize3I() { const float l = x * x + y * y + z * z; const float q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; const float r = q; x = x * r; y *= r; z *= r; w *= r; }
-    __forceinline void setCrossH(const hkVector4& a, const hkVector4& b) { const float n0 = a(1) * b(2) - a(2) * b(1); const float n1 = a(2) * b(0) - a(0) * b(2); const float n2 = b(1) * a.x - b(0) * a.y; set(n0, n1, n2, 0.0f); }
-    __forceinline void normalize3J() { const float l = x * x + y * y + z * z; hkSimdReal q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; const float r = q; x *= r; y *= r; z = r * z; w *= r; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a.z - b(2); (*this)(3) = a(3) - b(3); }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a(3) + b(3); }
     __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline float dot3G(const hkVector4& a) const { return (*this)(0) * a.x + y * a.y + (*this)(2) * a.z; }
-    __forceinline float dot3H(const hkVector4& a) const { return y * a.y + x * a.x + a(2) * z; }
-    __forceinline float dot3I(const hkVector4& a) const { return z * a.z + x * a.x + y * a.y; }
-    __forceinline void normalize3K() { const float l = x * x + y * y + z * z; const double q = l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f; const float r = q; x *= r; y *= r; z *= r; w *= r; }
-    __forceinline hkSimdReal dot3J(const hkVector4& a) const { return x * a.x + y * a.y + a.z * z; }
+    __forceinline hkSimdReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline float lengthSquared4() const { return x * x + y * y + z * z + w * w; }
+    __forceinline hkSimdReal lengthInverse3() const { const float l = x * x + y * y + z * z; return l != 0.0f ? hkReal(hkMath::sqrtInverse(l)) : hkReal(0.0f); }
+    __forceinline void mul4(hkSimdReal r) { const float f = r; x *= f; y *= f; z *= f; w *= f; }
+    __forceinline void setMul4(hkSimdReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline hkSimdReal dot3(const hkVector4& a) const { return x * a(0) + a.y * y + a.z * z; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { float n0 = a(1) * b(2) - a(2) * b(1); float n1 = b(0) * a(2) - a.x * b.z; float n2 = b.y * a(0) - a(1) * b.x; set(n0, n1, n2, 0.0f); }
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
@@ -212,13 +180,13 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
             hkVector4 v2 = geom.m_vertices[edges[nnn].m_vertex];
             hkVector4 e1; e1.setSub4(v0, v1);
             e1.normalize3();
-            hkVector4 e2; e2.setSub4B(v2, v1);
-            e2.normalize3B();
+            hkVector4 e2; e2.setSub4(v2, v1);
+            e2.normalize3();
             plane.setCross(e1, e2);
             if (plane.lengthSquared3() < cfg.m_planeTol) {
                 planes.setSize(planes.getSize() - 1);
             } else {
-                plane.normalize3C();
+                plane.normalize3();
                 plane(3) = -hkReal(plane.dot3(v0));
                 Entry& ent = entries.expandOne();
                 ent.m_plane = plane;
@@ -261,11 +229,11 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
             }
         }
         if (flag) {
-            hkVector4 e1; e1.setSub4C(tri.m_data[0], tri.m_data[1]);
-            hkVector4 e2; e2.setSub4D(tri.m_data[0], tri.m_data[2]);
+            hkVector4 e1; e1.setSub4(tri.m_data[0], tri.m_data[1]);
+            hkVector4 e2; e2.setSub4(tri.m_data[0], tri.m_data[2]);
             normal.setCross(e1, e2);
-            normal.normalize3D();
-            normal(3) = -normal.dot3B(tri.m_data[0]);
+            normal.normalize3();
+            normal(3) = -(hkReal)normal.dot3(tri.m_data[0]);
         }
     }
 
@@ -280,19 +248,19 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
         if (geom.m_numEdges == 1) {
             v0 = geom.m_vertices[geom.m_edges[0].m_vertex];
             hkVector4 one; one.set(1.0f, 0.0f, 0.0f, 0.0f);
-            v1.setAdd4B(v0, one);
+            v1.setAdd4(v0, one);
         } else {
             v0 = geom.m_vertices[geom.m_edges[0].m_vertex];
             v1 = geom.m_vertices[geom.m_edges[geom.m_edges[0].m_opposite].m_vertex];
         }
-         d.setSub4B(v0, v1);
+         d.setSub4(v0, v1);
         hkReal best = 3.40282e+38f;
         
         for (int k = 0; k < 3; k++) {
             hkVector4 axis;
             axis(0) = 0.0f; axis(1) = 0.0f; axis(2) = 0.0f;
             axis(k) = 1.0f;
-            hkReal dd = hkMath::fabs(axis.dot3F(d));
+            hkReal dd = hkMath::fabs(axis.dot3(d));
             if (dd < best) {
                 best = dd;
                 bestAxis = axis;
@@ -300,26 +268,26 @@ hkBool FUN_00b2eb10(const Config& cfg, const Geom& geom, const hkArray<hkVector4
         }
         planes.setSize(n + 6);
         hkVector4& p0 = planes[n];
-        p0.setCrossG(d, bestAxis);
-        p0.normalize3I();
-        p0(3) = -v0.dot3B(p0);
+        p0.setCross(d, bestAxis);
+        p0.normalize3();
+        p0(3) = -(hkReal)v0.dot3(p0);
         hkVector4& p1 = planes[n + 1];
-        p1.setCrossH(d, p0);
-        p1.normalize3J();
-        p1(3) = -hkReal(p1.dot3B(v0));
+        p1.setCross(d, p0);
+        p1.normalize3();
+        p1(3) = -hkReal(p1.dot3(v0));
         hkVector4& p2 = planes[n + 2];
         p2.setNeg4(p0);
-        p2(3) = -v0.dot3G(p2);
+        p2(3) = -(hkReal)v0.dot3(p2);
         hkVector4& p3 = planes.m_data[n + 3];
         p3.setNeg4(p1);
-        p3(3) = -v0.dot3H(p3);
+        p3(3) = -(hkReal)v0.dot3(p3);
         hkVector4& p4 = planes[n + 4];
-        p4 = d; p4.normalize3E();
-        p4(3) = -p4.dot3I(v0);
+        p4 = d; p4.normalize3();
+        p4(3) = -(hkReal)p4.dot3(v0);
         hkVector4& p5 = planes[n + 5];
         p5.setNeg4(p4);
-        p5.normalize3K();
-        p5(3) = (geom.m_numEdges == 1) ? hkReal(-p5.dot3J(v0)) : hkReal(-p5.dot3C(v1));
+        p5.normalize3();
+        p5(3) = (geom.m_numEdges == 1) ? hkReal(-(hkReal)p5.dot3(v0)) : hkReal(-(hkReal)p5.dot3(v1));
     }
 
     if (flag && cfg.m_flag) {

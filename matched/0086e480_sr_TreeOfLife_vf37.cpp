@@ -1,4 +1,4 @@
-// STATUS: 93.6% - unneeded volatile removed; 516/516 bytes, second handle test branches reversed and ebx cleared before dispatcher lookup instead of in event setup
+// STATUS: 58.1% (before 93.6%), but only 1 wrong row instead of 9: 514/516 bytes, a second xor ebx,ebx before the event fields is missing, so all later jumps differ
 // DOES: [Magic] Creates the Tree of Life object in the world, announces it with an event, names it after its owner and, in a network game, sends it to the other players.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -38,8 +38,8 @@ struct Handle {
     e.obj = o; unsigned hh = h; e.tag = t;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = hh;
-    if (a != b) return 0;
-    return e.obj;
+    if (a == b) return e.obj;
+    return 0;
   }
   Obj* Get();                                 // 0x71ea70
 };
@@ -90,6 +90,15 @@ struct Dispatcher {
 };
 extern Dispatcher* g_dispatch;
 extern Event* g_event;
+inline Event* MakeCreatedEvent(unsigned short id, int a, int b)   // same body as 0x86e260
+{
+  Event* ev = g_event;
+  ev->type = 0x1b;
+  ev->a = a;
+  ev->b = b;
+  ev->id = id;
+  return ev;
+}
 struct GameState {
   char pad[0x10d];
   bool enabled;
@@ -123,15 +132,8 @@ void TreeOfLife::vf37(int a, int b, int, int)
   e->SetTag(tag);
   Obj* o = source.Resolve();
   Dispatcher* dispatch = g_dispatch;
-  if (dispatch) {
-    unsigned short id = e->id;
-    Event* ev = g_event;
-    ev->type = 0x1b;
-    ev->a = 0;
-    ev->b = 0;
-    ev->id = id;
-    dispatch->Dispatch(ev);
-  }
+  if (dispatch)
+    dispatch->Dispatch(MakeCreatedEvent(e->id, 0, 0));
   GameState* g = g_game;
   if (g->enabled) {
     WS name;

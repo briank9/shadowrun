@@ -4676,6 +4676,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - RTM compiler: a loop stays unaligned when an x87 value is live across it, when it contains a call or an inner loop, or when more than 7 to 8 bytes of padding are needed.
 - A difference between `[8*eax + A]` and `[8*eax]` in a row list is not real, only an address the list could not name.
 
+## LESSONS: ONE VECTOR CLASS FOR THE WHOLE FUNCTION (Dec 25, 00b2eb10, 61 to 31 wrong rows)
+
+- Havok x87 code: start with ONE helper of each kind for all places (`normalize3() { mul4(lengthInverse3()); }`, `mul4(hkSimdReal r) { const float f = r; x *= f; ... }`), not one copy per place with its own operand order. The first 425 rows became exact. Judge by wrong rows; the byte score drops as soon as the length is off.
+- An event or message block is wrong: find the small function that builds it and inline a copy (0086e480: 0086e260, 9 wrong rows to 1 missing instruction).
+- Handle pool, once more: read the serial into a local before the store; that decides the store order.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
