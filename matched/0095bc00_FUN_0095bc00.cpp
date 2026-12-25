@@ -1,5 +1,5 @@
-// STATUS: 28.3% full body, not a match (18963 vs 18967 bytes, frame 7D4h matches); positional score, everything after the 2nd bone-flag loop is shifted 4 bytes.
-// Differs: 2nd bone-flag loop 1 insn short (orig: mov ecx,edx / lea ecx,[eax+edx]); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; the 0x90-0x200 frame bucket (vertA/vertB, the six mats) is laid out in another order.
+// STATUS: 77.3% full body, not a match (18967 vs 18967 bytes, frame 7D4h); positional score.
+// Differs: 2nd bone-flag loop same length but other shape (orig: counter in eax, mov ecx,edx / dead lea, no m_modelInSync store in the loop); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; 0x90-0x200 frame bucket order.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -42,20 +42,20 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
   __forceinline void setBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
-  __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { hkSimdReal r; r.m = (x * a.x) + (y * a.y) + (z * a.z); return r; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
     const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
     const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
     set(nx, ny, nz, 0.0f);
   }
-  __forceinline hkSimdReal getSimdAt(int i) const { hkSimdReal r; r.m = (&x)[i]; return r; }
+  __forceinline hkSimdReal getSimdAt(int i) const { hkSimdReal r; r.m = (*this)(i); return r; }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
 struct hkQuaternion {
   hkVector4 m_vec;
   __forceinline const hkVector4& getImag() const { return m_vec; }
-  __forceinline hkReal getReal() const { return m_vec(3); }
+  __forceinline const hkReal& getReal() const { return m_vec(3); }
   __forceinline void setMul(const hkQuaternion& q0, const hkQuaternion& q1) {
     hkVector4 vec; vec.setCross(q0.getImag(), q1.getImag());
     vec.addMul4(q0.m_vec.getSimdAt(3), q1.getImag()); vec.addMul4(q1.m_vec.getSimdAt(3), q0.getImag());
@@ -151,6 +151,7 @@ struct hkaPose {
       if (m_boneFlags[b] & 4) {
         m_boneFlags[b] |= 2;
         m_boneFlags[b] &= ~4;
+        m_modelInSync = false;
       }
     }
   }
@@ -293,7 +294,7 @@ struct Biped {
 
 #define PUT_BONE(N, bone)  \
     int src##N = anim->m_rig->m_boneMap[bone]; \
-    hkQsTransform qs##N; qs##N.setMul(wfm, local[bone]); \
+    const hkQsTransform& lb##N = local[bone]; hkQsTransform qs##N; qs##N.setMul(wfm, lb##N); \
     AMat34 mat##N; MatrixFromXform(&mat##N, &qs##N); \
     AMat34 inv##N; inv##N = root; inv##N.InvertOrtho(); \
     AMat34 res##N; Mul(res##N, mat##N, inv##N); \
