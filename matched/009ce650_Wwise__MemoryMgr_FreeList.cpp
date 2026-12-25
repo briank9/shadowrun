@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // DOES: [Audio] Appends the items of one list to another: takes over the array when the target is empty, otherwise allocates a joined copy and frees both old arrays.
-// NAME: Wwise::MemoryMgr_FreeList
+// NAME: Wwise::List_AppendAndTakeOver (own name; the old name MemoryMgr_FreeList was a guess)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 #include <string.h>
