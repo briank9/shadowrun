@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (97.1%), exact length; left: stack slots of the temporaries and two register pairs
+// STATUS: PARTIAL (97.9%, 48 wrong rows, was 64), exact length; left: stack slots of the temporaries and one register pair
 // DOES: [Physics] Walks a compressed collision tree (MOPP) node by node, asks a modifier object which shapes to remove, and marks branches whose shapes can all go.
 // NAME: hkpMoppModifyVirtualMachine::queryRec (Havok name)
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
@@ -39,6 +39,7 @@ struct __declspec(align(16)) QueryInt {
     unsigned m_properties[3]; // 0x34
 };
 
+static inline int Read24(const unsigned char* c) { return (((c[0] << 8) + c[1]) << 8) + c[2]; }
 struct hkpMoppCode {
     char pad[0x20];
     const unsigned char* m_data; // 0x20
@@ -149,9 +150,12 @@ hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsign
             commands += 5;
             continue;
         case 0x60: case 0x61: case 0x62: case 0x63:
+        {
+            unsigned value = commands[1];
             commands += 2;
-            tmp.m_properties[command - 0x60] = (unsigned)commands[-1];
+            tmp.m_properties[command - 0x60] = value;
             goto setProperty;
+        }
         case 0x64: case 0x65: case 0x66: case 0x67:
             tmp.m_properties[command - 0x64] = (commands[1] << 8) + commands[2];
             commands += 3;

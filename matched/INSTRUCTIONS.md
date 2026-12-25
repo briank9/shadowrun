@@ -4724,6 +4724,20 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Quick test for any function: wrap every single read in an inline getter, one at a time (about a minute per function), and look at the variants with fewer wrong rows. Only 1 of 13 functions was solved by that alone.
 - cl aligns the frame to 8 when an 8-byte local on the stack is used about three times or more. Of two plain float locals the one defined first gets the higher slot.
 
+## LESSONS: COMPARE WHICH VARIABLES SHARE A SLOT (Dec 25, 008d1820, 008f55a0, 00787c40, 00b2e2f0)
+
+- Compare which variables share a slot, not the offsets: the map from our slots to the slots of the original shows which object is missing and where.
+- A dead store before a constructor call points to a by-value parameter of an inline overload that builds the second argument itself (`SetIgnore(Id8 id)` making its own `TeamId(0xfc)`).
+- A literal passed through an inline parameter (`setAll(0.0f)`) is not the same as the literal written in place and can fix the x87 order far away.
+- Reusing an existing float variable instead of a new local changes the operand order. A struct in the outer scope instead of a scalar changes what is spilled.
+- A function that starts in the middle (no prologue, jumped to from the function before it) is a wrong split of the function table: match the whole function at the first address (00b60e60 + 00b60e79).
+
+## LESSONS: HAVOK VECTOR CLASS, FORMS THAT WON IN SEVEN FUNCTIONS (Dec 25)
+
+- One form per helper for the whole file: dot3 as `(x * o.x) + (y * o.y) + (z * o.z)`, mul4 with `const hkReal& s = r;`. Wrong rows: 00b0eb80 120 to 48, 00b12630 149 to 112, 00b15a80 46 to 15, 00ad60d0 46 to 32, 00b36c30 64 to 48, 00b0d7c0 59 to 48.
+- Four results stored one after the other are one call `dots.set(d0, d1, d2, d3)`; this fixed the 8/4/2/1 mask block.
+- MOPP walkers: `unsigned value = commands[1]; commands += 2; store value;` replaces the old J_ filler (00b36c30). The matched sisters 00b361b0 and 00b368b0 still have J_ there: worth a try.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.

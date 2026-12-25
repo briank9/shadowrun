@@ -1,4 +1,4 @@
-// STATUS: 73.2% exact length, no filler; 174 of 1167 instruction rows differ (registers and stack slots masked). Left: x87 operand order in the vertex transform, the velocity and rotation math, order of the loads for the vertex id block, a few scalar stack slots
+// STATUS: PARTIAL (50.5% of the bytes, 112 wrong rows; was 73.2%, 149 rows), 2 bytes short, so the bytes after that place are shifted; no filler; the vertex id block and the addToi / removeToi part are right now; left: a few float stack slots, x87 operand order in the vertex transform and the velocity part
 // DOES: [Physics] Finds the moment inside the time step at which two fast moving convex objects touch, works out contact point, normal and closing speed, and reports it as a time of impact.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
@@ -26,16 +26,16 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
   __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
   __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
-  __forceinline void addMul4(hkSimdRealParameter rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline void addMul4(hkSimdRealParameter rs, const hkVector4& a) { x += rs * a.x; y += rs * a.y; z += rs * a.z; w += rs * a.w; }
   __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkSimdRealParameter r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-    const hkReal nx = v1.y * v2.z - v1.z * v2.y; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x;
+    const double nx = v1.y * v2.z - v1.z * v2.y; const double ny = v1.z * v2.x - v1.x * v2.z; const double nz = v1.x * v2.y - v1.y * v2.x;
     x = nx; y = ny; z = nz; w = 0.0f;
   }
   __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
-    hkReal t = hkReal(rt); hkReal s = 1.0f - t; x = s * v0.x + t * v1.x; y = s * v0.y + t * v1.y; z = s * v0.z + t * v1.z; w = s * v0.w + t * v1.w;
+    const hkReal s = 1.0f - rt; x = s * v0.x + rt * v1.x; y = s * v0.y + rt * v1.y; z = s * v0.z + rt * v1.z; w = s * v0.w + rt * v1.w;
   }
   __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
   __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
@@ -300,15 +300,15 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             hkReal bx = dirIn->x;
             hkReal by = dirIn->y;
             hkReal bz = dirIn->z;
-            dirB.x = by * transA.c0.y + bx * transA.c0.x + bz * transA.c0.z;
-            dirB.y = by * transA.c1.y + bx * transA.c1.x + bz * transA.c1.z;
-            dirB.z = by * transA.c2.y + bx * transA.c2.x + bz * transA.c2.z;
+            dirB(0) = transA.c0(0) * bx + transA.c0(1) * by + transA.c0(2) * bz;
+            dirB(1) = transA.c1(0) * bx + transA.c1(1) * by + transA.c1(2) * bz;
+            dirB(2) = transA.c2(0) * bx + transA.c2(1) * by + transA.c2(2) * bz;
             dirB.w = 0.0f;
             Math_ComputeBlendByMode(gsk->vertsA, gsk->vertsBinA, gsk->dimA, gsk->dimB, &dirB, &pt, &sep);
         }
         const hkReal dd = sep.w - radiusSum;
         dist = dd;
-        if (fabsf(dd - tol->target) < tol->accuracy||done||t0 == t1) break;
+        if (fabsf(dist - tol->target) < tol->accuracy||done||t0 == t1) break;
         if (dist < tol->target) {
             t1 = t;
             d1 = dist;
@@ -334,15 +334,13 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
         if (bB2->shape->type == 5) {
             unsigned short ids[3];
             int nb = gsk->dimB;
+            char cnt = (char)nb;
             ids[0] = gsk->vertsB[0].id;
-            unsigned char cnt = (unsigned char)nb;
-            ids[1] = (nb >= 2) ? gsk->vertsB[1].id : 0xffff;
-            {
-                unsigned short id = 0xffff;
-                if (nb >= 3) id = gsk->vertsB[2].id;
-                ids[2] = id;
-            }
-            r = bB2->shape->weld(ids, (char*)&cnt, &cp, transB, shapeA, transA, n);
+            const unsigned short none = 0xffff;
+            ids[1] = gsk->dimB < 2 ? none : gsk->vertsB[1].id;
+            ids[2] = gsk->dimB < 3 ? none : gsk->vertsB[2].id;
+            const hkpShape* sB = in3->bodyB->shape;
+            r = sB->weld(ids, &cnt, &cp, transB, shapeA, transA, n);
             cp.normal = n;
             if (r == 0 && in3->input->config->flag) return;
         }
@@ -397,8 +395,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             hkReal rot = lB + lA;
             hkReal lv = lin.x * cp.normal.x + lin.y * cp.normal.y + lin.z * cp.normal.z;
             mo.f44 = rot + lv;
-            const hkpShape* sh = in3->bodyA->shape; const hkpShape* shB = in3->bodyB->shape; const hkMotionState* msA = in3->bodyA->motion; const hkMotionState* msB = in3->bodyB->motion; mo.mA = msA; mo.mB = msB;  mo.stepInfo = &in3->input->stepInfo;
-            mo.radiusSum = shB->radius + sh->radius;
+            const hkpShape* sh = in3->bodyA->shape; const hkpShape* shB = in3->bodyB->shape; const hkMotionState* msA = in3->bodyA->motion; const hkMotionState* msB = in3->bodyB->motion; mo.mA = msA; mo.mB = msB; mo.radiusSum = shB->radius + sh->radius; mo.stepInfo = &in3->input->stepInfo;
             mo.linVel = lin;
             
             int ns = sh->getNumCollisionSpheres();
@@ -437,13 +434,12 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
         props.a = 0;
         hkpGskCache cache;
         gsk->getCache(&cache);
-        const hkpCdBody& cdA = *in3->bodyA;
-        const hkpCdBody& cdB = *in3->bodyB;
-        if (in3->contactMgr->addToi(cdA, cdB, *in3->input, *output, toi, cp, &cache, pv, props) != 0)
+        const hkpProcessCollisionInput& input = *in3->input; const hkpCdBody& cdB = *in3->bodyB; const hkpCdBody& cdA = *in3->bodyA;
+        if (in3->contactMgr->addToi(cdA, cdB, input, *output, toi, cp, &cache, pv, props) != 0)
             return;
         if (output->toi.time != 3.402820018375656e+38) {
-            const hkpCdBody* rb = in3->bodyB->getRoot(); const hkpCdBody* ra = in3->bodyA->getRoot();
-            in3->contactMgr->removeToi(ra, rb, output->constraintOwner, &output->toi.props);
+            const hkpCdBody* rb = in3->bodyB->getRoot();
+            in3->contactMgr->removeToi(in3->bodyA->getRoot(), rb, output->constraintOwner, &output->toi.props);
         }
         output->toi.sepVel = pv;
         output->toi.cp.pos = cp.pos;

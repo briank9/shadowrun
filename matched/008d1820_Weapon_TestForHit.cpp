@@ -1,4 +1,4 @@
-// STATUS: 24.3% exact instruction count (2019), about 100 rows differ apart from stack offsets; frame 0x468 against 0x478 (12 bytes of slots never used in the original); left: the first two reads of gun use ebx instead of scratch registers, which rotates later scratch registers
+// STATUS: PARTIAL (46.2%, was 24.3%) exact instruction count (2019), 56 rows differ apart from stack offsets (was 70); 645 rows differ with offsets (was 655); frame 0x468 against 0x478: one dword between the handle entry and shooter is missing, the rest is alignment; left: the first two reads of gun use ebx instead of scratch registers, which rotates later scratch registers
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Fires a weapon's shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 // Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
@@ -220,6 +220,7 @@ struct Object : ObjectBase {
     Handle h44c;
     Bone* GetBone(int i) const { return bones[i]; }
     const Id8& GetOwnerId() const { return id350; }
+    Id8 OwnerId() const { return id350; }
     bool CanMiss(Object*);                                         // 8dc7e0
     void GetBlend(Object*, int, int*, float*, int*);               // 941ed0
     bool HasSmartLink();                                           // 940b20
@@ -240,6 +241,7 @@ struct __declspec(align(16)) RayCast {
     __forceinline void SetId(const Id8& i) { ignore = i; }
     __forceinline void SetTeam(const TeamId& u) { team = u; }
     __forceinline void SetIgnore(Id8 id, const TeamId& t) { SetId(id); SetTeam(t); }
+    __forceinline void SetIgnore(Id8 id) { TeamId none(0xfc); SetIgnore(id, none); }
     ~RayCast();                                                    // 60bae0
     void GetPoint(Vec3*);                                          // 60bbb0
     Object* GetObject();                                           // 60bdf0
@@ -408,7 +410,7 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
             }
         }
     }
-    Id8 gunId = gun->id70;
+    Id8 gunId; gunId = gun->id70;
     Object* target;
     if (locked) {
         if (b426) target = h428.ResolveA();
@@ -424,7 +426,7 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
             ToVec4(&a, &from);
             ToVec4(&b, &to);
             RayCast ray(2, part, &a, &b);
-            Id8 own = gun->GetOwnerId(); TeamId none(0xfc); ray.SetIgnore(own, none);
+            ray.SetIgnore(gun->GetOwnerId());
             g_world->Cast(&ray);
         }
         Vec4 a, b;
@@ -432,7 +434,8 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
         ToVec4(&b, &to);
         RayCast ray(gun->mask, part, &a, &b);
         if (ignoreOwn) {
-            ray.SetIgnore(gun->GetOwnerId(), team);
+            ray.SetId(gun->OwnerId());
+            ray.SetTeam(team);
         }
         if (g_world->Cast(&ray)) {
             Bone* bone = 0;

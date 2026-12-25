@@ -1,63 +1,44 @@
-// STATUS: 58.8% GSK simplex closest point switch on dimA*4+dimB (6 cases, sister 00b0c840 = case 13), stock Havok vector class, no fillers; structure, regs, frame match; left: in case 10 the 8 bit of the mask belongs in edi (ours on the stack), and about 60 rows of x87 operand order in the dots and the case 7, 10 and 13 products
+// STATUS: PARTIAL (32.9% of the bytes, 48 wrong rows; was 58.8%, 59 rows), exact length (4638), no filler; the byte percent is lower because a few instructions of another length shift the bytes between them; the 8/4/2/1 mask of the edge-edge case is right now; one vector class with one form per helper; left: x87 operand order in dot products and cross products
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Finds the closest points of two convex shapes from the corners they share at the moment (point, edge or triangle on each side): writes position, distance vector and normal, or says that the corner set is no good.
 #include <math.h>
 typedef float hkReal;
-namespace hkMath {
-  __forceinline hkReal sqrt(const hkReal r) { return hkReal(::sqrt(r)); }
-  __forceinline hkReal sqrtInverse(const hkReal r) { return 1.0f / hkMath::sqrt(r); }
-  __forceinline hkReal fabs(hkReal r) { return fabsf(r); }
-}
-typedef hkReal hkSimdReal;
-typedef hkSimdReal hkSimdRealParameter;
-struct hkQuadReal { hkReal x, y, z, w; };
-struct hkQuaternion; struct hkMatrix3; struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
-  hkReal x, y, z, w;
-  __forceinline hkQuadReal& getQuad() { return reinterpret_cast<hkQuadReal&>(x); }
-  __forceinline const hkQuadReal& getQuad() const { return reinterpret_cast<const hkQuadReal&>(x); }
-  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline hkSimdReal getSimdAt(int i) const { return (&x)[i]; }
-  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-  __forceinline void set(const hkReal& a, const hkReal& b, const hkReal& c, const hkReal& d) { x = a; y = b; z = c; w = d; }
-  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
-  __forceinline void setZero4() { x = y = z = w = 0; }
-  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
-  __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
-  __forceinline void setAdd4(const hkVector4& v0, const hkVector4& v1) { x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w; }
-  __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
-  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-  __forceinline void mul4(double s) { x *= s; y *= s; z *= s; w *= s; }
-  __forceinline void setMul4(hkSimdRealParameter rs, const hkVector4& a) { const hkReal& r = rs; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
-  __forceinline void addMul4(hkSimdRealParameter rs, const hkVector4& a) { const hkReal& r = rs; x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
-  __forceinline void subMul4(hkSimdRealParameter rs, const hkVector4& a) { const hkReal& r = rs; x -= r * a.x; y -= r * a.y; z -= r * a.z; w -= r * a.w; }
-  __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
-  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkSimdRealParameter r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
-  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
-  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1); const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2); const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0); hkVector4& d = *this; d(0) = nx; d(1) = ny; d(2) = nz; d(3) = 0.0f;
-  }
-  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
-    hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this; d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
-  }
-  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a(0)) + (y * a(1)) + (z * a(2)); }
-  __forceinline hkSimdReal dot4(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z) + (w * a.w); }
-  __forceinline hkSimdReal lengthSquared3() const { return this->dot3(*this); }
-  __forceinline hkSimdReal lengthSquared4() const { return this->dot4(*this); }
-  __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
-  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x*x) + (y*y) + (z*z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-  __forceinline hkSimdReal lengthInverse4() const { hkReal l2 = (x*x) + (y*y) + (z*z) + (w*w); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-  __forceinline void normalize3() { this->mul4(this->lengthInverse3()); }
-  __forceinline void normalize4() { this->mul4(this->lengthInverse4()); }
-  __forceinline void setBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
-  __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
-  __forceinline void setRotatedDir(const hkQuaternion& quat, const hkVector4& direction);
-  __forceinline void setRotatedInverseDir(const hkQuaternion& quat, const hkVector4& direction);
-  __forceinline int lessZero3() const { return ((x < 0) ? 8 : 0) | ((y < 0) ? 4 : 0) | ((z < 0) ? 2 : 0); }
-  __forceinline int lessZero() const { return ((x < 0) ? 8 : 0) | ((y < 0) ? 4 : 0) | ((z < 0) ? 2 : 0) | ((w < 0) ? 1 : 0); }
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkVector4(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    __forceinline void set(const hkReal& a, const hkReal& b, const hkReal& c, const hkReal& d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a(0) - b(0); y = a(1) - b(1); z = a(2) - b(2); w = a(3) - b(3); }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
+        const hkReal nx = a.y * b.z - a.z * b.y;
+        const hkReal ny = a.z * b.x - a.x * b.z;
+        const hkReal nz = a.x * b.y - a.y * b.x;
+        set(nx, ny, nz, 0.0f);
+    }
+    __forceinline hkReal dot3(const hkVector4& o) const { return (x * o.x) + (y * o.y) + (z * o.z); }
+    __forceinline hkReal lengthSquared3() const { return dot3(*this); }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void mul4(hkReal r) { const hkReal& s = r; x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void normalize3() {
+        hkReal len2 = lengthSquared3();
+        hkReal inv;
+        if (len2 != 0.0f) { hkReal l = sqrtf(len2); inv = 1.0f / l; } else inv = 0.0f;
+        mul4(inv);
+    }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
+        const hkReal r = t; const hkReal s = 1.0f - r;
+        x = s * a.x + r * b.x; y = s * a.y + r * b.y; z = s * a.z + r * b.z; w = s * a.w + r * b.w;
+    }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { hkReal s = r; x = a.x + s * b.x; y = a.y + s * b.y; z = a.z + s * b.z; w = a.w + s * b.w; }
+    __forceinline int lessZero3() const { return ((x < 0.0f) ? 8 : 0) | ((y < 0.0f) ? 4 : 0) | ((z < 0.0f) ? 2 : 0); }
+    __forceinline int lessZero() const {
+        return ((x < 0.0f) ? 8 : 0) | ((y < 0.0f) ? 4 : 0) | ((z < 0.0f) ? 2 : 0) | ((w < 0.0f) ? 1 : 0);
+    }
 };
+
 struct Simplex { unsigned char dimA, dimB, pad2, pad3; unsigned char i0, i1, i2, i3; };
 struct Shape {
     char pad_0[0x100];
@@ -100,9 +81,7 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         hkVector4 c;
         c.setCross(d, e);
         hkVector4 dots;
-        dots.x = e.dot3(d);
-        dots.y = f.dot3(d);
-        dots.z = c.dot3(c);
+        dots.set(e.dot3(d), f.dot3(d), c.dot3(c), 0.0f);
         float lsq = d.dot3(d);
         int mask = dots.lessZero3();
         if (s->m_11c * lsq < 0.0f || (mask & 0xc)) return 1;
@@ -196,10 +175,7 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         c2.setCross(dB, n);
         out->normal = s->direction;
         hkVector4 dots;
-        dots.x = g.dot3(c2);
-        dots.y = g.dot3(c1);
-        dots.z = h.dot3(c2);
-        dots.w = h.dot3(c1);
+        dots.set(g.dot3(c2), g.dot3(c1), h.dot3(c2), h.dot3(c1));
         int mask = dots.lessZero(); if (mask != 12 && mask != 3) return 1;
         float t1 = dots.x / (dots.x - dots.z);
         out->position.setInterpolate4(a0, a1, t1);

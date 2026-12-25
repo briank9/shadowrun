@@ -1,6 +1,6 @@
-// STATUS: PARTIAL (62.4%) - logic complete, right length and frame; only 22 instructions differ: the slots of yawD, last and lastHit rotate, and the operand order of five float expressions
+// STATUS: PARTIAL (62.5%) - logic complete, right length and frame; only 16 instructions differ (was 22): the slots of yawD, last and lastHit rotate, and the operand order of two float expressions
 // NOTE: the operand order depends on whether a field is read from the local (hit.) or through the reference (hr.), so the mix below is deliberate.
-// NOTE: FindTarget (0x8f5450) is noalias here: its body is not in this file, and a hidden body makes cl reload the hit fields.
+// FILLER: __declspec(noalias) on FindTarget (0x8f5450): its body is not in this file, and a hidden body makes cl reload the hit fields.
 // FUNCTION: 008f55a0
 // NAME: Havok::hk_008f55a0
 // SIZE: 4964
@@ -21,6 +21,9 @@ struct Vec3 {
     static __forceinline double Sq(double v) { return v * v; }
     __forceinline Vec3& operator-=(const Vec3& b) { x -= b.x; y -= b.y; z -= b.z; return *this; }
     __forceinline Vec3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
+    __forceinline void Turn(float a, float b) { y += a; x += b; }
+    __forceinline void TurnR(const float& a, const float& b) { y += a; x += b; }
+    __forceinline Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; return *this; }
     __forceinline void Set(const Vec3& o) { x = o.x; y = o.y; z = o.z; }
     __forceinline void SetMulAdd(const Vec3& a, float s, const Vec3& b) { x = a.x * s + b.x; y = a.y * s + b.y; z = a.z * s + b.z; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -31,6 +34,11 @@ struct Vec3 {
     Vec3* WrapToTau();              // 0x7c0900
 };
 
+__forceinline float Add(float a, float b) { return a + b; }
+__forceinline void AddTo(float& a, const float& b) { a += b; }
+__forceinline float Div(float a, float b) { return a / b; }
+__forceinline float Scale(float a, float s) { return (float)(a * -1.0 * s); }
+__forceinline Vec3 Sub(const Vec3& a, const Vec3& b) { return a - b; }
 __forceinline float Dot2(const Vec3& a, const Vec3& b) { return a.x * b.x + a.z * b.z; }
 __forceinline float Mad(float a, float s, float b) { return a * s + b; }
 __forceinline float MadR(const float& a, const float& s, const float& b) { return a * s + b; }
@@ -352,8 +360,8 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
     m_name = L"";
     m_f4 = 0;
     m_105 = 0;
-    m_106 = 1;
-    _ReadWriteBarrier();
+    bool& clear = (bool&)m_106;
+    clear = true;
     Entity* last = 0;
     Obj1* o1 = Resolve<Obj1>(&g_HandleTable[h & 0xffff], h, he);
     Obj2* o2 = Resolve<Obj2>(&g_HandleTable[o1->h2e0 & 0xffff], o1->h2e0, he);
@@ -493,9 +501,9 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                                 float lz = hr.local.z;
                                 float h2d = (float)(lx * lx + lz * lz);
                                 if (!IsZero(h2d, g_eps2)) {
-                                    float sq = (float)sqrt(h2d);
+                                    speed = (float)sqrt(h2d);   // same variable as the speed above: decides the operand order below
                                     float yawT = (float)((lx * rel.z - lz * rel.x) / h2d);
-                                    float pitchT = (float)((rel.y * sq - (lx * rel.x + lz * rel.z) * (hit.local.y / sq)) / (hit.local.y * hit.local.y + h2d));
+                                    float pitchT = (float)((rel.y * speed - (lx * rel.x + lz * rel.z) * (hit.local.y / speed)) / (hit.local.y * hit.local.y + h2d));
                                     yawD = (float)(yawT * -1.0 * str);
                                     pitchD = (float)(pitchT * -1.0 * str);
                                     outAngles->y = (float)(outAngles->y + yawD);

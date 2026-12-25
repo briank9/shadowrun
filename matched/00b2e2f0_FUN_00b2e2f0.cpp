@@ -1,4 +1,4 @@
-// STATUS: 86.9% (float register order in the face normal and in the length of the normal sum)
+// STATUS: 73.2% by bytes, but only 15 wrong rows, no filler (the older version had 86.9% and 26); left: product order of nz, push order of 0 and the tolerance
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Convex hull clean-up: marks vertices on the middle of a straight edge or inside a flat face as removable (w = 1).
@@ -53,22 +53,27 @@ struct hkBool {
     __forceinline operator bool() const { return m_bool != 0; }
 };
 
+__forceinline float Sqrt(const float r) { return sqrtf(r); }
 struct __declspec(align(16)) hkVector4 {
+__forceinline void setAll(float s) { w = s; z = s; y = s; x = s; }
     float x, y, z, w;
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
+    __forceinline float W() const { return w; }
+    __forceinline void setZ() { set(0.0f, 0.0f, 0.0f, 0.0f); }
+    __forceinline float normalizeLen() { float l = lengthInverse3(); mul4(l); return l; }
     __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
     __forceinline void setZero4() { w = 0.0f; z = 0.0f; y = 0.0f; x = 0.0f; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { set(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w); }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { set(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w); }
+    __forceinline void setMul4(float s, const hkVector4& a) { set(s * a.x, s * a.y, s * a.z, s * a.w); }
     __forceinline void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        const float nx = a.y * b.z - a.z * b.y;
-        const float ny = a.z * b.x - a.x * b.z;
-        const float nz = a.x * b.y - a.y * b.x;
-        set(nx, ny, nz, 0.0f);
-    }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const float ax = a.x; const float ay = a.y; set(ay * b.z - a.z * b.y, a.z * b.x - ax * b.z, ax * b.y - ay * b.x, 0.0f); }
     __forceinline float dot3(const hkVector4& b) const { return x * b.x + y * b.y + z * b.z; }
     __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }
     __forceinline static float sqrtInverse(float l) { return 1.0f / (float)sqrt(l); }
+    __forceinline float lsS() const { return x * x + y * y + z * z; }
     __forceinline float lengthInverse3() const {
         float l = lengthSquared3();
         return l != 0.0f ? sqrtInverse(l) : 0.0f;
@@ -182,14 +187,13 @@ void markRedundantHullVertices(ConvexHullMesh* mesh, int firstVertex, int lastVe
             } }
             if (normals.getSize() > 0) {
                 hkVector4 sum;
-                sum.setZero4();
+                sum.setAll(0.0f);
                 { for (int i = 0; i < normals.getSize(); i++) sum.add4(normals[i]); }
-                if (sum.lengthSquared3() > config->m_coplanarTolerance) {
+                if (sum.lsS() > config->m_coplanarTolerance) {
                     sum.normalize3();
                     bool flat = true;
                     { for (int i = 0; i < normals.getSize(); i++) {
-                        const float minDot = 1.0f - config->m_coplanarTolerance;
-                        if (sum.dot3(normals[i]) < minDot) { flat = false; break; }
+                        if (sum.dot3(normals[i]) < 1.0f - config->m_coplanarTolerance) { flat = false; break; }
                     } }
                     if (flat) {
                         verts[v].w = 1.0f;

@@ -1,4 +1,4 @@
-// STATUS: 75.4% first 876 of 1476 instructions exact but one pair; left: manifold pointer kept in edi in the second loop, operand order of some x87 products there
+// STATUS: PARTIAL (68.0% of the bytes, 73 wrong rows, 42 without the one swapped pair of stack slots; was 75.4%, 81 rows), exact length; the first 877 of 1476 rows are right but for that pair; left: mask test and manifold register in the second vertex loop
 // DOES: [Physics] After a face contact between two boxes, tries the seven neighbouring corners of each box and adds those that touch the other box as contact points.
 // FLAGS: /O2 /Gy
 // NOTE: built from the two sibling functions 00b02bd0 and 00b03200, inlined one after the other; one vector class for all places; helper split and names are ours.
@@ -24,7 +24,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setZero4() { x = y = z = w = 0.0f; }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); (*this)(3) = a(3) + b(3); }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a(0) - b(0); y = a(1) - b(1); z = a(2) - b(2); w = a(3) - b(3); }
     __forceinline void setSub3(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
@@ -37,9 +37,9 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkSimdReal lengthSquared4() const { return x * x + y * y + z * z + w * w; }
     __forceinline hkSimdReal length3() const { return hkMath::sqrt(hkReal(lengthSquared3())); }
     __forceinline hkReal lengthInverse3() const { hkReal l = (*this)(0) * (*this)(0) + ((*this)(1) * (*this)(1) + (*this)(2) * (*this)(2)); return hkSimdReal(l != 0.0f ? hkMath::sqrtInverse(l) : 0.0f); }
-    __forceinline void mul4(hkSimdReal rs) { const hkReal& s = rs; x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { const hkReal& s = rs; x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
-    __forceinline void addMul4(hkSimdReal rs, const hkVector4& a) { const hkReal& s = rs; x = x + a.x * s; y = y + a.y * s; z = z + a.z * s; w = w + a.w * s; }
+    __forceinline void mul4(const hkSimdReal& rs) { const hkReal& s = rs; x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setMul4(const hkSimdReal& rs, const hkVector4& a) { const hkReal& s = rs; x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void addMul4(const hkSimdReal& rs, const hkVector4& a) { const hkReal& s = rs; x = x + a.x * s; y = y + a.y * s; z = z + a.z * s; w = w + a.w * s; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
     __forceinline void setAbs4(const hkVector4& v) { x = hkFabs(v.x); y = hkFabs(v.y); z = hkFabs(v.z); w = hkFabs(v.w); }
     __forceinline int lessZero4() const { return ((x < 0) ? 8 : 0) | ((y < 0) ? 4 : 0) | ((z < 0) ? 2 : 0) | ((w < 0) ? 1 : 0); }
@@ -60,7 +60,7 @@ struct hkTransform {
     __forceinline const hkReal& operator()(int r, int c) const { return (&m_rotation.m_col0)[c](r); }
 };
 __forceinline void hkVector4::setTransformedPos(const hkTransform& t, const hkVector4& v) { hkVector4& d = *this; hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2); d(0) = t(0, 0) * v0 + t(0, 1) * v1 + t(0, 2) * v2 + t(0, 3); d(1) = t(1, 0) * v0 + t(1, 1) * v1 + t(1, 2) * v2 + t(1, 3); d(2) = t(2, 0) * v0 + t(2, 1) * v1 + t(2, 2) * v2 + t(2, 3); d(3) = 0; }
-__forceinline void hkVector4::setRotatedDir(const hkRotation& t, const hkVector4& v) { hkVector4& d = *this; hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z; (*this)(0) = t.getColumn(0).x * v0 + t.getColumn(1).x * v1 + t.getColumn(2).x * v2; (*this)(1) = t.getColumn(0).y * v0 + t.getColumn(1).y * v1 + t.getColumn(2).y * v2; (*this)(2) = t.getColumn(0).z * v0 + t.getColumn(1).z * v1 + t.getColumn(2).z * v2; d(3) = 0; }
+__forceinline void hkVector4::setRotatedDir(const hkRotation& t, const hkVector4& v) { hkVector4& d = *this; hkReal v0 = v.x; hkReal v1 = v.y; hkReal v2 = v.z; d(0) = t(0, 0) * v0 + t(0, 1) * v1 + t(0, 2) * v2; d(1) = t(1, 0) * v0 + t(1, 1) * v1 + t(1, 2) * v2; d(2) = t(2, 0) * v0 + t(2, 1) * v1 + t(2, 2) * v2; d(3) = 0; }
 __forceinline void hkVector4::setRotatedInverseDir(const hkRotation& t, const hkVector4& v) { hkVector4& d = *this; const hkReal v0 = v.x; const hkReal v1 = v.y; const hkReal v2 = v.z; d(0) = t.getColumn(0).x * v0 + t.getColumn(0).y * v1 + t.getColumn(0).z * v2; d(1) = t.getColumn(1).x * v0 + t.getColumn(1).y * v1 + t.getColumn(1).z * v2; d(2) = t.getColumn(2).x * v0 + t.getColumn(2).y * v1 + t.getColumn(2).z * v2; d(3) = 0; }
 __forceinline void hkVector4::setTransformedInversePos(const hkTransform& t, const hkVector4& v) { hkVector4& d = *this; hkReal v0 = v(0) - t(0, 3); hkReal v1 = v(1) - t(1, 3); hkReal v2 = v(2) - t(2, 3); d.x = v0 * t.getColumn(0).x + v1 * t.getColumn(0).y + v2 * t.getColumn(0).z; d.y = v0 * t.getColumn(1).x + v1 * t.getColumn(1).y + v2 * t.getColumn(1).z; d.z = v0 * t.getColumn(2).x + v1 * t.getColumn(2).y + v2 * t.getColumn(2).z; d(3) = 0; }
 struct Contact {
@@ -80,7 +80,7 @@ struct hkpBoxBoxManifold {
     hkUint8 m_faceVertexFeatureCount;   // 0x20
     hkUint8 m_numPoints;                // 0x21
     bool m_isComplete; bool m_manifoldNormalInitialized;
-    hkBool findInManifold(const hkpFeatureContactPoint& fcp);   // 0xa94ca0
+    hkBool findInManifold(const hkpFeatureContactPoint& fcp); __forceinline hkpFeatureContactPoint& operator[](int index) { return m_contactPoints[index]; } __forceinline hkBool findInB(const hkpFeatureContactPoint& fcp) { for (int j = m_numPoints - 1; j >= 0; j--) if (m_contactPoints[j].m_featureIdA == fcp.m_featureIdA && m_contactPoints[j].m_featureIdB == fcp.m_featureIdB) return hkBool(true); return hkBool(false); }   // 0xa94ca0
     int addPoint(const void* bodyA, const void* bodyB, hkpFeatureContactPoint& fcp);   // 0xa94d10
     void removePoint(int index);        // 0xa94d60
     __forceinline int getNumPoints() const  { return m_numPoints; }
@@ -112,7 +112,7 @@ struct hkpBoxBoxCollisionDetection {
         const int f = fcp.m_featureIdA;
         out.m_contactPointId = fcp.m_contactPointId;
         out.m_contact.m_position.setTransformedPos(*m_wTb, contact.pointB);
-        const hkVector4& col = m_wTa->getColumn(f); out.m_contact.m_separatingNormal.setMul4(-contact.sign, col);
+        hkVector4& n = out.m_contact.m_separatingNormal; n.setMul4(-contact.sign, m_wTa->getColumn(f));
         out.m_contact.setDistance(contact.distance);
     }
     else if (contact.featureA <= 6)
@@ -120,7 +120,7 @@ struct hkpBoxBoxCollisionDetection {
         const int f = fcp.m_featureIdA - 4;
         out.m_contactPointId = fcp.m_contactPointId;
         out.m_contact.m_position.setTransformedPos(*m_wTa, contact.pointA);
-        const hkVector4& col = m_wTb->getColumn(f); out.m_contact.m_separatingNormal.setMul4(-contact.sign, col);
+        hkVector4& n = out.m_contact.m_separatingNormal; n.setMul4(-contact.sign, m_wTb->getColumn(f));
         out.m_contact.setDistance(contact.distance);
     }
     else
@@ -164,9 +164,9 @@ __forceinline int hkpBoxBoxCollisionDetection::tryToAddPoint(hkpBoxBoxManifold& 
     {
         hkVector4 pos;
         if (fcp.m_featureIdA <= 2)
-            pos.setTransformedPos(*m_wTb, contact.pointB);
+        { const hkVector4& pB = contact.pointB; pos.setTransformedPos(*m_wTb, pB); }
         else
-            pos.setTransformedPos(*m_wTa, contact.pointA);
+        { const hkVector4& pA = contact.pointA; pos.setTransformedPos(*m_wTa, pA); }
         for (int i = 0; i < manifold.getNumPoints(); i++)
         {
             if (manifold.m_contactPoints[i].m_featureIdA <= 6)
@@ -220,14 +220,14 @@ __forceinline void hkpBoxBoxCollisionDetection::addVerticesA(hkpBoxBoxManifold& 
 {
     for (int i = 0; i < 7; i++)
     {
-        const hkUint16 bits = g_vertexMasks[i]; if (hkUint16(mask & bits)) goto next;
+        if (mask & g_vertexMasks[i]) goto next; const hkUint16 bits = g_vertexMasks[i]; 
         hkpFeatureContactPoint fcp = fcpIn;
-        const int idB = (hkUint8)((hkUint8)(g_vertexMasks[i] ^ fcpIn.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpIn) / 256) & 0xf)); fcp.m_featureIdB = idB;
+        const hkUint8 idB = (hkUint8)((hkUint8)(bits ^ fcpIn.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpIn) / 256) & 0xf)); fcp.m_featureIdB = idB;
         if (manifold.findInManifold(fcp)) goto next;
         Contact contact;
         hkReal sgn = getVertexOfA(contact, fcp, idB);
         hkVector4 a = contact.pointB; for (int k = 0; k < 3; k++) a(k) = hkFabs(a(k));
-        if (a(0) < m_extB(0) && a(1) < m_extB(1) && a(2) < m_extB(2)) { const int f = contact.featureA; contact.distance = contact.pointA(f) * -sgn - m_radiusA(f);  if (contact.distance >= tolerance - 1.1920928955078125e-7) tryToAddPoint(manifold, contact, fcp); }
+        if (a(0) < m_extB(0) && a(1) < m_extB(1) && a(2) < m_extB(2)) { const int f = contact.featureA; contact.distance = contact.pointB(f - 4) * -sgn - m_radiusB(f - 4);  if (contact.distance >= tolerance - 1.1920928955078125e-7) tryToAddPoint(manifold, contact, fcp); }
     next:;
     }
 }
@@ -238,8 +238,8 @@ void hkpBoxBoxCollisionDetection::addAdditionalPoints(hkpBoxBoxManifold& manifol
     if (manifold.m_numPoints < 1) return;
     const int numContacts = m_result->getNumContactPoints(); int first = numContacts - manifold.m_numPoints;
     const hkVector4& normal = m_result->m_contactPoints[first].m_contact.m_separatingNormal;
-    hkVector4 nA; const hkRotation& rA = m_wTa->getRotation(); nA.setRotatedInverseDir(rA, normal);
-    hkVector4 nB; const hkRotation& rB = m_wTb->getRotation(); nB.setRotatedInverseDir(rB, normal);
+    hkVector4 nA; nA.setRotatedInverseDir(m_wTa->getRotation(), normal);
+    hkVector4 nB; nB.setRotatedInverseDir(m_wTb->getRotation(), normal);
     nA.setNeg4(nA);
     hkVector4 absA; absA.setAbs4(nA);
     hkVector4 absB; absB.setAbs4(nB);
@@ -254,7 +254,7 @@ void hkpBoxBoxCollisionDetection::addAdditionalPoints(hkpBoxBoxManifold& manifol
     else { axisB = 1; maskB = 0x40; }
     if (absB(2) > absB(axisB)) { axisB = 2; maskB = 0x20; }
 
-    if (absA(axisA) < 0.98f) return; if (absB(axisB) < 0.98f) return; {
+    const hkReal largeA = absA(axisA); if (largeA < 0.98f) return; const hkReal largeB = absB(axisB); if (largeB < 0.98f) return; {
         hkpFeatureContactPoint fcpB; fcpB.m_contactPointId = 0;
         const hkReal sB = m_signB(axisB); fcpA.m_featureIdB = makeId(nB, m_signA(axisA)); fcpB.m_featureIdB = makeId(nA, sB);
         fcpA.m_featureIdA = hkUint8(axisA);

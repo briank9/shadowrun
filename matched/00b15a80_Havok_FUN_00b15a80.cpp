@@ -1,33 +1,22 @@
-// STATUS: 97.6% left: x87 operand order in the split interpolations (y,z) and scale mul4 (y,z,w); byte-read register choice in 0x29 and 0x53; this-load order in terminal; one filler
+// STATUS: PARTIAL (99.3%, 15 wrong rows; was 97.6%, 46 rows), exact length, no filler; left: register choice of the 32-bit key read (0x53) with the this-load after it, one x87 operand order in the scale of the radius
 // DOES: [Physics] Follows a moving box (AABB cast) through the compact MOPP bounding tree of a collision mesh, cutting its path at each split, and reports the triangles that the box may hit.
 // NAME: hkMoppAabbCastVirtualMachine::queryAabbOnTree (class from the source path in its error message; method name is a guess)
 // FLAGS: /O2 /Gy /GS-
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-__forceinline float Pad(float a) { float q = a; return q; }
-// hkpMoppLongRayVirtualMachine::queryRayOnTree-shaped MOPP ray/linear-cast walker (Havok 4.5)
+typedef float hkSimdReal;
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     inline float& operator()(int i) { return (&x)[i]; }
     inline const float& operator()(int i) const { return (&x)[i]; }
     inline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    inline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, float rt) {
-        const float t = rt; const float s = 1.0f - t;
-        hkVector4& d = *this;
-        d(0) = s * v0(0) + t * v1(0);
-        d(1) = s * v0(1) + t * v1(1);
-        d(2) = s * v0(2) + t * v1(2);
-        d(3) = s * v0(3) + t * v1(3);
-    }
-    inline void setSub4(const hkVector4& v0, const hkVector4& v1) {
-        x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w;
-    }
-    inline void setAdd4(const hkVector4& v0, const hkVector4& v1) {
-        x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w;
-    }
+    inline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdReal rt) {
+        float t = float(rt); float s = 1.0f - t;
+        hkVector4& d = *this; d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3); }
+    inline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    inline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     inline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
-    inline void mul4(float rs) { float s = rs; x *= s; y *= s; z *= s; w *= s; }
-    inline void setMul4(float rs, const hkVector4& a) { float r = float(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    inline void mul4(hkSimdReal rs) { float s = float(rs); hkVector4& d = *this; d(0) = s * d(0); d(1) = s * d(1); d(2) = s * d(2); d(3) = s * d(3); }
+    inline void setMul4(hkSimdReal rs, const hkVector4& a) { float r = float(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
 };
 
 struct QueryInt {
@@ -149,6 +138,11 @@ struct MoppLongRayVM {
     void queryRayOnTree(const QueryInt* query, const unsigned char* commands, QueryFloat* fQuery, int chunkId);
 };
 
+// Big-endian operands of the bytecode.
+__forceinline int R16(const unsigned char* p) { return (p[0] << 8) + p[1]; }
+__forceinline unsigned int R32(const unsigned char* p) { return (R16(p) << 16) + R16(p + 2); }
+__forceinline int R24(const unsigned char* p) { return (R16(p) << 8) + p[2]; }
+
 // FUNCTION: 00b15a80
 void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* commands, QueryFloat* fQuery, int chunkId)
 {
@@ -163,8 +157,8 @@ void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* c
         int axis = 999;
         switch (command) {
         case 0x13: {
-            float rad = (query->m_radius(1) + query->m_radius(2)) * 2.0f;
-            rightMin = float(commands[2] * 2) - rad; { float q = Pad(Pad(Pad(Pad(leftMax * fromA)))); } // FILLER: fixes the x87 operand order of the first interpolations
+            float r1 = query->m_radius(1); float r2 = query->m_radius(2); float rad = (r1 + r2) * 2.0f;
+            rightMin = float(commands[2] * 2) - rad;
             leftMax = rad + float(commands[1] * 2);
             fromA = fQuery->m_point[0](1) + fQuery->m_point[0](2);
             toA = fQuery->m_point[1](1) + fQuery->m_point[1](2);
@@ -244,7 +238,8 @@ void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* c
         }
         case 0x20: case 0x21: case 0x22: {
             axis = command - 0x20;
-            rightMin = float(commands[1]);
+            float cut = float(commands[1]);
+            rightMin = cut;
             commands += 3;
             rightOff = commands[-1];
             leftMax = rightMin + 1.0f;
@@ -261,7 +256,7 @@ void MoppLongRayVM::queryRayOnTree(const QueryInt* query, const unsigned char* c
             leftMax = float(commands[1]) + query->m_radius(axis);
             fromA = fQuery->m_point[0](axis);
             toA = fQuery->m_point[1](axis);
-leftOff = (commands[3] << 8) + commands[4];
+            leftOff = (commands[3] << 8) + commands[4];
             commands += 7;
             rightOff = (commands[-2] << 8) + commands[-1];
             goto splitCommon;
@@ -342,16 +337,14 @@ leftOff = (commands[3] << 8) + commands[4];
             continue;
         case 0x29: case 0x2a: case 0x2b: {
             axis = command - 0x29;
-            int a = (((commands[1] << 8) + commands[2]) << 8) + commands[3];
-            int b = (((commands[4] << 8) + commands[5]) << 8) + commands[6];
-            float v = float(a) * m_ItoFScale;
-            v = v * query->m_FtoBScale;
-            v = v - query->m_offset(axis);
-            rightMin = v - query->m_radius(axis);
-            float u = float(b) * m_ItoFScale;
-            u = u * query->m_FtoBScale;
-            u = u - query->m_offset(axis);
-            leftMax = u + query->m_radius(axis);
+            float a = float(int(R24(commands + 1))) * m_ItoFScale;
+            float b = a * query->m_FtoBScale;
+            float c = b - query->m_offset(axis);
+            rightMin = c - query->m_radius(axis);
+            float d = float(int(R24(commands + 4))) * m_ItoFScale;
+            float e = d * query->m_FtoBScale;
+            float f = e - query->m_offset(axis);
+            leftMax = f + query->m_radius(axis);
             commands += 7;
             goto cut;
         }
@@ -496,7 +489,7 @@ leftOff = (commands[3] << 8) + commands[4];
             offset = (((commands[1] << 8) + commands[2]) << 8) + commands[3];
             goto terminal;
         case 0x53:
-            offset = (commands[1] << 24) + (commands[2] << 16) + (commands[3] << 8) + commands[4];
+            offset = R32(commands + 1);
             goto terminal;
         case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
         case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:

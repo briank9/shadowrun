@@ -1,4 +1,6 @@
+// OLD VERSION, kept for reference, do not work on it: this address is the middle of matched/00b60e60_FUN_00b60e60.cpp (648 bytes).
 // STATUS: 23.1% 629/623 bytes standalone. Split at 00b60e60 + 25 changes stack and loop alignment. Complete BuildConvexHull matches 648/648 bytes with compare.score
+// DOES: [Physics] Second part of building a convex hull shape from a vertex list: copies the points, runs the hull builder, builds the shape and frees the temporary arrays.
 // FLAGS: /O2 /Gy
 // Ghidra split the function after the radius check and stack allocation.
 // BuildConvexHull matches all 648 bytes from 00b60e60 using compare.score.

@@ -59694,8 +59694,7 @@ address	name	size	file
 00b60530	Havok::Geom_ComputeTriangleNormals	1063	Shadowrun_exe_0057.c
 00b60960	Havok::FUN_00b60960	637	Shadowrun_exe_0057.c
 00b60be0	Havok::FUN_00b60be0	638	Shadowrun_exe_0057.c
-00b60e60	Havok::FUN_00b60e60	25	Shadowrun_exe_0057.c
-00b60e79	Havok::FUN_00b60e79	623	Shadowrun_exe_0057.c
+00b60e60	Havok::FUN_00b60e60	648	Shadowrun_exe_0057.c
 00b610f0	Havok::Buffer_CopyStridedVec4	918	Shadowrun_exe_0057.c
 00b61490	Havok::FUN_00b61490	3448	Shadowrun_exe_0057.c
 00b62210	Havok::Collide_SegmentWithRadius	2482	Shadowrun_exe_0057.c

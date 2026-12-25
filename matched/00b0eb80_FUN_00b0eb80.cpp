@@ -1,4 +1,4 @@
-// STATUS: 74.3% improved from 71.3%: trianglePoint's pointA uses Havok's FPU setAddMul4 form `a.x + r * b.x` (setAddMulR; the caller's contact-output addMul keeps the scalar-copy form), case 13 now 2 B long, 12 B short overall. Earlier: frame and every vector slot right (pointA/diff/normal as one 48-byte struct), per-case forceinline helpers returning an hkResult POD struct, `if (A || (mask & 0xc)) return fail`. Left: x87 stack scheduling (case 10 interpolate -4 B, accept-tail dot product -6 B, normal negate order in case 13), edge-edge mask bits ebx vs memory, compaction loop `js; jmp; npad` (-2 B). Drafts: matched/scratch/hard_1690_*.
+// STATUS: PARTIAL (42.3% of the bytes, 48 wrong rows; was 74.3%, 120 rows), exact length now (5854), no filler; the byte percent is lower because an instruction that sits a few rows too early shifts the bytes after it; the vector class has one form per helper except the two addMul; left: place of the address of the first contact point, x87 operand order in some dot products and cross products
 // DOES: [Physics] Checks every stored contact point between two convex shapes against their current positions: writes out the points that still hold and removes the ones that do not.
 // hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
 // vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
@@ -19,13 +19,14 @@ struct __declspec(align(16)) hkVector4 {
         const hkReal nx = a.y * b.z - a.z * b.y;
         const hkReal ny = a.z * b.x - a.x * b.z;
         const hkReal nz = a.x * b.y - a.y * b.x;
-        set(nx, ny, nz, 0.0f);
+        hkVector4& d = *this; d(0) = nx; d(1) = ny; d(2) = nz; d(3) = 0.0f;
     }
-    __forceinline hkReal dot3(const hkVector4& o) const { return x * o.x + y * o.y + z * o.z; }
+    __forceinline hkReal dot3(const hkVector4& o) const { return (x * o.x) + (y * o.y) + (z * o.z); }
     __forceinline hkReal dotT(const hkVector4& o) const { const hkReal r = x * o.x + y * o.y + z * o.z; return r; }
-    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-    __forceinline void mul4(hkReal r) { const hkReal s = r; x *= s; y *= s; z *= s; w *= s; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void mul4(hkReal r) { const hkReal& s = r; x *= s; y *= s; z *= s; w *= s; }
     __forceinline void normalize3() {
         hkReal len2 = lengthSquared3();
         hkReal inv;
@@ -34,12 +35,12 @@ struct __declspec(align(16)) hkVector4 {
     }
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
-        const hkReal s = 1.0f - t;
-        x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+        const hkReal r = t; const hkReal s = 1.0f - r;
+        x = s * a.x + r * b.x; y = s * a.y + r * b.y; z = s * a.z + r * b.z; w = s * a.w + r * b.w;
     }
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) {
-        const hkReal s = r;
-        x = a.x + b.x * s; y = a.y + b.y * s; z = a.z + b.z * s; w = a.w + b.w * s;
+        const hkReal& s = r;
+        x = a.x + s * b.x; y = a.y + s * b.y; z = a.z + s * b.z; w = a.w + s * b.w;
     }
     // Havok's FPU form (r * b.x); the contact-output addMul in the caller keeps the scalar copy form above
     __forceinline void setAddMulR(const hkVector4& a, const hkVector4& b, hkReal r) {
@@ -238,8 +239,9 @@ void hkGskManifold_verifyAndGetPoints(hkpGskManifold& manifold, const hkpGskMani
                                       hkpProcessCollisionOutput& output, hkpContactMgr* contactMgr)
 {
     unsigned numPoints = manifold.m_numContactPoints;
-    hkpGskManifold::ContactPoint* cpp = &manifold.m_contactPoints[firstPointIndex];
-    for (unsigned i = firstPointIndex; i < manifold.m_numContactPoints; i++, cpp++)
+    unsigned i = firstPointIndex;
+    hkpGskManifold::ContactPoint* cpp = &manifold.m_contactPoints[i];
+    for (; i < manifold.m_numContactPoints; i++, cpp++)
     {
         hkpGskManifold::ContactPoint& cp = *cpp;
         hkpProcessCdPoint* resultPoint = output.m_firstFreeContactPoint;
