@@ -63,6 +63,12 @@ Do not touch other files, do not run git, do not edit tools.
 - Never write a `// FLAGS: default` line (that is not a flag); leave FLAGS out for the defaults.
 - In shell loops run check.py with `</dev/null` (it reads stdin), and never build file names from unquoted variables.
 
+## Only the operand order is wrong? Work it out, do not guess
+If the remaining differences are swapped factors or terms (`fld [a]; fmul [b]` against `fld [b]; fmul [a]`, or the two
+registers of a `mulsd`/`addsd` exchanged), read "HOW CL ORDERS THE OPERANDS OF + AND *" at the end of this file BEFORE you
+try variants. cl sorts the operands itself by a key that follows the symbol numbers, so swapping them in the source
+usually does nothing; adding, moving or removing a named reference or local does. No filler is needed for this.
+
 ## Workflow per function
 
 1. `date +%s` -> remember the start time.
