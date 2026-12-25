@@ -1,4 +1,4 @@
-// STATUS: 98.7% stream offset store scheduled before index count calculation and push
+// STATUS: MATCH
 // DOES: [Rendering] Builds a stack of quads covering -1..1 in x and y, spread evenly from depth 0 to 1, as vertex and index buffers; does nothing when they already exist. The light manager calls it for lights of mode 4.
 struct IndexedPrimitive;
 struct Entry { IndexedPrimitive* obj; unsigned tag; };
@@ -127,7 +127,7 @@ void Mesh::BuildGridVertices() {
     }
     p->streams.data[0].vb->Unlock();
     p->streams.data[0].offset = 0;
-    p->indexCount = 6*n;
+    { p->indexCount = 6*n;
     unsigned short* indices = 0;
     p->ib = CreateIB(&indices, &p->baseIndex, 6*n, 8, 1);
     for (unsigned short i = 0; i < n; ++i) {
@@ -144,4 +144,5 @@ void Mesh::BuildGridVertices() {
     p->scale = Vec4::One();
     p->bias = Vec4::Zero();
     p->AssignNodeRef(Connect_EnsureInitAndGet()->RefreshHandle184());
+ }
 }

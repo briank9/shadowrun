@@ -1,4 +1,4 @@
-// STATUS: 98.6% 45 rows left (51 before) and the 62-deep Pad block is gone: natural inline levels (Near, Length, operator*=, Normal, operator[] in the product) took its place. Left: prefetch/identity order in the prologue, first two terms swapped in r.y/r.z of one product, mulsd roles in two Normalize blocks
+// STATUS: 99.4% 45 rows left (51 before) and the 62-deep Pad block is gone: natural inline levels (Near, Length, operator*=, Normal, operator[] in the product) took its place. Left: prefetch/identity order in the prologue, first two terms swapped in r.y/r.z of one product, mulsd roles in two Normalize blocks
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -122,7 +122,7 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
 
     char* wbase = dst->base;
     Quat* dr = PrefetchChannel((Quat*)(wbase + dst->rot));
-    Vec4* dp = (Vec4*)(wbase + dst->pos);
+    { Vec4* dp = (Vec4*)(wbase + dst->pos);
     Vec4* ds = (Vec4*)(wbase + dst->scale);
     float* df = (float*)(wbase + dst->floats);
     Quat identity = idRef;
@@ -209,4 +209,5 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
         de[dst->nEvents] = e[i];
         ++dst->nEvents;
     }
+ }
 }
