@@ -1,4 +1,4 @@
-// STATUS: 98.0% no filler, exact size; left: load, shift and add of the third vertex index sit one slot later than in the original (3 instructions)
+// STATUS: MATCH 100% (no filler)
 // DOES: [Physics] Computes the volume of a triangle mesh and the volume integrals of x, y, z, their squares and their products (first and second moments), shifted by an offset; the mass, center of mass and inertia of the shape follow from them.
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -46,6 +46,7 @@ void MassAccum::integrate(const Geometry& geom, const hkVector4& offset) {
 
     for (int i = 0; i < count; ++i) {
         const Triangle& tr = geom.triangles[i];
+        {
         struct { int a, b; const int& c; } tri = { tr.a, tr.b, tr.c };
         const hkVector4& a = geom.vertices[tri.a];
         const hkVector4& b = geom.vertices[tri.b];
@@ -109,6 +110,7 @@ void MassAccum::integrate(const Geometry& geom, const hkVector4& offset) {
             products[A] += normal(A) * Faab;
             products[B] += normal(B) * Fbbc;
             products[C] += normal(C) * Fcca;
+        }
         }
     }
     first[0] /= 2.0f;

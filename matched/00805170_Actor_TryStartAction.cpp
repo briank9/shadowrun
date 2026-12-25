@@ -1,4 +1,5 @@
-// STATUS: 97.0% only the second o->anim load (ebp, for f178) is scheduled before the fld1 arg push instead of after the vtable load
+// STATUS: MATCH
+// DOES: [AI] Starts an action: resets its timers and vectors and picks a random delay. If enough time has passed, the ratio of the body is above 0.9 and a random roll passes, it plays move 9 when the ground ahead is free, and adds 3 seconds to the delay.
 extern const float g_kA;   // 0xf1b18c
 extern const float g_kB;   // 0xf1b990
 struct Vec3 {
@@ -42,8 +43,8 @@ struct Anim {
     int f1d8;
     void Play(int id, int a, int b, float x, float y);   // 0x952c10
 };
-struct Res { char pad_0[0x24]; int sub; };
-struct Tgt { void* volatile v; };
+struct Res { char pad_0[0x24]; int sub; int* Sub() { return &sub; } };
+struct Tgt { void* volatile v; };   // +0 is read as a volatile, as in 0083e6a0 and 00817570
 inline bool Valid(void* p) { if (p) return true; return false; }
 struct Obj {
   virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v00a(); virtual void v00b(); virtual void v00c(); virtual void v00d(); virtual void v00e(); virtual void v00f();
@@ -54,7 +55,7 @@ struct Obj {
   virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v05a(); virtual void v05b(); virtual void v05c(); virtual void v05d(); virtual void v05e(); virtual void v05f();
   virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v06a(); virtual void v06b(); virtual void v06c(); virtual void v06d(); virtual void v06e(); virtual void v06f();
   virtual void v070(); virtual void v071(); virtual void v072();
-  virtual Res* Query(Fl x, float y);   // 0x1cc
+  virtual Res* Query();   // 0x1cc
   virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v07a(); virtual void v07b(); virtual void v07c(); virtual void v07d(); virtual void v07e(); virtual void v07f();
   virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v08a(); virtual void v08b(); virtual void v08c(); virtual void v08d(); virtual void v08e(); virtual void v08f();
   virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095();
@@ -63,8 +64,8 @@ struct Obj {
   double t30;
   char pad_38[0x1d8 - 0x38];
   Anim* anim;
+  Anim* Body() const { return anim; }
   Tgt* GetTarget();          // 0x5bdcd0
-  bool Reach(Anim* an, Anim* src);
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -72,7 +73,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h);
 struct Hnd { unsigned h; __forceinline Obj* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); } };
 
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o; unsigned hh = h; e.tag = t;
@@ -82,12 +83,12 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-struct Checker { bool Check(int* p, int k); };   // 0x594d20
-struct Sub { Checker* c; };
-struct World { char pad_0[0x3c0]; Sub* sub; };
+struct AIMapData { bool Check(int* p, int k, Fl y, float l); };   // 0x594d20 gaia::AIMap::Data::IsWayFree
+struct Sub { AIMapData* c; };
+struct World { char pad_0[0x3c0]; Sub* sub; AIMapData* Get() const { Sub* p = sub; return p->c; } };
 extern World* g_1279d80;
 
-__forceinline bool Obj::Reach(Anim* an, Anim* src) { Res* r = Query(src->f160, 1.0f); Checker* c = g_1279d80->sub->c; return c->Check(&r->sub, an->f178); }
+
 
 struct Timer { void Reset(); };   // 0xbd3190
 
@@ -127,13 +128,13 @@ void Action::TryStart()
     v68 = Vec3::One();
     double now = o->t30;
     Anim* a = o->anim;
-    if (now > f48 + 2.0) {
+    if (now > f48 + 5.0) {
         float ratio = (a->f138 - a->f140) / (a->f13c - a->f140);
-        if ((ratio > 0.7 || a->b17f) && a->f1d8 < 2 && o->GetStance() == 0 && o->GetTarget()->v == 0
+        if ((ratio > (double)0.9f || a->b17f) && a->f1d8 < 2 && o->GetStance() == 0 && o->GetTarget()->v == 0
             && Wrap_GetScaledValue() < fa8) {
-            if (o->Reach(*(Anim* volatile*)&o->anim, o->anim)) {
+            if (g_1279d80->Get()->Check(o->Query()->Sub(), o->Body()->f178, o->Body()->f160, 1.0f)) {
                 b74 = true;
-                f44 = f44 + 0.25;
+                f44 = f44 + 3.0;
                 a->Play(9, 0, 1, 1.0f, 1.0f);
                 return;
             }

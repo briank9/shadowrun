@@ -4498,6 +4498,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Not tested yet: 0090f600 has the same problem (PR 2739, the common `mov ecx,[esi+0x18]` is moved above the branch).
 
 - To count how many scratch register turns are missing, insert throwaway volatile reads as a test, then replace them by inline getters or named pointers.
+- Wrong constants are common in unfinished files, because check.py masks their addresses: 00805170 had three at 97% (2.0 for 5.0, 0.7 for 0.9f, 0.25 for 3.0), 00812de0 one. Run constcheck.py again as soon as a function matches.
 - A wrong string or constant can hide in a file at 99.8% (0045e690: the separators are "\t\n", not a space). Compare the strings by hand before you search variants; constcheck.py skips files that do not match yet.
 - Still open after 200 to 1,250 forms each, do not repeat the same searches (notes in the batch log lines): 008f6910, 006c30e0, 007048e0, 0065b1b0, 0055f3c0, 006f3be0, 006c38b0, 00664100, 008e7790.
 
@@ -4513,6 +4514,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Try the block again after every other improvement, and check whether an old `noalias` is still needed (008f4c90: the one on push_back had no effect).
 - An early store kept in place by a barrier: a bool reference does the same, `bool& clear = (bool&)m_106; clear = true;` (008f55a0).
 - No use, do not repeat: 0090f600 (1,600 forms, the shared hud load always moves up while the active arm is exact), 00607850 (2,200), 008cc4e0 (1,344 forms of the cross product). Hardly tried yet: 004d82f0, 00765180, 00507d60, 008935f0.
+- A sweep that tries one `{ }` block from every statement to the end of its enclosing block solved 007048e0 (98.7%, 300 forms had failed) and 00b60530 (98.0%) and took 004c1a00 from 98.6 to 99.4%. It needs 10 to 60 compiles per function: always do it first, before any other search.
 - Copy a contact point as a whole struct, not member by member. Pass an expression (`-sgn`) again instead of a named copy when a small add such as `i++` sits in the wrong place.
 
 - Two branches of the original end with the same code, but one register differs: the source can still have that code only once, after the if/else. cl copies such a tail into both branches (009ce650, 99.1 to 100%, one shared `m_count +=`; cl 13.10).
