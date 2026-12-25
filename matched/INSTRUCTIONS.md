@@ -4440,6 +4440,17 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 0042c710: one final store after the if/else instead of one in each arm, and `if (a == k && a == -1) return;` before the row is chosen.
 - 00ba6083: the function was built with cl 13.10 (`// COMPILER: 1310`), like its twin 00ba5b1a. Check the compiler of the matched neighbours first. A test of 142 unfinished library functions with every compiler version found no other case.
 
+## LESSONS: WRONG DECLARATIONS, SECOND PART (Dec 24, 78 functions checked, 5 matches)
+- The original has `mov reg,[m]; cmp/test reg`, ours has `cmp [m]`: look how the matched functions of the same class declare the field. If it is volatile in all of them, it is a declaration and not a trick (00499d20, 005f0700).
+- An argument pushed one step early or late next to a call: the type of the inner call's result is wrong, for example int against unsigned char (009444d0). Also check whether a "variadic" log function really has a fixed list of arguments.
+- A callee that reads ecx before writing it is a member function. Compare the bodies of visible callees with the original callee first; this was the most reliable check (00581820).
+- Small flags returned by value: a struct of one-bit fields, not an int with masks (005f0700, 005efb10).
+- Replace hand-written list code by std::vector with GameAlloc and `_SECURE_SCL 0` before you try anything else (005efb10).
+- One volatile access to a local or field stops cl from sharing the stack slots of temporaries in the whole function (00664580: frame 0x28 instead of 0x1c).
+- A field is read again although nothing was written: go through a pointer to its own sub-object, `((Queue*)&count)->Peek()`; cl then does not see that it is the same field.
+- A clamp helper that takes the value by const reference keeps the store before the compare (008929a0).
+- Two swapped registers that stay after 100 to 700 variants are not a wrong declaration: stop there and look at the symbol order instead.
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.

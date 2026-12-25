@@ -8,7 +8,8 @@ struct Archive {
 };
 struct SerialCtx { int pad[3]; int version; };
 
-void __stdcall Serialize_WriteSizeWord(Archive* ar, SerialCtx* ctx);
+// writes the size of the saved object; reads this+8, so it is a member and not a free function
+struct Saveable { void WriteSizeWord(Archive* ar, SerialCtx* ctx); };   // 0x46df80
 
 struct Item { void Save(Archive* ar, SerialCtx* ctx); };
 
@@ -21,7 +22,7 @@ template<class T> struct Vec {
 };
 
 namespace sr {
-struct teamMapData {
+struct teamMapData : Saveable {
     void Save(Archive* ar, SerialCtx* ctx);
     int pad_0[3];
     Vec<Item*> v0c;   // 0x0c
@@ -39,7 +40,7 @@ struct teamMapData {
 // FUNCTION: 008554d0
 void teamMapData::Save(Archive* ar, SerialCtx* ctx)
 {
-    Serialize_WriteSizeWord(ar, ctx);
+    WriteSizeWord(ar, ctx);
     if (ctx->version <= 0) {
         int c = v0c.size();
         ar->Serialize(&c, 4);

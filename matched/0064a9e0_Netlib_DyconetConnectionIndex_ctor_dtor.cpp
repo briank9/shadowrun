@@ -1,4 +1,4 @@
-// STATUS: 95.1% left: msg/addr in ebx/ebp swapped through the function, J_ identity helpers still used for argument order
+// STATUS: 95.9% one shared Send after both replies; left: msg/addr in ebx/ebp swapped through the function, J_ identity helpers still used for argument order
 // DOES: [Network] Handles a request to join a game session: checks that the player is allowed and there is room (32 at most), gives them a free slot number, and sends back an accept or refuse reply.
 // NAME: DyconetConnection::HandleJoinRequest (own name)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -156,12 +156,12 @@ void DyconetConnection::HandleJoinRequest(JoinMsg* msg)
             if (!status) {
                 if (!(*(Roster* volatile*)&list)->HasAddress(addr)) {
                     if (J_(repl->roster)->count < 32) {
-                        while ((*(Roster* volatile*)&list)->HasIndex(&next)) {
+                        while (list->HasIndex(&next)) {
                             next.Advance();
                             if (next.value == 0x80000000) ++next;
                         }
                         index.CopyFrom(next);
-                        repl->AddTransactionLogged(CreateNetworkAddress(J_(&msg->user), &msg->slots, J_(&msg->field11c), addr, &index));
+                        repl->AddTransactionLogged(CreateNetworkAddress(&msg->user, J_(&msg->slots), J_(&msg->field11c), addr, &index));
                         status = 0;
                     }
                 } else {
@@ -187,11 +187,10 @@ respond:
         void* session = GetSession();
         reply.InitFields(address, &msg->user, &index, local, session, dataAfc, &localUser, &localIndex, msg->id1, msg->id2);
         LAZY_LOG(p, g_joinLogA, 1, "dyconet:status")
-        if (p->level >= p->cfg->level) {
-            const char* to = msg->name; const char* nm = name;
-            Log_FormatMessage(p, "%s: sending succesful join request to %s", nm, to);
+        int lv = p->cfg->level;
+        if (p->level >= lv) {
+            Log_FormatMessage(p, "%s: sending succesful join request to %s", name, msg->name);
         }
-        g_messenger.Send(&reply, &msg->from);
     } else {
         reply.address = *J_(&address);
         Id8* user = AsId(&msg->user);
@@ -204,7 +203,7 @@ respond:
             const char* to = msg->name; const char* nm = name; const char* rs = g_results[status];
             Log_FormatMessage(p, "%s: sending failed join request (%s) to %s", nm, rs, to);
         }
-        g_messenger.Send(J_(&reply), &msg->from);
     }
+    g_messenger.Send(&reply, &msg->from);
 }
 }
