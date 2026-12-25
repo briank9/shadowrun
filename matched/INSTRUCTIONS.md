@@ -4511,6 +4511,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A `{ }` block around a local and everything after it gave all stack slots at once. The shared float locals of the next section were only a step on the way and are gone again: try blocks first.
 - Copy a contact point as a whole struct, not member by member. Pass an expression (`-sgn`) again instead of a named copy when a small add such as `i++` sits in the wrong place.
 
+- Two branches of the original end with the same code, but one register differs: the source can still have that code only once, after the if/else. cl copies such a tail into both branches (009ce650, 99.1 to 100%, one shared `m_count +=`; cl 13.10).
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.
