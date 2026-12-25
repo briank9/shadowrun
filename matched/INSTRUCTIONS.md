@@ -4635,6 +4635,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Count the wrong rows with registers and stack slots masked. If only a few are left, the logic is right and one fact decides the registers, however low the byte score is.
 - 00745e50: list elements read through accessors for the element AND its fields (`Get(i)->Gone()`, `ranked->Rank()`), and the text copy moved into a small inline helper: 28 wrong rows to 0.
 
+## LESSONS: FLAGS CLASS AND REAL VECTOR (Dec 25, 005ee1e0 matched)
+
+- Take the classes of a matched sibling (here 005e95c0): a Flags class with four 1-bit fields instead of raw flag access, and the real std::vector insert. Three old barriers could go.
+- Missing symbols: add the small inline helpers the source must have had (Distance, IsValid, SameGroup, Current, Data), not dummies.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.

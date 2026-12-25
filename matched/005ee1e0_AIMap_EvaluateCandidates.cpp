@@ -1,86 +1,74 @@
-// STATUS: 99.94% (filler: three barriers and J_, all older) left: only lea ebx,[esi+edx] instead of [edx+esi] in nodes.clear() (a symbol number wrap: about 136 more symbols before it give 100%)
+// STATUS: MATCH
 // DOES: [AI] Builds an AI path from a list of points: up to about seven points, it keeps splitting the longest segment at its middle while that point lies in the same map group and can be passed, then stores the total length and one hashed node per point.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
-#include <new>
-
+#include <math.h>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 extern void* DAT_011e86d8;
 
-template<class T> class GameAlloc {
-public:
-  typedef T value_type; typedef T* pointer; typedef T& reference;
-  typedef const T* const_pointer; typedef const T& const_reference;
-  typedef unsigned int size_type; typedef int difference_type;
-  template<class U> struct rebind { typedef GameAlloc<U> other; };
-  GameAlloc() throw() {}
-  GameAlloc(const GameAlloc&) throw() {}
-  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
-  pointer address(reference x) const { return &x; }
-  const_pointer address(const_reference x) const { return &x; }
-  pointer allocate(size_type n) {
-    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
-    if (!p) throw std::bad_alloc();
-    return (pointer)p;
-  }
-  pointer allocate(size_type n, const void*) { return allocate(n); }
-  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
-  void destroy(pointer p) { p->~T(); }
-  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
-};
-template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
-template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
-
-#include <math.h>
-#include <intrin.h>
-
-// FILLER: J_ emits nothing; keeps the register roles of the length and push_back in the last loop.
+// FILLER: J_ emits nothing; it stands for about 40 missing symbols (operand order of the length sums in the last loop).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
   float x, y, z;
   Vec3() {}
-  Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
-  Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
-  Vec3 operator-(const Vec3& v) const {
-    return Vec3(x - v.x, y - v.y, z - v.z);
-  }
-  Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+  Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+  Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+  Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+  Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
+  Vec3 operator*(float f) const { return Vec3(x * f, y * f, z * f); }
+  Vec3& operator-=(const Vec3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
   Vec3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-  Vec3& operator+=(Vec3 v) { x += v.x; y += v.y; z += v.z; return *this; }
-  float Length() const { return J_(sqrtf(x*x + y*y + z*z)); }
+  Vec3& operator+=(Vec3 o) { x += o.x; y += o.y; z += o.z; return *this; }
+  float LengthSquared() const { return x * x + y * y + z * z; }
+  float DistanceTo(const Vec3& o) const { return (*this - o).Length(); }
+  float Length() const { return J_(sqrtf(LengthSquared())); }
 };
+inline float Distance(const Vec3& a, const Vec3& b) { return a.DistanceTo(b); }
 struct Bounds {
   int type, group, page, row, column;
   Vec3 pos;
-  Bounds();
-  Bounds(const Bounds&);
-  Bounds& operator=(const Bounds&);
+  bool IsValid() const { return group != -1; }
+  bool SameGroup(int g) const { return group == g; }
+  Bounds();                            // 0x5e6e40
+  Bounds(const Bounds& o);             // 0x5e6eb0
+  Bounds& operator=(const Bounds& o);  // 0x5e6eb0
+};
+struct Flags {
+  unsigned f0 : 1;
+  unsigned f1 : 1;
+  unsigned f2 : 1;
+  unsigned f3 : 1;
+  Flags() { f0 = 0; f1 = 0; f2 = 0; f3 = 0; }
+  Flags(const Flags& o) { f0 = 0; f1 = 0; f2 = 0; f3 = 0; *this = o; }
+  Flags& operator=(const Flags& o) { f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3; return *this; }
 };
 struct Point : Bounds {
-  unsigned flags : 4;
-  unsigned reserved : 28;
-  // FILLER: the barrier keeps load, and, store as three instructions (old, not from this session)
-  Point() { unsigned v = *((unsigned*)&type + 8); _ReadWriteBarrier(); *((unsigned*)&type + 8) = v & ~0xfu; }
-  void Set(const Bounds&, const unsigned&);
+  Flags flags;                         // +0x20
+  Point() {}
+  void Set(const Bounds&, const Flags&);   // 0x5e8c50
 };
+template<> inline void std::allocator<Point>::deallocate(Point* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+template<> inline void std::allocator<unsigned>::deallocate(unsigned* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<Point> Points;
 struct Tile {
   unsigned short masks[4];
   unsigned short slots[24];
-  bool Check(int slot, unsigned id, const unsigned& flags);
+  bool Check(int slot, unsigned id, const Flags& flags);   // 0x5fd010
 };
 struct Grid {
   char pad[0x18];
   unsigned short* indices;
+  unsigned short* Data() const { return indices; }
 };
 struct World {
   char pad[0x3c0];
   Grid** grids;
+  Grid& Current() const { return **grids; }
 };
 extern World* g_world;
-extern unsigned g_flags;
+extern Flags g_flags;                  // 0x1279e9c
 struct AIMap {
   int group, pad;
   float step, threshold;
@@ -89,22 +77,19 @@ struct AIMap {
   void Query(const Vec3&, Bounds&, int);
   bool CheckPath(const Bounds&, const Bounds&, int);
   __forceinline bool Passable(const Bounds& b) const {
-    char* base = (char*)(*g_world->grids)->indices + blocks[b.page] * 900;
+    char* base = (char*)g_world->Current().Data() + blocks[b.page] * 900;
     return ((Tile*)base)[b.row].Check(b.column, 0xff3, g_flags);
   }
   unsigned short Value(const Bounds& b) const {
     int i = blocks[b.page] * 450 + b.column + 28 * b.row;
-    return (*g_world->grids)->indices[4+i] & 0xfff;
+    return g_world->Current().Data()[4+i] & 0xfff;
   }
-};
-struct Points : std::vector<Point, GameAlloc<Point> > {
-  iterator Insert(iterator where, const Point& item);
 };
 unsigned Hash_Combine5Fields(const Bounds&);
 struct Path {
   unsigned id;
   float length;
-  std::vector<unsigned, GameAlloc<unsigned> > nodes;
+  std::vector<unsigned> nodes;
   void AIMap_EvaluateCandidates(AIMap*, unsigned, const Points&);
 };
 
@@ -117,12 +102,11 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
   Points path;
   path.insert(path.end(), input.begin(), input.end());
   while (n <= 6) {
-    _ReadWriteBarrier(); // FILLER: path data pointer is read again at the end of the loop
-    if (path[n - 1].flags & 1) break;
+    if (path[n - 1].flags.f0) break;
     float longest = 0.0f;
     unsigned split = 6;
     for (unsigned i = 0; i < n - 1; ++i) {
-      float dist = (path[i].pos - path[i+1].pos).Length();
+      float dist = Distance(path[i].pos, path[i+1].pos);
       if (dist > longest) {
         longest = dist;
         split = i;
@@ -139,16 +123,16 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
     end *= 0.5f;
     p += end;
     map->Query(p, mid, 0);
-    if (mid.group == -1) {
+    if (!mid.IsValid()) {
       p.y -= map->step;
       map->Query(p, mid, 0);
-      if (mid.group == -1) break;
+      if (!mid.IsValid()) break;
     }
-    if (mid.group != map->group) break;
+    if (!mid.SameGroup(map->group)) break;
     if (!map->Passable(mid)) {
       p.y -= map->step;
       map->Query(p, mid, 0);
-      if (mid.group == -1 || mid.group != map->group || !map->Passable(mid)) break;
+      if (!mid.IsValid() || !mid.SameGroup(map->group) || !map->Passable(mid)) break;
     }
     if (!map->CheckPath(a, mid, 0) || !map->CheckPath(mid, *(&a + 1), 0)) break;
     Points::iterator where = path.begin();
@@ -156,11 +140,9 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
     ++where;
     Point point;
     point.Set(mid, g_flags);
-    path.Insert(where, point);
+    path.insert(where, point);
     n = path.size();
   }
-
-  _ReadWriteBarrier(); // FILLER: nodes and path are read again after the loop
   nodes.clear();
   Point* points = &path[0];
   for (unsigned i = 1; i < n; ++i) {
