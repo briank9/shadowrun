@@ -4526,6 +4526,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Conversions and stores at the end of a matrix function a few rows off: write the assignment of the matrix as one small copy per row (`CopyRow(d, s)`, four times) and return it with `out = product; return out;`, not as 12 single assignments (00554760, 96.3 to 100%).
 - One load is scheduled too early and only a volatile stops it: check to which call each argument belongs. In 00805170, 97.0 to 100%, a virtual call takes no arguments; the two values belong to the next call, written as one plain nested expression.
 
+- With the bodies of the callees in the file cl also keeps or drops small bool conversions: 00ba2ef7, 52.7 to 100%, needed the bodies of Orient2D and IsLeft and `Xor(bool x, bool y)` as `(bool)!x ^ (bool)!y` (it kept the neg/sbb/inc of each result).
+- Vector members in a matrix product: a named reference to the member (`Vec3& c = cur`), the scaled vector as its own local, and `const float& vx, vy, vz` used in all rows (007ad770, 94.7 to 100%).
 - The same trick replaces a volatile, `noalias` or /Oa: with the matched body of the callee in the file as `__declspec(noinline)`, cl knows that a local whose address is passed is only read (00997e10, 97.0 to 100%, also with cl 13.10). So look at every open file that needs a volatile parameter or a noalias prototype.
 - Only scratch registers rotate (cl/dl, ecx/edx), even far before a call: the original compiler saw the bodies of some called functions. Put the matched bodies of the callees into the file as `__declspec(noinline)` functions and try the subsets (00980ca0, 99.7 to 100%, with two callees of the same class).
 
