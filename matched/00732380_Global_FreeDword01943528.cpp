@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Frees the movie player and clears the global pointer to it.
 // FUNCTION: 00732380
 extern void* g_buf_0x1943528;
 extern void* g_tag_0x11e86d8;

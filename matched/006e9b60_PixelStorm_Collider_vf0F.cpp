@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Collider::InitParticle
+// DOES: [Particles] Prepares a particle for the physics and sets its float at offset 0x40 to zero; virtual function 15 of PixelStorm::Collider.
 struct Target_006e9b60 {
   char pad_0[0x40];
   float f40;

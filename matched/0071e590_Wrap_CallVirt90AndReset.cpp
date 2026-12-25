@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 36 of the object manager and works out the limit of players again.
 struct FwdObj2 {
     void** vt;
 };

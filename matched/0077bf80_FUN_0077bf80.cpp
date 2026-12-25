@@ -1,4 +1,5 @@
 // STATUS: MATCH (scratch: unlisted_2781 from scratch)
+// DOES: [Core] Returns whether the 32-bit value at offset 0x398 of the object is greater than zero.
 struct S {
     char pad_0[0x398];
     int f_398;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::TracerInstance::StopEmitting
+// DOES: [Particles] Does nothing; an empty function; virtual function 29 (StopEmitting) of PixelStorm::TracerInstance.
 namespace PixelStorm {
 struct TracerInstance { void __thiscall vf1D(); };
 }

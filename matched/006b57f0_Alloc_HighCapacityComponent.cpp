@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::HighCapacityComponent::Create
+// DOES: [Particles] Creates an object of the class PixelStorm::HighCapacityComponent: gets 720 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_01941a5c;
 void* __cdecl Mem_AllocTagged(unsigned int size, int tag);
 

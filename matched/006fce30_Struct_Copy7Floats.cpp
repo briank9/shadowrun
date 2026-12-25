@@ -1,4 +1,5 @@
 // STATUS: MATCH (7-float struct copy, x87 order: +0x10..+0x18 first, then +0..+0xc)
+// DOES: [Lights] Copies 28 bytes from the given record (offset 0x10) to the object (offset 0x10).
 // FLAGS: /O2 /Gy
 struct Q7 {
     float f[7];

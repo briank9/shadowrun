@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the 32-bit values at offsets 0x1c, 0x20, 0x24 and 0x28 of the object to zero, sets up the critical section at offset 0 of the object and returns the object.
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 struct CSOwner {
     char pad_0[0x1c];

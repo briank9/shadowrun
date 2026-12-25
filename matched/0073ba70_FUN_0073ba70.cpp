@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Stores a counted text at offset 0x5c.
 // thiscall: loads *src and tail-jumps into this->name(+0x5c).operator=(const wchar_t*) (0x467860), returning its result.
 struct WStr73 {
     wchar_t* s;

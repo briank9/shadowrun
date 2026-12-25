@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 0x54 of the object behind the pointer at offset 0xec to 1; used by sr::Action_Obey::Execute.
 // FUNCTION: 00771310
 struct Flagged {
   char pad_0[0x54];

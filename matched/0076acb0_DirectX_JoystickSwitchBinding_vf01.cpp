@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Calls virtual function 2 of the object; virtual function 1 of DirectX::DeviceValueBinding and 4 more classes.
 struct JoystickSwitchBinding {
     virtual void vf00();
     virtual void vf01();

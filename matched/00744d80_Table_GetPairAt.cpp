@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the pair of values at offset 0x10 of the chosen match type, or the shared pair for none, through the first argument.
 // FUNCTION: 0x00744d80
 struct Pair {
     int a;

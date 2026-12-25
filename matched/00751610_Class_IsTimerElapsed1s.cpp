@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether less than 1 second has passed since the moment at offset 0x120.
 struct TimerBase {
     char pad_0[0x30];
     double t30;

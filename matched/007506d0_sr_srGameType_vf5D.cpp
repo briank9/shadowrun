@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Clears the flag at offset 0xe2 and calls the function of the base class, which does nothing; virtual function 93 of sr::srGameType and 4 more classes.
 namespace Adept {
 struct GameTypeRounds {
   void vf5D();

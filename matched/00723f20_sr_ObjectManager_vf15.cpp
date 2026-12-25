@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Does nothing; an empty function; virtual function 21 of sr::ObjectManager.
 namespace sr {
 struct ObjectManager { void __thiscall vf15(); };
 }

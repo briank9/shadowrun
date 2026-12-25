@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::PlayerIdentifier::PlayerIdentifier_Random
+// DOES: [Network] Creates the identifier of a player, with a random 64-bit number when the argument is true.
 extern char Obj_vftable_0072c3b0[];
 struct Sub72 {
   void Release();

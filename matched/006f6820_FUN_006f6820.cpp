@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes a range of 8-byte entries out of an array and moves the later ones up; returns the place through the first argument.
 // FLAGS: /O1 /Gy /EHsc /MD
 struct Pair8 { int a; int b; };
 struct Ctx { char pad[8]; Pair8* end; void Move(Pair8** out, Pair8* dst, Pair8* src); };

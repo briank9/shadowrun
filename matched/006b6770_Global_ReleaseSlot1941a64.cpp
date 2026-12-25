@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::BakedInstance::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::BakedInstance: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006b6770
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a value in the chosen entry of the array at offset 0xf8 and marks the settings as changed (offset 0xa1).
 struct S73b890 {
   char pad0[0xa1];
   char flag;

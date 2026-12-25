@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Physics::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Physics: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006eaf60
 struct GlobalObj {
     virtual void Release(int flags);

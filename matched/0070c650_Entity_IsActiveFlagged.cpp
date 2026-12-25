@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the object at offset 0x230 is there and has both flags at offsets 4 and 0x89 set.
 struct EntPart {
     char pad_0[4];
     char b4;

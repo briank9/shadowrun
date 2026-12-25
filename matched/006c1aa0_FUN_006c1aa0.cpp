@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets the bits 0x18 in the value at offset 0x84 and calls virtual function 27.
 typedef void (__thiscall *VF)(void*);
 struct Obj {
     char pad_0[0x84];

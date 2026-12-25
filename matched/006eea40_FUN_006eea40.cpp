@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0070bd10)
+// DOES: [Core] Returns the 32-bit value at offset 0x320 of the object.
 // sr::srLightManager::vf30
 struct S_0070bd10 { int vf30(); };
 // FUNCTION: 006eea40

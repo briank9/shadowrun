@@ -1,4 +1,5 @@
 // STATUS: MATCH (callees are thiscall members on p (this passed as stack arg))
+// DOES: [Network] Writes or reads the 32-bit number of the object as a part of a message.
 struct Obj73 {
     char pad_0[4];
     int f4;        // +0x4

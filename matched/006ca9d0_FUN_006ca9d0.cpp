@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Core] Stores a reference to an object at offset 0x90.
 struct M { void Call(); };
 struct S {
     char pad_0[0x90];

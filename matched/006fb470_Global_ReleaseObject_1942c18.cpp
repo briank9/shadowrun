@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destroys the global object that draws the HUD and clears the pointer to it.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_011e86d8;
 struct RelObj {

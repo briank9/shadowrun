@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the 16-bit value at offset 0x44c of the object is not zero.
 struct S {
     char pad_0[0x44c];
     unsigned short f_44c;

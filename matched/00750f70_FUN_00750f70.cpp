@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a 16-byte identifier: with a new one when the argument is true, else with zeros.
 // FUNCTION: 00750f70
 struct Q {
     int v[4];

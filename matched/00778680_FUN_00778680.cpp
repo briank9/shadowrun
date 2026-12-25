@@ -1,4 +1,5 @@
 // STATUS: MATCH 100.0% (59/59 bytes) agent=g7
+// DOES: [Containers] Takes a range of 8-byte entries out of an array and moves the later ones up; returns the place through the first argument.
 // FUNCTION: 0x00778680
 struct Pair_778680 {
     int a, b;

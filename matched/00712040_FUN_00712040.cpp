@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies the byte at offset 0xbc of the object to offset 0 of the given record and copies the 32-bit value at offset 0xc0 of the object to offset 0 of the second argument.
 struct Src {
   char pad_0[0xbc];
   unsigned char f1;

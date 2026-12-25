@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Sends the server a request for each tech item (numbers 10 to 19) that the player has, with an amount of zero.
 struct NetMgr {
     void SendControlMapping(void* self, int a, int b, int c, int d);
 };

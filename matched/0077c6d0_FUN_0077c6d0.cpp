@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// NAME: Generic::Obfuscated::Obfuscated
+// DOES: [Core] Creates an object of the class Generic::Obfuscated: sets the 32-bit values at offsets 8 and 4 of the object to zero.
 extern char g_ref_0_0;
 struct S {
     void* f_0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAI::OnDeath
+// DOES: [AI] Clears the flag at offset 0x48c and the value at offset 0x490 and runs the function for the death of the base class; virtual function 54 of sr::srAI and 1 more class.
 struct MoverAI {
   void vf36();
 };

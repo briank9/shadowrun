@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::TracerInstance::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::TracerInstance: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006b6ec0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys an array of 128-byte entries, whose number lies in front of it, and frees its memory; for the pointer at offset 8.
 extern int g_memTag;
 void __cdecl ElemDtor128(void* p);
 void __stdcall EhVectorDtorIter(void* p, unsigned int size, int count, void (__cdecl* dtor)(void*));

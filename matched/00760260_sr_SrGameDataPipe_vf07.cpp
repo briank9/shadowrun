@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores the data and the size for the pipe and remembers the data at offset 0x10; virtual function 7 of sr::SrGameDataPipe.
 struct SrGameDataPipe {
     char pad_0[0x10];
     int f10;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Particles] Writes the given value to the 16-bit value at offset 0x60 of the object.
 struct S {
     char pad_0[0x60];
     short f_60;

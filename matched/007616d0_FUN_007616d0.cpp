@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the entry with the given key in the list at offset 0xb4 and sets its flag at offset 0x94.
 struct Obj94 {
   char pad_0[0x94];
   unsigned char flag94;

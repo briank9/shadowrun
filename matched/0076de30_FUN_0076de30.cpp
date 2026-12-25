@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes one 4-byte entry out of an array and moves the later ones up; returns the place through the first argument.
 struct Unl6894_It {
     int* p;
     Unl6894_It(int* q) : p(q) {}

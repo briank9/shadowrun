@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns one of three values by the number of players: at offset 0x340 below 12, at offset 0x344 below 16, else at offset 0x348.
 struct TierClass {
     char pad_0[0x340];
     int f340;

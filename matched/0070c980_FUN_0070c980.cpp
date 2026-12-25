@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the byte at offset 0 of the object to zero, sets the byte at offset 1 of the object to 1, sets the byte at offset 2 of the object to zero, sets the float at offset 0x204 of the object to 1 and returns the object.
 // FUN_0070c980 (30 bytes): a=0, b=1, c=0, f204 = 1.0f; returns this
 extern const float g_one;
 struct R {

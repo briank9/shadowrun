@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the values at offsets 0x10, 0 and 8 of the object to zero and returns the object.
 struct Z736540 {
   char a[16];
   int f10;

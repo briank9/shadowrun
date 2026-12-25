@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a record of two bytes, a 64-bit time and a 16-bit number and returns it.
 // FLAGS: /O2 /Gy /arch:SSE2
 #pragma pack(push, 1)
 struct A10 { __int64 a; unsigned short b; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the two global objects at 0x1941aa0 and of the class PixelStorm::Feedback and clears the pointers to them.
 
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 extern int g_memTag;

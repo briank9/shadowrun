@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the number in the bits 20 to 29 of the first value as a float from 0 to 1.
 // FLAGS: /O2 /Gy /EHsc
 struct Bits {
     unsigned int word;

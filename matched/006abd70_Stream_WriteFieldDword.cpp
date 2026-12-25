@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a version chunk of 8 bytes more than the value at offset 4: its size as 32 bits, then a zero of 32 bits.
 // FUNCTION: 006abd70
 struct StreamOut_6abd70 {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

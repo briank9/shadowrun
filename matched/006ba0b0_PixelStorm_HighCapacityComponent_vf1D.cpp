@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::BakedComponent::IsFinished
+// DOES: [Particles] Returns whether the component has ended: no particles are left (offset 0x204), and, while bit 1 of the flags is set, the value at offset 0x1f8 is at least 1. Virtual function 29 of PixelStorm::BakedComponent and 1 more class.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
 extern const float g_hc_threshold;
 struct HighCapComp {

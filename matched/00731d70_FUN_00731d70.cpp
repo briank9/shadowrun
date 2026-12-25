@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes over the width and the height of the picture from the manager of render targets.
 struct Inner { int pad[25]; int f64; int f68; };
 struct Outer { int pad[2]; Inner* inner; };
 extern Outer* g_outer_731;

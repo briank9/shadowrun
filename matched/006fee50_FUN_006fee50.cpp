@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the object behind the chosen reference of the list at offset 0xe4, or null when the number is too large (count at offset 0xe8).
 // FUNCTION: 006fee50
 struct Slot5322 {
     int v;

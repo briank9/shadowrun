@@ -1,4 +1,5 @@
 // STATUS: MATCH (callee is a thiscall member on this (not stdcall); default flags)
+// DOES: [Player] Stores a value at offset 0x20 in the settings of a player and applies them, when it differs from the present one.
 struct ObjSet;
 
 struct ObjSet {

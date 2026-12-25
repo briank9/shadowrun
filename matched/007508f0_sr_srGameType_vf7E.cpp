@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the sum of the seven numbers from offset 0x484 to 0x49c of the given object; virtual function 126 of sr::srGameType and 4 more classes.
 namespace sr {
 struct srGameType {
     int vf7E(char* p);

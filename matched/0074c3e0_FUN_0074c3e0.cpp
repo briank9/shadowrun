@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Exchanges 12 bytes between the object and the given record.
 struct DI {
     double d;
     int i;

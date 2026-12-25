@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ControllerProfile::Create
+// DOES: [Input] Creates an object of the class sr::ControllerProfile: gets 108 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 void* __cdecl Alloc_0x6c(unsigned size, int tag);
 extern int DAT_01954194;
 namespace sr {

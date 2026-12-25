@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Event::Model::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Event::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006bf610
 struct GlobalObj {
     virtual void Release(int flags);

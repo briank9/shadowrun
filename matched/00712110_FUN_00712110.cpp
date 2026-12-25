@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns whether the statistics screen is the present screen during a match (flag at offset 0x650 of the program); false otherwise.
 struct GameCtx712110 {
   char pad_0[0x650];
   unsigned char enabled;                               // +0x650

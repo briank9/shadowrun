@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SrLiveAdvertisedGame::~SrLiveAdvertisedGame
+// DOES: [Network] Destroys a found match: sets the vtable and empties its list at offset 0x44.
 struct LNode {
     char pad[64];
     LNode* next;

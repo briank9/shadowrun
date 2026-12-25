@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the float at offset 0x2b4 when the value at offset 0xa8 is 3 or 4, else the one at offset 0x2b8; virtual function 149 of sr::srGameType and 4 more classes.
 // sr::srGameType::vf95: returns float at +0x2b4 when type field +0xa8 is 3 or 4, else float at +0x2b8
 struct srGameType {
   char pad_0[0xa8];

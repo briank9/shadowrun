@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the log channel "resource".
 void __stdcall FUN_00473020(int a, const void* b);
 extern const char g_f1b8ec[];
 

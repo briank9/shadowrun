@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Collider::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Collider: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006e9aa0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// NAME: PixelStorm::StickMoveTemplate::StickMoveTemplate
+// DOES: [Effects] Creates an object of the class PixelStorm::StickMoveTemplate: runs the constructor of IO::Cachable and sets the start values at offsets 0x40, 0x44, 0x48 and 0x4c.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 4 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

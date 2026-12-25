@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the exclusive or of the first value of the object and the argument.
 struct XorVal {
   int val_0;
   int Xor(int x);

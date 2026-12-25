@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the number of entries of a linked list.
 struct LNode { LNode* head; LNode* next; };
 struct LHead {
     LNode* first;

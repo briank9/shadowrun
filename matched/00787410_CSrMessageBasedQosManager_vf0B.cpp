@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Gives memory back to the memory object of the network library (memory category 0x71); virtual function 11 of sr::CSrMessageBasedQosManager.
 // sr::CSrMessageBasedQosManager::vf0B: g_allocator->Free(arg, MemTag(0x71))
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {

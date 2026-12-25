@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the number of 4-byte entries of an array, or 0 when it has no memory (start pointer at offset 0x25c, end pointer at offset 0x260); used by Menu_CopyNamesAndIds.
 struct DwordVec {
   char pad_0[0x25c];
   int* field_25c;

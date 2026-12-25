@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the second name at offset 0x260 when the flag at offset 0x254 is set, else the first one at offset 0xf0; virtual function 2 of sr::SrLiveAdvertisedGame.
 struct SrLiveAdvertisedGame {
   char pad_0[0xf0];
   unsigned long field_f0;

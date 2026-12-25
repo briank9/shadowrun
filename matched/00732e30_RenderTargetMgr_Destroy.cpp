@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the manager of render targets and clears the global pointer to it.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_011e86d8;
 struct RelObj {

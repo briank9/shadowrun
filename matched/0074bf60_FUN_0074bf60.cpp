@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Passes three values on to FUN_0074bf00.
 // Cdecl wrapper: forwards a double and an int to FUN_0074bf00.
 void __cdecl FUN_0074bf00(double d, int i);
 

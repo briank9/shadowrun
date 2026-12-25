@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores the given value at offset 0x348 of the object behind the pointer at offset 0x1d8.
 struct Cfg {
   char pad_0[0x348];
   int field_348;

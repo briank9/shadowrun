@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srMultipassCamera::UnregisterClass
+// DOES: [Camera] Takes back the registration of the class sr::srMultipassCamera: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0072a150
 struct GlobalObj {
     virtual void Release(int flags);

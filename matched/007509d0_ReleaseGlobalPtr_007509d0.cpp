@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srGameTypeSound::UnregisterClass
+// DOES: [Audio] Takes back the registration of the class sr::srGameTypeSound: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 007509d0
 struct GlobalObj {
     virtual void Release(int flags);

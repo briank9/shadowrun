@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds a surroundings picture to the lighting and returns the argument; virtual function 33 of sr::srLightManager.
 void __stdcall Func_705f10(void* p);
 
 struct srLightManager {

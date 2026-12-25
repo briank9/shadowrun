@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the chosen button is free: its three values at offsets 0x338, 0x33c and 0x340 are all -1.
 struct Slots {
   char pad_0[1];
   bool CheckUnassigned(int idx);

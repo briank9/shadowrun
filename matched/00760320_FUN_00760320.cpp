@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes 14 bits at the given place of a message and goes back to the old place.
 struct Bitstream {
   char pad_0[0x14];
   int ctx;                                              // +0x14

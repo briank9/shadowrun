@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H31)
+// NAME: PixelStorm::SplineCurve::SplineCurve
+// DOES: [Effects] Creates an object of the class PixelStorm::SplineCurve: runs the constructor of the base class and sets the start values at offsets 0xc, 0x10 and 0x14.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores in ref form keep the order; float zeros through xorps, literals from the exe).
 struct Base {

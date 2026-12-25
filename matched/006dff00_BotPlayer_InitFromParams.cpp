@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the base part of an emitter; sets the byte at offset 0x40 to 4 when the count of the saved data is 0 or less.
 extern void* DAT_019421ac;
 struct Finder { int Table_FindIndexBinary(int key, void* table); };
 struct ParamsB { char pad_0[0xc]; int count; };

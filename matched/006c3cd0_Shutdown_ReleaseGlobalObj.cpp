@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::LightComponent::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::LightComponent: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006c3cd0
 struct GlobalObj {
     virtual void Release(int flags);

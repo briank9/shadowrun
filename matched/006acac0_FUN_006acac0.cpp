@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Effects] Clears bit 1 of the flags at offset 0x190.
 struct S {
     char pad_0[0x190];
     int f_190;

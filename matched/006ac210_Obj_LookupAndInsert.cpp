@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Looks up a parameter by its name and sets a value for it, if it is there; returns the entry or null.
 struct Entry {
     void Insert(int a, int c);
 };

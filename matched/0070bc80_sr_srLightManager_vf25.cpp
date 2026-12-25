@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Calls virtual function 5 of the manager of render targets with the number 0x27; virtual function 37 of sr::srLightManager.
 struct Target {
     virtual void m0();
     virtual void m1();

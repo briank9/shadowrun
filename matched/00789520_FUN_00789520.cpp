@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDBitmap::HUDBitmap
+// DOES: [HUD] Creates an empty picture of the HUD.
 struct Base {
     virtual void vf0();
     Base(int a);

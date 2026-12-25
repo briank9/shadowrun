@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Returns the sum of the 32-bit value at offset 0xe0 of the object and the sum of the 16-bit value at offset 0x134 of the object times the given value and the byte at offset 0x140 of the object times 4.
 struct Table {
     char pad_0[0xe0];
     int* base;

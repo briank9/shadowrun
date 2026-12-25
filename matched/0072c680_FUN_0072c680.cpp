@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6553)
+// DOES: [Player] Lets the player that belongs to a user leave the match, while the flag at offset 0x10d of the object manager is set.
 // stdcall(holder): if the global manager's flag at +0x10d is set, look up the item at holder+0x58 and process it.
 struct Item { void Process(); };
 struct Mgr {

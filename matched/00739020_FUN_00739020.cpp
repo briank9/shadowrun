@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 64 bytes, handed over as the argument itself, to offset 4.
 struct Blk64 { int v[16]; };
 
 struct Holder64 {

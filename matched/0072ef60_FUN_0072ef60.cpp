@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys all 8-byte entries of the array whose pointer is at offset 8 of the object and frees its memory; the number of entries stands in front of the array.
 // Destroys an 8-byte element array held at +8 (count at p-4, heap DAT_011e86d8).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

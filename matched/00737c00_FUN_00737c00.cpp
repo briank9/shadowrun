@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Stores a value at offset 0x40 in the settings of a player and applies them, when it differs from the present one.
 struct Node2 {
     char* FindChild(int id);
     void Dirty(int id);

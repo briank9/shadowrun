@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the out pointer)
+// DOES: [Containers] Returns the place the given number of 8-byte entries before an iterator.
 // Stores (value - 8*k) through an out pointer and returns it.
 struct Cur { int value; int* Sub8(int* out, int k); };
 

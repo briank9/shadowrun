@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the value at offset 0xb0c of the client with the given user number, if the match has such a client.
 // stdcall twin of Net_ClearGameClientField (0072c980, cdecl): same body, ret 4.
 struct GameClientMgr {
     bool CheckClient(void* p);

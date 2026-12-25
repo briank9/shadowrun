@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Takes over the number at offset 0x44 of the given network identifier to offset 0xcc4 and clears its text form.
 struct FieldSet44 {
     char pad_0[0xc84];
     char fc84;

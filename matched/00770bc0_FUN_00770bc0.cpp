@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F16)
+// DOES: [AI] Copies 12 bytes from the given record to the object (offset 0x40).
 // setter copying float vector member(s) component by component (plain float copies use x87 fld/fstp).
 struct V3 { float x, y, z; };
 struct X { char pad_0[0x40]; float f_40; float f_44; float f_48; void Set(const V3& p0); };

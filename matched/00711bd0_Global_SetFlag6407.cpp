@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game Mode] Sets the global byte at 0x11b6407 to 1; used by sr::srApplication::LoadGameType.
 // Global_SetFlag010ef760: stores 1 into a global byte
 extern unsigned char g_flag_011b6407;                  // DAT_010ef760
 

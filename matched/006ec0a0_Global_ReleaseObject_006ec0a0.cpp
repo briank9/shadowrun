@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::BinaryCurve::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::BinaryCurve: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006ec0a0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Moves the first pointer of the object back by the given number of 8-byte entries and returns the object.
 struct Ctr {
   int v;
   Ctr& Adj(int x);

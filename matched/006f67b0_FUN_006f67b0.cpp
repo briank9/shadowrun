@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // STATUS: MATCH
+// DOES: [Rendering] Part of sorting the list of screen resolutions: moves the largest entry of a heap to its end and repairs the rest.
 // _Pop_heap body for an 8-byte element (no guard: the caller checks size): val copied by value, Adjust_heap sister 006f6550.
 struct P8 { int a, b; };
 typedef bool (*Pred)(P8*, P8*);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
+// DOES: [Particles] Draws a particle: passes all values on to MeshRenderer::DrawParticle with a zero as the last one; virtual function 18 of PixelStorm::Renderer and 22 more classes.
 struct ProjectionRenderer
 {
     void __thiscall Mat_TransformBoxCorners(int a, int b, int c, int d, int e, int f, int g);

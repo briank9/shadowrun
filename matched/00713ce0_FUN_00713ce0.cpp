@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the connection to LIVE is up (state 9) and its kind at offset 0xc is 0 or 1; false without LIVE.
 // FUNCTION: 00713ce0
 struct Ctx5322 {
     char pad_0[0xc];

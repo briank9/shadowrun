@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::HighCapacityEmitterRibbonBone::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::HighCapacityEmitterRibbonBone: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006e07f0
 struct GlobalObj {
     virtual void Release(int flags);

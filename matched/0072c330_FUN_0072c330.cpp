@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 120 bytes from the given address and returns the object.
 struct Obj72c330 {
   Obj72c330* Init(int a);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Clears the entry of the given array whose number is at offset 0x146; virtual function 30 of PixelStorm::LightComponent.
 struct LightComponent {
     char pad_0[0x146];
     unsigned short slot;

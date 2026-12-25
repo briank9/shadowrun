@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Clears a range of the bit list at offset 0x128, if there is one.
 struct Inner7516 {
     void Method();
 };

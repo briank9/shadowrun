@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::DebrisEmitter::~DebrisEmitter
+// DOES: [Particles] Destroys a debris emitter: frees its two arrays and runs the destructor of PixelStorm::Fountain.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 struct FountainB { virtual ~FountainB() throw(); };

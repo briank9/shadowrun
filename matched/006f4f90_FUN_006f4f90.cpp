@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0%, 38/38 bytes)
+// DOES: [Core] Compares two pairs for sorting, without sign: returns whether the first value of the first pair is less, or it is equal and the second value is less.
 // FUNCTION: 0x006f4f90
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Pair6f4 {

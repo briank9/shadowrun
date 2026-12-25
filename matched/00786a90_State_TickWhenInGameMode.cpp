@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the host to set or clear the first flag of the match state, while a match is connected (state 7) and this machine has a client.
 extern int DAT_0193e588;
 struct Hive { void Build(int a); };
 extern Hive* DAT_0193f658;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the character (offset 0x1d8) has a value above zero at offset 0x270 while its flag at offset 0x29c is clear.
 struct PendingSub {
     char pad_0[0x270];
     int count;

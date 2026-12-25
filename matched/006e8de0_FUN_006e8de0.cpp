@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// NAME: PixelStorm::Accelerated::Accelerated
+// DOES: [Particles] Creates an object of the class PixelStorm::Accelerated: runs the constructor of PixelStorm::Physics and sets the start values at offsets 0x60, 0x64 and 0x68.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 3 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

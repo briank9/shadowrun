@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Returns bit 1 of the 32-bit value at offset 0x180 of the object.
 struct S {
     char pad_0[0x180];
     unsigned f_180;

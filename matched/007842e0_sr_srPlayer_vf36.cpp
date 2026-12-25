@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the flag at offset 0x208; the first time it also sets the time at offset 0x210 to a quarter of a second from now and the flag at offset 0x209. Virtual function 54 of sr::srPlayer and 2 more classes.
 // FUNCTION: 007842e0
 extern char* g_126deec;
 struct srPlayer {

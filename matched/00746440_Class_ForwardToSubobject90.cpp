@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds an entry by name in the second list (offset 0x90) and returns it through the first argument.
 struct String {
     char* s;
     String(const String& o);

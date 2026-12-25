@@ -1,4 +1,5 @@
 // STATUS: MATCH (twin of 0073fe50)
+// DOES: [Network] Writes or reads a 32-bit number of a network message.
 // FUNCTION: 0073fe80
 struct Wrap_0073fe80 {
     char pad_0[4];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Seeker::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Seeker: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006e6290
 struct GlobalObj {
     virtual void Release(int flags);

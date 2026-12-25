@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Stores a number at offset 0x2cc, but only when it is at most 4; virtual function 113 of sr::srGameType and 4 more classes.
 namespace sr {
 struct srGameType {
     char pad_0[0x2cc];

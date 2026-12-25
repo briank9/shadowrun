@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SightCaster::~SightCaster
+// DOES: [Physics] Destroys the object that tests the line of sight.
 // FLAGS: /O2 /Gy
 struct BaseRayCaster {
     virtual ~BaseRayCaster();

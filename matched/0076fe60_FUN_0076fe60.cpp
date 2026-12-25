@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the chosen byte of the array at offset 0x321.
 struct X {
     char pad_0[0x321];
     unsigned char v[1];                                // +0x321

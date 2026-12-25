@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_2769 batch: tail virtual call in slot 14)
+// DOES: [Core] Calls virtual function 14 of the given object.
 struct Iface {
     virtual void v0();  virtual void v1();  virtual void v2();  virtual void v3();
     virtual void v4();  virtual void v5();  virtual void v6();  virtual void v7();

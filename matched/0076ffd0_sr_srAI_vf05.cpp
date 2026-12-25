@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAI::AttachStates
+// DOES: [AI] Prepares the states of the base class and listens for the messages 0x17 and 0x18 of the class srAI; virtual function 5 of sr::srAI and 1 more class.
 extern unsigned int g_019541bc;
 
 namespace gaia {

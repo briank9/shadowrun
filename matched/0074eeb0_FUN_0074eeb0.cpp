@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Part of sorting 16-byte entries: arranges a range as a heap when it has more than one entry.
 void __cdecl F_0074e700(int a, int b, int c, int d, int e);
 
 // FUNCTION: 0074eeb0

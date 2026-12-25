@@ -1,4 +1,5 @@
 // STATUS: MATCH (__thiscall member forwarding non-POD Pair8 by value)
+// DOES: [Core] Finds the entry for the pair of values at offsets 0x20 and 0x24 of the given object.
 struct Pair8 {
   int a;
   int b;

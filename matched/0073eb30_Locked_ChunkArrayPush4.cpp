@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a value to the list at offset 0x18, under the lock at the start of the object.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH (scratch: unlisted_2781 from scratch)
+// DOES: [Core] Sets the bytes at offsets 1, 2 and 0 of the object to zero.
 struct S {
     char f_0;
     char f_1;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the value at offset 0xb0c of the client with the given user number, if the match has such a client.
 struct GameClientMgr {
     bool CheckClient(void* p);
     char* CastToGameClient(void* p);

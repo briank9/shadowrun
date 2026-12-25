@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00b80e1d)
+// DOES: [Core] Returns the HiddenNumberPool object (0x1277afc).
 extern int DAT_01277afc;
 
 // FUNCTION: 0077c6c0

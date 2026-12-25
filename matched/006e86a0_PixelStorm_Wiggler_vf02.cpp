@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Wiggler::Save
+// DOES: [Particles] Saves the physics part and the object at offset 0x60; virtual function 2 of PixelStorm::Wiggler.
 void __stdcall Class_SerializeHeaderFields(int a, int b);
 struct WiggleStream {
     void Stream_WriteLengthPrefixed(int a, int b);

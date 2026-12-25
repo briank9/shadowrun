@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the byte at offset 0x16a of the object behind the pointer at offset 0x1d8.
 struct Obj_GetNestedFlag16A_Inner {
     char pad_0[0x16a];
     unsigned char flag_16a;

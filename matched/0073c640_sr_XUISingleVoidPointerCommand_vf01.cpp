@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::XUISingleVoidPointerCommand::DeletingDestructor
+// DOES: [Menus] Destroys a menu command with a block of data and frees its memory if asked to; virtual function 1 of sr::XUISingleVoidPointerCommand.
 // FLAGS: /O2 /Gy /EHs-c-
 extern void* g_heap_0073c640;
 void __stdcall Mem_FreeOrRelease_0073c640(void* p, void* heap);

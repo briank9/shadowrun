@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the number of match types in the first list (offset 0x78) when the flag at 0x1953f7c is set, else in the second one (offset 0x90).
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 extern unsigned char g_745010_flag;
 struct Vec745010 {

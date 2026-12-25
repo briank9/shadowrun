@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Function::Function
+// DOES: [Particles] Creates an object of the class PixelStorm::Function: runs the constructor of the base class and sets the start values at offsets 8, 0xc and 0x14.
 // FLAGS: /O2 /Gy /arch:SSE2
 extern "C" void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

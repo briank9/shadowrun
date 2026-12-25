@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the text for the chosen match type of the second list (offset 0x90) through the first argument.
 // X: 1
 struct RefPtr { void* p; ~RefPtr(); };
 struct Tb { int d; };

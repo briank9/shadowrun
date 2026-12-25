@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Beam::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Beam: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006dad20
 struct GlobalObj {
     virtual void Release(int flags);

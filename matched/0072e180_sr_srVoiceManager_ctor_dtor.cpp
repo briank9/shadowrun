@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srVoiceManager::Create
+// DOES: [Engine] Creates an object of the class sr::srVoiceManager: gets 8352 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern "C" char VM_vftable[];
 extern int g_VoiceManager_arg;
 extern "C" void* __cdecl VM_Mem_Alloc(unsigned int size, int tag);

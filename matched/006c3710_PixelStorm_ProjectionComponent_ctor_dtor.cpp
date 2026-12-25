@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ProjectionComponent::Create
+// DOES: [Effects] Creates an object of the class PixelStorm::ProjectionComponent: gets 544 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern "C" char PC_vftable[];
 extern int g_ProjectionComponent_arg;
 extern "C" void* __cdecl PC_Mem_Alloc(unsigned int size, int tag);

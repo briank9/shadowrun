@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Sets the flag at offset 0x48 when the bit 2 at offset 0x40 is set and the float at offset 0x3c is not below zero.
 struct ArmFlagObj {
   char pad_0[0x3c];
   float field_3c;

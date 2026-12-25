@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns three floats of the object, at offsets 4, 0x10 and 0x1c (one column of a matrix), through the first argument.
 // FLAGS: /O2 /Gy /EHsc
 // Copies three float fields (x, y, z at +4, +0x10, +0x1c) into an output vector.
 struct Vec3 { float x, y, z; };

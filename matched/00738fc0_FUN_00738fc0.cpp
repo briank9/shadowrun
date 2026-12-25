@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether a 64-bit number is less than a 32-bit one, both without sign.
 struct Pair738 {
   unsigned lo;                                         // +0
   unsigned hi;                                         // +4

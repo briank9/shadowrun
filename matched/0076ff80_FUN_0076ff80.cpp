@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Sets the byte at offset 0x54 of the object to 1.
 struct S {
     char pad_0[0x54];
     char f_54;

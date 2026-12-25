@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: MenuCommand_HostMatch
+// DOES: [Menus] Stops the search for a private match, if one runs, and queues a command that starts an own match on this machine (menu command 4, number 2).
 // FLAGS: /O2 /Gy
 struct GameSearch { bool on; void Stop(); };
 extern GameSearch g_gameSearch;

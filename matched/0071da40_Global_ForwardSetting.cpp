@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 37 of the object manager with two values.
 struct FwdObj {
     void** vt;
 };

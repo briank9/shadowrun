@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the data of the pipe; virtual function 8 of sr::SrGameDataPipe.
 struct SrGameDataPipe {
   char pad_0[0x10];
   int field_10;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (global is an object pointer; thiscall callee on it)
+// DOES: [HUD] Shows the statistics screen, unless the flag at 0x1942c0c is set or there is no HUD.
 struct Bank { void __thiscall Sound_CancelBankCallbacks(int a); };
 extern unsigned char g_bank_cancel_flag;
 extern Bank* g_bank_obj;

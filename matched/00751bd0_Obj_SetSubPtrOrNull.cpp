@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Stores a reference to an object at offset 0x550: the number at offset 4 of the given object, or zero when there is none; used by NetHandle_PlayerKilledPlayer.
 struct Obj {
     char pad_0[0x550];
     void* sub;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the host to change the race of a user, while a match is connected (state 7).
 extern int g_0193e588;
 struct DyconetHiveTransactionRequestMessage {
     void ctor_dtor(unsigned int v);

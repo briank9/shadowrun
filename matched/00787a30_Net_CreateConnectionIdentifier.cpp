@@ -1,5 +1,6 @@
 // FUNCTION: 00787a30
 // STATUS: MATCH
+// DOES: [Network] Joins the match that a found match stands for.
 
 struct Param2 {
     virtual void vf0();

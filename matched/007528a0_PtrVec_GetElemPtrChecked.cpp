@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the chosen entry of the array of pointers at offset 0x25c, or null when the number is too small or too large.
 // FLAGS: /O2 /Gy /EHsc /MD
 // FUNCTION: 007528a0
 #define _SECURE_SCL 0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srGameTypeSound::~srGameTypeSound
+// DOES: [Core] Destroys an object of the class sr::srGameTypeSound: sets the vtable and lets go of the shared data at offset 0xc, which is freed after its last user, then runs the destructor of the base class.
 // FLAGS: /O2 /Gy /EHs-c-
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap_756120;

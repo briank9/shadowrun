@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 8 bytes from the object (offset 0x30) to the result object and returns it.
 struct Pair { int a, b; Pair(int x, int y) : a(x), b(y) {} };
 struct S {
     char pad_0[0x30];

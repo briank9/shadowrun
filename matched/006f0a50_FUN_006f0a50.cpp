@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// NAME: DSManagerInterface::DSManagerInterface
+// DOES: [Network] Creates an object of the class DSManagerInterface: sets the 32-bit values at offsets 4, 8, 0xc and 0x10 of the object to zero.
 extern char g_ref_0_0;
 struct S {
     void* f_0;

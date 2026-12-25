@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::DebrisEmitter::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::DebrisEmitter: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006dd550
 struct GlobalObj {
     virtual void Release(int flags);

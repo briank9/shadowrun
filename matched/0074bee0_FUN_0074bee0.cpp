@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen: bool B05)
+// DOES: [Core] Returns whether the 32-bit value at offset 0x238 of the object is at least 2.
 // FUN_0074bee0 (17 bytes), see tools/match/gen_bool.py
 struct S {
     char pad_0[0x238];

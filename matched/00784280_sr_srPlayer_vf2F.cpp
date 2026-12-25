@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Copies 8 bytes from the given record to the object (offset 0x228); virtual function 47 of sr::srPlayer and 2 more classes.
 // sr::srPlayer::vf2F: copies two 32-bit words from the argument pointer into this+0x228 / +0x22c (thiscall, ret 4).
 namespace sr {
 struct srPlayer {

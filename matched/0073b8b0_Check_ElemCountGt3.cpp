@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the slot found for a user is number 4 or more, which means that they are not signed in.
 struct Audio {
   unsigned* Audio_FindSlotForObject(int* ref, int obj);
   bool Check_ElemCountGt3(int x);

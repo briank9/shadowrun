@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Gives the present voice (offset 0x304) back and takes another one from the speech of the characters; virtual function 68 of sr::srAI and 1 more class.
 struct Key { int v; };
 void* __stdcall Global_GetDatK(const Key& k);
 void* __stdcall Global_GetDatInt(int key);

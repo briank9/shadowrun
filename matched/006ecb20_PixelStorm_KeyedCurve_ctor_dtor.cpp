@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::KeyedCurve::~KeyedCurve
+// DOES: [Effects] Destroys a curve made of straight pieces and frees its array.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

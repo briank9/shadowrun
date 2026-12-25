@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Stores a float at offset 0x24 of the video settings.
 struct Thing { void Set(float f); };
 extern Thing* g_1942c14;
 

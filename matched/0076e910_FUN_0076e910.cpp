@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0060bba0)
+// DOES: [AI] Returns the float at offset 0x70 of the object.
 struct Accessor_GetFloat70_Obj {
     float FUN_0076e910();
 };

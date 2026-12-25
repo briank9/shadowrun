@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the byte at offset 8 of the object to 1; virtual function 0 of sr::srOutboundMessageNotifier.
 namespace sr {
 struct srOutboundMessageNotifier {
   char pad_4[0x4];

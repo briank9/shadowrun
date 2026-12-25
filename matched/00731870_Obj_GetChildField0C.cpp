@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the 32-bit value at offset 0xc of the object behind the pointer at offset 0x24, or zero when the 32-bit value at offset 0x24 of the object is zero.
 struct Obj_GetChildField0C_Child {
     char pad_0[0xc];
     int field_c;

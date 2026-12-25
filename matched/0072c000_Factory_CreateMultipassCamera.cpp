@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srMultipassCamera::Create
+// DOES: [Engine] Creates an object of the class sr::srMultipassCamera: gets 1200 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_01942fa4;
 void* __cdecl Mem_AllocTagged(unsigned int size, int tag);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the two values at offsets 0x48 and 0x4c equal the given ones.
 struct Obj711f {
     char pad_0[0x48];
     int a;         // +0x48

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Writes the given value to the byte at offset 0x220 of the object; virtual function 63 of sr::srPlayer and 2 more classes.
 namespace sr {
 struct srPlayer {
     char pad_0[0x21c];

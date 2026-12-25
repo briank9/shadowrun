@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Calls Menu_SetStateAndCursor of the program with two values.
 struct Ctl {
   void SetStateFlags(unsigned long a, unsigned long b);
 };

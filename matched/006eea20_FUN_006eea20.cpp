@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies the 8-byte value at offset 0x348 of the object to offset 0x350 of the object and stores the given value at offset 0x324 of the object.
 struct Obj6e {
     char p0[0x320];
     int f320;

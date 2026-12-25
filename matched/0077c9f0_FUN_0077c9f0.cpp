@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: out = (float)((double)arr[idx].f5c * (double)scale), thiscall)
+// DOES: [Core] Returns the float at offset 0x5c of the chosen 96-byte entry of the array at offset 0x164 times the one at offset 0x188, through the first argument.
 // FUNCTION: 0077c9f0
 struct Ent {
     char pad_0[0x5c];

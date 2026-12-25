@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds the directional light at offset 0x70 to the light of all directions of the given object.
 struct Target {
     void Add(void* a, int b, float c);
 };

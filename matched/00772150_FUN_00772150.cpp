@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns three floats through the first argument: from the object behind the pointer at offset 4, or from offset 8 on without one.
 struct Vec3_72 {
     float x, y, z;
     Vec3_72() {}

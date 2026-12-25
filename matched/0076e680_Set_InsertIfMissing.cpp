@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Adds a value to the list at offset 0x4c, unless it is in it already.
 struct Vec {
     void PushBack(const int& v);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns one of two records: that at offset 0xb0 when both flags at offsets 0x442 and 0x444 are off, else that at offset 0x80.
 char __cdecl Getter_Flag0x442();
 
 struct Obj {

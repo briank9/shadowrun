@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns the text at offset 0x68 through the first argument and counts one more user of it.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* p);
 
 struct Holder

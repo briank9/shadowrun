@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: G18)
+// DOES: [Core] Writes the given value to the byte at offset 0x106 of the object and sets the byte at offset 0xa1 of the object to 1.
 // byte setter with a dirty flag: v = a; dirty = 1.
 struct X {
     char pad_0[0xa1];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SrGameDataPipe::Release
+// DOES: [Network] Destroys a pipe for game data and frees its memory, unless it is null; virtual function 6 of sr::SrGameDataPipe.
 // sr::SrGameDataPipe::vf06: deleting-style helper; if non-null, stores the vtable into the base and frees the object.
 extern char g_vftable_f484a8;
 extern "C" __declspec(dllimport) void __cdecl free(void* p);

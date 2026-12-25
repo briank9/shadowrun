@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Drag::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Drag: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006e9250
 struct GlobalObj {
     virtual void Release(int flags);

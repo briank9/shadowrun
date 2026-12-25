@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns 800, or 1280 when the screen of the computer is at least 1280 pixels wide.
 extern "C" __declspec(dllimport) int __stdcall ImpMetric006f(int which);
 
 // FUNCTION: 006f4e60

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template floatcopy)
+// DOES: [Lights] Copies 28 bytes from the given record (offset 0x10) to the object (offset 0x10) and returns the object.
 struct S {
     float f_0;
     float f_4;

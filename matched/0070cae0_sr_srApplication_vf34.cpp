@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Returns a number for the present state of the program: 4, 2 or 8 for three known states (0x1942ce0, 0x1942ca0, 0x1942d20), else 1; virtual function 52 of sr::srApplication.
 #include <intrin.h>
 extern char g_01942ca0[];
 extern char g_01942ce0[];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the value at offset 0x1c is not -1.
 struct S {
     char pad_0[0x1c];
     int f_1c;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Pixy::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Pixy: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006abb40
 struct GlobalObj {
     virtual void Release(int flags);

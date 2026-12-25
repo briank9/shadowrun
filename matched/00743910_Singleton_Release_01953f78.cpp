@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ShellData::UnregisterClass
+// DOES: [Data] Takes back the registration of the class sr::ShellData: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00743910
 struct GlobalObj {
     virtual void Release(int flags);

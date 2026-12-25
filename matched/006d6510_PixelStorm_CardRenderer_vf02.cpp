@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::CardRenderer::Save
+// DOES: [Particles] Saves the renderer; writes the object at offset 0xa8 too when the version is 0 or less; virtual function 2 of PixelStorm::CardRenderer.
 struct Blob {
     char pad_0[0xc];
     int f0c;                                            // +0xc

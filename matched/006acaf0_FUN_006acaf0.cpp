@@ -1,4 +1,5 @@
 // STATUS: MATCH (bit 1 of the dword at +0x190)
+// DOES: [Core] Returns bit 1 of the 32-bit value at offset 0x190 of the object.
 struct S {
     char pad_0[0x190];
     unsigned f_190;

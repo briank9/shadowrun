@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether one of the two bytes at offsets 0 and 2 is not zero.
 struct Pair2 {
   unsigned char a;
   char pad_1;

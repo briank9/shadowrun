@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::XUISingleBoolCommand::XUISingleBoolCommand
+// DOES: [Menus] Creates a menu command with a yes/no value, for a user.
 // FUNCTION: 0073c480
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Obj {

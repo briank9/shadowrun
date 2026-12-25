@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the flag at 0x1942e60 was set and clears it; also leaves the match with the reason 3 when one runs.
 // guarded tail: if (flag) { c = g; flag = 0; if (c != 0) global->Run(Tg(3)); return true; } return false
 struct Tg { int v; Tg(int x) : v(x) {} Tg(const Tg& o) : v(o.v) {} };
 struct GO {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: MenuCommand_SetBotRace
+// DOES: [Menus] Queues a command that sets the race of the bots of a team (menu command 10).
 struct MemTag { int v; MemTag(int x) : v(x) {} };
 void __cdecl ErrWrap73ef20(int id, void* p, int b, MemTag tag);
 

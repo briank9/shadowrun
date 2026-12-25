@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::TracerInstance::KillAll
+// DOES: [Particles] Does nothing; an empty function; virtual function 30 (KillAll) of PixelStorm::TracerInstance.
 namespace PixelStorm {
 struct TracerInstance { void __thiscall vf1E(); };
 }

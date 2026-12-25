@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::RandomCurve::Evaluate
+// DOES: [Effects] Returns a random value from the generator inside the object; virtual function 11 of PixelStorm::RandomCurve.
 extern float g_rand_scale_24bit;
 
 struct RandomCurve {

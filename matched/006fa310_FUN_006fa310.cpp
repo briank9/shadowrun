@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes one 4-byte entry out of an array and moves the later ones up; returns the place through the first argument.
 struct It6fa { int* p; It6fa(int* q) : p(q) {} };
 struct Vec6fa {
   char pad0[8];

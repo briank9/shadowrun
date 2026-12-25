@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ProjectionRenderer::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::ProjectionRenderer: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006c6f10
 struct GlobalObj {
     virtual void Release(int flags);

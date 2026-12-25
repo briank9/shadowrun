@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the value at offset 0x8c: 2 when the number at offset 8 is 0 or 2, else 1.
 struct S738f20 {
   char pad0[8];
   unsigned f8;

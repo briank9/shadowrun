@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the two global queues of menu commands and frees their memory.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap_11e86d8;
 

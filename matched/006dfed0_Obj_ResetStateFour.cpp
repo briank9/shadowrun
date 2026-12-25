@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates an emitter: runs the constructor of the base class, sets the byte at offset 0x40 to 4 and clears the value at offset 0x44.
 struct StateObj {
   char pad_0[0x40];
   unsigned char state40;

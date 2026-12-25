@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Singleton::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Singleton: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006dc230
 struct GlobalObj {
     virtual void Release(int flags);

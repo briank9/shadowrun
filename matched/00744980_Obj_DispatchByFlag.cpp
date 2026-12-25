@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Collects the match types of the first list (offset 0x78) when the flag at 0x1953f7c is set, else of the third one (offset 0xa8).
 // The callee 0x744440 is a thiscall member of the same object (ecx = this passed through, never read),
 // and the source is two calls that cl tail-merges (push of out hoisted above the branch).
 extern char g_1953f7c;

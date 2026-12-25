@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server to put an item on a button: as a tech item for the numbers 10 to 19, else as a spell.
 struct Ctrl {
   void Send(int a, int b, int c, int d, int e);
 };

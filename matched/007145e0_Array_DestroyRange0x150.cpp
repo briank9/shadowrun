@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 336-byte entries backwards, last to first, with a function for each entry (copies a 336-byte player statistics record into another one).
 struct Rec {
     char pad0[0x150];
     void CopyAssign(const Rec* src);

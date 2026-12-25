@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor of a class with nothing to clean up: frees the memory of the object if asked to.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
 struct X {

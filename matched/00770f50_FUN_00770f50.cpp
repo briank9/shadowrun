@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the place in the state for the hologram, if the AI has that state.
 // FLAGS: /O2 /Gy /EHsc
 extern void* g_unlisted_5932_mgr;
 struct Vec3_5932 { float x; float y; float z; };

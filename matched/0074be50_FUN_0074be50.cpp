@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a 64-bit value at offset 0x38.
 struct S {
     char pad_0[0x38];
     double f_38;

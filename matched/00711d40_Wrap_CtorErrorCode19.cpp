@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Queues the choice of race 0 for a user (menu command 25).
 void __cdecl std_bad_alloc_ctor(int code, int zero, void* p);
 
 // FUNCTION: 00711d40

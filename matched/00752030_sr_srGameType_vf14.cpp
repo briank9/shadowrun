@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the number of the present step of a match; also brings the statistics up to date while the flag at offset 0x58 is set and there are some; virtual function 20 of sr::srGameType and 1 more class.
 namespace Adept {
 struct GameType {
     virtual void vf14();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the value at offset 0x48 of the entry with the given pair of numbers, or zero when there is none.
 struct Key2 {
     int a;
     int b;

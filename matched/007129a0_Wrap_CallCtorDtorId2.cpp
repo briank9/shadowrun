@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: MenuCommand_SetBotCount
+// DOES: [Menus] Queues a command that sets how many bots a team has (menu command 2).
 struct MemTag { int v; MemTag(int x) : v(x) {} };
 void __cdecl ErrWrap73ef20(int id, void* p, int b, MemTag tag);
 

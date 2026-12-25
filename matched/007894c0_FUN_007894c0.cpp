@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 8 bytes from the given record to the object (offset 0x18).
 struct Pair {
     int a;
     int b;

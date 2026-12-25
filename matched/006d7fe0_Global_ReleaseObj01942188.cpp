@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Renderer::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Renderer: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006d7fe0
 struct GlobalObj {
     virtual void Release(int flags);

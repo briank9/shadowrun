@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets the chosen entry of the array at offset 4 to zero.
 struct Array {
 	char pad_0[4];
 	int data[1];

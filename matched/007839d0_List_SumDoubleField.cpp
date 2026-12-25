@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the sum of the 64-bit floats of all entries in the list at offset 0x1e8.
 struct Node {
     Node* next;
     int pad_4;

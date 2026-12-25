@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Adds a number to the value at offset 0x244 of the player with the given number.
 // FUNCTION: 00753100
 struct Obj244 { char pad_0[0x244]; int v; };
 struct Mgr { Obj244* Find(int a); };

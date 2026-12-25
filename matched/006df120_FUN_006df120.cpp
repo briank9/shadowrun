@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// NAME: PixelStorm::Explosion::Explosion
+// DOES: [Particles] Creates an object of the class PixelStorm::Explosion: runs the constructor of the base class and sets the start values at offsets 0x48, 0x4c, 0x50 and 0x54.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 4 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

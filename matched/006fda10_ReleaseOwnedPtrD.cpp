@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the two arrays behind the pointers at offsets 0xdc and 0x9c.
 
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 extern int g_memTag;

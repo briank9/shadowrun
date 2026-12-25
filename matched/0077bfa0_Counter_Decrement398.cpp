@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Subtracts 1 from the 32-bit value at offset 0x398 of the object; used by NetHandle_PurchaseCompleted.
 struct Counter {
   char pad_0[0x398];
   int field_398;

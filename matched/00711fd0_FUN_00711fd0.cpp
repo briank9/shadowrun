@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the given time is less than 1 second after the time at offset 0x140.
 extern const double g_one_d_f0b028;
 
 struct DblObj {

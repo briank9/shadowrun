@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a picture of the HUD with the texture that has the number at offset 0x48.
 struct Tbl { unsigned Get_IndexedEntryAddr(unsigned idx); };
 struct Wrap {
   char pad_0[0x48];

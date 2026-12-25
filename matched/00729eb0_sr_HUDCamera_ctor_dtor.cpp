@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDCamera::Create
+// DOES: [Engine] Creates an object of the class sr::HUDCamera: gets 1104 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern "C" char HUD_vftable[];
 extern int g_HUDCamera_arg;
 extern "C" void* __cdecl HUD_Mem_Alloc(unsigned int size, int tag);

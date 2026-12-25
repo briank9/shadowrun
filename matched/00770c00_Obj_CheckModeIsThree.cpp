@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the value at offset 0xa5c of an object is 3: the one at offset 0x78 for the kind 6, else the one at offset 0x74.
 // FILLER: no-code knob: PRI(m) is an if/else with _ReadWriteBarrier() in both arms; it emits nothing and keeps the mode in a register for the compare.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);

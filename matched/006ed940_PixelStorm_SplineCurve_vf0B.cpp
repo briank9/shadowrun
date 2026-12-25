@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::SplineCurve::Evaluate
+// DOES: [Effects] Returns the value of the curve at a place: a cubic formula with the four numbers at offsets 8 to 0x14; virtual function 11 of PixelStorm::SplineCurve.
 // FLAGS: /O2 /Gy /EHsc
 namespace PixelStorm {
 struct SplineCurve {

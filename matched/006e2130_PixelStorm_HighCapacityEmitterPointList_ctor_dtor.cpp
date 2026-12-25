@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::HighCapacityEmitterPointList::~HighCapacityEmitterPointList
+// DOES: [Particles] Destroys a list of emitter points: frees its array at offset 0x54 and runs the destructor of the base class.
 extern int g_mem_tag;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
 

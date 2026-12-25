@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the number of human players of both teams together, or zero when one of the teams is missing.
 struct Tbl {
     unsigned Resolve(int i);
     int CountMatching(unsigned h);

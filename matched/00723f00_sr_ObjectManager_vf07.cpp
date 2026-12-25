@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Sets the byte at offset 0x7c of the object to 1; virtual function 7 of sr::ObjectManager.
 struct ObjectManager {
   char pad_0[0x7c];
   char field_7c;

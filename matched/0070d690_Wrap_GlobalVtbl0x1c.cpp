@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 7 (table offset 0x1c) of the current game type (0x127905c); does nothing when the current game type (0x127905c) does not exist.
 struct IObj8 {
     virtual void s0(void);
     virtual void s1(void);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Layer::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Layer: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006b9db0
 struct GlobalObj {
     virtual void Release(int flags);

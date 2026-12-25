@@ -1,4 +1,5 @@
 // STATUS: MATCH (callees are thiscall members on p (this passed as stack arg))
+// DOES: [Network] Writes or reads the number of the object with 3 bits as a part of a message.
 // FLAGS: /O2 /Gy /EHsc
 struct Mk {
   int pad; int type;

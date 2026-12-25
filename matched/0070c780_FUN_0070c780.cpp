@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the first 32-bit value of the object is at least 4.
 // Thiscall: returns 1 when the dword at +0 is >= 4 (unsigned).
 // FUNCTION: 0070c780
 struct S {

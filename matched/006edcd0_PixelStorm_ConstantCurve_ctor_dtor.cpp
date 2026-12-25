@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ConstantCurve::ConstantCurve
+// DOES: [Effects] Creates a constant curve with the value zero.
 namespace PixelStorm {
 struct BaseCurve {
     virtual void vf0();

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getteradd)
+// DOES: [Particles] Returns the bits 0x1 of the 32-bit value at offset 0x180 of the object.
 struct S {
     char pad_0[0x180];
     int f_180;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (reuse float arg: t = t - e->t forces fld arg; fmul [slope])
+// NAME: PixelStorm::KeyedCurve::Evaluate
+// DOES: [Effects] Returns the value of the curve at a place: finds the piece and works out its straight line; virtual function 11 of PixelStorm::KeyedCurve.
 struct KeyEntry {
     float t;
     float slope;

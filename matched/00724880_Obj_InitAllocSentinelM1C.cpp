@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty linked list and three values behind it: -1, a copy of the global value 0x10f1e8c and zero.
 extern unsigned g_defaultValue;
 unsigned Helper_46c750();
 struct Obj {

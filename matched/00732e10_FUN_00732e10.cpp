@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the size and kind of the screen and tells all shaders that the drawing device was reset.
 void __cdecl Fwd732_G678540(int, int, int);
 void __cdecl Fwd732_H561330();
 

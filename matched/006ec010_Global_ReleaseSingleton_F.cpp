@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::RandomCurve::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::RandomCurve: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006ec010
 struct GlobalObj {
     virtual void Release(int flags);

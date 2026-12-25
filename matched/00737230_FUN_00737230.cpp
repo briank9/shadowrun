@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F34)
+// DOES: [Player] Stores a value at offset 0xe0 in the settings of a player and applies them, when it differs from the present one.
 // indexed setter: o = objs[*idx]; if (o->field(+0xe0) != v) { set it, mark dirty (+0xa1), Notify(idx) }.
 struct O {
     char pad_0[0xa1];

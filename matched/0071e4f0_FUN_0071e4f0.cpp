@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srOutboundMessageNotifier::srOutboundMessageNotifier
+// DOES: [Network] Creates the object that is told whether a sent message has arrived.
 extern char unlisted_4847_vtA_0071e4f0;
 extern char unlisted_4847_vtB_0071e4f0;
 struct S0071e4f0 {

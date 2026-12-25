@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the byte at offset 0x404 of the object behind the pointer at offset 0x1d8.
 struct Class_GetNestedFlag404_Inner {
     char pad_0[0x404];
     unsigned char flag_404;

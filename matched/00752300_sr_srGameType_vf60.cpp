@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Calls virtual function 163 with 0 while the flag at offset 0x38d is set; virtual function 96 of sr::srGameType and 4 more classes.
 struct srGameType {
   void** vftable;
   char pad_4[0x38d - 4];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns whether the character of a player has the entry with the number 16 and its flag is set.
 struct SvcNode { char pad_0[0x2c]; char flag; };
 struct SvcMap { SvcNode* CheckRangeNonEmpty(int x); };
 struct SvcMgr { SvcMap* QueryValidatedHandle(unsigned* h); };

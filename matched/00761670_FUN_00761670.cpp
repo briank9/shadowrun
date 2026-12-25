@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Game modes] Sets the byte at offset 0xbb8 of the object to zero.
 struct S {
     char pad_0[0xbb8];
     char f_bb8;

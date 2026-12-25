@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::BakedComponent::BakedComponent
+// DOES: [Particles] Creates a baked effect part: runs the constructor of a drawable shape and clears its 64 bytes at offset 0xf0 and the value at offset 0x138.
 #include <string.h>
 namespace Elemental {
 struct SortedPrimitive {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Offset::Save
+// DOES: [Particles] Saves the physics part; writes the object at offset 0x60 too when the version is 0 or less; virtual function 2 of PixelStorm::Offset.
 struct OffArg {
     char pad_0[0xc];
     int n;

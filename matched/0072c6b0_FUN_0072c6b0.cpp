@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Calls virtual function 39 of the present game mode, if there is one, while the flag at offset 0x10d of the object manager is set.
 struct S0072c6b0Ctx { char pad[0x10d]; unsigned char flag10d; };
 extern S0072c6b0Ctx* g_0072c6b0_ctx;
 extern void* g_0072c6b0_obj;

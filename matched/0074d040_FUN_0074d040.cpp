@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the place the given number of 16-byte entries behind an iterator.
 struct S {
     int f_0;
     void FUN_0074d040(int* out, int i);

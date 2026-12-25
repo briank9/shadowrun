@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::XUISingleIntCommand::XUISingleIntCommand
+// DOES: [Menus] Creates a menu command with a number, for a user.
 // FUNCTION: 0073c410
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Obj {

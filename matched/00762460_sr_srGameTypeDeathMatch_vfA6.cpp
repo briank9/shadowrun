@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Takes over the artifact that the given handle stands for, unless the flag at offset 0x5b is set or there is no such object; virtual function 166 of sr::srGameTypeDeathMatch.
 struct Finder {
     int value;
     int Lookup(int id);

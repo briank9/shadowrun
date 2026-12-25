@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns whether the time at offset 0x3f8 is still ahead; virtual function 161 of sr::srGameTypeCTF.
 struct GameTypeGlobals {
     char pad_0[0x30];
     double threshold;

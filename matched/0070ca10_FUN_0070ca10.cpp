@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the float at offset 0x1d4 of the object to 30.
 // thiscall void: this->f(+0x1d4) = a float constant from .rdata (movss xmm0,[c]; movss [ecx+0x1d4],xmm0).
 extern const float g_Wwise_Default_1d4;
 struct Obj1d4 {

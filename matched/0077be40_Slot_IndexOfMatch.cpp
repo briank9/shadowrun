@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns which of the three values at offsets 0x340, 0x350 and 0x360 equals the given one, as 0, 1 or 2; 3 when none does.
 struct SlotObj {
     char pad_0[0x340];
     int f340;

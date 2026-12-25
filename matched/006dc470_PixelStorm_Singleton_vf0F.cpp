@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets the float at offset 0 of the object behind the pointer at offset 0xe0 of the second argument to 1; virtual function 15 of PixelStorm::Singleton.
 // Stdcall-style slot: the object pointer is the second stack argument (ret 0xc), ecx is not used.
 // Stores 1.0f through the pointer at +0xe0.
 struct Trail {

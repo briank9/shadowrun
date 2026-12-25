@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the chosen byte of the list at offset 0x300.
 struct Obj77 {
     char pad_0[0x300];
     int idx300;

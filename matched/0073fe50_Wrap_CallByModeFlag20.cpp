@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads a 32-bit number of a network message.
 struct Wrap {
     char pad_0[4];
     int mode;       // +4

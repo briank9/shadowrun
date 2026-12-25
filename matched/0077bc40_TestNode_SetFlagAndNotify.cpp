@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Sets the flag at offset 0x218 and destroys the object with its virtual deleting destructor.
 struct TestNode {
   char pad_0[0x218];
   unsigned char field_218;

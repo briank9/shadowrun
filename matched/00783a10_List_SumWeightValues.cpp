@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the sum of the floats of all entries in the list at offset 0x1f4.
 struct SumNodeB { SumNodeB* next; int pad_4; float v; };
 struct SumListB {
   char pad_0[0x1f4];

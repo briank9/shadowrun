@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Shuts the network down, if it runs, and clears the floats at 0x1943008 and 0x194300c.
 struct Logger {
     virtual void s0();
     virtual void s1();

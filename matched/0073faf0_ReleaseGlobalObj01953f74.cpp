@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::PlayerProfile::UnregisterClass
+// DOES: [Data] Takes back the registration of the class sr::PlayerProfile: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0073faf0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0072c000)
+// NAME: sr::srGameTypeExtraction::Create
+// DOES: [Game modes] Creates an object of the class sr::srGameTypeExtraction: gets 1200 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_01954164;
 void* __cdecl Mem_AllocTagged(unsigned int size, int tag);
 

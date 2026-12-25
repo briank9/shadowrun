@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Stores a value, limited to the range from 0 to 1, at offset 0xcc.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast /MD
 extern const float g_one_f0b038;
 struct ClampObj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::HighCapacityEmitter::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::HighCapacityEmitter: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006e5ef0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the sum of the three numbers from offset 0x4d8 to 0x4e0 of the given object; virtual function 128 of sr::srGameType and 4 more classes.
 // Stdcall member: this is the first stack argument (ret 4).
 struct srGameType {
   char pad_0[0x4d8];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the float at offset 0x1c0 when the argument is true, else the one at offset 0x1c4.
 struct Pair6fb {
   char pad[0x1c0];
   float f1c0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template fieldaddr)
+// DOES: [Rendering] Returns the address of the part at offset 0x460 of the object.
 struct S {
     char pad_0[0x460];
     int f_460;

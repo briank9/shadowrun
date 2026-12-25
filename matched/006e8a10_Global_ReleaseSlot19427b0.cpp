@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Offset::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::Offset: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006e8a10
 struct GlobalObj {
     virtual void Release(int flags);

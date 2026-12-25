@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns whether the statistics screen is on top; false while the flag at 0x1942c0c is set or without a HUD.
 extern char g_gateBusy;
 struct GateObj {
     char __thiscall Query();

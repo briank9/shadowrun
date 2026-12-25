@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template retstruct2)
+// DOES: [Core] Returns the first 32-bit value of the object behind the pointer at offset 0xe80 through the address in the first argument.
 struct R { int v; R(const R& o) : v(o.v) {} };
 struct T {
     R f_0;

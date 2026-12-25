@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the byte at offset 0x85 is 1 or 2.
 // FUN_00738db0 (20 bytes): bool, true when byte at +0x85 is 1 or 2
 struct S {
     char pad_0[0x85];

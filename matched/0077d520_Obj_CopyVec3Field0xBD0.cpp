@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Copies 12 bytes from the object (offset 0xbd0) to the given record.
 struct Obj {
     char pad_0[0xbd0];
     float v[3];

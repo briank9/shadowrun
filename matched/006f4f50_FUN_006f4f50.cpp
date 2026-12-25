@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Menus] Stores the given value at offset 0x24 of the object; used by sr::XUISingleVoidPointerCommand::Execute.
 struct S {
     char pad_0[0x24];
     float f_24;

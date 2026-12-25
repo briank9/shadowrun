@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies the user number at offset 0x48 of the given address, or of none, to offset 0x50 and clears the text form.
 // FUNCTION: 00787480
 struct hkCopyB {
     char pad_0[0xc];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Copies a wide text, unless the third argument is null.
 typedef void (__cdecl *FP)(int, int, void*);
 extern FP g_198b4f4;
 

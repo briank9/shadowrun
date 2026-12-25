@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Hud_ClosePauseMenu
+// DOES: [HUD] Closes the pause menu for a player, when it is the topmost of the open menus.
 // Net_ForwardIfConnected: when the global connection object (DAT_0194352c) is set and its
 // IsLastEqualsGlobal() check passes, forwards the argument to OnSelectionChanged.
 // FLAGS: /O2 /Gy

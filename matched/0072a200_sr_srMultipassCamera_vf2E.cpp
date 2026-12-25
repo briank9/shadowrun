@@ -1,4 +1,6 @@
 // STATUS: MATCH (global is an object: callee is a thiscall member on it)
+// NAME: sr::srMultipassCamera::EndDeathEffect
+// DOES: [Camera] Ends the change of the picture after a death: sets the sound state "life" to "alive" and fades the color effect out; virtual function 46 of sr::srMultipassCamera.
 
 struct Audio72 { void Audio_SetStateIfEnabled(const wchar_t* name, const wchar_t* value); };
 extern Audio72* g_audioEnabled;

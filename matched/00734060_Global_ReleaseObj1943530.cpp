@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::XUIHudManager::UnregisterClass
+// DOES: [Menus] Takes back the registration of the class sr::XUIHudManager: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00734060
 struct GlobalObj {
     virtual void Release(int flags);

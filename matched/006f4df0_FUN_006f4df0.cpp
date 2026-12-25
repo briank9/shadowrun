@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns one of two parts of the object: the one at offset 4 when the argument is true, else the one at offset 0x14.
 // FUNCTION: 006f4df0
 struct S {
     int f_0;

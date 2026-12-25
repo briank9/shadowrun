@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ColorFunction::UnregisterClass
+// DOES: [Effects] Takes back the registration of the class PixelStorm::ColorFunction: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 006eb790
 struct GlobalObj {
     virtual void Release(int flags);

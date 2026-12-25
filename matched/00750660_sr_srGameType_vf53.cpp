@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Runs the step of the base class; when the statistics screen is not on top, clears the flag at offset 0x38d and calls virtual function 163 with 1; virtual function 83 of sr::srGameType and 4 more classes.
 // FUNCTION: 00750660
 struct srGameType {
   void* vftable;

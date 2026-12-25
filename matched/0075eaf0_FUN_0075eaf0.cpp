@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Sends the state of the match type to all players as the host, while a match is connected (state 7).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern int g_193e588;
 extern void* g_11e86d8;

@@ -1,5 +1,6 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Returns a value of the video settings, times a constant and rounded to a whole number.
 // STATUS: 0.0% unfinished
 extern void* g_1277b7c;
 extern const double g_f432b8;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Empties the list at offset 0x1e4.
 // FUNCTION: 00782710
 struct Sub {
   void List_ClearAndFree_B();

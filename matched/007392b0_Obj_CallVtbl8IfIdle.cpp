@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 2 of the search object behind the pointer at offset 4, unless its flag at offset 0x94 is set.
 // FLAGS: /O2 /Gy
 struct Inner {
   virtual void f0();

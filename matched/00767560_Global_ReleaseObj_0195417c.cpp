@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srGameTypeCTF::UnregisterClass
+// DOES: [Game modes] Takes back the registration of the class sr::srGameTypeCTF: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00767560
 struct GlobalObj {
     virtual void Release(int flags);

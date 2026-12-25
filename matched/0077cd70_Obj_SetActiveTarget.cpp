@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the flag at offset 0x1e0 and copies the shared pair of values at 0x1277b08 to offset 0x1d8, when the argument is true.
 extern int g_01277b08;
 extern int g_01277b0c;
 

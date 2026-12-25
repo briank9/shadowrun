@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0077bec0)
+// DOES: [Network] Tells the server what the player put on a button.
 struct NetObj {
     void SendControlMapping(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the byte at offset 0x8a of the object to zero and writes the given value to the byte at offset 4 of the object.
 struct ByteSetter {
     char pad_0[4];
     unsigned char b4;

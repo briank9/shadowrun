@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether there is a present screen that is neither the one at 0x11e2300 nor the HUD for tech and magic.
 struct StateObj {
     char pad_0[0x68];
     int value;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// NAME: PixelStorm::Drag::Drag
+// DOES: [Core] Creates an object of the class PixelStorm::Drag: runs the constructor of PixelStorm::Physics and sets the start values at offsets 0x60, 0x64, 0x68 and 0x6c.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 4 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the float at offset 0x188 of the object times the float at offset 0x10 of the object.
 struct S {
     char pad_0[0x10];
     float f_10;
