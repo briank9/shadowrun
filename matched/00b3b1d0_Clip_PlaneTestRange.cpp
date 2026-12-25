@@ -30,7 +30,7 @@ int ClipPlane::testRange(const hkVector4& p, float& tmin, float& tmax) const {
     if (d > tmin) {
         if (d < tmax) tmax = d;
     } else {
-        if (d + 1e-7 > tmin) tmin = d + 1e-7;
+        if (d + (double)1e-7f > tmin) tmin = d + (double)1e-7f;
         result = 2;
     }
     if (tmin >= tmax) return 4;

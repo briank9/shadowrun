@@ -143,7 +143,7 @@ bool Bot_Melee::vf32()
                     Vec3 tmp;
                     const Vec3& yp = *t->aim.GetAngles(&tmp);
                     Weapon* w = c->weapon;
-                    if (w && fabsf(yp.y) < w->arc && (fabsf(yp.x) < 1.5707963267948966 || yp.z < 1.5f)) {
+                    if (w && fabsf(yp.y) < w->arc && (fabsf(yp.x) < (double)1.5707963267948966f || yp.z < 1.5f)) {
                         c->SetReady();
                         hit = true;
                     }
