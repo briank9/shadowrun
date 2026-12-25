@@ -1,5 +1,5 @@
-// STATUS: 77.3% full body, not a match (18967 vs 18967 bytes, frame 7D4h); positional score.
-// Differs: 2nd bone-flag loop same length but other shape (orig: counter in eax, mov ecx,edx / dead lea, no m_modelInSync store in the loop); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; 0x90-0x200 frame bucket order.
+// STATUS: 28.3% full body, not a match (18963 vs 18967 bytes, frame 7D4h); positional score. A 4-byte stand-in store (m_modelInSync = false at the end of the 2nd bone-flag loop) lines up the whole rest of the function and gives 77.3% at the exact length, but it is not the original source and gives no MATCH, so per the filler rule it is left out.
+// Differs: 2nd bone-flag loop 4 B short (orig: counter in eax, mov ecx,edx / dead lea, no store in the loop; the natural form is still unknown), so everything after it is shifted (orig: counter in eax, mov ecx,edx / dead lea, no m_modelInSync store in the loop); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; 0x90-0x200 frame bucket order.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -151,7 +151,6 @@ struct hkaPose {
       if (m_boneFlags[b] & 4) {
         m_boneFlags[b] |= 2;
         m_boneFlags[b] &= ~4;
-        m_modelInSync = false;
       }
     }
   }
