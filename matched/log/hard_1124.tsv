@@ -1,0 +1,1 @@
+0048e420	100.0	0	90	SP1 default	MATCH: improved from 89.7%: plain store of the object, volatile tag store and reads as in 0087d360, both words read back; one marked filler, _ReadWriteBarrier() before the compare (without it push esi comes one instruction late, 40.2%); volatile snapshot struct and the two old barriers are gone

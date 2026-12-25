@@ -1,0 +1,1 @@
+0046b3e0	100.0	0	20	SP1 /O2 /Gy /EHsc /GS-	MATCH: improved from 96.0%: computed, no filler: the operand hash of [p] is 8192 * symbol number modulo 65536, so with p as symbol 8 instead of 6 the mask comes first; two named constants (start 14, step 11) before p do it

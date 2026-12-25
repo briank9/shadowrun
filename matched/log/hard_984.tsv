@@ -1,0 +1,1 @@
+0056d5c0	100.0	0	137	SP1 default	MATCH: improved from 96.6%: plain store of e.obj with volatile tag store and reads (as in 0087d360, 0088d440, 007b0000, 0084f1d0) gives the place of push ebx; ratio written in the function itself; one marked filler, const float& rr = r, gives the stack slots of r and f (39.5% without it)

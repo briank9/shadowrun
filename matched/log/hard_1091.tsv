@@ -1,0 +1,1 @@
+00adb4e0	99.4	0	83	SP1 /O2 /Gy /GS-	unchanged: only four instructions of the collection loop differ (stores of the constraint and index before the load of the other entity); one barrier before the lookup gives 99.81% with a single swap left, the store of ci.m_constraint against sub edi; 60 orders of the five statements, volatile forms, 1 to 31 extra locals never move it
