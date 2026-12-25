@@ -1,12 +1,12 @@
-// STATUS: 98.9% no filler; left: in the first cell of the matrix product the original loads r(0,0) before l(0,0) (2 rows)
+// STATUS: MATCH
+// The matrix product is one plain 4x3 * 4x3 formula. cl orders its operands by the symbol numbers of l and r, so
+// the number of named variables in the caller matters.
 // DOES: [Objects] Refreshes an attached element's world matrix: takes the pending local matrix, multiplies it by the parent's world matrix (or copies it when there is no parent), moves the element's bounding pose to world space and tells the manager.
 namespace Adept {
 struct Vec3 { float x, y, z; };
 struct Mat3x4 {
   float m[4][3];
-  __forceinline float operator()(int row, int col) const { return m[row][col]; }
-  __forceinline const float& At(int row, int col) const { return m[row][col]; }
-  __forceinline const float* Row(int row) const { return m[row]; }
+  __forceinline void SetProduct(const Mat3x4& l, const Mat3x4& r);
   Mat3x4* CopyFromBlock(const Mat3x4* src);   // 0x00514b80
 };
 
@@ -44,29 +44,27 @@ struct ChoppedElement {
   void vf17(int unused);
 };
 
-__forceinline void Multiply(Mat3x4& out, const Mat3x4& l, const ChoppedElement* p)
+__forceinline void Mat3x4::SetProduct(const Mat3x4& l, const Mat3x4& r)
 {
-#define r (p->world)
-  out.m[0][0] = r(0, 0) * l.At(0, 0) + r(1, 0) * l.At(0, 1) + r(2, 0) * l.At(0, 2);
-  out.m[1][0] = r(0, 0) * l.At(1, 0) + r(1, 0) * l.At(1, 1) + r(2, 0) * l.At(1, 2);
-  out.m[2][0] = r(0, 0) * l.At(2, 0) + r(1, 0) * l.At(2, 1) + r(2, 0) * l.At(2, 2);
-  out.m[3][0] = r(0, 0) * l.At(3, 0) + r(1, 0) * l.At(3, 1) + r(2, 0) * l.At(3, 2) + r.m[3][0];
-  out.m[0][1] = r(0, 1) * l.At(0, 0) + l.m[0][1] * r.At(1, 1) + r(2, 1) * l.At(0, 2);
-  out.m[1][1] = r(0, 1) * l.At(1, 0) + r(1, 1) * l.At(1, 1) + r(2, 1) * l.At(1, 2);
-  out.m[2][1] = r(0, 1) * l.At(2, 0) + r(1, 1) * l.At(2, 1) + r.m[2][1] * l(2, 2);
-  out.m[3][1] = r(0, 1) * l.At(3, 0) + r(1, 1) * l.At(3, 1) + r(2, 1) * l.At(3, 2) + r.m[3][1];
-  out.m[0][2] = r(0, 2) * l.At(0, 0) + l.m[0][1] * r.m[1][2] + r(2, 2) * l.At(0, 2);
-  out.m[1][2] = r(0, 2) * l.At(1, 0) + r(1, 2) * l.At(1, 1) + r.m[2][2] * l.At(1, 2);
-  out.m[2][2] = r(0, 2) * l(2, 0) + r(1, 2) * l.At(2, 1) + r(2, 2) * l.At(2, 2);
-  out.m[3][2] = r(0, 2) * l.At(3, 0) + r(1, 2) * l.At(3, 1) + r(2, 2) * l.At(3, 2) + r.m[3][2];
-#undef r
+  Mat3x4& out = *this;
+    out.m[0][0] = l.m[0][0] * r.m[0][0] + l.m[0][1] * r.m[1][0] + l.m[0][2] * r.m[2][0];
+    out.m[1][0] = l.m[1][0] * r.m[0][0] + l.m[1][1] * r.m[1][0] + l.m[1][2] * r.m[2][0];
+    out.m[2][0] = l.m[2][0] * r.m[0][0] + l.m[2][1] * r.m[1][0] + l.m[2][2] * r.m[2][0];
+    out.m[3][0] = l.m[3][0] * r.m[0][0] + l.m[3][1] * r.m[1][0] + l.m[3][2] * r.m[2][0] + r.m[3][0];
+    out.m[0][1] = l.m[0][0] * r.m[0][1] + l.m[0][1] * r.m[1][1] + l.m[0][2] * r.m[2][1];
+    out.m[1][1] = l.m[1][0] * r.m[0][1] + l.m[1][1] * r.m[1][1] + l.m[1][2] * r.m[2][1];
+    out.m[2][1] = l.m[2][0] * r.m[0][1] + l.m[2][1] * r.m[1][1] + l.m[2][2] * r.m[2][1];
+    out.m[3][1] = l.m[3][0] * r.m[0][1] + l.m[3][1] * r.m[1][1] + l.m[3][2] * r.m[2][1] + r.m[3][1];
+    out.m[0][2] = l.m[0][0] * r.m[0][2] + l.m[0][1] * r.m[1][2] + l.m[0][2] * r.m[2][2];
+    out.m[1][2] = l.m[1][0] * r.m[0][2] + l.m[1][1] * r.m[1][2] + l.m[1][2] * r.m[2][2];
+    out.m[2][2] = l.m[2][0] * r.m[0][2] + l.m[2][1] * r.m[1][2] + l.m[2][2] * r.m[2][2];
+    out.m[3][2] = l.m[3][0] * r.m[0][2] + l.m[3][1] * r.m[1][2] + l.m[3][2] * r.m[2][2] + r.m[3][2];
 }
 
 // FUNCTION: 00565c60
 void ChoppedElement::vf17(int unused) {
-  unsigned f = flags;
-  if ((f & 0x18) == 0x18) {
-    flags = f & ~2u;
+  if ((flags & 0x18) == 0x18) {
+    flags &= ~2u;
     return;
   }
   local.CopyFromBlock(&pending);
@@ -76,9 +74,10 @@ void ChoppedElement::vf17(int unused) {
   if (!par)
     world.CopyFromBlock(&pending);
   else {
-    Multiply(world, local, par);
+    world.SetProduct(local, par->world);
   }
-  unsigned mode = flags & 0x18;
+  unsigned state = flags;
+  unsigned mode = state & 0x18;
   Pose* p = &in;
   if (mode != 0) {
     if (mode == 8)
@@ -89,16 +88,18 @@ void ChoppedElement::vf17(int unused) {
     out.pos.x = transform->m[0][0] * v.x + transform->m[1][0] * v.y + transform->m[2][0] * v.z + transform->m[3][0];
     out.pos.y = transform->m[0][1] * v.x + transform->m[1][1] * v.y + transform->m[2][1] * v.z + transform->m[3][1];
     out.pos.z = transform->m[0][2] * v.x + transform->m[1][2] * v.y + transform->m[2][2] * v.z + transform->m[3][2];
-    out.r[0] = p->r[0];
-    out.r[1] = p->r[1];
-    out.r[2] = p->r[2];
-    out.r[3] = p->r[3];
-    out.r[4] = p->r[4];
-    out.r[5] = p->r[5];
-    out.r[6] = p->r[6];
-    out.r[7] = p->r[7];
+    Pose& o = out;
+    o.r[0] = p->r[0];
+    o.r[1] = p->r[1];
+    o.r[2] = p->r[2];
+    o.r[3] = p->r[3];
+    o.r[4] = p->r[4];
+    o.r[5] = p->r[5];
+    o.r[6] = p->r[6];
+    o.r[7] = p->r[7];
   }
-  if (id != -1)
-    g_mgr->Notify(this);
+  int n = id;
+  if (n != -1)
+    { Mgr* mgr = g_mgr; mgr->Notify(this); }
 }
 }

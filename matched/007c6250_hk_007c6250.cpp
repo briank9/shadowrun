@@ -1,4 +1,7 @@
-// STATUS: 98.0% (rotation as its own 3x3 class plus a position member makes products two and three and the identity exact); left: in the first product (offset times first shake) the load order of b(0,0), b(1,0) and which sum is the running one
+// STATUS: MATCH
+// The first shake fills its matrix with SetTranslation and the second with the constructor. The only difference is that
+// SetTranslation writes rot.m[0][0] directly: that gives this member an earlier symbol number, which decides the
+// operand order in the x column of the first product.
 // DOES: [Animation] Adds up to two sine-wave shakes (position and rotation) to an attached object's offset, places the object and its component with the result, then resets all shake values.
 #include <math.h>
 extern const float g_initValue;                       // 0xf1b18c (0.0f)
@@ -33,6 +36,7 @@ struct __declspec(align(16)) Mat4 {
     Mat4() {}
     __forceinline Mat4(const Mat4& o) { rot[0][0] = o.rot(0,0); rot[0][1] = o.rot(0,1); rot[0][2] = o.rot(0,2); rot[1][0] = o.rot(1,0); rot[1][1] = o.rot(1,1); rot[1][2] = o.rot(1,2); rot[2][0] = o.rot(2,0); rot[2][1] = o.rot(2,1); rot[2][2] = o.rot(2,2); pos.x = o.pos.x; pos.y = o.pos.y; pos.z = o.pos.z; }
     __forceinline Mat4(const Vec3& p) { float zero = g_initValue; float one = g_one; rot[0][0] = one; rot[0][1] = zero; rot[0][2] = zero; rot[1][0] = zero; rot[1][1] = one; rot[1][2] = zero; rot[2][0] = zero; rot[2][1] = zero; rot[2][2] = one; pos.x = p.x; pos.y = p.y; pos.z = p.z; }
+    __forceinline void SetTranslation(const Vec3& p) { float zero = g_initValue; float one = g_one; rot.m[0][0] = one; rot[0][1] = zero; rot[0][2] = zero; rot[1][0] = zero; rot[1][1] = one; rot[1][2] = zero; rot[2][0] = zero; rot[2][1] = zero; rot[2][2] = one; pos.x = p.x; pos.y = p.y; pos.z = p.z; }
     __forceinline void SetIdentity() { float zero = g_initValue; float one = g_one; ((Vec3&)rot.m[0]) = Vec3(one, zero, zero); ((Vec3&)rot.m[1]) = Vec3(zero, one, zero); ((Vec3&)rot.m[2]) = Vec3(zero, zero, one); pos.x = zero; pos.y = zero; pos.z = zero; }
     Mat4& operator=(const Mat4& src);                 // 0x4010f0
 };
@@ -125,7 +129,8 @@ void hkHelper007c6250::hk_007c6250(int unused) {
             amp1Rot.x *= sinf(time1Rot.x * freq1Rot.x * TWO_PI);
             amp1Rot.y *= sinf(time1Rot.y * freq1Rot.y * TWO_PI);
             amp1Rot.z *= sinf(time1Rot.z * freq1Rot.z * TWO_PI);
-            Mat4 a(amp1Pos);
+            Mat4 a;
+            a.SetTranslation(amp1Pos);
             a.rot.SetFromEulerAngles(amp1Rot);
             offset = Mul(offset, a);
         }
