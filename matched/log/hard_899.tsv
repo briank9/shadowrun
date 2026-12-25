@@ -1,0 +1,1 @@
+007bb910	97.7	0	44	/O2 /Gy /EHsc /arch:SSE2	unchanged: add order follows from the temp ids (both on the same side of 1024 gives the original order), but then the first store folds the loop pointer into its address; keys.data load still one float pair early

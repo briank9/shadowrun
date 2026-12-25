@@ -1,0 +1,1 @@
+00701f40	98.1	0	36	/O2 /Gy /EHsc /arch:SSE2	unchanged: computed cause: in the camera turn and the fromDir turn r.x, r.y, r.z must rank between w and y/z of the right-hand quaternion, whose ids now follow each other directly; col.x needs an id in the range of col.y and col.z; forms of Positive, Mul, Turn and the normal do not separate them

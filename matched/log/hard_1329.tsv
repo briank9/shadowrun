@@ -1,0 +1,1 @@
+00559370	99.6	0	225	/O2 /Gy /EHsc /arch:SSE2	unchanged: only the operand order of a[0][1]*b[1][2] is left; uniform library form gives 94.2%

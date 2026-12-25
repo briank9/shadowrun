@@ -1,0 +1,1 @@
+00896190	99.5	0	188	/O2 /Gy /EHsc /arch:SSE2	unchanged: computed cause: the aim normalize needs its x and y temps on both sides of 3072 (now 2871 and 2875), pos.x needs an id of 199-263 (now 725); neutral helper forms only move this by about 50; matched/scratch/sse/89_pmemref.cpp has the second ToLocal x order right

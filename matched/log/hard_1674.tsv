@@ -1,0 +1,1 @@
+00554760	96.3	0	231	/O2 /Gy /EHsc /arch:SSE2	improved from 85.2%: named first row of the right matrix, loop copy constructor and by-value Get; all operand roles right, 6 rows of store scheduling left

@@ -1,0 +1,1 @@
+004fb030	97.5	0	34	/O2 /Gy /EHsc /arch:SSE2	unchanged: computed cause: the ids of the b extents must lie between the x minors and the y/z minors; joins on the minors fix the roles but move the stack slots, separate reads of the extents break the frame
