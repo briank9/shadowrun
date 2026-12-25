@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (68.0% of the bytes, 73 wrong rows, 42 without the one swapped pair of stack slots; was 75.4%, 81 rows), exact length; the first 877 of 1476 rows are right but for that pair; left: mask test and manifold register in the second vertex loop
+// STATUS: PARTIAL (46 of 1476 rows left, 4461 of 4459 bytes; was 73 rows), all stack slots right, the first 877 rows exact; left: mask test and manifold register in the second loop, x87 operand order in tryToAddPoint (64.1% by bytes, 68.0% before: 2 bytes too long now, which shifts the rest)
 // DOES: [Physics] After a face contact between two boxes, tries the seven neighbouring corners of each box and adds those that touch the other box as contact points.
 // FLAGS: /O2 /Gy
 // NOTE: built from the two sibling functions 00b02bd0 and 00b03200, inlined one after the other; one vector class for all places; helper split and names are ours.
@@ -220,7 +220,7 @@ __forceinline void hkpBoxBoxCollisionDetection::addVerticesA(hkpBoxBoxManifold& 
 {
     for (int i = 0; i < 7; i++)
     {
-        if (mask & g_vertexMasks[i]) goto next; const hkUint16 bits = g_vertexMasks[i]; 
+        const hkUint16& bits = g_vertexMasks[i]; if (hkUint16(mask & bits)) goto next;
         hkpFeatureContactPoint fcp = fcpIn;
         const hkUint8 idB = (hkUint8)((hkUint8)(bits ^ fcpIn.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpIn) / 256) & 0xf)); fcp.m_featureIdB = idB;
         if (manifold.findInManifold(fcp)) goto next;

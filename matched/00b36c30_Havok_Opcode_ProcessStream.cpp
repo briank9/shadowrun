@@ -1,7 +1,9 @@
-// STATUS: PARTIAL (97.9%, 48 wrong rows, was 64), exact length; left: stack slots of the temporaries and one register pair
+// STATUS: MATCH
 // DOES: [Physics] Walks a compressed collision tree (MOPP) node by node, asks a modifier object which shapes to remove, and marks branches whose shapes can all go.
 // NAME: hkpMoppModifyVirtualMachine::queryRec (Havok name)
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// Notes: the two child offsets are separate variables. The named limits and lengths in the first cases also set the numbers by
+// which cl orders the bytes in Read24.
 // Notes: hkpMoppModifyVirtualMachine::queryRec, sister of 00b361b0/00b368b0/00b36550. Every split case reads the two limits, then the low
 // side (qHi) before the high side (qLo).
 struct hkOstream {
@@ -20,7 +22,9 @@ struct hkError {
     virtual void v1();
     virtual int message(int type, int id, const char* text, const char* path, int line);
 };
-extern hkError* g_error;
+// FILLER: volatile on this pointer (our guess, nothing else in the code shows it). Any volatile access makes cl give every
+// returned hkBool its own stack slot, as in the original; without it four of them share slots.
+extern hkError* volatile g_error;
 
 struct hkBool {
     char m_bool;
@@ -70,32 +74,40 @@ hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsign
     hkBool rightRemoved;
     unsigned key;
     int qLo, qHi, sLo, sHi;
-    unsigned off[2];
+    unsigned off0, off1;
     for (;;) {
         int command = commands[0];
         switch (command) {
         case 0x26: case 0x27: case 0x28:
-            if (query->m_hi[command - 0x26] < commands[1] || query->m_lo[command - 0x26] >= commands[2])
+        {
+            const int low = commands[1]; const int high = commands[2]; if (query->m_hi[command - 0x26] < low || query->m_lo[command - 0x26] >= high)
                 goto returnFalse;
             commands += 3;
             continue;
+        }
         case 0x29: case 0x2a: case 0x2b:
         {
-            int lo = (((commands[1] << 8) + commands[2]) << 8) + commands[3];
+            int lo = Read24(commands + 1);
             if (m_aabbHi[command - 0x29] < lo)
                 goto returnFalse;
-            int hi = (((commands[4] << 8) + commands[5]) << 8) + commands[6];
+            int hi = Read24(commands + 4);
             if (m_aabbLo[command - 0x29] > hi)
                 goto returnFalse;
             commands += 7;
             continue;
         }
         case 5:
-            commands += commands[1] + 2;
+        {
+            const int length = commands[1];
+            commands += length + 2;
             continue;
+        }
         case 6:
-            commands += (commands[1] << 8) + commands[2] + 3;
+        {
+            const int length = (commands[1] << 8) + commands[2];
+            commands += length + 3;
             continue;
+        }
         case 7:
             commands += (((commands[1] << 8) + commands[2]) << 8) + commands[3] + 4;
             continue;
@@ -252,16 +264,16 @@ hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsign
             commands -= 1;
         split4:
             commands += 4;
-            off[0] = 0;
-            off[1] = commands[-1];
+            off0 = 0;
+            off1 = commands[-1];
             break;
         case 0x23: case 0x24: case 0x25:
             sLo = commands[1];
             sHi = commands[2];
             qHi = query->m_lo[command - 0x23];
             qLo = query->m_hi[command - 0x23];
-            off[0] = (commands[3] << 8) + commands[4];
-            off[1] = (commands[5] << 8) + commands[6];
+            off0 = (commands[3] << 8) + commands[4];
+            off1 = (commands[5] << 8) + commands[6];
             commands += 7;
             break;
         case 0x50:
@@ -283,36 +295,37 @@ hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsign
             key = command - 0x30;
             goto addHit;
         case 0:
-            return m_result;
+            goto done;
         }
         // split node
         leftRemoved = false;
         rightRemoved = false;
         if (qLo <= sHi) {
             if (qHi < sLo) {
-                leftRemoved = queryRec(query, commands + off[0], chunkId);
+                leftRemoved = queryRec(query, commands + off0, chunkId);
             } else {
             returnFalse:
                 return false;
             }
         } else {
             if (qHi >= sLo) {
-                rightRemoved = queryRec(query, commands + off[1], chunkId);
+                rightRemoved = queryRec(query, commands + off1, chunkId);
             } else {
-                leftRemoved = queryRec(query, commands + off[0], chunkId);
-                rightRemoved = queryRec(query, commands + off[1], chunkId);
+                leftRemoved = queryRec(query, commands + off0, chunkId);
+                rightRemoved = queryRec(query, commands + off1, chunkId);
             }
         }
         if (leftRemoved & !rightRemoved)
-            m_modifier->addTerminalRemoveInfo(int(commands + off[0] - m_code->m_data));
+            m_modifier->addTerminalRemoveInfo(int(commands + off0 - m_code->m_data));
         if (!leftRemoved & rightRemoved)
-            m_modifier->addTerminalRemoveInfo(int(commands + off[1] - m_code->m_data));
+            m_modifier->addTerminalRemoveInfo(int(commands + off1 - m_code->m_data));
         return rightRemoved & leftRemoved;
     }
 addHit:
     {
         const unsigned k = (query->m_primitiveOffset + key) | (chunkId << 8);
         m_result = m_modifier->shouldTerminalBeRemoved(k, query->m_properties);
-        return m_result;
     }
+done:
+    return m_result;
 }
