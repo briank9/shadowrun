@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen: bool B03)
+// DOES: [Core] Returns whether the 32-bit value at offset 0x1c of the object is less than 4.
 // FUN_004281c0 (19 bytes), see tools/match/gen_bool.py
 struct S {
     char pad_0[0x1c];

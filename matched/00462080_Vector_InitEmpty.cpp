@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates the end entry of an empty sorted tree of 36-byte entries.
 void* __cdecl std_bad_alloc_ctor_dtor(int a, int b);
 
 // FUNCTION: 00462080

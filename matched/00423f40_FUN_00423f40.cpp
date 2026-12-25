@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// NAME: CXUICreditsList::CXUICreditsList
+// DOES: [Menus] Creates an object of the class CXUICreditsList: sets the 32-bit value at offset 4 of the object to zero, sets the 32-bit values at offsets 0xc, 0x10 and 0x14 of the object to zero.
 extern char g_ref_0_0;
 struct S {
     void* f_0;

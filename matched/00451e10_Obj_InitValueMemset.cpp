@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitSetTopItem_00451e10
+// DOES: [Menus] Prepares the menu message that scrolls a list to a given first entry (number 0x7db) and stores the address of its data.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

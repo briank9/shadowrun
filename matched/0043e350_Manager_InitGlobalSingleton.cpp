@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIPartyList::OnInit
+// DOES: [Menus] Sets up the party list: remembers it, clears its data and fills it.
 // FLAGS: /O2 /Gy
 void Manager_PostInit();
 

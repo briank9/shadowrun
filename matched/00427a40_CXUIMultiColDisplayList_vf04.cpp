@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIMultiColDisplayList::OnGetCellText
+// DOES: [Menus] Answers the menu message that asks for the text of a list cell: finds it by row and column (260 characters each, 12 columns at most).
 struct CXUIMultiColDisplayList {
     char pad_0[0xc];
     int field_c;

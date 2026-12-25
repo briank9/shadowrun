@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives a window message to the menus and then to the default handler of Windows.
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) long __stdcall DefWindowProcA(void* hwnd, unsigned int msg, unsigned int wp, long lp);
 int __stdcall HandleWindowInputMessage_0041bf70(void* hwnd, unsigned int msg, unsigned int wp, long lp, long* outlp, int extra);

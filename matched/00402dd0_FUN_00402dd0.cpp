@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00582070)
+// DOES: [Core] Signals an event object of Windows.
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);
 struct Event_Owner {
     char pad_0[0x1c];

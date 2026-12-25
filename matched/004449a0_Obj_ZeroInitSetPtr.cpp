@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_Init0x13_004449a0
+// DOES: [Menus] Prepares the menu message with the number 0x13 and stores the address of its data.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

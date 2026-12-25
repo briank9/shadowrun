@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Runs a given constructor for every entry of an array.
 // FLAGS: /O2 /Gy
 typedef void (__thiscall *VectorCtorFn)(void* self);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether a menu handle is empty or belongs to an object that still exists.
 int __stdcall FUN_00b755f3(int h);
 struct S431340 {
   int h;

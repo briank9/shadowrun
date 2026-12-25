@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ServerList_SetSortOrder
+// DOES: [Menus] Chooses the column and the direction the server list on the screen is sorted by and marks it for sorting.
 struct Pending2 {
   char pad_0[0x38];
   int f38;

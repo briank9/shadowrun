@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Clears the two entries of the table at offset 0x58 of the object.
 struct Slot {
   void __thiscall ZeroSlot(int i);
 };

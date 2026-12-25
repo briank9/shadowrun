@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an iterator over 4-byte entries back by the given number of entries and returns it.
 // thiscall returning this: this->v += -4*a with neg/add/add/add [eax]; ret 4.
 struct Ctr {
     int v;                                             // +0x00

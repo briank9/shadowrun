@@ -1,4 +1,5 @@
 // STATUS: MATCH (by-value 4-byte struct return: hidden out pointer in eax)
+// DOES: [Containers] Returns the place the given number of 336-byte entries before an iterator.
 // FUNCTION: 00443540
 struct It443540 { int p; };
 struct T443540 {

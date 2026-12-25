@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the start values of a large record of about 182,000 bytes: 1 at its start, zero in its table at offset 0x2c6f8.
 #include <string.h>
 #pragma intrinsic(memcpy)
 struct Big4094 {

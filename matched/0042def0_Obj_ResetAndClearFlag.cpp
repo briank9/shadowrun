@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Fills the network identifier with a new random number and marks its text as not made.
 struct TokenGen {
   void Generate();
 };

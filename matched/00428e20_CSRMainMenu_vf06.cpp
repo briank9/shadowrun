@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies the 32-bit value at offset 0x54 of the object to offset 0x48 of the object, sets the 32-bit value at offset 0 of the second argument to 1 and returns zero; virtual function 6 of CSRMainMenu.
 // CSRMainMenu::vf06: copies field +0x54 into +0x48, stores 1 through the third argument, returns 0.
 struct CSRMainMenu {
   char pad_0[0x48];

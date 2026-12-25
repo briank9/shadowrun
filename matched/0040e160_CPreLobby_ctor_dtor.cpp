@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CPreLobby::DeletingDestructor
+// DOES: [Menus] Destroys the screen before the lobby and frees its memory if asked to.
 // FLAGS: /O2 /Gy
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void __stdcall Thing_b8551d(void* a, int b);

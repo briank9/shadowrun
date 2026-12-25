@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMem_Free
+// DOES: [Memory] Frees memory of the menu library, unless the pointer is null.
 // FLAGS: /O2 /Gy
 void __stdcall Mem_FreeOrRelease(int p, unsigned int tag);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Always returns zero; virtual function 8 of Adept::Receiver and 399 more classes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct TestNode {
   virtual void vf00(void);

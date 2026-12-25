@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: MainMenu_OnAnswerQuickMatch
+// DOES: [Menus] Goes on after a question of the main menu: when the answer is yes, sets the start flags and starts a quick match.
 // FUNCTION: 00428e40
 extern unsigned char g_flag_11b6406;
 extern unsigned char g_flag_11b63ed;

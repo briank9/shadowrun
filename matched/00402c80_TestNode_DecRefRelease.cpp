@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Counts down (thread safe) the users of an object at offset 0xc and destroys it after the last one.
 // FUNCTION: 00402c80
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct TestNode {

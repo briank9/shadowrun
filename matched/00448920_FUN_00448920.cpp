@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the place the given number of 24-byte entries behind an iterator.
 struct E24 { int a[6]; };
 struct Tbl24 {
     E24* base;

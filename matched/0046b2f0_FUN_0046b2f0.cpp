@@ -1,4 +1,5 @@
 // STATUS: MATCH (flags /O2 /Gy)
+// DOES: [Core] Returns the present time in seconds since 1970.
 // Register-ABI static helper (arg in eax) plus a caller in the same file.
 extern "C" __declspec(dllimport) int __cdecl ImportedFree(void* p);
 

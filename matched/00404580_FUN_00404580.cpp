@@ -1,4 +1,6 @@
 // STATUS: MATCH (batch unlisted_*: cdecl wrapper, import called with (a, b, 0x20, c))
+// NAME: Text_FromInt32
+// DOES: [Text] Writes a number as text into a buffer of 32 characters.
 extern "C" __declspec(dllimport) void __cdecl Imp_4args(int, int, int, int);
 
 // FUNCTION: 00404580

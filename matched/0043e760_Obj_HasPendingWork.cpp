@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: LogSlot::IsEnabled
+// DOES: [Debug] Returns whether the text of a log source would be written: its channel has an output and the level is high enough.
 // FLAGS: /O2 /Gy
 struct PendingObj {
     char pad_0[9];

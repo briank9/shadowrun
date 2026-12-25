@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets width and height of a menu object.
 // thiscall member taking two floats: forwards (this->first_field, a, b) to a stdcall AK pool call.
 struct X {
     int field;                                         // +0x0 (read through ecx)

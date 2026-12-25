@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRBasicTrainingLoading::OnTimer
+// DOES: [Menus] Moves the progress bar of the training loading screen on by one with each timer tick, up to 95.
 void __stdcall Obj_SetValueOrError(int a, int b);
 struct CSRMainMenu { void vf08(int a, int* b); };
 struct CSRBasicTrainingLoading : CSRMainMenu {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRBasicTrainingLoading::OnRender
+// DOES: [Menus] Shows another hint on the training loading screen when the time of the present one is over, then draws the screen.
 // FUNCTION: 0x0042d9c0
 struct Timer {
     double GetPerfCounterSeconds();

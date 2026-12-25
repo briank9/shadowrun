@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the state at offset 0xf60 of the object is neither 0 nor 1.
 struct Class {
   char pad_0[0xf60];
   int field_f60;

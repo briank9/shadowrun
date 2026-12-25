@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ServerList_GetSortDirection
+// DOES: [Menus] Returns the direction the server list on the screen is sorted in, or 1 without a server list.
 struct GameObj {
     char pad[0x3c];
     unsigned char b3c;

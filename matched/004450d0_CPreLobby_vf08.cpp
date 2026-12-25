@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CPreLobby::OnTimer
+// DOES: [Menus] Opens the public lobby when the timer ends and the screen before the lobby is still shown.
 int Shell_LoadAndTransition(int a, int b, bool flag);
 struct Base { void f427980(int a, int* b); };
 struct CPreLobby;

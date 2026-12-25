@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether the three flags at offsets 0xf4 to 0xf6 of the main menu are all set.
 struct Status {
     char pad_0[0xf4];
     char f_f4;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: element address = base + idx*8, stored through out pointer)
+// DOES: [Containers] Returns the place the given number of 8-byte entries behind an iterator.
 struct E8 {
     int a;
     int b;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record from three numbers, a pair of a shared text and a number list, and a flag.
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Sub43b080 { void Fn43ab70(int x); };
 struct Obj43b080 {

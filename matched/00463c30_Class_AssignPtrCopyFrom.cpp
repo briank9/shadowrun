@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record from a number and a copy of an array of 4-byte entries.
 struct AssignSub {
   void CopyConstructFrom(int v);
 };

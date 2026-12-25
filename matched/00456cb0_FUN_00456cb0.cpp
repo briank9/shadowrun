@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes the first entry of a ring queue; the start index begins again at its end.
 struct Q {
     char pad[8];
     unsigned cap;   // +0x8

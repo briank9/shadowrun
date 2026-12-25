@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the sum of the 32-bit value at offset 0x28 of the object times 0x50 and the 32-bit value at offset 0x10 of the object.
 struct E80 { char d[80]; };
 struct Arr80 {
     char pad_0[0x10];

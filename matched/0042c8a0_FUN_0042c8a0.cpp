@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether the pointer at offset 0x68 of the object is set and the value at offset 0xc is 1.
 struct FL {
     char pad_0[0xc];
     int f_c;

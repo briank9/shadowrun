@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitSetSelection_0042fc50
+// DOES: [Menus] Prepares the menu message that chooses an entry of a list (number 0x7d8) and stores the address of its data.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

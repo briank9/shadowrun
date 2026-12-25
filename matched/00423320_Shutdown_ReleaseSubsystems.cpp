@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUISceneManager::UpdateState
+// DOES: [Menus] Moves the menus on by one step: goes to the next state, follows the state of the session and checks whether a controller is missing.
 struct Subsys {
     void Sub_423070();
     void Sub_421f30();

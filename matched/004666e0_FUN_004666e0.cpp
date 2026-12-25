@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Mem_AllocFrom
+// DOES: [Memory] Gets memory from the given memory object, or from the heap when there is none.
 struct V4666e0 {
   int x;
 };

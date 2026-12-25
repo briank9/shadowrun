@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of the array at offset 0x14 of the given record and clears its three pointers.
 // stdcall(p): frees the buffer at +0x14 (via Mem_FreeOrRelease with the global heap), then zeroes +0x14, +0x18, +0x1c.
 void __stdcall Mem_FreeOrRelease(unsigned char* p, void* allocator);
 extern void* g_heap_11e86d8;

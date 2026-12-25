@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies the chosen entry of the array of 8-byte entries at offset 0x38 of the object to the result.
 struct Pair42 { int a; int b; };
 struct Tbl42 {
     char pad_0[0x38];

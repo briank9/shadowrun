@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Turns a Windows error number into a result code (0x8007....); values of zero and below stay the same.
 // FUNCTION: 004521a0
 int FUN_004521a0(int x)
 {

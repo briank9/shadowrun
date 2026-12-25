@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitSetCheck_0045b580
+// DOES: [Menus] Prepares the menu message that sets the check mark of a check box (number 0x7d1) and stores the address of its data.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

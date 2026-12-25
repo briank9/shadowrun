@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Stores a colour as the value of a menu property.
 struct S;
 void __stdcall Pool_Destroy(S* self, int v);
 struct S {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a copy of a pair of shared texts at a given address, unless the address is null.
 typedef void (__stdcall *FreeFn_0045db00)(void* p);
 extern FreeFn_0045db00 g_free_0045db00;
 struct Pair2p {

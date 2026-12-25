@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Stores the given value at offset 0x30 of the server list screen and marks its list for a new build.
 // Pending_SetParamAndFlag: if the global object is set, stores the parameter at +0x30 and sets the byte at +0x44.
 struct Pending {
   char pad_0[0x30];

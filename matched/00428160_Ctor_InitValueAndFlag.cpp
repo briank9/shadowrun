@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Prepares the message 0x8000000 of the game's own menus with a value and a flag.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

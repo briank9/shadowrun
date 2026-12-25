@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CGameTypeListPref::OnSelectionChanged
+// DOES: [Menus] Shows the help text of the chosen game type in the public match preferences.
 // CGameTypeListPref::vf03: virtual thiscall (ret 0xc, 3 stack args; only the middle one is used). Calls
 // ShowGameTypeHelp(this->field_08, *b) on the global object at 0x011e4828, returns 0.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2

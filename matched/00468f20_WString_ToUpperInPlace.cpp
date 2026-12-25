@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Changes a shared wide text to capital letters; copies it first when others use it.
 struct WString {
   wchar_t* p;
   void Assign(const wchar_t* s);

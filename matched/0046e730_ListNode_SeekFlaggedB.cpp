@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the first entry below a given entry of a sorted tree by following the left links; the end entry is marked by the byte at offset 0x39; used by GuidTextTree_EraseAt.
 // STL tree _Min-style walk: follow link +0 while the next node's flag (+0x39) is clear; returns the last unflagged node
 struct ListNode39 {
   ListNode39* next;

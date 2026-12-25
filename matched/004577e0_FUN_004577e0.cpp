@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the present entry of a ring of 4-byte entries; the index at offset 0xc starts again behind the size at offset 8.
 struct Ring4577 {
   int pad_0;
   int* p4;                                             // +4 (storage)

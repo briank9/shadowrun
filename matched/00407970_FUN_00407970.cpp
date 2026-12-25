@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Waits for a Windows object, such as an event or a thread.
 // FUNCTION: 00407970
 extern "C" __declspec(dllimport) void __stdcall Imp407970(void* p, int a);
 struct Obj407970 {

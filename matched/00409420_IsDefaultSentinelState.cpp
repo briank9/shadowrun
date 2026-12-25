@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::UserIdentifier::IsUnset
+// DOES: [Network] Returns whether a user identifier is unset.
 struct Obj {
   char pad_0[0x48];
   int field_48;

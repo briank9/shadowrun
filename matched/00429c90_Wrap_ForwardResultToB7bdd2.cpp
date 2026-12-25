@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiObject_BroadcastMessage9
+// DOES: [Menus] Sends the menu message with the number 9 to a menu object and all objects in it.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

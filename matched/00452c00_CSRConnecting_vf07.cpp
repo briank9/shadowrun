@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRConnecting::OnRender
+// DOES: [Menus] Draws the screen "connecting", but only when its flag at offset 0x58 is set.
 // FUNCTION: 0x00452c00
 struct CSRMainMenu {
     int vf07(int a, int b);

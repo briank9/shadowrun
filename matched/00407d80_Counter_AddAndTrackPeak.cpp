@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Adds an amount to the counter of the given record and keeps its highest value; returns 1.
 // FLAGS: /O2 /Gy
 struct Counter_AddAndTrackPeak_C {
   char pad_0[0x10];

@@ -1,4 +1,5 @@
 // STATUS: MATCH (x?x:x on the vptr)
+// DOES: [Menus] Calls virtual function 1 (table offset 4) of the object itself; virtual function 0 of CXuiElementImplBase and 91 more classes.
 struct CXuiElementImplBase {
   void vf00();
 };

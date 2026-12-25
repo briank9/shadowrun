@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Reads the speed and the present value of the performance counter to start the timer at offset 0x20.
 extern "C" __declspec(dllimport) int __stdcall Imp_198b0f0(void*);
 extern "C" __declspec(dllimport) int __stdcall Imp_198b0ec(void*);
 

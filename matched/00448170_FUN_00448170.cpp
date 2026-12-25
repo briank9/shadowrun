@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6774: null-checked copy of a 21-byte record, 5 dwords + 1 byte)
+// DOES: [Core] Copies 21 bytes from the second argument to the given record; does nothing when the first argument is null.
 struct Rec21 {
     int a;
     int b;

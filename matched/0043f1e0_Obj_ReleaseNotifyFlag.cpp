@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Stops the timer 0xa448 of the screen when it is running.
 int __stdcall Registry_MarkEntryLocked(int id, int tag);
 
 struct NotifyObj {

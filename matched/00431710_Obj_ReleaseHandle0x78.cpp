@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Removes the menu object with the handle at offset 0x78 from the menu, destroys it and clears the handle.
 int __stdcall Handle_IsLiveEntry(int h);
 void __stdcall Api_ResolveAndUnlink(int h);
 int __stdcall Handle_ValidateAndFinalize(int h);

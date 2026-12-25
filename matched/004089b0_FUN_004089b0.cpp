@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::KeyPair::IsUnset
+// DOES: [Network] Returns whether one of the two parts of a network key is still unset.
 // FUN_004089b0: returns 1 when the byte flag at +0x44 or +0x4e is set, otherwise 0.
 struct Flags {
   char pad_0[0x44];

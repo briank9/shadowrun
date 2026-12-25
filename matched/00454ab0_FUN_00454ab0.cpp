@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies the first 32-bit value of the object behind the pointer at offset 0x10 to offset 4 of the object behind the pointer at offset 0x10 and returns the object.
 struct Pair8 {
     int a0;
     int a4;

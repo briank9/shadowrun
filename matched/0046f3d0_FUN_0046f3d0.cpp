@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an iterator on the first entry of a sorted tree.
 struct Src { int pad; int* b; };
 struct Obj {
   Src* s;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRBaseList::OnSelectionChanged
+// DOES: [Menus] Plays the sound for a newly chosen entry when the selection of a list changes and menu sounds are on.
 // CSRBaseList::vf03: virtual thiscall taking 3 unused stack args (ret 0xc). If the global flag at 0x10ef760 is set,
 // calls the cdecl Wrap_IfAudioEnabled with the wide string "XuiSoundHighlight"; always returns 0.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2

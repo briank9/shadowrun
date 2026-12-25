@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Enters the critical section at offset 0x18 of the object, counts up (thread safe) the number at offset 0x30 of the object and returns the address of the part at offset 0x50 of the object.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 

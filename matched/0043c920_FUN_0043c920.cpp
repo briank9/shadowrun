@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Switches a game type on or off in the public match preferences for the present map of the list.
 // FUNCTION: 0043c920
 struct G { void Method(int x, int y, bool z); };
 extern G* g_pg;

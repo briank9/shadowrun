@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an iterator over a list of bits one bit on and returns it.
 struct Cur {
   int base;
   unsigned idx;

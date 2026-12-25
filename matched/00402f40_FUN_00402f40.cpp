@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Clears a record of 64 bytes and returns it.
 void* __cdecl memset(void* d, int c, unsigned int n);
 
 struct Obj {

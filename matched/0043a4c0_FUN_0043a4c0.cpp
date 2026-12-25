@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets all bits of a range in a list of bits to one value.
 // FUNCTION: 0043a4c0
 struct hkPair8 {
     int a;

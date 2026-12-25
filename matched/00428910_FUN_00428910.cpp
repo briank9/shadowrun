@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the 32-bit value at offset 0xc of the object, or 1 when the value at offset 0x20 is less than 4.
 struct Q_428910 {
     char pad_0[0xc];
     int f_c;

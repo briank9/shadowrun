@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PC::NullRasterizer::NullRasterizer
+// DOES: [Rendering] Creates the rasterizer that draws nothing.
 // thiscall ctor_dtor: base ctor (0,0), then the vptr store; returns this.
 // FUNCTION: 004079b0
 extern char Vt004079b0_a[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// NAME: Netlib::NetworkAddress::NetworkAddress
+// DOES: [Menus] Creates an object of the class Netlib::NetworkAddress: sets the byte at offset 0x44 of the object to 1, sets the byte at offset 4 of the object to zero.
 extern char g_ref_0_0;
 struct S {
     void* f_0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (ref-form stores on b4/vf44/b88 (mask 14) keep the first vptr store before xor)
+// NAME: Netlib::NetworkTrunkPortAddress::NetworkTrunkPortAddress
+// DOES: [Network] Creates an unset address of a player on the network: no connection address yet and the port values 4 and 0x80000000.
 // FLAGS: /O2 /Gy
 extern char NetworkTrunkPortAddress_vftable[];
 extern char NetworkAddress_vftable2[];

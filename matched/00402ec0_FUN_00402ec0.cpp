@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0042a820)
+// DOES: [Network] Returns whether a 64-bit user number is unset (its unset value is 0x80000000 00000000).
 struct RangeObj {
     int lo;   // +0x0
     int hi;   // +0x4

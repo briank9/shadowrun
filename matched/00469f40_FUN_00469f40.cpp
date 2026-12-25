@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 00469e40
+// DOES: [Text] Returns the end part of a shared wide text, found by the given text.
 // FUNCTION: 00469f40
 // FLAGS: /O2 /Gy
 struct Iter { void* p; };

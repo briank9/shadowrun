@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: SharedStringPair_Create
+// DOES: [Core] Creates a pair of shared texts from two texts and counts one more user of each.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 0045d7a0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

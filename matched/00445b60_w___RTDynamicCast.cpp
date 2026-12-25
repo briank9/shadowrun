@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: LocalUsers_GetSrLocalUser
+// DOES: [Menus] Returns a local user as an object of the class sr::SrLocalUser, or null when there is none.
 // FLAGS: /O2 /Gy
 namespace Netlib { struct LocalUser { virtual ~LocalUser(); }; }
 namespace sr { struct SrLocalUser : Netlib::LocalUser { }; }

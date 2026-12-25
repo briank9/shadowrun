@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Adds an amount to the counter at offset 0x10 and keeps its highest value at offset 0x14.
 struct Acc_004079d0 {
     char pad[0x10];
     unsigned f10;

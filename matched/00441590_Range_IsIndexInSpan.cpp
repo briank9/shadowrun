@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether a list entry is visible at the present scroll position of a menu list.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

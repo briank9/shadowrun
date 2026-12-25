@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Calls virtual function 1 (table offset 4) of the given object.
 struct VObj {
   virtual void vf0();
   virtual void vf1(int a);

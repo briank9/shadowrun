@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRInGameScene::~CSRInGameScene
+// DOES: [HUD] Destroys a screen that is shown in a match and takes it off the list of the HUD manager.
 // CSRInGameScene::ctor_dtor: writes the vtable, then removes this from the global list manager.
 struct ListMgr {
   void RemoveValueAndShrink(void* p);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the log slot number 3 with the name "cheat".
 // FUNCTION: 004032c0
 extern const char g_unlisted_4189_str[];
 struct X {

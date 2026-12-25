@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiScene_LoadVisuals
+// DOES: [Menus] Builds the path of a menu file from its name and registers the entries of that file in the menu library.
 // FUNCTION: 00414860
 int __stdcall Callee2(int a, int b);
 void Callee3(int* p);

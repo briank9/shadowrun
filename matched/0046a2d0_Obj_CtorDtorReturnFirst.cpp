@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns a new shared text that joins two shared texts.
 struct StrPair {
     void Construct(int a, int b);
 };

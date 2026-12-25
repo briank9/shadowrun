@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Answers the menu message that asks for the number kept with an entry of the party list.
 // FLAGS: /O2 /Gy /EHsc
 struct Table {
     char pad_0[0xc];

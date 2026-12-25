@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CGameTypeList::OnSelectionChanged
+// DOES: [Menus] Shows the help text of the chosen game type and plays the sound for a new choice.
 struct Menu {
     void PrivateMatch_AddGameTypeHelp(int mode);
 };

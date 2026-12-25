@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Text_IsLowerCase
+// DOES: [Text] Returns whether a text has no capital letters.
 // FUNCTION: 00466c80
 typedef int (__cdecl *PredFn)(int);
 extern PredFn g_pred;   // [0x198b554]

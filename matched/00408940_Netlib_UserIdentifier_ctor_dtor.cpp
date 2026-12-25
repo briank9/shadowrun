@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::UserIdentifier::UserIdentifier
+// DOES: [Network] Creates a user identifier from a 64-bit number.
 // FLAGS: /O2 /Gy
 struct UserIdentifierData {
     char name[0x44];

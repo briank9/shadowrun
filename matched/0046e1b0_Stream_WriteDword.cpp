@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Stream_SkipBlock
+// DOES: [Memory] Reads two 32-bit numbers from a stream, discards the first and adds the second to the position of the stream; keeps the highest position.
 struct Writer {
   virtual void s0();
   virtual void s1();

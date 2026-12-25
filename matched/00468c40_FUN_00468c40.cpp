@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Creates a shared wide text with room for the given number of characters.
 void __stdcall Helper411810_468c40(int a);
 struct Obj468c40 {
     int f0;

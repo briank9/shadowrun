@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Menus] Returns the 32-bit value at offset 0x80 of the object.
 struct S {
     char pad_0[0x80];
     int f_80;

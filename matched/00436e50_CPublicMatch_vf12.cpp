@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CPublicMatch::Update
+// DOES: [Menus] Opens the screen that shows the search for a match while the public match screen is connecting.
 // Sets a flag byte at +0x26; if the global flag is set, calls UIShell_EnterScreen(base+0x2c, base+0x30, 1) (cdecl).
 extern char g_uiActive;                                // DAT_01101628
 void UIShell_EnterScreen(int a, int b, int c);

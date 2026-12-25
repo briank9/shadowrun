@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRUnfocusedControl::HandleMessage
+// DOES: [Menus] Answers the menu message that asks whether the control may take the focus with no.
 // FUNCTION: 00412a10
 struct CSRUnfocusedCtx {
     int pad_0;

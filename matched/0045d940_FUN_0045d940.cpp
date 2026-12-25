@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0045dad0)
+// DOES: [Containers] Copies a range of 8-byte entries backwards, last to first, with a function for each entry (copies a pair of shared texts into another one).
 // FLAGS: /O2 /Gy /EHsc
 struct Pair8 { void AssignRefcounted(int src); };
 // FUNCTION: 0045d940

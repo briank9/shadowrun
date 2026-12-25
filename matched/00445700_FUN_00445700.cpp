@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Menus] Returns the float at offset 0xcc of the object.
 struct S {
     char pad_0[0xcc];
     float f_cc;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_3967)
+// DOES: [Menus] Presses a menu button as if the player had done it.
 struct O { int v; int Foo(unsigned char b); };
 static __declspec(noinline) int Callee408db0(int p, unsigned char b);
 // FUNCTION: 00408e60 ?Foo@O@@QAEHE@Z

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Always returns zero; virtual function 9 of Adept::Receiver and 399 more classes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct TestNode {
   virtual void vf00(void);

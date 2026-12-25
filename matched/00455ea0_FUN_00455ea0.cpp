@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the 32-bit values at offsets 0, 4, 8 and 0xc of the object to zero, copies the 32-bit value at offset 0x10 of the given record to offset 0x10 of the object and returns the object.
 struct S_00455ea0 {
     int a, b, c, d;
     int e;

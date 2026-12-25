@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRResourceManager::Release
+// DOES: [Menus] Counts down the users of the resource loader and destroys it after the last one.
 // FLAGS: /O2 /Gy
 struct RefObjB {
   virtual void s0();

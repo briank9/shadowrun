@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the network address of the server filter and marks the filter as changed.
 struct Sub {
   void Copy_StateFromSource(int v);
 };

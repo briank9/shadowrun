@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Cuts a file name at its last dot; copies the text first when others use it.
 extern "C" __declspec(dllimport) char* __cdecl strrchr(const char* s, int c);
 void __stdcall Str_Unshare(char* s);
 struct FileName {

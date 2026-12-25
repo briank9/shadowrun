@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: App_ExitAndRelaunch
+// DOES: [App] Ends the program: starts the setup program or the media center first when that was asked for, closes COM and terminates the process.
 // FLAGS: /O2 /Gy
 extern char g_flag4041a;
 extern char g_flag4041b;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0% byte-identical, 26 bytes)
+// DOES: [Core] Creates the error object for missing memory (std::bad_alloc).
 // FUNCTION: 0x00401cf0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) void __stdcall Imp_401cf0(void* a, int b);

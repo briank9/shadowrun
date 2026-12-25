@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CBotTraining::CreateInstance
+// DOES: [Menus] Creates the screen of the training with bots for a menu object; used by the menu library.
 // XUI class factory (no-EH form, template 0041a150): *ppvObj = 0; new T (0x68 bytes, game heap, nothrow ctor).
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

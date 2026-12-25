@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRLogo::OnTimer
+// DOES: [Menus] Stops the timer of the logo screen and marks that the logo has been shown.
 extern "C" void __stdcall Registry_MarkEntryLocked(void* entry, int flag);
 extern char g_CSRLogo_flag;
 struct CSRMainMenu {

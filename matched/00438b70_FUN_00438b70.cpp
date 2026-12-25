@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an iterator over a list of bits one bit on.
 // thiscall: bump a 0..31 unsigned counter at +4; at 31 advance the base at +0 by 4 and reset the counter.
 struct Cnt438 {
     int base;

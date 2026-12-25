@@ -1,4 +1,5 @@
 // STATUS: MATCH 100.0% (42/42B)
+// DOES: [Menus] Updates the time and the texts of the score board and draws both of its lists again.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 void __cdecl Init_0044ee90();
 struct IFoo {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the mask of the bit an iterator over a list of bits stands on.
 struct Shift4 {
     char pad_0[4];
     int n4;

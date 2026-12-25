@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUISceneManager::SetWindowHook
+// DOES: [Menus] Switches the additional handler of window messages for the menus on or off.
 void __cdecl Reg_672050(void (__cdecl* cb)());
 void __cdecl Reg_672060();
 void __cdecl Cb_41f110();

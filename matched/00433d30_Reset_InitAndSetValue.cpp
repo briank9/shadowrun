@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitSetEnabled_00433d30
+// DOES: [Menus] Prepares the menu message that makes a menu object usable or grey (number 0x7d3) and stores the address of its data.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

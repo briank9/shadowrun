@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CStartHere::OnRender
+// DOES: [Menus] Draws the screen for new players, unless it is just being left.
 extern char g_flag_vf07;
 struct CSRMainMenu { int vf07(int a, int* p); };
 struct CStartHere {

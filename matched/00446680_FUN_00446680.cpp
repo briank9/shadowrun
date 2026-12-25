@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00446820)
+// DOES: [Containers] Fills a range of 44-byte entries with one value, with a function for each entry (copies a 44-byte record with two shared texts into another one).
 struct Record44 {
     int f[11];
     void CopyAssign(void* src);

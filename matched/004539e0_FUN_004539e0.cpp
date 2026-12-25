@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// NAME: CXUIDedicatedServerList::GetSortDirection
+// DOES: [Menus] Returns the direction the server list is sorted in.
 struct S {
     char pad_0[0x3c];
     char f_3c;

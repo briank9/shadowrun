@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns whether a shared wide text is empty or has only spaces and tabs.
 // FLAGS: /O2 /Gy
 struct WideText {
     short* text;

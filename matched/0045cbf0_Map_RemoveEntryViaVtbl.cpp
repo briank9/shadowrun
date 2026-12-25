@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes a menu class out of the list of registered classes by its name.
 struct Obj { void** vt; void Remove(); };
 void __stdcall Map_RemoveEntryLocked(int);
 typedef int (__stdcall *Slot8)(Obj*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitIsEnabled_0044fc50
+// DOES: [Menus] Prepares the menu message that asks whether a menu object can be used (number 0x7d2).
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

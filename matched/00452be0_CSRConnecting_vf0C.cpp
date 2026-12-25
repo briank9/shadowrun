@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRConnecting::OnMessageBoxReturn
+// DOES: [Menus] Leaves the screen "connecting" after the player answered the message box.
 // FUNCTION: 00452be0
 void __cdecl Scene_OnTransitionComplete();
 

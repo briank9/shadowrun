@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CriticalSectionGuard::CriticalSectionGuard
+// DOES: [Core] Creates a guard that enters a critical section and remembers it, so that it can be left later.
 // thiscall Init(int a): this->v = a; stdcall import with a; returns this.
 // FUNCTION: 00402590
 extern "C" __declspec(dllimport) void __stdcall Imp00402590(int);

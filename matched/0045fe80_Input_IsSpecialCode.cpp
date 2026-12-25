@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Returns whether a code lies in one of the two ranges 0x54 to 0x5d and 0x6e to 0x72; used by the keyboard settings.
 // FUNCTION: 0045fe80
 int __stdcall Input_IsSpecialCode(int key)
 {

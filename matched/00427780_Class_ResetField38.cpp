@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Hands the screen kept at offset 0x38 to the menu manager as the box over the current screen and forgets it.
 struct Menu {
     void SetCurrentItem(int item);
 };

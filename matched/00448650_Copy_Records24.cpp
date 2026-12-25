@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 24-byte entries with copies of one value.
 // Copy_Records24: copies 24-byte records (5 dwords + a byte) from *src while dst != end.
 struct Rec24 {
   int f[5];

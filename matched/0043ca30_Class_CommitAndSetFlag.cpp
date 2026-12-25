@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Stores the new check mark of a list entry: switches the game type on or off in the public match preferences.
 struct ItemMgr { void SetEnabledFlagBit(int a, int b, bool c); };
 extern ItemMgr* g_itemMgr;
 

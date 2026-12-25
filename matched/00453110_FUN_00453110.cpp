@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two key parts of 16 bytes differ.
 // FLAGS: /O2 /Gy
 // FUNCTION: 00453110
 int __cdecl Cmp(const void* a, const void* b, unsigned n);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXuiModule::Uninit_00409310
+// DOES: [Menus] Shuts the menu library down: takes away its focus and frees the drawing object.
 // FLAGS: /O2 /Gy /EHsc
 void __stdcall Xui_ApplyFlagsInit(void* p, int flags);
 void __stdcall Obj_ReleaseMembersAndFree(void* p);

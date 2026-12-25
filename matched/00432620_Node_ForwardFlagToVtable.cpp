@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Calls virtual function 3 (table offset 0xc) of the object itself; used by XuiInput_SendController.
 // FLAGS: /O2 /Gy /EHsc
 struct Node {
     virtual void v0();

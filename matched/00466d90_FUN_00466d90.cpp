@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: WString_StartsWith_00466d90
+// DOES: [Text] Returns whether the first characters of two wide texts are the same, up to the given number.
 // sister of 00466d30 with a different import
 __declspec(dllimport) int __cdecl Imp_198b524(int a, int b, int c);
 struct H {

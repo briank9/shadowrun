@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a record from three values and clears its other fields.
 struct Q447c20 {
   int a;
   int b;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRInGameScene::DeletingDestructor
+// DOES: [HUD] Destroys a screen that is shown in a match, takes it off the list of the HUD manager and frees its memory if asked to.
 // CSRInGameScene::vf14: scalar deleting dtor. vptr, remove from the global list, then free with the global tag if flag bit 0.
 struct CSRInGameScene;
 extern int g_freeTag;                                  // DAT_011e86d8

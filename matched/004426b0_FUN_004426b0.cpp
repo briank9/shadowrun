@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an iterator over 336-byte entries back by the given number of entries and returns it.
 struct AddAcc {
     int v;
     AddAcc* Add(int n);

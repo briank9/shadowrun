@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitGetTopItem_00435230
+// DOES: [Menus] Prepares the menu message that asks for the first visible entry of a list (number 0x7da).
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

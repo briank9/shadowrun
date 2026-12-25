@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXuiModule::InitDevice
+// DOES: [Menus] Sets up the menu library once: creates its module and the drawing object, and shuts it down again when the second step fails.
 struct CXuiModule_004092b0 {
   char pad_0[0xc];
   void* field_0c;

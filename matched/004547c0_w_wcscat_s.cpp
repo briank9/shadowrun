@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Appends a wide text to a buffer of 24 characters.
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __cdecl wcscat_s(wchar_t* dst, unsigned int n, const wchar_t* src);
 

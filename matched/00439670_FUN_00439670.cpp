@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: thiscall, bit counter 0..31 advancing a word by 4 on wrap; returns this)
+// DOES: [Containers] Moves an iterator over a list of bits one bit on and returns it.
 struct Cur {
     unsigned word;
     unsigned bit;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Lobby_GetCurrent
+// DOES: [Menus] Returns the lobby that is the current screen, private or public, or null when none of them is.
 struct S0042a580Obj { char pad[0x68]; int field68; };
 extern S0042a580Obj* g_0042a580_obj;
 extern int g_0042a580_a;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the two texts with the match details on the screen before the lobby.
 int __stdcall Xui_ForwardToBf02Checked(int handle, const char* text);
 extern const char g_label_011b5fc8[];
 extern const char g_label_011b5dc0[];

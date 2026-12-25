@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Plays the animation of the smartlink picture between its marks at offsets 0x68 and 0x6c.
 void __stdcall Xui_PropagateToChildrenChecked(void* scene, int a, int b, int c, int d, int e);
 
 struct SmartlinkHud2 {

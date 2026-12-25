@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CStats::OnMessageBoxReturn
+// DOES: [Menus] Goes on after the message box of the statistics screen: puts the command 4 into the queue when the player agrees during a session.
 // CStats::vf0C: tail call to CSRNullScreen::vf0C(int,int) with the same stack args.
 extern void Wrap_ErrCode4();
 

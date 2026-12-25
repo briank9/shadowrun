@@ -1,4 +1,6 @@
 // STATUS: MATCH (null-tested global passed to a __forceinline helper (pointer param))
+// NAME: ServerList_ResetPings
+// DOES: [Menus] Clears the measured pings of the server list on the screen and marks it for a new build; returns an error without a list.
 // FUNCTION: 004590a0
 struct Sub48 { void Go(); };
 struct Obj {

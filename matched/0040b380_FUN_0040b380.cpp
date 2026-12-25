@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0040cd90
+// NAME: CPrivateMatch_Setup_Advanced::~CPrivateMatch_Setup_Advanced
+// DOES: [Menus] Destroys the screen of the advanced private match settings: removes its menu object, stops its timer and clears the global pointer.
 // FLAGS: /O2 /Gy
 extern int DAT_011e3380;
 struct Derived2 {

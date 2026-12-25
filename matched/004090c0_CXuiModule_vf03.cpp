@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXuiModule::Update
+// DOES: [Menus] Measures the time since the last call and moves the animations of the menus on by it.
 // FUNCTION: 004090c0
 struct Timer {
     float __thiscall GetDeltaMs(void);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Answers whether a menu list has entries and marks the message as handled.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

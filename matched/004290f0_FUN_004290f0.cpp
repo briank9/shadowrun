@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: MainMenu_OnAnswerPrivateMatch
+// DOES: [Menus] Goes on after a question of the main menu: when the answer is yes, sets the start flags and opens the screen for the kind of connection.
 extern unsigned char g1, g2, g3;
 struct I { int v; };
 void __cdecl Cd3(int a, I b, I c);

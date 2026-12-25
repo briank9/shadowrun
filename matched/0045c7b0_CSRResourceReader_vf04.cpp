@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the 32-bit value at offset 0x18 of the object behind the pointer at offset 0x10 of the given record; virtual function 4 of CSRResourceReader.
 struct CSRInner {
     char pad_0[0x18];
     int f18;

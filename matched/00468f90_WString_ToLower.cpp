@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Changes a shared wide text to small letters; copies it first when others use it.
 // FUNCTION: 00468f90
 extern "C" {
     __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int maxCount);

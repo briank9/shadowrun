@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::TrunkPortAddress::TrunkPortAddress
+// DOES: [Network] Creates an unset address of a port: port kind 4 and no user number.
 namespace Netlib {
 struct NameBuf {
     char name[0x40];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Removes entries from a menu list.
 extern int g_sink_004341b0;
 static __declspec(noinline) int Callee4340c0(int a, int b, int c) {
   g_sink_004341b0 = a + b + c;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the heading of the statistics screen and draws its list again.
 void __cdecl Helper443b20();
 struct Vi443ff0 {
     virtual void v0();

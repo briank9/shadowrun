@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the text of a list entry.
 extern int g_sink_004341d0;
 static __declspec(noinline) int Callee4340f0(int a, int b, int c) {
   g_sink_004341d0 = a + b + c;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Removes the menu object with the handle at offset 0x290 from the menu, destroys it and clears the handle.
 struct Obj_00438f30 {
   char pad_0[0x290];
   int handle_290;

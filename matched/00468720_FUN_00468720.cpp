@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00467e20)
+// DOES: [Data] Reads a vector of four numbers from a text.
 // FUNCTION: 00468720 ?FUN_00468720@@YA_NPAPA_WPAM@Z
 
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIBaseScene::PlayOpening
+// DOES: [Menus] Opens a screen with its opening animation, or at once when it has none.
 void __stdcall Xui_PropagateToChildrenChecked(void* obj, int a, int b, int c, int d, int e);
 void __stdcall Xui_CreateTransitionRefresh(void* obj);
 

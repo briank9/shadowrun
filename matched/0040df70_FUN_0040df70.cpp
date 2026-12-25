@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CPreLobby::~CPreLobby
+// DOES: [Menus] Destroys the screen before the lobby: clears the global pointer to it and stops its timer.
 extern int g_vt_f0c604;
 extern int g_11e5918;
 void __stdcall Pool_FreeTagged(void* p, int tag);

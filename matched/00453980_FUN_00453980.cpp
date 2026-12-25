@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIDedicatedServerList::SetSortOrder
+// DOES: [Menus] Chooses the column and the direction the server list is sorted by and marks it for sorting.
 struct S453980 {
     char pad0[0x38];
     void* f38;

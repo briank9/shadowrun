@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted batch unlisted_3542)
+// DOES: [Menus] Returns the difference between the float at offset 0xc of the object and the float at offset 4 of the object.
 struct F {
     char pad_0[4];
     float a;

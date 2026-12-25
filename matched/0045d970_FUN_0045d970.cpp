@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a copy of a pair of shared texts at a given address, unless the address is null.
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 typedef void (__stdcall *Free45d970)(void*);
 extern Free45d970 g_45d970_free;     // [0x198b288]

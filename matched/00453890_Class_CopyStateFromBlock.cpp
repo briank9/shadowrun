@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::NetworkAddress::Set
+// DOES: [Network] Stores a 36-byte connection address in a network address and marks its text as not made.
 #pragma pack(push, 1)
 struct Blk_00453890 {
   __int64 c[4];

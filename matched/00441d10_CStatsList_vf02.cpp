@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CStatsList::OnInit
+// DOES: [Menus] Sets up the list of the statistics screen and remembers it.
 extern void* g_011e570c;
 
 struct CXUIMultiColDisplayList {

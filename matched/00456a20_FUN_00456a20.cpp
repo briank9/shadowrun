@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether a server passes the name filter: the filter is blank or the name of the server contains it.
 // FUNCTION: 00456a20
 struct hkSub34 {
     char d_0;

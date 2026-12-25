@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sorts an array of 336-byte player statistics records.
 // FUNCTION: 004445f0
 struct hkElem336 { char pad_0[336]; };
 void hkCallee4444a0(hkElem336* a, hkElem336* b, int n, int c);

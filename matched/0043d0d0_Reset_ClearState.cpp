@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitGetSize_0043d0d0
+// DOES: [Menus] Prepares the menu message that asks for the size of a menu object (number 6).
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

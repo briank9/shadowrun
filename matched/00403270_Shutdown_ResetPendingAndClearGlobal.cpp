@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Stops the user manager and clears the global pointer to the input object.
 void Class_ResetPendingState();
 extern void* DAT_01279fd8;
 

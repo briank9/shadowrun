@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Lets go of the shared data whose pointer is at offset 0x78 of the object: counts its users down (thread safe) and frees it after the last one.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern int g_Mem_tag_b;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Changes a shared text to capital letters; copies it first when others use it.
 extern "C" __declspec(dllimport) unsigned int __cdecl _mbstrnlen(const unsigned char* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) int __cdecl _mbsupr_s(unsigned char* s, unsigned int size);
 void __stdcall Str_CowReserve(unsigned char* p);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Runs a function for every entry of a range of 44-byte entries (calls StrRef_ReleasePair).
 struct StrRefPair {
     void ReleasePair();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Answers whether a menu list has entries and marks the message as handled.
 extern "C" int __cdecl Query_GetIntOrZero(int v);
 struct QueryHolder {
     int pad_0;

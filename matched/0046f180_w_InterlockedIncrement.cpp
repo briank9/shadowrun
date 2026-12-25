@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a copy of a record of six values and counts one more user of its shared text at offset 0x10.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct Rec_0046f180 {
   int a0;

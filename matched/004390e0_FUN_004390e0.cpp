@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Sets or clears the bit a reference into a list of bits stands for.
 struct BitRef {
   unsigned* word;
   int bit;

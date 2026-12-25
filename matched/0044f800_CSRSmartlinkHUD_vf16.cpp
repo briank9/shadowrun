@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRSmartlinkHUD::PlayClosing
+// DOES: [HUD] Starts to close the smartlink picture and plays its closing animation.
 void __stdcall Xui_PropagateToChildrenChecked(void* scene, int a, int b, int c, int d, int e);
 
 struct CSRSmartlinkHUD {

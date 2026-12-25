@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two key parts are equal: both unset, or the same 8 bytes.
 int __cdecl Cmp8(const char* a, const char* b, unsigned n);
 struct R { char flag; char pad0; char name[1]; char Test(const char* p); };
 // FUNCTION: 0042dfa0

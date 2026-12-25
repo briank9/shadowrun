@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIDedicatedServerList::ResetPings
+// DOES: [Menus] Clears the measured pings of the server list and marks the list for a new build.
 // Obj_EnableAfterInit: calls the reset helper on the member at +0x48, sets the flag byte at +0x44, returns 0.
 struct SubList {
   void ResetAndFreeBuffer();

@@ -1,4 +1,5 @@
 // STATUS: MATCH (__int64 key comparison)
+// DOES: [Containers] Finds a pair of two values in an array of pairs and returns its index, or -1.
 struct Entry16 {
     __int64 key;
     int c;

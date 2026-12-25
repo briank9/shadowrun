@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitSetVisual_00429980
+// DOES: [Menus] Prepares the menu message that sets the look (visual) of a menu object (number 0x23).
 // Static function with a caller in the same file: the first arg comes in eax (register convention).
 #include <string.h>
 #pragma intrinsic(memset)

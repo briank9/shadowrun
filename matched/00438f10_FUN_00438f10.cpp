@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the 32-bit value at offset 0x214 of the object, or zero when the byte at offset 0x280 is not set.
 // FUNCTION: 00438f10
 struct S {
   char pad_0[0x214];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether a game type may be used on the present map of the list by the public match preferences; always true while they are switched off.
 // FLAGS: /O2 /Gy /EHsc
 struct GObj43 { bool Test(void* p, int a); };
 extern GObj43* g_43c900;

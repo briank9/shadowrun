@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Creates a shared wide text from a plain text, or an empty one from a null pointer.
 #include <stddef.h>
 extern "C" __declspec(dllimport) size_t __cdecl wcsnlen(const wchar_t* s, size_t maxlen);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys an object with a critical section and frees its memory, unless the pointer is null.
 // FLAGS: /O2 /Gy /EHsc
 struct CsDtorObj {
     void* vt;

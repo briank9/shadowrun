@@ -1,4 +1,6 @@
 // STATUS: MATCH (callee takes only the float (no second arg))
+// NAME: CXuiModule::UpdateBy
+// DOES: [Menus] Calls virtual function 4 of the menu module and moves all running menu animations on by the given time.
 // FLAGS: /O2 /Gy
 void __stdcall Xui_LockedInitAll(float f);
 

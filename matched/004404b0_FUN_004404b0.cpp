@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00aa44c0)
+// DOES: [Core] Returns whether the class of the object at offset 8 comes from the given class.
 struct World {
   void World_SimulateTick();
 };

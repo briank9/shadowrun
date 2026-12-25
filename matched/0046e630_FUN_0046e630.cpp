@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Clears the first byte of the object when the argument is set.
 struct Flag {
     char m_b;
     void Reset(bool f);

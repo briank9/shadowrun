@@ -1,4 +1,6 @@
 // STATUS: MATCH (from scratch: null-checked global call, returns 0)
+// NAME: PartyList_Refresh
+// DOES: [Menus] Fills the party list again, if it exists.
 struct AudioTaskWork {
     void Run();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIBaseScene::FocusObject
+// DOES: [Menus] Remembers which object of the screen shall have the focus and gives it the focus.
 // Obj_SetFlagAndRefresh: stores its arg at +0x4c, sets byte flag at +0x50, then calls the refresh routine.
 void Ctrl_UpdateSelectionState(void);
 

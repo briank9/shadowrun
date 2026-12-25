@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRSmartlinkHUD::~CSRSmartlinkHUD
+// DOES: [HUD] Destroys the smartlink picture of the HUD: stops its timer and clears the global pointer to it.
 struct CSRInGameScene {
   void* vt;         // +0
   void* xuiScene;   // +4

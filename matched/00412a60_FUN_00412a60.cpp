@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Menus] Sets the 32-bit values at offsets 0 and 4 of the object to 4 and returns the object.
 struct S {
     int f_0;
     int f_4;

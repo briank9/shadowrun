@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ServerList_GetSortColumn
+// DOES: [Menus] Returns the column the server list on the screen is sorted by, or zero without a server list.
 struct GameObj {
     char pad[0x38];
     int f38;

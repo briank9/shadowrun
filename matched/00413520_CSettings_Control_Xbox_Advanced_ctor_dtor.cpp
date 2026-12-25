@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSettings_Control_Xbox_Advanced::DeletingDestructor
+// DOES: [Menus] Destroys an object of the class CSettings_Control_Xbox_Advanced and frees its memory if asked to: sets the vtable, clears a global pointer, destroys the part at offset 0x6c and frees the memory.
 // CSettings_Control_Xbox_Advanced::ctor_dtor (00413520): scalar deleting destructor: clear the singleton, destroy the
 // member at +0x6c, free with the UI heap when bit 0 of the flag is set.
 extern void* g_uiHeap;                                 // DAT_011e18b8

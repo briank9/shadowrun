@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CPrivateMatchLocal::DeletingDestructor
+// DOES: [Menus] Destroys the screen of a local match and frees its memory if asked to.
 extern "C" int g_flag_416720;
 extern "C" void* g_heap_416720;
 extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

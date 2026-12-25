@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Answers the menu message that asks for the text of a map in the training list.
 // FUNCTION: 004356a0 ?Table_AdvanceSlot@@YGHPAUPool@@PAH@Z
 
 struct Pool {

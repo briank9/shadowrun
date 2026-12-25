@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Replaces every occurrence of a character in a shared text by another one; copies the text first when others use it.
 void __stdcall Str_CheckShared(char* p);
 
 struct CStr {

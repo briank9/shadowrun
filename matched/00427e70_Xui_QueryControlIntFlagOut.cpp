@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIBaseSpinner::OnSetSelection
+// DOES: [Menus] Stops the menu message that chooses another value while the spinner is not enabled.
 // FUNCTION: 00427e70
 int Xui_GetControlInt(int id);
 struct XuiQuery {

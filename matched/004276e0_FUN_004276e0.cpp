@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Returns the size of a memory block of the menu library, unless the pointer is null.
 int __stdcall Callee_4665b0(void* p, int c);
 // FUNCTION: 004276e0
 static int FUN_004276e0(void* p) {

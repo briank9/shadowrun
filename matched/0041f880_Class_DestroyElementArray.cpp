@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys all 328-byte entries of the array whose pointer is at offset 8 of the object and frees its memory; the number of entries stands in front of the array.
 extern "C" void __stdcall Fn9892c8(void* p, unsigned sz, unsigned n, const char* file);
 extern "C" void __stdcall Fn466680(void* hdr, int alloc);
 extern "C" const char g_PtrArrayFile[];

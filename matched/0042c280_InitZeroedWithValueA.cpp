@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitSetVisible_0042c280
+// DOES: [Menus] Prepares the menu message that shows or hides a menu object (number 0x12) and stores the address of its data.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

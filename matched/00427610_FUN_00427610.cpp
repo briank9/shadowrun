@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the number of entries of a menu list.
 extern int g_sink_00427610;
 static __declspec(noinline) int Callee4274b0(int a, int b, int c) {
   g_sink_00427610 = a + b + c;

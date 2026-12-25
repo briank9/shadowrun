@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CToast::~CToast
+// DOES: [Menus] Destroys a toast message: clears the global pointer to it and lets go of its shared text.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

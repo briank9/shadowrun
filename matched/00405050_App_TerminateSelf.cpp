@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Shows a message box with an error text of the program and ends the process.
 extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(const char* name);
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();
 extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* h, unsigned code);

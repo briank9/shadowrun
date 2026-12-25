@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::KeyPair::KeyPair
+// DOES: [Menus] Creates an object of the class Netlib::KeyPair: sets the byte at offset 4 of the object to zero, sets the bytes at offsets 0x44 and 0x4e of the object to 1.
 // Object init: vptr, two flags set to 1, one byte cleared.
 extern char g_vt_f0cc38[];
 struct Obj412390 {

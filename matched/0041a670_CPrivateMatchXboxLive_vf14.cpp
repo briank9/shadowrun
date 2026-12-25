@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CPrivateMatchXboxLive::DeletingDestructor
+// DOES: [Menus] Destroys the screen of a LIVE match and frees its memory if asked to.
 extern "C" int g_flag_41a670;
 extern "C" void* g_heap_41a670;
 extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

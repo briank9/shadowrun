@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a 2D transform of six numbers from a text and returns whether all were found.
 extern "C" __declspec(dllimport) int swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);
 
 // FUNCTION: 004682d0

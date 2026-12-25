@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUISceneManager::ClearAlerts
+// DOES: [Menus] Clears the queue of alerts of the menu manager.
 // Wrap_ClearCallbackQueue: adjusts ecx by 0x74 and tail-jumps to Class_ClearCallbackQueue (0x4197a0)
 void __fastcall Class_ClearCallbackQueue(void* self);
 

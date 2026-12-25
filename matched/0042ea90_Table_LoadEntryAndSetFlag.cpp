@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Answers the menu message that asks for the value of a list entry from the table of the list of matches.
 extern int g_tbl_11b6848[];
 
 // FUNCTION: 0042ea90

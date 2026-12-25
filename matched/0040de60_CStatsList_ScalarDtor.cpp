@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CStatsList::DeletingDestructor
+// DOES: [Menus] Destroys an object of the class CStatsList and frees its memory if asked to: destroys the object with its destructor and frees the memory.
 struct CStatsList {
   void ctor_dtor();
   CStatsList* ScalarDtor(unsigned char flags);

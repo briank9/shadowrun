@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a vector of four numbers from a text.
 // FUNCTION: 00467e20 ?w_swscanf_s@@YA_NPAPA_WPAM@Z
 
 extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);

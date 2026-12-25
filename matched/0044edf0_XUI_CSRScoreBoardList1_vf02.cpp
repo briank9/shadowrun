@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XUI::CSRScoreBoardList1::OnInit
+// DOES: [Menus] Sets up the first list of the score board and remembers it.
 extern void* g_011e6db0;
 
 struct CXUIMultiColDisplayList {

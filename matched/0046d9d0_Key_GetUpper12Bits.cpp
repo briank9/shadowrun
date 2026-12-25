@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the first 32-bit value of the object shifted right by 20 bits; used by Anim::AnimTransition::Load.
 struct Key {
   unsigned int value;
   unsigned int GetUpper12Bits();

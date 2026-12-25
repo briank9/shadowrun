@@ -1,4 +1,6 @@
 // STATUS: MATCH (thiscall member forwarding to another member on this; pushed constant is a global's address)
+// NAME: XuiText_SetTextColor
+// DOES: [Menus] Sets the text colour (property "TextColor") of a menu object.
 extern char g_f0f870;
 struct S4317b0 {
   int __thiscall Target_431750(int a, void* c, int* p);

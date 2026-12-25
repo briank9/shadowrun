@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Answers the menu message that asks for the check mark of a game type in the public match preferences.
 // FUNCTION: 0043c9f0 ?Unk_CheckFieldMatchSetFlag@Holder@@QAEHPAH0@Z
 
 struct Bitset {

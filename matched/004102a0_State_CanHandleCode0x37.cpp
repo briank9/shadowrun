@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns whether an alert may be shown now: always without a present one, else only kind 0x37 when the present one is not of that kind.
 struct Inner {
     char pad_0[0x54];
     int f_54;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CTeam3ColumnList2::OnInit
+// DOES: [Menus] Sets up the second team list of the lobby: marks it as the list of the second team.
 // Sets a byte flag at +0x50 to true, then tail-jumps to the base CXUIMultiColDisplayList::vf02 (0x00427a00).
 // FUNCTION: 0042a800
 struct CXUIMultiColDisplayList {

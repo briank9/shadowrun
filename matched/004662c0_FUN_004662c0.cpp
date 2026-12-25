@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch, unlisted batch)
+// DOES: [Memory] Creates a memory heap of its own for the global heap record.
 extern char g_11e86dc;
 void __cdecl FUN_0048ab80(void* p, int n);
 

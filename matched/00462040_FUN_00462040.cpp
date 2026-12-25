@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the place the given number of 40-byte entries behind an iterator.
 struct Arr40 {
   unsigned char* data;
   void Get(unsigned char** out, int idx);

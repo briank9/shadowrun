@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitIsVisible_00440fb0
+// DOES: [Menus] Prepares the menu message that asks whether a menu object is visible (number 0x11).
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

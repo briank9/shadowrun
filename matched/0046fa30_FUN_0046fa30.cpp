@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Looks a key up in the sorted tree at offset 0xc and hands its value out; returns whether the key was found.
 // FUNCTION: 0046fa30
 struct Node { char pad_0[0x34]; unsigned value; };
 struct Sub { int pad_0; Node* end; Node** Find(unsigned* pk, unsigned k); };

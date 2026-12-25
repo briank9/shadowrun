@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the global 32-bit value at 0x11e3170 to the object and returns zero; used by CGameTypeList::HandleMessage.
 extern void* g_011e3170;
 
 struct GlobalSetter {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Stores the given value at offset 0x1c8 of the object and sets the byte at offset 0x1fd of the object to 1.
 // int store at +1c8 then flag byte at +0x1fd = 1 (thiscall setter).
 struct Y_00453fd0 {
   char pad_0[0x1c8];

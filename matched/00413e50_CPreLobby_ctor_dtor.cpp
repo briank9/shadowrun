@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CPreLobby::DestroyInstance
+// DOES: [Menus] Destroys the screen before the lobby and frees its memory; used by the menu library.
 // FLAGS: /O2 /Gy
 // FUNCTION: 00413e50
 extern int g_11e5918;

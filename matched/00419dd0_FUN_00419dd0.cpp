@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Runs the copy constructor of an object at a given address, unless the address is null.
 struct T {
   void M(int a);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: WString_StartsWith
+// DOES: [Text] Returns whether the first characters of two wide texts are the same, up to the given number.
 extern "C" __declspec(dllimport) int wcsncmp(const wchar_t* a, const wchar_t* b, unsigned int n);
 struct WStrRef {
     wchar_t* s;

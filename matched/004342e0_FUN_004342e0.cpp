@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // STATUS: MATCH
+// DOES: [Menus] Returns whether the settings at offset 0x74 and at offset 0x9c of the object differ.
 // Compares two byte/int pairs of this against their mirrors (+0x9c/+0xa0/+0xa4); true when either differs.
 struct Pr {
   char pad0[0x74];

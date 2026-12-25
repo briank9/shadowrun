@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts loading the map from the lobby when the player uses the public match preferences.
 // FLAGS: /O2 /Gy
 struct Class {
   char pad_00[0x4];

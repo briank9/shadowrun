@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIPartyList::OnGetItemText
+// DOES: [Menus] Answers the menu message that asks for the text of an entry of the party list.
 struct Class {
   char pad_0[0xc];
   int f0c;

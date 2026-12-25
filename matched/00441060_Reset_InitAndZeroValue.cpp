@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XuiMsg_InitSetVisual_00441060
+// DOES: [Menus] Prepares the menu message that sets the look (visual) of a menu object (number 0x23).
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

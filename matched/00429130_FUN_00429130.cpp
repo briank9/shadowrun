@@ -1,4 +1,6 @@
 // STATUS: MATCH (the constant 4 arg is a 4-byte struct passed by value (mov eax,4; push eax))
+// NAME: MainMenu_OnAnswerPublicMatch
+// DOES: [Menus] Goes on after a question of the main menu: when the answer is yes, sets the start flags and opens the public match screen.
 extern unsigned char DAT_011b63ed;
 extern unsigned char DAT_011b63ee;
 extern volatile unsigned char DAT_011b6405;

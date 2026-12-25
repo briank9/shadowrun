@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CXUIPartyList::OnGetItemCount
+// DOES: [Menus] Answers the menu message that asks for the number of entries of the party list.
 // CXUIMultiColDisplayList::vf06: copies this+8 into the first pointer argument's +4, stores 1 through the second, returns 0
 struct CXUIMultiColDisplayList {
     char pad_0[0x4];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ServerList_Refresh
+// DOES: [Menus] Starts loading the server list on the screen again; returns an error without a list.
 struct Obj_0045b160 {
   long Callee_0045afc0(void);
 };

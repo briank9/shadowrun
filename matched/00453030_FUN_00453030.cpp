@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores 8 bytes as a key part and marks it as set.
 struct Src453030 {
     int x;
     int y;

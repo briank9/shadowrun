@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: CSRNullScreen::OnInit
+// DOES: [Menus] Sets up the empty screen: remembers it and makes it the active one.
 // CSRNullScreen::vf02: virtual thiscall with 2 unused stack args (ret 8). Stores this in the global current-screen slot
 // (0x011e2300), then calls the scene manager (global at 0x011b63d8, thiscall) SetActiveView(this, 0, 0); returns 0.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Does nothing; an empty function; virtual function 10 of Adept::Receiver and 399 more classes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct TestNode {
   virtual void vf00(void);
