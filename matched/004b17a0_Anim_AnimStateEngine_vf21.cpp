@@ -1,5 +1,8 @@
-// STATUS: 37.9% (722 of 723 bytes) selection of the transition as an inline helper, one shared start after it; left: the original keeps 0 in edx for the early compares, and the last 'blocked' exit has its own epilogue
+// STATUS: MATCH
+// FILLER: one _ReadWriteBarrier() in the "blocked" exit of Pick keeps its own epilogue; without it cl jumps to the shared one (58.1%)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Tree { bool IsAncestorOf(int g); };                      // 0x488ca0
 extern int g_12779b8;
 struct Node {
@@ -71,7 +74,6 @@ struct AnimStateEngine {
     int f5c;             // +0x5c
     Node* cur;           // +0x60
     Node* trans;         // +0x64
-    static __forceinline Node* FindP(Node** st, int n, int id) { for (int i = 0; i < n; i++) if (st[i]->id == id) return st[i]; return 0; }
     Node* Find(int id) {
         for (int i = 0; i < count; i++) { Node* s = states[i]; if (s->id == id) return s; }
         return 0;
@@ -92,16 +94,15 @@ __forceinline Node* AnimStateEngine::Pick()
     Node* s = Find(index);
     Node* c = cur; Node* tr = trans; int a = f5c;
     Node* t;
+    if (s == 0) { index = -1; f5c = 0; return 0; }
     index = -1; f5c = 0;
-    if (s == 0)
-        return 0;
     if (tr == 0) {
         if (s == c && a == 0)
             return 0;
-        if (c == 0 && a == 0) { cur = s; s->Enter(); return 0; }
-        t = FindTrans(c, s, a);
-        if (t == 0 && c == 0) { cur = s; s->Enter(); return 0; }
+        t = 0;
+        if (c != 0 || a != 0) t = FindTrans(c, s, a);
         if (t == 0) {
+            if (c == 0) { cur = s; s->Enter(); return 0; }
             if (a != 0)
                 return 0;
             if (!s->b2e)
@@ -118,7 +119,10 @@ __forceinline Node* AnimStateEngine::Pick()
             t->SetFrom(c);
         } else {
             if (s == c && a != 0 && t->i38 == 0) return 0;
-            if (c == 0) { if (t->i38 == 0) { cur = s; s->Enter(); return 0; } } else if (c->Blocks(t) && !b18) return 0;
+            if (c == 0) { if (t->i38 == 0) { cur = s; s->Enter(); return 0; } } else if (c->Blocks(t) && !b18) {
+                _ReadWriteBarrier();                             // FILLER: keeps the own epilogue of this "blocked" exit
+                return 0;
+            }
             t->SetFrom(c);
         }
         return t;

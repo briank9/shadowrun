@@ -1,6 +1,6 @@
-// STATUS: 62.1% - xmm allocation and spills inside the retry loop
+// STATUS: 99.3% only the order of the reloads at the top of the retry loop (direction z, y before direction x, start y, x)
 // DOES: [Magic] Finds the place for a magic: walks back from the target towards the caster in one metre steps until there is ground below, otherwise uses the target point or cancels.
-// NOTE: length 1352 of 1358 bytes. The first 132 instructions match; the original keeps the start point in registers, loads the direction at the loop top and copies the step distance to its own slot. The pointer pd only forces the direction into memory.
+// NOTE: both arms build the point themselves, so cl hoists the conversions and merges the tails. The multiply by the one metre step length keeps the distance in its own slot (0x74) as in the original; with a plain copy cl shares the slot with t and drops the store (52%).
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
@@ -15,6 +15,8 @@ struct Vec3 {
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
+__forceinline Vec3 MulAdd(const Vec3& a, float s, const Vec3& b) { return Vec3(a.x * s + b.x, a.y * s + b.y, a.z * s + b.z); }
+__forceinline void MulAddTo(Vec3& o, const Vec3& a, float s, const Vec3& b) { o.x = a.x * s + b.x; o.y = a.y * s + b.y; o.z = a.z * s + b.z; }
 struct FArg { float f; };
 int __stdcall Ordinal_5021(int a, int b, FArg f);
 
@@ -123,27 +125,33 @@ void Resurrection::vf2E(const Vec3* pos, const Vec3* dir, bool force, int id)
             Vec3 tmp;
             unit->GetPosOut(&tmp);
             Vec3 p(tmp.x, tmp.y, tmp.z);
-            Vec3 d;
-            const float* pd = &d.x;
-            d.x = pos->x - p.x;
-            d.y = pos->y - p.y;
-            d.z = pos->z - p.z;
+            Vec3 d(pos->x - p.x, pos->y - p.y, pos->z - p.z);
+            const float metre = 1.0f;
             float len = d.Length();
             float t = 1.0f;
             bool done = false;
             while (!done) {
+                float step = (float)(t * metre);
                 Vec3 hit;
                 Vec3 to;
-                Vec3 from = d * (float)(t > len ? 0.5 / len : (len - t) / len) + p;
+                Vec3 from;
+                float s;
+                if (len < step) {
+                    s = (float)(0.5 / len);
+                    from.x = d.x * s + p.x; from.y = d.y * s + p.y; from.z = d.z * s + p.z;
+                } else {
+                    s = (float)((len - step) / len);
+                    from.x = d.x * s + p.x; from.y = d.y * s + p.y; from.z = d.z * s + p.z;
+                }
                 Vec3 normal(0.0f, 1.0f, 0.0f);
-                to = Vec3(from.x + 0.0f, from.y - 5.0f, from.z + 0.0f);
+                to.x = from.x + 0.0f; to.y = from.y - 5.0f; to.z = from.z + 0.0f;
                 bool flag;
                 if (Raycast(&from, &to, 2, 0, &hit, &normal, &flag) && !flag) {
                     fbc = true;
                     v98 = hit;
                     va4 = normal;
                     done = true;
-                } else if (len < t) {
+                } else if (len < step) {
                     if (own->f94) {
                         fbc = true;
                         v98 = from;
@@ -156,7 +164,7 @@ void Resurrection::vf2E(const Vec3* pos, const Vec3* dir, bool force, int id)
                     }
                     done = true;
                 }
-                t = (float)(t + 1.0);
+                t = (float)(t + metre);
                 if (t > 3.0f)
                     return;
             }

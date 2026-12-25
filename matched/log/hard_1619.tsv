@@ -1,0 +1,1 @@
+00514380	80.8	0	386	/O2 /Gy /EHsc /arch:SSE2	improved from 79.9%: one term of two product cells written another way round. How a row is read (a[r][c] or a.m[r][c]) changes the register roles, the order of the two factors never does; a matrix of Vec3 rows is much worse (1356 bytes). Best by rows matched/scratch/big1/out/00514380_m2023.cpp, 88 rows but 72.8%
