@@ -1,8 +1,8 @@
-// STATUS: 93.9% full length; only the operand order and load order of the colour blend in switch cases 1 and 3 differ
+// STATUS: MATCH
 // FUNCTION: 00907a10
 // DOES: [HUD] Draws the text lines of a HUD container: copies the queued lines under the lock, pulses or fades each colour by age and stacks the lines downwards.
 // NAME: sr::HUDTextContainer::Draw
-// NOTE: the w sum in case 1 is written the other way round so that the compiler does not merge it with case 3, as in the original.
+// NOTE: which factor of each product the compiler loads first depends on the variable numbers; Lerp calling Blend, operator= calling Copy and Clock::Now() give the numbers of the original.
 struct CritSec { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CritSec* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CritSec* cs);
@@ -12,11 +12,12 @@ struct __declspec(align(16)) Vec4 { float x, y, z, w;
   Vec4() {}
   Vec4(const Vec4& c) : x(c.x), y(c.y), z(c.z), w(c.w) {}
   Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-  Vec4& operator=(const Vec4& c) { x = c.x; y = c.y; z = c.z; w = c.w; return *this; }
-  __forceinline static void Blend1(Vec4& r, const Vec4& F, const Vec4& T, const float& t) { float inv = 1.0f - t; r.x = F.x * inv + T.x * t; r.y = t * T.y + inv * F.y; r.z = inv * F.z + t * T.z; r.w = F.w * inv + T.w * t; }
-  __forceinline void Blend3(const Vec4& F, const Vec4& T, float t) { float inv = 1.0f - t; x = F.x * inv + T.x * t; y = t * T.y + inv * F.y; z = t * T.z + inv * F.z; w = t * T.w + inv * F.w; }
+  Vec4& operator=(const Vec4& c) { Copy(c); return *this; }
+  void Copy(const Vec4& c) { x = c.x; y = c.y; z = c.z; w = c.w; }
+  __forceinline void Blend(const Vec4& F, const Vec4& T, float t) { float inv = 1.0f - t; x = F.x * inv + T.x * t; y = F.y * inv + T.y * t; z = F.z * inv + T.z * t; w = F.w * inv + T.w * t; }
+  __forceinline void Lerp(const Vec4& F, const Vec4& T, float t) { Blend(F, T, t); }
 };
-struct Clock { char pad_0[0x30]; double now; };
+struct Clock { char pad_0[0x30]; double now; double Now() const { return now; } };
 extern Clock* g_clock;
 
 struct WStr {
@@ -65,7 +66,7 @@ struct HUDTextContainer : HUDElement {
 
 void HUDTextContainer::vf0F()
 {
-    last = g_clock->now;
+    last = g_clock->Now();
     if (!flag_0c)
         return;
     EnterCriticalSection(&cs);
@@ -86,19 +87,19 @@ void HUDTextContainer::vf0F()
             }
             continue;
         }
-        double age = g_clock->now - e->t0;
+        double age = g_clock->Now() - e->t0;
         if (e->period > 0.0) {
             Vec4 b = e->b; Vec4 a = e->a;
-            float f = (float)((g_clock->now - e->t1) / e->period);
+            float f = (float)((g_clock->Now() - e->t1) / e->period);
             float fr = f - (float)(int)f;
             float frac = fr * 4.0;
             switch ((int)frac) {
             case 0: color = a; break;
-            case 1: Vec4::Blend1(color, a, b, frac - 1.0f); break;
+            case 1: color.Lerp(a, b, frac - 1.0f); break;
             case 2: color = b; break;
-            case 3: color.Blend3(a, b, (3.0f - frac) + 1.0f); break;
+            case 3: color.Lerp(a, b, (3.0f - frac) + 1.0f); break;
             }
-        } else { color.x = e->a.x; color.y = e->a.y; color.z = e->a.z; color.w = e->a.w; }
+        } else { color = e->a; }
         if (e->type == 2 || mode == 2) {
             double t2 = e->t2;
             if (age > fade + t2)
