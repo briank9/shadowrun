@@ -1,4 +1,4 @@
-// STATUS: 98.0% (640/640B) keys.data is loaded one float pair too early in the copy of the transform (2 rows)
+// STATUS: MATCH
 // DOES: [Camera] Copies an array of position and rotation keys into the object, resets its play time and index, and when asked places the object at the first key.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -62,13 +62,13 @@ struct Elem { Vec3 pos; Ang rot; unsigned f0 : 1; unsigned f1 : 1; unsigned f2 :
 
 struct Mat3 {
     float m[9];
-    void SetFromEulerAngles(const Vec3* e);
+    Mat3* SetFromEulerAngles(const Vec3& a);
 };
 
 struct __declspec(align(16)) Xform {
     Mat3 rot;
     Vec3 pos;
-    void SetRot(const Vec3* e) { rot.SetFromEulerAngles(e); }
+    void SetRot(const Vec3* e) { rot.SetFromEulerAngles(*e); }
     void SetPos(const Vec3& p) { pos.x = p.x; pos.y = p.y; pos.z = p.z; }
     Xform() {}
     Xform(const Xform& o) {
@@ -113,6 +113,28 @@ struct Obj {
     void AssignCopy(const Array<Elem>& src, float t, bool b);
 };
 
+// Body of 0x4f11a0, not inlined: the compiler must see that it does not change keys.data,
+// otherwise that load comes one step too early.
+#include <math.h>
+__declspec(noinline) Mat3* Mat3::SetFromEulerAngles(const Vec3& a)
+{
+  float sx = sinf(a.x);
+  float cx = cosf(a.x);
+  float sy = sinf(a.y);
+  float cy = cosf(a.y);
+  float sz = sinf(a.z);
+  float cz = cosf(a.z);
+  m[6] = sy * cx;
+  m[1] = sz * cx;
+  m[0] = cz * cy + sz * (sy * sx);
+  m[4] = cx * cz;
+  m[3] = cz * (sy * sx) - sz * cy;
+  m[7] = -sx;
+  m[2] = sz * (cy * sx) - cz * sy;
+  m[5] = sz * sy + cz * (cy * sx);
+  m[8] = cy * cx;
+  return this;
+}
 // FUNCTION: 007bb910
 void Obj::AssignCopy(const Array<Elem>& src, float t, bool b)
 {
@@ -125,7 +147,7 @@ void Obj::AssignCopy(const Array<Elem>& src, float t, bool b)
     apply = b;
     if (b) {
         const Xform& gt = *GetTransform(handle.ResolveObject()); Xform x = gt;
-        const Elem* e = &keys.At(0); x.pos.x = e->pos.x; x.pos.y = e->pos.y; x.pos.z = e->pos.z;x.rot.SetFromEulerAngles(&e->rot);
+        const Elem* e = &keys.At(0); x.pos.x = e->pos.x; x.pos.y = e->pos.y; x.pos.z = e->pos.z;x.rot.SetFromEulerAngles(e->rot);
         SetTransform(&x, 0);
     }
 }

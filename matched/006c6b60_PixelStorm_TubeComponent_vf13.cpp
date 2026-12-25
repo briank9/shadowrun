@@ -1,6 +1,6 @@
-// STATUS: 99.1% exact size, one wrong row: the original stores i = 0 before the jle of the loop (as a plain for loop does), ours after it
+// STATUS: MATCH
 // DOES: [Effects] Draws a PixelStorm tube component: moves the camera into the tube's local space, gets the vertex buffer for the pass and has the tube renderer build the vertices of every particle.
-// FILLER: J_() on the stride makes no code, it only keeps this in edi and ctx in esi (without it the two are exchanged in the whole function).
+// FILLER: J_() on the stride makes no code; it gives the loop one more register candidate, which keeps this in edi and ctx in esi (without it the two are exchanged in the whole function).
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -136,28 +136,28 @@ void TubeComponent::vf13(Context* ctx, Table* table, unsigned pass)
         n = count;
     }
 
-    Material* material = table->owner->material.Get();
+    MaterialHandle& mh = table->owner->material; Material* material = mh.Get();
     unsigned char flag;
     unsigned id = Table_GetIdAndFlag(table, pass, &flag);
     Resource* resource = material->resource.Get();
-    g_device->Bind(resource->value);
+    int value = resource->value; g_device->Bind(value);
     void* dst;
     Draw_DispatchPass(ctx, flag, table, id, pass, drawMode, (unsigned short)(count * verticesPerSegment), &dst, flags);
     if (!dst) return;
     void* cursor = dst;
 
     TubeParams* src;
-    Entry* params = table->parent->Find(ctx, 0x11);
+    Table* parent = table->parent; Entry* params = parent->Find(ctx, 0x11);
     if (params) params->Get(ctx, &src);
     const TubeParams* initial = src;
     unsigned* offset;
     Entry* data = table->Find(ctx, 0x37);
     if (data) data->Get(ctx, &offset);
-    float* p = ctx->data + *offset;
+    float* base = ctx->data; float* p = base + *offset;
 
     TubeParams local;
     memcpy_s(&local, sizeof(local), initial, sizeof(local));
-     if (n > 0) for (int i = 0; i < n; ++i, p += J_((unsigned)stride)) {
+    for (int i = 0; i < n; ++i, p += J_((int)stride)) {
         local.values[0] = p[0];
         local.values[1] = p[2];
         e.obj->ApplyTransformAndDraw(&local, &eye, &up, (Frame*)(p + 4), p[16], n - i, n, &cursor);

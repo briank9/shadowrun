@@ -4851,6 +4851,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Fix: find the local that shares the slot in another branch or block, and make it a small class with constructor and Get(), or pass it by reference. In 0065b1b0 these were the 64-bit time and latency values; the matched 0065c770 and 0066df20 have such a slot too.
 - Second case: 006c87f0 (99.7 -> 100%, no filler). There the vertex transform returns a plain float struct, which is then assigned to the vector class.
 
+## LESSON: A LOAD TOO EARLY BEFORE A CALL (Dec 25, 007bb910 98.0 -> 100%, no filler; 006c6b60 matched, one marked filler)
+- Without the body of the called function, every load in front depends on the call, counts one follower more and moves up. With the matched body in the file as __declspec(noinline), the compiler sees that the call does not change that memory, and the load comes later (007bb910, body of 004f11a0).
+- 006c6b60: `i = 0` stored after instead of before the jle of the loop: a plain for loop, plus named locals for the handle, the parent table and the base pointer.
+
 ## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
 - collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).
 - 00ad9c60 (93.8 -> 100%, 35 wrong rows to 0, no filler) needed four rules together: the inline memory check for the missing slot; real objects instead of a raw buffer; reads through one `T* __restrict` local, so that loads may pass the stores of a constructor whose object was handed out; and one `int bytes` variable used at both ends of the function, so that its number is lower than its partner's (calculated with the exact keys, not searched). `const T& start = m_start;` in the inlined helper turned an address sum.
