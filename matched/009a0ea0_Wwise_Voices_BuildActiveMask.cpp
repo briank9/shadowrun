@@ -1,4 +1,7 @@
-// STATUS: 49.8% the map is indexed and the table is a direct member; left: the original recomputes the table address before the second loop, ours keeps it in a register, so this and the map pointer trade registers
+// STATUS: 15.1% by bytes, but 57 wrong rows (the older version had 49.8% and 75); left: ebx and ebp swapped, &m_list is not computed again for the second loop
+// FUNCTION: 009a0ea0
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 // DOES: [Audio] Sends the monitoring data of all voices with a non-zero volume to the profiler: counts and marks them in a temporary byte map, then writes one record (id, 8 + 8 volumes) per marked voice.
 // FUNCTION: 009a0ea0
 // COMPILER: 1310
@@ -27,7 +30,6 @@ struct Record {
     int key;
     float a[8];
     float b[8];
-    __forceinline void Set(int i, float l, float r) { a[i] = l; b[i] = r; }
 };
 struct Packet {
     int type;
@@ -49,7 +51,8 @@ struct Monitor {
 };
 extern Monitor* g_mgr_195aee0;
 
-struct HashList {
+struct VoiceMonitor {
+    char pad0[0x28];
     struct Iterator {
         Item** pTable;
         unsigned int uiTable;
@@ -60,33 +63,36 @@ struct HashList {
             return *this;
         }
         Item* operator*() const { return pItem; }
-        bool operator!=(const Iterator& r) const { return pItem != r.pItem; }
+        bool operator!=(Iterator r) const { return pItem != r.pItem; }
     };
-};
-struct VoiceMonitor {
-    char pad0[0x28];
-    typedef HashList::Iterator Iterator;
-    Item* m_table[31]; // 0x28
+    Item* m_table[31];
     unsigned int m_uiSize;
-    Iterator Begin() { Iterator r; r.pItem = m_table[0]; r.uiTable = 0; r.pTable = m_table; while ((r.pItem == 0) && (++r.uiTable < 31)) r.pItem = m_table[r.uiTable]; return r; }
+    Iterator Begin() {
+        Iterator r;
+        r.pItem = m_table[0]; r.uiTable = 0; r.pTable = &m_table[0];
+        while ((r.pItem == 0) && (++r.uiTable < 31)) r.pItem = m_table[r.uiTable];
+        
+        return r;
+    }
     Iterator End() { Iterator r; r.pItem = 0; return r; }
+    unsigned int Length() const { return m_uiSize; }
     void SendVolumes();
 };
 
 void VoiceMonitor::SendVolumes() {
     unsigned int uCount = 0;
-    unsigned int uNum = m_uiSize;
-    unsigned char* pMap = (unsigned char*)AK::MemoryMgr::Malloc(g_pool_1106e04, uNum);
-    if (!pMap) return;
-    memset(pMap, 0, uNum);
-    unsigned int k = 0;
-    for (Iterator it = Begin(); it != End(); ++it, ++k) {
-        unsigned char* p = &pMap[k];
-        VolumeData* pData = (*it)->pData;
+    const int uNum = Length();
+    unsigned char* p = (unsigned char*)AK::MemoryMgr::Malloc(g_pool_1106e04, uNum);
+    unsigned char* pMap = p;
+    if (!p) return;
+    memset(p, 0, uNum);
+    Iterator it;
+    for (it = Begin(); it != End(); ++p, ++it) {
+        const VolumeData* pData = (*it)->pData;
         for (int i = 0; i < 8; ++i) {
             if (pData->a[i] != 0.0f || pData->b[i] != 0.0f) {
-                *p = 1;
                 ++uCount;
+                *p = 1;
                 break;
             }
         }
@@ -98,13 +104,13 @@ void VoiceMonitor::SendVolumes() {
             pPacket->type = 0x1000000;
             pPacket->time = g_id_195aeec;
             pPacket->count = uCount;
-            Iterator it = Begin();
-            unsigned char* q = pMap;
-            unsigned int j = 0;
-            for (; it != End(); ++it) {
-                if (*q++) {
-                    pPacket->records[j].key = (*it)->key;
-                    for (int i = 0; i < 8; ++i) { float x = (*it)->pData->b[i]; pPacket->records[j].a[i] = (*it)->pData->a[i]; pPacket->records[j].b[i] = x; }
+            Record* pRec = pPacket->records;
+            int j = 0;
+            unsigned int n = 0;
+            for (it = Begin(); it != End(); ++it) {
+                if (pMap[n++]) {
+                    pRec[j].key = (*it)->key;
+                    for (int i = 0; i < 8; ++i) { float x = (*it)->pData->b[i]; pRec[j].a[i] = (*it)->pData->a[i]; pRec[j].b[i] = x; }
                     ++j;
                 }
             }

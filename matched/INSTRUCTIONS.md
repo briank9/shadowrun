@@ -4639,6 +4639,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - Take the classes of a matched sibling (here 005e95c0): a Flags class with four 1-bit fields instead of raw flag access, and the real std::vector insert. Three old barriers could go.
 - Missing symbols: add the small inline helpers the source must have had (Distance, IsValid, SameGroup, Current, Data), not dummies.
+- Symbols only count inside the function: 1,200 extern declarations or 700 small functions before it changed nothing.
+- If a scan with dummies is best at 0, or the rows jump at every added symbol, more symbols will not help.
+- VS2005: array slots follow the reference count alone; slots of loop counters follow the step order of the loop variables.
 
 ## LESSONS: POINTER AND COUNT PAIRS ARE ARRAY CLASSES (Dec 25, 00bc3110 matched, 17 wrong rows to 0)
 
