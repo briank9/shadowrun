@@ -1,0 +1,1 @@
+00aea4c0	64.2	0	267	/O2 /Gy /GS-	unchanged: draft matched/scratch/giant/g4/ae_c.cpp has 23 wrong structure rows (installed 32) at 64.0%: next opcode is read as a byte, 24-bit value written out in place, mask arguments by reference; left: x spilled instead of y in the second mask of the first culling copy, not moved by 150 pairs of edits
