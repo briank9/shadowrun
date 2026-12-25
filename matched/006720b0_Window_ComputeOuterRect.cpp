@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Calculates how large the whole window must be so that its inside has a given size.
 struct RECT {
     long left, top, right, bottom;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::FireObeyCommand::IsDone
+// DOES: [AI] Returns whether the order to shoot is done: its time is over.
 struct A { char pad[0x30]; double d; };
 struct B { char pad[0x48]; float f; };
 namespace sr {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Sets a mark and, if wanted, a further value in the network record of a magic, for all 32 players or in the common record.
 struct Settings { char pad[0x10d]; char splitAll; };
 extern Settings* g_settings;
 

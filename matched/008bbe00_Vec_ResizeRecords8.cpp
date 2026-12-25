@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 std::vector<E> resize(n,val) from the real <vector>, std::allocator + Mem_FreeOrRelease deallocate)
+// DOES: [Containers] Changes the size of a list with entries of 8 bytes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

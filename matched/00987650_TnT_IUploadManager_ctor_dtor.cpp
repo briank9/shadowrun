@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TnT::UploadManagerBase::~UploadManagerBase
+// DOES: [Network] Destroys the common part of an upload manager: ends its thread and empties the queue.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <string>
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the active match type with a given order number in one of two lists, chosen by a global mark.
 extern bool g_flag;
 struct Sub { int d; };
 struct R { int d; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a wide text into a message: first the length, then the letters.
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 struct String {
     wchar_t* text;

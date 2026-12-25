@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether a user is one of the up to four users of this machine.
 struct Key { unsigned a; unsigned b; };
 struct Ent { char pad[0x50]; unsigned a; unsigned b; };
 struct Obj { char pad[0x48]; Key k; };

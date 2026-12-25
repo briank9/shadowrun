@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] COM help: calls a function of an object by its number and raises an error if that fails.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" int __cdecl fn_98a5d0(int, int, int, int, int, int, void*, int*);
 typedef void (__stdcall* ErrFn)(int, int);

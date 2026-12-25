@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Copies 48 bytes from the given record to the object (offset 0x10); used by AimConstraint::SetEndTransform.
 // Adept::SectorMap::vf16: set the 3x4 float transform at +0x10 (member-wise copy).
 struct Mat3x4 {
   float m[12];

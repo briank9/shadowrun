@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10; MsgReserve ctor body defined in the TU so res does not escape -> sz read after the last store is hoisted like the original)
+// DOES: [Audio] Wwise: sends a message of kind 0x80000000 with one value to the monitor.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);

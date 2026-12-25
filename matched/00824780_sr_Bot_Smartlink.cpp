@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Turns the number of a behaviour for the upper body of a training bot (1 to 11) into the name of its class; empty text for all others.
 struct WString {
     wchar_t* p;
     void Assign(const wchar_t* s);

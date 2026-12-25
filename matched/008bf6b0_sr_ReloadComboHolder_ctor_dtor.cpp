@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ReloadComboHolder::~ReloadComboHolder
+// DOES: [Animation] Destroys the animations for reloading a weapon with all their parts.
 struct Combo {
     virtual void v0();
     virtual void v1();

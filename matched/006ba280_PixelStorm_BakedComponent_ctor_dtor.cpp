@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::BakedComponent::~BakedComponent
+// DOES: [Particles] Destroys an effect component with a fixed shape.
 namespace Elemental {
 struct SortedPrimitive {
     virtual void Execute();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Makes a copy of a resource: writes it to a stream in memory and reads a new object from that.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 extern int DAT_01959ea8;

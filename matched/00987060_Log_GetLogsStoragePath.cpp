@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the folder for log files as narrow text.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern int g_Mem_tag_refbuf;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();

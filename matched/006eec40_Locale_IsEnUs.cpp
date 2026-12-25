@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks LIVE to check a text for bad words, with the language en-US; returns whether the text was refused, and false when the check is off.
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 #pragma pack(push, 1)
 struct Input { unsigned short length; const wchar_t* text; };

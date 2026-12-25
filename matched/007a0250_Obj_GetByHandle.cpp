@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Returns the object at offset 0x9c of the world, or null if it no longer exists.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

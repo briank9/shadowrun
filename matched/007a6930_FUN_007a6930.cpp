@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a float and returns whether it differs by more than 0.01 from the old one.
 // NOTE: float literal (0.001f) matches .rdata float constant 0xf0b03c and emits comiss (exact 71/71B).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>

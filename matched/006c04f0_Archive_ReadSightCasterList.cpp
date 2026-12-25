@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the list of entries of an effect event: first the count, then every entry, with their own entries inside.
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();

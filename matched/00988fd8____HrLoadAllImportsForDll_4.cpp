@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: finds the addresses of all functions of a DLL that is otherwise loaded at first use.
 // FLAGS: /O1 /Oy- /hotpatch /Gy
 // delayhlp.cpp (VS2005 delayimp.lib): __HrLoadAllImportsForDll
 #include <windows.h>

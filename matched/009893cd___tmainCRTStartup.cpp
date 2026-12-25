@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: starts the program: prepares the library, runs all constructors of global objects and then WinMain.
 // FLAGS: /O1 /Gy
 // crtexe.c (VS2005 SP1 msvcrt.lib, _WINMAIN_ + _MBCS): __tmainCRTStartup
 #include <intrin.h>

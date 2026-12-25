@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Divides this vector of four values by a number.
 // FUNCTION: 0x006fc430
 struct Vec4_006fc430 {
     float x, y, z, w;

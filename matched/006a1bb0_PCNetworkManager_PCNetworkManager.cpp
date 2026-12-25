@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the headings of the network statistics into the log.
 void Spew_WriteRecord(int level, void* sink, int p2, const char* fmt, ...);
 extern void* g_netSpew;
 extern void* g_spew;

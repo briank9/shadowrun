@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Stores two opposite corners of a window and calculates the other two corners.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Vec2 { float x, y; };
 struct Rect {

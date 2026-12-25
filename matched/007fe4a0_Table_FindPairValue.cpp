@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Finds the value that belongs to a 64-bit key in a table; returns 0 if there is none.
 struct Entry {
     unsigned __int64 key;
     int pad[2];

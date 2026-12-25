@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Stores a hidden number, in the protected memory of LIVE or mixed with a key, and also keeps an open copy.
 extern void __stdcall notify(unsigned, unsigned, unsigned);
 struct Mask {
     char pad[0x440];

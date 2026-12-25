@@ -1,4 +1,5 @@
 // STATUS: MATCH (implicit operator= of 12 ints + refcounted string)
+// DOES: [Containers] Assigns one record of 12 values with a counted text to another one and gives up the old text.
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

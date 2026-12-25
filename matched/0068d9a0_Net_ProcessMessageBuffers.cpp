@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyMemberResponseMessage::Serialize
+// DOES: [Network] Reads or writes the answer of a member of the party: the common part, the user at offset 0x10 and the answer in 3 bits.
 struct T { int d; };
 struct Stream { int x; int mode; void Read(T* v); void Write(T* v); void Read(T* v, int n); void Write(T* v, int n); };
 inline void Ser(Stream* s, T* v) { if (s->mode == 2) s->Read(v); else s->Write(v); }

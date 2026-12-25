@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Starts the given strike of the weapon in hand, if the state of the character fits to the mark at offset 0x30.
 struct Target { void Apply(int id); };
 struct Link { Target* Get(); };
 struct Actor {

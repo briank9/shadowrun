@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Moves a place for shooting up in a heap until its parent does not come before it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

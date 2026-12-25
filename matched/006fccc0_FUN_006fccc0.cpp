@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether two boxes touch or overlap.
 struct BX_Box {
     float minx, miny, minz;
     float maxx, maxy, maxz;

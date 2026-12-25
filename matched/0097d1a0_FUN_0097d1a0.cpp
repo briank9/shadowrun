@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Keeps the four values of a vector between two limits.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Vec4 {
     float x, y, z, w;

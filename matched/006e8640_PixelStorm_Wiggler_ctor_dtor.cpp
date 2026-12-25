@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Wiggler::~Wiggler
+// DOES: [Particles] Destroys the physics for trembling particles with its curves.
 namespace PixelStorm {
 struct Base {
   char pad[0x5c];

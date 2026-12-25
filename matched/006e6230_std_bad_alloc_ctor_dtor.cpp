@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Prepares the random numbers of the particle effects and the factor that turns them into a fraction.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

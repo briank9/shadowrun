@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies 15 bytes from the given record (offset 5) to the object (offset 5) and returns the object; used by sr::BipedCombatUpdate::Collect.
 struct Record {
   int id;
   unsigned char a, b, c, d, e, f, g, h, i, j, k;

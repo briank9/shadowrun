@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the value at offset 0x54 of a team from the network.
 struct Obj {
   char pad_0[0x54];
   int f;

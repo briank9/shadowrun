@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Reads eight pairs of 4-byte values from a stream.
 // Serializes four int pairs through the stream's chained virtual slot 6 (Serialize(ptr, size) returns the stream).
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

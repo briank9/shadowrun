@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destructor of a counted text, or of an array of them; frees the memory of the text or array if asked.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void* g_alloc;
 extern "C" void __stdcall free_node(void* p, void* alloc);

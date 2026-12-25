@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Creates the user of this machine for a given controller; raises an out of memory error when there is no memory.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

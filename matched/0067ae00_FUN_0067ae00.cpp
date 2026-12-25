@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Gets memory for n entries of 128 bytes, and raises an out of memory error when there is none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Game STL allocator<T>::allocate(n) for a 128-byte T: Mem_AllocWithTlsHeap + throw bad_alloc.
 #include <new>

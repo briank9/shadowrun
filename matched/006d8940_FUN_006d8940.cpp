@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Sets the greatest number of particles, but limits it so that all their vertices fit into 65535.
 struct Obj {
   char pad0[0x51];
   unsigned char b51;                                   // +0x51

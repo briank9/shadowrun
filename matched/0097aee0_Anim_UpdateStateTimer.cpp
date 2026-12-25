@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Ends a blend, if it is running: the state becomes 0 when the time at offset 0x30 is nearly zero, else 3.
 extern "C" double __cdecl fabs(double);
 extern const float g_tolerance; // 0.0001f
 struct Anim {

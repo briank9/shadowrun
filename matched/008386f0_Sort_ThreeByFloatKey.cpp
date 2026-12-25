@@ -1,4 +1,5 @@
 // STATUS: MATCH (real VS2005 std::_Med3, predicate from 00839500)
+// DOES: [AI] Puts three places for shooting into order: smaller values first and negative ones after all others.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

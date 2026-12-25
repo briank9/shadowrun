@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: puts an order for a sound bank, made of eight values, into the queue of the bank thread.
 // store order f4 (!p2), f0, f3, f1, f2, f5, f6, f7 (720-permutation sink)
 // FUNCTION: 0x0098b9a0
 // COMPILER: 1310

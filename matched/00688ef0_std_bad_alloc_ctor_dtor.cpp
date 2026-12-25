@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an entry of a sorted tree (0x150 bytes) and fills it; raises an out of memory error when there is no memory.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_heap;

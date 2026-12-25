@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a value to the end of a linked list, under a lock.
 struct CS { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CS*);

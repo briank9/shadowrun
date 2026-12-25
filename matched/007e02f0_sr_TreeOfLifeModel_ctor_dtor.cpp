@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::TreeOfLifeModel::TreeOfLifeModel
+// DOES: [Magic] Creates an object of the class sr::TreeOfLifeModel: runs the constructor of sr::Magic::Model and sets the start values of its 5 fields; used by sr::TreeOfLifeModel::Create.
 namespace sr {
 struct Model {
     virtual void Init();

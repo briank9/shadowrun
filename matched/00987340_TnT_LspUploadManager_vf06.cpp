@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Empties the list of waiting uploads and destroys the orders.
 // Pops and deletes every queued item under the manager's critical section.
 #define _SECURE_SCL 0
 #include <deque>

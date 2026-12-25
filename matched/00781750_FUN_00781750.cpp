@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates a copy of a tree entry, a key with a user identifier, in raw memory; does nothing if the memory is null.
 // FLAGS: /O2 /Gy
 #include <string.h>
 #pragma intrinsic(memcpy)

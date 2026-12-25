@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SimpleObjectDamageUpdate::SimpleObjectDamageUpdate
+// DOES: [Network] Creates an update for the damage of a simple object that has only two marks.
 struct GameObj { char pad_0[0x1c]; unsigned handle; };
 struct Target { char pad_0[0x8c]; unsigned char damageState; };
 struct HandleEntry { Target* obj; unsigned tag; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 0093a470)
+// NAME: sr::EntityRemovedChange::Create
+// DOES: [Network] Creates the notice that an object was removed from the world, with its own number.
 // FUNCTION: 009397f0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

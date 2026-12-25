@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ComponentModel::~ComponentModel
+// DOES: [Objects] Destroys the common part of the settings of a component, with its text and texture.
 extern int heap;
 extern void __stdcall Free(void *, int) throw();
 struct Base {

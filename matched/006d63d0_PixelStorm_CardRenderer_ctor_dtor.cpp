@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::CardRenderer::~CardRenderer
+// DOES: [Particles] Destroys the drawer for particle cards with its curve.
 namespace PixelStorm {
 struct BillboardRenderer {
     virtual void Draw();

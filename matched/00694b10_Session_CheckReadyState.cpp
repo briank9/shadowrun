@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the party may start something new: without a party always, else only as its leader and when nothing is waiting.
 struct Time { Time(); unsigned ticks, pad; };
 extern Time now();
 struct Session {

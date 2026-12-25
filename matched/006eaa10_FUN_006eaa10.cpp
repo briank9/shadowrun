@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Ballistic::Create
+// DOES: [Particles] Creates the physics for thrown particles (0x80 bytes) in the given memory pool.
 extern "C" char FUN_006eaa10_vftable[];
 extern int g_006eaa10_arg;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an entry of 8 bytes down in a heap while a child comes before it.
 // std::_Adjust_heap for an 8-byte element with a function-pointer predicate (VS2005 STL shape)
 struct Pair { int a; int b; };
 typedef bool (*Pred)(const Pair&, const Pair&);

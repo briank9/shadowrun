@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two records of ten marks for tech items differ.
 struct Bits10 {
   unsigned char b[10];
   unsigned Pack() const {

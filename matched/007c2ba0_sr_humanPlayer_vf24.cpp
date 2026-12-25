@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Adds an offset to the camera shake of a human player and switches it on.
 namespace sr {
 struct humanPlayer {
     char reserved[0x6a4];

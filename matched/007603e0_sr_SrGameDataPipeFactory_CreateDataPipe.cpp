@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty pipe for game data.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 struct Base {
     Base();

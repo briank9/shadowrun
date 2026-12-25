@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Destroys the statistics of a player: three lists of 50 hidden numbers and one more.
 // Class_DestroyObfuscatedArrays: implicit-style destructor of a class holding one Obfuscated (0x10 bytes)
 // and three arrays of 50 12-byte Obfuscated values.
 

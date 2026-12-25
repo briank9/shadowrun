@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 88-byte entries in empty memory as copies of one value.
 #include <new>
 namespace Netlib {
 struct Moniker {

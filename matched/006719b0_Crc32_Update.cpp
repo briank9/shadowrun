@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Continues the checksum (CRC32) of a block of bytes and returns it.
 // Crc32_Update (006719b0)
 extern unsigned int g_crcTable[256];
 // FUNCTION: 006719b0 _Crc32_Update

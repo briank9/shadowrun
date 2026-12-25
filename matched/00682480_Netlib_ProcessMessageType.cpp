@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::VoteCastMessage::Serialize
+// DOES: [Network] Reads or writes the vote of a player: the common part, the number at offset 0x18 and the vote at offset 0x10 in 2 bits.
 struct T { int d; };
 struct Stream { int x; int mode; void Read(T* v); void Write(T* v); void Read(T* v, int n); void Write(T* v, int n); };
 inline void Ser(Stream* s, T* v) { if (s->mode == 2) s->Read(v); else s->Write(v); }

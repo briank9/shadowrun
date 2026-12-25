@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sends data to the address of the server and returns how many bytes were sent.
 // sendto() wrapper: builds a sockaddr_in from the stored address/port and sends.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

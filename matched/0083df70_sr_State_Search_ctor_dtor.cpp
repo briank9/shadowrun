@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Search::~State_Search
+// DOES: [AI] Destroys the AI state for searching an opponent, with its running path search.
 struct Base { virtual ~Base(); char pad[0x44]; };
 struct Member { void release(); };
 struct State_Search : Base {

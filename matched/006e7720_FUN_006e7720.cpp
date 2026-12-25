@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Flocking::Create
+// DOES: [Particles] Creates the physics for particles that move as a swarm (0xb0 bytes) in the given memory pool.
 // Factory: Pool_Alloc(0xb0, pool), base ctor with global context, own vptr, three ints cleared (+0x64, +0x68, +0x60).
 void* Pool_Alloc(unsigned size, void* pool);
 extern void* g_ctx6e7720;                              // DAT_019427a8

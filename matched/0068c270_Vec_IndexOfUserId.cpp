@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Inserts a user identifier with a number (88 bytes) into a growable list and returns its new place.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

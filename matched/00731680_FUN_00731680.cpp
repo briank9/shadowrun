@@ -1,4 +1,5 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), index into 32-byte member sets
+// DOES: [Rendering] Destroys the four textures of one picture of a movie.
 struct Member { virtual ~Member(); };
 struct MemberSet { Member* a; Member* b; Member* c; Member* d; int pad_10[4]; };
 struct MemberSetOwner731 {

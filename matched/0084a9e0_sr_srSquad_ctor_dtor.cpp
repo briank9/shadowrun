@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srSquad::srSquad
+// DOES: [AI] Creates an empty squad of bots.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <vector>
 

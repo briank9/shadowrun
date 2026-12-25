@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Inserts n copies of a pair of user identifiers (160 bytes) into a growable list.
 // VS2005 vector<Rec>::_Insert_n from the real <vector> (_SECURE_SCL 0, element 0xa0 with copy ctor and throw() op=, deallocate -> Mem_FreeOrRelease throw()).
 #define _SECURE_SCL 0
 void __stdcall Mem_FreeOrRelease(void* p, void* pool) throw();

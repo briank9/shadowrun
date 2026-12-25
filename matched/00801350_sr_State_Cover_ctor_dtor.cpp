@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Cover::~State_Cover
+// DOES: [AI] Destroys the AI state for taking cover with its two timers.
 namespace gaia {
 struct State {
     char pad[0x3c];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Finds a server of LIVE, stores its address as text and as number and asks it for a session.
 // Net_FormatIpAddress
 struct InAddr {
   union {

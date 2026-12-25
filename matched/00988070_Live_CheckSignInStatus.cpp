@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Checks whether a user is signed in to LIVE and signs them in to the service if not; writes an error text if that fails.
 #include <string.h>
 #pragma intrinsic(memset)
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a line of text with values into the console window of the server.
 #include <stdarg.h>
 extern "C" __declspec(dllimport) int __cdecl _vsnwprintf_s(wchar_t* buffer, size_t sizeOfBuffer, size_t count, const wchar_t* format, va_list argptr);
 extern "C" __declspec(dllimport) int __stdcall WriteConsoleW(void* h, const void* buf, unsigned long n, unsigned long* written, void* reserved);

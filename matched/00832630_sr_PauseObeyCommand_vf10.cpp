@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::PauseObeyCommand::IsDone
+// DOES: [AI] Returns whether the order to wait is done: its time is over; a negative time means that it never ends.
 namespace sr {
 struct Clock {
     char reserved[0x30];

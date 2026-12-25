@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: orders the sound thread to set the environments of a sound object, up to four with their strength.
 // AK::SoundEngine::SetGameObjectEnvironmentsValues
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

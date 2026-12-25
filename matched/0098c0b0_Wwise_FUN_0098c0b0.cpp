@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: takes an entry out of a list and gives it back to the reserve or frees it.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0098c0b0

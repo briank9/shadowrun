@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns a pair of values for a number from the list at offset 0x85c; the last pair for higher numbers.
 struct Pair {
     int a, b;
     ~Pair() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDBitmap::Create
+// DOES: [HUD] Creates a picture for the HUD (0x50 bytes) in the given memory pool.
 struct Sub { Sub() throw(); char d[0x38]; };
 struct Base { Base(void* g) throw(); char pad[0xc]; virtual ~Base() throw(); };
 extern void* g_ref;

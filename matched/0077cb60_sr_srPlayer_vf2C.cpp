@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Separates a player from their character; in some cases the state at offset 0xf9c of the character becomes 4.
 struct P;
 struct W { char pad[0xf9c]; int mode; void Reg(P*); };
 struct P {

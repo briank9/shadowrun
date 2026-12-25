@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sends a block of data in pieces of up to 1024 bytes and stops when the upload is cancelled.
 // FLAGS: /O2 /Gy /EHsc
 extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
 

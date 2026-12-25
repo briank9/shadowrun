@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Tech] Ends the effect of a tech item on this machine: plays the end effect, hides the screen effect and clears its mark.
 struct T { bool Ok(); };
 struct H { int h; T* Get(); };
 struct A {

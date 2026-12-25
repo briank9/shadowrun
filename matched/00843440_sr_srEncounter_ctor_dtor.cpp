@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srEncounter::~srEncounter
+// DOES: [AI] Destroys an encounter of the game with its list.
 namespace gaia {
 struct Encounter {
   virtual ~Encounter();

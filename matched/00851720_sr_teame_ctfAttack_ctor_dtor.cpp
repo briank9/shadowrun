@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::teame_ctfAttack::~teame_ctfAttack
+// DOES: [AI] Destroys the plan of an attacking bot team with its four groups.
 struct List {
   char pad_0[0x10];
   ~List();                                                      // 0x480fc0

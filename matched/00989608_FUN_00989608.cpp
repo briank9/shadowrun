@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: first step of the start: sets the kind of program and prepares the lists of functions for the end.
 // FUNCTION: 0x00989608
 // FLAGS: /O1
 

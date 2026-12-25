@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Adds the color of a light source to a sum.
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 inline Vec4* AddTo(Vec4* o, const Vec4* pa, const Vec4* pb) { o->x = pa->x + pb->x; o->y = pa->y + pb->y; o->z = pa->z + pb->z; o->w = pa->w + pb->w; return o; }
 

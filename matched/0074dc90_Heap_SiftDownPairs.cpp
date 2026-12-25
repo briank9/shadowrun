@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL std::_Adjust_heap, 16-byte element, fn-ptr predicate by value)
+// DOES: [Containers] Moves an entry of two doubles down in a heap while a child comes before it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

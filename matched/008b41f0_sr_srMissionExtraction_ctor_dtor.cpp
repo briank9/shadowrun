@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srMissionExtraction::~srMissionExtraction
+// DOES: [Game modes] Destroys the mission Extraction with its three objects at offsets 0x280 to 0x288.
 namespace sr {
 struct Part {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns the settings of a tech item that a character has, or null.
 struct Nested { int Get(); };
 struct Object { int pad[7]; Nested sub; };
 struct Handle { Object* Resolve(); };

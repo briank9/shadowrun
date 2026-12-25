@@ -1,4 +1,5 @@
 // STATUS: MATCH (body + __finally funclet, 165 bytes; the table used to split the funclet off as 00989825)
+// DOES: [Core] C runtime: registers a function that shall run when the program ends.
 // FLAGS: /O1 /Gy
 // atonexit.c (VS2005 SP1 msvcrt.lib, EXE side): _onexit
 typedef int (__cdecl* _onexit_t)(void);

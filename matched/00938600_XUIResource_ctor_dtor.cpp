@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: XUIResource::XUIResource
+// DOES: [Menus] Creates an empty resource for the menus with its lists.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

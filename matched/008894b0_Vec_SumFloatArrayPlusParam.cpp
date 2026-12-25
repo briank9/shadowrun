@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Adds up all floats of an array and a start value.
 struct FloatVec {
     float* data;
     int count;

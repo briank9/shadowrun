@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::JoystickAxisBinding::JoystickAxisBinding
+// DOES: [Data] Creates an object of the class DirectX::JoystickAxisBinding: runs the constructor of the base class and sets the vtable.
 struct DeviceAxisBinding {
   DeviceAxisBinding(const char* name, int a, int b, float f1, float f2, float f3, int g);
   virtual ~DeviceAxisBinding();

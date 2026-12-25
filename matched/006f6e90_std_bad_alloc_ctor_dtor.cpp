@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Creates the video settings.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

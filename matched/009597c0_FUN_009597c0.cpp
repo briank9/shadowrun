@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether three pairs of floats are equal.
 struct Vec3 {
     float x, y, z;
 };

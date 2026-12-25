@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameJoinResponseMessage::Serialize
+// DOES: [Network] Reads or writes the answer to a request to join a match: the common part, the result in 3 bits and two more values.
 struct T { int d; };
 struct Stream { int x; int mode; void Read(T* v); void Write(T* v); void Read(T* v, int n); void Write(T* v, int n); };
 inline void Ser(Stream* s, T* v) { if (s->mode == 2) s->Read(v); else s->Write(v); }

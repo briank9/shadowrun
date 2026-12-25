@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::CollidablePositionUpdate::~CollidablePositionUpdate
+// DOES: [Network] Destroys an update for the place of a loose object with the data for all 32 players.
 struct PositionUpdate {
     virtual void update();
     ~PositionUpdate();

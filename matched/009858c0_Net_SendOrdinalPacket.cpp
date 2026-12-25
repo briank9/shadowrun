@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Receives data from the server and returns how many bytes have come.
 // recvfrom() wrapper: fills a sockaddr_in from the stored address/port and receives.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

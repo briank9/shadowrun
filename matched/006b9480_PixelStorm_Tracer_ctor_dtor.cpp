@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Tracer::~Tracer
+// DOES: [Particles] Destroys an effect layer for the traces of bullets with its curves.
 struct IObj { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void Release(); };
 namespace PixelStorm {
 struct Layer {

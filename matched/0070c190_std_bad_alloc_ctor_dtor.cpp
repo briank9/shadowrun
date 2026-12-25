@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates the manager of all lights.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

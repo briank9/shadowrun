@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Stores the given values at 8 places from offset 0x68 to 0x84 of the object; used by sr::srEvent::SpawnObjects.
 struct Vec3 {
   float x, y, z;
 };

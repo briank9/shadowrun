@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the order to shoot: sets the allowed angle in the state for shooting, notes the time and lets the upper body shoot.
 struct Obj { char pad[0xa4]; float f; };
 struct B { char pad[0x48]; float f; void G(int zero, Obj* o); };
 struct A { char pad[0x30]; double d; Obj* Find(void* k); };

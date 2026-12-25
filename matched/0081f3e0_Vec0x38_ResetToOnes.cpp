@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the size of a list and fills new entries with 14 floats of 1.
 struct Vec14 { float f[14]; };
 
 struct Vec0x38 {

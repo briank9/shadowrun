@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Keeps a copy of the three quick slots of a player and empties them.
 struct Slot { int a, b, c, d; Slot() {} Slot(int) : a(-1), b(-1), c(-1), d(0) {} void Reset() { a = -1; b = -1; c = -1; d = 0; } };
 struct Slots { Slot s[3]; Slots() {} Slots(int) { Reset(); } void Reset() { for (int i = 0; i < 3; ++i) s[i].Reset(); } };
 

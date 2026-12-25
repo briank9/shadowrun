@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Lets a speed bounce off a plane: takes away the part towards the plane times 1 plus the given factor.
 // FUNCTION: 0x006e9be0
 
 extern float g_f1_006e9be0;

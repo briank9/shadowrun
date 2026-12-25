@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets what is known about the place of a character for one player back to the start and frees the memory.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

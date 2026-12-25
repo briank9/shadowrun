@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: returns whether an address lies in a section of this program that cannot be written.
 typedef unsigned char* PBYTE;
 typedef int BOOL;
 typedef unsigned long DWORD;

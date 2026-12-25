@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Frees the two objects that hold what is known about the place of a loose object for one player.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
 

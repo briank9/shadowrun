@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty record of 128 marks and the times that belong to them.
 // FILLER: J_(this) is this unchanged and makes no code of its own: it only sets the order of the stores.
 // FLAGS: /O2 /Gy
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

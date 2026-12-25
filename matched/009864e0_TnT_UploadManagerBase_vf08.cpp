@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the server for an upload with a GET request that names the build, the machine and the file; returns whether it was sent.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <string>
 

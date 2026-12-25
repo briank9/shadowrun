@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 0093a8b0)
+// NAME: sr::EntityAddedChange::Create
+// DOES: [Network] Creates the notice that an object was added to the world, with its own number.
 // FUNCTION: 00939710
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

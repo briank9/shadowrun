@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Copies 48 bytes from the given record to the object (offset 0x170); used by sr::CameraShot::SetPlace and Camera_Update.
 // Adept::SectorMap::vf16: set the 3x4 float transform at +0x170 (member-wise copy).
 struct Mat3x4 {
   float m[12];

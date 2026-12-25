@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::VisionModel::~VisionModel
+// DOES: [Tech] Destroys the settings of the tech item Enhanced Vision with its textures and effects.
 struct TableRef {
     unsigned h;
     ~TableRef();            // 0x40155f

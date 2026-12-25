@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 std::_Rotate on vector<16-byte E>::iterator)
+// DOES: [Containers] Swaps two neighboring blocks of 16-byte entries in a list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

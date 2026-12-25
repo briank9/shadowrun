@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Returns whether the screen is wide: width divided by height above 1.5.
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 
 // FUNCTION: 006f4ea0

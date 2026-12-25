@@ -1,5 +1,6 @@
 // FUNCTION: 0x0098d240
 // STATUS: MATCH (COMPILER 1310, r=0 before switch(n) with break)
+// DOES: [Audio] Wwise: finds an object by its number in one of five tables, chosen by its kind, and counts one more user.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Sub0098d240 {

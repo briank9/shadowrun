@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Pursuit::Create
+// DOES: [AI] Creates the AI state for following an opponent (0x40 bytes) in the given memory pool.
 // FLAGS: /O2 /Gy /arch:SSE2
 // Factory: Pool_Alloc(0x40, pool), base ctor with global context, own vptr, flags 1 at +0x24/+0x34, float 1000.0 at +0x2c.
 void* Pool_Alloc(unsigned size, void* pool);

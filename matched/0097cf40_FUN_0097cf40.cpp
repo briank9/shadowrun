@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Picks each of four values from one of two vectors by a mask.
 // FUNCTION: 0097cf40
 void FUN_0097cf40(unsigned* dst, unsigned a0, unsigned a1, unsigned a2, unsigned a3,
                   unsigned b0, unsigned b1, unsigned b2, unsigned b3,

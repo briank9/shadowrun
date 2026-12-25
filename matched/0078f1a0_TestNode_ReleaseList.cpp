@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Gives up a range of counted references and destroys the objects that nobody uses any more.
 struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };

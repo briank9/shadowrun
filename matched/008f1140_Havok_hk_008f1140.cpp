@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Copies 94 bytes from the given record to the object and returns the object; used by TargetFinder::FindBest.
 // FLAGS: /O2 /Gy /EHsc
 struct Data {
     int i0, i1;

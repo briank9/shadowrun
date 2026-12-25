@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates two arrays with n floats each, all with the given value, and starts at place 0.
 struct Array {
     int* data;
     int size;

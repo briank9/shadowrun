@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ParticleSystem::Create
+// DOES: [Particles] Creates a particle system (0x58 bytes) in the given memory pool.
 namespace Adept {
 struct Allocator;
 extern int g_dtype2;

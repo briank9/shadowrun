@@ -1,4 +1,5 @@
 // STATUS: MATCH (flipped compare: o->v < 0 in the first test)
+// DOES: [AI] Order of two places by the value at offset 4: smaller values first and negative ones after all others.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct RangeF {
   int pad;

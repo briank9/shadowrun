@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds several copies of a 68-byte entry to a list at a given place, and gets more memory when needed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // VS2005 real STL vector<E>::_Insert_n, E 0x44 bytes (sister of 00915d20 resize)
 #define _SECURE_SCL 0

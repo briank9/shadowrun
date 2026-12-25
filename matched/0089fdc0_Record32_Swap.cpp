@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Bots] Exchanges two entries of 32 bytes in the wishes of a bot.
 struct C {
   __int64 d;
   C(const C& o) : d(o.d) {}

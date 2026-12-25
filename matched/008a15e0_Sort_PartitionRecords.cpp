@@ -1,4 +1,5 @@
 // STATUS: MATCH (real VS2005 std::_Unguarded_partition on vector<Rec32>, 32-byte element with user-copied __int64 sub-struct; sister of 008a1180)
+// DOES: [Containers] Splits a range of 32-byte entries into entries before, equal to and after a middle one, as a step of sorting.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

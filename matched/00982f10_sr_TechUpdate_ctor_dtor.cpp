@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::TechUpdate::TechUpdate
+// DOES: [Network] Creates an update for tech items with empty marks for all 32 players.
 #include <string.h>
 struct Base {
     virtual void Invoke();

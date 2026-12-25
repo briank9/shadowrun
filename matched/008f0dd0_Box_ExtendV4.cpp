@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Makes a box larger, if needed, so that it holds a given point.
 struct V4 { float x, y, z, w; };
 struct Box {
     V4 mn, mx;

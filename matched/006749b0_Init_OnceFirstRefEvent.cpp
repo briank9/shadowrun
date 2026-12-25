@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Starts the basic parts of the engine at the first call: encryption, thread memory, log and memory pools; counts its users.
 extern unsigned g_count;
 extern void* g_event;
 extern void initA();

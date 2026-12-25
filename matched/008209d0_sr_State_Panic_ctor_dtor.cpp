@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Panic::~State_Panic
+// DOES: [AI] Destroys the AI state for panic with its timer.
 // FUNCTION: 0x008209d0
 // FLAGS: /O2 /Gy /EHsc
 struct Base820 {

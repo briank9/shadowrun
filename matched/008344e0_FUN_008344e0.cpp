@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::EffectObeyCommand::Create
+// DOES: [AI] Creates the order to show an effect (0x20 bytes) in the given memory pool.
 inline void* operator new(unsigned, void* p) { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_arg;

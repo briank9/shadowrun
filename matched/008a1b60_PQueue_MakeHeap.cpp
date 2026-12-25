@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Turns a range of 32-byte entries into a heap.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0% byte-identical, 76 bytes)
+// DOES: [App] Asks Windows for the data of a window; logs the error and returns false if that fails.
 // FUNCTION: 0x006732c0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) void __stdcall Unlisted_ImpA(int h, int v);

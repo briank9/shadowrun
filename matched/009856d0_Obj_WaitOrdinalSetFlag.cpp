@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Waits until the network address of this machine is known (function 73 of xlive.dll) and marks that as done.
 struct Obj {
   char pad_0[0xb1];
   bool fB1;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Collects which tech items of a character are switched on and packs that if something has changed since the last time.
 #include <string.h>
 #pragma intrinsic(memset, memcpy)
 struct Item { char pad_0[0x2c]; char b; };

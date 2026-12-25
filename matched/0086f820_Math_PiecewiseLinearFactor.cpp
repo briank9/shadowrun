@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns the strength of a wave at a given time: rises to 1 up to offset 0xc8, stays until 0xcc and falls to 0 at 0xd0.
 struct Ramp { char pad[0xc8]; float a; float b; float c; };
 // FUNCTION: 0086f820
 float __stdcall Math_PiecewiseLinearFactor(Ramp* p, float t) {

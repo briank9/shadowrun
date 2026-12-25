@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns a user of the party by its number, under the network lock; null if there is none.
 void enterNetworkLock();
 void leaveNetworkLock();
 struct Guard {

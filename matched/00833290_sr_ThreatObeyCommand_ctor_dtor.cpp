@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ThreatObeyCommand::ThreatObeyCommand
+// DOES: [AI] Creates the order to choose an opponent, with an empty script value.
 namespace sr {
 struct Base {
     int data[2];

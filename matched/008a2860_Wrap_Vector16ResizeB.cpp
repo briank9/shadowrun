@@ -1,5 +1,6 @@
 // FUNCTION: 0x008a2860
 // STATUS: MATCH (100.0%)
+// DOES: [Containers] Changes the length of an array of 16-byte records and fills new ones with zeros.
 struct Vec16 {
     float a;
     int b;

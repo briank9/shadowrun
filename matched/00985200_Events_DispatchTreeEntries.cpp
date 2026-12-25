@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates in advance as many objects of each kind as the list of a mission asks for.
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006e8640
+// NAME: PixelStorm::Offset::~Offset
+// DOES: [Particles] Destroys the physics that moves particles away from their start, with its curves.
 namespace PixelStorm {
 struct Base {
   char pad[0x5c];

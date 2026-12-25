@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Changes from the menus to the match: puts command 0x27 into the queue and closes the menu and loading scenes; if the game type has the mark at 0xb5 only when forced.
 struct Cfg { char pad[0xb5]; char flag; };
 extern Cfg* g_cfg;
 struct L { void A(); void B(); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Reads a 32-bit number from the registry; returns the given standard value if it is not there.
 typedef unsigned long DWORD;
 __declspec(dllimport) long __stdcall RegQueryValueExA(void*, const wchar_t*, DWORD*, DWORD*, unsigned char*, DWORD*);
 struct Registry {

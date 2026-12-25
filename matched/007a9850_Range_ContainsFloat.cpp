@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns whether a number lies between two limits, whichever of the two is larger.
 struct Range {
     float first, last;
     bool Contains(const float&) const;

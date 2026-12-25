@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the object that an update for the effects of magic is about, or null if it no longer exists.
 struct Obj {
   int dummy;
 };

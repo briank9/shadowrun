@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the first value of a part of the split screen, chosen by the number of parts and the player.
 struct Record { char pad[0x40]; float value; char rest[12]; };
 struct Table {
     int data[4];

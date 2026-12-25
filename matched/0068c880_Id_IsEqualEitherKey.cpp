@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two sessions are the same: compares their number and their key.
 int Compare(const void*, const void*, unsigned);
 template<unsigned N>
 struct Key {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Creates a hidden float with a place in the protected memory.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Mgr {
     void __thiscall reg(int* a, int* b);

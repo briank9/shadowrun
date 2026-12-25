@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Characters] Copies a record of a place with its direction and its four marks.
 // FLAGS: /O2 /Gy
 struct Record {
   float values[6];

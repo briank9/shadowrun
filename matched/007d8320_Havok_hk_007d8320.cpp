@@ -1,6 +1,7 @@
 // FUNCTION: 0x007d8320
 // NAME: Havok::hk_007d8320
 // STATUS: MATCH
+// DOES: [Tech] Returns the float at offset 0xbc of the settings of the smartlink (tech number 16) of a character.
 // FLAGS: /O2 /Gy
 struct Inner { char pad[0xbc]; float val; };
 struct HandleWrap { Inner* lookup(); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Copies 44 bytes from the given record to the object and returns the object.
 // FLAGS: /O2 /Gy
 struct Rec44 {
   float f[7];

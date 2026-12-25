@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the whole state of a machine in a match as a list of changes, for a machine that joins later.
 struct Stream { void Write(const int &); };
 struct Base { void vf03(Stream *); char pad[0x98]; };
 struct Context { char data[0xb28 - 0x98]; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a record with three numbers, a copy of a block of 24 bytes and a mark; the second mark starts as zero.
 struct Pair8 { int lo; int hi; };
 struct Blob { Pair8 p[3]; };
 struct Rec {

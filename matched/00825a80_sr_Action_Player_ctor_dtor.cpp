@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Player::~Action_Player
+// DOES: [Scripts] Destroys the script action for players with its script value.
 namespace gaia {
 struct Action {
     virtual ~Action();

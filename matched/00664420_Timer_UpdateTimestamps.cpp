@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Moves a clock on by the time since the last call, times its speed, while the clock is running.
 struct Timestamp { int milliseconds, extra; };
 void Now(Timestamp*);
 struct Timer {

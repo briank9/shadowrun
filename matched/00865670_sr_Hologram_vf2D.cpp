@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Tech] Switches the hologram on or off for a character of another machine: starts or ends its effect only when the state changes.
 namespace sr {
 struct Reflexes {
   char pad_0[0x2c];

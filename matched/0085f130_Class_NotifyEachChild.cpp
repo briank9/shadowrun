@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Passes a value on to all entries of a list, each time with two functions.
 
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2();

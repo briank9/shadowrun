@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TnT::UploadManagerBase::UploadManagerBase
+// DOES: [Network] Creates the common part of an upload manager: empty queue, no thread and a limit of 16000 bits per second.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <string>
 

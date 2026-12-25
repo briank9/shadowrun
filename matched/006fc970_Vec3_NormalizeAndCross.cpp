@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Creates the rotation that turns the direction of one vector into the direction of another one.
 #include <math.h>
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::GeckoModel::Create
+// DOES: [Magic] Creates the settings of the minion Gecko (0xd8 bytes) in the given memory pool.
 #pragma warning(disable: 4291)
 void* Mem_Alloc_46dc70(unsigned size, int tag);       // 0x0046dc70
 extern int g_1957ca4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Magic::~Action_Magic
+// DOES: [Scripts] Destroys the script action for magic with its script value.
 namespace gaia {
 struct Action {
     virtual ~Action();

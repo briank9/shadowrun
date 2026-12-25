@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: creates the store of the sound objects with empty tables.
 // Wwise::Obj_InitDefaults0x4C
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

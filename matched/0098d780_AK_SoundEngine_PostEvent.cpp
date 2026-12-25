@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: plays a sound event by its name; reports unknown names to the monitor.
 // FUNCTION: 0x0098d780
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Tech] Returns whether a character has the tech item number 10, the value at offset 0x8d4 is not above zero and their health is not too low.
 // FUNCTION: 007d9080
 struct Sub8b0 { void Fill(int* a, int* b); };
 bool __stdcall Probe8dc7e0(int a);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::LightingEnv::LightingEnv
+// DOES: [Core] Creates an object of the class sr::LightingEnv: runs the constructor of the base class and sets the start values of its 27 fields.
 namespace sr {
 struct LightingBase { LightingBase(int a); virtual ~LightingBase(); int f4; int f8; };
 struct Arr { void* p; int n; Arr() : p(0), n(0) {} };

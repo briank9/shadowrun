@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the money of a player from the network.
 struct Obj {
   char pad_0[0x480];
   int f;

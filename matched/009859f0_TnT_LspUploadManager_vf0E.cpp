@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the next upload may start: nothing else is running, or 5 minutes have passed since an error.
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 namespace TnT {
 struct LspUploadManager {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Stores 1 divided by each of nine floats, with the three values of each row in another order.
 struct Mat3 {
     float m[9];
     void SetInv(float a, float b, float c, float d, float e, float f, float g, float h, float i);

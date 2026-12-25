@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Finds the entry of a list that belongs to a given pair of numbers, as either of its two pairs; returns null if there is none.
 struct Pair {
   char pad[0x10];
   int a0; int b0;

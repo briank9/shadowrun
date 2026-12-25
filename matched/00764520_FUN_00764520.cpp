@@ -1,4 +1,5 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), 5 ints and 2 doubles
+// DOES: [HUD] Adds a marker with a fixed place to the HUD, with two given time values.
 // FLAGS: /O2 /Gy /EHsc /MD
 extern const double g_double_00f11ba8;                                 // -1.0
 struct HelperCaller764 {

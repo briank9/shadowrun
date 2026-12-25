@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL vector<E 0x150>::_Insert_n)
+// DOES: [Containers] Inserts n copies of the data of a player (0x150 bytes) into a growable list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

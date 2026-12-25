@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: finds the section of a program file that contains a given address.
 typedef unsigned char* PBYTE;
 typedef unsigned long DWORD_PTR;
 struct SEC {

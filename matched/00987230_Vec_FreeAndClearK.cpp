@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL instantiation, dq4; scored symbol on the FUNCTION line)
+// DOES: [Containers] Removes all entries of a queue and frees its memory.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>

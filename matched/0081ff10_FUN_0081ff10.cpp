@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the point that means no place: the largest float in all three axes.
 struct V3 {
     float x, y, z;
     V3() {}

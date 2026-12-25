@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a wide text from a message: first the length, then the letters.
 struct Obj {
     int first;
     void Ctor(int x);

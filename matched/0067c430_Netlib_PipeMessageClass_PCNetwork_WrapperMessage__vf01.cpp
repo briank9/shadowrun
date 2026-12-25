@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a message of the network library and reads it from the received data.
 struct WrapperMessage {
     __declspec(dllimport) static void* operator new(unsigned);
     __declspec(dllimport) static void operator delete(void*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Threat::~Action_Threat
+// DOES: [Scripts] Destroys the script action for opponents of the AI with its script value.
 // FLAGS: /O2 /Gy /EHsc
 struct Sub {
     ~Sub();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Fills a record with the data of a player for the network, a reference to an object and two marks.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Hd { int lo; int hi; Hd() : hi(0x80000000) {} void Set(int l, int h) { lo = l; hi = h; } };
 struct IdData { char b4; char pad5[0x43]; Hd h; void Clear() { b4 = 0; } };

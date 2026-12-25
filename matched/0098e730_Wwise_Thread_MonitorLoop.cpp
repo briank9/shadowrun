@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10 /O2 /Gy + volatile int f68)
+// DOES: [Audio] Wwise: thread of the monitor: waits for new messages and hands them on until it is told to stop.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForMultipleObjects(unsigned long, void* const*, int, unsigned long);

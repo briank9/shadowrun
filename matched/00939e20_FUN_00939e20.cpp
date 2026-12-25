@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 0093a470)
+// NAME: sr::BipedInventoryChange::Create
+// DOES: [Network] Creates the notice that the things a character carries have changed, with its own number.
 // FUNCTION: 00939e20
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

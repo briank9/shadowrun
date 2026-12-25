@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Inserts n copies of a user identifier with a number (88 bytes) into a growable list.
 // std::vector<Entry>::_Insert_n (real VS2005 <vector>, _SECURE_SCL 0), Entry = {Netlib::UserIdentifier, int} (0x58)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0

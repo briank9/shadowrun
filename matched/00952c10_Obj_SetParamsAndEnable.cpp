@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Stores the given values at offsets 0x21c and 0x228 of the object, sets the byte at offset 0x232 of the object to 1 and stores the given values at offsets 0x220, 0x224 and 0x22c of the object.
 struct Obj {
   char pad_0[0x21c];
   int a; int b; int c; float d; float e;

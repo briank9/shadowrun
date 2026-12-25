@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: hands the waiting monitor messages to all listeners that want their kind, at most 255 at a time.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0098e630

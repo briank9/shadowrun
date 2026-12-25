@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the damage of an object: whether it is broken, its health and further marks.
 struct Stream {
     int x; int mode;
     void Read(char* v);            // 0x65cca0

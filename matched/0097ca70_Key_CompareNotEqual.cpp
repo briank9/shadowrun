@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two records of the visible state of a character differ.
 // Key_CompareNotEqual: member-wise inequality of a 0x1c-byte key (returns 0 if all fields equal).
 struct Key {
     int i0;        // +0x0

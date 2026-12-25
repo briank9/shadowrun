@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Turns two bytes of a packed color into numbers from 0 to 1.
 struct Color {
   float r, g, b, a;
   Color() {}

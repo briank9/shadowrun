@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ClusterRenderer::~ClusterRenderer
+// DOES: [Particles] Destroys the drawer that shows a cluster of effects.
 namespace PixelStorm {
 struct Renderer {
     virtual void Execute();

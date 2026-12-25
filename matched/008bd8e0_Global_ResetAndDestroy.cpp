@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Clears the global pointer to the only object of its kind and gives up its two references.
 struct Ref {
     void* value;
     ~Ref();

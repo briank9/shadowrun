@@ -1,4 +1,5 @@
 // STATUS: MATCH (if (!flag) value = 0;)
+// DOES: [Player] Stores the limit for the send rate in the settings of a player and applies them, if something has changed.
 struct Node {
     char* FindChild(int id);
     void Dirty(int id);

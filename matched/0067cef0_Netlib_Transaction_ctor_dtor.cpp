@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyStateTransaction::~PartyStateTransaction
+// DOES: [Network] Destroys a change of the party data.
 namespace Netlib {
 struct Transaction {
   char pad[0xd4];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns whether a kind of spoken line has anything for a group of listeners: a pair of numbers or one of the two marks.
 struct Pair {
     int a, b;
     bool operator!=(const Pair& other) const {

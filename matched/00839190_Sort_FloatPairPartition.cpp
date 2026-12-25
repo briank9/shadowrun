@@ -1,4 +1,5 @@
 // STATUS: MATCH (real VS2005 std::_Unguarded_partition on vector<E> iterators, E::operator<)
+// DOES: [AI] Splits a range of places for shooting into better, equal and worse ones, as a step of sorting.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

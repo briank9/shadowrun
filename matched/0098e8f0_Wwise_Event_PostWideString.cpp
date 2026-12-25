@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10 + dllimport wcslen/SetEvent + unsigned short len)
+// DOES: [Audio] Wwise: sends a message of kind 8 with three values and a text to the monitor.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0098e8f0

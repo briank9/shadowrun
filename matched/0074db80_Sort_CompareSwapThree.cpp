@@ -1,4 +1,5 @@
 // STATUS: MATCH (real VS2005 std::_Med3, fn-pointer predicate, memberwise std::swap<E> specialization)
+// DOES: [Containers] Puts three entries of two doubles into order.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

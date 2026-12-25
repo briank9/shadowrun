@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 48-byte entries in empty memory as copies of one value; used by Array48_AppendCopies and Array48_PushBack.
 #include <new>
 
 struct Vector {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Divides a vector of four values by a number and stores the result.
 struct V4 {
     float x, y, z, w;
     V4& SetScaledInv(const V4* a, float s);

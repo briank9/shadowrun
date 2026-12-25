@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the money of a player and packs it if something has changed since the last time.
 #include <string.h>
 #pragma intrinsic(memset)
 #pragma pack(push, 4)

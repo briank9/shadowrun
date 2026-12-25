@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ObjectDamageUpdate::ObjectDamageUpdate
+// DOES: [Network] Creates an update for the damage of an object, with empty marks for all 32 players.
 struct Target;
 struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

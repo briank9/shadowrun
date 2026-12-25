@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Returns 1 for values up to 25 and then falls evenly to 0 at 100.
 struct Falloff {
     float compute(double value);
 };

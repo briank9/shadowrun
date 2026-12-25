@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Connects a socket to the address of the server and closes it if that fails.
 extern int __stdcall Ordinal12(int, void *, int);
 extern int __stdcall Ordinal27();
 struct Address {

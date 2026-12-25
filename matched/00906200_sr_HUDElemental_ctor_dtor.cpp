@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDElemental::HUDElemental
+// DOES: [HUD] Creates a drawn part of the HUD with an empty list at offset 0xd4.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

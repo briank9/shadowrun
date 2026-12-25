@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 004b88f0
+// DOES: [Files] Opens a file of the game, reads it into the given object and closes it.
 struct Stream {
     int data[14];
     Stream(const char*, int, int);

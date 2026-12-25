@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Returns whether the screen has a shape of about 16 to 10.
 #include <math.h>
 
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Fills six floats with the given values.
 struct F6 {
   float a0, a1, a2, a3, a4, a5;
   F6& Set(float x0, float x1, float x2, float x3, float x4, float x5);

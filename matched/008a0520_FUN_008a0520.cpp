@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Puts three entries of 32 bytes into order by their first value, the highest one first.
 void SwapF(float* p, float* q);
 
 // FUNCTION: 008a0520

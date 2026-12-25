@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a record of 12 values with a counted text at its end.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct Record {
     unsigned a, b, c, d, e, f, g, h, i, j, k, l;

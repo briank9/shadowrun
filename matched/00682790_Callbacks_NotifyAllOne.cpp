@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the six objects that describe the messages of the game.
 struct Callback { virtual void Notify(int) = 0; };
 extern Callback* g_callbacks[6];
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL vector<E>::resize, E 0x44 bytes)
+// DOES: [Containers] Changes the size of a list with entries of 68 bytes.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

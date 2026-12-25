@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: picks a chance value at the start of the program that protects the stack.
 // FLAGS: /O1 /Oy- /Gy /GS-
 // VS2005 CRT gs_support.c
 typedef unsigned long DWORD;

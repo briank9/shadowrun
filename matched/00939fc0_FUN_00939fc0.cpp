@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0% byte-identical)
+// NAME: sr::WorldResetChange::Create
+// DOES: [Network] Creates the notice that the world starts again, with its own number.
 // FUNCTION: 00939fc0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

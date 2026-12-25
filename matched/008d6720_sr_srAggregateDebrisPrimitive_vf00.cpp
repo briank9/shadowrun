@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Deleting destructor of the drawable shape for debris: frees its list and the object itself if asked.
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: deleting destructor of the monitor: stops it, deletes its four locks and frees the object if asked.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 

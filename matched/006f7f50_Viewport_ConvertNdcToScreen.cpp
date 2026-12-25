@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Turns a point from -1 to 1 into a place on the screen in picture points.
 struct Vec2 {
   float x, y;
 };

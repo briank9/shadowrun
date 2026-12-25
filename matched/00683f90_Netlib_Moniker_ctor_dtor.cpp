@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a copy of the identifier of a player with six more numbers.
 namespace Netlib {
 struct __declspec(align(8)) IdPair {
   unsigned lo, hi;

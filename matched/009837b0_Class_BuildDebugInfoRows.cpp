@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the effects of all nine kinds of magic of a character; when reading it also carries them out.
 #include <intrin.h>
 typedef unsigned char Byte;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

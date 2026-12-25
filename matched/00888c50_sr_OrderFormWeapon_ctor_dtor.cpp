@@ -1,4 +1,6 @@
 // STATUS: MATCH (default flags)
+// NAME: sr::OrderFormWeapon::OrderFormWeapon
+// DOES: [Weapons] Creates an object of the class sr::OrderFormWeapon: runs the constructor of the base class and sets the start value at offset 0x60.
 // FUNCTION: 00888c50
 extern "C" void* vt_weapon;
 struct OrderForm {

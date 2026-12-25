@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the store of the versions of the world state with its list.
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();
 struct Storage {

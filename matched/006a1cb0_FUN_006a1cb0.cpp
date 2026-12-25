@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Looks up seven slots, numbers 0x400 to 0x406, of a manager object every five seconds.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 // FILLER: the use of buf[0] is a no-code knob that keeps an otherwise unused 400-byte local on the stack; the original use of it is unknown
 extern bool g_flagA;

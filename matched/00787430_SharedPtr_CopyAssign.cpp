@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Assigns one counted text to another and gives up the old one.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern void* g_heap;

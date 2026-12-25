@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::CollidablePositionUpdate::CollidablePositionUpdate
+// DOES: [Network] Creates an update for the place of a loose object with empty data for all 32 players.
 namespace Netlib {
 struct DyconetConnectionIdentifier {
   DyconetConnectionIdentifier(int type, int a, int b, int c, int d);

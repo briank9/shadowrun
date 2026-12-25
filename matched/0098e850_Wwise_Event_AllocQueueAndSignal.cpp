@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10; + MsgReserve ctor body defined in the TU so res does not escape and the sz load is hoisted over the last store)
+// DOES: [Audio] Wwise: sends a message of kind 1 about a sound event with its data to the monitor.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" {

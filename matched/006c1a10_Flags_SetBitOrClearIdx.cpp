@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Clears or sets the mark of one of eight views, or of all of them for the numbers -1 and -2.
 struct Flags {
     char pad_0[0xd4];
     unsigned char flags;

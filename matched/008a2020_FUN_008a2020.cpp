@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves the top of a heap of 32-byte entries to its last place and orders the rest again, if there is more than one entry.
 // FILLER: Tn(x) = x ? x : x is a no-code knob: it keeps the last two element addresses apart from the element that is copied.
 // FLAGS: /O2 /Gy /EHsc
 template<class X> __forceinline X Tn(X x) { return x ? x : x; }

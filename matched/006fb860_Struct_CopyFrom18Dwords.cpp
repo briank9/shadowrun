@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Copies 72 bytes from the given record to the object; used by Array72_Resize and Array72_Read.
 struct Record {
     int a[8], b[8], c, d;
     void CopyFrom(const Record&);

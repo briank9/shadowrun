@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Deleting destructor of a shape for debris: frees its two lists and the object itself if asked.
 namespace sr {
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();

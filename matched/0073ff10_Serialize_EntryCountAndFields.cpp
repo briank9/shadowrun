@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes a list of players: first the count, then the number and name of each.
 struct String { int data[2]; };
 struct Entry {
     unsigned __int64 id;

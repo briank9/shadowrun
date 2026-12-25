@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Notes a wish to shake the controller; for each of the four values the strongest one of the frame counts.
 #include <math.h>
 #pragma intrinsic(fabs)
 

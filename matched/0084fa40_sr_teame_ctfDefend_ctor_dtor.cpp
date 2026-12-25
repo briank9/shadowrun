@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::teame_ctfDefend::~teame_ctfDefend
+// DOES: [AI] Destroys the plan of a defending bot team with its two groups.
 namespace sr {
 struct TeamCommand {
     virtual ~TeamCommand();

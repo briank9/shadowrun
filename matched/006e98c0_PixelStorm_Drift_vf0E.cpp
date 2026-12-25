@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Moves a particle by its speed times the time step.
 // Drift::vf0E: base vf0E (thiscall, this forwarded), then out += vel * dt computed in double on local Vec3 copies.
 struct V3 { float x,y,z; V3(){} V3(float a,float b,float c):x(a),y(b),z(c){} V3(const V3& o):x(o.x),y(o.y),z(o.z){}
   V3& operator=(const V3& o){ x=o.x; y=o.y; z=o.z; return *this; } void Set(float a,float b,float c){ x=a; y=b; z=c; } };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Connects to a controller that is already open; returns whether that worked, and closes it for good on most errors.
 struct IDev { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6();
               virtual long __stdcall Acquire(); };
 struct DXController {

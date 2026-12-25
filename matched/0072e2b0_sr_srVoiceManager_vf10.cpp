@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns a set of marks for all switched on voice channels that belong to a player on this machine.
 struct Registry { void* find(const unsigned&); };
 extern Registry* g_registry;
 struct Channel {

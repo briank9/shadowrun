@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: destroys an object and gives up its reference to the sound object at offset 0x34.
 // FUNCTION: 0x0098fc70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Stores the given values at 7 places from offset 0xd8 to 0xe8 of the object and sets the values at offsets 0xec and 0xf0 of the object to zero; used by sr::Action_HUD::Execute.
 struct Object {
     char reserved[0xd0];
     int first, second;

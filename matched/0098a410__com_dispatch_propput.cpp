@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] COM help: sets a property of an object by its number and raises an error if that fails.
 // FLAGS: /O2 /Gy /GS-
 #include <stdarg.h>
 struct IDispatch;

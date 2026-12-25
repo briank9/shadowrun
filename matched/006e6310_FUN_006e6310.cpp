@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 007ac260
+// DOES: [Math] Copies a vector and gives the copy the length 1.
 // FUNCTION: 006e6310
 #include <math.h>
 #pragma intrinsic(sqrt)

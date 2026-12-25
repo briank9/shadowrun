@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Thread for uploads: deletes log files that are older than 7 days and then carries out the waiting orders one after the other.
 #include <windows.h>
 
 extern void* g_heap;

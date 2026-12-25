@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the sum of twelve counters from the statistics of a player (from offset 0x4a0).
 namespace sr {
 struct Stats {
     char pad_0[0x4a0];

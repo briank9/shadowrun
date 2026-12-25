@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the server what was in the three quick slots of a player before they were emptied.
 struct Player;
 struct Receiver {
     void Submit(Player *, int, int, int, int);

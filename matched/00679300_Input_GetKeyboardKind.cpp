@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Returns which kind of Japanese keyboard is connected (0 to 3), or 99 for all other keyboards.
 extern "C" __declspec(dllimport) int __stdcall GetKeyboardType(int);
 extern int Sys_IsNT();
 

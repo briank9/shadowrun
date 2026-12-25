@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::StickMoveTemplate::Create
+// DOES: [Effects] Creates the template that moves the view stick (0x50 bytes) in the given memory pool.
 inline void* operator new(unsigned, void* p) { return p; }
 void* __cdecl Alloc(unsigned sz, int tag);
 extern int g_arg;

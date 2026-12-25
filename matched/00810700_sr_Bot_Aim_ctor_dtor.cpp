@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Aim::~Bot_Aim
+// DOES: [Bots] Destroys the bot state for aiming, with its running path search.
 struct Reference { void Release(); };
 struct Subsystem { ~Subsystem(); };
 struct State {

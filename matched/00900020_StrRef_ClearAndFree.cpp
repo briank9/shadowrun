@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Destroys an entry for a text: gives up its text and frees its memory.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

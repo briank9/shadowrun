@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes one mark for each tech item of a character, depending on the kind of the message.
 struct Stream {
     int pad, mode;
     void ReadBool(bool&);

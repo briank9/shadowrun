@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the place and the turn of a loose object, rounds them for sending and packs them.
 static const float g_posMin = -1200.0f, g_posMax = 1200.0f;  // -1200, +1200
 int Quantize(float v, float lo, float hi, int bits, int rounded); // 0x4888e0
 float Lerp_ByBitFraction(int v, float lo, float hi, int bits, int rounded); // 0x488470

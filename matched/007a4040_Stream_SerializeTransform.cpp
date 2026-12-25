@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes two groups of eight floats and two more floats to a stream.
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

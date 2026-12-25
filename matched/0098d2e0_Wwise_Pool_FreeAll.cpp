@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: empties a list and frees its reserve.
 // FUNCTION: 0x0098d2e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Turns a point by an angle and multiplies it with the size of a ring on the HUD.
 #include <math.h>
 
 struct Transform {

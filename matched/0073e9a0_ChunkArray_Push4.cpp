@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a 4-byte value to the end of a list that keeps its values in blocks of four.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <deque>

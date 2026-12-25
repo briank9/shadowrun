@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the sum of a counter over all entries of the player list.
 struct Node { char pad[0x45c]; int count; };
 struct Cache {};
 struct Iterator {

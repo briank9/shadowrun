@@ -1,6 +1,7 @@
 // FUNCTION: 0x007891a0
 // NAME: FUN_007891a0
 // STATUS: MATCH
+// DOES: [Math] Multiplies two vectors of two values, value by value.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Vec2 { float x, y; };
 struct Holder {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Physics::~Physics
+// DOES: [Particles] Destroys the common part of particle physics with its three curves.
 struct Subsystem {
   virtual void v0();
   virtual void v1();

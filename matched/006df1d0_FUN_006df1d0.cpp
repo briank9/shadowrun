@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0% byte-identical, 67 bytes)
+// NAME: PixelStorm::Explosion::Create
+// DOES: [Particles] Creates an emitter for explosions (0x58 bytes) in the given memory pool.
 // FUNCTION: 0x006df1d0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 inline void* operator new(unsigned, void* p) { return p; }

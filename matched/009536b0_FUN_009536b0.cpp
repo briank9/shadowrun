@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 008a5a40
+// DOES: [Containers] Prepares an empty list for n entries of 20 bytes; returns false when n is zero and raises an error when n is too large.
 // FUNCTION: 009536b0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 void* __cdecl Mem_AllocBytes_953080(unsigned n, const void* hint);

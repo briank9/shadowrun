@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns whether the value that virtual function 119 gives for a hit is at least the health of the object; false without the mark at offset 0x8f of the hit.
 namespace sr {
 struct Context {
     char pad[0x8f];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: turns the name of a game value for sounds into its number; reports an error and returns -1 for unknown names.
 // AK::SoundEngine::RTPCNameToID
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

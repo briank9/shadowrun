@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: stops the monitor: ends its thread, waits up to 10 seconds and frees its memory.
 // FUNCTION: 0x0098f6f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

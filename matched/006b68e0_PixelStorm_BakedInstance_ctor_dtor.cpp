@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::BakedInstance::~BakedInstance
+// DOES: [Particles] Destroys a running effect layer with a fixed shape.
 namespace PixelStorm {
 struct LayerInstance {
     virtual void Execute();

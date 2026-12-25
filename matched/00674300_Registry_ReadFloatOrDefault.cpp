@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Reads a float from the registry; returns the given standard value if it is not there.
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) long __stdcall RegQueryValueExA(
     void*, const char*, DWORD*, DWORD*, unsigned char*, DWORD*);

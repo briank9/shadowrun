@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDHologram::HUDHologram
+// DOES: [HUD] Creates the HUD part for holograms with two empty lists.
 #include <vector>
 
 struct BaseHUD {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL instantiation, pvn0; scored symbol on the FUNCTION line)
+// DOES: [Containers] Adds several copies of a 4-byte value to a list at a given place, and gets more memory when needed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

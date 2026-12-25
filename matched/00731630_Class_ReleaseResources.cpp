@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives the vertex format and the shader of the movie player back to the rasterizer.
 struct Svc { void** vt; };
 extern Svc* g_svc;
 struct C {

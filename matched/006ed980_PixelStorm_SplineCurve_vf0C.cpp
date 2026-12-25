@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Multiplies all four numbers of a curve with a factor and adds an offset to the first one.
 namespace PixelStorm {
 struct SplineCurve {
     char pad[8];

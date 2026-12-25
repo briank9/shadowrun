@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Turns the name of a kind of projectile, such as fragmentationGrenade, into its number (0 to 6); returns false for unknown names.
 // Grenade_ParseItemType: maps grenade / projectile type names to ids.
 struct WStr;
 char __cdecl Ustr_Compare(const WStr* s, const wchar_t* lit);

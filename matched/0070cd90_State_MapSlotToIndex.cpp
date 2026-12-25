@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Returns the number (1 to 6) of the current state of the program, or 0 if it is none of them.
 struct Slot { char data[0x40]; };
 extern Slot g_slots[6];
 struct Index {

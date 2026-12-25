@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0% byte-identical)
+// NAME: sr::BipedResurrectionChange::Create
+// DOES: [Network] Creates the notice that a character came back to life, with its own number.
 // FUNCTION: 0093a8b0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

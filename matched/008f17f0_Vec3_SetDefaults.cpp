@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates an empty camera record: place and target at zero and an angle of view of 60 degrees.
 struct Vec3 {
   float x, y, z;
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

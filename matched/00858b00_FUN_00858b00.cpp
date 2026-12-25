@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Picks a plan for an attacking team that has the artifact: the nearest one, or one by chance.
 // FUNCTION: 00858b00
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Vec3 { float x, y, z; Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };

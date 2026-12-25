@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether a record about a player has the same five values as the given ones.
 struct Hnd { int pad; int Resolve(); };
 struct Big { int d[18]; };
 struct Obj {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 48-byte entries, first to last, to another place and returns the end of the copy.
 // FLAGS: /O2 /Gy
 // ported from the copy-loop sisters (008a5c20 / 0079df20): forward copy, memberwise operator=, returns _Dest
 struct Rec {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Logs that a function of Windows failed, with the text of the error.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
 extern void* DAT_011e86d8;

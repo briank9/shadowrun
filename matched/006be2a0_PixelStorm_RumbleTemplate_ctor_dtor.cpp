@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::RumbleTemplate::~RumbleTemplate
+// DOES: [Effects] Destroys the template for a shaking controller with its two curves.
 struct Base {
     virtual ~Base();
     char pad[0x40 - 4];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees all entries of a list of pointers and the list itself.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*);
 

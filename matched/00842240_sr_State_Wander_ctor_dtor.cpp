@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Wander::~State_Wander
+// DOES: [AI] Destroys the AI state for walking around with its script value.
 namespace gaia {
 struct State {
     virtual ~State();

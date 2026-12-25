@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns which part of a time has passed since its start; 0 when it is not running or over.
 struct Clock { double Now(); };
 extern Clock *timer;
 struct Timer {

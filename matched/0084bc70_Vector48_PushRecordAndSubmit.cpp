@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Adds a place that a bot team shall guard to the list, with a mark and without a bot yet.
 // FLAGS: /O2 /Gy /arch:SSE2
 // FILLER: no-code knob: U(x) is a compiled-away use of x that raises its register priority
 #include <intrin.h>

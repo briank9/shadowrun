@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAggregateDebrisPrimitive::Create
+// DOES: [Physics] Creates the drawable shape for flying debris (0x100 bytes) in the given memory pool.
 struct ClassData;
 extern ClassData* g_class;
 extern void* Allocate(unsigned size, void* heap);

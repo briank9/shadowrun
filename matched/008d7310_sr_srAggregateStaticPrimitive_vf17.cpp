@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets three shader values for debris that does not move, if it has a shape.
 struct V { float x, y, z, w; V(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} };
 inline const V& GetZero() { static V v(0.0f,0.0f,0.0f,0.0f); return v; }
 const V& GetSingleton_01279bc0();

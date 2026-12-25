@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a copy of a user identifier with the number at offset 0x50.
 // FUN_00683ef0 (00683ef0): twin of 00429fd0 + m_50 copy
 #include <string.h>
 #pragma intrinsic(memcpy)

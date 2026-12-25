@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 0093a470)
+// NAME: sr::BipedProjectileChange::Create
+// DOES: [Network] Creates the notice about a projectile of a character, with its own number.
 // FUNCTION: 00939d50
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

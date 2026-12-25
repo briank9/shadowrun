@@ -1,4 +1,5 @@
 // STATUS: MATCH (alloc 0x378 tag 0x38, type=0 at +0xd0, m.Set(x) at +0xd8, 75/75B)
+// DOES: [Network] Creates a change of the party data of kind 0: a copy of the match and the leader.
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;

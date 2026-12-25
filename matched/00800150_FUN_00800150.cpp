@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Minion::State_Minion
+// DOES: [Core] Creates an object of the class sr::State_Minion: runs the constructor of gaia::State and sets the start values of its 8 fields.
 extern char k_vt_f4e78c;
 struct Base_00800150 { void BaseInit(int a); };
 struct Obj_00800150 {

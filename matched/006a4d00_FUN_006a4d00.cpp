@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets the byte at offset 0x208 of the object to 1 and copies 48 bytes from the given record to the object (offset 0x1c0).
 struct M12 {
     float f[12];
     __forceinline M12& operator=(const M12& o) {

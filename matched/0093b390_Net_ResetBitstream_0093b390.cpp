@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a data stream of bits after setting it back.
 struct Bitstream {
     void Reset();
     ~Bitstream();

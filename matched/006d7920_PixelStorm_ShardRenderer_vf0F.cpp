@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ShardRenderer::InitParticle
+// DOES: [Particles] Prepares a new splinter: does the work of the base class and stores the sine of the angle from its curve.
 #include <math.h>
 struct Curve {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

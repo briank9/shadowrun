@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Stores two values for one part of the split screen, chosen by the number of parts and the player.
 struct Slot {
   char pad[0x40];
   float x, y;

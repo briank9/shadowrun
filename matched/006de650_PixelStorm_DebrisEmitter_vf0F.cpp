@@ -1,4 +1,5 @@
 // STATUS: MATCH 100.0% (77/77b, VS2005 SP1 cl 14.00.50727.762)
+// DOES: [Particles] Adds the number of particles of a burst to the counter, as the curve says, but never less than zero.
 // FUNCTION: 0x006de650
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Param_6de650 {

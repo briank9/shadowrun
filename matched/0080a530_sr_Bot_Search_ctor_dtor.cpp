@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Search::~Bot_Search
+// DOES: [Bots] Destroys the bot state for searching, with its running path search.
 namespace sr {
 struct Task {
     char pad[0x3c];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes an array of records of 72 bytes to a stream: first the count, then every record.
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void reserve(unsigned bytes);

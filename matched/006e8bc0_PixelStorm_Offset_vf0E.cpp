@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Moves a particle along its direction as far as its curve says, seen from its start point.
 struct V3 { float x,y,z; V3(){} V3(float a,float b,float c):x(a),y(b),z(c){} V3(const V3& o):x(o.x),y(o.y),z(o.z){}
   V3& operator=(const V3& o){ x=o.x; y=o.y; z=o.z; return *this; } };
 struct Ctl { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();

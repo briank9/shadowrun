@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 160-byte entries with copies of one value.
 struct Index { unsigned a, b; };
 struct Moniker {
     virtual ~Moniker();

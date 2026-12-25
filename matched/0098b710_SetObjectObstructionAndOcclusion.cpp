@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: orders the sound thread to set how much a sound object is blocked or covered for a listener.
 // FUNCTION: 0x0098b710
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

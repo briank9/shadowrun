@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Brings three angles into the range from -pi to pi.
 struct Vec3 { float x, y, z; Vec3* WrapToTau(); };
 
 static __forceinline float WrapTau(float a)

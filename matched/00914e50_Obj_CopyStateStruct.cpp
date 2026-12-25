@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Copies a record of a control: colors, marks, numbers and a list.
 struct Tail { Tail(const Tail&); };
 struct State {
     float a, b, c, d;

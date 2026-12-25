@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Replaces a sorted tree by a copy of another one.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>

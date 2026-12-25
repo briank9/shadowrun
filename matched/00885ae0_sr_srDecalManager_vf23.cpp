@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Returns whether the kind in the bits 2 to 17 of a value is not one of 22 listed ones.
 // sr::srDecalManager::vf23: false for a negative id word or one of a fixed set of type ids (bits 2..17).
 struct Key { int v; };
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Lets a waiting player into the running match and frees the note about them.
 // FLAGS: /O2 /Gy
 extern void* g_heap;
 void __stdcall FreeMem(void* p, void* heap);

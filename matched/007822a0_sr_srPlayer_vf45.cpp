@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns half the product of two values of the first object of the player, or -1 when there is none.
 struct Inner { char pad[0x5c]; float f5c; };
 struct Obj { char pad[0x164]; Inner* inner; char pad2[0x188 - 0x168]; float f188; };
 Obj* __fastcall ResolveHandle(unsigned h);   // 0x4dbae0

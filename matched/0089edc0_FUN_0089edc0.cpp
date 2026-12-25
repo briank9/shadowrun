@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::AIControlsManager::AIControlsManager
+// DOES: [Core] Creates an object of the class sr::AIControlsManager: runs the constructor of the base class and sets the start values of its 7 fields.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct B { int p[2]; virtual void v0(); B(int x); };
 struct D : B { int n0c, n10, n14; float f18, f1c, f20, f24; D(int x); };

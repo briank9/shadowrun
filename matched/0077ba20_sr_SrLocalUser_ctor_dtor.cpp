@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SrLocalUser::~SrLocalUser
+// DOES: [Audio] Destroys the user of this machine and signs them off from the voice chat.
 namespace sr {
 struct Base { virtual ~Base(); };
 struct SrLocalUser : Base { virtual ~SrLocalUser(); };

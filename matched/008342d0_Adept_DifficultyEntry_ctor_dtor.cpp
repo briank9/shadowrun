@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the order to shoot (0x18 bytes) in the given memory pool; the allowed angle is 10 degrees.
 // FLAGS: /O2 /Gy /arch:SSE2
 // NAME: FUN_008342d0
 extern int g_v;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ParticleSystemInstance::~ParticleSystemInstance
+// DOES: [Particles] Destroys a running particle system.
 // FUNCTION: 0x006b8570
 // FLAGS: /O2 /Gy /EHsc
 struct Base6b8 {

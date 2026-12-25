@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets a group of times and numbers to unset.
 struct Handle { unsigned id; Handle() : id(0x80000000u) {} };
 struct Link {
     int x;

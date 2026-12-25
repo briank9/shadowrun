@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] COM help: calls a function of an object by its number with a list of arguments and converts the result.
 // FLAGS: /O2 /Gy
 #include <ole2.h>
 #include <malloc.h>

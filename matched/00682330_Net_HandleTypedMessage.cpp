@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::RequestVoteMessage::Serialize
+// DOES: [Network] Reads or writes the request for a vote: the common part, two users at offsets 0x10 and 0x60 and the value at 0xb0.
 struct T1 { int d[20]; };
 struct T2 { int a; };
 struct Stream { int x; int mode; void Read(T1* v); void Write(T1* v); void Read(T2* v); void Write(T2* v); };

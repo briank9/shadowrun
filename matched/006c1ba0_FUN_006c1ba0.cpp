@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Stores the given values at offsets 0, 4, 8, 0x18 and 0x1c of the object, sets the 32-bit value at offset 0x30 of the object to zero, copies 12 bytes from the third argument to the object (offset 0xc) and returns the object.
 struct G {
     int x0, x4, x8;
     float v0, v1, v2;

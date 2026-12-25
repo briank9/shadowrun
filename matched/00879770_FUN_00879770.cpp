@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Gives a vector the length 1 and also returns its old length.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 #pragma intrinsic(sqrt)

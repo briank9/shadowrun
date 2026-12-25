@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Splits a range of 16-byte entries into smaller, equal and larger ones, as a step of sorting.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

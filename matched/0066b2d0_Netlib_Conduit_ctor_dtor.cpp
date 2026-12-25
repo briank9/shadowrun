@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Conduit::~Conduit
+// DOES: [Network] Destroys a connection line with its message pipe and its state.
 
 struct ConduitPart { int pad[0x20]; ~ConduitPart(); };
 struct ConduitQueue { int pad[0x66]; ~ConduitQueue(); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty state of a loose object: no place and no turn.
 struct Quat {
     float x, y, z, w;
     Quat(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}

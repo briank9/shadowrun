@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Decides whether an object may touch a trigger volume; refuses it when it is not an object of the game or the filter of the volume says no.
 namespace sr {
 struct Object;
 Object* Resolve(void* input);

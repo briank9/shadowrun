@@ -1,4 +1,5 @@
 // STATUS: MATCH (190/190 bytes, VS2005)
+// DOES: [Math] Creates the box that two boxes have in common.
 // FUNCTION: 0x006fcc00
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Box6 {

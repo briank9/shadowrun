@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells a trigger volume that an object has left it, if the collision filter allows that.
 namespace sr {
 struct Object;
 struct Collidable {};

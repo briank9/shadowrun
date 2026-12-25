@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates two arrays with n vectors each, all with the given value, and starts at place 0.
 struct Vec3 { float x, y, z; };
 struct Array {
     Vec3* data;

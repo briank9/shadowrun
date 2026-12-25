@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the order to upload data from memory and makes a copy of the data.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // TnT::CUploadFileRequest::CUploadFileRequest(name, data, size, c, d, flag): buffer variant of 00988610.
 #define _SECURE_SCL 0

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Passes the shader value number 0x24 on, 1 or 0, but only in drawing mode 2.
 namespace sr {
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;

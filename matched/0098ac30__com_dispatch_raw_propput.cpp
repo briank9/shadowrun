@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] COM help: sets a property of an object by its number and returns the error number instead of raising an error.
 #include <stdarg.h>
 struct IDispatch;
 struct IErrorInfo;

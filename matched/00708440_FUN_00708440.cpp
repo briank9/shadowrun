@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Destructor of a page of a light map, or of an array of them; frees the page or array if asked.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                                  // 0x011e86d8
 struct E00708440;

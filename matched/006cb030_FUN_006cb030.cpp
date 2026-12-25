@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Divides a point with four values by its last one, which gives the point with three values.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern const float kOne;
 struct V4 {

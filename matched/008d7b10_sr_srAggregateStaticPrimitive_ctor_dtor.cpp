@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAggregateStaticPrimitive::Create
+// DOES: [Physics] Creates the drawable shape for debris that does not move (0x100 bytes) in the given memory pool.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Base {
     void* vt;

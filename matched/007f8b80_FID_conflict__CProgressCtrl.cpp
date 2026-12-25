@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::VTVControllerProfile::~VTVControllerProfile
+// DOES: [Input] Destroys the control settings of the test vehicle with their key bindings.
 struct Control {
     virtual ~Control();
 };

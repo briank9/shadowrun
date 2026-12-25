@@ -1,4 +1,5 @@
 // STATUS: MATCH (169/169B); plain float math without explicit double casts matches exact SSE2 cvt/mul/div scheduling
+// DOES: [Math] Copies a vector and gives the copy the length 1.
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
 #pragma intrinsic(sqrt)

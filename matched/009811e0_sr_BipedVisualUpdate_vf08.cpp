@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the visible state of a character: movement direction, posture and weapons.
 struct Stream {
     int x; int mode;
     void Read(char* v);            // 0x65cca0

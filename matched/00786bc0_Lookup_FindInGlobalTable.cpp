@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the user of this machine with a given identifier; returns null if there is none.
 struct Id { int a; int b; };
 struct B { char pad[0x48]; Id id; };
 struct Obj { char pad[0x50]; Id id; };

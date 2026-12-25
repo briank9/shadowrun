@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Teleport::~Teleport
+// DOES: [Magic] Destroys the magic Teleport with its two streams.
 struct Base {
     virtual void update();
     ~Base();

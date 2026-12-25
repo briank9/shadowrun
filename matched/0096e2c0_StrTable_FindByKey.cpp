@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Finds the object that belongs to a text in a list of an event; returns null if there is none.
 #include <string.h>
 #pragma intrinsic(strcmp)
 

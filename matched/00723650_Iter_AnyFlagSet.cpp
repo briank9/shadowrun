@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns whether any object in the list of the manager has the mark at offset 0x24c.
 struct Entry { char pad[0x24c]; bool flag; };
 struct Cache {};
 struct Manager { char pad[0x9c]; Cache cache; };

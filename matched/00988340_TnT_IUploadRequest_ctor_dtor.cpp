@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TnT::CUploadFileRequest::~CUploadFileRequest
+// DOES: [Network] Destroys the order to upload a file or data and frees the copy of the data.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // TnT::CUploadFileRequest::~CUploadFileRequest (the EH map: base IUploadRequest + strings at +4/+0x20/+0x3c,
 // the last string +0x58 has no state of its own).

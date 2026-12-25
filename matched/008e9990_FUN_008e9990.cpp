@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::StaticMesh::Create
+// DOES: [Objects] Creates a mesh that does not move (0x48 bytes) in the given memory pool.
 namespace Adept {
 struct Allocator;
 extern int g_dtype;

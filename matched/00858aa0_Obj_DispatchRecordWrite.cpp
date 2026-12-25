@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Picks a plan for an attacking team without the artifact: the nearest one, or one by chance.
 struct Vec3 {
     float x, y, z;
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}

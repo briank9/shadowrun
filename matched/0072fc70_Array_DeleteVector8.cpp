@@ -1,4 +1,5 @@
 // STATUS: MATCH (default flags, delete[] Elem)
+// DOES: [Memory] Frees the memory at offset 0x10 and destroys the array of 8-byte entries at offset 8.
 // FUNCTION: 0072fc70
 extern "C" void* g_hkMem;
 extern "C" void __stdcall hkFree(void* p, void* mem);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Drag::Create
+// DOES: [Particles] Creates the physics that slows particles down (0x70 bytes) in the given memory pool.
 inline void* operator new(unsigned, void* p) { return p; }
 void* __cdecl Mem_AllocTagged(unsigned sz, int tag);
 extern int g_texCtx;

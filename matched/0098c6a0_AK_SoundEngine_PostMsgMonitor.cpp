@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10: SubQueue at +0x64 + reuse local m in Advance(m, a.tok))
+// DOES: [Audio] Wwise: sends a text to the monitor, the part that watches the sound system.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const unsigned short* s);

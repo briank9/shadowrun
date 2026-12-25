@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Training::Action_Training
+// DOES: [Scripts] Creates the script action for training bots with an empty script value.
 namespace gaia {
 struct Action {
     char pad[0x54];

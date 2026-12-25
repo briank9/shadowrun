@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::MoveToObeyCommand::MoveToObeyCommand
+// DOES: [AI] Creates the order to walk to a place, with an empty script value.
 struct Base {
     virtual ~Base();
     int pad[2];

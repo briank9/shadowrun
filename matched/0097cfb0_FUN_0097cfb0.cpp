@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
 // STATUS: MATCH
+// DOES: [Math] Compares two vectors of four values and gives a mask where the first one is smaller.
 struct Vec4 { float x, y, z, w; };
 
 // FUNCTION: 0097cfb0

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Doubles the allowed distance to the goal when no way was found; gives up the goal when it becomes larger than 12.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
 extern const float g_float_00f1b990;   // 3.4028234663852886e+38f (7f7fffff)
 extern const double g_double_00f11c00;   // 2.0 (4000000000000000)

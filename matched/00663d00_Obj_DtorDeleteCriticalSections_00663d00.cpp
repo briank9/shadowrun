@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a large object of the network library with its two locks, two lists and two data blocks.
 // EH unwind map (FuncInfo 0x1069b14): +0 / +0x190 -> 0x669f50, +0x2340 / +0x2564 -> 0x663570, +0x2788 -> 0x663b20
 #include <windows.h>
 

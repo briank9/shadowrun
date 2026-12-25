@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Calculates where an emitter with the shape of a ball is at the time of a particle; only the x axis has a start value.
 struct Vec3 { float x, y, z;
   Vec3() {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

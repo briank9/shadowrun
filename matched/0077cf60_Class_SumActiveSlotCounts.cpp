@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Adds up the numbers of a table for all spells and tech items that a player has.
 struct Table { int Count(int); };
 struct Loadout {
     char pad[0x2f0];

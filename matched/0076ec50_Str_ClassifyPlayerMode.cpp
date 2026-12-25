@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Finds out which special word a text contains: %flag% 1, tree 2, strangle 3, minion 4, amgrenade 5, none 0.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Str_ClassifyPlayerMode: "%flag%" -> 1, else which players:* substring the name holds (2..5), else 0
 #include <string.h>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: starts the monitor: creates its two memory pools and its thread.
 // TARGET: 0x0098f1d0
 // FUNCTION: 0x0098f1d0
 // COMPILER: 1310

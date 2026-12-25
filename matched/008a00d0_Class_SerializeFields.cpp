@@ -1,4 +1,5 @@
 // STATUS: MATCH 100.0%
+// DOES: [Loading] Loads one short entry of the shopping list of a bot; two values exist only in newer versions.
 // FLAGS: /O2 /Gy
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();

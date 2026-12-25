@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a range of pairs of two user identifiers (160 bytes each) to another place.
 struct Index { unsigned a, b; };
 struct Moniker {
     virtual ~Moniker();

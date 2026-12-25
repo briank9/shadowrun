@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Empties three global lists of texts with 18, 7 and 7 entries and destroys the object that belongs to them.
 struct Entry {
     void set(const wchar_t*);
     char data[48];

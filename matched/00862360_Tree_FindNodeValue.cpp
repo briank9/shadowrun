@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the entry of a number in a sorted tree and adds an empty one if there is none.
 struct Key { int data[4]; };
 struct Value { Key key; int data; };
 struct Node { Node *links[3]; Value value; };

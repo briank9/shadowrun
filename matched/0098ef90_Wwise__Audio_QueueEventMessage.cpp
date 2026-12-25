@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10; Quad by-value struct assign through a Quad* local; p7/p1 stored through unsigned int& locals so the stores are not sunk)
+// DOES: [Audio] Wwise: sends a message of kind 0x2000000 with the data of a sound and a text to the monitor.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the effects of magic must be sent to a player: enough time has passed and one of the nine records has changed.
 struct NetId { int lo; int hi; };
 inline bool operator==(const NetId& a, const NetId& b) { return a.lo == b.lo && a.hi == b.hi; }
 struct IdHolder : NetId { };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a global service object of 0x370 bytes and leaves it switched off.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

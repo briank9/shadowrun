@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: prepares the queue of orders and two lists with a reserve of 32 entries each.
 // Wwise::Obj_ResetCountersAndRetry
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

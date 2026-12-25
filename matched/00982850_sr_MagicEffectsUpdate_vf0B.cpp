@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the records about the nine magic effects for one player.
 struct Effect {
   char b0, b1, b2, b3, b4;
   char pad_5[0x20 - 5];

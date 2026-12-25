@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10 /O2 /Gy; AutoLock + MaskList::Find + added-mask bit checks + virtual GetSub()->Release())
+// DOES: [Audio] Wwise: adds a listener to the monitor or changes the kinds of messages it wants, and sends it the present state for new kinds.
 // TARGET: 0x0098f4f0
 // FUNCTION: 0x0098f4f0
 // COMPILER: 1310

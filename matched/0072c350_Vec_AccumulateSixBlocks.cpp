@@ -1,4 +1,5 @@
 // STATUS: MATCH (per-element __forceinline AddOne flips the SIB order)
+// DOES: [Network] Adds the numbers of one block of network statistics to another one (five rows of six numbers).
 __forceinline void AddOne(int& a, const int& b) { a += b; }
 struct Vec { int v[5][6]; Vec& Add(const Vec&); };
 // FUNCTION: 0072c350

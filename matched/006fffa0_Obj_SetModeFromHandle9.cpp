@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Puts the texture at offset 0x28 of the rasterizer into place 0 of a snapshot, or none if it is not loaded.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

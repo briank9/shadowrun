@@ -1,4 +1,5 @@
 // STATUS: MATCH (from twin 0052f080)
+// DOES: [Memory] Destructor of a 24-byte entry, or of an array of them; frees the entry or array if asked.
 // FUNCTION: 007fe760 ??_ESlot@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 

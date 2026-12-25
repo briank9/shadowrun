@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates something that the AI can notice, such as a noise, and sets it to its start values.
 namespace gaia {
 struct AIStimulus {
     virtual ~AIStimulus();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Finds the float that belongs to a pair of numbers in a list; returns 3.0 if there is none.
 struct Key { int a; int b; };
 struct Ent { int a; int b; float v; int pad; };
 struct Tbl {

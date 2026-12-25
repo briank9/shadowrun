@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Turns a wide text into a narrow one in a buffer of a given size.
 // FUNCTION: 0x0098da30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

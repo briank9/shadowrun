@@ -1,4 +1,5 @@
 // STATUS: MATCH (written from disassembly, 105/105B)
+// DOES: [AI] Returns whether two directions differ by at most 60 degrees; also true when the third one is too small in both level axes.
 // FUNCTION: 0x0083bdd0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 

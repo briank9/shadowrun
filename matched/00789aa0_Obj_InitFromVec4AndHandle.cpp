@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Fills a piece of drawing work of kind 5: a rectangle, a texture and a number from the given object.
 struct Block { int data[8]; };
 struct Handle { int data[3]; void assign(int); };
 struct Target { char pad[0x468]; unsigned id; };

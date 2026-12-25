@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates an empty entry of a text list with two standard colors.
 struct V {
     float x, y, z, w;
     V() {}

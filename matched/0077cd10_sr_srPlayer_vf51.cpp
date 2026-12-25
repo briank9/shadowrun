@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Stores two numbers and two more values in one of the places at offset 0x3a8, chosen by two marks.
 namespace sr {
 struct Pair { int a, b; };
 struct srPlayer {

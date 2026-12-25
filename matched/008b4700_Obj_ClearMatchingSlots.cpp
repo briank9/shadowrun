@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Does the work of the common function for copied events and then replaces one object by another in six places of the event.
 struct Src { int a; int id; };
 struct Obj {
     char pad[0x230];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Empties a quick slot and puts a thrown item with its number into it.
 struct Slot {
     void ResetAndNotify(int i);
     void InitFieldPair(int i, int v);

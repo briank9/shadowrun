@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: loads a sound bank by its number and waits until that is done; gives out its state.
 // FUNCTION: 0098c350
 // FLAGS: /O2 /Gy
 // COMPILER: 1310

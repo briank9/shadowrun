@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] COM help: raises an error with the further information that an object gives about it.
 struct IID;
 struct ErrorInfo;
 struct Unknown {

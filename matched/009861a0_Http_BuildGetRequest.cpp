@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks a web server for a session with a GET request and cuts the number of the session out of the answer.
 // Http_BuildGetRequest
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <string>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies 10 bytes from the given record to the object and returns the object.
 // FUNCTION: 00982240 ?Copy@B10@@QAEPAU1@PBU1@@Z
 struct B10 {
     unsigned char b[10];

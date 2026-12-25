@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a vector at the current place of a ring list and moves on to the next place.
 struct Vec3 { float x, y, z; };
 struct Ring {
   Vec3* data;

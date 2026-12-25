@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Works out how many bits an update for the effects of magic needs.
 struct Settings { char pad_0[0x10d]; char b10d; };
 extern Settings* DAT_01279074;
 

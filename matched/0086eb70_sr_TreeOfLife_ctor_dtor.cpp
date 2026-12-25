@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::TreeOfLife::TreeOfLife
+// DOES: [Magic] Creates the magic Tree of Life with an empty list.
 struct List {
     int allocator;
     void *head;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL vector<E 0xa0>::push_back)
+// DOES: [Containers] Adds a pair of user identifiers (160 bytes) to the end of a growable list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

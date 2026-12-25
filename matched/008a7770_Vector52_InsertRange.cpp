@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL vector<E52>::_Insert_n, E = 12 ints + refcounted WS; scored symbol on the FUNCTION line)
+// DOES: [Containers] Adds several copies of an entry of 52 bytes to a list at a given place, and gets more memory when needed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Blends between two angles along the shorter way.
 extern const float g_pi;
 extern const float g_twoPi;
 extern const float g_one;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 88-byte entries, first to last, to another place and returns the end of the copy.
 #include <new>
 namespace Netlib {
 struct Moniker {

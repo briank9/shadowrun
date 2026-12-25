@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real std::_Adjust_heap, 32-byte element with an 8-aligned user-copied __int64 sub-struct)
+// DOES: [Containers] Moves an entry of 32 bytes down in a heap while a child comes before it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

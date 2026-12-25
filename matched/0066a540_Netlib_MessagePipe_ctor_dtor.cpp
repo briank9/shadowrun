@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::MessagePipe::~MessagePipe
+// DOES: [Network] Destroys a message pipe: stops its queues of incoming and outgoing messages.
 namespace Netlib {
 struct Queue { char data[0x4020]; ~Queue(); };
 struct Endpoint { ~Endpoint(); };

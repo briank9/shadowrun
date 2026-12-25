@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Starts the network part of the game at the first call and signs up the messages of the game and the party; counts its users.
 extern int g_refs;
 extern void Init(int, int, int, int, int, int, int, int, int);
 extern void RegisterMessages();

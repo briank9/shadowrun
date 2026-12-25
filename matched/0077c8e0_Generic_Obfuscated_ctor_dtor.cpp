@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destroys a hidden number and gives its place back.
 namespace Generic {
 struct Registry {
   void ClearForKey(int* value, int* key);

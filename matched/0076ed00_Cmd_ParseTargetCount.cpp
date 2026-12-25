@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Scripts] Reads a count from the first word of a script value: all gives -1, else the number.
 #include <string.h>
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const wchar_t* s);

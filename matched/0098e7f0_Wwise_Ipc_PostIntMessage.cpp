@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10; MsgReserve ctor body in the TU so res does not escape; ref local on the first param store)
+// DOES: [Audio] Wwise: sends a message of kind 0x40000000 with two values to the monitor.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);

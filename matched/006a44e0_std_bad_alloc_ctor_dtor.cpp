@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the manager of all particle effects.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_heap;

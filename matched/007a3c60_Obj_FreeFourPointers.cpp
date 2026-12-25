@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Frees the four arrays of the light data of a map.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 

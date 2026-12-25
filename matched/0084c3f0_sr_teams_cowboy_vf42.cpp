@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Changes the wish of a bot in a team that fights on its own: no flag, resurrection counts twice and running up to a target 1.5 times.
 namespace sr {
 struct Type { bool Matches(unsigned); };
 struct Object { char reserved[8]; Type* type; };

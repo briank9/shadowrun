@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::Collider::~Collider
+// DOES: [Particles] Destroys the physics for particles that bounce off things, with its curves.
 namespace PixelStorm {
 struct Part {
   virtual void v0();

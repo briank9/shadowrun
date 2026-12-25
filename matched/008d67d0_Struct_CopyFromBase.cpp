@@ -1,4 +1,5 @@
 // STATUS: MATCH (implicit operator= of a derived struct; base operator= out of line; align(16) member at 0x50)
+// DOES: [Physics] Copies the data of one debris part to another: turn, place, movement and further values.
 struct Mat3x4 {
     float m[12];
     Mat3x4& operator=(const Mat3x4& o);

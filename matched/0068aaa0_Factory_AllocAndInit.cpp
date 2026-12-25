@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a change of the match data of kind 16 without more values.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void f0();

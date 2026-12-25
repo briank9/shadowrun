@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Notes when the effects of magic were sent to a player and clears the records that were sent.
 struct Settings { char pad[0x10d]; bool perPlayer; };
 extern Settings* g_settings;
 struct Data {

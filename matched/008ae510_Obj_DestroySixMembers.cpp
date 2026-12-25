@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Destroys the rules for one kind of spoken line with its seven hidden numbers.
 // Destructor of a holder with seven members (+0x18..+0x30) whose out-of-line dtor is 0x4eaa00.
 struct M {
   unsigned v;

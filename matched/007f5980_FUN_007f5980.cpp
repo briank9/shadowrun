@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srWorldModel::Create
+// DOES: [Map] Creates the settings of the world (0x98 bytes) in the given memory pool.
 // Elemental-style factory: Pool_Alloc(0x98, pool), base ctor with global context, own vptr, two fields cleared.
 void* Pool_Alloc(unsigned size, void* pool);
 extern void* g_ctx7f5980;                              // DAT_01959514

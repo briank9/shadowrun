@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TnT::CExecuteScriptRequest::~CExecuteScriptRequest
+// DOES: [Network] Destroys the order to run a script on the server.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <string>

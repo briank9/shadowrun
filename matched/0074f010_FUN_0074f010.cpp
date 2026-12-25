@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves the top of a heap of 16-byte entries to its end and repairs the heap.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <algorithm>

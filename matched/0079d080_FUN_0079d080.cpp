@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies this vector of two values with another one, value by value.
 struct Vec2 {
   float x, y;
   // FUNCTION: 0079d080

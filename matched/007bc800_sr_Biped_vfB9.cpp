@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Characters] Returns the second hidden number of a character, from the protected memory of LIVE or from two mixed values.
 // FUNCTION: 007bc800
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 struct W {

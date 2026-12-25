@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: prepares a list with a reserve of n entries and a largest size.
 // FUNCTION: 0x0098c7c0
 // COMPILER: 1310
 // FLAGS: /O2 /G6

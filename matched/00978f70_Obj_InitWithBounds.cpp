@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Starts a change of a vector over time, from one value to another in a given time.
 struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Sub { void Init(int a, float b, float c, float d, float e, int f, int g); };
 struct Obj {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Reports that a queue has grown too long, as an exception.
 // std::vector/deque<T>::_Xlen(): throw length_error("deque<T> too long").
 struct StdString {
   int pad_0[7];

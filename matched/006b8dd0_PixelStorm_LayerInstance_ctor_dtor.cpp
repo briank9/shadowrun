@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::LayerInstance::~LayerInstance
+// DOES: [Particles] Destroys the common part of a running effect layer.
 namespace PixelStorm {
 struct InstanceBase {
     virtual void Execute();

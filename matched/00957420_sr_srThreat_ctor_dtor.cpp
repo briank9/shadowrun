@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates what the AI knows about an opponent, starting from a place, with all marks off.
 // sr::srThreat::ctor_dtor (constructor)
 namespace gaia {
 struct Threat { char pad_4[0x4cc]; Threat(int a, int b, int c, float d, int e); virtual ~Threat(); };

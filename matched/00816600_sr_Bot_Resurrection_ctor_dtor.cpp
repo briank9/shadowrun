@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Resurrection::~Bot_Resurrection
+// DOES: [Bots] Destroys the bot state for bringing teammates back to life, with its list.
 namespace gaia {
 struct State {
     virtual ~State();

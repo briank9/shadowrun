@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: loads a DLL at the first use of one of its functions and finds the address of the function.
 // FLAGS: /O1 /Oy- /hotpatch /Gy
 // VS2005 delayimp.lib, delay-loaded import resolution.
 #include <windows.h>

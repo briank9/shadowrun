@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a change of the data of a user in a match of kind 8, which holds the size of match that the user wants.
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); };
 extern IAlloc* g_alloc;

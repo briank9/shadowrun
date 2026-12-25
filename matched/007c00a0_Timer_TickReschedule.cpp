@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Updates the files that come from LIVE once a second, and starts again an hour after they are done.
 struct Clock { double now(); };
 extern Clock* g_clock;
 struct Action { int state; void run(); };

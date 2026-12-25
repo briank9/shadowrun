@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ShadowSnapshot::ShadowSnapshot
+// DOES: [Lights] Creates the store for drawing shadows, where only one kind of drawing step has its own function.
 typedef void (*Handler)();
 extern void DefaultHandler();
 extern void SnapshotHandler();

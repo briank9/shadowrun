@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a list of object references and adds the given object, if there is one.
 struct Node;
 struct Tree {
     int pad;

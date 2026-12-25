@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10; template: intrinsic strlen/memcpy, MsgReserve ctor in its own block, locals tail, then bool flag -> Insert/Erase)
+// DOES: [Audio] Wwise: tells the monitor the name of an object that is added or removed, and keeps the name in a table.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a text into a message: first the length, then the letters.
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);
 struct String {
     char* text;

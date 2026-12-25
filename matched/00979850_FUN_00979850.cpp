@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets a camera shot to the state 4 and holds the vector at offset 0x194 in place.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Sub { void call(const V3* a, const V3* b, float f, int zero); };

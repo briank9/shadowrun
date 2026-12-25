@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns whether the kind in the bits 2 to 17 of a value is not one of 22 listed ones; the number 9 in the bits 18 to 30 is always accepted, 8 never.
 // FUNCTION: 007d1300
 bool __stdcall Opcode_IsStandardType(const unsigned* code)
 {

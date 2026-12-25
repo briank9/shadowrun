@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyJoinReserveMessage::Serialize
+// DOES: [Network] Reads or writes the message that reserves places in a party: the common part and five values from offset 0x68 to 0xc4.
 struct T1 { int d; }; struct T2 { int d; }; struct T3 { int d; }; struct T4 { int d; }; struct T5 { int d; };
 struct Stream { int x; int mode;
   void Read(T1* v); void Write(T1* v);

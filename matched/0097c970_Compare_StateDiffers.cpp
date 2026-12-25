@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two records of the fight state of a character differ.
 struct State {
     int id;
     unsigned char flags[11];

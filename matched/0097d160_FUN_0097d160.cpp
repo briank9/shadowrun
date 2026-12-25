@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Cuts off the part after the point of four floats.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Vec4f { float x; float y; float z; float w; };
 

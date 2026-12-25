@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Prepares the only particle of an effect: places it at the start point, moved by the matrix of the effect, and clears the vector at offset 0x44.
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 { float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

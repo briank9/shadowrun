@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Order of two match types: the higher rank first, then the name, then the second text.
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct ObfField { const wchar_t* Decode(); };

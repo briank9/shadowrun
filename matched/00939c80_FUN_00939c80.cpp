@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 0093a470)
+// NAME: sr::BipedWeaponChange::Create
+// DOES: [Network] Creates the notice that a character took another weapon, with its own number.
 // FUNCTION: 00939c80
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>

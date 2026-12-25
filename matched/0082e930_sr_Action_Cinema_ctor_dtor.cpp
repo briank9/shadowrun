@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Cinema::Action_Cinema
+// DOES: [Scripts] Creates the script action for cinema scenes with an empty script value.
 namespace gaia {
 struct Action {
     char pad[0x54];

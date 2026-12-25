@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the limit for the send rate: the given one, or the standard value of 272000 when it is off or zero; does nothing if locked.
 struct Audio {
     char pad[0x130];
     int mode, value, reserved;

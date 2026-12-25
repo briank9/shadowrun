@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Guard::~State_Guard
+// DOES: [AI] Destroys the AI state for guarding with the object at offset 0x80.
 namespace gaia {
 struct State {
     virtual void Update();

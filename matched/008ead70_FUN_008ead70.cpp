@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies this vector with another one, value by value.
 struct Vec3 {
     float x, y, z;
     Vec3* MulAssign(const Vec3* o);

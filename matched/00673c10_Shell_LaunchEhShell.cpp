@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Starts the Media Center of Windows if it is installed; returns whether that worked.
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int idx);
 extern "C" __declspec(dllimport) unsigned long __stdcall ExpandEnvironmentStringsW(const wchar_t* src, wchar_t* dst, unsigned long n);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesW(const wchar_t* path);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Passes a shot that came over the network on to the weapon, if the weapon still exists.
 struct S40 { int d; };
 struct Obj { void Ext(S40* s); };
 struct HandleEntry { Obj* obj; unsigned tag; };

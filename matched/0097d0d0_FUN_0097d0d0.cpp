@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the larger one of each pair of values of two vectors.
 struct V4 { float x, y, z, w; };
 
 // FUNCTION: 0097d0d0

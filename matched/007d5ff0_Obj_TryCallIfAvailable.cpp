@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Returns the settings of a spell that a character has, or null.
 struct Nested { int Get(); };
 struct Object { int pad[7]; Nested sub; };
 struct Handle { Object* Resolve(); };

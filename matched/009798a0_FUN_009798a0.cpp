@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Starts to move the camera of a shot to a new place, from the present place, and stores the mark for it.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Sub {
     unsigned char flag; unsigned char pad01[0x0b]; int data;

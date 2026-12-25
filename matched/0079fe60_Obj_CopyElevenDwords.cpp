@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Copies 44 bytes from the object to the given record; used by sr::srSector::DrawObjectInView and Trigger_CheckAndActivate.
 struct State {
     float values[11];
     void CopyTo(State& out) const;

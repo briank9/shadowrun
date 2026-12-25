@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Deleting destructor of a COM error: gives up the further information and frees its text.
 extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();
 extern "C" __declspec(dllimport) int __stdcall HeapFree(void*, unsigned long, void*);
 

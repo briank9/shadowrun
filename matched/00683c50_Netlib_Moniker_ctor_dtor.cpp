@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a pair of two user identifiers from two given ones.
 struct Name { char text[64]; };
 struct Moniker { virtual void format(); Name name; };
 struct Key { unsigned __int64 id; };

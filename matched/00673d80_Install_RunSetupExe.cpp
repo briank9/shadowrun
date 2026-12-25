@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Starts the file setup.exe in a given folder; returns whether that worked.
 typedef void* HWND;
 typedef void* HINSTANCE;
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* d, unsigned int n, const wchar_t* s, unsigned int c);

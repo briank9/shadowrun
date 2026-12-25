@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears a global block of 17 numbers for the network statistics.
 #include <string.h>
 #pragma intrinsic(memset)
 struct Rec { int v[6]; };

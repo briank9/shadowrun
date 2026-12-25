@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws a part of a picture and gets the place of the part from a table.
 struct Table { void* GetIndexedEntry(int index); };
 
 struct Quad {

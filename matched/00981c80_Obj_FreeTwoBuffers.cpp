@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Frees the three objects that hold what is known about the place of a character for one player.
 // Obj_FreeTwoBuffers: deletes three owned objects (+0, +4, +8); each object's dtor frees two buffer members
 // (destroyed in reverse order), then the object itself goes back to the heap.
 extern void* DAT_011e86d8;

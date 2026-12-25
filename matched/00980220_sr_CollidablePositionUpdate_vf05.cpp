@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Notes that the place of a loose object was sent to a player: guesses the time to the next update and lets the copies of place and turn move there.
 struct Src;
 struct Key { double t; char pad_8[0x48]; int idx; char pad_54[0x10]; float speed; int col; };
 struct Anim {

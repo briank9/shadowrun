@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives out six values of one of the entries (96 bytes each) of a list at offset 0x164.
 // FUNCTION: 007c0a30 ?Get@Owner@@QAEXPAM00000H@Z
 struct Owner {
     char pad[0x164];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Investigate::~State_Investigate
+// DOES: [AI] Destroys the AI state for looking into a noise or sight, with its running path search.
 struct Reference { void Release(); };
 struct Subsystem { ~Subsystem(); };
 struct State {

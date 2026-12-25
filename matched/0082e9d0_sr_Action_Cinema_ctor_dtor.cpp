@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Cinema::~Action_Cinema
+// DOES: [Scripts] Destroys the script action for cinema scenes with its script value.
 // FLAGS: /O2 /Gy /EHsc
 struct Sub {
     ~Sub();

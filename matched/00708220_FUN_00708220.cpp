@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destructor of an object of 128 bytes with the memory at offset 0x10, or of an array of them; frees the object or array if asked.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 void __stdcall VecDelete(void* p, unsigned size, unsigned n, void (*dt)(void*));

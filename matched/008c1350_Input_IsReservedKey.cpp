@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether neither the present nor the next animation state is one of those that block others; false without any state.
 struct Input {
   int First();
   int Second();

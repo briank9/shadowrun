@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Melee::Bot_Melee
+// DOES: [AI] Creates an object of the class sr::Bot_Melee: runs the constructor of gaia::State and sets the start values of its 5 fields.
 struct Base0 { virtual void b(); char pad[0x20]; Base0(int a) throw(); };
 struct Der : Base0 {
   Der(int a);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: destroys the monitor after stopping it, with its four locks.
 // FUNCTION: 0x0098f7b0 ??1FourCsObj@Wwise@@UAE@XZ
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

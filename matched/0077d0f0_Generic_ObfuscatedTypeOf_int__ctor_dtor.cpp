@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Creates a hidden number with a place in the protected memory.
 namespace Generic {
 struct Manager {
   void Register(int *value, int *key);

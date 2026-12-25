@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Blends between three pairs of angles, each along the shorter way.
 float LerpWrapped(float, float, float);
 struct Vec3 {
     float x, y, z;

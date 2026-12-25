@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::MaterialDamage::~MaterialDamage
+// DOES: [Effects] Destroys the damage data of a material and frees its three lists.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

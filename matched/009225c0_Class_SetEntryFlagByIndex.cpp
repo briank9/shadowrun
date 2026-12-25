@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Switches one entry of the first list of the buy menu on or off.
 struct Entry {
   char pad_0[0x35];
   bool disabled;

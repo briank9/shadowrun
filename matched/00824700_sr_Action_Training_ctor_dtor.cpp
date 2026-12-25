@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Action_Training::~Action_Training
+// DOES: [Scripts] Destroys the script action for training bots with its script value.
 namespace gaia {
 struct Action {
     virtual ~Action();

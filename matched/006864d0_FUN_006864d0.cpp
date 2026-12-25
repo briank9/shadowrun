@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a copy of a user identifier in raw memory; does nothing if the memory is null.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <string.h>
 #pragma intrinsic(memcpy)

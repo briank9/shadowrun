@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills empty memory with n copies of a 68-byte entry.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <memory>

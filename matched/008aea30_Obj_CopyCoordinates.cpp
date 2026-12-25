@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns the pair of numbers that a kind of spoken line has for one of three groups of listeners.
 struct Point {
   int x, y;
 };

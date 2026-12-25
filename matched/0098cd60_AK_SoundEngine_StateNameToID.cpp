@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: turns the name of a state into its number within a group; reports an error and returns -1 for unknown names.
 // FUNCTION: 0x0098cd60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

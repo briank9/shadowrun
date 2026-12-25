@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TnT::CUploadFileRequest::CUploadFileRequest
+// DOES: [Network] Creates the order to upload a file.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // TnT::CUploadFileRequest::CUploadFileRequest(a, b, c, d, flag): EH states 0 = base IUploadRequest,
 // 1-4 = std::string members +4/+0x20/+0x3c/+0x58 (sister of 00988470).

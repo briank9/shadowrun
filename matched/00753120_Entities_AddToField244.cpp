@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Adds a number to the value at offset 0x244 of all players in the list.
 struct Ent {
     char pad_0[0x244];
     int f244;

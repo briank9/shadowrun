@@ -1,4 +1,5 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), __stdcall, real hash list iterator with Begin/End
+// DOES: [Audio] Wwise: tells a listener about every object in the list of the sound scene, one after the other.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0098e540

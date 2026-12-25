@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: creates the monitor, the part that watches the sound system, with its locks and without a thread.
 // FUNCTION: 0x0098f110
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

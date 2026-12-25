@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Writes an array of records of 27 floats to a stream: first the count, then every record.
 // Matrix_FillVirtual4x27: write the count, reserve count*0x6c bytes, then 3x9 floats per entry.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

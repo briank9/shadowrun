@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Waits until the graphics card has finished the last frame and sets a new mark.
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 struct Query {
     virtual void v0(); virtual void v1(); virtual void v2();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Passes an object and the two values at offset 0x10 of its model on to the store of the AI.
 struct Pair { unsigned a, b; };
 struct Obj { char pad[0x10]; Pair value; };
 struct HandleEntry { Obj* obj; unsigned tag; };

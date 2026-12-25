@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TnT::LspUploadManager::LspUploadManager
+// DOES: [Network] Creates the object that uploads files to the servers of LIVE.
 namespace TnT {
 struct Manager {
     virtual void Run();

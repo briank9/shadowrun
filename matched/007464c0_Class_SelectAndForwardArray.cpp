@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Looks up an entry by its number in the list at offset 0xa8, or at 0x78 when a global mark is set, and returns its text.
 struct Result {
     int fields[3];
     ~Result();

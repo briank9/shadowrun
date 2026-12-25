@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: TnT::CExecuteScriptRequest::CExecuteScriptRequest
+// DOES: [Network] Creates the order to run a script on the server.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // TnT::CExecuteScriptRequest::CExecuteScriptRequest(name, script, args): EH states 0 = base IUploadRequest
 // (dtor 0x988200), 1-3 = std::string members +4/+0x20/+0x3c.

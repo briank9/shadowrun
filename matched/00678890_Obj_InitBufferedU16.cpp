@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Starts drawing with vertices that the caller writes: gives out the memory for a given number of vertices.
 struct Sub { int Fill(void* p, unsigned n); };
 struct O { char pad[0x6c]; bool b6c; char p1[3]; Sub* s70; unsigned char b74; char padx; char buf[2]; unsigned short w78; int i7c;
   Sub* Make(int a, int b);

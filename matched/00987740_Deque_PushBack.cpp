@@ -1,5 +1,6 @@
 // FUNCTION: 0x00987740
 // STATUS: MATCH (100.0%)
+// DOES: [Containers] Adds a 4-byte value to the end of a queue and gets more memory when needed.
 extern void* __cdecl AllocChunk(unsigned int count, int zero);
 struct Deque {
     int pad0;

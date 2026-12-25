@@ -1,4 +1,5 @@
 // STATUS: MATCH (from twin 00710b20)
+// DOES: [Memory] Destructor of an object with a counted text at offset 8, or of an array of them; frees the object or array if asked.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void* g_alloc;
 extern "C" void __stdcall free_node(void* p, void* alloc);

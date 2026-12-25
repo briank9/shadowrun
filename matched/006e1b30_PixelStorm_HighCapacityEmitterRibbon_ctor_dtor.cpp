@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::HighCapacityEmitterRibbon::HighCapacityEmitterRibbon
+// DOES: [Particles] Creates the settings of an emitter of ribbons, for very many particles, with an empty box.
 namespace PixelStorm {
 struct Emitter { char pad_4[0x3c]; Emitter(int x); virtual ~Emitter(); };
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

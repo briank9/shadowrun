@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Finds the price that belongs to a number: numbers from 10 to 19 in the first table, all others in the second; 0 if there is none.
 struct Entry { int id, field, value; };
 struct Table {
     Entry* entries;

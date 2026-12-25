@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over the two damage marks of a simple object from the network and damages or breaks the object if it is not yet so.
 struct Ent;
 struct HandleEntry { Ent* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

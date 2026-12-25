@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::State_Look::~State_Look
+// DOES: [AI] Destroys the AI state for looking around.
 namespace gaia {
 struct State {
   virtual ~State();

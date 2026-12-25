@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory at offset 0x10 and destroys the array of 8-byte entries at offset 8.
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void __stdcall Mem_FreeIfSet(void* p);

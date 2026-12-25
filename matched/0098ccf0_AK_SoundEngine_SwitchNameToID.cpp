@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: turns the name of a switch into its number within a group; reports an error and returns -1 for unknown names.
 // FUNCTION: 0x0098ccf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

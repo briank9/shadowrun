@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Characters] Creates an empty record of a place: the position is the largest float in all axes, the direction zero and the marks off.
 extern const float g_fltMax;    // 0xf1b990
 extern const float g_zeroF;     // 0xf1b18c
 struct Vec3 {

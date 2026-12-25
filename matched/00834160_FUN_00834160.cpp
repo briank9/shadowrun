@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::PauseObeyCommand::Create
+// DOES: [AI] Creates the order to wait (0x14 bytes) in the given memory pool.
 extern void* g_ptr_1959690;
 void* __cdecl Alloc_46dc70(unsigned int size, unsigned int arg);
 extern char g_vt_f5381c[];

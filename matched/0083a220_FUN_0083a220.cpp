@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds an entry of 12 bytes to the end of a growable list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

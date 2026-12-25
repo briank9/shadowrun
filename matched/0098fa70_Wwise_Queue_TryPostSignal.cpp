@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: asks the sound thread to work off the waiting orders and wakes it.
 // FUNCTION: 0x0098fa70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

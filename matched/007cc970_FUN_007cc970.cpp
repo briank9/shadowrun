@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the full-screen effect that blurs with seven samples and, if needed, then switches the render targets.
 struct Obj { void Arm(); };
 struct Sub { char pad_0[4]; int f4; };
 struct Ctx { char pad_0[0xa0]; Sub sub; };

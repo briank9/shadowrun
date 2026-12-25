@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Frees the data and the counted file name of a loaded file.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

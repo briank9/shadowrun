@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns which of the three quick slots holds a given tech item, or 3 if none does.
 struct S {
   char pad[0x338]; int a0; int b0; char pad2[0x8]; int a1; char pad3[0xc]; int a2;
   int Cls(int i);

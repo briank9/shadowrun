@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Signs an update for the effects of magic on to all magic objects that a character has.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

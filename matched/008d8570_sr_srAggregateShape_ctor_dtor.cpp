@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srAggregateShape::Create
+// DOES: [Physics] Creates a shape for debris (0x180 bytes) in the given memory pool.
 inline void* operator new(unsigned, void* p) { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_arg;

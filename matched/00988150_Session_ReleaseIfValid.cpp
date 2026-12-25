@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Looks for a server of LIVE after checking the sign-in, and closes the open session.
 #include <string.h>
 
 struct CriticalSection;

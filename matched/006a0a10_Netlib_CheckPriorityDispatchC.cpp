@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number below 3 into a message or reads it from one, with one bit in front that tells whether it is unset.
 namespace Netlib {
 struct Stream {
     int id, mode;

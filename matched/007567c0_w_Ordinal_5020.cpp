@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns a hidden number: from the protected memory of LIVE or, without that, from two values that are mixed.
 // FUNCTION: 007567c0
 void __stdcall Ordinal_5020(unsigned int a, int b, unsigned int* c);
 struct W {

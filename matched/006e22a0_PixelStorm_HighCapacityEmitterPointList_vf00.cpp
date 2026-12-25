@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys a list of emitter points, frees its array and the memory of the object if asked.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* h) throw();
 struct Base { char pad[0x50]; virtual ~Base(); };

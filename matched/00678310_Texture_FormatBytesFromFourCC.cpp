@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns how many bytes a block of a texture format takes; returns -1 for unknown formats.
 // FUNCTION: 00678310
 int __stdcall Texture_FormatBytesFromFourCC(unsigned int fmt) {
   switch (fmt) {

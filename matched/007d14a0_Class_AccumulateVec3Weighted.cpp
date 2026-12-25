@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Adds a pull to the movement of a character: a vector times the time step, with a mark that the grapple can set.
 struct Vec3 {
     float x, y, z;
     Vec3() {}

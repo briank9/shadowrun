@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::HighCapacityComponent::KillAll
+// DOES: [Particles] Removes all particles of a component at once and takes it out of the particle manager if it was running.
 struct Mgr { void Release(struct Comp* c); };
 extern Mgr* g_mgr;
 struct Comp { char pad0[0x130]; unsigned short w130; char pad1[0x50 - 2]; unsigned flags; char pad2[0x204 - 0x184]; unsigned short w204, w206, w208; char pad3[0x260 - 0x20a]; unsigned char b260;

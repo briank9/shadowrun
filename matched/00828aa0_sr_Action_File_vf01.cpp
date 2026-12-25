@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the script action for files; two of its values exist only in newer versions.
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5();

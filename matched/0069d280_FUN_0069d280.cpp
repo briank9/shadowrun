@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes an entry out of a doubly linked list and clears its links.
 struct Node { Node* lo; Node* hi; };
 struct List { Node* first; Node* last; List* Unlink(Node* n); };
 // FUNCTION: 0069d280

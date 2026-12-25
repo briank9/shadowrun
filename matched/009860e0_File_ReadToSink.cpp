@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a file in pieces of up to 1024 bytes and sends them; stops when the upload is cancelled.
 // File_ReadToSink: thiscall (ret 8). Reads the file in 1 KB blocks and feeds each block to this->Sink
 // (0x985970) until the byte count runs out, a flag stops it, or a read/sink fails.
 typedef void* HANDLE;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Sets two counters of all players in the list to zero.
 
 struct Entry { char pad[0x244]; int a; int b; };
 struct List { int Count(); Entry* Get(int i); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyRequestKickMessage::PartyRequestKickMessage_Fill
+// DOES: [Network] Creates the request to throw a machine out of the party.
 extern int g_type;
 struct Name { int chars[16]; };
 struct Base {

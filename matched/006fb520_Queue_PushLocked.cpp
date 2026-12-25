@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Adds a piece of drawing work to the current list of the HUD, under a lock.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

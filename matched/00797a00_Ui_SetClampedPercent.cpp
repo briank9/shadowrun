@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Changes the two sound volumes of a player by a given amount and keeps them from 0 to 100.
 struct Values {
     int pad[17];
     int first, second;

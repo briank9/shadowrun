@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::srGameTypeMasterEntry::Create
+// DOES: [Game modes] Creates an entry of the list of game types (0x20 bytes) in the given memory pool.
 namespace Adept {
 struct Allocator;
 extern int g_type;

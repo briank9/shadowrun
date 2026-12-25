@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Weapons] Counts down the time until the next shot and keeps what is left over for the next one.
 struct Timer {
     char pad[0x42c];
     bool pending;

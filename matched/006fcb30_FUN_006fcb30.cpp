@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Creates a box around a point with the same distance to all sides.
 struct Pair6 {
     float v[6];
     Pair6* Build(const float* p, float s);

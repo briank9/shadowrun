@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a step of particle physics with the values 0, 0, a standard value and 1.
 extern char g_00f41614[];
 extern float g_c68;
 struct Derived {

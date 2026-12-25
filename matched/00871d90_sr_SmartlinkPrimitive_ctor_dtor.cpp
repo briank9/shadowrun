@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SmartlinkPrimitive::Create
+// DOES: [HUD] Creates the drawable part of the smartlink picture (0xe0 bytes) in the given memory pool.
 extern int g_g;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);
 struct Base { char pad[0xcc - 4]; Base(int g) throw(); virtual ~Base(); };

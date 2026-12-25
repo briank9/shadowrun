@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates empty rules for one kind of spoken line, with seven hidden numbers that are zero.
 // Obj_ResetEncodedSlots: constructor of an object with six zeroed words and seven obfuscated (encoded)
 // values initialised to 0. Unwind map: six states, funclets destroy +0x18..+0x2c (dtor 0x4eaa00).
 struct Enc {

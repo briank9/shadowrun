@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether a blend is still in its first third, so that its curve has not started to rise.
 #include <math.h>
 extern float g_eps;
 struct Anim {

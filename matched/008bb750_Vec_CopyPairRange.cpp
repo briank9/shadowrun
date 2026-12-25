@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes a range of 16-byte records from a list and moves the rest up.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

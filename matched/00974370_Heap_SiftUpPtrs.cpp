@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 005b3840
+// DOES: [Containers] Moves a pointer up in a heap until its parent does not come before it, by a given order.
 struct Iterator {
     int* ptr;
     Iterator operator+(int i) { Iterator it = {ptr + i}; return it; }

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the AI of a player has nothing to do and has passed at least 5 seconds between two times of its character.
 struct Inner { char pad[0x138]; float a; char pad2[4]; float b; };
 extern const double g_k;
 struct srPlayerAI {

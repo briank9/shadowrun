@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Destructor of an object with the memory at offsets 0xdc and 0x9c, or of an array of them; frees the object or array if asked.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%, 517/517B)
+// NAME: sr::MagicEffectsUpdate::MagicEffectsUpdate
+// DOES: [Network] Creates an update for the effects of magic with empty records for all 32 players.
 // FUNCTION: 00983200
 struct Base {
     Base(int kind, int a, int b, int c, int d); // 0x8623e0

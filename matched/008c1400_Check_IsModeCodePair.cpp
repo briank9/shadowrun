@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether the present or the next animation state is one of 10, 11, 24 and 25.
 struct Obj {
   int A();   // 0x4af700
   int B();   // 0x4af810

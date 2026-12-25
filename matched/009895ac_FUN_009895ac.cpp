@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: returns whether this program file contains managed code (.NET).
 // FLAGS: /O1 /Gy
 // FILLER: The _ReadWriteBarrier() makes no code; it keeps the header address in a register.
 // FUNCTION: 009895ac

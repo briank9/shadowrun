@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] C runtime: unloads a DLL that was loaded at first use and puts its table of functions back to the start.
 // FLAGS: /O1 /Oy- /hotpatch /Gy
 // delayhlp.cpp (VS2005 delayimp.lib): __FUnloadDelayLoadedDLL2
 #include <windows.h>

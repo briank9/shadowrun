@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::HUDVision::HUDVision
+// DOES: [HUD] Creates the HUD part for the marks of Enhanced Vision, with three empty lists.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

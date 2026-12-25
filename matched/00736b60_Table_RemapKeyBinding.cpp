@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Swaps two key numbers in a table of key bindings: 0x4b becomes 0x1a or the other way round, depending on the mark at offset 0x3a.
 struct Binding {
     int action;
     int key;

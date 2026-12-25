@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies 19 values of a 56-byte record from the given record to the object and returns the object; used by sr::Weapon::SendShotRecord and NetWeaponCommand_CopyConstruct.
 struct Record38 {
   char c[8];
   int i8, ic, i10;

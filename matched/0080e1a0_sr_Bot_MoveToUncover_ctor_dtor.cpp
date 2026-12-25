@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_MoveToUncover::~Bot_MoveToUncover
+// DOES: [Bots] Destroys the bot state for leaving cover, with its running path search.
 // FUNCTION: 0x0080e1a0
 // FLAGS: /O2 /Gy /EHsc
 struct Sub80e {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Gets memory for n entries of 104 bytes, and raises an out of memory error when there is none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

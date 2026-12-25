@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Reads two groups of eight floats and two more floats from a stream.
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

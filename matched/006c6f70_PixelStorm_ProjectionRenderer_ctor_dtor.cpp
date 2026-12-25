@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::ProjectionRenderer::~ProjectionRenderer
+// DOES: [Particles] Destroys the drawer for particles that are projected on surfaces.
 namespace PixelStorm {
 struct Resource {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ComboSlot::~ComboSlot
+// DOES: [Animation] Destroys one part of a row of animations and gives up its animation.
 namespace sr {
 struct SlotBase {
     virtual ~SlotBase();

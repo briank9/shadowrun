@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Stores in the network record of a magic whether it is in use, for all 32 players or in the common record, and notes a change.
 // Obj_SetDirtyFlagsForSlots: gets a slot index from the object (vslot 0x14). If the global mode flag is set,
 // updates that slot in all 32 rows, otherwise only the local row; a changed value sets the slot's dirty flag.
 struct Src {

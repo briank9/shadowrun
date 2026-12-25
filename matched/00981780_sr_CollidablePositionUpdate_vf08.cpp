@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the place, the turn and the further marks of a loose object from a message.
 // FILLER: __declspec(align(16)) on the local length is a no-code knob (stack alignment).
 #include <math.h>
 #pragma intrinsic(sqrt)

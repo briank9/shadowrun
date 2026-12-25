@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a copy of a pair of two user identifiers.
 #include <string.h>
 namespace Netlib {
 struct Index { unsigned low, high; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the four textures at offset 0x6c of the movie player.
 struct Member { virtual ~Member(); };
 
 struct Obj {

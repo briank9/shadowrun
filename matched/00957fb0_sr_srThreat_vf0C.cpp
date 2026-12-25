@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether the AI knows the place of an opponent; false for a character whose reference at offset 0x84 is empty.
 struct Node { bool Is(void* g); };
 extern void* g_g;
 struct M84 { int Get(); };

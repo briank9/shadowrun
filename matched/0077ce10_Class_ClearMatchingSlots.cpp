@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Removes a tech item from the quick slot that holds it and tells the server.
 struct Owner;
 struct Manager {
     void Net_SendControlMapping(Owner*, int, int, int, int);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Changes the essence of a character: adds a positive amount and uses up a negative one; returns whether that worked.
 struct Biped;
 struct Methods {
     void* pad[0x2b8 / 4];

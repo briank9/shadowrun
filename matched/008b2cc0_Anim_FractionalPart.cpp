@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Returns which part of its length a camera path has passed; the time starts again after the end, and a time before the end counts as 0.
 #include <math.h>
 struct Timer {
     char pad[0x2c];

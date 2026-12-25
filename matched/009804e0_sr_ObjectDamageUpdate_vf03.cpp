@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the health of an object and whether it is broken, and packs them if something has changed since the last time.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <string.h>
 #pragma intrinsic(memset)

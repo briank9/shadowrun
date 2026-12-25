@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the host for a vote about a player, or takes the own vote back if there was one.
 // FLAGS: /O2 /Gy /GS
 struct TargetMgr;
 struct LocalPacket { char buf[0xb8]; LocalPacket(TargetMgr* mgr, void* a1, void* a2, bool b); };

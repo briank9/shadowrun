@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0%)
+// DOES: [Lights] Copies nine numbers that describe the light from all sides for one color.
 // FUNCTION: 006fb7e0
 struct Record { float a[9]; };
 struct Object { Record records[3]; void Copy(const Object&); };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Calculates where an emitter along bones is at the time of a particle: its start plus speed times time.
 struct Vec3 { float x, y, z;
   Vec3() {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

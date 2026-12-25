@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Removes the entry with a given index from the list of lights at offset 0x2e0 and moves up the later ones.
 struct Array {
     char pad_0[0x2e0];
     int count;

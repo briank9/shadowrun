@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Gives a used piece of drawing work of the HUD back to the free list, under a lock.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

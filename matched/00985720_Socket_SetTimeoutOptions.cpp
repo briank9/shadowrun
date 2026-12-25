@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a socket for a connection and sets the time limit for sending and receiving to 5 seconds.
 extern "C" int __stdcall socket(int, int, int);
 extern "C" int __stdcall setsockopt(int, int, int, const void *, int);
 extern "C" int __stdcall WSAGetLastError();

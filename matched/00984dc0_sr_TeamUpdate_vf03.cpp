@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the value at offset 0x54 of a team and packs it in 16 bits if it has changed since the last time.
 #include <string.h>
 #pragma intrinsic(memset)
 struct Obj { char pad_0[0x54]; int value; };

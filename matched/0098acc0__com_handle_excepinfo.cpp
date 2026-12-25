@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] COM help: turns the details of a failed call into an error number and keeps its texts as further information.
 // _com_handle_excepinfo (VS2005 comsupp): fill an IErrorInfo from an EXCEPINFO, free its BSTRs, return the HRESULT
 #include <ole2.h>
 

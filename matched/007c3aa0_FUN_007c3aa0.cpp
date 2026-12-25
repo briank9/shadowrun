@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a record with eleven given floats.
 struct Floats11 {
     float v[11];
     Floats11* Init(float a0, float a1, float a2, float a3, float a4, float a5,

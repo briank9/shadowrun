@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Magic] Stores two places in the network record of a magic, for all 32 players or in the common record, unless places are already waiting there.
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }

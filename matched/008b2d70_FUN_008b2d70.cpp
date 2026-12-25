@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Camera] Moves the time of a camera path on by a part of its length and returns whether the end is reached.
 struct Timer {
   char pad0[0x2c];
   float acc;                                           // +0x2c

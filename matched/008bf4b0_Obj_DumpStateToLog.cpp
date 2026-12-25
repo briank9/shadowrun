@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gets the drawing state from an object and hands it on to be written.
 struct __declspec(align(16)) State {
     int data[0x58];
     State();

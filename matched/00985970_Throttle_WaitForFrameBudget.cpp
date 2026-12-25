@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Waits until enough time has passed for the allowed speed and then sends a piece of data; returns whether that worked.
 #include <windows.h>
 extern DWORD lastTick;
 struct Throttle {

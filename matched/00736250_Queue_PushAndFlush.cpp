@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Puts a screen on top of the HUD and activates it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

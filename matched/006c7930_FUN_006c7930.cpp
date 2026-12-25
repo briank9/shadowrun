@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PixelStorm::LightRenderer::Create
+// DOES: [Particles] Creates the drawer for particles that give light (0xa0 bytes) in the given memory pool.
 extern "C" char FUN_006c7930_vftable[];
 extern int g_006c7930_arg;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

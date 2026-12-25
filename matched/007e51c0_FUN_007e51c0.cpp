@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::ForcePhenomenaModel::Create
+// DOES: [Magic] Creates the settings of an effect that pushes things (0xc8 bytes) in the given memory pool.
 // Elemental-style factory: Pool_Alloc(0xc8, pool), base ctor with global context, own vptr, two fields cleared.
 void* Pool_Alloc(unsigned size, void* pool);
 extern void* g_ctx7e51c0;                              // DAT_01957cbc

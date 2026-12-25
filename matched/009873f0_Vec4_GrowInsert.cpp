@@ -1,4 +1,5 @@
 // STATUS: MATCH (VS2005 real STL, nested sink dqs_i; scored symbol on the FUNCTION line)
+// DOES: [Containers] Makes the table of the blocks of a queue larger and raises an error when the queue would be too long.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10; p5..p8 = by-value Quad via Quad* local; p1 and p3 stored through unsigned int& locals)
+// DOES: [Audio] Wwise: sends a message of kind 0x20 about a sound to the monitor, unless its number has the mark 0x40000000.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns whether the second hidden mark of a kind of spoken line is set, for one of three groups of listeners.
 struct Flag { int value; int Get(); };
 struct Entry {
     char pad[0x24];

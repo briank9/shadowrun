@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Wwise: starts the sound system: takes the settings or the standard ones and creates the memory pools and all parts.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0098d840

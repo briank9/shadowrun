@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Changes the length of an array of 16-byte records and fills new ones with zeros.
 struct Vec4 {
     float x, y, z, w;
 };

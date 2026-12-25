@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::SmartlinkElement::~SmartlinkElement
+// DOES: [HUD] Destroys the smartlink picture with its two references.
 struct Base {
     char pad[0x154];
     virtual ~Base();

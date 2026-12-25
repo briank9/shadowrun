@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns a part of a number as a whole number, but not below or above two limits.
 struct Obj_0084fc20 {
     int Calc(int x);
     char pad_0[0x18];

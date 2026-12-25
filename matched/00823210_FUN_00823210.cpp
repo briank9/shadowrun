@@ -1,4 +1,6 @@
 // STATUS: MATCH (ref/plain mix: plain f4c,f50,b54 stores pin xor before vptr)
+// NAME: sr::State_Obey::State_Obey
+// DOES: [AI] Creates an object of the class sr::State_Obey: runs the constructor of gaia::State and sets the start values of its 7 fields.
 struct Base0 { virtual void b(); char pad[0x20]; Base0(int a) throw(); };
 struct Der : Base0 {
   Der(int a);

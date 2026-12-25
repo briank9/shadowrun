@@ -1,4 +1,6 @@
 // STATUS: MATCH - real constructor: the vtable store stays in front of the inlined member constructor
+// NAME: sr::Smartlink::Create
+// DOES: [Tech] Creates the smartlink item (0x80 bytes) in the given memory pool.
 // FUNCTION: 00873af0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 void* __cdecl operator new(unsigned sz, int tag) throw();       // 0x46dc70

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Stores a number and three floats at offset 0xd0 and starts the time there from zero.
 struct Object {
     char pad[0xd0];
     int first, second;

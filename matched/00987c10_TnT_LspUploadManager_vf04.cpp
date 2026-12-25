@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Adds an order to the list of waiting uploads and wakes the thread if it is running.
 #include <windows.h>
 
 namespace TnT {

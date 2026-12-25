@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns which part of the 2048 places of a send window is still free, from 0 to 1.
 struct Ring {
     unsigned id, head, tail;
     double Fraction() const;

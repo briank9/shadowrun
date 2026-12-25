@@ -1,4 +1,5 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Wwise: unloads a sound bank by its name.
 // FUNCTION: 0x0098c9a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

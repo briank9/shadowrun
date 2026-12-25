@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Starts an upload manager: creates its lock, two events and its thread.
 typedef unsigned long (__stdcall *ThreadProc)(void*);
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);

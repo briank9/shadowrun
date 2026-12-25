@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Writes a point in time as text with month, day, year, hour and minute.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <time.h>
 #include <stdio.h>

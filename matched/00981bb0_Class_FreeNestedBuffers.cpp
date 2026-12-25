@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets what is known about the place of a loose object for one player back to the start and frees the memory.
 // Class_FreeNestedBuffers: zero a double, delete the two owned objects (sister of 00981f10).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;

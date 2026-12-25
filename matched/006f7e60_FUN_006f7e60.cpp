@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the size of a picture point in the space of the shader, with a possible change of the y axis.
 struct Vec2 {
     float x, y;
     Vec2() {}

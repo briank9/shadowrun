@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves the top of a heap of 16-byte entries to another place and puts a new entry into the heap.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Elem {
     double a;

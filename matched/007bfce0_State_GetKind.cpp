@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Bots] Finds which of four ranges a number lies in and returns 1 to 4; returns 5 if it lies in none.
 struct Range {
   int id;
   float lo;

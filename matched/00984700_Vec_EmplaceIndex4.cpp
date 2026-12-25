@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a 4-byte value to a list at a given place and gives out its new place.
 // Vector_IndexToIterator: VS2005 vector<T*>::insert(iterator where, const T& val):
 // off = size()==0 ? 0 : where-begin(); _Insert_n(where, 1, val); return begin()+off.
 typedef int Ty;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the given number if it is 0 to 6, else -1.
 // FUNCTION: 00711e10
 int __cdecl Enum_ValidateIndex7(unsigned v) {
     switch (v) {

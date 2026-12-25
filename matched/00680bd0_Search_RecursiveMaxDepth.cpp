@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Teams] Tries all choices of players for a team and returns the best rating that is found.
 struct Balance {
     int score(unsigned, int, int, unsigned*, int);
     int search(unsigned, int, int, int, unsigned*, unsigned, int);

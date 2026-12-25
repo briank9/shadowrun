@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Economy] Gets memory for n entries of 56 bytes, and raises an out of memory error when there is none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 32-byte entries in empty memory as copies of one value; used by LoadOutEntry32_AppendN.
 struct Slot {
     float time;
     int a, b, reserved, c, d;

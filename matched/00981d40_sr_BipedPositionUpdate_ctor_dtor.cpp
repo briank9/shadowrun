@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::BipedPositionUpdate::BipedPositionUpdate
+// DOES: [Network] Creates an update for the place of a character with empty data for all 32 players.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: no-code knobs: the volatile fields in Data only order the zero stores between the pushes of the array-constructor call.
 namespace Netlib {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Stops a movie for a while or lets it go on.
 extern "C" int __stdcall BinkPause(void*, int);
 struct Movie {
     char pad[0x24];

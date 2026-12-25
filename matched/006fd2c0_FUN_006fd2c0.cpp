@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Swaps two entries in two lists that belong together, one with 8-byte and one with 4-byte entries.
 // FUNCTION: 006fd2c0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Prop { float v; Prop(const Prop& o) : v(o.v) {} __forceinline Prop& operator=(const Prop& o) { v = o.v; return *this; } };

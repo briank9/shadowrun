@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::Bot_Purchase::Create
+// DOES: [Bots] Creates the bot state for buying things (0x58 bytes) in the given memory pool.
 extern "C" char V58[];
 extern int g_58arg;
 extern const float g_f28424;

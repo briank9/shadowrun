@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the area of the mission where the artifact or the goal of the team lies, first exactly and then with a margin of 1.
 struct Cfg { int Get(void* p, float d, int z); };
 struct Svc { virtual void v0(); };
 struct SvcBase {

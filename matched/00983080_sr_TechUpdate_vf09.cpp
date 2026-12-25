@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Takes over from the network which tech items of a character are switched on.
 namespace sr {
 struct Tech {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();

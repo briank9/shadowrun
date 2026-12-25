@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: sr::GeckoModel::GeckoModel
+// DOES: [Magic] Creates an object of the class sr::GeckoModel: runs the constructor of sr::Tech::Model and sets the start values of its 7 fields.
 // FUNCTION: 007e29d0
 // FLAGS: /O2 /Gy /arch:SSE2
 struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} };

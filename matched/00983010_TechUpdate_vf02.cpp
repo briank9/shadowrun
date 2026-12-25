@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Notes which of the ten tech items a character has and how many, for one player.
 // FUNCTION: 00983010
 struct Handle {
   char Map_IsRangeNonEmptyB(int idx);

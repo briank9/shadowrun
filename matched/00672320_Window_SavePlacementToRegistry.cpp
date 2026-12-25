@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Saves the place and size of the window in the registry, and whether it is maximized.
 struct WP { unsigned length, flags, showCmd; int a[8]; };
 extern "C" __declspec(dllimport) int __stdcall GetWindowPlacement(void*, WP*);
 extern "C" __declspec(dllimport) int __stdcall IsZoomed(void*);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an empty ring buffer of 16384 bytes with the factor 1.
 struct Buf {
     int f0;
     int f4;

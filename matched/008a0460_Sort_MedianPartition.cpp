@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves a middle value of a range of 16-byte entries to its middle, as a step of sorting.
 // VS2005 std::_Median over a 16-byte record vector; iterators are a pointer-wrapper class passed by value; _Med3 (0x89fe40) out of line.
 struct Rec16 { int a, b, c, d; };
 struct It { Rec16* p; It operator+(int n) const { It r; r.p = p + n; return r; } It operator-(int n) const { It r; r.p = p - n; return r; } int operator-(const It& o) const { return p - o.p; } };

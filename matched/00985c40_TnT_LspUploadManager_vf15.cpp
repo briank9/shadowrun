@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the order to run a script on the server; raises an out of memory error when there is no memory.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Characters] Passes a color on to the model of the character and stores it in its shader values too.
 struct V4 {
   float x, y, z, w;
   V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

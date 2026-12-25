@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Collects the two damage marks of a simple object and packs them if something has changed since the last time.
 #include <string.h>
 #pragma intrinsic(memset)
 struct Obj;
