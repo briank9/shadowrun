@@ -1,5 +1,5 @@
-// STATUS: 94.7% RTM, one helper set for both bodies, hkSimdReal scale arguments; same size
-// left: x87 load order of three first components: the t term of the first interpolation, and the first terms of the scales of the second body
+// STATUS: 99.8% exact length, no filler; left: the operand order of one product (t * v1.x) in the first inlined setInterpolate4 (2 rows)
+// DOES: [Physics] Resolves one contact between two moving bodies at the moment of impact: works out the collision impulse, tells the listener before and after, reports the approach speed of each body and gives both their new velocities.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 #include <math.h>
@@ -14,7 +14,7 @@ __declspec(align(16)) struct hkVector4 {
 
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline void _setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
-  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
   __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
@@ -25,7 +25,7 @@ __declspec(align(16)) struct hkVector4 {
   }
   __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, const hkSimdReal& t) {
     const hkReal s = 1.0f - t; const double tt = t;
-    x = (hkReal)(s * v0.x + tt * v1.x); y = (hkReal)(s * v0.y + tt * v1.y); z = (hkReal)(s * v0.z + tt * v1.z); w = (hkReal)(s * v0.w + tt * v1.w);
+    x = (hkReal)(s * v0.x + tt * v1.x); y = (hkReal)(v0.y * s + v1.y * tt); z = (hkReal)(v0.z * s + v1.z * tt); w = (hkReal)(v0.w * s + v1.w * tt);
   }
   __forceinline void setZero4() { x = y = z = w = 0.0f; }
   __forceinline void mul4S(const hkSimdReal& s) { const hkReal& r = s.m_real; x *= r; y *= r; z *= r; w *= r; }
@@ -102,7 +102,7 @@ extern "C" hkReal __cdecl hkSimpleConstraintUtil_Collide(const hkSimpleConstrain
 extern "C" void __cdecl hkSimpleConstraintUtil_getPointVelocity(const hkSimpleConstraintInfo& info, hkBodyVelocity& velA, hkBodyVelocity& velB, hkVector4& out); // 00c1c550
 struct hkSweptTransform {
   hkVector4 m_centerOfMass0, m_centerOfMass1, m_rotation0, m_rotation1, m_centerOfMassLocal; // com0.w = base time, com1.w = inverse delta time
-  hkReal getInvDeltaTimeRef() const { return m_centerOfMass1(3); }
+  __forceinline hkSimdReal getInvDeltaTimeRef() const { return m_centerOfMass1(3); }
   __forceinline hkReal getInterpolationValue(hkReal t) const { return hkReal((t - m_centerOfMass0(3)) * m_centerOfMass1(3)); }
 };
 struct hkRigidMotion {
@@ -150,9 +150,9 @@ void __cdecl solveSingleContactToi(const hkContactPoint& cp, hkReal time, hkSimp
   vel[0].m_angular = motionA->m_angularVelocity;
   vel[1].m_linear = motionB->m_linearVelocity;
   vel[1].m_angular = motionB->m_angularVelocity;
-  hkBodyVelocity swept[2];
-  initSweptVelocity(motionA, swept[0]);
-  initSweptVelocity(motionB, swept[1]);
+  hkBodyVelocity sweptB; hkBodyVelocity sweptA;
+  initSweptVelocity(motionA, sweptA);
+  initSweptVelocity(motionB, sweptB);
   hkMatrix3 base;
   base.getColumn(0) = cp.getNormal();
   calculatePerpendicularVector(cp.getNormal(), base.getColumn(1));
@@ -164,8 +164,8 @@ void __cdecl solveSingleContactToi(const hkContactPoint& cp, hkReal time, hkSimp
   hkReal impulse = hkSimpleConstraintUtil_Collide(info, params, vel[0], vel[1]);
   output.m_impulse = impulse;
   listener->afterCollide(cp, impulse, input[0], vel[0], input[1], vel[1]);
-  hkSimpleConstraintUtil_getPointVelocity(info, swept[0], vel[1], com);
-  hkVector4 velB; hkSimpleConstraintUtil_getPointVelocity(info, vel[0], swept[1], velB);
+  hkSimpleConstraintUtil_getPointVelocity(info, sweptA, vel[1], com);
+  hkVector4 velB; hkSimpleConstraintUtil_getPointVelocity(info, vel[0], sweptB, velB);
   output.m_projectedVelocityA = com(0);
   output.m_projectedVelocityB = velB(0);
   motionA->setLinearVelocity(vel[0].m_linear);

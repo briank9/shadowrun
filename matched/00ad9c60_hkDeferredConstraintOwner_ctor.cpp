@@ -1,4 +1,4 @@
-// STATUS: 92.6% hkCpuAgentSectorJob (Havok 4.5 agent sector job); length exact; left: spill slot order of the iterator scalars, sector pointer load, sector end add, island merge order
+// STATUS: 93.8% length exact, no filler; left: slots of the next sector index and nextNext swapped, sector pointer loaded before instead of after the owner constructor, sector end add, two pushes
 // DOES: [Physics] Worker job that runs the narrow collision checks for one part (sector) of a group of touching objects, then hands the results and queued commands back and takes the next job.
 // NAME: hkCpuAgentSectorJob
 // NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
@@ -186,7 +186,8 @@ struct hkpConstraintOwner : public hkReferencedObject {
 struct hkpPhysicsCommand { unsigned char m_type; };
 struct hkpAddCmd : hkpPhysicsCommand { hkpConstraintInstance* m_object0; int m_object1;
     __forceinline hkpAddCmd(hkpConstraintInstance* a, int b) : m_object0(a), m_object1(b) { m_type = 0; } };
-struct hkpRemoveCmd : hkpPhysicsCommand { hkpConstraintInstance* m_object;
+// The 8-byte alignment is inferred from the stack slot of the temporary in the original.
+struct __declspec(align(8)) hkpRemoveCmd : hkpPhysicsCommand { hkpConstraintInstance* m_object;
     __forceinline hkpRemoveCmd(hkpConstraintInstance* a) : m_object(a) { m_type = 1; } };
 
 struct hkpPhysicsCommandQueue {
@@ -288,12 +289,8 @@ int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, 
     hkpAgentNnEntry* entry = &sector->m_data[0];
     hkpAgentNnEntry* nextEntry = entry + 1;
     hkpAgentNnEntry* nextNext = nextEntry + 1;
-    if (nextEntry >= end) {
-        nextEntry = 0;
-        nextNext = 0;
-    } else {
-        if (nextNext >= end) nextNext = 0;
-    }
+    if (nextEntry >= end) { nextEntry = 0; nextNext = 0; } else { if (nextNext >= end) nextNext = 0; }
+
     do {
         hkCpuProcessAgentHelperFunc(entry, tl.m_collisionInput, processOutput, tl.m_simulation);
 
@@ -310,30 +307,13 @@ int __cdecl hkCpuAgentSectorJob(hkpMtThreadStructure& tl, hkJobQueue& jobQueue, 
 
         entry = nextEntry;
         nextEntry = nextNext;
-        if (nextNext) {
-            nextNext = nextNext + 1;
-            if (nextNext >= end) {
-                sectorIndex++;
-                if (--sectorsLeft >= 0) {
-                    hkpAgentNnSector* s = island->m_sectors[sectorIndex];
-                    nextNext = &s->m_data[0];
-                    end = SectorEnd(island, s, sectorIndex + 1);
-                } else {
-                    nextNext = 0;
-                }
-            }
-        }
+        if (nextNext) { nextNext = nextNext + 1; if (nextNext >= end) { sectorIndex++; if (--sectorsLeft >= 0) { hkpAgentNnSector* s = island->m_sectors[sectorIndex]; nextNext = &s->m_data[0]; end = SectorEnd(island, s, sectorIndex + 1); } else { nextNext = 0; } } }
+
     } while (entry);
 
     if (job.m_header == 0) {
         tl.m_world->lockIslandForConstraintUpdate(island);
-        hkpConstraintInfo& d = constraintOwner.m_constraintInfo;
-        island->m_maxSizeOfSchema = hkMath_max2(island->m_maxSizeOfSchema, d.m_maxSizeOfSchema);
-        const int results = d.m_numSolverResults;
-        const int temps = d.m_numSolverElemTemps;
-        island->m_numSolverResults += results;
-        island->m_numSolverElemTemps += temps;
-        island->m_sizeOfSchemas += d.m_sizeOfSchemas;
+        hkpConstraintInfo& d = constraintOwner.m_constraintInfo; island->m_maxSizeOfSchema = hkMath_max2(island->m_maxSizeOfSchema, d.m_maxSizeOfSchema); const int results = d.m_numSolverResults; const int temps = d.m_numSolverElemTemps; island->m_numSolverResults += results; island->m_numSolverElemTemps += temps; island->m_sizeOfSchemas += d.m_sizeOfSchemas;
         hkpPhysicsCommandQueue& q = constraintOwner.m_commandQueue;
         if (q.m_size) {
             hkPhysicsCommandMachineProcess(tl.m_world, (hkpPhysicsCommand*)q.m_start.val(), q.m_size);

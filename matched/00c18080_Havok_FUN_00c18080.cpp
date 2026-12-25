@@ -1,14 +1,17 @@
-// STATUS: 98.0% hkExportImpulsesAndRhs-shaped schema walker, 7080 of 7080 bytes, all jump targets and all but four stack slot uses equal; 100 instruction rows (added plus removed) differ, 40 with registers and slots masked. Left: x87 operand orders set by variable ids, index register order in the limit part of case 26, reload order at its end
+// STATUS: 98.5% schema walker, 7080 of 7080 bytes; left: x87 operand orders of about 20 pairs, index register order in the limit part of case 26, reload order at its end
+// DOES: [Physics] Walks the list of constraint records after a solver run and writes, for every constraint row, the impulse that was applied and the velocity error that is left.
 // FLAGS: /O2 /Gy
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
-  void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-  void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  void mul4(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; w = a.w * w; }
-  void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-  void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
-  hkSimdReal horizontalAdd3() const { return y + x + z; }
+__forceinline float& operator()(int i) { return (&x)[i]; } __forceinline float operator()(int i) const { return (&x)[i]; }
+__forceinline float& at(int i) { return (*this)(i); } __forceinline float at(int i) const { return (*this)(i); }
+__forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+__forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = (&a.x)[0] - (&b.x)[0]; y = (&a.x)[1] - (&b.x)[1]; z = (&a.x)[2] - (&b.x)[2]; w = (&a.x)[3] - (&b.x)[3]; }
+__forceinline void mul4(const hkVector4& a) { (*this)(0) *= a.x; (*this)(1) *= a.y; (*this)(2) *= a.z; (*this)(3) *= a.w; }
+__forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+__forceinline void sub4(const hkVector4& a) { x = x - (&a.x)[0]; y = y - (&a.x)[1]; z = z - (&a.x)[2]; w = w - (&a.x)[3]; }
+__forceinline hkSimdReal horizontalAdd3() const { return y + x + z; }
 };
 struct Body {
   hkVector4 m0;
@@ -46,7 +49,7 @@ float Math_MinFloat(float a, float b);
 static __forceinline float JacVel(const Body* ba, const Body* bb, const Jac* j) {
   hkVector4 t1; t1.setMul4(j->angA, ba->v);
   hkVector4 d; d.setSub4(ba->p, bb->p);
-  hkVector4 t3; t3.setMul4(j->angB, bb->v);
+  const hkVector4& rb1 = bb->v; hkVector4 t3; t3.setMul4(j->angB, rb1);
   d.mul4(j->lin);
   t1.add4(t3);
   t1.add4(d);
@@ -54,7 +57,7 @@ static __forceinline float JacVel(const Body* ba, const Body* bb, const Jac* j) 
 }
 static __forceinline float JacAngVel(const Body* ba, const Body* bb, const JacA* j) {
   hkVector4 v1; v1.setMul4(j->a, ba->v);
-  hkVector4 v2; v2.setMul4(bb->v, j->b);
+  const hkVector4& ra3 = j->b; hkVector4 v2; v2.setMul4(ra3, bb->v);
   v1.add4(v2);
   return v1.horizontalAdd3();
 }
@@ -73,9 +76,9 @@ static __forceinline float ErrorScaled(const Body* ba, const Body* bb, const Jac
 static __forceinline void SeparationVec(const Body* ba, const Body* bb, const JacP* j, hkVector4& a0) {
   const hkVector4& vB = bb->v; const hkVector4& lB = bb->p; const hkVector4& lA = ba->p;
   a0.setMul4(j->angA, ba->v);
-  hkVector4 a1; a1.setMul4(vB, j->angB);
+  const hkVector4& ra6 = j->angB; hkVector4 a1; a1.setMul4(ra6, vB);
   hkVector4 l0; l0.setMul4(lA, j->linA);
-  hkVector4 l1; l1.setMul4(lB, j->linB);
+  const hkVector4& rb8 = j->linB; hkVector4 l1; l1.setMul4(lB, rb8);
   a0.add4(a1);
   l0.sub4(l1);
   a0.add4(l0);
@@ -83,8 +86,8 @@ static __forceinline void SeparationVec(const Body* ba, const Body* bb, const Ja
 
 static __forceinline float ResidualTerm(const Body* ba, const Body* bb, const JacA* j, float x, float y) {
   const hkVector4& vb = bb->v; const hkVector4& va = ba->v;
-  hkVector4 v1; v1.setMul4(j->a, va);
-  hkVector4 v2; v2.setMul4(vb, j->b);
+  const hkVector4& ra9 = va; hkVector4 v1; v1.setMul4(ra9, j->a);
+  const hkVector4& rb10 = j->b; hkVector4 v2; v2.setMul4(vb, rb10);
   v1.add4(v2);
   const float w = j->b.w;
   float d = v1.horizontalAdd3();

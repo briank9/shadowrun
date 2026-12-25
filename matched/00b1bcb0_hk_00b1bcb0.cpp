@@ -1,7 +1,7 @@
-// STATUS: PARTIAL (90.5%)
+// STATUS: PARTIAL (91.1%), exact length, no filler; left: in the two loops that reset the states after a failed step the pointer `states` is reloaded in every pass (14 rows)
 // DOES: [Physics] Resolves one time-of-impact event: applies the collision response, re-solves the bodies it wakes up, and spreads to their neighbours until the constraints hold or the resources run out.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NOTE: no-code knobs used: two empty "{ int q = 0; if (q) {} }" blocks, which only change the compiler symbol count and with it the x87 operand order. Left over: the numSolved = 0 store comes two instructions early, ebx is loaded before instead of after the 00b1a510 call. Function and type names without an address note are descriptive guesses.
+// NOTE: Function and type names without an address note are descriptive guesses.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {
@@ -79,7 +79,6 @@ template <typename T> struct hkLocalArray : public hkArray<T> {
 };
 
 typedef float hkReal;
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct hkBool { char m_bool; __forceinline operator bool() const { return m_bool != 0; } hkBool(bool b); };
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
@@ -207,9 +206,11 @@ int __cdecl hk_00b1bcb0(hkpToiResources& info, SolverState* s, hkpToiEvent& even
 {
   hkInplaceArray<ConstraintInfo, 64> constraints;
   hkpEntity* e0 = event.m_entities[0];
-  int numSolved = 0;
-  hkpSimulationIsland* island = !e0->isFixed() ? event.m_entities[0]->m_simulationIsland : event.m_entities[1]->m_simulationIsland;
-  hkLocalArray<hkpEntity*> bodies(island->m_numEntities);
+  int numSolved;
+  hkpSimulationIsland* island; if (!e0->isFixed()) { numSolved = 0; island = event.m_entities[0]->m_simulationIsland; } else { numSolved = 0; island = event.m_entities[1]->m_simulationIsland; }
+//event.m_entities[0]->m_simulationIsland : event.m_entities[1]->m_simulationIsland;
+  const int numBodies = island->m_numEntities;
+  hkLocalArray<hkpEntity*> bodies(numBodies);
   if (!event.m_entities[0]->isFixed()) {
     bodies.pushBackUnchecked(event.m_entities[0]);
     hkMotionState* ms = event.m_entities[0]->getMotionState();
@@ -223,10 +224,9 @@ int __cdecl hk_00b1bcb0(hkpToiResources& info, SolverState* s, hkpToiEvent& even
     states[event.m_entities[1]->m_index] = 2;
   }
   hkInplaceArray<hkpEntity*, 64> activated;
-  event.m_contactMgr->toiCollisionResponse(event, world->m_toiCollisionResponseRotateNormal, activated);
+  hkpContactMgr* contactMgr = event.m_contactMgr;
+  contactMgr->toiCollisionResponse(event, world->m_toiCollisionResponseRotateNormal, activated);
   if (activated.getSize() == 0) {
-    { int q0 = 0; if (q0) {} }
-    { int q1 = 0; if (q1) {} }
     if (!event.m_entities[0]->isFixed()) {
       hkMotionState* ms = event.m_entities[0]->getMotionState();
       calcTransAtT1(ms->m_sweptTransform, ms->m_transform);
@@ -240,7 +240,7 @@ int __cdecl hk_00b1bcb0(hkpToiResources& info, SolverState* s, hkpToiEvent& even
   {
   hkpEntity* act[2];
   act[0] = activated[0];
-  act[1] = 0; if (activated.getSize() > 1) act[1] = activated[1];
+  act[1] = activated.getSize() > 1 ? activated[1] : 0;
   fn_bf33b0();
   Toi_AddAccumulators(s, bodies.begin(), bodies.getSize());
   bool first = true;
@@ -291,9 +291,10 @@ int __cdecl hk_00b1bcb0(hkpToiResources& info, SolverState* s, hkpToiEvent& even
           out.clear();
           return 0;
         }
-        break;
+        goto stop;
       }
     } while (newConstraints.getSize() != 0 || newEntities.getSize() != 0);
+    stop:
     Toi_Solve(s, 0);
   }
   if (s->m_jacobians != s->m_jacobiansEnd) {

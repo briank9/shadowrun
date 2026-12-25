@@ -4545,6 +4545,20 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Then replace stand-ins and volatile reads by getters (`Name()`, `GetConduit()`, `Token()`), and write range tests as `value >= 0 && value < 4`.
 - Test this first in every open file whose macros use do/while(0), above all when a constant or `this` sits in the wrong register.
 
+## LESSONS: Havok, third round (Dec 25)
+
+- Two stack slots of equal weight are swapped: look for one variable used in two roles and split it, or put a `{ }` block around one local and everything after it (00ae7cf0).
+- cl moves a load above stores: `index = ci.m_index; T& m = index[i]; m = v;` keeps it behind them (00adb4e0).
+- A store that must sit after a compare: assign the value in both arms of the if/else; cl merges the two stores (00b1bcb0).
+- A parameter loaded into a register too early in a do/while: leave the loop by `goto`, or use a flag loop. A plain `break`, `for(;;)` or `while(1)` does not help.
+- Reload order at a loop end (cl RTM) follows the order in which the values are first defined.
+- Dummies that only shift the operand order can be replaced by real named locals; two were enough in 00b1bcb0.
+- x87 operand order: swapping the source operands often does nothing. The return type (`hkSimdReal` or `hkReal`), the accessor form and named references do change it.
+- Large switch functions: put probe dummies at the function start and at each case. If 0 is best everywhere, the numbering is right and only the helper forms are left.
+- Temporaries 4 bytes off: check the alignment of small command structs (00ad9c60).
+- The body of one callee can fix the frame: 00944f80 went from 51.9 to 77.8% with the body of the handle lookup (0071ea70), and to 99.6% with the getter `IsEnabled()` instead of the member (`mov al,[x]; test al,al` instead of `cmp byte ptr [x],0`).
+- No use, do not repeat: 00b18ab0 (500 forms), 00bd4f80 (1,300), 00ae23c0 (8,000).
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.

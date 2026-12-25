@@ -1,19 +1,20 @@
-// STATUS: 97.8% hkSolverExportImpulsesAndRhs-shaped schema walker, 7084 of 7084 bytes, all jump targets and stack slots equal; 128 instruction rows (added plus removed) differ of 1546, 96 with registers and slots masked. Left: x87 operand orders set by variable ids (31 pairs) and two shifted loads
+// STATUS: 98.9% schema walker, 7084 of 7084 bytes, all jump targets and stack slots equal; left: x87 operand orders of 17 pairs
+// DOES: [Physics] Walks the list of constraint records after a solver step and writes, for every constraint row, the impulse that was applied and the velocity error that is left for the next step.
 // FLAGS: /O2 /Gy
 
 typedef float hkReal;
 
 struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
-    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
-    __forceinline void mul4(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; w = a.w * w; }
-    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline hkReal horizontalAdd3() const { return (*this)(1) + (*this)(0) + (*this)(2); }
+  float x, y, z, w;
+__forceinline float& operator()(int i) { return (&x)[i]; } __forceinline const float& operator()(int i) const { return (&x)[i]; }
+__forceinline float& at(int i) { return (*this)(i); } __forceinline const float& at(int i) const { return (*this)(i); }
+__forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+__forceinline void setSub4(const hkVector4& a, const hkVector4& b) { this->at(0) = a.x - b.at(0); this->at(1) = a.y - b.at(1); this->at(2) = a.z - b.at(2); this->at(3) = a.w - b.at(3); }
+__forceinline void mul4(const hkVector4& a) { this->at(0) *= a(0); this->at(1) *= a(1); this->at(2) *= a(2); this->at(3) *= a(3); }
+__forceinline void add4(const hkVector4& a) { (&x)[0] = (&a.x)[0] + (&x)[0]; (&x)[1] = (&a.x)[1] + (&x)[1]; (&x)[2] = (&a.x)[2] + (&x)[2]; (&x)[3] = (&a.x)[3] + (&x)[3]; }
+__forceinline void sub4(const hkVector4& a) { (*this)(0) -= a(0); (*this)(1) -= a(1); (*this)(2) -= a(2); (*this)(3) -= a(3); }
+__forceinline float horizontalAdd3() const { return (&x)[0] + (&x)[1] + (&x)[2]; }
 };
-
 struct hkpVelocityAccumulator {
     unsigned char m_type;
     unsigned char m_matrixIsIdentity;
@@ -55,7 +56,7 @@ struct Jac1D {
     __forceinline hkReal getVel(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
         hkVector4 ang0; ang0.setMul4(m_angular0, a.m_angularVel);
         hkVector4 lin; lin.setSub4(a.m_linearVel, b.m_linearVel);
-        hkVector4 ang1; ang1.setMul4(m_angular1, b.m_angularVel);
+        const hkVector4& rb1 = b.m_angularVel; hkVector4 ang1; ang1.setMul4(m_angular1, rb1);
         lin.setMul4(m_linear0, lin);
         ang0.add4(ang1);
         ang0.add4(lin);
@@ -69,16 +70,16 @@ struct JacAng {
     hkVector4 m_angular1;
 
     __forceinline hkReal getVel(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        hkVector4 ang0; ang0.setMul4(m_angular0, a.m_angularVel);
-        hkVector4 ang1; ang1.setMul4(m_angular1, b.m_angularVel);
+        const hkVector4& rb2 = a.m_angularVel; hkVector4 ang0; ang0.setMul4(m_angular0, rb2);
+        const hkVector4& ra3 = b.m_angularVel; hkVector4 ang1; ang1.setMul4(ra3, m_angular1);
         ang0.add4(ang1);
         return ang0.horizontalAdd3();
     }
 };
 
 static __forceinline hkReal angularVel(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b, const JacAng* j) {
-    hkVector4 ang0; ang0.setMul4(j->m_angular0, a.m_angularVel);
-    hkVector4 ang1; ang1.setMul4(b.m_angularVel, j->m_angular1);
+    const hkVector4& ra4 = a.m_angularVel; const hkVector4& rb4 = j->m_angular0; hkVector4 ang0; ang0.setMul4(ra4, rb4);
+    const hkVector4& ra5 = j->m_angular1; const hkVector4& rb5 = b.m_angularVel; hkVector4 ang1; ang1.setMul4(ra5, rb5);
     ang0.add4(ang1);
     return ang0.horizontalAdd3();
 }
@@ -90,10 +91,10 @@ struct Jac2Lin {
     hkVector4 m_angular1;
 
     __forceinline hkReal getVel(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        hkVector4 ang0; ang0.setMul4(a.m_angularVel, m_angular0);
+        hkVector4 ang0; ang0.setMul4(m_angular0, a.m_angularVel);
         hkVector4 ang1; ang1.setMul4(m_angular1, b.m_angularVel);
-        hkVector4 lin0; lin0.setMul4(m_linear0, a.m_linearVel);
-        hkVector4 lin1; lin1.setMul4(m_linear1, b.m_linearVel);
+        const hkVector4& rb8 = m_linear0; hkVector4 lin0; lin0.setMul4(a.m_linearVel, rb8);
+        const hkVector4& rb9 = b.m_linearVel; hkVector4 lin1; lin1.setMul4(m_linear1, rb9);
         ang0.add4(ang1);
         lin0.setSub4(lin0, lin1);
         ang0.add4(lin0);

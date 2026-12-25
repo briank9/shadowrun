@@ -1,4 +1,4 @@
-// STATUS: 99.6% hk3AxisSweep query of one AABB; left: the bit field pointer is reloaded before the two loop pointers at 0xb20c93 (original: after them)
+// STATUS: 99.8% hk3AxisSweep query of one AABB; left: at 0xb20c93 the bit field pointer is reloaded between the two loop pointers (original: after them)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Broad phase query: finds every object whose box overlaps a given box.
@@ -194,12 +194,14 @@ void hk3AxisSweep::vf0C(const hkAabb& aabb, hkArray<Pair>& out)
     convert(aabb, lo, hi);
     sweep(bits, lo, hi);
 
-    Bounds box;
+    Bounds indexBox;
+    Bounds& box = indexBox;
     y.range(lo.y, hi.y, box.min.y, box.max.y); z.range(lo.z, hi.z, box.min.z, box.max.z);
     // Test the objects of the active set, four bits at a time.
+    const hkArray<Node>& nodeList = nodes;
     const unsigned* it = bits;
-    const Node* row = nodes.data;
-    const unsigned* end = it + (nodes.size >> 5) + 1;
+    const Node* row = nodeList.data;
+    const unsigned* end = it + (nodeList.size >> 5) + 1;
     for (; it < end; row += 32, it++)
     {
         unsigned mask = *it;

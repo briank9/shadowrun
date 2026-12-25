@@ -1,4 +1,4 @@
-// STATUS: 51.9% one extra dword of frame; the 0x450 handle copy should take the dead second argument slot
+// STATUS: 99.6% exact length; left: 3 rows, the second HId sits in the stack slot of t, the original puts it in the slot of a
 // DOES: [Biped] Decides whether the biped reacts to a target object: checks the biped's and target's state by target type, then adds the target's id to its list or passes the target to the game world.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Biped_TryCreateProjectileChange (0x944f80): range/state checks on a target; depending on the target's class either
@@ -30,7 +30,14 @@ struct Handle450 {
   Resolved* ResolvePtr();                                 // 0x71ea70
 };
 struct Looked { char pad_0[0x36c]; int f36c; };
-__forceinline Resolved* ResolveH(Handle450 h) { return h.ResolvePtr(); }
+struct HandleEntry { Resolved* obj; unsigned tag; };
+extern HandleEntry g_handleTable[];                       // 0x71ea70 reads it
+// body of the called function (matched/0071ea70), so that cl knows what it does with the handle
+__declspec(noinline) Resolved* Handle450::ResolvePtr() {
+  HandleEntry e = g_handleTable[v & 0xffff];
+  if ((unsigned __int64)e.tag == (unsigned __int64)v) return e.obj;
+  return 0;
+}
 struct Handle1c { Looked* Lookup(); };                    // 0x71ebf0
 
 struct Obj;
@@ -147,7 +154,7 @@ bool Biped::TryCreateProjectileChange(int a, Target* t) {
   }
   if (t->tree->IsAncestorOf(g_node_ea8)) {
     World* w = g_world;
-    if (!w->enabled) return false;
+    if (!w->IsEnabled()) return false;
     if (t->Flag3()) return false;
     if (!t->CanActivateState()) return false;
     if (t->EntryIsValid()) return false;
