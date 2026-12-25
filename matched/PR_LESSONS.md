@@ -4,6 +4,49 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2737: hard: 00c0c220 to 22.0%
+
+- **No else:** when the then-path ends in a `jmp` into the middle of the else-path's code (just past an `fstp st(0)`), the source has no else. The second test (`e = r - max; if (e < 0)`) also runs after the first block (cases 12 and 7).
+- **Rerun the J_ sweep after structural fixes:** a structural fix can lower the byte score at first (19.3% to 9.1%) and still win (22.0%) once the J_ filler sweep runs again on top of it. Judge such fixes by instruction alignment and per-case ratio, not by bytes alone.
+- **Unnamed temp compare:** `cmp byte ptr [eax], N` after a call that returns a struct through a hidden pointer means the result was an unnamed temp. A named local gives `cmp byte ptr [esp+X], N`, 2 B longer per site.
+- **Missing scalar slot:** to find one, count [esp+X] uses per case on both sides with the offset shifted (matched/scratch/retry2_3091_sc.py). Here it points to d/imp in cases 12/7/9, which the original keeps in their own slot apart from r.
+- **Leaving a plateau:** keep an equal-score variant that has higher instruction alignment as the base for the next sweep. This moved the search off the plateau.
+
+## PR 2736: Match 4 functions (12 hard batches)
+
+- 00715b30: eax, ecx and edx are handed out in turn as scratch registers. A named pointer or an inline accessor (`g_screen->Current()`) uses up one turn without any code and shifts everything after it. This solves "ecx/edx rotated" leftovers.
+- 00715b30: `long* block = (long*)p - 1; Free(block, g_heap);` loads p before g_heap; with the expression written in the call, g_heap is loaded first.
+- 00a10960 (cl 13.10): a file-level `static const float` and a literal are loaded in a different order before a loop. Only the lower clamp limit is a named constant here; naming all three brings the old order back.
+- 005017f0: `operator[]`, `At()` and `Ptr()` nested in each other move the numbers of the temporaries and fix the order of an address sum without filler.
+- 00611860: address temporaries sort by 64 * number modulo 65536, so numbers from 1024 up wrap below the others.
+- 009dd460 (open, cl 13.10): one more `return` adds a use of the lock pointer, which can swap two saved registers in the whole function.
+- 00ae7cf0 (open): with the covariance matrix in an inner block it shares the slot of the rotation and the frame is right; then the slots of two scalars are swapped.
+
+## PR 2735: Match 00907a10 (5 hard batches)
+
+**Where the symbol ids behind the operand order come from** (watched in c2.dll; continues #2721 and #2734):
+- A new id is the most recently freed one. Only when none is free is a fresh one taken, in packs of 32. An inlined call frees the ids of `this` and of its reference parameters when it ends.
+- The struct member at offset 0 gets its id at the first touch. The other members get theirs only after the whole function has been read, so they take the ids that were freed last.
+- So one more level of inline calls can turn the order of a `mulsd`. In 00907a10 one plain `Lerp` that calls an inline `Blend`, an `operator=` that calls `Copy`, a direct `color = e->a` in the else branch and a `Clock::Now()` getter gave the match. Most changes to argument order or to the copy constructor did nothing.
+
+Open functions:
+- 00889d20: a sqrt helper that writes its result through a reference into `e` gives `e` its own slot, as in the original, but below xmin instead of above ymin.
+- 00805170: a plain second read of the same member is always merged with the first; a volatile one is done before the argument stores.
+- 007254e0: the plain form without volatile has only 4 wrong rows but is 2 bytes short. A named `missing = taken - reserve` keeps the order of operations but gives ebp to the wrong variable.
+- 007bb1e0: in `amount + total` the address of `total` is temporary 521 and must be 0 modulo 4.
+
+## PR 2734: Match 2 matrix functions, improve 2 (10 hard batches)
+
+**The operand sort of #2721 holds for /arch:SSE2 too.** cl sorts the operands of + and * exactly as for x87. The first one in the last sorted list becomes the destination of `mulsd`/`addsd`, the second the source register or memory operand. Shown with about 23 tiny test compiles that move one symbol at a time.
+- The kind of operand comes first (memory with an offset ranks above a plain value), then the symbol id. Swapping `a * b` in the source matters only when both keys are equal. Subtraction is not sorted; a literal is always the source.
+- Float values wrap at id 2048 and integer temporaries at 1024. Address temporaries compare modulo 4, pointers modulo 8.
+
+How to use it:
+- Write a matrix product the same way for all elements (`m[r][k] * b(k, c)`, column by column, as a member of the left matrix), and fix the ids only after that. This gave both matches.
+- 00528510: a named pointer (`Mat43* list = obj->transforms;`) and a handle class with a named table entry shift the ids (94 to 100). A copy constructor that steps two pointers numbers its temporaries differently from one that uses `m[i][j]`.
+- 00554760: naming the first row (`const float bx = right.m[0][0]`) gives those values low ids; by-value `Get(i, j)` gives high ones.
+- 009427d0: a named index and a named condition each add 1 to the id of an address temporary; that reversed `d->f3a4 * scale`.
+
 ## PR 2733: Logs for 4 large functions (4 retry2 batches)
 
 - 00b2e2f0, traced with RTM: the sort key of one kind of product is `96 * id + 138`, cut to 16 bits. Here `sum.x` had id 475 and `sum.y` 731, so y wrapped round and sorted after x. Scaling the face normal in place moves `sum.x` past the same wrap.
