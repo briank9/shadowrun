@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // DOES: [Audio] Sets a game parameter (RTPC) to a new value for one game object or for all, and passes it on to every sound property, switch group and layer that depends on it.
+// NAME: Wwise::SetGameParameterValue (own name; the old name Unk_LockedCompute was a placeholder)
 // FUNCTION: 009a4e30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

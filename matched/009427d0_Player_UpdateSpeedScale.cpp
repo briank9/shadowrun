@@ -1,5 +1,5 @@
-// STATUS: 93.3% all operand roles right; left: 6 rows, the double to float conversion of the hold timer sits in the branches in the original
-// NOTE: writing the hold timer as two calls (if (force) call(a); else call(b);) gives those 6 rows exactly, but then the constant 1 takes ebx from the second linked object.
+// STATUS: MATCH
+// DOES: [Player] Works out a scale from the player's state, sets the hold timer of the selected object with it, and updates the action state of the two linked objects.
 struct Ai { void UpdateActionState(bool b); };
 struct H { Ai* Get(); int d; };                          // 0x7aba60
 struct Data { char pad_0[0x3a4]; float f3a4; float f3a8; };
@@ -13,6 +13,7 @@ struct Obj {
 struct H2 { Obj* Get(); int d; };                        // 0x71eb40
 struct Tab { char pad_0[0xfc]; float ffc; char pad_100[0x3c]; float f13c; };
 
+inline void Upd(Ai* a, bool b) { if (a) a->UpdateActionState(b); }
 struct Player {
     char pad_0[0x35c];
     H* h35c;
@@ -26,6 +27,8 @@ struct Player {
     unsigned char f830, f831, f832, sel;                 // +0x830..0x833
     char pad_834[4];
     H2 arr[8];                                           // +0x838
+    void SetFlags(unsigned char a, unsigned char b) { f830 = a; f831 = b; } void SetF830(bool a) { f830 = a; } void SetF831(bool a) { f831 = a; }
+    void Hold(Obj* o, float a, float b) { speed = a * b; o->SetHoldTimer(b * a); }
     bool Gate(int x);                                    // 0x9401d0
     bool IsStateNotThree(int x);                         // 0x7d8ca0
     bool GetFlag2C(int x);                               // 0x7d8d20
@@ -54,16 +57,10 @@ void Player::UpdateSpeedScale(bool force)
     if (o) {
         Data* d = o->s1c.Get();
         f830 = 1; f831 = 1;
-        if (o->GetOrdinal() != 0 && !force) {
-            speed = d->f3a4 * scale;
-            force = false;
-        } else {
-            speed = d->f3a8 * scale;
-            force = true;
-        }
-        o->SetHoldTimer(force ? (float)((double)scale * d->f3a8) : d->f3a4 * scale);
+        force = o->GetOrdinal() == 0 || force;
+        if (!force) speed = d->f3a4 * scale; else speed = d->f3a8 * scale;
+        if (force) o->SetHoldTimer(d->f3a8 * scale); else o->SetHoldTimer(d->f3a4 * scale);
         if (e2) e2->UpdateActionState(force);
         if (e1) e1->UpdateActionState(force);
     }
 }
-// DOES: [Player] Works out a scale from the player's state, sets the hold timer of the selected object with it, and updates the action state of the two linked objects.

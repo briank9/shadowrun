@@ -4515,6 +4515,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - Values that are loaded again after a loop come back in the order in which they were first defined. So change the order of the definitions, not the loop: in 00b24d00, 99.4 to 100%, `end` is made in two steps before `it` (`end = bits + (n >> 5); it = bits; ... end++;`).
 
+- A conversion or load sits in the wrong arm or a few rows off: compute the condition once into a flag (`force = o->GetOrdinal() == 0 || force;`) and test it in two separate if/else, each with its own call in each arm (009427d0, 93.3 to 100%).
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.
