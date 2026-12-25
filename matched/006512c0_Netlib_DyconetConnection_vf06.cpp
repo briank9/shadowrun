@@ -1,11 +1,11 @@
-// STATUS: 48.2% only the constant zero is not kept in ebx from state 6 to the keep-alive (the code in that range is shifted), plus the order of a few loads; Tn(x) and the volatile slot read are stand-ins; the original tests the migration stage twice where this has `stage == 0`
+// STATUS: MATCH
 // DOES: [Network] Per-tick update of the game connection: drives the join and create states with their timeouts, sends join, keep-alive
 // and leave requests, drops stopped clients, starts host migration, and passes the oldest client time to the transaction manager.
 // NAME: DyconetConnection::Update (guess)
-template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
+// The log macros must be plain blocks: do { } while (0) counts as a loop and keeps the constant 0 out of ebx.
 struct LogCfg { char pad_0[0x20c]; int level; };
 struct LogObj {
     int pad_0;
@@ -29,21 +29,21 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
         } \
         GetCS()->Leave(); \
     }
-#define STATUS(g, lvl, ...) do { \
+#define STATUS(g, lvl, ...) { \
     LAZY_LOG(logger, g, lvl, "dyconet:status") \
     int threshold = logger->cfg->level; \
     if (logger->level >= threshold) Log_FormatMessage(logger, __VA_ARGS__); \
-} while (0)
-#define JOIN(g, step) do { \
+}
+#define JOIN(g, step) { \
     LAZY_LOG(logger, g, 1, "srm:join") \
     int threshold = logger->cfg->level; \
     if (logger->level >= threshold) Log_FormatMessage(logger, "%d", step); \
     ChangeState(step); \
-} while (0)
-#define LEAVE(g, msg) do { \
+}
+#define LEAVE(g, msg) { \
     LAZY_LOG(logger, g, 1, "dyconet:status") \
     if (logger->level >= logger->cfg->level) Log_FormatMessage(logger, msg, name); \
-} while (0)
+}
 
 static LogObj * volatile g_noType, * volatile g_sessionError, * volatile g_create, * volatile g_noAddress, * volatile g_join2, * volatile g_wait;
 static LogObj * volatile g_addressTimeout, * volatile g_connected, * volatile g_createTimeout, * volatile g_server, * volatile g_join3;
@@ -81,7 +81,13 @@ struct Gateway {
     const Moniker& GetMoniker();
 };
 extern Gateway g_gateway;
-struct Settings { char pad[0x2d0]; unsigned slot; };
+struct SlotId {
+    unsigned value;
+    SlotId(unsigned v) : value(v) {}
+    unsigned Get() const { return value; }
+    bool Valid() const { return value >= 0 && value < 4; }
+};
+struct Settings { char pad[0x2d0]; SlotId slot; };
 extern Settings* g_settings;
 struct Skills { void Update(); };
 extern Skills g_skills;
@@ -97,14 +103,18 @@ struct Text {
 };
 struct Identifier { unsigned data[0x14]; };
 struct Index { unsigned data[0x12]; };
-struct State : Text {
+struct ConnIdentity : Text {
     unsigned data[0x1d];
     void Populate(const Moniker&, int*, int*);
-    void CopyFrom(const State&);
+    void CopyFrom(const ConnIdentity&);
 };
 struct Endpoint { unsigned char bytes[10]; };
 struct Key { unsigned char bytes[18]; };
-struct PortData { int low, high, port; };
+struct PortData {
+    int low, high, port;
+    void SetHost(const PortData& o) { low = o.low; high = o.high; }
+    void SetPort(int p) { port = p; }
+};
 struct Address : Text {
     virtual void Format();
     int mode;
@@ -113,14 +123,13 @@ struct Address : Text {
     Address() {
         mode = 4;
         data.low = 0;
-        data.high = data.port = 0x80000000;
+        data.port = data.high = 0x80000000;
     }
     void Set(const Address& a) {
-        mode = a.mode;
-        data.low = a.data.low;
-        data.high = a.data.high;
-        data.port = a.data.port;
         text[0] = 0;
+        mode = a.mode;
+        data.SetHost(a.data);
+        data.SetPort(a.data.port);
     }
 };
 struct PortAddress : Text {
@@ -142,10 +151,11 @@ struct Session {
     SharedEndpoint address;
     char pada[0x2f0-0x2dc];
     int token;
+    int* Token() { return &token; }
     void Create(int*, int*, int, bool, bool, void*);
     void Join(int*, int*, unsigned, void*, int*, bool, bool, void*);
 };
-struct Resolver { bool Lookup(State*, Endpoint*, Address*); };
+struct Resolver { bool Lookup(ConnIdentity*, Endpoint*, Address*); };
 extern Resolver g_resolver;
 struct Conduit { char pad[0x174]; int stopped; void CheckInterval(); };
 struct ClientInterface {
@@ -158,7 +168,7 @@ struct Client : ClientInterface {
     char pad98[0x1b0-0x98];
     bool local, inactive;
     char pad1b2[0xb04-0x1b2];
-    Conduit* conduit;
+    Conduit* conduit; Conduit* GetConduit() const { return conduit; }
     char padb08[0x10];
     Tick stamp;
     bool HasStamp();
@@ -187,19 +197,19 @@ struct Manager {
 };
 void* GetLocalId();
 void* GetSession();
-Transaction* CreateTransaction(Identifier*, void*, void*, State*, Index*);
+Transaction* CreateTransaction(Identifier*, void*, void*, ConnIdentity*, Index*);
 
-struct Buffer { int data[2]; ~Buffer(); };
+struct JoinRequestBuffer { int data[2]; ~JoinRequestBuffer(); };
 struct JoinRequest {
     char prefix[0x11c];
-    Buffer buffer;
+    JoinRequestBuffer buffer;
     char suffix[0x230-0x124];
-    JoinRequest(const Endpoint&, int*, Identifier*, void*, void*, State*, int, void*);
+    JoinRequest(const Endpoint&, int*, Identifier*, void*, void*, ConnIdentity*, int, void*);
 };
 struct KeepAlive { char data[0x78]; KeepAlive(const Endpoint&); };
 struct LeaveRequest {
     char data[0x180];
-    LeaveRequest(const Endpoint&, Identifier*, State*);
+    LeaveRequest(const Endpoint&, Identifier*, ConnIdentity*);
 };
 struct Messenger { void Send(void*, const PortAddress*); };
 extern Messenger g_messenger;
@@ -234,13 +244,13 @@ struct DyconetConnection : DyconetInterface {
     Endpoint endpoint;
     Key secret;
     bool local;
-    State server;
+    ConnIdentity server;
     char padbb4[4];
     Address address;
     Index index;
     Identifier id;
     Client* authority;
-    State localState;
+    ConnIdentity localState;
     int padd64;
     Identifier localId;
     Index localIndex;
@@ -265,6 +275,7 @@ struct DyconetConnection : DyconetInterface {
     void Bandwidth();
     void UpdateMigration();
     void UpdateAuthority();
+    const char* Name() const { return name; }
     bool InState(int n) const { return state == n; }
     bool Stable() const { return stage == 0 || stage == 1; }
     __forceinline void SetState(int n) {
@@ -282,11 +293,11 @@ void DyconetConnection::vf06() {
     now = current;
 
     if (!g_gateway.Available(&type)) {
-        STATUS(g_noType, 1, "%s: focing a disconnect of the dyconet, connection type is no longer available", Tn(name));
+        STATUS(g_noType, 1, "%s: focing a disconnect of the dyconet, connection type is no longer available", Name());
         Disconnect(11);
     }
     if (InState(7) && session->error) {
-        STATUS(g_sessionError, 1, "%s: focing a disconnect of the dyconet, game session is in an error state", Tn(name));
+        STATUS(g_sessionError, 1, "%s: focing a disconnect of the dyconet, game session is in an error state", Name());
         Disconnect(3);
     }
     g_skills.Update();
@@ -295,26 +306,26 @@ void DyconetConnection::vf06() {
         if (!m.waiting) {
             session->Create(&type, &options, flags, flag1, flag2, event);
             SetState(6);
-            STATUS(g_create, 1, "%s: waiting for game session to be created", name);
+            STATUS(g_create, 1, "%s: waiting for game session to be created", Name());
             localState.Populate(m, &account->first, &account->last);
             server.CopyFrom(localState);
         }
         if (Elapsed(started) > 10000) {
-            STATUS(g_noAddress, 1, "%s: forcing a disconnect of the dyconet, failed to get network address", Tn(name));
+            STATUS(g_noAddress, 1, "%s: forcing a disconnect of the dyconet, failed to get network address", Name());
             Disconnect(6);
         }
     }
     if (InState(1)) {
         Moniker m(g_gateway.GetMoniker());
         Settings* settings = g_settings;
-        if (!m.waiting && settings->slot < 4) {
-            session->Join(&type, &options, Tn(*(volatile unsigned*)&settings->slot), server.data, &key, flag1, flag2, event);
+        if (!m.waiting && settings->slot.Valid()) {
+            session->Join(&type, &options, settings->slot.Get(), server.data, &key, flag1, flag2, event);
             localState.Populate(m, &account->first, &account->last);
             JOIN(g_join2, 2);
-            STATUS(g_wait, 1, "%s: waiting for game session to be created", Tn(name));
+            STATUS(g_wait, 1, "%s: waiting for game session to be created", Name());
         }
         if (Elapsed(started) > 10000) {
-            STATUS(g_addressTimeout, 1, "forcing a disconnect of the dyconet, timed out waiting for network address", Tn(name));
+            STATUS(g_addressTimeout, 1, "forcing a disconnect of the dyconet, timed out waiting for network address", Name());
             Disconnect(6);
         }
     }
@@ -330,11 +341,11 @@ void DyconetConnection::vf06() {
             Transaction* tx = CreateTransaction(&localId, user, info, &localState, &localIndex);
             manager->Add(tx);
             SetState(7);
-            STATUS(g_connected, 1, "%s: connected", Tn(name));
+            STATUS(g_connected, 1, "%s: connected", Name());
             Connected();
         }
         if (Elapsed(started) > 10000) {
-            STATUS(g_createTimeout, 1, "%s: forcing a disconnect of the dyconet, timed out waiting for game session creation", Tn(name));
+            STATUS(g_createTimeout, 1, "%s: forcing a disconnect of the dyconet, timed out waiting for game session creation", Name());
             Disconnect(7);
         }
     }
@@ -344,12 +355,12 @@ void DyconetConnection::vf06() {
             if (g_resolver.Lookup(&server, &session->address.endpoint, &serverAddress)) {
                 address.Set(serverAddress);
                 FormatKey();
-                STATUS(g_server, 1, "%s: server address obtained (%s), joining server", Tn(name), address.String());
+                STATUS(g_server, 1, "%s: server address obtained (%s), joining server", Name(), address.String());
                 JOIN(g_join3, 3);
             }
         }
         if (Elapsed(started) > 10000) {
-            STATUS(g_sessionTimeout, 1, "%s: forcing a disconnect of the dyconet, time out waiting for game session join", Tn(name));
+            STATUS(g_sessionTimeout, 1, "%s: forcing a disconnect of the dyconet, time out waiting for game session join", Name());
             Disconnect(8);
         }
     }
@@ -359,24 +370,24 @@ void DyconetConnection::vf06() {
             g_resolver.Lookup(&server, &sa.endpoint, &address);
             void* user = GetLocalId();
             void* info = GetSession();
-            JoinRequest msg(endpoint, Tn(&session->token), &localId, user, info, &localState, limit, config);
+            JoinRequest msg(endpoint, session->Token(), &localId, user, info, &localState, limit, config);
             PortAddress port(address.data);
             g_messenger.Send(&msg, &port);
-            STATUS(g_request, 1, "%s: sent join request to %s", Tn(name), server.String());
+            STATUS(g_request, 1, "%s: sent join request to %s", Name(), server.String());
         }
         if (Elapsed(started) > 5000) {
-            STATUS(g_joinTimeout, 1, "%s: forcing a disconnect of the dyconet, timed out joining server", Tn(name));
+            STATUS(g_joinTimeout, 1, "%s: forcing a disconnect of the dyconet, timed out joining server", Name());
             Disconnect(9);
         }
     }
     if (InState(4)) {
         if (!manager->initial.Invalid()) {
-            STATUS(g_received, 1, "%s: initial state received, %dms spent waiting for initial state", Tn(name), Elapsed(started));
+            STATUS(g_received, 1, "%s: initial state received, %dms spent waiting for initial state", Name(), Elapsed(started));
             SetState(7);
             Connected();
         }
-        if (Tn(authority->conduit)->stopped) {
-            STATUS(g_stopped, 2, "%s: conduit to authority stopped while waiting for initial state, disconnecting", Tn(name));
+        if (authority->GetConduit()->stopped) {
+            STATUS(g_stopped, 2, "%s: conduit to authority stopped while waiting for initial state, disconnecting", Name());
             Disconnect(9);
         }
     }
@@ -395,7 +406,7 @@ void DyconetConnection::vf06() {
                 for (Node* n = r->first; n != &r->end; ) {
                     Client* c = n->client;
                     n = n->next;
-                    if (c->conduit->stopped) {
+                    if (c->GetConduit()->stopped) {
                         if (c->local) Disconnect(13);
                         else RemoveClient(c);
                     }
@@ -405,16 +416,16 @@ void DyconetConnection::vf06() {
             if (delta > 0) AdjustSkew(delta);
             if (Stable() && !leaving) {
                 Roster* r = manager->Clients();
-                for (Node* n = r->first; n != &Tn(r)->end; ) {
+                for (Node* n = r->first; n != &r->end; ) {
                     Client* c = n->client;
                     n = n->next;
-                    Conduit* channel = Tn(c)->conduit;
+                    Conduit* channel = c->GetConduit();
                     if (!c->local && !c->inactive && channel->stopped)
                         channel->CheckInterval();
                 }
             }
-            if (authority->conduit->stopped) {
-                STATUS(g_lost, 1, "%s: forcing a disconnect of the dyconet, connection to authority is stopped", name);
+            if (authority->GetConduit()->stopped) {
+                STATUS(g_lost, 1, "%s: forcing a disconnect of the dyconet, connection to authority is stopped", Name());
                 Disconnect(2);
             }
         }
@@ -423,7 +434,7 @@ void DyconetConnection::vf06() {
         if (leaving) {
             if (local) {
                 if (manager->Clients()->count > 1) {
-                    if (stage == 0) {
+                    if (Stable() && stage != 1) {
                         Client* choice = PickServer(true, true);
                         if (!choice) {
                             LEAVE(g_noCandidate, "%s: forcing a disconnect, no clients are valid for migration");
@@ -452,16 +463,16 @@ void DyconetConnection::vf06() {
             if (recovery.Invalid() || now.Since(recovery) >= 1000) {
                 recovery = now;
                 UpdateRecovery();
+                Estimate();
+                Bandwidth();
             }
-            Estimate();
-            Bandwidth();
         }
         if (InState(7)) {
             ClientList* r = manager->Clients()->L();
             for (Node* n = r->first; n != &r->end; ) {
                 Client* c = n->client;
                 n = n->next;
-                Tn(c)->Update(now);
+                c->Update(now);
             }
         }
     }

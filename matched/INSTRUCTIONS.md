@@ -4539,6 +4539,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - When a search moves a store between branches, count the stores in every variant: one variant scored better only because a store was gone.
 - Best next target of the large Havok functions: 00b353f0, `keep_00b353f0_keys_25rows.cpp` in matched/scratch/hard_havok10/e has about 25 real rows left; missing is `8 * axis` kept as a value (8 bytes).
 
+## LESSONS: do { } while (0) MACROS KEEP CONSTANTS OUT OF REGISTERS (Dec 25, 006512c0 from 48.2 to 100%, 6,181 bytes)
+
+- cl counts a macro written as `do { ... } while (0)` as a loop. Then it does not keep the constant 0 (or 1) in ebx, esi or edi through the function. Write the log macros as a plain `{ ... }` block: in 006512c0 this alone gave 43.7 to 82.4%.
+- Then replace stand-ins and volatile reads by getters (`Name()`, `GetConduit()`, `Token()`), and write range tests as `value >= 0 && value < 4`.
+- Test this first in every open file whose macros use do/while(0), above all when a constant or `this` sits in the wrong register.
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.
