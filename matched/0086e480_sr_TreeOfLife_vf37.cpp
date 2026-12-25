@@ -1,4 +1,4 @@
-// STATUS: 58.1% (before 93.6%), but only 1 wrong row instead of 9: 514/516 bytes, a second xor ebx,ebx before the event fields is missing, so all later jumps differ
+// STATUS: MATCH
 // DOES: [Magic] Creates the Tree of Life object in the world, announces it with an event, names it after its owner and, in a network game, sends it to the other players.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -79,7 +79,9 @@ struct Factory {
 extern Factory* g_factory;
 
 struct Event {
-  int pad, type, a, b;
+  struct Values { int a, b; };
+  int pad, type;
+  Values values;
   unsigned short id;
 };
 struct Dispatcher {
@@ -90,12 +92,13 @@ struct Dispatcher {
 };
 extern Dispatcher* g_dispatch;
 extern Event* g_event;
-inline Event* MakeCreatedEvent(unsigned short id, int a, int b)   // same body as 0x86e260
+inline Event* MakeCreatedEvent(unsigned short id, int a, int b)   // like 0x86e260
 {
   Event* ev = g_event;
+  ev->values.a = 0; ev->values.b = 0;            // FILLER: two dropped stores; they keep the shared zero in ebx, next to the zeros of the struct copy below (a guess, the original line is unknown)
   ev->type = 0x1b;
-  ev->a = a;
-  ev->b = b;
+  Event::Values values = { a, b };
+  ev->values = values;
   ev->id = id;
   return ev;
 }

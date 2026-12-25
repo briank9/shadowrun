@@ -4837,6 +4837,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - First function solved with the instruction order rule: 00404ca0 (95.7 -> 100%, one marked filler). A push came too late; four single messages became one array `m[4]` and each pair of ints one 64-bit time value, which gave the push the right priority.
 - 0067dd10 (96.3 -> 100%, no filler): `add eax,0x98` came two instructions too early. The message type is a plain `typedef unsigned char`, not a struct around one byte. A one-byte struct used for a type or flag is worth replacing first.
 
+## LESSON: A SECOND XOR FOR A REGISTER THAT IS ALREADY ZERO (Dec 25, 0086e480 matched, one marked filler)
+- `xor ebx,ebx` twice: one of the zeros came through a small struct copy (`Values v = { a, b }; ev->values = v;`). An 8-byte struct copy is split up late, so its zeros are values of their own with their own xor.
+
 ## LESSON: ONE UNIFORM MATRIX PRODUCT, THEN COUNT THE NAMES BEFORE IT (Dec 25, 00559370 99.5 -> 100%, no filler)
 - Write the product the same way for every element (here `a.m[i][1]*b[1][j] + a.m[i][0]*b[0][j] + a.m[i][2]*b[2][j]`), not with another accessor per statement.
 - The members of a local matrix get their numbers in order of first use, in packs of 32. The original had row 0 in the first pack and rows 1 to 3 in a later one, so exactly eight more named variables had to exist before the product. Named, used references in the caller (clock, color, world, position, manager ...) gave them.
