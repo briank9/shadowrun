@@ -4837,6 +4837,32 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).
 - Restart from the matched helper of a sister (here 00b18550, with its own `in` object per case) instead of repairing an old draft. A named reference that is really used (`hkVector4& sepNormal`) replaced the last dummies.
 
+## HOW CL HANDS OUT REGISTERS (Dec 25; read this when two variables sit in each other's registers)
+1. One candidate = one value from its definitions to its last use (after inlining and optimising, before equal code tails are merged). Two unrelated uses of one variable are two candidates.
+2. Priority = sum over all basic blocks it is alive in: block HAS a reference: +2 * references * N * W; alive but NOT referenced there: -N * W.
+   N = number of different candidates referenced in that block, W = block weight (power of two: 1 normally, doubled per loop level).
+   So a use in a busy block counts more, a use in a block of its own counts little, and blocks merely crossed cost priority.
+   A reference = every read or write of the register, including as address base. Constants kept in a register count half or nothing. Loading a stack parameter is not counted.
+3. The candidates are served by falling priority. Equal: in one block the one defined first; in different blocks the one in the later block.
+4. Each takes the first free register of: eax ecx edx (only if no call lies in its life), then esi, edi, ebx, ebp.
+   Exceptions: (a) it takes a register it is copied to or from; (b) it leaves a register alone that a waiting neighbour wants or that is the only one a neighbour can use:
+   a byte value (bool, char, setcc) that lives across calls can only use ebx, so a pointer or int then gets ebp instead of ebx.
+5. In memory: savings (2 per reference, times W, minus 2 per load or store at the edges) below 1, or no register left. Then it is split into short pieces per block or stays in its slot; a parameter is the cheapest victim.
+Not relevant: declaration order, names, symbol numbers, type (except byte), const.
+Checked: order of service 98.5% (4,104 of 4,168 neighbouring pairs in 240 matched files; the rest are split pieces put back into the list); ties 1,457 of 1,457; esi goes to the highest priority in about 98% of the functions with saved registers. Measured with SP1 only; RTM and cl 13.10 (Wwise) are untested, and nobody has yet measured how often all registers of a function come out right.
+Weights measured with small tests (all other things equal): if/else arm 0.5, `a && b` or else-if arm 0.25, loop 2 per level when the test is < or >, 1 when it is == or != 0; code after an early `return` keeps full weight.
+
+| symptom | change in the source |
+|---|---|
+| X has too low a register (edi, wants esi) | one more reference that is optimised or merged later: same call or store in both arms, else-if arms with equal bodies instead of `a or b`, member read again instead of a cached local |
+| X too high | cache a member in a local (one read), pass by value into one inline helper, end its life earlier |
+| swap with nothing wrong near the pair | compare N: a further candidate in a block (named local, pointer to member, getter result) raises every reference in that block |
+| X crosses many blocks without use | early `return` against nested `if`, a fresh local per block instead of one long one |
+| ebx/ebp swapped | is there a byte value (bool against int) alive across a call? Change its type or its life |
+| in memory, original in a register (or the reverse) | references inside the loop; split one variable into two, or join two |
+| equal priority | order of the definitions within the block |
+How to use it: for the two swapped variables, go through the basic blocks, count references and different values in each, and add up the priorities. The original tells you which one has to be higher; the difference is often one reference. The maintainers have a tool that prints the priorities (prio.py); ask for its output in the PR if you are stuck.
+
 ## HOW CL ORDERS INDEPENDENT INSTRUCTIONS (Dec 25; read this when one instruction sits in the wrong place)
 Checked by simulation: the exact order in 4,028 of 4,028 regions (37,957 instructions, 55 matched files), tie-breaker included. It explains the order for a given source; which source gives the right links you still have to find.
 1. When: once, at the very end, after registers and stack slots are fixed. A region runs from a label or jump to the next one, at most 81 instructions; it goes on across calls.
