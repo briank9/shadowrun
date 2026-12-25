@@ -104,7 +104,7 @@ void WorldAI::vf01(Stream* s, unsigned int* key, Ctx2* c) {
     }
     ids.PushBack(o ? o->id : 0);
     NameStr name;
-    name = L"ai_";
+    name = L"worldai\\";
     name.Append(Tn(o->Name().p));
     g_01277b18->Load(o, name);
   }

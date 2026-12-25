@@ -223,7 +223,7 @@ void Light::vf01(Stream* s, unsigned* id, Header* h) {
     if ((*id & 0xfff00000) >= 0x1000000)
       s->Read(&f1f0, 4);
     if (type == 4 && f260 >= range)
-      f260 = range - 0.001;
+      f260 = range - (double)0.001f;
     if (f4cc[2] > 0.0f || f51c != 1.0f) {
       flags &= ~0x800;
       g_manager->Update(this);

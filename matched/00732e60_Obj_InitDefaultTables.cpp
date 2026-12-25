@@ -101,7 +101,7 @@ struct Color {
     float r, g, b, a;
     __forceinline Color() {}
     __forceinline void Set(unsigned argb) {
-        const double inv = 1.0 / 255.0;
+        const double inv = (double)(1.0f / 255.0f);
         r = float(inv * (unsigned char)(argb >> 16));
         g = float(inv * (unsigned char)(argb >> 8));
         b = float(inv * (unsigned char)argb);

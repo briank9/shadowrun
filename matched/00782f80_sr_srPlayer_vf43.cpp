@@ -218,7 +218,7 @@ void srPlayer::vf43()
   Tbl* tbl = owner->fa0.Get();
   if (!tbl)
     return;
-  double best = 3.402823466e+38;
+  double best = (double)3.402823466e+38f;
   double now = g_clock->now;
   bool flag = false;
   std::vector<Entry*>::iterator it = entries.begin();

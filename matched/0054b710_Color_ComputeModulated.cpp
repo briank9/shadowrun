@@ -54,7 +54,7 @@ Color4 Obj::Color_ComputeModulated(const Obj& other) const
         return Compute();
     float dist = (pos - other.pos).Length();
     float range = outer - inner;
-    if (range <= 0.0001)
+    if (range <= (double)0.0001f)
         range = 0.0001f;
     float t = (outer - dist) / range;
     if (t < 0.0f)

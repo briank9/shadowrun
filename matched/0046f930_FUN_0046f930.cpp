@@ -47,6 +47,6 @@ bool Holder::Get(unsigned key, WS* out)
         out->AddRef();
         return true;
     }
-    *out = L"";
+    *out = L"(not found)";
     return false;
 }

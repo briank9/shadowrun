@@ -29,13 +29,13 @@ int __stdcall Xui_GetTransitionEnum(void*, void*, void*);   // 0x00b76c3b
 const XUIElementPropDef* __stdcall UI_InitTransitionTable(DWORD* pdwCount)
 {
     static XUIElementPropDef propDefs[] = {
-        { 0, Zero(), 4, 0, L"Text", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"TextEditor" },
-        { 0, 1, 0x28, 0, L"TextA", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"TextEditorB" },
-        { 0, 2, 0x2c, 0, L"TextB", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"TextEditorB" },
-        { 0, 3, 0x30, 0, L"TextC", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"TextEditorB" },
-        { 0, 4, 0x34, 0, L"TextD", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"TextEditorB" },
-        { 8, 5, 0x3c, 0, L"Mode", 3, Xui_DefaultEnum(), 0, 0, (void*)Xui_GetTransitionEnum, 0, 0, L"ModeEditor" },
-        { 0, 6, 0x38, 0x10, L"Flag", 1, Xui_DefaultBool() },
+        { 0, Zero(), 4, 0, L"DefaultFocus", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"ElementIdPickerEditor(0)" },
+        { 0, 1, 0x28, 0, L"TransFrom", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"VisualNameEditor" },
+        { 0, 2, 0x2c, 0, L"TransTo", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"VisualNameEditor" },
+        { 0, 3, 0x30, 0, L"TransBackFrom", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"VisualNameEditor" },
+        { 0, 4, 0x34, 0, L"TransBackTo", 5, Xui_DefaultEmptyString(), 0, 0, 0, 0, 0, L"VisualNameEditor" },
+        { 8, 5, 0x3c, 0, L"InterruptTransitions", 3, Xui_DefaultEnum(), 0, 0, (void*)Xui_GetTransitionEnum, 0, 0, L"InterruptTransitionsEditor" },
+        { 0, 6, 0x38, 0x10, L"IgnorePresses", 1, Xui_DefaultBool() },
     };
     *pdwCount = 7;
     return propDefs;
