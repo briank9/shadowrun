@@ -1,4 +1,4 @@
-// STATUS: 57.1% ebx and edi are swapped through the whole function (iPosition and pPlayList); one GetWeight call should use the local pPlayList
+// STATUS: MATCH
 // DOES: [Audio] Picks the next item of a random sound container: draws by weight or evenly, skips items that are blocked or already played, and keeps the list of items to avoid up to date.
 // FUNCTION: 009acd10
 // COMPILER: 1310
@@ -6,9 +6,6 @@
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> inline T Tn(T x) { return x ? x : x; }
 struct AkLoop {
     unsigned short lLoopCount;
     unsigned char bIsEnabled : 1;
@@ -100,12 +97,11 @@ struct CAkRanSeqCntr {
 };
 
 unsigned short CAkRanSeqCntr::GetNextToPlayRandom(CAkRandomInfo* in_pRandomInfo, bool& out_rbIsValid, AkLoop* in_pLoop) {
-        out_rbIsValid = true;
+    out_rbIsValid = true;
     int iTotalWeight = -1;
     int iPosition = 0;
     CAkPlayList* pPlayList = m_pPlayList;
-    
-    
+
     if (in_pRandomInfo->m_wCounter == 0) {
         if (in_pLoop != 0) {
             if (!in_pLoop->CanContinue()) {
@@ -145,21 +141,22 @@ unsigned short CAkRanSeqCntr::GetNextToPlayRandom(CAkRandomInfo* in_pRandomInfo,
         }
     }
 
-    --iPosition;
 
     if (m_eRandomMode == 0) {
-        if (!in_pRandomInfo->IsFlagSetPlayed(iPosition)) {
-            in_pRandomInfo->FlagSetPlayed(iPosition);
+        unsigned short wPos = (unsigned short)(iPosition - 1);
+        if (!in_pRandomInfo->IsFlagSetPlayed(wPos)) {
+            in_pRandomInfo->FlagSetPlayed(wPos);
             --in_pRandomInfo->m_wCounter;
         }
         if (m_wAvoidRepeatCount) {
             --in_pRandomInfo->m_wRemainingItemsToPlay;
-            if (in_pRandomInfo->m_listAvoid.AddLast(iPosition) == 0) {
+            if (in_pRandomInfo->m_listAvoid.AddLast(wPos) == 0) {
                 in_pRandomInfo->m_wCounter = 0;
-                return iPosition;
+                return wPos;
             }
-            in_pRandomInfo->FlagSetBlocked(iPosition);
-            in_pRandomInfo->m_ulRemainingWeight -= m_pPlayList->GetWeight(iPosition);
+            in_pRandomInfo->FlagSetBlocked(wPos);
+            unsigned char w = pPlayList->GetWeight(wPos);
+            in_pRandomInfo->m_ulRemainingWeight -= w;
 
             unsigned short wMaxAvoid = m_pPlayList->Length() - 1;
             if (m_wAvoidRepeatCount < wMaxAvoid) {
@@ -173,17 +170,20 @@ unsigned short CAkRanSeqCntr::GetNextToPlayRandom(CAkRandomInfo* in_pRandomInfo,
                 in_pRandomInfo->m_listAvoid.RemoveFirst();
             }
         }
+        return wPos;
     } else {
+        unsigned short wPos = (unsigned short)(iPosition - 1);
         unsigned short wAvoidCount = m_wAvoidRepeatCount ? m_wAvoidRepeatCount : 1;
-        in_pRandomInfo->m_ulRemainingWeight -= pPlayList->GetWeight(iPosition);
+        unsigned char w = pPlayList->GetWeight(wPos);
+        in_pRandomInfo->m_ulRemainingWeight -= w;
         --in_pRandomInfo->m_wRemainingItemsToPlay;
         --in_pRandomInfo->m_wCounter;
-        in_pRandomInfo->FlagSetPlayed(iPosition);
-        if (in_pRandomInfo->m_listAvoid.AddLast(iPosition) == 0) {
+        in_pRandomInfo->FlagSetPlayed(wPos);
+        if (in_pRandomInfo->m_listAvoid.AddLast(wPos) == 0) {
             in_pRandomInfo->m_wCounter = 0;
-            return iPosition;
+            return wPos;
         }
-        in_pRandomInfo->FlagSetBlocked(iPosition);
+        in_pRandomInfo->FlagSetBlocked(wPos);
 
         unsigned short wMaxAvoid = m_pPlayList->Length() - 1;
         if (wAvoidCount < wMaxAvoid) {
@@ -198,8 +198,6 @@ unsigned short CAkRanSeqCntr::GetNextToPlayRandom(CAkRandomInfo* in_pRandomInfo,
                 ++in_pRandomInfo->m_wRemainingItemsToPlay;
             }
         }
+        return wPos;
     }
-
-    return iPosition;
 }
-
