@@ -4608,6 +4608,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - When several call paths should merge, or `this` and an argument sit in each other's registers: let the inline helper take its arguments by value and read ALL fields of the argument list through getters (`HasRef()`, `Id()`, `Ref()`) together. One getter at a time showed nothing.
 
+## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
+
+- Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.
+- Give small inline range checks a `const unsigned&` parameter (`Contains(const unsigned&)`).
+- `lea r,[zero+K]` for a constant comes from a constant hoisted out of a loop or assigned on two paths.
+- Scratch registers one step off: changing only that statement did not help in 006c38b0 or 00671430 (3,000 forms). The cause is probably an earlier temporary.
+- Hill climbing over whole-line options (about 320 compiles in 25 s) finds combinations that single edits miss.
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.

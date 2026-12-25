@@ -1,5 +1,5 @@
+// STATUS: 14.9% by bytes, but only 57 wrong rows (the older version had 91.0% and 74); left: ebx and edi swapped between origin and the list position, the shared push of &ray before the branch
 // FUNCTION: 008f4c90
-// STATUS: PARTIAL 91.0% - logic complete; left: ebx and edi swapped between origin and the list position / self, and the order of a few loads around the ray constructor
 // NAME: TargetFinder::Collect
 // DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for
 // their distance, and in line of sight. Each one goes into the list with its hit point, distances and offset from the ray.
@@ -20,11 +20,13 @@ struct Vec3 {
     __forceinline float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
     __forceinline void SetAdd(const Vec3& a, const Vec3& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
     __forceinline void SetMulAdd(const Vec3& a, float s, const Vec3& b) { x = a.x * s + b.x; y = a.y * s + b.y; z = a.z * s + b.z; }
+    __forceinline void SetAddMul(const Vec3& b, const Vec3& a, float s) { x = b.x + a.x * s; y = b.y + a.y * s; z = b.z + a.z * s; }
     __forceinline void Scale(float s) { x *= s; y *= s; z *= s; }
     __forceinline void SetScaled(const Vec3& v, float s) { x = v.x * s; y = v.y * s; z = v.z * s; }
     __forceinline void SetSub(const Vec3& a, const Vec3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
 };
 __forceinline Vec3 operator-(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+__forceinline Vec3 MA(const Vec3& a, float s, const Vec3& b) { return Vec3(a.x * s + b.x, a.y * s + b.y, a.z * s + b.z); }
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct Actor;
 template <class T> struct HandleEntry { T* obj; unsigned tag; };
@@ -70,9 +72,9 @@ struct ActorRef {
 };
 struct Xform { char pad[0xb4]; Vec3 pos; };
 struct Prop { char pad[0x8d]; bool flag; };
-struct Hull { char pad[0x10]; unsigned short id; };
+struct Hull { char pad[0x10]; unsigned short id; int Id() const { return id; } };
 struct Team { int code; int Relation(const Team& other); };   // 0x4ea140
-struct TargetRef { int pad; Handle<Actor> actor; };
+struct TargetRef { int pad; Handle<Actor> actor; Actor* Get() const { return actor.LookupEarly(); } };
 struct Actor {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
@@ -99,6 +101,7 @@ struct Actor {
     float charge;                                  // +0x984
     char pad988[0xf98 - 0x988];
     int state;                                     // +0xf98
+    TargetRef** Begin() const { return targetsBegin; } TargetRef** End() const { return targetsEnd; }
     bool IsHidden(Prop* p);                        // 0x7ab1a0
     bool IsCloaked(Prop* p);                       // 0x8dc7e0
     unsigned char IsVisible(Prop* p);                       // 0x8dc880
@@ -113,8 +116,8 @@ struct __declspec(align(16)) ClosestHitCollector {
     ~ClosestHitCollector();                        // 0x60bae0
     Actor* HitActor();                             // 0x60bdf0
 };
-struct PhysicsWorld { bool CastRay(ClosestHitCollector* c); };  // 0x60e6d0
-extern PhysicsWorld* g_world;                      // 0x12790c4
+struct PhysicsWorld { bool CastRay(ClosestHitCollector* c); __forceinline bool Test(ClosestHitCollector* q, bool need, Actor* a) { if (need) { if (!CastRay(q)) return false; return q->HitActor() == a; } if (!CastRay(q)) return true; return q->HitActor() == a; } };  // 0x60e6d0
+struct PhysicsWorld2; extern PhysicsWorld* g_world;                      // 0x12790c4
 extern const float g_eps;                          // 0xf1b174
 __forceinline bool IsZero(float v) { return (float)fabs((double)v) <= g_eps; }
 struct TargetCandidate {
@@ -133,6 +136,10 @@ struct TargetCandidate {
     bool charged;                                  // +0x5d
 };
 struct TargetCandidateList { void push_back(const TargetCandidate& c); }; // 0x8f4910
+__forceinline bool Sees(int need, ClosestHitCollector& ray, Actor* a) { if (need != 0) return g_world->CastRay(&ray) && ray.HitActor() == a; return !g_world->CastRay(&ray) || ray.HitActor() == a; }
+__forceinline bool Sees3(ClosestHitCollector* q, int need, Actor* a) { PhysicsWorld* w = g_world; if (need != 0) { if (!w->CastRay(q)) return false; } else { if (!w->CastRay(q)) return true; } return q->HitActor() == a; }
+__forceinline bool Sees2(Actor* s, ClosestHitCollector* ray, Actor* a) { if (s->needsHit != 0) { if (!g_world->CastRay(ray)) return false; if (ray->HitActor() != a) return false; } else { if (g_world->CastRay(ray) && ray->HitActor() != a) return false; } return true; }
+struct Iter { TargetRef** p; Iter(TargetRef** q) : p(q) {} bool operator!=(const Iter& o) const { return p != o.p; } Iter& operator++() { ++p; return *this; } TargetRef* operator*() const { return *p; } };
 struct TargetFinder {
     char pad[0xc];
     Handle<Actor> owner;
@@ -140,20 +147,12 @@ struct TargetFinder {
 };
 void TargetFinder::Collect(const Vec3& origin, const Vec3& dir, float range, int mode, TargetCandidateList* out)
 {
-    ActorRef ref;
-    Actor* own = ref.LoadOwner(owner);
-    if (!ref.LoadSelf(own->self)) return;
-    Actor* const& self = *(Actor**)&ref.obj;
-    TargetRef** it = own->targetsBegin;
-    while (it != own->targetsEnd) {
-        TargetRef* entry = *it++;
-        Actor* actor = entry->actor.LookupEarly();
-        if (!actor) continue;
+ActorRef ref; Actor* const own = ref.LoadOwner(owner); if (!ref.LoadSelf(own->self)) return; Actor* const& self = *(Actor**)&ref.obj;
+for (TargetRef** it = own->targetsBegin; it != own->targetsEnd; ) { TargetRef* entry = *it; ++it;Actor* const actor = entry->actor.LookupEarly();        if (!actor) continue;
         { // own scope from here to the end of the pass, as in the original
         Prop* prop = actor->prop.Lookup();
         if (actor->IsHidden(prop)) continue;
-        if (actor == self) continue;
-        if (actor->IsDead()) continue;
+if (actor == self) continue;        if (actor->IsDead()) continue;
         if (actor->IsCloaked(prop) && !self->SeesCloaked()) continue;
         if (actor->state == 6) continue;
         if (actor->team.Relation(self->team) != mode) continue;
@@ -167,33 +166,17 @@ void TargetFinder::Collect(const Vec3& origin, const Vec3& dir, float range, int
         Vec3 a, b; float radius;
         Prop* body = c.source->prop.Get();
         c.source->GetCapsule(body, &a, &b, &radius);
-        Vec3 mid; mid.SetAdd(b, a); mid.Scale(0.5f);
-        Vec3 to = mid - origin; to.Scale(1.0f / to.LengthInl());
-        c.cosAngle = dir.Dot(to);
+Vec3 mid; mid.SetAdd(b, a); mid.Scale(0.5f); Vec3 to = mid - origin; to.Scale(1.0f / to.LengthInl());        c.cosAngle = dir.Dot(to);
         if (!(c.cosAngle > 0.6f)) continue;
         Geom_ClosestPointOnRay(origin, dir, pos, b, a, radius, &c.point, &c.axisPoint);
-        c.offset.SetSub(c.point, origin);
-        c.distance = c.offset.Length();
+c.offset.SetSub(c.point, origin);        c.distance = c.offset.Length();
         c.dir.SetScaled(c.offset, 1.0f / c.distance);
-        c.rayPoint.SetMulAdd(dir, c.distance, origin);
-        { const Vec3& r = c.rayPoint; c.perp.SetSub(c.point, r); }
-        c.angle = c.perp.Length();
+c.rayPoint.SetAddMul(origin, dir, c.distance);c.perp.SetSub(c.point, c.rayPoint);        c.angle = c.perp.Length();
         if (!IsZero(c.angle)) c.perp.Scale(1.0f / c.angle);
         if (!(c.angle < c.distance * range)) continue;
 
         Hull* hull = self->hull.Get();
-        Vec4 from, end;
-        Vec4_FromVec3(&from, &origin);
-        Vec4_FromVec3(&end, &c.point);
-        ClosestHitCollector ray(2, hull->id, from, end);
-        if (self->needsHit != 0) {
-            if (!g_world->CastRay(&ray)) goto next;
-            if (ray.HitActor() != c.source) goto next;
-        } else {
-            if (g_world->CastRay(&ray) && ray.HitActor() != c.source) goto next;
-        }
-        out->push_back(c);
-    next: ;
+Vec4 from, end; Vec4_FromVec3(&from, &origin); Vec4_FromVec3(&end, &c.point); ClosestHitCollector ray(2, hull->Id(), from, end);if (self->needsHit != 0) { if (!g_world->CastRay(&ray)) goto next; if (ray.HitActor() != c.source) goto next; } else { if (g_world->CastRay(&ray) && ray.HitActor() != c.source) goto next; } out->push_back(c); next: ;
     }
 }
 }
