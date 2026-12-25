@@ -1,18 +1,14 @@
-// STATUS: 99.1% same calls, frame and length; left: z term of the first ToLocal product, operand order of one product in the second
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Physics] Moves a character for one frame using its collision phantom.
 // CharacterActor::Step: moves the physics character proxy to the animated position, derives world/local velocity and
 // speed, builds the clamped movement input, then finds out whether the character stands on the ground.
 #include <math.h>
-#include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     const float& operator[](int i) const { return (&x)[i]; }
-    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
-    void Set(float a, float b, float c) { x = a; y = b; z = c; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -26,32 +22,15 @@ struct __declspec(align(16)) Vec4 {
     Vec4(const Vec4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
     Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-__forceinline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-__forceinline float DotSum(Vec3 a, const Vec3& b) { double s = a.x * b.x; s += a.y * b.y; s += a.z * b.z; return (float)s; }
-__forceinline float DotSumR(const Vec3& a, const Vec3& b) { double s = a.x * b.x; s += a.y * b.y; s += a.z * b.z; return (float)s; }
-__forceinline float DotCopy(const Vec3& a, Vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-__forceinline float DotY(const Vec3& a, const Vec3& b) { return a.y * b.y + a.x * b.x + a.z * b.z; }
-__forceinline float DotSum2(const Vec3& a, Vec3 b) { double s = a.x * b.x; s += a.y * b.y; return (float)(s + a.z * b.z); }
-__forceinline float DotP(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-__forceinline float DotZ(const Vec3& a, const Vec3& b) { return a.z * b.z + (a.x * b.x + a.y * b.y); }
-__forceinline float DotD(const Vec3& a, const Vec3& b) { float x = a.x * b.x; float y = a.y * b.y; float z = a.z * b.z; return x + y + z; }
+__forceinline float DotDouble(const Vec3& a, Vec3 b) { const float& ax = a.x; const float& ay = a.y; const float& by = b.y; const float& az = a.z; double s = ax * b.x; s += ay * by; s += az * b.z; return (float)s; }
+__forceinline float DotLast(const Vec3& a, Vec3 b) { return a.z * b.z + (a.x * b.x + a.y * b.y); }
 struct Mat3 {
     Vec3 right, up, forward;
-    __forceinline const float& M(int i) const { return (&right.x)[i]; }
-    __forceinline const Vec3& Row(int i) const { return (&right)[i]; }
-    __forceinline const float& At(int i, int j) const { return (&right)[i][j]; }
     __forceinline float Get(int i, int j) const { return (&right)[i][j]; }
-    __forceinline void ToLocalA(Vec3& r, const Vec3& v) const { r.x = DotCopy(right, v); r.y = DotCopy(up, v); r.z = DotSum2(forward, v); }
-    __forceinline void ToLocalB(Vec3& r, Vec3 v) const { r.x = DotCopy(right, v); r.y = DotCopy(up, v); r.z = DotSumR(forward, v); }
-    __forceinline void CopyA(Vec3& r, Vec3 v) const { ToLocalA(r, v); }
-    __forceinline Vec3 LocalA(Vec3 v) const { Vec3 r; ToLocalA(r, v); return r; }
+    __forceinline void ToLocal(Vec3& r, const Vec3& v) const { r.x = DotLast(right, v); r.y = DotLast(up, v); r.z = DotDouble(forward, v); }
+    __forceinline void ToLocalCopied(Vec3& r, Vec3 v) const { r.x = DotLast(right, v); r.y = DotLast(up, v); r.z = DotDouble(forward, v); }
     Mat3& SetFromEulerAngles(const Vec3&);              // 0x4f11a0
 };
-template<class T> inline const T& Min(const T& a, const T& b) { return a < b ? a : b; }
-template<class T> inline const T& Max(const T& a, const T& b) { return a > b ? a : b; }
-inline void ClampAway(float& v) { if (v < 0.0f) { if (v > -0.1f) v = -0.1f; } else { if (v < 0.1f) v = 0.1f; } }
-inline float ClampAwayV(float v) { if (v < 0.0f) { if (v > -0.1f) return -0.1f; } else { if (v < 0.1f) return 0.1f; } return v; }
-inline void AwayFrom(float& v, float k) { if (v < 0.0f) { if (v > -k) v = -k; } else { if (v < k) v = k; } }
 struct Transform {
     Mat3 rot;
     Vec3 pos;
@@ -270,12 +249,12 @@ void CharacterActor::Step(float dt, const Transform& pose)
         Vec3 delta = newPos - oldPos;
         Vec3 velocity = delta / dt;
         worldVelocity = velocity;
-        pose.rot.ToLocalA(localVelocity, velocity);
+        pose.rot.ToLocal(localVelocity, velocity);
         speed41c = speed = sqrtf(localVelocity.x * localVelocity.x + localVelocity.z * localVelocity.z);
 
         float maxSpeed = GetMaxSpeed();
         Vec3 local;
-        pose.rot.ToLocalB(local, posTrack->velocity);
+        pose.rot.ToLocalCopied(local, posTrack->velocity);
         static const float kMin = 0.1f;
         Vec3 move;
         switch (moveModeX) {
