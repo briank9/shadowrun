@@ -1,21 +1,13 @@
-// STATUS: 54.1% (433 of 434 bytes) velocity limited in the ground plane by a helper that returns a copy; left: ours keeps x and z of the zero vector over the guard branch, the original keeps y
+// STATUS: MATCH
 // DOES: [AI] Per-frame update of an AI entity: passes the pending stop and action requests to its game object, and when movement was requested stores a zero velocity (length limited to 1) and clears the active flag once its time has passed.
+// NOTE: y of the vector is read in both arms of the length test; that is why the static's y (and only y) is kept over the guard branch.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Vec3 {
   float x, y, z;
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-  Vec3 LimXZ() const { Vec3 f(x, 0.0f, z); f.Clamp1(); f.y = y; return f; }
-  Vec3() {}
-  Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
-  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-  float LengthSq() const { return x*x + y*y + z*z; }
-  float Length() const { return sqrtf(LengthSq()); }
-  Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-  Vec3& operator/=(float s) { float inv = 1.0 / s; x *= inv; y *= inv; z *= inv; return *this; }
-  void Clamp1() { float len = Length(); if (len > 1.0f) { float inv = 1.0 / len; x *= inv; y *= inv; z *= inv; } }
 };
 extern const float g_zero;
 inline const Vec3& ZeroVec() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
@@ -82,7 +74,23 @@ struct AIEntity {
   char pad_1a8[0x1c4 - 0x1a8];
   int f_1c4;
   double t_1c8;
-  void ClampLengthStore(const Vec3& p) { v = p.LimXZ(); dirty = true; }
+  void ClampLengthStore(const Vec3& p) {
+    float x = p.x;
+    float z = p.z;
+    float y0 = 0.0f;
+    float len = sqrtf(x*x + y0*y0 + z*z);
+    float y;
+    if (len > 1.0f) {
+      float inv = 1.0 / len;
+      x *= inv;
+      z *= inv;
+      y = p.y;
+    } else {
+      y = p.y;
+    }
+    v = Vec3(x, y, z);
+    dirty = true;
+  }
   void vf02();
 };
 }
