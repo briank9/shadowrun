@@ -1,8 +1,7 @@
-// STATUS: 72.4% by bytes, but only 42 wrong rows (the older version had 72.5% and 61); left: the radius must load after the scales; cl removes one swap that the original keeps
+// STATUS: 71.5%, 17 wrong rows (before 42); hkPackedConvexVerticesShape::getCollisionSpheres with the transpose macro and FourVectors loop of the matched 00a5d940; left: the original stores the radius before the scales, and keeps the second transpose swap in memory (632 vs 648 bytes)
 // FUNCTION: 00a5c9e0
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Unpacks the byte-compressed vertices of a convex shape into spheres (position plus the shape's radius), four at a time.
-// NOTE: hkPackedConvexVerticesShape::getCollisionSpheres. Left: one transpose swap that cl folds, x87 register order of the scales/radius, fld/fmul order on two rows. 632 vs 648 bytes.
 typedef float hkReal;
 typedef unsigned char hkUint8;
 
@@ -16,12 +15,12 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void add4(hkReal r) { x += r; y += r; z += r; w += r; }
 };
 
-__forceinline void swapR(hkReal& a, hkReal& b) { hkReal t = a; a = b; b = t; }
-__forceinline void swapV(hkReal& a, hkReal& b) { hkReal ta = a; hkReal tb = b; a = tb; b = ta; }
 __forceinline void unpack(hkVector4& v, const hkUint8* p) { for (int q = 0; q < 4; q++) v(q) = hkReal(p[q]); }
-__forceinline void madd(hkVector4& v, const hkReal& scale, const hkReal& offset) { v(0) = scale * v(0) + offset; v(1) = scale * v(1) + offset; v(2) = scale * v(2) + offset; v(3) = scale * v(3) + offset; }
+__forceinline void mulAdd(hkVector4& v, const hkReal& s, const hkReal& o) { v.x = hkReal(v.x * s + o); v.y = hkReal(v.y * s + o); v.z = hkReal(v.z * s + o); v.w = hkReal(v.w * s + o); }
+#define SW(a,b) t = a; a = b; b = t
+__forceinline void transpose(hkVector4& v0, hkVector4& v1, hkVector4& v2, hkVector4& v3) { hkReal t; SW(v0(1), v1(0)); SW(v0(2), v2(0)); SW(v0(3), v3(0)); SW(v1(2), v2(1)); SW(v1(3), v3(1)); SW(v2(3), v3(2)); }
 struct hkSphere {
-    hkVector4 m_pos;
+    hkVector4 m_pos; __forceinline void setPosition(const hkVector4& p) { m_pos = p; }
 };
 
 struct hkPackedConvexVerticesShape {
@@ -36,14 +35,13 @@ struct hkPackedConvexVerticesShape {
     const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const;
 };
 
-
 const hkSphere* hkPackedConvexVerticesShape::getCollisionSpheres(hkSphere* sphereBuffer) const
 {
-hkVector4* s = &sphereBuffer->m_pos; const hkReal radius = m_radius; int num = ((unsigned)getNumCollisionSpheres() + 3) >> 2; hkVector4 scale; scale.set(m_aabbExtents.x * (double)(1.0f / 255.0f), m_aabbExtents.y * (double)(1.0f / 255.0f), m_aabbExtents.z * (double)(1.0f / 255.0f), 0); const hkReal ox = m_aabbMin(0); const hkReal oy = m_aabbMin(1); const hkReal oz = m_aabbMin(2); 
-for (int i = 0; i < num; ++i) {
-hkVector4 v3, v2, v1, v0; unpack(v0, m_vertices[i].m_x); unpack(v1, m_vertices[i].m_y); unpack(v2, m_vertices[i].m_z); madd(v0, scale.x, ox); madd(v1, scale.y, oy); madd(v2, scale.z, oz); v3.set(radius, radius, radius, radius); 
-{ hkReal tmp; tmp = v0(1); v0(1) = v1(0); v1(0) = tmp; tmp = v0(2); v0(2) = v2(0); v2(0) = tmp; tmp = v0(3); v0(3) = v3(0); v3(0) = tmp; tmp = v1(2); v1(2) = v2(1); v2(1) = tmp; tmp = v1(3); v1(3) = v3(1); v3(1) = tmp; tmp = v2(3); v2(3) = v3(2); v3(2) = tmp; }
-sphereBuffer[4*i+0].m_pos = v0; sphereBuffer[4*i+1].m_pos = v1; sphereBuffer[4*i+2].m_pos = v2; sphereBuffer[4*i+3].m_pos = v3; 
+hkVector4 scale; const hkReal r0 = m_radius; int num = ((unsigned)getNumCollisionSpheres() + 3) >> 2; scale.set(m_aabbExtents.x * (double)(1.0f / 255.0f), m_aabbExtents.y * (double)(1.0f / 255.0f), m_aabbExtents.z * (double)(1.0f / 255.0f), 0); const hkReal radius = r0; const hkReal ox = m_aabbMin(0); const hkReal oy = m_aabbMin(1); const hkReal oz = m_aabbMin(2); const FourVectors* pv = m_vertices;
+for (int i = 0; i < num; ++i) { const FourVectors& fv = pv[i];
+hkVector4 v3, v2, v1, v0; unpack(v0, fv.m_x); unpack(v1, fv.m_y); unpack(v2, fv.m_z);
+mulAdd(v0, scale.x, ox); mulAdd(v1, scale.y, oy); mulAdd(v2, scale.z, oz); v3.set(radius, radius, radius, radius);{ hkReal t; SW(v0(1), v1(0)); SW(v0(2), v2(0)); SW(v0(3), v3(0)); SW(v1(2), v2(1)); SW(v1(3), v3(1)); SW(v2(3), v3(2)); }
+sphereBuffer[4*i+0].m_pos = v0; sphereBuffer[4*i+1].m_pos = v1; sphereBuffer[4*i+2].m_pos = v2; sphereBuffer[4*i+3].m_pos = v3;
 }
 return sphereBuffer;
 }

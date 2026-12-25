@@ -4686,6 +4686,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - Two callee-saved registers swapped through the whole function, and the file has its own MapNode, ListNode or Vec struct: use the real `std::map`, `std::list` or `std::vector` of VS2005 with the game's allocator, as in a matched sibling (`std::map<Client*, unsigned, less, GameAlloc>`, see 004d79e0).
 - Declare the iterator first, then assign it. Put a bit test into an inline `HasBit(v, b)`.
+- Copies member by member (`d[i].a = o.data[i].a`) make cl reload the source pointer for each member.
+- x87: the load order before a loop follows the order in which the values are first computed; which pointer gets ecx or edx can depend on taking the array pointer before the loop.
+- cpuid followed by a test of the raw register without any store is inline assembly (0098b1b0); the intrinsic always stores four values.
 
 ## LESSONS: NAMED POINTERS TO MEMBERS (Dec 25, 0064a9e0 matched)
 

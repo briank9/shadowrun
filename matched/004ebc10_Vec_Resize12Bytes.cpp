@@ -1,4 +1,4 @@
-// STATUS: 89.5% NOTE: this version steps through items of 28 bytes, the original uses 20; matched/scratch/hard_mid2/j_1ac6bd/f004ebc10_62.cpp has the right shape (one extra instruction and the stack slot order are left) but scores 79.1%
+// STATUS: 83.5%, 58 wrong rows (before 89.5% and 61, with a wrong item size); items are now 20 bytes as in the original and in the matched 00723f60. Left: the loop index has its own stack slot in the original while the work array stays in esi; eax/ecx swapped in the second loop
 // DOES: [Core] Processes all queued items of an object manager in batches: items that depend on another item wait until that one is done, and the work queue is drained between batches.
 // NAME: ObjectManager::ProcessItems
 // Object manager processes ready items in batches, draining the queue between batches.
@@ -51,7 +51,7 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
     return 0;
 }
 
-struct Item { int pad0; Obj* obj; int pad8[5]; };
+struct Item { int pad0; Obj* obj; int pad8[3]; };
 struct Record { Item* item; int priority; Item* dependency; };
 int __cdecl Cmp_RecordByKeyThenId(const void*, const void*);
 

@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (80.5%)
+// STATUS: PARTIAL (80.8%, 12 masked / 36 wrong rows, before 13/36)
 // NAME: hkp3AxisSweep::castRay
 // DOES: [Physics] Casts a bundle of rays from one start point through the collision broad phase to find which objects they could hit.
 // FLAGS: /O2 /Gy /GS-
@@ -118,11 +118,10 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
             hkVector4* block = (hkVector4*)bits;
             for (int i = m_numNodes >> 4; i >= 0; --i) (block++)->setZero4();
         }
-        const hkAxis* cache = input.m_aabbCacheInfo; if (!cache) cache = m_axis; const hkAxis* axis = cache;
-        hkUint32 mask = 0x11;
-        for (int a = 0; a < 3; axis++, mask <<= 1, a++)
+        const hkAxis* cache = input.m_aabbCacheInfo; if (!cache) cache = m_axis; hkUint32 mask = 0x11; for (int a = 0; a < 3; mask <<= 1, a++)
+
         {
-            int size = axis->m_size; hkEndPoint* p = axis->m_data; const hkUint32 pos0 = start[a];
+            const hkAxis* axis = &cache[a]; int size = axis->m_size; hkEndPoint* p = axis->m_data; const hkUint32 pos0 = start[a];
             if (pos0 < p[size >> 1].m_value)
             {
                 const hkUint32 pos = pos0;
@@ -189,8 +188,7 @@ void hk3AxisSweep::castRay(const hkpCastRayInput& input, hkBroadPhaseCastCollect
             hkVector4 dir; dir.setSub4(to, input.m_from);
             for (int i = 0; i < 3; i++)
             {
-                const hkReal e = dir(i) * m_scale(i); hkSimd d = e; SR d2 = d; hkReal absD = hkMath::fabs(d);
-                const hkSimd off = m_offsetLow(i); const hkSimd sc = m_scale(i);
+                const hkReal e = dir(i) * m_scale(i); hkSimd d = e; SR d2 = d; hkReal absD = hkMath::fabs(d); const hkSimd off = m_offsetLow(i); const hkSimd sc = m_scale(i);
                 hkReal from = hkReal((input.m_from(i) + off) * sc);
                 if (absD < from * 1.1920929e-07f || absD < hkReal((to(i) + off) * sc) * 1.1920929e-07f)
                 {

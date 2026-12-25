@@ -1,5 +1,38 @@
-// STATUS: 98.6% no filler; every multiply and add is right. Left: id and src are in each other's registers (ebx/ebp) in the whole function
+// STATUS: 98.6% no filler; history is a real std::list with the game allocator (same code as before). Left: id and src are in each other's registers (ebx/ebp) in the whole function
 // DOES: [Combat] Changes a character's running amount and keeps a history of who caused it. A positive amount is added to the history (merged with the last entry from the same source); a negative one uses up the oldest entries and credits their owners.
+#define _SECURE_SCL 0
+#include <list>
+#include <new>
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* g_heap;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), g_heap);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, g_heap); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
@@ -19,8 +52,6 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h)
     return 0;
 }
 
-extern void* g_heap;                                      // 0x11e86d8
-void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 void __stdcall Ordinal_5020(unsigned, unsigned, float*);
 
 union FU { float f; unsigned u; };
@@ -94,24 +125,7 @@ struct Value {
     int pad_b4;
     Value(Identifier, float, sr::Biped*, char, Identifier, int); // 0x7ac890
 };
-struct Node { Node *next, *prev; Value val; };
-struct List {
-    int allocator;
-    Node* head;
-    unsigned count;
-    void push_back(const Value&);                         // 0x7b8b40
-    Value& back() const { return head->prev->val; }
-    Node* erase(Node* n) {
-        Node* next = n->next;
-        if (n != head) {
-            n->prev->next = next;
-            n->next->prev = n->prev;
-            Mem_FreeOrRelease(n, g_heap);
-            --count;
-        }
-        return next;
-    }
-};
+typedef std::list<Value, GameAlloc<Value> > List;
 
 struct Game {
     V16(v00) V16(v10) V16(v20) V16(v30)
@@ -181,7 +195,7 @@ void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
         }
         if (src) lastIndex = src->index;
         else lastIndex = -1;
-        if (history.count) {
+        if (history.size()) {
             Value& prev = history.back();
             const Identifier& pid = prev.first; if (pid.Same(id) && (src ? prev.hasSource : !prev.hasSource) && other.Same(prev.second) && prev.kind == kind) {
                 prev.amount += amount;
@@ -193,28 +207,28 @@ void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
         }
         game->Notify(this, history.back());
     } else if (!src) {
-        Node* it = history.head->next;
+        List::iterator it = history.begin();
         Tracker* tracker = g_pool->Find(id);
         Tracker* owner = self.Get();
         if (amount < 0.0f) do {
-            if (it == history.head) break;
+            if (it == history.end()) break;
             bool credit = false;
-            Tracker* prev = g_pool->Find(it->val.first);
+            Tracker* prev = g_pool->Find(it->first);
             if (!prev || prev->table.Check(&team)) credit = true;
             if (tracker && tracker->table.Check(&team)) credit = false;
             if (tracker == owner) credit = false;
-            float value = it->val.amount;
+            float value = it->amount;
             if (!(value > -amount)) {
                 if (tracker && credit) tracker->Add(value);
-                amount += it->val.amount;
+                amount += it->amount;
                 it = history.erase(it);
             } else {
                 if (tracker && credit) tracker->Add(-amount);
-                it->val.amount = amount + it->val.amount;
+                it->amount = amount + it->amount;
                 break;
             }
         } while (amount < 0.0f);
     }
-    if (!history.count) total = 0.0f;
+    if (!history.size()) total = 0.0f;
 }
 }
