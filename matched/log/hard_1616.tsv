@@ -1,0 +1,1 @@
+00508340	13.8	0	393	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: a form with the planes built by constructor from row copies has the matrix product right except 12 rows and scores 20.7%, but is 153 bytes too long with more wrong rows overall (482 against 410), so not installed; the original keeps only four of the nine axis values in registers and does not copy whole rows

@@ -1,4 +1,4 @@
-// STATUS: 86.8% both rotations nearly exact, dt/cfg slots right; left: landing block (which registers and slots hold main/other/variant), a few SSE2 role swaps
+// STATUS: 87.0% both rotations nearly exact, dt/cfg slots right; left: landing block (which registers and slots hold main/other/variant), a few SSE2 role swaps
 // DOES: [Animation] Per-tick update of a character: clears flag bits older than a quarter second, advances timers and blends, turns the velocity into the new facing, moves the body, sets the ground/air/glide sound levels, posts footsteps, and plays the soft, medium or hard landing with its event.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
@@ -185,8 +185,10 @@ __forceinline void Expire(volatile unsigned& mask, double* times, int count) {
     for (int i=0; i<count; ++i) {
         unsigned bit = 1u << i;
         unsigned bits = mask;
-        if ((bits & bit) && g_clock->time - times[i] > 0.25)
-            mask = bits & ~bit;
+        if (bits & bit) {
+            double age = g_clock->time - times[i];
+            if (age > 0.25) mask = bits & ~bit;
+        }
     }
 }
 __forceinline int LandingVariant(int mode) {

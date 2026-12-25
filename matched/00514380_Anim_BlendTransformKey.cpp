@@ -1,4 +1,4 @@
-// STATUS: 79.9% Frame and length match. SSE2 register choices, operand order and epilogue scheduling differ.
+// STATUS: 80.8% frame, length and calls match; left: SSE2 register roles in the second and third column of the product, epilogue scheduling
 // DOES: [Animation] Stores a new world transform for one bone and also saves the same transform relative to the bone's parent.
 // NAME: Anim_SetBoneWorldTransform
 // The incoming transform is stored in world space. The second array holds
@@ -51,18 +51,16 @@ __forceinline void ComposeRelative(Matrix& product, const Matrix& a, const Matri
     product.m[1][0] = a[1][0] * b.m[0][0] + a[1][1] * b.m[1][0] + a[1][2] * b.m[2][0];
     product.m[2][0] = a[2][0] * b.m[0][0] + a[2][1] * b.m[1][0] + a[2][2] * b.m[2][0];
     product.m[3][0] = a[3][0] * b.m[0][0] + a[3][1] * b.m[1][0] + a[3][2] * b.m[2][0] + b.m[3][0];
-
     product.m[0][1] = a[0][0] * b.m[0][1] + a[0][1] * b.m[1][1] + a[0][2] * yz;
     product.m[1][1] = a[1][0] * b.m[0][1] + a[1][1] * b.m[1][1] + a[1][2] * yz;
     product.m[2][1] = a[2][0] * b.m[0][1] + a[2][1] * b.m[1][1] + a[2][2] * yz;
     product.m[3][1] = a[3][0] * b.m[0][1] + a[3][1] * b.m[1][1] + a[3][2] * yz + b.m[3][1];
-
     product.m[0][2] = a[0][0] * b.m[0][2] + a[0][1] * b.m[1][2] + a[0][2] * b.m[2][2];
-    double dotX = a[1][0] * b.m[0][2];
-    double dotY = a[1][1] * b.m[1][2];
-    double dotZ = a[1][2] * b.m[2][2];
-    product.m[1][2] = dotX + dotY + dotZ;
-    product.m[2][2] = a[2][0] * b.m[0][2] + a[2][1] * b.m[1][2] + a[2][2] * b.m[2][2];
+    double t120 = a[1][0] * b.m[0][2];
+    double t121 = a.m[1][1] * b.m[1][2];
+    double t122 = a[1][2] * b.m[2][2];
+    product.m[1][2] = t120 + t121 + t122;
+    product.m[2][2] = a[2][1] * b.m[1][2] + a[2][2] * b.m[2][2] + a[2][0] * b.m[0][2];
     product.m[3][2] = a[3][0] * b.m[0][2] + a[3][1] * b.m[1][2] + a[3][2] * b.m[2][2] + b.m[3][2];
 }
 
