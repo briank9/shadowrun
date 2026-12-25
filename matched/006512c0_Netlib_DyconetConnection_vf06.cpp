@@ -63,6 +63,17 @@ struct Tick {
     bool operator<(const Tick& t) const { return value < t.value; }
     unsigned Since(const Tick& t) const { Tick r; r.value = (value - t.value) & 0xffffffff; return r.Low(); }
 };
+// Number of a recorded change; its IsDefault has the same code as the one of Tick, so the linker kept one copy (0x42a820).
+struct ChangeNumber {
+    U64 value;
+    ChangeNumber() {}
+    ChangeNumber(U64 v) : value(v) {}
+    ChangeNumber& operator=(const ChangeNumber& n) { value = n.value; return *this; }
+    bool Invalid() const { return value == 0x8000000000000000ui64; }
+    bool IsDefault() const;
+    unsigned Low() const { return (unsigned)value; }
+    bool operator<(const ChangeNumber& n) const { return value < n.value; }
+};
 Tick __cdecl w_timeGetTime();
 __forceinline unsigned Elapsed(const Tick& start) { return (w_timeGetTime() - start).Low(); }
 struct Reason {
@@ -170,7 +181,7 @@ struct Client : ClientInterface {
     char pad1b2[0xb04-0x1b2];
     Conduit* conduit; Conduit* GetConduit() const { return conduit; }
     char padb08[0x10];
-    Tick stamp;
+    ChangeNumber stamp;
     bool HasStamp();
 };
 struct Node { char pad0[0xb8]; Client* client; Node* next; };
@@ -184,16 +195,23 @@ struct Roster {
     unsigned count;
     ClientList* L() { return (ClientList*)((char*)this + 0xd0); }
 };
-struct Transaction;
+struct Transaction {
+    virtual ~Transaction();
+    int pad[3];
+    unsigned number;
+};
 struct Manager {
     int unused[2];
     Roster* clients;
-    char padc[0x20-0xc];
+    unsigned capacity;
+    bool empty;
+    unsigned tail, head;
+    Transaction** items;
     Tick initial;
     Roster* Clients() { return clients; }
     void SetInitial(const Tick& t) { initial = t; }
     void Add(Transaction*);
-    __declspec(noalias) void Expire(const Tick&);
+    void Expire(const ChangeNumber&);                // 0x63ebf0
 };
 void* GetLocalId();
 void* GetSession();
@@ -213,6 +231,19 @@ struct LeaveRequest {
 };
 struct Messenger { void Send(void*, const PortAddress*); };
 extern Messenger g_messenger;
+
+// The bodies of the two callees tell the compiler that the number passed to Expire is only read.
+__declspec(noinline) bool ChangeNumber::IsDefault() const { return value == 0x8000000000000000ui64; }
+__declspec(noinline) void Manager::Expire(const ChangeNumber& number) {
+    while (!empty) {
+        Transaction* item = items[head];
+        if (!number.IsDefault() && item->number >= number.Low())
+            break;
+        delete item;
+        head = (head + 1) % capacity;
+        empty = tail == head;
+    }
+}
 
 namespace Netlib {
 struct DyconetInterface {
@@ -480,12 +511,12 @@ void DyconetConnection::vf06() {
     if (InState(7) && local && Stable()) {
         UpdateAuthority();
         ClientList* r = manager->Clients()->L();
-        Tick oldest(0x8000000000000000ui64);
+        ChangeNumber oldest(0x8000000000000000ui64);
         for (Node* n = r->first; n != &r->end; ) {
             Client* c = n->client;
             n = n->next;
             if (c->HasStamp()) {
-                Tick t = c->stamp;
+                ChangeNumber t = c->stamp;
                 if (oldest.Invalid() || t < oldest) oldest = t;
             }
         }
