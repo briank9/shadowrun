@@ -13,7 +13,7 @@ table goes in `.srreloc`. The (now invalid) signature is dropped. bin/Shadowrun.
   python3 -I tools/match/relink.py --control --out <file.exe>      same file changes, no code moved (to tell problems
                                                                    of the patching itself from problems of our code)
 """
-import argparse, bisect, hashlib, os, pickle, re, shutil, struct, sys, time, uuid
+import argparse, bisect, os, pickle, shutil, struct, sys, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import refcheck as rc                                                   # noqa: E402
@@ -24,11 +24,6 @@ import cl2005                                                           # noqa: 
 
 CACHE = os.path.join(rc.SCRATCH, 'relink_cache')
 al = lambda x, a: (x + a - 1) & ~(a - 1)
-
-
-def code_hash(data):
-    """hash of a source without its description lines, so that documenting a function does not force a new compile"""
-    return hashlib.sha1(re.sub(rb'(?m)^// (DOES|NAME|SEEN):[^\n]*\n', b'', data)).hexdigest()[:16]
 
 
 def match_files():
@@ -44,7 +39,7 @@ def match_files():
 def compile_range(files, want, exe, jobs, per=30, budget=0):
     """-> {va: (bytes from our .obj, {offset: reloc type})}"""
     os.makedirs(CACHE, exist_ok=True)
-    cp = lambda p: os.path.join(CACHE, f'{os.path.basename(p)}.{code_hash(open(p, "rb").read())}.pkl')
+    cp = lambda p: os.path.join(CACHE, f'{os.path.basename(p)}.{rc.fhash(p)}.pkl')
     todo = [p for p in files if not os.path.exists(cp(p))] if jobs else []; t0 = time.time()
     groups = {}
     for p in todo: groups.setdefault(parse(p)[1], []).append(p)

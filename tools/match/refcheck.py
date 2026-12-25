@@ -58,8 +58,13 @@ def all_match_files():
     return out
 
 
+def code_hash(data):
+    """hash of a source without its description lines, so that documenting a function does not force a new compile"""
+    return hashlib.sha1(re.sub(rb'(?m)^// (DOES|NAME|SEEN):[^\n]*\n', b'', data)).hexdigest()[:16]
+
+
 def fhash(p):
-    return hashlib.sha1(open(p, 'rb').read()).hexdigest()[:16]
+    return code_hash(open(p, 'rb').read())
 
 
 def extract(src, obj, pe, table):
