@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: D3DEffect_GetAnnotation
+// DOES: [Rendering] Returns a note (annotation) of a part of a shader effect by its number.
 // Virtual stdcall forward through vtable slot 0x48 with (this, a, b); same shape as Wrap_VCall4C (slot 0x4c).
 struct Wrap_005308b0 {
     void** vptr;

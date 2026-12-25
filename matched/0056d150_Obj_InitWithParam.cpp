@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the settings for brightness and colours of an object, stores a length of time and starts at zero.
 struct Inner {
     void CopyFromDwords(char* src);
 };

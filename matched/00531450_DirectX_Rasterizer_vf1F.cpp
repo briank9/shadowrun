@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::CreateVertexBuffer
+// DOES: [Rendering] Creates a vertex buffer on the graphics card (Direct3D CreateVertexBuffer).
 struct IRasterTarget {
     IRasterTarget** vptr;
 };

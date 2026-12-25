@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F10)
+// DOES: [Core] Creates the description of a value: no number yet (0xffff) and the kind 0x40.
 // derived ctor: base ctor out of line with the same argument, then two short stores (asm order).
 struct B { B(int x); };
 struct D : B {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Clears an entry of the global table of textures (0x1279a68), unless the entry is locked.
 struct Mgr {
     int* a0;
     int pad4;

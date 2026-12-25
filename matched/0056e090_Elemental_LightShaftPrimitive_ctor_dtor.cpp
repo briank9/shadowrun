@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::LightShaftPrimitive::Create
+// DOES: [Lights] Creates an object of the class Elemental::LightShaftPrimitive: gets 224 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 // Elemental::LightShaftPrimitive::ctor_dtor: allocates 0xe0 bytes, resets render state, stores the vtable.
 void* LightShaft_Alloc(unsigned size, int p);
 extern int g_render_state;                             // DAT_01279b70

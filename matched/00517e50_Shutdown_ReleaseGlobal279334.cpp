@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::JointElement::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::JointElement: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00517e50
 struct GlobalObj {
     virtual void Release(int flags);

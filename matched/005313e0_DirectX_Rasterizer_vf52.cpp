@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetScissorRect
+// DOES: [Rendering] Sets the rectangle drawing is limited to (Direct3D SetScissorRect).
 typedef int (__stdcall* FnP)(void*, int);
 
 struct Raster {

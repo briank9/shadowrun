@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the bit that a bit iterator stands on is set.
 struct B5910f0 {
   unsigned* p;
   int sh;

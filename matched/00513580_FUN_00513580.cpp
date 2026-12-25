@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: thiscall field AND argument)
+// DOES: [Core] Returns those of the given bits that are set in the flags at offset 0x84 of the object.
 struct S {
     char pad_0[0x84];
     int f_84;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: forwards both args to a thiscall member of the global object if set)
+// DOES: [Rendering] Sets a constant that all shaders are compiled with, when the shader manager exists.
 struct Mgr2 {
     void Handle(int a, int b);
 };

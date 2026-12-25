@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the value at offset 4 of the object behind the pointer at offset 0x44, or behind the one at offset 0x40 when that is null.
 // FUNCTION: 0053adb0
 
 struct Sub {

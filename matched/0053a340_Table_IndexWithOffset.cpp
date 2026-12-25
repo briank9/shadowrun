@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns an entry of a table of start numbers, plus the second argument when that is less than the first.
 // Table_IndexWithOffset: small table {0,1,3,6} indexed by param_1 (1-based, so entry param_1-1),
 // plus param_2, which is cleared when param_1 <= param_2. The original builds the table on the stack.
 // FLAGS: /O2 /Gy

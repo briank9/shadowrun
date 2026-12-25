@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the value at offset 0xc of a drawing list of a snapshot.
 struct Child {
   int Get();
 };

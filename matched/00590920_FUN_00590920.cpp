@@ -1,4 +1,5 @@
 // STATUS: MATCH (scratch: unlisted_2721 from scratch)
+// DOES: [Core] Returns a mask with only the bit that a bit iterator stands on.
 struct S {
     char pad_0[4];
     int f_4;

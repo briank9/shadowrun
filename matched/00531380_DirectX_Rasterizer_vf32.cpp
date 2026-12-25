@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetClipPlane
+// DOES: [Rendering] Sets a plane that cuts off what lies behind it (Direct3D SetClipPlane).
 struct Vt55 {
   void* slots[55];
   void (__stdcall* s55)(void* self, void* a, void* b);

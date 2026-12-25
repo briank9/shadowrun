@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a range of bits with one value; only passes on the call.
 // FLAGS: /O2 /Gy
 struct P2 {
     int x, y;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 8 bytes from the given record to the object.
 // Copies an 8-byte pair from *src into *this (store, load, store).
 struct P8 {
     int a;

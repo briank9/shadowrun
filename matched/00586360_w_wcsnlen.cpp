@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Finds the first place of a character in a wide text; returns -1 when it is not there.
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int maxlen);
 
 struct WStrRef {

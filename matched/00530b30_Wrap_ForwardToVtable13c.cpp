@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Hands the object at offset 4 back to the rasterizer (virtual function 79).
 // Wrap_ForwardToVtable13c: g_engine->vslot 0x13c(this->field_4).
 struct Engine;
 extern Engine* g_engine;

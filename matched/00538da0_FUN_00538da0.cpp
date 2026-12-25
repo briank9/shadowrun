@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Locks a part of the vertex buffer for writing (Direct3D Lock); the place is given as a vertex number.
 typedef int (__stdcall *VF538)(void* self, int a, int b, int* out, int c);
 
 struct Ob538 {

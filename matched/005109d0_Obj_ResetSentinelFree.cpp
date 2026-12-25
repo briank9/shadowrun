@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory of an array and fills its other two fields with the mark 0xbaadfeed and zero, so that wrong use is noticed.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

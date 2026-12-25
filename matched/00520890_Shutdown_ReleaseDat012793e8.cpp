@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::AI_RoomPop::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::AI_RoomPop: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00520890
 struct GlobalObj {
     virtual void Release(int flags);

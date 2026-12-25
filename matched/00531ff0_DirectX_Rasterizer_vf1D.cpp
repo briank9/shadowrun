@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::Present
+// DOES: [Rendering] Shows the finished picture on the screen (Direct3D Present).
 typedef void (__stdcall* FnQ)(void*, int, int, int, int);
 
 struct Raster {

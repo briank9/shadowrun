@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Writes a value into the table at offset 0, unless the entry is locked: its number in the second table (offset 8) is above zero.
 struct Arr546240 {
   int* dst;
   int pad;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted batch unlisted_3556)
+// DOES: [Containers] Returns the address of one entry of an array of 20-byte entries, whose pointer is the first value of the object.
 struct E { int b[5]; };
 struct S {
     E* f_0;

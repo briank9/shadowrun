@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the 32-bit value at offset 4 of the object times 0x30.
 struct S {
     char pad_0[0x4];
     int f_4;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Locks the vertex buffer for writing (Direct3D Lock).
 typedef int (__stdcall *F5368)(void*, int, int, int*, int);
 struct H5368 { int pad_0; void* obj; int Get(unsigned short a, unsigned short b); };
 

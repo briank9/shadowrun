@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game logic] Returns whether a mission has no object left in its list at offset 0x10.
 // FUNCTION: 0051b9e0
 struct Pool {
     int ReleaseInactiveNodes();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game logic] Calls virtual function 14 of the object itself; virtual function 21 of Adept::Cinema.
 namespace Adept {
 struct Cinema {
     void** vftable;

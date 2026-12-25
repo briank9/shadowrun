@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen: bool B04)
+// DOES: [Core] Returns whether the counter at offset 0xcc is above zero.
 // FUN_00594420 (12 bytes), see tools/match/gen_bool.py
 struct S {
     char pad_0[0xcc];

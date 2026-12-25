@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::AI_RoomData::DeletingDestructor
+// DOES: [AI] Destroys the data the AI has about a room and frees its memory if asked to.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern void* g_heap;
 void __stdcall Mem_Free(void* p, void* heap);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::VertexDeclaration::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::VertexDeclaration: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00577c10
 struct GlobalObj {
     virtual void Release(int flags);

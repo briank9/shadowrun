@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Stores a record of 20 bytes under a one-byte key in a sorted tree.
 struct Obj20 { int f[5]; };
 Obj20* __stdcall Init5(Obj20* p);
 // FUNCTION: 00534780

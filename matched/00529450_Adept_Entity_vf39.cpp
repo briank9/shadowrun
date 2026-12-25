@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Calls virtual function 43 (table offset 0xac) of the object behind the pointer at offset 0x5c; does nothing when the 32-bit value at offset 0x5c of the object is zero; virtual function 57 of Adept::Entity and 13 more classes.
 // Adept::Entity::vf39: if field_5c is set, calls its virtual slot 0x2b with this as the argument.
 struct Entity;
 

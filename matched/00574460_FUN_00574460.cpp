@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// NAME: Elemental::ChunkyPrimitive::ChunkyPrimitive
+// DOES: [Rendering] Creates an empty shape that is made of chunks.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 2 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

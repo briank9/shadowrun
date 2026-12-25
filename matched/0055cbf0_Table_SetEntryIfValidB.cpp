@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Puts a loaded texture, or none, into the table of a snapshot (offset 0x2f0), unless the entry is locked.
 struct Entry {
   char pad_0[0x40];
   int f40;

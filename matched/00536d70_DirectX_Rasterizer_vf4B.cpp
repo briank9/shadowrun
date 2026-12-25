@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetVertexDeclaration
+// DOES: [Rendering] Chooses the vertex format to draw with (Direct3D SetVertexDeclaration).
 extern int g_r_127973c;
 
 namespace DirectX {

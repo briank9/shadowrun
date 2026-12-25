@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::EnvMap::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::EnvMap: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00550ba0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_3014: copy a byte field to the out pointer; the out pointer is returned, so it stays in eax)
+// DOES: [AI] Returns the byte at offset 8 of the object through the address in the first argument.
 struct Copy_Obj {
     char pad_0[0x8];
     char f_8;

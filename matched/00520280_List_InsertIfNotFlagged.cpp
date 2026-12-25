@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Team::AddPlayer
+// DOES: [Teams] Adds a player to the list of a team, unless they are in it already.
 struct ListCheck {
     bool Find(int h);
     void Insert(int h);

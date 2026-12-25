@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::RasterizerElemental::EndSceneAndRestoreViewport
+// DOES: [Rendering] Ends the drawing of a picture and sets the viewport to that of the present render target.
 // Calls the cdecl helper at 0x531200, then tail-jumps to the thiscall at 0x53a8f0 on the global object at 0x1279898.
 namespace Elemental {
 struct RasterizerElemental {

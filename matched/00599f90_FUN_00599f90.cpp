@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::State_nullUpper::State_nullUpper
+// DOES: [AI] Creates the empty AI state for the upper half of the body.
 struct Base99 {
     virtual void vf0();
     char pad_4[0x20];

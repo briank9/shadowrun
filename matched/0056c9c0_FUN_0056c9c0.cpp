@@ -1,4 +1,5 @@
 // STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
+// DOES: [Rendering] Mixes the settings for brightness and colours of two objects into this one.
 struct Obj56c {
     void __thiscall Callee_0056ba30(char* p1, char* p2, float t);
     void __thiscall FUN_0056c9c0(char* a, char* b, float t);

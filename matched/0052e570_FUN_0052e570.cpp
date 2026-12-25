@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H31)
+// NAME: Adept::DifficultyEntry::DifficultyEntry
+// DOES: [Game modes] Creates an entry of the difficulty settings with two values of zero.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 2 member store(s)
 // (ctor-body stores in ref form keep the order; float zeros through xorps, literals from the exe).
 struct Base {

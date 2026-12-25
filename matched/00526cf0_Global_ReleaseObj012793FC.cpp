@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::CellBlock::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::CellBlock: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00526cf0
 struct GlobalObj {
     virtual void Release(int flags);

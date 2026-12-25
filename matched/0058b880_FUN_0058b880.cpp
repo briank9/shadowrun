@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game logic] Returns whether the mark at offset 0x30 is set or the list at offset 0x78 has entries.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the 32-bit value of the chosen entry of an array of 4-byte entries, whose pointer is at offset 0x2e0 of the object.
 struct S {
   char pad_0[0x2e0];
   unsigned int* f_2e0;

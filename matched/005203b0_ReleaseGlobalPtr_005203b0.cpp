@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::AI_MapProperties::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::AI_MapProperties: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005203b0
 struct GlobalObj {
     virtual void Release(int flags);

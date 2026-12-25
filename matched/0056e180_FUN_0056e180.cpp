@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 8 bytes from the given record to the object, sets the float at offset 0xc of the object to zero, copies the float at offset 8 of the given record to offset 8 of the object and returns the object.
 // Thiscall: copies a float[3] from the argument into this->x,y,z and zeroes this->w; returns this.
 struct Vec4Set3 {
     float x, y, z, w;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::FData::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::FData: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0052dcb0
 struct GlobalObj {
     virtual void Release(int flags);

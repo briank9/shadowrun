@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 16-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy.
 // copy_backward of 0x10-byte elements, loop in an inline template taking the pointers BY VALUE (twin 00846210).
 // The element's operator= copies an 8-byte POD sub-struct K with its IMPLICIT (compiler-generated) assignment and
 // then one int: the implicit 8-byte struct copy is two dword moves [ecx-0x10]/[ecx+4], and the following scalar

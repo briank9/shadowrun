@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies 8 bytes from the given record (offset 4) to the object (offset 4) and returns the object.
 struct Q5 {
   unsigned short s0;
   unsigned short s1;

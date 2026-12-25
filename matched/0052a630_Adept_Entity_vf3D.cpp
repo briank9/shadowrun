@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Stores a reference to an object at offset 0x84: the number at offset 4 of the given object, or zero when there is none; virtual function 61 of Adept::Entity and 10 more classes.
 // FUNCTION: 0052a630
 struct Target {
     char pad_0[0x84];

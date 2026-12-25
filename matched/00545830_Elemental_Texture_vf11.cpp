@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets go of all waiting requests and deletes the object at offset 0x44; virtual function 17 of Elemental::Texture.
 // FUNCTION: 00545830
 struct Res {
   virtual void s0(int x);

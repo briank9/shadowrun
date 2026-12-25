@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::AIMap::PositionInfo::PositionInfo_Copy
+// DOES: [AI] Creates a copy of an area of the path search.
 struct Inner {
   Inner(int v);
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the sum of the 32-bit value at offset 0x120 of the object and the sum of the byte at offset 0x129 of the object times the first argument and the second argument times 4.
 struct Grid {
     char pad_0[0x120];
     int* base;

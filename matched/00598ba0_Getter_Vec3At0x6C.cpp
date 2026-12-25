@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the angles of the direction at offset 0x6c.
 struct Vec3 {
   float x;
   float y;

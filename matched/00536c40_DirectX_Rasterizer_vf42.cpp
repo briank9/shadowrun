@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::ReleaseVertexShader
+// DOES: [Rendering] Lets go of a vertex shader; takes it out of use first when it is the active one.
 typedef void (__thiscall *TFn)(void*, int);
 typedef void (__stdcall *SFn)(void*);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Bots] Marks the given bot name as used and returns it, or the next free one; returns zero when the name is not in the table.
 struct Tbl {
     int Find(int key);
     void* Get(int idx);

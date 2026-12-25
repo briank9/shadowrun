@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Stores the object as the owner in the given site: as a reference at offset 0x10 and as a pointer at offset 0x1c0.
 struct Src_00518030 {
     int f0;
     int f4;

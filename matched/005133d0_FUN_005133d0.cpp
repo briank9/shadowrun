@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns whether the bit with the given number is not set in the byte at offset 0x1d2 of the object.
 struct Flags5133 {
   char pad_0[0x1d2];
   unsigned char bits;                                  // +0x1d2

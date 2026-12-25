@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Lets the object handle its waiting messages; virtual function 48 of Adept::AICoreObject.
 namespace Adept {
 struct AIInterface {
     void** vftable;

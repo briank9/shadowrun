@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns a value of the global drawing settings (offset 0x1c), or zero without settings.
 struct Connect {
     char pad_0[0x1c];
     int field_1c;

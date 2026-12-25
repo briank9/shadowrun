@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::GetViewport
+// DOES: [Rendering] Returns the part of the picture that is drawn to (Direct3D GetViewport).
 typedef int (__stdcall* FnP)(void*, int);
 
 struct Raster {

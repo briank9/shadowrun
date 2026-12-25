@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [Rendering] Makes a pass of the present technique the active one, returns the pass and tells through the last argument how that went.
 unsigned char __cdecl FPState_SetActiveSaver(unsigned a, unsigned b);
 struct TableB {
   char pad0[0x18];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (return t->v2() with unsigned long __stdcall v2())
+// NAME: DirectX::Rasterizer::ReleaseIndexBuffer
+// DOES: [Rendering] Lets go of an index buffer of the graphics card.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // FUNCTION: 0x005314d0
 struct Target {

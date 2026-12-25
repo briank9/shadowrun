@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a record of a reference to an object and a number and returns the record.
 struct Src2 { int pad_0; int v4; };
 struct Dst {
   int f0;

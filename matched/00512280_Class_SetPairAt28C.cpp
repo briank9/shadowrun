@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the given values at offsets 0x28c and 0x290 of the object; used by sr::Biped::UpdateHardeningPhysics.
 struct Class {
     char pad_0[0x28c];
     float f28c;

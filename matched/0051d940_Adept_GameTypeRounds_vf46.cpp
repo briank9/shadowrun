@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::GameTypeRounds::LeaveMatchInRound
+// DOES: [Game modes] Leaves the match: clears its flags and goes back to the state 0.
 // FUNCTION: 0051d940
 namespace Adept {
 struct GameType {

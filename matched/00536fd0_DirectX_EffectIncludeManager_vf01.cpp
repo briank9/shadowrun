@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::EffectIncludeManager::Close
+// DOES: [Rendering] Frees the text of a file that a shader has included.
 // FUNCTION: 00536fd0
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* DAT_011e86d8;

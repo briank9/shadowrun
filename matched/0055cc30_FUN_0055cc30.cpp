@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Clears an entry of the table of textures of a snapshot (offset 0x2f0), unless the entry is locked.
 // thiscall(index): clear a[i] when b[i] <= 0 (two int-pointer tables at +0x2f0 / +0x2f8).
 struct Tbl0055cc30 {
     char pad_0[0x2f0];

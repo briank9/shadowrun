@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Hell::Load
+// DOES: [Map] Loads the empty space outside of the map from a stream.
 extern unsigned g_table_12793f8;
 
 struct Finder {

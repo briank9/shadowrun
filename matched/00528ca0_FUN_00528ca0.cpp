@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::IKSite::IKSite
+// DOES: [Animation] Creates a site for moving a limb to a target (IK).
 struct Base {
     virtual void vf0();
     Base(int a);

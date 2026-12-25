@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::gaiaWorld::StartAIThreadStep
+// DOES: [AI] Begins an AI step, counts it and wakes the AI thread, unless the AI is switched off (byte at offset 0x128); virtual function 88 of gaia::gaiaWorld.
 struct gaiaBase { char pad_0[0x128]; char field_0x128; };
 struct gaiaWorld {
     gaiaBase base;

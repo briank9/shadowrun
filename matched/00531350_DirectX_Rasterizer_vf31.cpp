@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::GetSamplerState
+// DOES: [Rendering] Returns how a texture is read (Direct3D GetSamplerState).
 typedef int (__stdcall *RastVFn)(void* self, int a, int b, int* out);
 struct Rasterizer {
     char pad_0[4];

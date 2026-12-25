@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the event at offset 0x1c of a thread; without a running thread, calls virtual function 1 of the object right away.
 // w_SetEvent: if field +0xc is 0, tail-calls the vtable slot 1 (thiscall); else SetEvent on the handle at +0x1c.
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);

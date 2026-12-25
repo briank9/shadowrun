@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: D3DEffect_GetTechniqueDesc
+// DOES: [Rendering] Reads the description of a technique of a shader effect into the object (Direct3D GetTechniqueDesc).
 struct Vt14 {
   void* slots[5];
   void (__stdcall* s5)(void* self, void* a, void* out);

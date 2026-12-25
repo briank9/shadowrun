@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::ReleaseTexture_005357d0
+// DOES: [Rendering] Takes a texture out of use and lets go of it, unless it is null.
 namespace DirectX {
 struct Rasterizer {
     void** vptr;

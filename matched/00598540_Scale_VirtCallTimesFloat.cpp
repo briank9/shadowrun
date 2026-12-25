@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Game logic] Returns the number that virtual function 35 of the application gives for the kind 3, times the factor at offset 0x30.
 extern void** g_obj;
 typedef float (__thiscall *VF)(void* self, int a, int b);
 struct Scale {

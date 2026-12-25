@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::StaticVB::StaticVB
+// DOES: [Rendering] Creates an empty vertex buffer object for a number of vertices of one size.
 // thiscall(short, char): vptr, +4 = 0, +8 = 1, +0xc = short arg, +0xe = 0 (short), +0x10 = char arg.
 struct Rec38aa0 {
     virtual ~Rec38aa0() throw();

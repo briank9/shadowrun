@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates an empty record; its two values at offset 8 come from global start values.
 // Init: zero fields, two global copies, returns this
 // FUNCTION: 00514290
 extern int g_514290_a;

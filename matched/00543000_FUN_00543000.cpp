@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::CameraState::CameraState
+// DOES: [Rendering] Creates the state of a camera with its standard settings.
 // placement-new D43(int) over Base43(int) base ctor; Init returns this
 inline void* operator new(unsigned, void* p) { return p; }
 struct Base43 { virtual ~Base43() throw(); char pad_4[0x3c]; Base43(int a) throw(); };

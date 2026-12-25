@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the placement (offset 0x90) of the given element, or of the main element of the object without one; virtual function 73 of Adept::Entity.
 // Adept::Entity::vf49: if the argument is 0, resolves it via the sub-object at this+0x60; returns argument + 0x90.
 struct EntitySub {
   int Resolve();

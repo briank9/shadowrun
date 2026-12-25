@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Player_IsEitherMuted
+// DOES: [Voice chat] Returns whether one of two players has muted the other one.
 struct SoundPairs;
 struct SoundPairsMgr {
     virtual void s0();

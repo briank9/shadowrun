@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Sets the four numbers at offset 0x1a0 of a light, prepares its values for getting weaker and computes the space it reaches again.
 // FLAGS: /O2 /Gy /EHsc
 struct O4 {
     char pad[0x1a0];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Takes a sound out of the second list of the mixer and calls its virtual function 7.
 namespace DirectX {
 struct Pool {
   void ReleaseNodeByKey(int* p);

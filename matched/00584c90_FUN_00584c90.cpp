@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Marks the place of a key as empty in a table with 512 places of 16 bytes, if the key is there.
 struct Ent_00584c90 {
     int key;
     int pad_4[3];

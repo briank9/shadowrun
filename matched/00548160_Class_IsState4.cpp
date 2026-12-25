@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns whether a light is of the kind 4 and the object it refers to at offset 0x558 exists.
 // FUNCTION: 00548160
 struct Sub {
     int Check();

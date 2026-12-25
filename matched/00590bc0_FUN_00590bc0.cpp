@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Moves a bit iterator back by one bit.
 struct BitCursor {
     int* words;   // 0x00
     int bit;      // 0x04

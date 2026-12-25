@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6741: four float stores from args, thiscall, ret 0x10)
+// DOES: [Data] Stores the given values at offsets 0, 4, 8 and 0xc of the object.
 struct V4 {
     float x;
     float y;

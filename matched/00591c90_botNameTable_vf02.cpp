@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::botNameTable::Save
+// DOES: [Files] Writes the table of bot names to a stream; virtual function 2 of gaia::botNameTable.
 // FUNCTION: 00591c90
 struct Pairs { int a; };
 struct Vec14 { int a; };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the zone code of a cell of the AI map: finds the grid through the block and level of the given cell place.
 struct MeshRec {
     int a;
     int b;

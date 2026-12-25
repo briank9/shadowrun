@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Sets the mark 0x400 of a light and tells the light manager.
 struct Obj {
     char pad_0[0x84];
     unsigned int m84;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: D3DEffect_GetDesc
+// DOES: [Rendering] Reads the description of a shader effect into the object (Direct3D GetDesc).
 typedef void (__stdcall* Fn3)(void*, void*);
 
 struct Obj {

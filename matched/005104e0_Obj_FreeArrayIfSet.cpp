@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory of an array and clears its pointer and size, unless the size is zero.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* g_memTag;
 

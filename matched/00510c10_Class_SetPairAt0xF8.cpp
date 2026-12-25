@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets the two values at offset 0xf8 and the material reference at offset 0xd4 of a decal set.
 struct HandleRef {
     void AssignNodeRef(int h);
 };

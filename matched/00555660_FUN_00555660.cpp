@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores four 16-bit numbers; the last argument goes to the first place.
 struct Quad5556 {
   short w0;                                            // +0
   short w1;                                            // +2

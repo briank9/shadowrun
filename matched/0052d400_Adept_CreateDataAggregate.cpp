@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::FDataAggregate::Create
+// DOES: [Core] Creates an object of the class Adept::FDataAggregate: gets 28 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 void* __cdecl Alloc_0x6c(unsigned size, int tag);
 extern int DAT_01279640;
 namespace sr {

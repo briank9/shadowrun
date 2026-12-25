@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetVertexShaderConstants
+// DOES: [Rendering] Sets number constants of the vertex shader (Direct3D SetVertexShaderConstantF).
 namespace DirectX {
 struct Rasterizer {
     char pad_0[0x4];

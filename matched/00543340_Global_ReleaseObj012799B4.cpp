@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Canvas::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::Canvas: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00543340
 struct GlobalObj {
     virtual void Release(int flags);

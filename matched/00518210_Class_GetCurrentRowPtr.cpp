@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::JointElement::GetPlacement1
+// DOES: [Animation] Returns the placement of a joint from the first table of its skeleton (offset 0x250), or its own one at offset 0x90 for the root.
 struct ClassSub {
     char pad_0[0x250];
     int field_250;

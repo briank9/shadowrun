@@ -1,4 +1,5 @@
 // STATUS: MATCH (default flags, x87 fldz fcompi)
+// DOES: [Game modes] Goes on to the next state when the flag at offset 0x5b is set and no time is left; virtual function 83 of Adept::GameTypeRounds.
 // FUNCTION: 0051e150
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Obj {

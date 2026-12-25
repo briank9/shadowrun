@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ShaderEffect_Begin
+// DOES: [Rendering] Begins to draw with a shader effect (Direct3D Begin) and remembers it as the active one.
 // Global_SetCurrentObject(obj): r = g_current->vslot81(); obj->vslot63(obj, &local, r) (stdcall through the vtable entry,
 // three arguments); g_127983c = obj; returns local (the value the slot-63 call wrote).
 struct GlobalObj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::ChunkyPrimitive::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::ChunkyPrimitive: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00573670
 struct GlobalObj {
     virtual void Release(int flags);

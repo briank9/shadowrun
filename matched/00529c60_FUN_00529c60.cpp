@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch: thiscall byte getter masked to 3 bits)
+// DOES: [Objects] Returns the bits 0x7 of the byte at offset 0x2b of the object.
 struct S {
     char pad_0[0x2b];
     unsigned char f_2b;

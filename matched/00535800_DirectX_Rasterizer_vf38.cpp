@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::CreateCubeTexture
+// DOES: [Rendering] Creates a cube texture on the graphics card (Direct3D CreateCubeTexture).
 // DirectX::Rasterizer::vf38: forward six args plus a trailing 0 to the object at +4 through vtable slot 25 (__stdcall, this as first arg).
 namespace DirectX {
 struct Rasterizer {

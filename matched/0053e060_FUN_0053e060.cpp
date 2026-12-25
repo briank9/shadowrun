@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the chosen 96-byte entry of the array at offset 0x164; the first one when the number is out of range.
 // Thiscall: returns &base[i] (stride 0x60) where i is clamped to 0 when it is out of [0, count).
 struct TblElem { char d[0x60]; };
 struct TblOwner {

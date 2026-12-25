@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetPixelShader
+// DOES: [Rendering] Chooses the pixel shader to draw with (Direct3D SetPixelShader).
 extern int g_r_1279738;
 
 namespace DirectX {

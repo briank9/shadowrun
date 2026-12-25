@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Camera::Create
+// DOES: [Effects] Creates an object of the class Elemental::Camera: gets 1104 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_01279920;
 void* Mem_AllocWithParam(unsigned int size, int param);
 

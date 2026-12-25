@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::CreateVertexShader
+// DOES: [Rendering] Creates a vertex shader (Direct3D CreateVertexShader).
 struct Vt91 {
   void* slots[91];
   void (__stdcall* s91)(void* self, void* a, void* b);

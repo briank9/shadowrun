@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::DecalSet::Create
+// DOES: [Effects] Creates an object of the class Adept::DecalSet: gets 304 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern int g_01279314;
 void* Mem_AllocWithParam(unsigned int size, int param);
 

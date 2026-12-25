@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns whether the graphics card can use a kind of shader: whether the number in the table behind 0x1279740 is above zero; virtual function 0 of DirectX::Rasterizer.
 struct Tbl {
   int* arr_0;
 };

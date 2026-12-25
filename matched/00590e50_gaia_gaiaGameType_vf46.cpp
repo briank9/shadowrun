@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::gaiaGameType::LeaveMatchAndClear
+// DOES: [Game modes] Leaves the match: does what the base class does, clears the value at offset 0x118 and lets go of all objects of the list at offset 0xf0.
 struct GameTypeRounds {
   void vf46();
 };

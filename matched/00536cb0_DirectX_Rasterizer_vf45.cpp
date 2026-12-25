@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::CreatePixelShader
+// DOES: [Rendering] Creates a pixel shader (Direct3D CreatePixelShader).
 // DirectX::Rasterizer::vf45
 struct Inner;
 typedef void (__stdcall *Vf45Fn)(Inner*, int, int);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns whether the byte at offset 0x29 is set, the graphics setting at 0x110128c is off and the one at 0x1101278 is on.
 // FUNCTION: 005763a0
 extern int g_flag_a_0x110128c;
 extern int g_flag_b_0x1101278;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the number of all steps (byte at offset 0xed times the number at offset 0xe8) and adds the byte to the given counter; virtual function 15 of Elemental::SortedPrimitive and 8 more classes.
 namespace Elemental {
 struct SortedPrimitive {
     int vf0F(int* p, int unused);

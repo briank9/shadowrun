@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::ShaderBall::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::ShaderBall: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0055dfc0
 struct GlobalObj {
     virtual void Release(int flags);

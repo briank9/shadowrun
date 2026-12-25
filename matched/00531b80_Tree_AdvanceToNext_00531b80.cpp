@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the last entry below a given entry of a sorted tree by following the right links; the end entry is marked by the byte at offset 0x25; used by Tree_EraseAt.
 struct TreeNode {
     char pad_0[8];
     TreeNode* link_8;

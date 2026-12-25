@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Finds an entry in an array of pointers by the 12-bit number in its key; returns null when there is none.
 struct IdArray {
   int* data;
   int count;

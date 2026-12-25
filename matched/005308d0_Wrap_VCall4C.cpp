@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: D3DEffect_GetAnnotationByName
+// DOES: [Rendering] Returns a note (annotation) of a part of a shader effect by its name.
 struct Wrap {
     void** vptr;
     void Wrap_VCall4C(int a, int b);

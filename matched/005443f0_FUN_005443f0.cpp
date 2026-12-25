@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Stores a number of 3 bits in the flags at offset 0x84 (bits 5 to 7).
 struct Obj5443f0 {
   char pad_0[0x84];
   int f84;

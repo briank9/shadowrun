@@ -1,4 +1,6 @@
 // STATUS: MATCH (the float global is a literal constant (2000.0f): literal load schedules before the vptr store)
+// NAME: gaia::State_Migrate::State_Migrate
+// DOES: [AI] Creates the AI state for walking to a new place.
 extern const float g_f2a934;
 struct Base { virtual void bv(); char pad_4[0x20]; Base(int a); };
 struct Der : Base {

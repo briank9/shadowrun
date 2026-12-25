@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::FDataAggregate::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::FDataAggregate: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0052c520
 struct GlobalObj {
     virtual void Release(int flags);

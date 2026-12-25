@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a bit iterator to the start of a list of bits.
 struct Pair {
     int a;
     int b;

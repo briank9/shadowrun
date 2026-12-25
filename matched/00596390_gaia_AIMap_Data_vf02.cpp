@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::AIMap::Data::Save
+// DOES: [Files] Writes the data of an AI map to a stream; virtual function 2 of gaia::AIMap_Data.
 // ported from sister 0058b550: the size-word writer is a __thiscall member (ecx = this survives to the call)
 struct Arc;
 struct Blob {

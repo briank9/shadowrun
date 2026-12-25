@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template index)
+// DOES: [Containers] Returns the address of one entry of an array of 4-byte entries, whose pointer is at offset 0x1f0 of the object.
 struct S {
     char pad_0[0x1f0];
     int* f_1f0;

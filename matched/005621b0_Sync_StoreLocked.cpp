@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a value under a 64-bit key in a sorted tree; the tree is locked meanwhile.
 // Sync_StoreLocked: enter the lock member at +0xc, find the slot for key (thiscall member), store *src, leave the lock.
 struct SyncLock {
   void Enter();

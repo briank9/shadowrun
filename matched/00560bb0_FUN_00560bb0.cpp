@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the 32-bit value at offset 4 of the object equals the 32-bit value at offset 4 of the object behind the pointer at offset 0.
 struct P {
   int f_0;
   int f_4;

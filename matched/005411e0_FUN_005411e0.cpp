@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Camera::ProjectTurnedBox
+// DOES: [Rendering] Computes the area of the picture that a turned box covers, seen from the camera.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 struct Unl6894_Tmp {
     char pad_0[0x18];

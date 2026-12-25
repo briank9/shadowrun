@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Population::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::Population: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00525680
 struct GlobalObj {
     virtual void Release(int flags);

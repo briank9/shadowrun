@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a record of a value, a reference to an object and three more values and returns the copy.
 struct Unl6894_CopyBase {
     int v;
     Unl6894_CopyBase& operator=(const Unl6894_CopyBase& o);

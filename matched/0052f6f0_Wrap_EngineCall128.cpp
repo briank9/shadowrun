@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Hands the vertex format at offset 4 back to the rasterizer (virtual function 74).
 // Wrap_EngineCall128: g_engine->vslot 0x128(this->field_4).
 struct Engine;
 extern Engine* g_engine;

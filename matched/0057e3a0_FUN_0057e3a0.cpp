@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::DrawBucket::~DrawBucket
+// DOES: [Rendering] Destroys an object of the class Elemental::DrawBucket: sets the vtable and frees the memory that the pointer at offset 4 refers to.
 extern "C" void __stdcall Mem_Free57e3(void* p, int tag);
 extern int g_tag57e3;
 

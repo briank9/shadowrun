@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: GameType_FindText
+// DOES: [UI] Finds a text of the present game mode by its name; returns zero without a game mode or a table of texts.
 struct WideTable {
     int LookupWideString(int a);
 };

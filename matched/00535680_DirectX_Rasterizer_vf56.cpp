@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::GetRenderTarget
+// DOES: [Rendering] Returns the surface that is drawn to (Direct3D GetRenderTarget), or null while the global value at 0x10f2ae0 is zero.
 extern int DAT_010f2ae0;
 
 namespace DirectX {

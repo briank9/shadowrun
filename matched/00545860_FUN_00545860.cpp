@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Limits a number to the global value at 0x10f2dcc; returns that value itself while the switch at 0x1279a6e is on.
 extern char g_flag545860;
 extern int g_val545860;
 

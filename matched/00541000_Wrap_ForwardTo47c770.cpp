@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the object that the reference at offset 0x440 points to.
 struct Handle_Target {
     void Handle_AssignNodeRef(void);
 };

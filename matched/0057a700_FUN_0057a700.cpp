@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_6784: struct assignment, scalar fields then a nested member operator=, returns this)
+// DOES: [Core] Copies a record of four values and a list of 16-byte entries and returns the copy.
 struct Inner {
     int v[4];
     void Assign_0057a4d0(const Inner& o);

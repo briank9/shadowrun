@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::GameTypeRounds::GetTimeInState
+// DOES: [Game modes] Returns the time that has passed since the start of the present state.
 struct Obj {
     void** vptr;
     char pad_4[0xcc];

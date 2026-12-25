@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::RenderTargetManager::ChooseTarget
+// DOES: [Rendering] Chooses the render target to draw to; passes on to virtual function 4 with zero for the other arguments.
 // Elemental::RenderTargetManager::vf03: virtual slot 4 (+0x10) called with (arg, 0, 0).
 struct RenderTargetManager {
   virtual void vslot0();

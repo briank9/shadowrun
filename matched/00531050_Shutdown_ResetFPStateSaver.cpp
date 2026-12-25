@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ShaderEffect_EndActive
+// DOES: [Rendering] Ends the active pass and the active shader effect (Direct3D EndPass and End) and clears the pointers to them.
 // Shutdown_ResetFPStateSaver: if the global saver is set, run two cdecl FPStateSaver dtor-style calls on it (one shared
 // cleanup), then zero the three globals.
 extern int DAT_01279748;

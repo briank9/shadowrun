@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::ReleasePixelShader
+// DOES: [Rendering] Lets go of a pixel shader; takes it out of use first when it is the active one.
 typedef void (__thiscall *TFn)(void*, int);
 typedef void (__stdcall *SFn)(void*);
 

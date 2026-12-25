@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::AIInterface::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::AIInterface: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0050aa30
 struct GlobalObj {
     virtual void Release(int flags);

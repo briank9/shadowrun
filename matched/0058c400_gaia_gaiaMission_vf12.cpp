@@ -1,4 +1,5 @@
 // STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
+// DOES: [Loading] Loads the AI map of a mission; virtual function 18 of gaia::gaiaMission.
 struct Obj3c0 {
     void Method();
 };

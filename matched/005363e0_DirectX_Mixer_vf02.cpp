@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Takes a sound out of the first list of the mixer and calls its virtual function 7.
 struct Obj {
   virtual void s0();
   virtual void s1();

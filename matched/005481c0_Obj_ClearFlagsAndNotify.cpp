@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Light::ClearFlags
+// DOES: [Lights] Clears marks of a light and tells the light manager; not for the mark 0x2000000.
 typedef void (__thiscall *VFn1)(void*, int);
 extern void* g_notifier_012799ac;
 

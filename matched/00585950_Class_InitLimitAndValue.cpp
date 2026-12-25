@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Clears a text and sets the values at offsets 0x10 (8) and 0x18 (the given one).
 extern const char g_kLimitName[];
 struct Cls {
     char pad_0[0x10];

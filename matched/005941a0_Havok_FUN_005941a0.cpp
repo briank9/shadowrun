@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the byte at offset 8 of the object to zero and sets the floats at offsets 0x2c and 4 of the object to 3.40282e+38.
 extern const float g_f2a7a4;
 struct H5941a0 {
   int pad0;

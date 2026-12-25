@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::ConstantTable::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::ConstantTable: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0057b4c0
 struct GlobalObj {
     virtual void Release(int flags);

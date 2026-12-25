@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies the bit that one bit iterator stands on to the bit of another one.
 struct BitSrc_5912e0 {
   unsigned int* p;
   int bit;

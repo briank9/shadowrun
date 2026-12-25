@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::LocatorObject::Save
+// DOES: [Files] Writes a place with its name and its 48-byte placement to a stream; virtual function 2 of gaia::LocatorObject.
 // ported from sister vf02 serializers (00832740, 0058b550): size-word writer is a base-class thiscall member
 struct Archive {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

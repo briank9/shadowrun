@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Runs the function stored at offset 0x14 of a drawing list, if there is one.
 struct CallbackHolder {
     char pad_0[0x14];
     void* callback_14;

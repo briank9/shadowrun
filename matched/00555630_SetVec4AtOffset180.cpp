@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies 16 bytes from the given record to the object (offset 0x180).
 struct Vec4Holder {
     float pad0[0x60];
     float v[4];

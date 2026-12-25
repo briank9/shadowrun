@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Copies 12 bytes from the object (offset 0x40) to the object (offset 0x78).
 // FLAGS: /O2 /Gy
 struct S {
     char pad_0[0x40];

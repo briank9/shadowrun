@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::ChoppedElement::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::ChoppedElement: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005190b0
 struct GlobalObj {
     virtual void Release(int flags);

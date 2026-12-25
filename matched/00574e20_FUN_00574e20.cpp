@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::ProgressiveIndexedPrimitive::ProgressiveIndexedPrimitive
+// DOES: [Rendering] Creates an empty shape whose number of triangles can be changed.
 struct Base574 { Base574(int a); virtual void vf0(); int pad_4; };
 struct Fz574 { float f0; float f4; Fz574() : f0(0.0f), f4(0.0f) {} };
 struct Der574 : Base574 {

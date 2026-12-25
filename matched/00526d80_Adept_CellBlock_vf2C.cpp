@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Map] Not made: reports "Not Implemented" to an empty assert function and returns zero.
 // Adept::CellBlock::vf2C: logs a "Not Implemented" stub; if it reports nonzero, breaks. Returns 0. ret 4.
 int __cdecl Stub_ReturnZero_004811e0(const wchar_t* msg);
 

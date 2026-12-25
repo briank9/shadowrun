@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E20)
+// NAME: Elemental::VertexDeclaration::VertexDeclaration
+// DOES: [Rendering] Creates an empty vertex format.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 1 immediate member store(s).
 struct Base {
     Base(int x);

@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::CreateIndexBuffer
+// DOES: [Rendering] Creates an index buffer on the graphics card (Direct3D CreateIndexBuffer).
 typedef void (__stdcall *VFn)(void* self, int a, int b, int c, int d, int e, int f);
 namespace DirectX {
 struct Rasterizer {

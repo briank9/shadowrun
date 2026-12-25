@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::DeferredDeleteable::~DeferredDeleteable
+// DOES: [Rendering] Destroys an object that is deleted later by the drawing thread; the base part does nothing more.
 extern char g_vftable_DeferredDeleteable[];
 
 namespace DirectX {

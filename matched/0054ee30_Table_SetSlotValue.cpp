@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Light::SetMask
+// DOES: [Lights] Sets the texture and the channel number of a mask of a light; makes the list of masks longer when needed.
 struct Slot {
   int f0;
   int f4;

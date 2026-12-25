@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::JointElement::SetPlacement
+// DOES: [Animation] Sets the placement of a joint in the table of its skeleton, or its own one for the root.
 // FUNCTION: 00518d00
 struct Sub2 {
   void Set(int a, int b);

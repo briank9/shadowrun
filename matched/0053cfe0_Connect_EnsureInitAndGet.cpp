@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ElementalConfig_Get
+// DOES: [Rendering] Returns the global drawing settings (global.config); loads them first when needed.
 struct ConnTable {
     int LookupHandle();
 };

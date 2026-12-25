@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 00554000
+// DOES: [Rendering] Adds a list of values to a group of shader parameters; without a number (less than zero), takes the length from the list.
 // Forwarder (thiscall member): passes two leading arguments through; takes a pair pointer and an index; a negative
 // index is replaced by the pair's second entry, then the pair's first entry and the index are tail-jumped to the worker.
 struct Fw_00553fc0 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::gaiaGameType::PrepareMissionStep
+// DOES: [AI] Runs the first part of an AI step of the present mission (its virtual function 23).
 extern void* g_1279348;
 
 namespace gaia {

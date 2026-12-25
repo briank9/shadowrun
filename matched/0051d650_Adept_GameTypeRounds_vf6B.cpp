@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::GameTypeRounds::IsInRound
+// DOES: [Game modes] Returns whether the match is in one of the states 3 to 6 of a round.
 namespace Adept {
 struct GameTypeRounds {
   char pad_0[0xa8];

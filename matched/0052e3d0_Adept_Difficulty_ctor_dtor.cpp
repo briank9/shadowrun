@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Difficulty::Difficulty
+// DOES: [Game modes] Creates the settings of a difficulty; the factor starts as 1.
 void __stdcall Obj_SetField8(int v);
 
 namespace Adept {

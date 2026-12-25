@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets go of the global drawing settings (global.config) and frees the reference to them.
 // Global_DestroyIfSet: if the global object is set, look up its handle (thiscall member); if that is non-null, call the
 // handle's vtable slot 7 through a function pointer (loaded into eax); then free the global on the game heap and clear it.
 extern void* g_heap;                                   // DAT_011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::BaseTexture::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::BaseTexture: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00545750
 struct GlobalObj {
     virtual void Release(int flags);

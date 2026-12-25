@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns one of ten 48-byte parts of the object: the numbers 13 to 20 and 21 have their own part, all others share the one at offset 0x1c0.
 struct Obj {
     char* Pick(int k);
 };

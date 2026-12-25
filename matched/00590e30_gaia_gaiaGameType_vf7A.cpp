@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Sets the 32-bit value at offset 0x118 of the object to 5; virtual function 122 of gaia::gaiaGameType and 5 more classes.
 struct GameTypeRounds_Obj {
     char pad_0[0x118];
     int field_a8;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the two bits 0x18 of the flags at offset 0x84 and calls virtual function 27 of the object, which takes over the change.
 // FUNCTION: 00547d60
 struct Obj {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();

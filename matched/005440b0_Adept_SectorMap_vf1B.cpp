@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the value at offset 0x70 from a table, chosen by two bits of the flags at offset 0x84.
 // Adept::SectorMap::vf1B: field_70 = table[(field_84 >> 3) & 3].
 extern unsigned int g_sectorTable[4];
 

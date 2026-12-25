@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Sets the values at offsets 8, 0xc, 0xd and 0xe of the object to zero and returns the object.
 struct S {
     char pad_0[0x8];
     int f_8;

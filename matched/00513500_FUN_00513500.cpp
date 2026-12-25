@@ -1,4 +1,5 @@
 // STATUS: MATCH (__restrict on dst)
+// DOES: [Rendering] Copies 16 bytes from the second argument to the result object and returns it.
 // cdecl free function: copy a 16-byte struct (4 ints) from src to dst; returns dst.
 struct Vec4Fields {
     int a, b, c, d;

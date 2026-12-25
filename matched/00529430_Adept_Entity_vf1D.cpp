@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Sets the bits 0x30 in the 32-bit value at offset 0x28 of the object; virtual function 29 of Adept::Entity and 6 more classes.
 namespace Adept {
 struct Entity {
   char pad_4[0x24];

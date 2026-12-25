@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds a value in the array at offset 0x10 and returns its index, or -1.
 // FUNCTION: 00512380
 struct IntVec_00512380 {
   int count;

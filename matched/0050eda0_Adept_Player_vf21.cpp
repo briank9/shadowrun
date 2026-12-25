@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Stores a reference to an object at offset 0x11c: the number at offset 4 of the given object, or zero when there is none; virtual function 33 of Adept::Player and 3 more classes.
 // FUNCTION: 0050eda0
 struct Player {
     char pad_0[0x11c];

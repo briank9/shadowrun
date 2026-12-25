@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Camera] Returns the byte at offset 0x29 of the object.
 struct S {
     char pad_0[0x29];
     char f_29;

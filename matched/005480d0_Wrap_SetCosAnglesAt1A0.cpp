@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Stores the cosines of the given angles at offset 0x1a0 of a light and prepares its values for getting weaker again.
 // FUNCTION: 005480d0
 struct Wrap {
     char pad_0[0x1a0];

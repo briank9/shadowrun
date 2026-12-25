@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of one entry of an array of 96-byte entries, whose pointer is at offset 0x220 of the object.
 struct Rec96 { char d[0x60]; };
 struct Ctx {
     char pad_0[0x220];

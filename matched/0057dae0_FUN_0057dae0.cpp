@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::VolumeTexture::VolumeTexture
+// DOES: [Rendering] Creates an empty texture with three dimensions.
 // ctor-like: stdcall call with the arg, vtable store, u16 at +0x60 = 0, returns this.
 void __stdcall SetFieldOff4_0057dae0(int);
 extern char Node_0057dae0_vftable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::SortedPrimitive::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::SortedPrimitive: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00572e90
 struct GlobalObj {
     virtual void Release(int flags);

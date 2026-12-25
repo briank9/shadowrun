@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Moves a bit iterator on by one bit.
 struct Cursor590 {
   char* base;                                          // +0
   int idx;                                             // +4

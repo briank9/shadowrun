@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns a fixed vector; virtual function 68 of Adept::Entity.
 float* Static_GetDefaultVec3();
 
 struct Entity {

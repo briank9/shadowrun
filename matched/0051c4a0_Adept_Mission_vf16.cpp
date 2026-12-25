@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Mission::StartCinema_0051c4a0
+// DOES: [Game logic] Starts a cinema scene of the mission by its name; without a name, starts the one at offset 0xc.
 typedef void (__thiscall *SlotFn)(void*);
 
 bool __fastcall Str_IsBlankWide_(const void* s);

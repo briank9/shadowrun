@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a bit iterator to the end of a list of bits.
 struct Out { int a; int b; void Init(unsigned n); };
 struct Src {
     unsigned n;

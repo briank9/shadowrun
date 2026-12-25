@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Player::RequestTeam
+// DOES: [Player] Asks the object manager to put the player on another team, unless they are on it already.
 struct Obj {
     virtual void s0();
     virtual void s1();

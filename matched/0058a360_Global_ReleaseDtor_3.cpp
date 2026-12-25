@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::LocatorObject::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::LocatorObject: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0058a360
 struct GlobalObj {
     virtual void Release(int flags);

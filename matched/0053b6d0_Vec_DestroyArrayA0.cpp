@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys all 160-byte entries of an array, whose number stands 16 bytes in front of it, and frees its memory.
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_011e86d8;
 void __stdcall VecArray_DeleteArray(void* p, unsigned elemSize, unsigned count, void (*dtor)(void*));

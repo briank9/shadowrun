@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Hands the object to virtual function 17 of the given element and sets the bit 4 in the flags of that element.
 struct Foo;
 struct Obj {
   virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();

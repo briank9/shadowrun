@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Moves a bit iterator back by one bit and returns the iterator.
 // Thiscall, no args: count-down step; when count is 0 it moves the base back by 4 and resets count to 31.
 // Returns this (eax is never overwritten).
 struct Stepper {

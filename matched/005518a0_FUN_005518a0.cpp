@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds a key in the sorted list of a group of shader parameters; returns -1 when the list is empty.
 // FLAGS: /O2 /Gy /EHsc
 struct Ctx { char pad[0x284]; char* arr; };
 int __cdecl G_551430(void* p, int a, int n);

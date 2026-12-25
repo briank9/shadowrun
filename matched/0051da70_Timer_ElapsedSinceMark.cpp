@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the time that has passed since the moment stored at offset 0xd8.
 struct Timer {
     void** vptr;
     char pad_4[0xd4];

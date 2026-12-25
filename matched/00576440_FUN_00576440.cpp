@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the index buffer of a shape from its loaded data and gives the table entry of the job free.
 struct Big2 { char pad[0xe0]; int r; };
 struct Node1 { int f0; int f4; int f8; int fc; Big2* f10; };
 struct Wrap2 {

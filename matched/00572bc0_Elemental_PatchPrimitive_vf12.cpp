@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the shape with the function of Elemental::IndexedPrimitive and sets the mark at offset 0x145; virtual function 18 of Elemental::PatchPrimitive.
 namespace Elemental {
 struct ChunkyPrimitive {
     void vf12();

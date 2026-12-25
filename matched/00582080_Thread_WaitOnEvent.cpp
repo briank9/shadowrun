@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Waits for the event at offset 0x20 of a thread, at most for the given time.
 extern void* g_1268dec;
 struct ThreadObj {
     char pad_0[0x20];

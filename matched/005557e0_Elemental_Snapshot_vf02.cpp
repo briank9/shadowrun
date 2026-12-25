@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Snapshot::PrepareBuckets
+// DOES: [Rendering] Runs the stored function of every drawing list of a snapshot and prepares its commands; virtual function 2 of Elemental::Snapshot.
 // FUNCTION: 005557e0
 struct Snapshot;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::ScriptValue::Get
+// DOES: [Scripts] Returns the object at offset 0x10 of a script value; looks it up first when it is not known yet.
 struct Lazy {
   char pad_0[0x10];
   int field_10;

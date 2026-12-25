@@ -1,4 +1,5 @@
 // STATUS: MATCH copy_backward of 16-byte records: first 8 bytes = POD sub-struct K copied by its IMPLICIT assignment
+// DOES: [Containers] Copies a range of 16-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy.
 // ([ecx-0x10],[ecx+4]), then an int read via the offset register [edx+eax+8] (0058d5d0 recipe).
 struct K { int a, b; };
 struct T {

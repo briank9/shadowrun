@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty cell record: the links are marked as unused and everything else is zero.
 // Constructor: zeroes the 16-bit header fields (the a6 field sits after the first member group),
 // then runs the out-of-line constructors of the two sub-objects.
 struct Sub8 { int d[8]; Sub8() throw(); };

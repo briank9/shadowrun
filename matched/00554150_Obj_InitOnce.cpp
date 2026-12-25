@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ParameterScope::EnsureSorted
+// DOES: [Rendering] Makes sure that the sorted list of a group of shader parameters is built, and returns the group.
 // FUNCTION: 00554150
 struct Obj {
     char pad_0[0xc];

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00598770)
+// DOES: [Containers] Fills a range of 36-byte entries with one value, with a function for each entry (copies an area of the path search).
 struct Elem24 {
     void Ctor(int a);
 };

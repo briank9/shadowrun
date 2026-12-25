@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: FPStateSaver::~FPStateSaver
+// DOES: [Rendering] Destroys an object that remembers a drawing state; the base part does nothing more.
 extern char g_vftable_FPStateSaver[];
 
 struct FPStateSaver {

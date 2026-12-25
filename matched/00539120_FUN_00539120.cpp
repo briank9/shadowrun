@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns whether one of the two pointers at offsets 0x40 and 0x44 is set.
 struct S {
     char pad_0[0x40];
     int f_40;

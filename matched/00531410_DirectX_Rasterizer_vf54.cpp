@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetViewport
+// DOES: [Rendering] Sets the part of the picture that is drawn to (Direct3D SetViewport).
 typedef int (__stdcall* FnP)(void*, int);
 
 struct Raster {

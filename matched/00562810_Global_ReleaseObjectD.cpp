@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Style::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::Style: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00562810
 struct GlobalObj {
     virtual void Release(int flags);

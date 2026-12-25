@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::AI_RoomData::~AI_RoomData
+// DOES: [AI] Destroys the data the AI has about a room and frees its arrays.
 // FLAGS: /O2 /Gy
 struct Member_522a20 {
     void cleanup();

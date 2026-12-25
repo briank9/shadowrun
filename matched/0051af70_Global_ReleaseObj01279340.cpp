@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::SourceElement::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::SourceElement: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0051af70
 struct GlobalObj {
     virtual void Release(int flags);

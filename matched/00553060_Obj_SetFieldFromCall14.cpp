@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a value of four numbers with the key 1 to a group of shader parameters and remembers the entry at offset 0x14.
 // FUNCTION: 00553060
 struct Obj {
     char pad_0[0x14];

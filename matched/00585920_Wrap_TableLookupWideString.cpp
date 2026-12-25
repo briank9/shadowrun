@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::gaiaGameType::FindText
+// DOES: [UI] Finds a text of a game mode by its name, in the present language; returns zero when the mode has no table of texts.
 // FUNCTION: 00585920
 struct WideTable {
     int LookupWideString(int a);

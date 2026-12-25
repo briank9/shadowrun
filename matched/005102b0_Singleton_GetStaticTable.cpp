@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Player] Returns a static record and fills its 3 floats with a constant the first time it is called; used by sr::Biped::Jump.
 struct StaticTable {
   float a;
   float b;

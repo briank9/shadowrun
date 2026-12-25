@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::EntityModelClassData::EntityModelClassData
+// DOES: [Core] Creates the class entry for the settings of a kind of game object.
 // Adept::EntityModelClassData::ctor_dtor: forwards its eight dword arguments to the base ComponentModelClassData
 // ctor_dtor (thiscall, out of line), then stores its own vtable at +0 and returns this (ret 0x20).
 extern int g_vt_EntityModelClassData;

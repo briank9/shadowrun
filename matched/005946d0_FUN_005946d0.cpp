@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Subtracts 1 from the 32-bit value at offset 0xcc of the chosen entry of an array of 208-byte entries, whose pointer is at offset 0x24 of the object.
 struct P5946d0 {
   char pad0[0x24];
   char* tbl;

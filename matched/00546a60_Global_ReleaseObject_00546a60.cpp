@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Light::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::Light: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00546a60
 struct GlobalObj {
     virtual void Release(int flags);

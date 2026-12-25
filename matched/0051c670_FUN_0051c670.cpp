@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game logic] Finds the cinema scene with the given number in a list and calls its virtual function 17.
 struct Mgr51c670 {
   void* Find(int a);
   void Fn(int a);

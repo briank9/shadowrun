@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Group::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::Group: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005704e0
 struct GlobalObj {
     virtual void Release(int flags);

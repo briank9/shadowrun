@@ -1,4 +1,5 @@
 // STATUS: MATCH (WS-style refcounted copy: addref the copied string, copy the second dword, return this)
+// DOES: [Text] Copies a pointer to shared data, counts one more user of the data (thread safe) and copies a second 32-bit value.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 
 struct WSRef {

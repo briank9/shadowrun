@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Entity::RequestTeam
+// DOES: [Objects] Asks the object manager to put the object on another team, unless it is on it already.
 // FUNCTION: 0052a670
 struct Entity;
 struct Mgr {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Sets the 32-bit value at offset 0xa8 of the object to zero; virtual function 39 of Adept::GameTypeRounds and 1 more class.
 struct GameTypeRounds_Obj {
     char pad_0[0xa8];
     int field_a8;

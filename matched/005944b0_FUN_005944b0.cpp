@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of one entry of the array of 56-byte entries that starts at the object.
 struct Rec56 { char d[0x38]; };
 struct Tbl {
     Rec56 items[1];

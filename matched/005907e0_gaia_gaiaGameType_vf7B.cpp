@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns whether virtual function 106 returns true or the match is in the state 2 or 5; virtual function 123 of gaia::gaiaGameType.
 namespace gaia {
 struct gaiaGameType {
     void** vftable;

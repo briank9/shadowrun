@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Finds a text key in a sorted tree and returns the value of the entry, or zero.
 struct Node { Node* _Left; Node* _Parent; Node* _Right; int key; int value; };
 struct Cont { int comp; Node* _Myhead; };
 struct iterator {

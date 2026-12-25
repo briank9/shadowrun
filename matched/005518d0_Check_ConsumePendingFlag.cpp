@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns whether the value at offset 0x30 is not zero; if so, clears the global value at 0x1279ac8 too.
 extern int g_1279ac8;
 
 struct Check {

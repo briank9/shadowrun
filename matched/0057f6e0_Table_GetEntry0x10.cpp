@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the first value of the 16-byte entry that a shader parameter stands for, also through the second argument.
 struct Tbl {
   char pad_0[0x264];
   char* data;

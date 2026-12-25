@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Ear::UnregisterClass
+// DOES: [Core] Takes back the registration of the class DirectX::Ear: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00535ec0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::JointElement::ComposePlacement
+// DOES: [Animation] Returns the placement of the joint at the given state, computed by the root of the skeleton.
 struct Inner517ea0 {
   int Process(int a, int b);
 };

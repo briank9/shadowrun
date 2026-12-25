@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of one entry of an array of 144-byte entries, whose pointer is at offset 8 of the object.
 struct E144 { int b[36]; };
 struct S {
   char pad_0[8];

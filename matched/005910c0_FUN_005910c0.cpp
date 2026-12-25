@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Sets or clears the bit that a bit iterator stands on.
 // vector<bool>-style bit reference: _Vb_reference::operator=(bool) shape (inline _Getptr/_Mask helpers, returns *this)
 struct BitRef {
     unsigned* p; int shift;

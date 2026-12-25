@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Snapshot::ResizeBuckets
+// DOES: [Rendering] Changes the length of all drawing lists of a snapshot and keeps their entries.
 // Container_ApplyToChildren: thiscall(p), ret 4. for each child i < count (+0x2e4), child = items[i] (+0x2e0): child->Apply(p) (thiscall on the child).
 struct Child {
     void Apply(int p);

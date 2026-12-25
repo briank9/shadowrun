@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether a number is 1, 3 or 4.
 
 // FUNCTION: 00594220
 int __cdecl IsStateTypeOneOfThree(int t)

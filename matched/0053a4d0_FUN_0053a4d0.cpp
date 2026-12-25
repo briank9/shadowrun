@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the pointer at offset 0x44, or the one at offset 0x40 when that is null.
 struct Pick_Obj {
     char pad_0[0x40];
     int f40;

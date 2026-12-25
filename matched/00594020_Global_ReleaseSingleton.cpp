@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: gaia::AIMap::Data::UnregisterClass
+// DOES: [Core] Takes back the registration of the class gaia::AIMap::Data: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00594020
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the first four values of the record behind the global pointer 0x1279740 to -1; virtual function 10 of DirectX::Rasterizer.
 // DirectX::Rasterizer::vf0A: set the first four dwords of the buffer behind the global holder to -1 (holder reloaded each store).
 struct Holder {
   int* p;

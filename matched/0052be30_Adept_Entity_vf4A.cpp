@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Calls virtual function 73 with null; virtual function 74 of Adept::Entity.
 namespace Adept {
 struct Entity {
     void** vftable;

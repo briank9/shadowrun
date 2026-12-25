@@ -1,4 +1,5 @@
 // STATUS: MATCH (global read directly at the use (no hoisted local))
+// DOES: [Rendering] Puts a loaded texture, or none, into the global table of textures (0x1279a68), unless the entry is locked.
 struct Rec {
   char pad_0[0x40];
   int a;

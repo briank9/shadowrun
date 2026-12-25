@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Sets the value at offset 0x4d4 from the one at offset 0x4cc when it is zero.
 struct Class_InitDefaultFloat_T {
     char pad_0[0x4cc];
     float f_4cc;

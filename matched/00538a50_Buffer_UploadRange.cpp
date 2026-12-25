@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a buffer on the graphics card with the size of the object and fills it with data from a file.
 // Buffer_UploadRange: thiscall(p1, p2, p3), ret 0xc. Virtual slot 0x78 of the global device object (ecx = device) with (p1, count*stride, p2, p3, this+4).
 typedef void (__thiscall* UploadFn)(void* self, int a, int b, int c, int d, void* e);
 

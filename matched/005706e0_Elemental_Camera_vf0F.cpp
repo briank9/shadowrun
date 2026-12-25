@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Group::Remove
+// DOES: [Core] Takes an object out of the list of a group and clears its pointer to the group; virtual function 15 of Elemental::Group.
 struct Handles {
     void UnregisterObject(void* p);
 };

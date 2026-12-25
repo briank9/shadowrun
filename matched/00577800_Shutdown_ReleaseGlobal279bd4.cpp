@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Atom::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::Atom: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00577800
 struct GlobalObj {
     virtual void Release(int flags);

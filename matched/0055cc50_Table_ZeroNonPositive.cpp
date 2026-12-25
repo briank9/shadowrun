@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Snapshot::ClearTextures
+// DOES: [Rendering] Clears all entries of the table of textures of a snapshot that are not locked.
 struct Table {
     char pad_0[0x2f0];
     int* dst;

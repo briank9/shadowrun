@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::LightShaftElement::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::LightShaftElement: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0056dfb0
 struct GlobalObj {
     virtual void Release(int flags);

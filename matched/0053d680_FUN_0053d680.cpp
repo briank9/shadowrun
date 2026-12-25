@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Builds a perspective matrix from the given field of view and size with the two standard distances of the global drawing settings.
 // FUNCTION: 0053d680
 struct Ob { char pad_0[0xc]; float f0c; float f10; };
 Ob* __cdecl Ob_Get();

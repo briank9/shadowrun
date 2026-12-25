@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Team::RemovePlayer
+// DOES: [Teams] Takes a player out of the list of a team, if they are in it.
 struct PoolCheck {
     bool Find(int h);
     void Release(int h);

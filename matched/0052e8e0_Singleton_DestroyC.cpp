@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::AdeptShellData::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::AdeptShellData: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0052e8e0
 struct GlobalObj {
     virtual void Release(int flags);

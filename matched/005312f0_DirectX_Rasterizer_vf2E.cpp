@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetRenderState
+// DOES: [Rendering] Sets a state of the graphics card (Direct3D SetRenderState).
 struct Vt57 {
   void* slots[57];
   void (__stdcall* s57)(void* self, void* a, void* b);

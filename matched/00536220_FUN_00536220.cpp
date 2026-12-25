@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an object with its class entry, a value of zero and three factors of 1.
 void __stdcall Obj_SetField8(int v);
 
 struct Unl6894_Base0 {

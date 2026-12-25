@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory that the pointer at offset 0x1c of the object refers to, unless it is null.
 // Obj::Free1C: frees the pointer at this+0x1c through the global owner when it is non-null.
 void __stdcall Mem_FreeOrRelease_00513e90(void* ptr, void* owner);
 extern void* DAT_011e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Light::ClearMask
+// DOES: [Lights] Marks an entry of the list of masks of a light as empty.
 // FUNCTION: 00548140
 struct Entry8 {
     int a;

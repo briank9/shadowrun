@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::WeaponElement::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::WeaponElement: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00511400
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Returns the length of a shared text, at most the given number.
 __declspec(dllimport) void __cdecl Imp_Call2(void* a, void* b);
 struct S {
     void* f_0;

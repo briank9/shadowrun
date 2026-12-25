@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Hands the object to virtual function 14 of the given one, which for groups adds it to the group; virtual function 17 of Elemental::Group and 32 more classes.
 typedef void (__thiscall *VFn2)(void* self, void* arg);
 
 struct Obj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (from scratch: forwards this->f184 and arg to a thiscall member of this->f1c4)
+// NAME: Adept::JointElement::SetWorldPlacement
+// DOES: [Animation] Sets the placement of the joint in the world; the root of the skeleton keeps it.
 struct Sub {
     void Fn(int x, int y);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetPixelShaderConstants
+// DOES: [Rendering] Sets number constants of the pixel shader (Direct3D SetPixelShaderConstantF).
 namespace DirectX {
 struct Rasterizer {
     char pad_0[0x4];

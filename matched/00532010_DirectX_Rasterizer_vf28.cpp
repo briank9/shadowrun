@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::DrawIndexedPrimitive
+// DOES: [Rendering] Draws shapes from the vertex buffer and the index buffer (Direct3D DrawIndexedPrimitive).
 namespace DirectX {
 struct Rasterizer {
     char pad_0[0x4];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Goes on to the next state when the flag at offset 0x5b is set; virtual function 84 of Adept::GameTypeRounds.
 typedef void (__thiscall *VFn1)(void*);
 
 struct GameTypeRounds {

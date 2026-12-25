@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::LOD::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::LOD: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 005715b0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::SetVertexShader
+// DOES: [Rendering] Chooses the vertex shader to draw with (Direct3D SetVertexShader).
 extern int g_r_1279734;
 
 namespace DirectX {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Rendering] Returns the 16-bit value at offset 0xc of the object.
 struct S {
     char pad_0[0xc];
     short f_c;

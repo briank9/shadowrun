@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Hands the object at offset 0x18 to virtual function 40 of the object at offset 0xc; virtual function 15 of Elemental::Canvas.
 // FUNCTION: 005434a0
 namespace Elemental {
 struct Canvas {

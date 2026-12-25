@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns whether the 32-bit value at offset 0x78 of the object equals 1; virtual function 58 of Adept::Entity and 13 more classes.
 // Adept::Entity::IsStateOne: true when the state dword at +0x78 equals 1
 // The if/return-true form gives the original's cmp + sete al (no xor eax,eax first).
 namespace Adept {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Bots] Adds a name to the table of bot names of the game mode, if there is one.
 // Obj_ApplyStringIfActive: if the pointer at +0x128 is set, tail-jumps to its SetWStringConfig (arg passed through).
 struct Sub {
   void SetWStringConfig(int a);

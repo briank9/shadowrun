@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Releases the lock at offset 0xc of the object that the first value points to.
 struct CriticalSection {
     void ReleaseSignal();
 };

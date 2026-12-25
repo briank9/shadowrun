@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the first byte of the given record to offset 0 of the object, copies 20 bytes from the second argument to the object (offset 4) and returns the object.
 // FUNCTION: 00531680
 #pragma pack(push, 4)
 struct Q8 { unsigned __int64 v; };

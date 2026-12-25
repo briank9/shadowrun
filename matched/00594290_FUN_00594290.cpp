@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the bits 0xfff of the 16-bit value of the chosen entry of the array of 2-byte entries that starts at the object.
 struct S {
   unsigned short f_0[4];
   int FUN_00594290(int i);

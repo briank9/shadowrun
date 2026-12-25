@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::CubeTexture::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::CubeTexture: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00569140
 struct GlobalObj {
     virtual void Release(int flags);

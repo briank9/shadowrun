@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Copies the 4x4 matrix of the object into the result and returns the result.
 struct Y {
     int f_0;
     void FUN_004010af(Y* from);

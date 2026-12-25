@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Filter::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::Filter: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0050ce40
 struct GlobalObj {
     virtual void Release(int flags);

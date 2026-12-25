@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ParameterScope::FindEntry
+// DOES: [Rendering] Returns the entry with the given key from a group of shader parameters, or null.
 struct Table {
     char pad_0[0x274];
     char* entries;

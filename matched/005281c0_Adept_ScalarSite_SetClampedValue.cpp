@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::ScalarSite::SetValue
+// DOES: [Animation] Stores a value between 0 and 1 in the site; smaller and larger values are cut off.
 
 namespace Adept {
 struct ScalarSite {

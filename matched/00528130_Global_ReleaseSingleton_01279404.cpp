@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::EventSite::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::EventSite: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00528130
 struct GlobalObj {
     virtual void Release(int flags);

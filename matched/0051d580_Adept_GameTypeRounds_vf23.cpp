@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns whether the 32-bit value at offset 0xa8 of the object equals 9; virtual function 35 of Adept::GameTypeRounds and 6 more classes.
 namespace Adept {
 struct GameTypeRounds {
     char pad_0[0xa8];

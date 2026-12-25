@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Adept::Component::Model::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Adept::Component::Model: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0050c8b0
 struct GlobalObj {
     virtual void Release(int flags);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: DirectX::Rasterizer::DrawPrimitiveUP
+// DOES: [Rendering] Draws shapes from vertices in normal memory (Direct3D DrawPrimitiveUP).
 typedef void (__stdcall *VFn)(void*, int, int, int, int);
 
 namespace PC {

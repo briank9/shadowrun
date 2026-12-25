@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::PatchPrimitive::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::PatchPrimitive: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 00572810
 struct GlobalObj {
     virtual void Release(int flags);

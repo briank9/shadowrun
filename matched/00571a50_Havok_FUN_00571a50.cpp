@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a record of a reference to an object and two numbers and returns the record.
 struct Rec2Hdr {
     int id;
     void Read(const void* s);

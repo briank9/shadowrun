@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H31)
+// NAME: Adept::ScalarSite::ScalarSite
+// DOES: [Animation] Creates a site that holds one number.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 1 member store(s)
 // (ctor-body stores in ref form keep the order; float zeros through xorps, literals from the exe).
 struct Base {

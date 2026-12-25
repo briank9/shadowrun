@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Lights] Computes how much a light is weakened to its side for a place; passes on to the function for the light cone.
 struct GeomVec3 {
     float x;
     float y;

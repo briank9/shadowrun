@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the first 32-bit value of the given record to offset 0x54 of the object; used by sr::srGameType::ApplyNetworkState.
 struct Obj54 {
     char pad_0[0x54];
     unsigned int field_54;

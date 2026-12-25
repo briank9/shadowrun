@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::RenderTargetManager::ApplyViewport
+// DOES: [Rendering] Sets the drawn part of the picture (viewport) to that of the present render target.
 extern void* g_renderer;
 typedef int (__thiscall *IntFn)(void* self);
 typedef void (__thiscall *SubFn)(void* self, int v);

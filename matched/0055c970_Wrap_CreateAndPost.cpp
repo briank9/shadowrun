@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Snapshot::AddDrawCommand
+// DOES: [Rendering] Creates a drawing command and adds it to the chosen drawing list of a snapshot.
 // Wrap_CreateAndPost: builds a param list through the owner, then pushes the result into list[e] (fifth param).
 struct Pusher { void PushBackPtr(int v); };
 struct Owner {

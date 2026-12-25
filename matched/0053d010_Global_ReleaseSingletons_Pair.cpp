@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the class entry of the camera and the clock it uses and clears the pointers to them.
 struct Singleton {
   virtual ~Singleton();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Returns 1 when virtual function 59 of the object returns true, else zero; virtual function 57 of the classes the AI can see.
 typedef char (__thiscall *VFn)(void*);
 
 struct AIInterface {

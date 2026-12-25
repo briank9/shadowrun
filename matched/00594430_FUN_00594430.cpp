@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Counts down the counter at offset 0xcc by 1.
 struct S {
     char pad_0[0xcc];
     int f_cc;

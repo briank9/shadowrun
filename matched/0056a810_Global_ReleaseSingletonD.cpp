@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::TonemapControl::UnregisterClass
+// DOES: [Core] Takes back the registration of the class Elemental::TonemapControl: destroys its class entry and clears the global pointer to it.
 // FUNCTION: 0056a810
 struct GlobalObj {
     virtual void Release(int flags);

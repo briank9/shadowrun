@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: ShaderEffect_ClearTextures
+// DOES: [Rendering] Takes all textures out of a shader effect (Direct3D SetTexture with null).
 struct Elem10 { int a; int b; int c; int d; };
 struct Sub562 {
   char pad_0[0x18];

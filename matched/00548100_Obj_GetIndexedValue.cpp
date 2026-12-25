@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Elemental::Light::GetMask
+// DOES: [Lights] Returns an entry of the list of masks of a light, or null when the light has none, the number is out of range or the entry is empty.
 struct Entry {
   int a;
   int b;
