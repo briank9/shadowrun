@@ -1,6 +1,6 @@
-// STATUS: 97.0% exact size, same instructions; left: operand order of 15 commutative x87 products and 3 sums (cross products, inverse of the mass matrix, add)
-// FLAGS: /O2 /Gy /GS-
+// STATUS: 97.3% exact size, same instructions; left: operand order of 10 commutative x87 products and 3 sums (cross products, inverse of the mass matrix, add)
 // DOES: [Physics] Prepares the solving of one contact point between two bodies: transposed jacobians per body, the 3x3 inverse mass matrix along the contact axes, and its inverse.
+// FLAGS: /O2 /Gy /GS-
 #include <math.h>
 typedef float hkReal;
 typedef hkReal hkSimdReal;
@@ -49,7 +49,7 @@ struct InitInput { hkVector4 m_arm; hkMatrix3 m_invInertia; hkReal m_invMass; };
 struct ConstraintInfo { struct Side { hkMatrix3 m_jacT; hkMatrix3 m_invIJac; hkReal m_invMass; hkReal m_mass; __forceinline void setMass(hkReal im) { m_invMass = im; m_mass = 1.0f / (im + EPS); } } m_side[2]; hkMatrix3 m_axes; hkMatrix3 m_invMass; hkMatrix3 m_mass; };
 __forceinline void invertSymmetric(const hkMatrix3& in, hkReal eps, hkMatrix3& out)
 {
-  const hkVector4& c0 = in.getColumn(0); const hkVector4& c1 = in.getColumn(1); const hkVector4& c2 = in.getColumn(2); hkVector4 r0; r0.setCross(c1, c2); hkVector4 r1; r1.setCross(c2, c0); hkVector4 r2; r2.setCross(c0, c1);
+  const hkVector4& c0 = in.getColumn(0); const hkVector4& c2 = in.getColumn(2); const hkVector4& c1 = in.getColumn(1); hkVector4 r0; r0.setCross(c1, c2); hkVector4 r1; r1.setCross(c2, c0); hkVector4 r2; r2.setCross(c0, c1);
   hkReal det = r0.dot3(in.getColumn(0)); det += eps*eps*eps;
   hkSimdReal inv = hkReal(1.0f) / det;
   out.getColumn(0).setMul4(inv, r0); out.getColumn(1).setMul4(inv, r1); out.getColumn(2).setMul4(inv, r2);

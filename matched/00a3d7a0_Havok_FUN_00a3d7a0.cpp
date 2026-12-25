@@ -1,6 +1,6 @@
-// STATUS: 98.2% natural form, exact length and frame; left: operand order of 17 x87 pairs in the inlined rotations
-// FLAGS: /O2 /Gy /GS-
+// STATUS: 98.5% natural form, exact length and frame; left: operand order of 14 x87 pairs in the inlined rotations
 // DOES: [Animation] Maps a pose of one skeleton onto another: the simple bone pairs, the bone chains, the unmapped bones, then the translation constraints.
+// FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -19,7 +19,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void addMul4(float rs, const hkVector4& a) { const float r = rs; (*this)(0) += r * a.x; (*this)(1) += r * a.y; (*this)(2) += r * a.z; (*this)(3) += r * a.w; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const float n0 = a(1) * b(2) - a(2) * b(1); const float n1 = a(2) * b(0) - a(0) * b(2); const float n2 = a(0) * b(1) - a(1) * b(0); (*this)(0) = n0; (*this)(1) = n1; (*this)(2) = n2; (*this)(3) = 0.0f; }
     __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
-    __forceinline void setAdd4B(const hkVector4& a, const hkVector4& b) { x = a(0) + b.x; y = a(1) + b.y; z = a(2) + b.z; w = a(3) + b.w; }
+    __forceinline void setAdd4B(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); (*this)(3) = a(3) + b(3); }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
   hkReal& operator()(int i) { return (&x)[i]; }
@@ -60,11 +60,11 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   hkVector4 q2minus1;
   q2minus1.setAddMul4( minusHalf, qreal, qreal );
   hkVector4 ret;
-  ret.setMul4( direction, q2minus1 );
-  hkReal imagDotDir = quat.getImag().dot3( direction );
+  ret.setMul4( q2minus1, direction );
+  hkReal imagDotDir = quat.m_vec.dot3( direction );
   ret.addMul4( imagDotDir, quat.getImag() );
   hkVector4 imagCrossDir;
-  imagCrossDir.setCross( quat.getImag(), direction );
+  imagCrossDir.setCross( quat.m_vec, direction );
   ret.addMul4( imagCrossDir, qreal );
   this->setAdd4B( ret, ret );
 }
@@ -192,9 +192,8 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
     for (int i = 0; i < numSimpleMappings; i++) {
       const hkaSkeletonMapperData::SimpleMapping& simple = mapping.m_simpleMappings[i];
       const hkQsTransform& aTb = poseAIn[simple.m_boneA];
-      const hkQsTransform& bTc = simple.m_aFromBTransform;
       hkQsTransform& out = poseBInOut[simple.m_boneB];
-      out.setMul(aTb, bTc);
+      out.setMul(aTb, simple.m_aFromBTransform);
     }
   }
   TIME_MARK_BEGIN("StchainMappings")
@@ -212,7 +211,7 @@ void hkaSkeletonMapper_mapPose(const hkaSkeletonMapperData& mapping, const hkQsT
       const short endBoneA = chain.m_endBoneA;
       const short startBoneB = chain.m_startBoneB;
       const short endBoneB = chain.m_endBoneB;
-      poseBInOut[startBoneB].setMul(poseAIn[startBoneA], chain.m_startAFromBTransform);
+      { const hkQsTransform& a = poseAIn[startBoneA]; poseBInOut[startBoneB].setMul(a, chain.m_startAFromBTransform); }
       hkLocalArray<short> bones(endBoneB - startBoneB + 1);
       getBoneChain(*mapping.m_skeletonB, startBoneB, endBoneB, bones);
       hkVector4 currentEnd;

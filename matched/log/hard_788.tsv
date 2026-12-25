@@ -1,0 +1,1 @@
+00b28f10	96.8	0	249	/O2 /Gy	unchanged: the three cross product pairs are solved by the rule (the plane references must have symbol numbers 6or7, 0..4 mod 8 in the second and 0, 4..7 mod 8 in the third cross product), reached only with 13 unused references: 99.2, filler, not installed. Left there: the third product of mul4 (temporary number 0 mod 4, needs 1)

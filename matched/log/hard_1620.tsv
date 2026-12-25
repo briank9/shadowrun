@@ -1,0 +1,1 @@
+00b58db0	100.0	0	1	/O2 /Gy	MATCH: improved from 97.6%: a __stdcall member function (this in place of the first parameter), so the vector parameter gets symbol number 2; no filler

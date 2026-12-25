@@ -1,0 +1,1 @@
+00c09dc0	98.2	0	251	/O2 /Gy	unchanged: 5 pairs. The four late ones are float local against member of the accumulator: the float has key 32*id, the member 0x4000*(t mod 4), so they need the temporaries of the two calls of applyImpulse moved by +1,+1,0 and +2or3,+1,0 (scratch/x87/RULES.txt); 61 index/member spellings and 15 forms of applyImpulse searched, none does it

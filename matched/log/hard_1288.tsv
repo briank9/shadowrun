@@ -1,0 +1,1 @@
+00bf5330	98.9	0	246	/O2 /Gy	unchanged: x, y, w of deltaLin + g_zeroAcceleration in the keyframed copy need a lower symbol number for deltaLin than for the global (34 to 38); self-assign right after its setSub4 plus a join on the global flips x (and the size stays), y and w stay above 256; all of it filler, not installed
