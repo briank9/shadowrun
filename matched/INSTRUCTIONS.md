@@ -4598,6 +4598,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A frame that is a few bytes too small with everything else right: a value computed per loop pass may be an array (`float ratio[2]`, one entry per weapon). Its values live in registers, but the frame room stays.
 - Small classes passed by value (a time with a copy constructor) and a `{used, max}` pair copied as one struct replaced four barriers, a pin and a dead call here.
 
+## LESSONS: LIBRARY FUNCTIONS, second round (Dec 25)
+
+- To get a constant 1 into a register without moving the parameters (00b0e9e0): reading the loop count into a local, together with a byte pointer into the array.
+- Unrolled bit loops: the order and number of field reads in the first blocks decide the pointer offset (00b26970).
+- Callee bodies did not help in 00bb2518, 00bc3110, 00b2ae90 and 00bd7c50.
+
 ## LESSONS: HANDLE LOOKUPS (Dec 25, 008f6910, 98.7 to 100%)
 
 - When the copy after the null test of a handle lookup is one row late (`test ebx,ebx; mov ebp,ebx; je`): let `Resolve` return `((HandleEntry&)e).obj` (a plain read, not `e.obj` of the volatile entry) and call it directly in the function, `Resolve(&g_HandleTable[h & 0xffff], h)`, not through a `Get()` or `Peek()` member. One more inline level blocks the jump threading.

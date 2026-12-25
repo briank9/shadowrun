@@ -1,4 +1,4 @@
-// STATUS: 89.0% natural expressions instead of the Mul helper, length is exact; left: registers and order in the scaling of the four corners (rows 153 to 176)
+// STATUS: 74.6% by bytes, but only 12 wrong rows (the older version had 89.0% and 15); left: scaleX must load before the sum; the sum is sign-extended once
 // FLAGS: /O1 /Oy- /Gy
 // FUNCTION: 00bb2518
 #include <string.h>
@@ -30,6 +30,14 @@ Word __stdcall Table_GetEntryClamped(void*, unsigned);
 void __stdcall Free(void*);
 Byte* __stdcall Alloc(unsigned);
 
+static __forceinline void MulI(const int* m, int x, int y, int& ox, int& oy) { ox = x * m[0]; oy = y * m[3]; }
+static __forceinline void MulS(const int* m, short x, short y, int& ox, int& oy) { ox = x * m[0]; oy = y * m[3]; }
+static __forceinline int F16(int v) { return v >> 16; }
+static __forceinline int C16(int v) { return (v + 0xffff) >> 16; }
+static __forceinline int FMul(int v, int s) { return (v * s) >> 16; }
+static __forceinline int CMul(int v, int s) { return (v * s + 0xffff) >> 16; }
+struct Box { short x, y, w, h; };
+struct BoxI { int x, y, w, h; };
 static __forceinline void Mul(const int* m, int x, int y, int& ox, int& oy) { ox = x * m[0]; oy = y * m[3]; }
 #define Read(p) (((p)[0] <\
 < 8) | (p)[1])
@@ -77,20 +85,7 @@ static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned c
                 right += (Word)(int)ceil(font->boldX * 2.0);
                 top += (Word)(int)ceil(font->boldY * 2.0);
             }
-            int x0, y0, x1, y1;
-            short l = (short)(shift + left); int t = (short)(-top); Mul(&font->scaleX, l, t, x0, y0); Mul(&font->scaleX, l + (short)(shift - l + right), t + (short)(top - bottom), x1, y1);
-            x0 >\
->= 16;
-            y0 >\
->= 16;
-            x1 = (x1 + 0xffff) >\
-> 16;
-            y1 = (y1 + 0xffff) >\
-> 16;
-            font->x = (short)x0;
-            font->y = (short)y0;
-            font->width = (short)(x1 - x0);
-            font->height = (short)(y1 - y0);
+int x0, y0, x1, y1; Word x = left + shift; MulI(&font->scaleX, x, ((short)(0 - top)), x0, y0); int h = (short)(-(short)bottom - (short)-top); MulI(&font->scaleX, x + (short)(shift - x + right), ((short)(0 - top)) + h, x1, y1); x0 >>= 16; y0 >>= 16; x1 = (x1 + 0xffff) >> 16; y1 = (y1 + 0xffff) >> 16; font->x = x0; font->y = y0; font->width = x1 - x0; font->height = y1 - y0;
         } else {
             font->x = 0; font->y = 0; font->width = 0; font->height = 0;
             if (font->capacity > 0)

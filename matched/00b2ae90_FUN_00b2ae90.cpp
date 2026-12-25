@@ -1,4 +1,4 @@
-// STATUS: 50.0% no volatile aids any more; left: first vertex index should live in ebx (we give it ecx), hullA.m_numEdges in esi, one reload of the first length
+// STATUS: 15.3% by bytes, but only 39 wrong rows (the older version had 50.0% and 129); left: hullA and hullB registers, i0 and i1 swapped
 // FLAGS: /O2 /Gy /EHs-c-
 // DOES: [Physics] Merges two tiny hulls (one or two points each) into a single edge when all their points lie on one line; reports whether that worked.
 // NOTE: no knobs; function name inferred.
@@ -25,6 +25,8 @@ static __declspec(noinline) void setSub(const hkVector4& a, const hkVector4& b, 
 __forceinline hkReal safeSqrtInverse(hkReal l2) { hkReal s = l2; return s ? hkMath::sqrtInverse(s) : 0; }
 struct PlanarEdge { unsigned short m_vertex; unsigned short m_next; unsigned short m_prev; unsigned short m_pad; };
 __forceinline void swapI(int& a, int& b) { int t = a; a = b; b = t; }
+__forceinline void swapJ(int& a, int& b) { int t = b; b = a; a = t; }
+template<class T> __forceinline void swapT(T& a, T& b) { T t = a; a = b; b = t; }
 struct PlanarHull {
   const hkVector4* m_vertices;                                              // +0x00
   PlanarEdge* m_edges;                                                      // +0x04
@@ -35,43 +37,42 @@ struct PlanarHull {
 // FUNCTION: 00b2ae90
 hkBool mergeCollinear(hkReal tolerance, const PlanarHull& hullA, const PlanarHull& hullB, PlanarHull& hullOut)
 {
-  const hkVector4* vertices = hullA.m_vertices;
+  const hkVector4* const vertices = hullA.m_vertices;
   if (hullA.m_numEdges >= 3 || hullB.m_numEdges >= 3) return false;
   {
-    int i3 = 0; int numVertices = 3; int i0, i1, i2;
-    const PlanarEdge* ea = hullA.m_edges;
+    int i2, i1, i0; int i3 = 0; int numVertices = 3;
+    const PlanarEdge* const ea = hullA.m_edges;
     if (hullA.m_numEdges == 2) {
       i1 = ea[ea->m_next].m_vertex; i0 = ea->m_vertex;
-      if (i1 < i0) { int tmp = i0; i0 = i1; i1 = tmp; }
+      if (i1 < i0) { int tmp = i1; i1 = i0; i0 = tmp; }
       const PlanarEdge* eb = hullB.m_edges; i2 = eb[0].m_vertex;
       if (hullB.m_numEdges == 2) {
         i3 = eb[eb->m_next].m_vertex;
-        if (i3 < i2) swapI(i2, i3);
+        if (i3 < i2) swapI(i3, i2);
         numVertices = 4;
       }
     } else if (hullB.m_numEdges == 2) {
       i0 = ea->m_vertex;
-      const PlanarEdge* eb = hullB.m_edges; i1 = eb[eb->m_next].m_vertex;
-      i2 = eb[0].m_vertex;
-      if (i1 < i0) { int tmp = i0; i0 = i1; i1 = tmp; }
+      const PlanarEdge* eb = hullB.m_edges; i1 = eb[eb->m_next].m_vertex; i2 = eb[0].m_vertex;
+      if (i0 > i1) { int tmp = i1; i1 = i0; i0 = tmp; }
     } else {
       const PlanarEdge* eb = hullB.m_edges; hullOut.setEdge(ea->m_vertex, eb[0].m_vertex);
       return true;
     }
     hkVector4 e01; e01.setSub4(vertices[i1], vertices[i0]);
-    hkReal l01 = e01.lengthSquared3(); hkReal d01 = l01;
+    double l01 = e01.lengthSquared3(); hkReal d01 = l01;
     hkVector4 e12; e12.setSub4(vertices[i2], vertices[i1]);
     double l12 = e12.lengthSquared3(); hkReal d12 = l12;
     hkVector4 e20; e20.setSub4(vertices[i0], vertices[i2]);
-    double l20 = e20.lengthSquared3(); hkReal d20 = l20;
+    hkReal l20 = e20.lengthSquared3(); hkReal d20 = l20;
     e01.mul4(safeSqrtInverse(l01)); e12.mul4(safeSqrtInverse(l12)); e20.mul3(safeSqrtInverse(l20));
     hkVector4 diff; diff.setSub4(e12, e01);
     if (diff.lengthSquared3() < tolerance) {
       if (numVertices == 4) {
         hkVector4 e13; e13.setSub4(vertices[i3], vertices[i1]);
-        hkReal d13 = e13.lengthSquared3(); double l13 = d13; e13.mul4(safeSqrtInverse(l13));
+        double l13 = e13.lengthSquared3(); hkReal d13 = l13; e13.mul4(safeSqrtInverse(l13));
         hkVector4 diff2; diff2.setSub4(e12, e13);
-        if (!(diff2.lengthSquared3() < tolerance)) goto fail;
+        if (!(diff2.lengthSquared3() < tolerance)) return false;
         if (d13 > d12) {
           i2 = i3;
           setSub(vertices[i0], vertices[i3], e20);
@@ -80,8 +81,8 @@ hkBool mergeCollinear(hkReal tolerance, const PlanarHull& hullA, const PlanarHul
       }
       const hkReal maxDist = hkMath::max2(d01, hkMath::max2(d12, d20));
       if (d01 == maxDist) { hullOut.setEdge(i0, i1); return true; }
- if (d12 == maxDist) { hullOut.setEdge(i1, i2); return true; }
- if (d20 == maxDist) hullOut.setEdge(i2, i0);
+ else if (d12 == maxDist) { hullOut.setEdge(i1, i2); return true; }
+ else if (d20 == maxDist) hullOut.setEdge(i2, i0);
       return true;
     }
   }

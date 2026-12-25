@@ -1,6 +1,7 @@
 // STATUS: 85.2% (2.6% -> 85.2%)
 // FUNCTION: 00a5d140
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Finds the vertex of a byte-compressed convex shape that lies farthest along a given direction, testing four vertices at a time.
 // NOTE: hkPackedConvexVerticesShape::getSupportingVertex, 1252 of 1253 bytes. Left: address order (index + this) of the vertex unpack after the loop. Struct L only pins two stack slots and is not original source.
 typedef float hkReal;
 typedef double hkSimdReal;
