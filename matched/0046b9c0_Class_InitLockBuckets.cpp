@@ -1,31 +1,30 @@
-// STATUS: 98.1% left: dead high-half load goes to eax (orig edi), so the next entries reload uses edx instead of eax
-// NOTE: Tn(x) (x ? x : x) emits no code; only register choice or order depends on it.
+// STATUS: MATCH
 // DOES: [Core] Sets up a lock and its range of the global handle table: chains the entries as a free list in mode 1, clears them otherwise.
-template<class T> inline T Tn(T x) { return x ? x : x; }
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION_*);
+typedef unsigned __int64 UInt64;
+
+// One 64-bit word that other threads read: next free entry (or object) in the low half, serial number in the high half.
 struct Entry {
-    unsigned __int64 v;
+    volatile UInt64 v;
+    void Clear() { v = 0; }
+    void SetNext(Entry* n) { UInt64 serial = v & 0xFFFFFFFF00000000ull; v = ((__int64)(int)n & 0xFFFFFFFFull) | serial; }
 };
 extern Entry g_HandleTable[];
+
 struct LockBuckets {
-    CRITICAL_SECTION_ cs;   // 0x00
-    int pad18;              // 0x18
-    volatile Entry* volatile entries;       // 0x1c
-    volatile Entry* freeHead;        // 0x20
-    volatile Entry* freeTail;        // 0x24
-    int mode;               // 0x28
-    unsigned short count;   // 0x2c
-    unsigned short base;    // 0x2e
-    short flag;             // 0x30
+    CRITICAL_SECTION_ cs;           // 0x00
+    int pad18;                      // 0x18
+    Entry* entries;                 // 0x1c
+    Entry* volatile freeHead;       // 0x20
+    Entry* volatile freeTail;       // 0x24
+    volatile int mode;              // 0x28
+    volatile unsigned short count;  // 0x2c
+    unsigned short base;            // 0x2e
+    short flag;                     // 0x30
     LockBuckets(unsigned short count, unsigned short base, int mode);
 };
-inline void Trunc(volatile unsigned __int64& d, volatile unsigned __int64& s) { d = (unsigned int)s; }
-inline void Next(volatile Entry* p, volatile Entry* q) { p->v = ((__int64)(int)q & 0xFFFFFFFFull) | (p->v & 0xFFFFFFFF00000000ull); }
-inline void Tag1(volatile Entry* e, unsigned int t) { e->v = ((unsigned __int64)t << 32) | (e->v & 0xFFFFFFFFull); }
-inline void Tag2(volatile Entry* e, unsigned __int64 t) { e->v = (e->v & 0xFFFFFFFFull) | (t << 32); }
-inline void Tag3(volatile Entry* e, unsigned int t) { e->v = (e->v & 0xFFFFFFFFull) | ((unsigned __int64)t << 32); }
-inline void Tag4(volatile Entry* e, unsigned __int64 t) { e->v = (e->v & ~0xFFFFFFFF00000000ull) | (t & 0xFFFFFFFF00000000ull); }
+
 // FUNCTION: 0046b9c0
 LockBuckets::LockBuckets(unsigned short n, unsigned short b, int m)
 {
@@ -37,20 +36,18 @@ LockBuckets::LockBuckets(unsigned short n, unsigned short b, int m)
     flag = 1;
     if (m == 1) {
         freeHead = entries + 1;
-        entries[0].v = 0;
+        entries[0].Clear();
         int i;
         for (i = 1; i < n - 1; i++) {
-            entries[i].v = (unsigned int)entries[Tn(i)].v;
-             volatile Entry* p = entries + Tn(i);
-            Next(p, p + 1);
+            entries[i].v = (entries[i].v & 0xFFFFFFFFull) | ((UInt64)0 << 32);
+            entries[i].SetNext(&entries[i + 1]);
         }
-        freeTail = i + entries;
-        { volatile Entry* e = entries; e[i].v = 0; }
+        freeTail = entries + i;
+        entries[i].Clear();
     } else {
         freeTail = 0;
         freeHead = 0;
-        for (int i = 0; i < n; i++) {
-            entries[i].v = 0;
-            }
+        for (int i = 0; i < n; i++)
+            entries[i].Clear();
     }
 }
