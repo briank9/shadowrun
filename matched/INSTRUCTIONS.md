@@ -4505,6 +4505,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 - cl moves a later load above two stores and only a `_ReadWriteBarrier()` seems to stop it: write the stores through a named pointer or reference instead (00adb4e0, 99.4 to 100%: `index = ci.m_index; masterIndex = index[master];`). cl then has to assume that the stores can change the loaded value. Try this wherever a file still needs a barrier.
 
+## LESSONS: TAKE THE OLD HELPERS OUT FIRST (Dec 25, 00aff990 to 100%, 8,404 bytes)
+
+- When a large function is nearly right, remove the old tricks (`J_`, STORE_FIRST, barriers, one helper copy per call site) before you search any further. In 00aff990 their extra temporaries were the cause of the last wrong [ecx+ebx] rows. One plain setMul4 and dot3 for nearly all call sites was right.
+- A `{ }` block around a local and everything after it gave all stack slots at once. The shared float locals of the next section were only a step on the way and are gone again: try blocks first.
+- Copy a contact point as a whole struct, not member by member. Pass an expression (`-sgn`) again instead of a named copy when a small add such as `i++` sits in the wrong place.
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.
