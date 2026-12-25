@@ -46766,7 +46766,7 @@ address	name	size	file
 00976ed0	Init_ResetObfuscatedFields	449	Shadowrun_exe_0045.c
 009770a0	Stats_CountLevelKeywords	643	Shadowrun_exe_0045.c
 00977330	Stats_CountGameonSuffix	360	Shadowrun_exe_0045.c
-009774a0	Weapon_CheckBulletBaitMode	604	Shadowrun_exe_0045.c
+009774a0	Weapon_CheckBulletBaitMode	218	Shadowrun_exe_0045.c
 00977580	Stat_IncCappedByIndex	1796	Shadowrun_exe_0045.c
 00977c90	Achievements_PrintReport	791	Shadowrun_exe_0045.c
 00977fb0	FUN_00977fb0	516	Shadowrun_exe_0045.c
@@ -63465,7 +63465,7 @@ address	name	size	file
 00bb30ff	Obj_QueryAndStoreResults	131	Shadowrun_exe_0061.c
 00bb3182	Wrap_LookupBoolChecked	47	Shadowrun_exe_0061.c
 00bb31b1	List_ResetGlobalSentinels	5	Shadowrun_exe_0061.c
-00bb31b6	Thunk_GlobalResetOnce	11	Shadowrun_exe_0061.c
+00bb31b6	Thunk_GlobalResetOnce	10	Shadowrun_exe_0061.c
 00bb31c0	Hdr_ValidateVersion	129	Shadowrun_exe_0061.c
 00bb3241	FUN_00bb3241	26	Shadowrun_exe_0061.c
 00bb325b	Lib_VerifyVersion_00bb325b	122	Shadowrun_exe_0061.c

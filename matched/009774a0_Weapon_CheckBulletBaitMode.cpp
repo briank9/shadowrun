@@ -1,6 +1,6 @@
-// STATUS: 36.1% Real size 218 (TSV 604). All 218 bytes match with a local profile pointer. The table includes padding and part of 00977580
-// The first routine ends at 0x97757a. The table also includes padding and
-// the beginning of another function at 0x977580.
+// STATUS: MATCH (real size 218; the function table had 604, which reached into 00977580)
+// DOES: [Network] Goes through the 50 awards of a player and unlocks every one whose counter has reached its limit; award 42 is given to the players BulletBaitFasa and mantis, award 14 when a flag is set.
+// NAME: AwardTracker::CheckAwards (own name; the old name was a guess)
 struct AwardThresholds {
     char pad[0xc];
     unsigned short thresholds[50];
