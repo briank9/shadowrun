@@ -4433,3 +4433,15 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A member function declared as a free `__stdcall` function without `this` hides that ecx is loaded for the call. In 00659e80 the callee 0066a800 is `conn->Send(&m)`; with that, all volatile stand-ins went away, also in the matched twin 00659d70. When registers around a call are wrong, look at the callee: does it read ecx before writing it? Then it is a member (or __fastcall).
 - 0042c710: one final store after the if/else instead of one in each arm, and `if (a == k && a == -1) return;` before the row is chosen.
 - 00ba6083: the function was built with cl 13.10 (`// COMPILER: 1310`), like its twin 00ba5b1a. Check the compiler of the matched neighbours first. A test of 142 unfinished library functions with every compiler version found no other case.
+
+## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
+Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
+- cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.
+- The key compares the depth of the expression tree, then its number of nodes, then a 16-bit hash.
+- The hash of a plain `[pointer]` depends on the pointer's symbol number mod 8; of a shared address (`&v.y` used twice) on the number of the temporary mod 4; of `[pointer+offset]` or a float variable the higher number usually wins. A register temporary has the key 64 * number mod 65536, so its order depends on its number mod 1024.
+- Symbol numbers: parameters from the last to the first (`this` is 1), then locals, then the variables of inlined calls in call order. References and objects are numbered by declaration, plain float and double locals by first use; a reused variable keeps its low number. Numbers are handed out in packs of 32.
+- SSE2: of two float variables, the one with the larger number is the destination of `mulsd`.
+- So to flip a pair without filler: move, add or remove a named reference; reuse a variable or stop reusing it; split a helper as in stock code; use separate locals instead of an array; move code into a nested inline helper (later numbers); read components through `operator()(int)` instead of `.x`; add or remove parentheses in a sum of products.
+- The hash of a product depends on both factors, so changing one factor can also reorder the sum around it.
+- Some pairs are tied to each other and cannot be moved alone.
+- Work it out first: list the symbol numbers of the two operands, see which one has to be larger, and choose the change that does it.
