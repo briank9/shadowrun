@@ -4857,6 +4857,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSONS: SINGLE X87 SWAPS ARE CALCULATED, NOT SEARCHED (Dec 25, 00b2eb10 31 -> 21 wrong rows, no filler)
 - Which number counts: named scalars mod 2048, register temporaries mod 1024, floats behind a plain `[p]` the number of the pointer mod 8. In 00b2eb10 the block `cross(d, p0)` is right only if the number of p0 is divisible by 8; it was 490. `dedupe()` instead of a block with a local count, and one local less, made it 488.
 - 00ae4580 (26 wrong rows -> 100%, no filler): the axis values needed higher numbers than the point coordinates. One set of px, py, pz for all three vertices, first used before the axis locals, gave that; the centre sum has one named double per component, which the extents read again.
+- Products of two `[p+offset]` loads in 00c19c40: the higher number mod 2048 comes first, in all 26 cases; the x component (`[p]`) goes by the number mod 8. Address temporaries start at a multiple of 32, so more variables before a loop change nothing mod 4; only the expressions in between do.
 - Unused locals and unused inline parameters moved nothing there. A real local more or less does, and `operator()(i)` against a plain field moved 17 to 34 numbers.
 - If two neighbouring blocks need numbers that exclude each other (one at most 2047, the later one at least 2049), they do not use the same helper.
 - Score each region of a large function separately: a variant with more wrong rows in total can show the right form for one region.

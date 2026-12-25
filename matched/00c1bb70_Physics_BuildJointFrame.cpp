@@ -1,4 +1,4 @@
-// STATUS: 97.3% exact size, same instructions; left: operand order of 10 commutative x87 products and 3 sums (cross products, inverse of the mass matrix, add)
+// STATUS: PARTIAL 97.2%, exact length, 20 wrong rows (before 97.3% and 26), no filler; left: operand order of 5 x87 products and 5 sums; the symbol numbers they need are in matched/scratch/hard_havok32/notes.md
 // DOES: [Physics] Prepares the solving of one contact point between two bodies: transposed jacobians per body, the 3x3 inverse mass matrix along the contact axes, and its inverse.
 // FLAGS: /O2 /Gy /GS-
 #include <math.h>
@@ -63,7 +63,7 @@ extern "C" void hkSimpleConstraintUtil_InitInfo(const InitInput& bodyA, const In
   {
     ConstraintInfo::Side& side = info.m_side[n];
     const hkVector4& arm = body->m_arm; hkMatrix3& jacT = side.m_jacT;
-    jacT.getColumn(0).setCross(body->m_arm, axes.getColumn(0)); jacT.getColumn(1).setCross(body->m_arm, axes.getColumn(1)); jacT.getColumn(2).setCross(body->m_arm, axes.getColumn(2));
+    jacT.getColumn(0).setCross(body->m_arm, axes.getColumn(0)); side.m_jacT.getColumn(1).setCross(body->m_arm, axes.getColumn(1)); jacT.getColumn(2).setCross(arm, axes.getColumn(2));
     side.m_invIJac.setMul(body->m_invInertia, jacT);
     side.m_jacT.transpose();
     hkMatrix3 part; part.setMul(side.m_jacT, side.m_invIJac);
