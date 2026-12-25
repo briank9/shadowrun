@@ -4554,6 +4554,15 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Slots of loop counters that the compiler makes itself (0x20*i, 3*i) and pure instruction order did not react to any source form.
 - No use, do not repeat: 00be3ff0 (more than 10,000 forms), 00af6b00 and 00bed6f0 (about 600 each), 00b45780 (560), 00b2ca40 (1,000), 00c09730. Best one to continue: 00b15a80, a draft has the id block and the tail right, left are the pops of the two skip exits.
 
+## LESSONS: OPERAND ORDER IN NEARLY FINISHED GAME FUNCTIONS (Dec 25)
+- A deep Pad block can be replaced by real inline levels (`Near`, `Length`, `operator*=`, `Normal`, `operator[]`): search over those levels with the Pad removed. 004c1a00 lost its Pad of 62 levels this way and has fewer wrong rows than before.
+- Rotated eax/ecx/edx in several later calls: one getter at the first wrong load can fix all of them (006851c0).
+- A flag that is stored too early: `if (A || B) r = true; else { r = false; if (C) r = true; }` (006851c0).
+- Order of an add: `float& sum = total; sum = amount + sum;` (007bb1e0), or small nested array helpers (007bb910).
+- A clamp that takes its value by const reference keeps the store before the compare.
+- Count wrong rows as well as the score: a draft that is 1 byte longer scores about 55% and can still be the best one (006851c0: 4 wrong rows, keep file in matched/scratch/hard_order).
+- No use, do not repeat: 00713150, 0059b960 and 00896190 (1,200 forms each), 007bb910 (5,000).
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.

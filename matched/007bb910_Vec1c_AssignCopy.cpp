@@ -1,4 +1,4 @@
-// STATUS: 97.7% (640/640B) order of two adds in the array copy loop, and keys.data is loaded one float pair too early
+// STATUS: 98.0% (640/640B) keys.data is loaded one float pair too early in the copy of the transform (2 rows)
 // DOES: [Camera] Copies an array of position and rotation keys into the object, resets its play time and index, and when asked places the object at the first key.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -12,19 +12,24 @@ template<class T> __forceinline void CopyT(T* d, const T* s) { *d = *s; }
 template<class T> struct Array {
     T* data;
     int capacity;
-    T& At(int i) { return data[i]; } T& operator[](int i) { return data[i]; } const T& operator[](int i) const { return data[i]; }
+    T* Ptr() { return data; }
+    const T* Ptr() const { return data; }
+    T& At(int i) { return Ptr()[i]; }
+    static void FreeBlock(void* p) { Mem_FreeOrRelease(p, g_heap); }
+    void Free() { FreeBlock(data); }
+    static T* Alloc(int n) { return new (g_allocDesc) T[n]; }
     __forceinline void Resize(int n) {
         if (n == capacity) return;
         if (n > 0) {
-            T* nd = new (g_allocDesc) T[n];
-            if (data) {
+            T* nd = Alloc(n);
+            if (Ptr()) {
                 int c = n < capacity ? n : capacity;
                 while (c) { --c; nd[c] = data[c]; }
-                delete[] data;
+                Free();
             }
             data = nd;
         } else {
-            delete[] data;
+            Free();
             data = 0;
         }
         capacity = n;
@@ -33,15 +38,15 @@ template<class T> struct Array {
         if (this != &o) {
             int n = o.capacity;
             if (n > 0) {
-                const T* src = o.data;
+                const T* src = o.Ptr();
                 if (n != capacity) {
                     if (data) delete[] data;
                     capacity = n;
                     data = new (g_allocDesc) T[n];
                 }
-                const T* q = src; for (int i = 0; i < capacity; i++) data[i] = q[i];
+                for (int i = 0; i < capacity; i++) CopyT(&data[i], &src[i]);
             } else if (data) {
-                delete[] data;
+                Free();
                 capacity = 0;
                 data = 0;
             }
@@ -51,11 +56,9 @@ template<class T> struct Array {
 };
 
 struct Vec2 { float x, y; __forceinline Vec2& operator=(const Vec2& o) { for (int i = 0; i < 2; i++) (&x)[i] = (&o.x)[i]; return *this; } };
-struct Vec3 : Vec2 { float z; };
+struct Vec3 : Vec2 { float z; __forceinline Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 #define Ang Vec3
-struct Vec2z : Vec2 { float z; __forceinline Vec2z& operator=(const Vec2z& o) { for (int i = 0; i < 3; i++) (&x)[i] = (&o.x)[i]; return *this; } };
-struct Flags { unsigned f0 : 1; unsigned f1 : 1; unsigned f2 : 1; unsigned f3 : 1; __forceinline Flags& operator=(const Flags& o) { f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3; return *this; } };
-struct Elem { Vec3 pos; Ang rot; unsigned f0 : 1; unsigned f1 : 1; unsigned f2 : 1; unsigned f3 : 1; Elem(); __forceinline Elem& operator=(const Elem& o) { pos = o.pos; rot = o.rot; f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3;  return *this; } };
+struct Elem { Vec3 pos; Ang rot; unsigned f0 : 1; unsigned f1 : 1; unsigned f2 : 1; unsigned f3 : 1; Elem(); __forceinline Elem& operator=(const Elem& o) { const Vec3& a = o.pos; const Vec3& b = o.rot; pos = a; rot = b; f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3;  return *this; } };
 
 struct Mat3 {
     float m[9];
@@ -69,8 +72,7 @@ struct __declspec(align(16)) Xform {
     void SetPos(const Vec3& p) { pos.x = p.x; pos.y = p.y; pos.z = p.z; }
     Xform() {}
     Xform(const Xform& o) {
-        for (int i = 0; i < 9; i++) rot.m[i] = o.rot.m[i];
-        pos.x = o.pos.x; pos.y = o.pos.y; pos.z = o.pos.z;
+        for (int i = 0; i < 3; ++i) { rot.m[i*3] = o.rot.m[i*3]; rot.m[i*3+1] = o.rot.m[i*3+1]; rot.m[i*3+2] = o.rot.m[i*3+2]; } pos.x = o.pos.x; pos.y = o.pos.y; pos.z = o.pos.z;
     }
 };
 
@@ -122,9 +124,8 @@ void Obj::AssignCopy(const Array<Elem>& src, float t, bool b)
     done = false;
     apply = b;
     if (b) {
-        Xform x = *GetTransform(handle.ResolveObject());
-        const Elem* e = keys.data; x.pos.x = e->pos.x; x.pos.y = e->pos.y; x.pos.z = e->pos.z;
-        x.rot.SetFromEulerAngles((const Vec3*)&e->rot);
+        const Xform& gt = *GetTransform(handle.ResolveObject()); Xform x = gt;
+        const Elem* e = &keys.At(0); x.pos.x = e->pos.x; x.pos.y = e->pos.y; x.pos.z = e->pos.z;x.rot.SetFromEulerAngles(&e->rot);
         SetTransform(&x, 0);
     }
 }

@@ -1,9 +1,8 @@
-// STATUS: 98.4% no filler. Left: id/src in each other's registers (ebx/ebp, whole function) and the operand order of the amount+total addsd
+// STATUS: 98.6% no filler; every multiply and add is right. Left: id and src are in each other's registers (ebx/ebp) in the whole function
 // DOES: [Combat] Changes a character's running amount and keeps a history of who caused it. A positive amount is added to the history (merged with the last entry from the same source); a negative one uses up the oldest entries and credits their owners.
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
-__forceinline float Pad(float a) { float q = a; return q; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(HandleEntry* p, unsigned h)
@@ -40,6 +39,7 @@ struct SecureFloat {
 struct Pair {
     __int64 key;
     Pair() : key(0x8000000000000000) {}
+    const __int64& Key() const { return key; }
     bool Valid() const { return key != 0x8000000000000000; }
 };
 struct IdHead {
@@ -159,14 +159,14 @@ void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
         total = ReadFloat29c() - ReadFloat284();
     }
     if (amount == 0.0f) return;
-    total = amount + total;
+    float& sum = total; sum = amount + sum;
     Game* game = g_game;
     char flag = game->Check(this);
     if (amount > 0.0f) {
         last.Assign(id);
-        stamp = g_clock->now;
+        { Clock* clock = g_clock; stamp = clock->now; }
         Identifier other;
-        if (id.Valid()) {
+        if (id.Key() != 0x8000000000000000) {
             Tracker* tracker = g_pool->Find(id);
             if (tracker) {
                 Team* t = tracker->team.Get();
@@ -183,8 +183,7 @@ void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
         else lastIndex = -1;
         if (history.count) {
             Value& prev = history.back();
-            if (prev.first.Same(id) && (src ? prev.hasSource : !prev.hasSource) &&
-                other.Same(prev.second) && prev.kind == kind) {
+            const Identifier& pid = prev.first; if (pid.Same(id) && (src ? prev.hasSource : !prev.hasSource) && other.Same(prev.second) && prev.kind == kind) {
                 prev.amount += amount;
             } else {
                 history.push_back(Value(id, amount, src, flag, other, kind));

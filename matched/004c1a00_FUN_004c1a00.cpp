@@ -1,8 +1,7 @@
-// STATUS: 98.6% improved from 98.5%: the dead Pad block retuned from 33 to 62 deep (symbol count; 30 also works, position does not matter) fixes the squared-length load order in one Normalize; left: register rotation in three Normalize scale blocks (mulsd dest inv vs component), first two terms swapped in r.y/r.z of one quat product, r prefetch/identity load scheduling in the prologue, three [ecx+edx] base/index orders (a pin of r.z in operator* fixes those: draft matched/scratch/hard_1574_pin62.cpp, 98.61%, not installed: filler)
+// STATUS: 98.6% 45 rows left (51 before) and the 62-deep Pad block is gone: natural inline levels (Near, Length, operator*=, Normal, operator[] in the product) took its place. Left: prefetch/identity order in the prologue, first two terms swapped in r.y/r.z of one product, mulsd roles in two Normalize blocks
 // DOES: [Animation] Adds a pose on top of another one with a weight: rotations are scaled and multiplied on, positions and scales are added, float channels keep the larger value, and events are appended.
 // NAME: Pose_AddWeighted (guess)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
-__forceinline float Pad(float a) { float q = a; return q; }
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
@@ -13,6 +12,7 @@ inline float AbsF(float f) {
     return *(float*)&bits;
 }
 
+inline bool Near(float a, float b, float e) { return AbsF(a - b) <= e; }
 inline float MaxWeight(float a, float b) {
     float delta = a - b;
     return delta >= g_zero ? a : b;
@@ -32,6 +32,7 @@ struct __declspec(align(16)) Vec4 {
     void Blend(const Vec4& v, float t) {
         Vec4 old(*this);
         Vec4 in(v);
+        // FILLER: J_ (from the older version) gives the [edx+ecx] order of the last channel; no natural form found yet
         *J_(this) = Vec4(in.x * t + old.x,
                      in.y * t + old.y,
                      in.z * t + old.z,
@@ -43,7 +44,7 @@ struct __declspec(align(16)) Quat {
     float x, y, z, w;
     Quat() {}
     Quat(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Quat(const Quat& q) : x(q.x), y(q.y), z(q.z), w(q.w) {}
+    Quat(const Quat& q) { *this = q; }
     Quat& operator=(const Quat& q) {
         x = q.x; y = q.y; z = q.z; w = q.w;
         return *this;
@@ -52,39 +53,31 @@ struct __declspec(align(16)) Quat {
         static Quat identity(0.0f, 0.0f, 0.0f, 1.0f);
         return identity;
     }
+    const float& operator[](int i) const { return (&x)[i]; }
+    void Assign(const Quat& q) { *this = q; }
+    float Length() const { return sqrtf(x*x + y*y + z*z + w*w); }
+    Quat& operator*=(float f) { x *= f; y *= f; z *= f; w *= f; return *this; }
     __forceinline Quat operator*(const Quat& q) const {
-        Quat p; p = q;
+        Quat p = q;
         Quat r;
-        r.x = w * p.x + x * p.w + y * p.z - z * p.y;
-        r.y = w * p.y + y * p.w + z * p.x - x * p.z;
-        r.z = w * p.z + z * p.w + x * p.y - y * p.x;
-        r.w = w * p.w - x * p.x - y * p.y - z * p.z;
+        r.x = (*this)[3] * p.x + (*this)[0] * p.w + (*this)[1] * p.z - (*this)[2] * p.y;
+        r.y = (*this)[3] * p.y + (*this)[1] * p.w + (*this)[2] * p.x - (*this)[0] * p.z;
+        r.z = (*this)[3] * p.z + (*this)[2] * p.w + (*this)[0] * p.y - (*this)[1] * p.x;
+        r.w = (*this)[3] * p.w - (*this)[0] * p.x - (*this)[1] * p.y - (*this)[2] * p.z;
         return r;
     }
     __forceinline void Normalize() {
-        float length = sqrtf(x*x + y*y + z*z + w*w);
+        float length = Length();
         float zero = g_zero;
         float one = g_one;
-        if (AbsF(length - zero) <= g_eps) {
+        if (Near(length, zero, g_eps)) {
             w = one; x = zero; z = zero; y = zero;
         } else {
             float inv = one / length;
-            x *= inv; y *= inv; z *= inv; w *= inv;
+            *this *= inv;
         }
     }
-    static __forceinline Quat Normalized(const Quat& in) {
-        Quat a = in;
-        float length = sqrtf(a.x*a.x + a.y*a.y + a.z*a.z + a.w*a.w);
-        float zero = g_zero;
-        float one = g_one;
-        if (AbsF(length - zero) <= g_eps) {
-            a.w = one; a.x = zero; a.z = zero; a.y = zero;
-        } else {
-            float inv = one / length;
-            a.x *= inv; a.y *= inv; a.z *= inv; a.w *= inv;
-        }
-        return a;
-    }
+    __forceinline Quat& Normal() { Normalize(); return *this; }
 };
 
 // 004c0220 interpolates four quaternion pairs with the same weight.
@@ -105,20 +98,20 @@ struct Pose {
     unsigned pad2, rot, pos, scale, floats, events;
 };
 
-template<typename T>
-__forceinline T* PrefetchChannel(T* channel) {
-    _mm_prefetch((const char*)channel, _MM_HINT_T0);
-    return J_(channel);
-}
-
 inline void Prefetch(const void *p) {
     _mm_prefetch((const char*)p, _MM_HINT_T0);
 }
 
+template<typename T>
+__forceinline T* PrefetchChannel(T* channel) {
+    Prefetch(channel);
+    return channel;
+}
+
+
 // FUNCTION: 004c1a00
 void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4 weight(t);
-    { float pq = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(t)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))); } // FILLER: dead symbol-count knob (62 deep): squared-length load order in one Normalize
     const Quat& idRef = Quat::Identity();
     const char* rbase = src->base;
     const Quat* r = PrefetchChannel((const Quat*)(rbase + src->rot));
@@ -144,29 +137,29 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
         Quat b0(r[i]), b1(r[i+1]), b2(r[i+2]), b3(r[i+3]);
         Quat c0, c1, c2, c3;
         Mat4_LoadFourVec4(identity, b0, c0, identity, b1, c1, identity, b2, c2, identity, b3, c3, weight.x);
-        b0 = c0; b1 = c1; b2 = c2; b3 = c3;
+        b0.Assign(c0); b1.Assign(c1); b2.Assign(c2); b3.Assign(c3);
         Quat d0 = b0 * a0;
         Quat d1 = b1 * a1;
         Quat d2 = b2 * a2;
         Quat d3 = b3 * a3;
-        d0.Normalize(); dr[i] = d0;
-        d1.Normalize(); dr[i+1] = d1;
-        d2.Normalize(); dr[i+2] = d2;
-        d3.Normalize(); dr[i+3] = d3;
+        dr[i] = d0.Normal();
+        dr[i+1] = d1.Normal();
+        dr[i+2] = d2.Normal();
+        dr[i+3] = d3.Normal();
 
         Quat a4(dr[i+4]), a5(dr[i+5]), a6(dr[i+6]), a7(dr[i+7]);
         Quat b4(r[i+4]), b5(r[i+5]), b6(r[i+6]), b7(r[i+7]);
         Quat c4, c5, c6, c7;
         Mat4_LoadFourVec4(identity, b4, c4, identity, b5, c5, identity, b6, c6, identity, b7, c7, weight.x);
-        b4 = c4; b5 = c5; b6 = c6; b7 = c7;
+        b4.Assign(c4); b5.Assign(c5); b6.Assign(c6); b7.Assign(c7);
         Quat d4 = b4 * a4;
         Quat d5 = b5 * a5;
         Quat d6 = b6 * a6;
         Quat d7 = b7 * a7;
-        d4.Normalize(); dr[i+4] = d4;
-        d5.Normalize(); dr[i+5] = d5;
-        d6.Normalize(); dr[i+6] = d6;
-        d7.Normalize(); dr[i+7] = d7;
+        dr[i+4] = d4.Normal();
+        dr[i+5] = d5.Normal();
+        dr[i+6] = d6.Normal();
+        dr[i+7] = d7.Normal();
     }
 
     for (int i = 0; i < src->nPos; i += 8) {
