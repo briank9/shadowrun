@@ -4467,6 +4467,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Changing the accessors of one matrix product shifts the operand order of the others: score all products together.
 - No use, do not repeat: 0096c5f0 (about 2,400 forms), 0095a9f0 (1,300 forms for [ebx+edi] against [edi+ebx]), 00607850 (2,000 forms, only stack slots left).
 
+## LESSONS: LARGE GAME FUNCTIONS, FOURTH GROUP (Dec 24)
+- Best lever for flipped operands: named, used references to single components inside the inline dot, matrix or transform helpers. The order in which they are declared matters (007b59c0 to 100%, 006cb9b0 and 006cdf00 moved). After that vary the access form of single terms: `r(3,2)`, `r.m[3][0]` or a `const float&` accessor (006cb9b0 from 99.67 to 99.83%).
+- Search getters against direct member compares together, not one by one: they move the registers of the whole function (0066df20).
+- A clamp can use a used local copy: `const UInt wait = timeout; if (wait > 2000) timeout = 2000;`. An `else if` can be two separate `if (!pending)` tests (0066df20).
+- First find a form where everything else is right, then vary only that one spot.
+- Row diffs hide wrong jump targets: compare the raw bytes (check.py) before you call something done.
+- Nested small inline steps move the numbers of address temporaries: 006f26e0 went from 99.9 to 100% when Release used Valid and Free, and Set called AddRef, which calls Retain.
+
 ## HOW CL ORDERS THE OPERANDS OF + AND * (read this before any operand order search)
 Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87 code (SP1 and RTM) and, as far as compared, for SSE2.
 - cl sorts the operands of every `+` and `*` itself, the larger key first. The order in the source counts only when two keys are equal.

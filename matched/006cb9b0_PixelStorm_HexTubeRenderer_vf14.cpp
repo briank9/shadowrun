@@ -1,4 +1,4 @@
-// STATUS: 98.9% same size; only Mat44::Build (term order and registers of matrix row 3) and one load of the fourth point differ. No pins, no filler.
+// STATUS: 99.8% same size; left: one pair of conversions in swapped registers in matrix row 0 and the place of one load of the fourth point. No filler.
 // DOES: [Particles] Writes one ring of a 6-sided tube trail (36 vertices): transforms the six corner points by the scaled particle matrix, fills color and UV, and joins the ring to the previous one.
 // NAME: HexTubeRenderer::WriteRing
 struct Vec3 {
@@ -57,6 +57,7 @@ __forceinline float Dot(const Vec4& a, const Vec4& p) { return a.x*p[0] + a.y*p[
 struct Mat43 {
     float m[4][3];
     __forceinline float operator()(int i, int j) const { return m[i][j]; }
+    __forceinline const float& At(int i, int j) const { return m[i][j]; }
 };
 struct __declspec(align(16)) Mat44 {
     float m[4][4];
@@ -64,20 +65,19 @@ struct __declspec(align(16)) Mat44 {
     __forceinline const float& at(int i, int j) const { return m[i][j]; }
 
     __forceinline void Build(const float& scale, const Mat43& r) {
-        float zero = g_zero;
-        float one = g_one;
+        float zero = g_zero; float one = g_one; const float& r32 = r(3, 2);
         m[0][0] = r(0, 0) * scale + r(1, 0) * zero + r(2, 0) * zero + r(3, 0) * zero;
         at(1, 0) = r(0, 0) * zero + r(1, 0) * scale + r(2, 0) * zero + r(3, 0) * zero;
         at(2, 0) = r(0, 0) * zero + r(1, 0) * zero + r(2, 0) * scale + r(3, 0) * zero;
-        m[3][0] = r(0, 0) * zero + r(1, 0) * zero + r(2, 0) * zero + r(3, 0) * one;
+        m[3][0] = r(0, 0) * zero + r(1, 0) * zero + r(2, 0) * zero + r.m[3][0] * one;
         m[0][1] = r(0, 1) * scale + r(1, 1) * zero + r(2, 1) * zero + r(3, 1) * zero;
         at(1, 1) = r(0, 1) * zero + r(1, 1) * scale + r(2, 1) * zero + r(3, 1) * zero;
         at(2, 1) = r(0, 1) * zero + r(1, 1) * zero + r(2, 1) * scale + r(3, 1) * zero;
-        m[3][1] = r(0, 1) * zero + r(1, 1) * zero + r(2, 1) * zero + r(3, 1) * one;
-        m[0][2] = r(0, 2) * scale + r(1, 2) * zero + r(2, 2) * zero + r(3, 2) * zero;
-        at(1, 2) = r(0, 2) * zero + r(1, 2) * scale + r(2, 2) * zero + r(3, 2) * zero;
-        at(2, 2) = r(0, 2) * zero + r(1, 2) * zero + r(2, 2) * scale + r(3, 2) * zero;
-        m[3][2] = r(0, 2) * zero + r(1, 2) * zero + r(2, 2) * zero + r(3, 2) * one;
+        m[3][1] = r(0, 1) * zero + r(1, 1) * zero + r(2, 1) * zero + r.At(3, 1) * one;
+        m[0][2] = r(0, 2) * scale + r(1, 2) * zero + r(2, 2) * zero + r32 * zero;
+        at(1, 2) = r(0, 2) * zero + r(1, 2) * scale + r(2, 2) * zero + r32 * zero;
+        at(2, 2) = r(0, 2) * zero + r(1, 2) * zero + r(2, 2) * scale + r32 * zero;
+        m[3][2] = r(0, 2) * zero + r(1, 2) * zero + r(2, 2) * zero + r32 * one;
         m[0][3] = zero;
         m[1][3] = zero;
         m[2][3] = zero;
@@ -86,10 +86,11 @@ struct __declspec(align(16)) Mat44 {
 
     __forceinline const float* operator[](int i) const { return m[i]; }
     __forceinline void MulTo(Vec4& q, const Vec4& p) const {
-        q.x = (*this)[0][0] * p[0] + (*this)[1][0] * p[1] + (*this)[2][0] * p[2] + (*this)[3][0] * p[3];
+        const float& m00 = (*this)[0][0]; const float& m20 = (*this)[2][0]; const float& m33 = (*this)[3][3]; 
+        q.x = m00 * p[0] + (*this)[1][0] * p[1] + m20 * p[2] + (*this)[3][0] * p[3];
         q.y = (*this)[0][1] * p[0] + (*this)[1][1] * p[1] + (*this)[2][1] * p[2] + (*this)[3][1] * p[3];
         q.z = (*this)[0][2] * p[0] + (*this)[1][2] * p[1] + (*this)[2][2] * p[2] + (*this)[3][2] * p[3];
-        q.w = (*this)[0][3] * p[0] + (*this)[1][3] * p[1] + (*this)[2][3] * p[2] + (*this)[3][3] * p[3];
+        q.w = (*this)[0][3] * p[0] + (*this)[1][3] * p[1] + (*this)[2][3] * p[2] + m33 * p[3];
     }
 };
 
