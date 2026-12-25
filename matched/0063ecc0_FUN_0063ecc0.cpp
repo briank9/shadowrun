@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 008dbf40)
+// DOES: [Network] Gives out a copy of the network identifier at offset 8 of the object: the 64-bit number, the 64-byte text and the vtable.
 // Netlib::UserIdentifier::ctor_dtor (0042a070): return the identifier at +8 by value (hidden pointer): the
 // implicit copy ctor copies the non-polymorphic first-declared base (int64 at +0x48), the polymorphic base data
 // (+4, 64 bytes), then stores the vptr.

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Builds a network change of kind 3 for the machine at offset 0x98 from the argument and hands it to the connection at offset 0xbac.
 struct DyconetAuth {
     void AuthorizeTransaction(unsigned int r);
 };

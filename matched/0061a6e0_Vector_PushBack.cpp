@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds a 4-byte value to the end of a Havok array and enlarges the array first when it is full.
 // Vector_PushBack: hkArray<T>::pushBack (sizeof(T) == 4): grow through hkArrayUtil::_reserveMore when full.
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 typedef int Ty;

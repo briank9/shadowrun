@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Clears the byte at offset 0x10 of the object with a helper function and returns the object.
 struct Flag { void ClearByte(); };
 
 struct Wrap {

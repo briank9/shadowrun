@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 004f88b0)
+// DOES: [Math] Returns the dot product of two vectors of three floats.
 // FUNCTION: 00614d30
 struct Vec3 {
   float x;

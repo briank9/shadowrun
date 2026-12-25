@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00798b40)
+// DOES: [Core] Stores a reference to an object at offset 0x10: the number at offset 4 of the given object, or zero when there is none.
 struct RefSrc {
     int pad_0;
     int v4;

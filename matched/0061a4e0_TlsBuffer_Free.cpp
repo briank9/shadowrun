@@ -1,5 +1,6 @@
 // FUNCTION: 0x0061a4e0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys a Havok array of 4-byte entries: gives its memory back to the memory object of the thread, unless the array does not own it.
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };

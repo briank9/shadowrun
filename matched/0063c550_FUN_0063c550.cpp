@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0066a670)
+// DOES: [Core] Passes the call on to the part at offset 0x48 of the object.
 // Thunk: adjusts this by 0x48 and tail-jumps to 006699a0 (named Ring_FindFreeSlot here).
 struct Ring {
   void FindFreeSlot();

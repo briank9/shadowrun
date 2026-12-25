@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Builds the path points at offset 0xe0 from the packed cells at offset 0xd0, unless the byte at offset 0x1a8 is set.
 // gaia::AIMap_FlyPath::vf03: if byte +0x1a8 is zero, calls ComputeFromList on the sub-object at +0xe0 with &this->+0xd0.
 struct Bounds {
   void ComputeFromList(void* p);   // thiscall, one stack arg, callee pops

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a number of 8-byte entries, one after another, with copies of one value.
 // FUNCTION: 00684240
 void Pair_CopyArray(int* dst, unsigned count, int* src)
 {

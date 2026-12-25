@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a 32-bit number from a network message into a 64-bit value.
 // Buf_InitZero32: zeroes the first two dwords of the buffer, then BitReader_ReadBits64(buf, 32).
 void __stdcall BitReader_ReadBits64(unsigned int* buf, int nbits);
 

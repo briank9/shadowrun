@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads a block of bits of a network message: first its length as a 7-bit number, then the bits.
 struct Bits {
     void WriteCode7(unsigned* p);
     void WriteBits(unsigned* p, unsigned n);

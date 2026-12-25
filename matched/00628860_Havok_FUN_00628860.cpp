@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Shared] Sets the 16-bit value at offset 6 of the object to 1, sets the vtable of the object and returns the object.
 extern char g_ref_0_0;
 struct S {
     void* f_0;

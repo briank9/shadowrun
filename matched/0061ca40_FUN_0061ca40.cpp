@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: C07)
+// DOES: [Physics] Makes sure that a Havok array of single bytes has room for a given number of entries; it at least doubles when it must grow.
 // hkArray<T>::reserve(n) for a 0x1-byte T: grow to max(n, 2 * capacity) through hkArrayUtil::_reserve.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };
 struct Elem { char v[1]; };               // sizeof 0x1

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the float at offset 0 of the object behind the pointer at offset 0xe0 of the given record to zero.
 struct PixelStorm_Beam_Ptrs {
     char pad_0[0xe0];
     float* target_e0;

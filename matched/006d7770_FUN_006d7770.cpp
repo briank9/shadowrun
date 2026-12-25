@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E20)
+// DOES: [Effects] Constructor of an effect class: runs the base constructor, sets the vtable and clears the value that follows the data of the base class.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 1 immediate member store(s).
 struct Base {
     Base(int x);

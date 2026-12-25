@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Passes the call on to one 4-byte entry of the array that starts at the object, chosen by the second argument.
 struct CmpTarget {
   __declspec(noinline) void Unk_CompareUintPair(int a, int b, int c);
 };

@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [Network] Writes or reads a given number of single bytes of a network message, one after another.
 struct BitWriter {
   void WriteByte(int v);
   void InvokeNTimes(int start, int count);

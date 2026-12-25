@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a reference to an object at offset 0: the number at offset 4 of the given object, or zero when there is none; also counts the users of the object up (thread safe).
 // w_InterlockedIncrement: copies a dword from the source record (+4) into *this, then InterlockedIncrement on its +0xc field.
 // Null source: *this = 0. Returns this.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);

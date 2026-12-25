@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the network connection that belongs to the session identifier at offset 0x68 and gives this message to a function of it; does nothing when there is none.
 namespace Netlib {
 struct DyconetJoinRequestMessage;
 struct DyconetConnectionIndex {

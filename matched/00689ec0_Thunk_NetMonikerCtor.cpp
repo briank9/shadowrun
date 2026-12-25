@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of entries into empty memory: a helper that only passes the range on to the copy function for this kind of entry.
 // Wrap_Forward3Args: VS2005 vector::_Ucopy -> stdext::unchecked_uninitialized_copy(first, last, dest, alval):
 // calls _Uninit_copy(first, last, dest, al, _Ptr_cat(first, dest), _Range_checked_iterator_tag()).
 struct Elem;

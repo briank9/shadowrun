@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Returns whether the 32-bit value at offset 0x10 of the object is zero.
 // Thiscall: returns true when the dword count at +0x10 is zero (xor eax,eax; cmp; sete al).
 // FUNCTION: 00682cf0
 struct Query {

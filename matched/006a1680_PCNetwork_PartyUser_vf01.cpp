@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a user identifier from the data of the object, at offsets 0xc, 0x58, 0xa8, 0xf0, 0xf4, 0x134 and 0x138.
 void __cdecl Netlib_CreateUserIdentifier(void*, void*, void*, void*, void*, void*, int);
 
 namespace Netlib {

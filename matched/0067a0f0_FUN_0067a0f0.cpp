@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0067a340)
+// DOES: [Network] Writes or reads three 32-bit values of a network message, one after another.
 struct Obj {
     void BitWriter_Flush32(int a);
     void FUN_0067a0f0(int p);

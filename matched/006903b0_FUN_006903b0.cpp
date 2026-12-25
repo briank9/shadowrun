@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: I20)
+// DOES: [Network] Constructor of an object with two network identifiers: stores the given value, sets both identifiers to not set and sets the vtable.
 // derived ctor over a __declspec(novtable) middle class: {0, 0x80000000} pair members with inline ctors, an
 // embedded polymorphic member at +0x18 whose byte is set in its own novtable base, then the vptr store.
 struct R { int a; int b; R() : a(0), b(0x80000000) {} };

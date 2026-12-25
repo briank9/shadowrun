@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: G08)
+// DOES: [Containers] Creates an empty list or tree whose start entry lies inside the object: the links lead to it and the count is zero.
 // ctor: p = &s (through a local pointer, so the s stores go through ecx); n = 0; s.f4 = 0; s.owner = this; f18 = 0.
 struct X;
 struct Sub { int f0; int f4; X* owner; };

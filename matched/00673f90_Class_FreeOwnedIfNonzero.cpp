@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Lets go of a shared Windows COM text and clears the pointer to it.
 struct Shared {
   void Release();
 };

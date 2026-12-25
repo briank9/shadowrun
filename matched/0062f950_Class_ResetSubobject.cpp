@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads the 5-bit number of a network identifier (offset 0x44).
 void __stdcall Bitstream_WriteBits(void* p, int bits);
 
 struct Class {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an object of its class: gets 544 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory.
 extern void* __cdecl Alloc_46dc70(unsigned int size, void* tag);
 struct Comp {
     void* vt;

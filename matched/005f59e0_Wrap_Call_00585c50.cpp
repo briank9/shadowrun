@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a text with two-byte characters to a stream and returns the stream.
 // Wrap_ArchiveWriteWString: WriteWString(arg1, arg2) (cdecl), returns arg1.
 void __cdecl WriteWString(void* ar, const wchar_t* s);
 

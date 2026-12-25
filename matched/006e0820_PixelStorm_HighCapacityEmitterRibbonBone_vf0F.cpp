@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the floats at offsets 0, 4 and 8 of the given record to 1.
 namespace PixelStorm {
 struct HighCapacityEmitterRibbonBone {
     void vf0F(float* out, int unused);

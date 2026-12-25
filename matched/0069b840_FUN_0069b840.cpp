@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0063ea70)
+// DOES: [Network] Copies a network identifier with a 32-bit number (offset 0x44): the number, the 64-byte text and the vtable.
 #include <string.h>
 #pragma intrinsic(memcpy)
 extern int g_vtA;

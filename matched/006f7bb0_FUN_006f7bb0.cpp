@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00439c90)
+// DOES: [Containers] Moves a range of 4-byte entries to a place that ends at the given address, with memmove_s, and returns the start of the copy.
 // FUN_006f7bb0: VS2005 _Copy_backward_opt for scalar pointers: result = dest - (last-first);
 // memmove_s the range there when it is not empty.
 #include <stddef.h>

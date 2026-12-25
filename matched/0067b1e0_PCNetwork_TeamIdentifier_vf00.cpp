@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a connection number as text into the buffer of the object; a number that is not set gets its own text.
 // FUNCTION: 0067b1e0
 extern "C" const char g_fmt_noval[];
 extern "C" const char g_fmt_val[];

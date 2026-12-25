@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Passes its argument and the value 1 to a function of the object, which returns the result.
 void __stdcall KeyPairs_Register(int a, int b);
 
 namespace sr {

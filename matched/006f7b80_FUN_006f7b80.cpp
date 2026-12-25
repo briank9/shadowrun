@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: E28)
+// DOES: [Containers] Copies a range of 4-byte entries backwards, last to first, to a place that ends at the given address, and returns the start of the copy.
 // copy_backward of 4-byte elements (returns the new dest).
 
 // FUNCTION: 006f7b80

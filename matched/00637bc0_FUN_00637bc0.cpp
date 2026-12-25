@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: I57)
+// DOES: [Network] Creates an empty network identifier with two given values, which are stored at offsets 0x58 and 0x5c.
 // derived ctor `D(int x, int y) : d0(y), d1(x)` over a __declspec(novtable) middle class whose ctor body sets the
 // members stored before the vptr (asm order; the non-zero immediate in the ref form keeps the xor on top).
 struct __declspec(novtable) M {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Passes this message to a function of the global game session object.
 // PCNetwork::GameJoinResponseMessage::ProcessStateUpdate: hand the message to the global state manager.
 struct Msg;
 struct StateMgr { void Process(Msg* m); };

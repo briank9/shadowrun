@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads four 32-bit values of a network message, one after another.
 struct FlushHost {
     void BitWriter_Flush32(int);
     void Thunk_ForwardFourFields(int p);

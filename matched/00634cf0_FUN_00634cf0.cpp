@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F31)
+// DOES: [Shared] Stores the given values at offsets 4 and 8 of the object and returns the object.
 // two-int ctor, ctor-body stores in asm order (+0x4 = y, +0x8 = x).
 struct S {
     char pad_0[0x4];

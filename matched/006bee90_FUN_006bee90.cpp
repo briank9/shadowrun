@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Core] Constructor: runs the base constructor, sets the vtable, clears the values at offsets 0xc and 0x10 and returns the object.
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 2 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

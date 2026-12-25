@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the byte at offset 9 of the object to 1.
 namespace sr {
 struct srOutboundMessageNotifier {
   char pad_4[0x4];

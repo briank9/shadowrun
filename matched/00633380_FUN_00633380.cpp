@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F26)
+// DOES: [Text] Writes a formatted text into a buffer of a given size with _vsnprintf_s.
 // cdecl forwarder to the CRT import _vsnprintf_s, arguments reordered / constants added.
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf_s(char*, unsigned int, unsigned int, const char*, char*);
 

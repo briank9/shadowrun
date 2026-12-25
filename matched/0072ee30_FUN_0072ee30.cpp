@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 004050d0)
+// DOES: [Memory] Destroys all 8-byte entries of the array whose pointer is at offset 0 of the object and frees its memory; the number of entries stands in front of the array.
 // FUN_0072ee30: if the member array pointer is set, runs the vector destructor iterator over it
 // (element count read from the cookie at p-4), then frees the block at p-4 with the game heap.
 // FLAGS: /O2 /Gy

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 008034f0)
+// DOES: [Core] Calls a function of the object.
 namespace sr {
 struct Anim {
   void Anim_UpdateRandomizedValue();

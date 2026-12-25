@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0088f140)
+// DOES: [Containers] Returns the position of a 4-byte value in an array, or -1 when it is not in it (count at offset 0, pointer at offset 8).
 // FUNCTION: 006fc090
 struct IntVec {
   int count;

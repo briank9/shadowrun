@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Passes two arguments on to a function of the part at offset 0x450 of the object.
 struct CamSub {
     void __thiscall Call(int a, float b);
 };

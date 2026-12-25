@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates a running particle component from its settings and sets it up with the data record.
 struct ProjComponent {
     void Obj_InitFromRecord(void* owner, int rec);
 };

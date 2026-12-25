@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template cmpjmp)
+// DOES: [Network] Writes or reads a value of a network message: with mode 2 (offset 4) it calls the reading function, otherwise the writing one.
 struct S {
     char pad_0[0x4];
     int f_4;

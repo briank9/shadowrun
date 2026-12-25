@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads 8 single bytes of a network message, one after another.
 struct BitWriter {
     void WriteByte(int v);
     void Init8Entries(int v);

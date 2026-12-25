@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00a4c5b0)
+// DOES: [Shared] Stores the given value at offset 8 of the object.
 struct Obj {
     char pad_0[8];
     int field_8;

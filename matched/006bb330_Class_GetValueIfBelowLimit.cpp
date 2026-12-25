@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the object behind an entry of the array of object references at offset 0x110, or null when the number is too large (count at offset 0x108).
 struct ValSlot {
     int v;
     int Get();

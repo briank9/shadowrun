@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 004cd8f0)
+// DOES: [Shared] Sets the byte at offset 4 of the object to 1.
 namespace Adept {
 struct Network {
   char field_4;

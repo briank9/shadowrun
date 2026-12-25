@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes the entry of a sorted tree at which an iterator stands and moves the iterator to the next one.
 struct Pool {
   unsigned* Lookup(unsigned* out, unsigned v);
 };

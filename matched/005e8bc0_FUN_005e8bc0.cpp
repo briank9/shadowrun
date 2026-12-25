@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00acb010)
+// DOES: [Shared] Returns the address of the part at offset 0x44 of the object.
 // IO::Resource::vf01
 struct S_004899b0 { char* vf01(); };
 // FUNCTION: 005e8bc0

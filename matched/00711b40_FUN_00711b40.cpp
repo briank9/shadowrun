@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 004449a0)
+// DOES: [Menus] Prepares a menu message record with a fixed number and writes the second argument to the address in the first.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two network identifiers with a 64-bit number (offset 0x48) are different.
 // ported from sister 004eaf00: the sister equality test inlined as a helper, caller negates it (if (!Eq(p)) return 1;)
 // Pos_IsDifferent
 struct Pos {

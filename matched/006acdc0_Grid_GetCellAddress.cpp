@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Returns the sum of the 32-bit value at offset 0xe0 of the object and the sum of the 16-bit value at offset 0x144 of the object times the given value and the byte at offset 0xfc of the object times 4.
 struct Grid {
     char pad_0[0xe0];
     int* base;

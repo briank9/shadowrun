@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads 32 values of 16 bits of a network message, one after another.
 struct Bitstream
 {
     void Write16Bits(int v);

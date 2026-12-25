@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Returns the float at offset 0x24 of the object.
 struct Accessor {
   char pad_0[0x24];
   float field_24;

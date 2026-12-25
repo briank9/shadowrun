@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Reads or writes three 4-byte values, one after another, with a stream.
 struct Elem1C {
     int d;
     void Call1C(int a);

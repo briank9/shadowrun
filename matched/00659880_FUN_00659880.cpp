@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00645ff0)
+// DOES: [Network] Goes to the next connection number (0 to 31, then from the start again) and gives out a copy of the identifier.
 #pragma intrinsic(memcpy)
 #include <string.h>
 

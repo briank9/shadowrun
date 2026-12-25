@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Shared] Stores the given value at offset 0xc of the object.
 struct S {
     char pad_0[0xc];
     float f_c;

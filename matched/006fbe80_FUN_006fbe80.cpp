@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template retargadd)
+// DOES: [Shared] Returns the argument plus 0x24.
 // FUNCTION: 006fbe80
 char* FUN_006fbe80(char* a0)
 {

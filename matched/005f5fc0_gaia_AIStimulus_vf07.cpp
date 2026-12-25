@@ -1,4 +1,5 @@
 // STATUS: MATCH (autostub)
+// DOES: [Shared] Always returns zero.
 // gaia::AIStimulus::vf07
 struct S_005f5fc0 { int vf07(); };
 // FUNCTION: 005f5fc0

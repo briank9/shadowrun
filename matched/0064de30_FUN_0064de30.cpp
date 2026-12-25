@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: G23)
+// DOES: [Network] Finds the network connection that belongs to the session identifier at offset 0x68 and passes an argument to a function of it; does nothing when there is none.
 // lookup + forward: if (Y* p = g_mgr->Find(&key)) p->G(a); (tail jmp, the stack arg passes through).
 struct Y { void G(int a); };
 struct Mgr { Y* Find(void* key); };

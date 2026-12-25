@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Stores a value under a key of a sorted tree while holding the critical section of the tree.
 // SyncStore_SetDword: under the critical section at +0xc, look up key in this map (thiscall member), store *src into the slot.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);   // [0x198b27c]
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);   // [0x198b278]

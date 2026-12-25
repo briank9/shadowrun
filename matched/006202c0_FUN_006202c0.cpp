@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00620570)
+// DOES: [Physics] Destroys a Havok array of single bytes: gives its memory back to the memory object of the thread, unless the array does not own it.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex_00620570;
 struct Pool_00620570 {

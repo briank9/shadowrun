@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Runs a clean-up function with the argument and then, if one is stored, the function behind a global encoded pointer.
 void List_ForEachFilteredRemove(void* p);
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* p);
 extern void* g_encodedHook;

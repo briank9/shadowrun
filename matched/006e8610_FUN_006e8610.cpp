@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Constructor of the settings for one way particles move: runs the base constructor, sets the vtable, clears offset 0x60 and sets the byte at offset 0x59.
 // FLAGS: /O2 /Gy
 struct Base { void Init(int a); };
 extern char g_vtA;

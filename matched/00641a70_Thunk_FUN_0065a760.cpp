@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Passes one argument to a function of the client list of the connection behind the pointer at offset 0xe28.
 struct Wrap_Target {
     void ListContainsByFind();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Constructor: runs the base constructor, sets the vtable, clears the value at offset 0x40 and returns the object.
 struct PSBase {
     PSBase(int);
     virtual ~PSBase() {}

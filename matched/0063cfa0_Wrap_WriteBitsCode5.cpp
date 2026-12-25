@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the 5-bit number of a network identifier (offset 0x44) into a message; for null a null address is passed on.
 // FUNCTION: 0063cfa0
 void Wrap_WriteBitsCode5_0062eb40(int v);
 

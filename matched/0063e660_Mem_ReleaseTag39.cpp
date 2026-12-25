@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives memory back to the memory object of the network library (memory category 0x39).
 // Mem_ReleaseTag39: calls virtual slot 4 (+0x10) of the global object with (param, MemTag(0x39)).
 struct MemTag {
   int v;

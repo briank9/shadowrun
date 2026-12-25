@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Gives this change of the shared data to the network object it is meant for, after a dynamic cast to its real class.
 // PCNetwork::GameUserTransaction::vf03: dynamic_cast the object at arg+0x30 to the user type and hand it this.
 struct Txn;
 struct Base { virtual ~Base(); };

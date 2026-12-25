@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores a reference to an object at offset 0x170: the number at offset 4 of the given object, or zero when there is none.
 struct Ref {
     int a0;
     int a4;

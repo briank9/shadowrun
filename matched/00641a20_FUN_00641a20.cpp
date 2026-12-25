@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0063d930)
+// DOES: [Network] Searches the client list of the connection behind the pointer at offset 0xe28 for a machine with a given address.
 struct Wrap_Target {
     void ListContainsByFind();
 };

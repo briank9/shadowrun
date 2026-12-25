@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the number of 36-byte entries of an array, or 0 when it has no memory (start pointer at offset 4, end pointer at offset 8).
 // FUNCTION: 005d9c30
 struct Ent36 { int a[9]; };
 struct Vec {

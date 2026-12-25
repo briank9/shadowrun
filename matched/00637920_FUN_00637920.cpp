@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Creates an empty network identifier: sets the 64-bit number to the reserved value for not set, clears the text and the values at offsets 0x50 and 0x54.
 extern char g_ref_0_0;
 struct S {
     void* f_0;

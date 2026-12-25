@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves an iterator over a linked list one entry back (link at offset 4) and gives out a copy of the result.
 struct Node {
     int pad[1];
     Node* next;

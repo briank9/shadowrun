@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Looks at the next 8 bits of a network message: reads them and moves the reading place back again.
 struct ObjInitB {
     void Init(unsigned* p, int k);
     void Setup(int k);

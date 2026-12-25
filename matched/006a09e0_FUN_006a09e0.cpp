@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_5321: twin of 006a09b0)
+// DOES: [Network] Writes the second argument as a 3-bit number into a network message or reads it from one, depending on the mode at offset 4.
 struct NetBits {
     char pad_0[4];
     int f4;

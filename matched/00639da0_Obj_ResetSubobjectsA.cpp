@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads two parts of a network address record, at offsets 0x4e and 0x44.
 struct Obj {
     void Write16(char* p);
     void WriteHeader9(char* p);

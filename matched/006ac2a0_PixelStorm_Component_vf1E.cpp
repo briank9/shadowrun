@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the float at offset 0 of the given record to 1 and sets the float at offset 4 of the given record to -1.
 struct PSComponent {
     void vf1E(float* out);
 };

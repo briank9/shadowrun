@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Deleting destructor: sets the vtable and, if asked to, gives the memory of the object back to the memory object of the network library (memory category 0x38).
 // Netlib::Transaction::vf00: scalar deleting destructor: empty virtual dtor, free through the game allocator
 // (MemTag 0x38).
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

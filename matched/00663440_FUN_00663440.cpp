@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template fieldeq)
+// DOES: [Shared] Returns whether the first 32-bit value of the object equals the 32-bit value at offset 4 of the object.
 struct S {
     int f_0;
     int f_4;

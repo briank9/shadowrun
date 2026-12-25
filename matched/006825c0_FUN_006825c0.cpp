@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00b465f0)
+// DOES: [Shared] Copies the first 32-bit value of the given record to offset 0 of the object and returns the object.
 // FUNCTION: 006825c0
 struct CopyDst {
     unsigned int first;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 0067a1a0)
+// DOES: [Network] Writes or reads four 32-bit values of a network message, one after another.
 struct FlushHost {
     void BitWriter_Flush32(int);
     void FUN_0067a160(int p);

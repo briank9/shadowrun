@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads three 32-bit values of a network message, one after another.
 struct Obj {
     void BitWriter_Flush32(int a);
     void Obj_DestroyThreeSubobjects(int p);

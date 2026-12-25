@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: G12)
+// DOES: [Network] Passes the argument on to the network object at offset 0x30 after a dynamic cast to its real class.
 // dynamic_cast<D*>(m_p)->M() - __RTDynamicCast(p, 0, &B_RTTI, &D_RTTI, 0) then a tail jmp into the member.
 struct B { virtual ~B(); };
 struct D : B { void M(); };

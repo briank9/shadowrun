@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: D06)
+// DOES: [Physics] Frees memory of the Havok stack of the running thread: sets the top back to the given address; when that is the start of the block, a virtual function handles the change of block.
 // hkThreadMemory setter: store the value at +0x20, and when it equals the field at +0x28 call virtual slot 6.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

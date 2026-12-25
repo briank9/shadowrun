@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Passes the call on to the part at offset 0x18 of the object.
 // FLAGS: /O2 /Gy /EHsc
 struct Inner_00679dd0 {
     void target();

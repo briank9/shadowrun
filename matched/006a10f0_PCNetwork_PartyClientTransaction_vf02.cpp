@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls a function of the given object with this object as the argument (double dispatch).
 namespace Netlib {
 struct DyconetHive {
     void EnsureInitialized(void* tx);

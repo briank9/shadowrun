@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Returns whether the 32-bit value at offset 0xb0 of the object is not zero.
 // Returns true when the dword at +0xb0 is nonzero (xor eax,eax; cmp [ecx+0xb0], eax; setne al).
 // FUNCTION: 0060bad0
 namespace Netlib {

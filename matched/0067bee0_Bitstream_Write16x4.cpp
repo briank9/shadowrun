@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads 4 values of 16 bits of a network message, one after another.
 struct BitReader
 {
     void Read16(int v);

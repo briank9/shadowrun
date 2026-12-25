@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Writes the cosine and the sine of an angle to the two floats of the object and returns it.
 // FUNCTION: 006db590
 #include <math.h>
 struct Dir6936 {

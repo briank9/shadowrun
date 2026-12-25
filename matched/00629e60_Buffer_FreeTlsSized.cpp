@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Deletes a Havok object: gives its memory back to the memory object of the thread (size at offset 4, class 0x32).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_tls_index_595050;
 struct PoolOwner {

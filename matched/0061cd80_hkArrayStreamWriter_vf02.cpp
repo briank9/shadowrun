@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Returns 1 through the address in the first argument.
 // hkArrayStreamWriter::vf02: isOk() const -> hkBool(true) returned through the hidden pointer.
 struct hkBool {
   char m_bool;

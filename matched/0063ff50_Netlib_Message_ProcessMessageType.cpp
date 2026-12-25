@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a message to the network data or reads it from there: first the common part, then the value at offset 0x10 (3 bits); the mode is at offset 4 of the data.
 struct T { int d; };
 struct Stream { int x; int mode; void Read(T* v); void Write(T* v); void Read(T* v, int n); void Write(T* v, int n); };
 inline void Ser(Stream* s, T* v) { if (s->mode == 2) s->Read(v); else s->Write(v); }

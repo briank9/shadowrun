@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destructor of a global network object: clears the global pointer to it and closes or empties it.
 extern int g_partyConnectionFlag;
 void List_DrainAndFreeNodes();
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Passes its arguments on to the memory function of the game that gets or frees a block.
 int __stdcall Mem_AllocWithTlsHeap(int a, int b);
 
 struct ShadowrunMemory {

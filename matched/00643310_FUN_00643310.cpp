@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives the memory of the object back to the memory object of the network library (memory category 0x49).
 // FUN_00643310: g_allocator->Free(this, MemTag(0x49)) (same shape as 0063fd80). MemTag by value with a user copy ctor
 // gives push ecx; mov edx,esp; mov [edx],imm. Allocator copied into a local first.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

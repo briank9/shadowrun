@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00882b80)
+// DOES: [Core] Constructor: runs the base constructor with three values, sets the vtable and returns the object.
 extern char g_CustomCachingShapePhantom_vt;
 
 struct hkCachingShapePhantom {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template ptrjmp)
+// DOES: [Core] Passes the object or argument on to another function.
 struct M { void Call(); };
 struct S {
     char pad_0[0x30];

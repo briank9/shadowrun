@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Shared] Sets the vtable of the object.
 extern char g_vftable_IO_Stream[];
 
 namespace IO {

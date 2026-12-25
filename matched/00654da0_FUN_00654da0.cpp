@@ -1,4 +1,5 @@
 // STATUS: MATCH (hidden-return struct holding this+0xc)
+// DOES: [Shared] Returns the address of the part at offset 0xc of the object through the address in the first argument.
 struct R { int v; R(int x) : v(x) {} R(const R& o) : v(o.v) {} };
 struct S {
     R FUN_00654da0() const;
