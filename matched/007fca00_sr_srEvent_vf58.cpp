@@ -1,5 +1,5 @@
-// STATUS: 98.0% noalias on LengthSquared fixes the Sub/radius x87 scheduling; left: vcall vptr reg (eax vs edx) before the Angle arg push, eax vs ecx vecs reload
-// DOES: [Combat] Handles a hit on one point of the event object: checks the range to the hitting object, then creates a reaction object at that point, scales and turns it, applies its force and passes on the value of the hit slot.
+// STATUS: MATCH
+// DOES: [Combat] Handles a hit on one point of the event object: checks the range to the hitting object, then creates a camera shock effect at that point with the scale, strength and direction of the hit, applies its force and passes on the value of the hit slot.
 // sr::srEvent::vf58: on a hit by `other` at slot idx, optional range check, then builds the reaction object
 // through IO_ConstructStreamAndCall (ErrorLog local) and applies it.
 struct ErrorLog {
@@ -17,9 +17,10 @@ struct Vec3 {
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
   void Sub(const Vec3& a, const Vec3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-  __declspec(noalias) float LengthSquared();                                  // 0x4a9020
+  float LengthSquared();                                  // 0x4a9020
 };
 
+__declspec(noinline) float Vec3::LengthSquared() { return (x * x + y * y) + z * z; }
 struct Body { char pad[0xb4]; Vec3 pos; };
 struct BodyRef { Body* Resolve(); };                       // 0x4ce200
 struct Actor { char pad[0x60]; BodyRef body; };
@@ -49,7 +50,7 @@ struct HRef {
 
 struct Reaction {
   void ClampScaleFactors(float s);                        // 0x6ba9f0
-  void SetOrient(float a);                                // 0x6bd6e0
+  void SetDirection(float amount, const Vec3& dir);        // 0x6bd6e0
   void ApplyGroundForce(int idx, Vec3* a, Vec3* b);       // 0x6bb880
   void Dispatch(int v);                                   // 0x6bba60
 };
@@ -87,7 +88,7 @@ struct srEvent {
   virtual void v48(); virtual void v49(); virtual void v4a(); virtual void v4b();
   virtual void v4c(); virtual void v4d(); virtual void v4e(); virtual void v4f();
   virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
-  virtual void v54(); virtual void v55(); virtual void v56(); virtual float Angle(int idx, Vec3* v); // 0x15c
+  virtual void v54(); virtual void v55(); virtual void v56(); virtual float GetForce(int idx); // 0x15c
   char pad_4[0x5c];
   BodyRef body;                                           // 0x60
   char pad_61[0x73];
@@ -138,7 +139,7 @@ void srEvent::vf58(Hitter* other, int idx)
   ErrorLog log;
   Reaction* r = IO_ConstructStreamAndCall(&id, &log, 4, g_reactClass);
   r->ClampScaleFactors(scale);
-  r->SetOrient(Angle(idx, Vec(idx)));
+  r->SetDirection(GetForce(idx), *Vec(idx));
   refs[idx].CopyFromNodeOrNull(r);
   r->ApplyGroundForce(idx, &vecs[idx], &vecs[idx]);
   int v = s->GetValueIfBelowLimit(0);

@@ -1,4 +1,5 @@
 // STATUS: 31.5% 713 of 716 instructions, exact frame, nearly all stack slots; left: loop base pointers lie 0x10 lower than in the original (first row instead of second as base), masses kept in float slots in the first loop
+// DOES: [Physics] Prepares the solver for a chain of joints: builds the 6x6 matrices that couple each joint with itself and with the next one from the jacobians and body masses, then factors them one after another.
 // FLAGS: /O2 /Gy
 struct Simd { float r; __forceinline Simd(float f) : r(f) {} };
 struct __declspec(align(16)) hkVector4 {

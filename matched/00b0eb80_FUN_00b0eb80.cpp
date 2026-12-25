@@ -1,4 +1,5 @@
 // STATUS: 74.3% improved from 71.3%: trianglePoint's pointA uses Havok's FPU setAddMul4 form `a.x + r * b.x` (setAddMulR; the caller's contact-output addMul keeps the scalar-copy form), case 13 now 2 B long, 12 B short overall. Earlier: frame and every vector slot right (pointA/diff/normal as one 48-byte struct), per-case forceinline helpers returning an hkResult POD struct, `if (A || (mask & 0xc)) return fail`. Left: x87 stack scheduling (case 10 interpolate -4 B, accept-tail dot product -6 B, normal negate order in case 13), edge-edge mask bits ebx vs memory, compaction loop `js; jmp; npad` (-2 B). Drafts: matched/scratch/hard_1690_*.
+// DOES: [Physics] Checks every stored contact point between two convex shapes against their current positions: writes out the points that still hold and removes the ones that do not.
 // hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
 // vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
 // FLAGS: /O2 /Gy /GS-

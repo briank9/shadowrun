@@ -1,4 +1,5 @@
 // STATUS: 69.4% all calls, offsets and stack slots identical; left: the RTM index constants and x87 operand order in the three inlined buildOrthonormal
+// DOES: [Physics] Converts a wheel constraint saved in an older Havok format to the new one: suspension frame and travel limits, spring strength and damping, axle and steering directions.
 // FLAGS: /O2 /Gy /EHsc
 // NOTE: the source is stock Havok (hkVector4Util::buildOrthonormal, see 00a9c840 for the plain form without knobs). The original is
 // VS2005 RTM code: it loads the index constants with mov where SP1 emits lea. The short/char index variables only keep the code
