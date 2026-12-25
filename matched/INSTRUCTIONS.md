@@ -4575,6 +4575,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Use a lock object with a destructor (AkAutoLock), not explicit Lock and Unlock, and list or array iterators with Begin() and End(), not pointers or indexes. This fixed the reloads after the loops (009a4e30, 99.1 to 100%).
 - Volume code in the effect plug-ins: use the inline helpers of the matched sibling 00a0e130 (GetGain with powf, SetTarget of the ramp with fabsf), not `(float)pow(...)` written out. That also put the xmm registers of a later loop right (00a107d0, 97.5 to 100%). Wrong xmm numbers in a loop can come from code before the loop.
 - Tap loops of the reverbs (009e50b0, 88.4 to 100%, also contained in 009ec730, 009f07d0, 009fd1f0 and 00a014d0): copy gains and tap pointers in one loop (p[i] and c[i] together), increment the taps before the output store, write the sum as one expression and read only tap 1 into a named float. Found with a small genetic search (order of statements, named or inline terms, place of the increments) that scores the wrong rows of each loop separately; it took about 3 minutes.
+- Compare the jump targets too: they show which copy of an exit is used, and so the order of the returns.
+- If the body of a callee in the file makes the result much worse, that callee was probably in another source file: leave it out.
+- No use, do not repeat: 009e64e0 (4,800 more variants), 009ab6a0, 00b86a58. For 009dd460 a version with only two swapped slots exists (dd460_slots.keep.cpp in matched/scratch/hard_wwise5).
 - Both files lost an old barrier or knob this way.
 - Before you search variants of a stuck function, compare its size with the function table: 009774a0 and 00bb31b6 were complete, only their size in src/Shadowrun_exe_functions.tsv was wrong. A `ret` followed by `cc` bytes in the middle of the "original" is the sign.
 
