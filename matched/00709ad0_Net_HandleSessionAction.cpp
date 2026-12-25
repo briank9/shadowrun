@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // DOES: [Rendering] Draws the texture of a handled object: builds a mesh item with its transform and shader source, sets the pixel offset and texture coordinates and submits the batch.
+// NAME: DrawHandledObjectTexture (own name; the old name was a guess, nothing here concerns a session)
 #include <string.h>
 #pragma intrinsic(memset)
 #define V5(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4();
