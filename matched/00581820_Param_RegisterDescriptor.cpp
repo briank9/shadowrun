@@ -1,4 +1,5 @@
-// STATUS: 92.2% (score with tools/match/ltcg.py) this/new-object esi/edi swapped; state -1 store scheduled before the WS reload
+// STATUS: MATCH
+// DOES: [Rendering] Adds one shader parameter to the parameter table if a technique uses it: reads its name, size, description and default value; enumerated types go to RegisterEnum.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern AllocDesc g_paramDesc;                         // 0x01279910
@@ -59,7 +60,6 @@ struct WRef { void* s;
   void Assign(const WStr* o) throw();                 // 0x4012a8
   void ToLower();                                     // 0x468f90
 };
-// 0x469880 above
 
 struct ParamInfo {
   int f0;
@@ -84,30 +84,46 @@ struct ParamDesc {
   ParamDesc() {}
 };
 
-extern int g_pf;
-__declspec(noinline) int __stdcall Param_Find(void* node, int* id) { *id = g_pf; return g_pf; }  // 0x5803f0
 int __cdecl Lookup_TestIdValid(void* node, ParamInfo* info, int id, const char* key, WRef* out); // 0x57fdb0
 int Stub_ReturnZero_004811e0(const wchar_t* msg);
 
+struct ParamUser { int reserved; int id; };
+struct ParamSource {
+  struct Table { void* pad[0xf8 / 4]; int (__stdcall* IsParamUsed)(ParamSource*, int, int); }* vt;
+};
 struct ParamTable {
   Vec<ParamDesc*> list;
+  char pad_10[0x10];
+  int userCount;
+  int userCapacity;
+  ParamUser** users;
+  ParamUser*& User(int i) { return users[i]; }
+  int CountUsers(ParamSource* source, const int& id);
   void RegisterEnum(void* node, int id);              // 0x5810e0
   void Register(void* node, int id);
 };
+
+// 0x5803f0
+__declspec(noinline) int ParamTable::CountUsers(ParamSource* source, const int& id) {
+  int result = 0;
+  for (int i = 0; i < userCount; ++i) {
+    if (source->vt->IsParamUsed(source, id, User(i)->id)) ++result;
+  }
+  return result;
+}
 
 // FUNCTION: 00581820
 void ParamTable::Register(void* node, int id)
 {
   ParamDesc* d;
-  int r = Param_Find(node, &id);
+  int r = CountUsers((ParamSource*)node, id);
   if (r != 0) {
-    int key = id;
     ParamInfo info;
-    info.Get(node, key);
+    info.Get(node, id);
     switch (info.type) {
     case 4:
       if (info.sub == 5 || info.sub == 6 || info.sub == 7 || info.sub == 8 || info.sub == 9)
-        RegisterEnum(node, key);
+        RegisterEnum(node, id);
       break;
     case 0:
     case 1:
@@ -115,7 +131,7 @@ void ParamTable::Register(void* node, int id)
     case 3:
     case 5: {
       d = new (g_paramDesc) ParamDesc;
-      d->id = key;
+      d->id = id;
       d->name.SetUtf8(WS(info.Name()));
       d->name.ToLower();
       d->size = info.size;

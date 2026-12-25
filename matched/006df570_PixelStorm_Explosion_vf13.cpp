@@ -1,4 +1,4 @@
-// STATUS: 97.4% no filler, frame, slots and the matrix product match; left: operand order in the y and z rows of Origin(), and one addsd in the z row of Point()
+// STATUS: 97.8% no filler; frame, slots, the matrix product and Point() match; left: operand order in the x, y and z rows of Origin()
 // DOES: [Effects] Starts one particle of an explosion emitter: random point on a sphere with the radius from its curve, random direction with speed from the speed curve, both turned into world space, then moved ahead by the elapsed part of the frame and by the emitter's own movement.
 int Rand_NextWord();
 extern float g_randScale;
@@ -53,18 +53,18 @@ struct Matrix {
     }
 };
 __forceinline void Compose(Matrix& o, const Matrix& a, const Matrix& b) {
-    o.r[0].x = a.Row(0)[0] * b.r[0].x + a.Row(0)[1] * b.r[1].x + a.Row(0)[2] * b.r[2].x;
-    o.r[1].x = a.Row(1)[0] * b.r[0].x + a.Row(1)[1] * b.r[1].x + a.Row(1)[2] * b.r[2].x;
-    o.r[2].x = a.Row(2)[0] * b.r[0].x + a.Row(2)[1] * b.r[1].x + a.Row(2)[2] * b.r[2].x;
-    o.r[3].x = a.Row(3)[0] * b.r[0].x + a.Row(3)[1] * b.r[1].x + a.Row(3)[2] * b.r[2].x + b.r[3].x;
-    o.r[0].y = a.Row(0)[0] * b(0, 1) + a.Row(0)[1] * b(1, 1) + a.Row(0)[2] * b(2, 1);
-    o.r[1].y = a.Row(1)[0] * b(0, 1) + a.Row(1)[1] * b(1, 1) + a.Row(1)[2] * b(2, 1);
-    o.r[2].y = a.Row(2)[0] * b(0, 1) + a.Row(2)[1] * b(1, 1) + a.Row(2)[2] * b(2, 1);
-    o.r[3].y = a.Row(3)[0] * b(0, 1) + a.Row(3)[1] * b(1, 1) + a.Row(3)[2] * b(2, 1) + b(3, 1);
-    o.r[0].z = a.Row(0)[0] * b(0, 2) + a.Row(0)[1] * b(1, 2) + a.Row(0)[2] * b(2, 2);
-    o.r[1].z = a.Row(1)[0] * b(0, 2) + a.Row(1)[1] * b(1, 2) + a.Row(1)[2] * b(2, 2);
-    o.r[2].z = a.Row(2)[0] * b(0, 2) + a.Row(2)[1] * b(1, 2) + a.Row(2)[2] * b(2, 2);
-    o.r[3].z = a.Row(3)[0] * b(0, 2) + a.Row(3)[1] * b(1, 2) + a.Row(3)[2] * b(2, 2) + b(3, 2);
+    o.r[0].x = a.Row(0)[0] * b.r[0].x + a.Row(0)[1] * b.r[1].x + a.Row(0).z * b.r[2].x;
+    o.r[1].x = a.Row(1)[0] * b.r[0].x + a.Row(1)[1] * b.r[1].x + a.Row(1).z * b.r[2].x;
+    o.r[2].x = a.Row(2)[0] * b.r[0].x + a.Row(2)[1] * b.r[1].x + a.Row(2).z * b.r[2].x;
+    o.r[3].x = a.Row(3)[0] * b.r[0].x + a.Row(3)[1] * b.r[1].x + a.Row(3).z * b.r[2].x + b.r[3].x;
+    o.r[0].y = a.Row(0)[0] * b(0, 1) + a.Row(0)[1] * b(1, 1) + a.Row(0).z * b(2, 1);
+    o.r[1].y = a.Row(1)[0] * b.Row(0)[1] + a.r[1].V(1) * b(1, 1) + a.Row(1).z * b(2, 1);
+    o.r[2].y = a.Row(2)[0] * b(0, 1) + a.Row(2)[1] * b(1, 1) + a.Row(2).z * b(2, 1);
+    o.r[3].y = a.Row(3)[0] * b(0, 1) + a.Row(3)[1] * b(1, 1) + a.Row(3).z * b(2, 1) + b.Row(3).y;
+    o.r[0].z = a.Row(0)[0] * b(0, 2) + a.Row(0)[1] * b(1, 2) + a.Row(0).z * b(2, 2);
+    o.r[1].z = a.Row(1)[0] * b(0, 2) + a.Row(1)[1] * b(1, 2) + a.Row(1).z * b(2, 2);
+    o.r[2].z = a.Row(2)[0] * b(0, 2) + a.Row(2)[1] * b(1, 2) + a.Row(2).z * b(2, 2);
+    o.r[3].z = a.Row(3)[0] * b(0, 2) + a.Row(3)[1] * b(1, 2) + a.Row(3).z * b(2, 2) + b(3, 2);
 }
 
 struct Node {
