@@ -1,0 +1,1 @@
+00a10960	100.0	0	36	/O2 /Gy /arch:SSE	MATCH: improved from 99.6% without filler: the lower clamp limit is a file-level static const float (kMin), the upper limit and the scale are literals; that decides the order of the constant loads before the loop

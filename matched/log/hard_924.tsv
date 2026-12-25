@@ -1,0 +1,1 @@
+00611860	100.0	0	148	/O2 /Gy /EHsc /arch:SSE2	MATCH: improved from 99.9% with one marked filler: the operands of the five data[index] addresses are sorted by (temporary number * 64) mod 65536, index*0x34 needs a number from 1024 to 1280; the volatile reference in operator[] is gone

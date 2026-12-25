@@ -1,4 +1,4 @@
-// STATUS: 99.7% frame and all slots right (container without the volatile read, position in its own block); left: in the second copy loop `add eax,ecx; fld [eax+edi]` where the original adds edi first
+// STATUS: MATCH
 // DOES: [Geometry] Builds the clip planes of a view: the six negated camera planes plus up to five planes for every box of the scene that hides something.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
@@ -47,12 +47,18 @@ struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z
 struct V3c { float x, y, z; V3c() {} V3c(const V3c& o) { x = o.x; y = o.y; z = o.z; } };
 struct __declspec(align(16)) Plane {
     float x, y, z, w;
+    float* Ptr() { return &x; }
+    const float* Ptr() const { return &x; }
+    float& At(int i) { return Ptr()[i]; }
+    const float& At(int i) const { return Ptr()[i]; }
+    float& operator[](int i) { return At(i); }
+    const float& operator[](int i) const { return At(i); }
     Plane& operator=(const Plane& v) {
         x = v.x; y = v.y; z = v.z; w = v.w;
         return *this;
     }
     void Negate(const Plane& v) {
-        x = -v.x; y = -v.y; z = -v.z; w = -v.w;
+        (*this)[0] = -v[0]; (*this)[1] = -v[1]; (*this)[2] = -v[2]; (*this)[3] = -v[3];
     }
 };
 struct __declspec(align(16)) Eye { float w; V3 xyz; };
@@ -82,12 +88,12 @@ void Frustum::Build(Camera* camera, Scene* scene, int unused, void* context) {
     unsigned count = boxCount;
     planes.SetCount(6 + 5 * count);
     Plane* out = planes.array.data;
-    { Plane& d = out[0]; const Plane& v = camera->planes[0]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
-    { Plane& d = out[1]; const Plane& v = camera->planes[1]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
-    { Plane& d = out[2]; const Plane& v = camera->planes[2]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
-    { Plane& d = out[3]; const Plane& v = camera->planes[3]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
-    { Plane& d = out[4]; const Plane& v = camera->planes[4]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
-    { Plane& d = out[5]; const Plane& v = camera->planes[5]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
+    out[0].Negate(camera->planes[0]);
+    out[1].Negate(camera->planes[1]);
+    out[2].Negate(camera->planes[2]);
+    out[3].Negate(camera->planes[3]);
+    out[4].Negate(camera->planes[4]);
+    out[5].Negate(camera->planes[5]);
     Vec<Plane>& list = planes;
     int used;
     {

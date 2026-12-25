@@ -1,5 +1,7 @@
-// STATUS: 99.9% one lea left: place.pos reads [index + data], the original [data + index]; reading the array pointer through the volatile reference in operator[] fixed the other four
+// STATUS: MATCH
+// FILLER: volatile on the local entry copy e in Resolve keeps the copy on the stack and the 64-bit tag compare (22.6% without it)
 // DOES: [Physics] Collision effect: takes the contact with the largest absolute distance value among those selected by the mask, posts an effect event at its position and normal with its strength, and stores the hit count, material and strength.
+// FILLER: Ids<6>::Use, dead reads without code: moves the compiler's temporary numbers past 1024, which fixes the operand order of all five contacts.data[index] addresses
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 extern const float kZero;                                  // 0xf1b18c, 0.0f
@@ -15,6 +17,12 @@ struct Matrix33 {
     float m[9];
     void BuildOrthonormalFrame(const Vec3& v, int i, int j, int k);   // 0x5294e0
 };
+// FILLER: dead reads that only use up compiler ids. cl sorts the operands of a sum by (number * 64) mod 65536; the temporary index * 0x34
+// must have a number of 1024 to 1280 (it is 370 without this), or it comes before contacts.data. The original probably has more inlined accessors.
+template<int N> struct Ids {
+    static __forceinline void Use(const float* m, int i) { const float& f = m[i]; float g = f; g += f; Ids<N - 1>::Use(m, i + 1); Ids<N - 1>::Use(m, i + 2); }
+};
+template<> struct Ids<0> { static __forceinline void Use(const float*, int) {} };
 struct __declspec(align(16)) Placement {
     Matrix33 rot;
     Vec3 pos;
@@ -39,7 +47,7 @@ struct Contact {                                           // 0x34 bytes
 };
 struct ContactArray {
     Contact* data; int capacity;
-    const Contact& operator[](int i) const { Contact* const volatile& d = data; return d[i]; }
+    const Contact& operator[](int i) const { return data[i]; }
 };
 struct EffectId { unsigned a, b; };
 struct Ent { char pad0[0x70]; EffectId m_effect; };
@@ -48,7 +56,7 @@ extern HandleEntry g_handleTable[];                        // 0x11e8cf0
 __forceinline Ent* Resolve(volatile HandleEntry* q, const unsigned& h) {
     Ent* o = q->obj;
     unsigned t = q->tag;
-    volatile HandleEntry e;
+    volatile HandleEntry e;   // FILLER: keeps the entry copy on the stack and the 64-bit tag compare
     e.obj = o;
     unsigned hh = h;
     e.tag = t;
@@ -103,6 +111,7 @@ void Collidable::vf4C(unsigned mask, const ContactArray& contacts) {
     }
     if (index < 0 || index >= contacts.capacity) return;
     Placement place;
+    Ids<6>::Use(place.rot.m, index);                       // FILLER: no code, see Ids
     place.pos = contacts.data[index].m_pos;
     place.rot.BuildOrthonormalFrame(contacts.data[index].m_normal, 1, 0, 2);
     GetPlacement();

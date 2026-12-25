@@ -1,4 +1,5 @@
-// STATUS: 98.9% only the ecx/edx scratch rotation differs from the g_screen load after the name checks to the end (4 places)
+// STATUS: MATCH
+// FILLER: _ReadWriteBarrier in Players::Index makes every use read the active player again (53.0% without it)
 // DOES: [UI] Runs the front-end state update each frame: player names, sign-in and session flags, menu mode, queued sign-in alerts, and the intro video after 110 seconds without input.
 // NAME: Frontend_UpdateState
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -17,7 +18,10 @@ struct AlertText : Text {
   AlertText(const wchar_t*);                           // 0x467320
   bool Blank();                                        // 0x466dc0
   ~AlertText() {
-    if (p && !InterlockedDecrement((long*)p - 1)) Mem_FreeOrRelease((long*)p - 1, g_heap);
+    if (p && !InterlockedDecrement((long*)p - 1)) {
+      long* block = (long*)p - 1;
+      Mem_FreeOrRelease(block, g_heap);
+    }
   }
 };
 struct Name : Text { Name() { p = 0; } ~Name(); };     // 0x40114f
@@ -75,6 +79,7 @@ struct Session { bool Ready(); };                      // 0x69e480
 struct Screen {
   char pad0[0x68];
   int current, pending;
+  int Current() const { return current; }
   void Update();                                       // 0x41efd0
 };
 extern "C" void _ReadWriteBarrier();
@@ -89,7 +94,7 @@ struct Players {
   char pad24[0x2d0 - 0x24];
   unsigned active;
   bool Missing() const { int v = active < 4 ? 0 : 1; return (char)v != 0; }
-  unsigned Index() const { _ReadWriteBarrier(); return active; }
+  unsigned Index() const { _ReadWriteBarrier(); return active; }   // FILLER: reads active again
   bool CheckIndex(unsigned n) { return Check(n); }
   bool Check(const unsigned&);                         // 0x6303d0
 };
@@ -215,12 +220,15 @@ void Audio_RenderAndUpdateState()
       if (g_screen->current && !message.Blank()) {
         Name name;
         if (g_players && g_players->active < 4)
-          name.Assign(g_profiles[g_players->Index()]->name);
+        {
+            Profile* profile = g_profiles[g_players->Index()];
+            name.Assign(profile->name);
+        }
         // The check for alert 27 is laid out after the ret only when both name tests
         // come before the test of the current screen.
         if ((alert == 24 && (name.p && !wcscmp(name.p, message.p))) ||
             (alert == 27 && (name.p && !wcscmp(name.p, message.p))) ||
-            (alert == 24 && g_screen->current == g_warning))
+            (alert == 24 && g_screen->Current() == g_warning))
           alert = 0;
       }
       if (alert) PostAlert(0, alert, 0, &message);
