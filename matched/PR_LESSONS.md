@@ -4,6 +4,24 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2733: Logs for 4 large functions (4 retry2 batches)
+
+- 00b2e2f0, traced with RTM: the sort key of one kind of product is `96 * id + 138`, cut to 16 bits. Here `sum.x` had id 475 and `sum.y` 731, so y wrapped round and sorted after x. Scaling the face normal in place moves `sum.x` past the same wrap.
+- 00b2e2f0: small variables get ids in packs (449 to about 479, then 704 and up); one extra local can push a later variable into the next pack.
+- 00bd4340: `actual = dot + shift - originalHeight` must be one expression; separate `+=` and `-=` round to float in between. No vector is missing in the frame: the scalars take three 16-byte rows in the original and two in ours.
+- 00bd4f80: operand order and accessor form inside the blend change nothing; naming one cross component does.
+- 008f4c90: reading `hull->id` as `int` before the constructor call puts it in eax and frees the saved register that held the owner. The `noalias` on `push_back` changes nothing in the code.
+
+## PR 2732: Match 1 function, improve 2 (8 hard batches)
+
+- 008632d0: write `if (a.Get(k) < b.Get(k)) x = a.Get(k); else x = b.Get(k);` with the decode in both arms; cl merges the two decodes. Selecting the limit first and then decoding never matched.
+- 006c8420: a matrix accessor that returns a value and one that returns `const float&` give different SSE2 operand orders. A term-by-term search over the two took it from 59 to 8 wrong rows.
+- 007ad770: copying a vector through value getters, y first, changes which xmm register each component gets; plain member copies in the same order do not.
+- 0066a800 (open): lazy log pointers declared as plain `static LogObj*` (not extern, not volatile) put the constant 1 into ebx.
+- 00865100 (open): Vec3 operators that take `const Vec3&` give the original "load, convert, subtract" order; by-value operands do not. Two variables assigned together (`second = other = o`) give the double store.
+- 005f9470 (open): the product roles are already right; what is left is register choice (xmm3 against xmm4).
+- 007ad6c0 (open): `i / 2` needs eax and moves p to ecx, but adds `cdq; sub eax,edx`; every plain `>> 1` form leaves p in eax.
+
 ## PR 2731: Match 4 functions (7 hard batches)
 
 - 0046b3e0, computed with the operand sort of #2721: the hash of `[p]` is 8192 * symbol number modulo 65536. With `p` as symbol 8 instead of 6 it wraps to 0, so in `mask & *p` the mask comes first. The sort holds for `&` as well; two named constants declared before `p` were enough.
