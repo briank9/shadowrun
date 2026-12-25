@@ -1,13 +1,12 @@
-// STATUS: 99.5% same length and instructions; left: the two negated dot products have each other's stack slot (0x10/0x14) and are reloaded in the other order
+// STATUS: MATCH
 // DOES: [Physics] Goes through the surface contacts of a character and remembers the first one that blocks it: a surface facing against its direction (and, with a setting, its wanted direction), or a steep one of an impassable object. Clears the mark when there is none.
 // NAME: Character::UpdateBlockingContact (own name)
-// NOTE: the unused const float references (zd1..4) and the volatile read of the handle are no-code knobs that fix operand and load order.
+// NOTE: the inline test function and the endless loop with its exits decide the two stack slots; the named references decide the operand order.
 // FUNCTION: 0x007b2e90
 // FLAGS: /O2 /Gy /arch:SSE2
 
 extern "C" double __cdecl fabs(double x);
 #pragma intrinsic(fabs)
-extern const float zdum;
 struct Vec3 { float x, y, z; };
 struct Blocker {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -25,7 +24,7 @@ extern HandleEntry g_HandleTable[]; // 0x11e8cf0
 __forceinline Blocker* Resolve(HandleEntry* p, const unsigned& h) {
   volatile HandleEntry* q = p;
   Blocker* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e; e.obj = o; unsigned hh = *(const volatile unsigned*)&h; e.tag = t;
+  volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
@@ -70,37 +69,52 @@ struct Obj_007b2e90 {
         m_p.x = c->p.x; m_p.y = c->p.y; m_p.z = c->p.z;
         m_dist = c->dist;
     }
+    __forceinline bool Blocks(float wanted, float moving) const { return (!m_useSecond || wanted > 0.64f) && moving > 0.64f; }
     void update(const Vec3& a, const Vec3& b);
 };
-__forceinline float Abs(float x) { return (float)fabs(x); }
 __forceinline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 void Obj_007b2e90::update(const Vec3& a, const Vec3& b) {
+    const Vec3& dir = a;
     TargetObj* t = Handle_ResolveChecked();
-    if (t) {
-        ListNode* n = t->m_listHead->next; while (n != t->m_listHead) {
+    if (!t) goto none;
+    {
+        ListNode* n = t->m_listHead->next;
+        for (;;) {
+            if (n == t->m_listHead) break;
             ContactData* c = n->data;
-            ListNode* nx = n->next; n = nx;
-            const float& zd1 = zdum; const float& zd2 = zdum; const float& zd3 = zdum; const float& zd4 = zdum; 
-            float da = -Dot(c->n, a); float db = -Dot(c->n, b);
+            ListNode* nx = n->next;
+            n = nx;
+            float along = Dot(c->n, dir);
+            float moving = -along;
+            float alongWanted = Dot(c->n, b);
+            float wanted = -alongWanted;
             if (!m_active) {
                 m_flagDf4 = false;
-                Blocker* o = ((Handle*)&m_handle)->Get();
+                const Handle& handle = *(const Handle*)&m_handle;
+                Blocker* o = handle.Get();
                 if (o != 0 && o->Passable() == false) {
                     if ((float)fabs(c->n.x) > 0.4f || (float)fabs(c->n.z) > 0.4f) {
                         Record(c);
                         return;
                     }
-                } else if ((m_useSecond == false || db > 0.64f) && da > 0.64f) {
+                } else if (Blocks(wanted, moving)) {
                     Record(c);
                     return;
                 }
             } else {
-                if (t->m_flagAd) { if (m_flagDf4) { m_timer = 0.3f; m_active = false; return; } } else m_flagDf4 = true;
+                if (t->m_flagAd) {
+                    if (m_flagDf4) {
+                        m_timer = 0.3f;
+                        m_active = false;
+                        return;
+                    }
+                } else m_flagDf4 = true;
                 Record(c);
                 return;
             }
         }
     }
+none:
     m_active = false;
 }
