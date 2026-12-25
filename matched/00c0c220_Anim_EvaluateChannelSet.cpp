@@ -1,4 +1,4 @@
-// STATUS: 22.0% hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2); same jump table layout. Knobs: hkSimdReal typedef, case 3 = goto L_skip, Schema_GetType result in a NAMED local `SchemaType ty` (for(;;) + if(ty.m_t != N) break) puts the byte temps in the scalar zone like orig (tmp slot esp+0x18), case 15 loop reads next type before the add (t = schemas[0x30]), J_ (FILLER) on horizontalAdd3 (getRelVelJ/getAngRelVelN = per-call copies; case 20 rv.y and cases 8/7 use getRelVelJ) except getRelVel, case 9 tau*q and case 10. Cases 12 and 7: no else (orig computes e = r - max on both paths; the then-path jumps into it). Left: frame/vector slot order (case 6 code is identical but offsets shift), case 15 block placed after the 2nd pair copy in orig (ours: fstp st(0) of 17/15 exits tail-merged at loop top), 8 B long
+// STATUS: 24.8% hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2). Block layout now = orig (17, 15, pair2, 20): case 15 ends `} while (t == 0xf); if (t != 0xf) break;}` before L_pair2 (an always-true test that gives L_pair2 a fall-through predecessor, so cl does not chain pair2 after pair1; also fixes the fstp st(0) tail merge). solvePair2 = per-copy clone for pair2 with a named `const Jac* j0 = &pc->j0`; applyImpulseQ/A/B = setMul3 forms per call; J_ (FILLER) knobs on horizontalAdd3 via getRelVelJ/getAngRelVelN per call. Left: x87 operand order in pair1 (fld [ebx] + fmulp/fxch vs fmul [ebx]), scalar zone 4 B low (tmp at esp+0x14, orig 0x18), case lengths 17 +24, 12 -8, 6 -10; 8 B long
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
 #include <math.h>
@@ -17,6 +17,7 @@ __declspec(align(16)) struct hkVector4 {
     hkSimdReal horizontalAdd3() const { return J_(y + x + z); }
     hkSimdReal horizontalAdd3NoJ() const { return y + x + z; }
     void setMul4(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; { float& qk = p[0]; qk = q[0] * s; } p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
+    void setMul3Q(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; { float& qk = p[0]; qk = q[0] * s; } p[1] = q[1] * s; p[2] = q[2] * s; }
     void setMul3(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
     void mul3(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] *= q[0]; p[1] *= q[1]; p[2] *= q[2]; }
     void setAdd3(const hkVector4& a, const hkVector4& b) { float* p = &x; const float* q = &a.x; const float* r = &b.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; p[2] = q[2] + r[2]; }
@@ -185,6 +186,81 @@ static __forceinline void applyImpulse(hkReal s, const Jac* j, Acc* ba, Acc* bb,
     *acc = s + *acc;
 }
 
+static __forceinline void applyImpulseQ(hkReal s, const Jac* j, Acc* ba, Acc* bb, hkReal* acc)
+{
+    const hkVector4& imA = ba->m_invMasses;
+    const hkVector4& imB = bb->m_invMasses;
+    const hkVector4& ja = j->angA;
+    const hkVector4& jl = j->lin;
+    const hkVector4& jb = j->angB;
+    hkVector4& linA = ba->m_lin;
+    hkVector4& linB = bb->m_lin;
+    hkVector4& angA = ba->m_ang;
+    hkVector4& angB = bb->m_ang;
+    hkVector4 ta, tb, la, lb;
+    ta.setMul4(imA, s);
+    tb.setMul4(imB, s);
+    la.setMul3Q(jl, ta.w);
+    lb.setMul3Q(jl, tb.w);
+    linA.setAdd3(linA, la);
+    linB.sub3(lb);
+    ta.mul3(ja);
+    tb.mul3(jb);
+    angA.add3(ta);
+    angB.add3(tb);
+    *acc = s + *acc;
+}
+
+static __forceinline void applyImpulseA(hkReal s, const Jac* j, Acc* ba, Acc* bb, hkReal* acc)
+{
+    const hkVector4& imA = ba->m_invMasses;
+    const hkVector4& imB = bb->m_invMasses;
+    const hkVector4& ja = j->angA;
+    const hkVector4& jl = j->lin;
+    const hkVector4& jb = j->angB;
+    hkVector4& linA = ba->m_lin;
+    hkVector4& linB = bb->m_lin;
+    hkVector4& angA = ba->m_ang;
+    hkVector4& angB = bb->m_ang;
+    hkVector4 ta, tb, la, lb;
+    ta.setMul4(imA, s);
+    tb.setMul4(imB, s);
+    la.setMul3Q(jl, ta.w);
+    lb.setMul3(jl, tb.w);
+    linA.setAdd3(linA, la);
+    linB.sub3(lb);
+    ta.mul3(ja);
+    tb.mul3(jb);
+    angA.add3(ta);
+    angB.add3(tb);
+    *acc = s + *acc;
+}
+
+static __forceinline void applyImpulseB(hkReal s, const Jac* j, Acc* ba, Acc* bb, hkReal* acc)
+{
+    const hkVector4& imA = ba->m_invMasses;
+    const hkVector4& imB = bb->m_invMasses;
+    const hkVector4& ja = j->angA;
+    const hkVector4& jl = j->lin;
+    const hkVector4& jb = j->angB;
+    hkVector4& linA = ba->m_lin;
+    hkVector4& linB = bb->m_lin;
+    hkVector4& angA = ba->m_ang;
+    hkVector4& angB = bb->m_ang;
+    hkVector4 ta, tb, la, lb;
+    ta.setMul4(imA, s);
+    tb.setMul4(imB, s);
+    la.setMul3(jl, ta.w);
+    lb.setMul3Q(jl, tb.w);
+    linA.setAdd3(linA, la);
+    linB.sub3(lb);
+    ta.mul3(ja);
+    tb.mul3(jb);
+    angA.add3(ta);
+    angB.add3(tb);
+    *acc = s + *acc;
+}
+
 static __forceinline void solvePair(const signed char* schemas, Acc* mA, Acc* mB, hkReal* tmp)
 {
     {
@@ -211,6 +287,40 @@ static __forceinline void solvePair(const signed char* schemas, Acc* mA, Acc* mB
                 hkReal x0 = r0 * pc->j0.angA.w;
                 if (x0 > 0.0f) {
                     applyImpulse(x0, &pc->j0, mA, mB, &tmp[0]);
+                }
+            } else {
+                applyImpulse(x1, &pc->j1, mA, mB, &tmp[1]);
+            }
+        }
+    }
+}
+static __forceinline void solvePair2(const signed char* schemas, Acc* mA, Acc* mB, hkReal* tmp)
+{
+    {
+        const PairContact* pc = (const PairContact*)schemas;
+        const Jac* j0 = &pc->j0;
+        hkVector4 rv;
+        rv.x = getRelVel(j0, mA, mB);
+        rv.y = getRelVel(&pc->j1, mA, mB);
+        const hkReal& r0 = rv.x;
+        const hkReal& r1 = rv.y;
+        hkReal imp0 = pc->j0.angB.w * r0 + pc->m01 * r1;
+        hkReal imp1 = pc->j1.angB.w * r1 + pc->m01 * r0;
+        if (imp0 > 0.0f) {
+            if (imp1 > 0.0f) {
+                applyImpulse(imp0, j0, mA, mB, &tmp[0]);
+                applyImpulse(imp1, &pc->j1, mA, mB, &tmp[1]);
+                return;
+            }
+            goto L_single0;
+        }
+        {
+            hkReal x1 = r1 * pc->j1.angA.w;
+            if (x1 <= 0.0f) {
+            L_single0:
+                hkReal x0 = r0 * pc->j0.angA.w;
+                if (x0 > 0.0f) {
+                    applyImpulseA(x0, j0, mA, mB, &tmp[0]);
                 }
             } else {
                 applyImpulse(x1, &pc->j1, mA, mB, &tmp[1]);
@@ -286,10 +396,10 @@ L_skip:
                 tmp += g_table_1166720[*schemas];
                 t = schemas[0x30];
                 schemas += 0x30;
-            } while (t == 0xf);}
-            break;
+            } while (t == 0xf);
+            if (t != 0xf) break;}
         L_pair2:
-            solvePair(schemas, mA, mB, tmp);
+            solvePair2(schemas, mA, mB, tmp);
             tmp += 2;
             schemas += 0x70;
             if (*schemas != 0x14) break;
@@ -358,7 +468,7 @@ L_skip:
             for (;;) {
                 const JacAngFriction* jf = (const JacAngFriction*)schemas;
                 const Jac2Ang* j = &jf->j;
-                hkReal r = getAngRelVel(j, mA, mB);
+                hkReal r = getAngRelVelN(j, mA, mB);
                 hkReal imp = r * j->angA.w;
                 hkReal absImp = ::fabsf(imp);
                 if (jf->m_maxImpulse < absImp) {
@@ -389,7 +499,7 @@ L_skip:
                 w.mul4(info->m_40 * tau);
                 u.mul4(info->m_8);
                 hkVector4 v; v.setAdd4(w, u);
-                hkReal r = tau * j->angB.w - v.horizontalAdd3();
+                hkReal r = tau * j->angB.w - v.horizontalAdd3NoJ();
                 hkReal d = r - jl->m_min;
                 if (d > 0.0f) {
                     hkReal imp = d * j->angA.w;
@@ -555,7 +665,7 @@ L_skip:
                 u.mul4(jm->m_damping);
                 hkVector4 v; v.setAdd4(h, u);
                 hkReal q = p + j->lin.w;
-                hkReal r = tau * q - v.horizontalAdd3NoJ();
+                hkReal r = tau * q - v.horizontalAdd3();
                 hkReal imp = r * j->angA.w;
                 if (jm->m_lo < imp) {
                     tmp[1] = jm->m_lo / imp;
@@ -566,7 +676,7 @@ L_skip:
                 } else {
                     tmp[1] = 1.0f;
                 }
-                applyImpulse(imp, j, mA, mB, tmp);
+                applyImpulseA(imp, j, mA, mB, tmp);
                 tmp += Table_LookupByteFlag(schemas);
                 schemas += 0x50;
                 SchemaType ty = Schema_GetType(schemas);
