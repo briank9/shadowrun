@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2739: Log and lessons for hard_1572 (0090f600)
+
+- **The active arm can be made exact.** Two changes do it:
+  - pass `active ? 1.0f : 0.0f`, which VC8 folds to `fld1` inside `if (active)`, where `(float)b` and `(float)(int)b` stay as `movzx; cvtsi2ss`;
+  - call `hud->GetColor(activeColor)` directly in that arm. The direct call loads the index into ecx, then `this`. The inlined `Tint(int)` loads the index into eax, then hud into ecx.
+- **But the hud load gets hoisted.** Once only the three other arms use the Tint shape, VC8 hoists their common `mov ecx,[esi+0x18]` above the branch, which leaves the function 16 bytes short (62.7%). The original reloads it in each arm.
+  - These did not stop the hoist: a local `HUD*`, a static helper, a base-class member, a smart-pointer member, rewritten if/else chains, a const method, and RTM.
+  - If someone finds what stops the hoist, the draft is in scratch as `hard_1572_v4.cpp`.
+- **Arms cross-jump if they look alike.** When every arm has the same shape (direct `GetColor`, or `Tint(const int&)`), VC8 cross-jumps them into one shared tail.
+- **Same-size byte scores can hide a regression.** `float top = ...; pos.y = top;` scored 91.4%, the same as main, but it has 76 wrong instructions against main's 50.
+
 ## PR 2738: hard_1776: 00c0c220 round logged
 
 - **Taking a scalar's address:** `&d`, or a reference to it, moves the scalar out of the low scalar zone into the high vector area (esp+0x64c) and grows the frame by 16. This can't be used to split one shared scalar slot into two.

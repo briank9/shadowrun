@@ -1852,3 +1852,8 @@ hard_1850	007bb1e0	sr::Biped::vfBF	1333	98.4%, 7 tries; no filler. Left: id/src 
 hard_1851	00805170	Actor_TryStartAction	800	97.0%, 7 tries; only the second o->anim load (ebp, for f178) is scheduled before the fld1 arg push instead of after the vtable load
 hard_1852	006f26e0	std::bad_alloc::ctor_dtor	1743	99.9%, 7 tries; MATCH
 hard_1853	00c0c220	Havok::Anim_EvaluateChannelSet	22064	22.0%, 7 tries; hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2); same jump table layout. Knobs: hkSimdReal typedef, case 3 = goto L_skip, Schema_GetType result in a NAMED local `SchemaType ty` (for(;;) + 
+hard_1854	0045e690	Str_SplitWideTokens	493	99.8%, 5 tries; MATCH
+hard_1855	00b5ba00	Havok::hk_00b5ba00	2259	99.6%, 5 tries; MATCH
+hard_1856	007b2e90	Havok::hk_007b2e90	788	99.5%, 5 tries; MATCH
+hard_1857	008cfe30	Vec_ComputeNormalize	1248	99.0%, 7 tries; MATCH
+hard_1858	0090f600	Collision_TestSweep	5348	90.8%, 7 tries; same size (5348), 19 wrong rows: the active arm passes `active` (cvtsi2ss) where the original has fld1 (exact with hud->GetColor directly and a literal 1, but then the hud load is hoisted above the other three arms, 16 bytes short: matched/scra
