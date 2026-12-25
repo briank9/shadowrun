@@ -4867,6 +4867,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSON: A LOOP END THAT JUMPS BACK TO THE FIRST NULL CHECK (Dec 25, 00b75b31 84.5 -> 100%, no filler)
 - `mov eax,edx; test edx,edx; je` shared by the check before the loop and the loop end: the search is an inline bool function that moves the pointer on by reference, `if (!p) return 0; if (!FindKey(p, key)) return 0; return p->value;`. A hand-written loop gives one extra jne.
 
+## LESSONS: hkLocalBuffer IS 8 BYTES; FIXED-SIZE BYTE ARRAYS (Dec 25, 00624010 5,062 bytes and 00660d60 matched, no filler)
+- hkLocalBuffer is a data pointer plus a debug size, 8 bytes, not a 16-byte aligned struct and not only a pointer. It is placed before the 16-byte vectors, and two plain velocity vectors then grow into its slots. That was the 0x10 too much in the frame of 00624010.
+- A local that must not share a slot with a vector of an inner block is declared outside that block. The order of two equal spills follows the order of the assignments (`bB = b` before `pB = p`).
+- `memcmp` result in ecx with `xor eax,eax; sete al`: compare a fixed-size byte array class, `Size() == o.Size() && memcmp(Data(), o.Data(), Size()) == 0`, returned as bool (00660d60).
+
 ## LESSONS: WHAT THE ORDER RULE DOES NOT SOLVE (Dec 25, twelve functions still open)
 - First check that the wrong rows belong to the statement you are changing. In 006db8a0 about 800 variants went to the wrong statement; the rows are the x row of an inlined Matrix::Transform and a matter of operand order.
 - Reloads that the register allocator puts in have equal priority, and the allocator's own order decides (005e3f10, 00713150). Moving statements does not help there; look at the candidates and their priorities.

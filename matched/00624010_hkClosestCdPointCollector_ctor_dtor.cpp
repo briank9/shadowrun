@@ -1,7 +1,6 @@
-// STATUS: 99.6% all instructions match; only the frame is 0x10 too large (poseA at esp+0x204, original 0x1f4 shares the velocity slot)
+// STATUS: MATCH
 // DOES: [Animation] Per-frame ragdoll update of a character: probes the ground under two ragdoll bodies, then writes the ragdoll pose to the skeleton's bone matrices.
 // NAME: RagdollCtrl::Update
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -60,7 +59,7 @@ struct hkQuaternion {
     }
     { const hkReal& r = a.m_vec(3); q.v[0] = b.m_vec.v[0] * r + q.v[0]; q.v[1] = b1(1) * r + q.v[1]; q.v[2] = b3.v[2] * r + q.v[2]; q.v[3] = b3.v[3] * r + q.v[3]; }
     { const hkReal& r = b.m_vec(3); for (int i = 0; i < 4; i++) q.v[i] += a3.v[i] * r; }
-    const hkReal real = J_(a1.read(3) * b1.read(3) - (float)(a3(0) * b3(0) + b.m_vec(1) * a.m_vec.read(1) + b.m_vec.v[2] * a1(2)));
+    const hkReal real = a1.read(3) * b1.read(3) - (float)(a3(0) * b3(0) + b.m_vec(1) * a.m_vec.read(1) + b.m_vec.v[2] * a1(2));
     m_vec = q;
     m_vec(3) = real;
   }
@@ -195,11 +194,11 @@ template <class T> struct hkArray {
     __forceinline T& operator[](int i) const { return m_data[i]; }
 };
 
-template <class T> struct __declspec(align(16)) hkLocalBuffer {
-    T* m_p;
-    __forceinline hkLocalBuffer(int n) { m_p = (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T)); }
-    __forceinline ~hkLocalBuffer() { hkThreadMemory::getInstance().deallocateStack(m_p); }
-    __forceinline T* begin() { return J_(m_p); }
+template <class T> struct PadSpu { T m_storage; __forceinline PadSpu() {} __forceinline PadSpu(const T& t) : m_storage(t) {} __forceinline void operator=(T e) { m_storage = e; } __forceinline T val() const { return m_storage; } __forceinline operator T() const { return m_storage; } };
+template <class T> struct hkFixedArray { PadSpu<T*> m_data; int m_debugSize; __forceinline hkFixedArray() {} __forceinline T* begin() { return m_data.val(); } };
+template <class T> struct hkLocalBuffer : hkFixedArray<T> {
+    __forceinline hkLocalBuffer(int n) { this->m_data = (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T)); }
+    __forceinline ~hkLocalBuffer() { hkThreadMemory::getInstance().deallocateStack(this->m_data.val()); }
 };
 
 struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool((char)b) {} __forceinline operator bool() const { return m_bool != 0; } };
@@ -321,30 +320,30 @@ __forceinline void RagdollCtrl::updateGround(hkaRagdollInstance* rag, float dt)
             bB->m_motion.approxTransformAt(t, &tB);
             if (tB.m_translation.y < tA.m_translation.y) {
                 hkTransform tmp(tA);
-                Phantom* p = pA;
-                hkpRigidBody* b = bA;
-                tA = tB;
-                bA = bB;
-                pA = pB;
-                tB = tmp;
-                pB = p;
-                bB = b;
+Phantom* p = pA;
+hkpRigidBody* b = bA;
+tA = tB;
+bA = bB;
+pA = pB;
+tB = tmp;
+bB = b;
+pB = p;
             }
-            struct Vels { hkVector4 a, b; } vel; vel.b = bB->m_linearVelocity; vel.a = bA->m_linearVelocity;
-            if (m_grounded || (vel.b.lengthSquared3() > 0.1f && vel.a.lengthSquared3() > 0.1f)) {
+            hkVector4 vB = bB->m_linearVelocity; hkVector4 vA = bA->m_linearVelocity;
+            hkVector4 posB; if (m_grounded || (vB.lengthSquared3() > 0.1f && vA.lengthSquared3() > 0.1f)) {
                 hkVector4 posA = tA.m_translation;
                 posA.y = tA.m_translation.y - 0.2f;
                 pA->setPosition(posA, 0.0f);
                 pA->getClosestPoints(c1);
                 m_grounded = true;
-                if (c1.hasHit() && (c1.getNormal().y > 0.6f || (float)fabs(vel.a.y) <= 0.3f))
+                if (c1.hasHit() && (c1.getNormal().y > 0.6f || (float)fabs(vA.y) <= 0.3f))
                     m_grounded = false;
                 if (m_grounded) {
-                    hkVector4 posB = tB.m_translation;
+                    posB = tB.m_translation;
                     posB.y = tB.m_translation.y - 0.2f;
                     pB->setPosition(posB, 0.0f);
                     pB->getClosestPoints(c2);
-                    if (c2.hasHit() && (c2.getNormal().y > 0.6f || (float)fabs(vel.b.y) <= 0.3f))
+                    if (c2.hasHit() && (c2.getNormal().y > 0.6f || (float)fabs(vB.y) <= 0.3f))
                         m_grounded = false;
                 }
             }
