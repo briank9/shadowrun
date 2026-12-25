@@ -1,0 +1,1 @@
+00765180	95.9	0	15	/O2 /Gy /EHsc /arch:SSE2	unchanged (59 wrong rows, 98 aligned): label by reference, one helper per item, nested ifs, early returns, key by reference or pointer, count and list read forms compile the same; a named Point* for the marker 61 rows / 88 aligned, 95.8

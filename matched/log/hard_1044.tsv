@@ -1,0 +1,1 @@
+0059b960	96.8	0	103	/O2 /Gy /EHsc /arch:SSE2	unchanged (11 wrong rows): one string class or two, name through member or getter with and without a named pointer in each loop, direct Replace, cache pointer and handle read forms; a named pointer in the cache loop moves the error to the heap load (17), in the handle loop it moves the saved registers (58)

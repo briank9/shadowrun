@@ -1,0 +1,1 @@
+00891640	83.2	0	19	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged (53 wrong rows, 6 aligned): payment as natural nested if, while, switch, amount test afterwards, bool result, and as an inline member with and without the empty message inside; amount = 1 always comes before the empty-budget block or directly after the cost test

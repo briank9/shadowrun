@@ -1,0 +1,1 @@
+00951e80	88.0	0	121	/O2 /Gy /EHsc	unchanged (29 wrong rows): 7 bodies of the optional int getter in all useful mixes for avg, min and max, max in a local before the call, open coded tests; min gets the right branch form only when avg is the preset -1 form, never both

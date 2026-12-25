@@ -27,12 +27,12 @@ template<class T> struct Iter {
     T* cur;
     T* end;
     Iter() { cur=0; end=0; list=0; }
-    __declspec(noalias) Iter& operator=(const Iter&);
+    __declspec(noinline) Iter& operator=(const Iter& o) { void* n = o.list; list = n; if (n) { cur = o.cur; end = ((T**)n)[2]; } return *this; }
     __forceinline T* Current() const volatile { return cur; }
 };
 template<class T> struct Table {
     int data[6];
-    Iter<T> Begin();
+    __declspec(noinline) Iter<T> Begin() { Iter<T> r; r.list = this; r.cur = (T*)data[1]; r.end = (T*)data[2]; return r; }
 };
 struct Option {
     float score;
@@ -156,11 +156,7 @@ void Bot_Purchase::vf33()
     Plan* plan = owner->plan;
     if (!plan)
         return;
-    Iter<Option> options;
-    Iter<PairOption> pairs;
-    Market* market = g_market;
-    Identifier id;
-    Player* player = owner->table.Get();
+    Iter<Option> options; Iter<PairOption> pairs; Market* market = g_market; Identifier id; Player* player = owner->table.Get();
     if (!player)
         return;
     id = player->id;
@@ -171,8 +167,7 @@ void Bot_Purchase::vf33()
     idle = true;
     delayed = false;
     do {
-        Option* last = Tn(options.end);
-        Option* item = Tn(options.cur);
+        Option* last = Tn(options.end); Option* item = Tn(options.cur);
         PairOption* entry;
         PairOption* other;
         if (item == last && (entry = pairs.Current()) == pairs.end) {

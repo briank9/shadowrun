@@ -1,0 +1,1 @@
+004e0f40	89.6	0	69	/O2 /Gy /EHsc /arch:SSE2	unchanged (10 wrong rows): every variable kept alive at six places, RTM and other flags, a local copy of obj set at its first use, early return, inline helper; nothing saves ebx in the prologue and loads obj late except the known no-code branch on material (3 rows, 99.0, not installed: filler)
