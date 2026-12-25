@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a pointer into a ring of 128 places, under its lock.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

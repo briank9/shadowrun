@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the values at offsets 0x168 and 0x160 of the object to zero, sets the 32-bit value at offset 0x164 of the object to 0x80000000 and sets the values at offsets 0x1c0 and 0x2e1 of the object to zero.
 struct NetState {
     char pad_0[0x160];
     int f160;

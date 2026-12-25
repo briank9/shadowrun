@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::RequestBotSkill
+// DOES: [Network] Asks the host to change how good the bots of a team are.
 void* NetMessage_CreateTypeB(int a, int b);
 struct Owner {
   void Owner_Send(void* msg);

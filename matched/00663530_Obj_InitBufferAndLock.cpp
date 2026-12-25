@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty ring of 128 pointers with a lock at offset 0x20c.
 __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 void __cdecl w_memset(void*, int, unsigned int);
 

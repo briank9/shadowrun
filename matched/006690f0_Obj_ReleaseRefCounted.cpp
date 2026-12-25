@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Counts one user of an object less (offset 4, thread safe), frees its memory when it was the last one, and returns the new count.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void Wrap_FreeWithAllocator(void* p);
 

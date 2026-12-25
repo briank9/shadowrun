@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::QosLookup::Begin
+// DOES: [Network] Starts a connection test to one host with the LIVE library (XNetQosLookup) with up to 64000 bits per second and returns whether that worked.
 int __stdcall Unl6894_Ext12(int a1, void* a2, void* a3, void* a4, int a5, int a6, int a7, void* a8, int a9, int a10, int a11, void* a12);
 
 struct Unl6894_X12 {

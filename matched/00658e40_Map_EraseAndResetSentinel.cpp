@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Takes a recorded change out of the list and sets its number at offset 4 back to unset.
 // Map_EraseAndResetSentinel
 struct MapImpl {
     void EraseByKey(unsigned int* key);

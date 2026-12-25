@@ -1,4 +1,5 @@
 // STATUS: MATCH (hkBool top-test loop, UNROTATED TOP-TEST LOOPS lesson)
+// DOES: [Debug] Fills the 128 numbers from offset 8 on with test values and sets the flag at offset 4; virtual function 1 of ShadowrunMemory.
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 struct ShadowrunMemory {
   char pad_0[4];

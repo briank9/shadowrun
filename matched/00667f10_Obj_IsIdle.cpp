@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether nothing waits and no request runs: the count at offset 0x1d0 is zero and the flag at offset 4 is clear.
 struct Obj {
     char pad_0[4];
     unsigned char b4;

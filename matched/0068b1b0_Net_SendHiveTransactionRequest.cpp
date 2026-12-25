@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::RequestBotCount
+// DOES: [Network] Asks the host to change how many bots a team has.
 void* Factory_NewRecordType10(int a, int b);
 struct Owner {
   void Owner_Send(void* msg);

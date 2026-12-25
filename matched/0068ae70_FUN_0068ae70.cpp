@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::RequestVote
+// DOES: [Network] Asks the host to start a vote.
 void* Obj_CreateWithRetAddr2(float b, int a, int c, int d);
 struct Owner2 {
   void Owner_Submit2(void* msg);

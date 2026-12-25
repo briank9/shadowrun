@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Creates an empty record with an unset number of a user (0 to 3) at offset 0xc.
 extern char g_ref_c_0;
 struct S {
     int f_0;

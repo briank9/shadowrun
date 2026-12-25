@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyInformKickMessage::PartyInformKickMessage_Fill
+// DOES: [Network] Creates a message that tells a player why they were removed from the party, with a text of 32 wide characters.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern void* g_193f778;
 struct D { unsigned d[16]; };

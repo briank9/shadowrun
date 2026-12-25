@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::TeamIdentifier::TeamIdentifier_Copy
+// DOES: [Network] Copies the identifier of a team: its number at offset 0x44 and its text.
 extern char g_vt_f0afd4[];
 extern char g_vt_f3a780[];
 struct Sub {

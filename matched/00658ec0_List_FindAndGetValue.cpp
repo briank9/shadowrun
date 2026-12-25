@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::TransactionRegistry::FindOrZero
+// DOES: [Network] Returns the object registered under a number, or zero when there is none.
 // FLAGS: /O2 /Gy
 // FUNCTION: 00658ec0
 struct Node { int key; int v; Node* next; };

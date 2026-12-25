@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib_RandomSource_Open
+// DOES: [Network] Opens the random number source of Windows and remembers it as the one of the network library (0x153df08).
 // FUNCTION: 0065e900
 extern "C" __declspec(dllimport) int __stdcall CryptAcquireContextA(unsigned long* phProv, const char* szContainer, const char* szProvider, unsigned long dwProvType, unsigned long dwFlags);
 

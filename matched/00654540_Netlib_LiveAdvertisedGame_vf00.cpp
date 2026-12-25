@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the problem that keeps a player from joining a found match: zero when the value at offset 0xec is 1 and the one at offset 0xf0 is 0 or 1, else 1. Virtual function 0 of Netlib::LiveAdvertisedGame.
 namespace Netlib {
 struct LiveAdvertisedGame {
     char pad_0[0xec];

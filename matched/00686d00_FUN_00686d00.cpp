@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Checks whether the own copy of the LIVE session is ready, and updates the queue of players when the value at offset 0x9c is not zero or the state at offset 0xd4 is 1.
 struct Sub_00686d00 {
     char pad_0[0x54];
     int st54;

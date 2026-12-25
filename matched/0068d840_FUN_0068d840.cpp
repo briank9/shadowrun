@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I61)
+// NAME: PCNetwork::PartyDestinationResponseMessage::PartyDestinationResponseMessage_Fill
+// DOES: [Network] Creates a message about whether a party can go to a match; the result is the second argument.
 // derived ctor over a __declspec(novtable) middle class `M(x) : a(g), b(x), c(0)` (stores before the vptr), then
 // `d(y)` after it.
 extern int g_193f76c;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (global ptr->Handle(this))
+// NAME: PCNetwork::WrapperMessage::Handle
+// DOES: [Network] Hands the message on to the network manager; virtual function 2 of PCNetwork::WrapperMessage.
 // FUNCTION: 0067f9c0
 struct Mgr_0067f9c0 {
     void Handle(void* msg);

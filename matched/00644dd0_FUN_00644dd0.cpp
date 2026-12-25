@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::DyconetHiveTransactionRequestMessage::DyconetHiveTransactionRequestMessage
+// DOES: [Network] Creates an empty message with a request to change shared data.
 // ctor: non-polymorphic base M stores its ints before the vptr, body zeroes f_10
 struct Poly { virtual void f(); };
 struct M {

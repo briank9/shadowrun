@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: RegistryKey::Flush
+// DOES: [Files] Writes the changes of a registry key to disk at once, if the key is open; returns the error number.
 extern "C" __declspec(dllimport) long __stdcall RegFlushKey(void* key);
 
 struct RegKeyWrap {

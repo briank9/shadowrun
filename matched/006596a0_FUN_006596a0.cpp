@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_4972: ring index (m8 - a + m0 - 1) % m0, returns m10 + index)
+// DOES: [Containers] Returns the 4-byte entry of a ring buffer that was added the given number of steps before the newest one.
 struct Ring {
     unsigned m0;
     unsigned m4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::TrafficStatistics::GetPacketRate
+// DOES: [Network] Returns the number of packets per second of a traffic measurement, after it has been brought up to date.
 struct RateObj {
   char pad_0[0x178];
   int i178;

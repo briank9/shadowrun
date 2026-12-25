@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Moves the search for matches of friends from the state 1 to the state 2, when friends are waiting; ends it instead when it was cancelled. Returns whether it goes on.
 struct Net {
   char pad_0[0xc0];
   int field_c0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Creates a record of a value and a copy of a wide text with at most 31 characters.
 // FUNCTION: 0068fb20
 __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* d, unsigned int n, const wchar_t* s, unsigned int c);
 void* __cdecl memset(void* d, int c, unsigned int n);

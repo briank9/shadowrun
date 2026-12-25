@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the number of the search at offset 0x38 back to unset and the two flags at offsets 0x94 and 0x95 to on and off; virtual function 2 of Netlib::CGameSearchBase.
 namespace Netlib {
 struct CGameSearchBase {
   virtual void d0();

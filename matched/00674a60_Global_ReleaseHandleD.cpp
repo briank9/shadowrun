@@ -1,4 +1,5 @@
 // STATUS: MATCH (sub_00678290, delete global, zero)
+// DOES: [App] Destroys the object at 0x193da98, if there is one, and clears the pointer to it.
 // FUNCTION: 00674a60
 struct Obj_00674a60 {
     virtual ~Obj_00674a60();

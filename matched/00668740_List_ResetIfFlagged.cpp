@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Waits for the running request, if there is one, then empties the list at offset 0x30 and clears the flag at offset 0.
 struct ListWaiter {
   void Net_LogOverlappedWait();
 };

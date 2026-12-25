@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Returns whether the window of the game is in front; always true while the flag at offset 0x5c is set.
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
 struct Win {
     char pad_0[0x50];

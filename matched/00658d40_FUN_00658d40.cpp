@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns whether a linked list has the given key.
 struct Nd { int key; int pad; Nd* next; };
 struct Lst {
   char pad_0[8];

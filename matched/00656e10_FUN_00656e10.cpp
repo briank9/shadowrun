@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Takes a found match out of the results of a search, unless it is null.
 struct Node656e10 {
     char pad_0[0x1f0];
 };

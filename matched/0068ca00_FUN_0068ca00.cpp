@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template cmpconst)
+// DOES: [Network] Returns whether the 32-bit value at offset 0x340 of the object equals 1.
 struct S {
     char pad_0[0x340];
     int f_340;

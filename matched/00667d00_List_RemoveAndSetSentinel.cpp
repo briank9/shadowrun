@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes an entry out of a linked list and sets its number back to unset.
 // List_RemoveAndSetSentinel
 struct ListImpl {
     void UnlinkAndFreeNode(void* pp);

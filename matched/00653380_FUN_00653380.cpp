@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen: bool B18)
+// DOES: [Network] Returns whether the byte at offset 0x81 of the object is zero, or zero when the 32-bit value at offset 0x78 of the object is zero.
 // FUN_00653380 (18 bytes), see tools/match/gen_bool.py
 struct S {
     char pad_0[0x78];

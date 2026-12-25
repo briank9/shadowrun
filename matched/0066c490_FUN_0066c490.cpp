@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter2)
+// DOES: [Network] Returns the difference between the first 32-bit value of the object and the 32-bit value at offset 8 of the object.
 struct S {
     int f_0;
     char pad_4[0x4];

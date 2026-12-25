@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the first entry below a given entry of a sorted tree by following the left links; the end entry is marked by the byte at offset 0x149; used by Tree_EraseNode.
 struct FlagNode {
   FlagNode* next;
   char pad_4[0x149 - 4];

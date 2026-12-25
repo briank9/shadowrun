@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads a number of single bytes of a network message.
 struct BitWriterX {
   char pad_0[4];
   int type;

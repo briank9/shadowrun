@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets or clears the flag number 4 of the match state as the host.
 struct DyconetAuth {
     void AuthorizeTransaction(unsigned int r);
 };

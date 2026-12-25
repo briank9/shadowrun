@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether two network addresses are equal in the kind of port, the user number and the port.
 struct Key67 {
   char pad[0x44];
   int f44;

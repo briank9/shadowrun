@@ -1,5 +1,6 @@
 // FUNCTION: 0066cb10
 // STATUS: MATCH
+// DOES: [Network] Returns whether a number lies in a range: at most the length at offset 0x1d8 after the start at offset 0x1d0; false while the start is unset.
 
 struct Window {
     char pad_0[0x1d0];

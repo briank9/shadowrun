@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0% byte-identical)
+// NAME: PCNetwork::PartyInformKickMessage::PartyInformKickMessage
+// DOES: [Network] Creates an empty message that tells a player that they were removed from the party.
 // FUNCTION: 0068f7c0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <string.h>

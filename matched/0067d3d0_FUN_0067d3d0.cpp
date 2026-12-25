@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a found match to offset 0x10, stores the value at offset 0x1d4 and clears its text.
 // FUNCTION: 0067d3d0
 struct Sub67d3d0 { void Start(int x); };
 struct Ob67d3d0 {

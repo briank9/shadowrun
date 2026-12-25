@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a network address into a message: 32 bits of the user number, 16 bits (offset 0x50) and the kind of port with 3 bits.
 struct Obj {
     void Sub48(char* p);
     void Sub50(char* p);

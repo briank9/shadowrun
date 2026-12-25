@@ -1,6 +1,7 @@
 // FUNCTION: 00661180
 // FLAGS: /O2 /Gy /arch:SSE2
 // STATUS: MATCH
+// DOES: [Network] Creates three empty entries with an unset 64-bit number and clears the flag at the start.
 
 #include <string.h>
 

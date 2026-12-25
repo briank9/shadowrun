@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen: bool B06)
+// DOES: [Network] Returns whether the first 32-bit value of the object equals the given value.
 // FUN_00670680 (14 bytes), see tools/match/gen_bool.py
 struct S {
     int f;                                   // +0x0

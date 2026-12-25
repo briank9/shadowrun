@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Drops the oldest entry of a ring buffer and marks it as empty when it was the last one.
 struct Ctr { unsigned mod_0; unsigned char flag_4; unsigned cmp_8; unsigned pos_c; void FUN_0063dc70(); };
 
 // FUNCTION: 0063dc70

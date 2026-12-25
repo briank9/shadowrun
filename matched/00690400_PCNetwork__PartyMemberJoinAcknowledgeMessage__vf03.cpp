@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyMemberJoinAcknowledgeMessage::Release
+// DOES: [Network] Gives the memory of the object back to the memory object of the network library (memory category 0x79); virtual function 3 (Release) of PCNetwork::PartyMemberJoinAcknowledgeMessage.
 // PCNetwork::PartyMemberJoinAcknowledgeMessage::vf03: g_allocator->Free(this, MemTag(0x79)) (same shape as 0063fd80). MemTag by value with a user copy ctor
 // gives push ecx; mov edx,esp; mov [edx],imm. Allocator copied into a local first.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

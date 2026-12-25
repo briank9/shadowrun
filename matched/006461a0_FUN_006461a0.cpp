@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty entry of a connection list with an unset connection identifier.
 struct __declspec(novtable) PolyB { virtual void vf00(); char m_c; char pad[0x43]; PolyB() { m_c = 0; } };
 struct Poly : PolyB { virtual void vf00(); };
 struct Pair { int a, b; Pair() : a(0), b(0) {} void Reset() { a = 0; b = 0; } };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::BandwidthHistory::IsNextStepSafe
+// DOES: [Network] Returns whether at most 10 percent of the tests failed up to a rate 16000 above the one at offset 4; false when there is no result yet.
 // FUNCTION: 0x00661ea0
 struct HitStats {
     int pad_0;

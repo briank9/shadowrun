@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the text "game" when the value at offset 4 is zero, else "party".
 // Picks one of two global addresses by a flag dword at +4.
 extern char g_f33ea0[];
 extern char g_f33e98[];

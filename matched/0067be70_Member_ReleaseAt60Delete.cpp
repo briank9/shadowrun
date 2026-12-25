@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Deleting destructor: frees the memory that the pointer at offset 0x60 refers to, if any, and then the object itself if asked to.
 extern int g_memTag_11e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH (store order 448,44c,452 with ref-form on the last store)
+// DOES: [Network] Creates an empty record of a file; its 64-bit number at offset 0x448 is unset.
 struct FlagSub {
     void Flag_ClearByte(void);
 };

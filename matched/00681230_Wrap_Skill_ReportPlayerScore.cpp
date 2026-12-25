@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Notes the score of a player for the report of the match session to LIVE.
 struct Args {
     int pad_0[0x50 / 4];
     int a;

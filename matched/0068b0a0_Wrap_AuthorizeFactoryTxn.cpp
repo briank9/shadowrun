@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::SetCountdown
+// DOES: [Network] Sets the countdown of the lobby as the host.
 void* Factory_NewTxnDefault0x238(char c, float x);
 struct Owner {
   void Owner_Submit(void* msg);

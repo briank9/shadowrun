@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork_Release
+// DOES: [Network] Counts one user of the network part of the game less and shuts it down when it was the last one.
 extern int g_netlib_refcount;
 void Netlib_ReleaseGlobalObjs();
 void Callbacks_NotifyAllOne();

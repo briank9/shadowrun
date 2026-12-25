@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets the byte at offset 0xa8 of the object to 1 and copies 12 bytes from the given record to the object (offset 0x9c); virtual function 10 of PixelStorm::OrderFormEffect and 1 more class.
 // FLAGS: /O2 /Gy /EHsc
 struct OrderFormEffect
 {

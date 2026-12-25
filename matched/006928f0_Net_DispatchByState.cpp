@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads a network address that may be unset: a bit that is 1 when it is unset comes first.
 void __stdcall BitStream_ReadBool(char* p);
 void __stdcall Obj_CheckReadyThenReset(int p);
 

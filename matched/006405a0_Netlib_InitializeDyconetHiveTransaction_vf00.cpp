@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Transaction::DeletingDestructor_006405a0
+// DOES: [Network] Destroys an object of the class Netlib::Transaction and frees its memory if asked to: sets the vtable and, if asked to, gives the memory of the object back to the memory object of the network library (memory category 0x45).
 // Netlib::Transaction::vf00: scalar deleting destructor: empty virtual dtor, free through the game allocator
 // (MemTag 0x45).
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };

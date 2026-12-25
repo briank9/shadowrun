@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Network] Stores the given value at offset 0x8078 of the object.
 struct S {
     char pad_0[0x8078];
     int f_8078;

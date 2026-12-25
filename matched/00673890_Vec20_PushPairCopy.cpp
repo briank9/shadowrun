@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the place and the number of a screen to the list of all screens (called by Windows for each one); always returns 1.
 // FUNCTION: 00673890
 struct Pair16 { unsigned __int64 a; unsigned __int64 b; };
 #pragma pack(push, 4)

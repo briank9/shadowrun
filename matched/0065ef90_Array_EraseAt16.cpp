@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Takes the chosen 16-byte entry out of an array and moves the later ones up.
 struct Arr16 {
     unsigned count;
     void EraseAt(int idx);

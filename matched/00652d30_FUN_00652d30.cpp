@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the state at offset 0x54 is 2 or 3.
 struct Obj {
   char pad_0[0x54];
   int field_54;

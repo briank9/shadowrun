@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Hands out the pointer at offset 0x12c0, clears it and returns whether there was one.
 struct TakeObj {
     char pad_0[0x12c0];
     void* f12c0;

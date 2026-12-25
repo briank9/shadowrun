@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores the given value at offset 0x8080 of the object and sets the byte at offset 0x807c of the object to 1; used by Netlib::Conduit::Open.
 struct Class_SetPendingValue_Obj {
     char pad_0[0x807c];
     unsigned char pending_807c;

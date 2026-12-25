@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns whether the bit with the given number is set in the value at offset 0xb28.
 struct Flags {
     char pad0[0xb28];
     int bits;

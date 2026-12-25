@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 0066a630
+// DOES: [Network] Tells the queue of outgoing message pieces that a packet is lost, unless the queue is stopped.
 struct AckSub {
   void Net_AckFragmentsByKey(unsigned __int64 key);
 };

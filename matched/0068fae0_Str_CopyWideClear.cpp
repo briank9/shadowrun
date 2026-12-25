@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Creates an empty record of a value and a text of 32 wide characters.
 extern "C" void* __cdecl GameMemset(void* p, int c, unsigned int n);
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* dst, unsigned int numDest, const wchar_t* src, unsigned int count);
 struct WideStr {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the party how the try to join a match ended; virtual function 4 of PCNetwork::GameConnection.
 extern struct PartyMgr g_partyMgr;
 
 struct PartyMgr {

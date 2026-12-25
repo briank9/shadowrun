@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns how much data a host may send: a share for each client (1300 times 240 for a normal one, 50000 for one that is tested for more bandwidth).
 // FLAGS: /O2 /Gy
 // FILLER: _ReadWriteBarrier() makes no code; it keeps the second call in front of the multiplication.
 // FUNCTION: 0064f590

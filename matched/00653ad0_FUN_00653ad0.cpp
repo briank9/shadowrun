@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a record of an empty 64-byte buffer and two values.
 void Base6416(void* self, int z, int sz);
 struct Obj6416b {
   char pad[0x40];

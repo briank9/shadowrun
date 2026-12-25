@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the own client of the match, remembers the key of the old match and updates the limit of players; virtual function 25 of PCNetwork::GameConnection.
 namespace Netlib { struct DyconetClient { virtual void dummy(); }; }
 struct GameClient : Netlib::DyconetClient { virtual void dummy(); };
 struct KeypairSaver { void Save(); };

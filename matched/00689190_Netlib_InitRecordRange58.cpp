@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 88-byte entries, first to last, to another place and returns the end of the copy; used by UserPairArray_CopyBackward.
 // FUNCTION: 00689190
 void Netlib_InitRecordRange58(char* first, char* last, char* parent) {
   for (; first != last; first = first + 0x58) {

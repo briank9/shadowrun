@@ -1,4 +1,5 @@
 // STATUS: MATCH (vcall slot 5 loaded first, flag byte store, tail jump)
+// DOES: [Network] Marks that the host has answered (offset 0xd8) and calls virtual function 5.
 typedef void (__thiscall *VF)(void*);
 struct S {
     virtual void v0();

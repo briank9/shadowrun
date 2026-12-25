@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::Read16
+// DOES: [Network] Reads a 16-bit number from a message; marks an error when there are not enough bits left.
 // BitReader_Read16: sets the flag byte when fewer than 16 bits remain, else reads 16 bits and advances.
 struct BitReader {
   int pad_0[2];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::StartReplicationRequestMessage::StartReplicationRequestMessage_Fill
+// DOES: [Network] Creates a message that asks to start sharing data.
 extern int DAT_0153dcb0;
 extern char Msg_vftable_f34654;
 struct Msg {

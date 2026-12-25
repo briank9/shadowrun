@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Prepares a bit list with the given number of bits, all of them clear.
 // FUN_0066b7d0 (30 bytes): n = bits; memset(data, 0, (bits + 7) >> 3)
 #include <string.h>
 struct BitArr {

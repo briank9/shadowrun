@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Network] Returns the 8-byte value at offset 0x4010 of the object.
 struct S {
     char pad_0[0x4010];
     double f_4010;

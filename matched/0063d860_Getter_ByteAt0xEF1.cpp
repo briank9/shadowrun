@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the byte at offset 0xef1 of the object; used by Netlib_UpdateBandwidthTests.
 struct Obj_ef1 {
   char pad_0[0xef1];
   unsigned char field_ef1;

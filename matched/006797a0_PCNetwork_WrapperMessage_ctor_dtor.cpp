@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::WrapperMessage::~WrapperMessage
+// DOES: [Network] Destroys an object of the class PCNetwork::WrapperMessage: sets the vtable and frees the memory that the pointer at offset 0xb0 refers to.
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 extern int DAT_011e86d8;
 

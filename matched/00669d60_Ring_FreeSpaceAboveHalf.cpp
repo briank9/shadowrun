@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns whether a ring buffer of 4096 places holds at least 2048 entries.
 struct Ring {
   char pad_0[4];
   unsigned int head;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty linked list with a first and a last mark inside the object.
 struct Node58 { unsigned h; int pad_4; Node58* next; Node58* prev; };
 struct List58 { Node58 a; Node58 b; int n; List58* Init(); };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Input_HasJapaneseKeyboard
+// DOES: [Input] Returns whether the computer has a Japanese keyboard; finds that out once and remembers it at 0x10ff028.
 extern int g_00679380_state;
 int Init_00679300(void);
 

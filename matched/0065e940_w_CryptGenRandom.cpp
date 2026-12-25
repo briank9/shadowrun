@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib_RandomSource_Fill
+// DOES: [Network] Fills memory with random bytes from the random number source of Windows.
 extern "C" __declspec(dllimport) int __stdcall CryptGenRandom(unsigned long hProv, unsigned long len, unsigned char* buf);
 
 struct CryptHolder {

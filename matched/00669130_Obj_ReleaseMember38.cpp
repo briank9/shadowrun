@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the listener at offset 0x38 that the message is lost (virtual function 1), gives the listener up and frees it when nobody else uses it.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void Wrap_FreeWithAllocator(void* p);
 struct Ref {

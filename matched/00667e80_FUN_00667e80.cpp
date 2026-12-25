@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a list entry with a copy of the result of a player and the links to the two entries beside it.
 struct Obj667 {
   char pad_0[0xc8];
   unsigned f_c8;

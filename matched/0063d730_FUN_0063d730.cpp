@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the number at offset 0x1c4 of the object at offset 0xe00 minus 1, or zero when it is zero.
 struct Mid {
     char pad0[0x1c4];
     unsigned cnt1c4;

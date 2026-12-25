@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::~Bitstream
+// DOES: [Network] Destroys a message and frees its memory, if it has any.
 extern char Netlib_Bitstream_vftable[];
 void Net_ReleaseBuffers(void);
 

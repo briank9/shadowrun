@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the records of the files that LIVE stores for the four users, with an unset 64-bit number at the start.
 void __stdcall FUN_00989724(void* p, unsigned n, unsigned m, void* f, void* g);
 void FUN_0065fe00();
 void FUN_0065fee0();

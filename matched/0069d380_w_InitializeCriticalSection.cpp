@@ -1,4 +1,5 @@
 // STATUS: MATCH (volatile on the store after the misplaced one pins the order)
+// DOES: [Core] Creates an empty queue with a lock at offset 0x18; the value at offset 0 is 1.
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 struct CsObj {
     int f0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 14 (table offset 0x38) of the Netlib::CMessageBasedQosManager object (0x153da98); does nothing when the Netlib::CMessageBasedQosManager object (0x153da98) does not exist.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #pragma pack(push, 2)
 struct Rec10 { __int64 v; short w; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::QosLookup::End
+// DOES: [Network] Ends a connection test: sets the state 5 and frees the answer of the LIVE library (XNetQosRelease).
 // w_Ordinal_72: member function; clears the handle at +0x4c (releasing it through Ordinal_72 if set) and sets +0x54 to 5
 void __stdcall Ordinal_72(int handle);
 

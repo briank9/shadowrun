@@ -1,4 +1,5 @@
 // STATUS: MATCH (bool b; Probe(&b); if (b) return; Use(p ? &p->m : 0);)
+// DOES: [Network] Reads a user number that may be unset from a message: one bit that is 1 when it is unset, and 64 bits (to offset 0x48) only when it is set.
 // FUNCTION: 006463f0
 // FLAGS: /O2 /Gy
 struct Obj2 { char pad[0x48]; int m; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::DyconetHiveTransactionRequestMessage::Release
+// DOES: [Network] Deletes the message with its deleting destructor (virtual function 4), unless the pointer is null; virtual function 3 of Netlib::DyconetHiveTransactionRequestMessage.
 struct VtObj {
     virtual void vf0();
     virtual void vf1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::CQosManager::IsDone
+// DOES: [Network] Returns whether the connection test to a match has ended (state 4 or 5); false when there is no such test. Virtual function 0 of Netlib::CQosManager.
 int __stdcall Net_FindPeerByAddress_00655550(unsigned h);
 namespace Netlib {
 struct CQosManager { bool vf00(unsigned h); };

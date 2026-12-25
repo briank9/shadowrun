@@ -1,4 +1,5 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), user identifier with a 64-bit key assigned from a temporary
+// DOES: [Network] Creates an empty list entry with an unset user identifier and the links to the two entries beside it.
 // FLAGS: /O2 /Gy /MD
 struct Key64 { unsigned lo, hi; __forceinline Key64() {} __forceinline Key64(unsigned a) : lo(a) {} __forceinline Key64(unsigned a, unsigned b) : lo(a), hi(b) {} };
 struct PKey { Key64 k; PKey() { k = Key64(0, 0x80000000); } };

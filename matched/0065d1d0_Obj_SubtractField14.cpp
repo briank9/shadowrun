@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::MoveBack
+// DOES: [Network] Moves back in a message by the given number of bits, unless there was an error.
 struct Obj {
     char pad_0[0x14];
     int field14;

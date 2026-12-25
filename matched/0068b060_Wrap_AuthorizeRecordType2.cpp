@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::SetAppState
+// DOES: [Network] Sets the state of the program that all players share, as the host.
 void* Factory_NewRecordType2(const int& v);
 struct Owner {
   void Owner_Submit(void* msg);

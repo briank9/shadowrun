@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I61)
+// NAME: Netlib::DyconetHiveTransactionRequestMessage::DyconetHiveTransactionRequestMessage_Fill
+// DOES: [Network] Creates a message with a request to change shared data; the change is the second argument.
 // derived ctor over a __declspec(novtable) middle class `M(x) : a(g), b(x), c(0)` (stores before the vptr), then
 // `d(y)` after it.
 extern int g_153cedc;

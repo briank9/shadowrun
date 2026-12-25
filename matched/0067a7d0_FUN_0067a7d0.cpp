@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the values at offsets 0x168 and 0x160 of the object to zero and sets the 32-bit value at offset 0x164 of the object to 0x80000000.
 // Thiscall reset of three fields: byte +0x168 = 0, int +0x160 = 0, int +0x164 = 0x80000000.
 struct ResetRec {
     char pad_0[0x160];

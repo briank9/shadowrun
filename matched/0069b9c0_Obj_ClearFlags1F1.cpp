@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Game modes] Sets the bytes at offsets 0x1f1, 0x1f2 and 0x1f6 of the object to zero; used by PostGameState_Unload.
 struct Obj {
     char pad_0[0x1f1];
     unsigned char f1f1;

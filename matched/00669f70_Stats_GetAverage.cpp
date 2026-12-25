@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the average amount of a measurement: the 64-bit sum at offset 0x180 divided by the count at offset 0x178, or 0 without entries.
 // Stats_GetAverage
 struct Stats {
   char pad_0[0x178];

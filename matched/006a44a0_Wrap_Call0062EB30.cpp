@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the 4-bit number at offset 0x44 of a network identifier into a message.
 // FUNCTION: 006a44a0
 void Wrap_WriteBitsCode5_0062eb30(int v);
 

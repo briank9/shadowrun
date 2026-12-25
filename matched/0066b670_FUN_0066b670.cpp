@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Sets the 32-bit value at offset 0 of the object to 0x12 and returns the object.
 struct S {
     int f_0;
     S* FUN_0066b670();

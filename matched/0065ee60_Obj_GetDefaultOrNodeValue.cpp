@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the middle one of the results of the bandwidth tests, or 128000 when there is none.
 // Obj_GetDefaultOrNodeValue: cmp [count],0 + reload = a volatile re-read of count inside the if; the unfolded
 // add 1 / shl 4 comes from a Tn join on the node index.
 template<class T> inline T Tn(T x) { return x ? x : x; }

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the sum of the first 32-bit value of the given record times 0xd68 and the object plus 8.
 struct Tbl {
     void* At(const int* p);
 };

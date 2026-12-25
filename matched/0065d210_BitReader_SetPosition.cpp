@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::SetPosition
+// DOES: [Network] Sets the place in a message; marks an error instead when it lies behind the end.
 struct BitReader {
     char pad_0[0x14];
     unsigned int f14;

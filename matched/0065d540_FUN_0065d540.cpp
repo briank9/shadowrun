@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::Peek8
+// DOES: [Network] Reads a byte from a message without moving on in it.
 struct BitStream {
   char pad_0[8];
   unsigned char* buf;

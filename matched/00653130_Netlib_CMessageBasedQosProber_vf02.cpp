@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 3 of the object and returns 1; virtual function 2 of Netlib::CMessageBasedQosProber.
 namespace Netlib {
 struct CMessageBasedQosProber {
     void *vtable_ptr;

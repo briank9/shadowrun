@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether the three 32-bit values from offset 0x44 on are equal in two records.
 struct Key44 {
   char pad[0x44];
   int a44;

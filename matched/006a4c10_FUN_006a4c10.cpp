@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the 8-byte value at offset 0x40 of the clock (0x126deec).
 struct DoubleHolder {
     char pad_0[0x40];
     double d40;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::TrafficStatistics::TrafficStatistics
+// DOES: [Network] Creates a traffic measurement over 5000 milliseconds in 20 steps of 250.
 struct NetParams {
     char pad_0[0x10];
     int f10;

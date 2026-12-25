@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PC::RasterizerPC9::ColorFill
+// DOES: [Rendering] Fills a whole surface with one color (ColorFill of Direct3D); virtual function 90 of PC::RasterizerPC9.
 struct Obj;
 typedef void (__stdcall *VFn8c)(Obj*, int, int, int);
 

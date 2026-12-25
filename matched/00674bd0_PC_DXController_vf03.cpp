@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Gives up the device of a game controller; virtual function 3 of PC::DXController.
 // PC::DXController::vf03
 struct DXIface {
     virtual void __stdcall s0();

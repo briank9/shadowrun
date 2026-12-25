@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores a new state at offset 0xf60 and the present time at offset 0xf68.
 void w_timeGetTime(int* p);
 
 struct TimerStamp {

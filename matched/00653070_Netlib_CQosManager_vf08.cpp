@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Ends all connection tests and clears the flag at offset 0x2738; virtual function 8 of Netlib::CQosManager.
 // Netlib::CQosManager::vf08: calls virtual slot 9 (+0x24), then clears the bool at +0x2738.
 struct CQosManager {
   virtual void vslot0();

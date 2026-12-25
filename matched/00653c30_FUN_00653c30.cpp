@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Fills a record with a copy of the given 64 bytes and two values and returns it.
 struct Blk6416 { int d[16]; };
 struct Obj6416c : Blk6416 {
   int a40;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the chosen 64-bit entry of the array at offset 0xf8 through the first argument.
 struct PairSlot {
     int lo;
     int hi;

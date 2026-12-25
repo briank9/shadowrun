@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the user number at offset 0x160 equals that of the given address.
 struct NetAddrMatch {
     char pad_0[0x160];
     int f160;

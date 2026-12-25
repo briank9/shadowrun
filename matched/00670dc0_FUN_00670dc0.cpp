@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 006713f0)
+// DOES: [Containers] Copies a record of 44 bytes: a value, a flag, a second value and 32 single bytes.
 struct Rec36 {
   unsigned a;
   unsigned char b;

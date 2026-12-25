@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Copies a wide text into a buffer of 32 characters.
 extern "C" __declspec(dllimport) int wcscpy_s(wchar_t* dst, unsigned int size, const wchar_t* src);
 
 // FUNCTION: 00653c10

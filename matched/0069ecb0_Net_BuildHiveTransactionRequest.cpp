@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the host to set or clear the first flag of the match state.
 struct DyconetHiveTransactionRequestMessage {
     void ctor_dtor(unsigned int v);
 };

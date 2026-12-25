@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the list of awaited packets is empty: its start and its end are the same 64-bit number.
 struct Unl4750Quad {
     int m0; int m4; int m8; int mc;
     int Query();

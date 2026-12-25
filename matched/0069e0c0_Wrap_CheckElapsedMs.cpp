@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether something arrived lately on the connection at offset 0xb04.
 // FUNCTION: 0069e0c0
 struct Timer {
   void Timer_CheckElapsedMs();

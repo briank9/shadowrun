@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Keeps the connection at offset 0xb04 alive for the given time, if its flag at offset 0x97f8 is set.
 struct Sub {
   char pad_0[0x97f8];
   char flag;

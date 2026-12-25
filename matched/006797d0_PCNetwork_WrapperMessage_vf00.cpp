@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the entry of the table at 0x1278038 for the kind of the inner message (offset 0xbc); virtual function 0 of PCNetwork::WrapperMessage.
 extern int g_wrapperMessageTable[];
 
 namespace PCNetwork {

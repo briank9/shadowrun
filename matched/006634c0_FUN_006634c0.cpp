@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the value of the last 16-byte entry of an array, or zero for an empty one; its 64-bit number goes out through the argument, if given.
 // thiscall: r = last entry's word at this+count*16-8; out gets the 8-byte entry at this+count*16 if out != 0
 struct S {
     int count;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stops the queue of outgoing message pieces with the state 2, unless it is stopped already.
 void __stdcall Singleton_EnsureOutboundQueue(int code);
 
 struct Obj {

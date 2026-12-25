@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies 8 bytes from the given record to the object (offset 0x10).
 struct S {
     char pad_0[0x10];
     int a;

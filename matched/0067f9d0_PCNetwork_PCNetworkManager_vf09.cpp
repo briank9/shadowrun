@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Makes the match known on the local network and closes the ports, if the flag at 0x127a049 is set; always returns 1. Virtual function 9 of PCNetwork::PCNetworkManager.
 struct NetSockets {
     void __thiscall Close();
 };

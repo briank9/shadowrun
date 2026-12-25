@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [App] Puts a window back to the place that is stored in the registry; returns false when nothing is stored.
 // Fn_00672370: cdecl lookup into a local, then import call when the result is non-zero
 __declspec(dllimport) int __stdcall ImportFn(int a, int b);
 struct Lookup {

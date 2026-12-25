@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 18 of the object with two values.
 typedef int (__stdcall *VF_678260)(void* self, int a, int b);
 struct Fwd678260 {
     int Forward(int a, int b);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the answer to a request to start sharing data: the kind of the message and a 64-bit number that may be unset; virtual function 1 of Netlib::StartReplicationResponseMessage.
 struct NetBuf {
   void Msg_ReadFlagOrResetBuf(void* p);
 };

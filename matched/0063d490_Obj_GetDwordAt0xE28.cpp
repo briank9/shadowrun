@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the 32-bit value at offset 0xe28 of the object.
 struct Obj_e28 {
   char pad_0[0xe28];
   int field_e28;

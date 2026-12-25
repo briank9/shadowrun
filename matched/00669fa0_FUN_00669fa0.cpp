@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Adds a 64-bit number to the one of the object, clears the upper half of the sum and returns the object.
 struct S00669fa0 {
     unsigned lo;
     unsigned hi;

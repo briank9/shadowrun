@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Stores the present date and time as a 64-bit number (seconds since 1970) and returns its address.
 typedef long long __time64_t;
 extern "C" __declspec(dllimport) __time64_t _time64(__time64_t* p);
 

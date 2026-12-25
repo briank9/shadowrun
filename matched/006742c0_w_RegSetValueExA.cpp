@@ -1,4 +1,6 @@
 // STATUS: MATCH 100.0% (59/59 bytes) agent=g7
+// NAME: RegistryKey::WriteInt
+// DOES: [Files] Writes a 32-bit number into the registry key, if it is open; notes the error number and returns it.
 // FUNCTION: 0x006742c0
 extern "C" __declspec(dllimport) long __stdcall RegSetValueExA(
     void* hKey, const char* lpValueName, unsigned long Reserved,

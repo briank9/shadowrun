@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the values at offsets 0x1c, 0x20 and 0x18 of the object to zero; virtual function 11 of Netlib::VoiceDataPipe and 1 more class.
 namespace Netlib {
 struct VoiceDataPipe {
   char pad_0[0x18];

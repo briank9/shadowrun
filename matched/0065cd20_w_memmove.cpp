@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::WriteBytes
+// DOES: [Network] Writes whole bytes into a message, whose place must be at a full byte; marks an error when there is not enough room.
 extern "C" void* memmove(void* dst, const void* src, unsigned int n);
 
 struct BitSink {

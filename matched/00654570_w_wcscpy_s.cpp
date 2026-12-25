@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a wide text into the buffer of 32 characters at offset 0x20c.
 extern "C" __declspec(dllimport) int wcscpy_s(wchar_t* dst, unsigned int size, const wchar_t* src);
 
 struct WBuf {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a text into a message: 16 bits for its length, then its characters.
 struct ByteWriter {
   void WriteBitsB(unsigned* count);
   void WriteByte(int v);

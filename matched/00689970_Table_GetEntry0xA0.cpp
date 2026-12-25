@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 160-byte entries as copies of one value and returns the end of the filled range.
 void Array_ConstructRecords0xA0(int a, int b, int c, int d, int e, int f);
 struct Tbl {
     int GetEntry0xA0(int base, int idx, int p3);

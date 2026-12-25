@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Tells the queue of outgoing message pieces that a packet has arrived, unless the queue is stopped.
 struct AckSub {
   void Net_AckFragmentsByKey(unsigned __int64 key);
 };

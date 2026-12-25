@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyRequestKickMessage::PartyRequestKickMessage
+// DOES: [Network] Creates an empty message that asks to remove a player from the party.
 // FLAGS: /O2 /Gy
 extern int g_obj;
 struct __declspec(novtable) B { virtual void f(); int a4, a8, ac; __forceinline B(int x, int y) : a4(x), a8(y), ac(0) {} };

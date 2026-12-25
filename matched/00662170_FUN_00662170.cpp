@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty record of 200 results; the 64-bit number of each is unset.
 // FUNCTION: 00662170
 struct T662170 {
     unsigned char a;

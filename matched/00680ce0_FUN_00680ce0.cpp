@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Hands a value on to the party of the players (0x1940160).
 struct Party {
     void Party_ProcessStateUpdate(int param_1);
 };

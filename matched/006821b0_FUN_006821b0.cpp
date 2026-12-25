@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::TeamIdentifier::TeamIdentifier
+// DOES: [Network] Creates an object of the class PCNetwork::TeamIdentifier: stores the given value at offset 0x44 of the object, sets the byte at offset 4 of the object to zero.
 struct D_6821b0 {
     unsigned char b4;
     unsigned char pad_5[0x3f];

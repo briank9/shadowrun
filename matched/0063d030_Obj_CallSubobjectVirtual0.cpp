@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 0 (table offset 0) of the object behind the pointer at offset 0x718; does nothing when the 32-bit value at offset 0x718 of the object is zero.
 struct Sub {
   virtual int f0();
 };

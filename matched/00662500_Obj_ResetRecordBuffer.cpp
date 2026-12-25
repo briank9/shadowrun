@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the 200 bytes at offset 0x10 and the count at offset 0xc, when the record is in use, then marks it as unused.
 void* __cdecl w_memset(void* p, int v, unsigned int n);
 
 struct Obj {

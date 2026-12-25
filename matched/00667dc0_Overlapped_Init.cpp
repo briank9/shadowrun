@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Prepares a request about a match session for LIVE: clears its results and stores the session.
 // FLAGS: /O2 /Gy /arch:SSE2
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

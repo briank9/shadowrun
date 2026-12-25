@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Ends all effects and destroys the particle manager.
 // FUNCTION: 006a4750
 struct Mgr6a4750 { void A(); void B(); };
 extern Mgr6a4750* g_1941a58;

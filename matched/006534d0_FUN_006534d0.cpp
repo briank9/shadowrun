@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns how far the test of a found match is as text: "Probed", "Pinged" or "Pinging".
 extern char g_s5350_38;
 extern char g_s5350_28;
 extern char g_s5350_18;

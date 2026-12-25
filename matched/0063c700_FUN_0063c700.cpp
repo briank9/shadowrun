@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether neither of the two flags at offsets 0xadc and 0xae6 is set.
 struct B63c700 {
   char pad_0[0xadc];
   unsigned char fadc;

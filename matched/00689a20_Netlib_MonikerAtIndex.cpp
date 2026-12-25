@@ -1,5 +1,6 @@
 // FUNCTION: 00689a20
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 88-byte entries as copies of one value and returns the end of the filled range.
 
 #include <vector>
 

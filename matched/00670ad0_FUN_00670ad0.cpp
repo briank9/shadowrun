@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty message piece and marks it as used.
 struct Obj_00670ad0 {
     char pad_0[0x2c];
     unsigned char f2c;

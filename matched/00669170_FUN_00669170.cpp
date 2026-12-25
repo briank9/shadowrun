@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template testzero)
+// DOES: [Network] Returns whether the 32-bit value at offset 0x4018 of the object is not zero.
 struct S {
     char pad_0[0x4018];
     int f_4018;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Asks the host to set one of the six flags of the party state and to clear the others.
 // FUNCTION: 006a1240
 struct Inner { int Method(int r); };
 int __cdecl Helper(void* p, int a);

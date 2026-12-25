@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Fills an outgoing packet with waiting message pieces from the queue at offset 0x48.
 struct NetSub { void CheckFragmentsInFlight(int a, int b, int c); };
 struct NetWrap { char pad_0[0x48]; void CheckFragmentsInFlight_Fwd(unsigned __int64 ab, int c); };
 

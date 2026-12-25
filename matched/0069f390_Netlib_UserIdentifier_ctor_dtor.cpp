@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns a copy of the user identifier at offset 0x190: its user number and its text.
 // Netlib::UserIdentifier::ctor_dtor (0042a070): return the identifier at +0x190 by value (hidden pointer): the
 // implicit copy ctor copies the non-polymorphic first-declared base (int64 at +0x48), the polymorphic base data
 // (+4, 64 bytes), then stores the vptr.

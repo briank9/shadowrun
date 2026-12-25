@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the first value and the 64-byte text form of a network identifier and returns the object.
 #include <string.h>
 #pragma intrinsic(memcpy)
 struct Blk {

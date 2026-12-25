@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0% byte-identical)
+// DOES: [Network] Clears the queue of incoming message pieces: its two places, its 4096 pointers and its state.
 // FUNCTION: 00670c00
 void* w_memset(void* dst, int c, unsigned n);
 struct Buffer {

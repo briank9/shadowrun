@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Packet::EndWriting
+// DOES: [Network] Ends the writing of a packet; writes the length of the last part in front of it when one is open; virtual function 4 of Netlib::Packet.
 namespace Netlib {
 struct Bitstream { char pad_0[0x18]; unsigned field_18; void vf04(); };
 struct Packet {

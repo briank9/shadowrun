@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Puts an object back into a pool: clears its flag at offset 0 and lowers the number of used ones.
 struct Pool19 {
   int count;
   void* items[];

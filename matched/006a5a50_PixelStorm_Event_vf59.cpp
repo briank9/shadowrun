@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Particles] Returns the object that the reference at offset 0x16c points to, or null while the bit 0x100 at offset 0x28 is clear; virtual function 89 of PixelStorm::Event.
 namespace PixelStorm {
 struct Resolver {
   int Handle_ResolveSelfC();

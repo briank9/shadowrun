@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Fills a range of 20-byte entries with copies of one value.
 // FUNCTION: 00672580
 struct E20_6935 { int v[5]; };
 

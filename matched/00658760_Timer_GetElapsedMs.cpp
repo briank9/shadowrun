@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns how many milliseconds have passed since the moment at offset 0x38.
 int* __cdecl w_timeGetTime(void* out);
 
 struct Timer {

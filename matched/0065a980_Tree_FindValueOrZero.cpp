@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the object at offset 0x50 of the entry with the given user from the list at offset 8, or zero when there is none.
 struct ListSub {
   void FindNodeByKey48(int* out, int key);
 };

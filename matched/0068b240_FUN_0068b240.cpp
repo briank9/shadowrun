@@ -1,4 +1,5 @@
 // STATUS: MATCH (3 separate Flag locals f1,f2,f3; f1.b=0)
+// DOES: [Containers] Empties the array of 160-byte entries between offsets 0xf8c and 0xf90.
 // FLAGS: /O2 /Gy
 // FUNCTION: 0068b240
 // NAME: FUN_0068b240

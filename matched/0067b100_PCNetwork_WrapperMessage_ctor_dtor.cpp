@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::WrapperMessage::DeletingDestructor
+// DOES: [Network] Destroys a message with another message inside and frees its memory if asked to.
 // FUNCTION: 0067b100
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

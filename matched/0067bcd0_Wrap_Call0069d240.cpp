@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Adds 1 to the counter at offset 0x24.
 struct Inner {
     void Call0069d240(int v);
 };

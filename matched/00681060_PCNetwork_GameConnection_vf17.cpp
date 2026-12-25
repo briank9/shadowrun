@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::ClearDistributedState
+// DOES: [Network] Clears the shared data of a match; virtual function 23 of PCNetwork::GameConnection.
 namespace Netlib {
 struct DyconetConnection {
     void vf17();

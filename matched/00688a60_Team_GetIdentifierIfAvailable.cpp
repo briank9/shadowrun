@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Shares the players out to the teams again when the flag at offset 0xaf8 is set, and returns whether it did.
 char Obj_GetFlagAF8();
 struct TeamIdentifier { void ctor_dtor(); };
 struct Team {

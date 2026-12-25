@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PC::XInputController::StopVibration
+// DOES: [Input] Stops both motors of a game controller; virtual function 7 of PC::XInputController.
 // PC::XInputController::vf07
 struct XInputController;
 void __stdcall Ordinal_3(XInputController* obj, short* p);

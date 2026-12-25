@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getteradd)
+// DOES: [Core] Returns the 32-bit value at offset 0x28 of the object shifted right by 27 bits.
 struct S {
     char pad_0[0x28];
     unsigned int f_28;

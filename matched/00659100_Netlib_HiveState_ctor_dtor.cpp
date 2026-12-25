@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::HiveState::~HiveState
+// DOES: [Network] Destroys an object of the class Netlib::HiveState.
 extern void* vt_0xf37044;
 
 struct HiveState {

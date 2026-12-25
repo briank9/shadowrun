@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::UserStorage::Update
+// DOES: [Network] Updates the three files that LIVE stores for a user.
 struct E60 {
   char p[0x458];
   void Reset();

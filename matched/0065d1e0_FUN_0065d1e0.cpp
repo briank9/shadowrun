@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::MoveOn
+// DOES: [Network] Moves on in a message by the given number of bits; marks an error when that would pass the end.
 struct Range_0065d1e0 {
     char pad_0[0x14];
     unsigned int cur;

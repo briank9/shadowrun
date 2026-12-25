@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the 32-bit value at offset 0x78 of the object is not zero; virtual function 1 of Netlib::CMessageBasedQosProber.
 namespace Netlib {
 struct CMessageBasedQosProber {
   char pad_4[0x74];

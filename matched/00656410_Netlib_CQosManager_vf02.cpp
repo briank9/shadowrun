@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether there is a connection test to the given match; virtual function 2 of Netlib::CQosManager.
 int __stdcall Net_FindPeerByAddress_00655550(unsigned int addr);
 
 namespace Netlib {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the byte at offset 4 of the object to zero, copies 16 bytes from the given record (offset 0x44) to the object (offset 0x44) and returns the object.
 struct Cp641 {
   char pad_0[4];
   unsigned char flag4;

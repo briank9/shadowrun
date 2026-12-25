@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: H13)
+// DOES: [Containers] Finds a key in a linked list and returns the entry through the first argument, or the end mark.
 // list find `It it(first); while (it.p != &sent && it.p->v != k) it.p = it.p->next; return it;` (iterator with a user
 // copy ctor -> hidden return pointer, updated in place).
 struct Node {

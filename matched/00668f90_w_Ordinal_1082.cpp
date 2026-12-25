@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Overlapped::GetExtendedError
+// DOES: [Network] Returns the detailed error of a request to the LIVE library (XGetOverlappedExtendedError).
 void __stdcall Ordinal_1082(void *p);
 
 struct Ordinal_Holder {

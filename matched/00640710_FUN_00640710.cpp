@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a 64-bit number that may be unset into a message: one bit that is 1 when it is unset, and 32 bits of the number only when it is set.
 // Thiscall with one pointer arg: flag = (k->a == 0 && k->b == 0x80000000) as a byte on the stack; this->Check(&flag);
 // if (!flag) this->Fix(k).
 struct Key640710 {

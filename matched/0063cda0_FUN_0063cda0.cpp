@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00575ed0)
+// DOES: [Network] Returns the address of the part at offset 0x120 of the object.
 // Elemental::ScrollFramePrimitive::vf1C
 struct S_00575ed0 { char* vf1C(); };
 // FUNCTION: 0063cda0

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores a value with one bit for each client at offset 0x1c0 and counts the bits.
 int __cdecl Mask_PopCount(unsigned* p);
 struct ObjMask {
     char pad_0[0x1c0];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0% byte-identical)
+// NAME: PCNetwork::PartyClient::GetFullState
+// DOES: [Network] Adds the state of the own machine (offset 0xb28) to the data for a new connection; virtual function 3 of PCNetwork::PartyClient.
 // FUNCTION: 0x006a1200
 // FLAGS: /O2 /Gy /EHsc
 struct NetDyconetClientB { void vf03(unsigned int p); };

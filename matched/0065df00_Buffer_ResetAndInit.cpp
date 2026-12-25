@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::Reinit
+// DOES: [Network] Prepares a message again with its own memory or with memory that is given; frees the old memory first.
 struct Buffer
 {
     int pad_0;

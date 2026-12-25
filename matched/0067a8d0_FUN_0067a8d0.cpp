@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_4978: dtor sets vptr, unregisters this with a global manager, clears a global)
+// DOES: [Network] Signs one kind of change to shared data off (registry at 0x10f9068) and clears the global pointer to its class object (0x19419d8).
 extern char Dt_vftable[];
 struct Mgr {
     void Unreg(void* p);

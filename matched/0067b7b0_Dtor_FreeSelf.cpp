@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory at offset 0x1dc and clears the two values behind it and the one at offset 0x1d4.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 

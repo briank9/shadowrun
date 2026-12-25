@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a network address from a message: 32 bits of the user number, 16 bits (offset 0x50) and the kind of port with 3 bits.
 struct ThreeSubHost {
     void Init_ZeroAndReserve32(int p);
     void Init_ZeroAndAllocate16(int p);

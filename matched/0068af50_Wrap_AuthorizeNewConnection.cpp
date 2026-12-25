@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::SetServerSize
+// DOES: [Network] Sets the number of places of the match as the host.
 void* Net_AllocConnection(char c);
 struct Owner {
   void Owner_Submit(void* msg);

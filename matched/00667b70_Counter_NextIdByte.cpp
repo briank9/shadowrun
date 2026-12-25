@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Counts a number on, from 1 to 255, and returns the new one.
 struct CounterList {
     int unused;
     void PushBackAlloc(unsigned int** p);

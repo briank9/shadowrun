@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives memory back to the memory object of the network library (memory category 5).
 // Wrap_VCall10_Code5: calls virtual slot 4 (+0x10) of the global object with (param, MemTag(5)).
 struct MemTag {
   int v;

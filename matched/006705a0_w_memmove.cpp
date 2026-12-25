@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the given number of bits to offset 0xc, notes the length at offset 8 and clears the flag at offset 4.
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned n);
 struct BitBuf {
     char pad_0[4];

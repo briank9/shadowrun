@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyConnection::CollectFullState
+// DOES: [Network] Collects all shared data of a party for a new player; virtual function 22 of PCNetwork::PartyConnection.
 // FUNCTION: 0068ceb0
 namespace Netlib {
 struct DyconetConnection {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the list of found matches at offset 0x18 has entries.
 struct HasEntries_Sub {
     int Class_HasEntries();
 };

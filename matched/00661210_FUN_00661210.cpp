@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the array with one 120-byte entry at offset 8 and clears the flag at the start.
 // ctor: stdcall 5-arg init on cs (+8), then flag = 0
 void __stdcall Init_989724(void* cs, int n, int spin, void* cb1, void* cb2);
 extern void Cb_661180();

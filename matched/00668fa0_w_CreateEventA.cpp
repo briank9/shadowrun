@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Overlapped::Overlapped
+// DOES: [Network] Creates the record of a Windows request with its own event.
 // w_CreateEventA
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
 struct EventObj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::DyconetHiveTransactionRequestMessage::~DyconetHiveTransactionRequestMessage
+// DOES: [Network] Destroys a message with a request to change shared data and deletes the change at offset 0x10.
 struct OwnedObj {
   char pad_0[0x10];
   virtual ~OwnedObj();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the text at offset 0x11c.
 // FUNCTION: 0063c990
 struct Sub {
   void Notify_SendCode13IfSet();

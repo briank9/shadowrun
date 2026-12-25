@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::Leave
+// DOES: [Network] Leaves a match; sets the round back first when the flag at offset 0x1152 is set; virtual function 5 of PCNetwork::GameConnection.
 namespace Netlib {
 struct DyconetConnection {
     void vf05(int x);

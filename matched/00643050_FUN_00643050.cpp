@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::StartReplicationResponseMessage::StartReplicationResponseMessage
+// DOES: [Network] Creates an empty answer to a request to start sharing data.
 // derived ctor D(int x, int y): non-polymorphic base M holds the stores before the vptr, body sets the rest
 struct __declspec(novtable) M {
     int f_4;

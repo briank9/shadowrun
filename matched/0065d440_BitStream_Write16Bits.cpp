@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::Write16
+// DOES: [Network] Writes a 16-bit number into a message; marks an error when there is not enough room.
 struct BitStreamW {
     char pad_0[8];
     unsigned int* buf;

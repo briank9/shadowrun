@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty queues of outgoing (offset 0x48) and incoming (offset 0x4068) message pieces.
 struct Part16K {
   void Buf_InitZeroed16K();
 };

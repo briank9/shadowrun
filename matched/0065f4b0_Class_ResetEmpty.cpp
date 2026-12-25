@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the values at offsets 4 and 0 of the object to zero; used by Netlib::NetworkManager::ClosePorts.
 // FUNCTION: 0065f4b0
 struct Class {
   unsigned char field_0;

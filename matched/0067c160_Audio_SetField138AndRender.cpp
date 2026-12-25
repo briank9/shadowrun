@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores a value at offset 0x138 and applies the bandwidth settings.
 struct AudioObj {
     char pad_0[0x138];
     int field_138;

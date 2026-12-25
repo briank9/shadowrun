@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Network] Returns the 16-bit value at offset 0x68 of the object.
 struct S {
     char pad_0[0x68];
     short f_68;

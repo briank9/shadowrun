@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Network] Sets the 32-bit value at offset 0x44 of the object to 4 and sets the byte at offset 4 of the object to zero.
 struct S {
     char pad_0[0x4];
     char f_4;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls a function that moves the start of a message on by 2 bytes and makes its length 2 smaller.
 // FLAGS: /O2 /Gy /EHsc
 struct Inner_0066a680 {
     void target();

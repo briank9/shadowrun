@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number that may be unset into a message: one bit that is 1 when it is 3 or more, and 2 bits only when it is less.
 // FUNCTION: 006a0830
 struct hkObjU2 { unsigned f; };
 struct hkClsB {

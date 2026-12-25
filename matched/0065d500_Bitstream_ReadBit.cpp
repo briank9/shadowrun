@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::Read8
+// DOES: [Network] Reads a byte from a message; marks an error when there are not enough bits left.
 struct BitStreamR {
     char pad_0[8];
     unsigned int* buf;

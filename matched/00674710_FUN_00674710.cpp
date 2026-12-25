@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees the memory block behind the pointer at offset 0xc.
 // FLAGS: /O2 /Gy
 void __stdcall Mem_FreeOrRelease(void* p, unsigned int tag);
 extern unsigned int g_011e86d8;

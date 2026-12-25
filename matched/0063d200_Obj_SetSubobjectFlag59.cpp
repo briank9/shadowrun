@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the given value to the byte at offset 0x59 of the object behind the pointer at offset 0xa94; does nothing when the 32-bit value at offset 0xa94 of the object is zero.
 // FUNCTION: 0063d200
 struct Sub59 {
     char pad_0[0x59];

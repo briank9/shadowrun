@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the 32-bit values at offsets 0, 4 and 0x50 of the object to zero, sets the 32-bit value at offset 0x54 of the object to 0x80000000 and sets the values at offsets 0xc, 0x58 and 0x5c of the object to zero.
 struct Rec {
   int a;
   int b;

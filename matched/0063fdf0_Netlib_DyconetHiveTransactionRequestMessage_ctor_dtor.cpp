@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::DyconetHiveTransactionRequestMessage::DeletingDestructor
+// DOES: [Network] Destroys a message with a request to change shared data and frees its memory if asked to; virtual function 4 of Netlib::DyconetHiveTransactionRequestMessage.
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;

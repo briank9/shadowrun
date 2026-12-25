@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Subtracts a number from the value at offset 0x44, but not below zero.
 // FUNCTION: 0063c660
 struct X {
     char pad_0[0x44];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PC::RasterizerPC9::ReleaseResources
+// DOES: [Rendering] Gives up the object at offset 0x80, if any, and frees all things of the drawing device; virtual function 2 of PC::RasterizerPC9 and 1 more class.
 struct Rasterizer {
   virtual void vf02();
   char pad_4[0x7c];

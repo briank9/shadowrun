@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the result of virtual function 5 of the object at offset 0x90, or true without one.
 struct Obj90 {
     virtual void v0();
     virtual void v1();

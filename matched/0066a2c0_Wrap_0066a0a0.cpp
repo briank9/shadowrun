@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::TrafficStatistics::GetAmountRate
+// DOES: [Network] Returns the amount per second of a traffic measurement, after it has been brought up to date.
 struct RateObj2 {
   char pad_0[0x180];
   long long i180;

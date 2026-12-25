@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::TrafficStatistics::SetTimeSpan
+// DOES: [Network] Prepares a traffic measurement for a given time span in milliseconds, in 20 steps, and clears its counters.
 // FLAGS: /O2 /Gy
 
 struct Timer {

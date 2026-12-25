@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether a found match with the given key is in the list at offset 0x18.
 // Wrap_0069d440
 struct ClassFinder {
     int FindByName(int a, int b);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the number of the own connection of a session with its text form, from offset 0x264 on.
 // FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the null check on the same register as the address.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" void _ReadWriteBarrier();

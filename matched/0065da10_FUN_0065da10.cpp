@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads 64 bits from a message without moving on in it.
 struct Reader65 {
   char pad0[0x14];
   int f14;

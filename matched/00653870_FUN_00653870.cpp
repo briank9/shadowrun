@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_4970: pop-from-slot-array with count bump, returns the popped pointer)
+// DOES: [Containers] Takes a free object from a pool of 99 and marks it as used; returns null when all are in use.
 struct Pool {
     unsigned count;
     unsigned char* slots[0x63];

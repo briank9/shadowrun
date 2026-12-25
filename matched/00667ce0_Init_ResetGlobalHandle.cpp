@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::StatisticsWriter::~StatisticsWriter
+// DOES: [Network] Destroys the object that sends match results: clears the global pointer to it and empties its list.
 extern int DAT_015405a8;
 
 struct ListMgr {

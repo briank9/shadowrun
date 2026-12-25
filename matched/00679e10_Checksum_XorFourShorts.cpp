@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the four 16-bit values from offset 0x108 on, combined with exclusive or.
 struct Checksum {
     char pad_00[0x108];
     unsigned short s108;

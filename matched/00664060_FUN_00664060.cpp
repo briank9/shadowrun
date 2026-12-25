@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores a yes/no value at offset 0xa86a when it differs from the present one; clears the two records at offsets 0x2788 and 0x67b8 when it goes off.
 struct Sub { int v; void __thiscall Clear(); };
 struct Sys {
   char pad_0[0x2788];

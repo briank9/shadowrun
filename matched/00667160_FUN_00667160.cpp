@@ -1,4 +1,6 @@
 // STATUS: MATCH (init stores flag,f44,f4c,f48 with ref-form on flag and f44)
+// NAME: Netlib::PortAddress::PortAddress_FromUser
+// DOES: [Network] Creates the address of a port from a user address: the number from offset 0x48 and the port from offset 0x50.
 struct Src2 { char pad_0[0x48]; unsigned f48; unsigned f4c; unsigned f50; };
 struct Dst2 {
     virtual void VF();

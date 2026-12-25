@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores a value at offset 0x68 and the present time at offset 0x70.
 void w_timeGetTime(unsigned int* p);
 
 struct TimerObj {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns this)
+// DOES: [Network] Sets the byte at offset 0 of the object to zero and returns the object.
 struct Flag {
   Flag* ClearByte();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a network address from a message: 32 bits of the user number (offset 0x48) and 16 bits of the port (offset 0x44).
 struct Item52 {
   char p0[4];
   unsigned char b4;

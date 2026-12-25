@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the user of a match for a user number, or null when there is none of that class.
 void* __stdcall Wrap_Tree_FindValueOrZero(void* p);
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];

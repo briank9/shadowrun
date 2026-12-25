@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the 32-bit value at offset 0x174 of the object behind the pointer at offset 0x8078 is not zero.
 struct Obj_HasActiveSubobjFlag_Sub {
     char pad_0[0x174];
     int flag_174;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns whether a ring buffer of 4096 places is full (4095 entries).
 struct Ring_6713d0 {
     char pad_0[4];
     unsigned head;

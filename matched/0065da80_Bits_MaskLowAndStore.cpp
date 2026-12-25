@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the lowest bits of a number into a message; the third argument is the number of bits.
 struct Bitstream {
   void Bitstream_WriteBits(unsigned* p, unsigned n);
   void Bits_MaskLowAndStore(unsigned* p, unsigned n);

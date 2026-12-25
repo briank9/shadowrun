@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::FoundGame::FoundGame_0067e600
+// DOES: [Network] Creates an empty record of a found match.
 namespace Netlib { struct KeyPair { void ctor_dtor(); }; }
 struct NetlibKeyPairOwner {
     int f0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the first byte of the record with the given number (0xd68 bytes each, behind a first part of the same size).
 struct Tbl {
     unsigned char Get(int* p);
 };

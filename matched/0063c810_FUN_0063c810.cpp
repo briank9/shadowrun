@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // STATUS: MATCH
+// DOES: [Math] Counts how many bits of a 32-bit number are set.
 // Bit population count (SWAR form), returns the count in eax.
 // FUNCTION: 0063c810
 unsigned FUN_0063c810(unsigned x) {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the 32-bit value at offset 0x54 of the object equals 5.
 struct S {
     char pad_0[0x54];
     int f_54;

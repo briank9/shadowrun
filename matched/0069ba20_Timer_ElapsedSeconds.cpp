@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns how many seconds have passed since the moment at offset 0x1e8, by the exact counter of the processor.
 // Timer_ElapsedSeconds
 __int64 w_QueryPerformanceCounter();
 double Math_ScaleInt64ToFloat(__int64* p);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the 32-bit value at offset 0x36dc of the object is not zero; virtual function 13 of Netlib::CMessageBasedQosManager and 1 more class.
 // FUNCTION: 00656710
 namespace Netlib {
 struct CMessageBasedQosManager {

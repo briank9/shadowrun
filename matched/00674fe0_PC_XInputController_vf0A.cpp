@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Notes the present time at offset 0x28 and clears the flag at offset 0x1c; virtual function 10 of PC::XInputController.
 struct Timer {
   double GetPerfCounterSeconds();
 };

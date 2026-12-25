@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Does nothing; an empty function; used by Netlib::NetworkManager::OpenPorts.
 // Empty body: a single ret.
 // FLAGS: /O2 /Gy /EHsc
 

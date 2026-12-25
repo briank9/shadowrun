@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns whether a place is in use in a ring buffer: from the tail at offset 8 up to, but without, the head at offset 4.
 struct Ring_670d90 {
     int pad;
     unsigned int m_head;

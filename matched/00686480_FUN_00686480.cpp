@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a user number and the value at offset 0x50, without the text form.
 struct Obj48 {
     char pad0[4];
     unsigned char b4;

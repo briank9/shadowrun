@@ -1,4 +1,5 @@
 // STATUS: MATCH twin of 00680d50
+// DOES: [Network] Returns the client of a match for a number of a connection, or null when there is none of that class.
 // FUNCTION: 00680dd0
 // FLAGS: /O2 /Gy /GR
 struct Base { virtual ~Base(); };

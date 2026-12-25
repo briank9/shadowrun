@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether one of the two flags at offsets 0x17c and 0x1b8 is set.
 // Obj_IsBusyFlags
 struct BusyObj {
     char pad_0[0x17c];

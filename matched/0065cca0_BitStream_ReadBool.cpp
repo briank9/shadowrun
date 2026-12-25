@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Bitstream::ReadBool
+// DOES: [Network] Reads one bit from a message as a yes/no value; marks an error at offset 0x31 when the message is at its end.
 // BitStream::ReadBool(bool* out) (thiscall, ret 4): sets the overrun flag at +0x31 when fewer than one bit is left
 // (end - pos < 1, unsigned); otherwise reads one bit at pos, stores it as a bool and advances pos.
 struct BitStream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::AckWindow::Mark
+// DOES: [Network] Marks a packet number as arrived, counts it and moves the start of the list on past all arrived packets.
 struct Ev {
   char pad_0[0x10];
   int count;

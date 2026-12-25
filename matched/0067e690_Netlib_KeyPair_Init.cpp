@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::FoundGame::FoundGame_Copy
+// DOES: [Network] Creates a copy of the record of a found match.
 namespace Netlib { struct KeyPair { void ctor_dtor(); }; }
 struct NetlibKeyPairOwner {
     int f0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::SetRoundWinner
+// DOES: [Network] Sets the winner of a round as the host.
 void* Factory_NewRecordType7(int a, int b);
 struct Owner {
   void Owner_Submit(void* msg);

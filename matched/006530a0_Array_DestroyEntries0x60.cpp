@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the 100 connection tests (96 bytes each) at offset 0x194.
 struct Elem {
   char pad_0[0x60];
   ~Elem() throw();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the state of the match type, four values, as the host.
 void* Obj_CreateWithRetAddr(int a, float b, char c, int d);
 struct Owner {
   void Owner_Submit(void* msg);

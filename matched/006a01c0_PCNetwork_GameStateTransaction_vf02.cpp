@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameStateTransaction::Apply
+// DOES: [Network] Applies the change to the shared data of the match of the given connection; virtual function 2 of PCNetwork::GameStateTransaction.
 extern char rtti_DyconetConnection;
 extern char rtti_GameConnection;
 void* __cdecl __RTDynamicCast(void*, int, void*, void*, int);

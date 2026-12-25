@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a 10-byte entry to a ring buffer and marks it as not empty.
 #pragma pack(push, 2)
 struct E10 { unsigned __int64 a; unsigned short b; };
 #pragma pack(pop)

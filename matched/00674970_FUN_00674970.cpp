@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Reads a block of data from the registry and copies it, if it is there and has exactly the given size; returns whether that worked.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // FUNCTION: 00674970
 extern "C" void __cdecl Apply_989840(int a, int b, int c);

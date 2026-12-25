@@ -1,4 +1,5 @@
 // STATUS: MATCH (from scratch, sister 00668f90 pattern: thiscall forwards this+4 to a stdcall import)
+// DOES: [Network] Counts up (thread safe) the number at offset 4 of the object.
 extern "C" __declspec(dllimport) void __stdcall FUN_0198b288(void *p);
 
 struct Import_Holder {

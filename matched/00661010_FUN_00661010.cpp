@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the byte at offset 0 of the object to 1, sets the values at offsets 1 and 0x18 of the object to zero, sets the 32-bit value at offset 0x1c of the object to 0x80000000 and returns the object.
 #include <string.h>
 #pragma intrinsic(memset)
 struct Hdr61 {

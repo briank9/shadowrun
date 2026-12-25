@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Network] Returns the 32-bit value at offset 0xb04 of the object.
 struct S {
     char pad_0[0xb04];
     int f_b04;

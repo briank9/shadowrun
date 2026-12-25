@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether a list of users has the given one.
 struct Map6417 {
   char pad[0x60];
   int* FindP(int* a, int key);

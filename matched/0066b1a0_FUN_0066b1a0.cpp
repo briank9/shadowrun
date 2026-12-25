@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Moves the place at offset 0x14 up to the given one, if it is before that, and notes at offset 0x1c how far it was.
 struct S0066b1a0 {
     char pad_0[0x14];
     unsigned f14;

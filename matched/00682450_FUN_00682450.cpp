@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes or reads a 2-bit number of a network message.
 struct NetBits2 {
     char pad_0[4];
     int f4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_5317: ctor with global, arg and zero fields, vptr stored last, returns this)
+// NAME: Netlib::RequestLeaveMessage::RequestLeaveMessage_Fill
+// DOES: [Network] Creates a message that asks to leave a session.
 extern int DAT_0153ceec;
 extern char X_006400b0_vftable;
 struct X {

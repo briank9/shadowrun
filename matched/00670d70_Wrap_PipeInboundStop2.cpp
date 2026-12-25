@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stops the queue of incoming message pieces with the state 2, unless it is stopped already.
 void __stdcall PipeInbound_StopQueue(int code);
 
 struct PipeInbound {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the 32-bit value at offset 0xa844 of the object behind the pointer at offset 0 to offset 8 of the object, stores the given value at offset 0xab014 of the object and sets the byte at offset 0xab010 of the object to 1.
 // FUNCTION: 00667200
 struct PendObj {
     char* base;

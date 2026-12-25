@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::Overlapped::Begin
+// DOES: [Network] Prepares the record of a Windows request for a new use and returns its OVERLAPPED part: clears it and resets its event.
 extern "C" void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* h);

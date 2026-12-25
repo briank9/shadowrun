@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Network] Returns the float at offset 0x90 of the object.
 struct S {
     char pad_0[0x90];
     float f_90;

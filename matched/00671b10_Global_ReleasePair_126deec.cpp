@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys the two global clocks of the game and clears the pointers to them.
 // FLAGS: /O2 /Gy
 
 struct Obj {

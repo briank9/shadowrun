@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_4959: vptr at +0, byte at +4, 12-byte {0x80000000,0,0x80000000} sub-object at +0x44, returns this)
+// NAME: Netlib::PortAddress::PortAddress
+// DOES: [Network] Creates an unset network address of a port.
 extern char E_vftable[];
 struct Tri { unsigned p, q, r; void Set() { p = 0x80000000; q = 0; r = 0x80000000; } };
 struct E {

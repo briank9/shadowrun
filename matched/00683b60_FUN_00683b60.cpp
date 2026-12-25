@@ -1,4 +1,5 @@
 // STATUS: MATCH (returns the out pointer)
+// DOES: [Containers] Moves an iterator over a linked list (next pointer at offset 0x50) on to the next entry and returns the new place.
 struct T {
   char pad_0[0x50];
   int f_50;

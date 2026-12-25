@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the given number of bits (up to one byte) into a message; marks an error when there is not enough room.
 struct BitWriter {
     char pad0[8];
     int base;          // +0x08

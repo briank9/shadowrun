@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::TrafficStatistics::Add
+// DOES: [Network] Adds an amount to a traffic measurement: counts the packets and the sum, over all and in the present time slot.
 void Net_UpdateRollingRate();
 
 struct Counters

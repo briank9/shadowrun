@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyStateTransaction::Apply
+// DOES: [Network] Applies the change to the shared data of the party of the given connection; virtual function 2 of PCNetwork::PartyStateTransaction.
 extern char rtti_DyconetConnection;
 extern char rtti_PartyConnection;
 void* __cdecl __RTDynamicCast(void*, int, void*, void*, int);

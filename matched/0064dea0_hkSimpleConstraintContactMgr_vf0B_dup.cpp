@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Empties the linked list at offset 0x20.
 // FLAGS: /O2 /Gy /EHsc
 struct Inner_0064dea0 {
     void target();

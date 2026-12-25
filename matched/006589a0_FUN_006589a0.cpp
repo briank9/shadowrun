@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: D03)
+// DOES: [Core] Creates a record of four values.
 // pair-like ctor copying from const refs / values.
 struct S {
     int a; int b; int c; int d;

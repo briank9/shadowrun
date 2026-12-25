@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns whether a ring buffer is full: both places are the same and it is not marked as empty.
 struct Pair8 {
   char pad_0[4];
   bool done;

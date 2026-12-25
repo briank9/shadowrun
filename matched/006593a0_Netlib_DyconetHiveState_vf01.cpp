@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Calls virtual function 23 of the object behind the pointer at offset 0x25c; virtual function 1 of Netlib::DyconetHiveState.
 namespace Netlib {
 struct DyconetHiveState {
     char pad_0[0x25c];

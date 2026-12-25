@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Writes the date of the object, 8 hours earlier, as text into the given buffer.
 // Callee 0x66a300 is called as a thiscall member on this (ecx stays live), like sister 0066a3d0.
 struct TimeVal {
     unsigned __int64 val;

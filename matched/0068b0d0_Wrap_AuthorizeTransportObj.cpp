@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::SetExtraLives
+// DOES: [Network] Sets the number of extra lives as the host.
 void* Net_NewTransportObject(int a, int b);
 struct Owner {
   void Owner_Submit(void* msg);

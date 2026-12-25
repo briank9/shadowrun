@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the 64-bit number of the entry in the middle of a sorted list with 16-byte entries.
 // thiscall: count >> 1 indexes 16-byte slots at +8; two out-pointers receive the slot's two fields.
 struct Slot16 { int pad_0[2]; unsigned x; unsigned y; };
 struct SlotPool {

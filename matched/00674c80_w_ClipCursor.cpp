@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Keeps the mouse pointer inside the rectangle at offset 0x70 (copied to offset 0x80).
 extern "C" __declspec(dllimport) int __stdcall ClipCursor(const void* rect);
 struct RECT_ { long left, top, right, bottom; };
 struct CursorClip {

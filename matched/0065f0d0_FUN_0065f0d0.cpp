@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the 64-bit number in all 20 entries (16 bytes each, from offset 8 on) to unset.
 struct Slot65 { unsigned lo; unsigned hi; unsigned pad_8; unsigned pad_c; };
 struct Store65 {
   char pad_0[8];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::StopReplicationRequestMessage::StopReplicationRequestMessage_Fill
+// DOES: [Network] Creates a message that asks to stop sharing data, with a yes/no value.
 extern int g_153dcb8;
 extern int g_vt_f3469c;
 

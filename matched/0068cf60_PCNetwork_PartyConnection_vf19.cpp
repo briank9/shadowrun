@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the byte at offset 0x15fd of the object to zero; virtual function 25 of PCNetwork::PartyConnection.
 namespace PCNetwork {
 struct PartyConnection {
   char pad_0[0x15fd];

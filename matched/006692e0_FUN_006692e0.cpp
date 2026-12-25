@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty message piece with an unset packet number.
 struct Hd6 {
   char pad[0x2c];
   unsigned char b2c;

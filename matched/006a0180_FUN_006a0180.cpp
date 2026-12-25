@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Network] Applies a change to the shared data of the match at offset 0xfb8.
 struct M { void Call(); };
 struct S {
     char pad_0[0xfb8];

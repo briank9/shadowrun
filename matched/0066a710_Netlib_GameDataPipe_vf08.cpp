@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the values at offsets 4, 0xc and 8 of the object to zero; virtual function 8 of Netlib::GameDataPipe.
 namespace Netlib {
 struct GameDataPipe {
   int field_0;

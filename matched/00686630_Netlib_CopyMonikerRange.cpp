@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a range of 160-byte entries, first to last, to another place and returns the end of the copy.
 // Netlib_CopyMonikerRange: VS2005 _Uninit_copy for a 0xa0-byte class (nothrow copy ctor, null-checked placement
 // new); returns the destination end.
 struct Rec { Rec(const Rec& o) throw(); char pad[0xa0]; };

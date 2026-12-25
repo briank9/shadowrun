@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Throws away all recorded changes: hands the value for unset on as the limit.
 struct NetQueueSentinel {
     int a;
     unsigned int b;

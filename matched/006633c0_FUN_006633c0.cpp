@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores the given values at offsets 0x27a4 and 0x27a0 of the object.
 struct SetterA {
   char pad_0[0x27a0];
   int i27a0;

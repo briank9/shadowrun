@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns whether the bit with the given number is set in the bit list at offset 4.
 // bit test: bit (i&7) of the byte at bits[i>>3] (bitset at +4)
 struct BS {
     int pad_0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Stores the given values at offsets 4 and 0xc of the object and sets the byte at offset 8 of the object to 1; virtual function 7 of Netlib::GameDataPipe.
 namespace Netlib {
 struct GameDataPipe {
     char pad_0[4];

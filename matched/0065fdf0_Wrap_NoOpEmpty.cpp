@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Does nothing; only passes on the call to an empty function.
 // FUNCTION: 0065fdf0
 struct Sub {
   void NoOp_EmptyFunction();

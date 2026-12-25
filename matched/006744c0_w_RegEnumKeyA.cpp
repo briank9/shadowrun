@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Files] Gets the name of the next key below a registry key; returns the error number, or 0x103 when there is no more.
 // FLAGS: /O2 /Gy
 // FILLER: _ReadWriteBarrier() makes no code; it keeps the order of the member loads.
 // FUNCTION: 006744c0

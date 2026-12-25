@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::PartyConnection::ClearDistributedState
+// DOES: [Network] Clears the shared data of a party; virtual function 23 of PCNetwork::PartyConnection.
 namespace Netlib {
 struct DyconetConnection {
     void vf17();

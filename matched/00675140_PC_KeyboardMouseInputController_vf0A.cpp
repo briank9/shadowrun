@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Input] Notes the present time at offset 0x20 and clears the flag at offset 0x1e; virtual function 10 of PC::KeyboardMouseInputController.
 struct Timer {
   double GetPerfCounterSeconds();
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies 8 bytes from the object (offset 0x30) to the given record.
 // thiscall: copies two dwords (this+0x30, this+0x34) into the out struct; ret 4. Out pointer join (out ? out : out) sets the register order.
 struct Pair69 { int a; int b; };
 struct Obj69 {

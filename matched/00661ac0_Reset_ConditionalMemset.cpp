@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the 200 results of 16 bytes at offset 0x10 and their count, and marks the record as changed, when it is in use.
 void* w_memset(void* dst, int val, unsigned int n);
 
 struct ResetBlock

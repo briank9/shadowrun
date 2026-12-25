@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PC::KeyboardMouseInputController::Unacquire
+// DOES: [Input] Gives the keyboard and the mouse back to Windows, if they are in use; virtual function 5 of PC::KeyboardMouseInputController.
 struct ComObj { void** vt; };
 typedef void (__stdcall* SlotFn)(void* self);
 namespace PC {

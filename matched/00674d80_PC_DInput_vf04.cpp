@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PC::DInput::SetCursorPosition
+// DOES: [Input] Moves the mouse pointer to a place in the window of the game; virtual function 4 of PC::DInput.
 struct TagPoint {
     long x;
     long y;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Clears the 200 bytes at offset 0x10 and the count at offset 0xc, and marks the record as changed, when it is in use.
 void* w_memset(void* dst, int val, unsigned int n);
 
 struct ClearBuf

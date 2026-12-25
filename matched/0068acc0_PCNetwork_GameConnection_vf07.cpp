@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the byte at offset 0x1140 of the object; virtual function 7 of PCNetwork::GameConnection.
 namespace PCNetwork {
 struct GameConnection {
   char pad_0[0x1140];

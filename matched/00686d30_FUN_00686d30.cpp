@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Copies the identifier of that one of two teams that has the smaller value at offset 0xb0; takes the second one when they are equal.
 // stdcall (int, obj*, obj*): sync-then-forward on the two objects' +0xb0 counters.
 struct Obj00686d30 {
     char pad_0[0xb0];

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Core] Stores the given value at offset 0xe84 of the object.
 struct S {
     char pad_0[0xe84];
     int f_e84;

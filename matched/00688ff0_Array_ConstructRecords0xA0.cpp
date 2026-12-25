@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Builds a number of 160-byte entries in empty memory as copies of one value.
 // Array_ConstructRecords0xA0: VS2005 _Uninit_fill_n for a 0xa0-byte class (copy ctor, null-checked placement new).
 struct Rec { Rec(const Rec& o) throw(); char pad[0xa0]; };
 inline void* operator new(unsigned int, void* p) { return p; }

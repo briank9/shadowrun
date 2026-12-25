@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number that may be unset into a message: one bit that is 1 when it is 10 or more, and 4 bits only when it is less.
 // FUNCTION: 0069f410
 struct Item6935 { unsigned v; };
 struct Mgr6935 {

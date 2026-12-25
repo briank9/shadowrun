@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Text] Copies a text of the network library with its length.
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned int dstsize, const void* src, unsigned int count);
 struct NetlibSrcStr {
     unsigned short len;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: Netlib::ClientMigrationResponse::ClientMigrationResponse_Fill
+// DOES: [Network] Creates the answer of a client to a change of the host, with the given yes/no value.
 extern int g_153cef4;
 extern int g_vt_f33fe8;
 

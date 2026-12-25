@@ -1,4 +1,5 @@
 // STATUS: MATCH (100.0%) 64-bit unsigned pointer compare returning bool
+// DOES: [Network] Returns whether the user number (offset 0x48) of the first address is less than that of the second one.
 // FUNCTION: 006a20d0
 struct Obj {
     char pad[0x48];

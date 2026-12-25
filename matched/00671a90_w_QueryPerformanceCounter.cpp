@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the present value of the exact counter of the processor (QueryPerformanceCounter).
 struct FileTime {
   unsigned dwLowDateTime;
   unsigned dwHighDateTime;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (unlisted_4693: div remainder + flag byte; ECX = this)
+// DOES: [Containers] Drops the oldest entry of a ring buffer and marks it as empty when it was the last one.
 struct S {
     unsigned int d0;
     unsigned char b4;

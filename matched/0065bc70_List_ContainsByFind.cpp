@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns whether the list of users at offset 8 has the given one.
 struct ListInner {
     int* FindNodeByKey48(unsigned* keyPtr, unsigned key);
 };

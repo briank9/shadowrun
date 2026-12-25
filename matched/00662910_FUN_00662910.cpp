@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Sets the byte at offset 0 of the object to zero, sets the 32-bit value at offset 4 of the object to 4, sets the bytes at offsets 8 and 0xd8 of the object to zero and returns the object.
 struct Rec223 {
   unsigned char a;
   int b;

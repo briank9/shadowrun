@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a number of a team into a message: one bit that is 1 when it is unset, and 4 bits (offset 0x44) only when it is set.
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Obj69be30 {
     void Fn65cc60(unsigned char* flag);

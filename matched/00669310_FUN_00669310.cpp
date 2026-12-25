@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F32)
+// DOES: [Network] Fills a message piece with the given number of bits and sets its packet number back to unset.
 // derived Init: the base Init out of line with both arguments, then member stores.
 struct B { void Init(int a, int b); };
 struct D : B {

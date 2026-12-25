@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// NAME: PCNetwork::GameConnection::SetTeamScores
+// DOES: [Network] Sets the scores of the two teams as the host.
 void* Net_CreateSession(int a, int b);
 struct Owner {
   void Owner_Submit(void* msg);

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the second argument into a network message or reads it from one, depending on the mode at offset 4 of the message; the third argument is passed on too.
 // FUNCTION: 0069ee90
 struct Net {
     int pad0;

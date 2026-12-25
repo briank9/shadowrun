@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a 32-bit value to a ring buffer and marks it as not empty.
 struct Ring63 {
   unsigned cap;
   unsigned char flag;

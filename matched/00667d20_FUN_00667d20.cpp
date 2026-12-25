@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Creates an empty record with an unset user identifier at offset 8.
 // {0, 0x80000000} pair stored as an inline by-value struct copy (ecx/edx); barrier after the pointer store keeps mov edx late
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
