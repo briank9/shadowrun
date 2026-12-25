@@ -4866,6 +4866,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - First check that the wrong rows belong to the statement you are changing. In 006db8a0 about 800 variants went to the wrong statement; the rows are the x row of an inlined Matrix::Transform and a matter of operand order.
 - Reloads that the register allocator puts in have equal priority, and the allocator's own order decides (005e3f10, 00713150). Moving statements does not help there; look at the candidates and their priorities.
 - Equal priorities: find the single follower that is missing. For a store, compare how a matched sister writes the same memory (0046dc70 and 0046da50).
+- 0046dc70, for whoever tries next: with SetPtr written through a volatile 64-bit access as in the matched 0046da50, everything is right except the direction of two `or` instructions (5 rows). Symbol numbers do not decide it (576 tests with 0 to 64 extra variables at six places: no change). Forms that look better (2 rows) have lost the mask on the pointer and are wrong in meaning. `v ^ ((v ^ p) & 0xFFFFFFFF)` gives 4 rows.
 - Only two registers exchanged: one candidate more or less in one block closes the gap (006c6b60).
 
 ## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
