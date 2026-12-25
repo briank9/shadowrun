@@ -1,4 +1,4 @@
-// STATUS: 84.5% loop end differs: the original jumps back to the shared je, ours has an extra jne
+// STATUS: MATCH
 // NAME: Handle_FindNodeValue
 // DOES: [UI] Resolves a handle in the paged handle table and searches its list for the entry with the given key; returns the value of the entry, or 0 when the handle or key is not found.
 // FLAGS: /O1 /Gy
@@ -27,11 +27,19 @@ static __forceinline Node* Lookup(unsigned k) {
   }
   return n;
 }
+// moves the node pointer on to the entry with the key; false at the end of the list
+static __forceinline bool FindKey(Node*& node, unsigned key) {
+    while (node) {
+        if (node->key == key) return true;
+        node = node->next;
+    }
+    return false;
+}
 // FUNCTION: 00b75b31
 void* __stdcall Lookup_FindByValue(unsigned handle, unsigned key) {
     if (!key) return 0;
     Node* p = Lookup(handle);
-    while (p != 0) { if (p->key == key) break; p = p->next; }
     if (!p) return 0;
+    if (!FindKey(p, key)) return 0;
     return p->value;
 }

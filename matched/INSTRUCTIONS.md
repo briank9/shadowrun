@@ -4862,6 +4862,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Without the body of the called function, every load in front depends on the call, counts one follower more and moves up. With the matched body in the file as __declspec(noinline), the compiler sees that the call does not change that memory, and the load comes later (007bb910, body of 004f11a0).
 - 006c6b60: `i = 0` stored after instead of before the jle of the loop: a plain for loop, plus named locals for the handle, the parent table and the base pointer.
 
+## LESSON: A LOOP END THAT JUMPS BACK TO THE FIRST NULL CHECK (Dec 25, 00b75b31 84.5 -> 100%, no filler)
+- `mov eax,edx; test edx,edx; je` shared by the check before the loop and the loop end: the search is an inline bool function that moves the pointer on by reference, `if (!p) return 0; if (!FindKey(p, key)) return 0; return p->value;`. A hand-written loop gives one extra jne.
+
 ## LESSONS: WHAT THE ORDER RULE DOES NOT SOLVE (Dec 25, twelve functions still open)
 - First check that the wrong rows belong to the statement you are changing. In 006db8a0 about 800 variants went to the wrong statement; the rows are the x row of an inlined Matrix::Transform and a matter of operand order.
 - Reloads that the register allocator puts in have equal priority, and the allocator's own order decides (005e3f10, 00713150). Moving statements does not help there; look at the candidates and their priorities.
