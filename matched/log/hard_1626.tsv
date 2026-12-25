@@ -1,0 +1,1 @@
+00ad7790	97.2	0	174	/O2 /Gy /GS-	improved from 97.0%: the first centre of mass held in a reference for the interpolation (fixes the first w product); left: 4 scale products and one lerp, decided by the temporaries of the four mul4 calls mod 4 (y,z,w need 3,1,3 / any but 0 / 0,2,0 / 2,0,2), and one store order in case 7

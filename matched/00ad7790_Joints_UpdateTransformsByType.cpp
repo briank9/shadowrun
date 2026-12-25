@@ -1,4 +1,4 @@
-// STATUS: 97.0% exact size, stock Havok form; left: about 9 rows of x87 operand order (scale in the damping, second centre of mass lerp) and one store/fxch order in case 7
+// STATUS: 97.2% exact size, stock Havok form; left: about 8 rows of x87 operand order (scale in the damping, second centre of mass lerp) and one store/fxch order in case 7
 // DOES: [Havok] Applies the damping to the velocities of each body and fills the solver's velocity accumulators (masses, velocities, centre of mass, rotation), with special cases for sphere, keyframed and fixed bodies.
 // FLAGS: /O2 /Gy /GS-
 // Stock Havok 4.5: hkRigidMotionUtilApplyForcesAndBuildAccumulators (hkpRigidMotionUtil.cpp).
@@ -108,7 +108,7 @@ struct hkpVelocityAccumulator {
 template <class T> __forceinline T hkMax2(T a, T b) { return a > b ? a : b; }
 
 __forceinline void calcCenterOfMassAt(const hkMotionState& ms, hkReal t, hkVector4& out) {
-  hkReal iv = ms.getInterpolationValue(t); out.setInterpolate4(ms.m_centerOfMass0, ms.m_centerOfMass1, iv);
+  const hkVector4& c0 = ms.m_centerOfMass0; hkReal iv = ms.getInterpolationValue(t); out.setInterpolate4(c0, ms.m_centerOfMass1, iv);
 }
 
 template <int K> __forceinline void applyDamping(const hkStepInfo& info, hkpMotion* motion) {

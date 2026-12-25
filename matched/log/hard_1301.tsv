@@ -1,0 +1,1 @@
+00ae23c0	90.7	0	58	/O2 /Gy	unchanged: one symbol number decides it: r(1,0) of the first inverse rotation must be numbered below v1. Writing that element as r.m_col0.y does that (25 against 357) and v1 is then loaded first as in the original, but the product then sorts behind r00*v0 (63.5), so not installed

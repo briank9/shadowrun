@@ -1,0 +1,1 @@
+00a41d60	99.7	0	250	/O2 /Gy /GS- /EHs-c-	unchanged: cause of the pair found and proven (matched/scratch/x87/RULES.txt): declaring up earlier flips it, but then another pair moves; best new form near_00a41d60.cpp has one other pair left (y*z product of the cross, shared address temporary has to move by 1 mod 4)

@@ -1,0 +1,1 @@
+00b06c60	100.0	0	8	/O2 /Gy	MATCH: improved from 99.5%: the local doubles ax, ay, az are used again for the scaled difference, so they have lower symbol numbers than the normal components; no filler

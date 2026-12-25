@@ -1,6 +1,6 @@
-// STATUS: 99.5% left: operand order of the three products in the first dot product (6 x87 instructions)
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
 // DOES: [Physics] Tests a point against the three side planes of a tetrahedron and picks the side planes that it lies nearest to or outside of.
+// FLAGS: /O2 /Gy
 // FUNCTION: 00b06c60
 #include <math.h>
 #pragma intrinsic(fabs)
@@ -101,12 +101,12 @@ static __declspec(noinline) int Geom_TriangleSweepTest(const hkVector4& point, c
     hkVector4 delta; hkVector4 dots;
     delta.setSub4(point, verts[3]);
     { const double scale = sign; delta.x *= scale; delta.y *= scale; delta.z *= scale; }
-    const double ay0 = normals[0].y; const double dy = delta.y; const double ax0 = normals[0].x; const double dx = delta.x; const double az0 = normals[0].z; const double dz = delta.z;
-    dots.x = dx * ax0 + (ay0 * dy) + az0 * dz;
+    const double ay0 = normals[0].y; ay = delta.y; const double ax0 = normals[0].x; ax = delta.x; const double az0 = normals[0].z; az = delta.z;
+    dots.x = ax * ax0 + (ay0 * ay) + az0 * az;
     const double ax1 = normals[1].x; const double ay1 = normals[1].y; const double az1 = normals[1].z;
-    dots.y = ax1 * dx + (dy * ay1) + dz * az1;
+    dots.y = ax1 * ax + (ay * ay1) + az * az1;
     const double ay2 = normals[2].y; const double ax2 = normals[2].x; const double az2 = normals[2].z;
-    dots.z = ax2 * dx + (ay2 * dy) + az2 * dz;
+    dots.z = ax2 * ax + (ay2 * ay) + az2 * az;
     dots.w = 0.0f;
 
     hkVector4 absolute, signedSquares;
