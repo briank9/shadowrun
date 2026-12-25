@@ -1,4 +1,4 @@
-// STATUS: 99.7% The green-channel stack store and x87 control-word restore trade places.
+// STATUS: MATCH
 // DOES: [Effects] Writes the six vertices (two triangles) of one area-glow quad: transformed corners, a colour dimmed by how many visibility samples passed, and texture coordinates.
 struct Particle {
     char pad0[0x142];
@@ -28,8 +28,12 @@ struct ColorPacker {
     }
 };
 struct Mtx { float m[12]; };
+// plain result of a transform; the local of this type keeps its address taken, which places the fldcw in Pack
+struct Float3 { float x, y, z; };
 struct Vec3 {
     float x, y, z;
+    Vec3(const Float3& p) : x(p.x), y(p.y), z(p.z) {}
+    Vec3& operator=(const Float3& p) { x = p.x; y = p.y; z = p.z; return *this; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
@@ -43,11 +47,11 @@ struct Vertex {
     unsigned int color;
     Vec2 uv;
 };
-inline Vec3 Xform(const Mtx* M, Vec3 v) {
+inline Float3 Xform(const Mtx* M, Vec3 v) {
     float x = M->m[0] * v.x + M->m[3] * v.y + M->m[6] * v.z + M->m[9];
     float y = M->m[1] * v.x + M->m[4] * v.y + M->m[7] * v.z + M->m[10];
     float z = M->m[2] * v.x + M->m[5] * v.y + M->m[8] * v.z + M->m[11];
-    return Vec3(x, y, z);
+    Float3 r; r.x = x; r.y = y; r.z = z; return r;
 }
 
 namespace PixelStorm {

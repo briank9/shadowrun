@@ -4841,6 +4841,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Pattern: `fistp qword [slot]; mov reg,[slot]; push ...; fldcw`, and in ours the fldcw comes too early. The conversion is not the cause (over 1,500 variants of it changed nothing), another local is.
 - Why: a store followed by a load of the same stack temporary costs one step, but none if that slot is shared with a local whose ADDRESS IS TAKEN. The original then runs one step ahead and the fldcw comes later.
 - Fix: find the local that shares the slot in another branch or block, and make it a small class with constructor and Get(), or pass it by reference. In 0065b1b0 these were the 64-bit time and latency values; the matched 0065c770 and 0066df20 have such a slot too.
+- Second case: 006c87f0 (99.7 -> 100%, no filler). There the vertex transform returns a plain float struct, which is then assigned to the vector class.
 
 ## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
 - collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).

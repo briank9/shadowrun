@@ -1,4 +1,4 @@
-// STATUS: 99.2% only case 3: the restoring fldcw is scheduled before the format-string push (orig: after it)
+// STATUS: MATCH
 // DOES: [Network] Takes one network test result for a client (bandwidth test progress, connectivity mask with latency and NAT type, outbound bandwidth, or hosting reliability), logs it and stores it in the client record.
 struct StatusConfig {
     char reserved[0x20c];
@@ -18,13 +18,16 @@ extern void Log(Status*, const char*, const char*, int);
 extern const char* natNames[];
 extern int CountBits(const unsigned&);
 
+// 64-bit network value (time, latency, bandwidth). As a class its locals have their address taken,
+// which matters for the order of the fldcw in case 3 (shared stack slot).
+struct NetValue64 { __int64 v; NetValue64() {} NetValue64(__int64 x) : v(x) {} __int64 Get() const { return v; } };
 struct Update {
     char reserved[0xd0];
     int state;
     char key[0x4c];
-    __int64 time;
+    NetValue64 time;
     int tests, estimate;
-    __int64 bandwidth, latency;
+    NetValue64 bandwidth, latency;
     int nat;
     unsigned mask;
     float reliability;
@@ -39,9 +42,9 @@ struct Client : Named {
     char padding[0x178];
     unsigned mask;
     int peers, nat;
-    __int64 latency;
+    NetValue64 latency;
     char extra[8];
-    __int64 bandwidth, time;
+    NetValue64 bandwidth, time;
     int tests, estimate;
     char other[8];
     float reliability;
@@ -79,9 +82,9 @@ void Network::UpdateBandwidthTest(const Update& update) {
         WITH_STATUS() {
             int estimate = update.estimate;
             int tests = update.tests;
-            __int64 time = update.time;
+            NetValue64 time = update.time;
             Log(channel, "%s bandwidth test state change, time = %I64x, test count = %d, outbound estimate = %d",
-                    client->Name(), time, tests, estimate);
+                    client->Name(), time.Get(), tests, estimate);
         }
         client->time = update.time;
         client->tests = update.tests;
@@ -91,27 +94,25 @@ void Network::UpdateBandwidthTest(const Update& update) {
     case 1: {
         WITH_STATUS() {
             const char* nat = natNames[update.nat];
-            __int64 latency = update.latency;
+            NetValue64 latency = update.latency;
             unsigned mask = update.mask;
             Log(channel, "%s connectivity mask = 0x%x, average latency to peers= %dms, nat type=%s",
-                    client->Name(), mask, latency, nat);
+                    client->Name(), mask, latency.Get(), nat);
         }
         client->mask = update.mask;
         client->peers = CountBits(client->mask);
-        __int64 latency = update.latency; latency = latency ? latency : latency;
-        { __int64& q = client->latency; q = latency; }
+        NetValue64 latency = update.latency; NetValue64& stored = client->latency; stored = latency;
         client->nat = update.nat;
         client->owner->changed = true;
         break;
     }
     case 2: {
         WITH_STATUS() {
-            __int64 bandwidth = update.bandwidth;
+            NetValue64 bandwidth = update.bandwidth;
             Log(channel, "%s outbound reliable bandwidth = %d",
-                    client->Name(), static_cast<int>(bandwidth));
+                    client->Name(), static_cast<int>(bandwidth.Get()));
         }
-        __int64 bandwidth = update.bandwidth; bandwidth = bandwidth ? bandwidth : bandwidth;
-        client->bandwidth = bandwidth;
+        NetValue64 bandwidth = update.bandwidth; client->bandwidth = bandwidth;
         break;
     }
     case 3: {
