@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.70% (same size, 6 rows left); left: the stack slots of ids and buf1 are swapped
+// STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Processes new contact points: drops duplicates, welds conflicting pairs, then commits or discards each contact.
@@ -7,29 +7,28 @@ typedef float hkReal;
 typedef unsigned short hkUint16;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx;   // 0x195b8f8
-struct hkMonitorBool { char m_bool; __forceinline hkMonitorBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
-struct TimerCommand {
-    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
-    __forceinline void setTime() {
-        unsigned int ticks;
+struct RoomFlag { char m_bool; __forceinline RoomFlag(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+// Times are written as records into a per-thread log buffer.
+struct TimeMark {
+    const char* label; unsigned start; unsigned unused;
+    __forceinline void Stamp() {
+        unsigned ticks;
         // INLINE ASM: Havok timer
         __asm {
             rdtsc
             mov dword ptr [ticks], eax
         }
-        m_time0 = ticks;
+        start = ticks;
     }
 };
-struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
-struct hkMonitorStream {
-    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
-    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_timerTlsIdx); }
-    __forceinline char* getEnd() { return m_end; }
-    __forceinline hkMonitorBool memoryAvailable() { return m_end < m_capacityMinus16; }
-    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+struct TimeMarkList : TimeMark { const char* firstPart; };
+struct TimeLog {
+    char* begin; char* pos; char* cap; char* limit;
+    static __forceinline TimeLog& Current() { return *(TimeLog*)TlsGetValue(g_timerTlsIdx); }
+    __forceinline RoomFlag HasRoom() { return pos < limit; }
 };
-#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
-#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define TIME_LIST(LABEL, FIRST) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMarkList* m = (TimeMarkList*)log.pos; m->label = LABEL; m->firstPart = FIRST; m->Stamp(); log.pos = (char*)(m + 1); } }
+#define TIME_MARK(LABEL) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMark* m = (TimeMark*)log.pos; m->label = LABEL; m->Stamp(); log.pos = (char*)(m + 1); } }
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
@@ -97,11 +96,21 @@ struct hkAgentInput {
     int m_materials[1];
 };
 void processConflict(const void* motionA, const hkShape* shapeA, const hkShape** shapes, int n, void* mats, hkProcessCdPoint** cps);   // 0xb38ed0
+static __forceinline bool weldPair(hkAgentInput& in, hkShapeContainer* container, const hkShape* sA, const hkShape* s0, hkContactRef& refA, hkContactRef& refB, hkAgentEntry* eB, const hkShape* (&shapes)[2], hkProcessCdPoint* (&cps)[2])
+{
+    ShapeBuffer buf1;
+    const hkShape* s1 = container->getChildShape(eB->m_key, buf1);
+    if (!in.m_input->m_dispatcher->hasAlternateType(s1->m_type)) return false;
+    shapes[0] = s0; shapes[1] = s1;
+    cps[0] = refA.m_contactPoint; cps[1] = refB.m_contactPoint;
+    processConflict(in.m_bodyA->m_motion, sA, shapes, 2, in.m_materials, cps);
+    return true;
+}
 // FUNCTION: 00af6b00
 void processPotentialContacts(hkAgentInput& in, hkShapeContainer* container, hkCollisionOutput& output)
 {
     hkPotentialInfo* info = output.m_potentialContacts;
-    hkUint16 conflicts[256]; ShapeBuffer buf0; hkUint16 ids[256]; ShapeBuffer buf1;
+    hkUint16 conflicts[256]; ShapeBuffer buf0; hkUint16 ids[256];
     int numConflicts = 0;
     const hkShape* shapeA = in.m_bodyA->m_shape;
     hkContactRef* it = &info->m_potentials[0];
@@ -155,7 +164,7 @@ next:;
     }
     while (numConflicts >= 2)
     {
-        HK_TIMER("TtConflicts")
+        TIME_MARK("TtConflicts")
         int bestI = 0;
         int bestJ = 1;
         hkReal best = 2.0f;
@@ -174,14 +183,11 @@ next:;
         if (!in.m_input->m_dispatcher->hasAlternateType(sA->m_type)) break;
         const hkShape* s0 = container->getChildShape(eA->m_key, buf0);
         if (!in.m_input->m_dispatcher->hasAlternateType(s0->m_type)) break;
-        const hkShape* s1 = container->getChildShape(eB->m_key, buf1);
-        if (!in.m_input->m_dispatcher->hasAlternateType(s1->m_type)) break;
-        const hkShape* shapes[2] = { s0, s1 };
-        hkProcessCdPoint* cps[2] = { refA.m_contactPoint, refB.m_contactPoint };
-        processConflict(in.m_bodyA->m_motion, sA, shapes, 2, in.m_materials, cps);
+        const hkShape* shapes[2]; hkProcessCdPoint* cps[2];
+        if (!weldPair(in, container, sA, s0, refA, refB, eB, shapes, cps)) break;
         conflicts[bestJ] = conflicts[--numConflicts];
         conflicts[bestI] = conflicts[--numConflicts];
-        HK_TIMER("Et")
+        TIME_MARK("Et")
     }
     if (numConflicts)
     {

@@ -4839,6 +4839,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 
 ## LESSONS: TWO EQUAL SLOTS SWAPPED IN HAVOK CODE (Dec 25, 00b18ab0 99.4 -> 100%, no filler)
 - collA and collB had equal keys, so the sort decided. The free-memory check as an inline getter, `int used = f28 + f14; if (limit <= used) return 0; return limit - used;`, leaves one more 4-byte slot that the listing does not show, and the pair falls the right way. Try it wherever a pair of collidables is swapped and this check is in the function (00b1cd70 is open).
+- 00af6b00 (99.7 -> 100%, no filler), the first one solved with the stack slot rule: one buffer had a reference too many. The Havok timer assembly counts as a reference to every address-taken local that is visible there, so the second 512-byte buffer had to be a local of an inlined helper.
 - Restart from the matched helper of a sister (here 00b18550, with its own `in` object per case) instead of repairing an old draft. A named reference that is really used (`hkVector4& sepNormal`) replaced the last dummies.
 
 ## HOW CL HANDS OUT REGISTERS (Dec 25; read this when two variables sit in each other's registers)
