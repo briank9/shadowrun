@@ -1,4 +1,4 @@
-// STATUS: 97.2% one register swap at gc->name (add eax,0xe4 instead of lea ecx,[eax+0xe4]), r = false is stored before the first Equals instead of after the second, register rotation in three log arguments
+// STATUS: 54.8% by bytes (one byte too long), but only 3 wrong rows (the older version had 97.2% and 14); left: lea ecx,[eax+0xe4] at gc->name
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GR
 // DOES: [Network] Decides whether a game user transaction (add, team, race, loaded, biped or fever change) is allowed for its sender and logs the reason when it is refused.
 // NOTE: the original calls gc->name.Equals(from); written the other way round here only because it scores closer.
@@ -54,10 +54,13 @@ struct Ident : NameBuf {
     char pad_24[0x44 - 0x24];
     bool NotEquals(Ident* o);   // 0x6599b0
     bool Equals(Ident* o);      // 0x63ec50
+    bool Eq(Ident* o) { return Equals(o); } bool EqR(Ident& o) { return Equals(&o); } bool operator==(Ident& o) { return Equals(&o); } bool Is(Ident* o) { return o->Equals(this); }
+    static bool Same(Ident* a, Ident* b) { return a->Equals(b); } static bool SameR(Ident& a, Ident& b) { return a.Equals(&b); } const char* Text() { return Str(); } Ident* Self() { return this; }
 };
 struct TeamIdent : NameBuf {
     char pad_24[0x44 - 0x24];
     int v;                      // +0x44
+    int Get() const { return v; }
     bool Equals(TeamIdent* o);  // 0x42a8e0
 };
 struct RaceIdent : NameBuf {
@@ -73,6 +76,7 @@ struct Msg {
     int type;                   // +0xd0
     int pad_d4;
     Ident user;                 // +0xd8
+    TeamIdent& Team() { return *(TeamIdent*)((char*)this + 0x20c); } Ident* From() { return &from; } Ident& FromR() { return from; } int Type() const { return type; }
     char pad_11c[0x20c - 0x11c];
     TeamIdent team;             // +0x20c
     RaceIdent race;             // +0x254
@@ -89,6 +93,7 @@ struct DyconetClient { virtual ~DyconetClient(); };
 struct GameClient : DyconetClient {
     char pad_4[0xe4 - 4];
     Ident name;                 // +0xe4
+    Ident* Name() { return &name; } Ident& NameR() { return name; }
 };
 
 struct User { virtual ~User(); };
@@ -96,7 +101,7 @@ struct GameUser : User {
     char pad_4[0x58 - 4];
     NameBuf name;               // +0x58
     char pad_7c[0xa8 - 0x7c];
-    unsigned char Isloaded() const { return loaded; } unsigned char Isbiped() const { return biped; } unsigned char Isfever() const { return fever; }
+    char* ClientId() { return clientId; } unsigned char Isloaded() const { return loaded; } unsigned char Isbiped() const { return biped; } unsigned char Isfever() const { return fever; }
     char clientId[0xa0];        // +0xa8
     TeamIdent team;             // +0x148
     RaceIdent race;             // +0x190
@@ -118,6 +123,11 @@ struct GameConn {
     User* FindUser(Ident* u);   // 0x63d940
     DyconetClient* GetClient(void* id);  // 0x641a70
     void CountUsersByTeam(unsigned* counts, int n);   // 0x684cc0
+    GameClient* ClientOf(GameUser* u) { return dynamic_cast<GameClient*>(GetClient(u->clientId)); } GameUser* UserOf(Ident* n) { return dynamic_cast<GameUser*>(FindUser(n)); } Ident* Authority() { return &authority; }
+    bool FromClient(GameClient* c, Ident* f) { return c->name.Equals(f); } bool FromClient2(GameClient& c, Ident& f) { return c.name.Equals(&f); }
+    GameClient* Client(GameUser* u) { DyconetClient* d = GetClient(u->clientId); return dynamic_cast<GameClient*>(d); }
+    GameClient* Client2(char* id) { return dynamic_cast<GameClient*>(GetClient(id)); }
+    Ident* ClientName(GameUser* u) { return &dynamic_cast<GameClient*>(GetClient(u->clientId))->name; }
     bool TryAdd(Msg* msg);
 };
 
@@ -148,18 +158,12 @@ bool GameConn::TryAdd(Msg* msg)
             if (ch->Enabled())
                 Log_FormatMessage(ch, "unable to authorize game user transaction: %s is not available", user->Str());
         } else {
-            User* fu = FindUser(user);
-            GameUser* gu = dynamic_cast<GameUser*>(fu);
-            GameClient* gc = dynamic_cast<GameClient*>(GetClient(gu->clientId));
-            Ident* from = &msg->from;
-            Ident* cn = &gc->name;
-            r = false;
-            if (from->Equals(&gc->name) || authority.Equals(from) || (f10 != 0 && g_netState.IsLoggedIn())) r = true;
+            User* fu = FindUser(user); GameUser* gu = dynamic_cast<GameUser*>(fu); GameClient* gc; gc = dynamic_cast<GameClient*>(GetClient(gu->clientId)); Ident* from = &msg->from; Ident& nr = gc->name; if (nr == *from || authority == *from) r = true; else { r = false; if ((f10 != 0 && g_netState.IsLoggedIn())) r = true; }
             if (!r) {
                 GET_CH(ch, g_ch3, s_ch3)
                 if (ch->Enabled())
                     Log_FormatMessage(ch, "unable to authorize game user transaction: request from %s does not come from authority %s or user client %s",
-                                      from->Str(), authority.Str(), cn->Str());
+                                      from->Str(), authority.Str(), nr.Str());
             } else {
                 if (type == 3) {
                     r = gu->race.Equals(&msg->race);
@@ -180,7 +184,7 @@ bool GameConn::TryAdd(Msg* msg)
                 } else if (type == 2) {
                     unsigned counts[2];
                     CountUsersByTeam(counts, 2);
-                    if (counts[msg->team.v] >= 9)
+                    if (counts[msg->team.Get()] >= 9)
                         r = false;
                     else
                         r = gu->team.Equals(&msg->team);
