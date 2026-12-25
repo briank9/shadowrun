@@ -4640,6 +4640,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Take the classes of a matched sibling (here 005e95c0): a Flags class with four 1-bit fields instead of raw flag access, and the real std::vector insert. Three old barriers could go.
 - Missing symbols: add the small inline helpers the source must have had (Distance, IsValid, SameGroup, Current, Data), not dummies.
 
+## LESSONS: POINTER AND COUNT PAIRS ARE ARRAY CLASSES (Dec 25, 00bc3110 matched, 17 wrong rows to 0)
+
+- Members that come as {pointer, count} pairs are one array class whose `operator[]` goes through an inline `Get()`. Write every access through it instead of `m.p[i]`. In the radix sort this gave the exact registers and made two J_ joins unnecessary.
+- Try this first on every open function that reads such members through the raw pointer.
+
 ## LESSONS: SLOTS AND SMALL CHECKS (Dec 25, 00671430, 59 to 13 wrong rows)
 
 - Store a new pointer in its slot and read it back through accessors (`At(seq) = PopFree(); n = Get(seq);`): this moves `this` and the index into the right registers.

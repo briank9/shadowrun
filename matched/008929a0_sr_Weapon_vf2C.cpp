@@ -1,8 +1,5 @@
-// STATUS: 98.6% left: owner copy before the null test, the compare in the duration clamp (comiss with 0 on the left) and the operand order of one product
+// STATUS: 61.4% by bytes, but only 3 wrong instructions (the older version had 98.6% and 7, with a J_ and a barrier; both are gone); left: 1.0 for the charge is loaded before the state test, the original loads it in the arm and jumps over the zero
 // DOES: [Weapons] Updates a weapon each tick: spin and charge timers and their start, ready and end effects, the weaponCharge sound parameter, the charge shown on the models, the rotation, and the stored status value from the movement and angle curves (value name unknown).
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 // Update event timers, charge, model rotation and curve-driven status.
 struct Pair {
   int a, b;
@@ -14,17 +11,16 @@ void __cdecl Order_Callback();                     // 0x7fc340
 
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-__forceinline void* Resolve(const unsigned& h) {
-    volatile HandleEntry* q = J_(&g_HandleTable[h & 0xffff]);
-    void* o = q->obj;
-    unsigned t = q->tag;
+__forceinline void* Resolve(HandleEntry* p, unsigned h) {
+    volatile HandleEntry* q = p;
+    void* o = q->obj; unsigned t = q->tag;
     volatile HandleEntry e;
     e.obj = o;
     unsigned hh = h;
     e.tag = t;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = hh;
-    if (a == b) return e.obj;
+    if (a == b) return ((HandleEntry&)e).obj;
     return 0;
 }
 
@@ -212,31 +208,15 @@ static inline float Clamp(const float& src, float low, float high) {
     return v;
 }
 
-static inline void ClampIn(float& v, float low, float high) {
-    if (low < high) {
-        if (v < low) v = low;
-        else if (v > high) v = high;
-    } else {
-        if (v < high) v = high;
-        else if (v > low) v = low;
-    }
-}
-
-static inline float MaxH(float a, float b) { return a > b ? a : b; }
-struct ActorRef { Actor* ptr; ActorRef(void* p) : ptr((Actor*)p) {} operator Actor*() const { return ptr; } Actor* operator->() const { return ptr; } };
-static const float g_full = 1.0f;
+static inline void ClampR(float& v, const float& low, const float& high) { if (low < high) { if (v < low) v = low; else if (v > high) v = high; } else { if (v < high) v = high; else if (v > low) v = low; } }
 // FUNCTION: 008929a0
 void Weapon::vf2C(Tick* tick)
 {
     float dt = (float)g_clock->dt;
     Config* cfg = tick->config;
-    Actor* p = (Actor*)Resolve(actor);
-    // Keep the resolved owner for later status checks across the update call.
-    Actor* owner;
-    if (p) owner = p;
-    else owner = 0;
-    if (owner && p->updating) {
-        p->Update(p->config.Get());
+    Actor* owner = (Actor*)Resolve(&g_HandleTable[actor & 0xffff], actor);
+    if (owner && owner->updating) {
+        owner->Update(owner->config.Get());
     } else if (updateTimer) {
         updateTimer = false;
         if (remaining != 0.0f) {
@@ -250,8 +230,11 @@ void Weapon::vf2C(Tick* tick)
     if (active) rate += cfg->activeRate * dt;
     else rate += cfg->idleRate * dt;
     rate = Clamp(rate, cfg->lower, cfg->upper);
+    float dur;
     if (duration != 0.0f) {
-        duration = MaxH(0.0f, duration - dt);
+        duration -= dt;
+        dur = duration < 0.0f ? 0.0f : duration;
+        duration = dur;
         if (duration == 0.0f) {
             if (resetTimer) {
                 durationState.ResetStateFlags(1);
@@ -260,9 +243,11 @@ void Weapon::vf2C(Tick* tick)
         }
     }
 
-    charge = Firing() ? 1.0f : 0.0f;
-    if (owner && !owner->IsEligibleAction()) charge = 0.0f;
-    if (ShouldTriggerTimed()) charge = 1.0f;
+    float level = 1.0f;
+    if (!Firing()) level = 0.0f;
+    charge = level;
+    if (owner && !owner->IsEligibleAction()) { level = 0.0f; charge = level; }
+    if (ShouldTriggerTimed()) { level = 1.0f; charge = level; }
 
     if (delay != 0.0f) {
         int current = startState.Lookup();
@@ -317,9 +302,9 @@ void Weapon::vf2C(Tick* tick)
         amount = 0;
         charge = 0.0f;
     }
-    Model* primary = (Model*)Resolve(model);
+    Model* primary = (Model*)Resolve(&g_HandleTable[model & 0xffff], model);
     if (primary && primary->type->Tree_IsAncestorOf(g_modelType)) primary->charge = charge;
-    Model* secondary = (Model*)Resolve(model2);
+    Model* secondary = (Model*)Resolve(&g_HandleTable[model2 & 0xffff], model2);
     if (secondary && secondary->type->Tree_IsAncestorOf(g_modelType)) secondary->charge = charge;
 
     const float twoPi = 6.2831855f;
@@ -337,8 +322,7 @@ void Weapon::vf2C(Tick* tick)
         target = owner->Speed();
         if (def->walkSpeed != 0.0f) t = target / def->walkSpeed;
     }
-    _ReadWriteBarrier();
-    ClampIn(t, 0.0f, 1.0f);
+    ClampR(t, 0.0f, 1.0f);
     target = 100.0f;
     if (cfg->bySpeed) target = cfg->bySpeed->Evaluate(t);
     t = angle / twoPi;
