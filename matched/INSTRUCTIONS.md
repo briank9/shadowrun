@@ -4526,6 +4526,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Conversions and stores at the end of a matrix function a few rows off: write the assignment of the matrix as one small copy per row (`CopyRow(d, s)`, four times) and return it with `out = product; return out;`, not as 12 single assignments (00554760, 96.3 to 100%).
 - One load is scheduled too early and only a volatile stops it: check to which call each argument belongs. In 00805170, 97.0 to 100%, a virtual call takes no arguments; the two values belong to the next call, written as one plain nested expression.
 
+- Only scratch registers rotate (cl/dl, ecx/edx), even far before a call: the original compiler saw the bodies of some called functions. Put the matched bodies of the callees into the file as `__declspec(noinline)` functions and try the subsets (00980ca0, 99.7 to 100%, with two callees of the same class).
+
 ## LESSONS: SHARED FLOAT LOCALS AND STACK SLOTS (Dec 24, 00aff990 from 66.9 to 98.6%)
 - When it applies: the instructions are nearly all right, but the frame size or many [esp+N] offsets are wrong (00aff990: 15 wrong rows, but only 47% of the bytes).
 - How to see it: follow each value from its store to its last read, and note which values share a slot in the original and which in ours. The slots show which value is in the wrong group, not which locals to join.

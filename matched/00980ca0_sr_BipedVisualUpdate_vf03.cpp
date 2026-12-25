@@ -1,4 +1,4 @@
-// STATUS: 99.7% left: scratch register rotation after GetActiveIndex (byte load into cl, original dl) and at the next address push
+// STATUS: MATCH
 // DOES: [Network] Collects a character's visible state (movement direction, posture flags, weapon numbers) and, when it changed since the last send, packs it into the update stream.
 #include <math.h>
 #include <string.h>
@@ -7,18 +7,6 @@ struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
 __forceinline Obj* ResolvePre(HandleEntry* p, const volatile unsigned& h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
@@ -31,7 +19,7 @@ __forceinline Obj* ResolvePre(HandleEntry* p, const volatile unsigned& h) {
   if (a == b) return e.obj;
   return 0;
 }
-struct Target {
+struct AnimStateEngine {
   char pad_0[0x50];
   unsigned char f50;
   bool IsActiveOrReady();          // 0x4af7d0
@@ -83,7 +71,7 @@ struct Bitstream {
 inline void Ser(Bitstream* s, bool* v) { if (s->mode == 2) s->ReadBool(v); else s->WriteBool(v); }
 inline void Ser(Bitstream* s, unsigned char* v) { if (s->mode == 2) s->ReadByte(v); else s->WriteByte(v); }
 
-struct Record {
+struct BipedVisualState {
   int a, b, c, d;
   unsigned char t0, t1, t2;
   bool skip;
@@ -91,7 +79,7 @@ struct Record {
   bool any;
   bool bit7, bit8, bit9;
   bool active;
-  Record() {
+  BipedVisualState() {
     skip = false;
     a = 0;
     b = 0;
@@ -108,8 +96,8 @@ struct Record {
     t1 = 0;
     t2 = 0;
   }
-  bool Differs(const Record& o) const;      // 0x97ca70
-  Record& operator=(const Record& o);       // 0x97cb00
+  bool Differs(const BipedVisualState& o) const;      // 0x97ca70
+  BipedVisualState& operator=(const BipedVisualState& o);       // 0x97cb00
 };
 
 struct Context;
@@ -124,18 +112,20 @@ struct BipedVisualUpdate {
   char pad1d8[0x272 - 0x1d8];
   bool sent;
   char pad273[5];
-  Record last;
+  BipedVisualState last;
   Biped* GetBiped();     // 0x97d7c0
   void vf03(Context* ctx);
 };
 
 static __forceinline void Classify(float x, int& out) {
   if (fabsf(x - 0.0) <= 0.01f) out = 0;
-  else if (fabsf(x - 1.0) <= 0.1) out = 1;
-  else if (fabsf(x - -1.0) <= 0.1) out = 2;
+  else if (fabsf(x - 1.0) <= 0.1f) out = 1;
+  else if (fabsf(x - -1.0) <= 0.1f) out = 2;
   else out = 3;
 }
-__forceinline Obj* Finish(Obj* o, unsigned t, unsigned h) {
+__forceinline Obj* Resolve(HandleEntry* p, const volatile unsigned& h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;
   unsigned hh = h;
@@ -154,6 +144,33 @@ __forceinline void Touch(HandleEntry* p) {
 }
 
 }
+// 0097ca70 and 0097cb00: visible to the original compiler as well, like 007a9780 below
+__declspec(noinline) bool BipedVisualState::Differs(const BipedVisualState& o) const {
+  if (skip == o.skip && a == o.a && b == o.b && cf2 == o.cf2 && state == o.state && pending == o.pending &&
+      c == o.c && any == o.any && bit7 == o.bit7 && bit8 == o.bit8 && bit9 == o.bit9 && d == o.d &&
+      active == o.active && t0 == o.t0 && t1 == o.t1 && t2 == o.t2)
+    return false;
+  return true;
+}
+__declspec(noinline) BipedVisualState& BipedVisualState::operator=(const BipedVisualState& v) {
+  skip = v.skip;
+  a = v.a;
+  b = v.b;
+  cf2 = v.cf2;
+  state = v.state;
+  pending = v.pending;
+  c = v.c;
+  any = v.any;
+  bit7 = v.bit7;
+  bit8 = v.bit8;
+  bit9 = v.bit9;
+  d = v.d;
+  active = v.active;
+  t0 = v.t0;
+  t1 = v.t1;
+  t2 = v.t2;
+  return *this;
+}
 // 007a9780; the original compiler could see this body: it decides the registers after the three calls
 __declspec(noinline) bool Biped::TestBit(unsigned bit) { return (bits & (1u << bit)) != 0; }
 namespace sr {
@@ -162,10 +179,8 @@ void BipedVisualUpdate::vf03(Context* ctx)
 {
   Biped* b = GetBiped();
   Touch(&g_HandleTable[b->h & 0xffff]);
-  volatile HandleEntry* qq = &g_HandleTable[b->h & 0xffff];
-  Obj* o = qq->obj; unsigned t0 = qq->tag;
-  Record cur;
-  cur.skip = b->IsBelowThreshold(Finish(o, t0, b->h));
+  BipedVisualState cur;
+  cur.skip = b->IsBelowThreshold(Resolve(&g_HandleTable[b->h & 0xffff], b->h));
   if (!cur.skip) {
     float x = b->fcc0;
     float y = b->fcc8;
@@ -180,15 +195,13 @@ void BipedVisualUpdate::vf03(Context* ctx)
   }
   cur.bit7 = b->TestBit(7);
   cur.bit8 = b->TestBit(8);
-  bool b9 = b->TestBit(9);
-  unsigned* hn = b->hnds;
+  cur.bit9 = b->TestBit(9);
   cur.d = b->fb8c;
-  cur.bit9 = b9;
   cur.any = cur.bit7 | cur.bit8 | cur.bit9;
-  unsigned* ph = &hn[b->hidx];
+  unsigned* ph = &b->hnds[b->hidx];
   b = (Biped*)ResolvePre(&g_HandleTable[*ph & 0xffff], *ph);
   if (b) {
-    Target* t = (Target*)b;
+    AnimStateEngine* t = (AnimStateEngine*)b;
     cur.active = t->IsActiveOrReady();
     if (cur.active) {
       cur.t0 = t->GetNested();
