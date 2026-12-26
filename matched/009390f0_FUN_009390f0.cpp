@@ -4,24 +4,25 @@
 // NAME: sr::PlayerAddedChange::Create
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
-extern void* g_reqHeap;
+extern void* g_changeHeap;    // 0x1942e4c
 
-namespace IO {
-struct Request {
-    virtual ~Request();
+namespace sr {
+struct PlayerAddedChange {
+    virtual ~PlayerAddedChange();
     int d[0x164 / 4];
     static void* operator new(unsigned int size) {
-        void* p = Mem_AllocWithTlsHeap(size, g_reqHeap);
+        void* p = Mem_AllocWithTlsHeap(size, g_changeHeap);
         if (p == 0) throw std::bad_alloc();
         return p;
     }
     static void operator delete(void* p, int);
-    Request() throw();
+    PlayerAddedChange() throw();
+    static PlayerAddedChange* Create();
 };
 
-// FUNCTION: 009390f0
-Request* Request_Create()
+// FUNCTION: 009390f0 ?Create@PlayerAddedChange@sr@@SAPAU12@XZ
+PlayerAddedChange* PlayerAddedChange::Create()
 {
-    return new Request;
+    return new PlayerAddedChange;
 }
 }

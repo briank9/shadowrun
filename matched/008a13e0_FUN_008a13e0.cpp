@@ -1,13 +1,13 @@
 // STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Containers] Moves the top of a heap of 16-byte entries to another place and puts a new entry into the heap.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-struct Elem {
-    double a;
-    double b;
-};
-extern "C" void __cdecl fn_8a1290(Elem*, int, int, Elem);
-// FUNCTION: 008a13e0
-void __cdecl pop_helper(Elem* first, Elem* last, Elem* out, Elem val) {
-    *out = *first;
-    fn_8a1290(first, 0, (int)(last - first), val);
-}
+#define _SECURE_SCL 0
+#include <algorithm>
+#include <vector>
+
+struct LoadOutEntry16 { float key; int data; __int64 value; };
+inline bool operator<(const LoadOutEntry16& x, const LoadOutEntry16& y) { return x.key > y.key; }
+typedef std::vector<LoadOutEntry16>::iterator It;
+
+// FUNCTION: 008a13e0 ??$_Pop_heap@V?$_Vector_iterator@ULoadOutEntry16@@V?$allocator@ULoadOutEntry16@@@std@@@std@@HULoadOutEntry16@@@std@@YAXV?$_Vector_iterator@ULoadOutEntry16@@V?$allocator@ULoadOutEntry16@@@std@@@0@00ULoadOutEntry16@@PAH@Z
+template void std::_Pop_heap<It, int, LoadOutEntry16>(It, It, It, LoadOutEntry16, int*);

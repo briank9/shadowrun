@@ -1,16 +1,18 @@
-// STATUS: MATCH (VS2005 real std::_Adjust_heap, 32-byte element with an 8-aligned user-copied __int64 sub-struct)
-// DOES: [Containers] Moves an entry of 32 bytes down in a heap while a child comes before it.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Containers] Moves an entry of 32 bytes down in a heap while a child comes before it.
 #define _SECURE_SCL 0
 #include <algorithm>
-struct C {
-  __int64 d;
-  C(const C& o) : d(o.d) {}
-  C& operator=(const C& o) { d = o.d; return *this; }
-};
-struct E { float key; int b; int c; C cc; float e; int f; };
-inline bool operator<(const E& x, const E& y) { return x.key > y.key; }
-void U1(E* a, E* b) { std::pop_heap(a, b); }
+#include <vector>
 
-// FUNCTION: 008a1180 ??$_Adjust_heap@PAUE@@HU1@@std@@YAXPAUE@@HHU1@@Z
-void anchor_008a1180() {}
+struct LoadOutValue32 {
+  __int64 d;
+  LoadOutValue32(const LoadOutValue32& o) : d(o.d) {}
+  LoadOutValue32& operator=(const LoadOutValue32& o) { d = o.d; return *this; }
+};
+struct LoadOutEntry32 { float key; int b; int c; LoadOutValue32 cc; float e; int f; };
+inline bool operator<(const LoadOutEntry32& x, const LoadOutEntry32& y) { return x.key > y.key; }
+typedef std::vector<LoadOutEntry32>::iterator It;
+
+// FUNCTION: 008a1180 ??$_Adjust_heap@V?$_Vector_iterator@ULoadOutEntry32@@V?$allocator@ULoadOutEntry32@@@std@@@std@@HULoadOutEntry32@@@std@@YAXV?$_Vector_iterator@ULoadOutEntry32@@V?$allocator@ULoadOutEntry32@@@std@@@0@HHULoadOutEntry32@@@Z
+template void std::_Adjust_heap<It, int, LoadOutEntry32>(It, int, int, LoadOutEntry32);

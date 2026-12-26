@@ -1,37 +1,14 @@
 // STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Bots] Step of sorting: sorts a short range of 16-byte entries of the wishes of a bot, sorted with the heaviest weight first.
 // NAME: LoadOutEntry16_InsertionSort
-struct E { float f; int a, b, c; };
-struct ByFloatDesc {
-  bool operator()(const E& x, const E& y) const { return x.f > y.f; }
-};
+#define _SECURE_SCL 0
+#include <algorithm>
+#include <vector>
 
-inline E* CopyBackward(E* f, E* l, E* d)
-{
-  while (f != l)
-    *--d = *--l;
-  return d;
-}
+struct LoadOutEntry16 { float key; int data; __int64 value; };
+inline bool operator<(const LoadOutEntry16& x, const LoadOutEntry16& y) { return x.key > y.key; }
+typedef std::vector<LoadOutEntry16>::iterator It;
 
-template<class Pr>
-void InsertionSort(E* first, E* last, Pr pred)
-{
-  if (first != last)
-    for (E* next = first; ++next != last; ) {
-      E* next1 = next;
-      E val = *next;
-      if (pred(val, *first)) {
-        CopyBackward(first, next, ++next1);
-        *first = val;
-      } else {
-        for (E* first1 = next1; pred(val, *--first1); next1 = first1)
-          *next1 = *first1;
-        *next1 = val;
-      }
-    }
-}
-
-void Use(E* a, E* b) { InsertionSort(a, b, ByFloatDesc()); }
-
-// FUNCTION: 008a10b0 ??$InsertionSort@UByFloatDesc@@@@YAXPAUE@@0UByFloatDesc@@@Z
-void anchor_008a10b0() {}
+// FUNCTION: 008a10b0 ??$_Insertion_sort1@V?$_Vector_iterator@ULoadOutEntry16@@V?$allocator@ULoadOutEntry16@@@std@@@std@@ULoadOutEntry16@@@std@@YAXV?$_Vector_iterator@ULoadOutEntry16@@V?$allocator@ULoadOutEntry16@@@std@@@0@0PAULoadOutEntry16@@@Z
+template void std::_Insertion_sort1<It, LoadOutEntry16>(It, It, LoadOutEntry16*);

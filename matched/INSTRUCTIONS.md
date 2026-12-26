@@ -5297,3 +5297,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Wrong x87 stack order at a loop head: the order of the copies before the loop. `fld p; ...; fmulp; fsubrp`: `p -= w * n`, not `p += (-w) * n`. `fld step; fld st0; fadd; fcomp d`: `if (d < step * 2.0f)`.
   - A field read between two subtractions: its assignment comes directly after the statement with the subtractions.
   - When two functions are the same algorithm (00b13700 and 00b12630), carry whole blocks over from the better one.
+- 00b69fb0 hkVehicleInstance::applyAction 51.8% to 99.9% (4 of 2,252 rows left, no filler, only the allowed timer assembly); the last 8 wrong names corrected in 40 files (sort and heap helpers are plain VS2005 `std::` templates on `std::vector<T>::iterator`):
+  - "RTM = SP1" on plain code that stays bad in both: add a small constant loop that unrolls completely (`for (i < 2) groundBody[i] = 0;`) and compare the two compilers again (839 to 322 rows under RTM, SP1 stayed at 857).
+  - A limit stored again on each use: an inline helper takes `deltaTime` and computes the limit inside. `fstp [a]; fld [a]; fst [b]` before an `if`: `const hkReal fv = ...; hkReal v = fv; if (..) v = fv - gv;` (also 16 bytes of frame).
+  - Two loop counters with swapped stack slots: swap the two reference declarations at the top of the loop.
+  - `[ptr+offset]` or `[offset+ptr]`: a load through temporary N sorts by N mod 4; reading `m_data->m_wheelParams[w_it].m_axle` directly, without a named reference, fixed six rows.

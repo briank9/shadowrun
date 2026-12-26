@@ -1,35 +1,20 @@
 // STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [AI] Part of sorting firing places by distance: takes the entries out of the heap in order.
 // NAME: FiringPlaces_SortHeap
-// Sort_HeapAdjust12: std::sort_heap over 12-byte records (VS2005 _Sort_heap / _Pop_heap shape).
+#define _SECURE_SCL 0
+#include <algorithm>
+#include <vector>
 
-struct Rec12 {
-  int a;
-  int b;
-  float key;
+struct FiringPlace {
+    int key; float score; int extra;
+    bool operator<(const FiringPlace& b) const {
+        if (b.score < 0.0f && score >= 0.0f) return true;
+        if (b.score >= 0.0f && score < 0.0f) return false;
+        return (double)score < (double)b.score;
+    }
 };
+typedef std::vector<FiringPlace>::iterator It;
 
-void Heap_SiftDownFloat(Rec12* first, int hole, int bottom, Rec12 val);
-
-template <class It, class Diff, class T>
-inline void PopHeapInl(It first, It last, It dest, T val, Diff*) {
-  *dest = *first;
-  Heap_SiftDownFloat(first, Diff(0), Diff(last - first), val);
-}
-
-template <class It, class T>
-inline void PopHeap0(It first, It last, T*) {
-  PopHeapInl(first, last - 1, last - 1, T(*(last - 1)), (int*)0);
-}
-
-template <class It>
-inline void PopHeap(It first, It last) {
-  if (1 < last - first)
-    PopHeap0(first, last, (Rec12*)0);
-}
-
-// FUNCTION: 00839f80
-void Sort_HeapAdjust12(Rec12* first, Rec12* last) {
-  for (; 1 < last - first; --last)
-    PopHeap(first, last);
-}
+// FUNCTION: 00839f80 ??$_Sort_heap@V?$_Vector_iterator@UFiringPlace@@V?$allocator@UFiringPlace@@@std@@@std@@@std@@YAXV?$_Vector_iterator@UFiringPlace@@V?$allocator@UFiringPlace@@@std@@@0@0@Z
+template void std::_Sort_heap<It>(It, It);

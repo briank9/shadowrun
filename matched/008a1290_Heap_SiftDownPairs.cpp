@@ -1,30 +1,14 @@
 // STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [Bots] Step of heap sorting: moves a 16-byte entry to its place in the heap of the wishes of a bot, sorted with the heaviest weight first.
 // NAME: LoadOutEntry16_AdjustHeap
-// std::_Adjust_heap for a 16-byte element keyed by a float (VS2005 STL shape)
-struct Elem {
-    float key;
-    int a;
-    int b;
-    int c;
-};
-inline bool operator<(const Elem& l, const Elem& r) { return l.key > r.key; }
+#define _SECURE_SCL 0
+#include <algorithm>
+#include <vector>
 
-void Push_heap(Elem* first, int hole, int top, Elem val);
+struct LoadOutEntry16 { float key; int data; __int64 value; };
+inline bool operator<(const LoadOutEntry16& x, const LoadOutEntry16& y) { return x.key > y.key; }
+typedef std::vector<LoadOutEntry16>::iterator It;
 
-// FUNCTION: 008a1290
-void Adjust_heap(Elem* first, int hole, int bottom, Elem val)
-{
-    int top = hole;
-    int idx = 2 * hole + 2;
-    for (; idx < bottom; idx = 2 * idx + 2) {
-        if (*(first + idx) < *(first + (idx - 1)))
-            --idx;
-        *(first + hole) = *(first + idx), hole = idx;
-    }
-    if (idx == bottom) {
-        *(first + hole) = *(first + (bottom - 1));
-        hole = bottom - 1;
-    }
-    Push_heap(first, hole, top, val);
-}
+// FUNCTION: 008a1290 ??$_Adjust_heap@V?$_Vector_iterator@ULoadOutEntry16@@V?$allocator@ULoadOutEntry16@@@std@@@std@@HULoadOutEntry16@@@std@@YAXV?$_Vector_iterator@ULoadOutEntry16@@V?$allocator@ULoadOutEntry16@@@std@@@0@HHULoadOutEntry16@@@Z
+template void std::_Adjust_heap<It, int, LoadOutEntry16>(It, int, int, LoadOutEntry16);

@@ -29,7 +29,8 @@ struct __declspec(novtable) SubBase {
 struct Sub1 : SubBase { virtual void SV(); Sub1(int n, char& f) : SubBase(n, f) {} };
 struct Sub2 : SubBase { virtual void SV(); Sub2() {} };
 struct Sub3 : SubBase { virtual void SV(); int extra; Sub3() : SubBase((char*)0) { { int& q = extra; q = 4; } } };
-struct Obj939030 : ChangeBase {
+namespace sr {
+struct PlayerAddedChange : ChangeBase {
   virtual void OV();
   char pad4[4];
   Sub1 s1;           // 0x10
@@ -40,11 +41,12 @@ struct Obj939030 : ChangeBase {
   char pad15e[2];
   int f160;
   int f164;
-  Obj939030();
+  PlayerAddedChange();
 };
-// FUNCTION: 00939030
-Obj939030::Obj939030() : s1(id, flag) {
+// FUNCTION: 00939030 ??0PlayerAddedChange@sr@@QAE@XZ
+PlayerAddedChange::PlayerAddedChange() : s1(id, flag) {
   memset(buf, 0, 0x40);
   f160 = 0;
   f164 = 0;
+}
 }

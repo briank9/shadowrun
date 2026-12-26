@@ -1,18 +1,19 @@
-// STATUS: MATCH (real VS2005 std::_Med3, predicate from 00839500)
-// DOES: [AI] Puts three places for shooting into order: smaller values first and negative ones after all others.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Puts three places for shooting into order: smaller values first and negative ones after all others.
 #define _SECURE_SCL 0
 #include <algorithm>
+#include <vector>
 
-struct E { int a; float key; int c; };
-struct Less {
-    bool operator()(const E& x, const E& y) const {
-        if (y.key < 0.0f && x.key >= 0.0f) return true;
-        if (y.key >= 0.0f && x.key < 0.0f) return false;
-        return (double)x.key < (double)y.key;
+struct FiringPlace {
+    int key; float score; int extra;
+    bool operator<(const FiringPlace& b) const {
+        if (b.score < 0.0f && score >= 0.0f) return true;
+        if (b.score >= 0.0f && score < 0.0f) return false;
+        return (double)score < (double)b.score;
     }
 };
-void Z0(E* a, E* b) { std::sort(a, b, Less()); }
+typedef std::vector<FiringPlace>::iterator It;
 
-// FUNCTION: 008386f0 ??$_Med3@PAUE@@ULess@@@std@@YAXPAUE@@00ULess@@@Z
-void stl_anchor_008386f0() {}
+// FUNCTION: 008386f0 ??$_Med3@V?$_Vector_iterator@UFiringPlace@@V?$allocator@UFiringPlace@@@std@@@std@@@std@@YAXV?$_Vector_iterator@UFiringPlace@@V?$allocator@UFiringPlace@@@std@@@0@00@Z
+template void std::_Med3<It>(It, It, It);

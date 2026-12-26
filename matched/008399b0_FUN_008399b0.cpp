@@ -1,10 +1,19 @@
 // STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [AI] Part of sorting firing places by distance: turns the list into a heap when it has more than one entry.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-struct E12 { int a; float key; int c; };
-void __cdecl SortRange_0839820(E12* first, E12* last, int ideal, int pred);
+#define _SECURE_SCL 0
+#include <algorithm>
+#include <vector>
 
-// FUNCTION: 008399b0
-void FUN_008399b0(E12* first, E12* last) {
-  if (last - first > 1) SortRange_0839820(first, last, 0, 0);
-}
+struct FiringPlace {
+    int key; float score; int extra;
+    bool operator<(const FiringPlace& b) const {
+        if (b.score < 0.0f && score >= 0.0f) return true;
+        if (b.score >= 0.0f && score < 0.0f) return false;
+        return (double)score < (double)b.score;
+    }
+};
+typedef std::vector<FiringPlace>::iterator It;
+
+// FUNCTION: 008399b0 ??$make_heap@V?$_Vector_iterator@UFiringPlace@@V?$allocator@UFiringPlace@@@std@@@std@@@std@@YAXV?$_Vector_iterator@UFiringPlace@@V?$allocator@UFiringPlace@@@std@@@0@0@Z
+template void std::make_heap<It>(It, It);
