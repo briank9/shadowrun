@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (32.2% by bytes, 204 wrong rows, 81 apart from stack offsets; length 9067 and frame 0x478 as in the original since Mat34 is 16-byte aligned); left: first ray lacks one copy of the owner id, first two reads of gun, order of equal stack slots
+// STATUS: PARTIAL (97.6% by bytes, 139 wrong rows, 4 apart from stack offsets and address noise; length 9067 and frame 0x478 as in the original); left: operand order of x and z in the first dir.Normalize(), order of equal stack slots
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Fires a weapon's shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 // Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
@@ -39,9 +39,6 @@ struct Vec3 {
     float x, y, z;
     static __forceinline float Mul(float a, float b) { return a * b; }
     __forceinline Vec3& Sc(float s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
-    float X() const { return x; }
-    float Y() const { return y; }
-    float Z() const { return z; }
     __forceinline float& operator[](int i) { return (&x)[i]; }
     __forceinline const float& operator[](int i) const { return (&x)[i]; }
     Vec3() {}
@@ -63,12 +60,8 @@ struct Vec3 {
 struct __declspec(align(16)) Mat34 {
     Vec3 r0, r1, r2, pos;
     Mat34() {}
-    __forceinline Vec3& Row(int i) { return (&r0)[i]; }
-    __forceinline const Vec3& Row(int i) const { return (&r0)[i]; }
     __forceinline Vec3& operator[](int i) { return (&r0)[i]; }
     __forceinline const Vec3& operator[](int i) const { return (&r0)[i]; }
-    __forceinline const float& At(int r, int c) const { return (&(&r0)[r].x)[c]; }
-    __forceinline float operator()(int r, int c) const { return (&(&r0)[r].x)[c]; }
     Mat34(int) { SetIdentity(); }
     __forceinline void SetIdentity() {
         r0.x = kOne; r0.y = kZero; r0.z = kZero;
@@ -97,7 +90,7 @@ struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 void __cdecl ToVec4(Vec4* out, const Vec3* v);                     // 609fd0
 
 struct Object;
-struct TeamId { int v; TeamId() {} __declspec(noinline) TeamId& Set(int n) { v = n; return *this; } TeamId(int n) { Set(n); } bool SameAs(const TeamId&); };   // 4e8df0 4e9f90
+struct TeamId { int v; TeamId() {} TeamId(int n); bool SameAs(const TeamId&); };   // 4e8df0 4e9f90
 struct __declspec(align(8)) HandleEntry { Object* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];                                // 11e8cf0
 struct Handle {
@@ -126,6 +119,7 @@ struct Id8 {
     union { unsigned __int64 v; struct { int lo, hi; }; };
     Id8() {}
     Id8(const Id8& o) : v(o.v) {}
+    Id8& operator=(const Id8& o) { lo = o.lo; hi = o.hi; return *this; }
     bool Differs(const Id8& o) const;                              // 4afad0
 };
 inline bool operator==(const Id8& a, const Id8& b) { return a.v == b.v; }
@@ -219,8 +213,7 @@ struct Object : ObjectBase {
     char pad_404[0x44c - 0x404];
     Handle h44c;
     Bone* GetBone(int i) const { return bones[i]; }
-    Id8 GetOwnerId() const { return id350; }
-    Id8 OwnerId() const { return id350; }
+    const Id8& GetOwnerId() const { return id350; }
     bool CanMiss(Object*);                                         // 8dc7e0
     void GetBlend(Object*, int, int*, float*, int*);               // 941ed0
     bool HasSmartLink();                                           // 940b20
@@ -238,10 +231,10 @@ struct __declspec(align(16)) RayCast {
     TeamId team;                                                   // 48
     int pad_4c[(0xd0 - 0x4c) / 4];
     RayCast(int mask, int part, const Vec4* from, const Vec4* to); // 60ba20
-    __forceinline void SetId(Id8 i) { ignore = i; }
+    __forceinline void SetId(const Id8& i) { ignore = i; }
     __forceinline void SetTeam(const TeamId& u) { team = u; }
-    __forceinline void SetIgnore(const Id8& id, const TeamId& t) { SetId(id); SetTeam(t); }
-    __forceinline void SetIgnore(const Id8& id) { TeamId none(0xfc); SetId(id); SetTeam(none); }
+    __forceinline void SetIgnore(Id8 id, const TeamId& t) { SetId(id); SetTeam(t); }
+    __forceinline void SetIgnore(Id8 id) { TeamId none(0xfc); SetId(id); SetTeam(none); }
     ~RayCast();                                                    // 60bae0
     void GetPoint(Vec3*);                                          // 60bbb0
     Object* GetObject();                                           // 60bdf0
@@ -339,6 +332,7 @@ struct Weapon {
     bool b426, b427;
     Handle h428, h42c;
     Vec3 aimPoint;                                                 // 430
+    unsigned LockSurface() const { return lockSurface; }
     int lockSurface;                                               // 43c
     Handle h440;
     char b444;
@@ -426,7 +420,9 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
             ToVec4(&a, &from);
             ToVec4(&b, &to);
             RayCast ray(2, part, &a, &b);
-            ray.SetIgnore(gun->GetOwnerId());
+            Id8 own;
+            own = gun->GetOwnerId();
+            ray.SetIgnore(own);
             g_world->Cast(&ray);
         }
         Vec4 a, b;
@@ -559,9 +555,12 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
             local.SetProduct(frame, inv);
         }
         if (shooter && gunId.Differs(g_nullId)) {
-            Vec3 dir = to - from;
+            Vec3 dir;
+            dir.x = to.x - from.x;
+            dir.y = to.y - from.y;
+            dir.z = to.z - from.z;
             dir.Normalize();
-            if (locked) surface = lockSurface;
+            if (locked) surface = LockSurface();
             if (blend) surface = (surface & 0xfffc0003) | (blendSurface << 2);
             HitEvent* ev = new HitEvent(&gunId, &surface, 3, 0, &frame, 0, 0, HitCallback);
             ev->SetInfo(MakeInfo(), target, shooter, 0, bone, 0, bone, 1, &local);

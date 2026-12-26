@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (97.35% of the bytes, exact length, 36 wrong rows, 15 with stack slots masked; before 68.8%, 36 and 27); no filler; left: x87 operand order of sep.w * sep.w, order of the products in the vertex loop (y, z) and in the linear velocity dot product, a few equal stack slots
+// STATUS: PARTIAL (98.5% of the bytes, exact length, 21 wrong rows, 11 with stack slots masked; before 97.35%, 36 and 15); no filler; left: x87 operand order of sep.w * sep.w, order of the products in the vertex loop (y, z) and in the linear velocity dot product, a few equal stack slots
 // DOES: [Physics] Finds the moment inside the time step at which two fast moving convex objects touch, works out contact point, normal and closing speed, and reports it as a time of impact.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
@@ -33,7 +33,7 @@ struct __declspec(align(16)) hkVector4 {
     const hkReal s = 1.0f - rt; x = s * v0.x + rt * v1.x; y = s * v0.y + rt * v1.y; z = s * v0.z + rt * v1.z; w = s * v0.w + rt * v1.w;
   }
   __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
-  __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
+  __forceinline hkSimdReal length3() const { const hkReal b = y; return hkMath::sqrt((x * x) + (b * b) + (z * z)); }
   __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
   void setTransformedPos(const hkTransform& t, const hkVector4& p);      // 0xb3bfa0
   void setRotatedDir(const hkTransform& t, const hkVector4& v);          // 0xb3c0c0
@@ -230,10 +230,10 @@ static __declspec(noinline) hkReal F(const hkVector4* pt, const hkVector4* n, co
   { const hkReal v = pointSpeedB(n, ang[1], pt, mB, time); if (v >= 0.0f) rel -= v * 1.2f; else rel -= v / 1.2f; }
   return rel;
 }
-static __forceinline void mulAngleA(hkVector4& o, hkReal rs, const hkVector4& a) { const hkReal r = rs; o(0) = r * a.x; o.y = r * a.y; o(2) = r * a(2); o.w = r * a.w; }
-static __forceinline void blendB(hkVector4& c, const hkVector4& a, const hkVector4& b, hkReal rt) { const hkReal s = 1.0f - rt; c.x = s * a.x + rt * b.x; c(1) = s * a.y + rt * b(1); c.z = s * a(2) + rt * b.z; }
+static __forceinline void mulAngleA(hkVector4& o, hkReal rs, const hkVector4& a) { const hkReal r = rs; o.x = r * a.x; o.y = r * a.y; o.z = r * a(2); o.w = r * a.w; }
+static __forceinline void blendB(hkVector4& c, const hkVector4& a, const hkVector4& b, hkReal rt) { const hkReal s = 1.0f - rt; c.x = s * a.x + rt * b.x; c(1) = s * a.y + rt * b.y; c.z = s * a(2) + rt * b.z; }
 static __forceinline const hkpCdBody* rootOf(const hkpCdBody* b) { while (b->parent) b = b->parent; return b; }
-static __forceinline void movePoint(hkVector4& o, const hkTransform& m, hkReal b0, hkReal b1, hkReal b2) { o(0) = m.c1(0) * b1 + m.c0.x * b0 + m.c2.x * b2 + m.t.x; o(1) = m.c0.y * b0 + (m.c1.y * b1 + m.c2.y * b2) + m.t.y; o.z = m.c1(2) * b1 + m.c0.z * b0 + m.c2.z * b2 + m.t.z; o.w = 0.0f; }
+static __forceinline void movePoint(hkVector4& o, const hkTransform& m, hkReal b0, hkReal b1, hkReal b2) { o(0) = m.c1(0) * b1 + m.c0.x * b0 + m.c2.x * b2 + m.t.x; o(1) = m.c0.y * b0 + (m.c1.y * b1 + m.c2.y * b2) + m.t.y; o.z = m.c1(2) * b1 + m.c0.z * b0 + m.c2.z * b2 + m.t(2); o.w = 0.0f; }
 struct Frame { hkTransform transA; Motion mo; hkTransform aTb; hkTransform transB; };
 struct Ids { unsigned short v[3]; };
 
@@ -356,7 +356,7 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             blendB(c, mB->swept.com0, mB->swept.com1, ts);
             hkVector4 r0; r0.setSub4(cp.pos, c);
             hkVector4 cr;
-{ const hkVector4& an = angVel[1]; const double nx = an.y * r0.z - an(2) * r0.y; const double ny = an.z * r0.x - an(0) * r0(2); const double nz = an.x * r0.y - an.y * r0.x; cr(0) = nx; cr(1) = ny; cr(2) = nz; }
+{ const hkVector4& an = angVel[1]; const double nx = an.y * r0.z - an(2) * r0.y; const double ny = an(2) * r0.x - an(0) * r0(2); const double nz = an.x * r0.y - an.y * r0.x; cr(0) = nx; cr(1) = ny; cr(2) = nz; }
             vel(0) -= cr.x; vel.y -= cr.y; vel.z -= cr.z;
         }
         const hkVector4& nn = cp.normal; hkReal pv = vel(0) * nn(0) + vel(1) * nn.y + vel(2) * nn.z;
@@ -372,12 +372,12 @@ void FUN_00b12630(const hkpAgent3Input* in3, const Tolerances* tol, Gsk* gsk, in
             const hkVector4& wB = mB->deltaAngle; dB.x = sB * wB(0); dB.y = sB * wB.y; dB.z = sB * wB.z; dB.w = sB * wB.w;
             mo.angA = dA;
             mo.angB = dB;
-            hkVector4 ca; { const double wx = dA.y * cp.normal.z - dA.z * cp.normal.y; const double wy = dA.z * cp.normal(0) - dA.x * cp.normal(2); const double wz = dA.x * cp.normal.y - dA.y * cp.normal.x; ca.x = wx; ca.y = wy; ca.z = wz; }
+            hkVector4 ca; { const double wx = dA.y * cp.normal.z - dA.z * cp.normal.y; const double wy = dA.z * cp.normal.x - dA.x * cp.normal(2); const double wz = dA.x * cp.normal.y - dA.y * cp.normal.x; ca.x = wx; ca.y = wy; ca.z = wz; }
             hkVector4 cb; { const double wx = dB(1) * cp.normal(2) - dB.z * cp.normal.y; const double wy = dB(2) * cp.normal.x - dB(0) * cp.normal.z; const double wz = dB.x * cp.normal.y - dB(1) * cp.normal.x; cb.x = wx; cb.y = wy; cb.z = wz; }
-            hkReal lA = ca.length3() * mA->objectRadius;
             hkReal lB = cb.length3() * mB->objectRadius;
+            hkReal lA = ca.length3() * mA->objectRadius;
             hkReal rot = lB + lA;
-            hkReal lv = lin.x * cp.normal.x + lin.y * cp.normal(1) + lin(2) * cp.normal.z;
+            hkReal lv = lin.x * cp.normal.x + lin.y * cp.normal(1) + lin.z * cp.normal.z;
             mo.f44 = rot + lv;
             const hkpShape* sh = in3->bodyA->shape; const hkpShape* shB = in3->bodyB->shape; const hkMotionState* msA = in3->bodyA->motion; const hkMotionState* msB = in3->bodyB->motion; mo.mA = msA; mo.mB = msB; mo.radiusSum = shB->radius + sh->radius; mo.stepInfo = &in3->input->stepInfo;
             mo.linVel = lin;

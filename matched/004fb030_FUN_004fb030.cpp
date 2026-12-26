@@ -1,7 +1,6 @@
-// STATUS: 98.0% Same frame and 6267 bytes, 26 rows. Left: operand order of the first three edge tests (rows 864 to 977, 1019, 1166 to 1177) and one load order (829): the extents need symbol numbers between minors.x, |u.y|, |u.z| and the other minors and absolute values.
+// STATUS: 99.9% Same frame and 6267 bytes, 4 rows left (1166 to 1177): order of the two products ax * |u.y| and ay * |u.x| in the seventh edge test.
 // DOES: [Math] Separating axis test of two oriented boxes: 0 when they overlap, else 1 to 15 for the first separating axis (3 + 3 face normals, 9 edge cross products).
-// NOTE: The three J_() joins only steer operand order; without them the file scores 95.4%.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// NOTE: No filler. The rows of minors, absolute and projection are read through references; this gives them the symbol numbers the original has.
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -58,18 +57,19 @@ inline float Dot(const Vec3& a, const Vec3& b)
 
 __forceinline void Compose(Matrix4x3& out, const Matrix4x3& a, const Matrix4x3& b)
 {
-    out.m[0].x = b.m[0].x * a.m[0].x + b.m[0].y * a.m[1].x + b.m[0].z * a.m[2].x;
-    out.m[1].x = b.m[1].x * a.m[0].x + b.m[1].y * a.m[1].x + b.m[1].z * a.m[2].x;
-    out.m[2].x = b.m[2].x * a.m[0].x + b.m[2].y * a.m[1].x + b.m[2].z * a.m[2].x;
-    out.m[3].x = b.m[3].x * a.m[0].x + b.m[3].y * a.m[1].x + b.m[3].z * a.m[2].x + a.m[3].x;
-    out.m[0].y = b.m[0].x * a.m[0].y + b.m[0].y * a.m[1].y + b.m[0].z * a.m[2].y;
-    out.m[1].y = b.m[1].x * a.m[0].y + b.m[1].y * a.m[1].y + b.m[1].z * a.m[2].y;
-    out.m[2].y = b.m[2].x * a.m[0].y + b.m[2].y * a.m[1].y + b.m[2].z * a.m[2].y;
-    out.m[3].y = b.m[3].x * a.m[0].y + b.m[3].y * a.m[1].y + b.m[3].z * a.m[2].y + a.m[3].y;
-    out.m[0].z = b.m[0].x * a.m[0].z + b.m[0].y * a.m[1].z + b.m[0].z * a.m[2].z;
-    out.m[1].z = b.m[1].x * a.m[0].z + b.m[1].y * a.m[1].z + b.m[1].z * a.m[2].z;
-    out.m[2].z = b.m[2].x * a.m[0].z + b.m[2].y * a.m[1].z + b.m[2].z * a.m[2].z;
-    out.m[3].z = b.m[3].x * a.m[0].z + b.m[3].y * a.m[1].z + b.m[3].z * a.m[2].z + a.m[3].z;
+    const Vec3* bm = b.m;
+    out.m[0].x = bm[0].x * a.m[0].x + bm[0].y * a.m[1].x + bm[0].z * a.m[2].x;
+    out.m[1].x = bm[1].x * a.m[0].x + bm[1].y * a.m[1].x + bm[1].z * a.m[2].x;
+    out.m[2].x = bm[2].x * a.m[0].x + bm[2].y * a.m[1].x + bm[2].z * a.m[2].x;
+    out.m[3].x = bm[3].x * a.m[0].x + bm[3].y * a.m[1].x + bm[3].z * a.m[2].x + a.m[3].x;
+    out.m[0].y = bm[0].x * a.m[0].y + bm[0].y * a.m[1].y + bm[0].z * a.m[2].y;
+    out.m[1].y = bm[1].x * a.m[0].y + bm[1].y * a.m[1].y + bm[1].z * a.m[2].y;
+    out.m[2].y = bm[2].x * a.m[0].y + bm[2].y * a.m[1].y + bm[2].z * a.m[2].y;
+    out.m[3].y = bm[3].x * a.m[0].y + bm[3].y * a.m[1].y + bm[3].z * a.m[2].y + a.m[3].y;
+    out.m[0].z = bm[0].x * a.m[0].z + bm[0].y * a.m[1].z + bm[0].z * a.m[2].z;
+    out.m[1].z = bm[1].x * a.m[0].z + bm[1].y * a.m[1].z + bm[1].z * a.m[2].z;
+    out.m[2].z = bm[2].x * a.m[0].z + bm[2].y * a.m[1].z + bm[2].z * a.m[2].z;
+    out.m[3].z = bm[3].x * a.m[0].z + bm[3].y * a.m[1].z + bm[3].z * a.m[2].z + a.m[3].z;
 }
 
 // The nine edge cross products, with the second box expressed in the frame of the first.
@@ -84,67 +84,71 @@ static __forceinline int TestEdges(const Matrix4x3& relative, float ax, float ay
     const Vec3& w = relative.m[2];
     const Vec3& t = relative.m[3];
 
+    Vec3& n0 = minors.m[0];
+    Vec3& n1 = minors.m[1];
+    Vec3& n2 = minors.m[2];
     // Absolute minors, and the absolute components of the relative axes in bRot.
-    minors.m[1].x = fabsf(u.y * w.z - u.z * w.y);
-    minors.m[2].x = fabsf(u.y * v.z - u.z * v.y);
-    absolute.m[0].y = fabsf(u.y);
-    absolute.m[0].z = fabsf(u.z);
-    radius = ay * absolute.m[0].z + az * absolute.m[0].y
-           + by * minors.m[2].x + bz * minors.m[1].x;
+    n1.x = fabsf(u.y * w.z - u.z * w.y);
+    n2.x = fabsf(u.y * v.z - u.z * v.y);
+    Vec3& a0 = absolute.m[0];
+    a0.y = fabsf(u.y);
+    a0.z = fabsf(u.z);
+    radius = ay * a0.z + az * a0.y
+           + by * n2.x + bz * n1.x;
     offset = u.y * t.z - u.z * t.y;
     if (offset > radius || offset < -radius) return 7;
 
-    minors.m[0].x = fabsf(v.y * w.z - v.z * w.y);
+    n0.x = fabsf(v.y * w.z - v.z * w.y);
     absolute.m[1].y = fabsf(v.y);
     absolute.m[1].z = fabsf(v.z);
     radius = ay * absolute.m[1].z + az * absolute.m[1].y
-           + bx * minors.m[2].x + bz * minors.m[0].x;
+           + bx * n2.x + bz * n0.x;
     offset = v.y * t.z - v.z * t.y;
     if (offset > radius || offset < -radius) return 8;
 
     absolute.m[2].y = fabsf(w.y);
     absolute.m[2].z = fabsf(w.z);
     radius = ay * absolute.m[2].z + az * absolute.m[2].y
-           + bx * minors.m[1].x + by * minors.m[0].x;
+           + bx * n1.x + by * n0.x;
     offset = w.y * t.z - w.z * t.y;
     if (offset > radius || offset < -radius) return 9;
 
-    minors.m[2].y = fabsf(u.z * v.x - u.x * v.z);
-    minors.m[1].y = fabsf(u.x * w.z - u.z * w.x);
-    absolute.m[0].x = fabsf(u.x);
-    radius = ax * absolute.m[0].z + az * absolute.m[0].x
-           + by * minors.m[2].y + bz * minors.m[1].y;
+    n2.y = fabsf(u.z * v.x - u.x * v.z);
+    n1.y = fabsf(u.x * w.z - u.z * w.x);
+    a0.x = fabsf(u.x);
+    radius = ax * a0.z + az * a0.x
+           + by * n2.y + bz * n1.y;
     offset = u.z * t.x - u.x * t.z;
     if (offset > radius || offset < -radius) return 10;
 
-    minors.m[0].y = fabsf(v.z * w.x - v.x * w.z);
+    n0.y = fabsf(v.z * w.x - v.x * w.z);
     absolute.m[1].x = fabsf(v.x);
     radius = ax * absolute.m[1].z + az * absolute.m[1].x
-           + bx * minors.m[2].y + bz * minors.m[0].y;
+           + bx * n2.y + bz * n0.y;
     offset = v.z * t.x - v.x * t.z;
     if (offset > radius || offset < -radius) return 11;
 
     absolute.m[2].x = fabsf(w.x);
     radius = ax * absolute.m[2].z + az * absolute.m[2].x
-           + bx * minors.m[1].y + by * minors.m[0].y;
+           + bx * n1.y + by * n0.y;
     offset = w.z * t.x - w.x * t.z;
     if (offset > radius || offset < -radius) return 12;
 
-    minors.m[2].z = fabsf(u.x * v.y - u.y * v.x);
-    minors.m[1].z = fabsf(u.x * w.y - u.y * w.x);
-    radius = ax * absolute.m[0].y + ay * absolute.m[0].x
-           + by * minors.m[2].z + bz * minors.m[1].z;
+    n2.z = fabsf(u.x * v.y - u.y * v.x);
+    n1.z = fabsf(u.x * w.y - u.y * w.x);
+    radius = ax * a0.y + ay * a0.x
+           + by * n2.z + bz * n1.z;
     offset = u.x * t.y - u.y * t.x;
     if (offset > radius || offset < -radius) return 13;
 
-    minors.m[0].z = fabsf(v.x * w.y - v.y * w.x);
+    n0.z = fabsf(v.x * w.y - v.y * w.x);
     radius = ax * absolute.m[1].y + ay * absolute.m[1].x
-           + bx * minors.m[2].z + bz * minors.m[0].z;
+           + bx * n2.z + bz * n0.z;
     offset = v.x * t.y - v.y * t.x;
     if (offset > radius || offset < -radius) return 14;
 
     radius = ax * absolute.m[2].y + ay * absolute.m[2].x
-           + bx * minors.m[1].z + by * minors.m[0].z;
+           + bx * n1.z + by * n0.z;
     offset = w.x * t.y - w.y * t.x;
     if (offset > radius || offset < -radius) return 15;
 
@@ -173,43 +177,45 @@ int Box::SeparatingAxis(const Box& b) const
     Matrix4x3 relative;
     {
     Matrix4x3 projection;
+    Vec3& p1 = projection.m[1];
+    Vec3& p2 = projection.m[2];
     // Test each box's face normals.
     projection.m[0].x = fabsf(Dot(aRot.m[0], bRot.m[0]));
     projection.m[0].y = fabsf(Dot(aRot.m[0], bRot.m[1]));
     projection.m[0].z = fabsf(Dot(aRot.m[0], bRot.m[2]));
-    bx = J_(b.extent.x);
+    bx = b.extent.x;
     ax = extent.x;
-    by = J_(b.extent.y);
-    bz = J_(b.extent.z);
+    by = b.extent.y;
+    bz = b.extent.z;
     radius = ax + bx * projection.m[0].x + by * projection.m[0].y + bz * projection.m[0].z;
     offset = dx * aRot.m[0].x + delta.y * aRot.m[0].y + delta.z * aRot.m[0].z;
     if (offset > radius || offset < -radius) return 1;
 
-    projection.m[1].x = fabsf(Dot(aRot.m[1], bRot.m[0]));
-    projection.m[1].y = fabsf(Dot(aRot.m[1], bRot.m[1]));
-    projection.m[1].z = fabsf(Dot(aRot.m[1], bRot.m[2]));
+    p1.x = fabsf(Dot(aRot.m[1], bRot.m[0]));
+    p1.y = fabsf(Dot(aRot.m[1], bRot.m[1]));
+    p1.z = fabsf(Dot(aRot.m[1], bRot.m[2]));
     ay = extent.y;
-    radius = ay + bx * projection.m[1].x + by * projection.m[1].y + bz * projection.m[1].z;
+    radius = ay + bx * p1.x + by * p1.y + bz * p1.z;
     offset = dx * aRot.m[1].x + delta.y * aRot.m[1].y + delta.z * aRot.m[1].z;
     if (offset > radius || offset < -radius) return 2;
 
-    projection.m[2].x = fabsf(Dot(aRot.m[2], bRot.m[0]));
-    projection.m[2].y = fabsf(Dot(aRot.m[2], bRot.m[1]));
-    projection.m[2].z = fabsf(Dot(aRot.m[2], bRot.m[2]));
+    p2.x = fabsf(Dot(aRot.m[2], bRot.m[0]));
+    p2.y = fabsf(Dot(aRot.m[2], bRot.m[1]));
+    p2.z = fabsf(Dot(aRot.m[2], bRot.m[2]));
     az = extent.z;
-    radius = az + bx * projection.m[2].x + by * projection.m[2].y + bz * projection.m[2].z;
+    radius = az + bx * p2.x + by * p2.y + bz * p2.z;
     offset = dx * aRot.m[2].x + delta.y * aRot.m[2].y + delta.z * aRot.m[2].z;
     if (offset > radius || offset < -radius) return 3;
 
-    radius = bx + ax * projection.m[0].x + ay * projection.m[1].x + az * projection.m[2].x;
+    radius = bx + ax * projection.m[0].x + ay * p1.x + az * p2.x;
     offset = dx * bRot.m[0].x + delta.y * bRot.m[0].y + delta.z * bRot.m[0].z;
     if (offset > radius || offset < -radius) return 4;
 
-    radius = by + ax * projection.m[0].y + ay * projection.m[1].y + az * projection.m[2].y;
+    radius = by + ax * projection.m[0].y + ay * p1.y + az * p2.y;
     offset = dx * bRot.m[1].x + delta.y * bRot.m[1].y + delta.z * bRot.m[1].z;
     if (offset > radius || offset < -radius) return 5;
 
-    radius = bz + ax * projection.m[0].z + ay * projection.m[1].z + az * projection.m[2].z;
+    radius = bz + ax * projection.m[0].z + ay * p1.z + az * p2.z;
     offset = dx * bRot.m[2].x + delta.y * bRot.m[2].y + delta.z * bRot.m[2].z;
     if (offset > radius || offset < -radius) return 6;
 

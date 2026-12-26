@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (91.1%), exact length, no filler; left: in the two loops that reset the states after a failed step the pointer `states` is reloaded in every pass (14 rows)
+// STATUS: MATCH, no filler. The real bodies of Toi_ApplyActivated (00b1a510) and hkArray::insertAt (00b1dc30) are needed here: the compiler must see which registers and memory they change.
 // DOES: [Physics] Resolves one time-of-impact event: applies the collision response, re-solves the bodies it wakes up, and spreads to their neighbours until the constraints hold or the resources run out.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NOTE: Function and type names without an address note are descriptive guesses.
@@ -39,6 +39,7 @@ template <typename T> __forceinline void hkDeallocateChunk(T* const& p, int n, i
   mem.deallocateChunk(p, n * sizeof(T), cls);
 }
 void hkArrayUtil_reserve(void* arr, int numElem, int sizeElem);  // 0xa4dbe0
+void hkArrayUtil_reserveMore(void* arr, int sizeElem);           // 0xa4dc60
 template <typename T> struct hkArray {
   T* m_data;
   int m_size;
@@ -61,8 +62,28 @@ template <typename T> struct hkArray {
     int cap = getCapacity();
     if (cap < n) { int cap2 = 2 * cap; int newSize = (n < cap2) ? cap2 : n; hkArrayUtil_reserve(this, newSize, sizeof(T)); }
   }
-  __declspec(noalias) void insertAt(int i, const T* p, int numtoinsert);   // 0xb1dc30
+  __forceinline void pushBack(const T& t) {
+    if (m_size == getCapacity()) hkArrayUtil_reserveMore(this, sizeof(T));
+    m_data[m_size] = t;
+    m_size++;
+  }
+  void insertAt(int idx, const T* p, int numInsert);   // 0xb1dc30
 };
+template <typename T> void hkArray<T>::insertAt(int idx, const T* p, int numInsert) {
+  int newSize = m_size + numInsert;
+  int numToMove = m_size - idx;
+  int cap = getCapacity();
+  if (cap < newSize) {
+    int next = cap * 2;
+    hkArrayUtil_reserve(this, (newSize < next) ? next : newSize, sizeof(T));
+  }
+  T* src = m_data + idx;
+  T* dst = m_data + idx + numInsert;
+  for (int i = numToMove - 1; i >= 0; --i) dst[i] = src[i];
+  T* insDst = m_data + idx;
+  for (int i = numInsert - 1; i >= 0; --i) insDst[i] = p[i];
+  m_size = newSize;
+}
 template <typename T, int N> struct hkInplaceArray : public hkArray<T> {
   T m_storage[N];
   __forceinline hkInplaceArray() : hkArray<T>(m_storage, 0, N) {}
@@ -87,6 +108,9 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
   __forceinline void _setRotatedDir(const struct hkRotation& r, const hkVector4& v);
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void mul4(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
+  __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
 };
 struct hkQuaternion { hkVector4 m_vec; };
 struct hkRotation {
@@ -115,7 +139,8 @@ struct hkpSimulationIsland {
   int m_numEntities;                                   // +0x50
 };
 struct hkpEntity {
-  char pad_0[0x68];
+  char pad_0[0x64];
+  int m_solverData;                                    // +0x64, byte offset of its accumulator
   unsigned short m_index;                              // +0x68
   char pad_6a[0x90 - 0x6a];
   hkpSimulationIsland* m_simulationIsland;             // +0x90
@@ -123,6 +148,7 @@ struct hkpEntity {
   char m_motionType;                                   // +0xa8
   char pad_a9[7];
   hkMotionState m_motionState;                         // +0xb0
+  hkVector4 m_deltaAngle;                              // +0x140
   __forceinline bool isFixed() const { return m_motionType == 7; }
   __forceinline hkMotionState* getMotionState() { return &m_motionState; }
 };
@@ -154,13 +180,22 @@ struct hkpToiResources {
   int m_numForwardIterations;                          // +10
   int m_numBackwardIterations;                         // +14
 };
-struct ConstraintInfo { void* m_a; int m_b; int m_c; };
+struct ConstraintInternal { void* m_constraint; hkpEntity* m_entities[2]; };
+struct ConstraintInstance {
+  char pad_0[0x1c];
+  unsigned char m_priority;                            // +0x1c
+  char pad_1d[0xb];
+  ConstraintInternal* m_internal;                      // +0x28
+};
+struct ConstraintInfo { ConstraintInstance* m_constraint; const void* m_schema; hkReal m_allowedPenetration; };
+struct VelocityAccumulator { int m_0[4]; hkVector4 m_linearVel; hkVector4 m_angularVel; };
+struct SolverInfo { int m_0[2]; hkReal m_scale; };
 struct Violated { void* m_a; void* m_b; void* m_c; };
 struct SolverState {
-  void* m_solverInfo;                                  // +0
+  SolverInfo* m_solverInfo;                            // +0
   void* m_stepInfo;                                    // +4
   int m_8;
-  void* m_accumulators;                                // +c
+  char* m_accumulators;                                // +c
   char pad_10[0x20];
   void* m_jacobians;                                   // +30
   int m_34;
@@ -177,7 +212,6 @@ struct hkpToiResourceMgr {
 void hkSweptTransform_transformAt(const hkSweptTransform& swept, hkReal time, hkTransform& out);              // 0xb3f820
 void fn_bf33b0();
 void Toi_AddAccumulators(SolverState* s, hkpEntity** bodies, int n);                                          // 0xad3b60
-void Toi_ApplyActivated(SolverState* s, hkpProcessCollisionInput* in, hkArray<ConstraintInfo>& cons, int& start, int minPriority, StateArray& states, EntityArray& bodies, EntityArray& activated);  // 0xb1a510
 void Toi_Expand(hkpProcessCollisionInput* in, int minPriority, hkReal time, EntityArray& activated, StateArray& states, EntityArray& newEntities, hkArray<void*>& newConstraints);  // 0xb1a8d0
 hkBool Toi_AccumulatorsFit(SolverState* s, hkpEntity** bodies, int n);                                        // 0xad39c0
 hkBool Toi_JacobiansFit(SolverState* s, void** cons, int n);                                                  // 0xad3ec0
@@ -201,6 +235,55 @@ __forceinline void calcTransAtT1(const hkSweptTransform& swept, hkTransform& t)
   t.m_translation.setSub4(swept.m_centerOfMass1, centerShift);
 }
 
+int hkExportViolations(const void* stepInfo, const void* schema, void* accumulators, int maxResults, hkReal* results);   // 0xc1cf20
+int Toi_FindViolated(hkReal scale, const ConstraintInfo& info, const hkReal* results, int num, const hkpProcessCollisionInput& in);   // 0xb19700
+template <typename T> __forceinline void swapEntries(T& a, T& b) { T t = a; a = b; b = t; }
+
+// 00b1a510: collects the constraints violated by the current motion and the entities they activate
+void Toi_ApplyActivated(SolverState* s, hkpProcessCollisionInput* in, hkArray<ConstraintInfo>& cons, int& start, int minPriority, StateArray& states, EntityArray& bodies, EntityArray& activated)
+{
+  hkVector4* saved = hkAllocateStack<hkVector4>(bodies.getSize() * 2);
+  {
+    hkVector4* v = saved;
+    for (int i = 0; i < bodies.getSize(); i++) {
+      const hkpEntity* e = bodies[i];
+      VelocityAccumulator& acc = *(VelocityAccumulator*)(s->m_accumulators + e->m_solverData);
+      const hkSweptTransform& swept = e->m_motionState.m_sweptTransform;
+      *v++ = acc.m_linearVel;
+      *v++ = acc.m_angularVel;
+      acc.m_linearVel.setSub4(swept.m_centerOfMass1, swept.m_centerOfMass0);
+      acc.m_linearVel.mul4(swept.m_centerOfMass1.w);
+      acc.m_angularVel.setMul4(swept.m_centerOfMass1.w, e->m_deltaAngle);
+    }
+  }
+  for (int i = start; i < cons.getSize(); i++) {
+    ConstraintInfo& info = cons[i];
+    if (minPriority > info.m_constraint->m_priority) continue;
+    hkpEntity** ents = info.m_constraint->m_internal->m_entities;
+    hkpEntity* other = ents[states[ents[0]->m_index] == 8];
+    if (states[other->m_index] == 4) {
+      swapEntries(cons[start++], cons[i]);
+    } else {
+      hkReal results[256];
+      int num = hkExportViolations(s->m_stepInfo, info.m_schema, s->m_accumulators, 256, results);
+      if (Toi_FindViolated(s->m_solverInfo->m_scale, info, results, num, *in) != -1) {
+        states[other->m_index] = 4;
+        activated.pushBack(other);
+        swapEntries(cons[start++], cons[i]);
+      }
+    }
+  }
+  {
+    hkVector4* v = saved;
+    for (int i = 0; i < bodies.getSize(); i++) {
+      VelocityAccumulator& acc = *(VelocityAccumulator*)(s->m_accumulators + bodies[i]->m_solverData);
+      acc.m_linearVel = *v++;
+      acc.m_angularVel = *v++;
+    }
+  }
+  hkDeallocateStack(saved);
+}
+
 // FUNCTION: 00b1bcb0
 int __cdecl hk_00b1bcb0(hkpToiResources& info, SolverState* s, hkpToiEvent& event, hkpToiResourceMgr& mgr, hkpWorld* world, EntityArray& out, StateArray& states)
 {
@@ -208,7 +291,6 @@ int __cdecl hk_00b1bcb0(hkpToiResources& info, SolverState* s, hkpToiEvent& even
   hkpEntity* e0 = event.m_entities[0];
   int numSolved;
   hkpSimulationIsland* island; if (!e0->isFixed()) { numSolved = 0; island = event.m_entities[0]->m_simulationIsland; } else { numSolved = 0; island = event.m_entities[1]->m_simulationIsland; }
-//event.m_entities[0]->m_simulationIsland : event.m_entities[1]->m_simulationIsland;
   const int numBodies = island->m_numEntities;
   hkLocalArray<hkpEntity*> bodies(numBodies);
   if (!event.m_entities[0]->isFixed()) {

@@ -86,6 +86,7 @@ __asm {
 |---|---|---|
 | 00a3d7a0 | `Havok::FUN_00a3d7a0` | 98.5% |
 | 00a6ecb0 | `Havok::hk_00a6ecb0` | 23.3% (also needs the rounding) |
+| 00b1cd70 | `hkMultiThreadedSimulation::vf0E` | 57.8% |
 | 00b69fb0 | `hkVehicleInstance::vf02` | 99.9% |
 
 ## Havok float to int rounding

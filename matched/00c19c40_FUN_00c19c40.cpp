@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.0%, 7084 of 7084 bytes, all jump targets and stack slots equal; left: 28 rows, x87 operand order (before 98.9% and 30); notes in matched/scratch/hard_phys40/notes.md
+// STATUS: PARTIAL 99.3%, 7084 of 7084 bytes, all jump targets and stack slots equal, no filler; left: 18 rows, x87 operand order (before 28); notes in matched/scratch/hard_x8775/notes.md
 // DOES: [Physics] Walks the list of constraint records after a solver step and writes, for every constraint row, the impulse that was applied and the velocity error that is left for the next step.
 // FLAGS: /O2 /Gy
 
@@ -62,6 +62,27 @@ struct Jac1D {
         ang0.add4(lin);
         return ang0.horizontalAdd3();
     }
+    // the same sum with the velocities named first; the call sites differ only in the order of the float loads
+    __forceinline hkReal getVelNamed(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        const hkVector4& va = a.m_linearVel; const hkVector4& wa = a.m_angularVel; const hkVector4& vb = b.m_linearVel; const hkVector4& wb = b.m_angularVel; 
+        hkVector4 ang0; ang0.setMul4(m_angular0, wa);
+        hkVector4 lin; lin.setSub4(va, vb);
+        const hkVector4& j1 = m_angular1; hkVector4 ang1; ang1.setMul4(j1, wb);
+        lin.setMul4(m_linear0, lin);
+        ang0.add4(ang1);
+        ang0.add4(lin);
+        return ang0.horizontalAdd3();
+    }
+    __forceinline hkReal getVelAngNamed(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        const hkVector4& wa = a.m_angularVel; const hkVector4& wb = b.m_angularVel; 
+        const hkVector4& j0 = m_angular0; hkVector4 ang0; ang0.setMul4(j0, wa);
+        hkVector4 lin; lin.setSub4(a.m_linearVel, b.m_linearVel);
+        hkVector4 ang1; ang1.setMul4(m_angular1, wb);
+        lin.setMul4(m_linear0, lin);
+        ang0.add4(ang1);
+        ang0.add4(lin);
+        return ang0.horizontalAdd3();
+    }
 };
 
 // angular only jacobian
@@ -73,6 +94,13 @@ struct JacAng {
         const hkVector4& wa = a.m_angularVel; const hkVector4& wb = b.m_angularVel; 
         hkVector4 ang0; ang0.setMul4(m_angular0, wa);
         hkVector4 ang1; ang1.setMul4(wb, m_angular1);
+        ang0.add4(ang1);
+        return ang0.horizontalAdd3();
+    }
+    __forceinline hkReal getVelInOrder(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        const hkVector4& wa = a.m_angularVel; const hkVector4& wb = b.m_angularVel; 
+        hkVector4 ang0; ang0.setMul4(m_angular0, wa);
+        hkVector4 ang1; ang1.setMul4(m_angular1, wb);
         ang0.add4(ang1);
         return ang0.horizontalAdd3();
     }
@@ -181,7 +209,7 @@ header:
             {
                 const Jac1D* jac = (const Jac1D*)s;
                 s += 0x70;
-                hkReal rv0 = jac[0].getVel(*accA, *accB);
+                hkReal rv0 = jac[0].getVelNamed(*accA, *accB);
                 hkReal rhs0 = jac[0].m_linear0.w * tau;
                 hkReal rv1 = jac[1].getVel(*accA, *accB);
                 hkReal rhs1 = jac[1].m_linear0.w * tau;
@@ -261,7 +289,8 @@ header:
             s += 0x30;
             next = imp + g_numImpulses[(signed char)type];
         doAngS: {
-            hkReal rv = ja->getVel(*accA, *accB);
+            const hkpVelocityAccumulator& a = *accA; const hkpVelocityAccumulator& b = *accB;
+            hkReal rv = ja->getVelInOrder(a, b);
             hkReal rhs = ja->m_angular1.w;
             ((hkpSolverElemTemp*)out)->m_impulse = imp[0];
             hkReal r = rhs * dt - rv * invSteps;
@@ -290,9 +319,9 @@ header:
                 const char* base = s; const Jac1D* jac = (const Jac1D*)base;
                 scale = imp[2];
                 s += 0x70;
-                hkReal rv0 = jac[0].getVel(*accA, *accB);
+                hkReal rv0 = jac[0].getVelAngNamed(*accA, *accB);
                 hkReal rhs0 = jac[0].m_linear0.w * damp;
-                hkReal rv1 = jac[1].getVel(*accA, *accB);
+                hkReal rv1 = jac[1].getVelNamed(*accA, *accB);
                 hkReal rhs1 = jac[1].m_linear0.w * damp;
                 hkReal* o = *(hkReal* const*)(base + 0x68);
                 hkReal imp1 = imp[1];

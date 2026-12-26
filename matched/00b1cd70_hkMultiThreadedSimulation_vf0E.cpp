@@ -1,13 +1,10 @@
-// STATUS: 39.3% (2074 of 2060 bytes); a version without knobs (asm timer, exact frame, 32.9%) is matched/scratch/t18_b1cd70_natural.cpp; left: event in edi and this in esi
+// STATUS: 57.8% (2061 of 2060 bytes), 76 wrong rows, nearly all of them stack slots; the timer assembly is Havok's own
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Handles one time-of-impact event in continuous simulation: solves the bodies involved, removes the events that became invalid, then collides the moved bodies again to find new events.
 // NAME: hkpContinuousSimulation::simulateToi (Havok 5.1 name, inferred)
-// NOTE: no-code knobs: address use of a few locals in "if (0)" and compiler barriers around the timer stamps. The three solver locals are grouped in one struct (SolverFrame) to get the original stack order; that grouping is a guess.
-#include <intrin.h>
+// NOTE: no filler. The original has one more 8-byte local at function level whose address is taken but that leaves no code, and no null check at the copy of the step info; the one extra jump is that check. The three solver locals are grouped in one struct (SolverFrame); that grouping is a guess.
 #include <string.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-void ExtUse(void*);
 typedef float hkReal;
 #define HK_REAL_MAX 3.40282e+38f
 extern unsigned long g_tlsMonitorStream;               // 0x195b8f8
@@ -22,8 +19,13 @@ __forceinline void TimerBegin(const char* n) {
   TimerCommand* h = (TimerCommand*)s.cur;
   if (h < (TimerCommand*)s.end) {
     h->name = n;
-    unsigned lo; if (0) ExtUse(&lo);
-    _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); h->time = lo;
+    unsigned lo;
+    // INLINE ASM: Havok timer
+    __asm {
+        rdtsc
+        mov dword ptr [lo], eax
+    }
+    h->time = lo;
     s.cur = (char*)(h + 1);
   }
 }
@@ -33,8 +35,13 @@ __forceinline void TimerListBegin(const char* n, const char* first) {
   if (h < (TimerListCommand*)s.end) {
     h->name = n;
     h->first = first;
-    unsigned lo; if (0) ExtUse(&lo);
-    _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); h->time = lo;
+    unsigned lo;
+    // INLINE ASM: Havok timer
+    __asm {
+        rdtsc
+        mov dword ptr [lo], eax
+    }
+    h->time = lo;
     s.cur = (char*)(h + 1);
   }
 }
@@ -91,7 +98,7 @@ template <typename T> struct hkArray {
   __forceinline T& operator[](int i) { return m_data[i]; }
   __forceinline void clear() { m_size = 0; }
   __forceinline void pushBackUnchecked(const T& t) { m_data[m_size] = t; m_size += 1; }
-  __forceinline void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+  __forceinline void removeAt(int i) { m_size--; T* d = m_data; d[i] = d[m_size]; }
   __forceinline void reserve(int n) {
     int cap = getCapacity();
     if (cap < n) { int cap2 = 2 * cap; int newSize = (n < cap2) ? cap2 : n; hkArrayUtil_reserve(this, newSize, sizeof(T)); }
@@ -119,7 +126,7 @@ struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline void setZero4() { x = y = z = w = 0.0f; }
 };
-struct __declspec(align(16)) hkStepInfo {
+struct hkStepInfo {
   hkReal m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
   __forceinline hkStepInfo() {}
   hkStepInfo(hkReal start, hkReal end);                // 0xaab000
@@ -295,9 +302,11 @@ struct hkpWorld {
   char pad_89[0x1a0 - 0x89];
   hkpSolverInfo m_solverInfo;                          // +0x1a0
   void internal_executePendingOperations();            // 0xaa4650
+  __forceinline hkReal getPsi() const;
   __forceinline void lockCriticalOperations() { m_criticalOperationsLockCount++; }
   __forceinline void unlockAndAttemptToExecutePendingOperations() {
-    if (--m_criticalOperationsLockCount == 0 && m_pendingOperationsCount && !m_blockExecutingPendingOperations)
+    m_criticalOperationsLockCount--;
+    if (m_criticalOperationsLockCount == 0 && m_pendingOperationsCount && !m_blockExecutingPendingOperations)
       internal_executePendingOperations();
   }
 };
@@ -318,74 +327,21 @@ struct hkpContinuousSimulation {
   ToiEventArray m_toiEvents;                           // +0x30
   hkpToiResourceMgr* m_toiResourceMgr;                 // +0x3c
   void broadPhaseUpdate(hkpEntity** entities, int count, hkpWorld* world, char* exportFinished);             // 0xb1b430
+  void recollide(hkpWorld* world, hkpToiEvent& event, EntityArray& activeEntities);
   void addToiEvent(hkpProcessCollisionOutput& out, hkpAgentNnEntry& entry);                                  // 0xb19fb0
   void simulateToi(hkpWorld* world, hkpToiEvent& event, hkReal physicsDeltaTime);
 };
-// FUNCTION: 00b1cd70
-void hkpContinuousSimulation::simulateToi(hkpWorld* world, hkpToiEvent& event, hkReal physicsDeltaTime)
+__forceinline bool isIn(hkpEntity* e, hkpSimulationIsland* island, const hkUint8* states) { return e->m_simulationIsland == island && states[e->m_index] == 8; }
+__forceinline void hkpContinuousSimulation::recollide(hkpWorld* world, hkpToiEvent& event, EntityArray& activeEntities)
 {
-  if (0) ExtUse(&world);
-  if (0) ExtUse(&physicsDeltaTime);
-  if (!g_keycodeOk) {
-    g_keycodeOk = hkKeycode_check(3);
-    if (!g_keycodeOk) return;
-  }
-  hkpToiResources res;
-  if (m_toiResourceMgr->beginToiAndSetupResources(event, m_toiEvents, res) == 1) return;
-  hkpWorld* w1 = world;
-  w1->lockCriticalOperations();
-  {
-        hkStepInfo stepInfo;
-        stepInfo.m_startTime = event.m_time;
-        stepInfo.m_endTime = w1->m_simulation->m_currentPsiTime;
-        stepInfo.m_deltaTime = stepInfo.m_endTime - stepInfo.m_startTime;
-        stepInfo.m_invDeltaTime = 1.0f / stepInfo.m_deltaTime;
-        SolverFrame f(w1->m_solverInfo);
-        f.info.m_invNumSteps = 1.0f;
-        f.info.m_deltaTime = physicsDeltaTime;
-        f.info.m_numSteps = 1;
-        f.info.m_numMicroSteps = 1;
-        f.info.m_invDeltaTime = 1.0f / physicsDeltaTime;
-        f.info.m_10.setZero4();
-        f.info.m_20.setZero4();
-        f.info.setTauAndDamping(0.5f, 1.4f);
-        f.query.set(f.info, stepInfo);
-        initSolverState(stepInfo, f.info, f.query, res.m_scratchpad, res.m_scratchpadSize, f.state);
-      TimerListBegin("LtTOI", "StSolveToi");
-      hkpSimulationIsland* island = event.getIsland();
-      int numEntities = island->m_numEntities;
-      hkUint8* stateBuffer = hkAllocateStack<hkUint8>(numEntities);
-      hkString_memSet(stateBuffer, 0, numEntities);
-      {
-      hkInplaceArray<hkpEntity*, 64> activeEntities;
-      int result;
-      {
-        StateArray states(stateBuffer);
-        result = solveToi(res, &f.state, event, *m_toiResourceMgr, world, activeEntities, states);
-      }
-      exitSolverState(&f.state);
-      event.removeFromMgr();
-      if (result == 0) {
-        ToiEventArray& arr = m_toiEvents;
-        for (int i = arr.getSize() - 1; i >= 0; i--) {
-          hkpToiEvent& ev = arr[i];
-          if ((ev.m_entities[0]->m_simulationIsland == island && stateBuffer[ev.m_entities[0]->m_index] == 8)
-           || (ev.m_entities[1]->m_simulationIsland == island && stateBuffer[ev.m_entities[1]->m_index] == 8)) {
-            ev.removeFromMgr();
-            arr.removeAt(i);
-          }
-        }
-      }
-      TimerBegin("StCollide");
-      hkStepInfo collideStep(event.m_time, m_currentPsiTime);
-      world->m_collisionInput->m_stepInfo = collideStep;
-      hkpProcessCollisionInput& input = *world->m_collisionInput;
+  const hkReal t0 = event.m_time; hkStepInfo collideStep(t0, m_currentPsiTime);
+      new (&world->m_collisionInput->m_stepInfo) hkStepInfo(collideStep);
+      hkpProcessCollisionInput* const pin = world->m_collisionInput; hkpProcessCollisionInput& input = *pin;
       int numActive = activeEntities.getSize();
-      if (0) ExtUse(&numActive);
       hkpEntity** active = activeEntities.begin();
       if (numActive) {
         broadPhaseUpdate(active, numActive, world, 0);
-        if (g_memory->m_criticalMemoryState != 1) {
+        hkMemory& mem0 = *g_memory; if (mem0.m_criticalMemoryState != 1) {
           hkpSimulationIsland* activeIsland = active[0]->m_simulationIsland;
           int numIslandEntities = activeIsland->m_numEntities;
           hkLocalArray<hkUint8> processed(numIslandEntities);
@@ -414,10 +370,70 @@ void hkpContinuousSimulation::simulateToi(hkpWorld* world, hkpToiEvent& event, h
         }
       }
 outOfMemory:;
+}
+__forceinline bool isInF(hkpEntity* e, hkpSimulationIsland* island, const hkUint8* states) { return e->m_simulationIsland == island && states[e->m_index] == 8; }
+__forceinline void removeEventsOfIsland(hkpSimulationIsland* island, hkUint8* states, ToiEventArray& toiEvents) {
+  for (int i = toiEvents.getSize() - 1; i >= 0; i--) {
+    if (isInF(toiEvents[i].m_entities[0], island, states) || isInF(toiEvents[i].m_entities[1], island, states)) {
+      hkpToiEvent& event = toiEvents[i];
+      event.removeFromMgr();
+      toiEvents.removeAt(i);
+    }
+  }
+}
+__forceinline hkReal hkpWorld::getPsi() const { return m_simulation->m_currentPsiTime; }
+// FUNCTION: 00b1cd70
+void hkpContinuousSimulation::simulateToi(hkpWorld* world, hkpToiEvent& event, hkReal physicsDeltaTime)
+{
+  if (!g_keycodeOk) {
+    g_keycodeOk = hkKeycode_check(3);
+    if (!g_keycodeOk) return;
+  }
+  hkpToiResources res;
+  ToiEventArray& toiEvents = m_toiEvents;
+  if (m_toiResourceMgr->beginToiAndSetupResources(event, toiEvents, res) == 1) return;
+    world->lockCriticalOperations();
+  {
+        hkStepInfo stepInfo;
+        stepInfo.m_startTime = event.m_time;
+        stepInfo.m_endTime = world->getPsi();
+        stepInfo.m_deltaTime = stepInfo.m_endTime - stepInfo.m_startTime;
+        stepInfo.m_invDeltaTime = 1.0f / stepInfo.m_deltaTime;
+        SolverFrame f(world->m_solverInfo); SolverState& state = f.state; hkpSolverInfo& info = f.info; hkpConstraintQueryIn& query = f.query;
+        info.m_invNumSteps = 1.0f;
+        info.m_deltaTime = physicsDeltaTime;
+        info.m_numMicroSteps = info.m_numSteps = 1;
+        info.m_invDeltaTime = 1.0f / physicsDeltaTime;
+        info.m_10.setZero4();
+        info.m_20.setZero4();
+        info.setTauAndDamping(0.5f, 1.4f);
+        query.set(info, stepInfo);
+        initSolverState(stepInfo, info, query, res.m_scratchpad, res.m_scratchpadSize, state);
+      TimerListBegin("LtTOI", "StSolveToi");
+      hkpSimulationIsland* island = event.getIsland();
+      int numEntities = island->m_numEntities;
+      hkUint8* stateBuffer = hkAllocateStack<hkUint8>(numEntities);
+      StateArray states(stateBuffer);
+      hkString_memSet(stateBuffer, 0, numEntities);
+      {
+      hkInplaceArray<hkpEntity*, 64> activeEntities;
+      int result;
+      {
+        result = solveToi(res, &state, event, *m_toiResourceMgr, world, activeEntities, states);
+      }
+      exitSolverState(&state);
+      event.removeFromMgr();
+      if (result == 0) {
+        removeEventsOfIsland(island, stateBuffer, m_toiEvents);
+      }
+      TimerBegin("StCollide");
+      recollide(world, event, activeEntities);
+
       }
       hkDeallocateStack(stateBuffer);
   }
-  m_toiResourceMgr->endToi(event, m_toiEvents, res);
-  { hkpWorld* w2 = world; w2->unlockAndAttemptToExecutePendingOperations(); }
+  hkpToiResourceMgr* mgr = m_toiResourceMgr;
+  mgr->endToi(event, toiEvents, res);
+  { world->unlockAndAttemptToExecutePendingOperations(); }
   TimerBegin("lt");
 }

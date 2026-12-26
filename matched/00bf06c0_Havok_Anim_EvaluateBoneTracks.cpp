@@ -1,4 +1,4 @@
-// STATUS: 7.1% hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, 1775 of 1782 instructions, 139 insndiff rows left (byte score is low because the frame is 0x154 instead of 0x124): slot sharing, x87 operand order in the cross products, counter of the radius loop
+// STATUS: 11.2% hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, no filler, 1775 of 1782 instructions, 66 insndiff rows left (byte score is low because the frame is 0x134 instead of 0x124): x87 operand orders that follow the symbol numbers, order of the three exit copies
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkSimpleContactConstraintDataBuildJacobian
@@ -26,12 +26,12 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setZero4() { x = y = z = w = 0.0f; }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
+    __forceinline void add3clobberW(const hkVector4& a) { (*this)(0) += a(0); (*this)(1) += a(1); (*this)(2) += a(2); }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline void mul4(const hkReal& s) { const hkReal r = s; x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void mul4(hkReal s) { const hkReal r = s; (*this)(0) *= r; (*this)(1) *= r; (*this)(2) *= r; (*this)(3) *= r; }
     __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-    __forceinline void setMul4(const hkSimdReal& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setMul4(const hkSimdReal& s, const hkVector4& a) { const hkReal r = s; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
         const hkReal nx = a(1) * b(2) - a(2) * b(1);
@@ -42,7 +42,8 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal getSimdAt(int i) const { return (&x)[i]; }
     __forceinline hkReal horizontalAdd3() const { return x + y + z; }
     __forceinline hkReal horizontalAdd4() const { return x + y + z + w; }
-    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal lengthSquared3() const { return dot3(*this); }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
     __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
     __forceinline hkReal lengthInverse3() const { const hkReal l2 = lengthSquared3(); if (l2 != 0.0f) return hkMath::sqrtInverse(l2); return 0.0f; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
@@ -156,8 +157,8 @@ struct hk1Lin2AngJacobian {
         a1.mul4(mB.m_invMasses);
         linA.add4(linB);
         a0.add4(a1);
-        a0.add4(linA);
-        return a0.horizontalAdd3();
+        linA.add4(a0);
+        return linA.horizontalAdd3();
     }
 };
 struct hk2AngJacobian {
@@ -202,7 +203,7 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
 {
     const int numContacts = atom->m_numContactPoints;
     hkVector4 centerPos;
-    centerPos.x = centerPos.y = centerPos.z = 0.0f;
+    centerPos.setZero4();
     hkVector4 centerNormal;
     centerNormal.setZero4();
     hkReal sumImpulse = 0.0f;
@@ -218,12 +219,14 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
     int sumFriction = 0;
     int prevType = 0;
     const hkContactPoint* cps = atom->getContactPoints();
+    const hkContactPoint* pcp = cps;
+    hkpContactPointProperties* pp = props;
     for (int i = 1; i <= numContacts; i++) {
-        const hkContactPoint& cp = cps[i - 1];
-        hkpContactPointProperties& prop = props[i - 1];
+        const hkContactPoint& cp = *pcp;
+        hkpContactPointProperties& prop = *pp;
         const int type = 1 - int(((unsigned int)-(i & 7)) >> 31);
         const int isPair = (prop.m_flags >> 1) & 1;
-        hk1Lin2AngJacobian* jac = (hk1Lin2AngJacobian*)schema;
+        hk1Lin2AngJacobian* __restrict jac = (hk1Lin2AngJacobian*)schema;
         buildLinear(jac, cp.m_separatingNormal, cp.m_position, a, b, in);
         sumFriction += prop.m_friction;
         sumImpulse += prop.m_impulseApplied;
@@ -235,9 +238,8 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
             const hkReal m = hkMath::min2(-HK_CONTACT_EXPONENTIAL_ERROR_RECOVERY_VELOCITY * dA, maxV);
             dA = dA + m;
             dist = dist - m;
-            if (vel > m + m + maxV) { dA = dA - vel; dist = dist + vel; }
-            if (dA > -1.1920928955078125e-7f) dA = -1.1920928955078125e-7f;
-            prop.m_internalDataA = dA;
+            if (vel > maxV + 2.0f * m) { dA = dA - vel; dist = dist + vel; }
+            prop.m_internalDataA = hkMath::min2(dA, -1.1920928955078125e-7f);
             jac->m_linear0.w = -dist * in.m_rhsFactor;
         }
         centerPos.add3clobberW(cp.m_position);
@@ -251,12 +253,15 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
             ((hkpJacobianSchema*)prev)->setType(prevType + type + 0x11);
             schema += sizeof(hkpJacobianPairContactSchema) - sizeof(hk1Lin2AngJacobian);
         }
+        pcp++;
+        pp++;
         prevType = type;
     }
 
-    const hkReal friction = hkReal(sumFriction * 0.00390625);
+    const hkReal friction = sumFriction * (1.0f / 256.0f);
     sumImpulse = friction * sumImpulse * invNumPoints;
-    if (sumImpulse > 0.0f) {
+    if (!(sumImpulse > 0.0f)) goto done;
+    {
         const hkReal len2 = centerNormal.lengthSquared3();
         const hkReal inv2 = invNumPoints * invNumPoints;
         if (len2 * inv2 > 0.9998999834060669) {
@@ -267,7 +272,7 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
             centerNormal = atom->getContactPoints()[0].m_separatingNormal;
             if (centerNormal.lengthSquared3() < 0.8999999761581421) {
                 sumImpulse = 0.0f;
-                centerNormal.w = 0.0f; centerNormal.z = 0.0f; centerNormal.x = 0.0f; centerNormal.y = 1.0f;
+                centerNormal.x = 0.0f; centerNormal.z = 0.0f; centerNormal.w = 0.0f; centerNormal.y = 1.0f;
             }
         }
         hkpSimpleContactConstraintDataInfo& info = atom->m_info;
@@ -315,16 +320,20 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
         if (numContacts > 1) {
             while (info.m_flags & 4) {
                 info.m_data[0] = 0.0f;
-                int k = 0;
-                for (int i = numContacts - 1; i >= 0; i--, k++) {
-                    hkVector4 d;
-                    d.x = atom->getContactPoints()[k].m_position.x - centerPos.x;
-                    d.y = atom->getContactPoints()[k].m_position.y - centerPos.y;
-                    d.z = atom->getContactPoints()[k].m_position.z - centerPos.z;
-                    info.m_data[0] = d.length3() + info.m_data[0];
+                const hkContactPoint* cp = cps;
+                int i = numContacts - 1;
+                if (i >= 0) {
+                    do {
+                        const hkVector4& pos = cp->m_position;
+                        hkVector4 d;
+                        d.setSub4(pos, centerPos);
+                        const hkReal r = d.length3();
+                        info.m_data[0] += r;
+                        cp++;
+                    } while (--i >= 0);
                 }
                 info.m_data[0] = invNumPoints * info.m_data[0];
-                if (info.m_data[0] < 1e-6f) { goto done; }
+                if (info.m_data[0] < 1e-6f) goto done;
                 info.m_flags &= ~4;
             }
             {

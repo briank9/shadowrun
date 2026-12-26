@@ -1,4 +1,4 @@
-// STATUS: 98.5% schema walker, 7080 of 7080 bytes; left: x87 operand orders of about 20 pairs, index register order in the limit part of case 26, reload order at its end
+// STATUS: 98.6% schema walker, 7080 of 7080 bytes, no filler; left: 26 rows: x87 operand orders of about 11 pairs (they follow the symbol numbers) and the reload order at the end of case 26
 // DOES: [Physics] Walks the list of constraint records after a solver run and writes, for every constraint row, the impulse that was applied and the velocity error that is left.
 // FLAGS: /O2 /Gy
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };
@@ -234,10 +234,10 @@ nextHeader:
       const JacP* jp = (const JacP*)s;
       s += 0x40;
       hkVector4 a0; SeparationVec(A, B, jp, a0);
-      float r = jp->linA.w; float m = a0.horizontalAdd3();
+      float r = jp->linA.w; f = a0.horizontalAdd3();
       res->m_impulseApplied = temp[0];
-      r = r * tau; m = m * f66;
-      res->m_rhs = r - m;
+      r = r * tau; f = f * f66;
+      res->m_rhs = r - f;
       NEXT_RES(res);
       temp += 1;
       break;
@@ -263,8 +263,9 @@ nextHeader:
       float* o = *(float* const*)(s + 0x8c);
       s += 0x90;
       float rv0 = JacVel(A, B, &j[0]);
-      float rv1 = JacVel(A, B, &j[1]);
-      float rhs1 = j[1].lin.w * damp;
+      const Jac* j1 = j + 1;
+      float rv1 = JacVel(A, B, j1);
+      float rhs1 = j1->lin.w * damp;
       float rv2 = JacAngVel(A, B, (const JacA*)&j[2]);
       float rhs2 = ((const JacA*)&j[2])->b.w;
       float rhs0 = j[0].lin.w * damp;

@@ -1,4 +1,4 @@
-// STATUS: 71.7% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 249 wrong rows with stack slots masked, before 326; 71.7% by bytes, before 50.7%; left: ring and comb operand orders, mix registers, a few block pointers)
+// STATUS: 74.5% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; 194 wrong rows with stack slots masked and alignment padding ignored, before 250; left: ring counters, comb and low-pass operand orders, a few registers in the mix)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -97,10 +97,10 @@ struct LowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uFrames;
         while (pBuf < pEnd) {
-            float f = *pBuf;
-            f *= fB0;
-            fMem *= fA1;
-            f = f + fMem;
+            float fX = *pBuf;
+            float fA = fX * fB0;
+            float fB = fMem * fA1;
+            float f = fA + fB;
             *pBuf++ = f;
             fMem = f;
         }
@@ -175,8 +175,8 @@ struct StereoCombTank {
         float fIn = m_fCombIn[c];
         float fFb = m_fCombFeedback[c];
         float* pC = m_pCombCur[c];
-        unsigned long uRun = m_pCombEnd[c] - pC;
         float* pEnd = m_pCombEnd[c];
+        unsigned long uRun = pEnd - pC;
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
@@ -192,8 +192,8 @@ struct StereoCombTank {
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            unsigned long uLeft = uFrames - uRun;
             unsigned long uRun2 = pEnd - pC;
+            unsigned long uLeft = uFrames - uRun;
             if (uRun2 >= uLeft) uRun2 = uLeft;
             for (unsigned long i = 0; i < uRun2; ++i) {
                 *pC = *pIn * fIn + fFb * *pC;
@@ -205,10 +205,10 @@ struct StereoCombTank {
     }
     __forceinline void CombAdd(float* pIn, float* pOut, unsigned long uFrames, unsigned long c) {
         float fIn = m_fCombIn[c];
-        float* pC = m_pCombCur[c];
         float fFb = m_fCombFeedback[c];
+        float* pC = m_pCombCur[c];
+        unsigned long uRun = m_pCombEnd[c] - m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = pEnd - pC;
         if (uFrames <= uRun) uRun = uFrames;
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
@@ -353,8 +353,7 @@ struct RingBuf {
             if (p == pEnd) p = m_pStart;
             uDone += uRem;
             uRem = (unsigned long)(pEnd - p);
-            uBlock = uRem;
-            if (uRem >= uFrames - uDone) uBlock = uFrames - uDone;
+            uBlock = (uRem < uFrames - uDone ? uRem : uFrames - uDone);
         }
         m_pCur = p;
     }
@@ -384,7 +383,7 @@ struct DelayFilter {
                 t[0] = *p[0] * c[4];
                 float fIn = *pIn++;
                 *p[0] = fIn;
-                float a1 = *p[1] * c[0];
+                float a1 = c[0] * *p[1];
                 float a2 = *p[2] * c[1];
                 float a3 = *p[3] * c[2];
                 t[1] = *p[4] * c[3];
@@ -407,7 +406,7 @@ struct DelayFilter {
                     t[0] = *p[0] * c[4];
                     float fIn = *pIn++;
                     *p[0] = fIn;
-                    float a1 = *p[1] * c[0];
+                    float a1 = c[0] * *p[1];
                     float a2 = *p[2] * c[1];
                     float a3 = *p[3] * c[2];
                     t[1] = *p[4] * c[3];
@@ -430,7 +429,8 @@ struct DelayFilter {
                     if (i == 5) m_uIdx = 0;
                 }
                 unsigned long uLeft = uFrames - uDone;
-                uRem = m_uRem < uLeft ? m_uRem : uLeft;
+                uRem = m_uRem;
+                if (uRem >= uLeft) uRem = uLeft;
             }
         }
         for (i = 0; i < 5; i++) m_pTap[i] = p[i];
@@ -535,8 +535,8 @@ long RoomVerb::Execute(AkBuf* pBuf, bool bEOF) {
             {
                 float* s0 = p0;
                 float* s1 = p1;
-                float* s2 = p2;
                 float* s3 = p4;
+                float* s2 = p2;
                 float* s4 = p5;
                 for (unsigned long i = uVec; i != 0; --i) {
                     _mm_store_ps(s0, _mm_mul_ps(_mm_add_ps(_mm_load_ps(s4), _mm_add_ps(_mm_load_ps(s3), _mm_add_ps(_mm_load_ps(s2), _mm_add_ps(_mm_load_ps(s1), _mm_load_ps(s0))))), vScale));

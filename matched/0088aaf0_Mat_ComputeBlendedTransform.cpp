@@ -1,10 +1,11 @@
-// STATUS: 92.6% Same length, frame and structure. Left: xmm registers and operand order in the bone chain product and the inverse, a few rows in the first product.
+// STATUS: 94.4% Same length, frame and structure, 51 wrong rows. Left: operand order of three sums in the bone chain product, two in the last product, the first column of the first product.
 // DOES: [Animation] Computes the transform that lines up a target attachment site with a source site on the owner's pose, and sets it on the primary and secondary nodes.
-// NOTE: Found by search, not evidence of the original source: named double first products, the G()/A() accessors, J_(), the unused row references in Mul4T() and the branches with identical arms in R4(). They only steer registers and operand order.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// NOTE: Found by search, not evidence of the original source: which element accessor (G, A, M, [][]) each operand uses, and FILLER in R4() (branches with identical arms, kept from the older version). They only steer registers and operand order. With one plain Resolve() for all handle look-ups everything but one instruction of the opening is right too (the second look-up of the first site takes its index from a register).
 struct Vec3 {
   float x, y, z;
   Vec3() {}
+  float operator[](int i) const { return (&x)[i]; }
+  float& operator[](int i) { return (&x)[i]; }
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 struct Quat { float x, y, z, w; };
@@ -16,7 +17,7 @@ __declspec(align(16)) struct Mat43 {
   Mat43() {}
   __forceinline float G(int i, int j) const { return (&r[i].x)[j]; }
   __forceinline const float& A(int i, int j) const { return (&r[i].x)[j]; }
-  Mat43& operator=(const Mat43& o);                    // 0x4ceb80
+  __declspec(noalias) Mat43& operator=(const Mat43& o);                    // 0x4ceb80
   __forceinline Mat43(const Quat& q, const Vec3& p) {
     t.x = p.x; t.y = p.y; t.z = p.z;
     float two = g_two;
@@ -40,111 +41,89 @@ __declspec(align(16)) struct Mat43 {
     r[1].z = (xw + yz) * two;
     r[2].z = ww - xx - yy + zz;
   }
-  __forceinline Mat43& operator*=(const Mat43& b) {
-    Mat43 s(*this);
-    {
-    float b1 = b.r[1].x, b0 = b.r[0].x, b2 = b.r[2].x;
-    r[0].x = s.r[0].y * b1 + s.r[0].x * b0 + s.r[0].z * b2;
-    r[1].x = s.r[1].y * b1 + s.r[1].x * b0 + s.r[1].z * b2;
-    r[2].x = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
-    t.x = s.t.y * b1 + s.t.x * b0 + s.t.z * b2 + b.t.x;
-    }
-    { 
-    float b1 = b.r[1].y, b0 = b.r[0].y, b2 = b.r[2].y;
-    { const double f = (double)s.r[0].x * b0; r[0].y = s.r[0].y * b1 + f + s.r[0].z * b2; }
-    { const double f = (double)s.r[1].y * b1; const double g = (double)s.r[1].x * b0; r[1].y = f + g + s.r[1].z * b2; }
-    { const double f = (double)s.r[2].x * b0; const double g = (double)s.r[2].y * b1; r[2].y = f + g + s.r[2].z * b2; }
-    t.y = s.t.y * b1 + s.t.x * b0 + s.t.z * b2 + b.t.y;
-    }
-    { 
-    float b1 = b.r[1].z, b0 = b.r[0].z, b2 = b.r[2].z;
-    r[0].z = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2;
-    r[1].z = s.r[1].y * b1 + s.r[1].x * b0 + s.r[1].z * b2;
-    r[2].z = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
-    { const double f = (double)s.t.y * b1; const double g = (double)s.t.x * b0; t.z = f + g + s.t.z * b2 + b.t.z; }
-    }
-    return *this;
-  }
+  __forceinline const Vec3& M(int i) const { return r[i]; }
+  __forceinline Vec3& M(int i) { return r[i]; }
+  __forceinline Mat43& operator*=(const Mat43& b);
 };
-__forceinline Mat43 Mul1(const Mat43& a, const Mat43& b) {
+__forceinline Mat43 Mul(const Mat43& a, const Mat43& b) {
   Mat43 r;
-    { const double f = (double)a.r[0].y * b.r[1].x; r.r[0].x = f + a.r[0].x * b.r[0].x + a.r[0].z * b.r[2].x; }
-    { const double f = (double)a.r[1].y * b.r[1].x; r.r[1].x = f + a.r[1].x * b.r[0].x + a.r[1].z * b.r[2].x; }
-    { const double f = (double)a.r[2].y * b.r[1].x; r.r[2].x = f + a.r[2].x * b.r[0].x + a.r[2].z * b.r[2].x; }
-    { const double f = (double)a.t.y * b.r[1].x; r.t.x = f + a.t.x * b.r[0].x + a.t.z * b.r[2].x + b.t.x; }
-    { const float b0 = b.r[0].y, b1 = b.r[1].y, b2 = b.r[2].y;
-    { const double f = (double)a.r[0].y * b1; r.r[0].y = f + a.r[0].x * b0 + a.r[0].z * b2; }
-    { const double f = (double)a.r[1].y * b1; r.r[1].y = f + a.r[1].x * b0 + a.r[1].z * b2; }
-    { const double f = (double)a.r[2].y * b1; r.r[2].y = f + a.r[2].x * b0 + a.r[2].z * b2; }
-    { const double f = (double)a.t.y * b1; r.t.y = f + a.t.x * b0 + a.t.z * b2 + b.t.y; }
+    { const float b0 = b.M(0)[0]; const float b1 = b.M(1)[0]; const float b2 = b.M(2)[0];
+    r.M(0).x = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.M(1).x = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.M(2).x = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.M(3).x = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[0];
     }
-    { const float b0 = b.r[0].z, b1 = b.r[1].z, b2 = b.r[2].z;
-    { const double f = (double)a.r[0].y * b1; r.r[0].z = f + a.r[0].x * b0 + a.r[0].z * b2; }
-    { const double f = (double)a.r[1].y * b1; r.r[1].z = f + a.r[1].x * b0 + a.r[1].z * b2; }
-    { const double f = (double)a.r[2].y * b1; r.r[2].z = f + a.r[2].x * b0 + a.r[2].z * b2; }
-    { const double f = (double)a.t.y * b1; r.t.z = f + a.t.x * b0 + a.t.z * b2 + b.t.z; }
+    { const float b0 = b.M(0)[1]; const float b1 = b.M(1)[1]; const float b2 = b.M(2)[1];
+    r.M(0).y = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.M(1).y = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.M(2).y = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.M(3).y = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[1];
+    }
+    { const float b0 = b.M(0)[2]; const float b1 = b.M(1)[2]; const float b2 = b.M(2)[2];
+    r.M(0).z = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.M(1).z = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.M(2).z = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.M(3).z = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[2];
     }
   return r;
 }
-__forceinline Mat43 Mul2(const Mat43& a, const Mat43& b) {
-  Mat43 r;
-    { const double f = (double)a.r[0].x * b.r[0].x; const double g = (double)a.r[0].y * b.r[1].x; r.r[0].x = f + g + a.r[0].z * b.r[2].x; }
-    { const double f = (double)a.r[1].x * b.r[0].x; const double g = (double)a.r[1].y * b.r[1].x; r.r[1].x = f + g + a.r[1].z * b.r[2].x; }
-    { const double f = (double)a.r[2].x * b.r[0].x; const double g = (double)a.r[2].y * b.r[1].x; r.r[2].x = f + g + a.r[2].z * b.r[2].x; }
-    { const double f = (double)a.t.x * b.r[0].x; const double g = (double)a.t.y * b.r[1].x; r.t.x = f + g + a.t.z * b.r[2].x + b.t.x; }
-    { const double f = (double)a.r[0].x * b.r[0].y; const double g = (double)a.r[0].y * b.r[1].y; r.r[0].y = f + g + a.r[0].z * b.r[2].y; }
-    { const double f = (double)a.r[1].x * b.r[0].y; const double g = (double)a.r[1].y * b.r[1].y; r.r[1].y = f + g + a.r[1].z * b.r[2].y; }
-    { const double f = (double)a.r[2].x * b.r[0].y; const double g = (double)a.r[2].y * b.r[1].y; r.r[2].y = f + g + a.r[2].z * b.r[2].y; }
-    { const double f = (double)a.t.x * b.r[0].y; const double g = (double)a.t.y * b.r[1].y; r.t.y = f + g + a.t.z * b.r[2].y + b.t.y; }
-    { const float b0 = b.r[0].z, b1 = b.r[1].z, b2 = b.r[2].z;
-    { const double f = (double)a.A(0, 1) * b1; const double g = (double)a.A(0, 0) * b0; r.r[0].z = f + g + a.A(0, 2) * b2; }
-    { const double f = (double)a.A(1, 1) * b1; r.r[1].z = f + a.A(1, 0) * b0 + a.A(1, 2) * b2; }
-    { const double f = (double)a.A(2, 1) * b1; r.r[2].z = f + a.A(2, 0) * b0 + a.A(2, 2) * b2; }
-    r.t.z = a.G(3, 0) * b.G(0, 2) + a.G(3, 1) * b.G(1, 2) + a.G(3, 2) * b.G(2, 2) + b.t.z;
+__forceinline void MulTo(Mat43& r, const Mat43& a, const Mat43& b) {
+    { const float b0 = b.M(0)[0]; const float b1 = b.M(1)[0]; const float b2 = b.M(2)[0];
+    r.M(0).x = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.M(1).x = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.M(2).x = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.M(3).x = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[0];
     }
-  return r;
+    { const float b0 = b.M(0)[1]; const float b1 = b.M(1)[1]; const float b2 = b.M(2)[1];
+    r.M(0).y = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.M(1).y = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.M(2).y = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.M(3).y = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[1];
+    }
+    { const float b0 = b.M(0)[2]; const float b1 = b.M(1)[2]; const float b2 = b.M(2)[2];
+    r.M(0).z = a.r[0][0] * b0 + a.r[0][1] * b1 + a.r[0][2] * b2;
+    r.M(1).z = a.r[1][0] * b0 + a.r[1][1] * b1 + a.r[1][2] * b2;
+    r.M(2).z = a.r[2][0] * b0 + a.r[2][1] * b1 + a.r[2][2] * b2;
+    r.M(3).z = a.t[0] * b0 + a.A(3, 1) * b1 + a.t[2] * b2 + b.M(3)[2];
+    }
 }
-__forceinline void Mul3(Mat43& r, const Mat43& a, const Mat43& b) {
-    { const double f = (double)a.A(0, 1) * b.r[1].x; r.r[0].x = f + a.A(0, 0) * b.r[0].x + a.A(0, 2) * b.r[2].x; }
-    { const double f = (double)a.A(1, 1) * b.r[1].x; r.r[1].x = f + a.A(1, 0) * b.r[0].x + a.A(1, 2) * b.r[2].x; }
-    { const double f = (double)a.A(2, 1) * b.r[1].x; r.r[2].x = f + a.A(2, 0) * b.r[0].x + a.A(2, 2) * b.r[2].x; }
-    { const double f = (double)a.A(3, 1) * b.r[1].x; r.t.x = f + a.A(3, 0) * b.r[0].x + a.A(3, 2) * b.r[2].x + b.t.x; }
-    { const double f = (double)a.A(0, 1) * b.r[1].y; r.r[0].y = f + a.A(0, 0) * b.r[0].y + a.A(0, 2) * b.r[2].y; }
-    { const double f = (double)a.A(1, 1) * b.r[1].y; r.r[1].y = f + a.A(1, 0) * b.r[0].y + a.A(1, 2) * b.r[2].y; }
-    { const double f = (double)a.A(2, 1) * b.r[1].y; r.r[2].y = f + a.A(2, 0) * b.r[0].y + a.A(2, 2) * b.r[2].y; }
-    { const double f = (double)a.A(3, 1) * b.r[1].y; const double g = (double)a.A(3, 0) * b.r[0].y; r.t.y = f + g + a.A(3, 2) * b.r[2].y + b.t.y; }
-    { const float b0 = b.r[0].z, b1 = b.r[1].z, b2 = b.r[2].z;
-    { const double f = (double)a.A(0, 1) * b1; r.r[0].z = f + a.A(0, 0) * b0 + a.A(0, 2) * b2; }
-    { const double f = (double)a.A(1, 1) * b1; r.r[1].z = f + a.A(1, 0) * b0 + a.A(1, 2) * b2; }
-    { const double f = (double)a.A(2, 1) * b1; r.r[2].z = f + a.A(2, 0) * b0 + a.A(2, 2) * b2; }
-    { const double f = (double)a.A(3, 1) * b1; r.t.z = f + a.A(3, 0) * b0 + a.A(3, 2) * b2 + b.t.z; }
-    }
+__forceinline Mat43& Mat43::operator*=(const Mat43& b) {
+    Mat43 s(*this);
+    M(0)[0] = s.r[0].x * b.M(0).x + s.r[0].y * b.M(1).x + s.M(0)[2] * b.M(2)[0];
+    M(1)[0] = s.M(1)[0] * b.M(0).x + s.r[1][1] * b.M(1).x + s.M(1)[2] * b.M(2)[0];
+    M(2)[0] = s.M(2)[0] * b.M(0).x + s.M(2)[1] * b.M(1).x + s.M(2).z * b.M(2)[0];
+    M(3)[0] = s.M(3)[0] * b.M(0).x + s.M(3)[1] * b.M(1).x + s.M(3)[2] * b.M(2)[0] + b.t.x;
+    M(0)[1] = s.r[0].x * b.r[0].y + s.r[0].y * b.r[1].y + s.M(0)[2] * b.r[2].y;
+    M(1)[1] = s.M(1)[0] * b.r[0].y + s.r[1][1] * b.r[1].y + s.M(1)[2] * b.r[2].y;
+    M(2)[1] = s.M(2)[0] * b.r[0].y + s.M(2)[1] * b.r[1].y + s.M(2).z * b.r[2].y;
+    M(3)[1] = s.M(3)[0] * b.r[0].y + s.M(3)[1] * b.r[1].y + s.M(3)[2] * b.r[2].y + b.t.y;
+    M(0)[2] = s.r[0].x * b.r[0].z + s.r[0].y * b.r[1].z + s.M(0)[2] * b.r[2].z;
+    M(1)[2] = s.M(1)[0] * b.r[0].z + s.r[1][1] * b.r[1].z + s.M(1)[2] * b.r[2].z;
+    M(2)[2] = s.M(2)[0] * b.r[0].z + s.M(2)[1] * b.r[1].z + s.M(2).z * b.r[2].z;
+    M(3)[2] = s.M(3)[0] * b.r[0].z + s.M(3)[1] * b.r[1].z + s.M(3)[2] * b.r[2].z + b.t.z;
+    return *this;
 }
 __forceinline void Mul4T(Mat43& r, Mat43& a, const Mat43& b) {
   { Mat43 s(a);
-    const Vec3& c0 = s.r[0]; const Vec3& c1 = s.r[1]; const Vec3& c2 = s.r[2];
-    a.t.x = -s.t.x * s.r[0].x - s.t.y * s.r[0].y - s.t.z * s.r[0].z;
-    a.t.y = -s.t.x * s.r[1].x - s.t.y * s.r[1].y - s.t.z * s.r[1].z;
-    { const double g = (double)s.t.y * s.r[2].y; a.t.z = -s.t.x * s.r[2].x - g - s.r[2].z * s.t.z; }
+    const Vec3& p = s.t;
+    a.M(3)[0] = -p.x * s.r[0].x - p.y * s.r[0].y - p.z * s.r[0].z;
+    a.M(3)[1] = -p.x * s.r[1].x - p.y * s.r[1].y - p.z * s.r[1].z;
+    a.M(3)[2] = -p.x * s.r[2].x - p.y * s.r[2].y - p.z * s.r[2].z;
   }
-    { const float b1 = b.r[1].x, b0 = b.r[0].x, b2 = b.r[2].x;
-    { const double f = (double)a.G(1, 0) * b.G(1, 0); r.r[0].x = f + a.G(0, 0) * b.G(0, 0) + a.G(2, 0) * b.G(2, 0); }
-    { const double f = (double)a.G(1, 1) * b.G(1, 0); const double g = (double)a.G(0, 1) * b.G(0, 0); r.r[1].x = f + g + a.G(2, 1) * b.G(2, 0); }
-    { const double f = (double)a.G(1, 2) * b.G(1, 0); r.r[2].x = f + a.G(0, 2) * b.G(0, 0) + a.G(2, 2) * b.G(2, 0); }
-    { const double f = (double)a.G(3, 1) * b.G(1, 0); r.t.x = f + a.G(3, 0) * b.G(0, 0) + a.G(3, 2) * b.G(2, 0) + b.t.x; }
-    }
-    { const float b0 = b.r[0].y, b1 = b.r[1].y, b2 = b.r[2].y;
-    { const double f = (double)a.r[1].x * b1; r.r[0].y = f + a.r[0].x * b0 + a.r[2].x * b2; }
-    { const double f = (double)a.G(0, 1) * b.G(0, 1); r.r[1].y = f + a.G(1, 1) * b.G(1, 1) + a.G(2, 1) * b.G(2, 1); }
-    { const double f = (double)a.G(1, 2) * b.G(1, 1); r.r[2].y = f + a.G(0, 2) * b.G(0, 1) + a.G(2, 2) * b.G(2, 1); }
-    { const double f = (double)a.G(3, 1) * b.G(1, 1); r.t.y = f + a.G(3, 0) * b.G(0, 1) + a.G(3, 2) * b.G(2, 1) + b.t.y; }
-    }
-    { const double f = (double)a.G(1, 0) * b.G(1, 2); r.r[0].z = f + a.G(0, 0) * b.G(0, 2) + a.G(2, 0) * b.G(2, 2); }
-    { const double f = (double)a.A(0, 1) * b.G(0, 2); r.r[1].z = f + a.G(1, 1) * b.G(1, 2) + a.G(2, 1) * b.G(2, 2); }
-    { const double f = (double)a.G(1, 2) * b.G(1, 2); r.r[2].z = f + a.G(0, 2) * b.G(0, 2) + a.G(2, 2) * b.G(2, 2); }
-    { const double f = (double)a.G(3, 1) * b.G(1, 2); r.t.z = f + a.G(3, 0) * b.G(0, 2) + a.G(3, 2) * b.G(2, 2) + b.t.z; }
+    r.r[0].x = a.A(0, 0) * b.G(0, 0) + a.A(1, 0) * b.G(1, 0) + a.A(2, 0) * b.G(2, 0);
+    r.r[1].x = a.A(0, 1) * b.G(0, 0) + a.A(1, 1) * b.G(1, 0) + a.A(2, 1) * b.G(2, 0);
+    r.r[2].x = a.A(0, 2) * b.G(0, 0) + a.A(1, 2) * b.G(1, 0) + a.A(2, 2) * b.G(2, 0);
+    r.t.x = a.A(3, 0) * b.G(0, 0) + a.A(3, 1) * b.G(1, 0) + a.A(3, 2) * b.G(2, 0) + b.G(3, 0);
+    r.r[0].y = a.A(0, 0) * b.G(0, 1) + a.A(1, 0) * b.G(1, 1) + a.A(2, 0) * b.G(2, 1);
+    r.r[1].y = a.A(0, 1) * b.G(0, 1) + a.A(1, 1) * b.G(1, 1) + a.A(2, 1) * b.G(2, 1);
+    r.r[2].y = a.A(0, 2) * b.G(0, 1) + a.A(1, 2) * b.G(1, 1) + a.A(2, 2) * b.G(2, 1);
+    r.t.y = a.A(3, 0) * b.G(0, 1) + a.A(3, 1) * b.G(1, 1) + a.A(3, 2) * b.G(2, 1) + b.G(3, 1);
+    r.r[0].z = a.A(0, 0) * b.G(0, 2) + a.A(1, 0) * b.G(1, 2) + a.A(2, 0) * b.G(2, 2);
+    r.r[1].z = a.A(0, 1) * b.G(0, 2) + a.A(1, 1) * b.G(1, 2) + a.A(2, 1) * b.G(2, 2);
+    r.r[2].z = a.A(0, 2) * b.G(0, 2) + a.A(1, 2) * b.G(1, 2) + a.A(2, 2) * b.G(2, 2);
+    r.t.z = a.A(3, 0) * b.G(0, 2) + a.A(3, 1) * b.G(1, 2) + a.A(3, 2) * b.G(2, 2) + b.G(3, 2);
 }
-void Mat34_InvertRigid(Mat43* out, const Mat43* in);   // 0x4cdf60
+__declspec(noalias) void Mat34_InvertRigid(Mat43* out, const Mat43* in);   // 0x4cdf60
 
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -170,20 +149,9 @@ __forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-__forceinline void* ResolveLate(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = h;
-  if (a == b) return e.obj;
-  return 0;
-}
-
 __forceinline void* ResolveOut(HandleEntry* p, const unsigned& h, unsigned& hh) {
   volatile HandleEntry* q = p; void* o = q->obj; unsigned t = q->tag; volatile HandleEntry e;
-  e.obj = o; hh = J_(h); hh = J_(hh); e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh;
+  e.obj = o; hh = h; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh;
   if (a == b) return e.obj; return 0; }
 __forceinline void* R4(unsigned ix, const unsigned& h) { volatile HandleEntry* q; if ((int)ix > 0) q = &g_HandleTable[ix & 0xffff]; else q = &g_HandleTable[ix & 0xffff]; volatile HandleEntry e; void* o = q->obj; unsigned t; volatile unsigned* p = &q->tag; t = *p; unsigned hh = h; e.obj = ((unsigned short)ix == (ix & 0xffff)) ? o : o; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; void* r; if (a == b) r = e.obj; else r = 0; return r; }
 struct TypeNode { bool IsAncestorOf(TypeNode* other); };   // 0x488ca0
@@ -266,10 +234,10 @@ void TransformController::Mat_ComputeBlendedTransform(Input* input)
   local = source->local;
   Mat43 inverse;
   Mat34_InvertRigid(&inverse, &local);
-   Mat43 basis = Mul1(inverse, transform);
+   Mat43 basis = Mul(inverse, transform);
    Mat43 pose(cur->rot, cur->pos);
-   Mat43 world = Mul2(local, pose);
-   Mul3(transform, world, basis);
+   Mat43 world = Mul(local, pose);
+   MulTo(transform, world, basis);
 
   Mat43 result;
   {
@@ -281,8 +249,8 @@ void TransformController::Mat_ComputeBlendedTransform(Input* input)
   while (parent) {
     if (!parent->type->IsAncestorOf(g_01279334)) break;
     if (parent->type->IsAncestorOf(g_01279328)) break;
-    const NodeHandle* __restrict hr = &node->parent; { const Mat43* __restrict nl = &node->local; chain *= *nl; }
-    node = (Node*)ResolvePre(&g_HandleTable[hr->h & 0xffff], node->parent.h);
+    chain *= node->local;
+    node = (Node*)ResolvePre(&g_HandleTable[node->parent.h & 0xffff], node->parent.h);
     h = &node->parent;
     parent = (Node*)ResolveMid(&g_HandleTable[h->h & 0xffff], h->h);
   }
