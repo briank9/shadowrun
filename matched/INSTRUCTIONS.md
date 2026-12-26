@@ -5118,3 +5118,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - One compiler temporary missing (single swapped sums far apart): move a repeated `p && p->Get() >= 0 && flag` test into an inline bool member; `return a && b`, `bool r = ...; return r;` and `if (...) return false; return x;` give different counts (008e00d0).
   - Position stores into row 3 change the later product order: store through a row reference or an inline vector copy, not `m[3][0] = ...` (008e00d0).
   - An operand's number comes from its first direct mention in the function; mentions through an inline helper's reference parameter do not count, and `float hx = ax;` copies cannot renumber it (004fb030).
+- 007bb1e0 and 0095a9f0, both MATCH without filler:
+  - A byte flag set to 1 that can only use ebx is served too late: write the `||` as if / else-if with equal bodies; the arms merge again and the flag gets one more counted reference (007bb1e0).
+  - Index and base swapped in `[base+index]`: put pointer and index in a small struct set by its constructor, both read by `get()` (0095a9f0).
+  - An int assigned twice, with a copy taken in between, stays a value of its own; a copy of an int assigned once is folded away (00b2a620).
+  - `last - i > 0` as a loop test becomes a countdown loop (00560770).

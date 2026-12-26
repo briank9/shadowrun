@@ -1,4 +1,4 @@
-// STATUS: 98.6% no filler; history is a real std::list with the game allocator (same code as before). Left: id and src are in each other's registers (ebx/ebp) in the whole function
+// STATUS: MATCH (100%), no filler; history is a real std::list with the game allocator
 // DOES: [Combat] Changes a character's running amount and keeps a history of who caused it. A positive amount is added to the history (merged with the last entry from the same source); a negative one uses up the oldest entries and credits their owners.
 #define _SECURE_SCL 0
 #include <list>
@@ -214,7 +214,8 @@ void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
             if (it == history.end()) break;
             bool credit = false;
             Tracker* prev = g_pool->Find(it->first);
-            if (!prev || prev->table.Check(&team)) credit = true;
+            if (!prev) credit = true;
+            else if (prev->table.Check(&team)) credit = true;
             if (tracker && tracker->table.Check(&team)) credit = false;
             if (tracker == owner) credit = false;
             float value = it->amount;
