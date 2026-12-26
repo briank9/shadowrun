@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a new entry to the end of the Havok array (entries of 8 bytes) and doubles its room first when it is full; returns the address of the entry.
 struct SlotBuf8 {
   int* data;
   int count;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Deleting destructor of hkEntityListener: nothing to clean up, sets the vtable 00fecc08; frees the memory of the object if asked to and returns it.
+// NAME: hkEntityListener_DeletingDestructor
 // FUNCTION: 00b56340
 void Wrap_FreeWithAllocator(void* p);
 

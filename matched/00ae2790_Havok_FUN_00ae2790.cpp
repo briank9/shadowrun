@@ -1,5 +1,7 @@
 // 00ae2790 variant 2: nested Sub ctor with Havok flags
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Sets +0x00 of the object to 4, sets +0x70 to 15, sets +0x72 to 1, sets +0x84 to 16, sets +0x86 to 1, sets +0x98 to 16, sets +0x9a to 1 and returns the object.
+// NAME: Havok_Obj_Init_00ae2790
 struct Sub {
     unsigned short w;
     unsigned char b;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the low byte of the argument at +0x10 of the object.
+// NAME: Havok_Obj_StoreValues_00b65d40
 namespace sr {
 struct HUDWindow {
     char pad_0[0x10];

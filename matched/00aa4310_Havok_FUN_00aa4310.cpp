@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_3315: sum of two fields of a global object)
+// DOES: [Physics] Returns the value at +0x28 of the object in the global 0195b8e4 (common Havok memory) plus the value at +0x14 of the object in the global 0195b8e4 (common Havok memory).
+// NAME: Havok_Get_Computed_00aa4310
 struct Sum_Obj {
     char pad_0[0x14];
     int f_14;

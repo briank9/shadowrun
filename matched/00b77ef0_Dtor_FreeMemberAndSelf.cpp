@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deleting destructor: frees the value at +0x04; frees the memory of the object if asked to and returns it; used by HashTable_InsertNode27 and 2 more functions.
 // Obj_ReleaseTwoIfFlag: scalar deleting destructor: the dtor releases the member at +4; operator delete releases
 // this through the same stdcall release.
 void __stdcall Release(void* p);

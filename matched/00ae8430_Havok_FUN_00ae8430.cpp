@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I03)
+// DOES: [Physics] Calls Pool_AllocTaggedBlock (00a49ed0) with the first argument times 16 and the second argument and returns its result.
+// NAME: Havok_Call_Pool_AllocTaggedBlock_00ae8430
 // hkAllocateChunk<T>(n, cls) for a 0x10-byte T: hkThreadMemory::getInstance().allocateChunk(n * sizeof(T), cls).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

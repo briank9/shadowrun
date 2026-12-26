@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0051b390)
+// DOES: [Physics] Returns the address of +0x0c in the object.
+// NAME: Havok_GetAddress_0c_00beaa50
 // Adept::Cinema::vf08
 struct S_0051b390 { char* vf08(); };
 // FUNCTION: 00beaa50

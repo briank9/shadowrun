@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 48 bytes from the argument to +0x00 of the object.
+// NAME: Havok_Obj_Copy_00ae84c0
 struct Vec4 {
     float x, y, z, w;
     void Assign(const Vec4& src) {

@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00404920)
+// DOES: [Core] If the value at +0x08 of the object is not zero, frees the value at +0x08.
 // FUN_00bcb300: frees the pointer at this+0x08 when it is non-null.
 void __stdcall Mem_FreeOrRelease(void* ptr, void* owner);
 extern void* DAT_011e86d8;

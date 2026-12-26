@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls hkPointerMap32_Remove (00a4d8f0) on the part at +0x28 of the object with the argument and returns its result; virtual function 07 of hkPackfileObjectUpdateTracker.
+// NAME: hkPackfileObjectUpdateTracker_Call_hkPointerMap32_Remove
 // Member tail call (not a thunk): forwards to the pointer multimap at +0x28 (`add ecx,0x28; jmp` 00a4d8f0, ret 4).
 struct hkPointerMultiMap {
   int removeKey(void* key);

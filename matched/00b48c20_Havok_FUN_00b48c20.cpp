@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getteradd)
+// DOES: [Physics] Returns the low 31 bits of the value at +0x04 of the object.
+// NAME: Havok_GetBits_00b48c20
 struct S {
     char pad_0[0x4];
     int f_4;

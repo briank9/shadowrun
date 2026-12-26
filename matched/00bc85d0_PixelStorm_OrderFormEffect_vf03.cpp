@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 0E of the object in the global 01279074 with the object; virtual function 03 of PixelStorm::OrderFormEffect and 7 more classes.
+// NAME: CallVirtual_0E
 // FUNCTION: 00bc85d0
 struct ExtObj {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

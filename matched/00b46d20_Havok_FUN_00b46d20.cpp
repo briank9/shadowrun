@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Fills 64 bytes at the object with -1, sets +0x00 to 57e0e057, sets +0x04 to 10c0c010, clears +0x28 and returns the object.
 // FUNCTION: 00b46d20
 void __cdecl Havok_Reserve_00a4e110(void* p, int a, int b);
 struct Obj {

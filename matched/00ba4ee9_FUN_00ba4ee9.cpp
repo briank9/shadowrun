@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Sets the value behind the first argument to 128 and sets the value behind the second argument to 1; virtual function 05 in the vtable 00ff3608.
+// NAME: Xui_Obj_SetValues_00ba4ee9
 // FUNCTION: 00ba4ee9
 void __stdcall FUN_00ba4ee9(unsigned* p1, unsigned* p2)
 {

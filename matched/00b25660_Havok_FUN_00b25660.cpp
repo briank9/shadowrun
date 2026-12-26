@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D02)
+// DOES: [Containers] Creates a Havok array over memory that belongs to somebody else: the arguments are the address, the number of entries and the room.
+// NAME: HkArray_ctorOver_00b25660
 // hkArray<T>(T* buffer, int size, int capacity) ctor over external storage: capacity | DONT_DEALLOCATE_FLAG.
 struct Elem { int v; };
 struct hkArray {

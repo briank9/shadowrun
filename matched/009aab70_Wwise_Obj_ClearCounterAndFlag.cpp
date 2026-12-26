@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009aab70
 // STATUS: MATCH
+// DOES: [Audio] Clears +0x24 and +0x28 of the object; used by Wwise_Table_RemoveNestedEntry and 2 more functions.
 
 struct Obj {
     unsigned char pad[0x24];

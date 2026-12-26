@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkWorldDeletionListener: sets the vtable 00fe9de8 (hkWorldDeletionListener) and returns the object.
+// NAME: hkWorldDeletionListener_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the address of +0x10 in the object; used by Havok::CharacterPhantomGlue::GetVelocities and 6 more functions.
 struct Get {
   char pad_0[0x10];
   char* PtrOffset10();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the first used place in a hash table: returns the first index whose key is not empty (0), or one behind the last.
 // FUNCTION: 00b4e570
 struct Arr {
   void** items;

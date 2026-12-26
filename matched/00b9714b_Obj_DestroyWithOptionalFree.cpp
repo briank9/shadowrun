@@ -1,5 +1,6 @@
 // STATUS: MATCH twin of 00b7e55e
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deleting destructor for one object or an array of objects of 16 bytes: runs the destructor 00b9712f for each and frees the memory if asked to; used by Node_DestroyRecursive_00b97288.
 void __stdcall Release(void* p);
 struct Obj;
 void __stdcall Cleanup(Obj* p);

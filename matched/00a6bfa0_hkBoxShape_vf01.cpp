@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Calls virtual function 01 of the argument with the text "BoxShape", 1 and the object and calls virtual function 06 of the argument; virtual function 01 of hkBoxShape.
+// NAME: hkBoxShape_CallVirtual_01
 // hkSphereShape::vf01: calcStatistics(collector): beginObject("hkSphereShape", 1, this); endObject().
 extern const char g_hkSphereShapeName[];              // "hkSphereShape" (0xfcb088)
 struct hkStatisticsCollector {

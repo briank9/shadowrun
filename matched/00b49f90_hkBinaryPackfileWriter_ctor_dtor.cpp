@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the vtable 00fec05c (hkBinaryPackfileWriter) and calls 00b4cc40; used by Havok::RagDoll::Serialize and 1 more function.
+// NAME: Obj_SetValues_00b49f90
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

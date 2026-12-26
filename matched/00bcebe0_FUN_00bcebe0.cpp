@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Core] Calls SharedWString_AssignText (00467860) on the part at +0x04 of the object with the argument.
+// NAME: Call_SharedWString_AssignText
 struct M { void Call(); };
 struct S {
     char pad_0[0x4];

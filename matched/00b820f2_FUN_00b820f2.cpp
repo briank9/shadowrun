@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template index)
+// DOES: [Containers] Returns the address of the list entry chosen by the argument (4 bytes each, list at +0x04 of the object).
+// NAME: Xui_List_GetEntryField_00b820f2
 struct S {
     char pad_0[0x4];
     int* f_4;

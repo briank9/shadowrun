@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Takes the lock at +0x5d4 of the object, calls 00bc43d0 with the argument and releases the lock at +0x5d4; virtual function 01 of ThreadsafeDice.
+// NAME: ThreadsafeDice_Locked_Update_00bc4490
 // FUNCTION: 00bc4490 ?vf01@ThreadsafeDice@@QAEXH@Z
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

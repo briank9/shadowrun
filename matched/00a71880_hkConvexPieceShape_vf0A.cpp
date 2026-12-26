@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Copies 16 bytes from +0x00 of the object at +0x18 of the object to the argument; virtual function 0A of hkConvexPieceShape.
+// NAME: hkConvexPieceShape_Obj_Copy
 // FUNCTION: 00a71880
 struct hkConvexPieceShape {
     int pad0[6];

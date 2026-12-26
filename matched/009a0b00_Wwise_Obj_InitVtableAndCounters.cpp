@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the vtable 00f633c0, clears +0x10, +0x14 and +0x18 of the object, sets +0x20 and +0x24 to -1, clears +0xa4 and returns the object; used by Init_CreateSubsystemChain.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct Obj {

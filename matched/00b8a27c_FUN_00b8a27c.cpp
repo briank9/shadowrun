@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Copies 8 bytes from +0xcc of the object to the argument and returns 0; used by XuiObject_Call_00b8a27c.
+// NAME: Xui_Obj_Copy_00b8a27c
 struct Pair8a27c { unsigned x; unsigned y; };
 struct Src8a27c {
     char pad_0[0xcc];

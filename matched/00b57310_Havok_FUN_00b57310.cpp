@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkMotorAction: sets the number of references at +0x06 to 1, sets the vtable 00fecc9c (hkMotorAction) and returns the object.
+// NAME: hkMotorAction_ctor_00b57310
 extern char g_ref_0_0;
 struct S {
     void* f_0;

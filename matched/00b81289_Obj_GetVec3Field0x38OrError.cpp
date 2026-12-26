@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Looks up the menu object of the class XuiElement behind the handle (first argument) and passes the second argument to Obj_GetVec3Field0x38 (00b8940e); returns the menu error 80300016 when there is none; used by Ctrl_BindTargetObject and 1 more function.
 extern unsigned g_19871c4;                             // DAT_019871c4
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned table);
 

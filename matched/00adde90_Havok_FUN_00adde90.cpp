@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets +0x10 of the object to 16, clears +0x14, sets +0x18 to 1024 and returns the object.
+// NAME: Havok_Obj_Init_00adde90
 struct S {
     char pad_0[0x10];
     int f_10;

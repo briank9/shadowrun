@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Calls List_PopFront (00bd5cf0) and returns the object.
 struct SoundEngine {
     void RenderAudio();
     SoundEngine* Wrap();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores the argument at +0x00 of the object, takes the lock at 0195af58 and returns the object.
+// NAME: Wwise_Obj_Init_009c6b00
 extern int g_195af58;
 __declspec(dllimport) void __stdcall Api_0198b27c(void* p);
 

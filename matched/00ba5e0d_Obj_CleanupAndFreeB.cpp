@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] If the argument is not zero, calls Dtor_DeleteCriticalSectionVt (00babe84) on the argument and frees the argument.
 struct CsObj {
     void* vt;
     char pad_4[0x60];

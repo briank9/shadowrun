@@ -1,4 +1,6 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, -)
+// DOES: [Audio] Calls virtual function 2A of the object with 0, the first argument and the second argument; virtual function 2B in the vtable 00f64190 (bus).
+// NAME: Wwise_CallVirtual_2A
 // COMPILER: 1310
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();

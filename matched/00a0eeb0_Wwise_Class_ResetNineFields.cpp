@@ -1,6 +1,7 @@
 // STATUS: MATCH (ctor /arch:SSE)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Clears +0x00, +0x04, +0x08, +0x0c, +0x10, +0x14, +0x18, +0x1c and +0x20 of the object and returns the object; used by Class_ResetDefaults.
 struct Obj {
     float f0, f4, f8, fc, f10, f14, f18, f1c, f20;
     Obj();

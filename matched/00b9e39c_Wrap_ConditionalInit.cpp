@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Calls Class_IsReadyCheck (00b9c56e); if the result of Class_IsReadyCheck is not zero, calls Obj_InitOnce (00b9d194); used by Window_HandleMessage.
 struct Obj {
   int IsReadyCheck();
   void InitOnce();

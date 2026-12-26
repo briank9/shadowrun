@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Turns the given memory into an object of the class hkVehicleData: sets the number of references at +0x06 to 1 and the vtable 00fee16c; does nothing for null.
+// NAME: Havok_hkVehicleData_ConstructAt
 extern char g_ref_0;
 struct T {
     void* f_0;

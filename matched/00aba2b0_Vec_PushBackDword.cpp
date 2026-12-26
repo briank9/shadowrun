@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Adds the float behind the argument to the end of the Havok array (entries of 4 bytes) and doubles its room first when it is full.
 // FUNCTION: 00aba2b0
 struct Vec {
     float* data;

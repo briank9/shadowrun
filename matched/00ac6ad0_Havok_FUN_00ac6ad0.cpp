@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sets +0x3030 of the object to 3.40282e+38, stores the address of +0x10 in the object at +0x00 and clears +0x3060.
+// NAME: Havok_Obj_SetValues_00ac6ad0
 extern const float g_f_ac6ad0;
 struct Big5012 {
   void* p;

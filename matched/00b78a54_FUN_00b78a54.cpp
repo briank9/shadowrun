@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00408300)
+// DOES: [UI] Sets +0x00 of the object to the address of the global data at 00ff0d38 and calls Holder_FreeAndNull (00b768b6).
+// NAME: Xui_Obj_SetValues_00b78a54
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F01)
+// DOES: [Audio] Destroys the lock at +0x04 of the object.
+// NAME: Wwise_Obj_Destroy_009e0a70
 // one-line member wrapper: DeleteCriticalSection(&member at +0x4).
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* p);
 struct X {

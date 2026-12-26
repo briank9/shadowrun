@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkStabilizedBoxMotion: sets the number of references at +0x06 to 1, sets the vtable 00fe915c (hkStabilizedBoxMotion) and returns the object.
+// NAME: hkStabilizedBoxMotion_ctor_00ab1950
 extern char g_ref_0_0;
 struct S {
     void* f_0;

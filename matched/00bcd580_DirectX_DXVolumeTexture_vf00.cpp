@@ -2,6 +2,8 @@
 // Dtor_ScalarDeleting_00404200: scalar deleting destructor shape. Calls the base cleanup (DestroyRefFields),
 // then frees the object with the game heap when bit 0 of the flag argument is set. Returns this.
 // FLAGS: /O2 /Gy
+// DOES: [Core] Deleting destructor of DirectX::DXVolumeTexture: calls 00bcd4e0; frees the memory of the object if asked to and returns it.
+// NAME: DXVolumeTexture_DeletingDestructor
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 

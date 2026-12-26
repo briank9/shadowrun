@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Calls Matrix_UpdateHierarchy (00b891eb), copies 64 bytes from +0xa0 of the object to the argument and returns 0; used by Wrap_CopyFromMember16.
 // FUNCTION: 00b89346
 struct Arr16 { int v[16]; };
 struct Blk {

@@ -2,6 +2,7 @@
 // FUNCTION: 0x009a3550
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Clears +0x08, +0x0c, +0x10, +0x20, +0x24 and +0x28 of the object, sets +0x30 to -1 and returns the object; used by AkList_EnsureFreeNode_009a37c0 and 1 more function.
 
 struct Obj {
     int f0, f4;

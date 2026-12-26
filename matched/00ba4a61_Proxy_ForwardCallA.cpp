@@ -1,5 +1,6 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Calls virtual function 03 of the object in the global 01988b98 and calls virtual function 00 of its result with the same arguments; used by Init_CreateViaFactory.
 struct Inner {
   virtual void __stdcall Forward(int a, int b, int c);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template fieldeq)
+// DOES: [Animation] Returns whether the value at +0x04 of the object equals the value at +0x08.
+// NAME: Check_Field_00bd5f00
 struct S {
     char pad_0[0x4];
     int f_4;

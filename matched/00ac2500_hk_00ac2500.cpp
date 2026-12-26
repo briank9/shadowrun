@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the 16-bit value at +0x70 of the object plus the value at +0x78.
+// NAME: Get_Computed_00ac2500
 namespace Havok {
 struct Obj_00ac2500 {
     char pad_0[0x70];

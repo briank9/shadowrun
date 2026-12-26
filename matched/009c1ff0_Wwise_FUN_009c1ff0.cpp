@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F32)
+// DOES: [Audio] Calls Wwise_Ctor_SetVtblZeroThreeFields (009c1880) with the same arguments, sets the vtable 00f647f4, clears +0x30 and returns the object.
+// NAME: Wwise_Obj_ctor_009c1ff0
 // derived ctor: base ctor out of line with both arguments, then the vptr and the member stores (asm order).
 struct B { B(int a, int b); virtual ~B(); };
 struct D : B {

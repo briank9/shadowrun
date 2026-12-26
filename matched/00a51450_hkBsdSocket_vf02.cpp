@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Writes whether the value at +0x20 of the object differs from -1 to the place given by the argument and returns the argument; virtual function 02 of hkBsdSocket.
+// NAME: hkBsdSocket_Check_ToResult
 struct hkBool { unsigned char m_bool; };
 struct hkBsdSocket {
     void* vftable;

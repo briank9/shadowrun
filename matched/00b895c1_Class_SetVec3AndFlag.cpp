@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies 12 bytes from the argument to +0x54 of the object, sets the bits 2 in the value at +0xec and returns 0; used by Xui_ReadValueChecked.
 struct Vec3 { int x, y, z; };
 struct Class {
     char pad_0[0x54];

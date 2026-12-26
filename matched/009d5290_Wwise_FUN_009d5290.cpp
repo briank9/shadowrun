@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f6555c, sets the vtable 00f65558 at +0x04 of the object and sets the vtable 00f62e0c at +0x04.
+// NAME: Wwise_Obj_SetValues_009d5290
 // FUNCTION: 009d5290
 extern char g_vt_d1[];
 extern char g_vt_d2[];

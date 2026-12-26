@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Adds 16 to the value at +0x04 of the object.
+// NAME: Havok_Value_Advance_00ab13f0
 struct S {
     char pad_0[0x4];
     int f_4;

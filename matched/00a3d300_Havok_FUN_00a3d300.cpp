@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I07)
+// DOES: [Memory] Gives the first argument (second argument bytes) back to the Havok memory of the thread.
+// NAME: HkMem_Free_00a3d300
 // hkDeallocateChunk<T>(p, n, cls) for a 0x1-byte T (the hkThreadMemory reference is a local, else cl loads the
 // args before the TLS call).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

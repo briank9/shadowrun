@@ -1,5 +1,6 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Copies 8 bytes from +0x0c to +0x00 of the object at +0x10 of the argument, sets +0x08 of the argument to 1 and returns 0; used by Obj_HandleStateMsg.
 // FUNCTION: 00b8919c
 struct Blk {
     int pad_0[2];

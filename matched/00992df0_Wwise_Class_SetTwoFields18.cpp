@@ -2,6 +2,7 @@
 // FUNCTION: 0x00992df0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the first argument at +0x18 of the object, stores the second argument at +0x08 and returns 1; used by Wwise_Audio_SubmitEventWithDedupe.
 
 struct Obj {
     int f0;

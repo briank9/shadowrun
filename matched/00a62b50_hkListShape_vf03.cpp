@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] If the argument plus 1 is at least the value at +0x0c of the object, returns -1; otherwise returns the argument plus 1; virtual function 03 of hkListShape.
 struct hkListShape {
     char pad[0xc];
     int m_count;

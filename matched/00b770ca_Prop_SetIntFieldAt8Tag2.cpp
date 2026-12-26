@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Sets a property of a menu object: resolves the handle of the object and, when the value has the kind 2 (whole number), stores it at +0x08; otherwise returns the error "bad argument"; its address is used by ParamDesc_GetRangeTable.
 // Prop_SetIntFieldAt8Tag2: XUI property setter: resolve the element handle (in place); with a type-2 value store
 // its payload at +8 (S_OK), otherwise E_INVALIDARG.
 typedef long HRESULT;

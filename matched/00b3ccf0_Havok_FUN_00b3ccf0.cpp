@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Checks that the 16 floats of a vector are proper numbers (not infinite and not "not a number"); the answer goes to the place given by the argument.
+// NAME: Vec_IsOk16
 struct Float16 {
     float v[16];
     void IsFinite(bool* out);

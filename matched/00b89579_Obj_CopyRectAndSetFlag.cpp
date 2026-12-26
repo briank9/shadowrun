@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies 16 bytes from the argument to +0x44 of the object, sets the bits 2 in the value at +0xec and returns 0; used by Xui_CopyRectAndSetFlagChecked.
 struct Rect {
   int a;
   int b;

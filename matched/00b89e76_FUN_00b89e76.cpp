@@ -1,5 +1,6 @@
 // STATUS: MATCH (/O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [UI] If the argument is not zero, sets the bits 2 in the value at +0xc8 of the object; otherwise clears the bits 2 in the value at +0xc8.
 // FUNCTION: 00b89e76
 // NAME: FUN_00b89e76
 

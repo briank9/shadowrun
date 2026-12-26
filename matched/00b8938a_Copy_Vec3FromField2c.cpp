@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies 12 bytes from +0x2c of the object to the argument and returns 0; used by Wrap_Forward00b8938a.
 struct Vec3 {
     unsigned int x, y, z;
 };

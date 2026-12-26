@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Stores the second argument at +0x04 of the list entry chosen by the value at +0x08 of the object plus the first argument (4 bytes each, list at +0x00).
+// NAME: Havok_Obj_StoreValues_00a4c990
 // FUN_00a4c990 (20 bytes, Havok): data[off + i + 1] = v; data at +0, off at +8
 struct S {
     int* data;

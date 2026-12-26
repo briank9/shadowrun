@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets up an object of the class hkConvexShape: sets the number of references at +0x06 to 1, sets the vtable 00fcb0ec (hkConvexShape), sets +0x0c to 1 and returns the object.
+// NAME: hkConvexShape_ctor_00a522a0
 extern char g_vtbl_fcb0ec[];
 struct Ctor9 {
   char* vptr;

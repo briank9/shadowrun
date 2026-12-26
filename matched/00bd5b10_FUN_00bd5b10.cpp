@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template vecsize)
+// DOES: [Animation] If the value at +0x04 of the object is zero, returns 0; otherwise returns the number of entries of 8 bytes from the value at +0x04 to the value at +0x0c.
 struct E { char b[8]; };
 struct S {
     char pad_0[0x4];

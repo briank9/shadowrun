@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkContactMgrFactory: sets the number of references at +0x06 to 1, sets the vtable 00fe6e00 (hkContactMgrFactory) and returns the object.
+// NAME: hkContactMgrFactory_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 009aaca0)
+// DOES: [Animation] Returns the value at +0x18 of the object.
+// NAME: Havok_GetValue_18_00b46e80
 struct Get {
   char pad_0[0x18];
   int field_18;

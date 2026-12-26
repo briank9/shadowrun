@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Deleting destructor: calls Holder_ReleaseTwoFields (00b73dcf) on the part at +0x04 of the object; frees the memory of the object if asked to and returns it.
 void __stdcall SafeFree_Object(void* p);
 struct Holder { void ReleaseTwoFields(); };
 struct Obj {

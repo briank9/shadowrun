@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getteradd)
+// DOES: [Physics] Returns bit 0 of the value at +0x0c of the object.
+// NAME: Havok_GetBits_00b1ebf0
 struct S {
     char pad_0[0xc];
     int f_c;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (from scratch: thiscall forwarding one field to a stdcall free function)
 // FLAGS: /O1 /Gy
+// DOES: [Memory] Frees the value at +0x04 of the object.
+// NAME: Xui_Mem_FreeMember_00b74473
 void __stdcall SafeFree_Object(void* p);
 
 struct S {

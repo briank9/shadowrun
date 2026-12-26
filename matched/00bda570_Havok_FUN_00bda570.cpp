@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Clears +0x00, +0x04, +0x08, +0x0c and +0x10 of the object and returns the object.
+// NAME: Havok_Obj_Clear_00bda570
 struct S {
     int f_0;
     int f_4;

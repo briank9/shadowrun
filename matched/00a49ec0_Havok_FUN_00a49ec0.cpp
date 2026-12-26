@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00408300)
+// DOES: [Core] Sets the vtable 00fc9c28 (hkThreadMemory) and calls 00a49e90.
+// NAME: Havok_Obj_SetValues_00a49ec0
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

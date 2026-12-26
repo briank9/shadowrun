@@ -1,4 +1,6 @@
 // STATUS: first draft (unlisted_3162)
+// DOES: [Containers] Returns the value in the list entry chosen by the argument (4 bytes each, list at +0x00 of the object).
+// NAME: Havok_List_GetEntryField_00b48bb0
 struct Index {
     int* base;
     int Havok_FUN_00b48bb0(int i);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Sets +0x00 of the object to 48000 and sets +0x04 to 00021201.
+// NAME: Wwise_Obj_SetValues_009d72c0
 struct S {
     int f_0;
     int f_4;

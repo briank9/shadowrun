@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] If the value at +0x00 of the object is not zero, closes the handle the value at +0x00 and clears +0x00.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 struct HandleHolder {
     void* handle_0;

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds the value behind the argument to the end of the Havok array (entries of 20 bytes) and doubles its room first when it is full.
 extern "C" void Buffer_GrowDoubleCopy(void* arr, int elemSize);
 
 struct Elem20 {

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Image] Calls png_read_data (00baeece) with the same arguments and calls png_calculate_crc (00baf03f) with the same arguments; used by png_read_info and 9 more functions.
 // libpng 1.0.5 (game build: PNG_NO_STDIO, no text/bKGD/..., one shared error string), next to zlib 1.1.4
 #include <setjmp.h>
 typedef unsigned char Byte;

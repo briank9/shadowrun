@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 12 of the object with the object, the first argument, the second argument and the third argument.
+// NAME: CallVirtual_12_00bcf4b0
 typedef void (__stdcall *VF18)(void* self, int a, int b, int c);
 struct Obj {
     void Caller(int a, int b, int c);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets +0x40 of the object to 1.
+// NAME: Havok_Obj_SetValues_00b34710
 struct S {
     char pad_0[0x40];
     char f_40;

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Copies 24 bytes from the argument to +0x00 and returns the object; used by sr::Biped::Biped and 6 more functions.
 struct Vec6 {
     float v[6];
     Vec6* Assign(const Vec6* p);

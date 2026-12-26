@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Calls Serialize_CopyBufferAttr (00b4d3a0) and calls Serialize_CopyBufferAttr (00b4d3a0) with 8 arguments.
+// NAME: Havok_Call_Serialize_CopyBufferAttr_00aa0a40
 extern char Unl6894_k0[];
 extern char Unl6894_k1[];
 extern char Unl6894_k2[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Copies 8 bytes from +0x08 of the object to +0x00 and clears +0x08 and +0x0c.
+// NAME: Wwise_Obj_Copy_009a7140
 // thiscall: move the upper pair to the lower pair, zero the upper pair.
 struct Pair4 {
   unsigned a, b, c, d;

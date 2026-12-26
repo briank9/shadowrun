@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Calls Wwise_Obj_CallSlot4IfSet (009a9970) on the value at +0x08 of the object minus 20 and subtracts 20 from the value at +0x08.
 struct Elem { char pad[0x14]; void Dtor(); };
 struct S {
     int f_0;

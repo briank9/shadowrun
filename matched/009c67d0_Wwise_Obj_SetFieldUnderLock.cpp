@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c67d0
 // STATUS: MATCH
+// DOES: [Audio] Takes the lock at 0195af58, stores the argument at +0x18 of the object, releases the lock at 0195af58 and returns 1; used by Wwise_Cmd_SendCode0dField and 2 more functions.
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

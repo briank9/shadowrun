@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Clears the value behind the argument and the value at +0x08 of the argument; used by CSRMainMenu::OnInit and 43 more functions.
 // Variant_ZeroTypeAndValue: __stdcall one arg (pointer); zeroes the dword at +0 and at +8.
 struct Variant {
   int field_0;

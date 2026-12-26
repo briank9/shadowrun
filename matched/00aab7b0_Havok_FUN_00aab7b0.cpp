@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] If the byte at +0x18 of the argument differs from 2, returns 0; otherwise returns the byte at +0x10 of the argument plus the argument.
 struct Item {
     char pad0[0x10];
     signed char off10;

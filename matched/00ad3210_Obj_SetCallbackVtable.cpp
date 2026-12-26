@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the argument at +0x08 of the object and sets +0x04 to the function 00ad31f0; used by Thunk_ReleaseChild and 35 more functions.
 void Callback_00ad31f0();
 
 struct Obj {

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Sets the value behind the first argument to 2 and stores the second argument at +0x04 of the first argument; used by Singleton_GetOrInitTable and 3 more functions.
 struct Variant2 {
     int type;
     int value;

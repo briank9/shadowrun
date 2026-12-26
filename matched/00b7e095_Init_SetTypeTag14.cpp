@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Prepares a menu message: clears the record of 20 bytes, puts in its size and stores the argument as the number of the message at +0x04; used by Obj_ResetAndStoreParam.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 struct Obj {

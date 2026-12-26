@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Turns the given memory into an object of the class hkPositionConstraintMotor: sets the number of references at +0x06 to 1 and the vtable 00fe93c8; does nothing for null.
+// NAME: Havok_hkPositionConstraintMotor_ConstructAt
 extern char g_ref_0;
 struct T {
     void* f_0;

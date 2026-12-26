@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Subtracts 112 from the value at +0x40 of the object.
+// NAME: Havok_Value_Advance_00b361a0
 struct S {
     char pad_0[0x40];
     int f_40;

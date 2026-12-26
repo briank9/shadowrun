@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deleting destructor for one object or an array of objects of 16 bytes: runs the destructor 00b7e115 for each and frees the memory if asked to; used by Anim_ResetTrack and 1 more function.
 void __stdcall Release(void* p);
 struct Obj;
 void __stdcall Cleanup(Obj* p);

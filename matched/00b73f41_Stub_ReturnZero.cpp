@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] If the value at +0x04 of the argument equals 11, sets +0x08 of the argument to 1 and clears +0x00 of the object at +0x10 of the argument; then returns 0.
 // __stdcall(ptr): if ptr->kind == 11 then ptr->flag = 1 and *ptr->target = 0; always returns 0.
 struct Ctx {
   char pad_0[4];

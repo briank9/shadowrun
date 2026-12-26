@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Obj_SetCallbackVtable (00ad3210) with the value at +0x08 and returns the object.
 void __stdcall Obj_SetCallbackVtable(int p);
 struct Thunk_ReleaseChild_Obj {
     char pad_0[8];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 32 bytes from the argument to +0x00 and returns the object.
 // Copy_8Dwords: member-wise copy returns this (eax = this at entry is kept for the return value)
 // FUNCTION: 00af07e0
 struct Blk {

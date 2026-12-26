@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Sets a property of a menu object: resolves the handle of the object and, when the value has the kind 5 (text), passes it to Obj_AssignWStrIfInRange (00b7676b) for the part at +0x04; otherwise returns the error "bad argument"; its address is used by XuiProps_InitTextClassTable.
 // Prop_ForwardIfTag5: XUI property setter: resolve the element handle (in place); with a type-5 value forward its
 // payload to the member at +4, otherwise E_INVALIDARG.
 typedef long HRESULT;

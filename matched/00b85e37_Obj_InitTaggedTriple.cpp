@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Empties the menu value the first argument, sets the value behind the first argument to 7 and copies 12 bytes from the second argument to +0x04 of the first argument.
 // FUNCTION: 00b85e37
 struct Vec3Words {
     unsigned int v[3];

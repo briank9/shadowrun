@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Core] Clears +0x04, +0x08 and +0x0c of the object and returns the object.
+// NAME: Obj_Clear_00bc7190
 struct S {
     char pad_0[0x4];
     int f_4;

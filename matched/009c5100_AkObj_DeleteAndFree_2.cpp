@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] If the object is not zero, calls virtual function 00 of the object with 1; then gives the object back to its sound memory pool; virtual function 01 in the vtable 00f64cd4.
 extern long g_poolId;
 int __cdecl AkFree(long pool, void* p);
 struct S {

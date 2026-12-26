@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Stores the argument at +0xac of the object.
+// NAME: Havok_SetValue_ac
 struct S {
     char pad_0[0xac];
     float f_ac;

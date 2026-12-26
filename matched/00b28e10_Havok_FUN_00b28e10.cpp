@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F11)
+// DOES: [Physics] Copies 28 bytes from the argument to +0x00 and returns the object.
+// NAME: Havok_Obj_Init_00b28e10
 // user operator= copying 7 field(s) member by member (float/double through x87 fld/fstp), returns *this.
 struct S {
     float f_0;

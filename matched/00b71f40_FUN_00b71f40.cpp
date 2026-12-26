@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets 24 bytes from the Havok memory of the thread, sets +0x04 of the new memory to 24, calls 00b71e80 on the new memory and returns its result.
+// NAME: Mem_Get_00b71f40
 extern "C" __declspec(dllimport) void* __stdcall ImpGetObj_b71f40(void* p);
 extern void* g_obj_195b754;
 struct Sub_b71f40 {

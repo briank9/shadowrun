@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Looks up the menu object of the class XuiElement behind the handle (first argument) and passes the second argument to Class_SetOwnedObject38 (00b897f7); returns the menu error 80300016 when there is none; used by Xui_CreateTransition and 1 more function.
 extern unsigned g_19871c4;                             // DAT_019871c4
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned table);
 

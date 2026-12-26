@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_5184 batch: first nonzero index search over int array, size at +0x8)
+// DOES: [Containers] Finds the first used place in a hash table: returns the first index whose key is not empty (0), or one behind the last.
+// NAME: HkMap_First_00b52a90
 struct Arr {
     int* m_data;                             // +0x0
     int pad_4;

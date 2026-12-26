@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Clears +0x00 of the object, sets +0x01 to 1, clears +0x08 and +0x10, sets +0x14 to 1, clears +0x0c and +0x04 and returns the object.
+// NAME: Havok_Obj_Init_00a5a870
 // thiscall init: two bytes (0, 1) then int fields zeroed (one = 1 at +0x14); returns this.
 struct Init_00a5a870 {
   unsigned char b0;     // +0

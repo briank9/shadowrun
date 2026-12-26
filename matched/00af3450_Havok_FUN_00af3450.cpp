@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Slots_ReleaseAllEntries (00b0d1b0), stores the byte at +0x02 of the value in esi at +0x02 of the argument and clears +0x00 of the value in esi.
+// NAME: Havok_Call_Slots_ReleaseAllEntries_00af3450
 // register-arg static: cl gives a same-file static noinline helper the esi/ecx/eax + stack convention
 struct Slots {
     unsigned char f0, f1, n, f3;

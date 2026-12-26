@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an empty Havok array with room for 8 entries in the object itself, at +0x0c.
+// NAME: HkInplaceArray_ctor8_00adeac0
 struct InplaceArr_00adeac0 {
   void* data;
   int size;

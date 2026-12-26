@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Clears +0x00 of the object, sets +0x02 to 3 and clears +0x04, +0x08, +0x0c, +0x10, +0x14, +0x18 and +0x1c.
+// NAME: Havok_Obj_ClearValues_00ade0c0
 struct Hdr0c0 {
     unsigned short a;
     unsigned short b;

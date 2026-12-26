@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies 16 bytes from the first argument to the second argument and calls Class_InitDefaultsByte50 (00ba27b3) with the first argument.
+// NAME: Xui_Obj_Copy_00ba27d1
 struct Rec { int a; unsigned char b0, b1, b2, b3; int c; int d; };
 void __stdcall Callee(const Rec* p);
 // FUNCTION: 00ba27d1

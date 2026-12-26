@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies 13 bytes from the argument to +0x00 and returns the object.
+// NAME: Obj_Init_00bc2420
 // FUNCTION: 00bc2420 ??4Rec@@QAEAAU0@ABU0@@Z
 struct Rec {
     float a;

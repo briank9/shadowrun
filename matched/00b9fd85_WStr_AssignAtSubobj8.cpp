@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Puts a copy of the text the argument into the address of +0x08 in the object; used by Xui_LoadOrCreateObject and 2 more functions.
 // FUNCTION: 00b9fd85
 void __stdcall Obj_AssignWStrTo(void* dst, void* src);
 

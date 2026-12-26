@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Calls MessageBox_Show (00b8dee4) with 10 arguments.
 void __stdcall MessageBox_Show(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 
 // FUNCTION: 00b8e0b0

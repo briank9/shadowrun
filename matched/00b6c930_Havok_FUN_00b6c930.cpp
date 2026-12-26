@@ -1,4 +1,6 @@
 // STATUS: MATCH (from scratch: field-by-field copy from a 0x1c-byte source into *this, returns this)
+// DOES: [Physics] Copies 24 bytes from +0x04 of the argument to +0x04 and returns the object.
+// NAME: Havok_Obj_Init_00b6c930
 // FUNCTION: 00b6c930
 struct Rec {
     char pad_0[4];

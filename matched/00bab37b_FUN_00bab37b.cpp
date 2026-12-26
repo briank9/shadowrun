@@ -1,5 +1,7 @@
 // STATUS: MATCH (flags /O1 /Gy)
 // FLAGS: /O1 /Gy
+// DOES: [Image] Calls virtual function 03 of the object at +0x0c of the object.
+// NAME: CallVirtual_03_00bab37b
 // COM-style: __stdcall virtual with the object pushed as the argument.
 struct Iface {
     virtual void __stdcall s0();

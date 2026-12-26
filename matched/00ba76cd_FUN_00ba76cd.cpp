@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: F01)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Counts up the value at +0x0c of the object in a thread-safe way and returns the new count.
+// NAME: Xui_Value_Advance_00ba76cd
 // one-line member wrapper: InterlockedIncrement(&member at +0xc).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct X {

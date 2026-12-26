@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter2)
+// DOES: [Physics] Returns the value at +0x04 of the object at +0x00 of the object.
+// NAME: Havok_Get_Computed_00a612a0
 struct T;
 struct S {
     T* f_0;

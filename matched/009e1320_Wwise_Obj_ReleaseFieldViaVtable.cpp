@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009e1320
 // STATUS: MATCH
+// DOES: [Audio] If the value at +0x18 of the object is not zero, calls virtual function 01 of the argument with the value at +0x18 and clears +0x18.
 
 struct IAlloc {
     virtual void V0();

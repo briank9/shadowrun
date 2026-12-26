@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Returns whether the value at +0x04 of the object equals 1.
+// NAME: Wwise_Check_Field_009bf2f0
 struct S {
     int f_0;
     int f_4;

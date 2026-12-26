@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Copies 16 bytes from the second argument to the list entry chosen by the first argument (16 bytes each, list at +0x00 of the object); used by Vector_PushBack16.
 struct Entry16 { int a, b, c, d; };
 struct Table {
     Entry16* base;

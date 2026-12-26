@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: J32)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Copies 16 bytes from the first argument to +0x00 of the object, copies 16 bytes from the second argument to +0x10 and stores the third argument at +0x1c.
+// NAME: Havok_Obj_Copy_00b6c180
 // two hkVector4 rows copied, then b.w overwritten by a float arg; _ReadWriteBarrier keeps the dead b[3] store
 // (a dead x87 store survives only with the barrier, see INSTRUCTIONS round 4).
 extern "C" void _ReadWriteBarrier();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the value in the list entry chosen by the argument (64 bytes each, list at +0x16c0 of the object).
 // FUNCTION: 00af6450
 struct Rec {
   int dummy;

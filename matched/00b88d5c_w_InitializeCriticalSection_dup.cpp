@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Calls Struct_ZeroThreeDwords (00b973e2) with the object and returns the object.
+// NAME: Xui_Call_Struct_ZeroThreeDwords
 void __stdcall CSDup_InitCS(void* cs);
 
 struct CSDup {

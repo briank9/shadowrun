@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter2)
+// DOES: [Animation] Returns the value at +0x14 of the object at +0x18 of the object.
+// NAME: Havok_Get_Computed_00b46e90
 struct T;
 struct S {
     char pad_0[0x18];

@@ -1,4 +1,5 @@
 // STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
+// DOES: [Physics] Calls hkpSimulation::processAgentsOfEntities (00ac5330) with 5 arguments.
 // FUNCTION: 00b1bc90
 extern "C" const char g_hk_b1b360[];
 struct hkW {

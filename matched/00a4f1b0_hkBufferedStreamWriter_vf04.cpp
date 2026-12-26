@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls Havok::hk_00a4f0b0; if the value at +0x08 of the object is not zero, calls virtual function 04 of the object at +0x08; virtual function 04 of hkBufferedStreamWriter.
+// NAME: hkBufferedStreamWriter_Call_hk_00a4f0b0
 // FUNCTION: 00a4f1b0
 struct Inner {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

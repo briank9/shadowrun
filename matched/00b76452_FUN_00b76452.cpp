@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Memory] Frees the value at +0x04 of the object.
+// NAME: Xui_Mem_FreeMember_00b76452
 // Thiscall: pushes the dword at +4 and calls a thiscall member of the same object (ecx passed on).
 // FUNCTION: 00b76452
 struct S {

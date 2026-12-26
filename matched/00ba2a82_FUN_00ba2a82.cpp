@@ -1,5 +1,6 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] If the argument is zero, returns the error "bad argument"; otherwise writes the value at +0xcc of the object to the place given by the argument and returns 0.
 struct Src {
     char pad_0[0xcc];
     int v;

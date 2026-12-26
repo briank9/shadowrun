@@ -1,6 +1,7 @@
 // FUNCTION: 0x009cd420
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Deleting destructor of the class with the vtable 00f65220: calls 009d3970 and sets the vtable 00f62e0c; frees the memory of the object if asked to and returns it.
 
 struct Base {
     virtual ~Base() {}

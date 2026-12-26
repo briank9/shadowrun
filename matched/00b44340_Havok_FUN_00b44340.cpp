@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Clears +0x0c and returns the object.
+// NAME: Havok_Obj_Clear_00b44340
 struct S {
     char pad_0[0xc];
     int f_c;

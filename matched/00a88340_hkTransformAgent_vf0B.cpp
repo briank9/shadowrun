@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 0B of the object at +0x0c of the object and returns its result; virtual function 0B of hkTransformAgent and 2 more classes.
+// NAME: CallVirtual_0B_00a88340
 struct hkTransformAgent_Inner {
     virtual void pad0();
     virtual void pad1();

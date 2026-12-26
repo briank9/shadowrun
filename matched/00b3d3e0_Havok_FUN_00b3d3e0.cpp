@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b65a40)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Stores the argument at +0x0c of the object.
+// NAME: Havok_SetValue_0c_00b3d3e0
 // FUNCTION: 00b3d3e0
 struct Obj {
     char pad_0[0xc];

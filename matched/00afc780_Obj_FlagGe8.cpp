@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes whether the byte at +0x21 of the object is at least 8 to the place given by the argument and returns the argument.
 struct BoolRes { bool v; };
 // FUNCTION: 00afc780
 struct Obj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Deleting destructor of hkShapeContainer: nothing to clean up, sets the vtable 00fcd014; frees the memory of the object if asked to and returns it.
+// NAME: hkShapeContainer_DeletingDestructor
 // FUNCTION: 00a55a40
 void Wrap_FreeWithAllocator(void* p);
 

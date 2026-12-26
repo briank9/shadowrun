@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] If the value at +0x00 of the object is not zero, gives the value at +0x00 back to its sound memory pool and clears +0x00; then clears +0x04 and +0x08 and returns 1.
 namespace AK { namespace MemoryMgr { void Free(int pool, void* p); } }
 extern int g_pool;
 struct Buf {

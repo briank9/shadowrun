@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] If the argument is not zero, sets +0x06 of the argument to 1 and sets the vtable 00fcd2b8 of the argument.
 extern char g_ref_0;
 struct T {
     void* f_0;

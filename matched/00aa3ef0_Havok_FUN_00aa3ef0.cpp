@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets +0x00 of the object to 0.01, sets +0x04 to 20 and returns the object.
+// NAME: Havok_Obj_Init_00aa3ef0
 extern const float g_hvk_f0b03c;
 struct HvkFloatInt {
     float m0;

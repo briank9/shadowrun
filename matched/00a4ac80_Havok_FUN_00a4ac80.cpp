@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Stores the value behind the argument at +0x04 of the argument.
+// NAME: Havok_Obj_StoreValues_00a4ac80
 struct Pair {
     int a_0;
     int b_4;

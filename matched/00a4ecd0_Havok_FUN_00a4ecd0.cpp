@@ -1,4 +1,6 @@
 // STATUS: MATCH (count++ then address of the next field)
+// DOES: [Core] Counts up the value at +0x08 of the object and returns the address of +0x0c in the object.
+// NAME: Havok_Value_Advance_00a4ecd0
 struct S {
     int pad_0[2];
     int n;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template stores)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [UI] Clears +0x00 and +0x04 of the object and returns the object.
+// NAME: Xui_Obj_Clear_00b8037b
 struct S {
     int f_0;
     int f_4;

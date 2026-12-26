@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [UI] Returns the byte at +0x05 of the object.
+// NAME: Xui_GetByte_05
 struct S {
     char pad_0[0x5];
     char f_5;

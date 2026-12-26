@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Sets a property of a menu object: resolves the handle of the object and, when the value has the kind 3 (unsigned number), passes it to Obj_ValidateFlagTransition (00b73e1d) for the part at +0x04; otherwise returns the error "bad argument"; its address is used by Ui_InitTextProperties.
 // Prop_ForwardIfTag5: XUI property setter: resolve the element handle (in place); with a type-3 value forward its
 // payload to the member at +4, otherwise E_INVALIDARG.
 typedef long HRESULT;

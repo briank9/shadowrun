@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Asks the menu object of the class XuiElement behind the handle for the handle of the object at +0x1c and writes it to the second argument, zero when there is none; returns the menu error 80300016 for a wrong handle; used by Iter_FindMatchingEntry.
 // Obj_QueryStringProperty: clear *out; look the object up under the global class; missing -> 0x80300016;
 // otherwise *out = the duplicated string of its property (+0x1c) or null; S_OK.
 extern void* g_class;                                  // DAT_019871c4

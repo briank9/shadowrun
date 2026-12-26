@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of a Havok array at +0x34 of the object (entries of 4 bytes), unless the array does not own it; used by Tls_CallSequenceFreeArray.
 struct HeapSys {
     void Free(void* p, unsigned size, int tag);
 };

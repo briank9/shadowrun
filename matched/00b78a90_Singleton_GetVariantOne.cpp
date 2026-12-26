@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Returns the standard value of a menu property at 019878b4 (kind 1, yes or no with the value 0); builds it at the first call and registers its clean-up 00f01408.
 // Singleton_GetVariantFive: function-local static (default variant from a by-value maker, destroyed atexit),
 // set to type 1 with a zero payload on every call.
 struct Variant {

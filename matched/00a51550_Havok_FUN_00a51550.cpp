@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Stores whether the address -0x30 before the object is at most 9 at +0x00 of the value in eax.
+// NAME: Havok_Obj_StoreValues_00a51550
 // File-local helper: hkBool returned through a hidden pointer in eax, the int in ecx
 // (register convention chosen by cl for a static noinline function). No callers found in the exe.
 struct hkBool {

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Memory] Frees the value at +0x00 of the object and clears +0x00, +0x04 and +0x08; used by Xui_ShutdownAndUnregisterAll.
 void __stdcall SafeFree_Object(void*);
 
 struct Obj3 {

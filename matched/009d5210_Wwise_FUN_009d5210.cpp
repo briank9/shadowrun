@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // ADDRESS: 0x009d5210
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Audio] Sets the vtable 00f65550, sets the vtable 00f6554c at +0x04 of the object, clears +0x08 and sets the vtable 00f62e0c at +0x04.
+// NAME: Wwise_Obj_SetValues_009d5210
 
 extern int g_vt0;
 extern int g_vt1;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] If the byte at +0x00 of the value in eax equals 4, returns the value in eax plus 48; otherwise returns the value in eax plus 32.
 struct S {
     unsigned char t;
 };

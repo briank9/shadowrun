@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [UI] Returns the value at +0x80 of the object.
+// NAME: Xui_GetValue_80
 struct S {
     char pad_0[0x80];
     int f_80;

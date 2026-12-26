@@ -1,4 +1,6 @@
 // STATUS: MATCH (forwarding virtual call with stack arg -> jmp edx)
+// DOES: [Physics] Calls virtual function 0A of the object at +0x00 of the object at +0x44 of the object; virtual function 0A of hkConvexListShape.
+// NAME: hkConvexListShape_CallVirtual_0A
 // FUNCTION: 00a6a980
 struct hkChild_00a6a980 {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds the value behind the argument to the end of the Havok array (entries of 8 bytes) and doubles its room first when it is full.
 // Vec8_PushBack: hkArray<T>::pushBack (sizeof(T) == 4): grow through hkArrayUtil::_reserveMore when full (8-byte T).
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 struct Ty { int a, b; };

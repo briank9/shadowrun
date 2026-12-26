@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Tls_AllocArray12 (00bdb340) on the part at +0x08 of the object and sets the vtable 00f2011c (hkBaseObject).
 // FUNCTION: 00b488b0
 extern void* hkBaseObject_vftable;
 struct Member {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets 32 bytes from the Havok memory of the thread, sets +0x04 of the new memory to 32, calls hkVersionRegistry_ctor (00b4ee30) on the new memory and returns its result.
+// NAME: Havok_Mem_Get_00b4f430
 extern void* g_mgr;
 extern "C" __declspec(dllimport) void* __stdcall Imp_GetMgr(void*);
 struct Mgr {

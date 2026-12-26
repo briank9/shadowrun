@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Image] Calls virtual function 2B of the object at +0x0c of the first argument with 6 arguments; virtual function 0B in the vtable 00ff3660.
 typedef void (__stdcall *VtblFn)(void* self, int, int, int, int, float, int);
 
 struct Proxy {

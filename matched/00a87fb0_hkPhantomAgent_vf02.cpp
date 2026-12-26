@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 01 of the fourth argument with the first argument and the second argument; virtual function 02 of hkPhantomAgent.
+// NAME: hkPhantomAgent_CallVirtual_01
 struct Target_00a87fb0 {
     virtual void pad0();
     virtual void vf01(int a, int b);

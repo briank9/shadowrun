@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores the first argument at +0x00 of the object, calls Xui_SetOwnedString (00b99c19) with the second argument and returns the object; used by Parse_SiuxHeaderRecords.
 // Obj_StoreValueThenCall: stores the first argument in the object, passes the second to Xui_SetOwnedString, returns this
 struct Obj {
     int value;

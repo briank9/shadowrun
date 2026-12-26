@@ -1,5 +1,6 @@
 // STATUS: MATCH (returns this)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Clears +0x00, +0x04, +0x08, +0x0c, +0x10, +0x14, +0x18 and +0x1c of the object and returns the object; used by Obj_InitOnce and 1 more function.
 struct Obj_ZeroInitRecord_R {
   int f0, f4, f8, fc, f10;
   unsigned short f14;

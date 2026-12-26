@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00428ce0)
+// DOES: [UI] Calls Obj_ZeroInit3 (00b9f992) with the object and returns the object.
+// NAME: Xui_Call_Obj_ZeroInit3
 void __stdcall CSDup_InitCS(void* cs);
 
 struct CSDup {

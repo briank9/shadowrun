@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkHingeConstraintData: sets the number of references at +0x06 to 1, sets the vtable 00fe95a4 (hkHingeConstraintData) and returns the object.
+// NAME: hkHingeConstraintData_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

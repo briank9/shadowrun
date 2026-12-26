@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template argfield)
+// DOES: [Debug] Returns the value behind the argument.
+// NAME: Havok_Get_Computed_00a4ae40
 struct T {
     int f_0;
 };

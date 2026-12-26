@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template fieldaddr)
+// DOES: [Physics] Returns the address of +0x12c in the object.
+// NAME: Havok_GetAddress_12c
 struct S {
     char pad_0[0x12c];
     int f_12c;

@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Calls virtual function 08 of the first argument with the second argument, the third argument and the fourth argument and returns its result.
+// NAME: Xui_CallVirtual_08
 typedef int (__stdcall *VF_b87d82)(void* self, int a, int b, int c);
 
 // FUNCTION: 00b87d82

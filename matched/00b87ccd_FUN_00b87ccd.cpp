@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Calls virtual function 05 of the first argument with the second argument and returns its result.
+// NAME: Xui_CallVirtual_05_00b87ccd
 struct Iface {
     virtual void __stdcall s0() = 0;
     virtual void __stdcall s1() = 0;

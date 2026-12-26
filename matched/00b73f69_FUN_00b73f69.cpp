@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template floatcopy)
+// DOES: [UI] Copies 12 bytes from the argument to +0x00 and returns the object.
+// NAME: Xui_Obj_Init_00b73f69
 struct S {
     float f_0;
     float f_4;

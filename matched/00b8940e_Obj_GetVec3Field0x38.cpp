@@ -1,5 +1,6 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Copies 12 bytes from +0x38 of the object to the argument and returns 0; used by Obj_GetVec3Field0x38OrError.
 struct Vec3 {
     unsigned int x, y, z;
 };

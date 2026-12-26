@@ -1,5 +1,6 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Copies 12 bytes from +0x54 of the object to the argument and returns 0; used by Xui_CopyVec3At54Checked.
 struct Vec3 {
     unsigned int x, y, z;
 };

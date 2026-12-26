@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 07 of the object at +0x08 of the object and returns its result minus the value at +0x0c; virtual function 07 of hkSubStreamWriter.
+// NAME: hkSubStreamWriter_CallVirtual_07
 struct StreamWriter {
     virtual void pad0();
     virtual void pad1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G19)
+// DOES: [Physics] Calls the system or library function _CIpow and returns the second argument.
+// NAME: Havok_w__CIpow
 // <math.h> inline float wrapper of a two-argument x87 intrinsic (_CIatan2/_CIpow/_CIfmod, all the same shape).
 #include <math.h>
 

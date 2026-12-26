@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] If the byte at +0x84 of the object is not zero, calls 00a94e40 with the argument; virtual function 0C of hkConvexListAgent and 2 more classes.
 struct hkPredGskfAgent {
     void vf0C(void* a);
 };

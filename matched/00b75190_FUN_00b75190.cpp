@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template argfield)
+// DOES: [UI] Returns the value behind the argument.
+// NAME: Xui_Get_Computed_00b75190
 struct T {
     int f_0;
 };

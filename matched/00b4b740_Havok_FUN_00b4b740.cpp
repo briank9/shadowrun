@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C07)
+// DOES: [Containers] Makes sure that a Havok array has room for the given number of entries of 12 bytes: at least doubles the room when it is too small.
+// NAME: HkArray_Reserve12_00b4b740
 // hkArray<T>::reserve(n) for a 0xc-byte T: grow to max(n, 2 * capacity) through hkArrayUtil::_reserve.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };
 struct Elem { int v[3]; };               // sizeof 0xc

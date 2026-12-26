@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Calls Obj_ResetLayoutFields (00ba73c9) and returns the object.
 struct SoundEngine {
     void RenderAudio();
     SoundEngine* Wrap();

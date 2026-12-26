@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Sets the vtable 00fc97bc (hkSkeletonMapper), calls hkaSkeletonMapperData_dtor_00a3f2d0 on the part at +0x08 of the object and sets the vtable 00f2011c (hkBaseObject).
+// NAME: Obj_SetValues_00a3d750
 struct Member_a3d750 {
     void cleanup();
 };

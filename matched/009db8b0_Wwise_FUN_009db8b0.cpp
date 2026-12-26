@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies 16 bytes from +0xa8 of the object to the argument and stores the byte at +0x8c at +0x10 of the argument; virtual function 02 in the vtable 00f6595c and 1 more class.
+// NAME: Wwise_Obj_Copy_009db8b0
 struct Out {
     int a, b, c, d;
     unsigned char e;

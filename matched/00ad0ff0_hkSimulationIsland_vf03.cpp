@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls 00accf00 with the value at +0x08 of the object at +0x14 of the argument and the argument; virtual function 03 of hkSimulationIsland.
+// NAME: hkSimulationIsland_Call_00accf00
 struct IslandInner {
     int pad[2];
     int f08;

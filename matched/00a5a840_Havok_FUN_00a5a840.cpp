@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the low byte of the argument at +0x00 of the object, sets +0x01 to 1, clears +0x08 and +0x10, sets +0x14 to 1, clears +0x0c and +0x04 and returns the object.
+// NAME: Havok_Obj_Init_00a5a840
 struct Ctor5a840 {
   unsigned char a;
   unsigned char b;

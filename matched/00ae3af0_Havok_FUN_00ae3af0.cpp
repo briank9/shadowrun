@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] Turns the given memory into an object of the class hkMoppCode: sets the number of references at +0x06 to 1 and the vtable 00fea2d4; does nothing for null.
+// NAME: Havok_hkMoppCode_ConstructAt
 extern char g_ref_0;
 struct T {
     void* f_0;

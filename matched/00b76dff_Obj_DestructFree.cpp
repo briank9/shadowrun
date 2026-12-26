@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deleting destructor for one object or an array of objects of 12 bytes: runs the destructor 00b74d40 for each and frees the memory if asked to; used by Dtor_ReleaseMembersTeardown and 2 more functions.
 // Obj_DestructFree: vector deleting destructor (12-byte elements, count cookie at -4): eh vector destructor
 // iterator + operator delete[]; scalar path: dtor + operator delete. Both deletes go through the stdcall release.
 void __stdcall Release(void* p);

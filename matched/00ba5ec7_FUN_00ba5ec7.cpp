@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] If the argument is zero, returns the error "bad argument"; otherwise calls Init_ConfigureLayer (00ba51ad) on the argument and returns 0.
+// NAME: Xui_CallIf_Init_ConfigureLayer
 struct Run_ba5ec7 { void Go(); };
 
 // FUNCTION: 00ba5ec7

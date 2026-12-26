@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009f53b0
 // STATUS: MATCH
+// DOES: [Audio] Calls virtual function 05 of the object, calls virtual function 06 of the object and returns the byte at the address of the object plus the argument plus 92.
 
 struct Obj {
     virtual void V0();

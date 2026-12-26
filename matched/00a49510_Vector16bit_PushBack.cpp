@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds the 16-bit value behind the argument to the end of the Havok array (entries of 2 bytes) and doubles its room first when it is full.
 // FUNCTION: 00a49510
 void Buffer_GrowDoubleCopy(void* self, int n);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Gsk_CalcContactFromFeatures (00b064b0) with 7 arguments.
+// NAME: Havok_Call_Gsk_CalcContactFromFeatures
 void DestroyPool7(int, int, int, int, int, int, int);
 
 // FUNCTION: 00b15400

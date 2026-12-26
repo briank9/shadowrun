@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0060dfd0)
+// DOES: [UI] Returns the value at +0x10 of the object.
+// NAME: Xui_GetValue_10_00b8cb55
 struct Unk_Obj_0x20 {
     unsigned int FUN_00407ad0();
 };

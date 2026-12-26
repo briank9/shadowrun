@@ -1,5 +1,6 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// DOES: [Image] Sets +0x1f8 of the object to 1 and returns the old value at +0x1f8; used by Gfx_ForwardWithDeviceRetry.
 // FUNCTION: 0x00bab2f2
 struct Flag {
     int pad_0[126];

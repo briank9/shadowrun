@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkConstraintChainData: sets the number of references at +0x06 to 1, sets the vtable 00fe9020 (hkConstraintChainData) and returns the object.
+// NAME: hkConstraintChainData_ctor_00ab14b0
 extern char g_ref_0_0;
 struct S {
     void* f_0;

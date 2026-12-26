@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Calls hkCriticalSection::Enter (0060a190) and returns the value at +0x40 of the object.
 // FUNCTION: 0x00bd9a80
 void CriticalSection_LockWithTrace();
 

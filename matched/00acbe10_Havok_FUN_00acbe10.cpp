@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of +0x30 of the list entry chosen by the byte at the address the value at +0x0c of the object plus the argument (32 bytes each, list at +0x28).
+// NAME: Havok_List_GetEntryField_00acbe10
 struct IdxTable {
     char pad_0[0xc];
     unsigned char* f_c;

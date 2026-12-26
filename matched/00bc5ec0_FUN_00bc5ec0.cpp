@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Clears +0x04, +0x08, +0x0c, +0x10 and +0x14 of the object.
+// NAME: Obj_Clear_00bc5ec0
 struct S {
     int f_0;
     int f_4, f_8, f_c, f_10, f_14;

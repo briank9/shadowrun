@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Calls the system or library function TlsAlloc, stores the result of TlsAlloc at +0x00 and returns the object.
 // FUNCTION: 00a4ade0
 extern "C" __declspec(dllimport) unsigned long __stdcall TlsAlloc();
 

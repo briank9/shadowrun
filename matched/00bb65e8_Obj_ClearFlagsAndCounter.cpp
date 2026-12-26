@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Clears +0x04, +0x14 of the object and +0x15 of the argument; used by Table_LoadAndApplyEntry and 1 more function.
 struct Obj_ClearFlagsAndCounter_Obj {
     char pad_0[4];
     int field_4;

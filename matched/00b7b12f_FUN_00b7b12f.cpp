@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: F05)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Creates the C++ object of a menu object: gets 208 bytes, runs Ctor_InitFieldsAndDefaults (00b772f0), stores the handle (first argument) at +0x00 and hands the address back through the second argument; returns the error "out of memory" when that fails; its address is used by XuiControls_RegisterClasses.
+// NAME: XuiObject_Create208
 // XUI class factory (/O1): new T (0xd0 bytes, class stdcall operator new 0x427700, nothrow ctor);
 // E_OUTOFMEMORY on failure, else store the object handle and hand the instance out.
 struct T {

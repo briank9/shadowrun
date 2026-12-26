@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Calls Wwise_Pool_FreeListReset (009b5000) on the part at +0x78 of the object and returns 1.
+// NAME: Wwise_Call_Wwise_Pool_FreeListReset
 struct Sub {
     void Call();
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Copies 24 bytes from the argument to +0x00 and returns the object; used by sr::VTV::UpdatePhysics.
+// NAME: Obj_Init_00bc4a10
 struct Vec6 {
     float v[6];
     Vec6* Assign(const Vec6* p);

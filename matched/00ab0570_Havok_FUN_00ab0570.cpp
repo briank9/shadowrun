@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkReferencedObject: sets the vtable 00f30ae4 (hkReferencedObject), sets the number of references at +0x06 to 1 and returns the object.
+// NAME: hkReferencedObject_ctor_00ab0570
 extern char g_ref_0_0;
 struct S {
     void* f_0;

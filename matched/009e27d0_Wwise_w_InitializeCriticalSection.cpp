@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f65c28, prepares the lock at +0x04 of the object, sets the vtable 00f65fa4 (the reverb settings) and returns the object.
 // Wwise::w_InitializeCriticalSection: lock constructor: base ctor initialises the critical section, then the
 // derived vptr; returns this.
 struct CRITICAL_SECTION_ { int v[6]; };

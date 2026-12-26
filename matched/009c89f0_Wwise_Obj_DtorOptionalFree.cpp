@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Deleting destructor of the class with the vtable 00f65138: calls 009cf4f0 and sets the vtable 00f62e0c; frees the memory of the object if asked to and returns it.
 // Wwise::Obj_DtorOptionalFree: scalar deleting destructor of the 0x78-byte object: member at +0x10 destroyed, base
 // vptr store, sized class operator delete (cdecl free(p, size)).
 void AkFree(void* p, unsigned int size);

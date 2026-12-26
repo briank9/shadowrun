@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives the object (value at +0x04 plus 13 bytes) back to the Havok memory of the thread; used by Type_AssignName and 8 more functions.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_tlsIndex_195b754;
 struct PoolMgr {

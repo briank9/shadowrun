@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G35)
+// DOES: [Physics] Calls Heap_FreeWithPoison (00a49f00) with the argument.
+// NAME: Havok_Call_Heap_FreeWithPoison_00b50ed0
 // cdecl `hkThreadMemory::getInstance().M(p)` (TLS instance held in a reference local, thiscall M out of line).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

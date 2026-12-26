@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // x87 setter: 12 floats, zeros in order 3,2,1,0,4,5,6 then ones 7..11 (chained stores)
 // FLAGS: /O2 /Gy
+// DOES: [Core] Clears +0x0c, +0x08, +0x04, +0x00, +0x10, +0x14 and +0x18 of the object and sets +0x1c, +0x20, +0x24, +0x28 and +0x2c to 1.
+// NAME: Havok_Obj_ClearValues_00a476b0
 struct M {
     float f[12];
     void Set();

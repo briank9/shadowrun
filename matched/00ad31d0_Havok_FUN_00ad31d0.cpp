@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds 80 to the value at +0x04 of the argument and returns 0.
+// NAME: Havok_Value_Advance_00ad31d0
 struct S {
     int a_0;
     int f_4;

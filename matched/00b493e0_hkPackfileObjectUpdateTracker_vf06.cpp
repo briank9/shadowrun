@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls HashSet_Insert (00a4cc80) on the part at +0x28 of the object with the same arguments; virtual function 06 of hkPackfileObjectUpdateTracker.
+// NAME: hkPackfileObjectUpdateTracker_Call_HashSet_Insert
 // Member tail call (not a thunk): objectPointedBy forwards to the pointer multimap at +0x28
 // (`add ecx,0x28; jmp` 00a4cc80, ret 8).
 struct hkPointerMultiMap {

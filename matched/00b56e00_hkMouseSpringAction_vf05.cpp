@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls 00c215a0 with the argument and clears +0x18 of the object; virtual function 05 of hkMouseSpringAction.
+// NAME: hkMouseSpringAction_Call_00c215a0
 // sr::State_Hologram::vf35: calls this->Step(arg) (thiscall, ret 4), then sets the dword at +0x18 to 1.
 namespace sr {
 struct State_Hologram {

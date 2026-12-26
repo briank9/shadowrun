@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [Image] Calls virtual function 17 of the object at +0x0c of the first argument with 8 arguments; virtual function 07 in the vtable 00ff3660.
 struct Iface9 {
     void** vt;
 };

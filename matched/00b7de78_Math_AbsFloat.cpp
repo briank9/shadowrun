@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Returns the absolute value of the argument.
 #include <math.h>
 #pragma intrinsic(fabs)
 // FUNCTION: 00b7de78

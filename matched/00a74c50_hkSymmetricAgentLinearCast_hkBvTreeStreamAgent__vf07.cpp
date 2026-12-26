@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls 00a721a0 with the second argument, the first argument, the third argument and the fourth argument; virtual function 07 in the vtable 00fcded4 and 1 more class.
+// NAME: Call_00a721a0
 // hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf07: forward to the base member with the bodies swapped.
 struct hkCdBody; struct hkCollisionInput; struct hkCdPointCollector;
 struct Base {

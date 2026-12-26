@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004025b0)
+// DOES: [Core] Calls the system or library function TlsFree with the value at +0x00 of the object.
+// NAME: Havok_w_TlsFree_00a49ff0
 // Havok_FUN_00a49ff0: TlsFree(*(LPCRITICAL_SECTION*)this) (__thiscall, no args).
 __declspec(dllimport) void __stdcall TlsFree(void* lpCriticalSection);
 

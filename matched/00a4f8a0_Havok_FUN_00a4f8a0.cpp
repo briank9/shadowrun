@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 01 of the Havok memory of the thread with the value at +0x00 of the object.
+// NAME: Havok_CallVirtual_01_00a4f8a0
 // Havok: thiscall reads this->v, pool = TlsGetValue; cast fn-pointer call of slot 1 (loads slot into eax).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex_4f8a0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores the byte at +0x04 of the argument at +0x04 of the object, stores the 16-bit value at +0x06 of the argument at +0x06 and returns the object.
+// NAME: Wwise_Obj_Init_009ac330
 struct Hdr {
     char pad_0[4];
     unsigned char b4;

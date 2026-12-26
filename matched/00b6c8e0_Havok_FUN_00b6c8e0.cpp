@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkVehicleInstance: sets the number of references at +0x06 to 1, sets the vtable 00fedf2c (hkVehicleInstance) and returns the object.
+// NAME: hkVehicleInstance_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

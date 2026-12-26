@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Deleting destructor of hkConstraintListener: nothing to clean up, sets the vtable 00fecd80; frees the memory of the object if asked to and returns it.
+// NAME: hkConstraintListener_DeletingDestructor
 // FUNCTION: 00b584b0
 void Wrap_FreeWithAllocator(void* p);
 

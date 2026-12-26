@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009aaae0
 // STATUS: MATCH
+// DOES: [Audio] Clears the bits ffff in the value at +0x10 of the object, clears +0x00, +0x04, +0x08 and +0x0c and returns the object.
+// NAME: Wwise_Obj_Init_009aaae0
 
 struct Obj {
     int a, b, c, d;

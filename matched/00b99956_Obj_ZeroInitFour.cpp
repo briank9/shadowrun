@@ -1,5 +1,6 @@
 // STATUS: MATCH (returns this)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Clears +0x04, +0x00, +0x08 and +0x0c of the object and returns the object; used by Ui_ResolveOrCreateEntry and 1 more function.
 struct Obj {
   int f0;
   int f4;

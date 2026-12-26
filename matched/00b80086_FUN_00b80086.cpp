@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Calls Obj_SetRefAndSlot (00b7e197) with 5 arguments and returns its result.
+// NAME: Xui_Call_Obj_SetRefAndSlot
 struct Obj_b80086 {
     int F(int a1, int a2, int a3, int a4);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 14 bytes from +0x04 of the argument to +0x04 and returns the object.
+// NAME: Havok_Obj_Init_00b6d620
 struct Rec_b6d620 {
   char pad_0[4];
   unsigned short w4;

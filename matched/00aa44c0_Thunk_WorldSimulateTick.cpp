@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls World_SimulateTick (00ac73d0) on the value at +0x08 of the object with the argument; used by Havok_RunStepJob.
 struct World {
   void World_SimulateTick();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkNullAgent: sets the number of references at +0x06 to 1, clears +0x08, sets the vtable 00fcf23c (hkNullAgent) and returns the object.
+// NAME: hkNullAgent_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

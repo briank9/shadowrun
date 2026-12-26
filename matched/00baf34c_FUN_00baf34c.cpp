@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Image] Calls 00bb2f92 with the value at +0x04 of the object.
+// NAME: Call_00bb2f92
 void __stdcall DestroyPool_00baf34c(int h);
 struct S {
     int f_0;

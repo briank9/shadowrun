@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Counts up the value at +0x50 of the object in a thread-safe way.
+// NAME: Wwise_Value_Advance_00995e80
 struct S {
     char pad_0[0x50];
     void Wwise_FUN_00995e80();

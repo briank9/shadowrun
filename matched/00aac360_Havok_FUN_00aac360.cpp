@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets the first argument times 32 bytes from the Havok memory of the thread and returns the new memory.
+// NAME: Havok_Mem_Get_00aac360
 // FUNCTION: 00aac360
 struct Pool2 { void Destroy(int sz, int b); };
 extern void* g_h_b754;

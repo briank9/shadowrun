@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Memory] Frees the value at +0x08 of the object and clears +0x08 and +0x04; used by Pair8Array_Copy and 3 more functions.
 // Thiscall: frees the pointer at +0x8 with the stdcall helper, then zeroes +0x8 and +0x4.
 void __stdcall SafeFree_Object(void* p);
 

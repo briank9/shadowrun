@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the value at +0x04 of the object at +0x0c of the object at +0x04 and stores the argument at +0x00.
+// NAME: Havok_Obj_StoreValues_00a88b50
 struct HvkLink2 {
     void* m0;
     void* m4;

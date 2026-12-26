@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the argument with the bits 3f000000 set at +0x0c of the object.
+// NAME: Havok_Obj_StoreValues_00a535f0
 struct S {
     int pad_0[3];
     unsigned f_c;

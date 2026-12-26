@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkMoppModifier: sets the vtable 00fcd384 (hkMoppModifier) and returns the object.
+// NAME: hkMoppModifier_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

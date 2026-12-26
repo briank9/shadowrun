@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00a06610
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f668cc (the room reverb), calls 009e2960 and returns the object.
 
 struct Sub {
     void Cleanup();

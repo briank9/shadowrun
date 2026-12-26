@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of the list entry chosen by the 16-bit value at +0x02 of the object (288 bytes each, list at +0x10).
+// NAME: Havok_List_GetEntryField_00bdd050
 struct Hv_bdd050 {
     short pad_0;
     unsigned short n_2;

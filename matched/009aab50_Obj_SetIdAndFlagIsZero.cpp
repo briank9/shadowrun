@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Stores the argument at +0x24 of the object and stores whether the argument is zero at +0x28; used by Audio_SetStateGroup and 2 more functions.
 struct S {
     char pad[0x24];
     int f_24;

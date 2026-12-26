@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Calls Mat_ToQuaternion (00b3d540) with the object; used by Havok::SkeletonGlue::ApplyPose and 10 more functions.
 extern void Mat_ToQuaternion_Sink(void*, void*);
 
 __declspec(noinline) static void __cdecl Mat_ToQuaternion(void* out, void* in) {

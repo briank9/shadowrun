@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template fill_n)
+// DOES: [Containers] Fills the given number of 4-byte entries with copies of the value behind the third argument.
+// NAME: Fill_N4_00bc6a80
 template<class F, class D, class T> inline void Fill(F p, D n, const T& v)
 {
     for (; 0 < n; --n, ++p)

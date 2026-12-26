@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Sets the vtable 00ff2908, frees the value at +0x10 of the object and sets the vtable 00ff2860; used by Dtor_ConditionalFree.
 extern "C" char vftable_ff2908[];
 extern "C" char vftable_ff2860[];
 void __stdcall SafeFree_Object(void* p);

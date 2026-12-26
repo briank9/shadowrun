@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] If the first argument is not zero, stores the low byte of the second argument at +0x198 of the first argument.
 struct Obj198 {
     char pad_0[0x198];
     unsigned char flag;

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Calls 00ba42d8 and stores its result at +0x10 of the object.
 // FUNCTION: 00ba76eb
 int FUN_00ba42d8();
 

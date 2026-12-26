@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkEntityListener: sets the vtable 00fecc08 (hkEntityListener) and returns the object.
+// NAME: hkEntityListener_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

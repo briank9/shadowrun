@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00bad715)
+// DOES: [Image] Sets the bits 1000 in the value at +0x60 of the argument.
+// NAME: Obj_SetValues_00bad731
 // FUN_00bad731: __stdcall one pointer arg; sets bit 0x1000 in the dword at +0x60.
 struct FlagObj {
   char pad_0[0x60];

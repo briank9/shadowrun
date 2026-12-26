@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the address of +0x10 in the object at +0x04, clears +0x08, sets +0x0c to 80000001, sets +0x00 to 512 and returns the object.
+// NAME: Havok_Obj_Init_00ad0f40
 // FUNCTION: 00ad0f40
 struct Arr {
     int f0;

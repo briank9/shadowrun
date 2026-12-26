@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] If the value at +0x04 of the argument equals the value at +0x04 of the object, sets +0x08 of the argument to 1; virtual function 00 of hkRejectRayChassisListener.
 struct RayInput {
     int m_pad;
     void* m_body;

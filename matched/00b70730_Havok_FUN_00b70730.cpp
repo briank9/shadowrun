@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkTyremarksWheel: sets the number of references at +0x06 to 1, sets the vtable 00fee190 (hkTyremarksWheel) and returns the object.
+// NAME: hkTyremarksWheel_ctor_00b70730
 extern char g_ref_0_0;
 struct S {
     void* f_0;

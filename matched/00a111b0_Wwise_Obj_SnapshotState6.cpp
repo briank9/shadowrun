@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 00a111b0
 // STATUS: MATCH
+// DOES: [Audio] Calls virtual function 05 of the object, copies 24 bytes from +0x1c to the argument and calls virtual function 06 of the object.
 struct State6 {
     int s0, s1, s2, s3, s4, s5;
 };

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Slots_ReleaseAllEntries (00b0d1b0) on the part at +0x0c of the second argument, clears the byte at +0x02 of the first argument and returns the address behind the part in the second argument, worked out from three of its bytes (rounded to 16); its address is used by Havok_RegisterDispatchTable and 2 more.
 // Havok: returns base + round-up-to-16 of (2*(a+b+4c)+4+0x1b) from three bytes at base+0xc; zeroes out[2].
 // FUNCTION: 00af4370
 void __cdecl Havok_Stream_Helper(unsigned char* p, int a3, int a4);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00505f20)
+// DOES: [Containers] Frees the memory of a Havok array (entries of 4 bytes), unless the array does not own it.
+// NAME: HkArray_Free4_00b46c80
 // Havok_FUN_00b46c80: when the count is non-negative, frees the buffer into this thread's pool.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_index;

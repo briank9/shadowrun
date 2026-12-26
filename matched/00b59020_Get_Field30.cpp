@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the value at +0x30 of the object; used by Object_GetBodySphere and 2 more functions.
 struct Get {
   char pad_0[0x30];
   int field_30;

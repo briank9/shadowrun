@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Calls Serialize_CopyBufferAttr (00b4d3a0) and calls Serialize_CopyBufferAttr (00b4d3a0) with 8 arguments.
+// NAME: Havok_Call_Serialize_CopyBufferAttr_00aa0a00
 // cdecl (2 args): two calls to a 4-arg cdecl helper, Helper(a1, K1, a2, K2) with K pairs as the addresses of globals.
 void __cdecl Helper_aa0a00(void* a, void* k, void* b, void* c);
 extern char g_k1_aa0a00[];

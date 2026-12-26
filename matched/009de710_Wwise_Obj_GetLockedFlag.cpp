@@ -2,6 +2,7 @@
 // FUNCTION: 0x009de710
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls virtual function 05 of the object, calls virtual function 06 of the object and returns the byte at +0x2c.
 
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2();

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template argfield)
+// DOES: [Image] Returns the value at +0x54 of the argument.
+// NAME: Get_Computed_00baf0a6
 struct T {
     char pad_0[0x54];
     int f_54;

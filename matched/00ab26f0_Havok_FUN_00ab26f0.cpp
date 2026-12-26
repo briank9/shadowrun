@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00408300)
+// DOES: [Physics] Sets the vtable 00fe9218 (hkRigidBody) and calls hkEntity_dtor (00ac2b00).
+// NAME: Havok_Obj_SetValues_00ab26f0
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

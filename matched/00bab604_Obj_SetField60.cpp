@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Image] Stores the argument at +0x60 of the object and returns 0; used by Obj_InitWithCriticalSection.
 struct Obj {
     char pad_0[0x60];
     int field60;

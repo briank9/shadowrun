@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] If the bits that the value at +0x28 of the object and the value at +0x2c have in common differs from -1, returns 1; otherwise returns 0.
 // __fastcall free function returning a 4-byte POD struct in eax: the struct return stops the setne if-conversion
 struct hkResult { int m_enum; };
 struct Mask {

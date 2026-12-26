@@ -1,5 +1,7 @@
 // FLAGS: /O1 /Gy
 // STATUS: MATCH
+// DOES: [UI] Calls virtual function 02 of the argument.
+// NAME: Xui_CallVirtual_02_00b87df8
 typedef void (__stdcall *VF)(void*);
 
 // FUNCTION: 00b87df8

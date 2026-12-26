@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00408300)
+// DOES: [Core] Sets the vtable 00f49888 (DirectX::JoystickSwitchBinding) and calls 00bcf100.
+// NAME: Obj_SetValues_00bcf470
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

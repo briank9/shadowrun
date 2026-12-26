@@ -2,6 +2,7 @@
 // FUNCTION: 0x00a0ee90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Clears +0x14, +0x18, +0x1c and +0x20 of the object; used by Wwise::ToneGenerator_Reset and 1 more function.
 
 struct Obj {
     int pad[5];

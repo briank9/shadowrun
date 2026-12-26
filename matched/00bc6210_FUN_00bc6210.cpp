@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00526640)
+// DOES: [Shared] Does nothing and returns the object (an empty constructor or a cast).
+// NAME: ReturnThis_00bc6210
 // Adept::Hell::vf2C
 struct S_00526640 { void* vf2C(int); };
 // FUNCTION: 00bc6210

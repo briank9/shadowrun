@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template floatcopy)
+// DOES: [Physics] Copies 32 bytes from the argument to +0x00 and returns the object.
+// NAME: Havok_Obj_Init_00b66890
 struct S {
     float f_0;
     float f_4;

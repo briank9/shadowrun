@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_4724: bump count by n and return the element at the old count)
+// DOES: [Physics] Adds the argument to the value at +0x04 of the object and returns the address of the list entry chosen by the old value at +0x04 (20 bytes each, list at +0x00).
+// NAME: Havok_Value_Advance_00b32ef0
 struct E {
     int v[5];
 };

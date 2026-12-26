@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds the argument to the value at +0x40 of the object.
+// NAME: Havok_Value_Advance_00a575e0
 struct S {
     char pad_0[0x40];
     int f_40;

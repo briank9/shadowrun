@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Font] If the value at +0x04 of the value in eax is not zero, frees the value at +0x04 of the value in eax.
 void __stdcall FUN_00427720(void* p);
 
 struct Node {

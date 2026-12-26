@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 04 of the object in the list entry chosen by the argument (4 bytes each, list at +0x2c); virtual function 0A of PC::DInput and 1 more class.
+// NAME: CallVirtual_04_00bcd9a0
 // PC::DInput::vf0A: forwards a virtual call (slot 4) on the element at index param of the table at +0x2c.
 struct Elem {
   virtual void s0();

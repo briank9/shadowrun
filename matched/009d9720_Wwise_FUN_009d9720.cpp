@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives the argument back to its sound memory pool; virtual function 01 in the vtable 00f65800.
+// NAME: HkMem_Free_009d9720
 namespace AK { namespace MemoryMgr { int Free(long poolId, void* p); } }
 
 struct WPool2 {

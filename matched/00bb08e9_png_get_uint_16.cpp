@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
+// DOES: [Image] Returns the low 16 bits of the low 16 bits of the byte behind the argument times 256 plus the low 16 bits of the byte at +0x01 of the argument; used by png_handle_tRNS.
 // libpng 1.0.5 (game build: PNG_NO_STDIO, no text/bKGD/..., one shared error string), next to zlib 1.1.4
 #include <setjmp.h>
 typedef unsigned char Byte;

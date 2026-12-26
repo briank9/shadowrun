@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Physics] Clears +0x0c, +0x14 of the object and +0x1c of the argument; used by Tree_InsertLeafRecord and 1 more function.
+// NAME: Obj_ClearValues_00bf05c0
 // FUNCTION: 00bf05c0
 struct Obj {
   char pad_0[0xc];

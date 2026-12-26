@@ -1,4 +1,6 @@
 // STATUS: MATCH (scratch: unlisted_4590 from scratch)
+// DOES: [Physics] Calls Mat34_TransformPoint (00b3bfa0) on the second argument with the first argument and the address of +0x60 in the object.
+// NAME: Havok_Call_Mat34_TransformPoint
 struct Inner {
     void Callee(int a, void* p);
 };

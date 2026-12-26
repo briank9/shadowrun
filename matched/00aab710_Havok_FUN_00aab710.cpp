@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkSimpleWorldRayCaster: sets the vtable 00fe6e48 (hkSimpleWorldRayCaster), clears +0x30 and +0x34 of the object and returns the object.
+// NAME: hkSimpleWorldRayCaster_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

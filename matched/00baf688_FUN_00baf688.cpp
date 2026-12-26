@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Image] Returns the float at +0x20 of the object.
+// NAME: GetFloat_20
 struct S {
     char pad_0[0x20];
     float f_20;

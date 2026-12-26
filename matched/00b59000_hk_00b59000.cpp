@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies 16 bytes from the argument to +0x10 of the object; used by Havok_StepCharacters and 7 more functions.
+// NAME: Obj_Copy_00b59000
 namespace Havok {
 struct Obj_b59000 {
     char pad[0x10];

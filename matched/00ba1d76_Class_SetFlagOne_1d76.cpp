@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Sets +0x08 of the argument to 1 and returns 0; used by Msg_HandleXuiCode.
 // FUNCTION: 00ba1d76
 struct Obj {
   char pad_0[8];

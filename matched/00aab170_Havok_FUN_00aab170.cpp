@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets +0x08 and +0x00 of the object to the vtable 00f2011c of hkBaseObject.
+// NAME: Havok_Obj_SetValues_00aab170
 extern char g_ref_8_0;
 extern char g_ref_0_1;
 struct S {

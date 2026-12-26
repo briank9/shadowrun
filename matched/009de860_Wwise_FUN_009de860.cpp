@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Sets the vtable 00f65bd4 (the delay effect) and returns the object.
+// NAME: Wwise_Obj_Init_009de860
 extern char g_ref_0_0;
 struct S {
     void* f_0;

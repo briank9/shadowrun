@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies 40 bytes from the argument to +0x00 and returns the object.
 struct Copy10 {
   float v[8];
   int a;

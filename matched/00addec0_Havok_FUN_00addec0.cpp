@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] If the value at +0x04 of the object is not zero, gives the value at +0x00 (value at +0x04 times 128 bytes) back to the Havok memory of the thread.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_195b754;
 

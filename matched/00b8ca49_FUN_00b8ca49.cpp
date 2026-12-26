@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [UI] Returns the value at +0x6c of the object.
+// NAME: Xui_GetValue_6c
 struct S {
     char pad_0[0x6c];
     int f_6c;

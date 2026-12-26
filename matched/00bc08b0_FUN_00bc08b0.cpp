@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00439c90)
+// DOES: [Containers] Moves the entries from the first argument up to the second (4 bytes each) so that they end at the third argument; returns the new start.
+// NAME: Range_CopyBackward4_00bc08b0
 // FUN_00bc08b0: VS2005 _Copy_backward_opt for scalar pointers: result = dest - (last-first);
 // memmove_s the range there when it is not empty.
 #include <stddef.h>

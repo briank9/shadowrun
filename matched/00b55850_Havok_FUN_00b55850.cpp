@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Physics] Stores the argument at +0x38 of the object.
+// NAME: Havok_SetValue_38
 struct S {
     char pad_0[0x38];
     int f_38;

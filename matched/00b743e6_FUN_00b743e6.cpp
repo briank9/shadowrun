@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Copies the value at +0x00 of the object to +0x18 and returns 0.
+// NAME: Xui_Obj_Copy_00b743e6
 // FUNCTION: 00b743e6
 struct S {
   int f_0;

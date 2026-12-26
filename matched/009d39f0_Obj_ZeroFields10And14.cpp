@@ -1,6 +1,7 @@
 // STATUS: WIP
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Clears +0x10 and +0x14 of the object.
 // FUNCTION: 0x009d39f0
 
 struct Wwise_009d39f0 {

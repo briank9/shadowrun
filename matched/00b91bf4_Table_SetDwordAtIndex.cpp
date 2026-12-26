@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Stores the value behind the second argument in the list entry chosen by the first argument (4 bytes each, list at +0x00 of the object); used by Table_AppendDword.
 inline void* operator new(unsigned int, void* p) { return p; }
 struct IntArray {
     int* base_0;

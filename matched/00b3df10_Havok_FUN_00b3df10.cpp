@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+// DOES: [Core] Calls Math_QuaternionToMatrix (00b42520) with the first argument and copies 16 bytes from the second argument to +0x30 of the object.
+// NAME: Havok_Call_Math_QuaternionToMatrix
 struct Hk3df10 {
     char pad_0[0x30];
     float f30;            // +0x30

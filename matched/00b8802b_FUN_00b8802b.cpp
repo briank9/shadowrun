@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template testzero)
+// DOES: [UI] Returns whether the value at +0x00 of the object is zero.
+// NAME: Xui_Check_Field_00b8802b
 struct S {
     int f_0;
     bool FUN_00b8802b();

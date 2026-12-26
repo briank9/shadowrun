@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] If the argument is zero, returns 0; otherwise calls Accessor_GetNestedValue (00ba00d1) on the argument and returns its result.
+// NAME: Xui_CallIf_Accessor_GetNestedValue
 struct Unl4179Obj {
     int Method();
 };

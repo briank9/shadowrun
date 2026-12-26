@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00428cf0)
+// DOES: [UI] Calls Init_Vec4Defaults (00b9a5ee) with the object.
+// NAME: Xui_Call_Init_Vec4Defaults
 // The thunk reads ecx and pushes it: the callee is a plain 1-arg function.
 void __stdcall Variant_ResetHandle(unsigned int);
 

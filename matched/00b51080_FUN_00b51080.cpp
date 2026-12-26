@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Deleting destructor: calls 00b50fd0; if asked to, gives the memory back to the Havok memory of the thread (size class 4) and returns the object.
+// NAME: DeletingDestructor_00b51080
 extern void* g_pool_00b51080;
 struct Pool_00b51080 { char pad_0[0x34]; int cap; char pad_1[0x58 - 0x38]; void* head; int count; void Grow(int a, int b); };
 __declspec(dllimport) Pool_00b51080* __stdcall PoolAcquire_00b51080(void* h);

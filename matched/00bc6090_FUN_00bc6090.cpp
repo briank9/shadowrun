@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template iteq)
+// DOES: [Core] Returns whether the value at +0x00 of the object equals the value behind the argument.
+// NAME: Check_Field_00bc6090
 struct S {
     int* f_0;
     bool FUN_00bc6090(const S&) const;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Calls 00b9a605 with the object and returns the object.
+// NAME: Xui_Call_00b9a605
 void __stdcall CSDup_InitCS(void* cs);
 
 struct CSDup {

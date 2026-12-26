@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the value at +0x0c of the object minus the value at +0x00 minus 16.
+// NAME: Havok_Get_Computed_00ac4590
 struct S {
     int f_0;
     char pad_4[8];

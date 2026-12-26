@@ -1,5 +1,6 @@
 // FLAGS: /O1 /Oy- /Gy
 // STATUS: MATCH
+// DOES: [Image] Calls virtual function 54 of the object at +0x0c of the first argument with 8 arguments; virtual function 17 in the vtable 00ff3660.
 typedef void (__stdcall *VfSlot150)(void* self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 
 // FUNCTION: 00bab27c

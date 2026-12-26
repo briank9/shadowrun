@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template placement)
+// DOES: [Physics] If the argument is not zero, sets the vtable 00fcd0d4 (hkSingleShapeContainer) of the argument.
 extern char g_ref_0;
 struct T {
     void* f_0;

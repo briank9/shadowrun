@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Deleting destructor of hkMoppModifier: nothing to clean up, sets the vtable 00fcd384; frees the memory of the object if asked to and returns it.
+// NAME: hkMoppModifier_DeletingDestructor
 // FUNCTION: 00a5b7d0
 void Wrap_FreeWithAllocator(void* p);
 

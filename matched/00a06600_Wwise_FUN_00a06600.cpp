@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f668cc (the room reverb) and calls 009e2960.
+// NAME: Wwise_Obj_SetValues_00a06600
 extern char g_vt_f668cc[];
 struct Base9b { void Sub(); };
 struct D9b {

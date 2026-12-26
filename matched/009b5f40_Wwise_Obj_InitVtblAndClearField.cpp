@@ -2,6 +2,7 @@
 // FUNCTION: 0x009b5f40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls Wwise_Obj_InitFromGlobalDefaults (009c6b30), sets the vtable 00f642cc, clears +0x7c and returns the object.
 
 struct Base {
     Base();

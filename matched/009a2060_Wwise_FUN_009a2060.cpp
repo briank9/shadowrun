@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Subtracts 20 from the value at +0x08 of the object.
+// NAME: Wwise_Value_Advance_009a2060
 struct S {
     char pad_0[0x8];
     int f_8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_2609: subtract-from-field setter)
+// DOES: [Physics] Stores the value at +0x04 of the object minus the argument at +0x04.
+// NAME: Havok_Obj_StoreValues_00b32820
 struct S {
     char pad_0[0x4];
     int f_4;

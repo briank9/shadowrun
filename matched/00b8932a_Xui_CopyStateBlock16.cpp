@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Calls Matrix_UpdateHierarchy (00b891eb), copies 64 bytes from +0x60 of the object to the argument and returns 0; used by Handle_LookupAndSetValue.
 #include <string.h>
 #pragma intrinsic(memcpy)
 void Matrix_UpdateHierarchy();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the value at +0x0c of the object; virtual function 02 of hkDefaultBuiltinTypeRegistry.
+// NAME: hkDefaultBuiltinTypeRegistry_GetValue_0c
 struct GetField0C_Obj {
     unsigned int GetField0C();
 };

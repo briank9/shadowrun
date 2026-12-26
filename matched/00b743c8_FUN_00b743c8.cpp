@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [UI] Stores the argument at +0x0c of the object.
+// NAME: Xui_SetValue_0c
 struct S {
     char pad_0[0xc];
     int f_c;

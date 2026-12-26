@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] If the value at +0x1c of the object is negative, returns 1; otherwise stores the value at +0x1c at +0x10 and returns 0; virtual function 07 of hkBufferedStreamReader.
 struct hkBufferedStreamReader {
     char pad[0x10];
     int m_pos;

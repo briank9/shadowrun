@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 15 of the object in the global 0127967c with the value at +0x00 and returns its result.
+// NAME: CallVirtual_15
 struct VObj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

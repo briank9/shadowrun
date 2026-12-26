@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls 00ad7d80 with 6 arguments.
+// NAME: Havok_Call_00ad7d80
 // Havok register-ABI helper (eax/ecx inputs) calling a 6-arg cdecl copy; static noinline gives the convention. Use_ is the in-file caller.
 void Callee6(int a, int b, int c, int d, int e, int f);
 // FUNCTION: 00ad3850

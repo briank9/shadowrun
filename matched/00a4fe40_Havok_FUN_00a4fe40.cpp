@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets 36 bytes from the Havok memory of the thread, sets +0x04 of the new memory to 36 and calls hkBsdSocket_ctor (00a518f0) on the new memory with -1.
+// NAME: Havok_Mem_Get_00a4fe40
 extern void* g_unlisted_5940_mgr;
 extern "C" __declspec(dllimport) void* __stdcall Imp5940_Get(void* m);
 struct Obj5940 {

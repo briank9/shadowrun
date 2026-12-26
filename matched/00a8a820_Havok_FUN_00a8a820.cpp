@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004b47e0)
+// DOES: [Physics] Sets up an object of the class hkMoppAgent: calls hkBvTreeAgent_ctor (00a8b490) with the argument, sets the vtable 00fcea3c (hkMoppAgent) and returns the object.
+// NAME: hkMoppAgent_ctor
 void __stdcall SetFieldOff4(int);
 extern char BlenderNodeBase_vftable[];
 struct BlenderNodeBase {

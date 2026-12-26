@@ -1,4 +1,6 @@
 // STATUS: MATCH (forwarding virtual call with stack arg -> jmp edx)
+// DOES: [Physics] Calls virtual function 03 of the object at +0x18 of the object at +0x14 of the object; virtual function 03 of hkTriSampledHeightFieldBvTreeShape.
+// NAME: hkTriSampledHeightFieldBvTreeShape_CallVirtual_03
 // FUNCTION: 00a561b0
 struct hkChild_00a561b0 {
     virtual void vf00(); virtual void vf01(); virtual void vf02();

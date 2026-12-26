@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Copies 16 bytes from the argument to +0x00 and returns the object; used by Variant_SetTypeEightVec4 and 1 more function.
 // FUNCTION: 00b861f6
 struct Vec4 {
     float x, y, z, w;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Sets the bits 4 in the value at +0xc8 of the object, stores the first argument at +0xbc and stores the second argument at +0xc0.
+// NAME: Xui_Obj_SetValues_00b882db
 // FUNCTION: 00b882db
 struct hkFlagPair {
     char pad_0[0xbc];

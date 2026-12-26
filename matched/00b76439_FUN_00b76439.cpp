@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Clears +0x04, +0x0c and +0x10 of the object, stores the value behind the argument at +0x08 and returns the object.
+// NAME: Xui_Obj_Init_00b76439
 struct X76439 {
   int f0;
   int f4;

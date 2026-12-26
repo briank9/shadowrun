@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Image] If the byte at +0x117 of the argument equals 16, sets the bits 10 in the value at +0x60 of the argument.
 struct S {
     char pad_0[0x60];
     unsigned int f_60;

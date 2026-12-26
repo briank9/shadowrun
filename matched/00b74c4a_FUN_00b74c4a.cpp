@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0071e510)
+// DOES: [UI] Sets +0x08 of the object to 1.
+// NAME: Xui_Obj_SetValues_00b74c4a
 namespace sr {
 struct srOutboundMessageNotifier {
   char pad_4[0x4];

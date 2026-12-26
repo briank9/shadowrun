@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template bswap)
+// DOES: [UI] Returns the value at +0x06 of the object with the order of its bytes turned round.
+// NAME: Xui_Get_Computed_00b99909
 #include <stdlib.h>
 #pragma pack(push, 1)
 struct S {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkSphereShape: sets the number of references at +0x06 to 1, sets the vtable 00fcb12c (hkSphereShape), sets +0x0c to 3 and returns the object.
+// NAME: hkSphereShape_ctor_00a52330
 extern char g_ref_0_0;
 struct S {
     void* f_0;

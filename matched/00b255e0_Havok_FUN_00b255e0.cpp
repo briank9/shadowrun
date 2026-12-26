@@ -1,4 +1,6 @@
 // STATUS: MATCH (unlisted_4719: push-back of an int through a pointer)
+// DOES: [Physics] Stores the value behind the argument in the list entry chosen by the value at +0x04 of the object (4 bytes each, list at +0x00) and counts up the value at +0x04.
+// NAME: Havok_Obj_StoreValues_00b255e0
 struct S {
     int* data;
     int size;

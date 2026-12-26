@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets +0x28 and +0x2c of the object at +0x10 to -1 and releases the lock at +0x0c of the object at +0x10; used by Net_BuildAndSendTlsMessage and 2 more functions.
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
 struct CritTarget {

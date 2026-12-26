@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Image] Calls Crc32_Update (00bb1bcb) with 0, 0 and 0 and stores its result at +0x100 of the argument; used by png_read_info and 3 more functions.
 struct Obj {
   char pad_0[0x100];
   unsigned field_100;

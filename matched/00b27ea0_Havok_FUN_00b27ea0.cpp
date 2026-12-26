@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the first argument at +0x00 of the object, clears +0x04, stores the second argument with the bits 80000000 set at +0x08 and returns the object.
+// NAME: Havok_Obj_Init_00b27ea0
 struct Hd_b27 {
     int f_0;
     int f_4;

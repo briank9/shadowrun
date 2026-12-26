@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b81017)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Looks up the menu object of the class XuiMultilineEdit behind the handle (first argument) and passes the second argument to Flags_SetBit0FromParam (00b9bdf1); returns the menu error 80300016 when there is none.
+// NAME: XuiObject_Call_00b9bdf1
 extern unsigned g_198866c;                             // DAT_019871c4
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned table);
 

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] If the value at +0x00 of the object is not zero, frees the value at +0x00; used by 2 functions.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* dealloc);
 struct Owner {

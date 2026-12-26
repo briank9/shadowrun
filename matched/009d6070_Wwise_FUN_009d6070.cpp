@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns bit 6 of the value at +0x1c of the object at +0x64 of the object.
+// NAME: Wwise_GetBits_009d6070
 struct Inner { char pad_0[0x1c]; unsigned f_1c; };
 struct S {
     char pad_0[0x64];

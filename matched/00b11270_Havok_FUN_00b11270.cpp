@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I43)
+// DOES: [Physics] Copies 16 bytes from the argument to +0x00 of the object.
+// NAME: Havok_Obj_Copy_00b11270
 // member-by-member assignment `void Set(const X& o) { ... }` (dword copies through edx, the last through eax).
 struct X {
     int f_0;  // +0x0

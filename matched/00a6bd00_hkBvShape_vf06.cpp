@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Calls virtual function 06 of the object at +0x10 of the object with the first argument, the second argument and the third argument; virtual function 06 of hkBvShape.
+// NAME: hkBvShape_CallVirtual_06
 struct Child {
     virtual void vf00();
     virtual void vf01();

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Clears +0x04 and +0x08 of the object, sets +0x0c to 80000000 and returns the object.
+// NAME: Havok_Obj_Init_00b288a0
 struct S {
     char pad_0[0x4];
     int f_4;

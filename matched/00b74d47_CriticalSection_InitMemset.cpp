@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Prepares the lock at +0x200 of the object, clears 512 bytes at the object and returns the object; used by XuiHandleTable_Init.
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 void* __cdecl memset(void* d, int c, unsigned int n);
 

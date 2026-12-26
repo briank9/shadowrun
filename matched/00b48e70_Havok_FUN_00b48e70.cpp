@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Pool_AllocTaggedBlock (00a49ed0) with the first argument times 48 and the second argument and returns its result.
+// NAME: Havok_Call_Pool_AllocTaggedBlock_00b48e70
 extern void* g_mgr;
 extern "C" __declspec(dllimport) void* __stdcall Imp_GetMgr(void*);
 struct Mgr {

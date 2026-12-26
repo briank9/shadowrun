@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Returns the value at +0x18 of the object; used by Com_CreateInstanceOut.
 struct Get {
   char pad_0[0x18];
   int field_18;

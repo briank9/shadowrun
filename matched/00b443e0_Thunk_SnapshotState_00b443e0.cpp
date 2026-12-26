@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Calls 00b44c80 with the address of +0x18 in the object and the value at +0x28; used by Havok::RagDoll::SetState.
 void __cdecl FUN_00b44c80(void* p, int v);
 
 struct Obj {

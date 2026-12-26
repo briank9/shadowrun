@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets up an object of the class hkShape: sets the number of references at +0x06 to 1, sets the vtable 00fcb098 (hkShape), clears +0x0c and returns the object.
+// NAME: hkShape_ctor_00a52190
 extern char g_ref_0_0;
 struct S {
     void* f_0;

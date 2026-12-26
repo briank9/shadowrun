@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H39)
+// DOES: [Audio] Calls Obj_CtorBaseWithFields (009a9790) with the same arguments, clears +0x24, +0x28 and +0x2c of the object, sets the vtable 00f648f0 and returns the object.
+// NAME: Wwise_Obj_ctor_009c2ab0
 // Derived ctor: 2-argument base ctor out of line; stores before the vptr store belong to a novtable middle class (its
 // ctor body, asm order), the rest are the derived ctor body (ref form).
 struct Base {

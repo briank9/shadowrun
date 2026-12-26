@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] If the value at +0x00 of the object equals -47, sets +0x00 to -15 and clears +0x04.
 namespace Havok {
 struct Obj_00bd96c0 {
     int f00;

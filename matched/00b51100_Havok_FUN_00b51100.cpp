@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D08)
+// DOES: [Physics] Stores the first argument at +0x00 of the object, stores the second argument at +0x04, stores the third argument at +0x08 and returns the object.
+// NAME: Havok_Obj_Init_00b51100
 // Field-wise ctor of a small struct from its arguments (init list in member order; struct copies memberwise).
 struct S {
     int a; int b; int c;

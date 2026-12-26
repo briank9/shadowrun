@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets up an object of the class hkMouseSpringAction: calls 00c21610 with 0 and 0, sets the vtable 00fecc78 (hkMouseSpringAction) and returns the object.
+// NAME: hkMouseSpringAction_ctor_00b56b60
 void __stdcall Callee_b56b60(int, int);
 extern char HkNode24_vftable[];
 struct HkNode24 {

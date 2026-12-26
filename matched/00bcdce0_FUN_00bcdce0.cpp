@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template listnext)
+// DOES: [Core] Stores the value at +0x00 of the object at +0x00 of the object at +0x00 and returns the object.
+// NAME: Obj_Init_00bcdce0
 struct Node;
 struct Node {
     Node* f_0;

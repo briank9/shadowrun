@@ -1,6 +1,8 @@
 // STATUS: MATCH (automatch: twin of 004fc8b0)
 // FUN_00bc54b0: copy two 3-float vectors into the object (x87 code); returns this.
 // FLAGS: /O2 /Gy
+// DOES: [Core] Copies 12 bytes from the first argument to +0x00 of the object, copies 12 bytes from the second argument to +0x0c and returns the object.
+// NAME: Obj_Init_00bc54b0
 struct Vec3 {
   float x, y, z;
 };

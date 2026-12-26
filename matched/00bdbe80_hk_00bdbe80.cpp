@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] If the value at +0x100 of the object is not zero, calls virtual function 00 of the object at +0x100 with 1; used by 2 functions.
 // FUNCTION: 00bdbe80
 struct Child {
     virtual ~Child();

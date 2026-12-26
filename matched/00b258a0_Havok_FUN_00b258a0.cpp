@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template fieldaddr)
+// DOES: [Physics] Returns the address of +0x0a in the object.
+// NAME: Havok_GetAddress_0a
 #pragma pack(push, 1)
 struct S {
     char pad_0[0xa];

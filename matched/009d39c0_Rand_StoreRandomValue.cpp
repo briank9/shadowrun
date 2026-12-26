@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls 009899f6 and writes the result of that call to the place given by the argument; used by Wwise::PitchNode_SkipFrames.
 struct S {
     int pad[3];
     float f_c;

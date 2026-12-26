@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [UI] Sets the vtable 00ff231c, sets +0x04 of the object to 1 and returns the object.
+// NAME: Xui_Obj_ctor_00b86d1d
 extern char g_ref_0_0;
 struct S {
     void* f_0;

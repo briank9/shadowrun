@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Calls 00bce300, stores its result at +0x04 of the object, clears +0x08 and returns the object.
 unsigned int __cdecl std_bad_alloc_ctor_dtor();
 
 struct Obj {

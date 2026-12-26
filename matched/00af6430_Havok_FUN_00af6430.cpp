@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the value in the list entry chosen by the argument (64 bytes each, list at +0x16bc of the object).
+// NAME: Havok_List_GetEntryField_00af6430
 struct Entry {
     int val;
     int pad[15];

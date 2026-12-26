@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [UI] Stores the argument at +0x14 of the object and returns 0.
+// NAME: Xui_SetValue_14
 struct FloatSetter {
     char pad_0[0x14];
     float f14;

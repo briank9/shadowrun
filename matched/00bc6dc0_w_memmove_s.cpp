@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Moves the entries from the first argument up to the second (4 bytes each) so that they end at the third argument; returns the new start; used by Vec_InsertDwordsRange.
 // w_memmove_s: VS2005 _Copy_backward_opt for scalar pointers: result = dest - (last-first);
 // memmove_s the range there when it is not empty.
 #include <stddef.h>

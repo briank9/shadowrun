@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00aa44c0)
+// DOES: [Physics] Calls 00ac4750 on the value at +0x08 of the object.
+// NAME: Havok_Call_00ac4750
 struct World {
   void World_SimulateTick();
 };

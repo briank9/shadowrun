@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Copies 12 bytes from the argument to +0x00 of the object and copies 12 bytes from +0x00 to the argument.
+// NAME: Havok_Obj_Copy_00bdb2c0
 // Swap of three dwords between this and the argument record; returns nothing (thiscall, ret 4).
 struct Tri { int a, b, c; void Swap(Tri* o); };
 // FUNCTION: 00bdb2c0

@@ -1,5 +1,7 @@
 // STATUS: MATCH (gen_clusters: H01)
 // FLAGS: /O1 /Gy
+// DOES: [UI] Calls Prop_SetFieldAtOffsetTag3 (00b77946) with 12, the second argument and the third argument and returns its result; its address is used by Desc_TextureFileNameProps.
+// NAME: Xui_Call_Prop_SetFieldAtOffsetTag3_00b77982
 // /O1 stdcall forwarder, first argument unused: return G(0xc, a, b) (stdcall G, /O1 pushes from memory).
 int __stdcall G(int k, int a, int b);
 

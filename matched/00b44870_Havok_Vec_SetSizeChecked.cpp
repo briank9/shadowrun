@@ -1,6 +1,7 @@
 // STATUS: MATCH (hkArrayBase::setSize stride 0x40)
 // FUNCTION: 00b44870
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Sets the number of entries of a Havok array (entries of 64 bytes) and gives it more room first when needed; new entries are not filled in.
 struct hkArrayBase;
 extern "C" void __cdecl hkArrayUtil__reserve(hkArrayBase* arr, int numElem, int sizeElem);
 struct hkArrayBase {

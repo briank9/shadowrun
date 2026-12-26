@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 0B of the part at +0x14 of the object; virtual function 0D of hkSimpleConstraintContactMgr.
+// NAME: hkSimpleConstraintContactMgr_CallVirtual_0B
 // Forwards its stack argument to the embedded member's virtual slot 0xb (tail jmp; with a
 // stack argument cl keeps the slot in eax, the no-argument form uses edx).
 struct Embedded {

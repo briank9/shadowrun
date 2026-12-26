@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Destroys the lock at +0x10 of the object and calls Obj_ReleaseArraysAndFree (00b991da); used by XuiLock_Cleanup_01988704 and 2 more functions.
 // CriticalObj_Destroy: DeleteCriticalSection(this+0x10), then tail-calls the base's unlink-and-delete.
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 

@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Clears +0x00, +0x04, +0x08, +0x0c, +0x10, +0x14, +0x18, +0x1c, +0x25 and +0x28 of the object and returns the object; used by Wwise::BankMgr_ctor.
 struct S {
     int f_0, f_4, f_8, f_c, f_10, f_14, f_18, f_1c;
     char pad[5];

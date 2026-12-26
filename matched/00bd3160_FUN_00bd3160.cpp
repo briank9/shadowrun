@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Calls 004010af on the value at +0x164 of the first argument with the second argument and returns its result.
+// NAME: Call_004010af
 // FUNCTION: 00bd3160
 struct FUN_00bd3160_Inner {
     int M(int n);

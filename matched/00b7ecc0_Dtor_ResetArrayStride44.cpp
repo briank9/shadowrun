@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [UI] Deleting destructor for one object or an array of objects of 68 bytes: runs the destructor 00b7ec25 for each and frees the memory if asked to; used by Class_ReleaseItemArray and 2 more functions.
 void __stdcall Release(void* p);
 struct Obj;
 void __stdcall Cleanup(Obj* p);

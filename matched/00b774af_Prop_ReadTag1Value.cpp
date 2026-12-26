@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy /Oy-
+// DOES: [UI] Sets a property of a menu object: resolves the handle of the object and, when the value has the kind 1 (yes or no), passes it to Obj_SetModeAndNotify (00b8ce7a); otherwise returns the error "bad argument"; its address is used by Ctrl_RegisterEditStyleTable.
 // Prop_SetCursorTag3: XUI property setter: resolve the element handle (in place), require a type-1 value, forward
 // its payload to the element's setter.
 typedef long HRESULT;

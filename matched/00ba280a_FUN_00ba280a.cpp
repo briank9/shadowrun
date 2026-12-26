@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00428cf0)
+// DOES: [UI] Calls Class_InitDefaultsByte50 (00ba27b3) with the object.
+// NAME: Xui_Call_Class_InitDefaultsByte50
 // The thunk reads ecx and pushes it: the callee is a plain 1-arg function.
 void __stdcall Variant_ResetHandle(unsigned int);
 

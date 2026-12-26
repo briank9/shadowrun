@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [UI] Sets +0x08 of the argument to 1, stores the value at +0x98 at +0x00 of the object at +0x10 of the argument and returns 0; used by Xui_DispatchTypeHandler.
 // FUNCTION: 00b9b697
 struct Out {
     int pad_0[2];

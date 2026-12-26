@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Physics] Calls HashSet_Insert (00a4cc80) on the part at +0x0c of the object with the same arguments.
+// NAME: Havok_Call_HashSet_Insert
 struct M { void Call(); };
 struct S {
     char pad_0[0xc];

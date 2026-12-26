@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Clears +0x00, +0x04, +0x08 and +0x0c of the object.
+// NAME: Havok_Obj_Clear_00ab13e0
 struct S {
     int f_0;
     int f_4;

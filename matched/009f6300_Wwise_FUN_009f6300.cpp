@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Sets the vtable 00f661f4 (the equalizer), clears +0x04, +0x50, +0x54, +0x58 and +0x5c of the object and returns the object.
+// NAME: Wwise_Obj_Init_009f6300
 extern char g_ref_0_0;
 struct S {
     void* f_0;

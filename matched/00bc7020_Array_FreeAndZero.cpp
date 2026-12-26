@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] If the value at +0x04 of the object is zero, clears +0x04, +0x08 and +0x0c; otherwise frees the value at +0x04 and clears +0x04, +0x08 and +0x0c.
 // Buf_FreeAndClear: VS2005-style vector _Tidy with the game allocator (elements trivially destructible).
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
