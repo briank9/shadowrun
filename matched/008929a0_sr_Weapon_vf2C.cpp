@@ -1,4 +1,4 @@
-// STATUS: 99.9%, 2 wrong rows, no filler; left: two independent cvtps2pd in the last compare of the rate clamp are exchanged. With the first clamp arm repeated under `if (owner) X else X` (filler) it is a full MATCH, see matched/scratch/hard_big67/008929a0_filler_MATCH.cpp
+// STATUS: MATCH
 // DOES: [Weapons] Updates a weapon each tick: spin and charge timers and their start, ready and end effects, the weaponCharge sound parameter, the charge shown on the models, the rotation, and the stored status value from the movement and angle curves (value name unknown).
 // Update event timers, charge, model rotation and curve-driven status.
 struct Pair {
@@ -194,6 +194,18 @@ struct Weapon : Object {
     bool Firing() const { return state == 5 || state == 6 || (state == 2 && active); }
     void vf2C(Tick*);
 };
+// Clamps to a range whose limits are already in order.
+static inline float ClampOrdered(const float& src, const float& low, float high) {
+    float v = src;
+    if (v < low) return low;
+    if (v > high) v = high;
+    return v;
+}
+// Clamps to a range whose limits may be given in either order.
+static inline float ClampRange(const float& src, const float& low, const float& high) {
+    if (low < high) return ClampOrdered(src, low, high);
+    return ClampOrdered(src, high, low);
+}
 static inline float Clamp(const float& src, float low, float high) {
     float v;
     if (low < high) {
@@ -229,8 +241,8 @@ void Weapon::vf2C(Tick* tick)
             } else carry = 0.0f;
         }
     }
-    if (active) { rate += cfg->activeRate * dt; rate = Clamp(rate, cfg->lower, cfg->upper); }
-    else { rate += cfg->idleRate * dt; rate = Clamp(rate, cfg->lower, cfg->upper); }
+    if (active) rate += cfg->activeRate * dt; else rate += cfg->idleRate * dt;
+    rate = ClampRange(rate, cfg->lower, cfg->upper);
     if (duration != 0.0f) {
         duration -= dt;
         duration = AtLeastZero(duration);

@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (46.2%, was 24.3%) exact instruction count (2019), 56 rows differ apart from stack offsets (was 70); 645 rows differ with offsets (was 655); frame 0x468 against 0x478: one dword between the handle entry and shooter is missing, the rest is alignment; left: the first two reads of gun use ebx instead of scratch registers, which rotates later scratch registers
+// STATUS: PARTIAL (21.6% by bytes, was 46.2%, but 235 wrong rows instead of 842, 11 apart from registers and offsets; frame 0x478 as in the original since HandleEntry is 8-byte aligned); left: the first two reads of gun use ebx instead of scratch registers (one more edge with a load is missing), the first ray stores the owner id twice instead of once
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Fires a weapon's shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 // Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
@@ -98,7 +98,7 @@ void __cdecl ToVec4(Vec4* out, const Vec3* v);                     // 609fd0
 
 struct Object;
 struct TeamId { int v; TeamId() {} __declspec(noinline) TeamId& Set(int n) { v = n; return *this; } TeamId(int n) { Set(n); } bool SameAs(const TeamId&); };   // 4e8df0 4e9f90
-struct HandleEntry { Object* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { Object* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];                                // 11e8cf0
 struct Handle {
     unsigned h;
@@ -434,8 +434,7 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
         ToVec4(&b, &to);
         RayCast ray(gun->mask, part, &a, &b);
         if (ignoreOwn) {
-            ray.SetId(gun->OwnerId());
-            ray.SetTeam(team);
+            ray.SetIgnore(gun->GetOwnerId(), team);
         }
         if (g_world->Cast(&ray)) {
             Bone* bone = 0;
