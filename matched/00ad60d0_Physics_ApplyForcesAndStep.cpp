@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (95.8%, 32 wrong rows; was 79.9%, 46 rows), exact length; frame, calls and control flow equal; left: x87 operand order in the damping multiplies
+// STATUS: MATCH (100%), no filler
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkRigidMotionUtilApplyForcesAndStep
 // DOES: [Physics] Steps free rigid bodies without a solver: adds gravity, damps and steps each motion, clips thin-box velocities and counts the inactive frames. Returns the smallest inactive frame count.
@@ -13,7 +13,7 @@ namespace hkMath {
   __forceinline hkReal sqrtInverse(const hkReal r) { hkReal s = hkMath::sqrt(r); return 1.0f / s; }
   __forceinline hkReal fabs(hkReal r) { return fabsf(r); }
   template <class T> __forceinline T min2(const T& a, const T& b) { return a < b ? a : b; }
-  template <class T> __forceinline T max2(T a, T b) { return a > b ? a : b; }
+  template <class T> __forceinline T max2(const T& a, const T& b) { return a > b ? a : b; }
 }
 struct hkVector4Comparison {
   enum { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14 };
@@ -23,27 +23,24 @@ struct hkVector4Comparison {
 struct hkSR { float m_real; __forceinline hkSR() {} __forceinline hkSR(float r) : m_real(r) {} __forceinline operator float() const { return m_real; } };
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
-    __forceinline hkSR dot3(const hkVector4& a) const { return a.x * x + a.y * y + a.z * z; }
-    __forceinline void setSub4B(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
-    __forceinline void mul4(float rs) { const float r = rs; (*this)(0) = (*this)(0) * r; (*this)(1) = (*this)(1) * r; (*this)(2) = (*this)(2) * r; (*this)(3) = (*this)(3) * r; }
-    __forceinline void addMul4(float rs, const hkVector4& a) { const float r = rs; (*this)(0) = (*this)(0) + r * a(0); (*this)(1) = (*this)(1) + r * a(1); (*this)(2) = (*this)(2) + r * a(2); (*this)(3) = (*this)(3) + r * a(3); }
-    __forceinline void setMul4(const hkSR& rs, const hkVector4& a) { const float r = rs; (*this)(0) = r * a.x; (*this)(1) = r * a.y; (*this)(2) = r * a.z; (*this)(3) = r * a.w; }
-    __forceinline void mul4B(const hkReal& s) { const hkReal r = s; (*this)(0) *= r; (*this)(1) *= r; (*this)(2) *= r; (*this)(3) *= r; }
-    __forceinline void mul4C(hkSR s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b.x; (*this)(1) = a(1) + b.y; (*this)(2) = a(2) + b.z; (*this)(3) = a(3) + b.w; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void addTo4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline void mul4D(const hkReal& s) { const hkReal r = s; x *= r; y *= r; z *= r; w *= r; }
-    __forceinline void setMul4V(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-    __forceinline void mul4V(const hkVector4& a) { (*this)(0) *= a(0); (*this)(1) *= a(1); (*this)(2) *= a(2); (*this)(3) *= a(3); }
+  __forceinline void setSub4B(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void mul4(const hkReal& s) { const hkReal r = s; (*this)(0) *= r; (*this)(1) *= r; (*this)(2) *= r; (*this)(3) *= r; }
+  __forceinline void addMul4(const hkSR& rs, const hkVector4& a) { const hkReal r = rs; (*this)(0) += r * a(0); (*this)(1) += r * a(1); (*this)(2) += r * a(2); (*this)(3) += r * a(3); }
+  __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
+  __forceinline void addTo4(const hkVector4& a) { (*this)(0) += a(0); (*this)(1) += a(1); (*this)(2) += a(2); (*this)(3) += a(3); }
+  __forceinline void mul4D(const hkSR& s) { const hkReal r = s; setMul4(hkReal(r), *this); }
+  __forceinline void setMul4V(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) * b(0); (*this)(1) = a(1) * b(1); (*this)(2) = a(2) * b(2); (*this)(3) = a(3) * b(3); }
+  __forceinline void mul4V(const hkVector4& a) { (*this)(0) *= a(0); (*this)(1) *= a(1); (*this)(2) *= a(2); (*this)(3) *= a(3); }
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
   __forceinline void setAbs4(const hkVector4& v) { x = hkMath::fabs(v.x); y = hkMath::fabs(v.y); z = hkMath::fabs(v.z); w = hkMath::fabs(v.w); }
-  __forceinline hkReal lengthSquared3() const { return this->dot3(*this); }
-  __forceinline hkReal lengthSquared4() const { return (x * x) + (y * y) + (z * z) + (w * w); }
+  __forceinline hkReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
+  __forceinline hkReal lengthSq3I() const { return ((*this)(0) * (*this)(0)) + ((*this)(1) * (*this)(1)) + ((*this)(2) * (*this)(2)); }
+  __forceinline hkReal lengthSquared4() const { return ((*this)(0) * (*this)(0)) + ((*this)(1) * (*this)(1)) + ((*this)(2) * (*this)(2)) + ((*this)(3) * (*this)(3)); }
   __forceinline hkVector4Comparison compareLessThan4(hkReal a) const {
     hkVector4Comparison ret;
     ret.m_mask =
@@ -77,7 +74,7 @@ struct hkRotation {
   void set(const hkQuaternion& q);                             // 0xb42520
 };
 __forceinline void hkVector4::_setRotatedDir(const hkRotation& t, const hkVector4& v) {
-const hkReal v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); hkVector4& d = *this;
+hkVector4& d = *this; const hkReal v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2);
   d(0) = t(0,0) * v0 + t(0,1) * v1 + t(0,2) * v2;
   d(1) = t(1,0) * v0 + t(1,1) * v1 + t(1,2) * v2;
   d(2) = t(2,0) * v0 + t(2,1) * v1 + t(2,2) * v2;
@@ -142,6 +139,7 @@ struct hkpSolverInfo {
   hkUint8 m_deactivationNumInactiveFramesSelectFlag[2];
 };
 struct hkpMotion {
+  __forceinline hkMotionState& getMotionState() { return m_motionState; }
   enum MotionType { MOTION_INVALID, MOTION_DYNAMIC, MOTION_SPHERE_INERTIA, MOTION_STABILIZED_SPHERE_INERTIA, MOTION_BOX_INERTIA, MOTION_STABILIZED_BOX_INERTIA, MOTION_KEYFRAMED, MOTION_FIXED, MOTION_THIN_BOX_INERTIA };
   void* m_vtable;
   int m_refCount;
@@ -186,14 +184,14 @@ __forceinline void _clipVelocities(const hkMotionState& motionState, hkVector4& 
   }
   if ((angVelSq > maxAngular) || (angVelSq != angVelSq)) {
     hkReal f = motionState.m_maxAngularVelocity * hkMath::sqrtInverse(angVelSq);
-    angularVelocity.mul4(f);
+    angularVelocity.mul4D(f);
     if (angVelSq != angVelSq) {
       angularVelocity = hkTransform::getIdentity().getColumn(0);
     }
   }
 }
 
-__forceinline void _stepMotionState(const hkStepInfo& info, hkVector4& linearVelocity, hkVector4& angularVelocity, hkMotionState& motionState) {
+__forceinline void _stepMotionState(const hkStepInfo& info, hkVector4& linearVelocity, hkMotionState& motionState, hkVector4& angularVelocity) {
   {
     hkVector4 absLin; absLin.setAbs4(linearVelocity);
     hkVector4 absAng; absAng.setAbs4(angularVelocity);
@@ -206,15 +204,14 @@ __forceinline void _stepMotionState(const hkStepInfo& info, hkVector4& linearVel
     }
   }
   motionState.getSweptTransform().m_centerOfMass0 = motionState.getSweptTransform().m_centerOfMass1;
-  motionState.getSweptTransform().m_centerOfMass0(3) = info.m_startTime;
+  motionState.getSweptTransform().m_centerOfMass0.w = info.m_startTime;
   hkReal linVelSq = linearVelocity.lengthSquared3();
   if (linVelSq > motionState.m_maxLinearVelocity * motionState.m_maxLinearVelocity) {
-    const hkReal invLen = hkMath::sqrtInverse(linVelSq);
-    hkSR f = motionState.m_maxLinearVelocity * invLen;
+    hkReal f = motionState.m_maxLinearVelocity * hkMath::sqrtInverse(linVelSq);
     linearVelocity.mul4(f);
   }
   motionState.getSweptTransform().m_centerOfMass1.addMul4(info.m_deltaTime, linearVelocity);
-  motionState.getSweptTransform().m_centerOfMass1(3) = info.m_invDeltaTime;
+  motionState.getSweptTransform().m_centerOfMass1.w = info.m_invDeltaTime;
   hkQuaternion newRotation = motionState.getSweptTransform().m_rotation1;
   motionState.getSweptTransform().m_rotation0 = newRotation;
   hkReal angle;
@@ -233,8 +230,8 @@ __forceinline void _stepMotionState(const hkStepInfo& info, hkVector4& linearVel
     } else {
       const hkReal invAngle = hkMath::sqrtInverse(dx2);
       hkReal factor = maxAnglePerStep * invAngle;
-      angularVelocity.mul4B(factor);
-      dq.m_vec.mul4C(factor);
+      angularVelocity.mul4(factor);
+      dq.m_vec.mul4(factor);
       dx2 = maxAnglePerStep * maxAnglePerStep;
       const hkReal dx4 = dx2 * dx2;
       const hkReal w = 1.0f - a * dx2 - b * dx4 - c * dx2 * dx4;
@@ -247,7 +244,32 @@ __forceinline void _stepMotionState(const hkStepInfo& info, hkVector4& linearVel
     motionState.m_deltaAngle(3) = angle;
   }
   motionState.getSweptTransform().m_rotation1 = newRotation;
-  calcTransAtT1(motionState.getSweptTransform(), motionState.getTransform());
+  hkTransform& tr = motionState.getTransform(); calcTransAtT1(motionState.getSweptTransform(), tr);
+}
+
+__forceinline bool hasMoved(const hkpSolverInfo& si, hkpMotion* motion, int j) {
+    const hkMotionState& ms = motion->getMotionState();
+    const hkSweptTransform& sweptTrans = ms.m_sweptTransform;
+    const hkQuaternion& rot = sweptTrans.m_rotation1;
+    hkVector4& refPos = motion->m_deactivationRefPosition[j];
+    hkVector4 diff;
+    diff.setSub4(refPos, motion->getMotionState().getSweptTransform().m_centerOfMass1);
+    const hkpSolverInfo::DeactivationInfo& di = si.m_deactivationInfo[motion->getMotionState().m_deactivationClass];
+    if (diff.lengthSq3I() > di.m_maxDistSqrd[j]) {
+      return true;
+    } else {
+      hkUint32 o = motion->getMotionState().m_deactivationRefOrientation[j];
+      const hkReal K = 0.00859375f;
+      hkVector4 q;
+      q.set(hkReal(int((o & 0xff) - 0x80) * K), hkReal(int(((o >> 8) & 0xff) - 0x80) * K),
+            hkReal(int(((o >> 16) & 0xff) - 0x80) * K), hkReal(K * int((o >> 24) - 0x80)));
+      hkVector4 d2;
+      d2.setSub4(q, rot.m_vec);
+      const hkReal maxRot = di.m_maxRotSqrd[j];
+      if (d2.lengthSquared4() > maxRot)
+        return true;
+    }
+    return false;
 }
 
 __forceinline int checkDeactivation(const hkpSolverInfo& si, hkpMotion* motion) {
@@ -267,41 +289,23 @@ __forceinline int checkDeactivation(const hkpSolverInfo& si, hkpMotion* motion) 
       j = 1;
     }
     {
-      hkReal r0 = motion->m_motionState.m_objectRadius;
-      hkReal radius = (1.0 < r0) ? 1.0f : r0;
-      hkReal e = radius * radius * motion->m_angularVelocity.lengthSquared3() + motion->m_linearVelocity.lengthSquared3();
+      hkReal r0 = motion->getMotionState().m_objectRadius;
+      hkReal radius = hkMath::min2(hkReal(1.0f), r0);
+      hkReal e = radius * radius * motion->m_angularVelocity.lengthSq3I() + motion->m_linearVelocity.lengthSq3I();
       hkReal& refE = motion->m_deactivationRefPosition[j].w;
-      refE = hkMath::max2(refE, e);
+      const hkReal old = refE; refE = old > e ? old : e;
     }
-    const hkSweptTransform& sweptTrans = motion->m_motionState.m_sweptTransform;
-    const hkQuaternion& rot = sweptTrans.m_rotation1;
+    const hkQuaternion& rot = motion->getMotionState().getSweptTransform().m_rotation1;
     hkVector4& refPos = motion->m_deactivationRefPosition[j];
-    hkVector4 diff;
-    diff.setSub4(refPos, motion->m_motionState.m_sweptTransform.m_centerOfMass1);
-    const hkpSolverInfo::DeactivationInfo& di = si.m_deactivationInfo[motion->m_motionState.m_deactivationClass];
-    bool moved = false;
-    if (diff.lengthSquared3() > di.m_maxDistSqrd[j]) {
-      moved = true;
-    } else {
-      hkUint32 o = motion->m_motionState.m_deactivationRefOrientation[j];
-      const hkReal K = 0.00859375f;
-      hkVector4 q;
-      q.set(hkReal(int((o & 0xff) - 0x80) * K), hkReal(int(((o >> 8) & 0xff) - 0x80) * K),
-            hkReal(int(((o >> 16) & 0xff) - 0x80) * K), hkReal(K * int((o >> 24) - 0x80)));
-      hkVector4 d2;
-      d2.setSub4(q, rot.m_vec);
-      const hkReal maxRot = di.m_maxRotSqrd[j];
-      if (d2.lengthSquared4() > maxRot)
-        moved = true;
-    }
+    bool moved = hasMoved(si, motion, j);
     if (moved) {
       motion->zeroNumInactiveFramesMt(j, si.m_deactivationNumInactiveFramesSelectFlag[j]);
-      hkVector4 p = motion->m_motionState.m_sweptTransform.m_centerOfMass1;
-      refPos.x = p.x;
-      refPos.y = p.y;
-      refPos.z = p.z;
-      refPos.w = 0.0f;
-      motion->m_motionState.m_deactivationRefOrientation[j] = hkPackQuaternion(&rot);
+      hkVector4 p = motion->getMotionState().getSweptTransform().m_centerOfMass1;
+      refPos(0) = p(0);
+      refPos(1) = p(1);
+      refPos(2) = p(2);
+      refPos(3) = 0.0f;
+      motion->getMotionState().m_deactivationRefOrientation[j] = hkPackQuaternion(&rot);
     } else {
       motion->incrementNumInactiveFramesMt(j, si.m_deactivationNumInactiveFramesSelectFlag[j]);
     }
@@ -313,13 +317,12 @@ END:
 }
 
 __forceinline void applyForces(const hkStepInfo& info, const hkVector4& deltaVel, hkpMotion* motion) {
-
   hkVector4& linVel = motion->m_linearVelocity;
   linVel.addTo4(deltaVel);
   const hkReal dt = info.m_deltaTime;
-  hkSR linearFactor = hkMath::max2(0.0f, 1.0f - dt * motion->m_motionState.m_linearDamping);
+  hkSR linearFactor = hkMath::max2(0.0f, 1.0f - dt * motion->getMotionState().m_linearDamping);
   motion->m_linearVelocity.mul4D(linearFactor);
-  hkSR angularFactor = hkMath::max2(0.0f, 1.0f - dt * motion->m_motionState.m_angularDamping);
+  hkSR angularFactor = hkMath::max2(0.0f, 1.0f - dt * motion->getMotionState().m_angularDamping);
   motion->m_angularVelocity.mul4D(angularFactor);
 }
 
@@ -331,30 +334,31 @@ int hkRigidMotionUtilApplyForcesAndStep(const hkpSolverInfo& solverInfo, const h
   for (int i = numMotions - 1; i >= 0; motions++, i--) {
     hkpMotion* motion = (hkpMotion*)((char*)motions[0] + motionOffset);
     switch (motion->m_type) {
-      default: {
-        applyForces(step, deltaVel, motion);
-      }
-      case hkpMotion::MOTION_KEYFRAMED: {
-        _stepMotionState(step, motion->m_linearVelocity, motion->m_angularVelocity, motion->m_motionState);
-        break;
-      }
       case hkpMotion::MOTION_THIN_BOX_INERTIA: {
         applyForces(step, deltaVel, motion);
+        hkVector4& angVel = motion->m_angularVelocity;
         hkVector4 h;
-        h.setRotatedInverseDir(motion->m_motionState.getTransform().getRotation(), motion->m_angularVelocity);
+        h.setRotatedInverseDir(motion->m_motionState.getTransform().getRotation(), angVel);
         hkVector4 inertia;
         inertia.set(1.0f / motion->m_inertiaAndMassInv(0), 1.0f / motion->m_inertiaAndMassInv(1), 1.0f / motion->m_inertiaAndMassInv(2), 1.0f / motion->m_inertiaAndMassInv(3));
         h.setMul4V(h, inertia);
         hkVector4 angularMomentum;
         angularMomentum.setRotatedDir(motion->m_motionState.getTransform().getRotation(), h);
-        _stepMotionState(step, motion->m_linearVelocity, motion->m_angularVelocity, motion->m_motionState);
+        _stepMotionState(step, motion->m_linearVelocity, motion->m_motionState, angVel);
         {
           hkVector4 h2;
           h2.setRotatedInverseDir(motion->m_motionState.getTransform().getRotation(), angularMomentum);
           h2.mul4V(motion->m_inertiaAndMassInv);
-          motion->m_angularVelocity.setRotatedDir(motion->m_motionState.getTransform().getRotation(), h2);
+          angVel.setRotatedDir(motion->m_motionState.getTransform().getRotation(), h2);
         }
         _clipVelocities(motion->m_motionState, motion->m_linearVelocity, motion->m_angularVelocity);
+        break;
+      }
+      default: {
+        applyForces(step, deltaVel, motion);
+      }
+      case hkpMotion::MOTION_KEYFRAMED: {
+        _stepMotionState(step, motion->m_linearVelocity, motion->m_motionState, motion->m_angularVelocity);
         break;
       }
       case hkpMotion::MOTION_FIXED:
