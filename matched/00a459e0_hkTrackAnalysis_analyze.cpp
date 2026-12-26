@@ -1,5 +1,6 @@
-// STATUS: 15.5% all calls and blocks right, 980 of 1,722 instruction rows differ (1,103 before), 600 with registers and stack slots masked (525 before), 5931 bytes against 5928. Left: the reference vectors of the pose loops are loaded after the loop test and kept on the x87 stack in the original, second copy of the position in the bounding box min, reload order of the input pointer.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// COMPILER: RTM
 // Havok 4.5 animation: hkTrackAnalysis::analyze (.\animation\util\hkTrackAnalysis.cpp).
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -121,6 +122,7 @@ struct __declspec(align(16)) hkVector4 {
   }
   __forceinline hkReal dot4(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z) + (w * a.w); }
   __forceinline hkReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
+  __forceinline hkReal extentSquared3() const { const hkReal b = y; return (x * x) + (b * b) + (z * z); }
   __forceinline hkReal lengthSquared4() const { return (x * x) + (y * y) + (z * z) + (w * w); }
   __forceinline hkVector4Comparison compareLessThanEqual4(const hkVector4& a) const {
     hkVector4Comparison ret;
@@ -242,6 +244,12 @@ static __forceinline hkBool isWithin(const hkVector4& a, const hkVector4& b, con
   return (d.compareLessThanEqual4(tol).getMask() & hkVector4Comparison::MASK_XYZ) == hkVector4Comparison::MASK_XYZ;
 }
 
+static __forceinline hkBool isWithinAll(const hkVector4& a, const hkVector4& b, hkReal tolerance)
+{
+  hkVector4 tol; tol.setAll(tolerance);
+  return isWithin(a, b, tol);
+}
+
 // FUNCTION: 00a459e0
 void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOut, hkReal* staticDOFsOut)
 {
@@ -251,7 +259,8 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
   // Bounding box of all positions
   hkVector4 bbMin; bbMin.setAll(3.40282e+38f);
   hkVector4 bbMax; bbMax.setAll(-3.40282e+38f);
-  for (hkUint32 t = 0; t < input.m_numberOfTracks; t++) { for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
+  for (hkUint32 t = 0; t < input.m_numberOfTracks; t++) {
+    for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
       hkVector4 pos = input.m_boneData[p * input.m_numberOfTracks + t].m_translation;
       bbMin.minWith(pos); bbMax.maxWith(pos);
     }
@@ -264,21 +273,20 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     const hkReal rotTol = input.m_rotationTolerance[t];
     const hkReal sclTol = input.m_scaleTolerance[t];
 
-    const hkBool relTooSmall = (relPosTol > 0.0f) && (range.lengthSquared3() * sq(relPosTol) < 1.1920928955078125e-07);
+    const hkBool relTooSmall = (relPosTol > 0.0f) && (range.extentSquared3() * sq(relPosTol) < 1.1920928955078125e-07);
 
-    hkQsTransform& ref = reference[t];
     reference[t].setZero();
     for (hkUint32 p = 0; p < input.m_numberOfPoses; p++)
       reference[t].blendAddMul(input.m_boneData[input.m_numberOfTracks * p + t], 1.0f);
     reference[t].blendNormalize(hkReal(input.m_numberOfPoses));
 
+    hkQsTransform& ref = reference[t];
     hkUint16 mask = 0x15;
 
     if (relPosTol > 0.0f || absPosTol > 0.0f) {
-      const double ax = reference[t].m_translation.x, ay = reference[t].m_translation.y, az = reference[t].m_translation.z, aw = reference[t].m_translation.w;
       for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
         const hkQsTransform& pose = input.m_boneData[input.m_numberOfTracks * p + t];
-        hkVector4 d; d.set(ax - pose.m_translation.x, ay - pose.m_translation.y, az - pose.m_translation.z, aw - pose.m_translation.w);
+        hkVector4 d; d.setSub4(ref.m_translation, pose.m_translation);
         d.setAbs4(d);
         hkVector4 absTol; absTol.setAll(absPosTol);
         hkVector4 relTol; relTol.setMul4(relPosTol, range);
@@ -296,14 +304,14 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     // Rotation
     if (rotTol > 0.0f) {
       hkVector4 tol; tol.setAll(rotTol);
-      const double ax = reference[t].m_rotation.m_vec.x, ay = reference[t].m_rotation.m_vec.y, az = reference[t].m_rotation.m_vec.z, aw = reference[t].m_rotation.m_vec.w;
+      const hkVector4& refRotation = ref.m_rotation.m_vec;
       for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
         const hkQsTransform& pose = input.m_boneData[input.m_numberOfTracks * p + t];
-        hkVector4 d; d.set(pose.m_rotation.m_vec.x - ax, pose.m_rotation.m_vec.y - ay, pose.m_rotation.m_vec.z - az, pose.m_rotation.m_vec.w - aw);
+        hkVector4 d; d.setSub4(pose.m_rotation.m_vec, refRotation);
         d.setAbs4(d);
         int m = d.compareLessThanEqual4(tol).getMask() & hkVector4Comparison::MASK_XYZW;
         if (m != hkVector4Comparison::MASK_XYZW) {
-          hkVector4 d2; d2.set(ax - pose.m_rotation.m_vec.x, ay - pose.m_rotation.m_vec.y, az - pose.m_rotation.m_vec.z, aw - pose.m_rotation.m_vec.w);
+          hkVector4 d2; d2.setSub4(refRotation, pose.m_rotation.m_vec);
           d2.setAbs4(d2);
           int m2 = d2.compareLessThanEqual4(tol).getMask() & hkVector4Comparison::MASK_XYZW;
           if (m2 != hkVector4Comparison::MASK_XYZW)
@@ -317,7 +325,6 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     // Scale
     if (sclTol > 0.0f) {
       hkVector4 tol; tol.setAll(sclTol);
-      
       for (hkUint32 p = 0; p < input.m_numberOfPoses; p++) {
         const hkQsTransform& pose = input.m_boneData[input.m_numberOfTracks * p + t];
         hkVector4 d; d.setSub4(ref.m_scale, pose.m_scale);
@@ -334,10 +341,8 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
 
     // Static position at the origin -> clear
     if ((staticMaskOut[t] & 3) == 1) {
-      const hkVector4& zero = hkVector4::getZero();
-      hkVector4 tolA; tolA.setAll(hkReal(absPosTol * 0.5));
-      if ((absPosTol > 0.0f && isWithin(ref.m_translation, zero, tolA)) ||
-          (relPosTol > 0.0f && isWithin(ref.m_translation, zero, (tolA.setAll(hkReal(range(range.getMajorAxis()) * 0.5 * relPosTol)), tolA)))) {
+      if ((absPosTol > 0.0f && isWithinAll(ref.m_translation, hkVector4::getZero(), hkReal(absPosTol * 0.5))) ||
+          (relPosTol > 0.0f && isWithinAll(ref.m_translation, hkVector4::getZero(), hkReal(range(range.getMajorAxis()) * 0.5 * relPosTol)))) {
         staticMaskOut[t] = (hkUint16)((staticMaskOut[t] & 0xfffe) | 2);
         ref.m_translation.setZero4();
       }
@@ -346,7 +351,7 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
     // Static rotation at identity -> clear
     if ((staticMaskOut[t] & 0xc) == 4 && hkMath::fabs(ref.m_rotation.m_vec(3) - 1.0) <= hkReal(rotTol * 0.5)) {
       staticMaskOut[t] = (hkUint16)((staticMaskOut[t] & 0xfffb) | 8);
-      ref.m_rotation.setIdentity();
+      reference[t].m_rotation.setIdentity();
     }
 
     // Static scale at one -> clear
@@ -355,31 +360,24 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
       hkVector4 tol; tol.setAll(hkReal(sclTol * 0.5));
       if (isWithin(ref.m_scale, one, tol)) {
         staticMaskOut[t] = (hkUint16)((staticMaskOut[t] & 0xffef) | 0x20);
-        ref.m_scale.setAll(1.0f);
+        reference[t].m_scale.setAll(1.0f);
       }
     }
   }
 
   // Output the static DOFs
+  hkReal* out = staticDOFsOut;
   for (hkUint32 t = 0; t < input.m_numberOfTracks; t++) {
     const hkUint16 m = staticMaskOut[t];
     const hkUint16 dyn = (hkUint16)(m >> 6);
-    const hkQsTransform& ref = reference[t];
     if ((m & 3) != 2) {
-      if (!(dyn & 4)) *staticDOFsOut++ = ref.m_translation.x;
-      if (!(dyn & 2)) *staticDOFsOut++ = ref.m_translation.y;
-      if (!(dyn & 1)) *staticDOFsOut++ = ref.m_translation.z;
+      for (int i = 0; i < 3; i++) if (!(dyn & (4 >> i))) *out++ = reference[t].m_translation(i);
     }
     if ((m & 0xc) != 8) {
-      if (!(dyn & 0x40)) *staticDOFsOut++ = ref.m_rotation.m_vec.x;
-      if (!(dyn & 0x20)) *staticDOFsOut++ = ref.m_rotation.m_vec.y;
-      if (!(dyn & 0x10)) *staticDOFsOut++ = ref.m_rotation.m_vec.z;
-      if (!(dyn & 0x8)) *staticDOFsOut++ = ref.m_rotation.m_vec.w;
+      for (int i = 0; i < 4; i++) if (!(dyn & (64 >> i))) *out++ = reference[t].m_rotation.m_vec(i);
     }
     if ((m & 0x30) != 0x20) {
-      if (!(dyn & 0x200)) *staticDOFsOut++ = ref.m_scale.x;
-      if (!(dyn & 0x100)) *staticDOFsOut++ = ref.m_scale.y;
-      if (!(dyn & 0x80)) *staticDOFsOut++ = ref.m_scale.z;
+      for (int i = 0; i < 3; i++) if (!(dyn & (512 >> i))) *out++ = reference[t].m_scale(i);
     }
   }
 
@@ -400,3 +398,4 @@ void hkTrackAnalysis::analyze(const AnalysisInput& input, hkUint16* staticMaskOu
   HK_REPORT("Redundancy " << stats.m_ratio, 0x166);
   g_hkError->sectionEnd();
 }
+// DOES: Averages the poses of an animation into one reference pose, marks for each track which position, rotation and scale components move more than the tolerances allow, writes the values that stay static and reports the DOF statistics.

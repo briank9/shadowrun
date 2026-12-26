@@ -1,4 +1,4 @@
-// STATUS: 99.2% load of the gear cost in the limits arm and one scratch register pair in the third loop differ
+// STATUS: 99.9% 4 instruction rows differ: the handle check of the third loop holds the entry tag in edx and the zero in ecx, the original the other way round
 // DOES: [HUD] Fills the buy screen with the header texts and the priced lists of gear and other items from the current store.
 // NAME: sr::HUDBuy::Populate
 // NOTE: no-code knobs: noalias/throw() declarations stand in for whole-program knowledge, J_(x) is a value join (x ? x : x), Resolve2 reads the handle through a volatile pointer, the handle entries are align(8), and the decode helpers are written in several equivalent forms per use.
@@ -186,6 +186,12 @@ inline int E2R(const unsigned& v, const unsigned& key) { return (~v & key) | (~k
 inline int W1v(unsigned v, unsigned key) { unsigned n = v; unsigned k = key; unsigned a = ~k & n; unsigned b = ~n & k; return a | b; }
 inline int W1r(const unsigned& v, unsigned key) { unsigned n = v; unsigned k = key; unsigned a = ~k & n; unsigned b = ~n & k; return a | b; }
 inline int W1R(const unsigned& v, const unsigned& key) { unsigned n = v; unsigned k = key; unsigned a = ~k & n; unsigned b = ~n & k; return a | b; }
+inline int DecodeR(const unsigned& v, const unsigned& key) {
+    unsigned inverse = ~v;
+    unsigned plain = ~key & v;
+    unsigned masked = inverse & key;
+    return masked | plain;
+}
 inline int DecodeV(unsigned v, unsigned key) {
     union { int val; unsigned bits; } x;
     x.bits = ~key & v;
@@ -375,9 +381,10 @@ void HUDBuy::Populate()
                 Format(desc, L"%s", g->name.Decode());
             Format(name, L"%s", g->name.Decode());
             if (limits) {
-                unsigned lk = limits->key; int hi = P1r(limits->high, lk, ~lk); int lo = P1r(limits->low, lk, ~lk); int ex = E1v(store->equipment[i].extra, key); int co = N1R(store->equipment[i].cost, key); 
-                gear.PushBack(GearRow(name, desc, g->icon, id, co,
-                                      ex, g, lo, hi));
+                unsigned lk = limits->key;
+                gear.PushBack(GearRow(name, desc, g->icon, id, DecodeR(store->equipment[i].cost, key),
+                                      E1v(store->equipment[i].extra, key), g,
+                                      P1r(limits->low, lk, ~lk), P1r(limits->high, lk, ~lk)));
             } else {
                 gear.PushBack(GearRow(name, desc, g->icon, id, U1r(store->equipment[i].cost, key),
                                       U1v(store->equipment[i].extra, key), g, -1, -1));

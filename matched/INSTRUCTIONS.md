@@ -5233,3 +5233,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - An element misses its register by a small priority gap: read a few elements of the rival's product through another accessor (`a[i][j]` against `a.m[i][j]`). z loaded before the `movq` of xy: the struct is passed by value to an inline helper.
   - Wrong operand order only in the first inlined copy: its field numbers are handed out around the locals of the last inlined call, so vary that call (004c4340).
   - Never run two batches of the same function at once: they share object names and give false hits.
+- 00a459e0 (15.5% to MATCH, 5,928 bytes, no filler), 00933210 4 rows left, 00bf3cb0 217 rows with slots masked:
+  - Low score in a Havok function: check first whether its neighbours in the exe are RTM, and try the RTM compiler (00a459e0).
+  - Float loads hoisted out of a loop, or repeated `test`/`fld`/`fstp` blocks: a completely unrolled constant loop (`for (i < 3) if (!(dyn & (4 >> i))) *out++ = v(i);`); it triggers a second optimiser pass over the whole function (00a459e0).
+  - The address is recomputed with `lea` before a clear while nearby code uses a kept pointer: write `reference[t].x` there and the named reference elsewhere (00a459e0).
+  - Two tolerance tests share one body with an `fstp` cleanup chain between them: one `if (A || B)` with an inline helper that builds the tolerance vector from a scalar; else-if, nested ifs or goto duplicate the body (00a459e0).
+  - x87 loads of x*x + y*y + z*z in the wrong order: name just one component (`const hkReal b = y;`) (00a459e0).
+  - Two encoded fields loaded back to back before decoding: decode them directly in the constructor arguments, not in named ints (00933210).
