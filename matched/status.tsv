@@ -9837,7 +9837,7 @@ matched/004eb9f0_Obj_ScalarDeletingDtor.cpp	6c489a76742d	004eb9f0	Obj_ScalarDele
 matched/004eba30_sr_ObjectManager_vf0B.cpp	4e93746854ea	004eba30	sr::ObjectManager::vf0B	100.0	106
 matched/004ebaa0_sr_ObjectManager_vf09.cpp	69db88556421	004ebaa0	sr::ObjectManager::vf09	100.0	174
 matched/004ebb50_sr_ObjectManager_vf0A.cpp	7a581924453d	004ebb50	sr::ObjectManager::vf0A	100.0	189
-matched/004ebc10_Vec_Resize12Bytes.cpp	ccaf912d6dc4	004ebc10	Vec_Resize12Bytes	83.5	1029
+matched/004ebc10_Vec_Resize12Bytes.cpp	69d78a504065	004ebc10	Vec_Resize12Bytes	100.0	1029
 matched/004ec020_FUN_004ec020.cpp	20c60759412a	004ec020	FUN_004ec020	100.0	9
 matched/004ec030_List_PopFrontFree.cpp	5d82b853cc7a	004ec030	List_PopFrontFree	100.0	46
 matched/004ec060_FUN_004ec060.cpp	44ebb9e7651d	004ec060	FUN_004ec060	100.0	27
@@ -13917,7 +13917,7 @@ matched/0055eff0_Connect_ParamErrorBase_ctor_dtor.cpp	958c841c3006	0055eff0	Conn
 matched/0055f1c0_Vec18_Destroy.cpp	946e0c1db721	0055f1c0	Vec18_Destroy	100.0	42
 matched/0055f1f0_Vec_Resize0x18.cpp	6e18096fd826	0055f1f0	Vec_Resize0x18	100.0	340
 matched/0055f350_Tree_LowerBoundByInt.cpp	95ab6c334272	0055f350	Tree_LowerBoundByInt	100.0	98
-matched/0055f3c0_Elemental_ShaderBall_vf01.cpp	0260cb5dbc7b	0055f3c0	Elemental::ShaderBall::vf01	99.3	1356
+matched/0055f3c0_Elemental_ShaderBall_vf01.cpp	95ffd7c86034	0055f3c0	Elemental::ShaderBall::vf01	100.0	1356
 matched/0055f910_Elemental_ShaderBall_ctor_dtor.cpp	ad45f5666bbc	0055f910	Elemental::ShaderBall::ctor_dtor	100.0	73
 matched/0055f960_Elemental_ShaderBall_ctor_dtor.cpp	638170dc2fde	0055f960	Elemental::ShaderBall::ctor_dtor	100.0	181
 matched/0055fa20_Factory_CreateShaderBall.cpp	b240b5559eae	0055fa20	Factory_CreateShaderBall	100.0	40
@@ -19964,7 +19964,7 @@ matched/005f9090_Angle_GetCachedAtan2.cpp	7658eed7e59e	005f9090	Angle_GetCachedA
 matched/005f91a0_Obj_GetCachedAngleAtan2.cpp	e6b782da73a8	005f91a0	Obj_GetCachedAngleAtan2	100.0	205
 matched/005f9270_Angle_ComputeCachedAtan2.cpp	9eab5ed579f9	005f9270	Angle_ComputeCachedAtan2	100.0	259
 matched/005f9380_FUN_005f9380.cpp	a9dafadb6529	005f9380	FUN_005f9380	100.0	239
-matched/005f9470_Geom_BuildBasisFromPoints.cpp	5003926bdb67	005f9470	Geom_BuildBasisFromPoints	74.9	814
+matched/005f9470_Geom_BuildBasisFromPoints.cpp	281588709d32	005f9470	Geom_BuildBasisFromPoints	100.0	814
 matched/005f97a0_Physics_CheckClearance.cpp	7390dae5a611	005f97a0	Physics_CheckClearance	100.0	123
 matched/005f9820_Obj_InitFromVector3.cpp	c444f567538d	005f9820	Obj_InitFromVector3	100.0	71
 matched/005f9870_Class_InitFromParams.cpp	518e01d94570	005f9870	Class_InitFromParams	100.0	127
@@ -26742,7 +26742,7 @@ matched/006c3710_PixelStorm_ProjectionComponent_ctor_dtor.cpp	02807bc488c0	006c3
 matched/006c3750_PixelStorm_ProjectionComponent_vf00.cpp	b431afa59343	006c3750	PixelStorm::ProjectionComponent::vf00	100.0	39
 matched/006c3780_FUN_006c3780.cpp	968d098fc6fd	006c3780	FUN_006c3780	100.0	33
 matched/006c37b0_std_bad_alloc_ctor_dtor.cpp	5a29b225d44d	006c37b0	std::bad_alloc::ctor_dtor	100.0	250
-matched/006c38b0_PixelStorm_ProjectionComponent_vf13.cpp	d255ef7ede6e	006c38b0	PixelStorm::ProjectionComponent::vf13	97.5	1045
+matched/006c38b0_PixelStorm_ProjectionComponent_vf13.cpp	5ca58016d9c1	006c38b0	PixelStorm::ProjectionComponent::vf13	99.0	1045
 matched/006c3cd0_Shutdown_ReleaseGlobalObj.cpp	ea360ddfa723	006c3cd0	Shutdown_ReleaseGlobalObj	100.0	29
 matched/006c3cf0_FUN_006c3cf0.cpp	35fbbfd61912	006c3cf0	FUN_006c3cf0	100.0	1
 matched/006c3d00_FUN_006c3d00.cpp	d72fe5201e32	006c3d00	FUN_006c3d00	100.0	25
@@ -44830,7 +44830,7 @@ matched/00929290_sr_HUDBuy_ctor_dtor.cpp	b1834cf21167	00929290	sr::HUDBuy::ctor_
 matched/0092a1b0_Anim_UpdateRigPositions.cpp	0bfbfd561b10	0092a1b0	Anim_UpdateRigPositions	100.0	2154
 matched/0092aa20_Class_UpdateMotionStep.cpp	b8cc0e03caea	0092aa20	Class_UpdateMotionStep	100.0	9468
 matched/0092cf20_FUN_0092cf20.cpp	0ad28679ba40	0092cf20	FUN_0092cf20	100.0	8472
-matched/0092f040_FUN_0092f040.cpp	cc800acf5c1e	0092f040	FUN_0092f040	99.3	9115
+matched/0092f040_FUN_0092f040.cpp	82de350905a3	0092f040	FUN_0092f040	100.0	9115
 matched/009313f0_Vec_PushBack0x30.cpp	36d8aee96fff	009313f0	Vec_PushBack0x30	100.0	142
 matched/00931480_Vec_PushBackStride56.cpp	5386635a8a90	00931480	Vec_PushBackStride56	100.0	149
 matched/00931520_Vec_PushBack4.cpp	b1502d1bf0af	00931520	Vec_PushBack4	100.0	110
@@ -53947,7 +53947,7 @@ matched/00a9bf60_Havok_ReadBasisAtoms.cpp	e81318cfc352	00a9bf60	Havok_ReadBasisA
 matched/00a9c400_Serialize_WriteAngularMotorAtoms.cpp	bc2eeb40d872	00a9c400	Serialize_WriteAngularMotorAtoms	100.0	849
 matched/00a9c760_Motion_TypeFromName.cpp	984e319b222b	00a9c760	Motion_TypeFromName	100.0	211
 matched/00a9c840_Havok_Joint_LoadFromNodeTree.cpp	950ffee427e6	00a9c840	Havok::Joint_LoadFromNodeTree	100.0	1347
-matched/00a9cd90_Joint_ParseAttributes.cpp	5962e386f62b	00a9cd90	Havok::Joint_ParseAttributes	87.1	1026
+matched/00a9cd90_Joint_ParseAttributes.cpp	b8c7b3b4ba10	00a9cd90	Havok::Joint_ParseAttributes	95.3	1026
 matched/00a9d1a0_HkAnim_WriteAtomsBlock.cpp	ee7bf04550cd	00a9d1a0	Havok::HkAnim_WriteAtomsBlock	100.0	2195
 matched/00a9da40_Physics_ReadRagdollMotorAttrs.cpp	b9eedf9f55b1	00a9da40	Physics_ReadRagdollMotorAttrs	100.0	1187
 matched/00a9def0_Havok_Ragdoll_ParseConstraintAtoms.cpp	214761767c14	00a9def0	Havok::Ragdoll_ParseConstraintAtoms	97.2	2295
@@ -57333,7 +57333,7 @@ matched/00b1fc70_hk3AxisSweep_vf02.cpp	3598d2b8ac47	00b1fc70	hk3AxisSweep::vf02	
 matched/00b20170_hk3AxisSweep_vf04.cpp	a40e4a219296	00b20170	hk3AxisSweep::vf04	100.0	1041
 matched/00b20590_hk3AxisSweep_vf09.cpp	37c5cb46aa6c	00b20590	hk3AxisSweep::vf09	100.0	116
 matched/00b20610_hk3AxisSweep_vf0A.cpp	e81c662bbe52	00b20610	hk3AxisSweep::vf0A	100.0	21
-matched/00b20630_hk3AxisSweep_vf0C.cpp	fa81e68834ea	00b20630	hk3AxisSweep::vf0C	99.8	1710
+matched/00b20630_hk3AxisSweep_vf0C.cpp	de23be5724f5	00b20630	hk3AxisSweep::vf0C	100.0	1710
 matched/00b20ce0_hk3AxisSweep_vf01.cpp	afaf0d37c357	00b20ce0	hk3AxisSweep::vf01	100.0	368
 matched/00b20e50_hk3AxisSweep_vf0E.cpp	b1684e009225	00b20e50	hk3AxisSweep::vf0E	67.9	439
 matched/00b21010_hk3AxisSweep_vf07.cpp	adc65cece107	00b21010	hk3AxisSweep::vf07	100.0	3106

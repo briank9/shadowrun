@@ -12602,7 +12602,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [004eb8e0](../matched/004eb8e0_std_length_error_ctor_dtor.cpp) | `List_IncreaseCount_004eb8e0` | Raises the entry count of a linked list and reports an error when it gets too long. | matched | from code |
 | [004eb980](../matched/004eb980_FUN_004eb980.cpp) | `ListEntry12_Allocate_004eb980` | Gets memory for an array of 12-byte list entries. | matched | from code |
 | [004eb9f0](../matched/004eb9f0_Obj_ScalarDeletingDtor.cpp) | `Obj_ScalarDeletingDtor` | Deleting destructor: frees the memory that the pointer at offset 8 refers to, if any, and then the object itself if asked to. | matched | from code |
-| [004ebc10](../matched/004ebc10_Vec_Resize12Bytes.cpp) | `ObjectManager::ProcessItems` | Processes all queued items of an object manager in batches: items that depend on another item wait until that one is done, and the work queue is drained between batches. | in progress | from code |
+| [004ebc10](../matched/004ebc10_Vec_Resize12Bytes.cpp) | `ObjectManager::ProcessItems` | Processes all queued items of an object manager in batches: items that depend on another item wait until that one is done, and the work queue is drained between batches. | matched | from code |
 | [004ec020](../matched/004ec020_FUN_004ec020.cpp) | `FUN_004ec020` | Returns the first 32-bit value of the object behind the pointer at offset 4 plus 8. | matched | from code |
 | [004ec0b0](../matched/004ec0b0_std_bad_alloc_ctor_dtor.cpp) | `List_NewHead_004ec0b0` | Creates the empty start entry of a linked list. | matched | from code |
 | [004ec110](../matched/004ec110_std_bad_alloc_ctor_dtor.cpp) | `List_NewNode_004ec110` | Creates an entry of a linked list. | matched | from code |
@@ -22652,7 +22652,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0092a1b0](../matched/0092a1b0_Anim_UpdateRigPositions.cpp) | `Anim_UpdateRigPositions` | Draws the HUD icon list: background, icons, names, balance and title text. | matched | from code |
 | [0092aa20](../matched/0092aa20_Class_UpdateMotionStep.cpp) | `Class_UpdateMotionStep` | Draws the buy menu: title and money texts, item rows with prices and owned state, and the rating icons of the selected item. | matched | from code |
 | [0092cf20](../matched/0092cf20_FUN_0092cf20.cpp) | `sr::HUDBuy::DrawMagicPage` | Draws the magic page of the buy screen: title, money and button texts, up to eight rows with name and price in colours for owned, too expensive or locked, and icon, description and value marks of the selected magic. | matched | from code |
-| [0092f040](../matched/0092f040_FUN_0092f040.cpp) | `FUN_0092f040` | Draws the buy menu for items and item groups: title and money texts, rows with prices and owned state, and the details of the selected entry. | in progress | from code |
+| [0092f040](../matched/0092f040_FUN_0092f040.cpp) | `FUN_0092f040` | Draws the buy menu for items and item groups: title and money texts, rows with prices and owned state, and the details of the selected entry. | matched | from code |
 | [009313f0](../matched/009313f0_Vec_PushBack0x30.cpp) | `BuyListEntry_PushBack` | Appends a list entry to an array of the buy screen. | matched | from code |
 | [00931480](../matched/00931480_Vec_PushBackStride56.cpp) | `BuyItem_PushBack` | Appends an item entry to an array of the buy screen. | matched | from code |
 | [00931590](../matched/00931590_std_bad_alloc_ctor_dtor.cpp) | `sr::HUDBuy::RegisterClass` | Start-up: registers the class sr::HUDBuy, the buy screen, so it can be created from game data. | matched | from code |
@@ -24415,7 +24415,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [005f91a0](../matched/005f91a0_Obj_GetCachedAngleAtan2.cpp) | `gaia::ViewDirection::GetLocalYaw` | Returns how far to the side a point lies, as seen by the viewer. | matched | from code |
 | [005f9270](../matched/005f9270_Angle_ComputeCachedAtan2.cpp) | `gaia::ViewDirection::GetLocalPitch` | Returns how far up or down a point lies, as seen by the viewer. | matched | from code |
 | [005f9380](../matched/005f9380_FUN_005f9380.cpp) | `FUN_005f9380` | Multiplies a vector by a 3x3 matrix and returns the output vector. | matched | from code |
-| [005f9470](../matched/005f9470_Geom_BuildBasisFromPoints.cpp) | `Geom_BuildBasisFromPoints` | Computes the direction between two points in world and local space and presets the yaw and pitch angles for degenerate cases. | in progress | from code |
+| [005f9470](../matched/005f9470_Geom_BuildBasisFromPoints.cpp) | `Geom_BuildBasisFromPoints` | Computes the direction between two points in world and local space and presets the yaw and pitch angles for degenerate cases. | matched | from code |
 | [005f97a0](../matched/005f97a0_Physics_CheckClearance.cpp) | `gaia::ViewDirection::IsWithinAngles` | Tells whether a point lies in front of a viewer within given angles. | matched | from code |
 | [005f9820](../matched/005f9820_Obj_InitFromVector3.cpp) | `gaia::ViewDirection::Set_005f9820` | Works out the direction from a viewer to a point. | matched | from code |
 | [005f9870](../matched/005f9870_Class_InitFromParams.cpp) | `gaia::ViewDirection::Set_005f9870` | Works out the direction from a viewer to a point. | matched | from code |
@@ -32865,7 +32865,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [00b1fc70](../matched/00b1fc70_hk3AxisSweep_vf02.cpp) | `hkp3AxisSweep::addObject` | Adds an object with its bounding box to the collision broad phase and lists every object it overlaps from the start. | matched | from code |
 | [00b20170](../matched/00b20170_hk3AxisSweep_vf04.cpp) | `hkp3AxisSweep::removeObject` | Removes an object from the collision broad phase and lists every pair that ends with it. | matched | from code |
 | [00b20590](../matched/00b20590_hk3AxisSweep_vf09.cpp) | `hkp3AxisSweep::getAllAabbs` | Lists the bounding boxes of all real objects in the collision broad phase, leaving out the marker entries. | matched | from code |
-| [00b20630](../matched/00b20630_hk3AxisSweep_vf0C.cpp) | `hk3AxisSweep` | Broad phase query: finds every object whose box overlaps a given box. | in progress | from code |
+| [00b20630](../matched/00b20630_hk3AxisSweep_vf0C.cpp) | `hk3AxisSweep` | Broad phase query: finds every object whose box overlaps a given box. | matched | from code |
 | [00b21010](../matched/00b21010_hk3AxisSweep_vf07.cpp) | `hkp3AxisSweep::updateAabbs` | Moves a batch of objects' bounding boxes in the collision broad phase and records which object pairs start or stop overlapping. | matched | from code |
 | [00b21c40](../matched/00b21c40_hk3AxisSweep_vf10.cpp) | `hkp3AxisSweep::castRay` | Casts a bundle of rays from one start point through the collision broad phase to find which objects they could hit. | in progress | from code |
 | [00b226e0](../matched/00b226e0_hk3AxisSweep_vf14.cpp) | `hk3AxisSweep::castAabb` | Sweeps a box through the broad phase to find what it could hit. | matched | from code |
@@ -33830,7 +33830,7 @@ reconstructed code and has not been checked in the game yet. Names are our own u
 | [0055e7c0](../matched/0055e7c0_Elemental_ShaderBall_vf0E.cpp) | `Elemental::ShaderBall::AddParameters` | Adds the values of a material to a group of shader parameters. | matched | from code |
 | [0055e9f0](../matched/0055e9f0_Thunk_HandleAssign.cpp) | `Thunk_HandleAssign` | Sets the object that the reference at offset 0x70 points to. | matched | from code |
 | [0055ecc0](../matched/0055ecc0_Elemental_ShaderBall_vf0F.cpp) | `Elemental::ShaderBall::CollectTextures` | Adds all textures of a material to a list. | matched | from code |
-| [0055f3c0](../matched/0055f3c0_Elemental_ShaderBall_vf01.cpp) | `Elemental_ShaderBall_vf01` | Loads the ShaderBall element from a stream, resolves its cached resources and removes entry 0x2e. | in progress | from code |
+| [0055f3c0](../matched/0055f3c0_Elemental_ShaderBall_vf01.cpp) | `Elemental_ShaderBall_vf01` | Loads the ShaderBall element from a stream, resolves its cached resources and removes entry 0x2e. | matched | from code |
 | [0055f910](../matched/0055f910_Elemental_ShaderBall_ctor_dtor.cpp) | `Elemental::ShaderBall::ShaderBall` | Creates an empty material. | matched | from code |
 | [0055f960](../matched/0055f960_Elemental_ShaderBall_ctor_dtor.cpp) | `Elemental::ShaderBall::~ShaderBall` | Destroys a material. | matched | from code |
 | [0055fa20](../matched/0055fa20_Factory_CreateShaderBall.cpp) | `Elemental::ShaderBall::Create` | Creates an object of the class Elemental::ShaderBall: gets 136 bytes and a handle, then runs the constructor with the class data; returns null when there is no memory. | matched | from code |
