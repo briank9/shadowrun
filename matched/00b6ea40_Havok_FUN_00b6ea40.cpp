@@ -11,11 +11,11 @@ struct PolyBase {
     short refCount;
     PolyBase() : refCount(1) {}
 };
-struct Poly : PolyBase {
+struct Polyb6ea40 : PolyBase {
     Arr a;
     float f14;
     virtual void vf();
-    Poly();
+    Polyb6ea40();
 };
 // FUNCTION: 00b6ea40
-Poly::Poly() : f14(0.0f) {}
+Polyb6ea40::Polyb6ea40() : f14(0.0f) {}

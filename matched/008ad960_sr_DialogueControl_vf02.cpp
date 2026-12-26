@@ -17,7 +17,7 @@ struct Stream {
   virtual void Write(const void* src, unsigned n);     // slot 7 (+0x1c)
 };
 
-struct Obj {
+struct Obj46e150 {
   void Save(Stream* s, Rec* r);                        // 0x46e150
 };
 
@@ -40,7 +40,7 @@ struct ControlBase {
 namespace sr {
 struct DialogueControl : ControlBase {
   char pad_0[0xc];
-  Vec<Obj*> items;                                     // +0x0c
+  Vec<Obj46e150*> items;                                     // +0x0c
   PairArray pairs;                                     // +0x1c
   U32 f[28];                                           // +0x24 .. +0x90
   void vf02(Stream* s, Rec* r);

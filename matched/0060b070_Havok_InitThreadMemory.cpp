@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [Physics] Prepares a thread for the use of the physics engine.
 // NAME: Havok_InitThread
-extern "C" __declspec(dllimport) void* __cdecl _aligned_malloc(unsigned int size, unsigned int align);
+extern void* (__cdecl* g_alignedMalloc_0110ecbc)(unsigned int size, unsigned int align);
 extern "C" __declspec(dllimport) void __cdecl _aligned_free(void* p);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct CRITICAL_SECTION_ { int d[6]; };
@@ -21,7 +21,7 @@ struct hkThreadMemory {
   virtual void s1();
   virtual void setStackArea(void* buf, int nbytes);
   void* allocateStack(int nbytes, int cls);
-  static void* operator new(unsigned int n) { return _aligned_malloc(n, 16); }
+  static void* operator new(unsigned int n) { return g_alignedMalloc_0110ecbc(n, 16); }
   static void operator delete(void* p) { _aligned_free(p); }
   int pad[0xcb];
 };

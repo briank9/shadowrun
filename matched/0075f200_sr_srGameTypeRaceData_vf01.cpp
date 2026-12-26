@@ -73,9 +73,9 @@ struct Values {
     void push_back(const int& value);
 };
 
-struct Pair {
+struct Pair51cd80 {
     unsigned __int64 value;
-    Pair() : value(0) {}
+    Pair51cd80() : value(0) {}
 };
 
 namespace sr {
@@ -84,19 +84,19 @@ struct GameDataBase {
     void vf01(Stream*, const Id&, Ctx*);
 };
 struct srGameTypeRaceData : GameDataBase {
-    Pair f10, f18;
+    Pair51cd80 f10, f18;
     Array<E8> m20;
     Values m28;
     StoredValue m38;
     int f3c, f40, f44;
     int f48, f4c, f50, f54;
-    Pair f58, f60, f68, f70, f78;
+    Pair51cd80 f58, f60, f68, f70, f78;
     String m80;
     int f84;
     int f88;
     bool b8c;
-    std::vector<Pair> m90;
-    std::vector<Pair> ma0;
+    std::vector<Pair51cd80> m90;
+    std::vector<Pair51cd80> ma0;
     void vf01(Stream* s, const Id& id, Ctx* c);
 };
 
@@ -144,7 +144,7 @@ void srGameTypeRaceData::vf01(Stream* s, const Id& id, Ctx* c)
         int count;
         s->Read(&count, 4);
         for (int i = 0; i < count; ++i) {
-            Pair pair;
+            Pair51cd80 pair;
             s->Read(&pair, 8);
             m90.push_back(pair);
             ma0.push_back(pair);
@@ -153,13 +153,13 @@ void srGameTypeRaceData::vf01(Stream* s, const Id& id, Ctx* c)
         int count;
         s->Read(&count, 4);
         for (int i = 0; i < count; ++i) {
-            Pair pair;
+            Pair51cd80 pair;
             s->Read(&pair, 8);
             m90.push_back(pair);
         }
         s->Read(&count, 4);
         for (int i = 0; i < count; ++i) {
-            Pair pair;
+            Pair51cd80 pair;
             s->Read(&pair, 8);
             ma0.push_back(pair);
         }

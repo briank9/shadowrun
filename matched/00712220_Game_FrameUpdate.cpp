@@ -43,8 +43,8 @@ struct Slot { int value; Slot(int i) : value(i) {} };
 int Shell_LoadSceneWithTransition(int, Slot, bool); // 0x420630
 bool Menu_HandleInputMessage(int, int, int);    // 0x419200
 
-struct Session { void Update(); };              // 0x735150
-extern Session* g_session;                      // 0x194352c
+struct Session735150 { void Update(); };              // 0x735150
+extern Session735150* g_session;                      // 0x194352c
 struct Timer { unsigned GetValue(); };         // 0x731870
 extern Timer* g_timer;                          // 0x1943528
 extern unsigned g_threshold;                    // 0x1942e40

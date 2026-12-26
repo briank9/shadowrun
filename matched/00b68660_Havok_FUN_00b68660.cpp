@@ -8,11 +8,11 @@ struct hkReferencedObject : hkBaseObject {
     hkReferencedObject() : m_referenceCount(1) {}
 };
 struct hkpShapeContainer { virtual ~hkpShapeContainer() {} virtual int getNumChildShapes() const; };
-struct D : hkReferencedObject, hkpShapeContainer {
+struct Db68660 : hkReferencedObject, hkpShapeContainer {
     int m_c;                                           // +0x0c
-    D();
-    virtual ~D();
+    Db68660();
+    virtual ~Db68660();
 };
 
 // FUNCTION: 00b68660
-D::D() { m_c = 0; }
+Db68660::Db68660() { m_c = 0; }

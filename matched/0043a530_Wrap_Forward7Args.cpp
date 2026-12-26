@@ -41,16 +41,16 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-struct E { int a[1]; };
-typedef std::deque<E, GameAlloc<E> > D;
+struct E43a1d0 { int a[1]; };
+typedef std::deque<E43a1d0, GameAlloc<E43a1d0> > D;
 
-typedef void (D::*PF1)(const E&); PF1 U1() { return &D::push_back; } PF1 U2() { return &D::push_front; }
+typedef void (D::*PF1)(const E43a1d0&); PF1 U1() { return &D::push_back; } PF1 U2() { return &D::push_front; }
 typedef void (D::*PF2)(); PF2 U3() { return &D::pop_front; } PF2 U4() { return &D::pop_back; } PF2 U5() { return &D::clear; }
 void U6(D* d) { d->~D(); }
 typedef void (D::*PF3)(unsigned int); PF3 U7() { return &D::resize; }
 typedef D::iterator (D::*PF4)(D::iterator); PF4 U8() { return &D::erase; }
 typedef D::iterator (D::*PF5)(D::iterator, D::iterator); PF5 U9() { return &D::erase; }
-typedef D::iterator (D::*PF6)(D::iterator, const E&); PF6 U10() { return &D::insert; }
+typedef D::iterator (D::*PF6)(D::iterator, const E43a1d0&); PF6 U10() { return &D::insert; }
 
 // FUNCTION: 0043a530 ??$copy@V?$_Deque_iterator@UE@@V?$GameAlloc@UE@@@@$0A@@std@@V12@@std@@YA?AV?$_Deque_iterator@UE@@V?$GameAlloc@UE@@@@$0A@@0@V10@00@Z
 void stl_anchor_00592220() {}

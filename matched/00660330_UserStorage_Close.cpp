@@ -31,13 +31,13 @@ __forceinline LogObj* UsLog(LogObj* p)
     return p;
 }
 
-struct StorageFile { void Close(); char pad[0x458]; };   // 0x660110
+struct StorageFile660110 { void Close(); char pad[0x458]; };   // 0x660110
 
 struct UserStorage {
     char pad_0[0x50];
     int user;                                    // +0x50
     char pad_54[4];
-    StorageFile files[3];                        // +0x58
+    StorageFile660110 files[3];                        // +0x58
     bool open;                                   // +0xd60
     void Close();
 };

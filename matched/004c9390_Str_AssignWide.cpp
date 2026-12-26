@@ -11,15 +11,15 @@ struct WBuf {
     void Reserve(unsigned int n);
 };
 
-struct WStr {
+struct WStr4c9390 {
     WBuf buf;
     int len;
     bool owned;
-    WStr(const wchar_t* s);
+    WStr4c9390(const wchar_t* s);
 };
 
 // FUNCTION: 004c9390
-WStr::WStr(const wchar_t* s) {
+WStr4c9390::WStr4c9390(const wchar_t* s) {
     buf.p = 0;
     if (s) {
         unsigned int n = wcsnlen(s, 0x7fffffff) + 1;

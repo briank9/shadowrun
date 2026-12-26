@@ -35,11 +35,11 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-struct X { __int64 t; int rest[(0x68 - 8)/4]; };
+struct X6a3750 { __int64 t; int rest[(0x68 - 8)/4]; };
 struct XLess {
-  __declspec(noinline) bool operator()(const X& a, const X& b) const { return a.t < b.t; }
+  __declspec(noinline) bool operator()(const X6a3750& a, const X6a3750& b) const { return a.t < b.t; }
 };
-typedef std::set<X, XLess, GameAlloc<X> > M;
+typedef std::set<X6a3750, XLess, GameAlloc<X6a3750> > M;
 
 // FUNCTION: 006a3a00
-M::iterator Use(M& m, M::iterator it, const X& v) { return m.insert(it, v); }
+M::iterator Use(M& m, M::iterator it, const X6a3750& v) { return m.insert(it, v); }

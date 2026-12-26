@@ -27,13 +27,13 @@ struct Base {
   ~Base();
   int pad_0[0x10 / 4];
 };
-struct Entry : Base {
+struct Entry565ae0 : Base {
   unsigned hOwner;   // +0x10
-  ~Entry();
+  ~Entry565ae0();
 };
 
 // FUNCTION: 00565ae0
-Entry::~Entry()
+Entry565ae0::~Entry565ae0()
 {
   Owner* o = Resolve(&g_HandleTable[hOwner & 0xffff], hOwner);
   if (o) o->Release(this);

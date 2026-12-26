@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FUNCTION: 00a4a050
-extern "C" __declspec(dllimport) void __cdecl _aligned_free(void* memblock);
+extern void (__cdecl* g_alignedFree_0110ecc0)(void* memblock);
 struct hkThreadMemory {
     void Cleanup();
     virtual void vf00();
@@ -8,7 +8,7 @@ struct hkThreadMemory {
 };
 void* operator new(unsigned int s);
 void operator delete(void* p) {
-    _aligned_free(p);
+    g_alignedFree_0110ecc0(p);
 }
 hkThreadMemory::~hkThreadMemory() {
     Cleanup();

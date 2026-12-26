@@ -3,12 +3,12 @@
 struct ListBase {
     ~ListBase();
 };
-struct List : ListBase {
+struct List657f80 : ListBase {
     void clear_00657a80();
-    ~List();
+    ~List657f80();
 };
 
 // FUNCTION: 00657f80
-List::~List() {
+List657f80::~List657f80() {
     clear_00657a80();
 }

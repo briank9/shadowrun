@@ -5,17 +5,17 @@ struct Vec3 { float x, y, z; };
 struct Handle { unsigned id; };
 struct Positions;
 struct Region;
-struct Record {
+struct Record5e6eb0 {
     int a, index, rest[6];
-    void CopyFrom(const Record&);
+    void CopyFrom(const Record5e6eb0&);
 };
-extern const Record g_emptyRecord;
+extern const Record5e6eb0 g_emptyRecord;
 struct Options {
     int bits[8];
     void CopyFrom(const Options&);
 };
 struct Plan {
-    Record source, destination;
+    Record5e6eb0 source, destination;
     int data[33];
     Plan();
     ~Plan();
@@ -37,7 +37,7 @@ struct Map {
     char pad[0x14];
     bool enabled[2];
     __forceinline bool Enabled(const unsigned& i) const { const bool* p = enabled; return p[i]; }
-    void Claim(const Vec3&, int, Record*, int, int);
+    void Claim(const Vec3&, int, Record5e6eb0*, int, int);
 };
 struct Maps { Map* current; };
 struct World { char pad[0x3c0]; Maps* maps; };
@@ -59,7 +59,7 @@ struct Actor {
 struct Action {
     int state;
     Actor* actor;
-    Record start, end;
+    Record5e6eb0 start, end;
     int mode;
     Options options;
     char pad6c[2];

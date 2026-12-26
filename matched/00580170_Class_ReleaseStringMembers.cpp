@@ -10,12 +10,12 @@ struct String {
       Mem_FreeOrRelease((long*)data - 1, g_heap);
   }
 };
-struct Record {
+struct Record580170 {
   String first, second;
   int value;
   String third;
-  ~Record();
+  ~Record580170();
 };
 
 // FUNCTION: 00580170 ??1Record@@QAE@XZ
-Record::~Record() {}
+Record580170::~Record580170() {}

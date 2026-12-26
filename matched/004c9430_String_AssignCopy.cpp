@@ -12,15 +12,15 @@ struct RefBuf {
   void Alloc(unsigned int n);   // 0x4118c0
 };
 
-struct String {
+struct String4c9430 {
   RefBuf buf;
   unsigned int size;
   bool owned;
-  String(const char* s);
+  String4c9430(const char* s);
 };
 
 // FUNCTION: 004c9430
-String::String(const char* s) {
+String4c9430::String4c9430(const char* s) {
   buf.p = 0;
   if (s) {
     unsigned int n = strnlen(s, 0x7fffffff) + 1;

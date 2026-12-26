@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.4% (same size, 1 of 340 rows left, was 85.2% with 22 rows): the store of scale.y comes one instruction later than in the original
+// STATUS: MATCH
 // FUNCTION: 00a5d140
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Finds the vertex of a byte-compressed convex shape that lies farthest along a given direction, testing four vertices at a time.
@@ -86,8 +86,8 @@ void hkPackedConvexVerticesShape::getSupportingVertex(const hkVector4& direction
     scale.z = m_aabbExtents.z * (double)(1.0f / 255.0f);
     hkVector4 v;
     const int& q = best & 3; const int k = q + ((unsigned)best >> 2) * 12;
-    const FourVectors& f = (const FourVectors&)m_vertices[0].m_x[k];
-    v(0) = hkReal(f.m_x[0]); v(1) = hkReal(f.m_y[0]); v(2) = hkReal(f.m_z[0]);
+    const FourVectors* __restrict f = (const FourVectors*)&m_vertices[0].m_x[k];   // never overlaps the output vertex
+    v(0) = hkReal(f->m_x[0]); v(1) = hkReal(f->m_y[0]); v(2) = hkReal(f->m_z[0]);
     v(0) = v(0) * scale.x + m_aabbMin.x;
     v(1) = v(1) * scale.y + m_aabbMin.y;
     v(2) = v(2) * scale.z + m_aabbMin.z;

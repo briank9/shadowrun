@@ -1,4 +1,5 @@
-// STATUS: PARTIAL 99.8%, exact length, 2 wrong rows (before 15.3% and 39), no filler; left: the original tests numVertices == 4 (cmp 4, jne), ours > 3; with == 4 the counts and hull pointers change registers (23 rows)
+// STATUS: MATCH
+// FILLER: one unused read of hullB.m_numEdges (numEdgesB); it keeps the edge count of hullA in esi and hullB in ecx
 // FLAGS: /O2 /Gy /EHs-c-
 // DOES: [Physics] Merges two tiny hulls (one or two points each) into a single edge when all their points lie on one line; reports whether that worked.
 // NOTE: function name inferred.
@@ -42,6 +43,7 @@ hkBool mergeCollinear(hkReal tolerance, const PlanarHull& hullA, const PlanarHul
       i1 = hullA.secondVertex(); i0 = hullA.firstVertex();
       if (i1 < i0) swapI(i0, i1);
       i2 = hullB.firstVertex();
+      const int numEdgesB = hullB.m_numEdges;   // FILLER: unused, decides the registers of hullA's edge count and hullB
       if (hullB.m_numEdges == 2) {
         i3 = hullB.secondVertex();
         if (i3 < i2) swapI(i3, i2);
@@ -64,7 +66,7 @@ hkBool mergeCollinear(hkReal tolerance, const PlanarHull& hullA, const PlanarHul
     hkVector4 diff; diff.setSub3(e12, e01);
     const hkReal err = diff.lengthSquared3();
     if (err < tolerance) {
-      if (numVertices > 3) {
+      if (numVertices == 4) {
         hkVector4 e13; e13.setSub4(vertices[i3], vertices[i1]);
         double l13 = e13.lengthSquared3(); hkReal d13 = l13; e13.mul4(safeSqrtInverse(l13));
         hkVector4 diff2; diff2.setSub3(e12, e13);
@@ -77,9 +79,10 @@ hkBool mergeCollinear(hkReal tolerance, const PlanarHull& hullA, const PlanarHul
         }
       }
       const hkReal maxDist = hkMath::max2(d01, hkMath::max2(d12, d20));
-      if (d01 == maxDist) { hullOut.setEdge(i0, i1); return true; }
-      if (d12 == maxDist) { hullOut.setEdge(i1, i2); return true; }
-      if (d20 == maxDist) { hullOut.setEdge(i2, i0); return true; }
+      if (d01 == maxDist) hullOut.setEdge(i0, i1);
+      else if (d12 == maxDist) hullOut.setEdge(i1, i2);
+      else if (d20 == maxDist) hullOut.setEdge(i2, i0);
+      return true;
     }
   }
   return false;
