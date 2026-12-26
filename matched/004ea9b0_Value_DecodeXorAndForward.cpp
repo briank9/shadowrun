@@ -1,3 +1,5 @@
+// DOES: [Text] Looks up a displayed text whose number is stored in hidden form.
+// NAME: HiddenInt_GetText_004ea9b0
 // FUNCTION: 004ea9b0
 struct Mgr {
     void Forward(void* arg, unsigned int v, void* self);

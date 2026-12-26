@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Creates the global record at 01540600, with which results of a match are reported to LIVE: two empty user identifiers and empty lists; registers its clean-up.
+// NAME: GameReport_Init
 struct GObj { int d[1]; void Ctor(); };
 extern GObj g_obj_1540604;
 extern unsigned char g_b1540600;

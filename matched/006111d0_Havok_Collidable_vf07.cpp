@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2 /EHsc /GS
+// DOES: [Physics] Takes the body of an object out of the physics world, if it is in it, and then releases the object.
+// NAME: Havok::Collidable::Release
 struct HE { void* obj; unsigned tag; };
 extern HE g_HT[];
 template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile HE* q = &g_HT[h0 & 0xffff]; void* o = q->obj; unsigned t = q->tag; volatile HE e; e.obj = o; unsigned hh = h0; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }

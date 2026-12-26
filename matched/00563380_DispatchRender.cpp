@@ -1,6 +1,8 @@
 // FUNCTION: 00563380
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Draws with a shader: with the short setup once, otherwise once for each pass of the shader; the drawing itself is virtual function 45 of the rasterizer.
+// NAME: Shader_DrawPrimitivePasses_00563380
 
 struct Inner {
     unsigned char pad0[0x18];

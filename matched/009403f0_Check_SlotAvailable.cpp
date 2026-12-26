@@ -1,3 +1,5 @@
+// DOES: [Weapons] Returns whether one of the four weapon slots of a character holds a weapon.
+// NAME: sr::Biped::HasWeaponInSlot
 // FUNCTION: 009403f0
 struct Slot {
   int v;

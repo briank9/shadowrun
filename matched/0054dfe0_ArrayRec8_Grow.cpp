@@ -1,5 +1,7 @@
 // FUNCTION: 0054dfe0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Makes an array of 8-byte values long enough for a given position; the old entries stay.
+// NAME: Array8_Grow_0054dfe0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

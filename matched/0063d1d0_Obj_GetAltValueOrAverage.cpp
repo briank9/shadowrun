@@ -1,3 +1,5 @@
+// DOES: [Network] Returns the measured average, or the value at offset 0x71c as long as nothing was measured.
+// NAME: Netlib::DyconetConnection::GetReceivedAverage_0063d1d0
 // FUNCTION: 0063d1d0
 struct Sub {
     bool HasAvg();

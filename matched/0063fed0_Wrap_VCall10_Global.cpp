@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class Netlib::TransferAuthorityRequestMessage back to the memory object of the network library (memory category 0x22).
+// NAME: Netlib::TransferAuthorityRequestMessage::Release
 // FUNCTION: 0063fed0
 struct MsgId {
     int id;

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Core] Fills an array with a given number of 16-byte records, copied from a plain list in memory.
+// NAME: Array16_Assign_00701230
 // FUNCTION: 00701230
 struct AllocDesc { int x; };
 extern AllocDesc k_desc_11e86e0;

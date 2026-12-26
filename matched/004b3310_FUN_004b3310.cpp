@@ -1,3 +1,5 @@
+// DOES: [Animation] Sets a value to zero and, if asked to, its up to two older values as well.
+// NAME: PairOfFloats_Reset_004b3310
 // FUNCTION: 004b3310
 struct S3310 {
     char pad0[0x18];

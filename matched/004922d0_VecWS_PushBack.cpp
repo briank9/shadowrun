@@ -1,5 +1,7 @@
 // FUNCTION: 004922d0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Adds a shared text to the end of a growable list and returns its position.
+// NAME: SharedStringVector_PushBack_004922d0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

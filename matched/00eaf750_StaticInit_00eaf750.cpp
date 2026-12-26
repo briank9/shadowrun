@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbFootIkGains as it was in version 4.1.0-r1 of the library, at 019603d8: size not given, 4 members (onOffGain, ascendingGain, standAscendingGain, descendingGain).
+// NAME: HavokClass_Init_hkbFootIkGains_410r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

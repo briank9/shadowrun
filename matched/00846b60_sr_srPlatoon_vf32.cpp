@@ -1,3 +1,5 @@
+// DOES: [AI] Per-frame update of a platoon of bots: runs the update of the base class and, when a condition holds, looks for the character it has to look after.
+// NAME: sr::srPlatoon::Update
 // FUNCTION: 00846b60
 struct srPlatoon {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

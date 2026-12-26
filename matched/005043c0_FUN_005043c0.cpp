@@ -1,3 +1,5 @@
+// DOES: [Math] Sets a matrix of four rows and four columns to "no change" (identity).
+// NAME: Matrix4x4_SetIdentity
 // FUNCTION: 005043c0
 struct Init005043c0 {
     float f00, f04, f08, f0c;

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Particles] Creates an object of class PixelStorm::HighCapacityEmitterCube with its standard values.
+// NAME: PixelStorm::HighCapacityEmitterCube::Create
 // FUNCTION: 006e54a0 ?Create@Factory6e@@YAPAUObj@@PAX@Z
 extern char g_00f4151c[];
 extern "C" void* __cdecl Alloc(unsigned int size, void* pool);

@@ -1,3 +1,5 @@
+// DOES: [Core] Changes the number of 4-byte entries of an array; new entries are zero.
+// NAME: DwordArray_ResizeZeroed_0048c8c0
 // FUNCTION: 0048c8c0
 inline void* __cdecl operator new(unsigned int, void* p) { return p; }
 struct Arr {

@@ -1,3 +1,5 @@
+// DOES: [Memory] Gives a block back to the free lists of the thread: chooses one of the 17 sizes and passes blocks on to the common memory when the list is full.
+// NAME: hkThreadMemory_FreeBySize_005046a0
 // FUNCTION: 005046a0
 extern "C" void __cdecl __debugbreak(void);
 #pragma intrinsic(__debugbreak)

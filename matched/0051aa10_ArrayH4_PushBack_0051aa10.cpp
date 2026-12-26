@@ -1,3 +1,5 @@
+// DOES: [Core] Adds one entry to the end of an array of object references.
+// NAME: HandleArray_Append_0051aa10
 // FUNCTION: 0051aa10
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0

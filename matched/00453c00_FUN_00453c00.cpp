@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Menus] Order of two entries of the server list: first those with the mark of bit 6, then by name from A to Z.
+// NAME: ServerEntry_SortByNameUp_00453c00
 #include <wchar.h>
 #pragma intrinsic(wcscmp)
 struct SObj {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkCallbackConstraintMotor as it was in version 4.5.0-b1 of the library, at 0195f070: size not given, derived from hkLimitedForceConstraintMotor, 5 members (callbackFunc, callbackType, userData0, userData1, userData2), 1 enum (CallbackType).
+// NAME: HavokClass_Init_hkCallbackConstraintMotor_450b1
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

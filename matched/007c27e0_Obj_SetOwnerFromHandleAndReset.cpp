@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Camera] Lets the free debug camera follow the object that the given view follows, and puts it behind that object.
+// NAME: sr::FlyGhost::FollowSameObject
 struct HE { void* obj; unsigned tag; };
 extern HE g_HT[];
 template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile unsigned& h = (volatile unsigned&)h0; volatile HE* q0 = g_HT; volatile HE* q = q0 + (h & 0xffff); void* o = q->obj; unsigned t = q->tag; unsigned hh = h; volatile HE e; e.obj = o; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }

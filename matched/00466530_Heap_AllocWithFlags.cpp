@@ -1,5 +1,7 @@
 // FUNCTION: 00466530
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Gets a block from a heap and fills it with zeros when bit 30 of the options is set.
+// NAME: Heap_AllocateWithFlags
 extern "C" void* __cdecl memset(void* p, int c, unsigned int n);
 struct Flags {
     unsigned int m_bits;

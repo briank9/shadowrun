@@ -1,4 +1,6 @@
 // STATUS: ? (partial; header was wrongly MATCH)
+// DOES: [Network] Works out how urgent the position of a character is for a client: a fixed value when this client has no mark, else as in the base class.
+// NAME: sr::BipedPositionUpdate::UpdatePriority
 extern int DAT_01104478;
 struct Ent50 {
   char pad_0[0x50];

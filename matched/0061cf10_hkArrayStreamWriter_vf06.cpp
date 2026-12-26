@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Files] Moves the writing position of a Havok writer into memory: from the start, from the present place or from the end; makes the array longer when needed.
+// NAME: hkArrayStreamWriter::Seek
 struct hkArr; extern "C" void __cdecl hkArrayBase_reserveExactly(hkArr* arr, int newCap, int elemSize);
 struct hkArr { char* d; int n; int c;
   __forceinline void setSize(int m, char f) { int old = n; if (m > old) { int cap = c & 0x3fffffff; if (cap < m) { int nc = cap * 2; nc = m < nc ? nc : m; hkArrayBase_reserveExactly(this, nc, 1); } for (int i = old; i < m; ++i) d[i] = f; } n = m; }

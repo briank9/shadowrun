@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Startup] Fills three global tables of ten offsets (three floats each) at 01959f50, 01959fc8 and 0195a040 with multiples of the step at 01105814 (0.025): up, sideways and so on. What they are for is not known.
+// NAME: OffsetTables_Init_01959f50
 // Dynamic initialisers of three neighbouring tables of 2D/3D sample offsets,
 // all multiples of one global step (0.025).
 extern float g_step_01105814;

@@ -1,5 +1,7 @@
 // FUNCTION: 00802ec0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Stores a point and one more number at offset 0x218 of the object.
+// NAME: AI_SetTurnTarget_00802ec0
 struct Vec3 { float x, y, z; };
 struct Obj {
     unsigned char pad[0x218];

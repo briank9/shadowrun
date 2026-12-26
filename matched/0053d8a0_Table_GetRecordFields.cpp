@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Gives out the four values of one camera view: near and far distance, ratio of the sides and angle of view.
+// NAME: Camera_GetViewValues
 struct Rec {
   char pad_0[0x40];
   float f40;

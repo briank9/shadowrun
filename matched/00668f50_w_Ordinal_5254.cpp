@@ -1,3 +1,5 @@
+// DOES: [Network] Cancels a request to the LIVE library when it is still running (state 0x3e5), and clears its mark.
+// NAME: LiveRequest_Cancel_00668f50
 void __stdcall Ordinal_5254(volatile unsigned int* p);
 struct OrdObj {
   char flag;

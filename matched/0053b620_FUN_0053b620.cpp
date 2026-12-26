@@ -1,5 +1,7 @@
 // v1: double a, b inside E16 (emits movq) + void Assign
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies a whole array of 16-byte records from another array; the old contents are lost.
+// NAME: Array16_CopyFrom_0053b620
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Clears a global table of 20 entries of 16 bytes at 0153df30 (0 and the unset number 80000000) and sets the switch at 0153df21; belongs to the bandwidth tests.
+// NAME: BandwidthTests_Init
 // FUNCTION: 00e913b0
 struct Ent { unsigned a; unsigned b; unsigned c; unsigned d; };
 extern Ent g_ent[20];

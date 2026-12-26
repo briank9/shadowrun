@@ -1,3 +1,5 @@
+// DOES: [Core] Copies a whole array of 28-byte records from another array; the old contents are lost.
+// NAME: Array28_CopyFrom_007bb720
 // FUNCTION: 007bb720
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0

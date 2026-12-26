@@ -1,3 +1,5 @@
+// DOES: [Core] Turns a byte into a wide text with ten as the base.
+// NAME: SharedWString_FromByte
 // FUNCTION: 00488b80
 extern "C" __declspec(dllimport) int __cdecl _itow_s(int val, wchar_t* buf, unsigned int sz, int radix);
 struct WStr {

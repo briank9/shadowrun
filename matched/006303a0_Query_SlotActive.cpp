@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Tells whether a local user is signed in; while one of the four users is chosen, no for all others.
+// NAME: Netlib::UserManager::IsUserSignedIn
 struct Q {
     char pad_0[0x24];
     int slot[64];

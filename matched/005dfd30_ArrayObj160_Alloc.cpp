@@ -1,5 +1,7 @@
 // FUNCTION: 005dfd30
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Gives an array room for a number of 352-byte records; the old contents are lost.
+// NAME: Array352_Allocate_005dfd30
 
 struct AllocDesc { int x; };
 extern AllocDesc g_alloc;

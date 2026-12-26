@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class Netlib::RequestLeaveMessage back to the memory object of the network library (memory category 0x25).
+// NAME: Netlib::RequestLeaveMessage::Release
 // FUNCTION: 00640100
 struct MsgId {
     int id;

@@ -1,3 +1,5 @@
+// DOES: [Animation] Lets go of all clips in a blender that belong to a given model, for example a weapon.
+// NAME: Anim::AnimBlender::ReleaseClipsOf
 // FUNCTION: 004a93e0
 struct Inner {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

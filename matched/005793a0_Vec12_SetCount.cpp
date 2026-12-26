@@ -1,5 +1,7 @@
 // FUNCTION: 005793a0
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Core] Changes the number of entries of a growable list of 12-byte records and gets more room when needed.
+// NAME: Array12_SetCount_005793a0
 
 struct AllocDesc { int x; };
 extern AllocDesc g_alloc;

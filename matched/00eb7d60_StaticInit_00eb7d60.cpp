@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbAdditiveBinaryBlenderGenerator as it was in version 4.0.3-r1 of the library, at 019665dc: size not given, derived from hkbBinaryBlenderGenerator, no members of its own.
+// NAME: HavokClass_Init_hkbAdditiveBinaryBlenderGenerator_403r1
 extern char e_0[];
 extern char e_1[];
 struct hkClass {

@@ -1,3 +1,5 @@
+// DOES: [HUD] When the wanted number is not yet reached, sets the element to state 3 and its time to zero, and returns yes.
+// NAME: HUDCounter_ShowIfOpen_009085f0
 // FUNCTION: 009085f0
 struct Obj {
     unsigned char pad0[0xd4];

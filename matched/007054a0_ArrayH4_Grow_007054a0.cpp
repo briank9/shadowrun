@@ -1,3 +1,5 @@
+// DOES: [Core] Makes an array of object references long enough for a given position; the old entries stay.
+// NAME: HandleArray_Grow_007054a0
 // FUNCTION: 007054a0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x01279914

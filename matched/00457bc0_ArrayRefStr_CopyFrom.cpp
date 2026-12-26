@@ -1,5 +1,7 @@
 // FUNCTION: 00457bc0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Copies a whole array of shared texts from another array; the old contents are lost.
+// NAME: SharedStringArray_CopyFrom_00457bc0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct AllocDesc { int x; };

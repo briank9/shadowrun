@@ -1,4 +1,6 @@
 // STATUS: 100.0% MATCH (55/55B; do-while storing prev = comp before InterlockedCompareExchange removes bool flag and keeps comp in eax)
+// DOES: [Core] Subtracts a number from the lower 16 bits of a value, safe for several threads, and returns the new lower part.
+// NAME: AtomicWord_Subtract
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long exch, long comp);
 
 struct Cell {

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [App] Frees nine global records of registered classes and deletes one global object when the game ends.
+// NAME: Adept_ReleaseClassObjects_0050b3d0
 struct Obj50b { virtual ~Obj50b(); };
 extern void* g_heap;
 extern void* g_p0; extern void* g_p1; extern void* g_p2;

@@ -1,3 +1,5 @@
+// DOES: [Network] Returns whether the search for matches of friends is still asking: it was started, is not finished and is in one of the steps 1 to 3.
+// NAME: Netlib::FriendGameSearch::IsRequestRunning
 struct FriendGameSearch {
   virtual bool vf06();
   char pad_4[0x90];

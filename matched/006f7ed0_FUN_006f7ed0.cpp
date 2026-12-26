@@ -1,6 +1,8 @@
 // FUNCTION: 006f7ed0
 // COMPILER: 1400
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [HUD] Turns a point of the screen into the coordinates of the graphics card, from -1 to 1; the depth is 1.
+// NAME: HudRenderer_ScreenToClip_006f7ed0
 
 struct Vec2 { float x, y; };
 struct Vec3 { float x, y, z; };

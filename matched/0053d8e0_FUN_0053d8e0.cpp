@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Rendering] Gives one camera view a perspective whose centre may lie off the middle (left, right, bottom, top, near, far) and builds its matrix with Direct3D.
+// NAME: Camera_SetPerspectiveOffCenter
 // FUNCTION: 0053d8e0 ?SetRow@Table@@QAEXMMMMMMH@Z
 struct Row {
     unsigned char pad[0x44];

@@ -1,3 +1,5 @@
+// DOES: [Core] Calls virtual function 7 of the given object with this object and the number 12.
+// NAME: Object_ReportWithTwelve_00859880
 struct Outer8598 { int x; };
 
 struct Target8598 {

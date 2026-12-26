@@ -1,3 +1,5 @@
+// DOES: [Network] Forgets one object among the 32 places of a damage message.
+// NAME: sr::ObjectDamageUpdate::ForgetObject
 // FUNCTION: 0097ce60
 struct ObjectDamageUpdate {
     unsigned char pad0[0x70];

@@ -1,3 +1,5 @@
+// DOES: [Map] Finds the sector for a point, lets it remove the object and counts one down.
+// NAME: Adept::SectorMap::RemoveObjectAt
 // FUNCTION: 004cf490
 struct Item {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

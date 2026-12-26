@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class PCNetwork::VoteCastMessage back to the memory object of the network library (memory category 0x7c).
+// NAME: PCNetwork::VoteCastMessage::Release
 // FUNCTION: 00682430
 struct MsgId {
     int id;

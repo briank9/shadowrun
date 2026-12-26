@@ -1,3 +1,5 @@
+// DOES: [Core] Fills a range of 16-byte entries with copies of a wide number and a whole number.
+// NAME: Record16_CopyValueRange_008bb5e0
 // FUNCTION: 008bb5e0
 struct Pair {
   double d;

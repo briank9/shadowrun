@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Files] Destroys a read command that joins several smaller ones: empties its list, lowers the count of read commands and frees its memory when asked to.
+// NAME: IO::MegaReadCommand::DeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_heap;
 extern long g_count;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_bitfield_init: bitfield id ctor, _ReadWriteBarrier keeps the low-16 store)
+// DOES: [Startup] Sets the memory number at 0118f420 that is handed over with requests for memory: library 2 (texts, as far as the users show), number 2. It stands for shared wide texts. Used by 9 functions. The same start-up code is in 874 files, one for each source file that knows the number.
+// NAME: MemoryNumber_Init_0118f420_00e82640
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Id {

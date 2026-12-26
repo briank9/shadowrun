@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Copies the 8-byte id (at offset 0x50) of the active local user and clears the byte in front; returns no when no user is chosen.
+// NAME: ActiveUser_GetIdPair_00787800
 struct Ctx787800 { char p[0x1c]; unsigned idx; };
 extern Ctx787800* g_ctx787800;
 extern char* g_tbl787800[4];

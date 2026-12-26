@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Tech] Creates the hologram tech with its standard values and an identity matrix.
+// NAME: sr::Hologram::Hologram
 // FUNCTION: 00864f00
 extern void* g_vft;
 extern int __cdecl getDef();

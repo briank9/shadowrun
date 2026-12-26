@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Creates an empty record with two player identifiers.
+// NAME: PlayerSlotRecord_Construct_00415380
 struct Ms { unsigned m; Ms() : m(0x80000000) {} };
 struct Value { int v; Ms m; Value() : v(0) {} };
 struct CB { bool ch; char pad[0x43]; Value v; CB() { ch = false; } };

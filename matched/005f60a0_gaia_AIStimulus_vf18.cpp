@@ -1,3 +1,5 @@
+// DOES: [AI] Lets the emotions of the AI react to event 4 when the other character has the mark at offset 0x492. The name is a guess.
+// NAME: gaia::AIStimulus::OnArtifactSeen
 // FUNCTION: 005f60a0
 struct Listener {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

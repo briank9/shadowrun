@@ -1,4 +1,6 @@
 // STATUS: 100.0%
+// DOES: [Network] Sends the unlocked achievements (at most 50) to LIVE in one go, waits for the answer and empties the list.
+// NAME: AwardTracker_WriteAchievements
 #include <intrin.h>
 // FUNCTION: 00976ba0
 

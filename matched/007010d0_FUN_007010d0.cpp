@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Core] Fills an array with a given number of 32-byte records, copied from a plain list in memory.
+// NAME: Array32_Assign_007010d0
 // FUNCTION: 007010d0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

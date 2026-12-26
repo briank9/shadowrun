@@ -1,6 +1,8 @@
 // FUNCTION: 0x0062fd50
 // 0062fd50  FUN_0062fd50
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Network] Handles four notices of the LIVE library: 9 sets a mark, 10 sets another one, 0x15 looks for an update of the game, 0x16 starts the update.
+// NAME: XLive_OnNotification_0062fd50
 
 extern char g_0153b580[];
 struct Mgr {

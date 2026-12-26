@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Sets the global vector at 010f4038 to the largest float in all three parts, "no place yet".
+// NAME: VectorMax_Init_010f4038
 extern int g_initFlags;
 extern float g_initSrc;
 extern float g_initA, g_initB, g_initC;

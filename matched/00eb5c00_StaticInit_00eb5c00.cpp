@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkLinMotorConstraintAtom as it was in version 4.1.0-b1 of the library, at 01964d40: size not given, derived from hkConstraintAtom, 6 members (isEnabled, motorAxis, initializedOffset, previousTargetPositionOffset, targetPosition, motor).
+// NAME: HavokClass_Init_hkLinMotorConstraintAtom_410b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

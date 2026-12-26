@@ -1,5 +1,7 @@
 // FUNCTION: 0053b5c0 ??_EItemA@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Rendering] Destroys an array of render target records (160 bytes each) and frees its memory.
+// NAME: RenderTargetArray_Delete_0053b5c0
 
 extern void* g_heap;
 extern void __stdcall MemFree(void* ptr, void* heap);

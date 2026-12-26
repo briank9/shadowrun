@@ -1,3 +1,5 @@
+// DOES: [Game modes] Runs the per-frame update of the spoken lines, then a virtual step of the game type, and one more on the machine that runs the rules.
+// NAME: sr::srGameType::UpdateBase_008b9e60
 // FUNCTION: 008b9e60
 struct Mgr {
     unsigned char pad[0x5b];

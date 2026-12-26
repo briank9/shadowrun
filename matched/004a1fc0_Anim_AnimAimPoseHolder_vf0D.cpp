@@ -1,5 +1,7 @@
 // FUNCTION: 004a1fc0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Animation] Moves all aim poses of a set on by the time that has passed.
+// NAME: Anim::AnimAimPoseHolder::Advance
 struct Pose {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

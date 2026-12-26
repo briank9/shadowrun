@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleVelocityDamper as it was in version 4.1.0-b1 of the library, at 0196615c: size not given, derived from hkReferencedObject, no members of its own.
+// NAME: HavokClass_Init_hkVehicleVelocityDamper_410b1
 extern char e_0[];
 extern char e_1[];
 struct hkClass {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPhysicsData as it was in version 4.5.0-b1 of the library, at 0195f928: size not given, derived from hkReferencedObject, 2 members (worldCinfo, systems).
+// NAME: HavokClass_Init_hkPhysicsData_450b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

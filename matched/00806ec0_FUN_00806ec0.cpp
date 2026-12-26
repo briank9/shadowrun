@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [AI] Creates an object of class sr::Bot_Grenade, the bot behaviour for throwing grenades.
+// NAME: sr::Bot_Grenade::Create
 void* f_46dc70(int n, int a);
 struct M { float v; bool b; M() : v(-999999.0f), b(false) {} };
 struct B { int q[8]; int f24, f28; float f2c; int f30, f34, f38, f3c; B(int); virtual ~B(); };

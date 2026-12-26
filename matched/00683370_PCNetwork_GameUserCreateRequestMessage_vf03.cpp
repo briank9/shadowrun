@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class PCNetwork::GameUserCreateRequestMessage back to the memory object of the network library (memory category 0x6d).
+// NAME: PCNetwork::GameUserCreateRequestMessage::Release
 // FUNCTION: 00683370
 struct MsgId {
     int id;

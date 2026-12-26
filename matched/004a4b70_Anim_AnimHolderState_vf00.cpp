@@ -1,4 +1,6 @@
 // FLAGS: /Od /Gy
+// DOES: [Animation] Destroys an animation state and frees its memory when asked to.
+// NAME: Anim::AnimHolderState::DeletingDestructor
 void __cdecl Wrap_FreeWithAllocator(void* p);
 struct AnimHolderState {
     void DtorBody();

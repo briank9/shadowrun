@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Audio] Destroys an area with a sound and frees its memory when asked to.
+// NAME: gaia::CSoundArea::DeletingDestructor
 // FUNCTION: 0058d700
 extern void* g_heap;
 extern void __stdcall myFree(void* p, void* heap);

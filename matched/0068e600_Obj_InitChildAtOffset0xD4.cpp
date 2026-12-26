@@ -1,3 +1,5 @@
+// DOES: [Network] Finds the machine that belongs to an address and passes a place inside its record on to the given object.
+// NAME: PartyClient_LinkToConnection_0068e600
 // FUNCTION: 0068e600
 struct Sub {
     int x;

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [HUD] Looks up a small number in a sorted table and returns the value of its entry, or 0.
+// NAME: HUDBuy_FindValueByKey_00919bd0
 struct Val { int pad[2]; int* ptr; };
 struct Node { Node* _Left; Node* _Parent; Node* _Right; int key; Val* value; };
 struct Cont { int comp; Node* _Myhead; };

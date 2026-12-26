@@ -1,3 +1,5 @@
+// DOES: [Game modes] Returns whether a round is running: state 3 or 4 (overtime).
+// NAME: Adept::GameTypeRounds::IsRoundRunning
 // FUNCTION: 0051d630
 struct GameTypeRounds {
     unsigned char pad[0xa8];

@@ -1,5 +1,7 @@
 // FUNCTION: 00740fe0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Adds one entry to the end of an array of 16-byte records.
+// NAME: Array16_Append_00740fe0
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

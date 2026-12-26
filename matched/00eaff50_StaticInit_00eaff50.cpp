@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkMultiThreadLock as it was in version 4.1.0-r1 of the library, at 0196099c: size not given, 3 members (threadId, lockCount, lockBitStack), 2 enums (AccessType, ReadMode).
+// NAME: HavokClass_Init_hkMultiThreadLock_410r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

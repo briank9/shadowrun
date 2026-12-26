@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbGetUpModifier as it was in version 4.5.0-b1 of the library, at 0195cd24: size not given, derived from hkbModifier, 4 members (duration, initNextModify, timeSinceBegin, timeStep).
+// NAME: HavokClass_Init_hkbGetUpModifier_450b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

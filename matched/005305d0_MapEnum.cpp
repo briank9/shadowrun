@@ -1,5 +1,7 @@
 // FUNCTION: 005305d0
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Translates a number between 0 and 23 into another numbering (0 to 17); all others give 2. What the numbers stand for is not known.
+// NAME: Enum_MapNumber_005305d0
 
 int MapEnum_005305d0(int x) {
     switch (x) {

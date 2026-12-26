@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Returns the name of the best vertex shader version of the graphics card; "vs_1_1" when asked to for a card without vertex shaders.
+// NAME: DirectX::Rasterizer::GetVertexShaderProfile
 extern "C" const char* __stdcall D3DXGetVertexShaderProfile(void* p);
 namespace DirectX {
 struct Rasterizer {

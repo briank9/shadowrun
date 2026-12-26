@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Startup] Fills the 12 rows of the network table at 01959768 with standard times: 0.1, 0.1, 0.2, 0.0667, 0.0667, 0.143, 0.05, 0.05, 0.1 and three times 0.0333; NetUpdate_InitRateTables sets the real values later.
+// NAME: NetUpdateIntervals_Init
 // FUNCTION: 0x00ea1360
 extern const float g_c0; // 0xf28c30
 extern const float g_c1; // 0xf0b118

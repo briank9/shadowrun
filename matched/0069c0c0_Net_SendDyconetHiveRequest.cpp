@@ -1,3 +1,5 @@
+// DOES: [Network] Asks the host to put this player into another team, if the change is allowed.
+// NAME: PCNetwork::GameUser::RequestTeam
 // FUNCTION: 0069c0c0
 extern void* __cdecl BuildReq(void* field, void* arg);
 struct Conn {

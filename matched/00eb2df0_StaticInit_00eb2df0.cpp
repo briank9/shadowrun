@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleData as it was in version 4.1.0-r1 of the library, at 01962ba4: size not given, derived from hkReferencedObject, 18 members (gravity, numWheels, chassisOrientation, torqueRollFactor, torquePitchFactor, torqueYawFactor and 12 more).
+// NAME: HavokClass_Init_hkVehicleData_410r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

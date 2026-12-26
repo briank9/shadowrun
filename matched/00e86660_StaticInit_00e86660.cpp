@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit import_atexit)
+// DOES: [Startup] Creates the lock at 012790a4, which protects the waiting messages of objects, and registers the clean-up that deletes it when the program ends.
+// NAME: Lock_Init_012790a4
 extern "C" __declspec(dllimport) void __stdcall ImportedInit(void*);
 struct T {
     int data[6];

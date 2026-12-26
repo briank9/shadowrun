@@ -1,3 +1,5 @@
+// DOES: [Animation] Creates the data of a motion variant: all twelve factors are 1.
+// NAME: sr::MotionVariantData::MotionVariantData
 // FUNCTION: 008cd770
 struct Base8cd770 { virtual void vf00(); int pad_4[2]; Base8cd770(int x); };
 struct Obj008cd770 : Base8cd770 {

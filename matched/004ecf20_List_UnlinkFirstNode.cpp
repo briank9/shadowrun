@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Takes the entry of an iterator out of a linked list, frees it, and moves the iterator on to the next entry.
+// NAME: List_EraseAtIterator_004ecf20
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

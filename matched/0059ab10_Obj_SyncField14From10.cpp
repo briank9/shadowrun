@@ -1,4 +1,6 @@
 // STATUS: 100.0% MATCH (38/38B; template __forceinline copy_impl(last, f14, first) reproduces unfolded cmp edx,edx copy loop)
+// DOES: [Core] Removes all entries of a list of 4-byte values.
+// NAME: PointerVector_Clear_0059ab10
 struct SyncObj {
     char pad_0[0x10];
     int* f10;

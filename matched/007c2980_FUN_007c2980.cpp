@@ -1,8 +1,9 @@
 // FUNCTION: 007c2980
-// NAME: FUN_007c2980
+// NAME: GammaRamp_ApplyAndSave
 // SIZE: 111
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] When the brightness curve is out of date: sets it to normal the first time, then reads the present curve of the screen and keeps a copy of 512 bytes.
 
 #include <string.h>
 

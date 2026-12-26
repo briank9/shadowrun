@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Clears a global table of 200 entries of 16 bytes at 0153e270 (0 and the unset number 80000000); it lies among the globals of the network library, its use is not known.
+// NAME: NetTable_Init_0153e270
 struct Hd {
     int v;
     unsigned f;

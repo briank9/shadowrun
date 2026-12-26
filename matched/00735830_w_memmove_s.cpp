@@ -3,6 +3,7 @@
 // SIZE: 56
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Core] Removes all entries of a list of 4-byte values.
 
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, unsigned int dstSize, const void* src, unsigned int count);
 

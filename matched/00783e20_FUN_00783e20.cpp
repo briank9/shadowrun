@@ -1,3 +1,5 @@
+// DOES: [Core] Fills an array of arrays: copies a given number of arrays, each with 8-byte entries, from a plain list.
+// NAME: ArrayOfDwordPairArrays_Assign_00783e20
 // FUNCTION: 00783e20
 
 typedef unsigned int size_t;

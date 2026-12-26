@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G28)
+// DOES: [Startup] Sets the memory number at 01279694 that is handed over with requests for memory: library 6 (DirectX), number 4. No function of the game names it.
+// NAME: MemoryNumber_Init_01279694
 // Static bitfield id (gen_bitfield_init shape) with the bits 24-27 increment in BOTH branches of the top-bit test:
 // `if (top) f24++; else f24++;` keeps the two copies.
 extern "C" void _ReadWriteBarrier();

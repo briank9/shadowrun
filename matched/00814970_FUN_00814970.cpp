@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [AI] Creates an object of class sr::Bot_Weapon, the bot behaviour for getting a weapon.
+// NAME: sr::Bot_Weapon::Create
 inline void* operator new(unsigned, void* p) throw() { return p; }
 struct B { B(int) throw(); virtual void v(); char p[0x20]; int f24; int q; float f2c; int r; int f34; int s[2]; };
 struct Z2 { int e, f; Z2() : e(0), f(0) {} };

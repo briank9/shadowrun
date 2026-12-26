@@ -1,5 +1,7 @@
 // FUNCTION: 005373c0
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Creates a vertex format on the graphics card (Direct3D CreateVertexDeclaration).
+// NAME: DirectX::Rasterizer::CreateVertexDeclaration
 struct IDev {
     struct Vtbl {
         void* pad[0x158 / 4];

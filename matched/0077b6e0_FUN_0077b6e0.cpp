@@ -1,3 +1,5 @@
+// DOES: [Network] Returns 64000 for the code 4 and zero for all others; used when the object of a local user is created. What the codes stand for is not known.
+// NAME: Netlib_GetNumberForCode_0077b6e0
 // FUNCTION: 0077b6e0
 int __cdecl FUN_0077b6e0(int code)
 {

@@ -1,5 +1,7 @@
 // FUNCTION: 00974730
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Gives an array room for a number of 128-byte records; the old contents are lost.
+// NAME: Array128_Allocate_00974730
 
 struct AllocDesc { int x; };
 extern AllocDesc g_alloc;

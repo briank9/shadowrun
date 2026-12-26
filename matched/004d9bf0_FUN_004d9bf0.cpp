@@ -1,3 +1,5 @@
+// DOES: [Core] Changes the size of an array of 64-byte records and keeps the old entries that still fit.
+// NAME: Array64_Resize_004d9bf0
 // FUNCTION: 004d9bf0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0

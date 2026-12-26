@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys a sorted tree that has a lock of its own: deletes the lock, then all entries.
+// NAME: LockedTree_Destroy_004e2a60
 #define _SECURE_SCL 0
 #include <list>
 #include <map>

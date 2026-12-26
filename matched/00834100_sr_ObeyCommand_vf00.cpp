@@ -1,3 +1,5 @@
+// DOES: [AI] Destroys a scripted order to an AI character (base class) and frees its memory when asked to.
+// NAME: sr::ObeyCommand::DeletingDestructor
 // FUNCTION: 0x00834100
 // ObeyCommand::vf00: scalar deleting destructor (twin of 00528ee0)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

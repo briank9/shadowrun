@@ -1,6 +1,8 @@
 // FUNCTION: 004faa60
 // COMPILER: 1400
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Works out the cross product of two vectors: the direction at right angles to both.
+// NAME: Vec3_Cross
 
 struct Vec3 {
     float x, y, z;

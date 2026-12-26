@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Sets the global vector at 010f4018 to the largest float in all three parts, "no place yet"; the AI map uses it for empty cells.
+// NAME: VectorMax_Init_010f4018
 extern int g_initFlags;
 extern float g_initSrc;
 extern float g_initA, g_initB, g_initC;

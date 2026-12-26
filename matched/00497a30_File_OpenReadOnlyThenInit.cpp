@@ -1,3 +1,5 @@
+// DOES: [Files] Opens a file and creates its buffer.
+// NAME: IO::BufferedFile::Open_00497a30
 // FUNCTION: 00497a30
 struct File {
     void Open(int a1, int a2, int a3, int a4, int a5, int a6);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbProjectData as it was in version 4.5.0-b1 of the library, at 0195d018: size not given, derived from hkReferencedObject, 3 members (attachmentSetups, worldUpWS, stringData).
+// NAME: HavokClass_Init_hkbProjectData_450b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

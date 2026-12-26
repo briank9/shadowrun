@@ -1,5 +1,7 @@
 // FUNCTION: 0056a840
 // FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
+// DOES: [Math] Mixes two values of four numbers, such as colours, in a straight line.
+// NAME: Vec4_Lerp_0056a840
 
 struct Vec4 {
     float x, y, z, w;

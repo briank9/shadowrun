@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkRagdollConstraintDataAtoms as it was in version 4.1.0-r1 of the library, at 019627b4: size not given, 7 members (transforms, ragdollMotors, angFriction, twistLimit, coneLimit, planesLimit and 1 more), 1 enum (Axis).
+// NAME: HavokClass_Init_hkRagdollConstraintDataAtoms_410r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

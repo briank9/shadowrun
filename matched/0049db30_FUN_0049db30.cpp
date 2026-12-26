@@ -1,8 +1,9 @@
 // FUNCTION: 0049db30
-// NAME: FUN_0049db30
+// NAME: File_IsNewerThan_0049db30
 // SIZE: 56
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Files] Returns whether a file was written after a given time; a missing file counts as newer.
 
 extern __int64 __cdecl GetTime_0048b0e0(int arg);
 

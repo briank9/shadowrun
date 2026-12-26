@@ -1,3 +1,5 @@
+// DOES: [Rendering] Draws a full-screen effect with a picture named in the settings resource of the game, if there is one.
+// NAME: FullScreenEffect_DrawWithResource_007cc7c0
 // FUNCTION: 007cc7c0
 struct Info { int f0; int val; };
 struct Sub { Info* GetInfo(); };

@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Probably: tells the game object behind a body that the body has woken up (virtual function 39 of the object stored with the body as property 0).
+// NAME: Havok::ActivationListener::OnActivated
 // FUNCTION: 0062e880
 struct Target {
     void* vtbl;

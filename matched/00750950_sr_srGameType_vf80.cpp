@@ -1,3 +1,5 @@
+// DOES: [Statistics] Returns the sum of three numbers (offsets 0x4d8, 0x4dc and 0x4e0) of the statistics of a player.
+// NAME: sr::srGameType::SumStatistics80
 // FUNCTION: 00750950
 struct Stats {
     unsigned char pad0[0x4d8];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class MeshShape as it was in version 4.5.0-r1 of the library, at 01279f7c: size 128 bytes, derived from hkStorageMeshShape, 1 member (adeptMaterials).
+// NAME: HavokClass_Init_MeshShape_450r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

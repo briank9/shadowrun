@@ -1,3 +1,5 @@
+// DOES: [Network] For receivers with version 2 or newer: writes the byte 0xd9 into a message, as a check mark.
+// NAME: NetUpdate_WriteEndMark_0085cf20
 // FUNCTION: 0085cf20
 struct CfPkt {
     char pad_0[0x60];

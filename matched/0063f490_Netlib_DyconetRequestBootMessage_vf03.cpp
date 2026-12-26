@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class Netlib::DyconetRequestBootMessage back to the memory object of the network library (memory category 0x6c).
+// NAME: Netlib::DyconetRequestBootMessage::Release
 // FUNCTION: 0063f490
 struct MsgId {
     int id;

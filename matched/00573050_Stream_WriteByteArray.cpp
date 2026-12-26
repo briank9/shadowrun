@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Files] Writes an array of bytes to a stream: first the number, then every byte.
+// NAME: Stream_WriteByteArray
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void Reserve(int n);

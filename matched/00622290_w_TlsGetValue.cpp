@@ -1,3 +1,5 @@
+// DOES: [Memory] Puts the stack memory of the thread back to an earlier place and tells it when that is the start of the block.
+// NAME: hkStackMemory_Restore_00622290
 // FUNCTION: 00622290
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
 extern unsigned int g_tlsSlot;

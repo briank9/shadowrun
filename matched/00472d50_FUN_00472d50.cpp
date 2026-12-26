@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Creates a shared text with the name of this machine.
+// NAME: SharedString_ConstructMachineName
 struct H472d50 { char pad0[4]; int v4; };
 H472d50* __cdecl Get_632250();
 struct O472d50 { void Use(int v); };

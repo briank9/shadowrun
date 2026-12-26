@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Adds an action to a trigger of a mission script and tells the action about it; takes it out first when it is in the list already.
+// NAME: gaia::Trigger::AddAction
 // FUNCTION: 005b6c00
 #define _SECURE_SCL 0
 #include <vector>

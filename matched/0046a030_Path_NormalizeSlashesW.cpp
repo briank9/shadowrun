@@ -1,3 +1,5 @@
+// DOES: [Files] Turns every backslash of a path into a slash; makes an own copy first when others use the text too.
+// NAME: SharedWString_BackslashesToSlashes
 // FUNCTION: 0046a030
 struct Str {
     unsigned short* p;

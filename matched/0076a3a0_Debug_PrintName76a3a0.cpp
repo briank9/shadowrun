@@ -1,5 +1,7 @@
 // FUNCTION: 0076a3a0
 // FLAGS: /O2 /Gy
+// DOES: [Input] Gives the name of a player command by its number, such as "dpad_up", "shoot", "jump" or "buy"; returns no for an unknown number.
+// NAME: ControllerCommand_GetName
 struct WString {
     wchar_t* p;
     WString& operator=(const wchar_t*);  // 0x467860

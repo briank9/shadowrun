@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkDeltaCompressedSkeletalAnimation as it was in version 4.0.3-r1 of the library, at 019662e8: size not given, derived from hkSkeletalAnimation, 7 members (numberOfPoses, blockSize, qFormat, quantizedData, staticMask, staticDOFs and 1 more).
+// NAME: HavokClass_Init_hkDeltaCompressedSkeletalAnimation_403r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

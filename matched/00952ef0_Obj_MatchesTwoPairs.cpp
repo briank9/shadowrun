@@ -1,4 +1,6 @@
 // STATUS: 100.0% MATCH (61/61B; volatile fields force register loads via edx/esi/eax before comparisons)
+// DOES: [AI] Returns whether a pair of numbers (the id of an item) is one of the two at offset 0 of the record.
+// NAME: srAIEntity_WantsItem_00952ef0
 struct PairObj {
     char pad_0[0x2a8];
     volatile int a0;

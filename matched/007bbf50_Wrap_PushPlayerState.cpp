@@ -1,3 +1,5 @@
+// DOES: [Player] Adds a value with the present time to the list at offset 0xba8 of the object.
+// NAME: Object_PushTimedValue_007bbf50
 // FUNCTION: 007bbf50
 struct Global {
     unsigned char pad[0x30];

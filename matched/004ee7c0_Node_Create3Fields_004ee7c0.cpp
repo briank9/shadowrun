@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Core] Creates an entry of a doubly linked list with its value and both neighbours.
+// NAME: List_NewNode_004ee7c0
 inline void* operator new(unsigned, void* p) throw() { return p; }
 struct N { int a, b, c; };
 N* Alloc(int n, void* h);

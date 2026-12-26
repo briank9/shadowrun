@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSimpleMeshShape as it was in version 4.1.0-b1 of the library, at 019648e4: size not given, derived from hkShapeCollection, 4 members (vertices, triangles, materialIndices, radius).
+// NAME: HavokClass_Init_hkSimpleMeshShape_410b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

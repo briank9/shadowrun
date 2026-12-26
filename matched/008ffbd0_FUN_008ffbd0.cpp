@@ -1,5 +1,7 @@
 // FUNCTION: 008ffbd0
 // FLAGS: /O2 /Gy
+// DOES: [HUD] Probably: gives the entry with the given number a new object or, without an object, only a new place.
+// NAME: HudItemList_SetTarget_008ffbd0
 struct Item {
     int m_id; int m_4; int m_8; int m_c;
     float m_v[3];

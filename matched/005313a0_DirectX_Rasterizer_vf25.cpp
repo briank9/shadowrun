@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Chooses up to four vertex buffers of a list for the next drawing, one per stream; stops at the first empty entry.
+// NAME: DirectX::Rasterizer::SetVertexStreams
 struct Entry { int pad; int f4; char pad2[0x8]; unsigned char f10; };
 namespace DirectX {
 struct Rasterizer {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkDefaultConvexListFilter as it was in version 4.5.0-r1 of the library, at 0195c14c: size 8 bytes, derived from hkConvexListFilter, no members of its own.
+// NAME: HavokClass_Init_hkDefaultConvexListFilter_450r1
 extern char e_0[];
 extern char e_1[];
 struct hkClass {

@@ -1,3 +1,5 @@
+// DOES: [Rendering] Takes a picture effect out of the list of the camera, under a lock.
+// NAME: sr::srMultipassCamera::RemoveTonemapEvent
 // FUNCTION: 0072b6c0
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

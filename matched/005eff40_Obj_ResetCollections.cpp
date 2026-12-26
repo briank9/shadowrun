@@ -1,3 +1,5 @@
+// DOES: [AI] Cancels the path search and both path requests of an AI character and sets its movement state to 0.
+// NAME: gaia::AIMovement::Reset
 // FUNCTION: 005eff40
 struct Col1 { void Reset(); };
 struct Col2 { void Reset(); };

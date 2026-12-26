@@ -1,3 +1,5 @@
+// DOES: [Effects] Creates the running copy of one layer of an effect.
+// NAME: PixelStorm::LayerInstance::LayerInstance
 // FUNCTION: 006b8da0
 struct Base {
     Base(void* a);

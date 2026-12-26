@@ -1,3 +1,5 @@
+// DOES: [Physics] Gives out three zeros as the speed of an object; what it reads from the body before that is not used.
+// NAME: SkeletonGlue_GetVelocity_0076eac0
 // v3: tmp[2] at offset 0 (not +4) so lea eax, [esp+4] matches!
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };

@@ -1,5 +1,7 @@
 // FUNCTION: 00558250
 // FLAGS: /O2 /Gy
+// DOES: [Core] Changes the size of an array of 136-byte records and keeps a given number of the old entries.
+// NAME: Array136_ResizeKeep_00558250
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

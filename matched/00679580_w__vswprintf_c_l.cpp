@@ -1,3 +1,5 @@
+// DOES: [Core] Builds a wide text by a format in a given buffer.
+// NAME: WideText_Format_00679580
 #include <stdarg.h>
 extern "C" __declspec(dllimport) int __cdecl _vswprintf_c_l(wchar_t*, unsigned int, const wchar_t*, void*, va_list);
 // FUNCTION: 00679580 ?w__vswprintf_c_l@@YAXPA_WIPB_WZZ

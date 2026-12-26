@@ -1,3 +1,5 @@
+// DOES: [Core] Turns a 128-bit id into a text of 32 hexadecimal digits.
+// NAME: SharedWString_FromGuid
 // FUNCTION: 0048f220
 extern "C" __declspec(dllimport) int __cdecl swprintf_s(unsigned short* buf, unsigned int sz, const unsigned short* fmt, ...);
 struct WStr {

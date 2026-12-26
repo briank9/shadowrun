@@ -1,3 +1,5 @@
+// DOES: [Physics] Gives the body of a character another of its three collision shapes, for example for crouching; the body is taken out of the physics world for this and keeps its place. Without an active body only the number is noted.
+// NAME: sr::BipedGlue::SetCollisionShape
 // MATCH: 100% (g_mgr ? g_mgr : g_mgr)->sync.Leave() for lea vs add
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 

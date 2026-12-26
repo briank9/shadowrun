@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbStateMachineTimeInterval as it was in version 4.5.0-b1 of the library, at 0195d1c8: size not given, 4 members (enterEventId, exitEventId, enterTime, exitTime).
+// NAME: HavokClass_Init_hkbStateMachineTimeInterval_450b1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

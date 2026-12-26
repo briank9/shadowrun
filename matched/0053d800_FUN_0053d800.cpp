@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Math] Builds a perspective matrix (right-handed) that just holds a ball at a given distance; does nothing when the viewer is inside the ball.
+// NAME: Matrix_SetPerspectiveAroundSphereRH_0053d800
 #include <math.h>
 
 extern const float kArcEps;

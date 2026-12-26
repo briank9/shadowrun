@@ -1,5 +1,7 @@
 // FUNCTION: 006f2ed0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Makes an array of 640-byte records long enough for a given position; the old entries stay.
+// NAME: Array640_Grow_006f2ed0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

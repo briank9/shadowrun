@@ -1,5 +1,7 @@
 // FUNCTION: 00608470
 // FLAGS: /O2 /Gy
+// DOES: [AI] Returns whether two groups of three whole numbers are different.
+// NAME: Int3_IsDifferent_00608470
 struct Triplet {
     int m[3];
     bool IsEqual(const Triplet& o) const {

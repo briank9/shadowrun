@@ -1,7 +1,8 @@
 // FUNCTION: 0x00e91340
-// NAME: StaticInit_00e91340
+// NAME: QosManager_Init
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Startup] Creates the global Netlib::CQosManager at 010f6910, which runs the connection tests of found matches: 100 free entries, two empty lists and the pointer to itself; registers its clean-up.
 struct GlobalObj { GlobalObj(); };
 extern GlobalObj g_obj;
 extern void* g_sentinel;

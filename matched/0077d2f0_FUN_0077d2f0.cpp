@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Copies a record with a time and the identifier of a player.
+// NAME: TimedPlayerId_Construct_0077d2f0
 struct Value { int v; unsigned m; };
 struct Blob { int w[16]; };
 struct Var { virtual void v0(); Blob b; int gap; Var(const Var& o) : b(o.b) {} };

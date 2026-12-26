@@ -1,3 +1,5 @@
+// DOES: [Input] Returns whether the profile of the local user has the value 1 at offset 0xb4; the look controls and the buy screen ask this.
+// NAME: PlayerProfile_IsTypeOne
 // FUNCTION: 007c3200
 struct Entry {
     unsigned char pad[0xb4];

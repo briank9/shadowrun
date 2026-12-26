@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkMultiSphereShape as it was in version 4.0.3-r1 of the library, at 019678d8: size not given, derived from hkSphereRepShape, 2 members (numSpheres, spheres).
+// NAME: HavokClass_Init_hkMultiSphereShape_403r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

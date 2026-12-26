@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class Netlib::ClientMigrationResponse back to the memory object of the network library (memory category 0x27).
+// NAME: Netlib::ClientMigrationResponse::Release
 // FUNCTION: 00640420
 struct MsgId {
     int id;

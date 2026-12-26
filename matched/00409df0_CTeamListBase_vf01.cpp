@@ -1,3 +1,5 @@
+// DOES: [Menus] Handles two messages of a team list: the question whether it has entries, and one question about a single entry.
+// NAME: CTeamListBase::HandleMessage
 // FUNCTION: 00409df0
 struct Msg { int pad0; int type; int a; int b; void* data; };
 struct Sub { int tag; int v1; int v2; int v3; };

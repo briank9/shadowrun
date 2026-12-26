@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Creates an object of class PixelStorm::EffectElement with its standard values.
+// NAME: PixelStorm::EffectElement::Create
 inline void* operator new(unsigned, void* p) throw() { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_arg;

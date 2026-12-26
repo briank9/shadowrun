@@ -1,5 +1,7 @@
 // FUNCTION: 00498930
 // FLAGS: /O2 /Gy
+// DOES: [Loading] Creates an empty record with a lock of its own; part of a resource package.
+// NAME: LockedRecord_Construct_00498930
 struct CS { int pad[6]; };
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CS* cs);
 struct Pair {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbRagdollDriverModifier as it was in version 4.5.0-b1 of the library, at 0195ce8c: size not given, derived from hkbModifier, 8 members (addRagdollToWorld, removeRagdollFromWorld, poweredRagdollModifier, rigidBodyRagdollModifier, ragdollForceModifier, activeModifier and 2 more).
+// NAME: HavokClass_Init_hkbRagdollDriverModifier_450b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

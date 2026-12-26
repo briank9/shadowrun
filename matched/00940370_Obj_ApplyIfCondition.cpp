@@ -1,3 +1,5 @@
+// DOES: [Animation] Lets the animations of one or two weapons go back to the present movement, when the animation of the character allows it.
+// NAME: sr::Biped::ReturnWeaponsToMovement
 // FUNCTION: 00940370
 struct Target {
     void Apply(int v);

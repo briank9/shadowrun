@@ -1,3 +1,5 @@
+// DOES: [Lights] Reads the light probes of a map from a file: the cells of the tree, the points, the light values and the places of the probes.
+// NAME: LightProbeTree_Read
 // FUNCTION: 007a48b0
 extern void __cdecl Init0(void* dst, const void* src);
 extern void __cdecl Init1(void* dst, const void* src);

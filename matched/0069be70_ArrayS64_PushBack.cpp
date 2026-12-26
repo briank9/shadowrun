@@ -1,5 +1,7 @@
 // FUNCTION: 0069be70
 // FLAGS: /O2 /Gy
+// DOES: [Core] Adds one entry to the end of an array of 64-byte records.
+// NAME: Array64_Append_0069be70
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

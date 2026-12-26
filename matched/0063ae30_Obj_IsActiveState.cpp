@@ -1,3 +1,5 @@
+// DOES: [Network] Returns true when a mark is set, the user number is not one of the four, or no LIVE id is present.
+// NAME: Netlib::LocalUser::IsGuestOrLocal
 // FUNCTION: 0063ae30
 struct Obj {
     unsigned char pad0[0x88];

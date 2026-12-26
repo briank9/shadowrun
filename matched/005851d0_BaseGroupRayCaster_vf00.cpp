@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Destroys an object that casts a group of rays, and frees its memory when asked to.
+// NAME: Havok::BaseGroupRayCaster::DeletingDestructor
 // FUNCTION: 005851d0
 extern void* g_heap;
 extern void __stdcall myFree(void* p, void* heap);

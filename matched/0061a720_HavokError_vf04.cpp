@@ -1,3 +1,5 @@
+// DOES: [Debug] Tells whether a Havok message with the given number is switched on: it is when the number is not in the table of silenced ones.
+// NAME: HavokError::IsEnabled
 struct hkBool {
     bool m_bool;
     hkBool(bool b) : m_bool(b) {}

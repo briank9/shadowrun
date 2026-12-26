@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Core] Creates an empty linked list with a lock of its own and a counter for it.
+// NAME: LockedList_Construct_004f3be0
 // FUNCTION: 004f3be0
 struct CRITICAL_SECTION { int pad[6]; };
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* cs);

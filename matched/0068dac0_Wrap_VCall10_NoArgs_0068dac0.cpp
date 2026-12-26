@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class PCNetwork::PartyInformKickMessage back to the memory object of the network library (memory category 0x7a).
+// NAME: PCNetwork::PartyInformKickMessage::Release
 // FUNCTION: 0068dac0
 struct MsgId {
     int id;

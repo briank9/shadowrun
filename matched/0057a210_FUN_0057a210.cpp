@@ -1,5 +1,7 @@
 // FUNCTION: 0057a210
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies a whole array of 12-byte records from another array; the old contents are lost.
+// NAME: Array12_CopyFrom_0057a210
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D01)
+// DOES: [Startup] Sets the memory number at 01268e30 that is handed over with requests for memory: library 5 (IO), number 1. Used by 47 functions, for example BaseVignette::LoadPictures and CSRResourceReader::CSRResourceReader.
+// NAME: MemoryNumber_Init_01268e30
 // Static bitfield id initialised by an inlined ctor: low 16 bits by AND/OR, bytes +2/+3 stored as bytes.
 // _ReadWriteBarrier keeps the RMW store (plain cl drops it as dead); byte 3 has no top bit, so no f24++ step.
 extern "C" void _ReadWriteBarrier();

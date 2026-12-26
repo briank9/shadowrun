@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [AI] Returns whether the path request in use, chosen by the movement states 5 and 6, has reached state 2 (probably: finished).
+// NAME: gaia::AIMovement::IsPathReady
 struct ActorSub {
     char pad_0[0x164];
     int state_164;

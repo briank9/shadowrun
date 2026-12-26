@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D01)
+// DOES: [Startup] Sets the memory number at 01268e40 that is handed over with requests for memory: library 12 (Anim), number 1. Used by 1 function.
+// NAME: MemoryNumber_Init_01268e40
 // Static bitfield id initialised by an inlined ctor: low 16 bits by AND/OR, bytes +2/+3 stored as bytes.
 // _ReadWriteBarrier keeps the RMW store (plain cl drops it as dead); byte 3 has no top bit, so no f24++ step.
 extern "C" void _ReadWriteBarrier();

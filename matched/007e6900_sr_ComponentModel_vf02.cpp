@@ -1,3 +1,5 @@
+// DOES: [Files] Saves the settings of a part of an object: the base part, a list of pairs and a number.
+// NAME: sr::ComponentModel::Save
 // FUNCTION: 007e6900
 extern void __cdecl Fn1(void* a, void* p);
 extern void __cdecl Fn2(void* a, void* p);

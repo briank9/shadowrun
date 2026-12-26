@@ -1,4 +1,6 @@
 // STATUS: Tn on hWake wait arg
+// DOES: [Engine] Loop of the simulation thread: waits for the start signal, does one step of the world, gives the worker threads their part, handles waiting requests until time is up, waits for the workers and reports the end.
+// NAME: Adept::SimThread::SimLoop
 typedef void* HANDLE;
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(HANDLE, unsigned long);

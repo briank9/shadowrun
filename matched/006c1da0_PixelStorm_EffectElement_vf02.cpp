@@ -1,3 +1,5 @@
+// DOES: [Files] Saves the graphics part of an effect: the base part and the 8-byte id at offset 0xc8.
+// NAME: PixelStorm::EffectElement::Save
 // FUNCTION: 006c1da0
 struct Ctx {
     int pad[3];

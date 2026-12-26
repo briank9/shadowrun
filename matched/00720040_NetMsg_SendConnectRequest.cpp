@@ -1,4 +1,6 @@
 // STATUS: 100.0% vs the FULL function (real size 466 = 0x720040-0x720212; TSV 31 here and bogus entry 0072005f/435 is its body) via matched/scratch/big_1862_full.py <file> <sym> 720040 466; check.py is capped by the TSV size
+// DOES: [Network] Sends the message that a character takes or puts away a weapon (message 40): the numbers of both, the slot and, in one of the two cases, the rounds of the weapon. Does nothing for a local wish when somebody carries the weapon already.
+// NAME: NetMessage_SendWeaponChange
 namespace Netlib {
 struct Bitstream {
     int pad[0x38 / 4 - 1];

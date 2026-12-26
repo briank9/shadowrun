@@ -1,5 +1,7 @@
 // FUNCTION: 007ab6b0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Magic] When asked to, sets one of the marks at offset 0xa38 of a character and notes the present time for it, for the use of magic, tech, gliding and climbing.
+// NAME: Biped_MarkTimeOfAbility
 struct Clock {
     unsigned char pad[0x30];
     double time;

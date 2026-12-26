@@ -1,5 +1,7 @@
 // FUNCTION: 0055ea00 ??_EItemB@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Memory] Destroys an array of 24-byte records and frees its memory.
+// NAME: Array24_Delete_0055ea00
 
 extern void* g_heap;
 extern void __stdcall MemFree(void* ptr, void* heap);

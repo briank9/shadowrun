@@ -1,5 +1,7 @@
 // FUNCTION: 0x00848e90
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Creates a record of a place: position, a number taken from another object or zero, one mark, and zero in all other fields.
+// NAME: MapPoint_Construct_00848e90
 
 struct Vec3 { float x, y, z; };
 struct Holder { int pad; int val; };

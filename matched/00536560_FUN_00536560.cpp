@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Lets the rasterizer release the resource that this object holds and counts one down in a global counter.
+// NAME: Resource_ReleaseFromRasterizer_00536560
 struct Mgr536560 {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

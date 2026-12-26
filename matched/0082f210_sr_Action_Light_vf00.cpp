@@ -1,3 +1,5 @@
+// DOES: [Lights] Destroys the script action for lights and frees its memory when asked to.
+// NAME: sr::Action_Light::DeletingDestructor
 // FUNCTION: 0x0082f210
 // Action_Light::vf00: scalar deleting destructor (twin of 00528ee0)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

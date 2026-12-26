@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Adds a list of matrices of four rows and four columns (kind 3) to a group of shader parameters.
+// NAME: ParameterScope::AddMatrixList
 struct T; struct V4 { void C(const V4&); float q[4]; };
 struct En { unsigned short i, n; void I(T*, void*); };
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);

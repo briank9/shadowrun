@@ -1,5 +1,7 @@
 // FUNCTION: 00952f50
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Stores a point at offset 0x34c for the AI and sets the marks that say it is to be used.
+// NAME: AIEntity_SetLookPoint_00952f50
 struct Vec3 { float x, y, z; };
 struct Obj {
     unsigned char pad0[0x344];

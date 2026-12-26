@@ -1,3 +1,5 @@
+// DOES: [Data] Turns the name of a program library, such as "Adept", "Havok", "gaia" or "sr", into its number; 0 for an unknown name.
+// NAME: ClassLibrary_ParseName
 // FUNCTION: 0048e1a0
 
 extern "C" bool __cdecl StrCmp(const char* a, const char* b);

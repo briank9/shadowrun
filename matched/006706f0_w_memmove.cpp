@@ -1,3 +1,5 @@
+// DOES: [Network] Creates a piece of a message with an unset packet number and copies the given number of bits into it.
+// NAME: MessagePiece_Construct_006706f0
 // FUNCTION: 006706f0
 extern void __cdecl CopyMem(void* dst, const void* src, unsigned int n);
 struct BitBuf {

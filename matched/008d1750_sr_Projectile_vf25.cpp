@@ -1,5 +1,7 @@
 // FUNCTION: 008d1750
 // FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
+// DOES: [Weapons] Puts a projectile at a new place at rest: calls virtual function 79 with zero for both speeds.
+// NAME: sr::Projectile::SetTransform
 extern const float g_zero_f1b18c;
 struct Vec3 {
     float x, y, z;

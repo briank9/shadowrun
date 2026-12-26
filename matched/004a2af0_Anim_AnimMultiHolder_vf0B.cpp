@@ -1,3 +1,5 @@
+// DOES: [Animation] Lets go of all clips in a random set of animations that belong to a given model, for example a weapon.
+// NAME: Anim::AnimMultiHolder::ReleaseClipsOf
 // FUNCTION: 004a2af0
 struct Inner {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

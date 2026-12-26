@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSetLocalTranslationsConstraintAtom as it was in version 4.5.0-b1 of the library, at 0195e728: size not given, derived from hkConstraintAtom, 2 members (translationA, translationB).
+// NAME: HavokClass_Init_hkSetLocalTranslationsConstraintAtom_450b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

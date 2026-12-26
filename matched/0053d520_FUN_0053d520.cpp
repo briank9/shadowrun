@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Core] Creates a clock that goes on once per frame, with two start values.
+// NAME: Generic::FrameClock::FrameClock
 struct B { B(void*) throw(); virtual void v(); char p[0x20]; };
 struct O : B { double a, b, c, d, e, f; O(void* p, float x, float y); virtual void v(); };
 // FUNCTION: 0053d520

@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class PCNetwork::PartyMemberResponseMessage back to the memory object of the network library (memory category 0x79).
+// NAME: PCNetwork::PartyMemberResponseMessage::Release
 // FUNCTION: 0068da10
 struct MsgId {
     int id;

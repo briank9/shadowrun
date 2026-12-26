@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxTextureFile as it was in version 4.1.0-r1 of the library, at 01960d68: size not given, 1 member (filename).
+// NAME: HavokClass_Init_hkxTextureFile_410r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

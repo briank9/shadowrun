@@ -1,5 +1,7 @@
 // FUNCTION: 005ce9d0
 // FLAGS: /O2 /Gy
+// DOES: [AI] Copies the lowest four switches of a value and leaves the other bits as they are.
+// NAME: Flags4_Assign_005ce9d0
 struct Bits {
     unsigned int b0 : 1;
     unsigned int b1 : 1;

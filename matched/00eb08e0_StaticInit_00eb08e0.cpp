@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkCollidable as it was in version 4.1.0-r1 of the library, at 01961080: size not given, derived from hkCdBody, 3 members (ownerOffset, broadPhaseHandle, allowedPenetrationDepth).
+// NAME: HavokClass_Init_hkCollidable_410r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

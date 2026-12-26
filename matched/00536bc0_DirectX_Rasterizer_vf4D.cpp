@@ -1,3 +1,5 @@
+// DOES: [Rendering] Lets go of the Direct3D object at offset 0x1c.
+// NAME: DirectX::Rasterizer::ReleaseSharedObject
 // FUNCTION: 00536bc0
 struct IUnknown {
     virtual int __stdcall QueryInterface();

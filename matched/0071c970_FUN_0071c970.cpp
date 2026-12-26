@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Shuts down and deletes the global manager for dedicated servers.
+// NAME: DSManager_Release
 extern void* g_h;
 void __stdcall MF(void*, void*);
 struct Ob { void Flush(); ~Ob(); static void operator delete(void* p) { MF(p, g_h); } int x; };

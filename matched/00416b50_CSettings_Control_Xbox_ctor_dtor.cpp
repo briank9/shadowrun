@@ -1,3 +1,5 @@
+// DOES: [Menus] Destroys the screen with the controller settings and forgets the global pointer to it.
+// NAME: CSettings_Control_Xbox::Destroy
 // FUNCTION: 00416b50
 extern void __stdcall FreeMem(void* p, void* alloc);
 void* g_alloc;

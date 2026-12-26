@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Gets a thread storage slot and notes its number at 0195b8f8, for the record for time measurements of the physics engine; registers the clean-up that gives it back.
+// NAME: ThreadSlot_Init_0195b8f8
 extern "C" __declspec(dllimport) void* __stdcall ImportGet9(void);
 int Reg9(void* p);
 extern void* g_ea9330;

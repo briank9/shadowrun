@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Animation] Destroys the animation engine of a weapon and frees its memory when asked to.
+// NAME: sr::WeaponAnimStateEngine::DeletingDestructor
 // FUNCTION: 008c4700
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Core] Builds a text by a format and stores it in a shared wide text of just the right length.
+// NAME: SharedWString_Format
 // FUNCTION: 00412400
 #include <stdarg.h>
 extern "C" __declspec(dllimport) int __cdecl _vscwprintf(const wchar_t* fmt, va_list args);

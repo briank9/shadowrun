@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Returns the value of the best entry in a list of bandwidth tests, or an unset value for an empty list.
+// NAME: BandwidthResults_GetBest
 struct Pair { int a, b; Pair() : a(0), b(0x80000000) {} };
 struct E { int k; Pair v; int pad; };
 struct Arr { unsigned count; E e[1]; int Max() const; Pair Best() const; };

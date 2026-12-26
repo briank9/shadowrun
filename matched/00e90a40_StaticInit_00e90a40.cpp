@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Startup] Fills the Havok type record of the class MeshShape at 01279fa0: name, two functions (probably to complete a loaded object and to clean it up) and vtable.
+// NAME: HavokTypeInfo_Init_MeshShape
 int __cdecl Make_6181d0();
 void __cdecl Fn_618160();
 void __cdecl Fn_617ff0();

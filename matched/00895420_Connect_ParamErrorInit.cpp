@@ -1,3 +1,5 @@
+// DOES: [Weapons] Returns the two values of the projectile of a weapon that aiming needs, and reads them first when needed.
+// NAME: sr::Weapon::GetProjectileValues
 struct Pair { int a, b; };
 struct Connect {
     void ParamErrorBaseCtor();

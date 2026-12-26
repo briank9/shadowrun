@@ -1,4 +1,6 @@
 // STATUS: first draft (unlisted_3229)
+// DOES: [Network] Sets a mark and clears the two numbers behind it.
+// NAME: FriendSearchState_Begin_00653a00
 struct S {
     char pad_0[4];
     char f_4;

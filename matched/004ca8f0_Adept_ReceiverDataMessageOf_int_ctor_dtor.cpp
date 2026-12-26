@@ -1,5 +1,7 @@
 // FUNCTION: 004ca8f0
 // FLAGS: /O2 /Gy
+// DOES: [Objects] Sends an object a message that carries the whole number 1 (virtual function 14).
+// NAME: ReceiverDataMessage_SendOne_004ca8f0
 struct BaseMsg {
     int m_04;
     int m_08;

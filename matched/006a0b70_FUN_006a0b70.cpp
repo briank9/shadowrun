@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Finds the party connection of an object with a dynamic cast and lets its party state carry out a change.
+// NAME: PartyClient_CallPartyState_006a0b70
 extern char g_10f5a08[];
 extern char g_10fff94[];
 struct Sub { void Method(); };

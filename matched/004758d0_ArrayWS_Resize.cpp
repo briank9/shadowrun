@@ -1,5 +1,7 @@
 // FUNCTION: 004758d0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the size of an array of shared texts and keeps the old entries that still fit.
+// NAME: SharedStringArray_Resize_004758d0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

@@ -1,3 +1,5 @@
+// DOES: [AI] Destroys a scripted order to an AI character to guard and frees its memory when asked to.
+// NAME: sr::GuardObeyCommand::DeletingDestructor
 // FUNCTION: 0x008343d0
 // GuardObeyCommand::vf00: scalar deleting destructor (twin of 00528ee0)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

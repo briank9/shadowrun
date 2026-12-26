@@ -1,6 +1,8 @@
 // FUNCTION: 00692810
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Core] Changes the size of an array of 68-byte records and keeps the old entries that still fit.
+// NAME: Array68_Resize_00692810
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

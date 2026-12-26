@@ -1,3 +1,5 @@
+// DOES: [Core] Changes the size of an array of shared texts and keeps the old entries that still fit.
+// NAME: SharedStringArray_Resize_00455a60
 // FUNCTION: 00455a60
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);

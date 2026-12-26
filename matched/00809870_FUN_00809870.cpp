@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Creates the bot behaviour for healing with its standard values.
+// NAME: sr::Bot_Heal::Create
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 extern "C" void* __cdecl Mem_Alloc58(unsigned int size, int tag);
 extern int g_0x1959594;

@@ -1,3 +1,5 @@
+// DOES: [Player] Returns the number of the first empty quick slot (0 to 2), or 3 when all are taken.
+// NAME: srPlayer_FindFreeQuickSlot
 // FUNCTION: 0077be10
 struct Obj {
     unsigned char pad0[0x340];

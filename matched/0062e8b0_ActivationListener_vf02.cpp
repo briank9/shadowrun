@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Probably: tells the game object behind a body that the body has come to rest (virtual function 40 of the object stored with the body as property 0).
+// NAME: Havok::ActivationListener::OnDeactivated
 // FUNCTION: 0062e8b0
 struct Ref {
     struct V {

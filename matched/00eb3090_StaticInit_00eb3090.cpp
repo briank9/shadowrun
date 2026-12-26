@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkVehicleFrictionDescriptionAxisDescription as it was in version 4.1.0-r1 of the library, at 01962d9c: size not given, 10 members (frictionCircleYtab, xStep, xStart, wheelSurfaceInertia, wheelSurfaceInertiaInv, wheelChassisMassRatio and 4 more).
+// NAME: HavokClass_Init_hkVehicleFrictionDescriptionAxisDescription_410r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

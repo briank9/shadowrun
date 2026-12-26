@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbVariableInfo as it was in version 4.5.0-b1 of the library, at 0195d2c4: size not given, 2 members (initialValue, type), 1 enum (VariableType).
+// NAME: HavokClass_Init_hkbVariableInfo_450b1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

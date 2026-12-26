@@ -1,6 +1,8 @@
 // FUNCTION: 0x005117f0
 // 005117f0  Adept::WeaponElement::vf1A
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Animation] Gives an object of the graphics library a new place and turn: copies the matrix of eleven used values to offset 0x40.
+// NAME: Elemental::Element::SetTransform
 
 struct WeaponElement {
     char pad_00[0x40];

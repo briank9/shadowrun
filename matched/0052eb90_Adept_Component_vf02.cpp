@@ -1,3 +1,5 @@
+// DOES: [Files] Saves a part of an object: the base class and an 8-byte value at offset 0x20.
+// NAME: Adept::Component::Save
 // FUNCTION: 0052eb90
 struct Global {
     unsigned char pad[0x20];

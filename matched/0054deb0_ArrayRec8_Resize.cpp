@@ -1,5 +1,7 @@
 // FUNCTION: 0054deb0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the size of an array of 8-byte values and keeps the old entries that still fit.
+// NAME: Array8_Resize_0054deb0
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

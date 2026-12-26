@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Network] Creates the address of a port: a number, a pair of numbers and one more number.
+// NAME: Netlib::TrunkPortAddress::TrunkPortAddress_00666f80
 // FUNCTION: 00666f80
 struct Base {
     virtual ~Base();

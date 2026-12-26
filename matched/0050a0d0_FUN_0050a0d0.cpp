@@ -1,4 +1,6 @@
 // STATUS: 0% first attempt
+// DOES: [Math] Returns a fixed vector of four zeros; sets it up the first time.
+// NAME: Vec4_GetZero_0050a0d0
 extern unsigned int g_flags_1279260;
 extern float g_vals_1279250[4];
 extern const float g_init_f1b18c;

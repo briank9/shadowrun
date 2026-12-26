@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Gets memory for a number of 336-byte records from the heap of the network manager; throws an error when there is none.
+// NAME: Record336_Allocate_0067ae60
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

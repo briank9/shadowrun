@@ -1,4 +1,6 @@
 // STATUS: 100.0% MATCH
+// DOES: [AI] Creates the bot behaviour for staying with the team with its standard values.
+// NAME: sr::Bot_Team::Bot_Team
 namespace gaia {
 struct State {
     State(int a);

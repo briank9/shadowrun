@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Destroys a shape phantom that remembers its neighbours, and frees its memory when asked to.
+// NAME: CustomCachingShapePhantom::DeletingDestructor
 // FUNCTION: 008835c0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

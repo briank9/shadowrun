@@ -1,3 +1,5 @@
+// DOES: [Game modes] Returns whether a pair of numbers differs from the one at offset 0x418; probably asks for a player who does not carry the artifact.
+// NAME: sr::srGameTypeExtraction::IsNotCarrier
 // FUNCTION: 00764780
 struct Pair { int a, b; };
 struct srGameTypeExtraction {

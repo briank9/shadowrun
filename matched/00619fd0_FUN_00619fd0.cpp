@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Deletes two global objects of the physics part when the game ends; the second one is a sorted tree with a lock.
+// NAME: HavokManager_ReleaseGlobals
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* DAT_011e86d8;

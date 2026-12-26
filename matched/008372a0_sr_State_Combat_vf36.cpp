@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [AI] Starts the combat behaviour of an AI character: sets its movement and posture, by the item in hand and its former posture, and starts an animation in one case.
+// NAME: sr::State_Combat::Enter
 struct HE { void* obj; unsigned tag; };
 extern HE g_HT[];
 template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile HE* q = &g_HT[h0 & 0xffff]; void* o = q->obj; unsigned t = q->tag; volatile HE e; e.obj = o; unsigned hh = h0; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }

@@ -1,3 +1,5 @@
+// DOES: [AI] Moves the end of a time span to "now plus the given seconds", unless it ends later already.
+// NAME: gaia::AIStimulus::ExtendTime_005f4c60
 // FUNCTION: 005f4c60
 struct Timer {
     unsigned char pad[0x30];

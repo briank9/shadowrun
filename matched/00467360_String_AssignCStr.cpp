@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Core] Creates a shared text from a plain one; a null pointer gives an empty text.
+// NAME: SharedString_ConstructFromText
 // FUNCTION: 00467360
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxc);
 struct Str {

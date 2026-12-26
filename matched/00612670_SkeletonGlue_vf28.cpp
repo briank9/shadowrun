@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Physics] Finds the position of a body in the list of the skeleton, or -1.
+// NAME: Havok::SkeletonGlue::FindBody
 // FUNCTION: 00612670
 struct SkeletonGlue {
     char pad0[0x24];

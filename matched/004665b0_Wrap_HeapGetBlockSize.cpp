@@ -1,3 +1,5 @@
+// DOES: [Memory] Returns the size of a block of the main heap.
+// NAME: Mem_GetBlockSize
 struct S { int x; S(int v) : x(v) {} };
 struct HeapObj { int GetBlockSize(int handle, const S& out); };
 extern HeapObj* g_heapObj;

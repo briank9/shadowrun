@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Creates an object of class PixelStorm::Image, which arranges particles as a picture.
+// NAME: PixelStorm::Image::Create
 inline void* operator new(unsigned, void* p) { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_arg;

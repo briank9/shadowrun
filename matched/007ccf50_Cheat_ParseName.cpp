@@ -1,5 +1,7 @@
 // FUNCTION: 007ccf50
 // FLAGS: /O2 /Gy
+// DOES: [Debug] Turns the name of a cheat, such as "unlimitedammo" or "medusa", into its number (0 to 18); 19 for an unknown name.
+// NAME: Cheat_ParseName
 struct WS;
 bool operator!=(const WS& a, const wchar_t* b);
 int Cheat_ParseName(const WS& s)

@@ -1,3 +1,5 @@
+// DOES: [AI] Copies three whole numbers.
+// NAME: Int3_Copy_00608420
 // FUNCTION: 00608420
 struct Vec3 {
     int x, y, z;

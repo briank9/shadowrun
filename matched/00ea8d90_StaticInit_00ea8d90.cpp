@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkSkeletonMapperDataChainMapping as it was in version 4.5.0-r1 of the library, at 0195b514: size 112 bytes, 6 members (startBoneA, endBoneA, startBoneB, endBoneB, startAFromBTransform, endAFromBTransform).
+// NAME: HavokClass_Init_hkSkeletonMapperDataChainMapping_450r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [AI] Asks the store of things that the AI knows about the kind of projectile of this order; 0 when it is not used or there is no store.
+// NAME: sr::OrderFormProjectile::FindCached
 struct C { int Look(void* k, int n); };
 int __stdcall Lk(void*, int);
 struct In { char p[0x1e8]; C* c; C* Get() const { return c; } };

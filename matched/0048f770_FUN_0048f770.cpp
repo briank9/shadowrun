@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Files] Copies the whole contents of one stream to another, 2048 bytes at a time.
+// NAME: Stream_CopyAll
 // FUNCTION: 0048f770 ?CopyStream@@YAPAUStream@@PAU1@0@Z
 struct Stream {
     virtual void vf00();

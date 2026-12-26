@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Core] Enters the lock of an object and takes a copy of the pointer it protects.
+// NAME: LockedPointer_Construct_00560b80
 struct Sy { void Enter(); };
 struct Src { int p; int* link; int q; Sy s; };
 struct Ptr { int v; Ptr() : v(0) {} };

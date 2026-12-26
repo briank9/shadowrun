@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkListShapeChildInfo as it was in version 4.5.0-r1 of the library, at 0195bd38: size 16 bytes, 4 members (shape, collisionFilterInfo, shapeSize, numChildShapes).
+// NAME: HavokClass_Init_hkListShapeChildInfo_450r1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

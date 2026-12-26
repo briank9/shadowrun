@@ -1,5 +1,7 @@
 // FUNCTION: 0061da60
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Gets a memory block of the given size from the Havok memory of the running thread.
+// NAME: hkThreadMemory_AllocateGlobal_0061da60
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex;

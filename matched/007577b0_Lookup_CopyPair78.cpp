@@ -1,5 +1,7 @@
 // FUNCTION: 007577b0
 // FLAGS: /O2 /Gy
+// DOES: [Player] Finds the entry that belongs to a pair of numbers and returns the pair at its offset 0x78.
+// NAME: srGameType_GetPlayerPair_007577b0
 struct Pair {
     int a, b;
     Pair(const Pair& o) : a(o.a), b(o.b) {}

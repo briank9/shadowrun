@@ -1,5 +1,7 @@
 // STATUS: 100.0% MATCH
 // FLAGS: /Od /Gy
+// DOES: [Animation] Returns the length of the animation of a state, or -1 without an animation.
+// NAME: Anim::AnimHolderState::GetLength
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

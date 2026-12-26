@@ -1,5 +1,7 @@
 // FUNCTION: 0070a200
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the size of an array of 240-byte records and keeps the old entries that still fit.
+// NAME: Array240_Resize_0070a200
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

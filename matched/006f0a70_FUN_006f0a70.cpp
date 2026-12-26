@@ -1,5 +1,7 @@
 // FUNCTION: 006f0a70 ??_EItemC@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Memory] Destroys an array of server records (640 bytes each) and frees its memory.
+// NAME: DedicatedServerInfoArray_Delete_006f0a70
 
 extern void* g_heap;
 extern void __stdcall MemFree(void* ptr, void* heap);

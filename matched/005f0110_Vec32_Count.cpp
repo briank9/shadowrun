@@ -1,3 +1,5 @@
+// DOES: [AI] Returns the number of points in the present path of an AI character.
+// NAME: gaia::AIMovement::GetPathPointCount
 // FUNCTION: 005f0110
 struct Elem20 { int d[8]; };
 struct Obj {

@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Rendering] As entry 1 of the table 0x10f2da8, and also clears bits 5 to 7 of the flags; entry 5.
+// NAME: Element_UpdateWhenIdleAndClear_00544a10
 // FUNCTION: 00544a10
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

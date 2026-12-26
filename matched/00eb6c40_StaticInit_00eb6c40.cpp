@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkMoppCodeCodeInfo as it was in version 4.1.0-b1 of the library, at 01965910: size not given, 1 member (offset).
+// NAME: HavokClass_Init_hkMoppCodeCodeInfo_410b1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

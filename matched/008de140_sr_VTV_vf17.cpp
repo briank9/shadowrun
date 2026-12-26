@@ -1,3 +1,5 @@
+// DOES: [Objects] Tells whether the object allows an action: for the actions 1 and 17 a switch in its settings decides, all others are allowed.
+// NAME: sr::VTV::CanDoAction
 struct Sub {
     int __thiscall Get();
 };

@@ -1,5 +1,7 @@
 // FUNCTION: 008c4370
 // FLAGS: /O2 /Gy /EHsc /MD /GS
+// DOES: [Animation] Returns a number as text for the animations of a weapon; probably the name of a trigger for messages.
+// NAME: sr::WeaponAnimStateEngine::GetTriggerName
 
 struct WString {
     wchar_t* m_ptr;

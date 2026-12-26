@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbAttributeModifier as it was in version 4.1.0-r1 of the library, at 019603b4: size not given, derived from hkbModifier, 2 members (attributes, attributeIndices).
+// NAME: HavokClass_Init_hkbAttributeModifier_410r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

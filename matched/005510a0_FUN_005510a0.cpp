@@ -1,3 +1,5 @@
+// DOES: [Rendering] Takes room for one shader parameter from the store of the frame and counts it in its group.
+// NAME: ParameterScope_Reserve_005510a0
 // v4: early return 0 when !r, return r otherwise
 struct Owner { int Find(unsigned* out, int a, int b, unsigned c); };
 struct Ctr {

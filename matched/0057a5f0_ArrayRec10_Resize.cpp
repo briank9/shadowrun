@@ -1,5 +1,7 @@
 // FUNCTION: 0057a5f0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the size of an array of 16-byte records and keeps the old entries that still fit.
+// NAME: Array16_Resize_0057a5f0
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

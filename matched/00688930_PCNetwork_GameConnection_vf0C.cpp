@@ -1,3 +1,5 @@
+// DOES: [Network] Ends the connection of a match: clears its values, closes the own copy of the LIVE session and shuts down the base part.
+// NAME: PCNetwork::GameConnection::Shutdown
 // FUNCTION: 00688930
 int g_val;
 struct Sub {

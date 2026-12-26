@@ -1,4 +1,6 @@
 // STATUS: 100.0% MATCH (41/41B; returns non-POD Handle by value whose default ctor clears low 4 bits)
+// DOES: [AI] Returns the handle at offset 0x218 of the object behind offset 0x1d8, or an empty one without that object.
+// NAME: sr::srAI::GetEntityHandle_84
 struct Handle {
     unsigned int v;
     Handle() { unsigned int x; v = x & ~0xfu; }

@@ -1,3 +1,5 @@
+// DOES: [AI] Adds a behaviour to the AI and also remembers it at offset 0x324 when it is of a certain class.
+// NAME: sr::srAI::AddState
 // FUNCTION: 00771320
 int g_val;
 struct Sub {

@@ -1,5 +1,7 @@
 // FUNCTION: 00751ff0
 // FLAGS: /O2 /Gy
+// DOES: [Game modes] Counts down how often the AI was paused, and lets it go on when the count reaches zero.
+// NAME: sr::srGameType::ReleaseAIPause
 struct Global {
     char pad[0x178];
     bool m_178;

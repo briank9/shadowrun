@@ -1,6 +1,8 @@
 // FUNCTION: 0073eb60
 // COMPILER: 1400
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Menus] Orders a message box: puts a sr::XUIMessageBoxCommand with a number and four switches into the queue of the menus.
+// NAME: XUI_QueueMessageBoxCommand
 
 namespace std {
 class exception {

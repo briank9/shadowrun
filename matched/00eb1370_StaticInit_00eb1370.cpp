@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkTriangleShape as it was in version 4.1.0-r1 of the library, at 0196183c: size not given, derived from hkConvexShape, 3 members (vertexA, vertexB, vertexC).
+// NAME: HavokClass_Init_hkTriangleShape_410r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkWeldingUtility as it was in version 4.5.0-b1 of the library, at 0195e62c: size not given, no members of its own, 3 enums (WeldingType, SectorType, NumAngles).
+// NAME: HavokClass_Init_hkWeldingUtility_450b1
 extern char e_0[];
 extern char e_5[];
 struct hkClass {

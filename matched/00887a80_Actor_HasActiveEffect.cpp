@@ -1,3 +1,5 @@
+// DOES: [Weapons] Returns whether the barrel of a weapon turns or is just speeding up.
+// NAME: sr::Weapon::IsSpinning
 // FUNCTION: 00887a80
 struct Actor {
     unsigned char pad0[0x42e];

@@ -1,5 +1,7 @@
 // FUNCTION: 00859d20
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets the memory of an empty growing array of 12-byte records.
+// NAME: Record12Vector_Buy_00859d20
 void* __cdecl Mem_AllocBytes_859d20(unsigned n, const void* hint);
 __declspec(noreturn) void __cdecl Std_LengthError_859d20();
 struct Vector12 {

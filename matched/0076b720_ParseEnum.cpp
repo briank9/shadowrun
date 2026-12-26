@@ -1,5 +1,7 @@
 // FUNCTION: 0076b720
 // FLAGS: /O2 /Gy
+// DOES: [Input] Turns the text for the use of a button, such as "press", "hold" or "press+release", into a number; returns no for an unknown text.
+// NAME: ButtonAction_ParseName
 
 bool __cdecl StrEq(const char* a, const char* b);
 

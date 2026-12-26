@@ -1,3 +1,5 @@
+// DOES: [Map] Joins the parts of three lists of a portal into larger meshes.
+// NAME: sr::srPortal::MergeParts
 // FUNCTION: 008efb70
 void __cdecl Portal_InitThree(int a, void* p1, void* p2, void* p3);
 

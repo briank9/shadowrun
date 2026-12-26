@@ -1,8 +1,9 @@
 // FUNCTION: 00775d40
-// NAME: FUN_00775d40
+// NAME: PairList_Contains_00775d40
 // SIZE: 56
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [AI] Tells whether a pair of numbers is in the global list behind 0x19541b8.
 
 struct Pair77 {
     int a;

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds a step to a value and returns whether it has reached its end: the limit when going up, zero when going down.
+// NAME: Ramp_Advance_008b2fe0
 struct Obj {
     char pad[0x2c];
     float v;

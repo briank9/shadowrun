@@ -1,5 +1,7 @@
 // STATUS: 100.0% MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Copies the array of 16-bit numbers at offset 0x138 of the object over the one at offset 0x130.
+// NAME: AIMap_CopyWordArray_005de770
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01279c10
 extern void* g_heap;                                  // 0x011e86d8

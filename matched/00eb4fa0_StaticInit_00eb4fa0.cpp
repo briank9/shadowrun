@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkShapeRayCastInput as it was in version 4.1.0-b1 of the library, at 01964440: size not given, 4 members (from, to, filterInfo, rayShapeCollectionFilter).
+// NAME: HavokClass_Init_hkShapeRayCastInput_410b1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkRigidBodyDeactivator as it was in version 4.1.0-b1 of the library, at 019655b0: size not given, derived from hkEntityDeactivator, no members of its own, 1 enum (DeactivatorType).
+// NAME: HavokClass_Init_hkRigidBodyDeactivator_410b1
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

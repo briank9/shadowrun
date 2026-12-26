@@ -1,3 +1,5 @@
+// DOES: [Animation] Prepares all aim poses of a set for a skeleton.
+// NAME: Anim::AnimAimPoseHolder::Prepare
 // FUNCTION: 004a2070
 struct Elem {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,3 +1,5 @@
+// DOES: [Effects] Returns the player of one of the four local users, for whom an effect is shown.
+// NAME: sr::srEvent::GetViewPlayer
 struct S { int x; S(int v) : x(v) {} };
 struct EvtTarget { void __thiscall Call(const S& p); };
 extern EvtTarget* g_evtTarget;

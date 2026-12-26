@@ -1,5 +1,7 @@
 // FUNCTION: 00451240
 // FLAGS: /O2 /Gy
+// DOES: [Menus] Reacts when an entry of the advanced controller settings gets the focus: two entries show a help text, all others go to the base class.
+// NAME: CSettings_Control_Xbox_Advanced::OnSetFocus
 struct Settings {
     char pad[0x5c];
     int m_5c;

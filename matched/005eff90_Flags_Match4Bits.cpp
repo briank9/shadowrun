@@ -1,5 +1,7 @@
 // FUNCTION: 005eff90
 // FLAGS: /O2 /Gy
+// DOES: [AI] Returns whether the lowest four switches of two values are equal.
+// NAME: Flags4_IsEqual_005eff90
 struct Bits {
     unsigned int b0 : 1;
     unsigned int b1 : 1;

@@ -1,3 +1,5 @@
+// DOES: [Objects] Passes a colour on to the model of an object, when it has one.
+// NAME: sr::Object::SetModelColor
 // FUNCTION: 008db460
 struct Vec4 {
     float x, y, z, w;

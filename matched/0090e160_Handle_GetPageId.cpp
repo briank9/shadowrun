@@ -1,3 +1,5 @@
+// DOES: [HUD] Returns a value (offset 0x20) of the entry that is chosen in the selection wheel, or -1 when nothing is chosen.
+// NAME: WheelSelection_GetFirstValue_0090e160
 // FUNCTION: 0090e160
 struct Entry {
     unsigned char pad[0x20];

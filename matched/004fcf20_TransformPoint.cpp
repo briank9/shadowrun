@@ -1,3 +1,5 @@
+// DOES: [Math] Turns and moves a point with a matrix of four rows and three columns.
+// NAME: Vec3_TransformPoint_004fcf20
 // FUNCTION: 004fcf20
 struct Vec3 {
     float x, y, z;

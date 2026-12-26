@@ -1,6 +1,8 @@
 // FUNCTION: 00708140
 // COMPILER: 1400
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Copies a whole array of 32-byte records from another array; the old contents are lost.
+// NAME: Array32_CopyFrom_00708140
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

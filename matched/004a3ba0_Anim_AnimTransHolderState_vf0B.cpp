@@ -1,4 +1,6 @@
 // FLAGS: /Od /Gy
+// DOES: [Animation] Returns where the animation of a state is at the moment, or -1 without an animation.
+// NAME: Anim::AnimHolderState::GetPosition
 // FUNCTION: 004a3ba0
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

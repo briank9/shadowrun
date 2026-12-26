@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Stores a value under its key in a sorted table that is protected by a lock.
+// NAME: LockedMap_Set_004e3db0
 struct CS { char d[0x18]; };
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);

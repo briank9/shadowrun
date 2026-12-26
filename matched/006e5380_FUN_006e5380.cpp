@@ -1,5 +1,7 @@
 // FUNCTION: 006e5380
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Particles] Creates the settings of an emitter that starts very many particles inside a box.
+// NAME: PixelStorm::HighCapacityEmitterCube::HighCapacityEmitterCube
 
 struct Base {
     virtual void VFunc();

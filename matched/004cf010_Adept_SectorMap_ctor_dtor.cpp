@@ -1,5 +1,7 @@
 // FUNCTION: 004cf010
 // FLAGS: /O2 /Gy
+// DOES: [Map] Creates an empty map of sectors.
+// NAME: Adept::SectorMap::SectorMap
 struct Base {
     char pad[0x170];
     Base(int arg);

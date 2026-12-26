@@ -1,3 +1,5 @@
+// DOES: [AI] Destroys a scripted order to an AI character for an activity and frees its memory when asked to.
+// NAME: sr::ActivityObeyCommand::DeletingDestructor
 // FUNCTION: 0x008346e0
 // ActivityObeyCommand::vf00: scalar deleting destructor (twin of 00528ee0)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Adds a list of values of four numbers (kind 7, colours) to a group of shader parameters.
+// NAME: ParameterScope::AddColorList
 struct T; struct V4 { void C(const V4&); float q[4]; };
 struct En { unsigned short i, n; void I(T*, void*); };
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);

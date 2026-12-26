@@ -1,5 +1,7 @@
 // FUNCTION: 00654370
 // FLAGS: /O2 /Gy
+// DOES: [Network] Starts a connection test with own messages: clears the measured values and marks it as running, under the network lock.
+// NAME: Netlib::CMessageBasedQosProber::Start
 extern void fn_00631560();
 struct Sub {
     unsigned int m_70;

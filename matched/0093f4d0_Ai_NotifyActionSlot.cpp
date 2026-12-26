@@ -1,3 +1,5 @@
+// DOES: [Magic] When the character has the tech number 18 (anti-magic) and the value at offset 0x890 is above zero, tells the tech about the use of magic.
+// NAME: sr::Biped::NotifyAntiMagic
 // FUNCTION: 0093f4d0
 struct Slot {
     void Notify(int a, int b);

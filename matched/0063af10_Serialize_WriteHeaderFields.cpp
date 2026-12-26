@@ -1,5 +1,7 @@
 // FUNCTION: 0063af10
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Network] Reads the parts of a network address from a message: 6 bytes, 20 bytes and twice 4 bytes, then 2 bytes.
+// NAME: Bitstream_ReadNetworkAddressFields
 
 struct Header63A {
     unsigned char f0[4];

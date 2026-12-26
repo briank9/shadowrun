@@ -1,5 +1,7 @@
 // FUNCTION: 007ab680
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] When asked to, sets one of the marks at offset 0x9ac of a character and notes the present time for it.
+// NAME: Biped_MarkTimeOfOrder
 struct Clock {
     unsigned char pad[0x30];
     double time;

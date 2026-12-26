@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /GS /MD
+// DOES: [Network] Reads the message that the world is reset; it holds nothing more than its base class, and a line goes into the log.
+// NAME: sr::WorldResetChange::Read
 struct LogMeta { char pad0[9]; char b9, ba, bb; char padc[0x60]; int threshold; };
 struct Logger473140 {
     LogMeta* meta;

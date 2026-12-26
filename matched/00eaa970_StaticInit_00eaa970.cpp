@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbClipGenerator as it was in version 4.5.0-b1 of the library, at 0195cb2c: size not given, derived from hkbGenerator, 16 members (mode, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration and 10 more), 2 enums (PlaybackMode, ClipGeneratorFlags).
+// NAME: HavokClass_Init_hkbClipGenerator_450b1
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

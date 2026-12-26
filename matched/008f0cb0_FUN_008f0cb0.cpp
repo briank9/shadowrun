@@ -1,3 +1,5 @@
+// DOES: [Physics] Tells whether a box lies completely inside another one.
+// NAME: hkAabb_Contains_008f0cb0
 // FUNCTION: 008f0cb0
 struct hkBool {
     bool m_bool;

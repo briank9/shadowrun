@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] When the object owns its data (bit 16 of its flags), frees them and destroys its queue.
+// NAME: ResourceTask_DestroyOwnedData_0047bc70
 // FUNCTION: 0047bc70
 extern void* g_uiHeap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

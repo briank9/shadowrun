@@ -1,3 +1,5 @@
+// DOES: [Core] Copies a range of 24-byte records to new memory and returns the end.
+// NAME: Record24_CopyRange_008a47a0
 // FUNCTION: 008a47a0
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Item {

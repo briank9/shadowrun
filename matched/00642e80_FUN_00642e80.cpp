@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a message of class Netlib::StartReplicationRequestMessage back to the memory object of the network library (memory category 0x49).
+// NAME: Netlib::StartReplicationRequestMessage::Release
 // FUNCTION: 00642e80
 struct MsgId {
     int id;

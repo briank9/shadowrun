@@ -1,3 +1,5 @@
+// DOES: [AI] Returns one point of the present path of an AI character (32-byte entries).
+// NAME: gaia::AIMovement::GetPathPoint
 // FUNCTION: 005f00f0
 struct Entry20 { int d[8]; };
 struct Obj {

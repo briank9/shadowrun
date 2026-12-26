@@ -1,3 +1,5 @@
+// DOES: [Files] Saves the base part of a drawable shape, then the block of 48 bytes at offset 0x40.
+// NAME: Elemental::Primitive::SaveBase_005779d0
 // FUNCTION: 005779d0
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

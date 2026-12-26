@@ -1,3 +1,5 @@
+// DOES: [Physics] Takes the body of a character with its ragdoll out of the physics world; complains in the log when it is not in it.
+// NAME: Havok::CharacterPhantomGlue::RemoveFromWorld
 // FUNCTION: 0x0062c9e0
 extern int __cdecl AssertMsg(const wchar_t* msg);
 struct RefObj {

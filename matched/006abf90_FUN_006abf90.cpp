@@ -1,3 +1,5 @@
+// DOES: [Files] Reads two numbers from a stream, adds the second to a sum at offset 0x10 and notes the largest sum so far.
+// NAME: Stream_ReadSkipHeader_006abf90
 struct Stream {
     virtual void s0(); virtual void s1(); virtual void s2();
     virtual void s3(); virtual void s4(); virtual void s5();

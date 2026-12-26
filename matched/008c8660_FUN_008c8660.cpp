@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Characters] Creates an empty object of class sr::PersonDescription.
+// NAME: sr::PersonDescription::Create
 inline void* operator new(unsigned, void* p) throw() { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_arg;

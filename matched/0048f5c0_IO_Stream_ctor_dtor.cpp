@@ -1,5 +1,7 @@
 // FUNCTION: 0048f5c0
 // FLAGS: /O2 /Gy
+// DOES: [Data] Creates a stream over a block of memory with a given size and mode.
+// NAME: IO::MemoryStream::MemoryStream
 struct Stream {
     int m_04;
     char m_08;

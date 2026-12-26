@@ -1,3 +1,5 @@
+// DOES: [Core] Stores a number in hidden form (every second bit turned over), so that cheat programs do not find it.
+// NAME: HiddenInt_Set
 // FUNCTION: 004ea950
 struct Obf {
     unsigned int val;

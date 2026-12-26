@@ -1,3 +1,5 @@
+// DOES: [HUD] Destroys a range of 48-byte entries of a buy list.
+// NAME: BuyListEntry_DestroyRange_009258b0
 // FUNCTION: 009258b0
 struct Elem30 {
     unsigned char pad[0x30];

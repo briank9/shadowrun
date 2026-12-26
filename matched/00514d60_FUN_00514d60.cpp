@@ -1,3 +1,5 @@
+// DOES: [Core] Fills an array with a given number of 16-byte records, copied from a plain list in memory.
+// NAME: Array16_Assign_00514d60
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkBitField as it was in version 4.5.0-b1 of the library, at 0195d474: size not given, 2 members (words, numBitsAndFlags).
+// NAME: HavokClass_Init_hkBitField_450b1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

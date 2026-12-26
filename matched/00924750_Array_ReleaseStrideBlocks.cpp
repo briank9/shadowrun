@@ -1,3 +1,5 @@
+// DOES: [HUD] Fills a number of new 56-byte entries of the buy screen with copies of one entry.
+// NAME: BuyItem_FillN_00924750
 // FUNCTION: 00924750
 inline void* __cdecl operator new(unsigned int, void* p) { return p; }
 struct Elem {

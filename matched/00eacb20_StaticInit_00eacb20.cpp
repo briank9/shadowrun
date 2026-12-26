@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPackedConvexVerticesShapeFourVectors as it was in version 4.5.0-b1 of the library, at 0195e380: size not given, 3 members (x, y, z).
+// NAME: HavokClass_Init_hkPackedConvexVerticesShapeFourVectors_450b1
 extern char e_0[];
 extern char e_7[];
 struct hkClass {

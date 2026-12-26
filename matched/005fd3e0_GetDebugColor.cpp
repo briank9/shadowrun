@@ -1,5 +1,7 @@
 // FUNCTION: 005fd3e0
 // FLAGS: /O2 /Gy
+// DOES: [AI] Returns the colour in which an area of the AI map is drawn for debugging: fixed colours for special numbers, one of ten by the last digit for all others.
+// NAME: AIMap_GetDebugColor
 
 unsigned int GetDebugColor_005fd3e0(int id) {
     if (id == 0xfff) return 0xffff0000;

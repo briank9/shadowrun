@@ -1,6 +1,8 @@
 // FUNCTION: 0061cfc0
 // COMPILER: 1400
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Turns a direction with a matrix of four rows and columns, without moving it; the fourth number becomes zero.
+// NAME: Vec4_TransformDirection_0061cfc0
 
 struct Vec3 { float x, y, z; };
 struct Mat4 { float m[4][4]; };

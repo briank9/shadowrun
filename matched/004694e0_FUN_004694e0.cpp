@@ -1,5 +1,7 @@
 // FUNCTION: 004694e0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Turns the name of a program variable into a readable text: drops "m_" at the start, begins with a capital letter and puts a space in front of every further capital letter or digit.
+// NAME: SharedString_MakeReadableName
 #include <exception>
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char* a, const char* b, unsigned int n);
 extern void* g_heapAlloc; // 0x0118f424

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Builds the name of a connection for the log, "CON#game#..." or "CON#party#...".
+// NAME: Netlib::Conduit::BuildName
 void __cdecl w__vsnprintf_s(void* buf, const char* fmt, const char* a, const char* b);
 struct CondInner {
     char pad_0[4];

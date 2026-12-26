@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Menus] Creates the screen of the settings menu; all its fields start empty.
+// NAME: CSettings::CSettings
 struct Sub {
   void* f04; void* f08; void* f0c; void* f10;
   void* f14; void* f18; void* f1c; void* f20;

@@ -1,6 +1,8 @@
 // FUNCTION: 00559d90
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Core] Copies a whole array of bytes from another array; the old contents are lost.
+// NAME: ByteArray_CopyFrom_00559d90
 
 extern void* g_heap;
 extern void* g_allocTag;

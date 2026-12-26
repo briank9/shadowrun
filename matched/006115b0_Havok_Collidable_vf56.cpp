@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Gives an object that has a physics body a push at a certain point.
+// NAME: Havok::Collidable::ApplyImpulseAtPoint
 struct HE { void* obj; unsigned tag; };
 extern HE g_HT[];
 template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile HE* q = &g_HT[h0 & 0xffff]; void* o = q->obj; unsigned t = q->tag; volatile HE e; e.obj = o; e.tag = t; unsigned hh = h0; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }

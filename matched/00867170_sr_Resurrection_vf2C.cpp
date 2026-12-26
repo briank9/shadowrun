@@ -1,3 +1,5 @@
+// DOES: [Magic] Takes an object out of the list of a spell; makes the same virtual call (45) twice before that.
+// NAME: sr::Magic::OnObjectLost
 // FUNCTION: 00867170
 struct Resurrection {
     void StepA(void* p);

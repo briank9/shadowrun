@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Animation] Counts a started transition of a character and tells it whose it is; when it has a trigger and the weapon in hand is in state 7 or 8, also deals with the weapon, but not for human players.
+// NAME: sr::BipedAnimStateEngine::CountTransition
 struct HE { void* obj; unsigned tag; };
 extern HE g_HT[];
 template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile HE* q = &g_HT[h0 & 0xffff]; void* o = q->obj; unsigned t = q->tag; unsigned hh = h0; volatile HE e; e.obj = o; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }

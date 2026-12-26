@@ -1,5 +1,7 @@
 // FUNCTION: 008c0460
 // FLAGS: /O2 /Gy /EHsc /MD /GS
+// DOES: [Animation] Destroys the animation node for strike combos with its up to five child nodes.
+// NAME: sr::MeleeComboHolder::~MeleeComboHolder
 
 struct ChildNode {
     virtual void vf00();

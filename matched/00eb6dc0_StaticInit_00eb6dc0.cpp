@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkMotorAction as it was in version 4.1.0-b1 of the library, at 01965a30: size not given, derived from hkUnaryAction, 4 members (axis, spinRate, gain, active).
+// NAME: HavokClass_Init_hkMotorAction_410b1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

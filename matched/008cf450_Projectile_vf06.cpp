@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [AI] Tells the store of things that the AI knows about this projectile; returns no when there is no store.
+// NAME: sr::Projectile::NotifyAI
 struct Cache { bool NotifyEntry(void* p); };
 struct Inner { char pad_0[0x1e8]; Cache* cache; };
 struct Mgr {

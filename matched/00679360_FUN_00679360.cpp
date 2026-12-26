@@ -1,4 +1,6 @@
 // STATUS: 0.0 pending
+// DOES: [Input] Finds out once which kind of keyboard is connected and remembers it.
+// NAME: Input_CacheKeyboardKind
 extern int g_cached_00679360;
 int FUN_00679300();
 

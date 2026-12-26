@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Files] Saves the settings of an object with a physics body: the base class, the list of its collision data, two numbers and two switches.
+// NAME: Havok::CollidableModel::Save
 // FUNCTION: 0061aa50 ?vf02@CollidableModel@@UAEXPAUStream@@PAUCtx@@@Z
 struct Stream {
     virtual void vf00();

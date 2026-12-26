@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Player] Returns one of four pairs of numbers, chosen by two switches; probably the id of a weapon or item.
+// NAME: sr::srPlayer::GetEquipmentPair
 struct Pair { int a; int b; };
 namespace sr {
 struct srPlayer {

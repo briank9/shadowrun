@@ -1,6 +1,8 @@
 // FUNCTION: 00698de0
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Core] Copies a whole array of 68-byte records from another array; the old contents are lost.
+// NAME: Array68_CopyFrom_00698de0
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

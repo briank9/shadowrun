@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkxIndexBuffer as it was in version 4.0.3-r1 of the library, at 019670d4: size not given, 5 members (indexType, indices16, indices32, vertexBaseOffset, length), 1 enum (IndexType).
+// NAME: HavokClass_Init_hkxIndexBuffer_403r1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

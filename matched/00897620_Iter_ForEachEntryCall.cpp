@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] Deletes the waiting shots in all weapon updates for the network.
+// NAME: sr::Weapon::ClearAllShots
 struct Bits { void ClearAll(); };
 struct Triple { int pad; Bits** begin; Bits** end; };
 struct Sub { void CopyPairFrom(Triple* out); };

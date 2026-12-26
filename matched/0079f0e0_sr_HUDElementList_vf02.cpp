@@ -1,3 +1,5 @@
+// DOES: [Files] Saves a list of HUD elements: the base part and the list at offset 0xc.
+// NAME: sr::HUDElementList::Save
 // FUNCTION: 0079f0e0
 struct Ctx {
     int pad[3];

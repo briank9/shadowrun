@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the size of an array of bytes and keeps the old entries that still fit.
+// NAME: ByteArray_Resize_006fdf70
 // FUNCTION: 006fdf70
 extern void* __cdecl AllocTagged(int size, void* tag);
 extern void* g_heap;

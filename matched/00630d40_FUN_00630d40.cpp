@@ -1,3 +1,5 @@
+// DOES: [Network] Marks an 8-byte value as set and makes it zero.
+// NAME: UserProperty_SetZero_00630d40
 #include <string.h>
 #pragma intrinsic(memset)
 // FUNCTION: 00630d40

@@ -1,3 +1,5 @@
+// DOES: [Tech] Returns the resource of the vision tech that is named at offset 0x130, and asks for it to be loaded when it is missing.
+// NAME: Vision_LoadResource_007e0f80
 // FUNCTION: 007e0f80
 struct Pair {
     int a, b;

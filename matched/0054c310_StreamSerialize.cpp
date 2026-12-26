@@ -1,5 +1,7 @@
 // FUNCTION: 0054c310
 // FLAGS: /O2 /Gy
+// DOES: [Files] Writes a record field by field to a stream: two blocks of 48 and 16 bytes, numbers, two vectors and four switches, then a filler of 4 bytes.
+// NAME: Stream_WriteDrawRecord_0054c310
 
 struct Stream {
     virtual void v0();

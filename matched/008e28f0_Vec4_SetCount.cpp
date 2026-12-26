@@ -1,5 +1,7 @@
 // FUNCTION: 008e28f0
 // FLAGS: /O2 /Gy
+// DOES: [Core] Changes the number of entries of a growable list of 4-byte values and gets more room when needed.
+// NAME: Array4_SetCount_008e28f0
 
 struct AllocDesc { int x; };
 extern AllocDesc g_alloc;

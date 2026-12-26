@@ -1,5 +1,7 @@
 // FUNCTION: 0060aaa0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns the name of a Havok body quality, such as "debrisQuality" or "bulletQuality", into its number; an unknown name changes nothing.
+// NAME: HavokQuality_ParseName
 
 bool __cdecl StrEq(const char* a, const char* b);
 extern const char* s1;

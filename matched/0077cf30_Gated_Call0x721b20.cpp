@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Network] On the server: tells all machines which spell or item this player has on a button; does nothing elsewhere.
+// NAME: srPlayer_BroadcastBinding
 struct Gated;
 struct GateMgr { char pad[0x10d]; bool enabled; Gated* T(Gated* s, int a, int b, int c, int d); };
 extern GateMgr* g_gateMgr;

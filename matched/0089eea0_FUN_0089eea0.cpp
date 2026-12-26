@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [AI] Creates an object of class sr::AIControlsManager, the controls of an AI character.
+// NAME: sr::AIControlsManager::Create
 void* f_46dc70(int n, int a);
 extern int g_h;
 struct B { int v4, v8; B(int); virtual ~B(); };

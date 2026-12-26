@@ -1,3 +1,5 @@
+// DOES: [AI] Tells whether the AI may change its behaviour now: not while the game type says no, and else only in a step in which the AI may think.
+// NAME: gaia::MoverAI::CanChangeState
 // FUNCTION: 005bdb30
 struct Mgr {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

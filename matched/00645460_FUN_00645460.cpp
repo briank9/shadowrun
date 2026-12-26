@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Network] Creates an empty message about a change of the host, with its pair of session keys.
+// NAME: Netlib::ChangeAuthorityMessage::ChangeAuthorityMessage_00645460
 // FUNCTION: 00645460
 extern void* g_vft0;
 extern void* g_vft1;

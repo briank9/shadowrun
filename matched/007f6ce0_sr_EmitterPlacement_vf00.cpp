@@ -1,3 +1,5 @@
+// DOES: [Effects] Destroys the placement of an emitter with its name, and frees its memory when asked to.
+// NAME: sr::EmitterPlacement::DeletingDestructor
 // FUNCTION: 0x007f6ce0
 // EmitterPlacement::vf00: scalar deleting destructor (twin of 00528ee0)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

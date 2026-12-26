@@ -1,5 +1,7 @@
 // FUNCTION: 00797900
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Input] Finds the place of a user among the active ones and gives out the two numbers stored for it.
+// NAME: SplitScreen_GetPairForUser_00797900
 struct InputMgr {
     int GetIndex(int id);
 };

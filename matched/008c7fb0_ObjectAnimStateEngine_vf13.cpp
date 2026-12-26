@@ -1,5 +1,7 @@
 // FUNCTION: 008c7fb0
 // FLAGS: /O2 /Gy /EHsc /MD /GS
+// DOES: [Animation] Returns a number as text for the animations of an object; probably the name of a trigger for messages.
+// NAME: sr::ObjectAnimStateEngine::GetTriggerName
 
 struct WString {
     wchar_t* m_ptr;

@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Takes room for one or more matrices of the kind 0 in a group of shader parameters and returns its address, or null when the store is full.
+// NAME: ParameterScope::ReserveMatrices_00552fe0
 struct T; struct V4 { void C(const V4&); float q[4]; };
 struct En { unsigned short i, n; void I(T*, void*); };
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);

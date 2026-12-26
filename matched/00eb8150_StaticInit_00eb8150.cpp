@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkbPoweredRagdollModifier as it was in version 4.0.3-r1 of the library, at 019668ac: size not given, derived from hkbModifier, 11 members (floorRaycastLayer, controls, blendInTime, computeWorldFromModelMode, fixConstraintsTime, useLocking and 5 more), 1 enum (ComputeWorldFromModelMode).
+// NAME: HavokClass_Init_hkbPoweredRagdollModifier_403r1
 extern char e_0[];
 extern char e_1[];
 extern char e_5[];

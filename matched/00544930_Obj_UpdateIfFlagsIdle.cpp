@@ -1,4 +1,6 @@
 // STATUS: pending
+// DOES: [Rendering] Calls virtual function 25 of an object with zero when bits 3 and 4 of its flags are both clear or only bit 3 is set; entry 1 of a table of six such functions (0x10f2da8).
+// NAME: Element_UpdateWhenIdle_00544930
 // FUNCTION: 00544930
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

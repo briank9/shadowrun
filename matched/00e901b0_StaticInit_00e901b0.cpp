@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G28)
+// DOES: [Startup] Sets the memory number at 01279f30 that is handed over with requests for memory: library 9 (Havok), number 3. Used by 2 functions.
+// NAME: MemoryNumber_Init_01279f30
 // Static bitfield id (gen_bitfield_init shape) with the bits 24-27 increment in BOTH branches of the top-bit test:
 // `if (top) f24++; else f24++;` keeps the two copies.
 extern "C" void _ReadWriteBarrier();

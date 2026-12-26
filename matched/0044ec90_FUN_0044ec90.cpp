@@ -1,6 +1,8 @@
 // FUNCTION: 0044ec90
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Menus] Order of two entries of a player list: first the mark at offset 0x14a, then the higher number, then the name.
+// NAME: ScoreEntry_IsBefore_0044ec90
 
 struct Sub { unsigned char pad[0x10]; };
 struct Item {

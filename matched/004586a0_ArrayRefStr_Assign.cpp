@@ -1,5 +1,7 @@
 // FUNCTION: 004586a0
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Copies a whole array of shared texts from another array; the old contents are lost.
+// NAME: SharedStringArray_CopyFrom_004586a0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern AllocDesc g_allocDesc2;

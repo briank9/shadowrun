@@ -1,3 +1,5 @@
+// DOES: [Input] Destroys a link between a button and a command, with its name.
+// NAME: DirectX::DeviceBinding::~DeviceBinding
 // FUNCTION: 0076d2e0
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void __stdcall FreeMem(void* p, void* alloc);

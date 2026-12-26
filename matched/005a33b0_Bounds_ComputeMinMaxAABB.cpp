@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [AI] Works out the smallest box that holds the boxes of all living squads in a list.
+// NAME: gaia::Encounter::ComputeSquadBounds
 struct AABB {
     float minX, minY, minZ;
     float maxX, maxY, maxZ;

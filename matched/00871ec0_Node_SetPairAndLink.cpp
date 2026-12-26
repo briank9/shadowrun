@@ -1,3 +1,5 @@
+// DOES: [Tech] Notes the id of the model for the smartlink beam and asks for it to be loaded.
+// NAME: sr::SmartlinkElement::RequestModel
 // FUNCTION: 00871ec0
 extern void __cdecl Link(void* a, int b, void* c, void* d, void* fn, void* e);
 extern void Callback();

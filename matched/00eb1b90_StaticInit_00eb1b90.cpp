@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkBallAndSocketConstraintData as it was in version 4.1.0-r1 of the library, at 01961e24: size not given, derived from hkConstraintData, 1 member (atoms).
+// NAME: HavokClass_Init_hkBallAndSocketConstraintData_410r1
 extern char e_0[];
 extern char e_1[];
 extern char e_7[];

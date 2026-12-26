@@ -1,6 +1,8 @@
 // FUNCTION: 0069bd50
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
+// DOES: [Core] Makes an array of 64-byte records long enough for a given position; the old entries stay.
+// NAME: Array64_Grow_0069bd50
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

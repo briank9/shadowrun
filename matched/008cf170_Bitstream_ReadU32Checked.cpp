@@ -1,3 +1,5 @@
+// DOES: [Network] Reads a 32-bit number from a message.
+// NAME: Bitstream_ReadU32_008cf170
 // FUNCTION: 008cf170
 struct Bitstream {
     void ReadBits(unsigned int* dst, int bits);

@@ -1,3 +1,5 @@
+// DOES: [Particles] Sets a value of the given particle to 1 (at the address in its field 0xe0); virtual function 15 of the trail.
+// NAME: PixelStorm::Trail::SetTextureStart
 // FUNCTION: 006db6f0
 struct Param {
     unsigned char pad[0xe0];

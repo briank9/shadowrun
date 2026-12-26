@@ -1,4 +1,6 @@
 // STATUS: 100.0% MATCH (__stdcall copy-if-not-null, not placement-new loop)
+// DOES: [AI] Copies a record with a position, two marks, a number and two times to a new place.
+// NAME: MapPointRecord_Construct_008497f0
 struct Vector { float x, y, z; };
 struct Record {
   Vector position;

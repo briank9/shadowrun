@@ -1,5 +1,7 @@
 // FUNCTION: 006ae480
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Changes the number of entries of a growable list of object references and gets more room when needed.
+// NAME: HandleVector_SetCount_006ae480
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

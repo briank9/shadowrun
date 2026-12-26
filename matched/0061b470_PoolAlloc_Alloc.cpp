@@ -1,3 +1,5 @@
+// DOES: [Memory] Takes a block out of the free lists of the thread, chosen from 17 sizes; an empty list is filled from the common memory first.
+// NAME: hkThreadMemory_AllocateBySize_0061b470
 // FUNCTION: 0061b470
 extern "C" void __cdecl __debugbreak(void);
 #pragma intrinsic(__debugbreak)

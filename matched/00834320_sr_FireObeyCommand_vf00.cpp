@@ -1,3 +1,5 @@
+// DOES: [AI] Destroys a scripted order to an AI character to shoot and frees its memory when asked to.
+// NAME: sr::FireObeyCommand::DeletingDestructor
 // FUNCTION: 0x00834320
 // FireObeyCommand::vf00: scalar deleting destructor (twin of 00528ee0)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

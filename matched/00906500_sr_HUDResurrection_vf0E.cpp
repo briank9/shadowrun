@@ -1,3 +1,5 @@
+// DOES: [HUD] Shows or hides the marks for team mates in need of help, and starts their time anew when they are shown.
+// NAME: sr::HUDResurrection::SetVisible
 // FUNCTION: 00906500
 struct HUDResurrection {
     unsigned char pad[0x138];

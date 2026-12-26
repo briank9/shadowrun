@@ -1,3 +1,5 @@
+// DOES: [Network] Gives the memory of a list back to the memory object of the network library (memory category 0x13), when the list has room at all.
+// NAME: Netlib_FreeCountedBuffer_0065eb00
 // FUNCTION: 0065eb00
 struct MsgId {
     int id;

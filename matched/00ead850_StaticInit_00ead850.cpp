@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: staticinit ctor)
+// DOES: [Startup] Sets up the description of the Havok class hkPrismaticConstraintDataAtoms as it was in version 4.5.0-b1 of the library, at 0195ed10: size not given, 7 members (transforms, motor, friction, ang, lin0, lin1 and 1 more), 1 enum (Axis).
+// NAME: HavokClass_Init_hkPrismaticConstraintDataAtoms_450b1
 extern char e_0[];
 extern char e_5[];
 extern char e_7[];

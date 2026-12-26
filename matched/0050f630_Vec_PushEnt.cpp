@@ -1,5 +1,7 @@
 // FUNCTION: 0050f630
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Adds an object to the end of a list of object references.
+// NAME: HandleVector_PushObject_0050f630
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

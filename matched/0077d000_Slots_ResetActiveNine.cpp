@@ -1,3 +1,5 @@
+// DOES: [Magic] Asks the server to take away every one of the nine spells that the player has.
+// NAME: srPlayer_RemoveAllMagic
 // FUNCTION: 0077d000
 struct Mgr {
     void Reset(void* obj, int idx, int a, int b, int c);

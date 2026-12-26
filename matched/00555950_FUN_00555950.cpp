@@ -1,6 +1,8 @@
 // FUNCTION: 00555950
 // COMPILER: 1400
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Rendering] Gives one camera view a parallel projection (width, height, near, far) and builds its matrix with Direct3D.
+// NAME: Camera_SetOrthographic
 
 struct Entry {
     unsigned char pad0[0x40];

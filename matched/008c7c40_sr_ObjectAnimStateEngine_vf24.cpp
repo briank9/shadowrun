@@ -1,5 +1,7 @@
 // FUNCTION: 008c7c40
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Animation] Moves the animations of an object on and returns whether there is still something to do.
+// NAME: sr::ObjectAnimStateEngine::UpdateAndCheck
 struct ObjectAnimStateEngine {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

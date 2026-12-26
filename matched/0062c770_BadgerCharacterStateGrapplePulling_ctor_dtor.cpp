@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /EHsc /GS /arch:SSE2
+// DOES: [Physics] Creates the states of the character movement (on the ground, jump, in the air, ladder, pulled by the grapple, hanging on the grapple) and the state machine that starts on the ground.
+// NAME: Havok::CharacterPhantomGlue::CreateStateMachine
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls;
 struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];

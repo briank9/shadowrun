@@ -1,4 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Game modes] Step of the pause after a round: goes to the next state when the time is up; only on the machine that runs the rules.
+// NAME: Adept::GameTypeRounds::StepRoundOver
 typedef float (__thiscall *FloatFn)(void* self);
 typedef void (__thiscall *VoidFn)(void* self);
 struct GameTypeRounds {

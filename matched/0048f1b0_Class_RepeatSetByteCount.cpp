@@ -1,3 +1,5 @@
+// DOES: [Debug] Adds all texts of a list to a list of error texts.
+// NAME: ErrorList_AddAll_0048f1b0
 // FUNCTION: 0048f1b0
 extern void __cdecl SetByte(void* self, const char* fmt, int val);
 struct List {
