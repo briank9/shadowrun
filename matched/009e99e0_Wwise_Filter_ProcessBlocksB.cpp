@@ -1,4 +1,4 @@
-// STATUS: 68.3% partial (cl 13.10 /arch:SSE, no filler; 111 wrong rows with stack slots masked and alignment padding ignored, before 179; left: registers in the head and end block (frame count belongs in esi), comb load forms, low-pass)
+// STATUS: 35.2% partial (cl 13.10 /arch:SSE, no filler; 81 wrong rows with stack slots masked and alignment padding ignored, before 116 by the same count; check.py was 68.3% before: the score fell because three pairs of stack slots are swapped, 0x0c/0x10, 0x14/0x18, 0x38/0x3c; left: reload orders and load form of the unrolled comb loops, second low-pass)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -76,8 +76,7 @@ struct StereoReverbTank {
         float fFb = m_fCombFeedback[c];
         float* pC = m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = pEnd - pC;
-        if (uFrames <= uRun) uRun = uFrames;
+        unsigned long uRun = ((unsigned long)(pEnd - pC) < uFrames ? (unsigned long)(pEnd - pC) : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
@@ -107,8 +106,7 @@ struct StereoReverbTank {
         float* pC = m_pCombCur[c];
         float fFb = m_fCombFeedback[c];
         float* pEnd = m_pCombEnd[c];
-        unsigned long uRun = pEnd - pC;
-        if (uFrames <= uRun) uRun = uFrames;
+        unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) < uFrames ? (unsigned long)(m_pCombEnd[c] - m_pCombCur[c]) : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fY = *pC;
@@ -203,7 +201,7 @@ struct StereoReverbTank {
             for (i = 0; i < 16; ++i) {
                 const char* p = (const char*)m_pCombCur[i] + uBytes;
                 if (p >= (const char*)m_pCombEnd[i]) p = (const char*)m_pCombStart[i];
-                PrefetchNext((const char*)m_pCombStart[i], p, (const char*)m_pCombEnd[i], uBytes);
+                PrefetchRing((const char*)m_pCombStart[i], p, (const char*)m_pCombEnd[i], uBytes);
             }
         }
         CombFirst(0, pIn, pOutL, uFrames);
@@ -306,9 +304,10 @@ struct StereoReverbDelayLine {
         float* pEnd = m_pEnd;
         unsigned long uRem = (unsigned long)(pEnd - p);
         unsigned long uBlock;
-        unsigned long uDone = 0;
+        unsigned long uDone;
         if (uRem < uFrames) {
             uBlock = uRem;
+            uDone = 0;
         } else {
             unsigned long n = uFrames;
             do {
@@ -319,20 +318,18 @@ struct StereoReverbDelayLine {
             } while (--n);
             uDone = uFrames;
         }
-        if (uDone < uFrames) {
-            do {
-                for (unsigned long i = 0; i < uBlock; i++) {
-                    float f = *p;
-                    *p = *pIn;
-                    *pOut = f;
-                    ++p; ++pIn; ++pOut;
-                }
-                if (p == pEnd) p = m_pStart;
-                uDone += uRem;
-                uRem = (unsigned long)(pEnd - p);
-                uBlock = uRem;
-                if (uRem >= uFrames - uDone) uBlock = uFrames - uDone;
-            } while (uDone < uFrames);
+        while (uDone < uFrames) {
+            for (unsigned long i = 0; i < uBlock; i++) {
+                float f = *p;
+                *p = *pIn;
+                *pOut = f;
+                ++p; ++pIn; ++pOut;
+            }
+            if (p == pEnd) p = m_pStart;
+            uDone += uRem;
+            uRem = (unsigned long)(pEnd - p);
+            uBlock = uRem;
+            if (uRem >= uFrames - uDone) uBlock = uFrames - uDone;
         }
         m_pCur = p;
     }
@@ -499,9 +496,9 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
     m_RearRamp.SetTarget(m_pParams->GetRearGain());
     m_WidthRamp.SetTarget(m_pParams->GetWidth());
     m_CutoffRamp.SetTarget(m_pParams->GetCutoff());
-    unsigned long uValid = pBuffer->uValidFrames;
     float* pBufL = pBuffer->ppData[0];
     float* pBufR = pBuffer->ppData[1];
+    unsigned long uValid = pBuffer->uValidFrames;
     unsigned long uFrames = uValid;
     int eResult = 0x2d;
     if (bEOF) {
@@ -519,8 +516,8 @@ int StereoReverbFX::Execute20(StereoReverbBuffer* pBuffer, bool bEOF) {
         m_uTailRemaining -= uTail;
         if (m_uTailRemaining == 0) eResult = 0x11;
     }
-    if (uFrames != 0) {
-        unsigned long uLeft = uFrames;
+    unsigned long uLeft = uFrames;
+    if (uLeft != 0) {
         float fMonoGain = 0.35355338f;
         __m128 vMonoGain = _mm_load1_ps(&fMonoGain);
         do {

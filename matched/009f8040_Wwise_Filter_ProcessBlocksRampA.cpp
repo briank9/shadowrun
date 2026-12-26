@@ -1,4 +1,4 @@
-// STATUS: 86.8% partial (cl 13.10 /arch:SSE; rebuilt from the matched relatives, no filler; exact length; 153 wrong rows with stack slots masked, before 170 by the same count; left: registers and load order in the first comb, counter registers of the first ring, set-up of the mix, 6 rows in the prefetch)
+// STATUS: 95.5% partial (cl 13.10 /arch:SSE, no filler; exact length; 19 wrong rows with stack slots masked, before 153; left: set-up order in the all-pass prefetch, two register reload orders, load form of copies 3 and 4 in the unrolled comb loops, one compare order in the mix)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
@@ -64,13 +64,12 @@ struct RampMonoTank {
     float* m_pAllPassCur[4];  // +0x108
 
     __forceinline void CombFirst(float* pIn, unsigned long uFrames, float* pOut, unsigned long c) {
-        float* pC = m_pCombCur[c];
-        unsigned long uAvail = m_pCombEnd[c] - pC;
-        float* pEnd = m_pCombEnd[c];
         float fIn = m_fCombIn[c];
         float fFb = m_fCombFeedback[c];
-        unsigned long uRun = (uAvail < uFrames ? uAvail : uFrames);
-        if (uFrames == uRun) {
+        float* pC = m_pCombCur[c];
+        float* pEnd = m_pCombEnd[c];
+        unsigned long uRun = ((unsigned long)(m_pCombEnd[c] - pC) < uFrames ? (unsigned long)(m_pCombEnd[c] - pC) : uFrames);
+        if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 *pC = *pIn * fIn + fFb * *pC;
                 *pOut = *pC;
@@ -84,8 +83,9 @@ struct RampMonoTank {
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
-            uRun = uFrames - uRun;
-            if (uRun >= (unsigned long)(pEnd - pC)) uRun = (unsigned long)(pEnd - pC);
+            unsigned long uLeft = uFrames - uRun;
+            uRun = pEnd - pC;
+            if (uRun >= uLeft) uRun = uLeft;
             for (unsigned long i = 0; i < uRun; ++i) {
                 *pC = *pIn * fIn + fFb * *pC;
                 *pOut = *pC;
@@ -106,7 +106,9 @@ struct RampMonoTank {
                 float fX = *pIn;
                 float f = fX * fIn + fFb * *pC;
                 *pC = f;
-                *pOut += f;
+                float fO = *pOut;
+                fO += f;
+                *pOut = fO;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
@@ -115,7 +117,9 @@ struct RampMonoTank {
                 float fX = *pIn;
                 float f = fX * fIn + fFb * *pC;
                 *pC = f;
-                *pOut += f;
+                float fO = *pOut;
+                fO += f;
+                *pOut = fO;
                 ++pOut; ++pIn; ++pC;
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
@@ -124,7 +128,9 @@ struct RampMonoTank {
                 float fX = *pIn;
                 float f = fX * fIn + fFb * *pC;
                 *pC = f;
-                *pOut += f;
+                float fO = *pOut;
+                fO += f;
+                *pOut = fO;
                 ++pOut; ++pIn; ++pC;
             }
             m_pCombCur[c] = pC;
@@ -328,10 +334,8 @@ struct RampMonoDiffuser {
         float c[5];
         float* p[5];
         unsigned long i;
-        for (i = 0; i < 5; i++) {
-            p[i] = m_pTap[i];
-            c[i] = g_ERGainsRamp.g[i];
-        }
+        for (i = 0; i < 5; i++) c[i] = g_ERGainsRamp.g[i];
+        for (i = 0; i < 5; i++) p[i] = m_pTap[i];
         unsigned long uRem;
         if (m_uRemain > uFrames) {
             unsigned long uCount = uFrames;
@@ -510,10 +514,10 @@ int RampMonoFX::ExecuteRamped(RampMonoBuffer* pBuffer, bool bEOF) {
         float fLate = m_Gain24Ramp.Tick();
         float fDry = (100.0f - fMix) * 0.01f;
         float fWet = 1.0f - fDry;
+        unsigned long uRest = n - (n >> 2) * 4;
         unsigned long uVec = n >> 2;
-        unsigned long uRest = n - uVec * 4;
-        float* pLate = m_apBlocks[2];
         float* pEarly = m_apBlocks[0];
+        float* pLate = m_apBlocks[2];
         __m128 vDry = _mm_load1_ps(&fDry);
         __m128 vWet = _mm_load1_ps(&fWet);
         __m128 vOutput = _mm_load1_ps(&fOutput);

@@ -5337,3 +5337,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - x87 operand pairs off while the zeroing code is identical: try `setZero4` as a chain through `operator()` instead of `x = y = z = w` (00bf5d30).
   - A push hoisted above a `je` into two calls of the same function: the first arm uses two more scratch registers than the visible code shows (008f4c90, not solved; 0x4433a2 is the only other place with this shape).
   - Unused inline member functions of a class also shift cl's numbers: declare a helper only in the variants that use it, or scores cannot be compared (00a9e7f0).
+- MATCH 009e64e0 (5,187 bytes, no filler); 009f8040 86.8% to 95.5% (19 rows); 009e99e0 116 to 81 rows (byte score fell because three pairs of stack slots are swapped):
+  - `end - cur` and the clamped run stay in two registers: a min macro with the subtraction written twice, `uRun = ((unsigned long)(pEnd - pC) < uFrames ? (unsigned long)(pEnd - pC) : uFrames);`. A named `uAvail` or `if (uFrames <= uRun)` merges them. It also turns reload orders far away. Try this first in every reverb.
+  - `uDone` zeroed after the `jae` of the ring clamp: declare it without a value and set it inside the if, after `uBlock` (009e99e0).
+  - Slow clamp: `uLeft = uFrames - uRun; uRun = pEnd - pC; if (uRun >= uLeft) uRun = uLeft;`. CombAdd output through a local: `fO = *pOut; fO += f; *pOut = fO;`. Order of test and loads in the scalar mix tail: `pEarly` declared before `pLate` (009f8040).
+  - Byte score falls while masked rows fall: compare the slot map first, near-ties in the reference count swap slots.

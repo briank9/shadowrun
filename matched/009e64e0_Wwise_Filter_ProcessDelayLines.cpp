@@ -1,4 +1,4 @@
-// STATUS: 99.9% partial (cl 13.10 /arch:SSE; size exact, 3 instructions differ: eax and ecx swapped in the reload of this and the index before m_pCombStart[c + 8] is read)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
@@ -49,8 +49,7 @@ struct StereoCombTank {
         float* pC = m_pCombCur[c];
         float* pEnd = m_pCombEnd[c];
         float fFb = m_fCombFeedback[c];
-        unsigned long uRun = pEnd - pC;
-        if (uFrames <= uRun) uRun = uFrames;
+        unsigned long uRun = ((unsigned long)(pEnd - pC) < uFrames ? (unsigned long)(pEnd - pC) : uFrames);
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float f = *pIn * fIn + fFb * *pC;
