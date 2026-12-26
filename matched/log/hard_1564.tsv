@@ -1,0 +1,1 @@
+00bed6f0	99.7	78	/O2 /Gy	unchanged: explicit pointer IVs (motor/vel/jac rows) stepped in the for header, all 3! decl x 3! step orders (18-53%); motors/jacs locals before the loop in all orders (15-19%); short counter, unsigned compare, while(--i>=0), do-while j, no motor local (s->m_motors[i] each time): none better. Variants matched/scratch/h1564b_vars.json, h1564c_vars.json
