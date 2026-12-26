@@ -48,13 +48,21 @@ SKIP_PREFIX = ('__ehfuncinfo$', '__unwindtable$', '__tryblocktable$', '__catchsy
 
 
 def all_match_files():
-    out = []
+    """files whose header says MATCH, plus those that status.tsv has at 100% (some have no STATUS line)"""
+    out, full = [], set()
+    try:
+        with open(os.path.join(ROOT, 'matched', 'status.tsv')) as f:
+            for l in f:
+                c = l.split('\t')
+                if len(c) > 4 and c[4] == '100.0': full.add(os.path.basename(c[0]))
+    except FileNotFoundError:
+        pass
     for n in sorted(os.listdir(os.path.join(ROOT, 'matched'))):
         if not n.endswith(('.cpp', '.c')): continue
         p = os.path.join(ROOT, 'matched', n)
         with open(p, errors='replace') as f:
             head = f.read(4096)
-        if re.search(r'^\s*//\s*STATUS:\s*MATCH\b', head, re.M): out.append(p)
+        if n in full or re.search(r'^\s*//\s*STATUS:\s*MATCH\b', head, re.M): out.append(p)
     return out
 
 

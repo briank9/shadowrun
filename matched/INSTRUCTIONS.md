@@ -5272,3 +5272,5 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Dot product with only the z operands swapped: the shared address temporary has a number divisible by 4; a named reference to that parameter shifts it (00a658b0).
   - Cross product term loaded in the other order: `setCross` ending in `x = nx; y = ny; z = nz; w = 0.0f;` instead of `set(..)`. Operand order wrong in only some switch cases: name the output per case (00b0d7c0).
   - One instruction about 28 rows too early: cl schedules in regions of 81 instructions; if a region border lies between the two places, the source position is wrong, not the priority (00bf5d30).
+- 00ba5d26 (79.2% to MATCH, 231 bytes, no filler); 009e64e0, 008f4c90, 00889d20 unchanged (leads in hard_few84/notes.md):
+  - The release block stands at the first of several failure exits, registers are pushed only after the argument checks, and a last `mov eax,E`: argument checks as plain returns, first failures release and return directly, later ones share `fail: o->Release(); ret = err; done: return ret;`, success is `ret = 0; goto done;`, a missing pointer is `else return E`.
