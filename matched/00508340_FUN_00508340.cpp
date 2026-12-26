@@ -1,4 +1,4 @@
-// STATUS: 52.6% by bytes, about 31 wrong rows, 6 bytes short; frame, slots and constants are right. Left: one swapped sum in the matrix product, the y of the first triangle edge, operand order and registers of the first tangent loads
+// STATUS: 53.2% by bytes, about 21 wrong rows, 6 bytes short; frame, slots, constants and the matrix product are right. Left: the y of the first triangle edge, operand order and registers of the first tangent loads
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 
@@ -46,10 +46,11 @@ struct Vec3 {
     }
 };
 
+inline float DegToRad(float d) { return d * 0.01745329238474369; }
 struct Mat33 {
     Vec3 m[3];
     Mat33() {}
-    float Get(int i, int j) const { return m[i][j]; }
+    float Get(int i, int j) const { return (*this)[i][j]; }
     Vec3& operator[](int i) { return m[i]; }
     const Vec3& operator[](int i) const { return m[i]; }
     Vec3& R(int i) { return m[i]; }
@@ -187,22 +188,22 @@ struct DecalManager {
 // NAME: Adept::DecalManager::BuildDecalMesh (own name)
 bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
                                 Buffer<DecalVertex>& vertices, Buffer<Vec3>& source) {
-    Buffer<Vec3>* points = &source;
     Vec3 center;
     center = world.pos;
-    int count = points->Size() / 3;
+    int count = source.Size() / 3;
     float width, height;
     AlignedMat33 axes;
     {
         Vec3 angles;
         angles.x = 0;
-        angles.y = float(Rand_NextWord() % 360) * 0.01745329238474369;
+        angles.y = DegToRad(float(Rand_NextWord() % 360));
         angles.z = 0;
         AlignedMat33 rotation;
         rotation.SetFromEulerAngles(angles);
         height = decal->height * scale;
         width = decal->width * scale;
-        axes = rotation * world.rot;
+        const Mat33& worldRotation = world.rot;
+        axes = rotation * worldRotation;
     }
 
     int n;
@@ -224,16 +225,16 @@ bool DecalManager::FUN_00508340(Decal* decal, float scale, const Mat3& world,
         n = 0;
         int j = 0;
         for (int i = 0; i < count; ++i, j += 3) {
-            Vec3* p = points->first + j;
-            Vec3 p0, p1, p2; p0 = points->first[j]; p1 = p[1]; p2 = p[2];
+            Vec3* p = source.first + j;
+            Vec3 p0, p1, p2; p0 = source.first[j]; p1 = p[1]; p2 = p[2];
             Vec3 a = p0 - p1, b = p0 - p2;
             Vec3 normal = a.Cross(b);
             if (!normal.Near(Vec3::Zero(), Vec3::Epsilon())) {
                 float len = normal.Magnitude(); normal.Scale(1.0f / len);
                 if (axes.m[1].Dot(normal) > -0.707f) {
-                    input.Append(points->first[j]);
-                    input.Append(points->first[j+1]);
-                    input.Append(points->first[j+2]);
+                    input.Append(source.first[j]);
+                    input.Append(source.first[j+1]);
+                    input.Append(source.first[j+2]);
                     ++n;
                 }
             }

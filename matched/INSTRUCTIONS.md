@@ -5312,3 +5312,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Load scheduled above stores: a `__restrict` local. `fadd st(0),st`: `2.0f * m`. fcom/fstp minimum: min2 assigned directly into the member. Order of duplicated return blocks: which exits are goto (00bf06c0).
   - `this` and an argument swapped between esi and edi: a placement-new copy adds the missing block boundary (00b1cd70). `lea ecx,[edx+0xa]` with the index kept in edx: in the inline helper load the values first, then `hkVector4& d = *this;` (00b09ac0). One uniform helper beat several copies with different operand orders (00b09ac0).
   - Reverbs (cl 13.10): the levers are the header order of the helper (in, feedback, cur, end, run in the first comb), its parameter order and the number of locals; swapping operands or neighbouring statements does almost nothing (009e99e0, 009ec730).
+- 00508340 53.2%; 004c4340 now without J_ (99.2%, 21 rows; the J_ version had 99.6%, but filler is only for a full match); 00b99f33 unchanged (a 5-row study version is in hard_fresh93):
+  - One swapped sum in an inlined matrix product: bind the right operand to a named `const Mat33&` first. Accessor nesting (`Get`, `operator[]`, `Data`) moves the symbol numbers in steps of 64 or 128, small helpers such as `DegToRad` by 1 or 2 (00508340).
+  - A search over the total row count gets stuck: weight the one wrong region instead (00508340).
+  - `[edi+eax]` store orders in 4-element loops that needed J_: a free helper `Mul(o, a, b) { Vec4 x(a), y(b); y *= x; o = y; }` (004c4340).
