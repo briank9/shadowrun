@@ -1,9 +1,8 @@
-// STATUS: 86.0% stock hkSimpleConstraintContactMgr::addContactPointImpl, same size; left: Havok's inline-asm hkToIntFast (fistp dword, ours fistp qword) and the stack slots it moves
-// FLAGS: /O2 /Gy /GS- /EHs-c- /QIfist
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
 // NAME: hkSimpleConstraintContactMgr::addContactPointImpl
 // DOES: [Physics] Adds a contact point between two bodies, works out its friction and bounce, and lets listeners change or refuse it.
-// NOTE: stock hkMath::hkToIntFast is inline asm (fld r; fistp dword). We use no inline asm: a volatile float gives the fstp/fld pair and
-// /QIfist gives fistp qword, so two stack slots differ from the original.
+// NOTE: the rounding is Havok's hkToIntFast, inline assembly in the original (fistp dword without fldcw); see docs/INLINE_ASM.md
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 #include <math.h>
 typedef float hkReal;
 typedef unsigned short hkUint16;
@@ -11,7 +10,16 @@ typedef unsigned char hkUint8;
 typedef hkUint16 hkContactPointId;
 namespace hkMath {
   __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
-  __forceinline int hkToIntFast(hkReal r) { volatile hkReal t = r; return (int)(long)t; }
+__forceinline int hkToIntFast(float r)
+{
+    int i;
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 }
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
@@ -122,10 +130,13 @@ hkContactPointId hkSimpleConstraintContactMgr::addContactPointImpl(const hkCdBod
   hkRigidBody* bodyB = getRigidBody(b);
   if (numContactPoints == 0)
     output.m_constraintOwner->addConstraintToCriticalLockedIsland(m_constraint);
-  hkContactPoint* newCp;
   hkContactPointProperties* props;
-  hkContactPointId id = m_contactConstraintData.allocateContactPoint(output.owner(), &newCp, &props);
-  *newCp = cp;
+  hkContactPointId id;
+  {
+    hkContactPoint* newCp;
+    id = m_contactConstraintData.allocateContactPoint(output.owner(), &newCp, &props);
+    *newCp = cp;
+  }
   hkReal projectedVelocity;
   {
     hkVector4 velA, velB;

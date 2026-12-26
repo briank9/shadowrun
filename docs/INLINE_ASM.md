@@ -5,7 +5,7 @@ We avoid inline assembly. This page lists every place that uses it and why, so n
 | Kind | Files | State |
 |---|---|---|
 | Havok timer (`rdtsc`) | 54 listed below, plus 2 unfinished files | allowed, rule in `tools/match/asmrule.py` |
-| Havok float to int rounding (`hkToIntFast`) | 10 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
+| Havok float to int rounding (`hkToIntFast`) | 17 listed below | allowed since 2026-12-26, rule in `tools/match/asmrule.py` |
 | Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
 
 Files with assembly are never counted in the main number. The timer and rounding files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
@@ -108,12 +108,19 @@ __forceinline int hkToIntFast(float r)
 | Address | Function | Bytes | What it does |
 |---|---|---|---|
 | 00a65610 | `Havok::Util_FindFirstRoundedStep` | 71 | [Havok] Finds the smallest step (in 0.01 steps up to 1.1) that the FPU rounds to a value other than 0; 1.0 if there is none |
+| 00a658b0 | `hkCylinderShape::vf0B` | 861 | [Physics] Finds the cylinder shape vertex farthest in a given direction, encodes it as a vertex id and returns its position with the id in the w component |
 | 00a67200 | `Havok_FUN_00a67200` | 13 | [Havok] Rounds a float to the nearest whole number with the FPU (an out-of-line copy of hkToIntFast) |
-| 00acb0f0 | `hkSimpleConstraintContactMgr::vf06` | 343 | [Physics] Handles a time-of-impact contact between two bodies: works out its friction and bounce, and lets listeners on the world and on both bodies change the impact speed or refuse the contact |
+| 00ac3a50 | `hkContactPointMaterial::setFriction` | 34 | [Physics] Stores the friction of a contact point as 16-bit fixed point with 8 fraction bits |
+| 00ac3a80 | `Havok_FUN_00ac3a80` | 120 | [Havok] Sets the radius of the child shape of every shape key in the list to the square root of the product of the scale floats of two objects, as fixed point with 8 fraction bits |
+| 00acb0f0 | `hkSimpleConstraintContactMgr::addToi` | 343 | [Physics] Handles a time-of-impact contact between two bodies: works out its friction and bounce, and lets listeners on the world and on both bodies change the impact speed or refuse the contact |
+| 00acb520 | `hkSimpleConstraintContactMgr::addContactPointImpl` | 876 | [Physics] Adds a contact point between two bodies, works out its friction and bounce, and lets listeners change or refuse it |
+| 00acbd90 | `hkContactPointMaterial::setRestitution` | 32 | [Physics] Stores the bounciness of a contact point as 8-bit fixed point with 7 fraction bits |
 | 00aef7c0 | `Havok::Grid_ComputeCellBounds` | 785 | [Physics] Computes the grid cells covered by a transformed box with a margin: converts its bounds to fixed point and stores the low and high cells |
 | 00af0260 | `Havok::Class_ComputeBoundsIndices` | 841 | [Physics] Finds the triangles of a compressed collision tree (MOPP) near a transformed box: converts the box with its margin to fixed point cells and starts the tree query |
-| 00af05b0 | `Grid_ComputeCellRange` | 328 | [Physics] Finds the triangles of a compressed collision tree (MOPP) inside a box: converts the box to fixed point cells and starts the tree query |
-| 00af2490 | `Havok_ComputeGridBounds` | 225 | [Physics] Finds the triangles of a compressed collision tree (MOPP) near a sphere: converts its centre and radius to fixed point and starts the tree query |
+| 00af05b0 | `Havok::Grid_ComputeCellRange` | 328 | [Physics] Finds the triangles of a compressed collision tree (MOPP) inside a box: converts the box to fixed point cells and starts the tree query |
+| 00af2490 | `Havok::Havok_ComputeGridBounds` | 225 | [Physics] Finds the triangles of a compressed collision tree (MOPP) near a sphere: converts its centre and radius to fixed point and starts the tree query |
 | 00b20e50 | `hk3AxisSweep::vf0E` | 439 | [Physics] Shifts the whole broad phase by a distance: rounds the shift to whole grid steps, moves all end points and collects the objects that reach the border |
 | 00b34dc0 | `Havok::AABB_ComputeGridBounds` | 947 | [Physics] Computes the grid cells covered by a transformed box: works out its bounds with a margin, converts them to fixed point, and stores the low, high and centre cells and the radius |
 | 00b374d0 | `Havok::hk_00b374d0` | 414 | [Physics] Tests whether anything in a compressed collision tree (MOPP) overlaps a box: converts the box to grid cells, runs the tree query and reports to the callback on a hit |
+| 00b3ec30 | `Vec4_ScaledSum` | 197 | [Havok] Adds two vectors, multiplies the sum by a scale vector and rounds the four results to integers (float to fixed point conversion) |
+| 00b3efd0 | `Havok::FUN_00b3efd0` | 265 | [Havok] Measures how the FPU rounds a float to an integer: halves the range between 10 and 11 until it finds the point where the result becomes 11, and returns the distance of that point from 11 |

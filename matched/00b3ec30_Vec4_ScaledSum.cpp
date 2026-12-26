@@ -1,5 +1,7 @@
-// STATUS: 59.4% original uses Havok hkToIntFast inline asm (fld/fistp dword); /QIfist gives fistp qword
-// FLAGS: /O2 /Gy /QIfist
+// STATUS: MATCH with Havok's float to int rounding as inline assembly (cl only gives a 64-bit fistp, the original has fistp dword)
+// DOES: [Havok] Adds two vectors, multiplies the sum by a scale vector and rounds the four results to integers (float to fixed point conversion).
+// NOTE: the rounding is Havok's hkToIntFast, inline assembly in the original (fistp dword without fldcw); see docs/INLINE_ASM.md
+// FLAGS: /O2 /Gy
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -12,7 +14,16 @@ struct __declspec(align(16)) hkVector4 {
     }
 };
 
-inline int hkToIntFast(float a) { volatile float v = a; return (int)v; }
+static __forceinline int hkToIntFast(float r)
+{
+    int i;
+    // INLINE ASM: Havok rounding
+    __asm {
+        fld r
+        fistp i
+    }
+    return i;
+}
 
 // FUNCTION: 00b3ec30
 void Vec4_ScaledSum(const hkVector4& a, const hkVector4& b, const hkVector4& c, int* out)
