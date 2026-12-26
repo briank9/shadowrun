@@ -4,6 +4,61 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2750: Log and lessons for 5 Havok near-misses (new-idea rounds)
+
+- **Named references only help on member or sub-object addresses.** The 0095bc00 trick (`Flags& f = pose->m_boneFlags;`) works there. A named reference to a reference parameter is copy-propagated away: `hkArray<hkVector4>& out = planesOut;` gave identical bytes in 10 of 13 places in 00b2ca40.
+- **00be3ff0:** the `[ecx+eax]` order in the struct copy `m_lastResults = results[i]` stays the same in every fill form: by-value getter, const& getter, copy-constructed local, pointer arithmetic.
+  - `hkVector4` cannot be a by-value parameter (C2719).
+  - Replacing the scratch matrix with separate u and v locals breaks the code (+270 rows).
+- **00b45780:** the late int load of the velocity copy does not move with any producer form (by-value getter, static helper, struct wrapper, Havok-style `getMotion()`). It also does not move with how damping is filled.
+- **00bed6f0:** cl rebuilds `velocities + p` as the same induction variable and merges it, so named or mixed velocity references leave the three tied slots unchanged.
+  - Identical if/else arms around the velocity read are not merged, and they cost about 40 bytes.
+- **00b63610 (RTM):** extra type compares after the dispatch leave the type in ecx. So the rotation is not set by priority from the case blocks; the cause is in the head or dispatch block.
+  - An out-of-line `getType()` emits a call, which the original doesn't have (24.4%).
+  - Mixed binding and one or two extra locals give identical code.
+
+## PR 2749: 00b0eb80 hkGskManifold verifyAndGetPoints 71.7% to 99.2%; 3 logged
+
+- **00b0eb80, mixed binding in one dot fixes the tail.** Read x through `r.field` and y, z through the named `hkVector4&`. That fixes the x product and the y-then-x sum together, and every fxch and store of the copy that follows comes out right too.
+  - The fix is `r.normal.dotM(r.diff, diff)`, where `dotM(o1, o2)` is `x*o1.x + y*o2.y + z*o2.z`.
+- **00b0eb80, one 2-byte drift cost about 1 KB of byte score:** 70.2% against 99.1%. It was in the x component of case 10's first interpolate. The original multiplies both products straight from memory.
+  - One more used float local just before the call fixes it: `const hkReal dx = dots.x; hkReal t = dx / (dx - dots.z);`.
+  - Splitting off the denominator instead breaks everything.
+- **00b0eb80, the count of used locals:** in a big switch of inlined x87 helpers, the operand order (`fld [m]; fmul st(n)` against `fld st(n); fmul [m]`) follows the TOTAL number of used named locals in the function, whatever their position or type.
+  - `const hkReal r2 = work.m_radiusSumSqrd; if (dist2 > r2)` in pointPoint took real wrong rows from 28 to 17.
+  - One more int local anywhere gives exactly the same breakage as one more float local.
+  - Consts that are used once and fold away do not count.
+  - Sweep with sink.py using whole-function variants built from per-region option groups (`hard_1942_n_gen3.py`): about 400 variants cost one compile slot.
+- **00b0eb80, vertex order:** the declaration order of the named vertex references (a, c, b, d) shifts only that case's interpolate keys.
+- **00b0eb80, loop padding:** cl pads the compaction loop top only when it needs at most 7 bytes.
+- **00b0eb80, how to find a length drift:** align the instructions with difflib, offsets masked, and print where the address delta changes. The tool is `hard_1942_delta2.py` in scratch.
+- **004c1a00:** the eight Normalize scale blocks each have their own pattern, and 3 are wrong. d1 and d2 need inv below y/z/w, and d7 needs inv above x, so no single Normalize form fixes them all.
+  - The form of inv changes nothing (a named local, `*= 1/len`, a by-value Scale, a Recip helper). Its number is fixed by the division temporary.
+- **0054bab0:** z stays in a register between the Mul and the Normalize, so it is a register temporary, while x and y are reloaded memory variables. That is why a by-value Scale fixes x but not z.
+- **0090f600:** call targets in the original may differ by name, because the linker folds identical code: GetColor 0078bd60 is also reached as Table::GetIndexedEntry.
+  - Arms that call `hud->GetColor` directly never get the hud load hoisted. Arms that call an inline Tint(int) always do.
+  - Changing the shape of the condition chain does not stop the hoist.
+
+## PR 2748: hard: 0095bc00 foot IK to 78.4% (no filler)
+
+- **Test and RMW through different symbols:** `mov ecx,edx; or [ecx+eax],2; ...; add ecx,eax` after a flag test, where the test doesn't share the or's address, means the test and the write went through different symbols. Write the read-modify-write through a named `hkArray<T>& flags = m_boneFlags;` (or `T*& f = m_data`) and keep the test on the member. This blocks the address CSE and gives the original's loop at its exact length; everything after it lines up.
+- **Sunk address registers:** a `lea`/`add reg,reg` right after a `[a+b]` memory op that is never read is the address register the scheduler sank below its use. It isn't a live variable, so don't invent one.
+- **Byte-identical loops:** forceinline isFlagOn/setFlag/clearFlag helpers, no-op index casts, operator[] bodies (`begin()[i]`, `getPtr(i)`, a local pointer), a shared loop variable, and `while` all give the same loop. A local `unsigned char& e = flags[b]` gives the wrong length.
+- **Test loop shapes on the full file:** use sink.py on the full file, not a one-block mini harness. The address CSE across symbols, which decided it here, did not show up in the harness.
+- **Frame slot order from a real struct:** the solver outputs as Havok's `struct FootOutput { hkReal m_verticalError; bool m_hitSomething; };` passed as `FootOutput*` (instead of `float*`) put the 0x90-0x200 frame slots in the original's order (77.8% to 78.4%, 833 to 711 differing rows). Found by another agent.
+- **Left:** the `and` address register order ([edx+eax] vs [eax+edx], unchanged over 12 forms), the setMul block 1/2 dot3 spill, and the 0x90-0x200 frame-bucket order.
+
+## PR 2747: Log and lessons for 00b2ca40 and 00bed6f0 (round 3)
+
+These come from reading the listings by hand. They were not checked with the maintainers' priority tools.
+- **00b2ca40, register chain:** esi and edi each hold two values in turn. Four values are linked by overlapping lifetimes: plane with planesOut, plane with numPoints, and numPoints with the loop counter. Whichever is served first decides all four.
+  - In ours, planesOut comes first. To get the original, plane must be served before planesOut.
+  - planesOut has the higher priority (about 82 against 47), mostly from the two pushBack blocks. Closing that gap needs a structural change, not a reordering of statements. That explains why the earlier setSize/reserve test flips the registers, but only by adding code.
+- **00bed6f0, slot rotation:** the three rotated slots are cl's strength-reduced induction variables: velocities (-0x20), motor (-0x40) and 3*i (-3).
+  - Each has 4 counted references, so their order is a tie decided by an unstable quicksort.
+  - The original order would follow from one more counted reference on the velocities variable.
+  - Where a loop variable is declared changes nothing. A struct holding the loop state turns the counters into memory variables and breaks the code (72-78%).
+
 ## PR 2746: hard: 00c0c220 to 24.8% (block layout fixed)
 
 - **Label moved by cl:** a `goto` label whose code just above ends in `break` is moved by cl to follow the jump (pair2 landed after pair1, and case 15 dropped below case 20). Give the label a fall-through predecessor with a test cl can't drop, e.g. `do{...; t = s[0x30]; s += 0x30;} while (t == 0xf); if (t != 0xf) break;` before `L_pair2:`. The blocks then follow source order, and the exit keeps the original's `fstp st(0); mov [esp+X],edx; jmp`. This probably fixes the twin 00c02460 and the sister 00bf6bb0 too, without their extra 0x11 test.
