@@ -1,12 +1,10 @@
-// STATUS: 88.1% the original rounds the phase step with an inline-asm fstp/fld/fsub dword/fistp (not allowed here); stand-in: fsub of an extern float 0.5 then the x87 double magic add. Left: the round, one stack slot, fFracInc + m_fFrac order, filter 1/2 operand order
+// STATUS: 43.1% filler removed (Dec 23 rule): was 88.1% with a _ReadWriteBarrier in ToneRound (it forced the fstp/fld reload; without it everything after the round shifts by 2 B); round now reads the int half through a union (plain *(int*)&t: 40.4%). The original rounds the phase step with an inline-asm fstp/fld/fsub dword/fistp (not allowed here); stand-in: fsub of an extern float 0.5 then the x87 double magic add. Left: the round, one stack slot, fFracInc + m_fFrac order, filter 1/2 operand order
 // NAME: Wwise::ToneSource::WaveSweepLin
 // DOES: [Audio] Renders the test tone for a table wave with a linear frequency sweep: reads the sweep offsets and gain, then per sample steps the 4x oversampled wave table, runs three low-pass filters and applies the envelope and gain ramp.
 // FUNCTION: 0x00a0fde0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 struct IToneParams {
     virtual void vf00();
@@ -65,7 +63,8 @@ struct ToneRamp {
 };
 
 extern const float g_fToneHalf;
-static __forceinline int ToneRound(const float& f) { double t = ((double)f - g_fToneHalf) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
+union ToneDI { double d; int i; };
+static __forceinline int ToneRound(const float& f) { ToneDI u; u.d = ((double)f - g_fToneHalf) + 6755399441055744.0; return u.i; }
 
 struct ToneSource {
     void* m_vtbl;

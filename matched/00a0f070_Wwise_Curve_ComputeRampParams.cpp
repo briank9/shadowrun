@@ -1,12 +1,10 @@
-// STATUS: 88.7% the original rounds the phase step with an inline-asm fld/fsub/fistp (not allowed here); stand-in: x87 magic round
+// STATUS: 90.5% filler removed (Dec 23 rule): was 88.7% with a _ReadWriteBarrier and a volatile read in ToneRound. The original rounds the phase step with an inline-asm fld/fsub/fistp (not allowed here); stand-in: x87 magic round
 // NAME: Wwise::ToneSource::SineFixed
 // DOES: [Audio] Renders the test tone as a sine at a fixed frequency: reads the start offset and gain, then per sample steps the sine table and applies the envelope and gain ramp.
 // FUNCTION: 0x00a0f070
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 struct IToneParams {
     virtual void vf00();
@@ -61,7 +59,7 @@ struct ToneRamp {
     }
 };
 
-static __forceinline int ToneRound(const float& f) { double t = ((double)*(volatile float*)&f - 0.5f) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
+static __forceinline int ToneRound(const float& f) { double t = ((double)f - 0.5f) + 6755399441055744.0; return *(int*)&t; }
 
 struct ToneSource {
     void* m_vtbl;

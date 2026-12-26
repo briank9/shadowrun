@@ -1,17 +1,15 @@
-// STATUS: 71.8% rewritten; the original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: x87 float magic round after fsub of an extern float 0.5; a double magic forces an aligned ebp frame here). Left: tail-block registers (lookahead in edi), stack slot offsets
+// STATUS: 72.8% filler removed (Dec 23 rule): was 71.8% with a _ReadWriteBarrier and a volatile read in LimRound. Rewritten; the original rounds the table index with inline-asm fld/fsub dword/fistp (stand-in: x87 float magic round after fsub of an extern float 0.5; a double magic forces an aligned ebp frame here). Left: tail-block registers (lookahead in edi), stack slot offsets
 // NAME: Wwise::CAkPeakLimiterFX::ProcessSeparate
 // DOES: [Audio] Peak limiter for each channel on its own: delays the channel by the look-ahead length, tracks its peak with a hold time, turns the dB overshoot above the threshold (fast log approximation) into a smoothed gain reduction and applies it.
 // FUNCTION: 00a115b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern float g_fDbToLinTable[];     // 00f66ce0
 
 extern const float g_fLimHalf;
-static __forceinline int LimRound(const float& f) { float t = (float)(((double)*(volatile float*)&f - g_fLimHalf) + 12582912.0f); _ReadWriteBarrier(); return *(int*)&t - 0x4b400000; }
+static __forceinline int LimRound(const float& f) { float t = (float)(((double)f - g_fLimHalf) + 12582912.0f); return *(int*)&t - 0x4b400000; }
 
 static __forceinline float LimMantissa(float f) { unsigned int u = *(unsigned int*)&f | 0x3f800000; return *(float*)&u; }
 static __forceinline unsigned int LimExponent(float f) { return (*(unsigned int*)&f >> 23) & 0xff; }
