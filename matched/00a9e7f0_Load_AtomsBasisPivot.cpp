@@ -1,4 +1,4 @@
-// STATUS: 63.0% by bytes, but only 38 wrong rows (the older version had 63.1% and 43); vector lengths return a small float class; left: load order of the vector parts in lengthInverse3 (3313/3305 bytes)
+// STATUS: 98.4% by bytes, exact length (3305), 30 wrong rows, no filler; left: order in which the direction's x, y, z are loaded again after the sqrt call in the first two buildOrthonormal copies (and the operand order that follows from it)
 // DOES: [Physics] Converts a wheel constraint saved in an older Havok format to the new one: suspension frame and travel limits, spring strength and damping, axle and steering directions.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /EHsc
@@ -7,7 +7,6 @@ typedef float hkReal;
 namespace hkMath {
   inline hkReal fabs(hkReal r) { return fabsf(r); }
   __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
-  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
 }
 struct hkVector4; 
 struct hkSimd { hkReal m; __forceinline hkSimd() {} __forceinline hkSimd(hkReal r) : m(r) {} __forceinline operator hkReal() const { return m; } };
@@ -41,7 +40,7 @@ struct hkMatrix3 {
 struct hkRotation : hkMatrix3 {
   void setMul(const hkRotation& a, const hkRotation& b);                           // 0xb41d70
 };
-struct hkTransform { hkRotation rot; hkVector4 trans; };
+struct hkTransform { hkRotation rot; hkVector4 trans; hkRotation& getRotation() { return rot; } hkVector4& getTranslation() { return trans; } };
 
 __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
 {
@@ -63,7 +62,7 @@ __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVec
 }
 __forceinline void buildOrthonormal(const hkVector4& dir, hkRotation& out)
 {
-  out.getColumn(0) = dir; calculatePerpendicularVector(dir, out.getColumn(1)); out.getColumn(1).normalize3(); out.getColumn(2).setCross(dir, out.getColumn(1));
+  out.getColumn(0) = dir; hkVector4& c1 = out.getColumn(1); calculatePerpendicularVector(dir, c1); c1.normalize3(); out.getColumn(2).setCross(dir, c1);
 }
 __forceinline void buildOrthonormal(const hkVector4& dir, const hkVector4& dir2, hkRotation& out)
 {
@@ -179,6 +178,7 @@ static __declspec(noinline) void write2dAng(hkVariant& v, char axis)   // 0xa9a3
 void Havok_SetLocalTransforms(hkVariant& v, const hkTransform& a, const hkTransform& b);     // 0xa99b10
 void Serialize_WriteRotationsAction(hkVariant& v, const hkRotation& a, const hkRotation& b);  // 0xa99ce0
 
+__forceinline void readVector4(const hkVariant& v, const char* name, hkVector4& out) { out = memberOf(v, name).asVector4(0); }
 // FUNCTION: 00a9e7f0
 void Load_AtomsBasisPivot(hkVariant& oldObj, hkVariant& newObj)
 {
@@ -191,15 +191,13 @@ void Load_AtomsBasisPivot(hkVariant& oldObj, hkVariant& newObj)
     hkTransform a, b;
     {
       hkVariant basis = old.member("basisA").object();
-      hkVector4 pivot;
-      pivot = memberOf(basis, "pivot").asVector4(0);
+      hkVector4 pivot; readVector4(basis, "pivot", pivot);
       a.rot.setIdentity();
       a.trans = pivot;
     }
     {
       hkVariant basis = old.member("basisB").object();
-      hkVector4 pivot;
-      pivot = memberOf(basis, "pivot").asVector4(0);
+      hkVector4 pivot; readVector4(basis, "pivot", pivot);
       hkVector4 axisT; axisT = memberOf(basis, "suspensionAxis").asVector4(0); hkVector4 axis = axisT;
       buildOrthonormal(axis, b.rot);
       b.trans = pivot;
@@ -216,18 +214,25 @@ void Load_AtomsBasisPivot(hkVariant& oldObj, hkVariant& newObj)
     hkClassMemberAccessor strength = old.member("suspensionStrength");
     writeLinSoft(atoms.member("lin0Soft").object(), 0, strength.asReal(0), damping.asReal(0));
   }
-  writeLin(atoms.member("lin1").object(), 1);
-  writeLin(atoms.member("lin2").object(), 2);
+  const char axis1 = 1, axis2 = 2;
+  writeLin(atoms.member("lin1").object(), axis1);
+  writeLin(atoms.member("lin2").object(), axis2);
   {
     hkRotation a, b;
     {
       hkVariant basis = old.member("basisA").object();
-      hkVector4 axleT; axleT = memberOf(basis, "axle").asVector4(0); hkVector4 axle = axleT;
+      const hkVector4& stored = memberOf(basis, "axle").asVector4(0);
+      hkVector4 axleT;
+      axleT.x = stored.x; axleT.y = stored.y; axleT.z = stored.z; axleT.w = stored.w;
+      hkVector4 axle = axleT;
       buildOrthonormal(axle, a);
     }
     {
       hkVariant basis = old.member("basisB").object();
-      hkVector4 axleT; axleT = memberOf(basis, "referenceAxle").asVector4(0); hkVector4 axle = axleT;
+      const hkVector4& stored = memberOf(basis, "referenceAxle").asVector4(0);
+      hkVector4 axleT;
+      axleT.x = stored.x; axleT.y = stored.y; axleT.z = stored.z; axleT.w = stored.w;
+      hkVector4 axle = axleT;
       hkVector4 steering;
       steering = memberOf(basis, "steeringAxis").asVector4(0);
       newAcc.member("initialAxleInB").asVector4(0) = axle;

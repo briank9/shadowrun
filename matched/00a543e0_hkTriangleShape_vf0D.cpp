@@ -1,4 +1,4 @@
-// STATUS: 85.1% by bytes, 204 wrong rows, almost all stack slots (before: 69.6% and 225; slots hidden 34 against 55); natural code, exact length and frame; left: original keeps the first scaled vector on the slot of the edge index (0x20), which moves the other slots, and loads the one-sided table value before the branch
+// STATUS: 99.9% one instruction left (jg where the original has jne after the test of the welding type; with == cl replaces the type by 0 in the table index of that arm); no filler
 // DOES: [Physics] Corrects the contact normal on a triangle's shared edges so objects slide smoothly over a mesh instead of catching on inner edges.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 #include <math.h>
@@ -51,7 +51,8 @@ struct hkWeldingUtility {
     static __forceinline SectorType getSector(const hkVector4& triangleNormal, const hkVector4& collisionNormal, int edgeBitcode)
     {
 
-        const hkSimdReal cosAngle = collisionNormal.dot3(triangleNormal);
+        const hkSimdReal cosAngle = triangleNormal.dot3(collisionNormal);
+        const SinCosTableEntry& entry = m_sinCosTable[edgeBitcode];
         if (cosAngle >= m_sinCosTable[edgeBitcode].m_cosAccept0) return ACCEPT_0;
         else if (cosAngle >= m_sinCosTable[edgeBitcode].m_cosSnap0) return SNAP_0;
         else if (cosAngle >= m_sinCosTable[edgeBitcode].m_cosSnap1) return REJECT;
@@ -61,19 +62,17 @@ struct hkWeldingUtility {
     static __forceinline bool shouldSnapOneSided(WeldingType weldingType, const hkVector4& triangleNormal, const hkVector4& collisionNormal, int edgeBitcode)
     {
 
-        const hkSimdReal cosAngle = collisionNormal.dot3(triangleNormal);
-        hkReal* sinCosTableEntry = &m_sinCosTable[edgeBitcode].m_cosAccept0;
-
-        if (weldingType == WELDING_TYPE_ANTICLOCKWISE) { if (cosAngle < sinCosTableEntry[weldingType]) return true; } else { if (cosAngle > sinCosTableEntry[weldingType]) return true; } return false;
+        hkReal cosAngle = triangleNormal.dot3(collisionNormal);
+hkReal* tbl = &m_sinCosTable[edgeBitcode].m_cosAccept0; return (weldingType <= WELDING_TYPE_ANTICLOCKWISE) ? cosAngle < tbl[weldingType] : cosAngle > tbl[weldingType];
     }
     static __forceinline void calcSnapVector(const hkVector4& triangleNormal, const hkVector4& edge, int edgeBitcode, SectorType sector, hkVector4& snapVectorOut)
     { hkVector4 orthNormalEdge; orthNormalEdge.setCross(edge, triangleNormal); hkReal* tbl = &m_sinCosTable[edgeBitcode].m_cosAccept0; hkReal cosA = tbl[sector + 0]; hkReal sinA = tbl[sector + 1]; hkVector4 hVec0; hVec0.setMul4(cosA, triangleNormal); hkVector4 hVec1; hVec1.setMul4(sinA, orthNormalEdge); snapVectorOut.setAdd4(hVec0, hVec1); snapVectorOut.normalize3(); }
     static __forceinline void calcSnapVectorOneSided(const hkVector4& triangleNormal, const hkVector4& edge, int edgeBitcode, WeldingType sector, hkVector4& snapVectorOut)
-    { hkVector4 orthNormalEdge; orthNormalEdge.setCross(edge, triangleNormal); hkReal* tbl = &m_sinCosTable[edgeBitcode].m_cosAccept0; hkReal cosA = tbl[sector + 0]; hkReal sinA = tbl[sector + 1]; hkVector4 hVec0; hVec0.setMul4(cosA, triangleNormal); hkVector4 hVec1; hVec1.setMul4(sinA, orthNormalEdge); snapVectorOut.setAdd4(hVec0, hVec1); snapVectorOut.normalize3(); }
+    { calcSnapVector(triangleNormal, edge, edgeBitcode, (SectorType)sector, snapVectorOut); }
 
     static __forceinline void snapCollisionNormal(const hkVector4& triangleNormal, const hkVector4& edge, int edgeBitcode, SectorType sector, hkVector4& collisionNormalInOut)
     {
-        hkVector4 snapVector; calcSnapVector(triangleNormal, edge, edgeBitcode, sector, snapVector); hkReal dot0 = collisionNormalInOut.dot3(snapVector); hkVector4 hVec0; hVec0.setMul4(dot0, snapVector); hkReal dot1 = edge.dot3(collisionNormalInOut); hkVector4 hVec1; hVec1.setMul4(dot1, edge); collisionNormalInOut.setAdd4(hVec0, hVec1); collisionNormalInOut.normalize4();
+        hkVector4 snapVector; calcSnapVector(triangleNormal, edge, edgeBitcode, sector, snapVector); hkSimdReal dot0 = snapVector.dot3(collisionNormalInOut); hkSimdReal dot1 = edge.dot3(collisionNormalInOut); { hkVector4 hVec0; hVec0.setMul4(dot0, snapVector); hkVector4 hVec1; hVec1.setMul4(dot1, edge); collisionNormalInOut.setAdd4(hVec0, hVec1); collisionNormalInOut.normalize4(); }
     }
 };
 
@@ -115,7 +114,7 @@ int hkTriangleShape::weldContactPoint(hkpVertexId* featurePoints, hkUint8& numFe
     if (m_weldingType == hkWeldingUtility::WELDING_TYPE_NONE)
         return ACCEPT_UNMODIFIED;
 
-    int edge = g_vertexToEdge[featurePoints[0]];
+    int ed[2]; ed[0] = g_vertexToEdge[featurePoints[0]];
     if (numFeaturePoints > 1)
     {
         int edge1 = g_vertexToEdge[featurePoints[1]];
@@ -123,26 +122,26 @@ int hkTriangleShape::weldContactPoint(hkpVertexId* featurePoints, hkUint8& numFe
         {
             if (featurePoints[0] + featurePoints[1] + featurePoints[2] == 3)
                 return ACCEPT_UNMODIFIED;
-            if (edge1 == edge)
+            if (edge1 == ed[0])
                 edge1 = g_vertexToEdge[featurePoints[2]];
             numFeaturePoints = 2;
-            featurePoints[0] = (hkpVertexId)edge;
+            featurePoints[0] = (hkpVertexId)ed[0];
             featurePoints[1] = (hkpVertexId)edge1;
         }
-        if (g_vertexToEdge[edge + 1] != edge1)
-            edge = edge1;
+        if (g_vertexToEdge[ed[0] + 1] != edge1)
+            ed[0] = edge1;
     }
-    int next = g_vertexToEdge[edge + 1];
+    ed[1] = g_vertexToEdge[ed[0] + 1];
 
     hkReal distance = collisionNormalInOut(3);
-    hkVector4 normalLs; normalLs.setRotatedInverseDir(*thisObjTransform, collisionNormalInOut);
+    hkVector4 normalLs; { const hkTransform& t = *thisObjTransform; normalLs.setRotatedInverseDir(t, collisionNormalInOut); }
 
     hkVector4 triangleNormal;
     calcNormal(m_vertexA, m_vertexB, m_vertexC, triangleNormal);
 
-    hkVector4 edgeVec; edgeVec.setSub4(getVertex(next), getVertex(edge)); edgeVec.normalize3();
+    hkVector4 edgeVec; edgeVec.setSub4(getVertex(ed[1]), getVertex(ed[0])); edgeVec.normalize3();
 
-    int edgeBitcode = (m_weldingInfo >> (edge * 5)) & 0x1f;
+    const int shift = ed[0] * 5; int edgeBitcode = (m_weldingInfo >> shift) & 0x1f;
 
     if (m_weldingType != hkWeldingUtility::WELDING_TYPE_TWO_SIDED)
     {
@@ -157,7 +156,7 @@ int hkTriangleShape::weldContactPoint(hkpVertexId* featurePoints, hkUint8& numFe
 
         triangleNormal.mul4(g_weldingTypeSign[m_weldingType]);
         hkVector4 contactLs; contactLs.setTransformedInversePos(*thisObjTransform, contactPointWs);
-        hkVector4 d; d.setSub4(m_vertexA, contactLs); collisionNormalInOut(3) = hkMath::min2(-d.dot3(triangleNormal), distance);
+        hkVector4 d; d.setSub4(m_vertexA, contactLs); const hkReal dist = d.dot3(triangleNormal); collisionNormalInOut(3) = hkMath::min2(-dist, distance);
     }
     else
     {

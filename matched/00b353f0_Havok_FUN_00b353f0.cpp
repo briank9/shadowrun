@@ -1,12 +1,10 @@
-// STATUS: 81.5% split and property cases exact; left: byte scaled K-DOP index, temp registers of the keys 0x51 and 0x52
+// STATUS: MATCH
 // DOES: [Physics] Walks the compressed collision tree of a mesh and collects the bounding volume of each node and leaf, limiting the box step by step.
 // NAME: hkpMoppKDopGeometriesVirtualMachine::queryRec
 // FLAGS: /O2 /Gy /GS-
-// Notes: hkpMoppKDopGeometriesVirtualMachine::queryRec (x87, no /arch:SSE2). Every split case computes newMax and newMin
-// first and sets axis, offL, offR and commands afterwards; 0x26 and 0x29 reuse newMin and newMax. All split cases are exact.
-// Left: orig scales the K-DOP index to bytes (lea ebx,[8*ebx-0x130], then [ebx+ebp+44h]) where ours keeps 2 * axis and [ebp+4*ebx+44h],
-// and the keys 0x51 and 0x52. The exact form of 0x51 is known: int hi = commands[1] << 8; m_primitiveKey = commands[2]; m_primitiveKey += hi;
-// 0x52 also reads commands[1] first, but its two adds come out in the other order, and both forms score lower for now (78.6).
+// Notes: x87, no /arch:SSE2. Every split case computes newMax and newMin first and sets axis, offL, offR and commands afterwards.
+// limit() reads m_kdop through a reference to the pointer (float* const&): that keeps 8 * axis as a value of its own ([ebx+ebp+44h]).
+// Cases 0x26 and 0x29 use the function's own axis variable, so their tails are merged. Keys 0x51 and 0x52 read the high byte first.
 struct hkOstream {
     void* vptr;
     void* writer;
@@ -56,6 +54,7 @@ struct hkpMoppKDopGeometriesVirtualMachine {
     char padb9[7];
     hkBool m_earlyOut;         // 0xc0
 
+    __forceinline float& limit(int a, int side) { float* const& k = m_kdop; return k[2 * a + side]; }
     void addOutput(hkBool isTerminal, int key);                  // 0xb352d0
     void addTerminal(int key, const unsigned* properties);       // 0xb35310
     void queryRec(const Query* query, const unsigned char* commands);
@@ -356,18 +355,18 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             } else {
                 pushed = false;
             }
-            int n = 2 * (command - 0x26);
-            float savedMin = m_kdop[n];
-            float savedMax = m_kdop[n + 1];
-            m_kdop[n] = newMin;
-            m_kdop[n + 1] = newMax;
+            axis = command - 0x26;
+            float savedMin = limit(axis, 0);
+            float savedMax = limit(axis, 1);
+            limit(axis, 0) = newMin;
+            limit(axis, 1) = newMax;
             m_depth++;
             queryRec(query, commands + 3);
             m_depth--;
             if (pushed && m_popOnExit && !m_earlyOut)
                 m_output--;
-            m_kdop[n] = savedMin;
-            m_kdop[n + 1] = savedMax;
+            limit(axis, 0) = savedMin;
+            limit(axis, 1) = savedMax;
             return;
         }
         case 0x29: case 0x2a: case 0x2b:
@@ -383,31 +382,29 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             } else {
                 pushed = false;
             }
-            int n = 2 * (command - 0x29);
-            float savedMin = m_kdop[n];
-            float savedMax = m_kdop[n + 1];
-            m_kdop[n] = newMin;
-            m_kdop[n + 1] = newMax;
+            axis = command - 0x29;
+            float savedMin = limit(axis, 0);
+            float savedMax = limit(axis, 1);
+            limit(axis, 0) = newMin;
+            limit(axis, 1) = newMax;
             m_depth++;
             queryRec(query, commands + 7);
             m_depth--;
             if (pushed && m_popOnExit)
                 m_output--;
-            m_kdop[n] = savedMin;
-            m_kdop[n + 1] = savedMax;
+            limit(axis, 0) = savedMin;
+            limit(axis, 1) = savedMax;
             return;
         }
         case 0x50:
             m_primitiveKey = commands[1];
             goto addHit;
         case 0x51:
-            m_primitiveKey = commands[1] * 256;
-            m_primitiveKey += commands[2];
+            {
+            int hi = commands[1] << 8; int lo = commands[2]; m_primitiveKey = lo; m_primitiveKey += hi; }
             goto addHit;
         case 0x52:
-            m_primitiveKey = commands[1] << 16;
-            m_primitiveKey += commands[2] << 8;
-            m_primitiveKey += commands[3];
+            { offR = commands[1] << 16; m_primitiveKey = commands[2] << 8; int lo = commands[3]; m_primitiveKey += lo; m_primitiveKey += offR; }
             goto addHit;
         case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
         case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
@@ -421,16 +418,16 @@ void hkpMoppKDopGeometriesVirtualMachine::queryRec(const Query* query, const uns
             return;
         }
         {
-            int n = 2 * axis;
-            float savedMax = m_kdop[n + 1];
-            m_kdop[n + 1] = newMax;
+            
+            float savedMax = limit(axis, 1);
+            limit(axis, 1) = newMax;
             commands += offL;
             queryRec(query, commands);
-            m_kdop[2 * axis + 1] = savedMax;
-            float savedMin = m_kdop[n];
-            m_kdop[n] = newMin;
+            ((KDopMinMax*)m_kdop)[axis].m_max = savedMax;
+            float savedMin = limit(axis, 0);
+            limit(axis, 0) = newMin;
             queryRec(query, commands + (offR - offL));
-            m_kdop[n] = savedMin;
+            limit(axis, 0) = savedMin;
             return;
         }
     }

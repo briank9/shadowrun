@@ -1,8 +1,9 @@
-// STATUS: PARTIAL (32.9% of the bytes, 48 wrong rows; was 58.8%, 59 rows), exact length (4638), no filler; the byte percent is lower because a few instructions of another length shift the bytes between them; the 8/4/2/1 mask of the edge-edge case is right now; one vector class with one form per helper; left: x87 operand order in dot products and cross products
+// STATUS: PARTIAL (45.2% of the bytes, 38 wrong rows; was 32.9%, 48 rows), exact length (4638), no filler; the byte percent is low because a few instructions of another length shift the bytes between them; left: x87 load and multiply order in the interpolations (cases 6, 9, 10), one cross product term (cases 7, 9, 13) and the last add-multiply of case 13
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Finds the closest points of two convex shapes from the corners they share at the moment (point, edge or triangle on each side): writes position, distance vector and normal, or says that the corner set is no good.
 #include <math.h>
 typedef float hkReal;
+struct hkSimd { hkReal m; __forceinline hkSimd() {} __forceinline hkSimd(hkReal r) : m(r) {} __forceinline operator hkReal() const { return m; } };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkVector4() {}
@@ -28,7 +29,7 @@ struct __declspec(align(16)) hkVector4 {
         mul4(inv);
     }
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, const hkReal& t) {
         const hkReal r = t; const hkReal s = 1.0f - r;
         x = s * a.x + r * b.x; y = s * a.y + r * b.y; z = s * a.z + r * b.z; w = s * a.w + r * b.w;
     }
@@ -51,7 +52,8 @@ struct Result { hkVector4 position, difference, normal; };
 
 // FUNCTION: 00b0d7c0
 static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* s, Result* out) {
-    switch (t->dimA * 4 + t->dimB) {
+    const int feature = t->dimA * 4 + t->dimB;
+    switch (feature) {
     case 0:
         return 1;
     case 5: {
@@ -81,7 +83,7 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         hkVector4 c;
         c.setCross(d, e);
         hkVector4 dots;
-        dots.set(e.dot3(d), f.dot3(d), c.dot3(c), 0.0f);
+        dots.x = e.dot3(d); dots.y = f.dot3(d); dots.z = c.dot3(c);
         float lsq = d.dot3(d);
         int mask = dots.lessZero3();
         if (s->m_11c * lsq < 0.0f || (mask & 0xc)) return 1;
@@ -177,7 +179,7 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         hkVector4 dots;
         dots.set(g.dot3(c2), g.dot3(c1), h.dot3(c2), h.dot3(c1));
         int mask = dots.lessZero(); if (mask != 12 && mask != 3) return 1;
-        float t1 = dots.x / (dots.x - dots.z);
+        hkSimd t1 = dots.x / (dots.x - dots.z);
         out->position.setInterpolate4(a0, a1, t1);
         float t2 = dots.y / (dots.y - dots.w);
         hkVector4 q;
@@ -218,7 +220,7 @@ static __declspec(noinline) int Gsk_ClosestPoint(const Simplex* t, const Shape* 
         dots.y = n.dot3(sideC);
         dots.z = n.dot3(sideA);
         dots.w = n.dot3(s->direction);
-        float dist = n.dot3(out->difference);
+        hkSimd dist = n.dot3(out->difference);
         out->position.setAddMul4(p, n, dist);
         out->normal = n;
         int mask = dots.lessZero();

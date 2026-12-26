@@ -1,4 +1,4 @@
-// STATUS: 62.6% setup matches up to xmm numbering; left: the original keeps the products of channels 1, 3 and 5 in memory (storing them by hand gives that too, but one register too late)
+// STATUS: MATCH (100%)
 // DOES: [Audio] Interleaves a six-channel sound buffer four samples at a time while each channel's volume slides to its target.
 // FUNCTION: 009cf860
 // COMPILER: 1310
@@ -16,41 +16,35 @@ struct Vec4Scaler {
 };
 
 void Vec4Scaler::Filter_ProcessBlockFloats(float* pIn, float* pOut, Ramp r0, Ramp r1, Ramp r2, Ramp r3, Ramp r4, Ramp r5) {
-    float e0 = r0.v + r0.d;
     g_tmpVec[0] = r0.v;
     g_tmpVec[1] = r0.v;
-    g_tmpVec[2] = e0;
-    g_tmpVec[3] = e0;
+    g_tmpVec[2] = r0.v + r0.d;
+    g_tmpVec[3] = r0.v + r0.d;
     __m128 mGain0 = _mm_load_ps(g_tmpVec);
-    float e1 = r1.v + r1.d;
     g_tmpVec[0] = r1.v;
     g_tmpVec[1] = r1.v;
-    g_tmpVec[2] = e1;
-    g_tmpVec[3] = e1;
+    g_tmpVec[2] = r1.v + r1.d;
+    g_tmpVec[3] = r1.v + r1.d;
     __m128 mGain1 = _mm_load_ps(g_tmpVec);
-    float e2 = r2.v + r2.d;
     g_tmpVec[0] = r2.v;
     g_tmpVec[1] = r2.v;
-    g_tmpVec[2] = e2;
-    g_tmpVec[3] = e2;
+    g_tmpVec[2] = r2.v + r2.d;
+    g_tmpVec[3] = r2.v + r2.d;
     __m128 mGain2 = _mm_load_ps(g_tmpVec);
-    float e3 = r3.v + r3.d;
     g_tmpVec[0] = r3.v;
     g_tmpVec[1] = r3.v;
-    g_tmpVec[2] = e3;
-    g_tmpVec[3] = e3;
+    g_tmpVec[2] = r3.v + r3.d;
+    g_tmpVec[3] = r3.v + r3.d;
     __m128 mGain3 = _mm_load_ps(g_tmpVec);
-    float e4 = r4.v + r4.d;
     g_tmpVec[0] = r4.v;
     g_tmpVec[1] = r4.v;
-    g_tmpVec[2] = e4;
-    g_tmpVec[3] = e4;
+    g_tmpVec[2] = r4.v + r4.d;
+    g_tmpVec[3] = r4.v + r4.d;
     __m128 mGain4 = _mm_load_ps(g_tmpVec);
-    float e5 = r5.v + r5.d;
     g_tmpVec[0] = r5.v;
     g_tmpVec[1] = r5.v;
-    g_tmpVec[2] = e5;
-    g_tmpVec[3] = e5;
+    g_tmpVec[2] = r5.v + r5.d;
+    g_tmpVec[3] = r5.v + r5.d;
     __m128 mGain5 = _mm_load_ps(g_tmpVec);
     float t;
     t = r0.d + r0.d;
@@ -74,24 +68,30 @@ void Vec4Scaler::Filter_ProcessBlockFloats(float* pIn, float* pOut, Ramp r0, Ram
     float* p5 = p4 + n;
     unsigned int iters = n >> 2;
     for (unsigned int i = 0; i < iters; ++i) {
-        __m128 s0 = _mm_mul_ps(_mm_load_ps(pIn), mGain0);
-        mGain0 = _mm_add_ps(mGain0, mInc0);
+        __m128 s0 = _mm_load_ps(pIn);
         pIn += 4;
-        __m128 s1 = _mm_mul_ps(_mm_load_ps(p1), mGain1);
-        mGain1 = _mm_add_ps(mGain1, mInc1);
+        s0 = _mm_mul_ps(s0, mGain0);
+        mGain0 = _mm_add_ps(mGain0, mInc0);
+        __m128 s1 = _mm_load_ps(p1);
         p1 += 4;
-        __m128 s2 = _mm_mul_ps(_mm_load_ps(p2), mGain2);
-        mGain2 = _mm_add_ps(mGain2, mInc2);
+        s1 = _mm_mul_ps(s1, mGain1);
+        mGain1 = _mm_add_ps(mGain1, mInc1);
+        __m128 s2 = _mm_load_ps(p2);
         p2 += 4;
-        __m128 s4 = _mm_mul_ps(_mm_load_ps(p4), mGain4);
-        mGain4 = _mm_add_ps(mGain4, mInc4);
-        p4 += 4;
-        __m128 s3 = _mm_mul_ps(_mm_load_ps(p3), mGain3);
-        mGain3 = _mm_add_ps(mGain3, mInc3);
+        s2 = _mm_mul_ps(s2, mGain2);
+        mGain2 = _mm_add_ps(mGain2, mInc2);
+        __m128 s3 = _mm_load_ps(p3);
         p3 += 4;
-        __m128 s5 = _mm_mul_ps(_mm_load_ps(p5), mGain5);
-        mGain5 = _mm_add_ps(mGain5, mInc5);
+        s3 = _mm_mul_ps(s3, mGain3);
+        mGain3 = _mm_add_ps(mGain3, mInc3);
+        __m128 s4 = _mm_load_ps(p4);
+        p4 += 4;
+        s4 = _mm_mul_ps(s4, mGain4);
+        mGain4 = _mm_add_ps(mGain4, mInc4);
+        __m128 s5 = _mm_load_ps(p5);
         p5 += 4;
+        s5 = _mm_mul_ps(s5, mGain5);
+        mGain5 = _mm_add_ps(mGain5, mInc5);
         __m128 a0 = _mm_shuffle_ps(s0, s1, 0x44);
         __m128 b0 = _mm_shuffle_ps(s2, s3, 0x44);
         __m128 c0 = _mm_shuffle_ps(s4, s5, 0x44);
