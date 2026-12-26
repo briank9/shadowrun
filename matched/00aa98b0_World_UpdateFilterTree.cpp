@@ -1,9 +1,7 @@
-// STATUS: 99.0% every instruction is right, only 9 stack offsets differ: cl counts the time stamp local 3 times in the original (2 stack references here), which is what Havok's inline asm timer gives
+// STATUS: MATCH with the Havok timer as inline assembly (without it 99.0%: every instruction right, 9 stack offsets differ)
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Runs the collision filter again on the whole world: either body by body for all islands and phantoms, or by walking the collision agents and removing the pairs that the filter now disables. If the world is locked the request is queued instead.
 // NAME: hkpWorld::updateCollisionFilterOnWorld
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
@@ -11,7 +9,15 @@ struct TimerCommand {
     const char* name;
     unsigned time;
     int pad;
-    __forceinline void setTime() { unsigned lo; _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = *(volatile unsigned*)&lo; }
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        time = ticks;
+    }
 };
 struct MonitorStream {
     int pad0;

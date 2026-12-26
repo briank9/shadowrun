@@ -1,0 +1,89 @@
+# Inline assembly in this project
+
+We avoid inline assembly. This page lists every place that uses it and why, so nothing is hidden. Each use is decided by the maintainer, case by case.
+
+| Kind | Files | State |
+|---|---|---|
+| Havok timer (`rdtsc`) | 54 listed below, plus 2 unfinished files | allowed, rule in `tools/match/asmrule.py` |
+| Havok float to int rounding (`hkToIntFast`) | none | test in scratch copies approved on 2026-12-26, not in any file here |
+| Fast square root (bit trick) | none | not planned: three standalone copies (007aa870, 00888450, 00bc8950) match in plain C++ |
+
+Files with assembly are never counted in the main number. The timer files are listed separately in [havok_timer_matches.tsv](havok_timer_matches.tsv). Any other assembly makes a file score 0.
+
+## Havok timer
+
+Havok's profiling code reads the processor's time stamp with two assembly instructions. The compiler's own `__rdtsc()` gives the same instructions but counts the local variable differently, which moves stack slots. It is always written like this:
+
+```cpp
+// INLINE ASM: Havok timer
+__asm {
+    rdtsc
+    mov dword ptr [ticks], eax
+}
+```
+
+### Full matches (53)
+
+| Address | Function | Bytes | What it does |
+|---|---|---|---|
+| 00a3cc20 | `hkWaveletSkeletalAnimation::vf03` | 1,342 | [Animation] Samples a wavelet-compressed skeletal animation at a time: decompresses the block with the two neighbouring frames (from the chunk cache if there is one), blends them, and writes the pose for the first numTracks tracks |
+| 00a41340 | `hkDeltaCompressedSkeletalAnimation::vf03` | 1,382 | [Animation] Samples a delta-compressed skeletal animation at a time: decompresses the block with the two neighbouring frames (from the chunk cache if there is one), blends them, and writes the pose for the first numTracks tracks |
+| 00a52e30 | `hkCapsuleShape::vf07` | 1,960 | [Physics] Casts a ray against a capsule: tests the cylinder part first, then the sphere at the nearer end, and reports the hit fraction and normal |
+| 00a54c50 | `hkTriangleShape::vf07` | 1,316 | [Physics] Casts a ray against a triangle collision shape and reports the hit fraction and the surface normal facing the ray start |
+| 00a5d630 | `hkPackedConvexVerticesShape::vf07` | 623 | [Physics] Casts a ray against a packed convex shape by clipping it with every face plane; returns the entry point, its normal and whether it hit |
+| 00a5f1a0 | `Havok::hk_00a5f1a0` | 649 | [Physics] Intersects a ray with every sphere of a multi sphere shape and collects the index and fraction of each hit |
+| 00a5f480 | `hkMultiSphereShape::vf03` | 324 | [Physics] Casts a ray against a shape made of several spheres and reports every sphere hit, nearest first |
+| 00a66730 | `hkCylinderShape::vf07` | 2,674 | [Physics] Casts a ray against a cylinder collision shape and reports the hit fraction and surface normal of the nearest hit |
+| 00a680b0 | `hkConvexVerticesShape::vf07` | 619 | [Physics] Casts a ray against a convex shape by clipping it with every face plane; returns the entry point, its normal and whether it hit |
+| 00a6c610 | `hkBoxShape::vf07` | 1,137 | [Physics] Casts a ray against a box shape (grown by its radius); returns the entry point, the normal of the face hit and whether it hit |
+| 00a6dda0 | `Havok::MeshShape::vf07` | 371 | [Physics] Casts a ray against all children of a shape collection (optionally filtered) and stores the key of the last child hit |
+| 00a77af0 | `Havok::hk_00a77af0` | 1,072 | [Physics] Static version that sets up its own triangle cache, then reports the closest point for each sphere within the collision tolerance |
+| 00a78230 | `hkMultiSphereTriangleAgent::vf05` | 1,122 | [Physics] Adds, updates and removes the contact points between a triangle and each sphere of a multi sphere shape |
+| 00a79b40 | `Havok::hk_00a79b40` | 819 | [Physics] Tests whether a capsule and a triangle touch or overlap and reports the pair when they do |
+| 00a7c540 | `hkSphereBoxAgent::vf05` | 1,180 | [Physics] Sphere against box: finds the contact point and normal and adds, updates or removes the one contact point of the pair |
+| 00a7ebe0 | `hkSphereTriangleAgent::vf05` | 710 | [Physics] Sphere against triangle: finds the closest point and adds, updates or removes the one contact point of the pair |
+| 00a7f180 | `Havok::hk_00a7f180` | 572 | [Physics] Tests whether a sphere touches a capsule and reports the pair to the collector (hkSphereCapsuleAgent::staticGetPenetrations, inferred) |
+| 00a7f7b0 | `hkSphereCapsuleAgent::vf03` | 1,157 | [Physics] Sphere against capsule: finds the closest point and hands it to the collector when the two are close enough |
+| 00a7fc40 | `Havok::hk_00a7fc40` | 1,155 | [Physics] Sphere against capsule without an agent object: finds the closest point and hands it to the collector (static twin of 00a7f7b0) |
+| 00a80780 | `hkSphereCapsuleAgent::vf05` | 1,181 | [Physics] Sphere against capsule: finds the closest point and adds, updates or removes the pair's one contact point |
+| 00a82bd0 | `hkPredGskfAgent::vf05` | 1,997 | [Physics] Predictive collision of two convex shapes: refreshes the separating plane when it is out of date, moves it forward by the bodies' motion and leaves early when they stay apart; otherwise handles a possible time of impact, then refreshes the cached contact points or runs the full GSK step |
+| 00a83540 | `Havok::hk_00a83540` | 878 | [Physics] Checks whether a shape made of spheres touches a height field: moves the spheres into the height field's space, asks it for all distances and reports the pair to the collector when one is negative |
+| 00a838b0 | `Havok::hk_00a838b0` | 1,334 | [Physics] Transforms the collision spheres of a convex shape into height field space, collides them with the height field, and reports a contact point for each sphere within the tolerance |
+| 00a83df0 | `hkHeightFieldRayForwardingCollector::ctor_dtor` | 1,057 | [Physics] Sweeps a body made of collision spheres against a height field: moves each sphere along the path and reports the hits |
+| 00a84690 | `hkHeightFieldAgent::vf05` | 1,283 | [Physics] Collides a shape made of spheres with a height field (terrain) and adds, updates or removes the contact points |
+| 00a858a0 | `hkConvexListAgent::vf05` | 1,525 | [Physics] Collides a shape with a list of convex shapes: treats the list as one convex shape while that works, and switches to one agent per child shape (and back) when it does not |
+| 00a88440 | `hkTransformAgent::vf05` | 546 | [Physics] Collides a shape that has an extra transform: works out the motion of the moved child shape and passes it on to the agent of the child |
+| 00a8a840 | `Havok::hk_00a8a840` | 494 | [Physics] Sweeps a body along its path against a large triangle mesh, using the bounding box of the body |
+| 00a8beb0 | `hkBvTreeAgent::vf05` | 5,323 | [Physics] Collides a shape with a mesh or other shape stored in a bounding tree: queries the tree with the moving box of the shape, creates and removes the child agents to fit the hits, then runs every child agent |
+| 00a8d380 | `Havok::hk_00a8d380` | 472 | [Physics] Sweeps a body along its path against a shape tree: asks the tree for the children near the path, then sweeps against each one the filter allows |
+| 00a8d560 | `Havok::hk_00a8d560` | 520 | [Physics] Finds the closest points between a body and a shape tree: asks the tree for the children near the body, then tests each one the filter allows |
+| 00a8d770 | `Havok::hk_00a8d770` | 536 | [Physics] Finds which children of a shape tree a body penetrates, and stops when the collector has seen enough |
+| 00a93340 | `hkSimpleClosestContactCollector::ctor_dtor` | 371 | [Physics] Sweeps a shape with a bounding volume against another body: tests the bounding volume first and the real child shape only when that hits |
+| 00a94ff0 | `hkGskfAgent::vf05` | 521 | [Physics] Collides two convex bodies: skips the exact test when the stored separating plane, moved along by the motion of this step, still keeps them apart |
+| 00a95860 | `Havok::hk_00a95860` | 971 |  |
+| 00aa4fa0 | `Havok_FUN_00aa4fa0` | 148 | [Physics] Clears up after a step and, when the memory in use is over the limit of the world, asks the memory watch dog to free some |
+| 00aa94f0 | `Havok::LthkWorld::getClosestPoints` | 471 | [Physics] Finds the closest points between a given body and all bodies near it: bounding box query first, then the exact test for each candidate |
+| 00aa96d0 | `Havok::LthkWorld::getPenetrations` | 480 | [Physics] Finds all bodies that touch or overlap a given one: bounding box query first, then the exact test for each candidate, until the collector stops it |
+| 00aa98b0 | `Havok::World_UpdateFilterTree` | 888 | [Physics] Runs the collision filter again on the whole world: either body by body for all islands and phantoms, or by walking the collision agents and removing the pairs that the filter now disables |
+| 00ad9c60 | `hkDeferredConstraintOwner::ctor_dtor` | 1,129 | [Physics] Worker job that runs the narrow collision checks for one part (sector) of a group of touching objects, then hands the results and queued commands back and takes the next job |
+| 00ada320 | `Havok_FUN_00ada320` | 630 | [Physics] Worker job for the broad collision pass: splits a group of objects when they no longer touch, updates their positions in the broad phase, then queues the next job for the group |
+| 00adc150 | `Havok::Anim_IntegrateActions` | 1,114 | [Physics] Worker job that starts the solving step for one group of touching objects: runs its actions, decides whether the group should be split, then solves it at once when it is small or cuts it into jobs for several threads |
+| 00af3680 | `Havok::FUN_00af3680` | 2,970 | [Physics] Collides a cylinder with a convex shape, swapping a cylinder that lies on its side for a capsule so that it rolls smoothly |
+| 00af4c80 | `Havok::Tt_SortList3Profiled` | 615 | [Physics] Narrow phase step of a body pair whose second shape is a list: computes the relative motion of the step, makes an array of all child keys on the thread stack and passes it on to the list collision code |
+| 00af5a70 | `Havok::Phys_BvTreeQuery` | 2,027 | [Physics] Collides a shape with a bounding volume tree shape: builds a query box, which covers the motion of the step when continuous physics is on, collects and sorts the overlapping child keys, and processes each hit |
+| 00af6b00 | `Havok::FUN_00af6b00` | 2,032 | [Physics] Processes new contact points: drops duplicates, welds conflicting pairs, then commits or discards each contact |
+| 00b1b430 | `Havok::Physics_BroadPhaseUpdate` | 2,138 | [Physics] Updates the broad phase boxes of moving bodies, swept along their motion for this step, and adds or removes the collision pairs that start or stop touching |
+| 00b1ca00 | `hkMultiThreadedSimulation::vf0C` | 869 | [Physics] Collision phase of one physics step: drops leftover time-of-impact events, stores the step times, then runs broad phase and narrow phase for every active island, stopping early when memory is critical |
+| 00b29a60 | `Havok::Hk_PlanesToVertices` | 1,414 | [Physics] Computes the corner points of a convex hull from its planes: finds a first edge, follows the edges, drops points outside the planes and duplicates |
+| 00b5a910 | `Havok::hk_00b5a910` | 4,124 | [Physics] Moves a character for one step: casts its shape along the last move, turns the contacts into surface planes, runs the movement solver, pushes touched bodies and moves the character to the result |
+| 00b5ba00 | `Havok::hk_00b5ba00` | 2,259 | [Physics] Finds whether a character controller stands on something, slides or has no support along a direction, and averages the normal and velocity of the surfaces that hold it |
+| 00b5c2e0 | `Havok::Perf_CheckRdtscSupport` | 1,547 | [Physics] Checks what a character is standing on: runs the movement solver with a small downward speed and averages the normals and speeds of the surfaces it touches |
+| 00bd8470 | `Havok::Physics_JointSolverProfileStep` | 2,072 | [Animation] Bends a two-joint limb such as a leg so that its end reaches a target: sets the middle joint from the triangle of bone lengths, then turns the first joint to point the limb at the target |
+
+### Not finished (3)
+
+| Address | Function | Score |
+|---|---|---|
+| 00a3d7a0 | `Havok::FUN_00a3d7a0` | 98.5% |
+| 00a6ecb0 | `Havok::hk_00a6ecb0` | 23.3% (also needs the rounding) |
+| 00b69fb0 | `hkVehicleInstance::vf02` | 51.8% |
