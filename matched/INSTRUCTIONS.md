@@ -5348,3 +5348,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `[lin+4]` loaded before the stack normal: call `dot3` on the member itself, not through a local reference. `fld st; fmul st,st(1)` for a square: a second local copy (00b12630).
   - Loop where x needs a small symbol number and y a large one: read x into a variable used earlier, pass y as a by-value inline parameter, copy the columns one by one (00b12630).
   - Only operand order wrong, everything else exact: accessor layers in `setZero` (`getBlock`, `getColumn`, `(i)`) shift the temp numbers without changing the code (00bee170).
+- 00b2eb10 99.1% (no wrong rows apart from the slots of equal float temps), 00c18080 99.0% (20 rows), 00b69fb0 unchanged at 4 rows (targets in hard_fin96/notes.md):
+  - insndiff.py hides stack slot differences unless `-s` is given: "2 rows" can really be 44 (00b2eb10). Give both counts in reports and STATUS lines.
+  - One operand pair wrong in one case of a big switch: add one named local in an earlier case and drop one in a later case; only the code between them moves (00c18080).
+  - The tmp loaded first for the early components and the pointer first for the late ones, from the same helper: the numbers cross a multiple of 2048 there. Count them, do not change the helper (00c18080, 00b2eb10).
+  - `fldz` enters or leaves a long loop after an unrelated edit: drop a named local or an inline helper elsewhere (00b69fb0). Extra inline levels shift later temps by whole packs of 32, so mod 4 stays the same.

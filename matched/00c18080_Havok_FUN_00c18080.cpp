@@ -1,4 +1,4 @@
-// STATUS: 98.6% schema walker, 7080 of 7080 bytes, no filler; left: 26 rows: x87 operand orders of about 11 pairs (they follow the symbol numbers) and the reload order at the end of case 26
+// STATUS: 99.0% schema walker, 7080 of 7080 bytes, no filler; left: 14 rows of x87 operand order (7 pairs, they follow the symbol numbers) and the reload order at the end of case 26
 // DOES: [Physics] Walks the list of constraint records after a solver run and writes, for every constraint row, the impulse that was applied and the velocity error that is left.
 // FLAGS: /O2 /Gy
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };
@@ -11,7 +11,7 @@ __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = (&a.x)[
 __forceinline void mul4(const hkVector4& a) { (*this)(0) *= a.x; (*this)(1) *= a.y; (*this)(2) *= a.z; (*this)(3) *= a.w; }
 __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
 __forceinline void sub4(const hkVector4& a) { x = x - (&a.x)[0]; y = y - (&a.x)[1]; z = z - (&a.x)[2]; w = w - (&a.x)[3]; }
-__forceinline hkSimdReal horizontalAdd3() const { return y + x + z; }
+__forceinline hkSimdReal horizontalAdd3() const { const float s = y + x + z; return s; }
 };
 struct Body {
   hkVector4 m0;
@@ -48,7 +48,7 @@ float Math_MinFloat(float a, float b);
 
 static __forceinline float JacVel(const Body* ba, const Body* bb, const Jac* j) {
   hkVector4 t1; t1.setMul4(j->angA, ba->v);
-  hkVector4 d; d.setSub4(ba->p, bb->p);
+  hkVector4 d; const hkVector4& pa = ba->p; d.setSub4(pa, bb->p);
   const hkVector4& rb1 = bb->v; hkVector4 t3; t3.setMul4(j->angB, rb1);
   d.mul4(j->lin);
   t1.add4(t3);
@@ -142,7 +142,8 @@ nextHeader:
       s += 0x70;
       float r0 = ErrorScaled(A, B, &q17[0], tau, f66);
       float r1 = ErrorScaled(A, B, &q17[1], tau, f66);
-      res->m_impulseApplied = temp[0];
+      const float imp = temp[0];
+      res->m_impulseApplied = imp;
       res->m_rhs = r0;
       NEXT_RES(res);
       res->m_impulseApplied = temp[1];
@@ -208,7 +209,7 @@ nextHeader:
     case 14:
       ja = (const JacA*)s;
       f = temp[1];
-      ((JacA*)s)->b.w += temp[2];
+      ((JacA*)s)->b(3) += temp[2];
       s += 0x40;
       nt = temp + g_elemTempSize[*(s - 0x40)];
 
@@ -354,26 +355,26 @@ nextHeader:
         const int* offs = (const int*)(s + *(const unsigned short*)(s + 4) * 0x4f0 + 0x40);
         const Jac* p = (const Jac*)(s + 0x20);
         for (int jj = 0; jj < *(const unsigned short*)(s + 4); jj++) {
-          const char* const base = (const char*)accums;
-          const Body* a = (const Body*)(base + offs[jj]);
-          const Body* b = (const Body*)(base + offs[jj + 1]);
+          const Body* a = (const Body*)(accums + offs[jj]);
+          const Body* b = (const Body*)(accums + offs[jj + 1]);
           hkSolverResults* rp = res + 3;
           for (int k = 0; k < 3; k++) {
-            float r = ErrorScaled(a, b, &p[k], f2, f66);
+            const Jac* pk = &p[k];
+            float r = ErrorScaled(a, b, pk, f2, f66);
             res->m_impulseApplied = temp[k];
             res->m_rhs = r;
-            float r2 = ResidualTerm(a, b, &q[k], f2, f66);
+            r = ResidualTerm(a, b, &q[k], f2, f66);
             rp[k].m_impulseApplied = temp[3 + k];
-            rp[k].m_rhs = r2;
+            rp[k].m_rhs = r;
             const LimSet* ls = (const LimSet*)(s + *(const unsigned short*)(s + 4) * 0x4f4 + jj * 0x40 + 0x44);
             if (ls->get(k) == 3) {
               float d = ls->lim[k].max / q[k].a.w;
-              r2 = Max_Float(r2, d * info.m_f124 / ls->lim[k].f * 1.5);
-              rp[k].m_rhs = r2;
+              r = Max_Float(r, d * info.m_f124 / ls->lim[k].f * 1.5);
+              rp[k].m_rhs = r;
             }
             if (ls->get(k) == 1) {
               float d = ls->lim[k].min / q[k].a.w;
-              rp[k].m_rhs = Math_MinFloat(r2, d * info.m_f124 / ls->lim[k].f * 1.5);
+              rp[k].m_rhs = Math_MinFloat(r, d * info.m_f124 / ls->lim[k].f * 1.5);
             }
           }
           res = (hkSolverResults*)((char*)res + stride * 6);
