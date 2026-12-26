@@ -1,0 +1,1 @@
+00a0fde0	88.1	yes	1310 /O2 /Gy /arch:SSE	87.1->88.1 WaveSweepLin: same extern-half round + fb/fa biquad as 00a102a0, plus six used named constants (kOverSample, kOverSampleU, kMinFreq, kTableSize, kOne, kZero in SetTarget) to shift symbol numbers; filter 3 exact; left: inline-asm fstp/fld/fistp round, one stack slot, fFracInc+m_fFrac order, filter 1/2 roles

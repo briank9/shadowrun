@@ -1,0 +1,1 @@
+00a115b0	71.8	yes	1310 /O2 /Gy /arch:SSE	71.7->71.8 limiter family, not the ToneSource biquad: round now fsub of an extern const float 0.5 before the float magic; the double magic (as in 00a102a0) forces an and esp,-8 ebp frame here (9.9%); knobs.py found nothing; left: tail-block registers, stack slots, the inline-asm round
