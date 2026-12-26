@@ -5176,3 +5176,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Quaternion products with swapped operands: name `w` in the function text (`if (q.w < 0.0f) q.Negate();`) and keep x, y, z inside inline helpers. `cvtss2sd` of the inverse before the previous store in a normalize: scale in place, then copy (00701f40).
   - `base + col` in the wrong order: multiply into a new variable, and build `base` from a function that returns by value (00701f40).
   - Wrong xmm registers just before a call: cl looks at which xmm registers the callee body in the same file uses, so stand-in bodies matter (00701f40).
+- 00afb2e0 (304 to 54 rows, filler removed), 00560770 (MATCH, one labelled filler), 00bd7c50 (open):
+  - Rewrite an old large Havok file with the helper forms and settings of a matched function from the same source file before tuning rows (00afb2e0 with 00af9fa0: RTM, `/O2 /Gy /GS-`).
+  - `fmul`/`fxch` order in vector scaling: `mul4(const hkSimdReal&)` that copies to a local `hkReal` first. Three cross products into matrix columns: a named `hkVector4& c0 = m.getColumn(0);` for each call. `add esi,0x20` too late: `points++, pointIdx++` in the loop header (00afb2e0).
+  - `[ecx+edx]` where the original has `[edx+ecx]`: the order follows the symbol number, which wraps at 1024, so the amount of inlined code decides it (00bd7c50).

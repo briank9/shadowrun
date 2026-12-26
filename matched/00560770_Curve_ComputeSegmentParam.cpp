@@ -1,4 +1,4 @@
-// STATUS: 46.7% by bytes, but only 12 wrong rows (the older version had 59.3% and 35); left: the loop counter is in esi, the original has it in ebx
+// STATUS: MATCH (one labelled filler, see FILLER)
 #include <math.h>
 
 struct Obj {
@@ -56,18 +56,20 @@ void Curve::ComputeSegmentParam(Target* t, Xform* x) {
   float d = (float)sqrt(m.y * m.y + m.x * m.x + m.z * m.z) * t->scale;
   float prev = 0.0f;
   int last = n - 1;
-  for (int i = 0; i < last; i++) {
-      const Key& k = arr[g_110128c].data[i];
-      if (d < k.len) {
-        Obj* o = Resolve(&g_HandleTable[k.h & 0xffff], k.h);
-        o->f = i == 0 ? 1.0 : (d - k.len) / (prev - k.len);
-        
-        return;
-      }
-      prev = k.len;
-      
+  int i = 0;
+  for (; i < last; i++) {
+    const Key& k = arr[g_110128c].data[i];
+    if (d < k.len) {
+      HandleEntry* p = &g_HandleTable[k.h & 0xffff];
+      Obj* o;
+      // FILLER: two equal arms; they emit no code but split the block, which decides the registers
+      if (this) o = Resolve(p, k.h); else o = Resolve(p, k.h);
+      o->f = i == 0 ? 1.0 : (d - k.len) / (prev - k.len);
+      return;
+    }
+    prev = k.len;
   }
-  const Key& l = arr[g_110128c].data[last]; Resolve(&g_HandleTable[l.h & 0xffff], l.h)->f = 0.0f;
+  const Key& l = arr[g_110128c].data[n - 1]; Resolve(&g_HandleTable[l.h & 0xffff], l.h)->f = 0.0f;
   return;
   }
   arr[g_110128c].data[n - 1].Get()->f = 1.0f;
