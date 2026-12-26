@@ -1,5 +1,5 @@
-// STATUS: 47.5% by bytes, but only 10 wrong rows (the older version had 66.2% and 27); left: the third argument of GetPose is a register that is already 0 (the high half of the handle compare), ours pushes a literal 0, which moves the call around it
-// DOES: [Physics] Copies the source object's position and rotation into a transform, updates its entry in the manager and sets the transform on the object.
+// STATUS: MATCH
+// DOES: [Physics] Asks the pose manager for the position and rotation that belong to the source object, builds a transform from them, updates the object's entry in the world and sets the transform on the object.
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Xform {
   float m[9];
@@ -14,12 +14,12 @@ struct Obj {
   virtual void SetTransform(const Xform* x, int flags);   // 0x94
   V8(f) V8(g) V8(h) V8(i)
   virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3(); virtual void l4();
-  virtual int GetPose(Vec3* pos, Vec3* euler, int z = 0);    // 0x12c
+  virtual int GetPoseSource();    // 0x12c
 };
 struct Mgr {
   V8(a) V8(b) V8(c) V8(d) V8(e) V8(f) V8(g) V8(h)   // 0x00..0xfc
   virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
-  virtual void Apply(void* dst, int src);           // 0x110
+  virtual void GetPose(void* dst, int source, Vec3* pos, Vec3* euler, int flags);   // 0x110
 };
 struct World { void SwitchIdEntries(Obj* o); };    // 0x4f1a50
 extern Mgr* g_127905c;
@@ -53,7 +53,7 @@ void Body::UpdateFromSource() {
   Obj* o = Resolve(&g_HandleTable[m_handle & 0xffff], m_handle);
   if (o) {
     Vec3 pos, euler;
-    GetMgr()->Apply(m_128, o->GetPose(&pos, &euler));
+    GetMgr()->GetPose(m_128, o->GetPoseSource(), &pos, &euler, 0);
     Xform x;
     x.SetFromEuler(&euler);
     x.t.x = pos.x; x.t.y = pos.y; x.t.z = pos.z;

@@ -5108,3 +5108,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Operand orders flip early in a function after locals moved into blocks: name both operands of the first inlined call as references, in evaluation order (0096c5f0).
   - One recycled number is off by one in a copy-heavy loop: `operator=` through an inline `Copy()` (004c4340).
   - Tool trap: `lib.build` reuses object paths, so read each batch before building the next.
+- 008fbae0 (47.5% to MATCH, no filler) and four that stayed open:
+  - Arguments pushed before the inner call's vtable load, and the inner call pops nothing: they belong to the OUTER call, with the inner call nested as an argument. `push edx` with edx known to be 0 is just a literal `0` (008fbae0).
+  - Registers pushed only after the argument checks: plain `return E` for those checks. A second `mov eax,E` near the end: `else return E` (00ba5d26).
+  - Several independent leftovers: track each spot separately instead of the total row count (00bef4e0).
+- Renaming a class or function: update the `// FUNCTION:` line as well, or check.py finds no symbol and scores 0%. Run check.py itself on every renamed file (66 files broke this way on Dec 25).
