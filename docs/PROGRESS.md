@@ -71,7 +71,7 @@ _As of 2026-12-26 19:40 UTC (updated with every claim, renew and batch commit; a
 | Bryman360 | 52: hard_1037, hard_1105, hard_1405, hard_1514, hard_1548, hard_1665, hard_1672, hard_1694, hard_1710, hard_1718, hard_1719, hard_1720 ... | 2,533 |
 | BumJamas2 | - | 120 |
 | Steve | - | 3 |
-| briank9 | 2: hard_1429, hard_1554 | 0 |
+| briank9 | 3: hard_1429, hard_1554, hard_1819 | 0 |
 
 ## Latest matches
 
