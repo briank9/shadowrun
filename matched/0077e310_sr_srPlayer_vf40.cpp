@@ -1,4 +1,4 @@
-// STATUS: 50.8% - 6 differing instructions: current must be a float (fstp dword, cvtss2sd), but then cl drops the 8-byte frame alignment; as a double it is stored with an extra round trip
+// STATUS: MATCH
 // DOES: [Objects] Runs the player's per-frame update: counts down timers and triggers spoken lines when health falls below the warning level, when the player loses or gets a character and when effects end.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -91,8 +91,9 @@ void srPlayer::vf40()
     Notifier* n = g_notifier;
     if (actor && n) {
         Data* data = actor->data.Get();
-        double current = (float)((actor->Read284() - data->offset) / (actor->Read29c() - data->offset));
-        double threshold = n->threshold;
+        float current = (float)((actor->Read284() - data->offset)
+                                / (actor->Read29c() - data->offset));
+        float threshold = n->threshold;
         if (current < threshold && ratio >= threshold && g_clock->Now() - lastLow > 2.0) {
             lastLow = g_clock->Now();
             GetDispatcher()->ResolveAndForward(0x69, actor, 0, -1, 0, -1, 0, 0, 0, RefStr(L""), 0);
@@ -117,11 +118,9 @@ void srPlayer::vf40()
         }
     }
     if (n && actor && g_clock->now - lastNotice > n->delay) {
-        if (actor->Test(7)) Notify7();
-        else if (actor->Test(8)) Notify8();
-        else if (actor->Test(9)) Notify9();
-        else return;
-        lastNotice = g_clock->now;
+        if (actor->Test(7)) { Notify7(); lastNotice = g_clock->now; }
+        else if (actor->Test(8)) { Notify8(); lastNotice = g_clock->now; }
+        else if (actor->Test(9)) { Notify9(); lastNotice = g_clock->now; }
     }
 }
 }

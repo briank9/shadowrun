@@ -5084,3 +5084,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `inv * x` with inv first: compute the inverse in its own helper that returns by value.
   - Stores of x, y, z moved as a group: store through separate references to the components (00542480).
   - Two registers swapped around a table entry in a loop: a named reference to the entry (`Label& l = labels[label]`) and separate `continue` checks (00765180).
+- 00bd4340 (43.8% to MATCH) and 0077e310 (50.8% to MATCH), no filler:
+  - `and esp,-8` missing although a double sits in a stack slot: the function also needs enough blocks, counted before equal tails are merged. Write the shared last statement in every arm (0077e310).
+  - `movaps xmmA,xmmB` as a plain copy of a scalar: an inline selection whose condition is already known in that branch (`on ? 0.0f : offset`), then a `const double&` parameter (00bd4340).
+  - Tail-merged copies only merge when their operand orders are equal: if the size is too big, check the operand order before changing the source form (00bd4340).
+  - A counter in memory and 1 in ebx: nest the `n == 4` test inside `n >= 3` instead of two separate ifs (00b0e9e0). Constant 0 in ebx where the original has 1: a copy loop that copies member by member lowers 0 and raises 1 (0074b650).

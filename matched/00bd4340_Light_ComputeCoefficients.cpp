@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 3 of 722 rows left (was 64), 3126 of 3125 bytes, all stack slots right (43.8% by address only because one byte shifts the rest); left: the miss branch keeps the offset as a double here, as a float copy in the original
+// STATUS: MATCH
 // DOES: [Animation] Places a character foot on the ground: casts a ray at ankle and toe, blends the contact height and stores the target position and slope.
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -11,6 +11,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { v[0] = a.v[0] - b.v[0]; v[1] = a.v[1] - b.v[1]; v[2] = a.v[2] - b.v[2]; v[3] = a.v[3] - b.v[3]; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3); }
     __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
+    __forceinline void addMulScaled(const double& scale, const hkVector4& a) { const hkReal r = hkReal(scale); addMul4(r, a); }
     __forceinline void addMul(hkReal r, const hkVector4& a) { v[0] += r * a.v[0]; v[1] += r * a.v[1]; v[2] += r * a.v[2]; v[3] += r * a.v[3]; }
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { v[0] = a.v[0] + r * b.v[0]; v[1] = a.v[1] + r * b.v[1]; v[2] = a.v[2] + r * b.v[2]; v[3] = a.v[3] + r * b.v[3]; }
     __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
@@ -85,6 +86,8 @@ struct FootSolver {
     hkVector4 normal;
     float height,smoothedHeight;
     hkVector4 goal;
+    // vertical offset kept from the last hit; only used while the foot is not on the ground
+    __forceinline hkReal heldOffset(bool on) const { return on ? 0.0f : offset; }
     hkBool cast(void*,const hkVector4&,const hkVector4&,hkVector4&,hkVector4&); // 00bd3b10
     void Light_ComputeCoefficients(const Input&,Output&,hkaPose*);
 };
@@ -115,11 +118,10 @@ void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaP
     hkReal& error = out.error;
     if (!active) {
         out.hit = false;
-        const double shift = offset;
         surface = previousNormal;
         target = source;
-        target.addMul4(shift,up);
-        actual = sourceWS.dot3(upWS) + shift - originalHeight;
+        target.addMulScaled(heldOffset(active),up);
+        actual = sourceWS.dot3(upWS) + offset - originalHeight;
         smooth = actual;
         error = 0.0f;
     } else {
@@ -129,18 +131,16 @@ void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaP
         if (!cast(input.raycast,sourceWS,toeWS,contact,surface)) {
             active = false;
             out.hit = false;
-            const double shift = offset;
             surface = previousNormal;
             target = source;
-            target.addMul4(shift,up);
-            actual = sourceWS.dot3(upWS) + shift - originalHeight;
+            target.addMulScaled(heldOffset(active),up);
+            actual = sourceWS.dot3(upWS) + offset - originalHeight;
             smooth = actual;
             error = 0.0f;
         } else {
             out.hit = true;
             actual = upWS.dot(contact);
-            const hkVector4& origin = input.world.translation;
-            error = actual - (upWS.dot(origin) + ground);
+            error = actual - (input.world.translation.dot(upWS) + ground);
             surface(3) = 0.0f;
             hkVector4 ground4; ground4.setAddMul4(contact, upWS, -actual);
 
@@ -159,7 +159,7 @@ void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaP
             target = goalMS;
             const hkReal upper = maxHeight;
             target.addMul(originalHeight - ground,up);
-            hkReal h = target.dot(upMS);
+            hkReal h = target.dot3(upMS);
             if (h > upper) {
                 hkReal d = upper - h;
                 target.addMul(d,upMS);
