@@ -5077,3 +5077,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - For shift tests: a local that is only declared gets no symbol number, it needs an initialiser.
 - Matrix inverse with x87 (00c1bb70, 20 to 10 wrong rows): when two cross products share a column but need different operand orders, do not name the columns; call `getColumn(i)` in every cross, so each one gets its own address temporaries. Score the operand pairs per part of the function, not the rows: one changed schedule adds about 20 rows and hides a correct form.
 - Look for out-of-line copies of inlined helpers: 00c17b40, 00c17e70 and 00c17fa0 are MATCH copies of the row helpers in 00c19c40 and 00c18080.
+- 00765180 (MATCH, no filler), 00542480 and 00bd4f80 (MATCH with labelled filler):
+  - One component stays in a register from one helper into the next while the others are loaded again: read only that component through the shared reference (00bd4f80, 49 to 17 rows).
+  - Key of a sum of two products: larger + 2 * smaller + 0x33, low 16 bits only, so it wraps. A by-value float parameter gets a low number from an early block; a named copy or a `const&` parameter gets a high one.
+  - All orders wrong by a fixed step: add or remove names. USED aliases (`const float& gain = input.gain;`) work as well as dead ones, so prefer them; their place does not matter.
+  - `inv * x` with inv first: compute the inverse in its own helper that returns by value.
+  - Stores of x, y, z moved as a group: store through separate references to the components (00542480).
+  - Two registers swapped around a table entry in a loop: a named reference to the entry (`Label& l = labels[label]`) and separate `continue` checks (00765180).

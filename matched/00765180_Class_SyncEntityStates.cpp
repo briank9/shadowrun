@@ -1,4 +1,4 @@
-// STATUS: 95.9% Inner loop uses different item and HUD registers and reloads this after the loop.
+// STATUS: MATCH
 // DOES: [Game Mode] Extraction mode: puts the missing markers on the HUD of every active team member, two on a tracked object and one each at the positions of the own and the other team's marker.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap; // 0x11e86d8
@@ -104,7 +104,8 @@ struct Extraction {
     int key = it->key[slot];
     HUD* hud = it->Lookup();
     if (hud && !hud->Find(key) && owner) {
-      int id = hud->Attach(owner, WS(labels[label].Decode()));
+      Label& l = labels[label];
+      int id = hud->Attach(owner, WS(l.Decode()));
       hud->Find(id)->flag = true;
       it->InsertAtIndex(slot, id);
     }
@@ -142,7 +143,9 @@ void Extraction::Class_SyncEntityStates()
     int count = list->Count();
     for (int j = 0; j < count; ++j) {
       Item* it = list->Get(j);
-      if (!it || !it->IsActive()) continue;
+      if (!it) continue;
+      bool on = it->IsActive();
+      if (!on) continue;
       AttachItem(it, 0, 0, owner);
       AttachItem(it, 3, 1, owner);
       PlaceItem(it, 1, 2, own);

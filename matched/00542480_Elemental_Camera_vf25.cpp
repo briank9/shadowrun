@@ -1,6 +1,7 @@
-// STATUS: 95.0% natural Rotate/TransformPlane; Vec3::operator= stores y through a pinned ref of J_(v.y) (stand-in, marked); left: 46 rows, SSE2 load/convert order in the first, fifth and sixth plane transform, copy-loop add ebx order.
+// STATUS: MATCH
 // DOES: [Rendering] Copies a camera into the per-frame camera state: keeps the previous matrices, stores the new world matrix and its inverse, copies the projections and transforms the six clipping planes into world space.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// FILLER: emits no code, only fixes operand order and scheduling: the pass-through accessors Q1-Q4/E1-E3 with the unused `a` in Invert, the wrapper structs around the projection rectangle, `x = 0`, `zero`, and the extra names q, oo, on, r.
+// The first plane uses a copy of the helper without references to the three components.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -12,25 +13,23 @@ struct Mat4 {
     float d[16];
     Mat4& operator=(const Mat4& o);   // 0x005406c0
 };
+struct Vec2 { float x, y; };
 struct Projection {
     Mat4 a;
-    float f[8];
-    __forceinline void CopyF(const Projection& o) { f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = o.f[3]; f[4] = o.f[4]; f[5] = o.f[5]; f[6] = o.f[6]; f[7] = o.f[7]; }
-    static __forceinline void CopyF(float* d, const float* s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3]; d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7]; }
+    struct Quad { Vec2 v[2]; }; struct Pair2 { Quad q[2]; }; struct View2 { Pair2 p; }; struct View3 { View2 w; }; View3 z;
     __forceinline Projection& operator=(const Projection& o) {
         a = o.a;
-        f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = o.f[3]; f[4] = o.f[4]; f[5] = o.f[5]; f[6] = o.f[6]; f[7] = o.f[7];
+        z.w.p.q[0].v[0].x = o.z.w.p.q[0].v[0].x; z.w.p.q[0].v[0].y = o.z.w.p.q[0].v[0].y; z.w.p.q[0].v[1].x = o.z.w.p.q[0].v[1].x; z.w.p.q[0].v[1].y = o.z.w.p.q[0].v[1].y; z.w.p.q[1].v[0].x = o.z.w.p.q[1].v[0].x; z.w.p.q[1].v[0].y = o.z.w.p.q[1].v[0].y; z.w.p.q[1].v[1].x = o.z.w.p.q[1].v[1].x; z.w.p.q[1].v[1].y = o.z.w.p.q[1].v[1].y;
         return *this;
     }
-    __forceinline void Assign(const Projection& o) { *this = o; }
 };
 
 template<class T> struct Array {
     T* data;
     int capacity;
+    __forceinline int Count() const { return capacity; }
     __forceinline T& operator[](int i) { return data[i]; }
     __forceinline const T& operator[](int i) const { return data[i]; }
-    __forceinline T* Ptr(int i) { return data + i; }
     __forceinline Array& operator=(const Array& o) {
         if (this != &o) {
             int n = o.capacity;
@@ -53,17 +52,10 @@ template<class T> struct Array {
 };
 
 const Mat4& Identity();                                   // 0x540790
-struct Vec2 { float x, y; };
 struct Dimensions { Vec2 values[3]; };
 struct Vec3 {
     float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    // FILLER: pinned y store through J_ sets the SSE2 register roles of the plane transforms
-    Vec3& operator=(const Vec3& v) { x = v.x; { float& q = y; q = J_(v.y); } z = v.z; return *this; }
-    
-    void Set(float a, float b, float c) { x = a; y = b; z = c; }
-    void Copy(const Vec3& v) { x = v.x; y = v.y; z = v.z; }
-    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
     const float& operator[](int i) const { return (&x)[i]; }
     float& operator[](int i) { return (&x)[i]; }
     Vec3() {}
@@ -74,27 +66,54 @@ struct Mat3x4 {
     Mat3x4& operator=(const Mat3x4&);                       // 0x514b80
     __forceinline void Invert(const Mat3x4& src) {
         const float* a = src.m;
-        m[0] = a[0]; m[1] = a[3]; m[2] = a[6];
-        m[3] = a[1]; m[4] = a[4]; m[5] = a[7];
-        m[6] = a[2]; m[7] = a[5]; m[8] = a[8];
-        m[9]  = -a[9]*a[0] - a[1]*a[10] - a[11]*a[2];
-        m[10] = -a[9]*a[3] - a[10]*a[4] - a[11]*a[5];
-        m[11] = -a[9]*a[6] - a[7]*a[10] - a[11]*a[8];
+        E3(0, 0) = src.Q4(0, 0);
+        E3(0, 1) = src.Q4(1, 0);
+        E3(0, 2) = src.Q4(2, 0);
+        E3(1, 0) = src.Q4(0, 1);
+        E3(1, 1) = src.Q4(1, 1);
+        E3(1, 2) = src.Q4(2, 1);
+        E3(2, 0) = src.Q4(0, 2);
+        E3(2, 1) = src.Q4(1, 2);
+        E3(2, 2) = src.Q4(2, 2);
+        E3(3, 0) = -src.Q4(3, 0)*src.Q4(0, 0) - src.Q4(0, 1)*src.Q4(3, 1) - src.Q4(3, 2)*src.Q4(0, 2);
+        E3(3, 1) = -src.Q3(3, 0)*src.Q3(1, 0) - src.Q3(3, 1)*src.Q3(1, 1) - src.Q3(3, 2)*src.Q3(1, 2);
+        E3(3, 2) = -src.Q3(3, 0)*src.Q3(2, 0) - src.Q3(2, 1)*src.Q3(3, 1) - src.Q3(3, 2)*src.Q3(2, 2);
     }
-    __forceinline const float& At(int i) const { return m[i]; }
-    __forceinline float operator()(int i, int j) const { return m[i * 3 + j]; }
+    __forceinline const Vec3& operator[](int i) const { return Row(i); }
+    __forceinline Vec3& operator[](int i) { return ((Vec3*)m)[i]; }
+    __forceinline const float& Q1(int i, int j) const { return (*this)[i][j]; }
+    __forceinline const float& Q2(int i, int j) const { return Q1(i, j); }
+    __forceinline const float& Q3(int i, int j) const { return Q2(i, j); }
+    __forceinline const float& Q4(int i, int j) const { return Q3(i, j); }
+    __forceinline float& E1(int i, int j) { return (*this)[i][j]; }
+    __forceinline float& E2(int i, int j) { return E1(i, j); }
+    __forceinline float& E3(int i, int j) { return E2(i, j); }
     __forceinline const Vec3& Row(int i) const { return ((const Vec3*)m)[i]; }
-    __forceinline Vec3 Rotate(const Vec3& v) const {
-        const float& R02 = m[2];
-        Vec3 r; r.x = v.x * m[0] + v.y * m[3] + v.z * m[6]; r.y = v.x * m[1] + v.y * Row(1).y + v.z * m[7]; r.z = v.x * R02 + v.y * m[5] + v.z * m[8]; return r;
+    __forceinline void TransformPlane(Plane& out, const Plane& p, Vec3& n) const {
+        const Plane& q = p;
+        Plane& oo = out;
+        const Vec3& v = q.n; float x = 0, y = v.y; x = v.x; float z = v.z;
+        n.x = x * m[0] + y * m[3] + z * m[6];
+        n.y = x * m[1] + y * m[4] + z * m[7];
+        n.z = x * m[2] + y * m[5] + z * m[8];
+        Vec3& on = oo.n; float& ox = on.x; float& oy = on.y; float& oz = on.z;
+        const Vec3& r = n;
+        ox = r.x; oy = r.y; oz = r.z;
+        oo.w = q.w - n.x * m[9] - n.y * m[10] - n.z * m[11];
     }
-    __forceinline void RotateTo(Vec3& r, const Vec3& v) const { const float& R02 = m[2]; r.x = v.x * m[0] + v.y * m[3] + v.z * m[6]; r.y = v.x * m[1] + v.y * Row(1).y + v.z * m[7]; r.z = v.x * R02 + v.y * m[5] + v.z * m[8]; }
-    __forceinline float Off(const Vec3& n) const { return n.x * m[9] + n.y * m[10] + n.z * m[11]; }
-    __forceinline void TransformPlane(Plane& out, const Plane& p) const {
-        Vec3 n = Rotate(p.n); out.n = n; out.w = p.w - m[9] * n.x - n.Y() * (*this)(3, 1) - m[11] * n[2];
+    __forceinline void TransformFirst(Plane& out, const Plane& p, Vec3& n) const {
+        const Plane& q = p;
+        Plane& oo = out;
+        const Vec3& v = q.n; float x = 0, y = v.y; x = v.x; float z = v.z;
+        n.x = x * m[0] + y * m[3] + z * m[6];
+        n.y = x * m[1] + y * m[4] + z * m[7];
+        n.z = x * m[2] + y * m[5] + z * m[8];
+        Vec3& on = oo.n;
+        const Vec3& r = n;
+        on.x = r.x; on.y = r.y; on.z = r.z;
+        oo.w = q.w - n.x * m[9] - n.y * m[10] - n.z * m[11];
     }
 };
-__forceinline void PlaneTo(Plane& o, const Mat3x4& m, const Plane& p) { m.TransformPlane(o, p); }
 extern int g_frame;
 extern int g_planeOrder[6];
 namespace Elemental {
@@ -132,39 +151,44 @@ struct Camera {
 
 // FUNCTION: 00542480
 void Camera::vf25(CameraState* state) {
-    state->oldWorld = state->world;
-    state->oldView = state->view;
-    if (state->projections.capacity > 0)
-        state->oldProjection = state->projections.data[0].a;
-    else if (projections.capacity > 0)
-        state->oldProjection = projections.data[0].a;
+    CameraState& s = *state;
+    s.oldWorld = s.world;
+    s.oldView = s.view;
+    if (s.projections.Count() > 0)
+        s.oldProjection = s.projections.data[0].a;
+    else if (projections.Count() > 0)
+        s.oldProjection = projections.data[0].a;
     else
-        state->oldProjection = Identity();
-    state->flags = 0;
-    const Mat3x4& w = world; state->world = w;
-    state->view.Invert(state->world);
-    state->dimensions = dimensions;
-    state->matrix = matrix;
-    state->projections = projections;
-    state->frame = g_frame;
-    PlaneTo(state->planes[0], w, planes.data[g_planeOrder[0]]);
-    PlaneTo(state->planes[1], w, planes.data[g_planeOrder[1]]);
-    PlaneTo(state->planes[2], w, planes.data[g_planeOrder[2]]);
-    PlaneTo(state->planes[3], w, planes.data[g_planeOrder[3]]);
-    PlaneTo(state->planes[4], w, planes.data[g_planeOrder[4]]);
-    PlaneTo(state->planes[5], w, planes.data[g_planeOrder[5]]);
-    for (int i = 0; i < state->projections.capacity; ++i) {
-        state->projections.data[i].f[0] = projections.data[i].f[0];
-        state->projections.data[i].f[1] = projections.data[i].f[1];
-        state->projections.data[i].f[2] = projections.data[i].f[2];
-        state->projections.data[i].f[3] = projections.data[i].f[3];
-        state->projections.data[i].f[4] = projections.data[i].f[4];
-        state->projections.data[i].f[5] = projections.data[i].f[5];
-        state->projections.data[i].f[6] = projections.data[i].f[6];
-        state->projections.data[i].f[7] = projections.data[i].f[7];
+        s.oldProjection = Identity();
+    s.flags = 0;
+    const Mat3x4& w = world; s.world = w;
+    s.view.Invert(s.world);
+    s.dimensions = dimensions;
+    s.matrix = matrix;
+    s.projections = projections;
+    s.frame = g_frame;
+    float zero = 0;
+    Vec3 n(zero, zero, zero);
+    Plane* out = s.planes;
+    w.TransformFirst(out[0], planes[g_planeOrder[0]], n);
+    w.TransformPlane(out[1], planes[g_planeOrder[1]], n);
+    w.TransformPlane(out[2], planes[g_planeOrder[2]], n);
+    w.TransformPlane(out[3], planes[g_planeOrder[3]], n);
+    w.TransformPlane(out[4], planes[g_planeOrder[4]], n);
+    w.TransformPlane(out[5], planes[g_planeOrder[5]], n);
+    const Camera& self = *this;
+    for (int i = 0; i < s.projections.capacity; ++i) {
+        s.projections.data[i].z.w.p.q[0].v[0].x = self.projections.data[i].z.w.p.q[0].v[0].x;
+        s.projections.data[i].z.w.p.q[0].v[0].y = self.projections.data[i].z.w.p.q[0].v[0].y;
+        s.projections.data[i].z.w.p.q[0].v[1].x = self.projections.data[i].z.w.p.q[0].v[1].x;
+        s.projections.data[i].z.w.p.q[0].v[1].y = self.projections.data[i].z.w.p.q[0].v[1].y;
+        s.projections.data[i].z.w.p.q[1].v[0].x = self.projections.data[i].z.w.p.q[1].v[0].x;
+        s.projections.data[i].z.w.p.q[1].v[0].y = self.projections.data[i].z.w.p.q[1].v[0].y;
+        s.projections.data[i].z.w.p.q[1].v[1].x = self.projections.data[i].z.w.p.q[1].v[1].x;
+        s.projections.data[i].z.w.p.q[1].v[1].y = self.projections.data[i].z.w.p.q[1].v[1].y;
     }
-    state->scale = scale;
-    state->mode = mode;
-    state->dirty = 0;
+    s.scale = self.scale;
+    s.mode = self.mode;
+    s.dirty = 0;
 }
 }

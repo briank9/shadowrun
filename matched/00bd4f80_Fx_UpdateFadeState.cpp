@@ -1,4 +1,5 @@
-// STATUS: 93.5% foot placement IK, second half. SP1, not RTM. Left (57 of 661 rows): xmm4/xmm5 swapped in the quaternion product and the blend after it (one load of the bone rotation is scheduled before a store).
+// STATUS: MATCH foot placement IK, second half. SP1, not RTM.
+// FILLER: in setInterpolate4 the branch `if (k)` with k = 0 emits no code; it keeps the references z and w as names of their own, which decides the operand order of the last two products.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NAME: Havok::FootPlacement_SolveLegAndAlignFoot
 // DOES: [Animation] Second half of placing a foot on the ground: fades the effect in or out, bends the leg joints so the ankle reaches its target, then turns the foot to follow the slope of the ground.
@@ -18,10 +19,23 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
     __forceinline hkReal dot4(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2) + v[3] * a(3); }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1); const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2); const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
-        v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
+        v[0] = v1(1) * v2(2) - v1(2) * v2(1);
+        v[1] = v1(2) * v2(0) - v1(0) * v2(2);
+        v[2] = v1(0) * v2(1) - v1(1) * v2(0);
+        v[3] = 0.0f;
     }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal s = 1.0f - t; v[0] = s * a(0) + t * b(0); v[1] = s * a(1) + t * b(1); v[2] = s * a(2) + t * b(2); v[3] = s * a(3) + t * b(3); }
+    // ax: a(0), handed over from the same reference that setMul reads
+    __forceinline void setInterpolate4(const hkReal& ax, const hkVector4& a, const hkVector4& b, hkReal t) {
+        const hkReal s = 1.0f - t;
+        int k = 0;
+        const hkReal& z = a(2);
+        const hkReal& w = a(3);
+        v[0] = s * ax + t * b(0);
+        v[1] = s * a(1) + t * b(1);
+        v[2] = s * z + t * b(2);
+        v[3] = s * w + t * b(3);
+        if (k) { v[2] = z + w; }   // FILLER, never runs
+    }
 };
 struct hkQuaternion {
     hkVector4 m_vec;
@@ -38,7 +52,7 @@ struct hkQuaternion {
         }
     }
     __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
-        const hkVector4& ai = a.getImag();
+        const hkVector4& aI = a.getImag();
         hkVector4 t;
         t(0) = a.m_vec.v[1] * b.getImag()(2) - a.getImag()(2) * b.getImag()(1);
         t(1) = a.m_vec.v[2] * b.getImag()(0) - a.getImag()(0) * b.getImag()(2);
@@ -46,11 +60,18 @@ struct hkQuaternion {
         t(3) = 0.0f;
         { const hkReal r = a.m_vec(3); for (int i = 0; i < 4; i++) t(i) += b.getImag()(i) * r; }
         t.addMul4(b.getReal(), a.getImag());
-        const hkReal real = a.getImag()(3) * b.getImag()(3) - hkReal(a.getImag()(0) * b.getImag()(0) + a.getImag()(1) * b.getImag()(1) + ai.v[2] * b.getImag()(2));
+        const hkReal real = a.getImag()(3) * b.getImag()(3) - hkReal(a.getImag()(0) * b.getImag()(0) + a.getImag()(1) * b.getImag()(1) + aI.v[2] * b.getImag()(2));
         m_vec = t;
         m_vec(3) = real;
     }
-    __forceinline void normalize() { const hkReal l2 = m_vec.dot4(m_vec); hkReal inv; if (l2 != 0.0f) inv = 1.0f / hkReal(sqrt(l2)); else inv = 0.0f; m_vec.mul4(inv); }
+    __forceinline hkReal invLength4() const {
+        const double y = m_vec(1);
+        const hkReal l2 = (hkReal)(m_vec(0) * m_vec(0) + y * y + m_vec(2) * m_vec(2) + m_vec(3) * m_vec(3));
+        hkReal inv;
+        if (l2 != 0.0f) inv = 1.0f / hkReal(sqrt(l2)); else inv = 0.0f;
+        return inv;
+    }
+    __forceinline void normalize() { m_vec.mul4(invLength4()); }
 };
 extern const hkVector4 hkQuadRealMinusHalf;
 __forceinline void setRotatedDirNamed(hkVector4& out, const hkQuaternion& quat, const hkVector4& direction)
@@ -127,19 +148,27 @@ struct FootSolver {
 void FootSolver::Fx_UpdateFadeState(const Input& input, float* weight, hkaPose* pose)
 {
     float target = enabled ? 1.0f : 0.0f;
-    blend += (target - blend) * input.gain;
+    const hkReal& gain = input.gain;
+    blend += (target - blend) * gain;
     if (blend < 0.01f) blend = 0.0f;
     if (blend <= 0.0f) *weight = 0.0f;
     if (blend <= 0.0f) return;
     {
         SolverSetup setup;
-        setup.first = first;
-        setup.middle = middle;
-        setup.last = last;
-        setup.axis = axis;
-        setup.goal = goal;
-        setup.maxAngle = maxAngle;
-        setup.minAngle = minAngle;
+        const short& firstJoint = first;
+        setup.first = firstJoint;
+        const short& middleJoint = middle;
+        setup.middle = middleJoint;
+        const short& lastJoint = last;
+        setup.last = lastJoint;
+        const hkVector4& hinge = axis;
+        setup.axis = hinge;
+        const hkVector4& target = goal;
+        setup.goal = target;
+        const hkReal& high = maxAngle;
+        setup.maxAngle = high;
+        const hkReal& low = minAngle;
+        setup.minAngle = low;
         setup.firstGain = blend;
         setup.lastGain = blend;
         char solver;
@@ -154,11 +183,13 @@ void FootSolver::Fx_UpdateFadeState(const Input& input, float* weight, hkaPose* 
                 {
                     hkQuaternion adjustment;
                     adjustment.setShortestRotation(from, to);
+                    const hkQuaternion& bone = input.bone.rotation;
                     hkQuaternion result;
-                    result.setMul(adjustment, input.bone.rotation);
-                    result.m_vec.setInterpolate4(input.bone.rotation.m_vec, result.m_vec, blend);
+                    result.setMul(adjustment, bone);
+                    result.m_vec.setInterpolate4(bone.m_vec(0), input.bone.rotation.m_vec, result.m_vec, blend);
                     result.normalize();
-                    pose->accessBoneModelSpace(last, 1).rotation = result;
+                    hkQsTransform& model = pose->accessBoneModelSpace(last, 1);
+                    model.rotation = result;
                 }
             }
         }
