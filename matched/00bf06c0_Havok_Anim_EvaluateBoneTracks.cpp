@@ -1,505 +1,350 @@
-// STATUS: 26.0% hkSimpleContactConstraintDataBuildJacobian; whole-frame slot struct + knob joins; frame 0x134 vs 0x124 (2 extra plain slots)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-// FLAGS: /O2 /Gy
-// Havok 4.5 hkSimpleContactConstraintDataBuildJacobian: contact jacobians (single/pair), 2D/3D friction.
-// The whole stack frame is one slot struct (fields in the original slot order).
+// STATUS: 7.1% hkSimpleContactConstraintDataBuildJacobian (Havok 4.5): natural source, 1775 of 1782 instructions, 139 insndiff rows left (byte score is low because the frame is 0x154 instead of 0x124): slot sharing, x87 operand order in the cross products, counter of the radius loop
+// COMPILER: RTM
+// FLAGS: /O2 /Gy /GS-
+// NAME: hkSimpleContactConstraintDataBuildJacobian
+// DOES: Builds the solver jacobians of a contact constraint: one row per contact point (points are joined in pairs), then 2D friction, and 3D friction with a turning part when there is more than one point.
 #include <math.h>
-#pragma intrinsic(sqrt)
 typedef float hkReal;
-
+namespace hkMath {
+    __forceinline hkReal sqrt(hkReal r) { return sqrtf(r); }
+    __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
+    __forceinline hkReal fabs(hkReal r) { return fabsf(r); }
+    __forceinline hkReal min2(const hkReal& a, const hkReal& b) { return a < b ? a : b; }
+}
+struct hkMatrix3;
 struct hkSimdReal {
     hkReal m_real;
-    hkSimdReal() {}
-    hkSimdReal(hkReal r) : m_real(r) {}
-    operator hkReal() const { return m_real; }
+    __forceinline hkSimdReal() {}
+    __forceinline hkSimdReal(hkReal r) : m_real(r) {}
+    __forceinline operator hkReal() const { return m_real; }
 };
-
-struct hkMath {
-    static __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
-    static __forceinline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
-};
-
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-        w = 0.0f;
-    }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-    __forceinline void setMul4(const hkSimdReal& s, const hkVector4& b) { x = s.m_real * b.x; y = s.m_real * b.y; z = s.m_real * b.z; w = s.m_real * b.w; }
-    __forceinline hkSimdReal getSimdAt(int i) const { return (&x)[i]; }
-    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline hkReal horizontalAdd3() const { return J_(x + y + z); }
+    __forceinline void add3clobberW(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
+    __forceinline void mul4(const hkReal& s) { const hkReal r = s; x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void setMul4(const hkSimdReal& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
+        const hkReal nx = a(1) * b(2) - a(2) * b(1);
+        const hkReal ny = a(2) * b(0) - a(0) * b(2);
+        const hkReal nz = a(0) * b(1) - a(1) * b(0);
+        set(nx, ny, nz, 0.0f);
+    }
+    __forceinline hkReal getSimdAt(int i) const { return (&x)[i]; }
+    __forceinline hkReal horizontalAdd3() const { return x + y + z; }
     __forceinline hkReal horizontalAdd4() const { return x + y + z + w; }
     __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0.0f; }
-    __forceinline void normalize3(hkReal& inv) { inv = lengthInverse3(); mul4(inv); }
+    __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
+    __forceinline hkReal lengthInverse3() const { const hkReal l2 = lengthSquared3(); if (l2 != 0.0f) return hkMath::sqrtInverse(l2); return 0.0f; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline void setRotatedDir(const hkMatrix3& r, const hkVector4& v);
+    __forceinline void setAbs3(const hkVector4& a) { x = hkMath::fabs(a.x); y = hkMath::fabs(a.y); z = hkMath::fabs(a.z); }
+    __forceinline int getMajorAxis3() const { return x < y ? (x < z ? 0 : 2) : (y < z ? 1 : 2); }
 };
-
-struct hkRotation {
-    hkVector4 c0, c1, c2;
-};
-__forceinline void setRotatedDir(hkVector4& o, const hkRotation& r, const hkVector4& v) {
-    const hkReal vx = v.x, vy = v.y, vz = v.z;
-    o.x = r.c0.x * vx + r.c1.x * vy + r.c2.x * vz;
-    o.y = r.c0.y * vx + r.c1.y * vy + r.c2.y * vz;
-    o.z = r.c0.z * vx + r.c1.z * vy + r.c2.z * vz;
-    o.w = 0.0f;
+struct hkMatrix3 { hkVector4 c0, c1, c2; };
+__forceinline void hkVector4::setRotatedDir(const hkMatrix3& r, const hkVector4& v) {
+    const hkReal vx = v.x;
+    const hkReal vy = v.y;
+    const hkReal vz = v.z;
+    x = r.c0.x * vx + r.c1.x * vy + r.c2.x * vz;
+    y = r.c0.y * vx + r.c1.y * vy + r.c2.y * vz;
+    z = r.c0.z * vx + r.c1.z * vy + r.c2.z * vz;
+    w = 0.0f;
 }
-
 struct hkTransformTable { hkVector4 m_col[4]; };
 extern const hkTransformTable g_hkIdentityTransform;   // 0x01164200
-
 struct hkpVelocityAccumulator {
     unsigned char m_type;
-    unsigned char m_matrixIsIdentity;   // +1
+    bool m_matrixIsIdentity;            // +1: core space equals world space
     char pad[0x2e];
     hkVector4 m_invMasses;              // +0x30
     hkVector4 m_com;                    // +0x40
-    hkRotation m_coreFromWorld;         // +0x50
-    __forceinline void rotate(hkVector4& o, const hkVector4& v) const {
-        if (m_matrixIsIdentity) {
-            o.x = v.x; o.y = v.y; o.z = v.z; o.w = 0.0f;
-        } else {
-            setRotatedDir(o, m_coreFromWorld, v);
-        }
-    }
+    hkMatrix3 m_coreFromWorld;          // +0x50
 };
-
-struct hkContactPoint {
-    hkVector4 m_position;
-    hkVector4 m_separatingNormal;
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; };
+struct hkpContactPointProperties {      // 0x14
+    hkReal m_impulseApplied;
+    hkReal m_internalSolverData;
+    unsigned int m_userData;
+    unsigned short m_friction;          // 8.8 fixed point
+    unsigned char m_restitution;
+    unsigned char m_flags;
+    hkReal m_internalDataA;
 };
-
-struct hkpContactPointProperties {
-    hkReal m_impulseApplied;        // +0
-    hkReal m_internalSolverData;    // +4
-    unsigned int m_userData;        // +8
-    unsigned short m_friction;      // +0xc
-    unsigned char m_restitution;    // +0xe
-    unsigned char m_flags;          // +0xf
-    hkReal m_internalDataA;         // +0x10
-};
-
-struct hkpSimpleContactConstraintDataInfo {
-    unsigned short m_flags;
-    unsigned short m_index;
-    hkReal m_data[7];
-};
-
+struct hkpSimpleContactConstraintDataInfo { unsigned short m_flags; unsigned short m_index; hkReal m_data[7]; };
 struct hkpSimpleContactConstraintAtom {
-    unsigned short m_type;
-    unsigned short m_sizeOfAllAtoms;
-    unsigned short m_numContactPoints;
-    unsigned short m_numReservedContactPoints;
+    unsigned short m_type, m_sizeOfAllAtoms, m_numContactPoints, m_numReservedContactPoints;
     unsigned char pad[8];
     hkpSimpleContactConstraintDataInfo m_info;   // +0x10
     __forceinline hkContactPoint* getContactPoints() const { return (hkContactPoint*)(this + 1); }
-    __forceinline hkpContactPointProperties* getContactPointPropertiesStream() const {
-        return (hkpContactPointProperties*)(getContactPoints() + m_numReservedContactPoints);
-    }
+    __forceinline hkpContactPointProperties* getContactPointPropertiesStream() const { return (hkpContactPointProperties*)(getContactPoints() + m_numReservedContactPoints); }
 };
-
 struct hkpConstraintQueryIn {
-    hkReal m_substepDeltaTime;
-    hkReal m_microStepDeltaTime;
-    hkReal m_substepInvDeltaTime;
+    hkReal m_substepDeltaTime, m_microStepDeltaTime, m_substepInvDeltaTime;
     hkReal m_frameDeltaTime;            // +0xc
-    hkReal m_frameInvDeltaTime;
-    hkReal m_invNumSteps;
+    hkReal m_frameInvDeltaTime, m_invNumSteps;
     hkReal m_maxFrictionFactor;         // +0x18
     hkReal m_rhsFactor;                 // +0x1c
     hkReal m_virtMassFactor;            // +0x20
     hkReal m_frictionRhsFactor;         // +0x24
     int pad28[2];
     const hkpVelocityAccumulator* m_bodyA;  // +0x30
-    const hkpVelocityAccumulator* m_bodyB;  // +0x34
+    const hkpVelocityAccumulator* m_bodyB;
     int pad38[6];
     unsigned int m_accumulatorAIndex;   // +0x50
-    unsigned int m_accumulatorBIndex;   // +0x54
+    unsigned int m_accumulatorBIndex;
 };
-
-struct hkpConstraintQueryOut {
-    char* m_jacobianSchemas;
-};
-
+struct hkpConstraintQueryOut { char* m_jacobianSchemas; };
+template <class T> struct hkPadSpu { T m_val; __forceinline hkPadSpu(const T& t) : m_val(t) {} __forceinline operator T() const { return m_val; } };
 struct hkBool { char m_bool; };
-
 extern hkReal HK_CONTACT_LINEAR_ERROR_RECOVERY_VELOCITY;
 extern hkReal HK_CONTACT_EXPONENTIAL_ERROR_RECOVERY_VELOCITY;
-
-__forceinline void setSchemaType(void* p, int type) {
-    hkReal& f = *(hkReal*)p;
-    f = (hkReal)(f + 1.1920928955078125e-7);
-    *(unsigned char*)p = (unsigned char)type;
+struct hkpJacobianSchema {
+    hkReal m_typeAndLinear;
+    __forceinline void setType(int type) { m_typeAndLinear = hkReal(m_typeAndLinear + 1.1920928955078125e-7); *(unsigned char*)this = (unsigned char)type; }
+};
+__forceinline void rotateDir(hkVector4& o, const hkpVelocityAccumulator& b, const hkVector4& v) {
+    if (b.m_matrixIsIdentity) o.set(v.x, v.y, v.z, 0.0f);
+    else o.setRotatedDir(b.m_coreFromWorld, v);
 }
-
 struct hkpJacobianHeaderSchema {
-    unsigned char m_type;
-    unsigned char m_size;
-    unsigned short pad;
-    unsigned short m_accA;
-    unsigned short m_accB;
+    unsigned char m_type, m_size;
+    unsigned short pad, m_accA, m_accB;
     void* m_props;
     int pad2;
+    __forceinline void init(hkPadSpu<unsigned int> a, hkPadSpu<unsigned int> b, void* props, int size) { m_accA = (unsigned short)a; m_accB = (unsigned short)b; ((hkpJacobianSchema*)this)->setType(1); m_props = props; m_size = (unsigned char)size; }
 };
-
 struct hk1Lin2AngJacobian {
     hkVector4 m_linear0;
     hkVector4 m_angular[2];
-    __forceinline void setLinear(const hkVector4& dir, const hkVector4& pos,
-                                 const hkpVelocityAccumulator* a, const hkpVelocityAccumulator* b,
-                                 hkVector4& rA, hkVector4& rB, hkVector4& cA, hkVector4& cB) {
+    __forceinline void setLinear(const hkVector4& dir, const hkVector4& pos, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) {
         m_linear0 = dir;
-        rA.setSub4(pos, a->m_com);
-        rB.setSub4(pos, b->m_com);
-        cA.setCross(rA, dir);
-        a->rotate(m_angular[0], cA);
-        cB.setCross(dir, rB);
-        b->rotate(m_angular[1], cB);
+        hkVector4 rA; rA.setSub4(pos, a.m_com);
+        hkVector4 rB; rB.setSub4(pos, b.m_com);
+        hkVector4 cA; cA.setCross(rA, dir);
+        rotateDir(m_angular[0], a, cA);
+        hkVector4 cB; cB.setCross(dir, rB);
+        rotateDir(m_angular[1], b, cB);
     }
-    __forceinline void getDiagSums(const hkpVelocityAccumulator* a, const hkpVelocityAccumulator* b,
-                                   hkVector4& t0, hkVector4& t1) const {
-        t0.setMul4(m_angular[0], m_angular[0]);
-        t1.setMul4(m_angular[1], m_angular[1]);
-        t0.mul4(a->m_invMasses);
-        t1.mul4(b->m_invMasses);
+    __forceinline hkReal getDiag(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        hkVector4 t0; t0.setMul4(m_angular[0], m_angular[0]);
+        hkVector4 t1; t1.setMul4(m_angular[1], m_angular[1]);
+        t0.mul4(a.m_invMasses);
+        t1.mul4(b.m_invMasses);
         t0.add4(t1);
-        t0.w = b->m_invMasses.w + a->m_invMasses.w;
+        t0.w = b.m_invMasses.w + a.m_invMasses.w;
+        return t0.horizontalAdd4();
     }
-    __forceinline hkReal getNonDiag(const hkpVelocityAccumulator* mA, const hkpVelocityAccumulator* mB,
-                                    const hk1Lin2AngJacobian& o,
-                                    hkVector4& lin, hkVector4& a0, hkVector4& a1, hkVector4& linA, hkVector4& linB,
-                                    hkSimdReal& massA, hkSimdReal& massB) const {
-        lin.setMul4(m_linear0, o.m_linear0);
-        a0.setMul4(m_angular[0], o.m_angular[0]);
-        a1.setMul4(m_angular[1], o.m_angular[1]);
-        massA = mA->m_invMasses.getSimdAt(3);
-        massB = mB->m_invMasses.getSimdAt(3);
-        linA.setMul4(massA, lin);
-        linB.setMul4(massB, lin);
-        a0.mul4(mA->m_invMasses);
-        a1.mul4(mB->m_invMasses);
+    __forceinline hkReal getNonDiag(const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, const hk1Lin2AngJacobian& o) const {
+        hkVector4 lin; lin.setMul4(m_linear0, o.m_linear0);
+        hkVector4 a0; a0.setMul4(m_angular[0], o.m_angular[0]);
+        hkVector4 a1; a1.setMul4(m_angular[1], o.m_angular[1]);
+        const hkSimdReal& massA = mA.m_invMasses.getSimdAt(3);
+        const hkSimdReal& massB = mB.m_invMasses.getSimdAt(3);
+        hkVector4 linA; linA.setMul4(massA, lin);
+        hkVector4 linB; linB.setMul4(massB, lin);
+        a0.mul4(mA.m_invMasses);
+        a1.mul4(mB.m_invMasses);
         linA.add4(linB);
         a0.add4(a1);
         a0.add4(linA);
         return a0.horizontalAdd3();
     }
 };
-
 struct hk2AngJacobian {
     hkVector4 m_angular[2];
+    __forceinline void setAngulars(const hkVector4& dir, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) {
+        if (a.m_matrixIsIdentity) m_angular[0] = dir;
+        else m_angular[0].setRotatedDir(a.m_coreFromWorld, dir);
+        if (b.m_matrixIsIdentity) m_angular[1].setNeg4(dir);
+        else { hkVector4 neg; neg.setNeg4(dir); m_angular[1].setRotatedDir(b.m_coreFromWorld, neg); }
+    }
+    __forceinline hkReal getDiag(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        hkVector4 t0; t0.setMul4(m_angular[0], m_angular[0]);
+        hkVector4 t1; t1.setMul4(m_angular[1], m_angular[1]);
+        t0.mul4(a.m_invMasses);
+        t1.mul4(b.m_invMasses);
+        t0.add4(t1);
+        return t0.horizontalAdd3();
+    }
 };
-
-struct hkpJacobianPairContactSchema {
-    hk1Lin2AngJacobian m_jac[2];
-    hkReal m_offDiag;
-    hkReal pad[3];
-};
-
-struct hkp2dFrictionSchema {
-    hk1Lin2AngJacobian m_jac[2];
-    hkReal m_offDiag;
-    hkReal m_maxFrictionForce;
-    hkReal* m_frictionRhs;
-    hkReal pad;
-};
-
-struct hkp3dFrictionSchema {
-    hk1Lin2AngJacobian m_jac[2];
-    hk2AngJacobian m_angular;
-    hkReal m_offDiag;
-    hkReal m_maxFrictionForce;
-    hkReal m_radius;
-    hkReal* m_frictionRhs;
-};
-
-union Slot {
-    hkReal f;
-    int i;
-    void* p;
-};
-
-// esp+0x10 .. esp+0x12f of the original frame
-struct __declspec(align(16)) V4raw0 { hkReal r[4]; };
-union __declspec(align(16)) V4raw { V4raw0 a; V4raw0 b; };
-struct __declspec(align(16)) Frame {
-    V4raw r10;
-    Slot p20, p24, u28, u2c;
-    V4raw r30;
-    V4raw r40;
-    Slot p50, p54, u58, u5c;
-    V4raw r60;
-    V4raw r70;          // centerNormal / normal
-    Slot p80, u84, u88, u8c;
-    V4raw r90;
-    V4raw ra0;
-    V4raw rb0;          // centerPos
-    Slot pc0, pc4, uc8, ucc;
-    V4raw rd0;
-    V4raw re0;
-    Slot pf0, pf4, uf8, ufc;
-    V4raw r100;
-    V4raw r110;
-    V4raw r120;
-};
-
-extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleContactConstraintAtom* atom,
-    const hkpConstraintQueryIn& in, hkBool writeHeaderSchema, hkpConstraintQueryOut& out);
-
+struct hkpJacobianPairContactSchema { hk1Lin2AngJacobian m_jac[2]; hkReal m_offDiag; hkReal pad[3]; };
+struct hkp2dFrictionSchema { hk1Lin2AngJacobian m_jac[2]; hkReal m_offDiag; hkReal m_maxFrictionForce; hkReal* m_frictionRhs; hkReal pad; };
+struct hkp3dFrictionSchema { hk1Lin2AngJacobian m_jac[2]; hk2AngJacobian m_angular; hkReal m_offDiag; hkReal m_maxFrictionForce; hkReal m_radius; hkReal* m_frictionRhs; };
+__forceinline void buildLinear(hk1Lin2AngJacobian* jac, const hkVector4& dir, const hkVector4& pos, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b, const hkpConstraintQueryIn& in) {
+    const hkReal virtMass = in.m_virtMassFactor;
+    jac->setLinear(dir, pos, a, b);
+    const hkReal diag = hkReal(jac->getDiag(a, b) + 1.1920928955078125e-7);
+    jac->m_angular[1].w = diag;
+    jac->m_angular[0].w = virtMass / diag;
+}
+__forceinline hkReal invert2x2Of(const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, hk1Lin2AngJacobian* jac, hkReal num, hkReal scale) {
+    hkReal nd = jac[1].getNonDiag(mA, mB, jac[0]);
+    hkReal d0 = jac[0].m_angular[1].w;
+    hkReal d1 = jac[1].m_angular[1].w;
+    nd = nd * scale;
+    hkReal inv = num / (d0 * d1 - nd * nd);
+    jac[0].m_angular[1].w = inv * d1;
+    jac[1].m_angular[1].w = d0 * inv;
+    return -nd * inv;
+}
 // FUNCTION: 00bf06c0
-extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleContactConstraintAtom* atom,
-    const hkpConstraintQueryIn& in, hkBool writeHeaderSchema, hkpConstraintQueryOut& out)
+extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleContactConstraintAtom* atom, const hkpConstraintQueryIn& in, hkBool writeHeaderSchema, hkpConstraintQueryOut& out)
 {
-    Frame F;
-    hkVector4& centerPos = (*(hkVector4*)&F.rb0);
-    hkVector4& centerNormal = (*(hkVector4*)&F.r70);
-
-    F.uf8.i = atom->m_numContactPoints;
-    centerPos.z = 0.0f; centerPos.y = 0.0f; centerPos.x = 0.0f;
-    centerNormal.w = 0.0f; centerNormal.z = 0.0f; centerNormal.y = 0.0f; centerNormal.x = 0.0f;
-    F.u84.f = 0.0f;                              // sumImpulse
-    F.u8c.p = atom->getContactPointPropertiesStream();
-    F.ufc.f = 1.0f / F.uf8.i;                    // invNumPoints
+    const int numContacts = atom->m_numContactPoints;
+    hkVector4 centerPos;
+    centerPos.x = centerPos.y = centerPos.z = 0.0f;
+    hkVector4 centerNormal;
+    centerNormal.setZero4();
+    hkReal sumImpulse = 0.0f;
+    hkpContactPointProperties* props = atom->getContactPointPropertiesStream();
+    const hkReal invNumPoints = 1.0f / numContacts;
     char* schema = out.m_jacobianSchemas;
-    const hkpVelocityAccumulator* bodyB = in.m_bodyB;
-    const hkpVelocityAccumulator* bodyA = in.m_bodyA;
-
+    const hkpVelocityAccumulator& a = *in.m_bodyA;
+    const hkpVelocityAccumulator& b = *in.m_bodyB;
     if (writeHeaderSchema.m_bool) {
-        hkpJacobianHeaderSchema* h = (hkpJacobianHeaderSchema*)schema;
-        F.u58.i = in.m_accumulatorBIndex;
-        h->m_accA = (unsigned short)in.m_accumulatorAIndex;
-        h->m_accB = J_((unsigned short)F.u58.i);
-        setSchemaType(h, 1);
-        h->m_props = F.u8c.p;
-        h->m_size = 0x14;
+        ((hkpJacobianHeaderSchema*)schema)->init(in.m_accumulatorAIndex, in.m_accumulatorBIndex, props, 0x14);
         schema += sizeof(hkpJacobianHeaderSchema);
     }
-
-    F.u88.i = 0;    // sumFriction
-    F.u58.i = 0;    // prevType
-    {
-        hkContactPoint* cps = atom->getContactPoints();
-        F.ucc.p = &((hkpContactPointProperties*)F.u8c.p)->m_friction;
-        for (F.uc8.i = 1; F.uc8.i <= F.uf8.i; F.uc8.i++) {
-            const hkContactPoint* cp = &cps[F.uc8.i - 1];
-            hkpContactPointProperties* props = (hkpContactPointProperties*)((char*)F.ucc.p - 0xc);
-            F.u8c.i = 1 - (int)((unsigned int)-(F.uc8.i & 7) >> 31);
-            F.pc0.i = (props->m_flags >> 1) & 1;
-            F.u5c.f = in.m_virtMassFactor;
-            hk1Lin2AngJacobian* jac = (hk1Lin2AngJacobian*)schema;
-            const hkVector4& cpNormal = cp->m_separatingNormal;
-            const hkVector4& cpPos = cp->m_position;
-            jac->setLinear(cpNormal, cpPos, bodyA, bodyB, (*(hkVector4*)&F.r120), (*(hkVector4*)&F.r100), (*(hkVector4*)&F.rd0), (*(hkVector4*)&F.r90));
-            F.u88.i += props->m_friction;
-            jac->getDiagSums(bodyA, bodyB, (*(hkVector4*)&F.r30), (*(hkVector4*)&F.r60));
-            F.u2c.f = (*(hkVector4*)&F.r30).horizontalAdd4();
-            F.u2c.f = (hkReal)(F.u2c.f + 1.1920928955078125e-7);
-            jac->m_angular[1].w = F.u2c.f;
-            jac->m_angular[0].w = F.u5c.f / F.u2c.f;
-
-            F.u84.f = props->m_impulseApplied + F.u84.f;
-            {
-                F.u5c.f = props->m_internalDataA;                 // dA
-                F.u2c.f = cpNormal.w - F.u5c.f;                   // dist
-                F.u28.f = -props->m_internalSolverData - F.u2c.f; // vel
-                F.p54.f = in.m_frameDeltaTime * HK_CONTACT_LINEAR_ERROR_RECOVERY_VELOCITY;
-                F.p24.f = -HK_CONTACT_EXPONENTIAL_ERROR_RECOVERY_VELOCITY * F.u5c.f;
-                F.p24.f = (F.p54.f <= F.p24.f) ? F.p54.f : F.p24.f;   // m
-                F.u5c.f = F.u5c.f + F.p24.f;
-                F.u2c.f = F.u2c.f - F.p24.f;
-                if (F.u28.f > F.p24.f + F.p24.f + F.p54.f) {
-                    F.u5c.f = F.u5c.f - F.u28.f;
-                    F.u2c.f = F.u28.f + F.u2c.f;
-                }
-                F.u5c.f = (F.u5c.f < -1.1920928955078125e-7f) ? F.u5c.f : -1.1920928955078125e-7f;
-                props->m_internalDataA = F.u5c.f;
-                jac->m_linear0.w = -F.u2c.f * in.m_rhsFactor;
-            }
-            centerPos.x = cpPos.x + centerPos.x;
-            centerPos.y = cpPos.y + centerPos.y;
-            centerPos.z = centerPos.z + cpPos.z;
-            centerNormal.x = cpNormal.x + centerNormal.x;
-            centerNormal.y = cpNormal.y + centerNormal.y;
-            centerNormal.z = cpNormal.z + centerNormal.z;
-            centerNormal.w = cpNormal.w + centerNormal.w;
-
-            if (!F.pc0.i) {
-                setSchemaType(jac, 0xf + F.u8c.i);
-                schema += sizeof(hk1Lin2AngJacobian);
-            } else {
-                hk1Lin2AngJacobian* prev = jac - 1;
-                hkReal nd = (hkReal)(prev->getNonDiag(bodyA, bodyB, *jac, (*(hkVector4*)&F.r110), (*(hkVector4*)&F.r10), (*(hkVector4*)&F.re0), (*(hkVector4*)&F.r40), (*(hkVector4*)&F.ra0),
-                                                     *(hkSimdReal*)&F.p20, *(hkSimdReal*)&F.u28) * 0.9900000095367432);
-                F.u2c.f = prev->m_angular[1].w;
-                F.u28.f = jac->m_angular[1].w;
-                hkReal f = in.m_virtMassFactor / (F.u2c.f * F.u28.f - nd * nd);
-                prev->m_angular[1].w = f * F.u28.f;
-                jac->m_angular[1].w = f * F.u2c.f;
-                ((hkpJacobianPairContactSchema*)prev)->m_offDiag = -nd * f;
-                setSchemaType(prev, F.u58.i + F.u8c.i + 0x11);
-                schema += sizeof(hkpJacobianPairContactSchema) - sizeof(hk1Lin2AngJacobian);
-            }
-            F.ucc.p = (char*)F.ucc.p + sizeof(hkpContactPointProperties);
-            F.u58.i = F.u8c.i;
+    int sumFriction = 0;
+    int prevType = 0;
+    const hkContactPoint* cps = atom->getContactPoints();
+    for (int i = 1; i <= numContacts; i++) {
+        const hkContactPoint& cp = cps[i - 1];
+        hkpContactPointProperties& prop = props[i - 1];
+        const int type = 1 - int(((unsigned int)-(i & 7)) >> 31);
+        const int isPair = (prop.m_flags >> 1) & 1;
+        hk1Lin2AngJacobian* jac = (hk1Lin2AngJacobian*)schema;
+        buildLinear(jac, cp.m_separatingNormal, cp.m_position, a, b, in);
+        sumFriction += prop.m_friction;
+        sumImpulse += prop.m_impulseApplied;
+        {
+            hkReal dA = prop.m_internalDataA;
+            hkReal dist = cp.m_separatingNormal.w - dA;
+            const hkReal vel = -prop.m_internalSolverData - dist;
+            const hkReal maxV = in.m_frameDeltaTime * HK_CONTACT_LINEAR_ERROR_RECOVERY_VELOCITY;
+            const hkReal m = hkMath::min2(-HK_CONTACT_EXPONENTIAL_ERROR_RECOVERY_VELOCITY * dA, maxV);
+            dA = dA + m;
+            dist = dist - m;
+            if (vel > m + m + maxV) { dA = dA - vel; dist = dist + vel; }
+            if (dA > -1.1920928955078125e-7f) dA = -1.1920928955078125e-7f;
+            prop.m_internalDataA = dA;
+            jac->m_linear0.w = -dist * in.m_rhsFactor;
         }
+        centerPos.add3clobberW(cp.m_position);
+        centerNormal.add4(cp.m_separatingNormal);
+        if (!isPair) {
+            ((hkpJacobianSchema*)jac)->setType(0xf + type);
+            schema += sizeof(hk1Lin2AngJacobian);
+        } else {
+            hk1Lin2AngJacobian* prev = jac - 1;
+            ((hkpJacobianPairContactSchema*)prev)->m_offDiag = invert2x2Of(a, b, prev, in.m_virtMassFactor, 0.99f);
+            ((hkpJacobianSchema*)prev)->setType(prevType + type + 0x11);
+            schema += sizeof(hkpJacobianPairContactSchema) - sizeof(hk1Lin2AngJacobian);
+        }
+        prevType = type;
     }
 
-    hkReal friction = (hkReal)(F.u88.i * 0.00390625);
-    F.u84.f = friction * F.u84.f * F.ufc.f;
-    if (F.u84.f > 0.0f) {
-    {
-        F.u28.f = centerNormal.lengthSquared3();
-        hkReal invN2 = F.ufc.f * F.ufc.f;
-        if (F.u28.f * invN2 > 0.9998999834060669) {
+    const hkReal friction = hkReal(sumFriction * 0.00390625);
+    sumImpulse = friction * sumImpulse * invNumPoints;
+    if (sumImpulse > 0.0f) {
+        const hkReal len2 = centerNormal.lengthSquared3();
+        const hkReal inv2 = invNumPoints * invNumPoints;
+        if (len2 * inv2 > 0.9998999834060669) {
             centerNormal = atom->getContactPoints()[0].m_separatingNormal;
-        } else if (F.u28.f > 0.10000000149011612) {
-            centerNormal.normalize3(F.u58.f);
+        } else if (len2 > 0.10000000149011612) {
+            centerNormal.normalize3();
         } else {
             centerNormal = atom->getContactPoints()[0].m_separatingNormal;
             if (centerNormal.lengthSquared3() < 0.8999999761581421) {
-                F.u84.f = 0.0f;
+                sumImpulse = 0.0f;
                 centerNormal.w = 0.0f; centerNormal.z = 0.0f; centerNormal.x = 0.0f; centerNormal.y = 1.0f;
             }
         }
-    }
-    hkVector4& normal = centerNormal;
-
-    hkpSimpleContactConstraintDataInfo& info = atom->m_info;
-    hkVector4& perp = (*(hkVector4*)&F.r10);
-    {
-        const hkVector4& col = g_hkIdentityTransform.m_col[info.m_index];
-        (*(hkVector4*)&F.r30).x = col.x; (*(hkVector4*)&F.r30).y = col.y; (*(hkVector4*)&F.r30).z = col.z;
-        perp.setCross((*(hkVector4*)&F.r30), normal);
-    }
-    if (perp.lengthSquared3() <= 0.10000000149011612) {
-        hkVector4& a = (*(hkVector4*)&F.r90);
-        a.x = hkMath::fabs(normal.x);
-        a.y = hkMath::fabs(normal.y);
-        a.z = hkMath::fabs(normal.z);
-        int idx = a.x < a.y ? (a.x < a.z ? 0 : 2) : (a.y < a.z ? 1 : 2);
-        info.m_index = (unsigned short)idx;
-        info.m_data[2] = 0.0f;
-        info.m_data[4] = 0.0f;
-        const hkVector4& col = g_hkIdentityTransform.m_col[info.m_index];
-        (*(hkVector4*)&F.r30).x = col.x; (*(hkVector4*)&F.r30).y = col.y; (*(hkVector4*)&F.r30).z = col.z;
-        perp.setCross((*(hkVector4*)&F.r30), normal);
-    }
-    F.ucc.p = schema;
-    perp.normalize3(F.u58.f);
-    hkVector4& perp2 = (*(hkVector4*)&F.r30);
-    perp2.setCross(normal, perp);
-    centerPos.x = F.ufc.f * centerPos.x;
-    centerPos.y = centerPos.y * F.ufc.f;
-    centerPos.z = centerPos.z * F.ufc.f;
-
-    hkp2dFrictionSchema* fs = (hkp2dFrictionSchema*)schema;
-    {
-        F.u28.f = in.m_virtMassFactor;
-        fs->m_jac[0].setLinear(perp2, centerPos, bodyA, bodyB, (*(hkVector4*)&F.r90), (*(hkVector4*)&F.rd0), (*(hkVector4*)&F.r60), (*(hkVector4*)&F.r40));
-        fs->m_jac[0].getDiagSums(bodyA, bodyB, (*(hkVector4*)&F.r30), (*(hkVector4*)&F.r40));
-        hkReal s = (*(hkVector4*)&F.r30).horizontalAdd4();
-        hkReal diag = (hkReal)(s + 1.1920928955078125e-7);
-        fs->m_jac[0].m_angular[1].w = diag;
-        fs->m_jac[0].m_angular[0].w = F.u28.f / diag;
+        hkpSimpleContactConstraintDataInfo& info = atom->m_info;
+        hkVector4 perp;
+        {
+            const hkVector4& col = g_hkIdentityTransform.m_col[info.m_index];
+            hkVector4 axis;
+            axis.x = col.x;
+            axis.y = col.y;
+            axis.z = col.z;
+            perp.setCross(axis, centerNormal);
+        }
+        if (!(perp.lengthSquared3() > 0.10000000149011612)) {
+            hkVector4 abs; abs.setAbs3(centerNormal);
+            info.m_index = (unsigned short)abs.getMajorAxis3();
+            info.m_data[2] = 0.0f;
+            info.m_data[4] = 0.0f;
+            {
+                const hkVector4& col = g_hkIdentityTransform.m_col[info.m_index];
+                hkVector4 axis;
+                axis.x = col.x;
+                axis.y = col.y;
+                axis.z = col.z;
+                perp.setCross(axis, centerNormal);
+            }
+        }
+        perp.normalize3();
+        hkVector4 perp2; perp2.setCross(centerNormal, perp);
+        centerPos.x *= invNumPoints; centerPos.y *= invNumPoints; centerPos.z *= invNumPoints;
+        hkp2dFrictionSchema* fs = (hkp2dFrictionSchema*)schema;
+        buildLinear(&fs->m_jac[0], perp2, centerPos, a, b, in);
         fs->m_jac[0].m_linear0.w = info.m_data[2] * in.m_frictionRhsFactor;
-    }
-    {
-        F.u28.f = in.m_virtMassFactor;
-        fs->m_jac[1].setLinear(perp, centerPos, bodyA, bodyB, (*(hkVector4*)&F.r90), (*(hkVector4*)&F.rd0), (*(hkVector4*)&F.r60), (*(hkVector4*)&F.r40));
-        F.u2c.p = fs;
-        fs->m_jac[1].getDiagSums(bodyA, J_(bodyB), (*(hkVector4*)&F.r10), (*(hkVector4*)&F.r40));
-        hkReal s = (*(hkVector4*)&F.r10).horizontalAdd4();
-        hkReal diag = (hkReal)(s + 1.1920928955078125e-7);
-        fs->m_jac[1].m_angular[1].w = diag;
-        fs->m_jac[1].m_angular[0].w = F.u28.f / diag;
+        buildLinear(&fs->m_jac[1], perp, centerPos, a, b, in);
+        hkp3dFrictionSchema* f3 = (hkp3dFrictionSchema*)schema;
         fs->m_jac[1].m_linear0.w = info.m_data[4] * in.m_frictionRhsFactor;
-    }
-    hkSimdReal massA;
-    hkReal nd = fs->m_jac[0].getNonDiag(bodyA, bodyB, fs->m_jac[1], (*(hkVector4*)&F.ra0), (*(hkVector4*)&F.r10), (*(hkVector4*)&F.r40), (*(hkVector4*)&F.re0), (*(hkVector4*)&F.ra0),
-                                        massA, *(hkSimdReal*)&F.u28);
-    F.u5c.p = &info.m_data[1];
-    F.u88.f = fs->m_jac[0].m_angular[1].w;
-    F.u58.f = fs->m_jac[1].m_angular[1].w;
-    hkReal f = in.m_virtMassFactor / (F.u88.f * F.u58.f - nd * nd);
-    fs->m_jac[0].m_angular[1].w = f * F.u58.f;
-    fs->m_jac[1].m_angular[1].w = f * F.u88.f;
-    F.u88.f = -nd * f;
-    F.uc8.f = in.m_maxFrictionFactor * F.u84.f;
-    F.u8c.p = &((hkp3dFrictionSchema*)fs)->m_angular;
-    fs->m_frictionRhs = (hkReal*)F.u5c.p;
-    fs->m_offDiag = F.u88.f;
-    fs->m_maxFrictionForce = F.uc8.f;
-    setSchemaType(fs, 0x13);
-    schema += sizeof(hkp2dFrictionSchema);
-
-    if (F.uf8.i > 1) {
-    int last = F.uf8.i - 1;
-    while (info.m_flags & 4) {
-        info.m_data[0] = 0.0f;
-        F.u84.p = (void*)&atom->getContactPoints()[0].m_position.z;
-        for (F.u58.i = last; F.u58.i >= 0; F.u58.i--) {
-            const hkReal* pz = (const hkReal*)F.u84.p;
-            (*(hkVector4*)&F.ra0).x = pz[-2] - centerPos.x;
-            (*(hkVector4*)&F.ra0).y = pz[-1] - centerPos.y;
-            (*(hkVector4*)&F.ra0).z = J_(pz[0] - centerPos.z);
-            F.u28.f = (*(hkVector4*)&F.ra0).lengthSquared3();
-            F.u28.f = (hkReal)::sqrt(F.u28.f);
-            info.m_data[0] = F.u28.f + info.m_data[0];
-            F.u84.p = (char*)F.u84.p + sizeof(hkContactPoint);
+        const hkReal offDiag = invert2x2Of(a, b, fs->m_jac, in.m_virtMassFactor, 1.0f);
+        const hkReal maxForce = in.m_maxFrictionFactor * sumImpulse;
+        hkReal* rhs = &info.m_data[1];
+        hk2AngJacobian* ang = &((hkp3dFrictionSchema*)fs)->m_angular;
+        fs->m_frictionRhs = rhs;
+        fs->m_offDiag = offDiag;
+        fs->m_maxFrictionForce = maxForce;
+        ((hkpJacobianSchema*)fs)->setType(0x13);
+        schema += sizeof(hkp2dFrictionSchema);
+        if (numContacts > 1) {
+            while (info.m_flags & 4) {
+                info.m_data[0] = 0.0f;
+                int k = 0;
+                for (int i = numContacts - 1; i >= 0; i--, k++) {
+                    hkVector4 d;
+                    d.x = atom->getContactPoints()[k].m_position.x - centerPos.x;
+                    d.y = atom->getContactPoints()[k].m_position.y - centerPos.y;
+                    d.z = atom->getContactPoints()[k].m_position.z - centerPos.z;
+                    info.m_data[0] = d.length3() + info.m_data[0];
+                }
+                info.m_data[0] = invNumPoints * info.m_data[0];
+                if (info.m_data[0] < 1e-6f) { goto done; }
+                info.m_flags &= ~4;
+            }
+            {
+                const hkReal invRadius = 1.0f / info.m_data[0];
+                const hkReal virtMass = in.m_virtMassFactor;
+                ang->setAngulars(centerNormal, a, b);
+                const hkReal diag = hkReal(ang->getDiag(a, b) + 1.1920928955078125e-7);
+                ang->m_angular[0].w = virtMass / diag;
+                ((hkp3dFrictionSchema*)fs)->m_angular.m_angular[1].w = info.m_data[6] * in.m_frictionRhsFactor;
+                ang->m_angular[0].w *= invRadius;
+                const hkReal radius = info.m_data[0];
+                f3->m_frictionRhs = rhs;
+                f3->m_offDiag = offDiag;
+                f3->m_maxFrictionForce = maxForce;
+                f3->m_radius = radius;
+                ((hkpJacobianSchema*)f3)->setType(0x14);
+                schema = (char*)(f3 + 1);
+            }
         }
-        F.u28.f = F.ufc.f * info.m_data[0];
-        info.m_data[0] = F.u28.f;
-        if (info.m_data[0] < 1e-6f) {
-            out.m_jacobianSchemas = schema;
-            return;
-        }
-        info.m_flags &= ~4;
     }
-
-    {
-        F.u28.f = 1.0f / info.m_data[0];
-        hkReal virtMassFactor = in.m_virtMassFactor;
-        hk2AngJacobian& jac = *(hk2AngJacobian*)F.u8c.p;
-        if (bodyA->m_matrixIsIdentity)
-            jac.m_angular[0] = normal;
-        else
-            setRotatedDir(jac.m_angular[0], bodyA->m_coreFromWorld, normal);
-        if (bodyB->m_matrixIsIdentity)
-            jac.m_angular[1].setNeg4(normal);
-        else {
-            (*(hkVector4*)&F.ra0).setNeg4(normal);
-            setRotatedDir(jac.m_angular[1], bodyB->m_coreFromWorld, (*(hkVector4*)&F.ra0));
-        }
-        (*(hkVector4*)&F.r10).setMul4(jac.m_angular[0], jac.m_angular[0]);
-        (*(hkVector4*)&F.r40).setMul4(jac.m_angular[1], jac.m_angular[1]);
-        (*(hkVector4*)&F.r10).mul4(bodyA->m_invMasses);
-        (*(hkVector4*)&F.r40).mul4(bodyB->m_invMasses);
-        (*(hkVector4*)&F.r10).add4((*(hkVector4*)&F.r40));
-        hkReal diagonal = (hkReal)((*(hkVector4*)&F.r10).horizontalAdd3() + 1.1920928955078125e-7);
-        jac.m_angular[0].w = virtMassFactor / diagonal;
-        ((hk2AngJacobian*)((char*)F.ucc.p + 0x60))->m_angular[1].w = info.m_data[6] * in.m_frictionRhsFactor;
-        hkp3dFrictionSchema* f3 = (hkp3dFrictionSchema*)F.u2c.p;
-        jac.m_angular[0].w *= F.u28.f;
-        hkReal radius = info.m_data[0];
-        f3->m_frictionRhs = (hkReal*)F.u5c.p;
-        f3->m_offDiag = F.u88.f;
-        f3->m_maxFrictionForce = F.uc8.f;
-        f3->m_radius = radius;
-        setSchemaType(f3, 0x14);
-        out.m_jacobianSchemas = (char*)(f3 + 1);
-        return;
-    }
-    }
-    out.m_jacobianSchemas = schema;
-    return;
-    }
+done:
     out.m_jacobianSchemas = schema;
 }

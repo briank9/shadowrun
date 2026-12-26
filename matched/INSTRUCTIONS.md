@@ -5212,3 +5212,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - `mov eax,edx; add eax,esi` beside a kept list pointer: read the pointer a second time through a const reference to the container (`const Buffer<T>& cb = b; &cb.first[i]`). Loop pointer biased by +8: walk a named pointer (`++pt`) instead of indexing. A short loop is unrolled, the original's is not: `Vec3 d; d = a - b;` instead of `Vec3 d(a - b)` (00508340).
   - Differences computed before a test and spilled, ours sinks them into the arm: single-use plain floats are sunk, small structs or arrays are not; this also fixes the frame size. Copying a vector as load, store, load, store: `operator=` with plain member copies (00508340).
   - `fmul [m]` against `fld [m]; fmulp` for equal statements: symbol numbers mod 8 of the locals; probe with dummy constants, then replace them with natural named references earlier in the function (00b21c40).
+- 00bd7c50 (28.9% to MATCH, one labelled filler), 00ad43a0 13.1% to 44.1%, 00bf06c0 1,376 to 139 rows (natural rewrite, filler gone), 00afb2e0 39.8%:
+  - The original shares no stack slots at all in a function: a volatile member in a local object switches the sharing off (00bd7c50).
+  - Early-exit branch inline with a merged tail: repeat the setup in the branch, do not `goto` a shared label (00ad43a0).
+  - `mov edx,i; and 7; neg; shr 31; 1 - x`: `1 - int(((unsigned)-(i & 7)) >> 31)`, loop from `i = 1`. One register walking an array at a field offset: index `cps[i - 1]`, not a running `cp++` (00bf06c0).
+  - `setne al; cmp al,bl` after a lookup: `bool found = !known.AtEnd();` (00bd7c50). An array value kept in memory instead of a register: read its neighbour through a reference (00afb2e0).

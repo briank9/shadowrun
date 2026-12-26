@@ -1,4 +1,4 @@
-// STATUS: 13.1% by bytes, 116 wrong rows (before: 11.4% and 126); no knobs; left: the original keeps resultsSize in memory and schemasEnd in edi in the buffer retry loop
+// STATUS: 44.1% by bytes, 71 wrong rows (before: 13.1% and 133), no filler; left: register choice in the buffer retry loop (schemasEnd is changed in place in the original), result on the stack, order of the loop setup at 0x665
 // DOES: [Physics] Solves one island of bodies: sets up the solver buffers, builds the constraint rows of all its bodies, runs the solver and integrates the result.
 // FLAGS: /O2 /Gy /GS-
 typedef float hkReal;
@@ -60,11 +60,15 @@ struct hkThreadMemory {
   static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
   __forceinline Stack& getStack() { return m_stack; }
   __forceinline void* allocateStack(int nbytesin) {
-    int actualBytes = (nbytesin + 16) & (~((16) - 1));
+    int bytes = (nbytesin + 16) & ~15;
     char* p = m_stack.m_current;
-    char* end = p + actualBytes;
-    if (end <= m_stack.m_end) { m_stack.m_current = end; return p; }
-    else { return onStackOverflow(actualBytes); }
+    char* end = p + bytes;
+    if (end <= m_stack.m_end) {
+      m_stack.m_current = end;
+    } else {
+      p = (char*)onStackOverflow(bytes);
+    }
+    return p;
   }
   __forceinline void deallocateStack(void* p) {
     m_stack.m_current = static_cast<char*>(p);
@@ -73,7 +77,7 @@ struct hkThreadMemory {
 };
 
 template<class T> static __forceinline T* addByte(T* p, int n) { return (T*)((char*)p + n); }
-template <typename TYPE> __forceinline TYPE* hkAllocateStack(int n) { hkThreadMemory& mem = hkThreadMemory::getInstance(); return static_cast<TYPE*>(mem.allocateStack(n * sizeof(TYPE))); }
+template <typename TYPE> __forceinline TYPE* hkAllocateStack(int n) { return static_cast<TYPE*>(hkThreadMemory::getInstance().allocateStack(n * sizeof(TYPE))); }
 template <typename TYPE> __forceinline void hkDeallocateStack(TYPE* p) { hkThreadMemory::getInstance().deallocateStack(p); }
 struct hkArrayUtil { static void __cdecl _reserveMore(void* array, int sizeElem); }; // 00a4dc60
 template <typename T> struct hkArray {
@@ -158,59 +162,64 @@ static __forceinline void buildJacobianElement(const hkConstraintInternal* c, hk
   else buildJacobian(atoms, (unsigned short)sizeOfAtoms, in, out);
 }
 
+
+
 // FUNCTION: 00ad43a0
 int solveIsland(void* stepInfo, void* solverInfo, hkConstraintQueryIn& in, const hkConstraintInfo& info, hkEntity* const* bodies, int numBodies)
 {
-  int result = 0; char* extraBuffer = 0; const int resultsSize = 8 + info.m_numSolverResults * 4; char* extraSchemas = 0;
+  int result = 0; char* extraBuffer = 0; const int resultsSize = 8 + info.m_numSolverResults * 4;  char* extraSchemas = 0;
   hkThreadMemory::Stack& stack = hkThreadMemory::getInstance().getStack(); int bufferSize = int(stack.m_end - stack.m_current) - 16;
-  char* buffer = (char*)hkThreadMemory::getInstance().allocateStack(bufferSize);
-  char* bufferEnd = buffer + bufferSize; char* schemasEnd; char* accumulators; char* schemas; char* results;
-  char* p = buffer;
+  char* buffer = hkAllocateStack<char>(bufferSize);
+  char* p = buffer; char* bufferEnd = p + bufferSize; char* schemasEnd; char* accumulators; char* schemas; char* results;
 allocateAccumulators:
   accumulators = p; p = addByte(p, numBodies * 0x80 + 0x90);
-allocateSchemas:
-  schemas = p; p = addByte(p, info.m_sizeOfSchemas + 16);
-  schemasEnd = p;
+
+  schemasEnd = addByte(p, info.m_sizeOfSchemas + 16); schemas = p; p = schemasEnd;
 allocateResults:
   results = p; p = addByte(p, resultsSize);
   if (p > bufferEnd) {
-    if (schemas >= bufferEnd) {               // not even the accumulators fit
+    if (schemas >= bufferEnd) {
       const int size = p - buffer;
-      p = (char*)hkThreadMemory::getInstance().allocateStack(size);
-      extraBuffer = p; bufferEnd = p + size;
+      p = hkAllocateStack<char>(size);
+      extraBuffer = p;
+      bufferEnd = p + size;
       goto allocateAccumulators;
     }
     const int maxSchema = info.m_maxSizeOfSchema + 16;
-    if (schemasEnd >= bufferEnd) {            // the schemas go on in a second buffer
+    if (schemasEnd >= bufferEnd) {
       schemasEnd = bufferEnd - maxSchema;
       int left = schemasEnd - schemas;
       int extraSize = maxSchema - hkmax(0, left) + info.m_sizeOfSchemas;
       int size = extraSize + resultsSize;
-      p = (char*)hkThreadMemory::getInstance().allocateStack(size);
-      extraBuffer = p; bufferEnd = p + size;
-      if (left < 0) { extraSchemas = 0; goto allocateSchemas; }
-      extraSchemas = p; p = addByte(p, extraSize);
-    } else {                                  // only the results need new room
-      p = (char*)hkThreadMemory::getInstance().allocateStack(resultsSize);
-      extraBuffer = p; bufferEnd = p + resultsSize;
+      p = hkAllocateStack<char>(size);
+      extraBuffer = p;
+      bufferEnd = p + size;
+      if (left < 0) {
+        extraSchemas = 0;
+        schemasEnd = addByte(p, info.m_sizeOfSchemas + 16);
+        schemas = p;
+        p = schemasEnd;
+        goto allocateResults;
+      }
+      extraSchemas = p;
+      p = addByte(p, extraSize);
+      goto allocateResults;
+    } else {
+      p = hkAllocateStack<char>(resultsSize);
+      extraBuffer = p;
+      bufferEnd = p + resultsSize;
+      goto allocateResults;
     }
-    goto allocateResults;
   }
-
   ((hkVelocityAccumulator*)accumulators)->setFixed();
-  {
-    unsigned int offset = sizeof(hkVelocityAccumulator);
-    for (int i = 0; i < numBodies; i++) {
-      hkEntity* body = bodies[i];
-      if (offset != body->m_solverData) body->m_solverData = offset;
-      offset += sizeof(hkVelocityAccumulator);
-    }
+  for (int i = 0; i < numBodies; i++) {
+    hkEntity* body = bodies[i];
+    unsigned int offset = i * sizeof(hkVelocityAccumulator) + sizeof(hkVelocityAccumulator);
+    if (offset != body->m_solverData) body->m_solverData = offset;
   }
   hkVelocityAccumulator* firstAccumulator = (hkVelocityAccumulator*)accumulators + 1;
   Joints_UpdateTransformsByType(stepInfo, bodies, numBodies, 0xa0, firstAccumulator)->m_type = hkVelocityAccumulator::HK_END;
-  {
-for (int i = 0; i < info.m_numSolverResults; i++) ((float*)results)[i] = 0.0f;
-  }
+  { for (int i = 0; i < info.m_numSolverResults; i++) ((float*)results)[i] = 0.0f; }
   {
     char* schemaPtr = schemas; char* schemaPtrEnd = schemasEnd;
     hkInplaceArray<const hkConstraintInternal*, 256> highPriority; hkEntity* const* it = bodies; hkEntity* const* bodiesEnd = bodies + numBodies; for (; it < bodiesEnd; it++) {
