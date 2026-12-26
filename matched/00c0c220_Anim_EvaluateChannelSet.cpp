@@ -1,4 +1,4 @@
-// STATUS: 12.5% filler removed (Dec 23 rule): was 25.2% with J_ knobs on horizontalAdd3 (via getRelVelJ/getAngRelVelN clones) and an always-true `if (t != 0xf) break;` after the case-15 loop; both gone, clones merged, case 15 is now `for(;;){...; t = s[0x30]; s += 0x30; if (t != 0xf) break;} break;` (no fall-through into L_pair2, so cl chains pair2 differently from orig 17,15,pair2,20). Filler version: matched/scratch/nofill_00c0c220_withfiller.cpp. hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2). solvePair2 = per-copy clone for pair2 with a named `const Jac* j0 = &pc->j0`; applyImpulseQ/A/B = setMul3 forms per call. Left (from the 25.2% version): x87 operand order in pair1, scalar zone 4 B low, case lengths 17/12/22, block layout of pair2
+// STATUS: 21.0% filler removed (Dec 23 rule); case 15 loop now in inline helper solveSingle() returning tmp (12.5 -> 21.0 by bytes, insn 41.3 -> 39.2: alignment gain, layout of pair2 still wrong): was 25.2% with J_ knobs on horizontalAdd3 (via getRelVelJ/getAngRelVelN clones) and an always-true `if (t != 0xf) break;` after the case-15 loop; both gone, clones merged, case 15 is now `for(;;){...; t = s[0x30]; s += 0x30; if (t != 0xf) break;} break;` (no fall-through into L_pair2, so cl chains pair2 differently from orig 17,15,pair2,20). Filler version: matched/scratch/nofill_00c0c220_withfiller.cpp. hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2). solvePair2 = per-copy clone for pair2 with a named `const Jac* j0 = &pc->j0`; applyImpulseQ/A/B = setMul3 forms per call. Left (from the 25.2% version): x87 operand order in pair1, scalar zone 4 B low, case lengths 17/12/22, block layout of pair2
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
 #include <math.h>
@@ -333,6 +333,21 @@ struct Friction2d { Jac j0; Jac j1; hkReal m01; hkReal m_maxFriction; hkReal pad
 struct Friction3d { Jac j0; Jac j1; Jac2Ang ja; hkReal m01; hkReal m_maxFriction; hkReal m_angScale; hkReal pad; };
 struct JacPulley { hkVector4 linA; hkVector4 linB; hkVector4 angA; hkVector4 angB; };
 
+static __forceinline hkReal* solveSingle(const signed char*& schemas, Acc* mA, Acc* mB, hkReal* tmp)
+{
+    for (;;) {
+                const Jac* j = (const Jac*)schemas;
+                hkReal r = getRelVel(j, mA, mB);
+                if (!(r < 0.0f)) {
+                    hkReal imp = r * j->angA.w;
+                    applyImpulse(imp, j, mA, mB, tmp);
+                }
+                tmp += g_table_1166720[*schemas];
+                signed char t = schemas[0x30];
+                schemas += 0x30;
+                if (t != 0xf) return tmp;
+    }
+}
 // FUNCTION: 00c0c220
 int Anim_EvaluateChannelSet(const SolverInfo* info, SolverTmp* st, const signed char* schemasIn, Acc* accums, hkReal* tmpIn)
 {
@@ -363,18 +378,7 @@ L_skip:
             break;
         case 15:
         case 16:
-            for (;;) {
-                const Jac* j = (const Jac*)schemas;
-                hkReal r = getRelVel(j, mA, mB);
-                if (!(r < 0.0f)) {
-                    hkReal imp = r * j->angA.w;
-                    applyImpulse(imp, j, mA, mB, tmp);
-                }
-                tmp += g_table_1166720[*schemas];
-                signed char t = schemas[0x30];
-                schemas += 0x30;
-                if (t != 0xf) break;
-            }
+            tmp = solveSingle(schemas, mA, mB, tmp);
             break;
         L_pair2:
             solvePair2(schemas, mA, mB, tmp);
