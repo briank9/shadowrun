@@ -2,6 +2,8 @@
 // Wwise::Audio_PlayEventLocked
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, finds an object by its number and connects one of its values with a game value through a curve.
+// NAME: Wwise::RTPCMgr_SubscribeById_0099a890
 
 void __cdecl Lock();
 void __cdecl Unlock();

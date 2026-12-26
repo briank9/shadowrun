@@ -2,6 +2,8 @@
 // FUNCTION: 0x009e25a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Takes over all eight values of the reverb effect from a data block, under the lock.
+// NAME: Wwise::ReverbParams_SetBlock
 
 struct Obj {
     int pad[6];

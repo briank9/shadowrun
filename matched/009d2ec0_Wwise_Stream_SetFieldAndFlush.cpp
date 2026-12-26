@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d2ec0
 // STATUS: MATCH
+// DOES: [Audio] Sets up the step that converts samples to decimal numbers.
+// NAME: Wwise::ConvertNode_Init
 
 struct Info {
     int pad;

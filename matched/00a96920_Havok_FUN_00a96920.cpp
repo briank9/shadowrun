@@ -2,6 +2,8 @@
 // get() returns Pair BY VALUE through sret (Pair has a user copy ctor, so not edx:eax); the four temps share one slot
 // FUNCTION: 0x00a96920
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Reflection] Updates an old Havok file: finds the member with the same name in the old and the new object and passes both to a function that converts it.
+// NAME: hkVersion_CopyMemberWith_00a96920
 
 extern char g_00fcc2d4[];
 struct Pair {

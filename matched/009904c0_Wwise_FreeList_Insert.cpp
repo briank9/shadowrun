@@ -2,6 +2,8 @@
 // FUNCTION: 0x009904c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Puts an entry into a linked list that is sorted by a number, such as the time at which a sound order is due.
+// NAME: Wwise::PendingList_Insert
 
 namespace AK {
 namespace MemoryMgr {

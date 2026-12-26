@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes over new settings of a self-filling file stream: speed, loop and priority; buffers that lie behind a changed loop are dropped.
+// NAME: Wwise::AutoStream_SetHeuristics
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_* cs);

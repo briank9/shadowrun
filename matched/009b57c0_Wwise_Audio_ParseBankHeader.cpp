@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads a mixer bus from a sound bank: its parent, volumes, limits, the buses that it lowers while it plays and the times for that.
+// NAME: Wwise::Bus_SetInitialValues
 
 template <typename T, typename D>
 __forceinline void ReadTo(D& d, unsigned char*& rpData, unsigned long& rulSize) {

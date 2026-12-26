@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a8df20
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Works out the box around a moving body for a time step, in the space of the other body.
+// NAME: hkBvTreeAgent_calcSweptAabb
 
 struct hkTransform {
     float pad[16];

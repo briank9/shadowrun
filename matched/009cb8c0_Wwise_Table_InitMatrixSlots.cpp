@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the eight listeners back to the standard position without turning, with the given scale; returns 2 when the scale is zero.
+// NAME: Wwise::Listeners_Init
 
 struct Mat3 {
     float m[9];

@@ -2,6 +2,8 @@
 // FUNCTION: 009b3ba0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes an order such as stop or pause on to all children of a mixer bus.
+// NAME: Wwise::Bus_ExecuteAction
 
 struct ActionParams {
     int f0;

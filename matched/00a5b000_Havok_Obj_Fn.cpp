@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out the welding information of every triangle of a simple mesh, so that bodies slide over the inner edges without bumps.
+// NAME: hkSimpleMeshShape_computeWeldingInfo
 // FUNCTION: 00a5b000
 struct Blk { char p0[12]; short w12; char p14[2]; };
 short __cdecl Havok_Sub_Ext(int i, int a);

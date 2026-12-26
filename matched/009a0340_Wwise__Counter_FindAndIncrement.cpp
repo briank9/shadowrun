@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), __stdcall, one exit
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a listener to a running fade, at most 255; returns 28 when it is listed already and 27 when the list is full.
+// NAME: Wwise::TransitionMgr_AddTransitionUser
 // COMPILER: 1310
 // FUNCTION: 009a0340
 struct Ring {

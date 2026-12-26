@@ -2,6 +2,8 @@
 // Wwise::Ctor_RetryZeroAudioObject
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up the five tables of all sound objects by number: sounds and containers, states, events, actions and layers.
+// NAME: Wwise::Index_Init
 
 struct SubObj {
     int pad[38];

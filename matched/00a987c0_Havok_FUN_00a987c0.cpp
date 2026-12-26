@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b41d60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Reflection] Returns the first value stored in the given object; probably the name used as key in a list.
+// NAME: hkRegistry_getFirstMember_00a987c0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

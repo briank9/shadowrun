@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tests a ray against all children of a shape collection that the filter allows and reports hits to a collector.
+// NAME: hkShapeCollection_castRayWithCollector
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

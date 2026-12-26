@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Tests a ray against all children of a convex list and reports every hit to a collector.
+// NAME: hkConvexListShape_castRayWithCollector
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsMonitor;
 extern "C" unsigned __int64 __rdtsc(void);

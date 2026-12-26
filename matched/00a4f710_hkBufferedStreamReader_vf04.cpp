@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Skips bytes in a buffered reader and fills the buffer again as often as needed.
+// NAME: hkBufferedStreamReader::skip
 struct hkBufferedStreamReader {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual int skip(int n);

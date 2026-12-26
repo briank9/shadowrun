@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns a sweep hit round, so that the two bodies change places, and passes it on to the real collector.
+// NAME: hkFlipCastCollector_addCdPoint
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
 struct CastOut {
     hkVector4 m_pos;

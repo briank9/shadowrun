@@ -2,6 +2,8 @@
 // Wwise::Arrays_BroadcastValueField
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves the last point of every distance curve to the largest distance of the sound.
+// NAME: Wwise::Positioning_UpdateCurveEnds
 
 struct Item {
     int pad[3];

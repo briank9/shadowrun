@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the sound effect that runs for the sound environment with the given number, or zero.
+// NAME: Wwise::LEngine_GetEnvironmentEffect
 struct Val {
     int f0;
     int state;

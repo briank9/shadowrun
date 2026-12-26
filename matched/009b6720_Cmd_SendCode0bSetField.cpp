@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b6720
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a value of the 3D position settings of a sound object (number 0x0b) and passes it on to the playing sounds; returns 2 without such settings.
+// NAME: Wwise::Node_SetPositionValue0B
 
 namespace Wwise {
 

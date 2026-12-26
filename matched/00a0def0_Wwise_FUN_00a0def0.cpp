@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies all settings of the tone generator under the lock.
+// NAME: Wwise::ToneParams_GetAll
 // FUNCTION: 0x00a0def0
 
 struct WwiseBlock56_00a0def0 {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Returns a part of a text as a new text.
+// NAME: hkString::substr
 #include <string.h>
 struct Heap { void *Alloc(int, int); };
 extern unsigned tls;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Reports the memory used by the parts of a mesh to a statistics collector.
+// NAME: hkMeshShape_calcContentStatistics
 struct Collector {
     virtual void v0();
     virtual void Begin(const char*, int, const void*);

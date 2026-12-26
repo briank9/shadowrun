@@ -1,6 +1,7 @@
 // STATUS: MATCH
-// NAME: Havok_FUN_00a60fd0
+// NAME: hkMoppEmbeddedShape_ctor
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a shape with its triangles inside the mopp data: works out the box and sorts the parts.
 // FUNCTION: 00a60fd0
 
 struct hkArray {

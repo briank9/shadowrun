@@ -2,6 +2,8 @@
 // Wwise::Obj_ReleaseOwnedBuffer
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the settings of a sound source, in the way that fits its kind.
+// NAME: Wwise::Source_FreeParam
 
 extern int g_poolId;
 extern void* g_alloc;

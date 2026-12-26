@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // TARGET: 0x00a51710
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
-// NAME: Havok_FUN_00a51710
+// DOES: [Network] Opens a network port and waits for connections there; reports address and port. Used by the visual debugger of the physics engine.
+// NAME: hkBsdSocket::listen
 // Havok 4.5 hkBsdSocket::listen(int port)
 
 typedef unsigned int SOCKET;

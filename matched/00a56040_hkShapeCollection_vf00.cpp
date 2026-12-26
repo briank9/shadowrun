@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a group of collision shapes and returns its memory if asked to.
+// NAME: hkShapeCollection_DeletingDestructor
 // hkShapeCollection::vf00 (00a56040)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

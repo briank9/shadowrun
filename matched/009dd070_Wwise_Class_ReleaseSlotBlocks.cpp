@@ -2,6 +2,8 @@
 // FUNCTION: 0x009dd070
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves a self-filling stream to a new place in the file; buffers that no longer fit are freed.
+// NAME: Wwise::AutoStream_ForcePosition
 // Wwise CAkAutoStmBase::ForcePosition-style: releases buffers granted after the client's position
 
 extern "C" {

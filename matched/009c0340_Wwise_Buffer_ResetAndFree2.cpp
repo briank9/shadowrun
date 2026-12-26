@@ -2,6 +2,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Lets a sound object leave a layer and frees the curve that belongs to it.
+// NAME: Wwise::LayerAssoc_Term
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

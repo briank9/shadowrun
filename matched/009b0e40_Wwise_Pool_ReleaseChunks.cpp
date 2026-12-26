@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b0e40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the lists of sounds of all switch values of a container.
+// NAME: Wwise::SwitchCntr_ClearSwitches
 
 extern long g_defaultPool;
 

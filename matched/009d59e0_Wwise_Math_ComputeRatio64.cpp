@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d59e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts a compressed sound (ADPCM) that lies in memory: reads its header, prepares the decoder and works out where the sound and its loop begin and end.
+// NAME: Wwise::SourceMemADPCM_Start
 
 typedef unsigned __int64 u64;
 

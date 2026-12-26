@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b9370
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether a change of volume, pitch, low-pass filter or bass volume still counts, or whether the present sound state replaces this value.
+// NAME: Wwise::Node_IsValueUsed
 
 struct StateObj {
     int F1();

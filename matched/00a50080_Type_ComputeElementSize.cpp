@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns how many bytes a field of a class takes, according to its type and number of entries.
+// NAME: hkClassMember::getSizeInBytes
 // hkClassMember::getSizeInBytes (Havok 4.x)
 struct hkClass {
     int getObjectSize() const;          // 0xa4c5a0

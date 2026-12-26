@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cf350
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out start and step of the volumes of three channels, so that they change evenly over a frame.
+// NAME: Wwise::VolumeRamp_Set3
 
 namespace Wwise {
 

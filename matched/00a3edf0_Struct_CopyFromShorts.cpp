@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Copies an entry of the bone chain list of a skeleton mapper: four bone numbers and two transforms.
+// NAME: hkChainMapping_Assign_00a3edf0
 struct S {
   short s0, s2, s4, s6;
   int pad8[2];

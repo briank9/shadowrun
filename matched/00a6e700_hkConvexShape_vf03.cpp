@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a6e700
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Tests a ray against a convex shape, turns the hit normal to world space and reports the hit to a collector.
+// NAME: hkConvexShape_castRayWithCollector
 
 struct hkBool {
     char m_bool;

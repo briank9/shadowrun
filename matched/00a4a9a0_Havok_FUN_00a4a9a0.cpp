@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C06)
+// DOES: [Memory] Gives a Havok object back to the memory object of the thread; the size is noted in the object.
+// NAME: hkReferencedObject_Delete_00a4a9a0
 // Class-level operator delete of a hkReferencedObject subclass (HK_DECLARE_CLASS_ALLOCATOR, memory class 0x18):
 // the chunk size is the object's m_memSizeAndFlags.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

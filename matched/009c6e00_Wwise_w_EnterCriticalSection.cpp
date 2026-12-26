@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c6e00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, forgets the present state of the movement path of a sound, and with it the random notes when wanted.
+// NAME: Wwise::Positioning_ResetPathState
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCS);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCS);

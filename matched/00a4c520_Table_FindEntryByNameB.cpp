@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Finds the description of the field with the given name in a class description, also in the parent classes.
+// NAME: hkClass_FindMemberByName
 struct Entry { const char* name; char data[16]; const char* getName() const { return name; } };
 int Str_CompareOrdinal(const char*, const char*);
 struct Table {

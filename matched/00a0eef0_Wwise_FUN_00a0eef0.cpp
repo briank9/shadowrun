@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads a value of the tone generator under the lock.
+// NAME: Wwise::ToneParams_GetValueA
 // FUNCTION: 0x00a0eef0
 
 struct WwiseLockedParam_00a0eef0 {

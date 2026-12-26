@@ -2,6 +2,8 @@
 // Wwise::List_EraseById
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry with the given value from a linked list; returns 1, or 2 when there is none.
+// NAME: AkList_Remove_00995200
 
 struct Node {
     Node* next;

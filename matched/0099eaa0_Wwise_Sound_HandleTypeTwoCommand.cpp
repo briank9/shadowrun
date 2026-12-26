@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0099eaa0
 // STATUS: MATCH
+// DOES: [Audio] Lets a paused movement path of a sound go on from the present moment; returns 39 when it is not paused.
+// NAME: Wwise::PathMgr_Resume
 
 struct Mgr {
     unsigned char pad[0x78];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes a copy of a text of the physics engine in new memory.
+// NAME: hkStringHeader_Clone
 extern unsigned g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 void Copy(void* dest, const void* source, unsigned bytes);

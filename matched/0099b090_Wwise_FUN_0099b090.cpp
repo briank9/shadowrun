@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a node out of a linked list that does not own its nodes.
+// NAME: AkListBare_RemoveItem_0099b090
 // FUNCTION: 0x0099b090
 
 struct WwiseNode_0099b090 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for convex against convex in the collision dispatcher (shape types 1 and 1).
+// NAME: hkGskfAgent_register_00a94f30
 // Havok_RegisterCollisionCallbacks: register an agent's four functions (not flipped, not predictive) for shape type
 // pair (1, 1) with the dispatcher.
 struct hkCollisionDispatcher;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores a mark under a key in an array, or removes the entry when the mark is -1; lets go of the lock afterwards.
+// NAME: AkKeyFlagArray_SetOrUnset_009be210
 struct Pair { int a; int b; };
 struct Sub {
     int Init(int a, int b, int flag);

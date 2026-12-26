@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the tables of virtual functions of the filter that lets everything collide, after it was loaded from a file.
+// NAME: hkNullCollisionFilter_finishLoaded
 extern char vt_f30afc;
 extern char vt_f30af0;
 extern char vt_f30b14;

@@ -2,6 +2,8 @@
 // NOTE: the volatile reads of the input and output pointers are no-code knobs that keep the load order before the last call.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds the channels of a sound to a mix with volumes that change evenly over 512 samples; a third channel goes to both sides at half volume.
+// NAME: Wwise::Mixer_StereoStep
 struct MixBlock {
     float* pIn00;
     unsigned char pad04[0x1C];

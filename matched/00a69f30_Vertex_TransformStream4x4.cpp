@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Math] Moves and turns the middle points of a list of spheres and keeps their radii.
+// NAME: hkCollideTransformUtil_transformSpheres
 #include <math.h>
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

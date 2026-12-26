@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b2a00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether a sound object may become a child of this one: 4 wrong kind, 21 has a parent already, 5 is a child already, 23 is the object itself.
+// NAME: Wwise::ParentNode_CanAddChild
 
 struct ChildNode {
     virtual void Vf00();

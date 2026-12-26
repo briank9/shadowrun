@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Releases all single objects of the physics engine that were created at the start, in the reverse order.
+// NAME: hkSingletons_Quit
 // hkSingletonInitNode-style destroy-all: collect list nodes into an hkInplaceArray<Node*,128>, release in reverse.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

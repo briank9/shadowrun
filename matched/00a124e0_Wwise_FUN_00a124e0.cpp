@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a peak limiter effect in new memory.
+// NAME: Wwise::PeakLimiter_Create
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Alloc {
     virtual void* AllocMem(unsigned int sz) = 0;

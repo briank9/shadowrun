@@ -1,4 +1,6 @@
 // STATUS: MATCH (call result stored through a CSE temp: Entry& e1 = m_data[i]; Entry& e2 = m_data[i]; e1.m_res = e2.m_shape->vf5(0x100) -> lea ebx,[eax+edi] kept across the call)
+// DOES: [Physics] Probably: works out how much memory the list shape needs on another processor; -1 if it has too many children or a child does not fit.
+// NAME: hkListShape_calcSizeForPs3Cell
 // FUNCTION: 0x00a62bc0
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2();

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up a linked list with a smallest and a largest number of entries and gets the memory for the smallest number.
+// NAME: AkList_Init_009af810
 // FUNCTION: 009af810
 
 inline void* operator new(unsigned int, void* p) { return p; }

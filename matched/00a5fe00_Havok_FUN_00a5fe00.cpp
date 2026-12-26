@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F13)
+// DOES: [Containers] Adds a number of 32-byte entries at the end of a Havok array and returns the first new one.
+// NAME: hkArray_ExpandBy32_00a5fe00
 // hkArray<T>::expandBy(n) for a 0x20-byte T: grow to max(newSize, 2 * capacity) via hkArrayUtil::_reserve,
 // set the size, return a pointer to the first new element.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };

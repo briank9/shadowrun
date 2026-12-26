@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Chooses a movement path at random; when all have been used, the notes about that start anew. Returns whether that was the case.
+// NAME: Wwise::Path_PickRandom
 
 extern "C" __declspec(dllimport) int rand();
 

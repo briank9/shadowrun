@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a9580
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads an action from a sound bank: the target, the delay with its random range (converted from milliseconds to samples at 48 kHz) and the special settings.
+// NAME: Wwise::Action_SetInitialValues
 
 struct SoundNode {
     virtual void Vf00();

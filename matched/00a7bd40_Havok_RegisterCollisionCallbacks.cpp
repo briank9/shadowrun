@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for capsule against capsule in the collision dispatcher (shape types 7 and 7).
+// NAME: hkCapsuleCapsuleAgent_register_00a7bd40
 // Havok_RegisterCollisionCallbacks: register an agent's four functions (not flipped, not predictive) for shape type
 // pair (7, 7) with the dispatcher.
 struct hkCollisionDispatcher;

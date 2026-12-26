@@ -2,6 +2,8 @@
 // Wwise::Obj_InitCritSecFields
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the parameters of the peak limiter as a copy of others, with a lock of its own.
+// NAME: Wwise::PeakLimiterParams_CopyCtor
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 

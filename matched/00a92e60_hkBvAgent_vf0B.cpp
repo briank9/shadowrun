@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes a call on to the agent of the child shape, if there is one. Probably: a possible contact point becomes a real one.
+// NAME: hkBvAgent_commitPotential
 struct hkBvAgent_Inner {
     virtual void pad0();
     virtual void pad1();

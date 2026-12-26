@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10 /O2 /Gy, single slot=0 path)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Connects a value of a sound effect of this playing instance with a game value.
+// NAME: Wwise::PBI_SubscribeFxRTPC
 struct AudioMgr {
     int PlayEvent(int slot, int a1, int a2, int a3, int a6, int a4, int a5, int ctx, int zero);
 };

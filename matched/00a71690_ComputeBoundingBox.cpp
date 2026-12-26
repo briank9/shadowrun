@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the box around a list of points.
+// NAME: hkAabbUtil_calcAabbOfPoints
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }

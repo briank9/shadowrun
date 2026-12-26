@@ -2,6 +2,8 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 // STATUS: MATCH - timer read placed after a barrier as in the matched monitor-stream siblings
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Tests a ray against the real child shape of a shape with a bounding shape.
+// NAME: hkBvShape_castRay
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);

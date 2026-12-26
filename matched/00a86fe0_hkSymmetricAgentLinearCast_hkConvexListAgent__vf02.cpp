@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks this agent (convex shape against list of convex shapes, bodies in the other order) if its two bodies touch; the found pairs are turned round again.
+// NAME: hkSymmetricAgentLinearCast_hkConvexListAgent_getPenetrations_00a86fe0
 // hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf02: getPenetrations (member):
 // wrap the collector in a local hkFlipCdBodyPairCollector and call the agent with the bodies swapped.
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };

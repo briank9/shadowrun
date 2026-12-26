@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009f6a10
 // STATUS: MATCH
+// DOES: [Audio] Returns a volume of the second reverb effect, converted from decibels to a factor, read under the lock.
+// NAME: Wwise::LiteReverbParams_GetGainB
 
 #include <math.h>
 

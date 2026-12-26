@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Converts a stereo sound with 8 bits to decimal numbers, with the two channels one after the other.
+// NAME: Wwise::Convert8StereoToFloat
 #include <xmmintrin.h>
 
 struct AkPipelineBuffer {

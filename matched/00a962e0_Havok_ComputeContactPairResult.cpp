@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // stock form: gsk.init helper, stock addMul4 with one z = z self-assign, __restrict on shapeA (moves the m_dimA store after the spill)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest points of two convex shapes, their normal and distance; returns false if they are too far apart or the search fails.
+// NAME: hkGskfAgent_calcClosestPoint_00a962e0
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 
 __declspec(align(16)) struct hkVector4 {

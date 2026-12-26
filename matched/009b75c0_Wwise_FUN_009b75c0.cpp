@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the sound effect of a sound object from a sound bank: whether it replaces that of the parent, the kind of effect, its settings and whether it is switched off.
+// NAME: Wwise::Node_SetInitialFxParams
 // NOTE: the class and method names are a guess from the Wwise SDK, not from the program.
 template<class T>
 __forceinline T ReadBankData(unsigned char*& rpData, unsigned long& rulSize) {

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: 'unusedRadius' and the two local references do not emit code; they only fix the x87 load order.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns a ray hit on a height field into a contact point and passes it on to the real collector.
+// NAME: hkHeightFieldRayForwardingCollector_addRayHit
 typedef float hkReal;
 typedef hkReal hkSimdReal;
 typedef hkSimdReal hkSimdRealParameter;

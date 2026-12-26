@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Removes an entry from a hash table with 64-bit keys and moves later entries up, so that all can still be found.
+// NAME: hkPointerMap64_RemoveAt
 typedef unsigned __int64 u64;
 
 struct HashTable {

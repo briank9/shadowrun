@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a height map and frees its heights.
+// NAME: hkStorageSampledHeightFieldShape_dtor
 // hkBaseObject::ctor_dtor: destructor of an hkReferencedObject subclass (novtable) holding an hkArray<4-byte> at
 // +0x60: release the array through hkThreadMemory (class 0x15), then the inline base dtor's vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

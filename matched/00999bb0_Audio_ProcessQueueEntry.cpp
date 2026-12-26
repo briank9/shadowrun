@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes the next order from the queue of the loading thread and loads or unloads the sound bank, with care for orders that were cancelled meanwhile; then tells the program the result.
+// NAME: Wwise::BankMgr_ExecuteCommand
 
 typedef void* LPCRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection);

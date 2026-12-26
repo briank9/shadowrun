@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a7c80
 // STATUS: MATCH
+// DOES: [Audio] Searches an array for an entry with the given key and returns an iterator to it, or to the end.
+// NAME: AkArray_FindEx_009a7c80
 
 struct Elem {
     int key;

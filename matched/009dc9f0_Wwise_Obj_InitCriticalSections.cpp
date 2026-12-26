@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10: body init order + dllimport InitializeCriticalSection)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the common part of an input device for sound files, with its locks and empty lists.
+// NAME: Wwise::Device_ctor
 struct CRITICAL_SECTION { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* cs);
 struct CS {

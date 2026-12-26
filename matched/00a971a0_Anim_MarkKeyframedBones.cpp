@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates an old Havok file: turns the list of keyframed bones into a bit list.
+// NAME: hkVersion_KeyframedBonesToMask
 struct MemberAccessor {
   void* obj; void* member;
   MemberAccessor(void* o, const char* name);   // 0x00bd9080

@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0%
 // FUNCTION: 00a85fd0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Chooses and creates the agent for a convex list with the bodies swapped: list agent, collection agent or general convex agent, as the dispatcher decides.
+// NAME: hkConvexListAgent_createSwapped
 
 inline void* __cdecl operator new(unsigned int, void* p) { return p; }
 

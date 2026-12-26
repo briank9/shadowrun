@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cd150
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the processing steps that turn a sound source into finished samples: conversion to decimal numbers, change of pitch and the sound effect, when there is one.
+// NAME: Wwise::Voice_CreateNodes
 
 typedef unsigned int AkUInt32;
 typedef int AkInt32;

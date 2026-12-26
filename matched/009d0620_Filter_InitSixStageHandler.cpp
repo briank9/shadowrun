@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d0620
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares a mixing step for an output with six channels and carries it out.
+// NAME: Wwise::Mixer_SetupSixChannels
 
 namespace Wwise {
 

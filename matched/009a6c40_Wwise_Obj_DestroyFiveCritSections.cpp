@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a6c40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the five tables of all sound objects by number, with their locks.
+// NAME: Wwise::Index_dtor
 
 struct CRITICAL_SECTION {
     int pad[6];

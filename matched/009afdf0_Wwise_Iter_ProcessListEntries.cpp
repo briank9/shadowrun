@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Goes through the list of sounds of a switch value and carries out the change for each; sounds that also belong to the other value and shall go on are skipped.
+// NAME: Wwise::SwitchCntr_StopOrPlayList
 // FUNCTION: 009afdf0
 
 struct IdArray {

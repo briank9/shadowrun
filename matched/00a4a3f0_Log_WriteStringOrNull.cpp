@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Writes a text to an output stream, or "(null)" when there is none.
+// NAME: hkOstream_WriteString
 int Str_CountChars(const char* text);
 
 struct Writer {

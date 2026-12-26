@@ -1,5 +1,7 @@
 // STATUS: MATCH 100.0% (279/279B)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS- /arch:SSE2
+// DOES: [Physics] Tests a ray against the triangles of a convex piece and reports every hit to a collector.
+// NAME: hkConvexPieceShape_castRayWithCollector
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 

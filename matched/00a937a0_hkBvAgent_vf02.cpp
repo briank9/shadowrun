@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Tests if a body touches a shape that has a bounding shape: the child is only tested when the bounding shape is touched.
+// NAME: hkBvAgent_getPenetrations
 // FUNCTION: 00a937a0
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Frees everything that the physics engine keeps for the present thread: time measurement, memory object and storage places.
+// NAME: hkBaseSystem::clearThreadResources
 typedef void* (__stdcall *TlsGetValueFn)(unsigned long);
 extern TlsGetValueFn g_fn_0198b184;
 extern unsigned long DAT_0195b8f8;

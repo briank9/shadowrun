@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099d6c0
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Returns the value that a state group stores for one of its states, or zero.
+// NAME: Wwise::StateMgr_GetStateValue
 struct InnerEntry {
     int key;
     int val;

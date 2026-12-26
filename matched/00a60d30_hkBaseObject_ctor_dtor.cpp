@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Destructor of a mopp shape: gives up the child shape collection.
+// NAME: hkMoppBvTreeShape_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 

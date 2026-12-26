@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the oldest buffer that was handed out by a self-filling stream; returns 2 when none is out.
+// NAME: Wwise::AutoStream_ReleaseBuffer
 typedef unsigned long AkUInt32;
 struct CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
 extern "C" {

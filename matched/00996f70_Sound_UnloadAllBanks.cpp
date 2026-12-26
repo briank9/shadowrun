@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Unloads all sound banks, in the reverse order of loading.
+// NAME: Wwise::BankMgr_ClearBanks
 
 typedef int AKRESULT;
 typedef int AkBankStatus;

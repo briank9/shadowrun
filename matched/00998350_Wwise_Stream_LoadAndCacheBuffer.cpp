@@ -1,6 +1,8 @@
 // STATUS: MATCH (goto cleanup; + SubCtx member at +0x1c + VecPushPointer on StreamCtx + 3rd unused param)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Loads a random or sequence container from a sound bank: uses the existing one with the same number, or creates it and reads its settings.
+// NAME: Wwise::BankMgr_LoadRanSeqCntr
 // FUNCTION: 0x00998350
 
 typedef void* LPCRITICAL_SECTION;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the contact point, normal and distance between two spheres; returns false if they are too far apart.
+// NAME: hkSphereSphereAgent_calcClosestPoint
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Collides two spheres for a time step: adds, updates or removes their contact point.
+// NAME: hkSphereSphereAgent_processCollision
 // hkpSphereSphereAgent::processCollision: timer "SphereSphere", sphere-sphere distance test, keeps one contact id.
 #include <math.h>
 #include <intrin.h>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives up all child shapes of a part of an extended mesh and frees the list.
+// NAME: hkExtendedMeshShape_ShapesSubpart_releaseShapes
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

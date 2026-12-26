@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Looks in a list of pairs for a value and returns the partner of it; returns 1 when it is missing.
+// NAME: hkClassEnum_FindName
 struct PairMap {
     char pad_0[4];
     int* data;

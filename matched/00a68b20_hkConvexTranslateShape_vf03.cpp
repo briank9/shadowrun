@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a68b20
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Moves a ray into the space of the child shape, tests it there and reports hits to a collector.
+// NAME: hkConvexTranslateShape_castRayWithCollector
 
 struct hkVector4 {
     float x, y, z, w;

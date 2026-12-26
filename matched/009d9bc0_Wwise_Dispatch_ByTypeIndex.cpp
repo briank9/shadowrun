@@ -1,6 +1,8 @@
 // STATUS: MATCH (single Handler lookup before null check)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Checks the priority (0 to 100) and speed and hands the order for a self-filling file stream to the input device with the given number.
+// NAME: Wwise::StreamMgr_CreateAuto
 struct Handler {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

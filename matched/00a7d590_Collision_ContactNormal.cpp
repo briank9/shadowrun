@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest point, normal and distance between a sphere and a box; returns false if they are too far apart.
+// NAME: hkSphereBoxAgent_calcClosestPoint
 #include <math.h>
 
 struct Transform;

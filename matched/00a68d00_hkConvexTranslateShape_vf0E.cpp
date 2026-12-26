@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Asks the child shape for a point, probably its middle, and moves it with the shape.
+// NAME: hkConvexTranslateShape_getCentre
 // hkConvexTranslateShape::vf0E (00a68d00)
 struct Vec4 { float x, y, z, w; };
 struct Child {

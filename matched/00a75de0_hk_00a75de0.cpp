@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a75de0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Tests without an agent if any ray of a multi ray shape hits a convex shape.
+// NAME: hkMultiRayConvexAgent_staticGetPenetrations
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 

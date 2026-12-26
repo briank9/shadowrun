@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Constructor of a plane shape from a plane equation and the box that limits it.
+// NAME: hkPlaneShape_ctorFromPlane
 // FILLER: _ReadWriteBarrier() after the base constructor keeps the vtable store ahead of the first argument load (no code).
 // FUNCTION: 00a5c180
 #include <intrin.h>

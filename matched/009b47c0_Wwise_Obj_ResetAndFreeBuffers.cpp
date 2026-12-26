@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a mixer bus or other parent object with its lists and frees the memory if asked to.
+// NAME: Wwise::ActiveParent_ScalarDtor_009b47c0
 
 extern "C" int __cdecl AK_MemoryMgr_Free(int poolId, void* ptr);
 extern int g_poolId;

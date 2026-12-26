@@ -2,6 +2,8 @@
 // Wwise::Dtor_ResetVtblDestroyAkResDelete
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the common part of a sound object that can have playing instances and frees the memory if asked to.
+// NAME: Wwise::SoundBase_ScalarDtor
 
 struct Base1 {
     virtual ~Base1();

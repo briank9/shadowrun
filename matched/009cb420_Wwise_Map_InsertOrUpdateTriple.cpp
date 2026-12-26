@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a value under a key in an array: replaces the old one or adds a new entry; returns its place, or zero when there is no memory.
+// NAME: AkArray_Set_009cb420
 
 struct Val8 {
     int v1;

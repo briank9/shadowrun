@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Constructor of the agent for a transformed shape: works out where the child is and creates the agent for it.
+// NAME: hkTransformAgent_ctor
 struct hkpShape { char pad0[0x0c]; int m_type; int getType() const { return m_type; } };
 struct hkTransform { float m[16]; };
 struct __declspec(align(16)) hkMotionState {

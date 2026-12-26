@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Brings the pitch of a sound object back to normal, with a fade when wanted, if it was ever changed.
+// NAME: Wwise::Node_ResetPitchAction
 struct Obj {
     virtual void v0() = 0;
     virtual void v1() = 0;

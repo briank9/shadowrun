@@ -2,6 +2,8 @@
 // FUNCTION: 0x00993460
 // COMPILER: 1310
 // FLAGS: /O2 /G6
+// DOES: [Audio] Finds the number that belongs to a text in a packed hash table; returns -1 when the text is missing.
+// NAME: Wwise::StringTable_Lookup
 #include <string.h>
 #pragma intrinsic(strcmp, strlen)
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches an array for an entry with the given key and mark and returns an iterator to it, or to the end.
+// NAME: AkKeyFlagArray_FindEx_009b4300
 struct Elem {
     int key;
     unsigned int flags;

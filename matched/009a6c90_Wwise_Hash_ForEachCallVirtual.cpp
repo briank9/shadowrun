@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Goes through a table of sound objects and lets each object of kind 2 (probably events) empty itself.
+// NAME: Wwise::Index_ReleaseUnused_009a6c90
 struct Item {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual int vf10();

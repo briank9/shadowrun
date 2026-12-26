@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Checks if an object may collide with one child of a shape container, from their filter values.
+// NAME: hkGroupFilter_isCollisionEnabledChild
 // FUNCTION: 00a63490
 struct FilterArg_a63490 {
     char pad[0x20];

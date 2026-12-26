@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// DOES: [Physics] Finds the closest points of a convex shape and a convex list without an agent: the list as one shape if they do not touch, otherwise child by child.
+// NAME: hkConvexListAgent_staticGetClosestPoints
 // FUNCTION: 00a85410
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)

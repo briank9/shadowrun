@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for all pairs of shape types in the collision dispatcher.
+// NAME: hkAgentRegisterUtil_registerAllAgents
 // hkpAgentRegisterUtil::registerAllAgents(hkpCollisionDispatcher*): a long run of static registerAgent(dis) calls,
 // toggled by dis->setEnableChecks(hkBool) (thiscall, hkBool by value).
 struct hkBool {

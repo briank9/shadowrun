@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Returns the name of a Havok shape type number for messages.
+// NAME: hkShapeType_getName
 // FUNCTION: 00a940b0
 const char* Debug_HavokShapeTypeName(int type)
 {

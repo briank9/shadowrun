@@ -2,6 +2,7 @@
 // NAME: Havok::hk_00a5aae0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the record of a part made of child shapes of an extended mesh: list, material data and position.
 struct Mat4 {
     float m[16];
     void copyFrom(const Mat4* o);

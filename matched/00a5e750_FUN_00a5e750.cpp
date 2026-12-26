@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Memory] Sets up a temporary buffer with quick stack memory of the thread.
+// NAME: hkLocalBuffer_ctor_00a5e750
 extern "C" __declspec(dllimport) void* __stdcall Hk_GetTlsStack(void* tls);
 extern void* g_hkTlsIndex;
 

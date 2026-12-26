@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c1910
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys an action of a sound event with a list of exceptions and frees the memory if asked to.
+// NAME: Wwise::ActionExcept_ScalarDtor
 
 namespace AK {
 namespace MemoryMgr {

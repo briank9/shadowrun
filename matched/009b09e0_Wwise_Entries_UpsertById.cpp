@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores how a child of a switch container behaves when the switch changes: replaces the old settings or adds new ones.
+// NAME: Wwise::SwitchCntr_SetNodeParams
 struct Val { int a, b, c, d; };
 struct Node {
     Node* next;

@@ -2,6 +2,8 @@
 // Wwise::Class_ReleaseSlotEntry
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends one of the two sounds of a voice and clears its place.
+// NAME: Wwise::Voice_RemoveSource
 
 #include <string.h>
 #pragma intrinsic(memset)

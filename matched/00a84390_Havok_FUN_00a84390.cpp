@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Takes room for a number of entries from the quick stack memory of the thread, or from the slower way when the stack is full.
+// NAME: hkThreadMemory_AllocStack_00a84390
 extern void* g_mgr;
 extern "C" __declspec(dllimport) void* __stdcall Imp_GetMgr(void*);
 struct Pool {

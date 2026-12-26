@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Tests a ray against a triangle.
+// NAME: hkTriangleUtil_castRay
 struct hkBool {
     char value;
     hkBool(bool b) : value(b) {}

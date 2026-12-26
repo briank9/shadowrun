@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Notes that a shape type can also be handled as another, more general type; an earlier note for the pair is replaced.
+// NAME: hkCollisionDispatcher_registerAlternateShapeType
 struct Pair { int a; int b; };
 
 template<class T> struct hkArray {

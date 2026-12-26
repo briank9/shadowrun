@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a0ad0
 // STATUS: MATCH
+// DOES: [Audio] Gets room for a message of the given size in the buffer of the monitor, when the monitor is switched on.
+// NAME: Wwise::MonitorData_ctor_009a0ad0
 
 struct Sub {
     void* Lookup(int id);

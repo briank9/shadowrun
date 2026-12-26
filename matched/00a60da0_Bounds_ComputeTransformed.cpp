@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Limits a box to the size of the mopp tree, asks the tree which shapes may touch it and returns their number; the caller gives the buffer.
+// NAME: hkMoppBvTreeShape_queryAabbLimited
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

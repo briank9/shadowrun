@@ -2,6 +2,8 @@
 // ADDRESS: 0x00997b60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes the first entry out of a linked list; returns 1, or 2 when the list is empty.
+// NAME: AkList_RemoveFirst_00997b60
 
 struct Node {
     Node* next;

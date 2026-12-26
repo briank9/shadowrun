@@ -1,6 +1,8 @@
 // COMPILER: RTM
 // STATUS: MATCH - RTM compiler; the flag is a hkBool with operator=(bool)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Enters an agent number for all pairs of shape types that two given types stand for, and warns when a more special agent would be replaced.
+// NAME: hkCollisionDispatcher_fillAgentTable
 const char* Debug_HavokShapeTypeName(int type);
 int hkSnprintf(char* dest, int size, const char* format, ...);
 

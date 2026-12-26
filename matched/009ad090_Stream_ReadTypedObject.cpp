@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Plays a random or sequence container: chooses the next sound and plays it, or starts a continuous playback; reports when there is nothing to play.
+// NAME: Wwise::RanSeqCntr_Play
 
 struct RefItem {
     void Release(); // 0x9a9b10

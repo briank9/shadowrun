@@ -1,6 +1,8 @@
 // STATUS: MATCH - lengthSquared3 through by-value X()/Y()/Z() getters turns the mul4 z term into fld st(0); fmul [z]
 // FUNCTION: 00a67220
 // FLAGS: /O2 /Gy
+// DOES: [Math] Makes the length of a 3D vector 1.
+// NAME: hkVector4_normalize3_00a67220
 // COMPILER: RTM
 
 extern "C" double __cdecl sqrt(double x);

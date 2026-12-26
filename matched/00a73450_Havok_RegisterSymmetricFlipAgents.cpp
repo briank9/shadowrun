@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for shape tree with a stream of small agents in the collision dispatcher (shape tree type 19 with convex list type 17, both orders).
+// NAME: hkBvTreeStreamAgent_register_00a73450
 typedef void* (*CreateFunc)(void*, void*, void*, void*);
 typedef void (*GetPenetrationsFunc)(void*, void*, void*, void*);
 typedef void (*GetClosestPointsFunc)(void*, void*, void*, void*);

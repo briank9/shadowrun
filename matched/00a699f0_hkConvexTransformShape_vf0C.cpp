@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Gives the corner points with the given numbers of the child shape, moved and turned with the shape.
+// NAME: hkConvexTransformShape_convertVertexIdsToVertices
 #include <math.h>
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

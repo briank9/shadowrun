@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Sweeps the child of a transformed shape against another body without an agent.
+// NAME: hkTransformAgent_staticLinearCast
 // Convex transform agent: static getClosestPoints/getPenetrations style forwarder to the child shape's agent function
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

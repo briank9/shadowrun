@@ -2,6 +2,8 @@
 // NOTE: g_queue is static only so the compiler knows the calls cannot change it (whole-program knowledge in the original).
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works off all queued orders for playing instances; an instance is freed after its last order (kind 4).
+// NAME: Wwise::CmdQueue_Process
 namespace AK { namespace MemoryMgr { int __cdecl Free(long in_poolId, void* in_pMemAddress); } }
 
 struct StateObj {

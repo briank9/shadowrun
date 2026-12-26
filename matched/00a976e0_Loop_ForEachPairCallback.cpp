@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Updates an old Havok file: calls a function for each pair of old and new entries of two arrays.
+// NAME: hkVersion_ForEachPair
 // Havok versioning helper: walk two simple arrays of structs (old/new) member-wise and call fn per element pair.
 class hkClass {
 public:

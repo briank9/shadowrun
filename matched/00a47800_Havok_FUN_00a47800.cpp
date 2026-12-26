@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a47800
 // FLAGS: /O2 /Gy
+// DOES: [Math] Ends the mixing of several transforms: divides by the sum of the weights and makes the turn a proper one; a sum of zero gives the neutral transform.
+// NAME: hkQsTransform::blendNormalize
 #include <math.h>
 struct hkVector4 { float x, y, z, w; };
 struct hkQuaternion { hkVector4 vec; void normalize(); };

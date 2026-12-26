@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Finds an entry with the given name in a class description, also in the parent classes (12-byte entries).
+// NAME: hkClassEnumTable_FindMember12
 // Sister of 00a4c520 (same shape, 12-byte entries, entries at +0x10 / count at +0x14).
 struct Entry { const char* name; char data[8]; const char* getName() const { return name; } };
 int Str_CompareOrdinal(const char*, const char*);

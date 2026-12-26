@@ -2,6 +2,8 @@
 // Mono sister of 009d4ec0. Needs the filter loop in an inline helper plus the Tn joins on the frame count / buffer loads (register choice).
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE /Op
+// DOES: [Audio] Runs the low-pass filter with constant strength over one channel; when it is switched off, only its memories are kept up to date.
+// NAME: Wwise::LowPass_Mono
 
 template<class T> inline T Tn(T x) { return x ? x : x; }
 struct AkAudioBuffer {

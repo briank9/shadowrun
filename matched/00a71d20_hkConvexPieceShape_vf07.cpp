@@ -2,6 +2,8 @@
 // NOTE: the slots struct is a no-code knob: it gives hitKey, the two timer stamps and the container pointer the original stack slots.
 // FUNCTION: 00a71d20
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Tests a ray against the triangles of a convex piece and returns the nearest hit.
+// NAME: hkConvexPieceShape_castRay
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 #pragma intrinsic(_ReadWriteBarrier)

@@ -2,6 +2,8 @@
 // Wwise::Perf_AccumulateTimer
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops the clock for the computing time of a sound effect and adds the time to its sum.
+// NAME: Wwise::Perf_StopTimer
 
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* out);
 

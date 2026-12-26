@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d7740
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Converts samples of 8 bits, one channel, to decimal numbers between -1 and 1.
+// NAME: Wwise::Convert8MonoToFloat
 
 #include <mmintrin.h>
 #include <xmmintrin.h>

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user less for a continuous playback of this container and forgets it after the last one.
+// NAME: Wwise::SwitchCntr_RemovePlayback
 
 struct RefObj {
     void AddRef();

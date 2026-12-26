@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkpGskBaseAgent::staticGetPenetrations (stock Havok shape; GSK cache built on the stack)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Tests without an agent if two convex shapes touch, and reports it to a collector.
+// NAME: hkGskfAgent_staticGetPenetrations
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

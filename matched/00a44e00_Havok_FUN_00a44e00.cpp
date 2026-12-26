@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (77/77b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00a44e00
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Before a bone is moved in model space: brings the model positions of its children up to date and marks their positions relative to it as out of date.
+// NAME: hkaPose::makeChildrenLocalStale
 struct Inner_a44e00 {
     int m_0;
     short* m_parents;

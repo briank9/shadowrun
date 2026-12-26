@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c8e10
 // STATUS: MATCH
+// DOES: [Audio] Adds up the number of voices of all mixer buses that are in use.
+// NAME: Wwise::LEngine_CountVoices
 
 struct Item {
     unsigned char pad[0xc];

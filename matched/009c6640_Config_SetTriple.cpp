@@ -2,6 +2,8 @@
 // Wwise::Config_SetTriple
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, sets a place in the 3D position settings of a sound, such as the present place on its movement path.
+// NAME: Wwise::Positioning_SetPosition
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

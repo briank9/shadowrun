@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Containers] Inserts a number of 8-byte entries at a place in a Havok array and moves the rest up.
+// NAME: hkArray_InsertAt8_00a61320
 // FUNCTION: 00a61320
 
 struct E8 { int a, b; };

@@ -2,6 +2,8 @@
 // Wwise_FUN_009af2a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes a value from an array by putting the last entry in its place; returns 1, or 2 when it is missing.
+// NAME: AkArray_RemoveSwap_009af2a0
 
 struct Arr {
     unsigned int cap;

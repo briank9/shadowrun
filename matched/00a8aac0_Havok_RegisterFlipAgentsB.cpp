@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for mopp shape tree in the collision dispatcher (mopp type 27 with every type, both orders).
+// NAME: hkMoppAgent_register_00a8aac0
 // Havok_RegisterFlipAgentsB: symmetric-agent registration (type 0x1b vs any / self).
 
 struct CollectorRegistry {

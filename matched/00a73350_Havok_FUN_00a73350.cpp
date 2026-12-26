@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Chooses and creates the agent for a shape tree against a convex list: the collection agent or the shape tree agent, as the dispatcher decides.
+// NAME: hkBvTreeStreamAgent_createForConvexList
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 

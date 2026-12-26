@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a8fd30
 // STATUS: MATCH (derived ctor setting vftable after hkAabb::setEmpty, /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the shape tree agent with swapped bodies: no children yet and an empty box.
+// NAME: hkBvTreeAgent_ctorSwapped
 
 struct hkVector4 {
     float x, y, z, w;

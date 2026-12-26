@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Sets all bones with a locked position to their place in the given pose, relative to the present parent bone.
+// NAME: hkaSkeletonUtils_LockTranslationsToLocalPose
 typedef float hkReal;
 typedef hkReal hkSimdReal;
 typedef hkReal hkSimdRealParameter;

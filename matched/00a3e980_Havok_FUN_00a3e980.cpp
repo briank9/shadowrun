@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Animation] Creates a skeleton mapper with a copy of the given mapping data.
+// NAME: hkSkeletonMapper_ctor_00a3e980
 struct HkBase {
     unsigned short s4;
     unsigned short s6;

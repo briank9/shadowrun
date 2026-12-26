@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b5db0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one playing sound less for a mixer bus and those above it; after the last one the buses that it lowered get louder again, at once or after a waiting time.
+// NAME: Wwise::Bus_DecrementActivity
 
 struct ParentNode {
     virtual void Vf00();

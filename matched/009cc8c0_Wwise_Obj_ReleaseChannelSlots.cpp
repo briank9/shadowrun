@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cc8c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops all processing steps of a voice, for both sounds that it can hold.
+// NAME: Wwise::Voice_StopNodes
 
 struct IObj0 {
     virtual void Vf00();

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a72270
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Constructor of the shape tree agent that keeps its child agents in a stream of memory blocks.
+// NAME: hkBvTreeStreamAgent_ctor
 typedef unsigned short WORD;
 
 struct hkVec4 {

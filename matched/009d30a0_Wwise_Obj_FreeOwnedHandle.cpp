@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d30a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends the effect step of a voice and destroys its effect.
+// NAME: Wwise::FxNode_Term
 
 namespace AK { namespace MemoryMgr {
     long Free(long pool, void* p);

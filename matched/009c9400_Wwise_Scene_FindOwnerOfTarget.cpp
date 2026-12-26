@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Looks for the bus and the voice that play the sound with the same number as the given one.
+// NAME: Wwise::LEngine_FindVoiceOf
 struct Entry {
     char pad_0[0x5c];
     int id;

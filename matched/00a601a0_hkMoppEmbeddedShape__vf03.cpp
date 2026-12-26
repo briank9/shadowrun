@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a601a0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Returns the key of the next shape stored inside the mopp data; the data is divided into pages of 512 bytes.
+// NAME: hkMoppEmbeddedShape_getNextKey
 typedef unsigned char u8;
 struct Chunk {
   u8 a, b, c, hi, lo; u8 rest[507];

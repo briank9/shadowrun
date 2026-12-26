@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b4de0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes three values on to all children that are playing.
+// NAME: Wwise::ActiveParent_ForwardSlot12
 
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

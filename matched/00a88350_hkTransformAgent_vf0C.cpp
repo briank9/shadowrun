@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes a call on to the agent of the child shape. Probably: the call that creates agents kept for later.
+// NAME: hkTransformAgent_vf0C_forward
 struct hkTransformAgent_Inner {
     virtual void pad0();
     virtual void pad1();

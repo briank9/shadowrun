@@ -3,6 +3,7 @@
 // FUNCTION: 0x009923f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] One round of the sound thread: works off the waiting orders, carries out delayed ones, updates the fades, mixes the sound of the next frame and measures the time this took.
 // NAME: Wwise::Sched_RunTimedLoop
 
 struct CRITICAL_SECTION {

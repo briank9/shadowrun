@@ -2,6 +2,8 @@
 // FUNCTION: 009dbd90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Audio] Orders a block of a file with a priority and a time limit; can wait until the data are there.
+// NAME: Wwise::StdStream_Read
 
 extern "C" {
     __declspec(dllimport) void* __stdcall CreateEventW(void*, int, int, const unsigned short*);

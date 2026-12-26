@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a89c70
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Tests with the agents of the children if a body touches a shape collection; stops when the collector has seen enough.
+// NAME: hkShapeCollectionAgent_getPenetrations
 #include <intrin.h>
 struct MonitorEntry { const char* name; unsigned int ticks; unsigned int pad; };
 struct MonitorStream { int pad0; MonitorEntry* m_cur; int pad1; MonitorEntry* m_end; };

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Stock AkHashList IteratorEx walk with Erase; BeginEx (009a2380) must be defined in this file as noinline, so cl knows the iterator does not escape.
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Forgets the game values of one game object, or of all, and passes the standard values on to all sound properties, switch groups and layers that depend on them.
+// NAME: Wwise::RTPCMgr_ResetGameValues
 // COMPILER: 1310
 
 struct CRITICAL_SECTION {

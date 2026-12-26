@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a8140
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Destroys a sound event and releases its actions.
+// NAME: Wwise::Event_dtor
 extern long g_poolId;
 namespace AK { namespace MemoryMgr {
     int Free(long pool, void* p);

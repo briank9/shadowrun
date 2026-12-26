@@ -1,6 +1,8 @@
 // STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 00a89910
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Finds the closest points between a body and all children of a shape collection that the filter allows, without an agent.
+// NAME: hkShapeCollectionAgent_staticGetClosestPoints
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 #pragma intrinsic(_ReadWriteBarrier)

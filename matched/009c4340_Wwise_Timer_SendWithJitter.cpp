@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Action of a sound event: ends the muting of a sound object for one game object, with a fade whose time may vary at random.
+// NAME: Wwise::ActionMute_UnmuteForObject
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 struct Target {
     virtual void v0();

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the connection of a value of a layer with a game value, and the mark for it when no curve is left.
+// NAME: Wwise::Layer_UnsubscribeRTPC
 
 struct Mgr;
 extern Mgr* g_pMgr;

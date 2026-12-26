@@ -2,6 +2,8 @@
 // Wwise::Obj_FreeBuffers2
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the list of the followers of a movement path and its notes for choosing at random.
+// NAME: Wwise::Path_Term
 
 extern int g_poolId1;
 extern int g_poolId2;

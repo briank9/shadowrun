@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Sweeps one body against another without an agent (height field), with the bodies in the other order and the path reversed; the hits are turned round again.
+// NAME: hkHeightFieldAgent_linearCastSwapped_00a84c20
 // hkSymmetricAgentFlipCastCollector::ctor_dtor (00a738e0): hkSymmetricAgent<AGENT>::staticLinearCast: copy the
 // linear-cast input with the path negated, wrap the collector(s) in hkSymmetricAgentFlipCastCollector and cast with
 // the bodies swapped.

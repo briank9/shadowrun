@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a height map with its heights and returns its memory if asked to.
+// NAME: hkStorageSampledHeightFieldShape_DeletingDestructor
 // hkStorageSampledHeightFieldShape::vf00: scalar deleting destructor of an hkReferencedObject subclass (novtable)
 // holding an hkArray<4-byte> at +0x60; class operator delete returns the object to hkThreadMemory (class 0x25).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

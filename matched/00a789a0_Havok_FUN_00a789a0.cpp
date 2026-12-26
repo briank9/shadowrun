@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates a collision agent for a pair of bodies: capsule against triangle, with the two bodies swapped.
+// NAME: hkCapsuleTriangleAgent_createSwapped
 // Havok-style factory: heap alloc (thiscall Alloc(size, tag)), then W fields like W::Init, then pool init.
 extern void* g_hkRoot;
 extern void* vt_0xfce194;

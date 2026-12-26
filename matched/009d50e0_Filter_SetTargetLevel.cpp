@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 009d50e0
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the strength of the low-pass filter (0 to 100). The first value counts at once, later ones are reached in 8 steps.
+// NAME: Wwise::LowPass_SetTarget
 // COMPILER: 1310
 struct FilterParams {
     unsigned char pad0[0x30];

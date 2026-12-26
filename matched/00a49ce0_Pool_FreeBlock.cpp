@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Frees memory of the physics engine: small sizes go into the reserve of the thread, sizes above 8192 bytes back to the common memory.
+// NAME: hkThreadMemory::deallocateChunk
 struct Block { Block* next; };
 struct Heap {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

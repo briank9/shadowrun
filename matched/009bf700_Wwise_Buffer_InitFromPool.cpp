@@ -1,6 +1,8 @@
 // STATUS: MATCH (169/169B); caching `unsigned short idx = p6->idx;` and declaring static __declspec(noinline) PickIndex_() matches all 169 bytes
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up the choice between several movement paths, in order or at random; can go on with the state of an earlier use.
+// NAME: Wwise::PathList_Init
 // FUNCTION: 0x009bf700
 
 namespace AK {

@@ -2,6 +2,8 @@
 // FUNCTION: 0x00993770
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an entry with a number and a copy of a text.
+// NAME: Wwise::IdString_Create
 
 extern "C" {
     unsigned int __cdecl strlen(const char*);

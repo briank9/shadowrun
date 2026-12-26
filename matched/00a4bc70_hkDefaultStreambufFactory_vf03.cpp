@@ -1,6 +1,8 @@
 // FUNCTION: 00a4bc70
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Opens a file for writing, with a buffer in front.
+// NAME: hkDefaultStreambufFactory::openWriter
 
 extern char g_00fca7b0[];
 extern char g_00fca7b8[];

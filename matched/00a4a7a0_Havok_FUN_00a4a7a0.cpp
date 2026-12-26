@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Writes a fixed text (probably the end of a line) to an output stream and sends everything out.
+// NAME: hkOstream_EndLine
 // virtual slot 3 is loaded through a cast fn-ptr table from a cached vptr (ebx); the getter call happens in between
 extern int g_f1ba24;
 int __cdecl Getter_a4e000(void* p);

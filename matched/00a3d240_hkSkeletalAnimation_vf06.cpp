@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Animation] Reports that this kind of animation cannot name the data pieces that it needs.
+// NAME: hkaSkeletalAnimation::getDataChunks
 struct hkErrStream {
     char pad[0xc];
     hkErrStream(char* buf, int size);

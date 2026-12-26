@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Creates a height map with a copy of the given heights.
 typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

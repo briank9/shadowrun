@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c4780
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action for sound events that resumes sounds, and enters it into the table of actions.
+// NAME: Wwise::ActionResume_Create
 
 void* operator new(unsigned int size, long pool);
 

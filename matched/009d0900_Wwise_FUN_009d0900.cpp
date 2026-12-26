@@ -1,4 +1,6 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, -)
+// DOES: [Audio] Clears the sample buffer of a mixer bus for the next frame.
+// NAME: Wwise::Bus_ResetBuffer
 // COMPILER: 1310
 #include <string.h>
 #pragma intrinsic(memset)

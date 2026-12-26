@@ -2,6 +2,8 @@
 // Wwise_FUN_009bd2a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes the entry of an iterator out of a linked list, puts its node into the reserve and returns an iterator to the next entry.
+// NAME: AkList_Erase_009bd2a0
 
 struct Node {
     int pad[4];

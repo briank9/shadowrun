@@ -2,6 +2,8 @@
 // Wwise_FUN_009d99a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Hands an order for a file stream to the input device with the given number (probably: a stream for single reads and writes).
+// NAME: Wwise::StreamMgr_CreateStd
 
 struct Item {
     int pad[6];

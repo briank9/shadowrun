@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out the box around a body in the space of the other body, with the collision margin.
+// NAME: hkBvTreeAgent_calcAabb
 struct Tmp {
   int d[16];
   void Init(int a, int b);

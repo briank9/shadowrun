@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an array of 4-byte entries on the quick stack memory of the thread.
+// NAME: hkLocalArray_ctor4_00a41a80
 // Tls_AllocBlock: hkLocalArray<4-byte T>(capacity) constructor: empty non-deallocating hkArray, then the buffer from
 // the hkThreadMemory stack (16-byte multiple; overflow through the virtual slow path).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

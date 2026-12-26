@@ -2,6 +2,8 @@
 // FUNCTION: 0x009925b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts the sound thread with its two events, its priority and its choice of processors.
+// NAME: Wwise::AudioMgr_StartThread
 
 extern "C" {
     __declspec(dllimport) void* __stdcall CreateEventW(void* lpAttr, int bManualReset, int bInitialState, const char* lpName);

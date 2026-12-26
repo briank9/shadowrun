@@ -2,6 +2,8 @@
 // FUNCTION: 0x009988c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Loads a sound event from a sound bank: uses the existing one with the same number, or creates it, reads its settings and enters it into the index of events.
+// NAME: Wwise::BankMgr_LoadEvent
 
 struct CRITICAL_SECTION {
     unsigned char pad[0x18];

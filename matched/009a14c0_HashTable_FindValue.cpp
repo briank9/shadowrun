@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a14c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches a hash table for a key and returns the place of its value, or zero.
+// NAME: AkHashList_Exists_009a14c0
 
 namespace Wwise {
 

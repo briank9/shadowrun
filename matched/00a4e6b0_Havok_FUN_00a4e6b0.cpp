@@ -1,5 +1,7 @@
 // FUNCTION: 00a4e6b0
 // STATUS: MATCH
+// DOES: [Core] Returns a new text made of two texts one after the other.
+// NAME: hkString::operator+
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory; // 0x195b754

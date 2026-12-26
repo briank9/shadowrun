@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bda10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all entries without the mark 2 from an array by putting the last entry in their place.
+// NAME: Wwise::EntryList_RemoveUnmarked
 
 struct Item {
     int a;

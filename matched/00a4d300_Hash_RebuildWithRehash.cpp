@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Goes through a hash table with 64-bit keys and looks for every key; the result is always true, because the checks are left out in this build.
+// NAME: hkPointerMap64_IsOk
 // hkMap<hkUint64,hkUint64>::isOk() - the asserts are compiled out, only the probe loop stays.
 class hkBool {
 public:

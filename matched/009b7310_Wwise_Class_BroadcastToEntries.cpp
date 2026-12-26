@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b7310
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends the muting of a sound object for every game object for which it was muted, with a fade when wanted.
+// NAME: Wwise::Node_UnmuteAllObjects
 
 struct Item {
     int pad0[3];

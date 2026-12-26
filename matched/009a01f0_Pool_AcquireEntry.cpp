@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 009a01f0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts a fade: takes a free record, or when all are in use the fade that is furthest along, and sets it up from the given settings.
+// NAME: Wwise::TransitionMgr_AddTransition
 // COMPILER: 1310
 
 namespace AK {

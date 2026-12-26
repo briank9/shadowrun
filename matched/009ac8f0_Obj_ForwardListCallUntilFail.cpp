@@ -2,6 +2,8 @@
 // Wwise::Obj_ForwardListCallUntilFail
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls a virtual function (byte offset 0x24) of all children with the given values and stops at the first error.
+// NAME: Wwise::ParentNode_ForwardSlot09
 
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

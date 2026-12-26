@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c02a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes a new game value on to all playing sound objects of a layer, each with the volume that its own curve gives.
+// NAME: Wwise::Layer_ApplyCrossfadeValue
 
 struct EvalCtx {
     void* pSelf;

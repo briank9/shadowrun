@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fetches a finished frame from the final mix and passes it on to the sound output; silence is passed on when there is nothing to play.
+// NAME: Wwise::LEngine_OutputFrame
 
 struct Packet {
     unsigned int m_00;   // +0x00 (m_00 + m_02)

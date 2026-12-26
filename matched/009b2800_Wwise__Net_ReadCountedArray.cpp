@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads a group of sound objects from a sound bank: its settings and the list of its children.
 // FUNCTION: 009b2800
 // NAME: Wwise::Net_ReadCountedArray
 

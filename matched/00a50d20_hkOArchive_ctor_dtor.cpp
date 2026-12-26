@@ -1,4 +1,6 @@
 // STATUS: MATCH (base ctor m_refCount(1), bump refcount if m_size!=0)
+// DOES: [Core] Creates a writer for binary values on the given stream, with or without turned byte order.
+// NAME: hkOArchive_ctor
 // FUNCTION: 00a50d20
 struct Obj_00a50d20 {
     int pad;

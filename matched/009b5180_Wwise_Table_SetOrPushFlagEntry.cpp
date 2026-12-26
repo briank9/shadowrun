@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a mark under a key in an array: replaces the old one or adds a new entry; returns its place, or zero when there is no memory.
+// NAME: AkKeyFlagArray_Set_009b5180
 // FUNCTION: 009b5180
 // COMPILER: 1310
 struct Entry12 {

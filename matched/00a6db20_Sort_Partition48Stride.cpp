@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Sorts a list of 48-byte entries with quicksort.
+// NAME: hkSort_Quick48_00a6db20
 struct V4 {
   float x, y, z, w;
   V4() {}

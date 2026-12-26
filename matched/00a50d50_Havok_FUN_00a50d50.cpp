@@ -1,4 +1,6 @@
 // STATUS: MATCH (fields set in a non-polymorphic data base ctor are stored before the vptr)
+// DOES: [Core] Creates a writer for binary values on a new stream, probably for a file name, with or without turned byte order.
+// NAME: hkOArchive_ctorFile
 struct ApiObj {
     virtual int Vf0();
     virtual int Vf1();

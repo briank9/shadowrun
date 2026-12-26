@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets all bones of a pose to the basic pose of the skeleton and marks the model positions as out of date.
+// NAME: hkaPose::setToReferencePose
 struct Entry { float values[12]; };
 struct Source {
   char pad_0[0x10];

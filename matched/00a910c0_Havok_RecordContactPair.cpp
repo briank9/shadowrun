@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Registers a set of the newer, stream based collision functions for a pair of shape types, also in the other order.
+// NAME: hkCollisionDispatcher_registerAgent3
 struct __declspec(align(16)) ContactData {
     int d[11];
     bool flag2c;

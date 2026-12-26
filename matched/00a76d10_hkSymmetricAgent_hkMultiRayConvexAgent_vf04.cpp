@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a76d10
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Sweeps the two bodies of this agent (multi ray against convex shape, bodies in the other order) against each other with the path reversed; the hits are turned round again.
+// NAME: hkSymmetricAgent_hkMultiRayConvexAgent_linearCast_00a76d10
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

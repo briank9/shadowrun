@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ab060
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters a sound state into its table by its number, under the lock, and returns 1.
+// NAME: Wwise::State_AddToIndexResult_009ab060
 
 struct CRITICAL_SECTION {
     int pad[6];

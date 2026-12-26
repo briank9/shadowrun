@@ -2,6 +2,8 @@
 // Wwise::Obj_ResetFlagFields
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets a sound that is read from a file end after the present pass, and tells the stream that there is no loop any more.
+// NAME: Wwise::SourceStream_StopLooping
 
 struct Info {
     int f0, f4, f8, fc, f10;

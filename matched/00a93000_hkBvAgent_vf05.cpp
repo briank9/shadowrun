@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Collides a body with a shape that has a bounding shape: the child is only tested when the bounding shape is touched.
+// NAME: hkBvAgent_processCollision
 // hkpBvAgent::processCollision: check the bounding volume first, then forward to a lazily created child agent.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

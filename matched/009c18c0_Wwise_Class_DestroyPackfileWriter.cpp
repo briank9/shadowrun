@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c18c0
 // STATUS: MATCH
+// DOES: [Audio] Destroys an action of a sound event with a list of exceptions.
+// NAME: Wwise::Action_dtor
 extern long g_poolId;
 namespace AK { namespace MemoryMgr { int Free(long pool, void* p); } }
 struct AkArray {

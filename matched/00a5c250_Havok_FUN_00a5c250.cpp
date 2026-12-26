@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of a plane shape from a direction, a middle point and half sizes.
+// NAME: hkPlaneShape_ctorFromPoint
 // Havok_FUN_00a5c250 (00a5c250)
 struct hkVector4 {
   float x, y, z, w;

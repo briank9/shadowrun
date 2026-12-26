@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Runs the peak limiter over a sound buffer and then brings the output volume to its set value, evenly when it has changed.
+// NAME: Wwise::PeakLimiter_Execute
 #include <xmmintrin.h>
 #include <math.h>
 #pragma intrinsic(fabs, pow)

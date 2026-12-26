@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Adds a part (corner points and triangles) to a mesh and gives it a standard material if it has none.
+// NAME: hkMeshShape_addSubpart
 extern "C" void* g_default[];
 struct Elem {
     int w[13];

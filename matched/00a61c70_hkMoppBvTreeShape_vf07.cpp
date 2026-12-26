@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a61c70
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// DOES: [Physics] Tests a ray against a mopp tree and returns the nearest hit.
+// NAME: hkMoppBvTreeShape_castRay
 
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a89750
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 // STATUS: MATCH
+// DOES: [Physics] Collides a body with all children of a shape collection for a time step.
+// NAME: hkShapeCollectionAgent_processCollision
 
 #include <intrin.h>
 

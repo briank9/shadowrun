@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the agent for a capsule against a triangle: prepares the triangle data and has no contact points yet.
+// NAME: hkCapsuleTriangleAgent_ctor
 // Havok-style ctor: pool fields 0xffff, word 1 header, vftable 0xfce194 then 0xfce1cc, cdecl pool call on [h]+0x20.
 extern void* vt_0xfce194;
 extern void* vt_0xfce1cc;

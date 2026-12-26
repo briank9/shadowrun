@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a playing instance a new list of open containers with a single entry and ends the present sound, so that the playback goes on from there.
+// NAME: Wwise::ContinuousPBI_ReplaceContainer
 // COMPILER: 1310
 
 struct SubInfo {

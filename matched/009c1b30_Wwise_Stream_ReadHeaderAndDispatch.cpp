@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the settings of a stop, pause or resume action from a sound bank: length of the fade with its random range and its shape, then the special ones and the exceptions.
+// NAME: Wwise::ActionActive_ReadParams
 struct T3 { int a, b, c; void Set(int x, int y, int z) { a = x; b = y; c = z; } };
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Adds the memory use of a moved shape and the shape inside to the statistics.
+// NAME: hkTransformShape::calcStatistics
 // hkTransformShape::vf01: calcStatistics: beginObject("hkTransformShape", 1, this), the child shape, endObject().
 extern const char g_hkTransformShapeName[];           // 0xfcd164
 extern const char g_childShapeName[];                 // 0xfcd158

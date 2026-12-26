@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099f300
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a user off a movement path and removes the path when nobody uses it any more.
+// NAME: Wwise::PathMgr_RemovePathUser
 
 struct List {
     int d;

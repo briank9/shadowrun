@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes the sound object with the given number a child of this mixer bus; returns 15 when it is unknown.
+// NAME: Wwise::Bus_AddChild
 // FUNCTION: 009b4a00
 
 struct HostObj;

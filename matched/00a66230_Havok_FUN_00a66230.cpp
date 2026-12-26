@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Constructor of a cylinder shape from its two end points, the radius of the cylinder and the radius of the skin.
+// NAME: hkCylinderShape_ctor
 // FUNCTION: 0x00a66230
 extern char g_00f1e37c[];
 extern char g_00fcd864[];

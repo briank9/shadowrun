@@ -1,5 +1,7 @@
 // STATUS: MATCH - shares the hkErrorStream class of 00a4abb0, reference count through an int getter
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Debug] Reports that the count of users of an object is wrong, with hints for the usual mistakes.
+// NAME: hkReferencedObject_ReportCountError
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
 struct hkReferencedObject {
     virtual ~hkReferencedObject();                                     // 0xa4a860

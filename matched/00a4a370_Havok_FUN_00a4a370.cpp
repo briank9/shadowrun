@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Writes "true" or "false" to an output stream.
+// NAME: hkOstream_WriteBool
 struct Target {
     virtual void f0();
     virtual void f1();

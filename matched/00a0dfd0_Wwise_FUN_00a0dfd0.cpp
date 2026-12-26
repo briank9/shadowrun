@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the tone generator back to the beginning and clears its three filters.
+// NAME: Wwise::ToneGenerator_Reset
 struct Sub {
     int pad[9];
     void Reset();

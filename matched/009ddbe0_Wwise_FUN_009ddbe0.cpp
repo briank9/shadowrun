@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ddbe0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a file stream for single reads and writes for the input device that does several transfers at once; cleans up when that fails.
+// NAME: Wwise::DeviceDeferred_CreateStd
 
 namespace AK {
 namespace MemoryMgr {

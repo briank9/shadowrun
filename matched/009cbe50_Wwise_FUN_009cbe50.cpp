@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out by how much the pitch of a sound changes because the sound and the listener move towards or away from each other.
+// NAME: Wwise::Listeners_GetDoppler
 // Wwise: Doppler-style ratio between an emitter and a listener (listener table of 8, stride 0x78).
 struct AkVector { float X, Y, Z; };
 struct AkSoundPosition { AkVector Position; AkVector Orientation; AkVector Velocity; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies an array of 64-byte entries and gets new memory first when there is not enough room.
+// NAME: hkArray_Assign64_00a3f450
 // Vec_CopyWithTlsAlloc: hkArray<Elem64>::operator= (Havok hkArray.inl), memory class 0x15 (HK_MEMORY_CLASS_ARRAY).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

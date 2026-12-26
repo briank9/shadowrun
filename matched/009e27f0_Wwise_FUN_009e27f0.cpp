@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009e27f0
 // STATUS: MATCH
+// DOES: [Audio] Creates the parameters of the reverb effect in new memory.
+// NAME: Wwise::ReverbParams_Create
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 inline void* operator new(unsigned int, void* p) { return p; }

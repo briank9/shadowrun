@@ -2,6 +2,8 @@
 // Wwise::Table_LookupUnderLock
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the stored name of a sound bank by its number, or zero, under the lock.
+// NAME: Wwise::BankMgr_GetBankName
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

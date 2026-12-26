@@ -2,6 +2,8 @@
 // Wwise::Env_FindByNameOrError
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the number of a sound environment by its name; reports "Unknown Environment name" when it is missing.
+// NAME: Wwise::GetIDFromEnvironmentName
 
 struct LookupTbl {
     unsigned int Find(const unsigned short* name);

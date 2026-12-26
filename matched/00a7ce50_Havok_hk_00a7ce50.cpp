@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest point between a sphere and a box without an agent and reports it to a collector.
+// NAME: hkSphereBoxAgent_staticGetClosestPoints
 #include <math.h>
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

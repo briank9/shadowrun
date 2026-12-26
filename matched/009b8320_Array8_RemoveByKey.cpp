@@ -2,6 +2,8 @@
 // Wwise::Array8_RemoveByKey
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry with the given key from an array, when there is one.
+// NAME: AkArray_Remove_009b8320
 
 struct Entry { int key; int val; };
 

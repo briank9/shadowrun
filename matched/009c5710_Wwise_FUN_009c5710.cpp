@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c5710
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all entries for the given sound object from the playlist of a random container.
+// NAME: Wwise::PlaylistRandom_RemoveAll
 
 struct Item {
     int key;

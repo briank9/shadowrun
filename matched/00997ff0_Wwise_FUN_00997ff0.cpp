@@ -2,6 +2,8 @@
 // FUNCTION: 0x00997ff0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether an array contains the given key.
+// NAME: AkArray_Contains_00997ff0
 
 struct Entry {
     int key;

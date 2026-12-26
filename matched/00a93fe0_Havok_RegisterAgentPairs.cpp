@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells the dispatcher which shape types can also be handled as a more general type, for example a box as a convex shape.
+// NAME: hkAgentRegisterUtil_registerAlternateTypes
 struct Graph {
   void List_UpsertPairUnique(int a, int b);   // 0xa91220
 };

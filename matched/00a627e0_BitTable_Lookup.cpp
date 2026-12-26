@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the material number of a triangle, stored in one or two bytes, or -1 if the part has no materials.
+// NAME: hkMeshShape_getMaterialIndex
 struct SubPart {
     char reserved[0x11];
     unsigned char type;

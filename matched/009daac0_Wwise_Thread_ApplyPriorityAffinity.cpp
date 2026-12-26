@@ -2,6 +2,8 @@
 // FUNCTION: 0x009daac0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the priority of a thread and, when wanted, the processors on which it may run.
+// NAME: Wwise::Thread_SetProperties
 
 extern "C" {
     __declspec(dllimport) int __stdcall SetThreadPriority(void* hThread, int nPriority);

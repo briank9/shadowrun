@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Core] Writes an address as text to an output stream.
+// NAME: hkOstream_WritePointer
 extern const char format[];
 extern void formatMessage(char*, unsigned, const char*, ...);
 extern unsigned length(const char*);

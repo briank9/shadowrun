@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NAME: Wwise_FUN_009baa70
+// DOES: [Audio] Removes a connection between a game value and the sound effect of this sound object, with its curve.
+// NAME: Wwise::Node_UnsetFxRTPC
 namespace AK { namespace MemoryMgr { int __cdecl Free(long poolId, void* ptr); } }   // 0x009d9150
 extern long g_poolId;   // 0x1106dd8
 struct Buf {

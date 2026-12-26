@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a49d60
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Starts a further block of quick stack memory for the thread when the present one is full, and takes the wanted room from it.
+// NAME: hkThreadMemory::onStackOverflow
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tls_0195b754;
 

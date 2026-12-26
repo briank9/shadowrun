@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties the list of special change times of a state group; returns 20 when the group is unknown.
+// NAME: Wwise::StateMgr_ClearTransitions
 
 struct Sub
 {

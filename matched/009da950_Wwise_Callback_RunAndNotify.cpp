@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), __stdcall (callback, key), flag bit read into a bool first
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads or writes one block for a file stream through the functions of the program and passes the result on to the stream; reports an error when it fails.
+// NAME: Wwise::DeviceBlocking_ExecuteStream
 // COMPILER: 1310
 struct NotifyRequest { int f0; int f4; int result; int size; };
 struct NotifyOwnerMgr {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Closes the file of a file writer, destroys the writer and returns its memory if asked to.
+// NAME: hkStdioStreamWriter_DeletingDestructor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" __declspec(dllimport) int __cdecl fclose(void* f);
 extern unsigned long g_hkThreadMemoryTls;

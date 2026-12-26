@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Finds the closest points of two bodies without an agent (sphere against capsule), with the bodies in the other order; the found points are turned round again.
+// NAME: hkSphereCapsuleAgent_getClosestPointsSwapped_00a80c60
 // hkSymmetricAgentFlipCollector::ctor_dtor: hkSymmetricAgent<...>::staticGetClosestPoints: wrap the point collector
 // in a local hkFlipCdPointCollector (early-out distance HK_REAL_MAX) and call the agent with the bodies swapped.
 struct hkCdBody;

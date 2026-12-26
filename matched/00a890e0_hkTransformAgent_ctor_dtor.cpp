@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Constructor of the transformed shape agent with swapped bodies (linear cast version): works out where the child shape is and creates the agent for it.
+// NAME: hkTransformAgent_ctorSwappedLinearCast
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned int hkpShapeKey;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

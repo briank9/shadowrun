@@ -3,6 +3,7 @@
 // NOTE: the Tn (x ? x : x) in Begin and the _ReadWriteBarrier in Remove are no-code knobs.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the value stored for a sound object from one game object, or from all.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }

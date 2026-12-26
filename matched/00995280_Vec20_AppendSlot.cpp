@@ -2,6 +2,8 @@
 // Wwise::Vec20_AppendSlot
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds an empty entry to the end of an array, with more memory when it is full, and returns its place, or zero when that fails.
+// NAME: AkArray_AddLast_00995280
 
 inline void* __cdecl operator new(unsigned int, void* p) { return p; }
 

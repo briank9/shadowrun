@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a8980
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets go of the fade that resumes this waiting action, when one is running.
+// NAME: Wwise::PlayAndContinue_StopResumeFade
 
 struct Mgr {
     void Remove(int handle, int id);

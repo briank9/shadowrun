@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Leaves all open containers that belong to the given sound object, so that a continuous playback goes on without them, and then carries out the order.
+// NAME: Wwise::ContinuousPBI_LeaveContainer
 
 struct Node {
     virtual void v0();

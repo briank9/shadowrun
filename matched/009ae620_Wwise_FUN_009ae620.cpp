@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ae620
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Probably: sets the group of switches or states that a switch container follows, and signs up for it when it is a new one.
+// NAME: Wwise::SwitchCntr_SetGroup
 
 struct Sub {
     long Call(int a, int b);

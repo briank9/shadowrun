@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok 5.1 FPU setRotatedDir + hkQsTransform::setMul from 00a487d0, outlined setInverse)
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Puts the inverse of a transform in front of every bone position of a pose.
+// NAME: hkaSkeletonUtils_TransformPoseInverse
 typedef float hkReal;
 typedef float hkSimdReal;
 struct hkQuadReal { hkReal x, y, z, w; };

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: x87 x-component operand order fixed by no-code knobs in setRotatedDir: self-assign ret.v[3] plus 7 dummy const hkReal& refs after addMul4 and 7 after setAdd4(ret,ret) (all three needed); per-site setAdd4T/setMul4S copies in natural order.
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Works out the positions of all bones relative to the whole model where they are out of date.
+// NAME: hkaPose::syncModelSpace
 typedef float hkReal;
 template<class T> __forceinline T J_(T x){ return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {

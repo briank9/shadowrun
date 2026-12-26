@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Opens the sound output through DirectSound at 48000 Hz and 16 bits, with two or six channels as Windows is set up.
+// NAME: Wwise::SinkDirectSound_Open
 // FUNCTION: 009d1db0 ?TryOpenSession@AudioOut@@QAEHE@Z
 #include <string.h>
 typedef unsigned long DWORD; typedef unsigned short WORD;

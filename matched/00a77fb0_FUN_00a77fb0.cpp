@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Constructor of the agent for a multi sphere against a triangle, with the two bodies swapped.
+// NAME: hkMultiSphereTriangleAgent_ctorSwapped
 extern char HkThing_vtA[];
 extern char HkThing_vtB[];
 void __cdecl Hk_InitSub(void* a, void* b);

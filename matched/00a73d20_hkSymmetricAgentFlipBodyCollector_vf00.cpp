@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a73d20
 // STATUS: MATCH (inline base vftable store + TLS temp pool free, /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys an object of class hkSymmetricAgentFlipBodyCollector and returns the memory if asked to.
+// NAME: hkSymmetricAgentFlipBodyCollector_DeletingDestructor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkMemoryTlsIndex;

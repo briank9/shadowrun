@@ -1,5 +1,7 @@
 // STATUS: MATCH (from twin 00b52980)
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Containers] Destroys an array on the quick stack memory of the thread; gives this memory back.
+// NAME: hkLocalArray_dtor_00a49800
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkStackMemory {

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009986d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Loads a mixer bus from a sound bank; forgets the old main bus first when none was loaded yet.
+// NAME: Wwise::BankMgr_LoadBus
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMultiSphereAgent::processCollision (vf05): stock Havok 4.5 shape, port of matched sister 00a91be0; also offsets the two swept centres of mass.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Collides each sphere of a multi sphere shape with another body for a time step.
+// NAME: hkMultiSphereAgent_processCollision
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {

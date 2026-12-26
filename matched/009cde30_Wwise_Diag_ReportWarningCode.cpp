@@ -2,6 +2,7 @@
 // FUNCTION: 0x009cde30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Skips samples of an inactive voice; at the end of a sound it goes on with the next one of the list, except when a 2D sound would follow a 3D sound.
 // NAME: Wwise::Diag_ReportWarningCode
 #include <string.h>
 

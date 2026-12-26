@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a4b980
 // STATUS: MATCH (100.0%)
+// DOES: [Core] Closes the file of a file reader, destroys the reader and returns its memory if asked to.
+// NAME: hkStdioStreamReader_DeletingDestructor
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a source for a compressed sound (ADPCM) that lies in memory.
+// NAME: Wwise::SourceMemADPCM_ctor
 struct Base {
     virtual void v0();
     int pad[8];

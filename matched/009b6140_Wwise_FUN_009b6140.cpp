@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the bass volume of a sound object for one game object by order of a sound event, with a fade when wanted, and reports it to the monitor (0x68).
+// NAME: Wwise::Node_SetLFEForObject
 // FUNCTION: 009b6140
 
 struct RampTarget;

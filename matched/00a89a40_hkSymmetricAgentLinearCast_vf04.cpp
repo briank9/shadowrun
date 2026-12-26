@@ -1,6 +1,8 @@
 // FUNCTION: 00a89a40
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 // STATUS: MATCH - old hacks removed, natural source form
+// DOES: [Physics] Sweeps a body against the children of a shape collection with the agents of the children.
+// NAME: hkShapeCollectionAgent_linearCast
 
 #include <intrin.h>
 

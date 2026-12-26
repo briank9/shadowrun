@@ -1,5 +1,7 @@
 // FUNCTION: 00a5ff90
 // STATUS: MATCH
+// DOES: [Physics] Destroys an object of class hkMultiRayShape and returns the memory if asked to.
+// NAME: hkMultiRayShape_DeletingDestructor
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };

@@ -2,6 +2,8 @@
 // FUNCTION: 009acc80
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all children of a container, one after the other.
+// NAME: Wwise::ParentNode_RemoveAllChildren
 
 struct Entry {
     int id;

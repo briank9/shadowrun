@@ -1,6 +1,8 @@
 // STATUS: MATCH (Tn(p4) shifts ecx/eax vs eax/edx)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the pitch of a sound object by order of a sound event, with a fade when wanted, and reports it to the monitor (0x66).
+// NAME: Wwise::Node_SetPitchAction
 template<class T> inline T Tn(T x) { return x ? x : x; }
 void __cdecl Msg_PostEventToQueue(int code, int id, int neg1, int p3, int p2, int p5);
 void __cdecl Msg_PostEvent4(int code, int id, int neg1);

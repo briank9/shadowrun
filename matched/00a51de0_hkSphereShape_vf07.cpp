@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a51de0
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Tests whether a ray hits a sphere, with time measurement.
+// NAME: hkSphereShape::castRay
 
 #include <intrin.h>
 

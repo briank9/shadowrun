@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009d0700
 // STATUS: MATCH
+// DOES: [Audio] Prepares a mixing step and carries it out.
+// NAME: Wwise::Mixer_SetupStepB
 struct Param {
     int f0;
     short f4;

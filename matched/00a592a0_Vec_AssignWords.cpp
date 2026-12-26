@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies an array of 2-byte entries and gets new memory first when there is not enough room.
+// NAME: hkArray_Assign2_00a592a0
 // Vec2_AssignCopy: hkArray<short>::operator= (Havok hkArray.inl), memory class 0x15 (HK_MEMORY_CLASS_ARRAY).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

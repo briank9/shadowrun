@@ -2,6 +2,8 @@
 // FUNCTION: 0x009f5490
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets up the equalizer effect: notes format and channels, gets the memory of its filters for every channel and works out the start volume.
+// NAME: Wwise::EQ_Init
 
 #include <string.h>
 #include <math.h>

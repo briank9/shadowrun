@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b4f40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the entry for a mixer bus in the list of lowered buses and creates it when it is missing.
+// NAME: Wwise::Bus_GetOrAddDuck
 
 namespace Wwise {
 

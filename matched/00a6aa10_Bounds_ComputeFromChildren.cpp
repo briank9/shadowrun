@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns the stored box of a convex list on or off; when turned on, the box around all children is worked out.
+// NAME: hkConvexListShape_setUseCachedAabb
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     void fill(float v) { x = v; y = v; z = v; w = v; }

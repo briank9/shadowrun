@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c80f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reports to the monitor that the sound output has run dry, but not more often than every 8 frames.
+// NAME: Wwise::LEngine_CheckStarvation
 
 struct Sink {
     virtual void Vf0() = 0;

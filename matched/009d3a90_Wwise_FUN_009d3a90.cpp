@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
-// NAME: Wwise_FUN_009d3a90
+// NAME: Wwise::Pitch_BypassMono
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Copies samples of one channel without a change of pitch and notes how far input and output are used.
 // FUNCTION: 009d3a90
 
 #include <string.h>

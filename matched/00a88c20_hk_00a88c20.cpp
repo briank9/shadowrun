@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMotionState::operator= : the transform goes through four local column copies
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Copies the motion state of a body: position, path of the time step, damping and speed limits.
+// NAME: hkMotionState_assign
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 { hkReal x, y, z, w; };
 struct hkTransform {

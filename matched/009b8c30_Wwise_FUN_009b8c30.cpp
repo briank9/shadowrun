@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one playing sound more for a sound object, its parents and its bus, also per game object; returns false when a limit is reached and no older sound could be ended.
+// NAME: Wwise::Node_IncrementPlayCount
 // NOTE: Tn (x ? x : x) on one call argument emits no code; it only steers the eax/edx choice.
 
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }

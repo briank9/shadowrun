@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the volume of a sound object by order of a sound event, with a fade when wanted, and reports it to the monitor (0x67).
+// NAME: Wwise::Node_SetVolumeAction
 void __cdecl Event_QueueAndSignal(int code, int id, int a3, float val, int mode, int p5);
 void __cdecl Msg_PostEvent4(int code, int id, int a3);
 

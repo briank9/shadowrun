@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d17f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells the program about all markers in the sound that is being played out, and frees their list.
+// NAME: Wwise::Sink_NotifyMarkers
 
 struct Triple {
     int f0;

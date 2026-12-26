@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a source for a compressed sound in memory and frees its buffer.
+// NAME: Wwise::SourceMemADPCM_dtor
 namespace AK { namespace MemoryMgr { int Free(long pool, void* p); } }
 extern long g_poolId;
 struct Base {

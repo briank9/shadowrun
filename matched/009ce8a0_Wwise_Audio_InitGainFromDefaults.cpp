@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ce8a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the start volumes of a mixer bus from its settings (converted from decibels), and that of its environment.
+// NAME: Wwise::Bus_InitVolumes
 
 extern float __cdecl Audio_DbToLinear(float db);
 

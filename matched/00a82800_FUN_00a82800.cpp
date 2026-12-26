@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok transformPoints + vu_hdr2 class shapes: hkVector4 operator= w/o copy ctor, Havok hkTransform/hkMatrix3 copy ctors; m_masterNormal = masterNormal)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gets the corner points of all stored contact points of two convex shapes and brings them to world space.
+// NAME: hkGskManifoldWork_init
 // hkGskManifold_init: copy radii / master normal into the work struct, then fetch and transform the
 // cached vertices of both bodies into world space.
 typedef float hkReal;

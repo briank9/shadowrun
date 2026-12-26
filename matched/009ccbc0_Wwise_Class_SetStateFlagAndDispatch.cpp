@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ccbc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Runs the low-pass filter of a voice over a buffer, unless it is and was set to zero.
+// NAME: Wwise::Voice_ApplyLowPass
 
 struct Param {
     char pad[0x84];

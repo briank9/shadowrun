@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c5da0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a sound object to the playlist of a sequence container.
+// NAME: Wwise::PlaylistSequence_Add
 
 struct AkArray {
     unsigned int m_uReserved;

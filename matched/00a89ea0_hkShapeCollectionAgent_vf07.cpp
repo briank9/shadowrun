@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] After a change of the filter: creates agents for children that may collide now and removes those of children that may not.
+// NAME: hkShapeCollectionAgent_updateShapeCollectionFilter
 // hkpShapeCollectionAgent::updateShapeCollectionFilter (vf07), stock Havok shape; declarations from matched 00a8a070 (ctor) incl. its getNewCollisionAgent J_ pair.
 // The agent search must be an inline helper returning the index: a goto/break loop in the body puts the agent pointer in esi.
 template<class T> __forceinline T J_(T x){ return x ? x : x; }

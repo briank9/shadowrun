@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Animation] Finds for every track of an animation the bone with the same name; reports missing names and tracks without a bone.
+// NAME: hkaSkeletonUtils_BindByName
 struct hkErrStream {
     char pad[0xc];
     hkErrStream(char* buf, int size);

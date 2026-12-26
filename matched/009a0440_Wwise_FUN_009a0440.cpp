@@ -2,6 +2,8 @@
 // ADDRESS: 0x009a0440
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the prepared message to the monitor of the sound engine, when there is one, and wakes the thread that passes it on.
+// NAME: Wwise::MonitorData_dtor_009a0440
 
 extern "C" __declspec(dllimport) void __stdcall imp_fn(void*);
 

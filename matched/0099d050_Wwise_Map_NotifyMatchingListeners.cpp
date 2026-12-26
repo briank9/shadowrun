@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099d050
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Tells all listeners with the given number that a value has changed, unless the old and the new value are equal.
+// NAME: Wwise::SwitchMgr_NotifyListeners
 struct Listener {
     virtual void v0();
     virtual void Notify(int newVal, int zero);

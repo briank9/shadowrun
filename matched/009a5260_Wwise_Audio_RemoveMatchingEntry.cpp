@@ -1,6 +1,7 @@
 // STATUS: MATCH Wwise list-remove (AkAutoLock, IteratorEx BeginEx, RemoveItem, break out of sub-array loop)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes one curve from a connection between game values and a sound object, and the connection when it was the last; tells whether curves are left.
 struct CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);

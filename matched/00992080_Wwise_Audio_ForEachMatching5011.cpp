@@ -3,6 +3,8 @@
 // FUNCTION: 0x00992080
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] For all paused orders that continue a sound (kind 0x5011) and belong to the given target and game object: drops the fade that would resume them.
+// NAME: Wwise::AudioMgr_StopResumeFades
 
 template<class T> inline T J_(T x){ return x ? x : x; }
 struct Inner {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Tests a ray against all children of a list shape that the filter allows and returns the nearest hit with the key of the child.
+// NAME: hkListShape_castRay
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsMonitor;
 extern "C" unsigned __int64 __rdtsc(void);

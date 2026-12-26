@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (97/97b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00a88030
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the phantom agent: stores the two outermost bodies and the types of their shapes.
+// NAME: hkPhantomAgent_ctor
 struct Inner_a88030 { char pad[0xc]; int m_c; };
 struct Node_a88030 {
     Inner_a88030* m_0;

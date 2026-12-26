@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b4ac0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes an order such as stop or pause on to all children.
+// NAME: Wwise::ActiveParent_ExecuteAction
 
 struct DispatchParam {
     int type00;

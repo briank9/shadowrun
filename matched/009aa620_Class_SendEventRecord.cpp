@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aa620
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells this sound object and what plays below it that the pitch has changed by the given amount.
+// NAME: Wwise::Node_NotifyPitch
 
 namespace Wwise {
 

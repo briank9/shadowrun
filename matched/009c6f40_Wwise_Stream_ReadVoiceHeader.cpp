@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the settings of an action that changes a value from a sound bank: length of the fade with its random range and its shape, then the special ones and the exceptions.
+// NAME: Wwise::ActionSetValue_ReadParams
 // FUNCTION: 009c6f40
 struct Stream9c {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

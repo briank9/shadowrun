@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cf080
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Runs the sound effect of a mixer bus over its mixed samples, measures the time for that, and hands the result out.
+// NAME: Wwise::Bus_GetBuffer
 
 typedef unsigned int AkUInt32;
 typedef int AkInt32;

@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099d0e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry with the given key from an array, when there is one.
+// NAME: AkArray_Remove_0099d0e0
 
 struct Item {
     int key;

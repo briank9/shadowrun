@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the stored play position of the given playing number, or zero, under the lock.
+// NAME: Wwise::PositionRepository_Find
 
 struct CRITICAL_SECTION { int pad[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);

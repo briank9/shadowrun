@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 009be500
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a playing instance for a container that plays continuously: takes over the list of open containers and the running fades.
+// NAME: Wwise::ContinuousPBI_ctor
 // COMPILER: 1310
 extern unsigned long g_nextId;
 struct RefObj {

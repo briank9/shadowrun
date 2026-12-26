@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a82d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds the action with the given number to a sound event; returns 14 for the number -1 and 2 when the action is unknown or there is no memory.
+// NAME: Wwise::Event_AddAction
 
 struct RefObj {
     virtual void Vf0();

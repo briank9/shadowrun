@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a4f8c0
 // FLAGS: /O2 /Gy
+// DOES: [Core] Creates a buffered reader in front of another stream, with the given buffer size.
+// NAME: hkBufferedStreamReader_ctor
 // NOTE: the -1 fields are set twice; the first stores are removed by cl but load -1 before the zero.
 extern "C" {
     unsigned long g_tls_a4f8c0;

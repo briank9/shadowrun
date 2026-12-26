@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ccf90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls virtual function 4 of the first processing step of both sounds of a voice.
+// NAME: Wwise::Voice_ForwardSlot04
 
 struct Sub {
     virtual void Vf0() = 0;

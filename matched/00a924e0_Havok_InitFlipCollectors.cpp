@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for multi sphere in the collision dispatcher (multi sphere type 16 with every type, both orders).
+// NAME: hkMultiSphereAgent_register_00a924e0
 
 typedef void (*AgentFunc)();
 

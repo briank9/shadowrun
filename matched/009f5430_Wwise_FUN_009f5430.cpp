@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009f5430
 // STATUS: MATCH
+// DOES: [Audio] Returns the output volume of the equalizer effect, converted from decibels to a factor, read under the lock.
+// NAME: Wwise::EQParams_GetOutputGain
 
 #include <math.h>
 

@@ -5,6 +5,7 @@
 // NAME: hkPackedConvexVerticesShape::vf0C
 // SIZE: 955
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Unpacks the corner points with the given numbers from a convex shape with packed corners.
 // hkPackedConvexVerticesShape::convertVertexIdsToVertices (stock Havok).
 typedef float hkReal;
 typedef unsigned char hkUint8;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the distance of each sphere of a list to a plane and gives back the plane normal with it.
+// NAME: hkPlaneShape_collideSpheres
 struct hkVector4 {
     float x, y, z, w;
     __forceinline float& operator()(int i) { return (&x)[i]; }

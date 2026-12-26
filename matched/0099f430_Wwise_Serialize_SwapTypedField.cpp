@@ -4,6 +4,7 @@
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Serialize_SwapTypedField
 // STATUS: MATCH (cl 13.10 3-arg __stdcall jump table, first try)
+// DOES: [Audio] Converts the start and end value of a fade, given in one of several number formats, with the volume curve, so that the fade can run in another scale.
 
 struct CurveMgr {
     float Evaluate(float val); // 0x9a6810

@@ -2,6 +2,8 @@
 // Wwise::Map_ContainsLocked
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether a playing number is still in use, under the lock.
+// NAME: Wwise::PlayingMgr_IsActive
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Sets the memory object of the present thread and releases the old one.
+// NAME: hkThreadMemory::replaceInstance
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long idx, void* v);
 extern unsigned long g_tlsSlot;

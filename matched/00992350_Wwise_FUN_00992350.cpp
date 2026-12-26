@@ -1,6 +1,8 @@
 // STATUS: MATCH (signed switch cat + swapped f34/f38 and f3c store order)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Notices that the fade of a waiting sound order has ended, and then stops or pauses the order when that was the purpose of the fade.
+// NAME: Wwise::PlayAndContinue_TransitionUpdate
 // FUNCTION: 0x00992350
 
 struct Obj8 {

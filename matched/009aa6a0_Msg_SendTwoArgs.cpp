@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aa6a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells this sound object and what plays below it that the low-pass filter has changed by the given amount.
+// NAME: Wwise::Node_NotifyLowPass
 
 namespace Wwise {
 

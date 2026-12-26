@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives an array room for the given number of entries: gets new memory, copies the entries and frees the old memory.
+// NAME: hkArrayUtil::_reserve
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_threadMemoryTls;   // 0x195b754

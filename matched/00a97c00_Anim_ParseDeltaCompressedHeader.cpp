@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Updates an old Havok file: packs the separate lists of a delta compressed animation into one data block and works out the size of the last part.
+// NAME: hkVersion_PackDeltaCompressedAnimation
 // Havok versioning: delta-compressed animation arrays packed into one data buffer.
 struct hkClass;
 struct hkClassEnum {

@@ -2,6 +2,8 @@
 // Wwise::Obj_DeletingDestructorB
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a switch container and frees its memory if asked to.
+// NAME: Wwise::SwitchCntr_DeletingDestructor
 
 struct Base0A {
     int pad0[6];

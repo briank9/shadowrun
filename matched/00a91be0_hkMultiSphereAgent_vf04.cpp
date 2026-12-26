@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMultiSphereAgent::linearCast (vf04, 5 args): stock Havok 4.5 shape; hkMotionState copy + out-of-line hkSphereShape ctor; spheres indexed inline, newA ctor before the agents load.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sweeps each sphere of a multi sphere shape against another body with the agents of the spheres.
+// NAME: hkMultiSphereAgent_linearCast
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {

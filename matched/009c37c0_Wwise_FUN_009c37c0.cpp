@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the settings of an action that changes the pitch from a sound bank: kind of change, value and random range.
+// NAME: Wwise::ActionSetPitch_ReadParams
 // FILLER: The _ReadWriteBarrier() calls make no code; they keep the order of the member stores.
 // FUNCTION: 009c37c0
 // COMPILER: 1310

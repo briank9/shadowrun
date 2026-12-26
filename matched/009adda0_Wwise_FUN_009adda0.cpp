@@ -2,6 +2,8 @@
 // FUNCTION: 0x009adda0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] When wanted, passes a value to the playlist of a container, marks it as changed and updates the container.
+// NAME: Wwise::RanSeqCntr_PlaylistChanged
 
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

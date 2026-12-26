@@ -1,4 +1,6 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, -)
+// DOES: [Audio] Sets the parameters of the second reverb effect to their standard values, or reads them from a data block.
+// NAME: Wwise::LiteReverbParams_Init
 // COMPILER: 1310
 extern float g_009f7b90_a;
 extern float g_009f7b90_b;

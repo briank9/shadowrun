@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Reports the memory used by the shape tree agent with its stream of small agents to a statistics collector.
+// NAME: hkBvTreeStreamAgent_calcStatistics
 struct hkArray {
     void* data;
     int size;

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a self-filling file stream with its lock.
+// NAME: Wwise::AutoStream_ctor
 struct CRITICAL_SECTION {
     void* DebugInfo;
     long LockCount;

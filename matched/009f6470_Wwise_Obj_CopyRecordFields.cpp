@@ -2,6 +2,8 @@
 // FUNCTION: 0x009f6470
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Takes over all values of the equalizer from a data block, under the lock, and marks all three bands as changed.
+// NAME: Wwise::EQParams_SetBlock
 
 struct RecordObj {
     virtual void Vf00();

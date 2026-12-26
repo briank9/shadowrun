@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aa890
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters a sound object into the table of sound objects by its number, under the lock.
+// NAME: Wwise::Node_AddToIndex
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

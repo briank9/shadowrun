@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes sure that a linked list has a free node: gets memory for one when the reserve is empty and the limit is not reached yet; returns whether there is one.
+// NAME: AkList_EnsureFreeNode_00995330
 
 extern "C" void* __cdecl AK_MemoryMgr_Malloc(long poolId, unsigned int size);
 inline void* operator new(unsigned int, void* p) { return p; }

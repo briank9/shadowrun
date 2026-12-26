@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099de30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the stored time for the change from one state of a group to another, for both directions when wanted; returns 20 when the group is unknown.
+// NAME: Wwise::StateMgr_RemoveTransition
 
 struct AkStateTransition {
     unsigned int from;

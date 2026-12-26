@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Returns a copy of a text in which one letter is replaced by another, the first one only or all.
+// NAME: hkString_ReplaceChar
 struct StringHeader {
     int length, capacity, references;
     StringHeader* CopyToThreadBuffer();

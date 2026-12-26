@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a11f60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets up the peak limiter effect: works out look-ahead and release from the settings and gets the memory for the delayed samples and the volume curves.
+// NAME: Wwise::PeakLimiter_Init
 
 #include <math.h>
 

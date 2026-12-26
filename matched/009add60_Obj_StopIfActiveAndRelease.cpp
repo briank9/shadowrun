@@ -2,6 +2,8 @@
 // Wwise::Obj_StopIfActiveAndRelease
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties the playlist of a random or sequence container, when it has entries, and forgets the state of playback.
+// NAME: Wwise::RanSeqCntr_ClearPlaylist
 
 struct Sub {
     virtual void v0();

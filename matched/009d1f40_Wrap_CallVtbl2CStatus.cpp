@@ -2,6 +2,8 @@
 // Wwise::Wrap_CallVtbl2CStatus
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Locks a part of the DirectSound buffer for writing; returns 2 when that fails.
+// NAME: Wwise::SinkDirectSound_Lock
 
 struct Params {
     int f0, f4, f8, fc, f10, f14, f18;

@@ -2,6 +2,7 @@
 // NAME: Wwise::Event_SetAndRecord
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the time that each sound effect has needed since the last report to the monitor, when the monitor wants it.
 // NOTE: no-code knobs: volatile casts in Tick() and on c->id only keep the load/store order; `sz` gives the 4-byte frame hole.
 typedef void* HANDLE;
 typedef __int64 int64_t;

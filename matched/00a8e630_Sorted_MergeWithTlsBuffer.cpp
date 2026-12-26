@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // fn ptr register fixed by the PAIR J_(input.m_createPredictiveAgents) + J_(m_createFunc) in getNewCollisionAgent (neither alone works)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Compares the sorted keys that a shape tree has found with the present child agents: keeps those in both lists, creates the missing and cleans up the rest.
+// NAME: hkBvTreeAgent_mergeChildAgents
 // Merge sorted Havok shape keys into the child-agent array, staging the result in thread-local memory.
 template<class T> __forceinline T J_(T x){ return x ? x : x; }
 typedef unsigned int hkpShapeKey;

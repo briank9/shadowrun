@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts a sound: works out its priority, also from the distance to the nearest listener, checks the limits and creates the playing instance; reports "Priority was too low" or "Sound did not start" when that fails.
+// NAME: Wwise::Renderer_Play
 // NOTE: Sound_GetPriority (0099a660) is written out here as a static, because the original passes its first argument in eax.
 #if _MSC_VER < 1400
 typedef unsigned short wchar_t;

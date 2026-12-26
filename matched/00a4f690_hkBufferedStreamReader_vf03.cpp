@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Reads bytes through the buffer of a reader and fills it again as often as needed; returns the number of bytes.
+// NAME: hkBufferedStreamReader::read
 #include <string.h>
 
 struct hkBufferedStreamReader {

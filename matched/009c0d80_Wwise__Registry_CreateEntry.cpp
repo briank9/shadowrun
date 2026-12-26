@@ -2,6 +2,7 @@
 // NAME: Wwise::Registry_CreateEntry
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a layer with the given number and enters it into the table of layers.
 // FUNCTION: 009c0d80
 
 struct _RTL_CRITICAL_SECTION;

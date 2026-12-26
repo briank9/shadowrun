@@ -2,6 +2,8 @@
 // FUNCTION: 009a19e0 ?LookupIdAndCall@Table@@QAEHIH@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the share of the unchanged sound for a game object; returns 2 when it is not known.
+// NAME: Wwise::RegistryMgr_SetDryLevel
 struct Target {
     int SetField8c(int v);
 };

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c1cd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the order of an action (stop, pause or resume) to its sound object, with a fade whose time may vary at random; returns 15 when the object is unknown.
+// NAME: Wwise::ActionActive_ExecOnTarget
 
 struct HandleObj {
     virtual void Vf00();

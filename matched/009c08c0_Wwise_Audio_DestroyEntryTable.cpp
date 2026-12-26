@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c08c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a layer: signs it off from game values and frees the entries of its sound objects with their curves.
+// NAME: Wwise::Layer_dtor
 
 namespace AK {
 namespace MemoryMgr {

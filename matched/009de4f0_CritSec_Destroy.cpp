@@ -2,6 +2,8 @@
 // Wwise::CritSec_Destroy
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a self-filling file stream with its lock and frees the memory if asked to.
+// NAME: Wwise::AutoStreamDeferred_ScalarDtor
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 

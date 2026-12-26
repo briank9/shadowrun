@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] When nothing is left of a playing number (no order and no sound): reports the end of the event to the program, forgets its position and removes the number.
+// NAME: Wwise::PlayingMgr_CheckRemove
 // FUNCTION: 00995b30
 struct VecMgr { void EraseStride40(int id); };
 extern VecMgr* g_vecMgr;

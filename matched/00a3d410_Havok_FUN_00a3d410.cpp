@@ -1,4 +1,6 @@
 // STATUS: MATCH (compute sz before loading s->cur (lea base/index order))
+// DOES: [Memory] Takes room for the given number of 4-byte entries from the quick stack memory of the thread and keeps the address.
+// NAME: hkStackArray_Init4_00a3d410
 extern unsigned g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 

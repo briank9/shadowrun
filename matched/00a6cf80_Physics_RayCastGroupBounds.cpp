@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sends a group of rays through the world; the start box around them is prepared once, so each single ray is faster. Each ray has its own collector.
+// NAME: hkWorldRayCaster_castRayGroup
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

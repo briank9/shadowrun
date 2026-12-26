@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] When a game object is signed off: tells all sound objects that keep data for it, and removes its game values and switches.
+// NAME: Wwise::GameObj_ReleaseNodeData
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

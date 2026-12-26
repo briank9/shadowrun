@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Asks the parent object, or without one the mixer bus, for a value (virtual function 27); returns zero when neither exists.
+// NAME: Wwise::Node_CallParentOrBus27
 // FUNCTION: 0x009aa530
 
 struct WwiseVObj_009aa530 {

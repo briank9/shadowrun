@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00a0df20
 // STATUS: MATCH
+// DOES: [Audio] Returns the volume of the tone generator, converted from decibels to a factor, read under the lock.
+// NAME: Wwise::ToneParams_GetGain
 
 #include <math.h>
 

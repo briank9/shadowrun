@@ -2,6 +2,8 @@
 // FUNCTION: 0x009995f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user less for a loaded sound bank and frees it when none is left.
+// NAME: Wwise::BankSlot_Release
 // SYMBOL: ?Release@AkObject@@QAE_NH@Z
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* lpAddend);

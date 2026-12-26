@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a sound with one channel to the pair of channels at offset 0x800 of the mix, with volumes that change evenly over 512 samples.
+// NAME: Wwise::Mixer_MonoToLastPair
 
 struct MixInput {
     float* pSamples;

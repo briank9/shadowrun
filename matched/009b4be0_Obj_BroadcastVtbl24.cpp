@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b4be0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls a virtual function (byte offset 0x24) of all children with the given values and stops at the first error.
+// NAME: Wwise::ActiveParent_ForwardSlot09
 
 namespace Wwise {
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Writes a text with inserted values into a text object, whose memory grows until the text fits.
+// NAME: hkString::printf
 // Havok hkString::printf(const char* fmt, ...)
 #include <stdarg.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

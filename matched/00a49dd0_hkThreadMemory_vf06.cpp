@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (51/51 bytes) agent=g7
 // FUNCTION: 0x00a49dd0
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Frees the present block of quick stack memory and goes back to the one before.
+// NAME: hkThreadMemory::onStackUnderflow
 struct StackNode_a49dd0 {
     int a, b;
     StackNode_a49dd0* prev;

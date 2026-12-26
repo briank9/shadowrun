@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Counts how many values of an animation are unused, constant or moving, and the share of the moving ones.
+// NAME: hkaTrackAnalysis_Count
 struct Entry { unsigned char flags; unsigned char b; };
 struct Stats {
   unsigned a0, a1, a2;   // 0x00

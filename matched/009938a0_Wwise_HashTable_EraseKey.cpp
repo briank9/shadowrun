@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (cl 13.10 /O2 /Gy) single while(n) loop with prev outside if
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry with the given key from a hash table with 31 chains and frees it.
+// NAME: AkHashList_Remove_009938a0
 // FUNCTION: 009938a0
 namespace AK { namespace MemoryMgr {
     int Free(long pool, void* p);

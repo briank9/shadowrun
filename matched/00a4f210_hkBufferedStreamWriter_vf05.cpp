@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Returns whether the stream behind a buffered writer is in order.
+// NAME: hkBufferedStreamWriter::isOk
 struct hkBool {
     char m_bool;
     hkBool() {}

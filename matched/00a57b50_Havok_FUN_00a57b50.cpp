@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Containers] Copies an array of 4-byte entries and gets new memory first when there is not enough room.
+// NAME: hkArray_Assign4_00a57b50
 // FILLER: the x ? x : x join on m_capacityAndFlags is a no-code knob for the order of the two last reloads
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 

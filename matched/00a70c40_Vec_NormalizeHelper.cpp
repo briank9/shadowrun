@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the angle between two triangles that share an edge.
+// NAME: hkWelding_calcEdgeAngle
 #include <math.h>
 inline float sqrtInverse_(float r) { return 1.0f / (float)sqrt(r); }
 

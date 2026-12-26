@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009bb810
 // STATUS: MATCH
+// DOES: [Audio] Tells the sound object once that this playing instance no longer counts.
+// NAME: Wwise::PBI_DecrementPlayCount
 
 struct Target {
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();

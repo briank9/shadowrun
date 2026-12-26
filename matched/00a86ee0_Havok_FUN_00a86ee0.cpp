@@ -1,4 +1,6 @@
 // STATUS: MATCH (compute sz before loading s->cur (lea base/index order))
+// DOES: [Memory] Sets up a temporary buffer with quick stack memory of the thread.
+// NAME: hkLocalBuffer_ctor_00a86ee0
 extern unsigned g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 

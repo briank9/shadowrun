@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-// NAME: Wwise_FUN_009e3390
+// DOES: [Audio] Runs a simple low-pass filter over a sound buffer: every output is a mix of the input and the last output.
+// NAME: Wwise::OnePoleLowPass_Process
 struct Filter1Pole {
     unsigned int pad00;
     float m_y;   // +0x04, last output

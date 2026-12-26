@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a44c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the curves of a connection between game values and a sound object.
+// NAME: Wwise::RTPCSubscription_Term
 
 namespace AK {
 namespace MemoryMgr {

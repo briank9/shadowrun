@@ -3,6 +3,8 @@
 // FUNCTION: 009d4ec0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE /Op
+// DOES: [Audio] Runs the low-pass filter with constant strength over two channels; when it is switched off, only its memories are kept up to date.
+// NAME: Wwise::LowPass_Stereo
 
 struct AkAudioBuffer {
     float* pData;

@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099c230
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a playing instance out of the lists and frees it.
+// NAME: Wwise::Renderer_DestroyInstance
 
 namespace AK {
 namespace MemoryMgr {

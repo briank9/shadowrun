@@ -2,6 +2,7 @@
 // FUNCTION: 0x00998210
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Loads a sound object from a sound bank: uses the existing one with the same number, or creates it and reads its settings.
 // NAME: Wwise::Resource_LoadByIdCheck
 
 struct CRITICAL_SECTION {

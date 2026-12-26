@@ -2,6 +2,8 @@
 // FUNCTION: 0x009acb30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes three values on to all children that are playing.
+// NAME: Wwise::ParentNode_ForwardSlot12
 
 struct Child {
     char pad[0x14];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Returns the material number of a triangle or child shape: the stored one or two byte value times the scale plus the base of the part.
+// NAME: hkExtendedMeshShape_getMaterialIndex
 // FILLER: no-code knobs: J_(x) is x ? x : x, it stops the value being folded into its use; U(x) is a compiled-away use of x that raises its register priority
 #include <intrin.h>
 #define U(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a53e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all connections with game values that belong to the given sound object.
+// NAME: Wwise::RTPCMgr_UnsubscribeAll
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Plays a switch container with a fresh, empty state for a continuous playback.
+// NAME: Wwise::SwitchCntr_Play
 struct RefObj { void Release(); };
 struct Msg {
     int a0;

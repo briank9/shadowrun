@@ -2,6 +2,8 @@
 // twin of 009e42b0 (8 buckets at +0x1b8, size << 3)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Loads the next part (up to 1 KB) of each of 8 delay lines of the reverb into the processor cache, also where the buffer wraps round.
+// NAME: Wwise::ReverbCombs_Prefetch8
 // FUNCTION: 009e4350
 #include <xmmintrin.h>
 

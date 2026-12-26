@@ -2,6 +2,8 @@
 // FUNCTION: 0x009dd780
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a list of the streams of a device for the monitor and returns their number; streams that are ending are marked as seen.
+// NAME: Wwise::Device_CollectStreams
 
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

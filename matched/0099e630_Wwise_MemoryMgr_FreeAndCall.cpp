@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099e630
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Empties a group of sound states: frees its lists of states, members and change times.
+// NAME: Wwise::StateGroup_Term
 extern long g_poolId;
 namespace AK { namespace MemoryMgr {
     int Free(long pool, void* p);

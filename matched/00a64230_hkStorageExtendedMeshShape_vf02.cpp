@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Returns the key of the first usable triangle or child shape of an extended mesh.
+// NAME: hkExtendedMeshShape_getFirstKey
 #include <iso646.h>
 struct hkBool { char m; hkBool() {} hkBool(bool b) : m(b) {} operator bool() const { return m != 0; } };
 struct hkVector4 { float x, y, z, w; };

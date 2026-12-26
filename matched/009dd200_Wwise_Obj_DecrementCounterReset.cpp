@@ -1,6 +1,8 @@
 // STATUS: MATCH - old hacks removed, natural source form
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves the place of the user of a stream forward by a buffer, or to the start of the loop when that is reached.
+// NAME: Wwise::AutoStream_AdvancePosition
 struct Obj {
     char pad_0[0x60];
     unsigned __int64 pos;

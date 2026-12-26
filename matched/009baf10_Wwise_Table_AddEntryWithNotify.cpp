@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009baf10
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Lets a sound object use the general settings of a sound state, and updates its values.
+// NAME: Wwise::Node_AddState
 struct Info {
     int a;
     int b;

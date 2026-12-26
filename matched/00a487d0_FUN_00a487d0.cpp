@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Puts a transform in front of every bone position of a pose.
+// NAME: hkaSkeletonUtils_TransformPose
 typedef float hkReal;
 typedef hkReal hkSimdReal;
 typedef hkReal hkSimdRealParameter;

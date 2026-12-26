@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0%, 431/431 bytes)
 // FUNCTION: 0x00a6adb0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around a convex list, from the stored box if there is one, otherwise from all children.
+// NAME: hkConvexListShape_getAabb
 
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;

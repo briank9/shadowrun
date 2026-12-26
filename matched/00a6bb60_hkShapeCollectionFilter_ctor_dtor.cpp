@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [Physics] Sets the tables of virtual functions of a filter list that was just loaded from a file, and its type number.
+// NAME: hkCollisionFilterList_finishLoaded
 struct Base {
   virtual void v0();
   unsigned short m_mem;

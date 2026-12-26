@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009bf4f0
 // STATUS: MATCH
+// DOES: [Audio] Passes the present place on a movement path on to all playing instances that follow it.
+// NAME: Wwise::Path_UpdateUsers
 struct Triple { int a, b, c; };
 struct Target {
     void SetTriple(Triple t);

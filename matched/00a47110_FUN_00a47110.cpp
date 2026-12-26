@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Fills four lists with the same x, y, z and w for a number of entries and passes them on (use not clear).
+// NAME: hkFillFourLists_00a47110
 struct hkArrayUtil {
     static void _reserve(void* array, int count, int elementSize);   // 0xa4dbe0
 };

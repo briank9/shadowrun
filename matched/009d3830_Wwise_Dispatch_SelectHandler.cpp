@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Chooses the function that converts samples with 8 or 16 bits, one or two channels, to decimal numbers; can also join two channels to one.
+// NAME: Wwise::ConvertNode_SelectFunction
 // FILLER: The comparison with _ReadWriteBarrier() in both branches makes no code; it only selects the registers of the channel update.
 // FUNCTION: 009d3830
 // COMPILER: 1310

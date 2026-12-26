@@ -2,6 +2,8 @@
 // Wwise::Class_GetPlaybackRemainingSeconds
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns how much time is left until a file stream needs its data, at least zero.
+// NAME: Wwise::StdStream_GetDeadline
 
 extern float g_rate;
 

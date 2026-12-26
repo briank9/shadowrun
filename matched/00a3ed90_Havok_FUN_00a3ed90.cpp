@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Animation] Copies an entry of the simple bone list of a skeleton mapper: two bone numbers and a transform (12 numbers).
+// NAME: hkQsTransformPair_Assign_00a3ed90
 struct S {
     short a;
     short b;

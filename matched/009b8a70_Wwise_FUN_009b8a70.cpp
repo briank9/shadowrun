@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the data that a sound object keeps for a game object, or the general one, and creates it when it is missing.
+// NAME: Wwise::Node_GetObjectData
 // FUNCTION: 009b8a70
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

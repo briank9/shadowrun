@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Cleans up all child agents of a shape tree agent and deletes the agent.
+// NAME: hkBvTreeAgent_cleanup
 struct SubObj {
     virtual void v0();
     virtual void v1();

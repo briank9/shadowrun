@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest point between a sphere and a triangle; returns 0 if they are too far apart, else a number for the side of the triangle.
+// NAME: hkSphereTriangleAgent_calcClosestPoint_00a7e9d0
 struct Quad { float x, y, z, w; };
 
 struct __declspec(align(16)) Vec4 {

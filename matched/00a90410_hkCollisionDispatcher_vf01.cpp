@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a90410
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Reports the memory used by the check tables of the dispatcher to a statistics collector.
+// NAME: hkCollisionDispatcher_calcStatistics
 
 struct Serializer {
     virtual void vf00();

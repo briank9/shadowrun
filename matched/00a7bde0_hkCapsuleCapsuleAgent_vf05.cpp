@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Note: identical if/else arms merge to no code; the reads in their conditions only add stack-slot use counts.
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Collides two capsules for a time step: updates the up to three contact points and removes those that are too far away.
+// NAME: hkCapsuleCapsuleAgent_processCollision
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

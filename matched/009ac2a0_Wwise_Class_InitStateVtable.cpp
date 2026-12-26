@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up a random or sequence container: enters it into the table of sound objects and creates the playlist that fits its kind.
+// NAME: Wwise::RanSeqCntr_Init
 #include <new.h>
 
 extern int g_poolId1;

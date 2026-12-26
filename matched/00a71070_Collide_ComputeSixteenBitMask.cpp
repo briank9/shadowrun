@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out the welding information of a triangle: the angles at its three edges, five bits each; 0 for a triangle without area.
+// NAME: hkWelding_calcTriangleInfo
 // Collide_ComputeSixteenBitMask (Havok welding-info style): get the child triangle through the container into an
 // aligned shape buffer, reject degenerate triangles, then accumulate three edge bit fields into an int.
 struct hkBool {

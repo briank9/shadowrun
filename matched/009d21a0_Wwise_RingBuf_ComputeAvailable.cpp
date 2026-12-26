@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d21a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out how much room there is in the ring buffer of DirectSound between the place of writing and the place of playing; notes when the output has run dry.
+// NAME: Wwise::SinkDirectSound_GetFreeFrames
 
 struct IDSoundBuf {
     virtual int __stdcall Vf00();

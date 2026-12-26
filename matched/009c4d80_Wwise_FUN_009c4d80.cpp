@@ -2,6 +2,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Passes a new value of a sound effect on to all playing instances of a sound.
+// NAME: Wwise::SoundBase_SetFxParamOnInstances
 
 struct Node {
     void Method(int a1, int a2, int a3, int a4);

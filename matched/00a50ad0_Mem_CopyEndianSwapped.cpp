@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Core] Writes a list of values to a stream; turns the order of the bytes round when wanted.
+// NAME: hkOArchive::writeArrayGeneric
 struct hkStreamWriter {
     virtual void Slot0();
     virtual void Slot1();

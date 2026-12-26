@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Writes a list of named values with their names to a stream, so that a check number can be made from it.
+// NAME: hkClassEnum::writeBinary
 // Havok_WriteObjectArray: local hkOArchive(stream, hkBool(false)); write the name, then each {value,name} entry
 // (name as raw bytes, value as 32-bit), then the count. Local with dtor and no EH frame -> no /EHsc.
 struct hkBool {

@@ -2,6 +2,8 @@
 // Wwise::AK_CreateSoundObject
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action of a sound event of one certain kind and enters it into the table of actions; used when a sound bank is unloaded.
+// NAME: Wwise::Action_CreateA_009aaa60
 
 extern int g_poolId;
 void* __cdecl AkMalloc(unsigned int size, int poolId);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the effect bus for a sound environment with 1, 2 or 6 channels, as the sound output has them.
+// NAME: Wwise::LEngine_CreateEnvironmentBus
 // FUNCTION: 009c9f10
 // COMPILER: 1310
 

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a01b0
 // STATUS: MATCH
+// DOES: [Audio] Closes the manager of the fades: empties its two lists and destroys the memory pool.
+// NAME: Wwise::TransitionMgr_Term
 
 int __cdecl DestroyPool(int poolId);
 

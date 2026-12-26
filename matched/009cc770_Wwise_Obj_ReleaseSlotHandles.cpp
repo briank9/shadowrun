@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends and destroys all processing steps of a voice (source, conversion, pitch, effect), for both sounds that it can hold.
+// NAME: Wwise::Voice_DeleteNodes
 
 extern int g_pool; // 0x1106f94
 extern "C" void __cdecl AK_Free(int pool, void* ptr); // 0x9d9150

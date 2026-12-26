@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the point of a cylinder that belongs to one packed point number: which end, which quarter of the circle and the angle.
+// NAME: hkCylinderShape_decodeVertexId
 #include <math.h>
 
 typedef float hkReal;

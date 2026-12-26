@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a92490
 // STATUS: MATCH (Havok pool factory swapping first two ctor args, /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates a collision agent for a pair of bodies: multi sphere, with the two bodies swapped.
+// NAME: hkMultiSphereAgent_createSwapped
 
 #include <new>
 

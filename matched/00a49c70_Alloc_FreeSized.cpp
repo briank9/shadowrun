@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets memory for the physics engine: small sizes from the reserve of the thread, sizes above 8192 bytes from the common memory.
+// NAME: hkThreadMemory::allocateChunk
 struct Node { Node* next; };
 struct Bucket { Node* head; int count; };
 struct Backing {

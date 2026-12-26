@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Pauses this sound object at once for the given game object, or for all: sends itself the order of kind 1.
+// NAME: Wwise::Node_Pause
 
 struct Msg
 {

@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a0efc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Moves the volume curve of the tone generator on by one sample and goes to the next part of the curve when the present one is over.
+// NAME: Wwise::ToneEnvelope_Step
 
 struct Obj {
     int pad[21];

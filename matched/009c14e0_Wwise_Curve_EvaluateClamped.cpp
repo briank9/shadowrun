@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c14e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the value of a function from its table, between two entries when needed; outside of the range the first or last one.
+// NAME: Wwise::CurveTable_Get
 
 struct Curve {
     int pad0;

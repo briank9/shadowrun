@@ -2,6 +2,8 @@
 // ADDRESS: 0x009bf320
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves a movement path to its next part; returns whether it starts from the beginning again.
+// NAME: Wwise::Path_NextPass
 struct S_009bf320 {
     int pad0[2];
     unsigned char* f8;

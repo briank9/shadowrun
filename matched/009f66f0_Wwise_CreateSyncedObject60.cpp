@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a copy of the parameters of the equalizer in new memory; returns zero when there is none.
+// NAME: Wwise::EQParams_Clone
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCriticalSection);
 inline void* operator new(unsigned int, void* p) { return p; }

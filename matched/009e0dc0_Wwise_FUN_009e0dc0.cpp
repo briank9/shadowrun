@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009e0dc0
 // STATUS: MATCH
+// DOES: [Audio] Creates the parameters of the delay effect in new memory.
+// NAME: Wwise::DelayParams_Create
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 inline void* operator new(unsigned int, void* p) { return p; }

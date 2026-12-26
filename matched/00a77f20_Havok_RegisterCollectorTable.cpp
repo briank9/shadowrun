@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for multi sphere against triangle in the collision dispatcher (shape types 5 and 16, both orders).
+// NAME: hkMultiSphereTriangleAgent_register_00a77f20
 typedef void (*Func)();
 
 struct AgentFuncs {

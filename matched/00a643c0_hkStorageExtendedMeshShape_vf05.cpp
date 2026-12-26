@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the triangle with the given key in the buffer of the caller, or returns the child shape, moved and turned if needed.
+// NAME: hkExtendedMeshShape_getChildShape
 // hkExtendedMeshShape::getChildShape (4.5 layout): triangle subparts build an hkTriangleShape in the buffer,
 // shape subparts wrap the child in a translate/transform shape when an offset is set.
 typedef unsigned short hkUint16;

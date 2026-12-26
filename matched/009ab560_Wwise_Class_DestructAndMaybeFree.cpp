@@ -3,6 +3,8 @@
 // SYMBOL: ??_GDerived@@UAEPAXI@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a sound object and frees the memory if asked to.
+// NAME: Wwise::Sound_DeletingDestructor
 
 struct Member {
     int pad[13];

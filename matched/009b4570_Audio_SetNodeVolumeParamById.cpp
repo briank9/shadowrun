@@ -2,6 +2,8 @@
 // Wwise::Audio_SetNodeVolumeParamById
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Brings a mixer bus back to the volume it had before another bus lowered it, with a fade.
+// NAME: Wwise::Bus_StopDucking
 
 struct Node {
     Node* next;

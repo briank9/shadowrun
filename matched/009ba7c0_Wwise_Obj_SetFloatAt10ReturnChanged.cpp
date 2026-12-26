@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ba7c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores another value that comes from a sound state and returns whether it has changed.
+// NAME: Wwise::Node_SetStateValueB
 
 struct Extra {
     int pad[4];

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees all parts of the command buffer of the sound thread and the list of them.
+// NAME: Wwise::CommandBuffer_FreeBlocks
 
 extern "C" int __cdecl AK_MemoryMgr_Free(int poolId, void* ptr);
 extern int g_poolId;

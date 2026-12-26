@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099dd10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters a sound object into the list of those that follow a state group; returns 20 when the group is unknown.
+// NAME: Wwise::StateMgr_AddMember
 
 struct Sub {
     void Action(int param);

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009e0d70
 // STATUS: MATCH
+// DOES: [Audio] Destroys the parameters of the delay effect and gives their memory back.
+// NAME: Wwise::DelayParams_Term
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 

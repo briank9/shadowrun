@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a69530
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Brings a ray into the space of the child shape, tests it there and turns the hit normal back.
+// NAME: hkConvexTransformShape_castRay
 
 #include <intrin.h>
 

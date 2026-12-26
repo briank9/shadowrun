@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /fp:fast
+// DOES: [Animation] Unpacks one block of the moving bone values of a wavelet-compressed animation into plain numbers.
+// NAME: Havok::Wavelet_ReadDynamicBlock
 // Havok wavelet animation: read, dequantize and inverse-transform one block of dynamic data.
 // BlockInfo comes by value on the stack; the static helper takes "out" in eax.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

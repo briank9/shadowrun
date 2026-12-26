@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ccd10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends and destroys the processing steps for one of the two sounds of a voice.
+// NAME: Wwise::Voice_DeleteSource
 
 namespace AK {
 namespace MemoryMgr {

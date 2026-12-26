@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a11020
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets up the silence source: chooses the length at random within the allowed range, at least a thousandth of a second.
+// NAME: Wwise::Silence_Init
 
 extern "C" {
 __declspec(dllimport) int __cdecl rand(void);

@@ -2,6 +2,8 @@
 // ADDRESS: 0x009936d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches one chain of a hash table for a key and returns the place of its value, or zero.
+// NAME: AkHashList_Exists_009936d0
 
 struct Node {
     Node* next;

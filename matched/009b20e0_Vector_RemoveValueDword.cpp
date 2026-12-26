@@ -2,6 +2,8 @@
 // Wwise::Vector_RemoveValueDword
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes a value from an array by putting the last entry in its place; returns 1, or 2 when it is missing.
+// NAME: AkArray_RemoveSwap_009b20e0
 
 struct Arr {
     unsigned int cap;

@@ -2,6 +2,8 @@
 // Wwise::Pool_ReleaseBuffer
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties a linked list and frees all its memory.
+// NAME: AkList_Term_009ca0d0
 
 extern "C" int Free(int poolId, void* p);
 

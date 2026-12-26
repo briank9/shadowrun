@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b44c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether a sound object may become a child of this mixer bus: 21 has a parent already, 5 is a child already, 23 is the bus itself.
+// NAME: Wwise::Bus_CanAddChild
 
 struct Child {
     int pad0[3];

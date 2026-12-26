@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Closes the audio manager: frees its lists and command buffer.
+// NAME: Wwise::AudioMgr_TermLists
 struct Sub1C {
     int pad[7];
     void Term();

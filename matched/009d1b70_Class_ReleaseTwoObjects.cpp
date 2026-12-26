@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d1b70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops and releases the sound buffer and the DirectSound object.
+// NAME: Wwise::SinkDirectSound_Term
 
 namespace Wwise {
 

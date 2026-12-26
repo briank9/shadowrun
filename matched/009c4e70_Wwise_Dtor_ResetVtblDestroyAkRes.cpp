@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009c4e70
 // STATUS: MATCH
+// DOES: [Audio] Destroys the common part of a sound object that can have playing instances.
+// NAME: Wwise::SoundBase_dtor
 
 struct Base1 {
     virtual void V1();

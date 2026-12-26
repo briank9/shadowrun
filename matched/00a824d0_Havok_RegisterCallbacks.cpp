@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for box against box in the collision dispatcher (shape types 6 and 6).
+// NAME: hkBoxBoxAgent_register_00a824d0
 // Havok_RegisterCollisionCallbacks: register an agent's four functions (not flipped, not predictive) for shape type
 // pair (6, 6) with the dispatcher.
 struct hkCollisionDispatcher;

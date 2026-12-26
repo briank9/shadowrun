@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tests without an agent if a sphere touches a box, and reports it to a collector.
+// NAME: hkSphereBoxAgent_staticGetPenetrations
 #include <math.h>
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

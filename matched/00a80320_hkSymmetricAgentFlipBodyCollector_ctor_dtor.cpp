@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tests without an agent if two bodies touch (sphere against capsule), with the bodies in the other order; the found pairs are turned round again.
+// NAME: hkSphereCapsuleAgent_getPenetrationsSwapped_00a80320
 // hkSymmetricAgentFlipBodyCollector::ctor_dtor: hkSymmetricAgent<hkBvTreeStreamAgent>::staticGetPenetrations:
 // wrap the collector in a local hkFlipCdBodyPairCollector and call the agent with the bodies swapped.
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };

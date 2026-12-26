@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b9b40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Switches the sound effect of a sound object off or on, reports it to the monitor and tells the playing sounds.
+// NAME: Wwise::Node_BypassFX
 
 void Thread_PostMessage(unsigned int id, int msg, unsigned int param);
 

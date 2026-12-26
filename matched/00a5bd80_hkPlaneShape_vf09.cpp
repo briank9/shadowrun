@@ -2,6 +2,8 @@
 // stock Havok form: castRayWithCollector, forceinline hkVector4 helpers, vptr padded to 16 (no pad before m_plane), float-wise operator=, delta not named (fp:precise would round it)
 // FUNCTION: 0x00a5bd80
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Tests a ray against a limited plane and reports the hit to a collector, if the hit point is inside the box of the plane.
+// NAME: hkPlaneShape_castRayWithCollector
 
 #include <math.h>
 

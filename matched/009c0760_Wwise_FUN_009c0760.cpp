@@ -2,6 +2,8 @@
 // Wwise_FUN_009c0760
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets go of the sound object behind an entry of a layer, but keeps the entry.
+// NAME: Wwise::Layer_DetachChild
 
 struct Sub {
     void Detach(void* owner);

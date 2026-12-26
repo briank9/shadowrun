@@ -2,6 +2,8 @@
 // Wwise_FUN_009c58a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the first entry with the given value from an array; returns 1, or 2 when it is missing.
+// NAME: Wwise::PlaylistSequence_Remove_009c58a0
 
 struct Arr {
     unsigned int cap;

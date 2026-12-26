@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a9e70
 // STATUS: MATCH
+// DOES: [Audio] Creates an empty sound source with 48000 samples per second as the standard.
+// NAME: Wwise::Source_ctor
 struct Base {
     virtual ~Base() {}
 };

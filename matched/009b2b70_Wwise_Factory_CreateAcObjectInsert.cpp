@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b2b70
 // COMPILER: 1310
 // FLAGS: /O2 /Ob2 /Gy /G6
+// DOES: [Audio] Creates a group of sound objects with the given number and enters it into the table of sound objects.
+// NAME: Wwise::ActorMixer_Create
 
 extern long g_poolId;
 void* AkNewAlloc(unsigned int sz, long poolId);

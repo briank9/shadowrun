@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Returns a copy of a text in capital letters.
+// NAME: hkString::asUpperCase
 struct StringHeader {
     int length, capacity, references;
     char text[1];

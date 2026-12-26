@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a43d20
 // STATUS: MATCH (100.0%)
+// DOES: [Animation] Hands out the bone positions relative to the model for writing and marks the ones relative to the parent bone as out of date.
+// NAME: hkaPose::accessPoseModelSpace
 struct Skeleton {
     char pad[0x10];
     int m_numBones;

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a57410
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Tests whether a ray hits a moved shape and reports all hits to a collector: moves the ray into the space of the shape inside.
+// NAME: hkTransformShape::castRayWithCollector
 
 #include <intrin.h>
 

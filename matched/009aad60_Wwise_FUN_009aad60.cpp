@@ -2,6 +2,8 @@
 // Wwise_FUN_009aad60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes how a value of a sound state is applied (probably replaced, added or ignored) and tells the sound objects that use the state.
+// NAME: Wwise::State_SetMeaningC
 
 struct Mgr {
     void Notify(int id);

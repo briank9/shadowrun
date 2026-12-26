@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c9df0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys all voices of a mixer bus that have ended and drops their waiting orders.
+// NAME: Wwise::Bus_RemoveFinishedVoices
 
 namespace AK {
 namespace MemoryMgr {

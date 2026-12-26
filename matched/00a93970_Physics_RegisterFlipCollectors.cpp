@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for shape with a bounding shape in the collision dispatcher (bounding shape type 25 with every type, both orders).
+// NAME: hkBvAgent_register_00a93970
 
 typedef void (*AgentFunc)();
 

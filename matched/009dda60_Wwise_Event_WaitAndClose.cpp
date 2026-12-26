@@ -4,6 +4,7 @@
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Event_WaitAndClose
 // STATUS: MATCH (cl 13.10 >= ternary return fixes 64-bit jl/jg/jb order)
+// DOES: [Audio] Hands out the next filled buffer of a self-filling stream and can wait until one is ready; returns 46 when there is none yet and 17 for the last one.
 
 typedef void* HANDLE;
 

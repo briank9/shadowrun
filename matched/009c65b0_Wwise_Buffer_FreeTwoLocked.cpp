@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c65b0
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Under the lock, frees the points and the lists of the movement paths of a sound object.
+// NAME: Wwise::Positioning_ClearPath
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);

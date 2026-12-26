@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] For a waiting action: leaves all open containers that lie inside the stopped sound object and looks for a next sound outside of it; returns whether there is something left to play.
+// NAME: Wwise::PlayAndContinue_SkipContainer
 // FUNCTION: 009a8dd0
 
 #define V10(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3(); virtual void v##n##_4(); virtual void v##n##_5(); virtual void v##n##_6(); virtual void v##n##_7(); virtual void v##n##_8(); virtual void v##n##_9();

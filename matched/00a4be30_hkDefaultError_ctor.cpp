@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the standard error reporter with the function that prints its texts.
 // hkDefaultError::ctor_dtor (00a4be30)
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 struct Member {

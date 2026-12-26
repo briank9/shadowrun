@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Copies the position from the basic pose for all bones whose position is locked.
+// NAME: hkaSkeletonUtils_CopyLockedTranslations
 struct Quat {
   float x, y, z, w;
   Quat& operator=(const Quat& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

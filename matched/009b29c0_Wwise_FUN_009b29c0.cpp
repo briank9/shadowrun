@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b29c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound object with an empty list of children.
+// NAME: Wwise::ParentNode_ctor
 
 struct Base1 {
     virtual void v0();

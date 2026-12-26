@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Switches a container between random and sequence playback: creates the playlist that fits and forgets the state of playback.
+// NAME: Wwise::RanSeqCntr_SetMode
 
 // FLAGS: /O2 /Gy
 // COMPILER: 1310

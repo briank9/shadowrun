@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
+// DOES: [Physics] Gives the spheres of the child shape, moved with the shape.
+// NAME: hkConvexTranslateShape_getCollisionSpheres
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {

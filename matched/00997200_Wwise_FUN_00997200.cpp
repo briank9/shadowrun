@@ -2,6 +2,8 @@
 // ADDRESS: 0x00997200
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches an array for an entry with the given key and returns an iterator to it, or to the end.
+// NAME: AkArray_FindEx_00997200
 
 struct Item { int key; int val; };
 struct Iter { Item* p; Iter(Item* x) : p(x) {} };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /fp:fast
+// DOES: [Animation] Unpacks one block of compressed bone values of an animation into plain numbers.
+// NAME: Havok::Wavelet_ReadStaticBlock
 // Havok wavelet animation: dequantize and transform one block of static data (twin of 00a3c3b0).
 // BlockInfo comes by value on the stack; the static helper takes "out" in eax.
 typedef unsigned char hkUint8;

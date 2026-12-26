@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Runs the low-pass filter of a voice over a buffer with the given strength; returns 2 for a buffer without data.
+// NAME: Wwise::LowPass_Process
 // FUNCTION: 009d2e00
 struct Param {
     int f0;

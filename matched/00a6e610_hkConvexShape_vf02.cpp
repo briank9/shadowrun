@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds how far a convex shape reaches in a direction: its farthest corner plus the radius of the skin.
+// NAME: hkConvexShape_getMaximumProjection
 
 struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;

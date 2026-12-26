@@ -4,6 +4,7 @@
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Wav_ParseSeekAndSubmit
 // STATUS: MATCH (bitfield SinkPair + hoisted ba/spb locals)
+// DOES: [Audio] Reads the header of a streamed compressed sound (ADPCM), prepares the decoder and works out where the sound and its loop begin and end.
 
 struct WavFmt {
     unsigned short pad00;        // 0x00 (+0x24)

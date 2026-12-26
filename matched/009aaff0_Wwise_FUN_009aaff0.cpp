@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aaff0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters a sound state into the table of states by its number, under the lock.
+// NAME: Wwise::State_AddToIndex_009aaff0
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user more for a layer, under the lock of the table of layers.
+// NAME: Wwise::Layer_AddRef
 // FUNCTION: 0x009c0090
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

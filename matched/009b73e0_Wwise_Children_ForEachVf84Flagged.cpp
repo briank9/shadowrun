@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b73e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Brings the pitch of a sound object back to normal, in general and for every game object with its own change, with a fade when wanted.
+// NAME: Wwise::Node_ResetPitchAll
 
 struct Child {
     char pad0[0xc];

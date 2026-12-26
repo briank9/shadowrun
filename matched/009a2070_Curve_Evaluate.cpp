@@ -2,6 +2,8 @@
 // FUNCTION: 009a2070
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the whole-number value of a curve at a given place: finds the piece between two points and follows its shape (straight, constant or curved).
+// NAME: Wwise::ConversionTable_ConvertToInt
 
 struct AkGraphPoint {
     float From;

@@ -2,6 +2,8 @@
 // FUNCTION: 0x00993690
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes an entry out of its chain in a hash table and frees it.
+// NAME: AkHashList_RemoveItem_00993690
 
 namespace Wwise {
 

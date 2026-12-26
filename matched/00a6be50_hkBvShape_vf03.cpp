@@ -3,6 +3,8 @@ extern "C" void _ReadWriteBarrier(void);
 // STATUS: MATCH - timer read placed after a barrier as in the matched monitor-stream siblings
 // FUNCTION: 0x00a6be50
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Tests a ray against the real child shape of a shape with a bounding shape and reports hits to a collector.
+// NAME: hkBvShape_castRayWithCollector
 
 extern char g_00f2f250[];
 extern char g_00fcdb50[];

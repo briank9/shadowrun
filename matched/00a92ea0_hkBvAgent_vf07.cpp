@@ -4,6 +4,7 @@
 // SIZE: 126
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells the agents of the bounding shape and of the child shape that the filter was changed.
 
 struct hkShape {
     char pad0[0x10];

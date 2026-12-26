@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a sound source: frees its settings and the list of sound banks that contain it.
+// NAME: Wwise::Source_dtor
 namespace AK { namespace MemoryMgr { int __cdecl Free(long poolId, void* p); } }
 extern long g_poolDefault;                                   // 0x1106dd8
 extern long g_poolArray;                                     // 0x1106dd4

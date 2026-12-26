@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009aac00
 // STATUS: MATCH
+// DOES: [Audio] Changes how a value of a sound state is applied (probably replaced, added or ignored) and tells the sound objects that use the state.
+// NAME: Wwise::State_SetMeaningA
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // stock form copied from sister 00a962e0: gsk.init(shapeA, shapeB, m_cache) helper, hkBool returned by value (sret), __restrict on shapeA
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Finds the closest points of two convex shapes, their normal and distance; returns false if they are too far apart.
+// NAME: hkGskfAgent_calcClosestPoint_00a96050
 
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 

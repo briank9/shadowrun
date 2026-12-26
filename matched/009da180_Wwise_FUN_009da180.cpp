@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009da180 ?F@Derived@@W7AEXXZ
 // STATUS: MATCH
+// DOES: [Audio] Passes a call with an adjusted object address on to another function.
+// NAME: Wwise::StreamMgr_ForwardThunk
 
 void External(void*);
 

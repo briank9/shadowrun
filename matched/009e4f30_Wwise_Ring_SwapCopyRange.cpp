@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Delays a sound buffer: writes the old samples from the ring buffer to the output and puts the new ones in their place.
+// NAME: Wwise::ReverbDelay_Process
 
 struct RingBuf {
     int pad00;

@@ -2,6 +2,8 @@
 // /arch:SSE (not SSE2: shl and dec); one n reused for both ranges, reads b,c,a then ternary want clamp, d = bi - ai named before the second min
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Loads the next part (up to 1 KB) of each of 16 delay lines of the reverb into the processor cache, also where the buffer wraps round.
+// NAME: Wwise::ReverbCombs_Prefetch16
 // FUNCTION: 009e42b0
 #include <xmmintrin.h>
 

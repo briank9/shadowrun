@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Notes the number of a sound object in the list of changed ones, unless it is there already.
+// NAME: Wwise::RegistryMgr_SetNodeModified
 struct Info {
     int pad[3];
     int key;

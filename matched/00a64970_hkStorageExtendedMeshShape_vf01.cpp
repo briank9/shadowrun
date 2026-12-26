@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a64970
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Reports the memory used by an extended mesh to a statistics collector.
+// NAME: hkExtendedMeshShape_calcContentStatistics
 
 struct hkStatisticsCollector {
     virtual ~hkStatisticsCollector() {}

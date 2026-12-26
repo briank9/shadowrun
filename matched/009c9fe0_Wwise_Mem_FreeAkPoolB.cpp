@@ -1,6 +1,8 @@
 // STATUS: MATCH twin of 0098f410
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry with the given key from a linked list; a node of the prepared block goes back to the reserve, any other is freed.
+// NAME: AkMapList_Unset_009c9fe0
 namespace AK {
 namespace MemoryMgr {
 int Free(long in_poolId, void* in_pMemAddress);

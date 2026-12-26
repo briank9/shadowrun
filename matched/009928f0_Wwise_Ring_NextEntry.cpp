@@ -2,6 +2,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Returns the place in the command buffer from which the next order is read and how many bytes follow there; moves to the next part at the end of one.
+// NAME: Wwise::CommandBuffer_GetReadBlock
 
 struct Entry {
     unsigned char* ptr;

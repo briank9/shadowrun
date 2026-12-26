@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d9da0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys all input devices of the stream manager and frees their list.
+// NAME: Wwise::StreamMgr_DestroyAllDevices
 
 namespace AK {
 namespace MemoryMgr {

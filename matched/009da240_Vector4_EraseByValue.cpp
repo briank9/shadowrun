@@ -2,6 +2,8 @@
 // Wwise::Vector4_EraseByValue
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the first entry with the given value from an array; returns 1, or 2 when it is missing.
+// NAME: AkArray_RemoveValue_009da240
 
 struct Arr {
     unsigned int cap;

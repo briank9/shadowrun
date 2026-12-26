@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b7cc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound object without volumes, limits and data per game object.
+// NAME: Wwise::NodeWithObjectData_ctor
 
 struct BaseA {
     virtual void VfA();

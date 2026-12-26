@@ -1,6 +1,8 @@
 // STATUS: MATCH (embedded HashTable at +4 + Tn(p->m_val) regalloc)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets a repeated or continuous sound end after its present part and drops the waiting orders that would continue it.
+// NAME: Wwise::ActionBreak_Execute
 // FUNCTION: 0x009c24e0
 
 struct Msg {

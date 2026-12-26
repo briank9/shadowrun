@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around the points of all children of a shape container.
+// NAME: hkShapeContainer_calcAabb
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   void setZero4() { x = y = z = w = 0.0f; }

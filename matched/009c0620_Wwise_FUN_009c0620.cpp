@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c0620
 // STATUS: MATCH
+// DOES: [Audio] Enters a layer into the table of layers by its number, under the lock.
+// NAME: Wwise::Layer_AddToIndex
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Node {

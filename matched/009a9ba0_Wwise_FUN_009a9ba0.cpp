@@ -2,6 +2,8 @@
 // ADDRESS: 0x009a9ba0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the description of a sound source to its standard values: 48000 samples per second and no source.
+// NAME: Wwise::SourceInfo_Reset
 struct S_009a9ba0 {
     int f0;
     int f4;

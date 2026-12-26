@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a source for a compressed sound (ADPCM) that is read from a file.
+// NAME: Wwise::SourceStreamADPCM_ctor
 
 struct Base {
     unsigned char pad04[0x20];

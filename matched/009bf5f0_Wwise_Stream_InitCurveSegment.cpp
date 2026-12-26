@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts a movement path: goes to its first point, works out the way and the time to the second and reports the start; returns 37 when the path has no points.
+// NAME: Wwise::Path_Start
 
 struct CurvePoint {
     float x;

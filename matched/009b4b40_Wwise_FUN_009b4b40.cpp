@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes an order such as stop or pause on to all children, except those in the list of exceptions.
+// NAME: Wwise::ActiveParent_ExecuteActionExcept
 // FUNCTION: 009b4b40
 
 struct ActionArg {

@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock hkListShape::getAabb: compareLessThanEqual4(zero).allAreSet() -> recalcAabbExtents, then child getAabb + includeAabb)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around a list shape for a given position and extra margin.
+// NAME: hkListShape_getAabb
 
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

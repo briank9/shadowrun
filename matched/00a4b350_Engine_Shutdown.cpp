@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Shuts down the base of the physics engine: single objects, thread data and memory objects.
+// NAME: hkBaseSystem::quit
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 
 struct ThreadObj {

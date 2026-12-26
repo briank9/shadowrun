@@ -3,6 +3,7 @@
 // FUNCTION: 009e1850
 // COMPILER: 1310
 // FLAGS: /O2 /Oi /Gy
+// DOES: [Audio] Gets the memory for a delay with five taps and gives every tap a length that is a prime number, so that the echoes do not fall together.
 // NAME: Wwise::Table_BuildPrimeIndexes
 
 extern "C" {

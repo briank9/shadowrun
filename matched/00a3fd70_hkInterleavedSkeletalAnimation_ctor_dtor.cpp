@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a3fd70 _hk_00a3fd70
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Works out the pose of an uncompressed animation at a given time by mixing the two frames around it.
+// NAME: hkaInterleavedSkeletalAnimation_SamplePose
 
 typedef float hkReal;
 template<class T> inline T J_(T x){ return x ? x : x; }

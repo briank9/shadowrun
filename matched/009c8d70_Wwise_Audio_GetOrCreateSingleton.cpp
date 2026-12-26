@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c8d70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Asks the sound output how many frames it needs; when the device is lost, the output is replaced by a silent one that only keeps the time.
+// NAME: Wwise::LEngine_GetFramesNeeded
 
 struct TimedObj {
     virtual void Vf00(int flag);

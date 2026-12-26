@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock Havok transformPoints inlined; shared 'lo' timer local read back volatile; body reference locals and getTransform() give the hoisted fldz and x87 roles)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Finds the closest point between the two capsules of this agent and reports it to a collector.
+// NAME: hkCapsuleCapsuleAgent_getClosestPoints
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b1fc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an empty container that plays several layers of sound at the same time.
+// NAME: Wwise::LayerCntr_ctor
 
 struct Base1 {
     virtual void v0();

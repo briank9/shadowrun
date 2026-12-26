@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of the moved and turned convex shape; it only sets the tables of virtual functions back.
+// NAME: hkConvexTransformShape_dtor
 // hkBaseObject::ctor_dtor (00a69e70): twin of 00a56eb0 with m_container at +0x14
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

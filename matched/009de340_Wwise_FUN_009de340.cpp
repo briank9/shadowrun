@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009de340
 // STATUS: MATCH
+// DOES: [Audio] Corrects the object address and calls the destructor of a self-filling file stream (second kind of device).
+// NAME: Wwise::AutoStreamDeferred_DtorThunkB
 
 void External(void*);
 

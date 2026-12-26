@@ -2,6 +2,8 @@
 // FUNCTION: 0x00994f00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one more waiting order for a playing number, under the lock.
+// NAME: Wwise::PlayingMgr_AddPendingAction
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

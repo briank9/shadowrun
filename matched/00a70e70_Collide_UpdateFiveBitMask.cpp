@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the triangle on the other side of an edge and stores the angle between the two in five bits.
+// NAME: hkWelding_calcEdgeInfo
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory;
 

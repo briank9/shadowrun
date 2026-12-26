@@ -2,6 +2,8 @@
 // Wwise::Audio_NotifyCallbacks
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes two values on to all children of a mixer bus that are playing.
+// NAME: Wwise::Bus_ForwardSlot0E
 
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

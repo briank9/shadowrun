@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d50a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Chooses the low-pass filter function for one or two channels; returns 2 for other numbers.
+// NAME: Wwise::LowPass_SetChannels
 
 extern void Handler1();
 extern void Handler2();

@@ -1,6 +1,8 @@
 // STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 00a85600
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Tests without an agent if a convex shape touches a convex list: first the list as one shape, then child by child.
+// NAME: hkConvexListAgent_staticGetPenetrations
 extern char g_00fc9640[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);

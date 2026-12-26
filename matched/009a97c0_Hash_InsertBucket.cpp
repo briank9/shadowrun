@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a97c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters an action into the table of actions by its number, under the lock.
+// NAME: Wwise::Action_AddToIndex
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

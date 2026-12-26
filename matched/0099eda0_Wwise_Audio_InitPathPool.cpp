@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099eda0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up the manager of the movement paths of sounds with a memory pool for at most 255 paths, or the given number.
+// NAME: Wwise::PathMgr_Init
 
 typedef unsigned short wchar_t;
 

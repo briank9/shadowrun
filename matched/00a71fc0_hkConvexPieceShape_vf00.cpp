@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys an object of class hkConvexPieceShape and returns the memory if asked to.
+// NAME: hkConvexPieceShape_DeletingDestructor
 // hkConvexPieceShape::vf00 (00a71fc0)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a59550
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Destroys the storage of one part of a mesh shape and frees its six lists.
+// NAME: hkStorageMeshShape_SubpartStorage_dtor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_tlsIndex;
 

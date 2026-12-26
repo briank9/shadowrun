@@ -2,6 +2,8 @@
 // FUNCTION: 0099dcb0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all entries of a linked list, one after the other.
+// NAME: AkList_RemoveAll_0099dcb0
 
 namespace AK {
 namespace MemoryMgr {

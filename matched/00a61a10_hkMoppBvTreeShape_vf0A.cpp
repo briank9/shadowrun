@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Finds the keys of all shapes of a mopp tree that may touch a given box.
+// NAME: hkMoppBvTreeShape_queryAabb
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void copy(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }

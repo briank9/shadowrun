@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10: clone of 009c3060 vslot 0x84)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Action of a sound event: brings the pitch of a sound object back to normal, unless the object is in the list of exceptions.
+// NAME: Wwise::Action_ResetPitchExcept
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

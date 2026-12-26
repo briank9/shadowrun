@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the state group with the given number when it does not exist yet.
+// NAME: Wwise::StateMgr_AddStateGroup
 extern long g_DefaultPoolId;  // 0x1106dd8
 extern long g_LEngineDefaultPoolId; // 0x1106dd4
 void* AkMalloc(unsigned int size, long pool); // 0x9c7590

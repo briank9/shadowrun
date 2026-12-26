@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a6afe0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Tests a ray against all children of a convex list and returns the nearest hit with the key of the child.
+// NAME: hkConvexListShape_castRay
 extern char g_00f2f250[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a50550
 // FLAGS: /O2 /EHs-c-
+// DOES: [Reflection] Finds the inner type of a list type from its name, or the number of entries for a name like "type[8]".
+// NAME: hkClassMember_ParseSubTypeOrCount
 
 struct StrBuf_00a50550 {
     int f0, f4, refCount;

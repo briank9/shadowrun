@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets a fade record back so that it can be used for a new fade.
+// NAME: Wwise::Transition_Reset
 struct S {
     char pad0[0x14];
     int f_14;

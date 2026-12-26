@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the normal of a triangle, with length 1.
+// NAME: hkWelding_calcTriangleNormal
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

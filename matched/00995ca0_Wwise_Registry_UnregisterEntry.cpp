@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 00995ca0
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Counts one waiting order less for a playing number and removes the number when nothing is left of it.
+// NAME: Wwise::PlayingMgr_RemovePendingAction
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E15)
+// DOES: [Memory] Takes room for the given number of 4-byte entries from the quick stack memory of the thread.
+// NAME: hkThreadMemory_AllocStack4_00a3d3a0
 // hkThreadMemory stack allocation of n 4-byte elements: size rounded with (n + 16) & ~15, bump m_cur unless it
 // passes m_end, else the virtual overflow handler (slot 5).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

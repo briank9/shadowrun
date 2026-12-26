@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of a Havok array, unless the array does not own it.
+// NAME: hkArray_Free_00a5b670
 // Obj_FreeTlsAllocation: hkArray<T>::releaseMemory (sizeof(T) == 16): unless DONT_DEALLOCATE (bit 31) is set,
 // return the buffer to the thread's hkThreadMemory, memory class HK_MEMORY_CLASS_ARRAY (0x15).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

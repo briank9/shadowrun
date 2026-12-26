@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the search helper for the triangles of a height map and keeps the shape that has them.
+// NAME: hkTriSampledHeightFieldBvTreeShape_ctor
 // Havok_FUN_00a56330 (00a56330)
 class hkReferencedObject {
 public:

@@ -1,6 +1,8 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Probably: the action that ends the life of a sound bank object: takes it out of the index, empties it and releases it.
+// NAME: Wwise::ActionUnload_Execute
 struct Bank {
     virtual void v0();
     virtual void v1();

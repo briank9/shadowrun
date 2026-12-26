@@ -2,6 +2,8 @@
 // Wwise::Obj_CtorDerived
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action that stops, pauses or resumes sounds, with a straight fade.
+// NAME: Wwise::ActionActive_ctor
 
 struct Base {
     virtual void v0();

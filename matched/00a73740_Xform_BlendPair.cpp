@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out how two bodies move towards each other in a time step: the difference of their paths and how much they can turn.
+// NAME: hkSweptTransformUtil_calcTimInfo
 // hkSweptTransformUtil::calcTimInfo (x87 Havok)
 typedef float hkReal;
 

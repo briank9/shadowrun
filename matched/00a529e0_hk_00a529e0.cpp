@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Finds the point of a line between two ends that is closest to a given point.
+// NAME: hkClosestPointOnSegment
 // FUNCTION: 00a529e0
 #include <math.h>
 #include <intrin.h>

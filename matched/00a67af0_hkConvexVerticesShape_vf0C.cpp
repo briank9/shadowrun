@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies the corner points with the given numbers; they are stored in groups of four.
+// NAME: hkConvexVerticesShape_convertVertexIdsToVertices
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

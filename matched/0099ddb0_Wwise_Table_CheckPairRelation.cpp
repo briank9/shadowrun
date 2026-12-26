@@ -1,6 +1,8 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), {from, to} pair by value plus a time
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the time that the change from one state of a group to another takes, for both directions when wanted.
+// NAME: Wwise::StateMgr_AddTransition
 struct AkPairT99 { unsigned int a, b; AkPairT99(unsigned int f, unsigned int t) : a(f), b(t) {} };
 struct AkTransitionList99 { int Add(AkPairT99 t, unsigned int time); };   // 0x99da30
 struct Entry99 { char pad_0[0x3c]; AkTransitionList99 m_transitions; };

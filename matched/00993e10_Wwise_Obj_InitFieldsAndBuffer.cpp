@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00993e10
 // STATUS: MATCH
+// DOES: [Audio] Sets up the manager of the sound environments with an empty list for at least 16 entries.
+// NAME: Wwise::EnvironmentMgr_Init
 
 extern int g_poolId;
 

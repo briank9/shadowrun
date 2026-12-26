@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an empty group of sound objects.
+// NAME: Wwise::ActorMixer_ctor
 struct B1 {
     virtual void v1();
     int pad1[6];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sweeps a body against a shape that has a bounding shape: the child is only tested when the bounding shape is hit.
+// NAME: hkBvAgent_linearCast
 // hkpBvAgent::linearCast: cast against the bounding volume first, then forward to a lazily created child agent.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

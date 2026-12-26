@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Sends one ray through the world, without a prepared start point, and reports hits to a collector.
+// NAME: hkWorldRayCaster_castRayUncached
 // Havok hkpWorldRayCaster::castRay: TtRayCast timer marks, fills this, builds hkpCastRayInput, broadphase vf 0x40.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

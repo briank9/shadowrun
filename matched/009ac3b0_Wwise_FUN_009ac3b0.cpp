@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ac3b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Plays a random or sequence container as part of a continuous playback: notes it in the list of open containers with its number of rounds and plays the chosen sound.
+// NAME: Wwise::RanSeqCntr_PlayContinuous
 
 extern void __cdecl Cmd_QueueAndSignal(unsigned int in_uCode);
 

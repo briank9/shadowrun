@@ -2,6 +2,8 @@
 // FUNCTION: 0x009dca70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up an input device for sound files: checks the settings and creates the memory pool for its buffers.
+// NAME: Wwise::Device_Init
 
 typedef unsigned short wchar_t;
 

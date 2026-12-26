@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets a mark in the data of a sound object for all game objects, in the general record and in each single one.
+// NAME: Wwise::Node_SetFlagForAllObjects
 // FUNCTION: 0x009b7b00
 
 struct Target_009b7b00 {

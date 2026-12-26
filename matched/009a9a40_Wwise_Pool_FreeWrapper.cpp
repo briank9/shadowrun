@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a9a40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all entries of an array with their contents and frees its memory.
+// NAME: Wwise::ContinuationArray_Term_009a9a40
 
 namespace AK { namespace MemoryMgr {
     long Free(long pool, void* p);

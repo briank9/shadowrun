@@ -2,6 +2,8 @@
 // Wwise_FUN_009937c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Puts a number with a copy of its text into a hash table with 31 chains.
+// NAME: Wwise::IdStringTable_Set
 
 struct Node {
     Node* next;

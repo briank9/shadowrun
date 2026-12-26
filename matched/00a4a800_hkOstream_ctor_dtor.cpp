@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy, hkReferencedObject::addReference)
 // FUNCTION: 00a4a800
 // FLAGS: /O2 /Gy
+// DOES: [Core] Creates an output stream that writes into the given stream object.
+// NAME: hkOstream_ctorWriter
 struct hkReferencedObject {
     void* vtbl;
     unsigned short m_memSizeAndFlags;

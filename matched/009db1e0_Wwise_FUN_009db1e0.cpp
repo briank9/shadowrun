@@ -2,6 +2,8 @@
 // FUNCTION: 0x009db1e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves the reading place of a file stream from the beginning, the present place or the end, rounded to whole blocks; refused while a transfer is under way.
+// NAME: Wwise::StdStream_SetPosition
 
 struct AutoStm {
     unsigned char pad00[0x10];

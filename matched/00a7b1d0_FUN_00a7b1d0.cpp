@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock Havok transformPoints inlined in a file-local static helper: eax=bodyA ecx=input esi=points)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out up to three contact points between two capsules.
+// NAME: hkCapsuleCapsuleAgent_calcManifold
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;

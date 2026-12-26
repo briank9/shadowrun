@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b8830
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the basic settings of a sound object from a sound bank, with the random ranges: volume, bass volume, pitch, low-pass filter and priority.
+// NAME: Wwise::Node_SetInitialParamsWithRanges
 
 template<typename T>
 __forceinline T ReadBankData(unsigned char*& io_rpData, unsigned int& io_rulDataSize) {

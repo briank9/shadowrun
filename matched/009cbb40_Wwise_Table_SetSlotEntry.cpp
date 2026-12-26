@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets whether the place of sounds is audible for a listener, and the volumes that are used instead.
+// NAME: Wwise::Listeners_SetSpatialization
 
 struct SlotData {
     unsigned int d[6];

@@ -2,6 +2,8 @@
 // Wwise::Ctor_InitVtblDefaultFieldsB
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound object that can have playing instances.
+// NAME: Wwise::SoundBase_ctor
 
 struct Base0 {
     virtual void v0();

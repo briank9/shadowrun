@@ -2,6 +2,8 @@
 // FUNCTION: 0x00992e10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Opens a sound bank file by its number, probably first in the folder of the language and then in the common one, and gets a read buffer of at least 32 KB.
+// NAME: Wwise::BankReader_OpenById
 
 typedef unsigned short wchar_t;
 

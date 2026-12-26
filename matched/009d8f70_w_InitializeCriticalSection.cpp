@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d8f70 ??0LockedObj@Wwise@@QAE@XZ
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an empty memory pool with its lock.
+// NAME: Wwise::MemPool_ctor
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCriticalSection);
 

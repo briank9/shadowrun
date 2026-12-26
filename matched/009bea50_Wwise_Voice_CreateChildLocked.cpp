@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bea50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Queues the next sound of a container when the present one has ended, with its fades, movement path and history.
+// NAME: Wwise::ContinuousPBI_PlayNext
 
 struct RefObj {
     void Release();

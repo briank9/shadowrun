@@ -2,6 +2,8 @@
 // FUNCTION: 0x009f6390
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the parameters of the equalizer to their standard values (bands at 120, 2000 and 5000 Hz), or reads them from a data block.
+// NAME: Wwise::EQParams_Init
 
 struct EQParams {
     virtual void Vf00();

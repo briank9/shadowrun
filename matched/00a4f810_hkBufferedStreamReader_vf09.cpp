@@ -1,4 +1,6 @@
 // STATUS: MATCH (hkBufferedStreamReader::seek: forwards (offset, whence) to the child -> jmp eax)
+// DOES: [Core] Moves the reading place of a buffered reader and empties the buffer.
+// NAME: hkBufferedStreamReader::seek
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
 enum SeekWhence { STREAM_SET = 0, STREAM_CUR = 1, STREAM_END = 2 };
 struct hkStreamReader {

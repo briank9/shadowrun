@@ -2,6 +2,8 @@
 // Wwise::Table_FindOrInsertEntry
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the entry for a key in an array and creates it when it is missing.
+// NAME: AkArray_GetOrAdd_009c0cc0
 
 struct Item {
     int key;

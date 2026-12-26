@@ -2,6 +2,8 @@
 // FUNCTION: 0x00991db0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Pauses the waiting sound orders of a game object, or of all, except those whose target is in the given list of exceptions.
+// NAME: Wwise::AudioMgr_PausePendingItemsExcept
 
 struct ActionObj {
     unsigned char pad00[0x10];

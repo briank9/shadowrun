@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock Havok transformPoints; limit and dist as named hkReal locals, tB bound first)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest point between a sphere and a triangle; returns 0 if they are too far apart, else a number for the side of the triangle.
+// NAME: hkSphereTriangleAgent_calcClosestPoint_00a7df90
 // Havok (x87 build): sphere-triangle getClosestPoint: transform the triangle vertices into world space
 // (hkVector4Util::transformPoints, inlined), closest point on the triangle to the sphere centre, contact point.
 typedef float hkReal;

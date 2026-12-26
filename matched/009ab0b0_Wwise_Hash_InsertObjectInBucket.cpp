@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound state with the given number and enters it into the table of states.
+// NAME: Wwise::State_Create
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

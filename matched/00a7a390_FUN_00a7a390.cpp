@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok transformPoints; distance read as m_separatingNormal(3), no getDistance() accessor: its extra inline level flips an x87 operand role in the first transform loop)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest point between a capsule and a triangle; returns 0 if they are too far apart.
+// NAME: hkCapsuleTriangleAgent_calcClosestPoint_00a7a390
 // Havok (x87 build): capsule-triangle getClosestPoint: transform the capsule end points and the triangle vertices
 // into world space (hkVector4Util::transformPoints, inlined), hkCollideCapsuleUtilCapsVsTri (0xafb2e0), then pick
 // the closer of the two contact points if it is inside the tolerance.

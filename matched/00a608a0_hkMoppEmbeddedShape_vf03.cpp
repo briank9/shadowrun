@@ -2,6 +2,8 @@
 // NOTE: the body and the code buffer share one struct so the buffer lands before the machine; __restrict on the vector copy
 // FUNCTION: 00a608a0
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Tests a ray against the shapes stored in the mopp data and reports every hit to a collector.
+// NAME: hkMoppEmbeddedShape_castRayWithCollector
 #include <intrin.h>
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);

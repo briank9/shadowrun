@@ -1,6 +1,8 @@
 // STATUS: MATCH (COMPILER 1310, cache arr.End() before inlined Arr::Find)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds the layer with the given number to a layer container; returns 15 when it is unknown.
+// NAME: Wwise::LayerCntr_AddLayer
 // FUNCTION: 009b2650
 
 struct Item {

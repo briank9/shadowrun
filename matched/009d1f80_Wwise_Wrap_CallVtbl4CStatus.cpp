@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets go of a locked part of the DirectSound buffer; returns 2 when that fails.
+// NAME: Wwise::SinkDirectSound_Unlock
 struct Param {
     int f0, f4;
     int f8, f0c, f10, f14;

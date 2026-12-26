@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a0560
 // STATUS: MATCH
+// DOES: [Audio] Returns an iterator to the first entry of a hash table with 31 chains.
+// NAME: AkHashList_BeginEx_009a0560
 
 struct Iter {
     void** pTable;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D19)
+// DOES: [Memory] Puts a small Havok block back on the free list of the thread for its size; when the list is full it is emptied first.
+// NAME: hkFree_Row_00a73c50
 // inlined hkThreadMemory::deallocateChunk for a fixed size (free-list row 4): flush the row when full, then
 // push the block (count++ is written before the link stores).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

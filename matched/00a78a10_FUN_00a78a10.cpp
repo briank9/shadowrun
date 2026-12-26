@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock Havok transformPoints; the body sits in a __forceinline helper called by the exported function: the extra inline level gives the x87 operand roles of the first loop)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out up to three contact points between a capsule and a triangle.
+// NAME: hkCapsuleTriangleAgent_calcManifold_00a78a10
 // Havok (x87 build): capsule-triangle closest points: transform the capsule end points and the triangle
 // vertices into world space (hkVector4Util::transformPoints, inlined), then hkCollideCapsuleUtils::capsuleTriangle.
 typedef float hkReal;

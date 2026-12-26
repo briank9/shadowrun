@@ -2,6 +2,8 @@
 // NOTE: the barrier branches on res are a no-code knob: they add uses so that res gets ebx.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a voice (500 bytes) for a sound and prepares its playback; when that fails, the voice is destroyed and the sound gets the message that it has ended.
+// NAME: Wwise::LEngine_CreateVoice
 extern long g_pool;      // 0x1106f94
 extern int g_nextId;    // 0x195afec
 

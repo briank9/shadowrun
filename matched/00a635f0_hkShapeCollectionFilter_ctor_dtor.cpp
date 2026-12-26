@@ -1,6 +1,8 @@
 // FUNCTION: 00a635f0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the group filter: at first every layer may collide with every other layer.
+// NAME: hkGroupFilter_ctor
 
 extern char g_00f30af0[];
 extern char g_00f30afc[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a buffered reader with its buffer and returns its memory if asked to.
+// NAME: hkBufferedStreamReader_DeletingDestructor
 // hkBufferedStreamReader::vf00 (00a4f980)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

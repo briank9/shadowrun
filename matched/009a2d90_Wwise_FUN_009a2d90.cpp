@@ -1,4 +1,6 @@
 // STATUS: MATCH (cl 13.10)
+// DOES: [Audio] Searches a linked list for the given value and returns an iterator to its node, with the node before it.
+// NAME: AkList_FindEx_009a2d90
 // FUNCTION: 0x009a2d90
 // COMPILER: 1310
 

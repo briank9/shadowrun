@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a sound object with an empty list of children, of the kind that can play several children (name guessed).
+// NAME: Wwise::MultiPlayNode_ctor
 struct B1 {
     virtual void v1();
     int pad1[6];

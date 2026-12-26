@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a93920
 // STATUS: MATCH (Havok pool factory swapping first two ctor args, /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates a collision agent for a pair of bodies: shape with a bounding shape, with the two bodies swapped.
+// NAME: hkBvAgent_createSwapped
 
 #include <new>
 

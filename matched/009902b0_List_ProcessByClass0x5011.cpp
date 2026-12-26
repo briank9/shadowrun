@@ -2,6 +2,8 @@
 // Wwise::List_ProcessByClass0x5011
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Goes through all waiting sound orders that continue a sound (kind 0x5011) and lets each forget the given object if it refers to it.
+// NAME: Wwise::AudioMgr_ClearContinueActions
 
 struct Inner {
     int pad[5];

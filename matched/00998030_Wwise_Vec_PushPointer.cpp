@@ -2,6 +2,8 @@
 // FUNCTION: 0x00998030
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Notes that an object of the sound structure was loaded by this sound bank.
+// NAME: Wwise::BankSlot_AddItem
 
 struct AkArray {
     unsigned int m_ulReserved;

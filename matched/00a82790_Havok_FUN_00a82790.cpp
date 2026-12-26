@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Reads the corner numbers of a contact feature and gets the corner points of both shapes.
+// NAME: hkGskManifoldWork_getVertices
 struct Dsc {
     char pad_0[8];
     unsigned char b8;

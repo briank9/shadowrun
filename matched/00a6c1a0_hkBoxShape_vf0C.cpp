@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkBoxShape::convertVertexIdsToVertices: out = halfExtents * sign table[id], w = id with 0.5 exponent tag (setInt24W)
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Works out the corners of a box that belong to the given corner numbers.
+// NAME: hkBoxShape_convertVertexIdsToVertices
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {

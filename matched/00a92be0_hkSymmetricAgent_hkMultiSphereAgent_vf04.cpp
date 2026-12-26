@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a92be0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Sweeps the two bodies of this agent (multi sphere, bodies in the other order) against each other with the path reversed; the hits are turned round again.
+// NAME: hkSymmetricAgent_hkMultiSphereAgent_linearCast_00a92be0
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

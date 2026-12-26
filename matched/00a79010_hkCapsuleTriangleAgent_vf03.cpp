@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock Havok transformPoints in nested __forceinline helpers; rdtsc timer writes one shared 'lo' local by reference, read back volatile)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Finds the closest point between the capsule and the triangle of this agent and reports it to a collector.
+// NAME: hkCapsuleTriangleAgent_getClosestPoints
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

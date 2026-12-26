@@ -2,6 +2,8 @@
 // COMPILER: RTM
 // FUNCTION: 00a912f0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
+// DOES: [Physics] Constructor of the collision dispatcher: stores the standard agent and contact manager maker and empties the tables.
+// NAME: hkCollisionDispatcher_ctor
 // SIZE: 250
 
 typedef unsigned char hkUint8;

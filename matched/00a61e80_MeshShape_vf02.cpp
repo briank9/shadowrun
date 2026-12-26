@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Returns the key of the first triangle of a mesh that has an area.
+// NAME: hkMeshShape_getFirstKey
 struct hkBool {
   char m_bool;
   hkBool() {}

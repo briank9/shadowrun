@@ -3,6 +3,7 @@
 // FUNCTION: 0x009b9630
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the low-pass filter in the data of a game object: with a fade, or at once when no time is given, and tells the playing sounds.
 // NAME: Wwise::Playback_SetRangeValue
 
 struct TransParams {

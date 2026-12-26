@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d2750
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives the output buffer of the pitch step back and clears its description.
+// NAME: Wwise::PitchNode_ReleaseBuffer
 
 extern void __cdecl FreeSlot(unsigned short idx, void* pBuf);
 

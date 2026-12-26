@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b26f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the layer with the given number from a layer container; returns 15 when it is unknown.
+// NAME: Wwise::LayerCntr_RemoveLayer
 
 struct Obj {
     virtual void Vf0();

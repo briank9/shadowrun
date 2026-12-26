@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d7300
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gets memory for the unpacked samples (4096 bytes per channel) and starts the stream.
+// NAME: Wwise::SourceStreamADPCM_Start
 
 namespace AK { namespace MemoryMgr {
     void* Malloc(long pool, unsigned long size);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the data that a sound object keeps for a game object: no changes of volume, pitch and filter, not muted.
+// NAME: Wwise::NodeObjectData_ctor
 struct Base1 {
     virtual void v0();
 };

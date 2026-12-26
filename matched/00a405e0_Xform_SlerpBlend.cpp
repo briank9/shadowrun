@@ -1,6 +1,8 @@
 // STATUS: MATCH (polarity test reads b.m_rotation.m_vec.dot4(a.m_rotation.m_vec) directly, not through the hoisted const refs)
 // hkQsTransform::setInterpolate4 (Havok FPU build, x87)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Mixes two transforms: position and size in a straight line, the turn along the shorter way.
+// NAME: hkQsTransform::setInterpolate4
 struct hkSimdReal {
     float m_real;
     __forceinline hkSimdReal() {}

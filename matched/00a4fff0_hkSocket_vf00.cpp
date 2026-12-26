@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy, multi-vtbl scalar dtor)
 // FUNCTION: 00a4fff0
 // FLAGS: /O2 /Gy
+// DOES: [Network] Destroys a network connection object of the physics engine and returns its memory if asked to.
+// NAME: hkSocket_DeletingDestructor
 extern "C" unsigned long g_tls;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void* vt_base;

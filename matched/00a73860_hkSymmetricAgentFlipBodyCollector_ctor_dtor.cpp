@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tests without an agent if two bodies touch (shape tree with a stream of small agents), with the bodies in the other order; the found pairs are turned round again.
+// NAME: hkBvTreeStreamAgent_getPenetrationsSwapped_00a73860
 // hkSymmetricAgentFlipBodyCollector::ctor_dtor: hkSymmetricAgent<hkBvTreeStreamAgent>::staticGetPenetrations:
 // wrap the collector in a local hkFlipCdBodyPairCollector and call the agent with the bodies swapped.
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };

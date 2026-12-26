@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the collision agent of class hkBvTreeAgent (shape tree, version with the two bodies swapped) and returns the memory if asked to.
+// NAME: hkSymmetricAgentLinearCast_hkBvTreeAgent_DeletingDestructor
 // hkBvTreeAgent::vf00: scalar deleting destructor: own vptr, free the hkArray of 12-byte entries at +0x0c,
 // base vptr, hkThreadMemory delete (class 0x1d).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

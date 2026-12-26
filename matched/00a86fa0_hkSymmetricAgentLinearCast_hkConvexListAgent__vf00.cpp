@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the collision agent of class hkConvexListAgent (convex shape against list of convex shapes, version with the two bodies swapped) and returns the memory if asked to.
+// NAME: hkSymmetricAgentLinearCast_hkConvexListAgent_DeletingDestructor
 // hkReferencedObject scalar deleting destructor: empty virtual dtor, class operator delete returns the block
 // to the thread's hkThreadMemory (TLS) with the size from m_memSizeAndFlags, memory class 0x13.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

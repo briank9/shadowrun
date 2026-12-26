@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099a250
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the place for the play position of the given playing number and creates it when it is missing.
+// NAME: Wwise::PositionRepository_Set
 
 struct Entry {
     int key;

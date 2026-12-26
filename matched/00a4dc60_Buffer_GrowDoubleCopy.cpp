@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Doubles the room of an array: gets new memory, copies the entries and frees the old memory.
+// NAME: hkArrayUtil::_reserveMore
 // Havok hkArrayUtil::_reserveMore(void* array, int sizeElem).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

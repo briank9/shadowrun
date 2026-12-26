@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template memvforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [Audio] Calls a virtual function (byte offset 0xc) of the playlist of a random or sequence container, probably the number of its entries.
+// NAME: Wwise::RanSeqCntr_CallPlaylist0C
 struct M {
     virtual void v00();
     virtual void v01();

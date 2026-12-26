@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10: int r=0; mx/mn locals; dllimport rand; (rand()*(1.0/32767.0))*delta+0.5)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Action of a sound event: brings the low-pass filter of a sound object back to normal, unless the object is in the list of exceptions.
+// NAME: Wwise::Action_ResetLowPassExcept
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

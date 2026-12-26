@@ -1,5 +1,7 @@
 // STATUS: MATCH (placement new (&m_arr) Arr_a85850() emits exact cmp esi, eax / je null check, 77/77B)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Probably: changes the convex list agent from testing child by child back to testing the list as one shape, and frees the child agents.
+// NAME: hkConvexListAgent_switchToGsk
 inline void* operator new(unsigned, void* p) { return p; }
 struct Arr_a85850 {
     int m_0;

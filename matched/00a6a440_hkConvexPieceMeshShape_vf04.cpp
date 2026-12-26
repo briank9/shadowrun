@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy, embedded Inner at +0x10)
 // FUNCTION: 00a6a440
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Returns the collision filter value for a convex piece: finds the first triangle of the piece and asks the display mesh.
+// NAME: hkConvexPieceMeshShape_getCollisionFilterInfo
 struct Inner {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(unsigned int key);

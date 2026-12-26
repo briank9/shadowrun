@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a05d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches a hash table with 31 chains for a key and returns an iterator to the entry, with the entry before it.
+// NAME: AkHashList_FindEx_009a05d0
 
 struct Node {
     Node* pNext;

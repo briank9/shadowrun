@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b5110
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties a linked list and frees all its memory.
+// NAME: AkList_Term_009b5110
 
 namespace AK {
 namespace MemoryMgr {

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bf2b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets a movement path go on: moves its start and end time by the length of the pause.
+// NAME: Wwise::Path_Resume
 
 struct Timer {
     int f0;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Debug] Puts an error text together (file, line, number, kind, text) and prints it, with the list of calling functions when wanted.
+// NAME: hkDefaultError::showMessage
 // FUNCTION: 00a4be70
 struct hkBool { char m_bool; hkBool() {} __forceinline hkBool(bool b) { m_bool = b; } __forceinline operator bool() const { return m_bool != 0; } };
 struct hkString { static int __cdecl sprintf(char* buf, const char* fmt, ...); };       // 0xa4de50

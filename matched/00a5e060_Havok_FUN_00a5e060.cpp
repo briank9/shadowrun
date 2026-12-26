@@ -2,6 +2,8 @@
 // hkpPackedConvexVerticesShape ctor: hkStridedVertices by value, copyVertexData(v, striding, n), m_planeEquations = arr
 // FUNCTION: 00a5e060
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Constructor of the packed convex shape: packs the given corner points and copies the list of side planes.
+// NAME: hkPackedConvexVerticesShape_ctor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
 extern unsigned int g_tlsSlot;

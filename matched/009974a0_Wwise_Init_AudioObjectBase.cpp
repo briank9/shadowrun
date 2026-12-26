@@ -2,6 +2,8 @@
 // FUNCTION: 0x009974a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the record for a loaded sound bank with one user.
+// NAME: Wwise::BankSlot_ctor
 
 struct Sub {
     int pad[11];

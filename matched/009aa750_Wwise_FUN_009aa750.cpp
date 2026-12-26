@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user more for a sound object, under the lock of the table of sound objects.
+// NAME: Wwise::Node_AddRef
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

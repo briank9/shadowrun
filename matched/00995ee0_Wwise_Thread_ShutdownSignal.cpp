@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends the thread that loads sound banks: sends the signal, waits up to 10 seconds and closes the handles.
+// NAME: Wwise::BankMgr_StopThread
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C" {

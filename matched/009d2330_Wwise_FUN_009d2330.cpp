@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Creates a sound output without a device, which only keeps the time.
+// NAME: Wwise::SinkDummy_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

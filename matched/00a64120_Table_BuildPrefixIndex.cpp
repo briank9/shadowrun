@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Works out the welding information of every triangle of an extended mesh, so that bodies slide over the inner edges without bumps.
+// NAME: hkExtendedMeshShape_computeWeldingInfo
 void Buffer_ReallocWithCopy(void* arr, int cap, int elemSize);   // 0x00a4dbe0
 short Collide_ComputeSixteenBitMask(unsigned key, int p);          // 0x00a71070
 

@@ -2,6 +2,8 @@
 // COMPILER: 1310
 // FILLER: highWater is volatile and _ReadWriteBarrier() is a no-code knob: they keep the reloads of allocPtr and highWater.
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finishes writing an order into the command buffer of the sound thread: moves the write mark on, rounded up to 4 bytes, and lets go of the two locks.
+// NAME: Wwise::CommandBuffer_FinishWrite
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct CRITICAL_SECTION { int pad[6]; };

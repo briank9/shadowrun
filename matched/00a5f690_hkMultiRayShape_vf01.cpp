@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Reports the memory used by a multi ray shape to a statistics collector.
+// NAME: hkMultiRayShape_calcContentStatistics
 struct Collector {
     virtual void v0();
     virtual void Begin(const char*, int, const void*);

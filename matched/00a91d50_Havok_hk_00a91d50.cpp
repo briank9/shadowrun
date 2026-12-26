@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMultiSphereAgent::staticLinearCast (5 args, cdecl): stock Havok 4.5 shape, port of matched sister 00a91be0; dispatcher m_agent2Func entry 0x14 bytes, linearCast at +0xc.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sweeps each sphere of a multi sphere shape against another body without an agent.
+// NAME: hkMultiSphereAgent_staticLinearCast
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {

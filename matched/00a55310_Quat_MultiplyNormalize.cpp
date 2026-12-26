@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns a direction around an axis by an angle from a table and makes its length 1.
+// NAME: hkRotateInPlane_00a55310
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

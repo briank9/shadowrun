@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the sound effect that runs on the mixer bus with the given number, or zero.
+// NAME: Wwise::LEngine_GetBusEffect
 struct Item {
     int pad0[4];
     unsigned int id;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (Havok flags + static __declspec(noinline) Helper() keeps ecx live across call, 64/64B)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Sets the table of virtual functions of a cylinder shape that was just loaded, and prepares the shared table of angles.
+// NAME: hkCylinderShape_finishLoaded
 extern char g_vt_fcd864[];
 extern float g_110fc20;
 static __declspec(noinline) float Helper() {

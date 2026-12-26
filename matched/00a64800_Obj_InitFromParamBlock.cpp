@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of a part made of child shapes that are moved and turned: copies the list and counts a use of each shape.
+// NAME: hkExtendedMeshShape_ShapesSubpart_ctorTransform
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

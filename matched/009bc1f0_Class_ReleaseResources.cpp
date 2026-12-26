@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends a playing instance once: lets go of its fades and its movement path, reports the end with its reason and queues it for removal.
+// NAME: Wwise::PBI_Term
 // COMPILER: 1310
 
 struct CRITICAL_SECTION {

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009baec0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the settings that this sound object uses for a sound state: its own or the general ones of the state group.
+// NAME: Wwise::Node_GetStateSettings
 
 struct Mgr {
     int Get(int id, int key);

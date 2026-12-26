@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for any shape against list in the collision dispatcher (list type 10 with every type, both orders).
+// NAME: hkListAgent_register_00a878a0
 // Havok_RegisterFlipAgentsA: two 18-byte collector-table records (4 function pointers + 2 flags)
 // passed to the collector registry's AddCollectorEntries (type 10 <-> any (-1)).
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a53d60
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around a triangle, with its thickness and a tolerance.
+// NAME: hkTriangleShape::getAabb
 
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;

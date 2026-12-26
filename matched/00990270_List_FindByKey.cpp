@@ -2,6 +2,8 @@
 // FUNCTION: 0x00990270
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches the two lists of waiting sound orders for the one with the given key; returns zero when there is none.
+// NAME: Wwise::AudioMgr_FindPendingAction
 
 namespace Wwise {
 

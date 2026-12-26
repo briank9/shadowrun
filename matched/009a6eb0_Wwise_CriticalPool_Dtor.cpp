@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the five tables of all sound objects by number, with their locks, and frees the memory if asked to.
+// NAME: Wwise::Index_DeletingDestructor
 struct CRITICAL_SECTION { int pad[6]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
 struct Lock {

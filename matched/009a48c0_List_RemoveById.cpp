@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, takes a sound object out of the list of those that follow a switch group.
+// NAME: Wwise::RTPCMgr_UnregisterSwitchListener
 // FUNCTION: 009a48c0
 
 struct CRITICAL_SECTION {

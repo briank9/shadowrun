@@ -1,6 +1,8 @@
 // FUNCTION: 00a5b6e0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destructor of the simple mesh shape: frees its three lists.
+// NAME: hkSimpleMeshShape_dtor
 
 extern char g_00f2011c[];
 extern char g_00fcd014[];

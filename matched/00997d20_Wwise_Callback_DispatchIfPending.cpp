@@ -2,6 +2,8 @@
 // FUNCTION: 0x00997d20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells the program through its callback that a bank order is done, unless the program has cancelled the callback.
+// NAME: Wwise::BankMgr_NotifyCompletion
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

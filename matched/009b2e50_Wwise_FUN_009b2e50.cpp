@@ -2,6 +2,8 @@
 // Wwise_FUN_009b2e50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the bass volume of a sound object and tells what plays below it about the difference.
+// NAME: Wwise::Node_SetLFE
 
 extern const float g_scale;
 

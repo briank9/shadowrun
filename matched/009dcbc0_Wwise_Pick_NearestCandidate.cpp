@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Looks for the self-filling stream that needs data most urgently, and on the way destroys the streams that are no longer wanted.
+// NAME: Wwise::Device_PickAutoStream
 
 typedef unsigned int u32;
 typedef unsigned char u8;

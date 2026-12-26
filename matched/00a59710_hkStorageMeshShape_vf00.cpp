@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Corrects the object address and calls the deleting destructor of a mesh shape with its own storage.
+// NAME: hkStorageMeshShape_DtorThunk
 // hkCollisionFilter multiple-inheritance adjustor thunk: the deleting-dtor slot of the secondary base at +0x10
 // is `sub ecx,0x10; jmp hkCollisionFilter scalar deleting dtor` (00a59720).
 class hkReferencedObject {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Works out the shortest turn that brings one direction to another; treats equal and opposite directions on their own.
+// NAME: hkQuaternion::setShortestRotation
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

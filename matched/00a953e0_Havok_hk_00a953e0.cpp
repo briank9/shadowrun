@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), cdecl separating plane query, not a hit collector
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the direction and distance between two convex shapes, in world space and without their skins.
+// NAME: hkGskfAgent_calcSeparatingNormal
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

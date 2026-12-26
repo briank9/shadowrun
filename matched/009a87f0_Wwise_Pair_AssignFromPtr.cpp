@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a87f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes over the movement path of another sound with its owner and counts one user more.
+// NAME: Wwise::PathInfo_Copy
 
 struct Mgr {
     void Inc(int a);

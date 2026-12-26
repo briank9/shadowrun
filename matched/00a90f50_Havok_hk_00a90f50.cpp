@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a90f50
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Frees the four tables that are used to check the order in which agents are registered.
+// NAME: hkCollisionDispatcher_freeDebugTables
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tls_195b754;

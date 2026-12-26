@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for capsule against triangle in the collision dispatcher (shape types 5 and 7, both orders).
+// NAME: hkCapsuleTriangleAgent_register_00a79e80
 typedef void (*AgentFunc)();
 
 struct AgentFuncs {

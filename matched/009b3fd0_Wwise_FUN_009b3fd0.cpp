@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b3fd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the basic settings of a sound object from a sound bank: volume, bass volume, pitch, low-pass filter, priority and two marks.
+// NAME: Wwise::Node_SetInitialParams
 
 struct SubVal {
     void SetValue(float v);

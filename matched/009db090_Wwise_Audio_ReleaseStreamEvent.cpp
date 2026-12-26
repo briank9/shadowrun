@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009db090
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Closes the file of a stream, frees its name and gives up its waiting event.
+// NAME: Wwise::StdStream_Term
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void*);
 extern long g_poolId;

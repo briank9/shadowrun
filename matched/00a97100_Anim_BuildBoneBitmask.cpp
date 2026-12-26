@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates an old Havok file: turns the list of lower body bones into marks in a bit list of keyframed bones.
+// NAME: hkVersion_LowerBodyBonesToMask
 struct ShortArray { short* data; int size; };
 struct BitField {
   unsigned* words;

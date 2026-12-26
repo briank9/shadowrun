@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bde20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a playing instance: lets go of effects, movement path and fades, reports open messages and counts down the uses of its sound object.
+// NAME: Wwise::PBI_dtor
 
 typedef unsigned int AkUInt32;
 typedef int AkInt32;

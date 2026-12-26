@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends the muting of a sound object, in general and for every single game object, with a fade when wanted.
+// NAME: Wwise::Node_UnmuteAll
 struct S {
     virtual void v0();
     virtual void v1();

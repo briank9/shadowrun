@@ -2,6 +2,8 @@
 // FUNCTION: 0x009da890
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a file stream for single reads and writes and frees the memory if asked to.
+// NAME: Wwise::StdStreamBlocking_ScalarDtor
 
 struct Base1 {
     int b1;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the object that creates contact managers for two kinds of bodies, in both orders.
+// NAME: hkCollisionDispatcher_setContactMgrFactory
 struct RefObj {
     virtual ~RefObj();
     short enabled;

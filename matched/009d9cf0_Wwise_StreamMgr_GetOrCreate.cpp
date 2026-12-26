@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the object that manages reading of sound files, with its own memory pool; returns the present one when it exists.
+// NAME: Wwise::StreamMgr_Create
 struct IAkStreamMgr {
     static IAkStreamMgr* m_pStreamMgr;
 };

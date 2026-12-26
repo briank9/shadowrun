@@ -2,6 +2,8 @@
 // Wwise::Registry_AddAndNotifyChildren
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a child to a layer container and tells all layers about it.
+// NAME: Wwise::LayerCntr_AddChild
 
 struct Child {
     void Attach(int id);

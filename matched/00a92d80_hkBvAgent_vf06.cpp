@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Cleans up the agents of the bounding shape and of the child shape, and deletes the agent.
+// NAME: hkBvAgent_cleanup
 
 struct hkAgent {
     virtual void* scalarDtor(unsigned int flags) = 0;

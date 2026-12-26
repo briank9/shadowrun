@@ -2,6 +2,8 @@
 // NOTE: UpdateBand (0x009f5660) is defined in this file with the body of its own (unmatched) draft.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Runs the equalizer over a sound buffer: works out changed filters anew, runs the bands that are switched on and changes the output volume evenly.
+// NAME: Wwise::EQ_Execute
 
 #include <math.h>
 #include <xmmintrin.h>

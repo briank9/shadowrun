@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a sound object with its data per game object, its 3D position settings, its random ranges and its counters.
+// NAME: Wwise::NodeWithObjectData_dtor
 
 namespace AK {
 namespace MemoryMgr {

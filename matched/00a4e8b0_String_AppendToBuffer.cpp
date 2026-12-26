@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a plain text at the end of a text; gets new memory when there is not enough room or the text is shared.
+// NAME: hkString_AppendText_00a4e8b0
 // Havok hkString& hkString::operator+=(const char*) (refcounted header {size, capacity, refcount} before chars).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

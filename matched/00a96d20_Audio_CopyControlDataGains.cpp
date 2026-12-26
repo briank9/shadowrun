@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates an old Havok file: brings the gains in the control data to the new layout.
+// NAME: hkVersion_UpdateControlDataGains_00a96d20
 // Havok versioning patch: forwards the "x" member of the old/new objects to a nested member updater.
 class hkClass {};
 struct hkVariant {

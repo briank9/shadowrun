@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Creates the agent for two boxes; when the margin is large compared to the skin of a box, the general convex agent is used instead.
+// NAME: hkBoxBoxAgent_create
 // hkBoxBoxAgent::createBoxBoxAgent: falls back to the GSK agent when the tolerance is large compared to a box radius
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

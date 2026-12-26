@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Finds the corner of the triangles of a convex piece that is farthest in a direction.
+// NAME: hkConvexPieceShape_getSupportingVertex
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

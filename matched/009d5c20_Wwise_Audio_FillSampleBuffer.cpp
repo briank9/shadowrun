@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Unpacks the next part of a compressed sound (ADPCM) in memory into a new buffer and goes back to the start of the loop at the end.
+// NAME: Wwise::SourceMemADPCM_GetBuffer
 
 namespace AK {
 namespace MemoryMgr {

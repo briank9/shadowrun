@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Writes bytes to a file; when that fails, the file is closed and the writer counts as broken.
+// NAME: hkStdioStreamWriter::write
 
 typedef unsigned int size_t;
 extern "C" __declspec(dllimport) size_t __cdecl fwrite(const void* ptr, size_t size, size_t count, void* stream);

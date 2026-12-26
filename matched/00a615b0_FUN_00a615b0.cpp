@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Unpacks one triangle from the mopp data of a shape.
+// NAME: hkMoppEmbeddedShape_decodeTriangle
 typedef unsigned char Byte;
 typedef unsigned short Word;
 inline void Swap(Byte& a, Byte& b) {

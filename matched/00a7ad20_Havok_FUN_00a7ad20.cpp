@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the agent for two capsules: no contact points yet.
+// NAME: hkCapsuleCapsuleAgent_ctor
 extern int g_vt_fce234;
 
 struct Ct7 {

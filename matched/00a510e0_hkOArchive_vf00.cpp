@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a writer for binary values, releases the stream behind it and returns its memory if asked to.
+// NAME: hkOArchive_DeletingDestructor
 // hkOArchive::vf00: scalar deleting destructor of an hkReferencedObject subclass holding a reference at +8:
 // own vptr, removeReference() on it, then the base dtor's vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

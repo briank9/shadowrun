@@ -2,6 +2,8 @@
 // FUNCTION: 0099bec0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Drops all queued orders for the given playing instance.
+// NAME: Wwise::CmdQueue_RemoveFor
 namespace AK { namespace MemoryMgr { int __cdecl Free(int pool, void* ptr); } }
 struct Item { int pad; int key; };
 struct Node { Node* next; Item item; };

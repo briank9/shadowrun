@@ -2,6 +2,8 @@
 // Wwise::Map_LookupPairById
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the kind of effect and its settings for the given sound environment; returns 2 when it is unknown.
+// NAME: Wwise::EnvironmentMgr_GetFx
 
 struct Node {
     Node* next;

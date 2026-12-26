@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b04a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the child with the given number from a switch container, also from the lists of settings per child.
+// NAME: Wwise::SwitchCntr_RemoveChild
 
 struct Child {
     virtual void Vf0(); virtual void Vf1(); virtual void Vf2();

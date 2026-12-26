@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Creates the base of the common memory object: counters at zero, no limit.
+// NAME: hkMemory_ctor
 // FUNCTION: 00a4a1d0
 struct hkMemory {
     virtual void vf00();

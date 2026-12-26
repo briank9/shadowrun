@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c98d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys all mixer buses of the sound engine.
+// NAME: Wwise::LEngine_FreeBuses
 
 namespace Wwise {
 

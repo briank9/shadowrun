@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Core] Writes a 64-bit whole number as text to an output stream.
+// NAME: hkOstream_WriteInt64
 extern const char format[];
 extern int formatMessage(char*, unsigned, const char*, ...);
 extern int length(const char*);

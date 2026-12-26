@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009b81e0
 // STATUS: MATCH
+// DOES: [Audio] Takes a value out of the list at offset 0x90 and tells the object about the change.
+// NAME: Wwise::Node_RemoveListValue
 
 struct Vec {
     int Remove(int v);

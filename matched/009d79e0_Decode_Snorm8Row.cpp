@@ -2,6 +2,8 @@
 // FUNCTION: 009d79e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Converts the left channel of a stereo sound with 8 bits to decimal numbers.
+// NAME: Wwise::Convert8StereoLeftToFloat
 
 #include <mmintrin.h>
 #include <xmmintrin.h>

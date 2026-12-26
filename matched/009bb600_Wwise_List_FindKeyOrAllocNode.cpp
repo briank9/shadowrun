@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bb600
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Notes the number of a sound object in the list of a game object, unless it is there already.
+// NAME: Wwise::GameObj_NoteNode
 
 struct KeyHolder {
     int pad[3];

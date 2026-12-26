@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry with the given key and mark from an array, when there is one.
+// NAME: AkKeyFlagArray_Unset_009bd1b0
 
 struct Elem12 {
     int a, b, c;

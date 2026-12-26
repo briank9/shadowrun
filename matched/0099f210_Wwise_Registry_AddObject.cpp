@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a movement path for a sound, unless the largest number is reached.
+// NAME: Wwise::PathMgr_AddPath
 void* __cdecl AkMalloc(int sz, int pool);
 struct Obj {
     Obj* Init(int p);

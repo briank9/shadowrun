@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c2030
 // STATUS: MATCH
+// DOES: [Audio] Creates an action for sound events that switches a sound effect off or on, and enters it into the table of actions.
+// NAME: Wwise::ActionBypassFX_Create
 extern int g_poolId;
 extern void* AkMalloc(unsigned int size, int poolId);
 struct Base {

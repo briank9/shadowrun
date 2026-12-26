@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a76c20 ?ScalarDelete@hkObj@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Destroys the collision agent of class hkMultiRayConvexAgent (multi ray against convex shape, version with the two bodies swapped) and returns the memory if asked to.
+// NAME: hkSymmetricAgentLinearCast_hkMultiRayConvexAgent_DeletingDestructor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

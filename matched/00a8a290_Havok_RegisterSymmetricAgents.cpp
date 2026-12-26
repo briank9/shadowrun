@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for shape collection in the collision dispatcher (collection type 2 with every type, both orders).
+// NAME: hkShapeCollectionAgent_register_00a8a290
 
 typedef void (*AgentFunc)();
 

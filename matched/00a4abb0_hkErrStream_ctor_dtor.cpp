@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), cdecl reference count error with an inlined hkErrorStream
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Debug] Reports a text as an error of the physics engine.
+// NAME: hkError_ReportText
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
 struct hkReferencedObject {
     virtual ~hkReferencedObject();                                     // 0xa4a860

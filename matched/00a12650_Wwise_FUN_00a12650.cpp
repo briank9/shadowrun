@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a12650
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets one of the seven values of the peak limiter under the lock; returns 31 for an unknown number.
+// NAME: Wwise::PeakLimiterParams_SetParam
 
 struct ParamObj {
     virtual void Vf00();

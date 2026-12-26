@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Physics] Destroys a mesh shape: frees the list of its parts and a list of 16-bit numbers.
+// NAME: hkMeshShape_dtor_00a59690
 struct hkThreadMemory {
     void __thiscall deallocateChunk(void* p, int nbytes, int type);
 };

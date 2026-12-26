@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a5b380
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Reports the memory used by a simple mesh shape to a statistics collector.
+// NAME: hkSimpleMeshShape_calcContentStatistics
 struct hkStatisticsCollector {
     virtual void v0();
     virtual void addObject(const char* name, int type, const void* obj);

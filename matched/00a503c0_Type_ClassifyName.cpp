@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Finds the number of a field type from its name, for example "hkArray<", "enum" or a pointer.
+// NAME: hkClassMember_ParseType
 // Havok: map a member type name to its hkClassMember::Type code (refcounted hkString temporaries)
 struct hkStringHeader {
   int m_length;

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c9350
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Looks for the voice that plays the sound with which the given one shall join without a gap; returns 1 when it is in a bus, or when it is still waiting.
+// NAME: Wwise::LEngine_FindNextVoice
 
 struct Sub14 {
     unsigned int GetKey();

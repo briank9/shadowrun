@@ -1,5 +1,7 @@
 // STATUS: MATCH 00a8aa30
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Creates the agent for a mopp shape, in the normal or the swapped version.
+// NAME: hkMoppAgent_create
 // BATCH: fresh_0386
 // FUNCTION: 00a8aa30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -2,6 +2,8 @@
 // Wwise_FUN_009d63b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops reading the file of a sound; with the value 1 the stream is first put back to the place that has not been played yet.
+// NAME: Wwise::SourceStream_Stop
 
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();

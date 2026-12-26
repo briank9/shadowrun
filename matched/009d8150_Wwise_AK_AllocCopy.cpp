@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies the markers of a sound that lie in the present buffer into a new list, when the program wants to hear about them.
+// NAME: Wwise::Source_CopyMarkers
 // FUNCTION: 0x009d8150
 
 extern int g_pool; // 0x1106f94

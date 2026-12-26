@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user more for a continuous playback of this container; a new one starts with one user.
+// NAME: Wwise::SwitchCntr_AddPlayback
 struct RefObj { void AddRef(); void Release(); };   // 0x009a9980, 0x009a9b10
 struct SmartRef {
     RefObj* p;

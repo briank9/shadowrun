@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the settings that a sound object stores for a sound state, or zero.
+// NAME: Wwise::Node_FindState
 struct Ent { unsigned key; void* val; int pad[2]; };
 struct Arr {
     int pad;

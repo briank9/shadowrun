@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for sphere against sphere in the collision dispatcher (shape types 3 and 3).
+// NAME: hkSphereSphereAgent_register_00a81620
 // Havok_RegisterCollisionCallbacks: register an agent's four functions (not flipped, not predictive) for shape type
 // pair (3, 3) with the dispatcher.
 struct hkCollisionDispatcher;

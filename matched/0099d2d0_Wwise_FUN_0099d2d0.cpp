@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches a linked list for the given value and returns an iterator to its node, with the node before it.
+// NAME: AkList_FindEx_0099d2d0
 struct Node {
     Node* next;
     int key;

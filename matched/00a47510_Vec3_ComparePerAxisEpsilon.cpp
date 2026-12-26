@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkVector4::equals4 (Havok FPU build, x87): |this - v| <= eps on x,y,z,w (mask bits x=8,y=4,z=2,w=1).
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Returns whether two vectors are equal in x, y and z up to the given tolerance (second copy).
+// NAME: hkVector4::equals3_00a47510
 #include <math.h>
 
 namespace hkMath {

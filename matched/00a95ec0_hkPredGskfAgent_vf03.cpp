@@ -1,5 +1,7 @@
 // STATUS: MATCH - hkpGskfAgent-style getClosestPoints: aTb, gsk input, one contact point pair, collector
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Finds the closest point between two convex shapes with the stored corners of the last search and reports it to a collector.
+// NAME: hkPredGskfAgent_getClosestPoints
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

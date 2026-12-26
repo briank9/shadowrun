@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the if/else pairs with two identical arms in timerPushW make no code; the reads in their conditions only add stack slot weights.
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Collides a capsule with a triangle for a time step: updates the up to three contact points and removes those that are too far away.
+// NAME: hkCapsuleTriangleAgent_processCollision
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

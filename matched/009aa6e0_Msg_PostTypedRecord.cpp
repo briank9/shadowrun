@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aa6e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells this sound object and what plays below it that the bass volume has changed by the given amount.
+// NAME: Wwise::Node_NotifyLFE
 
 namespace Wwise {
 

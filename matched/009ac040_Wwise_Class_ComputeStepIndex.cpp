@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ac040
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out which sound a sequence container will play next for a game object, without moving on.
+// NAME: Wwise::RanSeqCntr_PeekSequencePosition
 
 struct SubList { virtual void Vf00(); virtual void Vf04(); virtual void Vf08(); virtual unsigned int Length(); };
 struct StepItem { unsigned int u00; unsigned char b04; short s06; };

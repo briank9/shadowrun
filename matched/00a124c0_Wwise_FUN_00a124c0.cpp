@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Creates a peak limiter effect with empty buffers.
+// NAME: Wwise::PeakLimiter_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

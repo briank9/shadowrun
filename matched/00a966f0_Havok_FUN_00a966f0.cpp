@@ -1,8 +1,9 @@
 // STATUS: MATCH
 // stock hkAgent3Bridge-style create: inlined hkpCollisionDispatcher::getNewCollisionAgent (copied from 00a8e630) with J_ on m_createFunc only
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates an old style agent for a pair in the newer stream of agents, and stores it in the entry.
 // FUNCTION: 00a966f0
-// NAME: Havok_FUN_00a966f0
+// NAME: hkAgent3Bridge_create
 template<class T> __forceinline T J_(T x){ return x ? x : x; }
 
 struct hkpShape { int pad[3]; int m_type; };

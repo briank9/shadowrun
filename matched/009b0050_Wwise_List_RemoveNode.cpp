@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b0050
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry with the given value from a linked list and puts its node into the reserve.
+// NAME: AkList_RemoveByValue_009b0050
 
 struct Node {
     Node* pNext;

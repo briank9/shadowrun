@@ -2,6 +2,8 @@
 // COMPILER: 1310
 // FUNCTION: 0x009b0b00
 // STATUS: MATCH
+// DOES: [Audio] Returns the list of sounds for a switch value and creates an empty one when it is missing.
+// NAME: Wwise::SwitchCntr_GetOrAddSwitch
 struct PNode {
     PNode* next;
     int key;

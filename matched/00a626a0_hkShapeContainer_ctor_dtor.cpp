@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a626a0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Sets the tables of virtual functions of a mesh shape that was just loaded from a file.
+// NAME: hkMeshShape_finishLoaded
 extern void* g_shapeContainerVtbl;
 extern void* g_meshShapeVtbl0;
 extern void* g_meshShapeVtbl1;

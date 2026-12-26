@@ -2,6 +2,8 @@
 // FUNCTION: 0x009be2d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares a playing instance that takes over running fades: signs up for them and sets it to stopped or paused when they have ended in the meantime.
+// NAME: Wwise::PBI_InitWithTransitions
 
 struct StateMgr {
     int CheckState(unsigned int in_uHandle, void* in_pKey);

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bbe70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the connection between a value of a sound effect of this playing instance and a game value.
+// NAME: Wwise::PBI_UnsubscribeFxRTPC
 
 struct Mgr {
     int Remove(int v, int b, int c, int d);

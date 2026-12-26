@@ -2,6 +2,8 @@
 // Wwise::Obj_InitOnce
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up the reader of sound bank files with the default speed and priority; returns 2 when that was already done.
+// NAME: Wwise::BankReader_Init
 
 struct Obj {
     int f0;

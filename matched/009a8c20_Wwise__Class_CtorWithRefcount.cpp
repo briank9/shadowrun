@@ -2,6 +2,7 @@
 // NAME: Wwise::Class_CtorWithRefcount
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action that goes on with the next sound of a container later, with the position in its container as starting point.
 // FUNCTION: 009a8c20
 
 struct RefObj {

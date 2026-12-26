@@ -2,6 +2,8 @@
 // Wwise::Buf_ZeroTwoRegions
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Clears the two buffers of the second group of delay lines of the reverb effect.
+// NAME: Wwise::ReverbCombs16_Reset
 
 #include <string.h>
 #pragma intrinsic(memset)

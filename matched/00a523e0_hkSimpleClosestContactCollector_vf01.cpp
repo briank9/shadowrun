@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Keeps a contact point if it is nearer than the one found so far.
+// NAME: hkSimpleClosestContactCollector::addCdPoint
 struct hkContactPoint {
     float x[8];
 };

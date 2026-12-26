@@ -2,6 +2,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Passes four values on to all children that are playing.
+// NAME: Wwise::ActiveParent_ForwardSlot0F
 
 struct Callback {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

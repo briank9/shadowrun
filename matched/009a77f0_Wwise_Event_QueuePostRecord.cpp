@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10; dllimport SetEvent was the only diff)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the state of all playing sounds to the monitor, when the monitor wants it.
+// NAME: Wwise::Monitor_SendVoiceStates
 
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) int __stdcall SetEvent(HANDLE hEvent);

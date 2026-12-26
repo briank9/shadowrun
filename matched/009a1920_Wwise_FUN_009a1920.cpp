@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a1920
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies the 68 bytes of position data of a game object; returns 2 when it is not known.
+// NAME: Wwise::RegistryMgr_GetPosition
 
 struct Data44 {
     int d[11];

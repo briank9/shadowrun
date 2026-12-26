@@ -2,6 +2,8 @@
 // Wwise_FUN_009b6d20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Probably: works out whether the position of a sound depends on a game value (marks 0x100000 and 0x200000) and passes this on to the settings and the playing sounds.
+// NAME: Wwise::Node_UpdatePositionByGameValue
 
 struct Sub {
     void SetFlag(bool b);

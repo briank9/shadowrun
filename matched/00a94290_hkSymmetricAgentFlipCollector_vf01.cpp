@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a94290
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Turns a contact point round, so that the two bodies change places, and passes it on to the real collector.
+// NAME: hkFlipCdPointCollector_addCdPoint
 __declspec(align(16)) struct Point_a94290 {
   char data[0x20];
   int m_20;

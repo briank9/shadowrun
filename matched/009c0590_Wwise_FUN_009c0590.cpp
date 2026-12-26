@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Audio] Creates an empty layer with the given number.
+// NAME: Wwise::Layer_ctor
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 7 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

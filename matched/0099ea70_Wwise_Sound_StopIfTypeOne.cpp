@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0099ea70
 // STATUS: MATCH
+// DOES: [Audio] Pauses a running movement path of a sound at the present moment; returns 38 when it is not running.
+// NAME: Wwise::PathMgr_Pause
 
 struct Mgr {
     unsigned char pad[0x78];

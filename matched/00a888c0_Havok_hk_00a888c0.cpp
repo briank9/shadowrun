@@ -1,5 +1,7 @@
 // STATUS: MATCH (getParent()->getShapeKey() as in the sibling agents; the key is stored before the shape)
 // FLAGS: /O2 /Gy /EHsc /MD /GS-
+// DOES: [Physics] Tests without an agent if the child of a transformed shape touches another body.
+// NAME: hkTransformAgent_staticGetPenetrations
 struct __declspec(align(16)) hkTransform { unsigned char pad[0x40]; void setMul(const hkTransform& a, const hkTransform& b); };
 struct hkShape { unsigned char pad[0x0c]; int m_type; int getType() const { return m_type; } };
 struct hkConvexTransformShape : hkShape { unsigned char pad2[4]; hkShape* m_childShape; unsigned char pad3[0x18]; hkTransform m_transform; const hkShape* getChildShape() const { return m_childShape; } const hkTransform& getTransform() const { return m_transform; } };

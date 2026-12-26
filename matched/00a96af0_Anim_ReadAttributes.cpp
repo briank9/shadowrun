@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates an old Havok file: the file name becomes the animation name and the mark for going on at the end becomes a flag.
+// NAME: hkVersion_UpdateAnimationNameAndFlags
 struct Node { char* base; void* cls; };
 struct Field {
   char* p;

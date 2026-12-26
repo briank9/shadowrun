@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates an old Havok file: sets the type of an animation to unknown.
+// NAME: hkVersion_SetAnimationTypeUnknown
 // Anim_BindInterleavedAnimation: wraps the two objects of param_2 as typed views (class descriptor at 0xfc896c),
 // looks up "HK_INTERLEAVED_ANIMATION" in the first one, and stores the found value into field 0 of the second.
 struct Ref { void* obj; void* klass; Ref(void* src); };

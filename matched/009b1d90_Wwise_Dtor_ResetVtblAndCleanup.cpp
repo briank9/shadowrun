@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009b1d90
 // STATUS: MATCH
+// DOES: [Audio] Destroys a switch container.
+// NAME: Wwise::SwitchCntr_dtor
 
 struct Base1 {
     unsigned char pad[0x18];

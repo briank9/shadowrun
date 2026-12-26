@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Creates an empty delay line of the reverb effect.
+// NAME: Wwise::ReverbDelay_ctor
 struct S {
     int f_0;
     int f_4;

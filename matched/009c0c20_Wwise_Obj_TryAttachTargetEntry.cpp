@@ -2,6 +2,8 @@
 // FUNCTION: 009c0c20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Looks for the sound object of a layer entry by its number and connects it with the layer when it is a child of the same container.
+// NAME: Wwise::LayerAssoc_Attach
 struct Param { char pad[0x20]; int m_id; };
 struct Target {
     virtual void v0() = 0; virtual void v4() = 0; virtual void Release() = 0;

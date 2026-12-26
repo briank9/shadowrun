@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches an array for an entry with the given key and returns an iterator to it, or to the end.
+// NAME: AkArray_FindEx_0099c910
 struct Ent { unsigned key; unsigned pad[3]; };
 struct Iter {
     Ent* p;

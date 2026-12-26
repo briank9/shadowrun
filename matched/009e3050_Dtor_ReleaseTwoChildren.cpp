@@ -2,6 +2,8 @@
 // Wwise::Dtor_ReleaseTwoChildren
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the two buffers of the second group of delay lines of the reverb effect.
+// NAME: Wwise::ReverbCombs16_Term
 
 struct Allocator {
     virtual void v0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (the id is a 16-bit local, masked in place and passed by address)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives the corner points for the given numbers; the high part of a number is the child, the low part the corner of that child.
+// NAME: hkConvexListShape_convertVertexIdsToVertices
 // Stock hkConvexListShape::convertVertexIdsToVertices: the high byte of an id is the child, the low byte its vertex id.
 typedef unsigned short hkVertexId;
 struct hkVector4 {

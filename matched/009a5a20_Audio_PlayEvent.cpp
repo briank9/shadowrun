@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Connects a property of a sound object with a game value through a curve: replaces an older curve with the same number and applies the present value at once.
+// NAME: Wwise::RTPCMgr_SubscribeRTPC
 // COMPILER: 1310
 
 struct CRITICAL_SECTION {

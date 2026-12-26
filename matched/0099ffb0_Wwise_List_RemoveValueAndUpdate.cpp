@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099ffb0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a listener off a running fade; without listeners the fade is marked as finished.
+// NAME: Wwise::TransitionMgr_RemoveTransitionUser
 
 struct AkArray {
     unsigned int* m_pItems;

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] For all paused orders that continue a sound (kind 0x5011), except those in the given list: drops the fade that would resume them.
+// NAME: Wwise::AudioMgr_StopResumeFadesExcept
 
 struct Inner {
     unsigned char pad00[0x14];

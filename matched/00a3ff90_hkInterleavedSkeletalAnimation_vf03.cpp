@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a3ff90
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Animation] Works out the pose of single bones of an uncompressed animation at a given time, with time measurement.
+// NAME: hkaInterleavedSkeletalAnimation::samplePartialPose
 
 #include <intrin.h>
 

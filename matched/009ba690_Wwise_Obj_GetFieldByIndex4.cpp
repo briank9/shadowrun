@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the running fade between two sound states for one of the four values of a sound object.
+// NAME: Wwise::Node_GetStateFade
 
 struct Extra {
     unsigned char pad00[0x14];

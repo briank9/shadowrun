@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys the base object of a reader that can jump within its data and returns the memory if asked to.
+// NAME: hkSeekableStreamReader_DeletingDestructor
 // hkReferencedObject scalar deleting destructor: empty virtual dtor, class operator delete returns the block
 // to the thread's hkThreadMemory (TLS) with the size from m_memSizeAndFlags, memory class 0x13.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

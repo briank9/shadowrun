@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Puts an existing node at the end of a linked list.
+// NAME: AkListBare_AddLast_0099aaf0
 struct Node {
     char pad[0xc];
     Node* next;

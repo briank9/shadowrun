@@ -1,6 +1,8 @@
 // STATUS: MATCH (MI dtor layout)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the common part of a self-filling file stream with its lock.
+// NAME: Wwise::AutoStream_dtor
 struct CS { char pad[24]; };
 extern "C" void __declspec(dllimport) __stdcall DeleteCriticalSection(CS*);
 struct BaseA {

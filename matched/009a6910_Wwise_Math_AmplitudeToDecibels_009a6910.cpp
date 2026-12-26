@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the value of a fade and converts it to decibels; silence is -96.3.
+// NAME: Wwise::Interpolation_FadeInDecibels
 
 struct CurveObj {
     float EvaluateClamped(float x); // 0x9c14e0

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: J_ (x ? x : x) emits no code, it only fixes the x87 operand roles
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Finds how far the moved and turned shape reaches in a direction.
+// NAME: hkConvexTransformShape_getMaximumProjection
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;

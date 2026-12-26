@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ba9a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the connections of a sound object with game values and their curves from a sound bank.
+// NAME: Wwise::Node_ReadRTPCs
 
 template <typename T>
 inline T ReadBankData(unsigned char*& io_rpData, unsigned long& io_rulDataSize) {

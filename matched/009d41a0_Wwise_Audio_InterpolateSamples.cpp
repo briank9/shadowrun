@@ -3,6 +3,8 @@
 // FUNCTION: 0x009d41a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Changes the pitch of one channel of samples by a constant factor; values between two samples are interpolated.
+// NAME: Wwise::Pitch_InterpolateMono
 
 #include <xmmintrin.h>
 

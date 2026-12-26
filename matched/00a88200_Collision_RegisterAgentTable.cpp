@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for phantom shapes in the collision dispatcher (phantom callback type 29 with every type, both orders).
+// NAME: hkPhantomAgent_register_00a88200
 typedef void (*Callback)();
 void Create();
 void Query();

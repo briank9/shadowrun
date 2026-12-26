@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Animation] Reports that this kind of animation cannot give the pose of single bones only.
+// NAME: hkaSkeletalAnimation::samplePartialPose
 struct hkErrStream {
     char pad[0xc];
     hkErrStream(char* buf, int size);

@@ -2,6 +2,8 @@
 // NOTE: the split exit after the last Notify is only there for the ebx/edi choice
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops a playing instance: with a fade, or at once; a fade that is already stopping it is left alone.
+// NAME: Wwise::PBI_Stop
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

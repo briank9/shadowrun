@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions of the shape tree for mopp shapes (type 27) with convex shapes and with each other.
+// NAME: hkMoppAgent_registerConvex
 typedef void (*AgentFunc)();
 
 struct AgentFuncs {

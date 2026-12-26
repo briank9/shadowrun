@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 009cf5a0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds the samples of a channel, multiplied by a volume that may change evenly, to a channel of the mix, eight at a time.
+// NAME: Wwise::Mixer_AddChannel
 // COMPILER: 1310
 
 #include <xmmintrin.h>

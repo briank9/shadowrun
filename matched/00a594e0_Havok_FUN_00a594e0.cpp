@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the empty storage for one part of a mesh shape, with six lists.
+// NAME: hkStorageMeshShape_SubpartStorage_ctor
 // Havok_FUN_00a594e0 (00a594e0)
 struct hkArray {
   hkArray() : m_data(0), m_size(0), m_cap(0x80000000) {}

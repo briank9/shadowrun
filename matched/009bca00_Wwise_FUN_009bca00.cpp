@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes over the new value of a fade of a playing instance; at the end of the fade the sound is stopped or paused when that was its purpose.
+// NAME: Wwise::PBI_TransUpdateValue
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern const float kA, kB, kC;

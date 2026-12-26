@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Animation] Puts the bone transforms of a compressed animation together from the constant and the moving values, as the bit masks of the bones say.
+// NAME: Havok::Animation_RecomposeTracks
 struct hkVector4 {
     float x, y, z, w;
     void setZero4() { x = y = z = w = 0.0f; }

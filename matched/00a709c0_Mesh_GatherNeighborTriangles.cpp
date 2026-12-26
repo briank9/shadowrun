@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Lists the corners of a triangle and those corners of a second triangle that are different; four points mean that they share an edge.
+// NAME: hkWelding_gatherTwoTriangles
 struct hkSimdReal {
   float r;
   __forceinline hkSimdReal(float x) : r(x) {}

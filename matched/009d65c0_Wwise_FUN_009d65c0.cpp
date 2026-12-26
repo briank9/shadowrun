@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves the place in a streamed sound forward without playing; counts loops and returns 17 at the end.
+// NAME: Wwise::SourceStreamPCM_SkipFrames
 // FUNCTION: 009d65c0
 
 struct Fmt {

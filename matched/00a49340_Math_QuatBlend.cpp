@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkQsTransform interpolate (Havok FPU build, x87)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Mixes two transforms by a factor; the turn takes the shorter way and is made a proper one again.
+// NAME: hkQsTransform_Blend
 struct hkSimdReal {
     float m_real;
     __forceinline hkSimdReal() {}

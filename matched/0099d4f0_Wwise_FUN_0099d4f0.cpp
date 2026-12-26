@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Probably: creates an empty group of sound states with its lists.
+// NAME: Wwise::StateGroup_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

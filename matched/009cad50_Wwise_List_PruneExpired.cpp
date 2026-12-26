@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares the voices for all waiting sounds, drops those that fail, and then carries out the orders for the voices.
+// NAME: Wwise::LEngine_ProcessPlayQueue
 struct Payload {
     int f0;
     int state;

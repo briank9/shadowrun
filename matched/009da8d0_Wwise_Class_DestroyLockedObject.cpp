@@ -2,6 +2,8 @@
 // FUNCTION: 0x009da8d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a self-filling file stream and frees the memory if asked to.
+// NAME: Wwise::AutoStreamBlocking_ScalarDtor
 
 struct Base1 {
     int b1;

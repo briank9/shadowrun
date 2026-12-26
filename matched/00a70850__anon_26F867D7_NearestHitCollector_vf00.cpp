@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Keeps a ray hit if it is nearer than the one kept so far.
+// NAME: hkNearestHitCollector_addRayHit
 struct Vector {
   float x, y, z, w;
   Vector& operator=(const Vector& rhs) {

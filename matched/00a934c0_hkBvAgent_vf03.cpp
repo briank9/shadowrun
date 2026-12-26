@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest points between a body and a shape that has a bounding shape: the child is only tested when the bounding shape is touched.
+// NAME: hkBvAgent_getClosestPoints
 // hkpBvAgent::getClosestPoints: check the bounding volume first, then forward to a lazily created child agent.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

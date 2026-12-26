@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Removes the contact point with the given number from the stored contact points of two convex shapes.
+// NAME: hkPredGskfAgent_removePoint
 // hkPredGskfAgent::vf0A (00a94dc0)
 extern "C" void __cdecl f_b0eb20(void* p, int idx);
 struct Entry {

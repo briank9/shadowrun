@@ -3,6 +3,7 @@
 // NAME: Wwise::Obj_CreateWithInitRollback
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a self-filling file stream for the input device that does several transfers at once; cleans up when that fails.
 // FUNCTION: 009ddca0
 namespace AK { namespace MemoryMgr { int __cdecl Free(long poolId, void* ptr); } }
 void __cdecl Cmd_QueueAndSignal(int code);

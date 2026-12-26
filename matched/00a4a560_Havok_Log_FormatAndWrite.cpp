@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Core] Writes a whole number without sign as text to an output stream.
+// NAME: hkOstream_WriteUint
 extern "C" int __cdecl _vsnprintf(char* buf, unsigned int n, const char* fmt, void* args);
 extern "C" int __cdecl Str_CountChars(const char* s);
 

@@ -2,6 +2,8 @@
 // Wwise::Node_GetRootIdAndValue
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Walks up to the first parent that has its own limit of playing sounds (or to the top) and returns its number and its limit (meaning guessed).
+// NAME: Wwise::Node_GetLimitOwner
 
 struct Node {
     int pad0[4];

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d9150
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives a piece of memory back to its memory pool.
+// NAME: Wwise::MemoryMgr_Free
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

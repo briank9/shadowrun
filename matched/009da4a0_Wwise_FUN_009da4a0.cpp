@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // ADDRESS: 0x009da4a0
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Audio] Destroys a file stream for single reads and writes (blocking device).
+// NAME: Wwise::StdStreamBlocking_dtor
 
 extern int g_vt0;
 extern int g_vt1;

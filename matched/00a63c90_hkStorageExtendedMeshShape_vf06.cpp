@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around an extended mesh (triangles and child shapes) for a given position and extra margin.
+// NAME: hkExtendedMeshShape_getAabb
 struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;

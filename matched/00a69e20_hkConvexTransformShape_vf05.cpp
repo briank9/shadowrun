@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Probably: works out how much memory the moved and turned shape and its child need on another processor, and notes where the child will be; -1 if it does not fit.
+// NAME: hkConvexTransformShape_calcSizeForPs3Cell
 // hkConvexTransformShape::vf05 (00a69e20)
 struct Child {
   virtual void vf00();

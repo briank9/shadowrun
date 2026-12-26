@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// DOES: [Network] Looks without waiting whether somebody wants to connect; if so, returns a connection object for it. Used by the visual debugger of the physics engine.
+// NAME: hkBsdSocket::pollForNewClient
 // Havok 4.5 hkBsdSocket::pollForNewClient()
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

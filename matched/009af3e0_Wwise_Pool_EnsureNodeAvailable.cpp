@@ -2,6 +2,8 @@
 // FUNCTION: 0x009af3e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes sure that a linked list has a free node: gets memory for one when the reserve is empty and the limit is not reached yet; returns whether there is one.
+// NAME: AkList_EnsureFreeNode_009af3e0
 
 namespace AK {
 namespace MemoryMgr {

@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (86/86b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00a62640
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the mesh shape: stores the radius and how many bits of a key are the part number.
+// NAME: hkMeshShape_ctor
 struct Arr_a62640 {
     int m_data, m_size, m_cap;
     Arr_a62640() : m_data(0), m_size(0), m_cap(0x80000000) {}

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b6de0
 // STATUS: MATCH
+// DOES: [Audio] Returns whether a sound object, one of its parents or its mixer bus has the given number.
+// NAME: Wwise::Node_IsOrIsInside
 struct List {
     bool ContainsKey(int key);
 };

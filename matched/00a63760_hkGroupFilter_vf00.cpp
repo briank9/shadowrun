@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Checks if two bodies may collide; walks up from the child shapes until it finds the filter value to use.
+// NAME: hkGroupFilter_isCollisionEnabledBodies
 
 struct hkBool {
     char m_bool;

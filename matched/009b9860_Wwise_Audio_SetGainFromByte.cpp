@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b9860
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Mutes a sound object for the data of a game object or ends the muting: with a fade between -96.3 and 0 decibels, or at once.
+// NAME: Wwise::Node_StartMuteFade
 
 struct TargetObj {
     virtual void Vf00(unsigned int in_uParam, float in_fVal, bool in_bFlag);

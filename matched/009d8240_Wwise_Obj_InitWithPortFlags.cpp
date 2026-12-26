@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d8240
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the common part of a sound source and asks which messages (probably: markers and duration) the program wants for this sound.
+// NAME: Wwise::VoiceSource_ctor
 
 struct Info {
     char pad[0xcc];

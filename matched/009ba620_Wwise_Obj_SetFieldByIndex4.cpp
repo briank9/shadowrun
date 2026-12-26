@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ba620
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores the running fade between two sound states for one of the four values volume, bass volume, pitch and low-pass filter (order guessed).
+// NAME: Wwise::Node_SetStateFade
 
 struct Extra {
     int pad[5];

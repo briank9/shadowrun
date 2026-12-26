@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Adds a part made of triangles to an extended mesh and gives it a standard material if it has none.
+// NAME: hkExtendedMeshShape_addTrianglesSubpart
 extern void* g_defaultPtr;
 struct Item38 {
     int m0;

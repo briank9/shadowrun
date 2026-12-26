@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Resumes this sound object at once for the given game object, or for all: sends itself the order of kind 2.
+// NAME: Wwise::Node_Resume
 
 struct Msg
 {

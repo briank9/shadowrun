@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up a fade from the given settings: number format, start and end value, length and first listener; returns 2 for an unknown format.
+// NAME: Wwise::Transition_Init
 
 struct Param {
     int m_id;             // +0x00

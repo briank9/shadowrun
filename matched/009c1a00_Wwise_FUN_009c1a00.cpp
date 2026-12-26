@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c1a00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the list of exceptions of an action from a sound bank.
+// NAME: Wwise::ActionExcept_ReadExceptions
 
 namespace AK {
 namespace MemoryMgr {

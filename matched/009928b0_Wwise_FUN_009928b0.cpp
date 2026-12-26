@@ -2,6 +2,8 @@
 // FUNCTION: 0x009928b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the place in the command buffer from which the next order is read, and moves to the next part of the buffer at the end of one.
+// NAME: Wwise::CommandBuffer_GetReadPtr
 
 struct Pair {
     int base;

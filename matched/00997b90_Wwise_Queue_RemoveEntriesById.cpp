@@ -2,6 +2,8 @@
 // Wwise bank queue: CAkList2 IteratorEx/Erase shape (sisters 00990d00, 00997350); volatile reads of the param keep the id load in edi.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Queues an order to load or unload a sound bank and wakes the loading thread; drops an opposite order that is still waiting and cancels the loading in progress when the bank shall be unloaded.
+// NAME: Wwise::BankMgr_QueueBankCommand
 
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

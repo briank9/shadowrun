@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a writer for binary values and releases the stream behind it.
+// NAME: hkOArchive_dtor
 // hkBaseObject::ctor_dtor (00a50d90): destructor of an hkReferencedObject subclass holding a reference at +8:
 // own vptr, removeReference() on it, then the base dtor's vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

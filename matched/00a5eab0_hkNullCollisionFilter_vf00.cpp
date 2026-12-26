@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destroys an object of class hkNullCollisionFilter and returns the memory if asked to.
+// NAME: hkNullCollisionFilter_DeletingDestructor
 
 typedef unsigned int DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

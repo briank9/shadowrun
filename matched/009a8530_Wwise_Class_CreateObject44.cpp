@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a8530
 // STATUS: MATCH
+// DOES: [Audio] Creates a 68-byte action for sound events, probably the one that stops sounds, and enters it into the table of actions.
+// NAME: Wwise::Action_CreateB_009a8530
 extern int g_poolId;
 extern void* AkMalloc(unsigned int size, int poolId);
 struct Base {

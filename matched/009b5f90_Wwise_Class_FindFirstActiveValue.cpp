@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Walks up from a sound object to its parents until one has its own setting (object at the field that the code calls inner) and returns it; stops at an object that is set to do so.
+// NAME: Wwise::Node_FindOverride
 struct Inner {
     char pad[0x24];
     int val;

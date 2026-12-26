@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Hands out the bone positions relative to the parent bones for writing and marks the ones relative to the model as out of date.
+// NAME: hkaPose::accessPoseLocalSpace
 struct SkelDesc {
   char pad_0[0x10];
   int count_10;

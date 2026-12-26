@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cf500
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the speakers of a mixer: 3 stereo, 0x3f six channels, 0x63f eight channels; returns 2 for others.
+// NAME: Wwise::Mixer_SetChannels
 
 struct Obj {
     int pad[3];

@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a06ae0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Frees the inner reverb and the buffers of the room reverb effect and destroys the effect.
+// NAME: Wwise::RoomVerb_Term
 
 struct Allocator {
     virtual void* Malloc(unsigned int sz) = 0;

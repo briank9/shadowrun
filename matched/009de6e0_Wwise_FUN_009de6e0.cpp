@@ -2,6 +2,8 @@
 // ADDRESS: 0x009de6e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the output volume of the delay effect, converted from decibels to a factor, read under the lock.
+// NAME: Wwise::DelayParams_GetOutputGain
 #include <math.h>
 struct S_009de6e0 {
     virtual void v0();

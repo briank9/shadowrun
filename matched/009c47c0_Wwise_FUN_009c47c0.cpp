@@ -2,8 +2,9 @@
 // FUNCTION: 0x009c47c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NAME: Wwise_FUN_009c47c0
+// NAME: Wwise::ActionResume_Execute
 // STATUS: MATCH
+// DOES: [Audio] Resumes one sound object (0x301x), everything (0x302x) or everything except a list (0x304x), for playing sounds and for waiting orders.
 
 struct GameObjParam {
     unsigned char pad00[0x34];

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a4efa0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Core] Creates a reader for a piece of memory; kind 0 makes a copy of the data, the others use it in place.
+// NAME: hkMemoryStreamReader_ctor
 typedef unsigned long DWORD;
 typedef unsigned short WORD;
 typedef unsigned int size_t;

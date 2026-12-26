@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up the effect step of a voice: creates the sound effect with the given number and prepares it; reports when that fails.
+// NAME: Wwise::FxNode_Init
 // FUNCTION: 0x009d3230
 extern int g_pool;
 extern void* g_tbl;

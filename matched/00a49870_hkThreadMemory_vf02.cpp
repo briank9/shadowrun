@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives the memory object of the thread its first piece of quick stack memory, with the address rounded to 16 bytes.
+// NAME: hkThreadMemory::setStackArea
 // hkThreadMemory::vf02 (00a49870)
 struct hkThreadMemory {
   int pad[8];

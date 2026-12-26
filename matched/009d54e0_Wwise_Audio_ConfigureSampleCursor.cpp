@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d54e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts a plain sound (PCM) that lies in memory: reads its header and works out where the sound and its loop begin and end.
+// NAME: Wwise::SourceMemPCM_Start
 
 struct WaveFmt {
     unsigned short wFormatTag;

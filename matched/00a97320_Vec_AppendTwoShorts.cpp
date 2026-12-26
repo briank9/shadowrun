@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates an old Havok file: turns a fixed pair of small numbers into an array with two entries.
+// NAME: hkVersion_TwoShortsToArray
 // Vec_AppendTwoShorts: versioning helper - read a 2-short member of the old object and store it as a fresh
 // hkArray<hkInt16> {a, b} in the new object (static register-convention function: src in eax, name in ecx).
 struct MemberAccessor {

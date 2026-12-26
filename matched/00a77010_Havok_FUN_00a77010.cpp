@@ -1,5 +1,7 @@
 // STATUS: MATCH (Havok flags + explicit init with volatile m_a..m_d stores)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Creates a collision agent for a pair of bodies: multi sphere against triangle, with the two bodies swapped.
+// NAME: hkMultiSphereTriangleAgent_createSwapped
 // FUNCTION: 00a77010 ?Havok_FUN_00a77010@@YAPAUDerived770@@PAUHolder770@@HHPAX@Z
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

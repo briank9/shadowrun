@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the stored data of one mesh part of a mesh shape: empty lists.
+// NAME: hkStorageMeshSubpart_ctor
 // Havok_FUN_00a5ac00 (00a5ac00)
 struct hkArray {
   hkArray() : m_data(0), m_size(0), m_cap(0x80000000) {}

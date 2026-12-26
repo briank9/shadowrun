@@ -2,6 +2,8 @@
 // Wwise::Pool_AllocNode
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes sure that a linked list has a free node: gets memory for one when the reserve is empty and the limit is not reached yet; returns whether there is one.
+// NAME: AkList_EnsureFreeNode_0099b4e0
 
 extern "C" void* Malloc(int poolId, unsigned int sz);
 

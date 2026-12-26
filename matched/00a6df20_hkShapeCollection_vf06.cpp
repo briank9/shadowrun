@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkpShapeCollection::getAabb (x87 Havok): zero out, first child aabb straight into out, then include every child.
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Works out the box around all children of a shape collection for a given position and extra margin.
+// NAME: hkShapeCollection_getAabb
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 template<class T> inline T J_(T x){ return x ? x : x; }

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the sound output: DirectSound, or one without a device when that is wanted or DirectSound fails.
+// NAME: Wwise::Sink_Create
 typedef unsigned int size_t;
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) DWORD __stdcall GetTickCount(void);

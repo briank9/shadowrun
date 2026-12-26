@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a8b490
 // STATUS: MATCH (hkAabb::setEmpty x87 const-init schedule, /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the shape tree agent: no children yet and an empty box.
+// NAME: hkBvTreeAgent_ctor
 
 struct hkVector4 {
     float x, y, z, w;

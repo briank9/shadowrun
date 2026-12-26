@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Note: identical if/else arms merge to no code; the reads in their conditions only add stack-slot use counts.
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Tests if the capsule and the triangle of this agent touch, and reports it to a collector.
+// NAME: hkCapsuleTriangleAgent_getPenetrations
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

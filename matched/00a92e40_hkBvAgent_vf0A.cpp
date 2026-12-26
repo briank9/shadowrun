@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes a call on to the agent of the child shape, if there is one. Probably: a contact point was removed.
+// NAME: hkBvAgent_removePoint
 struct hkBvAgent_Inner {
     virtual void pad0();
     virtual void pad1();

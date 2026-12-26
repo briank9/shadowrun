@@ -2,6 +2,8 @@
 // FILLER: the stored id is read back through volatile to fix the instruction order (no-code knob)
 // FUNCTION: 00999a70
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the number of a sound bank by its name; a new name gets the next free number.
+// NAME: Wwise::BankMgr_GetBankIDFromString
 // COMPILER: 1310
 
 struct CRITICAL_SECTION {

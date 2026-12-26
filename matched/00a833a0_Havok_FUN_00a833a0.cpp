@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the collector that turns ray hits on a height field into contact points.
+// NAME: hkHeightFieldRayForwardingCollector_ctor
 extern int g_vtbl_00fce534;
 struct Hk {
     int vt;

@@ -2,6 +2,8 @@
 // FUNCTION: 00995500
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up a linked list with a smallest and a largest number of entries and gets the memory for the smallest number.
+// NAME: AkList_Init_00995500
 namespace AK { namespace MemoryMgr { void* __cdecl Malloc(long in_poolId, unsigned long in_uSize); } }
 struct PoolItem {
     PoolItem* m_pNext;

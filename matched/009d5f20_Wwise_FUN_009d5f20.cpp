@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d5f20
 // STATUS: MATCH
+// DOES: [Audio] Puts the source back to the beginning of the sound, if the parameter is zero.
+// NAME: Wwise::SourceMemADPCM_Rewind
 
 struct Sub {
     unsigned char pad[0xcc];

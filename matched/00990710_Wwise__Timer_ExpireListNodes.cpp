@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out every delayed sound order whose time has come and takes it out of the list.
+// NAME: Wwise::AudioMgr_ProcessPendingList
 // COMPILER: 1310
 // FUNCTION: 00990710 ?Expire@Timer@@QAEXXZ
 

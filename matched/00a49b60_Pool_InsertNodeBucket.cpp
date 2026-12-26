@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gets four blocks of one size from the common memory: one is returned, three go into the reserve of the thread.
+// NAME: hkThreadMemory_RefillRow
 struct Node { Node* next; };
 struct Bucket {
     Node* head;

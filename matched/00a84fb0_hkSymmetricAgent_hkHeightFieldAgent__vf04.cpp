@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Sweeps the two bodies of this agent (height field, bodies in the other order) against each other with the path reversed; the hits are turned round again.
+// NAME: hkSymmetricAgent_hkHeightFieldAgent_linearCast_00a84fb0
 // hkSymmetricAgent<hkBvTreeStreamAgent>::vf04: hkSymmetricAgent<AGENT>::linearCast (member, static agent call): copy the
 // linear-cast input with the path negated, wrap the collector(s) in hkSymmetricAgentFlipCastCollector and cast with
 // the bodies swapped.

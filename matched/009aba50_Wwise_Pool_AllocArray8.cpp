@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aba50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gets the memory for the given number of entries of an array; returns 2 when that fails.
+// NAME: AkArray_Reserve_009aba50
 
 namespace AK { namespace MemoryMgr {
     void* Malloc(long pool, unsigned long size);

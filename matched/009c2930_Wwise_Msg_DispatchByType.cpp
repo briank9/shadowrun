@@ -2,6 +2,7 @@
 // NAME: Wwise::Msg_DispatchByType
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops, pauses or resumes everything that another sound event plays: its waiting actions and its sound objects.
 struct ChildItem {
     unsigned char pad00[0x0c];
     int id0c; // 0x0c

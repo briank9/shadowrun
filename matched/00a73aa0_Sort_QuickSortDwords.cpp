@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Sorts a list of 4-byte entries with quicksort.
+// NAME: hkSort_Quick4_00a73aa0
 struct __declspec(align(16)) Less { int pad; bool operator()(unsigned a, unsigned b) const { return a < b; } };
 struct LessArg { int pad; };
 

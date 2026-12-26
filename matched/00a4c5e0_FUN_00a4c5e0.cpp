@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Writes the standard value of a field to a stream; returns 1 when the class has none for it.
+// NAME: hkClass_WriteDefault
 struct Member {
     char data[20];
     int GetSize() const;

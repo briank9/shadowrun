@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMultiSphereAgent::staticGetClosestPoints (4 args, cdecl): stock Havok 4.5 shape, port of matched sister 00a91d50; dispatcher m_agent2Func entry 0x14 bytes, getClosestPoint at +8.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest points between each sphere of a multi sphere shape and another body without an agent.
+// NAME: hkMultiSphereAgent_staticGetClosestPoints
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {

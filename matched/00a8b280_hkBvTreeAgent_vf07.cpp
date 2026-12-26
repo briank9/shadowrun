@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] After a change of the filter: gives each child of a shape tree a real agent if it may collide, or the empty agent if not.
+// NAME: hkBvTreeAgent_updateShapeCollectionFilter
 // hkpBvTreeAgent::updateShapeCollectionFilter: re-check the collision filter for every cached child agent.
 typedef unsigned int hkpShapeKey;
 struct hkBool {

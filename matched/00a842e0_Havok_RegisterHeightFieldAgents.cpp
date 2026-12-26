@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for height field in the collision dispatcher (height field type 21 with sphere shapes type 24, both orders).
+// NAME: hkHeightFieldAgent_register_00a842e0
 // Havok_RegisterHeightFieldAgents: two 18-byte collector-table records (4 function pointers + 2 flags)
 // passed to the collector registry's AddCollectorEntries (heightfield <-> type 0x15/0x18 pair).
 

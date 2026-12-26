@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an output stream that writes into the given growing array.
+// NAME: hkOstream_ctorArray
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct MemMgr {

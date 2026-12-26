@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the distance between two boxes in the space of each box before a test.
+// NAME: hkBoxBoxCollisionDetection_initWorkVariables
 typedef float hkReal;
 struct hkMatrix3;
 struct __declspec(align(16)) hkVector4 {

@@ -1,6 +1,8 @@
 // STATUS: MATCH (fade parameters passed on as an 8-byte struct by value, value as a 4-byte union-like struct, one exit)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Pauses a playing instance, with a fade when wanted, and counts how often it was paused.
+// NAME: Wwise::PBI_Pause
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // ADDRESS: 0x009da550
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Audio] Destroys a self-filling file stream (blocking device).
+// NAME: Wwise::AutoStreamBlocking_dtor
 
 extern int g_vt0;
 extern int g_vt1;

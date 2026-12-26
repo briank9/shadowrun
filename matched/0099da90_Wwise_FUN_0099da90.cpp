@@ -2,6 +2,8 @@
 // FUNCTION: 0099da90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry for a pair of states from the list of special change times.
+// NAME: AkStateTransitions_Remove
 
 struct PairKey99 { int a, b; bool operator==(const PairKey99& o) const { return a == o.a && b == o.b; } };
 struct PairItem99 {

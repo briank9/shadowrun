@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes a call on to the agent of the child shape, if there is one. Probably: a contact point is kept for a while after it was lost.
+// NAME: hkBvAgent_createZombie
 struct hkBvAgent_Inner {
     virtual void pad0();
     virtual void pad1();

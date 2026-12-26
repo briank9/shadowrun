@@ -3,6 +3,7 @@
 // FUNCTION: 0x009c09d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes over a new game value for volume (0), bass volume (1), pitch (2) or low-pass filter (3) of a layer and passes the difference on to its sound objects.
 // NAME: Wwise::Param_ApplyCurveModeSwitch
 
 struct CurveMgr {

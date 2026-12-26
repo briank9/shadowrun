@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an array of 2-byte entries on the quick stack memory of the thread.
+// NAME: hkLocalArray_ctor2_00a3f380
 struct Pool {
     virtual void f0();
     virtual void f1();

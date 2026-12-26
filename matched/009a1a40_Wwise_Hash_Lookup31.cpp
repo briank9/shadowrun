@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a1a40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets how much the way from a game object to a listener is blocked; returns 2 when the object is not known.
+// NAME: Wwise::RegistryMgr_SetObstructionOcclusion
 
 struct Obj {
     int SetSlot(int b, int c, int d);

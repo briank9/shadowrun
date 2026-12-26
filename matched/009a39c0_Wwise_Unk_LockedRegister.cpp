@@ -2,6 +2,8 @@
 // FILLER: the volatile reads of p3 and p1 are a no-code knob that fixes the order of their loads; not from the original.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets a switch group to a value for a game object, reports it and tells all switch containers that follow the group.
+// NAME: Wwise::RTPCMgr_SetSwitch
 // FUNCTION: 0x009a39c0
 
 struct CRITICAL_SECTION;

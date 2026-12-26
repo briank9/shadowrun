@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c5290
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the state of a random container for the given number of sounds: remaining sounds and remaining chances (50 for each).
+// NAME: Wwise::RandomInfo_ctor
 
 namespace Wwise {
 

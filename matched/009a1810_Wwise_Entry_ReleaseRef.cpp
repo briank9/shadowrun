@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Signs a game object off at the sound engine: takes it out of the table, frees it when nothing uses it and reports it.
+// NAME: Wwise::RegistryMgr_UnregisterObject
 namespace MemoryMgr { int Free(long poolId, void* p); }   // 0x009d9150
 extern long g_poolId;                                     // 0x01106dd8
 void Event_PostMessageWithPayload(int a, unsigned long key, int c);   // 0x0098ea50

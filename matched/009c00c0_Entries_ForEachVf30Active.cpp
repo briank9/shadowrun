@@ -2,6 +2,8 @@
 // Wwise::Entries_ForEachVf30Active
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes a change on to all sound objects of a layer that are playing.
+// NAME: Wwise::Layer_NotifyChildren
 
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

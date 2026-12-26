@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a62940
 // FLAGS: /O2 /GS-
+// DOES: [Physics] Works out the box around all children of a list shape and stores its middle and half sizes.
+// NAME: hkListShape_recalcAabbExtents
 
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

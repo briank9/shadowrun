@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user more for a sound state, under the lock of the table of states.
+// NAME: Wwise::State_AddRef
 // FUNCTION: 0x009aaf80
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

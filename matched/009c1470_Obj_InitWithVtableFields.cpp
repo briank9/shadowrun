@@ -2,6 +2,8 @@
 // Wwise::Obj_InitWithVtableFields
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an empty table of function values with its range and number of entries.
+// NAME: Wwise::CurveTable_ctor
 
 struct Obj {
     int f4;

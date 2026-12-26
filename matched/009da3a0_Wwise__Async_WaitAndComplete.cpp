@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads or writes one block for a file stream and waits until that is finished; reports an error when it fails.
 // NAME: Wwise::Async_WaitAndComplete
 extern "C" { __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); }
 void __cdecl Cmd_QueueAndSignal(int code); // 0x00bd8250

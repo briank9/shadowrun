@@ -2,6 +2,8 @@
 // NOTE: the two buffer resets must be written out; an inline Clear() member schedules the stores differently.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up the pitch step of a voice with empty buffers; returns 2 for more than two channels.
+// NAME: Wwise::PitchNode_Init
 
 struct FormatDesc {
     unsigned long u0;

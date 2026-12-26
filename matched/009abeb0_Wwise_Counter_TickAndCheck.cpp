@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Moves a sequence container to its next sound: forwards, or back again at the end when it is set that way, and tells when all rounds are played.
+// NAME: Wwise::RanSeqCntr_NextSequencePosition
 struct Counter {
     int pad0;
     bool started; // +0x4

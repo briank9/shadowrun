@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d2900
 // STATUS: MATCH
+// DOES: [Audio] Passes a value on to the step before the pitch step (virtual function 5), unless the source has ended; the value 1 also drops the rest of the input.
+// NAME: Wwise::PitchNode_ForwardSlot05
 
 struct Sub {
     virtual void V0(); virtual void V1(); virtual void V2();

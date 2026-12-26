@@ -2,6 +2,8 @@
 // Wwise::Ctor_InitBaseWithFlags
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the common part of the actions that play a sound.
+// NAME: Wwise::ActionPlayBase_ctor
 
 struct Base {
     virtual void v0();

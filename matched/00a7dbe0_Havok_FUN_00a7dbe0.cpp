@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a7dbe0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Creates a collision agent for a pair of bodies: sphere against triangle.
+// NAME: hkSphereTriangleAgent_create
 struct Pool {
     void* AllocBlock(int size, int tag);
 };

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b9d70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets a mark of a sound object and updates its values.
+// NAME: Wwise::Node_SetFlagAndUpdate
 
 struct Obj {
     virtual void v0();

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a3f00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds an empty entry to the end of a linked list, from the reserve or with new memory, and returns its place, or zero when that fails.
+// NAME: AkList_AddLast_009a3f00
 
 struct Node {
     Node* pNext;

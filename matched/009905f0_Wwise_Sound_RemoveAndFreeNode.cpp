@@ -2,6 +2,8 @@
 // FUNCTION: 0x009905f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Releases the action of a waiting sound order, frees the order and takes it out of its list.
+// NAME: Wwise::AudioMgr_DestroyPendingAction
 
 namespace AK {
 namespace MemoryMgr {

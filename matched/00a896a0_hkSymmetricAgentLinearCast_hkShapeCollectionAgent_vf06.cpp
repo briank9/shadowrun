@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Cleans up the agents of all children of a shape collection and deletes the agent.
+// NAME: hkShapeCollectionAgent_cleanup
 struct Agent {
     virtual ~Agent();
     virtual void vf1();

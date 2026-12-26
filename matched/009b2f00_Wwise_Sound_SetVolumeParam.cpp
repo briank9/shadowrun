@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lowers the volume of a mixer bus because another one is playing, or brings it back: with a fade, or at once when no time is given.
+// NAME: Wwise::Bus_StartDucking
 struct SoundTarget {
     int pad0[2];
     int transition;   // +0x08

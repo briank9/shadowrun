@@ -2,6 +2,8 @@
 // NOTE: KEEP_USE emits no code, it only adds a use for the register choice
 // FUNCTION: 00a642c0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Returns the key of the next triangle or child shape of an extended mesh; triangles without area are skipped.
+// NAME: hkExtendedMeshShape_getNextKey
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = (char)b; } };
 struct hkVector4 { float x, y, z, w; };
 struct hkpShape { void* m_vtbl; int m_4; int m_userData; int m_type; };

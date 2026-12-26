@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives back the sound buffer that the voice has fetched: its own joined buffer is freed, any other goes back to the last processing step.
+// NAME: Wwise::Voice_ReleaseBuffer
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 namespace AK { namespace MemoryMgr { int __cdecl Free(int pool, void* p); } }

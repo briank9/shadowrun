@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Signs all game objects off at the sound engine and reports each of them.
+// NAME: Wwise::RegistryMgr_UnregisterAll
 typedef long AkMemPoolId;
 namespace AK { namespace MemoryMgr { int Free(AkMemPoolId pool, void* ptr); } }
 extern AkMemPoolId g_poolId; // 0x1106dd8

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: both update paths are inlined helpers like 00a8e0f0 and 00a8e630; no filler
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Collides a body with a shape tree for a time step: asks the tree for the children near the path and updates the list of child agents.
+// NAME: hkBvTreeAgent_processCollisionFlipped
 // Havok 4.5 hkBvTreeAgent::prepareCollisionPartnersProcess: query the bv tree with the (cached) aabb of A, then
 // update the child agents, either in place (m_useFastUpdate) or by merging with the sorted hit list.
 typedef unsigned int hkpShapeKey;

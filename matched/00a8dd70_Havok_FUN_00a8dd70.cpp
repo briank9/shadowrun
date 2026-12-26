@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gets the child shape with a key from a container and keeps both the shape and the key in a body record.
+// NAME: hkBvTreeAgent_getChildShape
 // FUNCTION: 00a8dd70
 struct Result_a8dd70 {
     int a;

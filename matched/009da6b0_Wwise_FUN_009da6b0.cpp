@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a self-filling file stream for the blocking input device and enters it into the list; cleans up when that fails.
+// NAME: Wwise::DeviceBlocking_CreateAuto
 extern int g_DefaultPoolId;
 void* operator new(unsigned int size, int pool);
 namespace AK { namespace MemoryMgr { int Free(long pool, void* p); } }

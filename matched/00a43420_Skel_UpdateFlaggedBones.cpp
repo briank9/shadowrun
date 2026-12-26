@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Works out the position of one bone relative to the whole model, for which only the parents that are out of date are worked out too.
+// NAME: hkaPose::calculateBoneModelSpace
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

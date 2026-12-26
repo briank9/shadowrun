@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10 + unsigned count + m_end/m_cap/m_beg store order)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives an array memory for more entries and moves the present ones there.
+// NAME: AkArray_Grow_0099a010
 // FUNCTION: 0x0099a010
 
 namespace AK {

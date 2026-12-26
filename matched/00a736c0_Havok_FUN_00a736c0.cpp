@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc
 // STATUS: MATCH
+// DOES: [Physics] Constructor of the collector that turns round the hits of a sweep: stores the path and the real collector.
+// NAME: hkSymmetricAgentFlipCastCollector_ctor
 extern const float g_f_f2a7a4;
 extern char Dst_vftable_fcde48[];
 struct Src { int a, b, c, d; };

@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok transformPoints + getRadius()/getTolerance() accessors; tolerance in a named local, which fixes the last x87 operand role in the first transform loop)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest point between two capsules, if they are near enough.
+// NAME: hkCapsuleCapsuleAgent_calcClosestPoint
 // Havok (x87): hkCapsuleCapsuleAgent getClosestPoint helper: transform both capsules' vertices, then
 // hkCollideCapsuleUtilClostestPointCapsVsCaps (0xafaf50). Register ABI: eax=bodyA, esi=bodyB.
 typedef float hkReal;

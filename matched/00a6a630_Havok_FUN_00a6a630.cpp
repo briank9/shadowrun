@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Counts the pieces of a mesh and their triangles: total, largest and average number.
+// NAME: hkConvexPieceMeshShape_calcStreamStatistics
 struct Stats {
     int sum;
     int count;

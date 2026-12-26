@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Asks the child shape for its first corner point and moves it with the shape.
+// NAME: hkConvexTranslateShape_getFirstVertex
 // hkConvexTranslateShape::vf0A (00a68d40)
 struct Vec4 { float x, y, z, w; };
 struct Child {

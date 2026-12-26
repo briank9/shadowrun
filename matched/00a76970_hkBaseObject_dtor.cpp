@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Destructor of the multi ray against convex shape agent: frees its list of contact point numbers.
+// NAME: hkMultiRayConvexAgent_dtor_00a76970
 
 typedef unsigned int DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

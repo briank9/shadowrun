@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, lets a playing instance leave its movement path, ends that path and resets the 3D position settings.
+// NAME: Wwise::PBI_ResetPath
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

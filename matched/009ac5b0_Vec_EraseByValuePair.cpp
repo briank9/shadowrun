@@ -2,6 +2,8 @@
 // Wwise::Vec_EraseByValuePair
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry with the given key from an array, when there is one.
+// NAME: AkArray_Remove_009ac5b0
 
 struct Entry { int key; int val; };
 

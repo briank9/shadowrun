@@ -1,5 +1,7 @@
 // STATUS: MATCH (begin()/end() walk over 12-byte entries, agent tested through a __restrict local so cl does not reuse the first load)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Passes a call on to all child agents of a shape tree agent. Probably: the time information of the pair is no longer valid.
+// NAME: hkBvTreeAgent_invalidateTim
 struct TreeChildAgent {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

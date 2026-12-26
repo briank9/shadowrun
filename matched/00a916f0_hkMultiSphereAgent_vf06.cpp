@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Cleans up the agents of all spheres of a multi sphere shape and deletes the agent.
+// NAME: hkMultiSphereAgent_cleanup
 struct Agent {
     virtual ~Agent();
     virtual void vf1();

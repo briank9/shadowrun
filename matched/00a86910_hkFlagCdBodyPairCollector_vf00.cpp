@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys an object of class hkFlagCdBodyPairCollector and returns the memory if asked to.
+// NAME: hkFlagCdBodyPairCollector_DeletingDestructor
 // hkCdBodyPairCollector::vf00: scalar deleting destructor; class operator delete puts the 0x?-byte block on the
 // hkThreadMemory small-block free list (+0x40/+0x44), flushing a full row first (limit at +0x34).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a switch value with an empty list of sounds to a container, unless it exists already.
+// NAME: Wwise::SwitchCntr_AddSwitch
 // FUNCTION: 009b0ed0
 struct Node_9b {
     Node_9b* next;

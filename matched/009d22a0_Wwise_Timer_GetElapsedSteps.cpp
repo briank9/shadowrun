@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d22a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out from the clock how many frames of 21 milliseconds have passed, for the output without a sound device.
+// NAME: Wwise::SinkDummy_GetFramesNeeded
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Notes the result of a finished transfer of a file stream, sets the new state and wakes the thread that waits for it.
+// NAME: Wwise::StdStream_UpdateTask
 typedef void* HANDLE;
 struct CRITICAL_SECTION { unsigned char data[0x18]; };
 extern "C" {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Returns the number of spheres of the child shape.
+// NAME: hkConvexTranslateShape_getNumCollisionSpheres
 
 struct hkChildShape {
     virtual void vf00();

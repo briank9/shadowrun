@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a8330
 // STATUS: MATCH
+// DOES: [Audio] Takes the action with the given number out of a sound event.
+// NAME: Wwise::Event_RemoveAction
 struct Item {
     virtual void v0();
     virtual void v4();

@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099d000
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the sound state with the given number and tells all sound objects that use it that its values have changed.
+// NAME: Wwise::StateMgr_NotifyStateModified
 
 struct Hold {
     virtual void Vf0() = 0;

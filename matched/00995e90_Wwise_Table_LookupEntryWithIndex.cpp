@@ -2,6 +2,8 @@
 // FUNCTION: 0x00995e90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads a number and a mark out of a packed table of a sound bank; returns -1 for an empty entry.
+// NAME: Wwise::Bank_GetEntryInfo
 
 struct Entry {
     int a;

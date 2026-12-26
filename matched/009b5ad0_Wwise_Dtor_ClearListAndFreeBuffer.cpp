@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10: inline ~Mid() with _ReadWriteBarrier() keeps vft stores before m_buf load)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a mixer bus: ends the lowering of other buses, frees its lists and forgets it as the main bus when it was that.
+// NAME: Wwise::Bus_dtor
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 namespace AK { namespace MemoryMgr { void __cdecl Free(int poolId, void* p); } }

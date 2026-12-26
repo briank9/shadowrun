@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Math] Checks if a triangle has no usable area: two corners nearly equal or all three on one line.
+// NAME: hkTriangleUtil_isDegenerate
 struct hkBool {
     char value;
     hkBool(bool b) : value(b) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys an output stream and releases the stream object behind it.
+// NAME: hkOstream_dtor
 // hkBaseObject::ctor_dtor (00a4a860): destructor of an hkReferencedObject subclass holding a reference at +8:
 // own vptr, removeReference() on it, then the base dtor's vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

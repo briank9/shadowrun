@@ -2,6 +2,8 @@
 // ADDRESS: 0x009add30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes a value to the playlist of a container (virtual function 6) and updates the container.
+// NAME: Wwise::RanSeqCntr_CallPlaylist06
 
 struct IObj {
     virtual void v0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok 5.1 FPU setRotatedDir from 00a487d0 + add4(parent translation) + __forceinline hkVector4 operator=)
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Sets all bones with a locked position back to their place in the basic pose, relative to the present parent bone.
+// NAME: hkaSkeletonUtils_LockTranslationsToReference
 typedef float hkReal;
 typedef float hkSimdReal;
 struct hkQuadReal { hkReal x, y, z, w; };

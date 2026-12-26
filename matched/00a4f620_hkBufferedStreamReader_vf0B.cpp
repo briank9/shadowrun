@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Fills the buffer of a buffered reader from the stream behind it; returns 1 when nothing came.
+// NAME: hkBufferedStreamReader::prepareBuffer
 struct Inner {
     virtual void vf00();
     virtual void vf01();

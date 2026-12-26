@@ -1,6 +1,8 @@
 // STATUS: MATCH (from twin 009b46b0)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the child with the given number from a group of sound objects.
+// NAME: Wwise::ActorMixer_RemoveChild
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

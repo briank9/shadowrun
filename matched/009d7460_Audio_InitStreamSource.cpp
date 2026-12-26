@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a source whose sound is made by a plug-in, with the parameters and the memory that the plug-in needs.
+// NAME: Wwise::SourcePlugin_ctor
 
 inline void* __cdecl operator new(unsigned int, void* p) { return p; }
 

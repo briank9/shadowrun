@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a9b10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user less for the list of open containers and frees it when nobody uses it any more.
+// NAME: Wwise::ContinuationList_Release
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* lpAddend);
 

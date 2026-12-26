@@ -1,6 +1,8 @@
 // FUNCTION: 00a56210
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Finds the triangles of a height map near a sphere: makes a box around the sphere and searches with that.
+// NAME: hkTriSampledHeightFieldBvTreeShape::querySphere
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;

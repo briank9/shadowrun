@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a57230
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Tests whether a ray hits a moved shape: moves the ray into the space of the shape inside and turns the result back.
+// NAME: hkTransformShape::castRay
 
 #include <intrin.h>
 template<class T> inline T J_(T x){ return x ? x : x; }

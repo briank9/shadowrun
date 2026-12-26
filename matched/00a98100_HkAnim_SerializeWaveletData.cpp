@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Updates an old Havok file: packs the separate lists of a wavelet compressed animation into one data block.
+// NAME: hkVersion_PackWaveletAnimation
 // Havok versioning rewrites the wavelet animation arrays as one packed data buffer.
 struct hkClass;
 struct hkClassEnum {

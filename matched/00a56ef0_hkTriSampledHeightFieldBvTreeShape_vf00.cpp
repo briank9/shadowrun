@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the search helper for the triangles of a height map, releases the shape inside and returns its memory if asked to.
+// NAME: hkTriSampledHeightFieldBvTreeShape_DeletingDestructor
 // hkTriSampledHeightFieldBvTreeShape::vf00: scalar deleting destructor (novtable hkReferencedObject subclass): the
 // embedded container at +0x10 drops its shape reference, base vptr, hkThreadMemory delete (class 0x25).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

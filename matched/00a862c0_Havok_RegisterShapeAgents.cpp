@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for convex shape against list of convex shapes in the collision dispatcher (convex type 1 and convex list type 17, all orders).
+// NAME: hkConvexListAgent_register_00a862c0
 typedef void (*AgentFunc)();
 
 struct AgentFuncs {

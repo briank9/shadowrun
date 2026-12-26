@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d9e60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the input device with the given number; returns 31 when there is none (second copy).
+// NAME: Wwise::StreamMgr_DestroyDeviceB
 
 namespace Wwise {
 

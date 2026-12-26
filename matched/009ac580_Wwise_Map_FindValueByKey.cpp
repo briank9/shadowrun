@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009ac580
 // STATUS: MATCH
+// DOES: [Audio] Searches an array for a key and returns the place of its value, or zero.
+// NAME: AkArray_Exists_009ac580
 
 struct Pair {
     int key;

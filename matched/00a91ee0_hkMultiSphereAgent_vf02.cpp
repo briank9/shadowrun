@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMultiSphereAgent::getPenetrations (vf02, 4 args): stock Havok 4.5 shape, port of matched sisters 00a91730/00a91be0; early out on the collector flag.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tests with the agents of the spheres if a multi sphere shape touches another body; stops when the collector has seen enough.
+// NAME: hkMultiSphereAgent_getPenetrations
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

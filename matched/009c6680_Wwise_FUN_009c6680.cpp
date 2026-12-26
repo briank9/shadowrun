@@ -2,6 +2,8 @@
 // Wwise_FUN_009c6680
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, sets a second place or direction in the 3D position settings of a sound.
+// NAME: Wwise::Positioning_SetVectorB
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bbd50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the settings of the two sound effects of a playing instance; returns the result of the last one.
+// NAME: Wwise::PBI_ReleaseEffects
 
 struct Allocator;
 extern Allocator g_alloc;

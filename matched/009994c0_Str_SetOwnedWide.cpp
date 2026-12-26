@@ -2,6 +2,8 @@
 // NOTE: two separate tests of pszStr, not if/else: that puts the return of the success path behind the Unset block.
 // FUNCTION: 009994c0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a copy of the name of a sound bank under its number, or removes the name when none is given.
+// NAME: Wwise::BankMgr_SetBankName
 // COMPILER: 1310
 
 extern "C" {

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a57040
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Creates a shape that places another shape with a fixed position and turn, and works out the matching rotation number.
+// NAME: hkTransformShape_ctor
 typedef unsigned short WORD;
 
 struct hkRef {

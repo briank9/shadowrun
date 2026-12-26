@@ -2,6 +2,8 @@
 // Wwise::AK_FreeHashBuckets
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes and frees all entries of a hash table with 31 chains.
+// NAME: AkHashList_RemoveAll_00993640
 
 namespace AK {
 namespace MemoryMgr {

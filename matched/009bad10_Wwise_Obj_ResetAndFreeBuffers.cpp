@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the common part of a sound object: signs it off from game values and sound states and frees its lists.
+// NAME: Wwise::Node_dtor
 
 extern int g_pool;      // 0x1106dd8
 extern int g_str;       // 0x110c808

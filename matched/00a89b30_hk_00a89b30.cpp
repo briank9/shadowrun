@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a89b30
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Sweeps a body against all children of a shape collection that the filter allows, without an agent.
+// NAME: hkShapeCollectionAgent_staticLinearCast
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 #pragma intrinsic(_ReadWriteBarrier)

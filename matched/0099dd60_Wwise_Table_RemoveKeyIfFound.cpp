@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099dd60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a sound object out of the list of those that follow a state group; returns 20 when the group is unknown.
+// NAME: Wwise::StateMgr_RemoveMember
 
 struct Sub {
     void Action(int param);

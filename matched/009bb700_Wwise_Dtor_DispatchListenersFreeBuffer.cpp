@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bb700
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a game object of the sound engine and lets all sound objects forget it.
+// NAME: Wwise::GameObj_dtor
 
 namespace AK {
 namespace MemoryMgr {

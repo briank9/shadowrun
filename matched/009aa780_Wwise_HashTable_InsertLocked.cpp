@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aa780
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, enters an object into a hash table with 31 chains by its number.
+// NAME: AkHashListBare_Set_009aa780
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCS);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCS);

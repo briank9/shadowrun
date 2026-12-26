@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
+// DOES: [Physics] Finds the corner of a box that is farthest in a direction, from the signs of the direction.
+// NAME: hkBoxShape_getSupportingVertex
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
     __forceinline void setMulSigns4(const hkVector4& a, const hkVector4& b) {

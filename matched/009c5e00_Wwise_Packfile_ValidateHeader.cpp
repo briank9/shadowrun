@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether a sound object may become a child of this container: 4 wrong kind, 21 has a parent already, 5 is a child already, 23 is the object itself, 9 would make a circle.
+// NAME: Wwise::Container_CanAddChild
 
 enum RES { RES_1 = 1, RES_4 = 4, RES_5 = 5, RES_9 = 9, RES_15 = 0x15, RES_17 = 0x17 };
 struct Child

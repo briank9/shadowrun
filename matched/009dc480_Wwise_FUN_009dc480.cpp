@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NAME: Wwise_FUN_009dc480
+// DOES: [Audio] Works out which part of the file a self-filling stream has to read next, and how much; jumps back to the start of the loop at its end.
+// NAME: Wwise::AutoStream_GetNextRead
 // FUNCTION: 0x009dc480
 // NOTE: the named reference for the first position store is a no-code knob that keeps the store order.
 typedef unsigned long AkUInt32;

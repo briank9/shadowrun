@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a6b6e0
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a collision filter that holds a list of other filters.
+// NAME: hkCollisionFilterList_ctor
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsIndex;
 

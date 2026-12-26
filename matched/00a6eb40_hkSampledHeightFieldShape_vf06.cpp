@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around a height field for a given position and extra margin.
+// NAME: hkSampledHeightFieldShape_getAabb
 typedef float hkReal;
 struct hkTransform;
 struct __declspec(align(16)) hkVector4 {

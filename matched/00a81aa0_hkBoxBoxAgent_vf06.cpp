@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives back all contact points of the two boxes and deletes the agent.
+// NAME: hkBoxBoxAgent_cleanup
 struct Mgr {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void release(unsigned int id, void* ctx);

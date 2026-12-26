@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Creates an empty sound output with cleared measurements for the loudest and quietest sample.
+// NAME: Wwise::Sink_ctor
 extern char g_ref_0_0;
 struct S {
     void* f_0;

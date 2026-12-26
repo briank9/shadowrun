@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates an array on the quick stack memory of the thread.
+// NAME: hkLocalArray_ctor_00a47a20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {

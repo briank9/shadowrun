@@ -2,6 +2,8 @@
 // Wwise::Pool_AllocRecord4Dwords
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Queues an order for the sound engine that concerns one playing instance.
+// NAME: Wwise::CmdQueue_Enqueue
 
 struct Rec {
     int a, b, c, d;

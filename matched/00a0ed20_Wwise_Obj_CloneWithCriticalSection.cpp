@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a0ed20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Makes a copy of the parameters of the tone generator in new memory; returns zero when there is none.
+// NAME: Wwise::ToneParams_Clone
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCriticalSection);
 

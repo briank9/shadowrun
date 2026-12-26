@@ -2,6 +2,8 @@
 // FUNCTION: 0x00994010
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Switches the effect of a sound environment off or on and reports it.
+// NAME: Wwise::EnvironmentMgr_SetBypass
 
 namespace Wwise {
 

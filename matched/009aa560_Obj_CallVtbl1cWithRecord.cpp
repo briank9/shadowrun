@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aa560
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops this sound object at once for the given game object, or for all: sends itself the order of kind 0.
+// NAME: Wwise::Node_Stop
 
 namespace Wwise {
 

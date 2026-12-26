@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I19)
+// DOES: [Physics] Creates a collision agent for a pair of bodies: sphere against box, with the two bodies swapped.
+// NAME: hkSphereBoxAgent_createSwapped
 // Havok collision-agent factory `create(bodyA, bodyB, input, mgr) { return new D(mgr); }`: class operator new =
 // allocateChunk(0x10, 0x1d) + m_memSizeAndFlags, refcount 1, m_mgr, m_s = -1 set in the base ctor.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

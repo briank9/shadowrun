@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Looks up the pair of values that a game object stores for a sound object; gives -1 and 0 when there is none.
+// NAME: Wwise::GameObj_GetNodeValue
 
 struct Pair
 {

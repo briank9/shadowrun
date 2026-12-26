@@ -2,6 +2,8 @@
 // Wwise::Entries_NotifyType3Args
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells all playing sound objects of a layer that the bass volume has changed by the given amount.
+// NAME: Wwise::Layer_NotifyLFE
 
 struct Params {
     int type;

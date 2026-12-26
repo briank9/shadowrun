@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Asks this agent (multi sphere, bodies in the other order) for the closest points of its two bodies; the found points are turned round again.
+// NAME: hkSymmetricAgentLinearCast_hkMultiSphereAgent_getClosestPoints_00a92920
 // hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf03: getClosestPoints: wrap the point collector
 // in a local hkFlipCdPointCollector (early-out distance HK_REAL_MAX) and call the agent with the bodies swapped.
 struct hkCdBody;

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares a mixing step for stereo or six channels, as the output has them, and carries it out.
+// NAME: Wwise::Mixer_SetupByLayout
 
 struct Buf {
     unsigned int pad00;

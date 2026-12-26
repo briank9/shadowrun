@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkMultiSphereAgent::staticGetPenetrations: stock Havok shape, port of the matched member version 00a91ee0; dispatches through the agent2 function table.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tests without an agent if a multi sphere shape touches another body; stops when the collector has seen enough.
+// NAME: hkMultiSphereAgent_staticGetPenetrations
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

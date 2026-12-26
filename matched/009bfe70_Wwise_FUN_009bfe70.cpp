@@ -2,6 +2,8 @@
 // Wwise_FUN_009bfe70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Connects a value of a layer with a game value through a curve and notes that this value is connected.
+// NAME: Wwise::Layer_SubscribeRTPC
 
 struct Obj;
 

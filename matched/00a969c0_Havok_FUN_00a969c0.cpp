@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00af7670)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Reflection] Updates an old Havok file by one version, with the list of changed classes for that step.
+// NAME: hkVersion_UpdateStep_00a969c0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

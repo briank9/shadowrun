@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a6b800 ??1hkCollisionFilterList@@UAE@XZ
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Destructor of the filter list: gives up all filters in it.
+// NAME: hkCollisionFilterList_dtor
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
 extern DWORD g_tlsSlot; // 0x195b754

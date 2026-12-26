@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009d6290
 // STATUS: MATCH
+// DOES: [Audio] Fetches the first part of a sound file and reads its header; returns 63 while the data are not there yet.
+// NAME: Wwise::SourceStream_ReadHeader
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Inner {

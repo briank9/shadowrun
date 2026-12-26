@@ -2,6 +2,8 @@
 // FUNCTION: 0x009bdd20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the pitch of a playing instance, own value plus random part, and works out its values first when they are out of date.
+// NAME: Wwise::PBI_GetPitch
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

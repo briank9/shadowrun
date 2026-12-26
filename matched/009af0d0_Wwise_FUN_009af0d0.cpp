@@ -2,6 +2,8 @@
 // FUNCTION: 0x009af0d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether a list of numbers contains the given number; a missing list contains nothing.
+// NAME: Wwise::IdArray_Contains
 
 struct IntArr {
     int pad0;

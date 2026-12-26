@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b6cf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the address of the record at offset 0x24, probably for the sound effect, of this sound object or of the parent whose settings it uses.
+// NAME: Wwise::Node_GetFxRecord
 
 struct Obj {
     virtual void v0();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Converts samples from decimal numbers to 16 bits, sixteen at a time.
+// NAME: Wwise::ConvertFloatToInt16
 // FUNCTION: 009d1fc0
 // COMPILER: 1310
 #include <xmmintrin.h>

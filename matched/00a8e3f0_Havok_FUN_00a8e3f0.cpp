@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees a temporary Havok array and gives its quick stack memory back to the thread.
+// NAME: hkLocalArray_dtor_00a8e3f0
 // hkLocalArray<int>::~hkLocalArray(): give the stack block back, then the inlined ~hkArray (0x622340).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

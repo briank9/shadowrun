@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] When a playing instance has a movement path or similar (field at offset 0x34), passes it to its sound object.
+// NAME: Wwise::PBI_NotifyPathUse
 struct Target {
     virtual void v0();
     virtual void v1();

@@ -2,6 +2,8 @@
 // Wwise_FUN_009c5b10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds the place of a sound object in the playlist of a sequence container; returns whether it is there.
+// NAME: Wwise::PlaylistSequence_IndexOf
 
 struct Arr {
     int pad[2];

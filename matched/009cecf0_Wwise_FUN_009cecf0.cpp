@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cecf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the entry for a key in a linked list and creates it when it is missing.
+// NAME: AkMapList_GetOrAdd_009cecf0
 
 namespace Wwise {
 

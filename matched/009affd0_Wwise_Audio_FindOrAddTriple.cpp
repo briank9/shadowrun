@@ -2,6 +2,8 @@
 // FUNCTION: 0x009affd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stores a value under a key in a linked list: replaces the old one or adds a new entry; returns its place, or zero when there is no memory.
+// NAME: AkMapList_Set_009affd0
 
 struct Val10 {
     int a, b, c, d;

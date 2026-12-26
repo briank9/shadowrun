@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Changes the pitch of one channel of samples while the pitch itself moves evenly to a new value; values between two samples are interpolated.
+// NAME: Wwise::Pitch_InterpolateMonoRamp
 // FUNCTION: 009d3c40
 // COMPILER: 1310
 #include <xmmintrin.h>

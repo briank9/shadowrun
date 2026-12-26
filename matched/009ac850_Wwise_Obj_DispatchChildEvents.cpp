@@ -2,6 +2,8 @@
 // FUNCTION: 009ac850
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes an order such as stop or pause on to all children, except those in the list of exceptions.
+// NAME: Wwise::ParentNode_ExecuteActionExcept
 struct Evt9ac { int type; int id; int flag8; int padc; int pad10; bool b14; };
 struct Child9ac {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();

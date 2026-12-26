@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b6970
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes two numbers and a place on to the 3D position settings of a sound object, probably for a point of a movement path; does nothing without such settings.
+// NAME: Wwise::Node_SetPathPoint
 
 namespace Wwise {
 

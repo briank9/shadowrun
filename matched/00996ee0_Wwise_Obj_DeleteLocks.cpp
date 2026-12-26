@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 00996ee0
 // STATUS: MATCH
+// DOES: [Audio] Destroys the manager of the sound banks with its four locks and its file reader.
+// NAME: Wwise::BankMgr_dtor_00996ee0
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 struct Sub {
     char pad[0x54];

@@ -2,6 +2,8 @@
 // Wwise_FUN_009d9e10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the input device with the given number; returns 31 when there is none.
+// NAME: Wwise::StreamMgr_DestroyDevice
 
 struct Device {
     virtual void v0(); virtual void v1(); virtual void v2();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out the box around a packed convex shape for a given position and extra margin.
+// NAME: hkPackedConvexVerticesShape_getAabb
 struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;
 };

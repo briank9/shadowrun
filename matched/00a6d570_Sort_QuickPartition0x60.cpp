@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Sorts a list of 96-byte entries with quicksort.
+// NAME: hkSort_Quick96_00a6d570
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     Vec4& operator=(const Vec4& v) { x=v.x; y=v.y; z=v.z; w=v.w; return *this; }

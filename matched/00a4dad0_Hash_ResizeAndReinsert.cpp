@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives a hash table with 64-bit keys a new size and enters all entries again.
+// NAME: hkPointerMap64_Resize
 // hkMap<hkUint64,hkUint64>::resizeTable(int newcap)
 #include <windows.h>
 #include <string.h>

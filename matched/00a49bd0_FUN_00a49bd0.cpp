@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Gives blocks of one size from the reserve of the thread back to the common memory: all of them, or until half of the allowed number is left.
+// NAME: hkThreadMemory_ClearRow
 // Pool batch release: pop up to 4 nodes per round from free list[idx], hand them to a virtual sink.
 struct Node { Node* next; };
 struct FreeList {

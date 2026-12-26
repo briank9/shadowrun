@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a88170
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Tells the phantom shapes of a pair about the other body, but creates no agent; nothing in the program seems to call it.
+// NAME: hkPhantomAgent_notifyOnly
 struct Shape {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

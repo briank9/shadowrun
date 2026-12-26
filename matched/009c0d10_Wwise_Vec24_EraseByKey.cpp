@@ -2,6 +2,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Removes the entry with the given key from an array, when there is one.
+// NAME: AkArray_Remove_009c0d10
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

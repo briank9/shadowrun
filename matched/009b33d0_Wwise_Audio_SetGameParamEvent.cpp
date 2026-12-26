@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes the low-pass filter of a sound object by order of a sound event, with a fade when wanted, and reports it to the monitor (0x69).
+// NAME: Wwise::Node_SetLowPassAction
 
 extern "C" void Event_QueueAndSignal(int code, int id, int a, float val, int type, int p5);
 extern "C" void Msg_PostEvent4(int code, int id, int a);

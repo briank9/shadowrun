@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099c2e0
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Closes the part of the sound engine that starts sounds: shuts the mixer down and frees the lists of instances and orders.
+// NAME: Wwise::Renderer_Term
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);

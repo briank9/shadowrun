@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gets the memory for the buffer of a buffered reader and marks it as empty.
+// NAME: hkBufferedStream_InitBuffer
 struct HeapIf {
   virtual void* Alloc(unsigned int size, unsigned int tag, unsigned int align);
 };

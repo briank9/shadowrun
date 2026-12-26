@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099c940
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry of an iterator from an array, moves the later ones down and returns the iterator.
+// NAME: AkArray_Erase_0099c940
 
 namespace Wwise {
 

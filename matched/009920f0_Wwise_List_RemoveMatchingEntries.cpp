@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Resumes the paused sound orders of a game object, or of all, except those in the given list; orders that were paused several times only count down unless all pauses shall end.
+// NAME: Wwise::AudioMgr_ResumePausedExcept
 
 struct MatchItem {
     unsigned long pad0;

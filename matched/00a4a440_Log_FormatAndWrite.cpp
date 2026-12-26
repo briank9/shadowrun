@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Core] Writes a 16-bit whole number as text to an output stream.
+// NAME: hkOstream_WriteShort
 void Format(char* buffer, unsigned size, const char* format, ...);
 int Str_CountChars(const char* text);
 

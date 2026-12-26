@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds a sound object by its number, calls one of its virtual functions (byte offset 0xd4, or slot 53) with the given value and returns the result.
+// NAME: Wwise::Node_CallById
 struct Node {
     virtual void v0(); virtual void v1(); virtual void Release();
     virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();

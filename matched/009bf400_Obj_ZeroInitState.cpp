@@ -2,6 +2,8 @@
 // Wwise::Obj_ZeroInitState
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an empty movement path for a sound.
+// NAME: Wwise::Path_ctor
 
 struct Arr {
     unsigned int cap;

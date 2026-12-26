@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys a random or sequence container and frees its memory if asked to.
+// NAME: Wwise::RanSeqCntr_ScalarDtor
 
 struct Base1 {
     int pad1[6];

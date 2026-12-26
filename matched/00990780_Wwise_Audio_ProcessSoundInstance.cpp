@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out a sound order at once, or puts it into the list of waiting orders, sorted by time, when it has a delay.
+// NAME: Wwise::AudioMgr_EnqueueOrPlayAction
 
 struct S16 {
     int a, b, c, d;

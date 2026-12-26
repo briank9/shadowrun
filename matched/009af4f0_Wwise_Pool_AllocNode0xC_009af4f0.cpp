@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009af4f0
 // STATUS: MATCH
+// DOES: [Audio] Makes sure that a linked list has a free node: gets memory for one when the reserve is empty and the limit is not reached yet; returns whether there is one.
+// NAME: AkList_EnsureFreeNode_009af4f0
 namespace AK { namespace MemoryMgr { void* Malloc(long pool, unsigned long size); } }
 struct Node {
     Node* next;

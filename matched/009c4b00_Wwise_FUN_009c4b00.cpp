@@ -1,4 +1,6 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// DOES: [Audio] Passes a change on to the playing instances of a sound: to those of one game object, or to all except the ones with their own value.
+// NAME: Wwise::SoundBase_NotifyInstances
 // COMPILER: 1310
 struct Range { int pad_0; int* begin; int* end; };
 struct Arg { int pad_0; int key; int pad_1; Range* r; };

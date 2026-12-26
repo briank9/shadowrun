@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template vforward1)
+// DOES: [Physics] Passes a call on to virtual function 14 of the same object.
+// NAME: Havok::ForwardSlot0E_00a53850
 struct S {
     virtual void v00();
     virtual void v01();

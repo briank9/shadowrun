@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), file-static function, block size read through a const reference
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Animation] Unpacks the block of a delta-compressed animation that holds the given frame, with time measurement.
+// NAME: Havok::Delta_DecompressBlock
 
 #include <intrin.h>
 

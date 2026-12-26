@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Checks that the marks of the bones of a pose agree with each other.
+// NAME: hkaPose::checkConsistency
 struct Hdr { char pad0[0x10]; int n; };
 struct Flags {
   Hdr* h;                 // +0x00

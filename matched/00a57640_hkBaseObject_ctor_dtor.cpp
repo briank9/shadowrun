@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a moved shape and releases the shape inside.
+// NAME: hkTransformShape_dtor
 // hkBaseObject::ctor_dtor (00a56eb0): destructor (novtable hkReferencedObject subclass): the embedded container
 // at +0x10 drops its shape reference, then the base vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

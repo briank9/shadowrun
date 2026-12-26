@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a880a0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Physics] Creates the agent for a pair with a phantom shape and tells the phantom that a body has entered.
+// NAME: hkPhantomAgent_create
 
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks this agent (sphere against box, bodies in the other order) if its two bodies touch; the found pairs are turned round again.
+// NAME: hkSymmetricAgentLinearCast_hkSphereBoxAgent_getPenetrations_00a7d510
 // hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf02: getPenetrations (member):
 // wrap the collector in a local hkFlipCdBodyPairCollector and call the agent with the bodies swapped.
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };

@@ -2,7 +2,8 @@
 // TARGET: 0x009e06e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-// NAME: Wwise_FUN_009e06e0
+// DOES: [Audio] Sets up the delay effect: chooses the function for 1, 2, 6 or 8 channels, gets the memory for the delayed samples and works out the start volume.
+// NAME: Wwise::Delay_Init
 
 extern "C" double __cdecl pow(double, double);
 #pragma intrinsic(pow)

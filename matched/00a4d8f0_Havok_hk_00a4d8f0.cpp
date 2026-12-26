@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (77/77b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00a4d8f0
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Removes the entry with the given key from a hash table; returns 1 when it is missing.
+// NAME: hkPointerMap32_Remove
 struct Hash_a4d8f0 {
     unsigned int* m_keys;
     int m_4;

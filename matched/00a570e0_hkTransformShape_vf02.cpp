@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: J_ (x ? x : x) emits no code, it only fixes the x87 operand roles
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Finds the farthest point of a moved shape in a given direction: asks the shape inside with the turned direction.
+// NAME: hkTransformShape::getSupportingVertex
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;

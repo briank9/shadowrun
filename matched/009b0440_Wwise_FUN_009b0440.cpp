@@ -1,6 +1,8 @@
 // STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out an order (stop, pause or resume) that goes to all sound objects except some, for a switch container: updates its own list of playbacks first, then passes the order on.
+// NAME: Wwise::SwitchCntr_ExecuteActionExcept
 struct Set009b0440 {
     int version;
     int pad_4;

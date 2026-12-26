@@ -1,6 +1,8 @@
 // STATUS: MATCH (COMPILER 1310 /O2 /Gy + _ReadWriteBarrier intrinsic prevents epilogue tail-duplication)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Releases all actions of a sound event and empties the list.
+// NAME: Wwise::Event_Clear
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct Item {

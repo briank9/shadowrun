@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Decides which entry a sequence container plays next, for one game object, for all, or for a running playback.
+// NAME: Wwise::RanSeqCntr_ForceNextToPlay
 
 typedef unsigned int u32;
 typedef unsigned short u16;

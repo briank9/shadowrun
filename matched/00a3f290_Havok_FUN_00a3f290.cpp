@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates empty data for a skeleton mapper: no skeletons and three empty lists.
+// NAME: hkaSkeletonMapperData_ctor_00a3f290
 struct Init_a3f290 {
   int f0;
   int f4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Sorts a list of 8-byte entries with quicksort.
+// NAME: hkSort_Quick8_00a61480
 struct Pair { unsigned val; unsigned key; };
 
 inline void Swap(Pair& x, Pair& y) { __declspec(align(16)) Pair t = x; x = y; y = t; }

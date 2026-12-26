@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10 + 4-byte RefVal + ref.IsInstance())
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the running mixer bus for a sound; creates it, connects it with the final mix and starts its effect when it does not run yet.
+// NAME: Wwise::LEngine_GetOrCreateBus
 // FUNCTION: 0x009ca2c0
 
 struct RefVal {

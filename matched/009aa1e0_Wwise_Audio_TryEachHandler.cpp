@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Looks for the sound data of a source in all loaded sound banks that contain it, and returns address and size.
+// NAME: Wwise::Source_GetBuffer
 struct CRITICAL_SECTION {
     void* DebugInfo;
     long LockCount;

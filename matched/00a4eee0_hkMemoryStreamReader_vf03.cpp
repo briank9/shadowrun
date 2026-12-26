@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a4eee0
 // STATUS: MATCH (100.0%)
+// DOES: [Core] Reads bytes from a piece of memory as if it were a file; marks the end when nothing is left.
+// NAME: hkMemoryStreamReader::read
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 struct hkMemoryStreamReader {
     virtual void v0();

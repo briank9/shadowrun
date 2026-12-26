@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees all effect settings, connections with game values and curves of the manager.
+// NAME: Wwise::EnvironmentMgr_Term
 namespace AK {
     namespace MemoryMgr {
         int Free(long poolId, void* p);

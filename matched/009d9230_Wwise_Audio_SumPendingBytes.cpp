@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical, 86/86 bytes; static __declspec(noinline) under COMPILER 1310 + while loop)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds up how many bytes of a memory pool are in use.
+// NAME: Wwise::MemoryMgr_GetUsedBytes
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct Block { int count; int bytes; };

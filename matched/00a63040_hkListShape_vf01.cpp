@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports the memory used by a list shape and its children to a statistics collector.
+// NAME: hkListShape_calcContentStatistics
 struct Stream {
     virtual void v0();
     virtual void Begin(const char* name, int type, const void* obj);

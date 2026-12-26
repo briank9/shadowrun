@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes the present volume and bass volume of a mixer bus on to the mixer and updates all children that are playing.
+// NAME: Wwise::Bus_UpdateVolumes
 // FILLER: BB(it) is an if/else of two empty barriers in the loop (no code) that gives this the edi register.
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

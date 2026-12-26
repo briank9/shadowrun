@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Works out the bone positions relative to the model from those relative to the parent bones.
+// NAME: hkaSkeletonUtils_LocalToModel
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

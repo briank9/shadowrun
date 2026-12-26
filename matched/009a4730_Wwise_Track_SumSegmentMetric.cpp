@@ -1,6 +1,8 @@
 // STATUS: MATCH (short-circuit hasVal + Tn(track) + float mid = 0.0f before null/count check in GetMid)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds up what all curves of a connection, or only those of one game value, give for the present values of a game object.
+// NAME: Wwise::RTPCMgr_SumCurves
 // FUNCTION: 0x009a4730
 
 struct CurvePt {

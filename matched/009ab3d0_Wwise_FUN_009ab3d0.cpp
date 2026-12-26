@@ -1,8 +1,9 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out an order for all playing instances of a sound: stop, pause, resume or break.
 // FUNCTION: 009ab3d0
-// NAME: Wwise_FUN_009ab3d0
+// NAME: Wwise::Sound_ExecuteAction
 
 struct Cmd {
     int m_type;           // +0x00

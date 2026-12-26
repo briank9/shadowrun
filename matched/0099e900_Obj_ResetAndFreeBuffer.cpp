@@ -2,6 +2,8 @@
 // Wwise::Obj_ResetAndFreeBuffer
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Closes the manager of the sound states: removes all states and groups and frees the memory.
+// NAME: Wwise::StateMgr_Term
 
 extern long g_poolId;
 namespace AK { namespace MemoryMgr { int __cdecl Free(long poolId, void* p); } }

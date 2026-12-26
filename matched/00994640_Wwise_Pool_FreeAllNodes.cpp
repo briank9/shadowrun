@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties a linked list and frees all its memory.
+// NAME: AkList_Term_00994640
 // FUNCTION: 00994640
 namespace AK {
 namespace MemoryMgr {

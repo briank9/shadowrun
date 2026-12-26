@@ -2,6 +2,8 @@
 // Wwise::Counter_IncrementSignal
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one task more for the reading thread and wakes it for the first one.
+// NAME: Wwise::DeviceThread_NotifyTask
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

@@ -3,6 +3,7 @@
 // FUNCTION: 0x009d3340
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fetches samples from the source and converts them to decimal numbers in a new buffer.
 // NAME: Wwise::Net_BuildStatePacket
 
 template<class T> inline T Tn(T x) { return x ? x : x; }

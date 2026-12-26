@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Inserts several 2-byte entries at a given place of an array and moves the later ones up.
+// NAME: hkArray_InsertAt2_00a495c0
 // Havok hkArray<T>::insertAt(index, const T* p, numtoinsert), 2-byte T.
 struct hkArrayUtil {
     static void _reserve(void* array, int numElem, int sizeElem);

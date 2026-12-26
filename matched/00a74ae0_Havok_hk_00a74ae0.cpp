@@ -1,5 +1,7 @@
 // STATUS: MATCH (aligned hkVec4 tmp + forceinline setAddMul taking const float&)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Copies a contact point as seen from the other body: moves it by the distance along the normal and turns the normal round.
+// NAME: hkContactPoint_setFlipped
 // FUNCTION: 00a74ae0
 struct __declspec(align(16)) hkVec4_00a74ae0 {
     float x, y, z, w;

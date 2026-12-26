@@ -1,8 +1,9 @@
 // STATUS: MATCH (Map::Exists break-then-check loop)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one playing sound less for a sound object, its parents and its bus, also per game object.
 // FUNCTION: 009b8d40
-// NAME: Wwise_FUN_009b8d40
+// NAME: Wwise::Node_DecrementPlayCount
 
 struct Child {
     virtual void vf00();

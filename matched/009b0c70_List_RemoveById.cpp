@@ -2,6 +2,8 @@
 // Wwise::List_RemoveById
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes an object from a linked list and releases it.
+// NAME: Wwise::RefMap_Unset_009b0c70
 
 struct RefObj {
     void Release();

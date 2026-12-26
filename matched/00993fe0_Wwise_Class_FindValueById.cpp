@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00993fe0
 // STATUS: MATCH
+// DOES: [Audio] Returns the decimal value stored for a sound environment, or zero when it is unknown.
+// NAME: Wwise::EnvironmentMgr_GetValueById
 
 struct Node {
     Node* next;

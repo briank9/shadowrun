@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Note: identical if/else arms merge to no code; the reads in their conditions only add stack-slot use counts.
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Finds the closest point between a capsule and a triangle without an agent and reports it to a collector.
+// NAME: hkCapsuleTriangleAgent_staticGetClosestPoints
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

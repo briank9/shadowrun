@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c6980
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, switches a mark of the 3D position settings; when it goes off, the values of the position table get back their standard size.
+// NAME: Wwise::Positioning_SetPannerMode
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

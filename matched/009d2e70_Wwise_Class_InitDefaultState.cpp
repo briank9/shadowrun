@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d2e70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the low-pass filter of a voice back: empty memories and switched off.
+// NAME: Wwise::LowPass_Init
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

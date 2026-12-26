@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a shape made of several spheres: copies the middle points and radii.
+// NAME: hkMultiSphereShape_ctor
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }

@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (77/77b, VS2005 SP1 cl 14.00.50727.762)
 // FUNCTION: 0x00a61c20
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a mopp shape from a shape collection and its mopp code.
+// NAME: hkMoppBvTreeShape_ctor
 // SYMBOL: ??0Derived_a61c20@@QAE@PAURef_a61c20@@0@Z
 struct Ref_a61c20 {
     int m_0;

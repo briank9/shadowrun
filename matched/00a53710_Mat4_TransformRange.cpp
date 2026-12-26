@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok 5.1 hkVector4Util::transformPoints; hkTransform copy ctor via const hkVector4 r0..r3 column temps, hkVector4 with user operator= but NO user copy ctor -> integer-mov copy)
 // FLAGS: /O2 /Gy
+// DOES: [Math] Applies a transform to a list of points.
+// NAME: hkVector4Util::transformPoints
 // hkVector4Util::transformPoints (Havok 5.1 FPU), verbatim
 typedef float hkReal;
 struct hkMatrix3;

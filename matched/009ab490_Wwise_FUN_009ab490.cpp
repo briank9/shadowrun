@@ -1,8 +1,9 @@
 // STATUS: MATCH (hoisted res = 1 + unsigned char HandleCmd2 arg)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out an order (stop, pause or resume) that goes to all sound objects except some, for the playing instances of this sound.
 // FUNCTION: 009ab490
-// NAME: Wwise_FUN_009ab490
+// NAME: Wwise::Sound_ExecuteActionExcept
 
 struct Cmd {
     int m_type;            // +0x00

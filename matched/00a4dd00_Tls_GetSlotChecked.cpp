@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Makes the memory of an array smaller, or moves the entries into its built-in place when they fit there.
+// NAME: hkArrayUtil::_reduce
 // Tls_GetSlotChecked: hkArrayUtil::_reduce - move an hkArray's storage into the in-place buffer (if it fits) or a
 // smaller hkThreadMemory chunk, then free the old chunk.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

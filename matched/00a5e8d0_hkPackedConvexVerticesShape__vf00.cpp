@@ -1,5 +1,7 @@
 // FUNCTION: 00a5e8d0
 // STATUS: MATCH
+// DOES: [Physics] Destroys an object of class hkPackedConvexVerticesShape and returns the memory if asked to.
+// NAME: hkPackedConvexVerticesShape_DeletingDestructor
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c5ca0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a sound object with its chance to the playlist of a random container.
+// NAME: Wwise::PlaylistRandom_Add
 
 struct Entry {
     int a;

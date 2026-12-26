@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a87b0
 // STATUS: MATCH
+// DOES: [Audio] Lets go of the fade that would resume this waiting action.
+// NAME: Wwise::PlayAndContinue_UnsetResumeTransition
 
 struct Mgr {
     void Remove(void* a, void* b);

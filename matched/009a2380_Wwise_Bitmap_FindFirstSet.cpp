@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a2380
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns an iterator to the first entry of a hash table with 31 chains.
+// NAME: AkHashList_BeginEx_009a2380
 
 struct Node {
     Node* pNext;

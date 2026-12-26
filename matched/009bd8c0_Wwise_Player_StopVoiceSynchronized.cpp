@@ -1,6 +1,8 @@
 // STATUS: MATCH (fade parameters passed on as an 8-byte struct by value, value as a 4-byte union-like struct, one exit)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Resumes a playing instance, with a fade when wanted; after several pauses it first only counts down unless all of them shall end.
+// NAME: Wwise::PBI_Resume
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

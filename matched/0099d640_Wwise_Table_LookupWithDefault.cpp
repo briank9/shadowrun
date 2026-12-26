@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0099d640
 // STATUS: MATCH
+// DOES: [Audio] Returns the present state of a state group.
+// NAME: Wwise::StateMgr_GetState
 
 struct Val {
     int p0;

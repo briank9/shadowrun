@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b2930
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Destroys a sound object with children and frees the list of the children.
+// NAME: Wwise::ParentNode_dtor
 extern long g_poolId;
 namespace AK { namespace MemoryMgr {
     int Free(long pool, void* p);

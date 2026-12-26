@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds another text object at the end of a text; gets new memory when there is not enough room or the text is shared.
+// NAME: hkString::operator+=
 // Havok hkString::operator+=(const hkString&)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

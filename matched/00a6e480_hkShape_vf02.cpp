@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds how far a shape reaches in a direction, from the box around it.
+// NAME: hkShape_getMaximumProjection
 // hkShape::getMaximumProjection: aabb of the shape in identity space, support = center + flipSign(halfExtents, dir).
 typedef float hkReal;
 typedef unsigned hkUint32;

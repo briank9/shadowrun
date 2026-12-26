@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds the number of a sound object to the exceptions of an action, unless it is there already.
+// NAME: Wwise::ActionExcept_AddException
 
 inline void* operator new(unsigned int, void* p) { return p; }
 

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 00997760
 // STATUS: MATCH
+// DOES: [Audio] Deleting destructor of the manager of the sound banks: destroys its locks and file reader and frees the memory if asked to.
+// NAME: Wwise::BankMgr_DeletingDestructor
 struct CRITICAL_SECTION { char pad[0x18]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
 void __cdecl AkFree(void* p, unsigned long sz);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of the stored data of one part made of child shapes of a mesh shape: empty lists.
+// NAME: hkStorageShapeSubpart_ctor
 #include <intrin.h>
 extern int g_vt5ad80;
 struct T3 {

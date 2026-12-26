@@ -2,6 +2,8 @@
 // Wwise::Lookup_ProbeRecordCode2
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Queues the start of a sound for the voices (kind 2, name guessed); returns 2 when that fails.
+// NAME: Wwise::LEngine_QueuePlay
 
 struct Rec {
     int f0;

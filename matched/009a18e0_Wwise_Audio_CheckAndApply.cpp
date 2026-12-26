@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a18e0
 // STATUS: MATCH
+// DOES: [Audio] Sets which listeners hear the given game object; returns 2 when it is not known.
+// NAME: Wwise::RegistryMgr_SetActiveListeners
 
 struct Item {
     void Apply(int val);

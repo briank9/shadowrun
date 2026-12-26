@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d27b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Skips samples in the pitch step: works out how many samples of the source belong to them and passes over these.
+// NAME: Wwise::PitchNode_SkipFrames
 
 struct SrcStream {
     virtual void Vf00();

@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a76110
 // STATUS: MATCH (Havok pool factory swapping first two ctor args, /O2 /Gy)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates a collision agent for a pair of bodies: multi ray against convex shape, with the two bodies swapped.
+// NAME: hkMultiRayConvexAgent_createSwapped
 
 #include <new>
 

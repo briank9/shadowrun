@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099a4c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out how far a sound has been played, in milliseconds: the last known position plus the time since then, at most the end of the sound.
+// NAME: Wwise::PositionRepository_GetPosition
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

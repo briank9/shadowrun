@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aeb50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes a free node of a linked list, puts it at the end and returns the place of its value.
+// NAME: AkList_AddLast_009aeb50
 
 struct Node {
     Node* pNext;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (Havok hkMemory::replaceInstance; the dead lea comes from the stock removeReference with delete this / virtual dtor)
+// DOES: [Memory] Sets the common memory object of the physics engine and releases the old one.
+// NAME: hkMemory::replaceInstance
 class hkMemory {
 public:
     virtual ~hkMemory();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Makes the storage of a mesh part usable after loading: sets its function table and empties its last list, the others stay as loaded.
+// NAME: hkStorageMeshShape_SubpartStorage_FinishLoaded
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 struct Data58b {
   char p0[2];

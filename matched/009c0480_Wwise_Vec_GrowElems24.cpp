@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gives an array memory for more entries and moves the present ones there.
+// NAME: AkArray_Grow_009c0480
 // NOTE: the volatile read of m_beg in the copy loop only forces the reload the original has; it is a knob, not proven source.
 
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }

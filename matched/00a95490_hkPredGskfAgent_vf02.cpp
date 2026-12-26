@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // hkpGskBaseAgent::getPenetrations (stock Havok shape; timer temp shares its slot with shapeB through a union)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Tests with the stored corners of the last search if two convex shapes touch, and reports it to a collector.
+// NAME: hkPredGskfAgent_getPenetrations
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

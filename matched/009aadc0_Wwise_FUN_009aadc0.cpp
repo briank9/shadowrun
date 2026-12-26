@@ -2,6 +2,8 @@
 // FUNCTION: 0x009aadc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a value of a sound state and tells the sound objects that use the state.
+// NAME: Wwise::State_SetValueD
 
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

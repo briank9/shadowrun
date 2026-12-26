@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Thread that loads sound banks: carries out an order at each signal until the stop signal comes.
+// NAME: Wwise::BankMgr_ThreadFunc
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForMultipleObjects(
     unsigned long nCount, const void* const* lpHandles, int bWaitAll, unsigned long dwMilliseconds);

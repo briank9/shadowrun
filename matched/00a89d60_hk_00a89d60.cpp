@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a89d60
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Tests without an agent if a body touches a child of a shape collection that the filter allows; stops when the collector has seen enough.
+// NAME: hkShapeCollectionAgent_staticGetPenetrations
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 #pragma intrinsic(_ReadWriteBarrier)

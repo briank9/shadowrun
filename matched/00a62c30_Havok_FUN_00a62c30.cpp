@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Fills a list shape with the given child shapes and optional filter values, and counts a use of each child.
+// NAME: hkListShape_setShapes
 // FUNCTION: 00a62c30
 struct RefObj {
     void* vt;

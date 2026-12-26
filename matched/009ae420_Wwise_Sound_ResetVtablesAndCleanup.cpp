@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009ae420
 // STATUS: MATCH
+// DOES: [Audio] Destroys a random or sequence container.
+// NAME: Wwise::RanSeqCntr_dtor
 
 struct Base1 {
     virtual void V1();

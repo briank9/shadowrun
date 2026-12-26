@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out the welding information of every triangle of a mesh, so that bodies slide over the inner edges without bumps.
+// NAME: hkMeshShape_computeWeldingInfo
 typedef unsigned short hkUint16;
 struct hkArrayUtil { static int _reserve(void* array, int numElem, int sizeElem); };   // 0xa4dbe0
 template <typename T> struct hkArray {

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d9300
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Writes the sizes of the blocks of a memory pool into a list, negative for used ones; returns 3 when the list is too short.
+// NAME: Wwise::MemoryMgr_GetBlockSizes
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

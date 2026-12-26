@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009b02e0
 // STATUS: MATCH
+// DOES: [Audio] Takes the first entry out of a linked list; returns 1, or 2 when the list is empty.
+// NAME: AkList_RemoveFirst_009b02e0
 
 struct Node {
     Node* next;

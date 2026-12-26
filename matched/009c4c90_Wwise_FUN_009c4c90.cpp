@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c4c90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes a mark, probably for switching the sound effect off, on to the playing instances of a sound: to those of one game object, or to all except the ones with their own value.
+// NAME: Wwise::SoundBase_NotifyInstancesBypass
 
 struct IdArr {
     int pad0;

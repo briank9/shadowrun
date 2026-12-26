@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the collision filter value of the material of a triangle, or 0 if it has none.
+// NAME: hkMeshShape_getCollisionFilterInfo
 struct Core {
     char pad_0[0x30];
     int shift;

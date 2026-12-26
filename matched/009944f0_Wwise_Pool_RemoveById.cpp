@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the settings of a sound effect by number and frees them.
+// NAME: Wwise::EffectsMgr_Remove
 // FUNCTION: 009944f0
 // COMPILER: 1310
 namespace AK { namespace MemoryMgr { int __cdecl Free(long poolId, void* pMem); } }

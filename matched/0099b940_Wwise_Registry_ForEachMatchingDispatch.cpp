@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0099b940
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Under the lock, pauses all playing instances of a sound, for one game object or for all.
+// NAME: Wwise::Renderer_PauseSounds
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);

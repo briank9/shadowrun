@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes a sound source use a sound generator plug-in: creates its settings from the given data; reports an error when that fails.
+// NAME: Wwise::Source_SetPlugin
 namespace AK { namespace MemoryMgr { long __cdecl Free(long in_poolId, void* in_pvMemAddress); } }
 extern long g_poolId;
 struct Allocator;

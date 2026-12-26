@@ -2,6 +2,8 @@
 // FUNCTION: 009b4cc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes four values on to all children that are playing (virtual function at byte offset 0x70).
+// NAME: Wwise::ActiveParent_ForwardSlot1C
 
 struct Child {
     virtual void v00();

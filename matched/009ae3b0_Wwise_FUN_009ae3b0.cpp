@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ae3b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Finds an entry of the playlist by number and, when wanted, marks it and updates the container.
+// NAME: Wwise::RanSeqCntr_SetEntryFlag
 
 struct ISub {
     virtual void Vf0(); virtual void Vf1(); virtual void Vf2();

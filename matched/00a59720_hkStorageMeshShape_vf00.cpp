@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys a mesh shape with its own storage and returns the memory if asked to.
+// NAME: hkStorageMeshShape_DeletingDestructor
 // hkCollisionFilter scalar deleting destructor: out-of-line virtual dtor, then the class operator delete
 // (HK_DECLARE_CLASS_ALLOCATOR) returns the block to the thread's hkThreadMemory with memory class 0x25.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

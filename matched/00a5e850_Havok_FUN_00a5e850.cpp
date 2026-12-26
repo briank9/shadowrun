@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the table of virtual functions of a packed convex shape that was just loaded from a file.
+// NAME: hkPackedConvexVerticesShape_finishLoaded_00a5e850
 struct Data {
     Data() { s6 = 1; }
     char pad4[2];

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest point between the two spheres of this agent and reports it to a collector.
+// NAME: hkSphereSphereAgent_getClosestPoints
 // hkpSphereSphereAgent static getClosestPoints-style query: timer "SphereSphere" begin/end around a sphere-sphere
 // distance test that reports one hkpCdPoint to the collector (vf 0x4).
 #include <math.h>

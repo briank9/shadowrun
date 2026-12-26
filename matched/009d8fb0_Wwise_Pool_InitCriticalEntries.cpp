@@ -1,6 +1,8 @@
 // STATUS: MATCH 100.0% (cl 13.10 /O2 /Gy) bool g_inited, direct g_entries placement-new loop
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the list of memory pools for the sound engine with the given number of places.
+// NAME: Wwise::MemoryMgr_Init
 // FUNCTION: 009d8fb0
 
 struct CRITICAL_SECTION {

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b3ef0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reports to the monitor that a mixer bus is no longer lowered, unless another bus still lowers it by more than 0.01.
+// NAME: Wwise::Bus_CheckDuckingEnd
 
 namespace Wwise {
 

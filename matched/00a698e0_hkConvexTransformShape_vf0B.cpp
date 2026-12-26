@@ -2,6 +2,8 @@
 // NOTE: J_ (x ? x : x) and the pointer copies emit no code, they only fix the x87 operand roles
 // FUNCTION: 00a698e0
 // FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Finds the farthest corner point of the moved and turned shape in a direction.
+// NAME: hkConvexTransformShape_getSupportingVertex
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;

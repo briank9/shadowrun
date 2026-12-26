@@ -2,6 +2,8 @@
 // Wwise::Factory_CreateObj28
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an action for sound events that stops, pauses or resumes what another event has started, and enters it into the table of actions.
+// NAME: Wwise::ActionEvent_Create
 
 extern int g_poolId;
 void* __cdecl AkMalloc(unsigned int size, int poolId);

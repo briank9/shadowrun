@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c3e80
 // STATUS: MATCH
+// DOES: [Audio] Action of a sound event: brings the volume of a sound object back to normal, with a fade whose time may vary at random.
+// NAME: Wwise::Action_ResetVolumeA
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 struct Target {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();

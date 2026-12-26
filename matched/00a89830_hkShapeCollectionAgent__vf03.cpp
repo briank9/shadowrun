@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a89830
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 // STATUS: MATCH
+// DOES: [Physics] Finds the closest points between a body and the children of a shape collection with the agents of the children.
+// NAME: hkShapeCollectionAgent_getClosestPoints
 
 #include <intrin.h>
 

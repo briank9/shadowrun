@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for shape tree in the collision dispatcher (shape tree type 19 with every type, both orders).
+// NAME: hkBvTreeAgent_register_00a8db10
 // Havok_RegisterFlipAgentsC: symmetric-agent registration (type 0x13 vs any / self).
 
 struct CollectorRegistry {

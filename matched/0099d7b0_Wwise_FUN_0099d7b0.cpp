@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099d7b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Empties the list of states of a state group and releases their settings.
+// NAME: Wwise::StateMgr_ClearStates
 
 struct Obj {
     virtual void Vf0();

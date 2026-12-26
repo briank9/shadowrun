@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d2a20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Copies the markers that lie in the used part of the input to the output buffer.
+// NAME: Wwise::PitchNode_CopyMarkers
 
 #include <string.h>
 

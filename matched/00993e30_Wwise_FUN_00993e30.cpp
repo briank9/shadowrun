@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Changes a value of the sound effect that belongs to the given environment and reports it; returns 14 when there is none.
+// NAME: Wwise::EnvironmentMgr_SetFxParam
 
 extern "C" void __cdecl NotifyHelper(int id, int a2, int a3, int a4);
 

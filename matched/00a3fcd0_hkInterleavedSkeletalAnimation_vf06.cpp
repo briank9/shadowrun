@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a3fcd0
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Names the data pieces that an uncompressed animation needs for the pose at a given time: the two frames around it.
+// NAME: hkaInterleavedSkeletalAnimation::getDataChunks
 // FILLER: J_(x) = x ? x : x is a no-code knob; it gives the frame count its register.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void hk_00a40570(float t, float dur, unsigned n, int* outIdx, float* outFrac)

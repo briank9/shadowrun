@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Reflection] Updates an old Havok file: sets a one-byte member of an inner object to -1, unless the object it points to is of a certain class.
+// NAME: hkVersion_ResetMember
 // FUNCTION: 00a97a90
 
 struct hkClass {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Tells the agent of the child of a transformed shape that the filter was changed.
+// NAME: hkTransformAgent_updateShapeCollectionFilter
 struct hkpShape { char pad0[0x0c]; int m_type; int getType() const { return m_type; } };
 struct hkTransform { float m[16]; };
 struct __declspec(align(16)) hkT16 { float m[16]; void setMul(const void* a, const hkTransform* b); };

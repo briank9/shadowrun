@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of the shape tree agent with a stream of small agents: frees its list of memory blocks.
+// NAME: hkBvTreeStreamAgent_dtor_00a74a10
 // hkBaseObject::ctor_dtor (00a74a10): twin of 00a5bb30 with hkArray<int> at +0x30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

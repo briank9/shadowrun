@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of the height field agent: frees its list of contact point numbers.
+// NAME: hkHeightFieldAgent_dtor_00a845e0
 // FUNCTION: 00a845e0 ??1hkHeightFieldAgent@@UAE@XZ
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

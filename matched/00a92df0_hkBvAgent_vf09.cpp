@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Passes a change of the time step on to the agents of the bounding shape and of the child shape.
+// NAME: hkBvAgent_warpTime
 
 struct hkAgent {
     virtual void vf00();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Checks again which children of the list may collide after the filter was changed.
+// NAME: hkListAgent_updateShapeCollectionFilter
 
 struct Shape {
     virtual void vf00();

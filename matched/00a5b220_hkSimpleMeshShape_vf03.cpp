@@ -4,6 +4,7 @@
 // SIZE: 126
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Returns the key of the next triangle of a simple mesh; triangles without area are skipped.
 
 struct hkVector4 {
     float x, y, z, w;

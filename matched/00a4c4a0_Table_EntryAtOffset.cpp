@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns the description of the field with the given number, counted from the topmost parent class.
+// NAME: hkClass_GetMember
 struct Table {
   char pad_0[4];
   Table* next;                                         // +0x04

@@ -1,6 +1,7 @@
 // FUNCTION: 0x00a4fa00
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Debug] Loads the Windows library dbghelp and finds its functions, which are used to list calling functions.
 typedef void* HMODULE;
 typedef void* HANDLE;
 typedef int (__stdcall *FARPROC)();

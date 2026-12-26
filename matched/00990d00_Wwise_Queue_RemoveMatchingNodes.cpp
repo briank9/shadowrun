@@ -2,6 +2,8 @@
 // FUNCTION: 0x00990d00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Resumes the paused sound orders of the given target; an order that was paused several times only counts one pause less.
+// NAME: Wwise::AudioMgr_ResumePausedActions
 
 struct Inner99 {
     int pad0[3];

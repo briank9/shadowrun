@@ -2,6 +2,8 @@
 // Wwise::Obj_ResetAndForwardVtbl
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Frees the output buffer of the effect step, clears its description and passes the call on to the step before it.
+// NAME: Wwise::FxNode_ReleaseBuffer
 
 extern int g_poolId;
 

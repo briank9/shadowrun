@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a952d0
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Constructor of the base of the convex agents: picks first corners for the distance search and the smaller allowed depth of the two bodies.
+// NAME: hkGskBaseAgent_ctor
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } __forceinline void setZero4() { x = y = z = w = 0.0f; } };
 struct hkShape { char m_pad[0xc]; int m_type; };
 struct hkCdBody { hkShape* m_shape; unsigned m_key; const void* m_motion; hkCdBody* m_parent; };

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009945a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Connects a value of a sound effect with a value of the game through a curve: replaces an older connection and stores the points of the curve.
+// NAME: Wwise::EffectsMgr_SetRTPC
 
 struct Sub10 {
     int SetData(void* pData, unsigned int uSize, int flag);

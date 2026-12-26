@@ -3,6 +3,8 @@
 #pragma intrinsic(_ReadWriteBarrier)
 // FUNCTION: 00a90180
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Sets all collision functions of the dispatcher to the empty versions.
+// NAME: hkCollisionDispatcher_initTables
 extern "C" void LAB_00a96510();
 extern "C" void DAT_00a964f0();
 extern "C" void DAT_00a964e0();

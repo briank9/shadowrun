@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Core] Writes a text with inserted values to an output stream.
+// NAME: hkOstream::printf
 #include <stdarg.h>
 struct Sink {
     virtual void vf00();

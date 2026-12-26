@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user more for an action of a sound event, under the lock of the table of actions.
+// NAME: Wwise::Action_AddRef
 // FUNCTION: 0x009a9530
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

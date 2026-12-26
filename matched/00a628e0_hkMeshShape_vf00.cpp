@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Small jump to the deleting destructor of hkMeshShape, used when the object is seen as one of its other base classes.
+// NAME: hkMeshShape_DtorThunk_00a628e0
 // hkCollisionFilter multiple-inheritance adjustor thunk: the deleting-dtor slot of the base at +0x10
 // (hkRayShapeCollectionFilter) is `sub ecx,0x10; jmp hkCollisionFilter scalar deleting dtor` (00a628f0).
 class hkReferencedObject {

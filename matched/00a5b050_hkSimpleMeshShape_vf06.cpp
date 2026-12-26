@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Works out the box around a simple mesh for a given position and extra margin.
+// NAME: hkSimpleMeshShape_getAabb
 typedef float hkReal;
 
 struct hkTransform;

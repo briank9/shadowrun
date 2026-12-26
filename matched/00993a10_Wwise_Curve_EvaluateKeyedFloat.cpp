@@ -1,6 +1,8 @@
 // STATUS: MATCH (result is a plain local that stays unset for an empty table: it shares the dead x slot, which gives the load+store before each tail call)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the value of a curve at a given place: finds the piece between two points, follows its shape (straight, constant or curved) and scales the result.
+// NAME: Wwise::ConversionTable_Convert
 
 struct Key {
     float x;

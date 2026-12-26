@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c1c70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the order of an action (stop, pause or resume) to all sounds by way of the main mixer bus, except those in the list, with a fade whose time may vary at random.
+// NAME: Wwise::ActionActive_ExecOnAll
 
 extern int __cdecl RandOffset(void* p);
 

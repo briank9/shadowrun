@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a68f50
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// DOES: [Physics] Works out the box around the moved shape for a given position and extra margin.
+// NAME: hkConvexTranslateShape_getAabb
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

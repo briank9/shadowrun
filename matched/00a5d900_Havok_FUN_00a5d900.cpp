@@ -1,4 +1,6 @@
 // STATUS: MATCH (extern vtable symbol instead of literal vptr)
+// DOES: [Physics] Sets the table of virtual functions of a packed convex shape that was just loaded from a file.
+// NAME: hkPackedConvexVerticesShape_finishLoaded_00a5d900
 extern char g_hk_vt_fcd454;
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Hk5d900 {

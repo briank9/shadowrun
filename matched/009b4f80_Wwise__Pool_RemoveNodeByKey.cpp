@@ -1,6 +1,8 @@
 // STATUS: MATCH (from twin 0098f410)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry of a mixer bus from the list of lowered buses.
+// NAME: Wwise::Bus_RemoveDuck
 namespace AK {
 namespace MemoryMgr {
 int Free(long in_poolId, void* in_pMemAddress);

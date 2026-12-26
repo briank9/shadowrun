@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Gives a hash table with 32-bit keys a new size and enters all entries again.
+// NAME: hkPointerMap32_Resize
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex;

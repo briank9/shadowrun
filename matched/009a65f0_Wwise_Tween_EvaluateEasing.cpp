@@ -1,6 +1,8 @@
 // STATUS: MATCH (from twin 009a63d0)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out a value on the way from start to end with one of nine shapes: straight, logarithmic, sine and S curves (names of the shapes guessed).
+// NAME: Wwise::Interpolation_Fade_009a65f0
 
 typedef unsigned char u8;
 

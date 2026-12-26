@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, removes all entries for the given object from a global list of the sound engine.
+// NAME: Wwise::LockedList_RemoveFor
 // FUNCTION: 0099bf90
 // COMPILER: 1310
 struct CRITICAL_SECTION { char pad[24]; };

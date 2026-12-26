@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes a sound state from a sound object, releases its settings and updates the values; returns 15 when it is unknown.
+// NAME: Wwise::Node_RemoveState
 
 struct ChildObj {
     virtual void Vf00();

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009be810
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Queues the next sound of a container early enough that it overlaps with the present one or starts at a fixed distance to it.
+// NAME: Wwise::ContinuousPBI_StartCrossFade
 
 struct RefObj {
     void Release();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of the shape tree agent: frees its list of child agents.
+// NAME: hkBvTreeAgent_dtor_00a8a760
 // hkBaseObject::ctor_dtor (00a8a760): destructor of an hkReferencedObject subclass holding an hkArray<12-byte> at
 // +0x0c: own vptr, release the array through hkThreadMemory (class 0x15), then the base dtor's vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

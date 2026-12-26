@@ -1,6 +1,8 @@
 // STATUS: MATCH (out-of-line member)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Puts an existing node at the beginning of a linked list.
+// NAME: AkListBare_AddFirst_009c8310
 struct Node {
     int f0;
     Node* next;

@@ -3,6 +3,7 @@
 // NAME: Havok::hk_00a95860
 // SIZE: 971
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Finds the closest point between two convex shapes without an agent and reports it to a collector.
 // hkGskBaseAgent::staticGetClosestPoints (stock Havok).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsTimer_0195b8f8;

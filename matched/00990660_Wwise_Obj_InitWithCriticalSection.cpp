@@ -2,6 +2,8 @@
 // FUNCTION: 0x00990660
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the audio manager with its lock and two empty lists of waiting sound orders.
+// NAME: Wwise::AudioMgr_AudioMgr
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCriticalSection);
 

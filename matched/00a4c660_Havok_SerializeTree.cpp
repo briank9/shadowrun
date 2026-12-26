@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Reflection] Writes the description of a class with its fields to a stream, so that a check number can be made from it.
+// NAME: hkClass::writeBinary
 struct hkStreamWriter;
 struct hkBool {
   char m_bool;

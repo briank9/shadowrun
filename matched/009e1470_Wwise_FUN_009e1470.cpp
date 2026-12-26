@@ -2,6 +2,8 @@
 // FUNCTION: 0x009e1470
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Clears the memories of all filters in a list.
+// NAME: Wwise::ReverbFilters_Clear
 
 struct Item {
     int f0;

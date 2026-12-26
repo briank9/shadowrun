@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// DOES: [Physics] Tests a ray against a mopp tree and reports every hit to a collector.
+// NAME: hkMoppBvTreeShape_castRayWithCollector
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 #pragma intrinsic(_ReadWriteBarrier)

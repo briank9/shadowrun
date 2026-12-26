@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a3170
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches the list of connections between game values and sound objects for the given object and value.
+// NAME: Wwise::RTPCMgr_FindSubscription
 
 namespace Wwise {
 

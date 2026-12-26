@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the common part of a mixer bus, frees the list of the children and the memory if asked to.
+// NAME: Wwise::BusBase_ScalarDtor
 
 extern "C" int __cdecl AK_MemoryMgr_Free(int poolId, void* ptr);
 extern int g_poolId;

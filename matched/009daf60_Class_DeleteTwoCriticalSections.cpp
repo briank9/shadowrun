@@ -2,6 +2,8 @@
 // Wwise::Class_DeleteTwoCriticalSections
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the common part of a file stream for single reads and writes with its two locks.
+// NAME: Wwise::StdStream_dtor
 
 struct CS {
     int pad[6];

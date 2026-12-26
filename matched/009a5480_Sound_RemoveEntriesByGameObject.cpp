@@ -2,6 +2,8 @@
 // Stock AkHashList IteratorEx/Erase; BeginEx is defined in this file as noinline, so cl knows the iterator does not escape.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all game values and switch values that are stored for a game object.
+// NAME: Wwise::RTPCMgr_UnregisterGameObj
 
 typedef void* LPCRITICAL_SECTION;
 extern "C" {

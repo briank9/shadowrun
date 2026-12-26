@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cfee0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a sound to all six channels of a mix with volumes that change evenly over 512 samples.
+// NAME: Wwise::Mixer_SixChannels
 struct OutHolder { float* pBuf00; };
 struct MixBlock { float* volatile pIn00; unsigned char pad04[0x1c]; float f20; };
 struct RampPair { float fStart; float fDelta; };

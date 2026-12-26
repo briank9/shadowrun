@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH - old hacks removed, natural source form
+// DOES: [Audio] Ends a playing instance of a container for good: forgets the next sound and the list of open containers.
+// NAME: Wwise::ContinuousPBI_Term
 // FUNCTION: 009bec10
 struct RefObj {
     void Release();

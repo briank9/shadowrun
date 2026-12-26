@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b4150
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the sound effect of a mixer bus with its settings and whether it is switched off.
+// NAME: Wwise::Bus_GetFX
 
 struct OutParams {
     int f00;

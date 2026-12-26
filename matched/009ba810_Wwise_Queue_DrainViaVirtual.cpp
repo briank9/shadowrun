@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10 /O2 /Gy + _ReadWriteBarrier + Tn(begin)->id)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all sound states from a sound object, one after the other.
+// NAME: Wwise::Node_RemoveAllStates
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 template<class T> inline T Tn(T x) { return x ? x : x; }

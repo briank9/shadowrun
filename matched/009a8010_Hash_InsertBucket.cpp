@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a8010
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Enters a sound event into the table of events by its number, under the lock.
+// NAME: Wwise::Event_AddToIndex
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

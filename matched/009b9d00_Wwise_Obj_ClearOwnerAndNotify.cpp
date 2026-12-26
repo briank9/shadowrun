@@ -1,6 +1,8 @@
 // STATUS: MATCH (vtable offset fix)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets a sound object no longer follow its group of sound states and updates its values.
+// NAME: Wwise::Node_UnregisterStateGroup
 struct Table {
     void RemoveKey(int key, void* obj);
 };

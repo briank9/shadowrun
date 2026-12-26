@@ -2,6 +2,8 @@
 // FUNCTION: 0x00994cf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, switches off the callback of all playing sounds that were started with the given cookie.
+// NAME: Wwise::PlayingMgr_CancelCookie
 
 struct CRITICAL_SECTION {
     int pad[6];

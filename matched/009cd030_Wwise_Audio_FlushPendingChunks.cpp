@@ -2,6 +2,8 @@
 // FUNCTION: 0x009cd030
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Lets a paused voice go on: tells all processing steps; a voice in another state only gets its volumes worked out and reports an error (name guessed).
+// NAME: Wwise::Voice_Resume
 
 extern void __cdecl Cmd_QueueAndSignal(unsigned int in_uCode);
 

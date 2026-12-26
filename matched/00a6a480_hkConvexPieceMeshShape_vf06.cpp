@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Physics] Works out the box around all convex pieces of a mesh for a given position and extra margin.
+// NAME: hkConvexPieceMeshShape_getAabb
 typedef float hkReal;
 typedef unsigned int hkShapeKey;
 #define HK_REAL_MAX 3.40282e+38f

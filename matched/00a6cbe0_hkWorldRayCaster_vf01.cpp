@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Called for each object near a ray: if the filter allows it, tests the ray against its shape in the space of the object, and returns how much of the ray is still of interest.
+// NAME: hkWorldRayCaster_addBroadPhaseHandle
 
 typedef float hkReal;
 

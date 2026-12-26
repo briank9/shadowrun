@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b5240
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds an empty entry to the end of a linked list, from the reserve or with new memory, and returns its place, or zero when that fails.
+// NAME: AkList_AddLast_009b5240
 
 inline void* operator new(unsigned int, void* p) { return p; }
 

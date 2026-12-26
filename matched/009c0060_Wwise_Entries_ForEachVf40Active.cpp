@@ -1,6 +1,8 @@
 // STATUS: MATCH (vtable offset fix)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells all sound objects of a layer that are playing that their values have changed.
+// NAME: Wwise::Layer_UpdateChildren
 struct Target {
     char pad[0x14];
     short active;

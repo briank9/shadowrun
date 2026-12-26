@@ -1,4 +1,6 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// DOES: [Audio] Mutes a sound object by order of a sound event, with a fade when wanted, and reports it to the monitor (0x64).
+// NAME: Wwise::Node_MuteAction
 // COMPILER: 1310
 // partial 69.4%: Wwise vcall shape (call dword ptr [eax+0x11c] with no edx load) not reproduced by cl 14 /O2
 int f1(int, int, int, int, int, int);

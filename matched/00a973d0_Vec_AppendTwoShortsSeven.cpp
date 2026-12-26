@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates an old Havok file: turns the left and right bone numbers of collar bone, shoulder, elbow, wrist, hip, knee and ankle into arrays.
+// NAME: hkVersion_UpdateLegAndArmIndices
 // Vec_AppendTwoShorts: versioning helper - read a 2-short member of the old object and store it as a fresh
 // hkArray<hkInt16> {a, b} in the new object (static register-convention function: src in eax, name in ecx).
 struct MemberAccessor {

@@ -2,6 +2,7 @@
 // NAME: Wwise::Vec4Buffer_ScaleAccumulate
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Multiplies two channels by volumes that change evenly and writes them alternately, left and right.
 #include <xmmintrin.h>
 
 extern float g_tmpVec[4]; // 0x0195b410

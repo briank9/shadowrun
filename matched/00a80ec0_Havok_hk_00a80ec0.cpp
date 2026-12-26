@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tests without an agent if two spheres touch, and reports it to a collector.
+// NAME: hkSphereSphereAgent_staticGetPenetrations
 // hkpSphereSphereAgent::staticGetPenetrations: timer "SphereSphere", reports the body pair when the two spheres overlap.
 #include <math.h>
 #include <intrin.h>

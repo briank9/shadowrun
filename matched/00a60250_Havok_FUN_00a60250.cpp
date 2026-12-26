@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Starts a query of a mopp tree: stores the position data and clears the counters.
+// NAME: hkMoppQuery_init
 struct Src60 { float v[4]; };
 struct S60 {
     char p0[8];

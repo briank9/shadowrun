@@ -1,6 +1,8 @@
 // STATUS: MATCH (isEnabled() returns hkBool by value and stackTrace is an hkBool (both live in the dead id slot); section count tested through a __restrict local)
 // FUNCTION: 0x00a4c050
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// DOES: [Debug] Takes a message (report, warning, assertion or error), prints it if its number is not switched off, and says whether the program shall stop.
+// NAME: hkDefaultError::message
 
 struct hkBool {
     char m_bool;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Collides two convex shapes for a time step and updates their contact points.
+// NAME: hkGskfAgent_processCollision
 // hkGskfAgent::processCollisionNoTim: build the agent input (bodies, input, contact manager, aTb) and run hkGskManifold processing
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
 struct hkTransform {

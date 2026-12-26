@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Takes room for a number of entries from the quick stack memory of the thread, or from the slower way when the stack is full.
+// NAME: hkThreadMemory_AllocStack_00a5e500
 // bump allocator: size=(n+1)*16 rounded; fast path bumps cur and returns old cur, else virtual Slow(size)
 extern int g_195b754;
 __declspec(dllimport) void* __stdcall TlsGet_a5e500(int id);

@@ -2,6 +2,8 @@
 // Wwise_FUN_009a37c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes sure that a linked list has a free node: gets memory for one when the reserve is empty and the limit is not reached yet; returns whether there is one.
+// NAME: AkList_EnsureFreeNode_009a37c0
 
 namespace AK { namespace MemoryMgr { void* __cdecl Malloc(long poolId, unsigned long size); } }
 inline void* operator new(unsigned int, void* p) { return p; }

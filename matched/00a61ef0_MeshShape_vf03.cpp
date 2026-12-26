@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the key of the next triangle of a mesh, going on to the next part when needed; triangles without area are skipped.
+// NAME: hkMeshShape_getNextKey
 // hkpMeshShape::getNextKey: advance the (subpart, triangle) key, skipping degenerate triangles.
 struct hkBool {
   char m_bool;

@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10 + inlined inner Enter/LeaveCriticalSection on g_mgr+4)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user less for a sound object; the last one takes it out of the table, tells parent and mixer bus and frees it.
+// NAME: Wwise::Node_Release
 // FUNCTION: 0x009aa900
 
 struct CRITICAL_SECTION;

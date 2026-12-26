@@ -2,6 +2,8 @@
 // FUNCTION: 0x00996240
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Loads the settings of all sound effects from a sound bank, with their connections to game values.
+// NAME: Wwise::BankMgr_ProcessFxParamsChunk
 
 struct StreamReader {
     int ReadChecked(void* pOut, unsigned int uSize);

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a719d0
 // FLAGS: /O2 /GS-
+// DOES: [Physics] Works out the box around the triangles of a convex piece for a given position and extra margin.
+// NAME: hkConvexPieceShape_getAabb
 typedef float hkReal;
 
 struct __declspec(align(16)) hkVector4 {

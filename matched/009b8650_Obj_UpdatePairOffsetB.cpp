@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets the bass volume of a sound object and the range by which it varies at random.
+// NAME: Wwise::Node_SetLFEWithRange
 // FILLER: no-code knob: one volatile read of the converted value; it places the load after the flag test and keeps it 16 bits wide.
 struct Fixed16 {
     short m_val;

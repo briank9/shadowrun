@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00a06ec0
 // STATUS: MATCH
+// DOES: [Audio] Creates the parameters of the room reverb effect in new memory.
+// NAME: Wwise::RoomVerbParams_Create
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 inline void* operator new(unsigned int, void* p) { return p; }

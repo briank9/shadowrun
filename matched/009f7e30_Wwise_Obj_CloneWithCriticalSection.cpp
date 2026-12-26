@@ -2,6 +2,8 @@
 // FUNCTION: 0x009f7e30
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Makes a copy of the parameters of the second reverb effect in new memory; returns zero when there is none.
+// NAME: Wwise::LiteReverbParams_Clone
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCriticalSection);
 

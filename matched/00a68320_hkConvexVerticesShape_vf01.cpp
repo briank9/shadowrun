@@ -1,5 +1,7 @@
 // FUNCTION: 00a68320
 // STATUS: MATCH
+// DOES: [Physics] Reports the memory used by a convex shape to a statistics collector.
+// NAME: hkConvexVerticesShape_calcContentStatistics
 
 extern char g_00fcd438[];
 extern char g_00fcd8c8[];

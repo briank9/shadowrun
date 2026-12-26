@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d06c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Prepares a mixing step and carries it out.
+// NAME: Wwise::Mixer_SetupStepA
 
 namespace Wwise {
 

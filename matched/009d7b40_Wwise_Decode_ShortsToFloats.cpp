@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d7b40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Converts the left channel of a stereo sound with 16 bits to decimal numbers.
+// NAME: Wwise::Convert16StereoLeftToFloat
 
 #include <mmintrin.h>
 #include <xmmintrin.h>

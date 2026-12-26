@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Reports the memory used by a mopp shape and its child to a statistics collector.
+// NAME: hkMoppBvTreeShape_calcContentStatistics
 struct hkShape {
     char pad[0x24];
     int m_size;

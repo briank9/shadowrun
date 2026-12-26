@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a6d4b0
 // STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// DOES: [Physics] Adds a ray hit to the list of all hits, with the path of shape keys and the outermost body.
+// NAME: hkAllRayHitCollector_addRayHit
 
 struct CdBody {
     char pad0[0x0c];

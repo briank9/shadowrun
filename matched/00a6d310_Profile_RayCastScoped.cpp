@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Probably: sends rays through a fast object search structure and reports hits to a collector.
+// NAME: hkWorldRayCaster_castRayFixedStart
 // Havok: ray cast setup with TtRayCastFSP timer marks; fills this, builds a 0x20 input and calls shape vf 0x40.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)

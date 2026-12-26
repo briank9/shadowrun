@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies an array of 4-byte entries and gets new memory first when there is not enough room.
+// NAME: hkArray_Assign4_00a6ba80
 // hkArray<4-byte>::operator=(const hkArray&)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

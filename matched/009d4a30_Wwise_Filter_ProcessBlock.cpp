@@ -2,6 +2,8 @@
 // FILLER: Tn() (x ? x : x) emits no code; it keeps ym2 as the first factor of the product.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE /Op
+// DOES: [Audio] Runs the low-pass filter over one channel while its strength moves to a new value in 8 steps of 128 samples.
+// NAME: Wwise::LowPass_MonoRamp
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct AudioBuf {
     float* pData;

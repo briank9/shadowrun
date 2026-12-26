@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Updates an old Havok file: converts the triangle parts and the shape parts of an extended mesh.
+// NAME: hkVersion_UpdateExtendedMeshSubparts
 // Havok versioning helper: walk two simple arrays of structs (old/new) member-wise and call fn per element pair.
 class hkClass {
 public:

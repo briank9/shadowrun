@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Holds the lowered volume that another bus has asked for at its present value.
+// NAME: Wwise::Bus_PauseDucking
 // FUNCTION: 009b3e40
 // COMPILER: 1310
 struct SoundTarget {

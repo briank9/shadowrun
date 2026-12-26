@@ -2,6 +2,8 @@
 // FUNCTION: 0x00999e10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up the manager of the sound banks: its lists, its file reader and its thread.
+// NAME: Wwise::BankMgr_Init
 
 extern long g_defaultPool;
 

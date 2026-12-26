@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a10f50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the parameters of the silence source as a copy of others, with a lock of its own.
+// NAME: Wwise::SilenceParams_CopyCtor
 
 struct CRITICAL_SECTION {
     int pad[6];

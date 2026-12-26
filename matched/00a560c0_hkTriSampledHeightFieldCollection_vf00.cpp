@@ -1,5 +1,7 @@
 // FUNCTION: 0x00a560c0
 // STATUS: MATCH (100.0%)
+// DOES: [Physics] Destroys the triangle view of a height map, releases the height map and returns its memory if asked to.
+// NAME: hkTriSampledHeightFieldCollection_DeletingDestructor
 extern void* g_vtbl0;
 extern void* g_vtbl1;
 extern void* g_shapeContainerVtbl;

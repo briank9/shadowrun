@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Asks this agent (any shape against list, bodies in the other order) for the closest points of its two bodies; the found points are turned round again.
+// NAME: hkListAgent_getClosestPoints_00a874c0
 // hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf03: getClosestPoints (member): wrap the collector in a local
 // hkFlipCdPointCollector (early-out distance = HK_REAL_MAX) and call the agent with the bodies swapped.
 extern const float HK_REAL_MAX;                       // 0xf2a7a4

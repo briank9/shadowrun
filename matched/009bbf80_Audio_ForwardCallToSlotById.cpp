@@ -2,6 +2,8 @@
 // Wwise::Audio_ForwardCallToSlotById
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Passes a new value on to the sound effect with the given number of this playing instance.
+// NAME: Wwise::PBI_SetFxParam
 
 struct Slot {
     virtual void Call(int a, int b, int c);

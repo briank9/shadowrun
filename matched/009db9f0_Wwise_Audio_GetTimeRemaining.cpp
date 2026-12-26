@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009db9f0
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Returns for how long the data that are already read will last at the speed of the sound; a very large number when no speed is set.
+// NAME: Wwise::AutoStream_GetDeadline
 struct Obj {
     char pad0[0x70];
     int m_blockSize;

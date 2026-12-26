@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the triangle with the given key of a fast mesh in the buffer of the caller.
+// NAME: hkFastMeshShape_getChildShape
 struct Vec4 {
     float x, y, z, w;
     inline void setMul4(const Vec4& a, const Vec4& b) {

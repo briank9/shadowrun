@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out how long the sound will play at its present pitch and tells this to its playing instance.
+// NAME: Wwise::Source_NotifyDuration
 
 #include <math.h>
 

@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099a0e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Gets the memory for the play positions of 8 sounds.
+// NAME: Wwise::PositionRepository_Init
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Collects numbers about a memory pool: size, used bytes and the largest free piece.
 // NAME: AK::MemoryMgr::GetPoolStats
 struct CS { char p[0x18]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS* cs);

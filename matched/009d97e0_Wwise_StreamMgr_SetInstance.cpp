@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d97e0
 // STATUS: MATCH
+// DOES: [Audio] Creates the object that manages reading of sound files and notes its address.
+// NAME: Wwise::StreamMgr_ctor
 
 struct Base1 {
     virtual void V1();

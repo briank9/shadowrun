@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends average, largest and effective value of a measurement to the monitor and starts measuring anew.
+// NAME: Wwise::Monitor_SendMeter
 
 #include <math.h>
 typedef void* HANDLE;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for multi ray against convex shape in the collision dispatcher (shape types 1 and 20, both orders).
+// NAME: hkMultiRayConvexAgent_register_00a76160
 typedef void (*Func)();
 
 struct AgentFuncs {

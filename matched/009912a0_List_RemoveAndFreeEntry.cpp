@@ -2,6 +2,8 @@
 // NOTE: KEEP_USE(this) emits no code, it only adds uses for the register choice
 // FUNCTION: 009912a0
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Takes one sound order out of the list of paused or waiting orders, reports its end and frees it.
+// NAME: Wwise::AudioMgr_RemovePendingAction
 // COMPILER: 1310
 
 namespace AK {

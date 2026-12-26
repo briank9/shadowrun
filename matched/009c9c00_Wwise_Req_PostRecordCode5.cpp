@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c9c00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Queues an order of kind 5 for the voice of a sound; returns 2 when there is no memory.
+// NAME: Wwise::LEngine_QueueKind5
 
 struct Record {
     int a;

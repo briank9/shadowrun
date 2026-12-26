@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a pose for a skeleton with room for all bones and fills it from a pose relative to the parents or to the model.
+// NAME: hkaPose_ctor_00a442b0
 // FUNCTION: 0x00a442b0
 
 struct HkArrayBase_00a442b0 {

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: the if/else pairs with two identical arms in timerPushW make no code; the reads in their conditions only add stack slot weights.
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Finds the closest point between two boxes without an agent and reports it to a collector.
+// NAME: hkBoxBoxAgent_staticGetClosestPoints
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

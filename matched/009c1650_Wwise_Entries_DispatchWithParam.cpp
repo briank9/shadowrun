@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Connects the values of a sound effect with all game values that the settings of its sound object name.
+// NAME: Wwise::Node_SubscribeFxRTPCs
 // Wwise entry list dispatch; begin/end through a one-pointer Iterator struct fixes the ebx/edi roles
 
 struct Entry {

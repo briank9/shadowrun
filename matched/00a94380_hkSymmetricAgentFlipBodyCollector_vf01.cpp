@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Passes a pair of touching bodies in the other order on to the real collector.
+// NAME: hkFlipCdBodyPairCollector_addCdBodyPair
 class hkBool
 {
 public:

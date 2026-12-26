@@ -1,6 +1,7 @@
 // FUNCTION: 0x00a4fb70
 // STATUS: MATCH
 // FLAGS: /O2 /GS-
+// DOES: [Debug] Prints a list of calling functions with file, line and name, as far as Windows knows them.
 
 #include <string.h>
 

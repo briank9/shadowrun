@@ -2,6 +2,8 @@
 // Wwise::List_FreeOwnedObjects
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the effect buses of all sound environments.
+// NAME: Wwise::LEngine_FreeEnvironmentBuses
 
 extern "C" int Free(int poolId, void* p);
 

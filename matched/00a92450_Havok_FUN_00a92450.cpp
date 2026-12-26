@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: H43)
+// DOES: [Physics] Creates a collision agent for a pair of bodies: multi sphere.
+// NAME: hkMultiSphereAgent_create
 // Havok factory `return new D(a, b, c, d);`: class operator new = hkThreadMemory::allocateChunk(0x38, 0x1d) +
 // m_memSizeAndFlags (inline, no null test), ctor throw() (no EH frame).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009af650
 // STATUS: MATCH
+// DOES: [Audio] Calls the deleting destructor of a switch container for the object (the code only passes it on).
+// NAME: Wwise::SwitchCntr_CallDtor
 
 void External(void*);
 

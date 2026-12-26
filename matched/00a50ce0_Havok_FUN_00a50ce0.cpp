@@ -1,7 +1,8 @@
 // STATUS: MATCH (signed short w6 emits add word -1)
 // FLAGS: /O2 /Gy
+// DOES: [Core] Keeps another object: counts one user more for it and one user less for the old one, which is destroyed when it was the last.
 // FUNCTION: 00a50ce0
-// NAME: Havok_FUN_00a50ce0
+// NAME: hkRefPtr_Assign_00a50ce0
 
 struct Nd7 {
     virtual void Del(int flag);

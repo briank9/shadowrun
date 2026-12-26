@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Searches a linked list for an object and returns the place of its value, or zero; releases the object afterwards.
+// NAME: Wwise::RefMap_Exists_009af300
 struct Key {
     void Release();
 };

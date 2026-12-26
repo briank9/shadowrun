@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Constructor of a shape made of several rays: copies the rays and notes their lengths.
+// NAME: hkMultiRayShape_ctor
 // hkMultiRayShape::hkMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetrationDistance) (Havok stock form)
 #include <math.h>
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), Insert(index) on 8-byte items, not AddLast()
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Makes room for a new 8-byte entry at the given place of an array and returns the place.
+// NAME: AkArray_Insert_009929c0
 struct AkPair99 { int a, b; };
 struct AkPairArray99 {
     unsigned int m_uReserved;

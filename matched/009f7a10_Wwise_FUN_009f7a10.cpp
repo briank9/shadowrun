@@ -2,6 +2,8 @@
 // FUNCTION: 0x009f7a10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Creates the second kind of reverb effect with empty buffers.
+// NAME: Wwise::LiteReverb_ctor
 
 struct SubFilter {
     float f00;

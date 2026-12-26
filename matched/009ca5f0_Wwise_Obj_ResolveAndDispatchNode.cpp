@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ca5f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Starts a prepared voice: finds its mixer bus and connects the voice with it; destroys the voice and reports an error when that fails.
+// NAME: Wwise::LEngine_StartVoice
 
 struct SubNode {
     int ProcessEntriesStatus();

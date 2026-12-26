@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Registers a set of collision functions for a pair of shape types.
+// NAME: hkCollisionDispatcher_registerCollisionAgent
 struct Entry {
     int a;
     int b;

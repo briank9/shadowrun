@@ -1,5 +1,7 @@
 // STATUS: MATCH (body in nested __forceinline helpers: transforms + capsVsTri call shared by the agent functions, closest point choice, exported wrapper; the inline depth sets the x87 operand roles and hoists fldz)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Finds the closest point between a capsule and a triangle; returns 0 if they are too far apart.
+// NAME: hkCapsuleTriangleAgent_calcClosestPoint_00a78ca0
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;

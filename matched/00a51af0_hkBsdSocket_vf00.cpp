@@ -2,6 +2,7 @@
 // NAME: hkBsdSocket::vf00
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Network] Closes a network connection, destroys its object and returns its memory if asked to.
 extern char g_00f2011c[];
 extern char g_00fcb020[];
 typedef unsigned long DWORD;

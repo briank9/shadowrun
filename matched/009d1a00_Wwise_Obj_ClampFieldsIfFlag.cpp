@@ -2,6 +2,8 @@
 // FUNCTION: 0x009d1a00
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] When the monitor wants it, notes the largest and smallest sample and the number of samples.
+// NAME: Wwise::Sink_UpdatePeaks
 
 struct Settings {
     char pad[0xa8];

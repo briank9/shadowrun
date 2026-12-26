@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c6000
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the present value of a switch group for a game object (kind 0) or of a state group (kind 1).
+// NAME: Wwise::GetSwitchOrState
 
 struct MgrA {
     int CallA(int b, int a);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// DOES: [Physics] Sweeps a convex shape against a convex list without an agent: first against the list as one shape, and if that hits, against the children.
+// NAME: hkConvexListAgent_staticLinearCast
 // FUNCTION: 00a85720
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)

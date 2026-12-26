@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b0fb0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Counts one user less for a continuous playback of this container; returns the playback when it was the last one and it shall go on.
+// NAME: Wwise::SwitchCntr_ReleasePlayback
 
 struct RefObj {
     void AddRef();

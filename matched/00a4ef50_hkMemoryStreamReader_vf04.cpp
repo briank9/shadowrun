@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Skips bytes when reading from a piece of memory.
+// NAME: hkMemoryStreamReader::skip
 // hkMemoryStreamReader::vf04 (00a4ef50)
 struct hkMemoryStreamReader {
   virtual void vf00();

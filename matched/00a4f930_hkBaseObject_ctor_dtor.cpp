@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a buffered reader: releases the stream behind it and frees the buffer.
+// NAME: hkBufferedStreamReader_dtor
 // hkBaseObject::ctor_dtor (00a4f930)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

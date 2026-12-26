@@ -1,6 +1,8 @@
 // STATUS: MATCH twin of 009943c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds an empty entry to the end of a linked list, from the reserve or with new memory, and returns its place, or zero when that fails.
+// NAME: AkList_AddLast_009af960
 namespace AK {
 namespace MemoryMgr {
 void* Malloc(long in_poolId, unsigned long in_uSize);

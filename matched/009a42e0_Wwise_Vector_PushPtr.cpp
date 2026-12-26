@@ -2,6 +2,8 @@
 // FUNCTION: 0x009a42e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a 4-byte value to the end of an array and returns its place, or zero when there is no memory.
+// NAME: AkArray_AddLastValue_009a42e0
 
 struct AkArray {
     unsigned int m_uReserved;

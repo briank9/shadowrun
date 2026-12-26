@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Under the lock, resumes all playing instances of a sound, for one game object or for all; can also end several pauses at once.
+// NAME: Wwise::Renderer_ResumeSounds
 struct CRITICAL_SECTION { int pad[6]; };
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);

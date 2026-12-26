@@ -1,6 +1,8 @@
 // FUNCTION: 00a6a6e0
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Reports the memory used by a mesh made of convex pieces to a statistics collector.
+// NAME: hkConvexPieceMeshShape_calcContentStatistics
 
 struct hkArrayInt {
     int* m_data;

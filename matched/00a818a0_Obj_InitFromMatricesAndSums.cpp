@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the test of two boxes against each other: their positions, half sizes and the margin.
+// NAME: hkBoxBoxCollisionDetection_ctor
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
   __forceinline void setAll(float v) { x = v; y = v; z = v; w = v; }

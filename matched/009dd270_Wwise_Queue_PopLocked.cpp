@@ -2,6 +2,8 @@
 // NOTE: the volatile read of bufStart is a no-code knob: it stops cl from keeping the pointer of the range test in a register.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Hands out the next filled buffer of a self-filling stream; returns zero when none is ready.
+// NAME: Wwise::AutoStream_TakeBuffer
 typedef unsigned long AkUInt32;
 struct CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
 extern "C" {

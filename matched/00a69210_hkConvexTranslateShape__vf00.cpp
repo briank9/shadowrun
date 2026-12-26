@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00a56ef0)
+// DOES: [Physics] Destroys an object of class hkConvexTranslateShape and returns the memory if asked to.
+// NAME: hkConvexTranslateShape_DeletingDestructor
 // hkTriSampledHeightFieldBvTreeShape::vf00: scalar deleting destructor (novtable hkReferencedObject subclass): the
 // embedded container at +0x10 drops its shape reference, base vptr, hkThreadMemory delete (class 0x25).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

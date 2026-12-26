@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Registers the collision functions for transformed shape in the collision dispatcher (transform type 28 with every type, both orders).
+// NAME: hkTransformAgent_register_00a88aa0
 // Havok_RegisterAgentFunctions: two 18-byte collector-table records (4 function pointers + 2 flags)
 // passed to the collector registry's AddCollectorEntries (any (-1) <-> type 0x1c).
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH (Havok 5.1 calculatePerpendicularVector + lengthInverse3 ternary normalize3, RTM, J_ in mul4)
+// DOES: [Physics] Works out two directions at right angles to the axis of a cylinder.
+// NAME: hkCylinderShape_calcPerpendiculars
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // COMPILER: RTM
 // FLAGS: /O2 /Gy

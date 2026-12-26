@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the present value of a switch group for a game object; a group that depends on a game value takes it from its curve.
+// NAME: Wwise::RTPCMgr_GetSwitch
 
 typedef void* LPCRITICAL_SECTION;
 extern "C" {

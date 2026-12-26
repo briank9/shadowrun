@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies an array of 112-byte entries and gets new memory first when there is not enough room.
+// NAME: hkArray_Assign112_00a3f740
 // hkArray<0x70-byte T>::operator=(const hkArray&)
 struct T70 { int d[28]; T70& operator=(const T70& o); };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

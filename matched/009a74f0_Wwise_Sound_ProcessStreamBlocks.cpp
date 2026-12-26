@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the state of all devices and streams that load sound to the monitor: new ones with their description, then the present numbers.
+// NAME: Wwise::Monitor_SendStreamStats
 
 #include <malloc.h>
 

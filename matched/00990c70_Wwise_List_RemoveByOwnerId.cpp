@@ -2,6 +2,8 @@
 // FUNCTION: 0x00990c70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Pauses all waiting sound orders of the given target; orders that are already paused count one pause more.
+// NAME: Wwise::AudioMgr_PausePendingActions
 
 struct InnerObj {
     int pad00[3];

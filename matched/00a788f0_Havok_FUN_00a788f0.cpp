@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates a collision agent for a pair of bodies: capsule against triangle.
+// NAME: hkCapsuleTriangleAgent_create
 extern "C" __declspec(dllimport) void* __stdcall GetTlsPool(void* key);
 extern void* g_poolKey;
 extern void* vt_Havok7;

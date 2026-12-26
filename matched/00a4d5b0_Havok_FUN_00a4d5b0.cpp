@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D19)
+// DOES: [Memory] Gives a small block of 9 to 16 bytes back to the reserve of the thread.
+// NAME: hkFree_Row2_00a4d5b0
 // inlined hkThreadMemory::deallocateChunk for a fixed size (free-list row 2): flush the row when full, then
 // push the block (count++ is written before the link stores).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

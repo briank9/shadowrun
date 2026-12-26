@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Keeps a contact point if it is nearer than the one kept so far, with the two outermost bodies.
+// NAME: hkClosestCdPointCollector_addCdPoint
 struct hkCollidable {
     int pad00;
     int m_ownerOffset;

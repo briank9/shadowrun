@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 009c0e10
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds what a layer contributes to the values of a sound object: volume, pitch, low-pass filter and bass volume, and the volume from the curve of the crossfade.
+// NAME: Wwise::Layer_GetParams
 // COMPILER: 1310
 
 struct SoundObj;

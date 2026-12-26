@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether a text object is equal to a plain text.
+// NAME: hkString_EqualsText
 // hkString::operator==(const char*): compareTo(other) == 0, hkBool returned by value (sret).
 class hkBool {
   public:

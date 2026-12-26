@@ -1,5 +1,7 @@
 // STATUS: MATCH (stock Havok decodeVertexId with hkBool flags; per-site setMul4A copy with s*Pad(a.x), s*J_(&a.y)[0] leaves)
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Works out the points of a cylinder that belong to the given point numbers.
+// NAME: hkCylinderShape_convertVertexIdsToVertices
 #include <math.h>
 
 typedef float hkReal;

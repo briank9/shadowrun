@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy, BoolFlag member ctor)
 // FUNCTION: 00a4b880
 // FLAGS: /O2 /Gy
+// DOES: [Core] Opens a file for reading and notes whether that worked.
+// NAME: hkStdioStreamReader_ctor
 extern "C" __declspec(dllimport) void* __cdecl fopen(const char*, const char*);
 struct hkReferencedObject {
     virtual void dummy();

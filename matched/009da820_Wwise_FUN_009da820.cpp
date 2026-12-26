@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009da820
 // STATUS: MATCH
+// DOES: [Audio] Corrects the object address and calls the destructor of a file stream for single reads and writes.
+// NAME: Wwise::StdStreamBlocking_DtorThunkB
 
 void External(void*);
 

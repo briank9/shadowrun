@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d3000
 // STATUS: MATCH
+// DOES: [Audio] Passes a value on to the step before the effect step (virtual function 5), unless the source has ended.
+// NAME: Wwise::FxNode_ForwardSlot05
 
 struct ISub {
     virtual void V0();

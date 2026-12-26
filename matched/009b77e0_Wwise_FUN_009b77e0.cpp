@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Reads the 3D position settings of a sound object from a sound bank: distances, cone, movement path and its points.
+// NAME: Wwise::Node_SetPositioningParams
 typedef unsigned char u8; typedef unsigned int u32;
 struct Cone { float a, b, c, d; };
 struct Path { char pad[12]; };

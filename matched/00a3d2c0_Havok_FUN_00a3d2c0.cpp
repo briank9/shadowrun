@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Writes the end mark of a time measurement with the present time into the list of the thread.
+// NAME: Havok::Timer_End
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern char g_00f2f250[];

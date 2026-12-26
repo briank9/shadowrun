@@ -2,6 +2,8 @@
 // FUNCTION: 0x00a06c40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Sets the parameters of the room reverb effect to their standard values (50, 2, 7000 and -12 dB), or reads them from a data block.
+// NAME: Wwise::RoomVerbParams_Init
 
 struct PluginParams {
     virtual void Vf0();

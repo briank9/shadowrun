@@ -2,6 +2,7 @@
 // COMPILER: 1310
 // NAME: Wwise::Audio_BuildAndPostEventParams
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Plays the sound object of an action with a fade; reports an error when the object is unknown.
 // FUNCTION: 009c1ef0
 
 struct NineWords {

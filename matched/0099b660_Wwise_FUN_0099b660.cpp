@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099b660
 // COMPILER: 1310
 // FLAGS: /O2 /G6
+// DOES: [Audio] Takes a node out of a linked list; a node of the prepared block goes back to the reserve, any other is freed.
+// NAME: AkList_RemoveItem_0099b660
 
 namespace AK {
 namespace MemoryMgr {

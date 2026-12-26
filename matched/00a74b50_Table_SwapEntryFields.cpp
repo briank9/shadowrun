@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Swaps the two shapes in the stored corner numbers of a contact feature.
+// NAME: hkGskCache_flip
 struct Table {
     unsigned short entries[4];
     unsigned char countA, countB;

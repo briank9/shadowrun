@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of the object that removes shapes from a mopp tree: frees its list.
+// NAME: hkRemoveTerminalsMoppModifier_dtor
 // hkMoppModifier::ctor_dtor: destructor: own vptr, release the hkArray<int> at +4 (hkThreadMemory class 0x15), then
 // the base dtor's vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

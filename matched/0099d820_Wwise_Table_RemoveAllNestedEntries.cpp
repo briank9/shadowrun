@@ -2,6 +2,8 @@
 // FUNCTION: 0x0099d820
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes all states of all state groups.
+// NAME: Wwise::StateMgr_RemoveAllStates
 
 struct SubItem {
     unsigned int id;

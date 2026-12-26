@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b2210
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates a layer container with the given number and enters it into the table of sound objects.
+// NAME: Wwise::LayerCntr_Create
 
 extern long g_poolId;
 void* AkNewAlloc(unsigned int sz, long poolId);

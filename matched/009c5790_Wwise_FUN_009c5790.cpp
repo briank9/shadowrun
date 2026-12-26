@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Adds up the chances of all entries of the playlist of a random container.
+// NAME: Wwise::PlaylistRandom_GetTotalWeight
 // thiscall: sum the byte at +4 of every 8-byte element between begin (+8) and end (+0xc); returns the sum.
 struct Elem8 {
     char pad_0[4];

@@ -2,6 +2,8 @@
 // Havok_RegisterAgentCollectors: builds two 18-byte collector-table records on the stack (4 function
 // pointers + 2 flag bytes each) and passes each to the collector registry's AddCollectorEntries.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Registers the collision functions for sphere against box in the collision dispatcher (shape types 3 and 6, both orders).
+// NAME: hkSphereBoxAgent_register_00a7d2c0
 
 struct CollectorRegistry {
   void AddCollectorEntries(void* table, int a, int b);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of a Havok array, unless the array does not own it.
+// NAME: hkArray_Free_00a59270
 // Pool_ReleaseTlsBlock: hkArray<0x34-byte T> destructor: release the buffer through hkThreadMemory (class 0x15).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

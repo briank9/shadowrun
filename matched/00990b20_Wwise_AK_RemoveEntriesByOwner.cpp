@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Stops all waiting and paused sound orders of the given target: reports their end, releases them and takes them out of the lists.
+// NAME: Wwise::AudioMgr_StopPendingActions
 
 struct V8 {
     virtual void fn0();

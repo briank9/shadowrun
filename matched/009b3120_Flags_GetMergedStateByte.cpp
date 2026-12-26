@@ -2,6 +2,8 @@
 // Wwise::Flags_GetMergedStateByte
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether the sound effect of a mixer bus is switched off: by its own setting, a game value or a sound state.
+// NAME: Wwise::Bus_GetBypassFX
 
 struct Obj;
 struct Mgr {

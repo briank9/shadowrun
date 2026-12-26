@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys an object with a lock and frees its memory if asked to; one of the managers of the sound engine, probably that of the game values.
+// NAME: Wwise::RTPCMgr_ScalarDtor_009a45d0
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 00a4d480
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Gets memory for a hash table from the reserve of the thread that fits the size.
+// NAME: hkAlloc_BySize_00a4d480
 extern "C" void __debugbreak(void);
 #pragma intrinsic(__debugbreak)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);

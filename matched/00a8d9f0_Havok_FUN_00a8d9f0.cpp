@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Creates the agent for a shape tree, in the normal or the swapped version.
+// NAME: hkBvTreeAgent_create
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned long g_tls_mem;
 struct ThreadMem {

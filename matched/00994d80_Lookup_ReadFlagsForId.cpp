@@ -2,6 +2,8 @@
 // Wwise::Lookup_ReadFlagsForId
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Tells for the playing number of a sound whether the program wants a message about its length and whether it wants to know the play position.
+// NAME: Wwise::PlayingMgr_GetCallbackFlags
 
 struct Param {
     int pad[18];

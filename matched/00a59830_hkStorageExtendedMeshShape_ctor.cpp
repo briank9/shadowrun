@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Creates a large mesh shape with its own storage; when it was loaded from a file, the addresses of points, indices and materials are set again.
 struct SubpartA {
     char pad00[0x1];
     char flag01;

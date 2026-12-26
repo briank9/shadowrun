@@ -2,6 +2,8 @@
 // FUNCTION: 0x009daec0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Fills in the data of a file stream for the monitor: name, size and number.
+// NAME: Wwise::Stream_GetProfileRecord
 
 typedef unsigned short wchar_t;
 extern "C" {

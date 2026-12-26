@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates an empty mixer bus.
+// NAME: Wwise::Bus_ctor
 struct Base1 {
     virtual ~Base1();
     char pad1[0x18];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys an object with four arrays of 4-byte entries and frees them.
+// NAME: hkFloatBatch4_dtor_00a47960
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex;
 

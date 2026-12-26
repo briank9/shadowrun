@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the common part of a mixer bus (name guessed).
+// NAME: Wwise::BusBase_ctor
 // FUNCTION: 0x009b4a90
 
 struct BaseA_009b4a90 {

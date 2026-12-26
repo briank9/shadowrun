@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00622290)
+// DOES: [Memory] Gives a piece of the quick stack memory of the thread back; when the block becomes empty, the block itself is freed.
+// NAME: hkThreadMemory_FreeStack_00a3d460
 // FUNCTION: 00a3d460
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_0195b754;

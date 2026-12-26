@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Constructor of the shape collection agent: creates an agent for each child that the filter allows.
+// NAME: hkShapeCollectionAgent_ctor
 // hkpShapeCollectionAgent ctor: stock Havok shape (hkInplaceArray, getNewCollisionAgent with the J_ pair from 00a8e630), counting-up loop, expandOne as 'int s = m_size; m_size = s + 1; return m_data[s];'
 template<class T> __forceinline T J_(T x){ return x ? x : x; }
 typedef unsigned int hkpShapeKey;

@@ -2,6 +2,8 @@
 // FUNCTION: 0x009ddf10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Removes the entry at the given place from an array and moves the later ones down.
+// NAME: AkArray_RemoveAt_009ddf10
 
 namespace Wwise {
 

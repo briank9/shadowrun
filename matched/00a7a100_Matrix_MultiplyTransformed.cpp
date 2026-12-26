@@ -1,5 +1,7 @@
 // STATUS: MATCH (verbatim Havok transformPoints inlined, header vu_hdr2: hkVector4 operator= w/o copy ctor, Havok hkTransform/hkMatrix3 copy ctors)
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Works out up to three contact points between a capsule and a triangle.
+// NAME: hkCapsuleTriangleAgent_calcManifold_00a7a100
 // Havok (x87 build): capsule-triangle closest points: transform the capsule end points and the triangle
 // vertices into world space (hkVector4Util::transformPoints, inlined), then hkCollideCapsuleUtils::capsuleTriangle.
 typedef float hkReal;

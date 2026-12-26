@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns to which multiple of bytes the address of a field must be rounded, according to its type and marks.
+// NAME: hkClassMember::getAlignment
 // COMPILER: RTM
 // Type_ComputeSizeRecursive: hkClassMember::getAlignment (struct alignment = max over the class's members,
 // plus the ALIGN_8/ALIGN_16 flags).

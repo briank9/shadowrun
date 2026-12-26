@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Hands out the next part of a plain sound (PCM) in memory, with its markers, and goes back to the start of the loop at the end.
+// NAME: Wwise::SourceMemPCM_GetBuffer
 // COMPILER: 1310
 
 struct ChunkHdr {

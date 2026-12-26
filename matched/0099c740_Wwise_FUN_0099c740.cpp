@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns an iterator to the first entry of a hash table with 31 chains.
+// NAME: AkHashList_Begin_0099c740
 // FUNCTION: 0x0099c740
 
 struct Node_0099c740 { int d; };

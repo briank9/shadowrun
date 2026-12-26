@@ -1,6 +1,8 @@
 // STATUS: MATCH (twin of 00998350: SubCtx at +0x1c, VecPushPointer on StreamCtx, ht at +0x1cc, vcall +0x20, goto cleanup)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Loads an action of a sound event from a sound bank: uses the existing one with the same number, or creates one of the given kind and reads its settings.
+// NAME: Wwise::BankMgr_LoadAction
 // FUNCTION: 0x009987d0
 
 typedef void* LPCRITICAL_SECTION;

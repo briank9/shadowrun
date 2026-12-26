@@ -2,6 +2,8 @@
 // FUNCTION: 0x009c5450
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Destroys the state of a random container with its notes about the sounds played.
+// NAME: Wwise::RandomInfo_DeletingDestructor
 // SYMBOL: ??_GDerived@@UAEPAXI@Z
 
 namespace AK {

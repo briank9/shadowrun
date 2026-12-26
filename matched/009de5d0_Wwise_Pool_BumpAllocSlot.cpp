@@ -2,6 +2,8 @@
 // FUNCTION: 0x009de5d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Adds a pointer at the end of an array; returns the new entry, or zero when there is no memory.
+// NAME: AkArray_AddLast_009de5d0
 
 struct AkArray {
     unsigned int m_uReserved;

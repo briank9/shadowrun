@@ -2,6 +2,8 @@
 // FUNCTION: 0x009b4400
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the volume of a mixer bus: own volume, game value, fade, lowering by other buses and the volume of all buses above it.
+// NAME: Wwise::Bus_GetEffectiveVolume
 
 struct Sub20 {
     unsigned char pad00[0x08];

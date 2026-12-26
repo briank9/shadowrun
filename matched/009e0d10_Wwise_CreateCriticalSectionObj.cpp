@@ -2,6 +2,8 @@
 // FUNCTION: 0x009e0d10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Audio] Makes a copy of the parameters of the delay effect in new memory; returns zero when there is none.
+// NAME: Wwise::DelayParams_Clone
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCriticalSection);
 

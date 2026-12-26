@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the present place on a movement path, passes it on to all playing instances that follow it, and goes on to the next point when the end is reached.
+// NAME: Wwise::Path_Update
 // FUNCTION: 009bf940
 
 struct Vec3 { float x, y, z; };

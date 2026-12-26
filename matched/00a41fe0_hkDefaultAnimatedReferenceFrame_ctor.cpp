@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Animation] Takes the walking movement and turning of the first bone out of an animation and stores it as a separate path; reports when the first or last frame stands badly.
 #include <math.h>
 
 struct __declspec(align(16)) hkVector4 {

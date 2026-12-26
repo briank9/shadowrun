@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00a675c0
 // FLAGS: /O2 /GS-
+// DOES: [Physics] Gives the corner points of a convex shape as spheres with the radius of the skin.
+// NAME: hkConvexVerticesShape_getCollisionSpheres
 
 typedef float hkReal;
 

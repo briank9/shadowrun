@@ -2,6 +2,8 @@
 // FUNCTION: 0x009976a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Creates the manager of the sound banks with its locks and file reader.
+// NAME: Wwise::BankMgr_ctor
 
 struct CRITICAL_SECTION {
     unsigned char pad[0x18];

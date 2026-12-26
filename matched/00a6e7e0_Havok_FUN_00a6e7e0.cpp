@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// DOES: [Physics] Reads the height, the normal and the triangle number at a point of a height field; each square is two triangles.
+// NAME: hkSampledHeightField_getHeightAndNormal_00a6e7e0
 
 struct hkBool {
     char m_bool;

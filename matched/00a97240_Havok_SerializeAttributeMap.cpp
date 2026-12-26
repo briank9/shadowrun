@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Updates an old Havok file: joins the list of attribute values and the list of their numbers into one list of pairs.
+// NAME: hkVersion_AttributesToAssignments
 struct MemberAccessor {
   void* obj; void* member;
   MemberAccessor(void* o, const char* name);   // 0x00bd9080

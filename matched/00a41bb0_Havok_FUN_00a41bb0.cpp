@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Probably: sets the standard options for taking the walking movement out of an animation (up and forward direction, which movements count).
+// NAME: hkMotionExtractionOptions_ctor
 // FILLER: _ReadWriteBarrier() emits no code; it holds the store of 2 before the zero register is made.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

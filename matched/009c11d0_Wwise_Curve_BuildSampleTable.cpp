@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10 + inverted if (m_table) branch)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out a table of equally spaced values of a mathematical function, for quick look-up.
+// NAME: Wwise::CurveTable_Fill
 // FUNCTION: 0x009c11d0
 
 namespace AK {

@@ -2,6 +2,8 @@
 // hkBoxShape vertex/sphere list: 8 corners of halfExtents (w = radius). The doubled 'p = 1.0' factor reproduces the
 // float rounding (fst/fld [esp+0xc]) of every set() argument; negation is (x * p) * -1.0.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Gives the eight corners of a box as spheres with the radius of the skin.
+// NAME: hkBoxShape_getCollisionSpheres
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

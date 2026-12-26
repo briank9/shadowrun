@@ -3,6 +3,8 @@
 // FUNCTION: 0x009d4ba0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE /Op
+// DOES: [Audio] Runs the low-pass filter over two channels while its strength moves to a new value in 8 steps of 128 samples.
+// NAME: Wwise::LowPass_StereoRamp
 
 struct AudioBuf {
     float* pData;

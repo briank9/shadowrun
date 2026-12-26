@@ -2,6 +2,8 @@
 // FUNCTION: 0x009dc3e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Ends a self-filling file stream: closes its file and event, frees its name and destroys the object.
+// NAME: Wwise::AutoStream_Destroy
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

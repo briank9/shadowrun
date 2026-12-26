@@ -4,6 +4,7 @@ template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0x009a9010
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Plays the next sound of a container with the stored state: fades, movement path, list of open containers and history; then gives this state back.
 // NAME: Wwise::Obj_SubmitRequest
 
 struct KeyPair {

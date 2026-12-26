@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Creates the agent for a transformed shape together with the agent for its child shape.
+// NAME: hkTransformAgent_create
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned int hkpShapeKey;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

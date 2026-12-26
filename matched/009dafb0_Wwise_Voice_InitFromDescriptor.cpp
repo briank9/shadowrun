@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10 + cached fl=f90 + two _ReadWriteBarrier calls)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sets up a file stream for single reads and writes with its file and priority; returns 31 for wrong values, 2 when there is no memory.
+// NAME: Wwise::StdStream_Init
 // FUNCTION: 0x009dafb0
 
 extern "C" void _ReadWriteBarrier(void);

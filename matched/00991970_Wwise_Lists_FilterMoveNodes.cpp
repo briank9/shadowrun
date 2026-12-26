@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Pauses the waiting sound orders of a game object, or of all, whose target belongs to the given sound structure; orders that resume sounds are only taken when wanted.
 // NAME: Wwise::Lists_FilterMoveNodes
 // NOTE: Tn, J2, J3 and J5 return their argument and emit no code; they only steer the register choice
 

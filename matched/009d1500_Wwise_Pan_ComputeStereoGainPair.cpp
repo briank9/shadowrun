@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out the volumes of the speakers in decibels from the direction of a sound in front, beside or behind the listener and the share of the centre.
+// NAME: Wwise::Pan_ComputeSpeakerVolumes
 #include <math.h>
 extern "C" float __cdecl Math_Log10Fast(float v);
 __forceinline float DB(float v) { return Math_Log10Fast(v) * 20.0f; }

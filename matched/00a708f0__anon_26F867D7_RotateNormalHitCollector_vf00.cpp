@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Turns the normal of a ray hit into world space and passes the hit on to another collector.
+// NAME: hkRotateNormalHitCollector_addRayHit
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];

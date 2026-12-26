@@ -1,6 +1,8 @@
 // FUNCTION: 0x00a8af50
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Sweeps the two bodies of this agent (mopp shape tree, bodies in the other order) against each other with the path reversed; the hits are turned round again.
+// NAME: hkSymmetricAgent_hkMoppAgent_linearCast_00a8af50
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };

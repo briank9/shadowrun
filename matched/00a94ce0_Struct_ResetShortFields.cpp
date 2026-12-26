@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Empties the list of stored contact points of two convex shapes.
+// NAME: hkGskManifold_init
 struct ShortRec {
   char pad_0[2];
   unsigned short s2;

@@ -1,6 +1,8 @@
 // STATUS: MATCH (cl 13.10; indexed p->stats[i] in the loop; numPools stored through an unsigned long& local so the lazy push esi lands after the type store)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Sends the use of all memory pools of the sound engine to the monitor, when the monitor wants it.
+// NAME: Wwise::Monitor_SendMemoryStats
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) int __stdcall SetEvent(HANDLE hEvent);
 

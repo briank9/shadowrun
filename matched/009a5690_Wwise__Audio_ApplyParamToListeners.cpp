@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Works out all values of a sound object that depend on game values and passes them on to it.
 // FUNCTION: 009a5690
 // NAME: Wwise::Audio_ApplyParamToListeners
 

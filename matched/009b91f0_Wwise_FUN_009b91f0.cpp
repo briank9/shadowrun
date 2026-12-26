@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Creates an empty object with table 0xf64420; probably settings that belong to a sound object.
+// NAME: Wwise::Positioning_ctorB
 extern char g_ref_0_0;
 struct S {
     void* f_0;

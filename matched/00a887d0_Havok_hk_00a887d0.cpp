@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the closest points between the child of a transformed shape and another body without an agent.
+// NAME: hkTransformAgent_staticGetClosestPoints
 // NOTE: the volatile read of m_child emits no extra code; it only fixes the order of the loads.
 // FUNCTION: 00a887d0
 struct __declspec(align(16)) hkTransform_a887d0 {
