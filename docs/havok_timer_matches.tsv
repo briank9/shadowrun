@@ -8,6 +8,7 @@ matched/00a5d630_hkPackedConvexVerticesShape_vf07.cpp	a641f81565f4	00a5d630	hkPa
 matched/00a5f1a0_hk_00a5f1a0.cpp	caf24023feca	00a5f1a0	Havok::hk_00a5f1a0	100.0	649
 matched/00a5f480_hkMultiSphereShape_vf03.cpp	45692c0acaec	00a5f480	hkMultiSphereShape::vf03	100.0	324
 matched/00a65610_Util_FindFirstRoundedStep.cpp	6e0a4fdabd91	00a65610	Havok::Util_FindFirstRoundedStep	100.0	71
+matched/00a658b0_hkCylinderShape_vf0B.cpp	5eeb8a6a1265	00a658b0	hkCylinderShape::vf0B	100.0	861
 matched/00a66730_hkCylinderShape_vf07.cpp	9c9c752e84b0	00a66730	hkCylinderShape::vf07	100.0	2674
 matched/00a67200_Havok_FUN_00a67200.cpp	1022b4d11c5a	00a67200	Havok_FUN_00a67200	100.0	13
 matched/00a680b0_hkConvexVerticesShape_vf07.cpp	8e73e56177bd	00a680b0	hkConvexVerticesShape::vf07	100.0	619
@@ -36,12 +37,16 @@ matched/00a8d560_hk_00a8d560.cpp	48f9f65eb337	00a8d560	Havok::hk_00a8d560	100.0	
 matched/00a8d770_Havok_hk_00a8d770.cpp	58374f5aff0e	00a8d770	Havok::hk_00a8d770	100.0	536
 matched/00a93340_hkBvAgent_process.cpp	122e420a39aa	00a93340	hkSimpleClosestContactCollector::ctor_dtor	100.0	371
 matched/00a94ff0_hkGskfAgent_vf05.cpp	937d3b70d0b3	00a94ff0	hkGskfAgent::vf05	100.0	521
-matched/00a95860_Havok_hk_00a95860.cpp	f3f741b85d43	00a95860	Havok::hk_00a95860	100.0	971
+matched/00a95860_Havok_hk_00a95860.cpp	aa24293930c9	00a95860	Havok::hk_00a95860	100.0	971
 matched/00aa4fa0_Havok_FUN_00aa4fa0.cpp	6defde2d5e95	00aa4fa0	Havok_FUN_00aa4fa0	100.0	148
 matched/00aa94f0_LthkWorld_getClosestPoints.cpp	53da1e8b965e	00aa94f0	Havok::LthkWorld::getClosestPoints	100.0	471
 matched/00aa96d0_LthkWorld_getPenetrations.cpp	1696cae7d3f2	00aa96d0	Havok::LthkWorld::getPenetrations	100.0	480
 matched/00aa98b0_World_UpdateFilterTree.cpp	aeb4be365c4a	00aa98b0	Havok::World_UpdateFilterTree	100.0	888
+matched/00ac3a50_Havok_FUN_00ac3a50.cpp	53ef23eb242a	00ac3a50	Havok_FUN_00ac3a50	100.0	34
+matched/00ac3a80_Havok_FUN_00ac3a80.cpp	d3bca65f3dbe	00ac3a80	Havok_FUN_00ac3a80	100.0	120
 matched/00acb0f0_hkSimpleConstraintContactMgr_vf06.cpp	98a6f4edda17	00acb0f0	hkSimpleConstraintContactMgr::vf06	100.0	343
+matched/00acb520_hkSimpleConstraintContactMgr_vf02.cpp	fd77b516c5a9	00acb520	hkSimpleConstraintContactMgr::vf02	100.0	876
+matched/00acbd90_Obj_SetByteScaled.cpp	a347ef432303	00acbd90	Havok_FUN_00acbd90	100.0	32
 matched/00ad9c60_hkDeferredConstraintOwner_ctor.cpp	a9d0e0794dd3	00ad9c60	hkDeferredConstraintOwner::ctor_dtor	100.0	1129
 matched/00ada320_Havok_FUN_00ada320.cpp	d9125e787fa8	00ada320	Havok_FUN_00ada320	100.0	630
 matched/00adc150_Anim_IntegrateActions.cpp	5811bbf9628d	00adc150	Havok::Anim_IntegrateActions	100.0	1114
@@ -59,6 +64,8 @@ matched/00b20e50_hk3AxisSweep_vf0E.cpp	c91adfc53deb	00b20e50	hk3AxisSweep::vf0E	
 matched/00b29a60_Hk_PlanesToVertices.cpp	c93148fb06c0	00b29a60	Havok::Hk_PlanesToVertices	100.0	1414
 matched/00b34dc0_AABB_ComputeGridBounds.cpp	8f4effc5f457	00b34dc0	Havok::AABB_ComputeGridBounds	100.0	947
 matched/00b374d0_hk_00b374d0.cpp	c8501a74a8ea	00b374d0	Havok::hk_00b374d0	100.0	414
+matched/00b3ec30_Vec4_ScaledSum.cpp	e55ed3626e9d	00b3ec30	Havok::Vec4_ScaledSum	100.0	197
+matched/00b3efd0_FUN_00b3efd0.cpp	4cc396236a86	00b3efd0	Havok::FUN_00b3efd0	100.0	265
 matched/00b5a910_Havok_hk_00b5a910.cpp	ce5ad40b40e0	00b5a910	Havok::hk_00b5a910	100.0	4124
 matched/00b5ba00_Havok_hk_00b5ba00.cpp	e3904bffaa3d	00b5ba00	Havok::hk_00b5ba00	100.0	2259
 matched/00b5c2e0_Havok_Perf_CheckRdtscSupport.cpp	0833a180debe	00b5c2e0	Havok::Perf_CheckRdtscSupport	100.0	1547
