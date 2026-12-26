@@ -1,4 +1,4 @@
-// STATUS: 99.8% all code and operand order match; left: stack slots of rec and the plane pointer swapped (0x30/0x2c)
+// STATUS: MATCH
 // DOES: [Lights] Draws one light shaft: finds the light, primitive and material, works out the shaft's depth range in view space, transforms the light's six clip planes, passes planes, bounds, matrices, light colour and time to the draw record and submits it.
 #include <math.h>
 
@@ -112,7 +112,7 @@ struct Array {
 };
 
 struct Frustum {
-    float f[3], width, height, extra, nearZ, farZ;
+    float param, width, height, extra, nearZ, farZ;
     __forceinline void SetWidth(const float& w) { width = w; }
     __forceinline void SetHeight(const float& h) { height = h; }
     __forceinline void SetNear(const float& n) { nearZ = n; }
@@ -182,9 +182,9 @@ void LightShaftElement::vf1D(Context* context, void* src, int flags) {
     const Affine& view = context->view;
     Projection* projection = context->projection;
     inv.InverseOf(context->view);
-    __declspec(align(16)) struct FT { Mat4 vp; Frustum f; } ft;
-    ft.f.SetWidth(projection->width); ft.f.SetHeight(projection->height);
-    ft.f.SetNear(projection->nearZ); ft.f.farZ = projection->farZ;
+    __declspec(align(16)) Mat4 vp; Frustum f;
+    f.SetWidth(projection->width); f.SetHeight(projection->height);
+    f.SetNear(projection->nearZ); f.farZ = projection->farZ;
     float r = l->distance / l->scale;
     float center = (float)((float)(l->extent / l->scale) * 0.5f + r);
     center /= l->scale;
@@ -199,23 +199,23 @@ void LightShaftElement::vf1D(Context* context, void* src, int flags) {
     lo = depth - radius > lo ? lo : depth - radius;
     hi = depth + radius < hi ? hi : depth + radius;
 
-    ft.vp.m[0][0] = projection->matrix.m[0][0] * view.m[0][0] + projection->matrix.m[1][0] * view.m[0][1] + projection->matrix.m[2][0] * view.m[0][2];
-    ft.vp.m[1][0] = projection->matrix.m[0][0] * view.m[1][0] + projection->matrix.m[1][0] * view.m[1][1] + projection->matrix.m[2][0] * view.m[1][2];
-    ft.vp.m[2][0] = projection->matrix.m[0][0] * view.m[2][0] + projection->matrix.m[1][0] * view.m[2][1] + projection->matrix.m[2][0] * view.m[2][2];
-    ft.vp.m[3][0] = projection->matrix.m[0][0] * view.m[3][0] + projection->matrix.m[1][0] * view.m[3][1] + projection->matrix.m[2][0] * view.m[3][2] + projection->matrix.m[3][0];
-    ft.vp.m[0][1] = projection->matrix.m[0][1] * view.m[0][0] + projection->matrix.m[1][1] * view.m[0][1] + projection->matrix.m[2][1] * view.m[0][2];
-    ft.vp.m[1][1] = projection->matrix.m[0][1] * view.m[1][0] + projection->matrix.m[1][1] * view.m[1][1] + projection->matrix.m[2][1] * view.m[1][2];
-    ft.vp.m[2][1] = projection->matrix.m[0][1] * view.m[2][0] + projection->matrix.m[1][1] * view.m[2][1] + projection->matrix.m[2][1] * view.m[2][2];
-    ft.vp.m[3][1] = projection->matrix.m[0][1] * view.m[3][0] + projection->matrix.m[1][1] * view.m[3][1] + projection->matrix.m[2][1] * view.m[3][2] + projection->matrix.m[3][1];
-    ft.vp.m[0][2] = projection->matrix.m[0][2] * view.m[0][0] + projection->matrix.m[1][2] * view.m[0][1] + projection->matrix.m[2][2] * view.m[0][2];
-    ft.vp.m[1][2] = projection->matrix.m[0][2] * view.m[1][0] + projection->matrix.m[1][2] * view.m[1][1] + projection->matrix.m[2][2] * view.m[1][2];
-    ft.vp.m[2][2] = projection->matrix.m[0][2] * view.m[2][0] + projection->matrix.m[1][2] * view.m[2][1] + projection->matrix.m[2][2] * view.m[2][2];
-    ft.vp.m[3][2] = projection->matrix.m[0][2] * view.m[3][0] + projection->matrix.m[1][2] * view.m[3][1] + projection->matrix.m[2][2] * view.m[3][2] + projection->matrix.m[3][2];
-    ft.vp.m[0][3] = projection->matrix.m[0][3] * view.m[0][0] + projection->matrix.m[1][3] * view.m[0][1] + projection->matrix.m[2][3] * view.m[0][2];
-    ft.vp.m[1][3] = projection->matrix.m[0][3] * view.m[1][0] + projection->matrix.m[1][3] * view.m[1][1] + projection->matrix.m[2][3] * view.m[1][2];
-    ft.vp.m[2][3] = projection->matrix.m[0][3] * view.m[2][0] + projection->matrix.m[1][3] * view.m[2][1] + projection->matrix.m[2][3] * view.m[2][2];
-    ft.vp.m[3][3] = projection->matrix.m[0][3] * view.m[3][0] + projection->matrix.m[1][3] * view.m[3][1] + projection->matrix.m[2][3] * view.m[3][2] + projection->matrix.m[3][3];
-    ProjectWorld(transform, l->world, ft.vp);
+    vp.m[0][0] = projection->matrix.m[0][0] * view.m[0][0] + projection->matrix.m[1][0] * view.m[0][1] + projection->matrix.m[2][0] * view.m[0][2];
+    vp.m[1][0] = projection->matrix.m[0][0] * view.m[1][0] + projection->matrix.m[1][0] * view.m[1][1] + projection->matrix.m[2][0] * view.m[1][2];
+    vp.m[2][0] = projection->matrix.m[0][0] * view.m[2][0] + projection->matrix.m[1][0] * view.m[2][1] + projection->matrix.m[2][0] * view.m[2][2];
+    vp.m[3][0] = projection->matrix.m[0][0] * view.m[3][0] + projection->matrix.m[1][0] * view.m[3][1] + projection->matrix.m[2][0] * view.m[3][2] + projection->matrix.m[3][0];
+    vp.m[0][1] = projection->matrix.m[0][1] * view.m[0][0] + projection->matrix.m[1][1] * view.m[0][1] + projection->matrix.m[2][1] * view.m[0][2];
+    vp.m[1][1] = projection->matrix.m[0][1] * view.m[1][0] + projection->matrix.m[1][1] * view.m[1][1] + projection->matrix.m[2][1] * view.m[1][2];
+    vp.m[2][1] = projection->matrix.m[0][1] * view.m[2][0] + projection->matrix.m[1][1] * view.m[2][1] + projection->matrix.m[2][1] * view.m[2][2];
+    vp.m[3][1] = projection->matrix.m[0][1] * view.m[3][0] + projection->matrix.m[1][1] * view.m[3][1] + projection->matrix.m[2][1] * view.m[3][2] + projection->matrix.m[3][1];
+    vp.m[0][2] = projection->matrix.m[0][2] * view.m[0][0] + projection->matrix.m[1][2] * view.m[0][1] + projection->matrix.m[2][2] * view.m[0][2];
+    vp.m[1][2] = projection->matrix.m[0][2] * view.m[1][0] + projection->matrix.m[1][2] * view.m[1][1] + projection->matrix.m[2][2] * view.m[1][2];
+    vp.m[2][2] = projection->matrix.m[0][2] * view.m[2][0] + projection->matrix.m[1][2] * view.m[2][1] + projection->matrix.m[2][2] * view.m[2][2];
+    vp.m[3][2] = projection->matrix.m[0][2] * view.m[3][0] + projection->matrix.m[1][2] * view.m[3][1] + projection->matrix.m[2][2] * view.m[3][2] + projection->matrix.m[3][2];
+    vp.m[0][3] = projection->matrix.m[0][3] * view.m[0][0] + projection->matrix.m[1][3] * view.m[0][1] + projection->matrix.m[2][3] * view.m[0][2];
+    vp.m[1][3] = projection->matrix.m[0][3] * view.m[1][0] + projection->matrix.m[1][3] * view.m[1][1] + projection->matrix.m[2][3] * view.m[1][2];
+    vp.m[2][3] = projection->matrix.m[0][3] * view.m[2][0] + projection->matrix.m[1][3] * view.m[2][1] + projection->matrix.m[2][3] * view.m[2][2];
+    vp.m[3][3] = projection->matrix.m[0][3] * view.m[3][0] + projection->matrix.m[1][3] * view.m[3][1] + projection->matrix.m[2][3] * view.m[3][2] + projection->matrix.m[3][3];
+    ProjectWorld(transform, l->world, vp);
     D3DXMatrixInverse(&transform, 0, &transform);
     D3DXMatrixTranspose(&transform, &transform);
     __declspec(align(16)) Vec4 planes[6];
@@ -228,13 +228,13 @@ void LightShaftElement::vf1D(Context* context, void* src, int flags) {
     if (!rec->AddPlanes(context, 0x43, planes, 6)) return;
     if (!mat->Bind(context, rec)) return;
 
-    float ratio = ft.f.farZ / ft.f.nearZ;
-    float nearScale = (lo - ft.f.nearZ) / (ft.f.farZ - ft.f.nearZ) + 1.0;
-    float farScale = (hi - ft.f.nearZ) / (ft.f.farZ - ft.f.nearZ) + 1.0;
+    float ratio = f.farZ / f.nearZ;
+    float nearScale = (lo - f.nearZ) / (f.farZ - f.nearZ) + 1.0;
+    float farScale = (hi - f.nearZ) / (f.farZ - f.nearZ) + 1.0;
     Array<Vec4> bounds;
     bounds.Resize(2);
-    bounds.data[0] = Vec4(ft.f.width * nearScale * ratio, ft.f.height * nearScale * ratio, lo, 1.0f);
-    bounds.data[1] = Vec4(ft.f.width * farScale * ratio, ft.f.height * farScale * ratio, hi, 1.0f);
+    bounds.data[0] = Vec4(f.width * nearScale * ratio, f.height * nearScale * ratio, lo, 1.0f);
+    bounds.data[1] = Vec4(f.width * farScale * ratio, f.height * farScale * ratio, hi, 1.0f);
     if (!rec->AddArray(context, 10, &bounds, -1)) return;
     if (!rec->SetInverseView(context, &inv)) return;
     if (!rec->SetProjection(context, &projection->matrix)) return;

@@ -5102,3 +5102,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - A late store or load together with one swapped `mulsd` in the same block is ONE problem: fix the operand order first, the schedule follows (006cdf00).
   - Unused `const int` dummies as a probe: put N of them at the start of each inlined helper in turn; if some N gives 0 rows, replace them with N natural symbols (a named local in a helper counts once per call; reference parameters and enum constants do not count) (006cdf00).
   - A constant such as `one` comes first in a product but must come second: declare it in the outer function and pass it in; its number becomes very low. In a scale/zero/one matrix product try all permutations of the local declarations; 4 names are only 24 variants (006cb9b0).
+- SSE2 matrix functions, second round (0056e4c0 MATCH without filler; 004c4340, 0096c5f0 improved):
+  - Two equal stack slots swapped plus an unused gap before a struct's used fields: the "struct" is really two locals (0056e4c0).
+  - One field sorts above the others in one inlined call and below them in the next: each block has its own object, and the second call reads the other fields by index and that one by name (0096c5f0).
+  - Operand orders flip early in a function after locals moved into blocks: name both operands of the first inlined call as references, in evaluation order (0096c5f0).
+  - One recycled number is off by one in a copy-heavy loop: `operator=` through an inline `Copy()` (004c4340).
+  - Tool trap: `lib.build` reuses object paths, so read each batch before building the next.

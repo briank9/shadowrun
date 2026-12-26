@@ -1,6 +1,6 @@
-// STATUS: 99.5% - own helper copy for the first four quaternions; left: a few commutative operand orders and xmm roles there
+// STATUS: 99.6% - own helper copy for the first four quaternions; left: a few commutative operand orders and xmm roles there
 // DOES: [Animation] Combines a pose with a second one: multiplies and renormalizes the bone rotations (eight at a time), and applies the second pose's scale and translation tracks.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }  // FILLER: J_ emits no code, only steers operand order
 #include <xmmintrin.h>
 #include <math.h>
 extern const float g_zero, g_one, g_eps;
@@ -15,8 +15,9 @@ struct __declspec(align(16)) Vec4 {
     Vec4() {}
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     Vec4(const Vec4& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+    __forceinline void Copy(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     Vec4& operator=(const Vec4& v) {
-        x = v.x; y = v.y; z = v.z; w = v.w;
+        Copy(v);
         return *this;
     }
     Vec4& operator*=(const Vec4& v) {

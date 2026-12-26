@@ -1,4 +1,4 @@
-// STATUS: 96.3% same length, frame and calls; left: 35 rows of operand order: last component of the second normalize, one term of the first product, the q.w products of the second SetRotation, 23 rows in the second product
+// STATUS: 96.5% same length, frame and calls; left: 19 rows of operand order: last component of the second normalize, one term of the first product, two sums in the second product; the second SetRotation has its own indexed wording
 // DOES: [Animation] Turns one bone so its axis points along a given direction, then gives a second bone a rotation halfway between that bone and a reference bone.
 // NAME: Skeleton_AlignBoneAndBlendTwist
 // The mixed accessors in the two products only steer cl's operand order; the math is plain matrix * matrix.
@@ -41,6 +41,7 @@ struct __declspec(align(16)) Matrix {
     __forceinline const Vec3& Row(int i) const { return m[i]; }
     __forceinline const Vec3& operator[](int i) const { return m[i]; }
     __forceinline void SetRotation(const Quat& q);
+    __forceinline void SetRotationIndexed(const Quat& q);
     __forceinline Vec3 Rotate(const Vec3& v) const { return Vec3(m[0].x*v.x + m[1].x*v.y + m[2].x*v.z, m[0].y*v.x + m[1].y*v.y + m[2].y*v.z, m[0].z*v.x + m[1].z*v.y + m[2].z*v.z); }
     __forceinline void SetProduct(const Matrix& a, const Matrix& b) {
         { float& e = m[0].x; e = a.m[0].x * b.Row(0).x + a.m[0].y * b.m[1][0] + a.m[0][2] * b.m[2].x; }
@@ -74,7 +75,6 @@ struct __declspec(align(16)) Matrix {
 };
 __forceinline void Matrix::SetRotation(const Quat& q)
 {
-    
     const float two = g_two;
     float xy = q.x * q.y;
     float yz = q.z * q.y;
@@ -86,6 +86,29 @@ __forceinline void Matrix::SetRotation(const Quat& q)
     float xx = q.x * q.x;
     float yy = q.y * q.y;
     float zz = q.z * q.z;
+    m[0][0] = xx + ww - yy - zz;
+    m[1][0] = (xy - zw) * two;
+    m[2][0] = (yw + xz) * two;
+    m[0][1] = (zw + xy) * two;
+    m[1][1] = ww - xx + yy - zz;
+    m[2][1] = (yz - xw) * two;
+    m[0][2] = (xz - yw) * two;
+    m[1][2] = (xw + yz) * two;
+    m[2][2] = ww - xx - yy + zz;
+}
+__forceinline void Matrix::SetRotationIndexed(const Quat& q)
+{
+    const float two = g_two;
+    float xy = q[0] * q[1];
+    float yz = q[2] * q[1];
+    float xz = q[2] * q[0];
+    float xw = q.w * q[0];
+    float yw = q.w * q[1];
+    float zw = q.w * q[2];
+    float ww = q.w * q.w;
+    float xx = q[0] * q[0];
+    float yy = q[1] * q[1];
+    float zz = q[2] * q[2];
     m[0][0] = xx + ww - yy - zz;
     m[1][0] = (xy - zw) * two;
     m[2][0] = (yw + xz) * two;
@@ -113,11 +136,13 @@ struct Skeleton {
 void Light_ComputeShadingTerms(Skeleton* skeleton, int ref, int axis, int bone, int dest, const Matrix& input)
 {
     if (!g_enabled) return;
-    Quat q;
-    Matrix r;
     Matrix pose;
     {
-        Vec3 bindAxis = skeleton->Bind(axis).Rotate(skeleton->Bind(ref).Row(1));
+        Quat q;
+        Matrix r;
+        const Vec3& up = skeleton->Bind(ref).Row(1);
+        const Matrix& bind = skeleton->Bind(axis);
+        Vec3 bindAxis = bind.Rotate(up);
         Vec3 to, from;
         to.SetNormalized(input.m[1]); from.SetNormalized(bindAxis);
         q.FromUnitVectors(from, to);
@@ -128,16 +153,20 @@ void Light_ComputeShadingTerms(Skeleton* skeleton, int ref, int axis, int bone, 
         skeleton->Compose(bone, -1);
     }
     {
-        Quat b, a;
-        const Matrix& reference = skeleton->world[ref];
-        pose = skeleton->world[bone];
-        a.FromMatrix(reference);
-        b.FromMatrix(pose);
-        q.Slerp(a, b, 0.5f);
+        Quat q;
+        Matrix r;
+        {
+            Quat b, a;
+            const Matrix& reference = skeleton->world[ref];
+            pose = skeleton->world[bone];
+            a.FromMatrix(reference);
+            b.FromMatrix(pose);
+            q.Slerp(a, b, 0.5f);
+        }
+        r.SetRotationIndexed(q);
+        Matrix relative;
+        relative.SetProductTransposed(r, pose);
+        relative.pos = skeleton->local[dest].pos;
+        skeleton->Set(dest, relative);
     }
-    r.SetRotation(q);
-    Matrix relative;
-    relative.SetProductTransposed(r, pose);
-    relative.pos = skeleton->local[dest].pos;
-    skeleton->Set(dest, relative);
 }
