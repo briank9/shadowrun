@@ -1,8 +1,6 @@
-// STATUS: 26.7% full body, not a match (18969 vs 18967 bytes, frame 7C4h vs 7D4h); positional score.
-// Differs: SSE2 register roles/spills in setRotatedDir (orig keeps ret.x unrounded, dot3 starts with y) and quat setMul; second bone-flag loop is 1 insn short (orig: mov ecx,edx / lea ecx,[eax+edx]); bone chunks 1/4 are 18 bytes long; 16 bytes of frame.
+// STATUS: 28.3% full body, not a match (18963 vs 18967 bytes, frame 7D4h); positional score. A 4-byte stand-in store (m_modelInSync = false at the end of the 2nd bone-flag loop) lines up the whole rest of the function and gives 77.3% at the exact length, but it is not the original source and gives no MATCH, so per the filler rule it is left out.
+// Differs: 2nd bone-flag loop 4 B short (orig: counter in eax, mov ecx,edx / dead lea, no store in the loop; the natural form is still unknown), so everything after it is shifted (orig: counter in eax, mov ecx,edx / dead lea, no m_modelInSync store in the loop); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; 0x90-0x200 frame bucket order.
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
-// NOT NATURAL SOURCE: Resolve uses _ReadWriteBarrier() and borrows worldFromModel's storage for the handle entry, only to force the
-// store/reload of the original. With a plain local entry and no barrier the score is 8.09% (75.3% of instructions line up).
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 typedef float hkReal;
@@ -44,20 +42,20 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
   __forceinline void setBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
-  __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { hkSimdReal r; r.m = (x * a.x) + (y * a.y) + (z * a.z); return r; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
     const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
     const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
     set(nx, ny, nz, 0.0f);
   }
-  __forceinline hkSimdReal getSimdAt(int i) const { hkSimdReal r; r.m = (&x)[i]; return r; }
+  __forceinline hkSimdReal getSimdAt(int i) const { hkSimdReal r; r.m = (*this)(i); return r; }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
 struct hkQuaternion {
   hkVector4 m_vec;
   __forceinline const hkVector4& getImag() const { return m_vec; }
-  __forceinline hkReal getReal() const { return m_vec(3); }
+  __forceinline const hkReal& getReal() const { return m_vec(3); }
   __forceinline void setMul(const hkQuaternion& q0, const hkQuaternion& q1) {
     hkVector4 vec; vec.setCross(q0.getImag(), q1.getImag());
     vec.addMul4(q0.m_vec.getSimdAt(3), q1.getImag()); vec.addMul4(q1.m_vec.getSimdAt(3), q0.getImag());
@@ -73,7 +71,7 @@ struct hkQsTransform {
     m_translation = o.m_translation; m_rotation.m_vec = o.m_rotation.m_vec; m_scale = o.m_scale; return *this;
   }
   __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b) {
-    const hkVector4& bt = b.m_translation; hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, bt);
+    hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, b.m_translation);
     m_translation.setAdd4(a.m_translation, rotated);
     m_rotation.setMul(a.m_rotation, b.m_rotation);
     m_scale.setMul4(a.m_scale, b.m_scale);
@@ -203,11 +201,12 @@ struct FootSolver {                  // hkaFootPlacementIkSolver
 
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> __forceinline T* Resolve(HandleEntry& e, const HandleEntry& t, const unsigned& h) {
-  void* o = t.obj; unsigned g = t.tag; _ReadWriteBarrier(); unsigned hh = h; e.obj = o; e.tag = g; _ReadWriteBarrier();
-  if (((unsigned __int64&)e >> 32) == hh) return (T*)e.obj;
+template<class T> __forceinline T* Resolve(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned g = q->tag;
+  volatile HandleEntry e;
+  unsigned hh = h; e.obj = o; e.tag = g;
+  if ((*(unsigned __int64*)&e >> 32) == hh) return (T*)e.obj;
   return 0;
 }
 
@@ -294,7 +293,7 @@ struct Biped {
 
 #define PUT_BONE(N, bone)  \
     int src##N = anim->m_rig->m_boneMap[bone]; \
-    hkQsTransform qs##N; qs##N.setMul(worldFromModel, local[bone]); \
+    const hkQsTransform& lb##N = local[bone]; hkQsTransform qs##N; qs##N.setMul(wfm, lb##N); \
     AMat34 mat##N; MatrixFromXform(&mat##N, &qs##N); \
     AMat34 inv##N; inv##N = root; inv##N.InvertOrtho(); \
     AMat34 res##N; Mul(res##N, mat##N, inv##N); \
@@ -304,7 +303,7 @@ struct Biped {
 void Biped::UpdateFootIk(Owner* owner)
 {
   hkQsTransform worldFromModel;
-  Config* cfg = Resolve<Config>((HandleEntry&)worldFromModel, g_HandleTable[owner->m_config & 0xffff], owner->m_config);
+  Config* cfg = Resolve<Config>(&g_HandleTable[owner->m_config & 0xffff], owner->m_config);
   if (cfg) {
     SkelInst* skel = m_skel.Get();
     Foot* footA = m_footA.Get();
@@ -399,7 +398,7 @@ void Biped::UpdateFootIk(Owner* owner)
       root.SetIdentity();
       anim->m_rig->ComputeRoot(&root, anim->m_rig->m_boneMap[0]);
       XformFromMatrix(&worldFromModel, &root);
-      SkelInst* inst = m_inst.Get();
+      SkelInst* inst = m_inst.Get(); const hkQsTransform& wfm = worldFromModel;
       const hkArray<hkQsTransform>& local = pose->getPoseLocalSpace();
 
       PUT_BONE(1, m_solverA->m_hip)
