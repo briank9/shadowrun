@@ -5137,3 +5137,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - A pointer sits in edx outside a loop and is reloaded into esi for the calls: permute the parameters of the static helper, copy the order from a matched twin's caller (00a62150).
   - Float member stored before a vector's scale loads: set `v.w = 0` first, the rest later. Missing `fld/fstp` pair in a transpose tail: separate output pointer with `o += 4`. Loop pointer `lea` too early: declare it inside `if (num > 0) { }` (00a5c9e0).
   - Operand order in later float products: one extra named value, or one fewer, before the expression turns it (008f55a0).
+- 00a5c9e0 (MATCH, no filler) and three that stayed open:
+  - Base of a merged loop pointer is +0x42 instead of +0x40: cl takes the second address in its list. Use byte offsets as the loop variables (`in += sizeof(FourVectors)`) and make the reference and the output pointer from them inside the loop (00a5c9e0). A loop variable that still needs scaling (`4*i`, `pv[i]`) costs one store/reload pair in a transpose tail.
+  - insndiff.py hides jump targets: check them as well as the rows; matched/scratch/hard_twice62/full.py prints wrong ones (009ab6a0).
+  - `movzx r,r` at the definition together with a later `lea` without extension: a `short` variable whose sum is truncated at once, `(short)(a + b)` (00bb2518, near-match).

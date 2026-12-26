@@ -1,5 +1,4 @@
 // STATUS: 96.9% only the epilogue copy differs (orig duplicates the epilogue for the return-2 error paths, ours for the final eRes = 2 path)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -91,7 +90,8 @@ int CAkSound::SetInitialValues(unsigned char* in_pData, unsigned long in_ulDataS
     m_bIsLang = bIsLang;
     m_bZeroLat = (eStreamType == 2);
 
-    int eRes = m_source.PushPair(J_(in_pInfo->m_uFileId), uSourceID);
+    unsigned long uFileId = in_pInfo->m_uFileId;
+    int eRes = m_source.PushPair(uFileId, uSourceID);
     if (eRes == 1) {
         eRes = DeserializeHeader(&in_pData, &in_ulDataSize, in_bFlag);
         if (in_bFlag)
