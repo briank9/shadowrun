@@ -1,4 +1,4 @@
-// STATUS: 93.4% real VS2005 std::list<ClimbableContact*,GameAlloc> fixed the BuyNode temp store; inlined PointVelocity cross mulsd roles (ang vs d dest) and post-Normalize dot y-cvt order remain (inert to term/store order, leaf forms, casts, pins, dummy refs, decl position, Equals forms).
+// STATUS: 98.1% Vec4 copy and the velocity sum written as loops move cl's temporaries past the 1024 wrap and fix four of the six cross product roles; left: the two ang.z products (its temporary must be number 1018-1023, ours 1031) and the y conversion order in the dot product after Normalize3.
 // DOES: [Physics] Goes through the contact points of a character's body: remembers the material it stands on, records climbable surfaces with their normal and speed, and works out how squarely the character is moving against the steepest wall.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
@@ -54,8 +54,10 @@ struct Vec3 {
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     Vec4() {}
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Vec4(const Vec4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+    Vec4(const Vec4& o) { for (int i = 0; i < 4; i++) (*this)(i) = o(i); }
     float Dot3(const Vec4& v) const { return x*v.x + y*v.y + z*v.z; }
     __forceinline void Normalize3() {
         float d = Dot3(*this);
@@ -83,10 +85,7 @@ struct Body {
         float ny = ang.z * d.x - ang.x * d.z;
         float nz = ang.x * d.y - ang.y * d.x;
         out.x = nx; out.y = ny; out.z = nz; out.w = 0.0f;
-        out.x = lin.x + out.x;
-        out.y = lin.y + out.y;
-        out.z = lin.z + out.z;
-        out.w = lin.w + out.w;
+        for (int i = 0; i < 4; i++) out(i) = lin(i) + out(i);
     }
 };
 struct Collidable {
