@@ -1,4 +1,4 @@
-// STATUS: 98.7% by bytes, 3 wrong rows (older version 99.7% and 5), natural term order; left: up.x is loaded too late
+// STATUS: MATCH
 // DOES: [Effects] Starts one particle of a beam emitter: random point on an ellipsoid scaled by the width, height and depth curves, flat direction between the minimum and maximum angle, mirrored at random, with speed from the speed curve, both turned into world space, then moved ahead by the elapsed part of the frame and by the emitter's own movement.
 #include <math.h>
 extern float g_randScale;
@@ -121,18 +121,19 @@ void Beam::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ct
     const Matrix& right = inst->parent->transform;
     const Matrix& left = inst->transform;
     __declspec(align(16)) Matrix product;
+    const Vec3& ahead = right.forward;
     product.right.x = left.Row(0)[0] * right.Row(0)[0] +
                       left.Row(0)[1] * right.up[0] +
-                      left.Row(0)[2] * right.forward[0];
+                      left.Row(0)[2] * ahead[0];
     product.up.x = left.Row(1)[0] * right.Row(0)[0] +
                       left.Row(1)[1] * right.up[0] +
-                      left.Row(1)[2] * right.forward[0];
+                      left.Row(1)[2] * ahead[0];
     product.forward.x = left.Row(2)[0] * right.Row(0)[0] +
                       left.Row(2)[1] * right.up[0] +
-                      left.Row(2)[2] * right.forward[0];
+                      left.Row(2)[2] * ahead[0];
     product.pos.x = left.Row(3)[0] * right.Row(0)[0] +
                       left.Row(3)[1] * right.up[0] +
-                      left.Row(3)[2] * right.forward[0] +
+                      left.Row(3)[2] * ahead[0] +
                       right.pos.X();
     product.right.y = left.Row(0)[0] * right.right.Y() +
                       left.Row(0)[1] * right.up.y +
@@ -149,16 +150,16 @@ void Beam::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ct
                       right.Row(3)[1];
     product.right.z = left.Row(0)[0] * right.right(2) +
                       left.Row(0)[1] * right.Row(1)[2] +
-                      left.Row(0)[2] * right.forward.z;
+                      left.Row(0)[2] * right.Row(2).z;
     product.up.z = left.Row(1)[0] * right.right(2) +
                       left.Row(1)[1] * right.Row(1)[2] +
-                      left.Row(1)[2] * right.forward.z;
+                      left.Row(1)[2] * right.Row(2).z;
     product.forward.z = left.Row(2)[0] * right.right(2) +
                       left.Row(2)[1] * right.Row(1)[2] +
-                      left.Row(2)[2] * right.forward.z;
+                      left.Row(2)[2] * right.Row(2).z;
     product.pos.z = left.Row(3)[0] * right.right(2) +
                       left.Row(3)[1] * right.Row(1)[2] +
-                      left.Row(3)[2] * right.forward.z +
+                      left.Row(3)[2] * right.Row(2).z +
                       right.pos[2];
 
     if (inst->SkipTime()) t = 0.0f;

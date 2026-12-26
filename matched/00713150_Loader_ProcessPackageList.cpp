@@ -1,4 +1,4 @@
-// STATUS: 99.3% only the loop-top reload order of the 3 strength-reduced down-counters differs (edi/ecx/edx); real size 868 (TSV 863)
+// STATUS: MATCH (with one filler: the KeepValue join, see FILLER)
 // DOES: [Loading] Fills the global package tables from the package list: packages with all four flags set go to the front, the others to the back marked with state 3. It also builds a text from the package code and the player name that is not used.
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -6,6 +6,9 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* dst, unsigned int n, const wchar_t* src);
 
+// FILLER: emits no code; the join only shifts the register numbering so that the three loop
+// counters are reloaded in the original order (edi, ecx, edx).
+template<class T> __forceinline T KeepValue(T x) { return x ? x : x; }
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
 struct NS {
   char* s;
@@ -25,14 +28,15 @@ struct WS {
 };
 WS __cdecl String_AssignFromUtf8(const NS& src);      // 0x469880
 
+struct SlotId { unsigned v; unsigned Get() const { return v; } bool Valid() const { return v >= 0 && v < 4; } };
 struct PlayerInfo {
   char pad0[0x178];
   wchar_t names[4][32];
   char pad278[0x58];
-  unsigned current;
+  SlotId current;
   bool Active(const int& slot);
   const wchar_t* Name(unsigned i) { return names[i]; }
-  unsigned Cur() { return current; }                         // 0x6303a0
+  unsigned Cur() { return current.v; }                         // 0x6303a0
 };
 struct HostInfo { int pad0; const char* name; };
 HostInfo* GetHostInfo();                                   // 0x632250
@@ -84,6 +88,21 @@ extern wchar_t g_paths[][0x104]; // 0x11c32dc
 extern int g_count;              // 0x11dcdcc
 extern int g_flag;               // 0x11c30e4
 
+__forceinline void GetLocalName(WS& name) {
+  PlayerInfo* players = g_players;
+  if (players->current.Valid()) {
+    name = players->Name(players->current.Get());
+  } else {
+    int i = 0;
+    do {
+      if (players->Active(i)) {
+        name = players->names[i];
+        break;
+      }
+      ++i;
+    } while (i < 4);
+  }
+}
 // FUNCTION: 00713150
 void __cdecl Loader_ProcessPackageList(PackageList* list, Loader* loader) {
   g_count = 0;
@@ -91,17 +110,7 @@ void __cdecl Loader_ProcessPackageList(PackageList* list, Loader* loader) {
   if (!pkg) return;
   g_flag = 0;
   WS name = String_AssignFromUtf8(NS(GetHostInfo()->name));
-  PlayerInfo* players = g_players;
-  if (players->current < 4) {
-    name = players->Name(*(volatile unsigned*)&players->current);
-  } else {
-    for (int i = 0; i < 4; ++i) {
-      if (players->Active(i)) {
-        name = players->names[i];
-        break;
-      }
-    }
-  }
+  GetLocalName(name);
   WS s2;
   s2 = pkg->code.Decode();
   s2.Append(name.s);
@@ -112,8 +121,9 @@ void __cdecl Loader_ProcessPackageList(PackageList* list, Loader* loader) {
   for (Node* node = list->cur; node; node = list->cur) {
     bool ok = true;
     int i = 0;
+    const char* flags = node->flags;
     do {
-      if (!node->flags[i]) ok = false;
+      if (!flags[i]) ok = false;
       ++i;
     } while (i < 4);
     int idx = ok ? lo++ : hi--;
@@ -122,7 +132,7 @@ void __cdecl Loader_ProcessPackageList(PackageList* list, Loader* loader) {
     g_states[idx] = ok ? 0 : 3;
     g_infos[idx] = node->info;
     wcscpy_s(g_entries[idx].path, 0x104, path.s);
-    wcscpy_s(g_paths[idx], 0x104, node->path);
+    wcscpy_s(g_paths[idx], 0x104, KeepValue(node->path));
     g_count++;
     list->Next();
   }

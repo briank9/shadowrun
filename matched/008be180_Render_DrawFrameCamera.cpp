@@ -1,4 +1,4 @@
-// STATUS: 99.4% fld and cvtss2sd scheduled in reverse order at +0x29a
+// STATUS: MATCH
 // DOES: [Rendering] Post-processing step: draws one full pass into one of two render targets that swap roles, reading the other one and a second texture that holds a grid of animation frames, with values from the camera settings.
 #include <math.h>
 
@@ -139,17 +139,14 @@ void Frame::Render_DrawFrameCamera(Layer*, const Camera* camera)
     Target* in = r->At(index + 36);
     Target* out = r->At(37 - index);
     // This pass samples the previous target and an atlas of frames.
-    struct DrawState {
-        Vec4 uv, frames, offset, params1, params2, time, params3;
-        Texture* textures[3];
-        Surface* surface;
-    } state;
-    state.surface = out->surface;
-    state.textures[0] = in->ref.Get()->Get();
+    Vec4 uv, frames, offset;
+    struct { Vec4 params1, params2, time, params3; } constants;
+    struct { Texture* textures[3]; Surface* surface; } bindings;
+    bindings.surface = out->surface;
+    bindings.textures[0] = in->ref.Get()->Get();
     out->ref.Get();
     Texture* tex = r->At(source + 34)->ref.Get()->Get();
 
-    Vec4 &uv = state.uv, &frames = state.frames, &offset = state.offset;
     offset.x = 0.5f / (float)in->width;
     offset.y = 0.5f / (float)in->height;
     offset.z = 0;
@@ -172,21 +169,20 @@ void Frame::Render_DrawFrameCamera(Layer*, const Camera* camera)
     uv.w = frames.y - uv.z;
     uv.z = (uv.z + 0.5f) / width;
     uv.w = (uv.w / width + 0.5f) / height;
-    Vec4 &params1 = state.params1, &params2 = state.params2, &time = state.time, &params3 = state.params3;
-    params1.Set(camera->a.x, camera->a.y, camera->c.x, camera->c.y);
-    params2.Set(camera->b.x, camera->b.y, camera->d.x, camera->d.y);
-    params3.Set(camera->e.x, camera->e.y, 0, 0);
-    time.x = (float)g_clock->now;
-    time.y = (float)g_clock->elapsed;
-    time.w = time.z = 1.0f;
+    constants.params1.Set(camera->a.x, camera->a.y, camera->c.x, camera->c.y);
+    constants.params2.Set(camera->b.x, camera->b.y, camera->d.x, camera->d.y);
+    constants.params3.Set(camera->e.x, camera->e.y, 0, 0);
+    constants.time.x = (float)g_clock->now;
+    constants.time.y = (float)g_clock->elapsed;
+    constants.time.w = constants.time.z = 1.0f;
 
     dev->SetPixelShaderConstantF(1, &uv, 1);
-    dev->SetPixelShaderConstantF(2, &params1, 1);
-    dev->SetPixelShaderConstantF(3, &params2, 1);
-    dev->SetPixelShaderConstantF(4, &params3, 1);
-    dev->SetPixelShaderConstantF(5, &time, 1);
-    dev->SetRenderTarget(0, state.surface);
+    dev->SetPixelShaderConstantF(2, &constants.params1, 1);
+    dev->SetPixelShaderConstantF(3, &constants.params2, 1);
+    dev->SetPixelShaderConstantF(4, &constants.params3, 1);
+    dev->SetPixelShaderConstantF(5, &constants.time, 1);
+    dev->SetRenderTarget(0, bindings.surface);
     dev->SetTexture(0, tex);
-    dev->SetTexture(1, state.textures[0]);
+    dev->SetTexture(1, bindings.textures[0]);
     g_renderer->DrawPrimitive(5, 0, 2);
 }

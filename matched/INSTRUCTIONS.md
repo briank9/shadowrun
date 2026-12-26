@@ -5141,3 +5141,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Base of a merged loop pointer is +0x42 instead of +0x40: cl takes the second address in its list. Use byte offsets as the loop variables (`in += sizeof(FourVectors)`) and make the reference and the output pointer from them inside the loop (00a5c9e0). A loop variable that still needs scaling (`4*i`, `pv[i]`) costs one store/reload pair in a transpose tail.
   - insndiff.py hides jump targets: check them as well as the rows; matched/scratch/hard_twice62/full.py prints wrong ones (009ab6a0).
   - `movzx r,r` at the definition together with a later `lea` without extension: a `short` variable whose sum is truncated at once, `(short)(a + b)` (00bb2518, near-match).
+- 006db8a0 and 008be180 (MATCH, no filler), 00713150 (MATCH, one labelled filler):
+  - `fld; cvtss2sd; fld` where the second load waits for the first store: make the value its own local whose address is never taken (008be180).
+  - x87/SSE operand order off by one symbol number: a named reference to a sub-vector shifts one address temporary, one more accessor call shifts the later ones (006db8a0).
+  - Stack reloads at a loop head in the wrong order follow rising candidate numbers from a last-in-first-out free list: a named pointer set just before the inner loop gives the first counter a low number (00713150).
+  - `cmp [esi+eax+N]` with base and index swapped: declare the array pointer after the index variable (00713150).
+  - 64-bit handle compare with the tag and zero registers swapped: compare against the 32-bit key directly and define the wide key before reading the tag (00933210).
