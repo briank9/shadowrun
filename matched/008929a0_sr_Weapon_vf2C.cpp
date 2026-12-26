@@ -1,4 +1,4 @@
-// STATUS: 61.4% by bytes, but only 3 wrong instructions (the older version had 98.6% and 7, with a J_ and a barrier; both are gone); left: 1.0 for the charge is loaded before the state test, the original loads it in the arm and jumps over the zero
+// STATUS: 99.9%, 2 wrong rows, no filler; left: two independent cvtps2pd in the last compare of the rate clamp are exchanged. With the first clamp arm repeated under `if (owner) X else X` (filler) it is a full MATCH, see matched/scratch/hard_big67/008929a0_filler_MATCH.cpp
 // DOES: [Weapons] Updates a weapon each tick: spin and charge timers and their start, ready and end effects, the weaponCharge sound parameter, the charge shown on the models, the rotation, and the stored status value from the movement and angle curves (value name unknown).
 // Update event timers, charge, model rotation and curve-driven status.
 struct Pair {
@@ -209,6 +209,8 @@ static inline float Clamp(const float& src, float low, float high) {
 }
 
 static inline void ClampR(float& v, const float& low, const float& high) { if (low < high) { if (v < low) v = low; else if (v > high) v = high; } else { if (v < high) v = high; else if (v > low) v = low; } }
+// Lower limit of a timer.
+static inline float AtLeastZero(const float& x) { return x < 0.0f ? 0.0f : x; }
 // FUNCTION: 008929a0
 void Weapon::vf2C(Tick* tick)
 {
@@ -227,14 +229,11 @@ void Weapon::vf2C(Tick* tick)
             } else carry = 0.0f;
         }
     }
-    if (active) rate += cfg->activeRate * dt;
-    else rate += cfg->idleRate * dt;
-    rate = Clamp(rate, cfg->lower, cfg->upper);
-    float dur;
+    if (active) { rate += cfg->activeRate * dt; rate = Clamp(rate, cfg->lower, cfg->upper); }
+    else { rate += cfg->idleRate * dt; rate = Clamp(rate, cfg->lower, cfg->upper); }
     if (duration != 0.0f) {
         duration -= dt;
-        dur = duration < 0.0f ? 0.0f : duration;
-        duration = dur;
+        duration = AtLeastZero(duration);
         if (duration == 0.0f) {
             if (resetTimer) {
                 durationState.ResetStateFlags(1);
@@ -242,12 +241,10 @@ void Weapon::vf2C(Tick* tick)
             } else duration = cfg->duration;
         }
     }
-
-    float level = 1.0f;
-    if (!Firing()) level = 0.0f;
+    float level = Firing() ? 1.0f : 0.0f;
     charge = level;
-    if (owner && !owner->IsEligibleAction()) { level = 0.0f; charge = level; }
-    if (ShouldTriggerTimed()) { level = 1.0f; charge = level; }
+    if (owner && !owner->IsEligibleAction()) charge = 0.0f;
+    if (ShouldTriggerTimed()) charge = 1.0f;
 
     if (delay != 0.0f) {
         int current = startState.Lookup();

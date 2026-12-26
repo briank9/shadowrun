@@ -1,4 +1,4 @@
-// STATUS: 28.4% by bytes, but only 91 wrong rows, 21 with registers and slots masked (the older version had 45.4% and 187); no J_ or barriers; left: the original keeps packet in edi and spills this, ours is the reverse
+// STATUS: MATCH (100%), no filler. The log lines read the fields directly, each send arm has its own delete + packet = 0 (cl merges them), and the WSARecvFrom result is a named local.
 // DOES: [Network] Main loop of the socket thread: sends queued packets, receives incoming ones with overlapped calls, logs errors and waits for the next event or due packet.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -44,7 +44,7 @@ struct SockAddr {
     unsigned ip;
     char zero[8];
 };
-struct Buffer { unsigned bytes; char* data; };
+struct Buffer { unsigned bytes; char* data; Buffer() {} Buffer(char* d, unsigned n) : bytes(n), data(d) {} };
 struct Overlapped {
     unsigned internal, internalHigh, offset, offsetHigh;
     int event;
@@ -93,9 +93,6 @@ struct Packet : PacketBase {
     char local[64], remote[64];
     void SetPosition(unsigned);                              // 0x65d230
     void WriteTime(const Time&);                             // 0x62ecf0
-    int Number() const { return id; }
-    const char* Address() const { return local; }
-    unsigned TimeSent() const { return sent.Low(); }
     unsigned Bytes() const { return (bits + 7) >> 3; }
 };
 struct Stats { void Add(unsigned); };
@@ -134,8 +131,6 @@ struct Sprocket {
     bool stopping, stopped, simulate;
     void ProcessTickQueues();                                // 0x664ec0
     void Receive(unsigned);                                  // 0x6650c0
-    const char* Name() const { return name; }
-    bool IsStopped() const { return stopped; }
     void ReaderWriterStart();
 };
 
@@ -146,7 +141,7 @@ void Sprocket::ReaderWriterStart()
     Packet* packet = 0;
     bool reading = false;
     LOG(g_start, 1, "sprocket:readerWriter", "start");
-    LOG(g_startDebug, 1, "sprocket:debug", "%s: reader writer main loop (%d)", Name(), IsStopped());
+    LOG(g_startDebug, 1, "sprocket:debug", "%s: reader writer main loop (%d)", name, stopped);
 
     while (!stopped) {
         if (stopping)
@@ -161,7 +156,8 @@ void Sprocket::ReaderWriterStart()
                     packet = sendQueue.Pop();
             } else if (!sendRing.Empty()) {
                 packet = sendRing.Pop();
-                packet->sent = w_timeGetTime();
+                Time* sentTime = &packet->sent;
+                *sentTime = w_timeGetTime();
                 stats.Add(packet->Bytes());
             }
             if (packet) {
@@ -176,33 +172,33 @@ void Sprocket::ReaderWriterStart()
                 packet->SetPosition(position);
                 packet->EndWrite();
 
-                Buffer out;
-                out.bytes = packet->Bytes();
-                out.data = packet->data;
+                Buffer out(packet->data, packet->Bytes());
                 writeOp.event = event;
                 LOG(g_send, 0, "sprocket:outbound", "packet #%d sent to %s at time %x",
                     packet->id, packet->local, packet->sent.Low());
                 unsigned bytes;
                 if (WSASendTo(sock, &out, 1, &bytes, 0, &dest, sizeof(dest), &writeOp, 0) == 0) {
                     LOG(g_immediate, 0, "sprocket:outbound",
-                        "packet #%d send completed immediately", packet->Number());
+                        "packet #%d send completed immediately", packet->id);
+                    delete packet;
+                    packet = 0;
                 } else {
                     int error = WSAGetLastError();
-                    if (error == IOPending)
-                        goto pending;
-                    if (error == HostUnreachable) {
+                    if (error == IOPending) {
+                    } else if (error == HostUnreachable) {
                         LOG(g_unreachable, 1, "sprocket:outbound",
-                            "packet #%d send to %s failed, host unreachable", packet->Number(), packet->Address());
+                            "packet #%d send to %s failed, host unreachable", packet->id, packet->local);
+                        delete packet;
+                        packet = 0;
                     } else {
                         LOG(g_sendError, 3, "sprocket:outbound", "error %d when attempting to send", error);
                         lastError = error;
                         stopped = true;
-                        LOG(g_sendDebug, 1, "sprocket:debug", "%s: error attempting to send (%d)", Name(), IsStopped());
+                        LOG(g_sendDebug, 1, "sprocket:debug", "%s: error attempting to send (%d)", name, stopped);
+                        delete packet;
+                        packet = 0;
                     }
                 }
-                delete packet;
-                packet = 0;
-            pending:;
             }
         }
 
@@ -213,7 +209,8 @@ void Sprocket::ReaderWriterStart()
             unsigned bytes, flags = 0;
             readOp.event = event;
             sourceSize = sizeof(source);
-            if (WSARecvFrom(sock, &in, 1, &bytes, &flags, &source, &sourceSize, &readOp, 0) == 0) {
+            const int result = WSARecvFrom(sock, &in, 1, &bytes, &flags, &source, &sourceSize, &readOp, 0);
+            if (result == 0) {
                 LOG(g_receive, 0, "sprocket:inbound", "overlapped receive completed receiving %d bytes", bytes);
                 Receive(bytes);
             } else {
@@ -224,7 +221,7 @@ void Sprocket::ReaderWriterStart()
                     LOG(g_receiveError, 3, "sprocket:inbound", "error %d when attempting to receive", error);
                     lastError = WSAGetLastError();
                     stopped = true;
-                    LOG(g_receiveDebug, 1, "sprocket:debug", "%s: error attempting to receive (%d)", Name(), IsStopped());
+                    LOG(g_receiveDebug, 1, "sprocket:debug", "%s: error attempting to receive (%d)", name, stopped);
                 }
             }
         }
@@ -233,7 +230,7 @@ void Sprocket::ReaderWriterStart()
         if (packet) {
             unsigned bytes, flags;
             if (WSAGetOverlappedResult(sock, &writeOp, &bytes, 0, &flags)) {
-                LOG(g_sent, 0, "sprocket:outbound", "packet #%d overlapped send completed", packet->Number());
+                LOG(g_sent, 0, "sprocket:outbound", "packet #%d overlapped send completed", packet->id);
                 delete packet;
                 packet = 0;
             } else {
@@ -241,7 +238,7 @@ void Sprocket::ReaderWriterStart()
                 if (error != IOIncomplete) {
                     if (error == HostUnreachable) {
                         LOG(g_notSent, 1, "sprocket:outbound",
-                            "packet #%d send to %s failed, host unreachable", packet->Number(), packet->Address());
+                            "packet #%d send to %s failed, host unreachable", packet->id, packet->local);
                         delete packet;
                         packet = 0;
                     } else {
@@ -250,7 +247,7 @@ void Sprocket::ReaderWriterStart()
                         LOG(g_writeError, 3, "sprocket:outbound", "error %d on overlapped write", error);
                         lastError = error;
                         stopped = true;
-                        LOG(g_writeDebug, 1, "sprocket:debug", "%s: error overlapped write (%d)", Name(), IsStopped());
+                        LOG(g_writeDebug, 1, "sprocket:debug", "%s: error overlapped write (%d)", name, stopped);
                     }
                 }
             }
@@ -270,7 +267,7 @@ void Sprocket::ReaderWriterStart()
                         LOG(g_readError, 3, "sprocket:inbound", "error %d on overlapped read", error);
                         lastError = error;
                         stopped = true;
-                        LOG(g_readDebug, 1, "sprocket:debug", "%s: error overlapped read (%d)", Name(), IsStopped());
+                        LOG(g_readDebug, 1, "sprocket:debug", "%s: error overlapped read (%d)", name, stopped);
                     }
                 }
             }
@@ -301,7 +298,7 @@ void Sprocket::ReaderWriterStart()
                 LOG(g_waitError, 3, "sprocket:readerWriter", "error %d waiting for socket event", error);
                 lastError = error;
                 stopped = true;
-                LOG(g_waitDebug, 1, "sprocket:debug", "%s: error waiting for socket event (%d)", Name(), IsStopped());
+                LOG(g_waitDebug, 1, "sprocket:debug", "%s: error waiting for socket event (%d)", name, stopped);
             }
         }
     }
@@ -310,5 +307,5 @@ void Sprocket::ReaderWriterStart()
         delete packet;
     stopped = true;
     LOG(g_done, 1, "sprocket:readerWriter", "done");
-    LOG(g_doneDebug, 1, "sprocket:debug", "%s: reader writer main loop done (%d)", Name(), IsStopped());
+    LOG(g_doneDebug, 1, "sprocket:debug", "%s: reader writer main loop done (%d)", name, stopped);
 }

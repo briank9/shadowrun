@@ -1,4 +1,4 @@
-// STATUS: PARTIAL, 28 wrong rows, 12 without registers (was 57 and 13); ebx and edi are right now. Left: the shared push of &ray before the branch
+// STATUS: PARTIAL, 12 wrong rows (was 28), all scratch registers around the shared push of &ray; every stack slot is right since HandleEntry is 8-byte aligned
 // FUNCTION: 008f4c90
 // NAME: TargetFinder::Collect
 // DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for
@@ -30,7 +30,7 @@ __forceinline Vec3 operator-(const Vec3& a, const Vec3& b) { return Vec3(a.x - b
 __forceinline Vec3 MA(const Vec3& a, float s, const Vec3& b) { return Vec3(a.x * s + b.x, a.y * s + b.y, a.z * s + b.z); }
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct Actor;
-template <class T> struct HandleEntry { T* obj; unsigned tag; };
+template <class T> struct __declspec(align(8)) HandleEntry { T* obj; unsigned tag; };
 extern HandleEntry<void> g_HandleTable[];          // 0x11e8cf0
 template <class T> __forceinline T* Resolve(volatile HandleEntry<T>* q, const unsigned& h) {
     T* o = q->obj; unsigned t = q->tag;

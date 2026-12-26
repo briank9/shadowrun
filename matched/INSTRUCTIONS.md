@@ -5190,3 +5190,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Only the terms with element [0][0] wrong: `const float& b00 = b.m[0][0];` in the product, or write through `(*this)[r][c]` and read through `a[r][k]`. Only the terms with [2][2] wrong: `const float a22 = a[2][2];` before the product.
   - Wrong order at the position copy after a product: `pose.SetPos(input.Pos())`, and Matrix `operator=` as a loop over four Vec3 rows (0096c5f0).
   - matched/scratch/hard_few53/priox.py and xp.py print the xmm register priorities.
+- 006654a0 (28.4% to MATCH, 4,257 bytes, no filler), 008929a0 (61.4% to 99.9%), 008f4c90 (12 rows left), 008d1820 (lead):
+  - 4 unused bytes next to a handle entry, or a frame 0x10 too small: try `struct __declspec(align(8)) HandleEntry` (008f4c90, 008d1820). Not universal: it breaks 0087de90 and 008b2900. Slots are handed out from the high address down, so alignment padding looks like a missing local.
+  - The wrong one of two long-lived values is spilled: print both priorities and list single source changes with their effect; the effects nearly add up. Reading a field directly instead of through an accessor took about 8 points per log line from `this`, a named call result added 4 to 16 (006654a0).
+  - One `delete p; p = 0;` tail shared by several arms: write it in every arm. `lea` before `mov` in log arguments: plain field reads instead of getters. A named single-use value drops out of the eax/ecx/edx rotation, so later scratch registers shift by one (006654a0).
+  - Second word of a returned struct stored too late: store through a pointer to the member (006654a0).
+  - A constant loaded before a state test instead of in the arm: write the clamp in both arms of the `if` (008929a0).
