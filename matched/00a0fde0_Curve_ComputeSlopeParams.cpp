@@ -1,12 +1,10 @@
-// STATUS: 88.1% the original rounds the phase step with an inline-asm fstp/fld/fsub dword/fistp (not allowed here); stand-in: fsub of an extern float 0.5 then the x87 double magic add. Left: the round, one stack slot, fFracInc + m_fFrac order, filter 1/2 operand order
+// STATUS: 68.2% filler removed (Dec 23 rule): was 88.1% with a _ReadWriteBarrier in ToneRound; now exact length (1206 B) with a named ox1 in Process and kOverSample/1.0f. the original rounds the phase step with an inline-asm fstp/fld/fsub dword/fistp (not allowed here); stand-in: fsub of an extern float 0.5 then the x87 double magic add. Left: the round, one stack slot, fFracInc + m_fFrac order, filter 1/2 operand order
 // NAME: Wwise::ToneSource::WaveSweepLin
 // DOES: [Audio] Renders the test tone for a table wave with a linear frequency sweep: reads the sweep offsets and gain, then per sample steps the 4x oversampled wave table, runs three low-pass filters and applies the envelope and gain ramp.
 // FUNCTION: 0x00a0fde0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 #include <math.h>
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 struct IToneParams {
     virtual void vf00();
@@ -29,10 +27,11 @@ struct ToneBiquad {
     float b0, b1, b2, a1, a2;
     float x1, x2, y1, y2;
     __forceinline float Process(float in) {
-        float fb = b0 * in + b1 * x1 + b2 * x2;
+        float ox1 = x1;
+        float fb = b0 * in + b1 * ox1 + b2 * x2;
         float fa = a1 * y1 + a2 * y2;
         float y = fb - fa;
-        x2 = x1; x1 = in;
+        x2 = ox1; x1 = in;
         y2 = y1; y1 = y;
         return y;
     }
@@ -65,7 +64,7 @@ struct ToneRamp {
 };
 
 extern const float g_fToneHalf;
-static __forceinline int ToneRound(const float& f) { double t = ((double)f - g_fToneHalf) + 6755399441055744.0; _ReadWriteBarrier(); return *(int*)&t; }
+static __forceinline int ToneRound(const float& f) { double t = ((double)f - g_fToneHalf) + 6755399441055744.0; return *(int*)&t; }
 
 struct ToneSource {
     void* m_vtbl;
@@ -143,24 +142,22 @@ struct ToneSource {
 
 void ToneSource::WaveSweepLin(float* pBuf, unsigned int uFrames) {
     const int kOverSample = 4;
-    const unsigned int kOverSampleU = 4;
     const float kMinFreq = 20.0f;
     const float kTableSize = 512.0f;
-    const float kOne = 1.0f;
     float fStart = m_pParams->GetStartOffset();
     float fStop = m_pParams->GetStopOffset();
     m_GainRamp.SetTarget(m_pParams->GetGain());
     fStart += m_fStartFreq;
     fStop += m_fStopFreq;
     if (fStart < kMinFreq) fStart = kMinFreq;
-    else if (fStart >= m_fMaxFreq) fStart = m_fMaxFreq - kOne;
+    else if (fStart >= m_fMaxFreq) fStart = m_fMaxFreq - 1.0f;
     if (fStop < kMinFreq) fStop = kMinFreq;
-    else if (fStop >= m_fMaxFreq) fStop = m_fMaxFreq - kOne;
+    else if (fStop >= m_fMaxFreq) fStop = m_fMaxFreq - 1.0f;
     m_fSweepK = (fStop - fStart) / (float)(m_uIterSamples * kOverSample);
     if (uFrames != 0) {
         unsigned int n = uFrames;
         do {
-            m_fPhaseInc = (((float)(m_uSamplePos * kOverSampleU) * m_fSweepK + fStart) * kTableSize) / m_fOverSampleRate;
+            m_fPhaseInc = (((float)(m_uSamplePos * kOverSample) * m_fSweepK + fStart) * kTableSize) / m_fOverSampleRate;
             unsigned int uInt = ToneRound(m_fPhaseInc);
             float fFracInc = m_fPhaseInc - (float)uInt;
             float s;
