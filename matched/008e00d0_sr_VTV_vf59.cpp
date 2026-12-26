@@ -1,20 +1,20 @@
-// STATUS: 99.5% one shared matrix product for all five calls, every instruction and the length match; left: operand order of three products in the first Mul (8 rows)
+// STATUS: MATCH
+// NOTE: cl orders the factors of a product by symbol number. One shared Mul with a plain body, the two nested row accessors,
+// the small getters and the first velocity rotation written out in the function give every number its original value.
 // DOES: [Objects] Per-tick update that places the VTV object: follows its owner's attachment node or site (or its own rotation, position and offset when driven), passes the new transform and velocities on, and returns whether it moved.
 struct Vec3 {
   float x, y, z;
-  __forceinline void Copy(const Vec3& o) { x = o.x; y = o.y; z = o.z; }
 };
 struct Mat {
   float m[4][3];
   __forceinline float* Data(int i) { return m[i]; }
-  __forceinline float* Row(int i) { return Data(i); }  // the two nested accessors were found by search: they set the operand order
+  __forceinline float* Row(int i) { return Data(i); }
   __forceinline float* operator[](int i) { return Row(i); }
   __forceinline const float* operator[](int i) const { return m[i]; }
 };
 struct __declspec(align(16)) Matrix : Mat {
   Matrix() {}
-  __forceinline Vec3& W(int i) { return *(Vec3*)m[i]; }
-  __forceinline void SetPos(const Vec3& p) { W(3).Copy(p); }
+  __forceinline Vec3& Axis(int i) { return *(Vec3*)m[i]; }
   void Set(const Mat& o);               // 0x4ceb80
   void SetRotation(const void* rot);    // 0x505d70
   void CopyFrom(const Mat& o);          // 0x401352
@@ -58,10 +58,9 @@ struct Driver {
 struct Obj { int a, b; Tree* tree; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-    volatile HandleEntry* q = p;
-    Obj* o = q->obj;
-    unsigned tag = q->tag;
+__forceinline Obj* Resolve(volatile HandleEntry* p, unsigned h) {
+    Obj* o = p->obj;
+    unsigned tag = p->tag;
     volatile HandleEntry entry;
     entry.obj = o;
     unsigned value = h;
@@ -70,7 +69,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
     if (a == b) return const_cast<HandleEntry&>(entry).obj;
     return 0;
 }
-struct Update { int a, b, tick; };
+struct Update { int a, b, tick; __forceinline int GetTick() const { return tick; } };
 const Vec3& ZeroVector();                   // 0x4a8ec0
 
 namespace sr {
@@ -128,20 +127,23 @@ struct VTV {
   bool reset;            // 0x336
   bool advance;          // 0x337
   void SetTransform(const Mat* m, int flag);  // 0x52b290
-  __forceinline bool IsDriven(Driver* d) const { bool r = d && d->GetIndex() >= 0 && driven; return r; }
+  __forceinline bool IsDriven(Driver* d) const { return d && d->GetIndex() >= 0 && driven; }
+  __forceinline int GetMode() const { return mode; }
+  __forceinline bool NeedsReset() const { return reset; }
+  __forceinline void ClearReset() { reset = false; }
   bool vf59(const Update* u);
 };
 
 // FUNCTION: 008e00d0
 bool VTV::vf59(const Update* u)
 {
-  if (mode == 4 && Active()) {
-    if (reset) {
+  if (GetMode() == 4 && Active()) {
+    if (NeedsReset()) {
       Driver* d = GetDriver();
       if (d) d->Reset();
-      reset = false;
+      ClearReset();
     }
-    if (advance) Advance(u->tick);
+    if (advance) Advance(u->GetTick());
   }
   Driver* driver = GetDriver();
   Obj* owner = Resolve(&g_HandleTable[handle & 0xffff], handle);
@@ -167,7 +169,10 @@ bool VTV::vf59(const Update* u)
         Matrix m;
         m.SetRotation(rotation);
         Matrix t;
-        m.SetPos(position);
+        Vec3& origin = m.Axis(3);
+        origin.x = position.x;
+        origin.y = position.y;
+        origin.z = position.z;
         Mul(t, m, offset);
         Mul(m, t, base);
         SetTransform(&m, 0);
@@ -188,7 +193,12 @@ bool VTV::vf59(const Update* u)
       Matrix tr;
       tr.CopyFrom(GetWorld(&scratch));
       tr.Orthonormalize();
-      Vec3 v, w; RotateTo(v, tr, linear); RotateTo(w, tr, angular);
+      Vec3 v, w;
+      const Vec3& local = linear;
+      v.x = tr[0][0]*local.x + tr[1][0]*local.y + tr[2][0]*local.z;
+      v.y = tr[0][1]*local.x + tr[1][1]*local.y + tr[2][1]*local.z;
+      v.z = tr[0][2]*local.x + tr[1][2]*local.y + tr[2][2]*local.z;
+      RotateTo(w, tr, angular);
       SetMotion(&tr, &v, &w, false);
       moved = true;
     }
@@ -216,7 +226,10 @@ bool VTV::vf59(const Update* u)
     Matrix m;
     m.SetRotation(rotation);
     Matrix t;
-    m.SetPos(position);
+    Vec3& origin = m.Axis(3);
+    origin.x = position.x;
+    origin.y = position.y;
+    origin.z = position.z;
     Mul(t, m, offset);
     Mul(m, t, base);
     SetWorld(&m);
