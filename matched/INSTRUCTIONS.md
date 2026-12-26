@@ -5316,3 +5316,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - One swapped sum in an inlined matrix product: bind the right operand to a named `const Mat33&` first. Accessor nesting (`Get`, `operator[]`, `Data`) moves the symbol numbers in steps of 64 or 128, small helpers such as `DegToRad` by 1 or 2 (00508340).
   - A search over the total row count gets stuck: weight the one wrong region instead (00508340).
   - `[edi+eax]` store orders in 4-element loops that needed J_: a free helper `Mul(o, a, b) { Vec4 x(a), y(b); y *= x; o = y; }` (004c4340).
+- 00b16ee0 27.4% to 98.2% (3 rows with slots masked, exact length); 00b12630 98.5% and 00bee170 98.1% (pushed before):
+  - The original keeps a reference parameter in one register to the end, ours splits it: an inner block assigns the pointer in several arms. Give that block its own pointer and copy it once at the end; the scope decides (00b16ee0). Then `p = info->first; info->first = p + 1;` gives `lea esi,[eax+0xc]; mov [ecx],esi`.
+  - Call arguments loaded in an order no plain call gives: name them in reverse parameter order, as an inlined helper would evaluate them (00b16ee0).
+  - Float rows kept as qwords across inner loops: no doubles in the source, but RTM, `__restrict` on the read-only pointer parameters and any fully unrolled constant loop (00bee170).
+  - `[param]` always the first operand in a sum: its key depends on the parameter's number mod 8. Count the pushes in the caller; an unused last parameter shifts all numbers (00bee170).
+  - Row counts with slots masked can hide swapped x and y: check the slot numbers in transform loops (00b12630).

@@ -1,4 +1,4 @@
-// STATUS: 27.4% by bytes, 105 wrong rows (before: 27.1% and 111); left: the original keeps result in edx up to the end, so numContactPoints goes to edi and bodyA to a stack slot; 1626 vs 1637 bytes
+// STATUS: PARTIAL (98.2%, 25 wrong rows, 3 with stack slots masked, exact length; before 27.4%, 105 rows); no filler. Left: the last commit uses eax instead of edx for result, and four 4 byte stack slots are exchanged.
 // DOES: [Physics] Runs the GSK closest point test of two convex shapes and updates their contact manifold: keeps, adds or removes contact points and writes them to the output.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -169,8 +169,8 @@ static __forceinline void hkGskManifold_init(hkpGskManifold& manifold, const hkV
   work.m_keepContact = keepContact;
   const hkpConvexShape* shapeA = static_cast<const hkpConvexShape*>(bodyA.getShape());
   const hkpConvexShape* shapeB = static_cast<const hkpConvexShape*>(bodyB.getShape());
-  work.m_radiusB = shapeB->getRadius();
   work.m_radiusA = shapeA->getRadius();
+  work.m_radiusB = shapeB->getRadius();
   hkReal radiusSum = work.m_radiusA + work.m_keepContact + work.m_radiusB;
   work.m_radiusSumSqrd = radiusSum * radiusSum;
   work.m_separatingNormal = separatingNormal;
@@ -243,44 +243,54 @@ void hkGskAgentUtil_calcContactManifold(const hkpAgent3ProcessInput& input, hkpA
       createDist = q.m_createContact;
     if (separatingNormal.w < createDist)
     {
-      hkpContactMgr* am = input.contactMgr(); const hkpCdBody& aA = input.bodyA(); int status = hkGskManifold_addPoint(manifold, aA, input.bodyB(), *input.m_input, result, gskCache, newPoint, cpArray, am, 0);
+      int status = hkGskManifold_addPoint(manifold, input.bodyA(), input.bodyB(), *input.m_input, result, gskCache, newPoint, cpArray, input.contactMgr(), 0);
       if (status == ADD_CREATE_NEW_ID)
       {
         if (newPoint->m_contactPointId != 0xffff)
         {
           result.commitContactPoints(1);
         }
-        else if (result.m_potentialContacts)
-        {
-          if (input.contactMgr()->reserveContactPoints(1) == 0)
-          {
-            hkpProcessCollisionOutput::ContactRef& ref = *result.m_potentialContacts->m_firstFreePotentialContact; result.m_potentialContacts->m_firstFreePotentialContact++;
-            ref.m_contactPoint = newPoint;
-            ref.m_agentEntry = entry;
-            ref.m_agentData = agentData;
-            result.commitContactPoints(1);
-          }
-          else
-          {
-            goto REJECT;
-          }
-        }
         else
         {
-          const hkpCdBody& bodyB = input.bodyB(); const hkpCdBody& bodyA = input.bodyA(); const hkpProcessCollisionInput& pin = *input.m_input; hkpContactMgr* mgr = input.contactMgr();
-          int id = mgr->addContactPoint(bodyA, bodyB, pin, result, &gskCache, *newPoint);
-          newPoint->m_contactPointId = id;
-          if (id == 0xffff)
+          hkpProcessCdPoint* addedPoint;   // the new point, or the start of the array when it was rejected
+          if (result.m_potentialContacts)
           {
-REJECT:
-            hkGskManifold_removePoint(manifold, 0);
-            newPoint = cpArray;
+            if (input.contactMgr()->reserveContactPoints(1) == 0)
+            {
+              hkpProcessCollisionOutput::ContactRef* ref = result.m_potentialContacts->m_firstFreePotentialContact;
+              result.m_potentialContacts->m_firstFreePotentialContact = ref + 1;
+              ref->m_contactPoint = newPoint;
+              ref->m_agentEntry = entry;
+              ref->m_agentData = agentData;
+              result.commitContactPoints(1);
+              addedPoint = newPoint;
+            }
+            else
+            {
+              goto REJECT;
+            }
           }
           else
           {
-            manifold.m_contactPoints[0].m_id = (hkUint16)id;
-            result.commitContactPoints(1);
+            const hkpProcessCollisionInput& pin = *input.m_input;
+            const hkpCdBody& bodyB = input.bodyB();
+            const hkpCdBody& bodyA = input.bodyA();
+            int id = input.contactMgr()->addContactPoint(bodyA, bodyB, pin, result, &gskCache, *newPoint);
+            newPoint->m_contactPointId = id;
+            if (id == 0xffff)
+            {
+REJECT:
+              hkGskManifold_removePoint(manifold, 0);
+              addedPoint = cpArray;
+            }
+            else
+            {
+              manifold.m_contactPoints[0].m_id = (hkUint16)id;
+              result.commitContactPoints(1);
+              addedPoint = newPoint;
+            }
           }
+          newPoint = addedPoint;
         }
       }
       else if (status == ADD_REJECT)
