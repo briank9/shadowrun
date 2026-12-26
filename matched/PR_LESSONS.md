@@ -4,6 +4,37 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2753: Logs and lessons: 4 near-misses, plus Catch_All funclets match via their parents
+
+- **Catch_All funclets come with their parent.** Seven free Catch_All rows are byte-exact (100%) when their parent, already MATCH on main, is compiled unchanged and its `__catch$` block is scored at the funclet address. The scorer helper is matched/scratch/catch_score.py. Rows and parents:
+
+  | Funclet | Parent |
+  |---|---|
+  | 00449e04 | 00449c30 Vector24_InsertRange |
+  | 00463a27 | 004638a0 Vec_InsertRangeDwords |
+  | 00463dc8 | 00463c50 Vec_InsertRange |
+  | 0068b8d3 | 0068b700 Netlib_UserIdentifier_ctor_dtor |
+  | 0059986a | 005995e0 gaia_AIMap_PositionInfo_ctor_dtor |
+  | 00598f99 | 00598f40 AIMapPosInfo_ConstructRange |
+  | 005993db | 00599380 AIMap_ConstructPositionInfos |
+
+  Sibling funclets 00449e13, 00463a36, 00463dd7, 0068b8e2 and 005997bc are 100% as well.
+- check.py cannot score a funclet on its own. A FUNCTION line for the funclet address is compared against the start of the parent symbol, and pecoff.py drops `__catch$` symbols. So the standalone Catch_All files (11-59%) can't become MATCH files.
+- Options for the maintainer (nothing in this PR changes any of them):
+  - (a) let check.py/pecoff name a `__catch$` symbol;
+  - (b) count a Catch row as done when its parent is MATCH, with a STATUS line pointing to the parent;
+  - (c) drop Catch rows from the queues, as progress.py already does.
+- **00b0eb80, toolset and flags:**
+  - `// COMPILER: RTM` gives the same bytes as SP1 (the third time this has been found), and 1310 drops to 5.4%. The matched Havok functions around it, 00b0b220 to 00b12170, are all SP1 `/O2 /Gy`.
+  - `/GS`, `/Ox` and `/Ob1` give identical bytes. `/fp:fast`, `/fp:strict` and `/Oy-` all fall apart.
+  - The order in which inline helpers are defined, or making them struct members, changes only a label number.
+  - So the last 17 rows are x87 scheduling.
+- **00a9cd90:** both versions reload the same four x87 values after the sqrt call, only in a different order. That order depends only on how two vector copies are written: planeNormal from asVector4, and `b.rot.col[0] = planeNormal`. About 400 forms of those copies were tried, and none had fewer than 6 wrong rows.
+- **The local-count rule is local, not global:**
+  - 0054bab0: a net +1 named local changes only the SetQuat block, and a `const float b00 = b.Row(0)[0]` copy pins it. The Normalize operand order didn't move for any count from -1 to +33.
+  - Named float intermediates are not neutral: they round to float. Only plain copies of loaded values are "free".
+  - 0090f600: references to members or pointees, and member float copies with no call in between, are inert. References to locals or parameters do count, but they move only the marker-loop xmm2/xmm3 choice.
+
 ## PR 2750: Log and lessons for 5 Havok near-misses (new-idea rounds)
 
 - **Named references only help on member or sub-object addresses.** The 0095bc00 trick (`Flags& f = pose->m_boneFlags;`) works there. A named reference to a reference parameter is copy-propagated away: `hkArray<hkVector4>& out = planesOut;` gave identical bytes in 10 of 13 places in 00b2ca40.

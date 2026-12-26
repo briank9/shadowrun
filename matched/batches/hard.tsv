@@ -1953,3 +1953,78 @@ hard_1951	0054bab0	Anim_TickTimedState	1940	96.6%, 9 tries; frame, slots, contro
 hard_1952	0090f600	Collision_TestSweep	5348	91.4%, 9 tries; same size (5348), 19 wrong rows: the active arm passes `active` (cvtsi2ss) where the original has fld1 (exact with hud->GetColor directly and a literal 1, but then the hud load is hoisted above the other three arms, 16 bytes short: matched/scra
 hard_1953	004c1a00	FUN_004c1a00	9085	99.5%, 11 tries; 30 rows left (34 before; 8 of them are only the static identity address): b0.Assign(Quat(c0)) fixed the swapped first two terms of r.y/r.z in d0 = b0 * a0. Left: prefetch/identity order in the prologue, mulsd roles in two Normalize blocks, two
 hard_1954	00b0eb80	Havok::FUN_00b0eb80	5854	99.2%, 13 tries; of the bytes, 36 insndiff rows incl. the 19 jump-table/data rows, was 47), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x before t, point-po
+hard_1955	0043a530	Wrap_Forward7Args	94	0.0%, 0 tries; MATCH
+hard_1956	004930c0	Wrap_00492d10	94	0.0%, 0 tries; MATCH
+hard_1957	00592220	Thunk_Bits_CopyBitRange	94	0.0%, 0 tries; MATCH (VS2005 real STL instantiation, dq4; scored symbol on the FUNCTION line)
+hard_1958	005922c0	Thunk_Bitset_CopyReverse	94	0.0%, 0 tries; MATCH (VS2005 real STL instantiation, dq4; scored symbol on the FUNCTION line)
+hard_1959	00643020	Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1960	00643270	Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1961	006434e0	Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1962	00643710	Netlib::PipeMessageClass<Netlib::ReplicationMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1963	00643990	Netlib::MessengerMessageClass<Netlib::DyconetJoinRequestMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1964	00643b50	Netlib::MessengerMessageClass<Netlib::DyconetLeaveRequestMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1965	00643db0	Netlib::MessengerMessageClass<Netlib::DyconetBootMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1966	00644020	Netlib::MessengerMessageClass<Netlib::DyconetRequestBootMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1967	00644250	Netlib::MessengerMessageClass<Netlib::DyconetTimeSyncRequestMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1968	00644490	Netlib::MessengerMessageClass<Netlib::DyconetJoinResponseMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1969	00644790	Netlib::MessengerMessageClass<Netlib::DyconetLeaveResponseMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1970	006449c0	Netlib::MessengerMessageClass<Netlib::DyconetTimeSyncResponseMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1971	00644c20	Netlib::MessengerMessageClass<Netlib::DyconetKeepAliveMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1972	00644e80	Netlib::PipeMessageClass<Netlib::DyconetHiveTransactionRequestMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1973	00645050	Netlib::PipeMessageClass<Netlib::TransferAuthorityRequestMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1974	00645230	Netlib::PipeMessageClass<Netlib::TransferAuthorityResponseMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1975	00645430	Netlib::PipeMessageClass<Netlib::ChangeAuthorityMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1976	00645660	Netlib::PipeMessageClass<Netlib::RequestLeaveMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1977	00645830	Netlib::PipeMessageClass<Netlib::SetVoiceDestinationsMessage>::ScalarDeletingDtor	44	0.0%, 0 tries; MATCH
+hard_1978	00645a60	Netlib::PipeMessageClass<Netlib::ClientMigrationResponse>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1979	0067c400	Netlib::PipeMessageClass<PCNetwork::WrapperMessage>::vf00	44	0.0%, 0 tries; MATCH
+hard_1980	0067c5b0	Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1981	00680260	PCNetwork::GameStateTransaction::vf00	44	0.0%, 0 tries; MATCH
+hard_1982	00682f90	Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1983	00683110	Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1984	00683290	Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1985	00683690	Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1986	006837f0	Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1987	00683ad0	Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1988	0068e750	Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1989	0068e8d0	Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1990	0068ea50	Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1991	0068ebd0	Netlib::MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1992	0068ed50	Netlib::MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>::ScalarDtor	44	0.0%, 0 tries; MATCH
+hard_1993	0068eed0	Netlib::PipeMessageClass<PCNetwork::PartyRequestKickMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1994	0068f050	Netlib::PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1995	0068f1e0	Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1996	0068f3f0	Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1997	0068f610	Netlib::PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1998	0068f790	Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>::Destructor	44	0.0%, 0 tries; MATCH
+hard_1999	00697ea0	PCNetwork::PartyConnection::vf03	44	0.0%, 0 tries; MATCH
+hard_2000	0069e450	PCNetwork::GameClient::vf01	44	0.0%, 0 tries; MATCH
+hard_2001	006a1130	PCNetwork::PartyClient::vf01	44	0.0%, 0 tries; MATCH
+hard_2002	00bcb1b0	Adept::NetMessage::vf00	44	0.0%, 0 tries; MATCH
+hard_2003	0043a460	Wrap_ForwardToA0e0	94	0.0%, 1 tries; MATCH
+hard_2004	00580170	Class_ReleaseStringMembers	118	0.0%, 1 tries; MATCH
+hard_2005	007008d0	FUN_007008d0	134	0.0%, 1 tries; MATCH
+hard_2006	0073deb0	Netlib_CreateUserIdentifier	104	0.0%, 1 tries; MATCH
+hard_2007	0073df20	Netlib_CreateUserIdentifier	104	0.0%, 1 tries; MATCH
+hard_2008	0074d410	UserIdentifier_CreateAlt	104	0.0%, 1 tries; MATCH
+hard_2009	004bab60	Vector16_Resize	338	0.0%, 2 tries; MATCH (from twin 00459c90)
+hard_2010	00459c90	Netlib_KeyPairArrayResize	357	0.0%, 3 tries; MATCH
+hard_2011	00631840	Obj_ScalarDeleteAlloc	44	0.0%, 3 tries; MATCH
+hard_2012	00631870	Crypto_ReleaseContext	44	0.0%, 3 tries; MATCH
+hard_2013	006324f0	PartyConnection_ReleaseVf0C	44	0.0%, 3 tries; MATCH
+hard_2014	00640a30	Netlib::DyconetConnectionTransaction::vf00	44	0.0%, 3 tries; MATCH
+hard_2015	00640c40	Netlib::DyconetConnection::vf03	44	0.0%, 3 tries; MATCH
+hard_2016	00642e10	Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::ScalarDeletingDtor	44	0.0%, 3 tries; MATCH
+hard_2017	0065c0f0	Netlib::DyconetClient::vf01	44	0.0%, 3 tries; MATCH
+hard_2018	0065c660	Netlib::DyconetHiveState::vf02	44	0.0%, 3 tries; MATCH
+hard_2019	0067b160	Memory::Bitstream::vf00	44	0.0%, 3 tries; MATCH
+hard_2020	0067cf50	PCNetwork::PartyStateTransaction::vf00	44	0.0%, 3 tries; MATCH
+hard_2021	00a9cd90	Havok::Joint_ParseAttributes	1026	87.1%, 6 tries; only x87 load order left in the inlined cross product of the second axis
+hard_2022	00b45780	Havok::hk_00b45780	3428	99.5%, 7 tries; same size); left: when the integer copies of the rb velocity are loaded (two places)
+hard_2023	00be3ff0	Havok::Constraint_BuildContactBatch	2001	99.6%, 8 tries; same size); left: one product of the second angle and [eax+ecx] against [ecx+eax] twice where m_lastResults is copied
+hard_2024	00bed6f0	Havok::Mesh_BuildTangentFrame	2680	99.7%, 10 tries; exact size; 9 of 559 instructions differ, only in stack offsets: the slots of three loop counters are rotated)
+hard_2025	00b2ca40	Havok::FUN_00b2ca40	3577	98.4%, 10 tries; createPlanarHull (gift wrapping): writes the hull vertices and one plane per edge; same size, only esi/edi swapped in the first 260 instructions (43 rows), the rest is exact. hkVector4 is the stock Havok FPU source with hkSimdReal as a struct 
+hard_2026	0054bab0	Anim_TickTimedState	1940	96.6%, 10 tries; frame, slots, control flow, length and the whole matrix product right; left: in the scaling of the first row which operand of the x and z products comes first, and one addsd one row late
+hard_2027	0090f600	Collision_TestSweep	5348	91.4%, 10 tries; same size (5348), 19 wrong rows: the active arm passes `active` (cvtsi2ss) where the original has fld1 (exact with hud->GetColor directly and a literal 1, but then the hud load is hoisted above the other three arms, 16 bytes short: matched/scr
+hard_2028	00c0c220	Havok::Anim_EvaluateChannelSet	22064	21.0%, 10 tries; filler removed (Dec 23 rule); case 15 loop now in inline helper solveSingle() returning tmp (12.5 -> 21.0 by bytes, insn 41.3 -> 39.2: alignment gain, layout of pair2 still wrong): was 25.2% with J_ knobs on horizontalAdd3 (via getRelVelJ/getA
+hard_2029	00b0eb80	Havok::FUN_00b0eb80	5854	99.2%, 14 tries; of the bytes, 36 insndiff rows incl. the 19 jump-table/data rows, was 47), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x before t, point-po
