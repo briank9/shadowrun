@@ -1,5 +1,5 @@
-// STATUS: 28.3% full body, not a match (18963 vs 18967 bytes, frame 7D4h); positional score. A 4-byte stand-in store (m_modelInSync = false at the end of the 2nd bone-flag loop) lines up the whole rest of the function and gives 77.3% at the exact length, but it is not the original source and gives no MATCH, so per the filler rule it is left out.
-// Differs: 2nd bone-flag loop 4 B short (orig: counter in eax, mov ecx,edx / dead lea, no store in the loop; the natural form is still unknown), so everything after it is shifted (orig: counter in eax, mov ecx,edx / dead lea, no m_modelInSync store in the loop); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; 0x90-0x200 frame bucket order.
+// STATUS: 77.8% full body, exact length (18967 B, frame 7D4h), no filler; positional score. The 2nd bone-flag loop of makeChildrenLocalSpace now writes its |=2 / &=~4 through a named hkArray& (flags) while the test reads m_boneFlags directly: the different symbol stops cl from CSE-ing the test address into the or (orig: mov ecx,edx / or [ecx+eax] / sunk lea), which was the 4-byte drift.
+// Differs: loop 2 'and [edx+eax]' / lea operand order (orig [eax+edx]); setMul block 1 is 18 B short (orig spills the quat dot3 partial sum, movsd [esp+0xb8]) and block 2 18 B long; SSE2 register roles; 0x90-0x200 frame bucket order (loop-1 counter [esp+9c] vs orig [esp+98]).
 // DOES: [Animation] Runs both foot-placement IK solvers, lowers the pelvis to the lower foot and writes hip/knee/ankle bones back to the skeleton.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -147,10 +147,11 @@ struct hkaPose {
         m_modelInSync = false;
       }
     }
+    hkArray<unsigned char>& flags = m_boneFlags;
     for (int b = boneIdx + 1; b < numBones; ++b) {
       if (m_boneFlags[b] & 4) {
-        m_boneFlags[b] |= 2;
-        m_boneFlags[b] &= ~4;
+        flags[b] |= 2;
+        flags[b] &= ~4;
       }
     }
   }
