@@ -1,4 +1,4 @@
-// STATUS: 32.5% by bytes, 235 wrong rows, 36 with stack slots masked (before: 31.5%, 306 and 216); exact frame and loop base pointers; left: order of equal stack slots, the row c.angularB kept twice in doubles (hkReal() keeps the copies apart here), fmul operand order in a few x components
+// STATUS: PARTIAL (45.0% of the bytes, 180 wrong rows, 36 with stack slots masked; before 32.5%, 235 and 36); no filler; c.angularB is kept twice in doubles through the by-value parameters of rows(); left: ccx / ccz stay on the x87 stack across the inner loop in the original, order of equal stack slots, a few commuted fmul
 // DOES: [Physics] Prepares the solver for a chain of joints: builds the 6x6 matrices that couple each joint with itself and with the next one from the jacobians and body masses, then factors them one after another.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -16,32 +16,36 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
     __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
-    __forceinline void mul4A(const hkVector4& a) { x *= a.x; y *= a(1); z *= a(2); w *= a.w; }
-    __forceinline void mul4B(const hkVector4& a) { x *= a(0); y *= a.y; z *= a.z; w *= a.w; }
-    __forceinline void mul4C(const hkVector4& a) { x *= a(0); y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4A(const hkVector4& a) { x *= a.x; y *= a.y; z *= a(2); w *= a.w; }
+    __forceinline void mul4B(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4C(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void mul4D(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void mul4E(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-    __forceinline void mul4F(const hkVector4& a) { x *= a.x; y *= a(1); (*this)(2) *= a(2);  }
+    __forceinline void mul4F(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void mul4G(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-    __forceinline void mul4H(const hkVector4& a) { x *= a(0); y *= a.y; z *= a(2); w *= a.w; }
-    __forceinline void mul4I(const hkVector4& a) { x *= a.x; (*this)(1) *= a.y; z *= a.z;  }
-    __forceinline void mul4J(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4H(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4I(const hkVector4& a) { (*this)(0) *= a.x; y *= a.y; z *= a.z; }
+    __forceinline void mul4J(const hkVector4& a) { x *= a.x; (*this)(1) *= a.y; z *= a.z; }
     __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
 };
 
 __forceinline void scaleBoth(hkVector4& oa, hkVector4& ob, hkSimdReal sb, hkSimdReal sa, double& qx, double& qy, double& qz, const hkVector4& a) {
-    const hkReal fa = sa; const double ra = fa; qx = a.x; oa.x = (hkReal)(ra * qx); qy = a.y; oa.y = (hkReal)(ra * qy); qz = a.z;
-    oa.z = (hkReal)(ra * qz); const hkReal fb = sb; const double rb = fb; ob.x = (hkReal)(rb * qx); ob.y = (hkReal)(rb * qy);
+    const hkReal fa = sa; const double ra = fa; qx = a.x; oa.x = (hkReal)(ra * qx); qy = a(1); oa.y = (hkReal)(ra * qy); qz = a.z;
+    oa.z = (hkReal)(ra * qz); const hkReal fb = sb; const double rb = fb; ob(0) = (hkReal)(rb * qx); ob.y = (hkReal)(rb * qy);
     ob.z = (hkReal)(rb * qz);
 }
 __forceinline void mulKeep3(hkVector4& o, double& rx, double& ry, double& rz, const hkVector4& a, const hkVector4& b) {
-    rx = a.x; o.x = (hkReal)(rx * b.x); ry = a.y; o.y = (hkReal)(ry * b.y); rz = a.z; o.z = (hkReal)(rz * b.z);
+    rx = a.x; o.x = (hkReal)(rx * b.x); ry = a.y; o.y = (hkReal)(ry * b.y); rz = a(2); o.z = (hkReal)(rz * b.z);
 }
-__forceinline void mulD(hkVector4& o, const hkVector4& a, double bx, double by, double bz) {
-    o.x = (hkReal)(a.x * bx); o.y = (hkReal)(a.y * by); o.z = (hkReal)(a.z * bz);
-}
+__forceinline void mulD0(hkVector4& o, const hkVector4& a, double bx, double by, double bz) { o(0) = (hkReal)(a.x * bx); o.y = (hkReal)(a.y * by); o.z = (hkReal)(a.z * bz); }
+__forceinline void mulD1(hkVector4& o, const hkVector4& a, double bx, double by, double bz) { o.x = (hkReal)(a.x * bx); o.y = (hkReal)(a.y * by); o.z = (hkReal)(a(2) * bz); }
+__forceinline void mulD2(hkVector4& o, const hkVector4& a, double bx, double by, double bz) { o.x = (hkReal)(a.x * bx); o.y = (hkReal)(a.y * by); o.z = (hkReal)(a(2) * bz); }
+__forceinline void mulD3(hkVector4& o, const hkVector4& a, double bx, double by, double bz) { o.x = (hkReal)(a.x * bx); o.y = (hkReal)(a.y * by); o.z = (hkReal)(a.z * bz); }
+__forceinline void mulD4(hkVector4& o, const hkVector4& a, double bx, double by, double bz) { o.x = (hkReal)(a.x * bx); o.y = (hkReal)(a.y * by); o.z = (hkReal)(a.z * bz); }
+__forceinline void mulD5(hkVector4& o, const hkVector4& a, double bx, double by, double bz) { o.x = (hkReal)(a(0) * bx); o.y = (hkReal)(a.y * by); o.z = (hkReal)(a.z * bz); }
+__forceinline void mulD6(hkVector4& o, const hkVector4& a, double bx, double by, double bz) { o.x = (hkReal)(a.x * bx); o.y = (hkReal)(a.y * by); o.z = (hkReal)(a.z * bz); }
 __forceinline void scaleS(hkVector4& o, hkSimdReal s, const hkVector4& a) {
-    const double r = hkReal(s); o.x = (hkReal)(r * a.x); o.y = (hkReal)(r * a.y); o.z = (hkReal)(r * a.z);
+    const double r = hkReal(s); o(0) = (hkReal)(r * a.x); o.y = (hkReal)(r * a.y); o.z = (hkReal)(r * a.z);
 }
 struct LinearJacobian { hkVector4 linear, angularA, angularB; };
 struct AngularJacobian { hkVector4 angularA, angularB; };
@@ -80,22 +84,22 @@ static __forceinline void AccumulateMatrixRows(int index, const hkReal* diag, co
                 const Accumulator* A = (const Accumulator*)(base + offsets[index]);
                 const Accumulator* B = (const Accumulator*)(base + offsets[index + 1]);
                 const LinearJacobian& lk = linear[offset + k]; const hkVector4 &lk0 = lk.linear, &lk1 = lk.angularA, &lk2 = lk.angularB;
-                hkVector4 lin; mulD(lin, lk0, ljlx, ljly, ljlz);
-                hkVector4 angA; mulD(angA, lk1, ljax, ljay, ljaz);
-                hkVector4 angB; mulD(angB, lk2, ljbx, ljby, ljbz);
+                hkVector4 lin; mulD0(lin, lk0, ljlx, ljly, ljlz);
+                hkVector4 angA; mulD1(angA, lk1, ljax, ljay, ljaz);
+                hkVector4 angB; mulD2(angB, lk2, ljbx, ljby, ljbz);
                 double lx, ly, lz; hkVector4 linA, linB; scaleBoth(linA, linB, B->invMasses.w, A->invMasses.w, lx, ly, lz, lin);
                 angA.mul4A(A->invMasses);
                 angB.mul4B(B->invMasses);
                 linA.add4(linB);
-                angA.add4(angB);
+                angA.x += angB.x; angA.y += angB.y; angA.z += angB.z;
                 angA.add4(linA);
                 hkReal d = angA.horizontalAdd3();
                 (&result.block[0][0].col[k].x)[j] = d;
                 (&result.block[0][0].col[j].x)[k] = d;
 
                 const AngularJacobian& ak = angular[offset + k];
-                hkVector4 a; mulD(a, ak.angularA, ajax, ajay, ajaz);
-                hkVector4 b; mulD(b, ak.angularB, ajbx, ajby, ajbz);
+                hkVector4 a; mulD3(a, ak.angularA, ajax, ajay, ajaz);
+                hkVector4 b; mulD4(b, ak.angularB, ajbx, ajby, ajbz);
                 a.mul4C(A->invMasses);
                 b.mul4D(B->invMasses);
                 a.add4(b);
@@ -104,7 +108,7 @@ static __forceinline void AccumulateMatrixRows(int index, const hkReal* diag, co
                 (&result.block[1][1].col[j].x)[k] = e;
             }
         }
-        hkReal& d0 = (&result.block[0][0].col[j].x)[j]; hkReal& d1 = (&result.block[1][1].col[j].x)[j]; d0 = d0 * diag[1] + diag[0]; d1 = d1 * diag[3] + diag[2];
+        hkReal& d1 = (&result.block[1][1].col[j].x)[j]; hkReal& d0 = (&result.block[0][0].col[j].x)[j]; d0 *= diag[1]; d1 *= diag[3]; d0 += diag[0]; d1 += diag[2];
     }
     for (int c = 0; c < 3; ++c) {
         const AngularJacobian& ac = angular[offset + c];
@@ -114,7 +118,7 @@ static __forceinline void AccumulateMatrixRows(int index, const hkReal* diag, co
             const Accumulator* A = (const Accumulator*)(base + offsets[index]);
             const Accumulator* B = (const Accumulator*)(base + offsets[index + 1]);
             const LinearJacobian& lr = linear[offset + r];
-            const hkVector4* ang = &lr.angularA; hkVector4 a; hkVector4 b; mulD(a, ang[0], acax, acay, acaz); mulD(b, ang[1], acbx, acby, acbz);
+            const hkVector4* ang = &lr.angularA; hkVector4 a; hkVector4 b; mulD5(a, ang[0], acax, acay, acaz); mulD6(b, ang[1], acbx, acby, acbz);
             a.mul4E(A->invMasses);
             b.mul4F(B->invMasses);
             a.add4(b);
@@ -136,14 +140,14 @@ static __forceinline void AccumulateMatrixRows(int index, const hkReal* diag, co
     t.col[1].z = s.col[2].y;
     t.col[2].y = s.col[1].z;
 }
+__forceinline void rows(hkReal x, hkReal y, hkReal z, double& ax, double& az, double& bx, double& by, double& bz) { ax = x; bx = x; az = z; bz = z; by = y; }
 static __forceinline void MultiplyBlockStore(int index, const LinearJacobian* linear, const AngularJacobian* angular,
                              const int* offsets, const char* base, hkMatrix6& result)
 {
     const int offset = index * 3;
     for (int i = 0; i < 3; ++i) {
         const LinearJacobian& a = linear[offset + i]; const AngularJacobian& c = angular[offset + i];
-         const double abx = a.angularB.x, aby = a.angularB.y, abz = a.angularB.z; const hkVector4& cv = c.angularB; const double ccx = c.angularB.x;
-         const double cbx = hkReal(ccx); const double cby = c.angularB.y; const double ccz = c.angularB.z; const double cbz = hkReal(ccz);
+         const double abx = a.angularB.x, aby = a.angularB.y, abz = a.angularB.z; double ccx, ccz, cbx, cby, cbz; const hkVector4& cv = c.angularB; rows(c.angularB.x, c.angularB.y, c.angularB.z, ccx, ccz, cbx, cby, cbz);
         for (int j = 0; j < 3; ++j) {
             const AngularJacobian& d = angular[offset + 3 + j]; const LinearJacobian& b = linear[offset + 3 + j];
             const Accumulator* body = (const Accumulator*)(base + offsets[index + 1]);
@@ -151,8 +155,7 @@ static __forceinline void MultiplyBlockStore(int index, const LinearJacobian* li
             hkVector4 lin, ang, scaled;
             lin.setMul4(a.linear, b.linear);
             mulKeep3(ang, bx, by, bz, b.angularA, a.angularB);
-            
-            
+
             scaleS(scaled, body->invMasses.w, lin);
             ang.mul4G(body->invMasses);
             ang.sub4(scaled);

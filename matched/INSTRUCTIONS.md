@@ -5283,3 +5283,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Extra or missing `mov [esp+N],reg` pairs around an inlined id setter: by-value or const-reference parameters at each setter level decide the number of stored copies (008d1820).
   - The other side of the real-body lesson: values kept in xmm4-7 across a call where the original reloads them mean that the original did NOT see the callee's body; keep it extern (004fb030).
   - Swapped registers at a loop end that needed a J_: try the declaration order of the loop limit and the counter first (00b10f50).
+- 00b12630 68.8% to 97.3% (15 rows with slots masked), 00bee170 32.5% to 45.0%; 00b16ee0 unchanged (leads in hard_hav83/notes.md):
+  - If removing an unused local changes the score, it is filler: strip unused initialised locals from every candidate before scoring a knob search (nat.py in hard_hav83) (00b12630).
+  - Key order `r0.y < [p.z] < r0.x` in a cross product: the two members lie on either side of a jump in the symbol numbers; move the jump by changing how many symbols come before it (00b12630).
+  - `fld st(0); fmulp st(n)` with `fld qword` at the loop top and a `jmp` past it on entry: a double copied per iteration and multiplied in place (`double t = c; t *= v.x; o.x = t;`). `fld dword; fst qword; fst qword`: two double copies of one value; by-value `hkReal` parameters keep both (00bee170).
