@@ -5251,3 +5251,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Then remove old volatile, struct and barrier tricks first: they made up for the wrong conversion width.
   - ecx is never reused before a call that looks like stdcall: the callee is a member of the same object (00af2490). Two zero stores with another store between them in an event set-up: set that one field in the constructor body (00acb0f0).
   - Pointer and int swapped between edx and esi in a small loop: store into the array and read it back, no local (00b20e50).
+- 006af7e0 (7,401 bytes) and 008935f0 (6,596 bytes) MATCH, no filler; 006ae9b0 87 to 33 rows without stack offsets:
+  - Untouched stack bytes that look like a hidden local: padding from an `align(16)` local, for example a matrix (008935f0).
+  - A local has too few stack references for its slot, or two locals tie in slot order: write the same call or assignment in BOTH arms of the `if` (not after a `?:`); cl merges the tails but the references still count (008935f0).
+  - Static guard bits 1 and 2 of one word: both statics are in the same function, not in two inline helpers (008935f0).
+  - x and y loads swapped in a squared length: `float a = x, b = y, c = z; return a*a + b*b + c*c;`. Row normalize: `float inv = 1.0f; float x = v.x; inv /= sqrtf(..)` gives x the later number (008935f0, 006af7e0).
+  - Matrix rows loaded before the stores: read the rows through the same `Mat& frame`, not through a `Vec&` parameter (006af7e0).
+  - Null part of a handle constructor placed far away: `h = n ? n->handle : 0; if (n) Inc` as in 008d93b0. A list reloaded on every turn: take `list = ctx->views` inside the loop (006ae9b0).

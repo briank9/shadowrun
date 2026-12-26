@@ -1,4 +1,4 @@
-// STATUS: 63.8% frame exact, 4 bytes long; left: operand order of the two point transforms, register choice in the log block
+// STATUS: MATCH
 // DOES: [Combat] Fires a weapon: picks the muzzle site, turns the target into a world point, computes the shot direction, posts the muzzle events, then creates one shell order per projectile with spread, first-shot and latency data, tells the hit actor and its owner, and applies the recoil change.
 // NAME: FireShell (from its own log text; class unknown)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -57,9 +57,7 @@ struct Pair {
     Pair() {}
 };
 inline bool IsSet(const Pair& p) { return p.lo != 0 || p.hi != 0x80000000; }
-inline unsigned Since(const Pair& a, const Pair& b) { unsigned __int64 d = a.v - b.v; return (unsigned)d; }
 extern Pair g_nullKey, g_currentTime;             // 01277b08, 0153b260
-inline Pair Now() { return g_currentTime; }
 struct Vec2 {
     float x,y;
     void Scale(float n) { x *= n; y *= n; }
@@ -75,7 +73,10 @@ struct Vec3 {
     Vec3 operator+(const Vec3& p) const { return Vec3(x+p.x, y+p.y, z+p.z); }
     Vec3 operator-(const Vec3& p) const { return Vec3(x-p.x, y-p.y, z-p.z); }
     Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
-    float LengthSq() const { return x*x + y*y + z*z; }
+    void AddScaled(const Vec3& d, float s) { x = d.x*s + x; y = d.y*s + y; z = d.z*s + z; }
+    Vec3& operator+=(const Vec3& p) { x += p.x; y += p.y; z += p.z; return *this; }
+    Vec3& operator-=(const Vec3& p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+    float LengthSq() const { float a = x, b = y, c = z; return a*a + b*b + c*c; }
     __forceinline void Normalize() {
         float sq = LengthSq();
         if ((float)fabs((double)sq) <= g_epsilon) {
@@ -94,23 +95,18 @@ struct Angles {
 };
 struct Mat {
     Vec3 a,b,c,pos;
-    __forceinline const Vec3& operator[](int i) const { return (&a)[i]; }
     void Identity() {
         float zero=g_zero, one=g_one;
         a.x=one; a.y=zero; a.z=zero;
         b.x=zero; b.y=one; b.z=zero;
         c.x=zero; c.y=zero; c.z=one;
     }
-    __forceinline void Rotate(const Vec3& p, Vec3& r) const {
-        r.x = b.x*p.y + a.x*p.x + c.x*p.z;
-        r.y = a.y*p.x + b.y*p.y + c.y*p.z;
-        r.z = a.z*p.x + b.z*p.y + c.z*p.z;
-    }
     __forceinline void Apply(const Vec3& p, Vec3& out) const {
         out.x = b.x*p.y + a.x*p.x + c.x*p.z + pos.x;
         out.y = a.y*p.x + b.y*p.y + c.y*p.z + pos.y;
         out.z = a.z*p.x + b.z*p.y + c.z*p.z + pos.z;
     }
+    __forceinline void Rotate(const Vec3& q, Vec3& r) const { Vec3 p; p.y = q.y; p.x = q.x; p.z = q.z; r.x = a.x*p.x + b.x*p.y + c.x*p.z; r.y = a.y*p.x + b.y*p.y + c.y*p.z; r.z = a.z*p.x + b.z*p.y + c.z*p.z; }
     void SetAngles(const Vec3&);                 // 004f11a0
     void BuildFrame(Vec3*, int, int, int);       // 005294e0
 };
@@ -298,6 +294,7 @@ struct Order : OrderBase {
     void SetPoint(const Vec3&);                         // 008cf730
     void SetObject(Actor*, const Vec3&);                // 008cf6e0
     void SetPose(Actor*, int, const Vec3&);             // 008cf690
+    void SetTime(const Pair& t) { time = t; }
     void SetParam(int v) { hasValue = true; param = v; }
     void SetValue(float v) { value = v; }
     void SetWeight(float w) { randomize = true; weight = w; }
@@ -318,6 +315,12 @@ struct Log {
 extern Log* volatile g_recent;
 extern Log* volatile g_late;
 void Print(Log*, const char*, ...);
+__forceinline void PostMuzzleEvent(const Pair& name, Actor* source, Site* from, Site* second) {
+    Event* event = new Event(name, source->GetKind(), 3, 0, 0, 0, 0, EventCallback);
+    event->SetTarget(0, source, source, from, 0, second, 0, 1, 0);
+    event->color = source->color;
+    event->Post();
+}
 struct Controller {
     V16(v0) V16(v1) V16(v2) V4(v3)
     virtual void v52(); virtual void v53(); virtual void v54();
@@ -359,6 +362,7 @@ struct Controller {
     float timer;
     void ScalePair(Vec2*, Vec2*);                 // 0088d320
     void Ellipse(Vec2*, Vec2*, Vec3*);            // 00889d20
+    __forceinline Handle<Site>& MainHandle() { return mode == 2 ? alternate : standard; }
     void Orbit(Vec3*);                            // 00889a50
     void Adjust(float);                           // 0088d090
     void FireShell(Request* request);
@@ -377,7 +381,7 @@ void Controller::FireShell(Request* request)
     listener->SelectFor(source);
     Transform* placement = source->transform.Resolve();
     Vec3 base = placement->world.pos;
-    Site* mainSite = mode == 2 ? alternate.Resolve() : standard.Resolve();
+    Site* mainSite = MainHandle().Resolve();
     Site* secondSite = secondary.Resolve();
     Action* action = source->action.Resolve();
     Site* site = action && action->Active() && g_gameMode->mode == 1 ? secondSite : mainSite;
@@ -388,10 +392,18 @@ void Controller::FireShell(Request* request)
         origin.z = request->offset.z + base.z;
     } else {
         __declspec(align(16)) Mat a, b;
-        Mat* m = site ? site->GetMatrix(&a) : source->GetMatrix(&b);
-        origin.x = m->pos.x;
-        origin.y = m->pos.y;
-        origin.z = m->pos.z;
+        Mat* m;
+        if (site) {
+            m = site->GetMatrix(&a);
+            origin.x = m->pos.x;
+            origin.y = m->pos.y;
+            origin.z = m->pos.z;
+        } else {
+            m = source->GetMatrix(&b);
+            origin.x = m->pos.x;
+            origin.y = m->pos.y;
+            origin.z = m->pos.z;
+        }
     }
     if (action) {
         int id = source->owner.Resolve()->id;
@@ -438,7 +450,7 @@ void Controller::FireShell(Request* request)
             __declspec(align(16)) Mat a, b;
             Mat* m = site ? site->GetMatrix(&a) : source->GetMatrix(&b);
             Vec3 offset;
-            m->Rotate(Vec3(DefaultVector()), offset);
+            m->Rotate(DefaultVector(), offset);
             Ellipse(&p, &q, &offset);
             Ellipse(&r, &s, &offset);
             request->point.x = offset.x + origin.x;
@@ -452,15 +464,11 @@ void Controller::FireShell(Request* request)
     direction.Normalize();
     if (adjust) {
         Vec3& muzzle = origin;
-        Vec3 delta;
-        delta.x = base.x - origin.x;
+        Vec3 delta = base;
+        delta = delta - muzzle;
         delta.y = 0.0f;
-        delta.z = base.z - origin.z;
         float d = (float)sqrt((double)delta.LengthSq()) - 0.25f;
-        d = -d;
-        muzzle.x = direction.x * d + muzzle.x;
-        muzzle.y = direction.y * d + muzzle.y;
-        muzzle.z = direction.z * d + muzzle.z;
+        muzzle.AddScaled(direction, -d);
     }
 
     // The timed and per-request events share their target setup.
@@ -476,15 +484,9 @@ void Controller::FireShell(Request* request)
             active = false;
         }
         if (channel && config->altEvent != g_nullKey) {
-            Event* event = new Event(config->altEvent, source->GetKind(), 3, 0, 0, 0, 0, EventCallback);
-            event->SetTarget(0, source, source, site, 0, secondSite, 0, 1, 0);
-            event->color = source->color;
-            event->Post();
+            PostMuzzleEvent(config->altEvent, source, site, secondSite);
         } else if (config->event != g_nullKey) {
-            Event* event = new Event(config->event, source->GetKind(), 3, 0, 0, 0, 0, EventCallback);
-            event->SetTarget(0, source, source, mainSite, 0, secondSite, 0, 1, 0);
-            event->color = source->color;
-            event->Post();
+            PostMuzzleEvent(config->event, source, mainSite, secondSite);
         }
     }
 
@@ -510,10 +512,10 @@ void Controller::FireShell(Request* request)
                     mark = true;
                 }
                 if (adjust) mark = false;
-                Mat matrix;
+                __declspec(align(16)) Mat matrix;
                 matrix.Identity();
                 Vec3 v = direction;
-                matrix.pos.x = origin.x; matrix.pos.y = origin.y; matrix.pos.z = origin.z;
+                matrix.pos = origin;
                 if (!config->local && state->enabled)
                     Ellipse(&config->axis1, &config->axis2, &v);
                 if (i) {
@@ -542,12 +544,13 @@ void Controller::FireShell(Request* request)
                 }
 
                 Pair start = request->time;
-                const Pair& now = Now();
-                if (IsSet(start) && IsSet(now)) {
-                    unsigned latency = Since(now, start);
-                    unsigned __int64 lat64 = latency;
+                Pair now;
+                now.lo = g_currentTime.lo;            // only the low half is used
+                if (IsSet(start) && IsSet(g_currentTime)) {
+                    Pair e;
+                    e.v = (unsigned)(now.v - start.v);
                     Log* log;
-                    if (lat64 < 300) {
+                    if (e.v < 300) {
                         log = g_recent;
                         if (!log) {
                             EnterLock();
@@ -559,6 +562,9 @@ void Controller::FireShell(Request* request)
                             }
                             LeaveLock();
                         }
+                        if (log->Enabled())
+                            Print(log, "FireShell(): genesis time = %08x, current time = %08x, latency = %08x",
+                                  request->time.lo, now.lo, e.lo);
                     } else {
                         log = g_late;
                         if (!log) {
@@ -571,10 +577,10 @@ void Controller::FireShell(Request* request)
                             }
                             LeaveLock();
                         }
+                        if (log->Enabled())
+                            Print(log, "FireShell(): genesis time = %08x, current time = %08x, latency = %08x",
+                                  request->time.lo, now.lo, e.lo);
                     }
-                    if (log->Enabled())
-                        Print(log, "FireShell(): genesis time = %08x, current time = %08x, latency = %08x",
-                              request->time.lo, now.lo, latency);
                     order->time = request->time;
                 }
                 if (posed) {
@@ -584,9 +590,9 @@ void Controller::FireShell(Request* request)
                         Action* other = posed->action.Resolve();
                         int from = source->owner.Resolve()->id;
                         if (other) {
-                            int code = config->Code();
                             int to = posed->owner.Resolve()->id;
-                            if (other->GetState() && !other->Test(source)) {
+                            int code = config->Code(); bool busy = other->GetState();
+                            if (busy && !other->Test(source)) {
                                 Message text(L"");
                                 GetOrders()->Send(7,posed,source,-1,from,-1,0,code,0,&text,0);
                             }
@@ -617,10 +623,10 @@ void Controller::FireShell(Request* request)
         }
 
         if (config->extraOrder != g_nullKey) {
-            Mat matrix;
+            __declspec(align(16)) Mat matrix;
             matrix.Identity();
             Vec3 v = direction;
-            matrix.pos.x = origin.x; matrix.pos.y = origin.y; matrix.pos.z = origin.z;
+            matrix.pos = origin;
             matrix.BuildFrame(&v,2,1,0);
             Order* order = new (&g_orderHeap) Order(config->extraOrder, 3, 0, &matrix,
                                                    config->kind == 6, 0, 0, SnapshotCallback);

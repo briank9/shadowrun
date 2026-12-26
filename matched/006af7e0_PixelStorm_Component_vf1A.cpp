@@ -1,4 +1,4 @@
-// STATUS: 97.7% same length and frame, 47 rows; left: load order of three sums that use the particle position after the simulation step, operand order in one normalize and one cross term
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Per-frame update of a PixelStorm particle component: moves and ages live particles, grows the bounds, updates child components, ages the effect.
 #include <math.h>
@@ -229,20 +229,8 @@ __forceinline void Multiply(Mat& o, const Mat& b, const Mat& a) {
     o.c.z = a[2].x*b.a[2] + a[2].y*b.b[2] + a[2].z*b.c[2];
     o.t.z = b.b[2]*a.t[1] + b.a[2]*a.t[0] + b.c[2]*a.t[2] + b.t.z;
 }
-__forceinline void MultiplyIntoFrame(Mat& o, const Mat& b, const Mat& a) {
-    o.a[0] = a[0].x*b.a.x + a[0].y*b.b.x + a[0].z*b.c.x;
-    o.b[0] = a[1].x*b.a.x + a[1].y*b.b.x + a[1].z*b.c.x;
-    o.c[0] = a[2].x*b.a.x + a[2].y*b.b.x + a[2].z*b.c.x;
-    o.t[0] = b.b[0]*a[3][1] + b.a[0]*a[3][0] + b.c[0]*a[3][2] + b.t.x;
-    o.a[1] = a[0].x*b.a.y + a[0].y*b.b.y + a[0].z*b.c.y;
-    o.b[1] = a[1].x*b.a.y + a[1].y*b.b.y + a[1].z*b.c.y;
-    o.c[1] = a[2].x*b.a.y + a[2].y*b.b.y + a[2].z*b.c.y;
-    o.t[1] = b.b[1]*a[3][1] + b.a[1]*a[3][0] + b.c[1]*a[3][2] + b.t.y;
-    o.a[2] = a[0].x*b.a.z + a[0].y*b.b.z + a[0].z*b.c.z;
-    o.b[2] = a[1].x*b.a.z + a[1].y*b.b.z + a[1].z*b.c.z;
-    o.c[2] = a[2].x*b.a.z + a[2].y*b.b.z + a[2].z*b.c.z;
-    o.t[2] = b.b[2]*a[3][1] + b.a[2]*a[3][0] + b.c[2]*a[3][2] + b.t.z;
-}
+__forceinline void CopyComponents(Vec& d, const Vec& s) { d.x = s.x; d.y = s.y; d.z = s.z; }
+__forceinline void SetPosition(Mat& m, const Vec& p) { CopyComponents(m.t, p); }
 __forceinline void Rotate(Vec& v, const Mat& m, const Vec& q) {
     Vec p;
     p.y = q.y; p.x = q.x; p.z = q.z;
@@ -251,21 +239,23 @@ __forceinline void Rotate(Vec& v, const Mat& m, const Vec& q) {
     v[2] = p.x*m.a[2] + p.y*m.b[2] + p.z*m.c[2];
 }
 __forceinline void RotateToWorld(Vec& v, const Mat& m, const Vec& q) {
-    v[0] = m.a[0]*q[0] + m.b[0]*q[1] + m.c[0]*q[2];
-    v[1] = m.a[1]*q[0] + m.b[1]*q[1] + m.c[1]*q[2];
-    v[2] = m.a[2]*q[0] + m.b[2]*q[1] + m.c[2]*q[2];
-}
-__forceinline void Normalize(Vec& v) {
-    float inv = 1.0 / sqrtf(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
-    v[0] = inv*v[0];
-    v[1] = inv*v[1];
-    v[2] = inv*v[2];
+    v[0] = m.a.x*q.x + m.b.x*q[1] + m.c.x*q[2];
+    v[1] = m.a.y*q.x + m.b.y*q[1] + m.c.y*q[2];
+    v[2] = m.a.z*q.x + m.b.z*q[1] + m.c.z*q[2];
 }
 __forceinline void NormalizeRow(Vec& v) {
-    float inv = 1.0 / sqrtf(v.x*v.x + v.y*v.y + v.z*v.z);
-    v[0] = inv*v.x;
+    float inv = 1.0f;
+    float x = v.x;
+    inv /= sqrtf(x*x + v.y*v.y + v.z*v.z);
+    v[0] = inv*x;
     v[1] = inv*v.y;
     v[2] = inv*v.z;
+}
+__forceinline void NormalizeFirstRow(Mat& m) {
+    float inv = 1.0 / sqrtf(m.a.x*m.a.x + m.a.y*m.a.y + m.a.z*m.a.z);
+    m.a.x = inv*m.a.x;
+    m.a.y = inv*m.a.y;
+    m.a.z = inv*m.a.z;
 }
 #pragma pack(push,4)
 namespace PixelStorm {
@@ -355,22 +345,23 @@ bool Component::vf1A(Params* params) {
                 ++active;
                 Vec& speed = particle->velocity;
                 if (Has(2)) {
+                    const Mat& object = *params->object;
                     __declspec(align(16)) Mat inverse, relative;
-                    Inverse(inverse,*params->object);
+                    Inverse(inverse,object);
                     Multiply(relative, inverse, particle->frame);
                     // Step receives its own position, separate from the relative transform.
                     Vec pos;
-                    pos.x = relative.t.x; pos[1] = relative.t.y; pos.z = relative.t.z;
+                    pos[0] = relative.t.x; pos[1] = relative.t.y; pos[2] = relative.t.z;
                     Vec velocity;
                     Rotate(velocity, inverse, speed);
                     sim->Step(values,this,particle,pos,velocity,0,params->dt,params->rest[0]);
                     RotateToWorld(speed, parent, velocity);
-                    relative.t.x = pos[0]; relative.t.y = pos[1]; relative.t.z = pos[2];
-                    MultiplyIntoFrame(particle->frame, parent, relative);
-                    Vec& a=particle->frame.a;
+                    SetPosition(relative, pos);
+                    Mat& frame = particle->frame;
+                    Multiply(frame, parent, relative);
                     Vec& b=particle->frame.b;
                     Vec& c=particle->frame.c;
-                    Normalize(a);
+                    NormalizeFirstRow(frame);
                     NormalizeRow(b);
                     c.x=particle->frame.a.y*b.z - particle->frame.a.z*b.y;
                     c.y=particle->frame.a.z*b.x - particle->frame.a.x*b.z;
@@ -422,13 +413,16 @@ bool Component::vf1A(Params* params) {
                     children.data[i].Reset();
                     LeaveCriticalSection(&g_releaseLock);
                 } else {
-                    __declspec(align(16)) Bounds old(total); total.Combine(old,child->bounds);
+                    __declspec(align(16)) Bounds old(total);
+                    const Bounds& extra = child->bounds;
+                    total.Combine(old,extra);
                 }
             }
         }
         bounds = total;
     }
-    last = g_clock->time;
+    double now = g_clock->time;
+    last = now;
     age = rate*params->dt + age;
     if (age >= 1.0f) {
         age = 1.0f;

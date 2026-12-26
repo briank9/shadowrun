@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (43.9%) frame now 4 bytes right with the temp handle in one slot (`if (!n) h = 0; else {...}`); 2 bytes long: child in ebx not ebp (slot 0x14 vs 0x4c), visibility loop zero and views->positions reload, ErrorLog vptr store vs xor edi
+// STATUS: PARTIAL (24.2% by bytes because the frame is 4 bytes too large; 33 wrong rows without stack offsets, was 87) left: the handle value has its own slot next to the handle, the view loop reads list and positions again in the original
 // DOES: [Effects] Starts the child effects whose time in the effect's event list has come, when a viewer is within the event's distance range; each child gets the event's transform and a random blend.
 // NAME: PixelStorm::Component::SpawnChildren
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -42,6 +42,7 @@ struct ErrorLog {
   ErrorLog() { count = 0; Reset(); }
   void Reset();     // 0x48e5b0
   void Report();    // 0x48e5a0
+  __forceinline bool HasErrors() const { return count > 0; }
   virtual ~ErrorLog() throw() {}
 };
 
@@ -84,7 +85,9 @@ __forceinline TestNode* ResolveD(HandleEntry* p, unsigned h) {
 struct TempRef {
   unsigned h;
   __forceinline TempRef(TestNode* n) {
-    if (!n) h = 0; else { h = n->handle; InterlockedIncrement(&n->rc); }
+    unsigned v = n ? n->handle : 0;
+    if (n) InterlockedIncrement(&n->rc);
+    h = v;
   }
   __forceinline ~TempRef() {
     TestNode* n = ResolveD(&g_HandleTable[h & 0xffff], h);
@@ -101,7 +104,8 @@ struct NodeRef {
     return *this;
   }
   __forceinline NodeRef& operator=(const TempRef& rhs) {
-    Assign(ResolveQ(&g_HandleTable[rhs.h & 0xffff], rhs.h));
+    unsigned slot = rhs.h & 0xffff;
+    Assign(ResolveQ(&g_HandleTable[slot], rhs.h));
     return *this;
   }
 };
@@ -157,15 +161,12 @@ struct Matrix {
 };
 struct Params { float time, blend; char data[56]; };
 struct ViewList { Vec3* positions; int count;
-  __forceinline const Vec3& At(int i) const { return positions[i]; }
 };
 struct Pair { int a, b; };
 struct Context {
   Matrix* transform;
   void* data;
   ViewList* views;
-  __forceinline const ViewList* Views() const { return views; }
-  __forceinline const ViewList& ViewsR() const { return *views; }
   Vec3 velocity;
   Params* params;
   float elapsed;
@@ -222,6 +223,10 @@ struct Component {
   void SpawnChildren(Context* ctx);
 };
 
+__forceinline float DistanceTo(const ViewList* list, int i, const Vec3& point) {
+  const Vec3* positions = list->positions;
+  return (positions[i] - point).LengthSquared();
+}
 // FUNCTION: 006ae9b0
 void Component::SpawnChildren(Context* ctx)
 {
@@ -235,18 +240,12 @@ void Component::SpawnChildren(Context* ctx)
     if (node == end) break;
     Event* event = node->event;
     if (event->time > elapsed) break;
-    float d;
-    const Context* __restrict c = ctx;
     bool visible = false;
-    for (int i = 0; i < c->views->count; ++i) {
-      d = (ctx->views->At(i) - world.position).LengthSquared();
+    const ViewList* views = ctx->views;
+    for (int i = 0; i < views->count; ++i) {
+      float d = DistanceTo(views, i, world.position);
       float dd = g_distanceOverride >= 0.0f ? g_distanceOverride : d;
-      if (dd >= event->minDistSq) {
-        if (dd <= event->maxDistSq) {
-          visible = true;
-          break;
-        }
-      }
+      if (dd >= event->minDistSq && dd <= event->maxDistSq) { visible = true; break; }
     }
     if (!visible) {
       EventNode* next = current->next;
@@ -265,8 +264,7 @@ void Component::SpawnChildren(Context* ctx)
       if (Debug_Assert(L"failed load, check spew log")) __debugbreak();
     }
     children.Append(TempRef((TestNode*)child));
-    int newOwner = owner;
-    child->owner = newOwner;
+    child->owner = owner;
     current = Next(current);
     child->local.Copy(event->transform);
     float lo = rec->minBlend->Evaluate(&params);
