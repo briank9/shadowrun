@@ -1,4 +1,4 @@
-// STATUS: 87.1% only x87 load order left in the inlined cross product of the second axis
+// STATUS: 95.3% (lengthInverse3 ternary written `l2 == 0 ? 0 : sqrtInverse(l2)`; 9 insn rows differ vs 6 before, zero path is now the fall-through) was 87.1%: only x87 load order left in the inlined cross product of the second axis
 // FLAGS: /O2 /Gy
 // COMPILER: RTM
 // NAME: Constraint_ConvertPointToPlaneAtoms
@@ -20,7 +20,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setZero4() { x = y = z = w = 0; }
   __forceinline void mulS(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
   __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a.z * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b.y - b(0) * a(1); set(nx, ny, nz, 0.0f); }
-  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return (l2 == 0) ? 0 : hkMath::sqrtInverse(l2); }
   __forceinline void normalize3() { this->mulS(this->lengthInverse3()); }
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline hkSimdReal lengthSquared3() const { return this->dot3(*this); }
