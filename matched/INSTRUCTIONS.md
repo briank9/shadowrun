@@ -5240,3 +5240,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Two tolerance tests share one body with an `fstp` cleanup chain between them: one `if (A || B)` with an inline helper that builds the tolerance vector from a scalar; else-if, nested ifs or goto duplicate the body (00a459e0).
   - x87 loads of x*x + y*y + z*z in the wrong order: name just one component (`const hkReal b = y;`) (00a459e0).
   - Two encoded fields loaded back to back before decoding: decode them directly in the constructor arguments, not in named ints (00933210).
+- 00701f40 (9,708 bytes), 008f55a0 (4,964 bytes), 00bef4e0, 00b0e9e0: all MATCH, no filler (old noalias and volatile knobs removed):
+  - IMPORTANT, try it early: `lea a; push b` or register choices around a call that fit no source form. cl knows which registers and memory the callee really changes, so give the stand-in the callee's REAL body (from its matched file) instead of an extern or a stub (00701f40).
+  - A file needs `noalias` or `throw()` to get close: put in the real bodies of every callee that receives the pointer, then remove the knob (008f55a0).
+  - Only stack slots wrong around a two-float struct: make it two separate locals. Rows off by symbol order: add 0 to 8 unused constants to find how many symbols are missing, then replace them with named references the code really uses (008f55a0).
+  - An int array load is moved out of the loop: an array of a one-int struct, no volatile. Swapped operands or temp register at a loop head: write that one access as `array[index].field` instead of through the reference. Wrong y term in scalar times vector: `double` parameter with `hkReal(s)` at each use (00bef4e0).
+  - Constant 1 in a register in loop 1 only, `add reg,1` in later loops: change the declaration order of the locals of the OTHER loops, counter first (00b0e9e0).
+  - Score each batch before compiling the next one: .obj names are reused.

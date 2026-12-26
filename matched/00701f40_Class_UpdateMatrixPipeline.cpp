@@ -1,4 +1,4 @@
-// STATUS: 99.9% same size (9708) and frame; left: 2 rows: lea of the result address and the push before it swapped in the call of Color_Apply (scheduler tie)
+// STATUS: MATCH
 // DOES: [Lights] Picks the lighting for one object for this frame: light probe harmonics, the model's own rig lights turned towards the camera, and the strongest nearby lights
 // NAME: LightManager::UpdateObjectLighting (guess from what it does; the file name is a guess too)
 #include <math.h>
@@ -164,8 +164,9 @@ NI void SH_BuildBandCoefficients(float* out, const float* in, const Vec4& dc4) {
     } while (i < 3);
 }
 __forceinline float Dot4(const float* m, const Vec4& v) { return m[0]*v.x + m[1]*v.y + m[2]*v.z + m[3]*v.w; }
+inline const Vec4& Vec4_Origin() { static Vec4 v(0, 0, 0, 1); return v; }
 NI Vec4 Color_Apply(const float* m, const Vec3& n) {                           // 0x6fee80
-    Vec4 out = Vec4::Default(); Vec3 color; Vec4 v(n.x, n.y, n.z, 1);
+    Vec4 out = Vec4_Origin(); Vec3 color; Vec4 v(n.x, n.y, n.z, 1);
     color.x = Dot4(m, v); color.y = Dot4(m + 4, v); color.z = Dot4(m + 8, v);
     Vec4 q; q.x = v.x*v.y; q.y = v.y*v.z; q.z = v.z*v.z; q.w = v.x*v.z;
     color.x += Dot4(m + 12, q); color.y += Dot4(m + 16, q); color.z += Dot4(m + 20, q);

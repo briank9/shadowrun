@@ -1,6 +1,6 @@
-// STATUS: PARTIAL (62.7%) - logic complete, right length and frame, every instruction right; only the stack slots of yawD, last, pitchD and lastHit rotate (9 instructions)
+// STATUS: MATCH
 // NOTE: the operand order depends on whether a field is read from the local (hit.) or through the reference (hr.), so the mix below is deliberate.
-// FILLER: __declspec(noalias) on FindTarget (0x8f5450): its body is not in this file, and a hidden body makes cl reload the hit fields.
+// NOTE: FindTarget (0x8f5450) and Hit::operator= (0x8f1140) stand here with their real bodies: cl must see that they do not keep the address of the hit.
 // FUNCTION: 008f55a0
 // NAME: Havok::hk_008f55a0
 // SIZE: 4964
@@ -160,6 +160,7 @@ struct Table {
     bool check(const unsigned* arg);         // 0x4e9f30
 };
 
+__forceinline float Mx(const float& a, const float& b) { return a > b ? a : b; }
 struct Hit {
     Entity* target;     // 0x00
     RoleObj* role;      // 0x04
@@ -174,6 +175,7 @@ struct Hit {
     float dist;         // 0x58
     char sel;           // 0x5c
     char flag;          // 0x5d
+    Hit& operator=(const Hit& c);   // 0x8f1140
 };
 
 struct Pair { float a, b; const float& Max() const { return MaxLt(a, b); } };
@@ -318,6 +320,17 @@ struct Obj2 {
     void SetAtIndex(float value, int index); // 0x797dd0
 };
 
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x466680
+extern void* g_gameHeap;
+struct HitNode { HitNode* next; HitNode* prev; Hit item; };
+struct HitList {
+  int alloc; HitNode* head; int size;
+  HitNode* Buynode();   // 0x8f2f90
+  void clear() throw();            // 0x8f2c50
+  __forceinline HitList() : head(Buynode()), size(0) {}
+  __forceinline ~HitList() { clear(); Mem_FreeOrRelease(head, g_gameHeap); }
+};
 struct Aimer {
     char pad0[0xc];
     unsigned h;
@@ -336,11 +349,38 @@ struct Aimer {
     char m_106;
 
     float Eval(float x, float a, float b, float c);             // 0x8f07e0
-    __declspec(noalias) bool FindTarget(Vec3* pos, Vec3* dir, float range, Hit* hit); // 0x8f5450
+    void Collect(Vec3* a, Vec3* b, float range, int mode, HitList* out); bool FindTarget(Vec3* pos, Vec3* dir, float range, Hit* hit); // 0x8f5450
     bool CanActivateChild();                                   // 0x8f2270
     void Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPitch, Vec3* outAngles);
 };
 
+
+
+
+__declspec(noinline) Hit& Hit::operator=(const Hit& c) {
+  target = c.target;
+  role = c.role;
+  p1 = c.p1;
+  p2 = c.p2;
+  f20 = c.f20;
+  local = c.local;
+  t = c.t;
+  closest = c.closest;
+  dir = c.dir;
+  dist = c.dist;
+  sel = c.sel;
+  flag = c.flag;
+  f30[0] = c.f30[0]; f30[1] = c.f30[1]; f30[2] = c.f30[2];
+  return *this;
+}
+__declspec(noinline) bool Aimer::FindTarget(Vec3* a, Vec3* b, float range, Hit* sel) {
+  bool found = false;
+  HitList list;
+  Collect(a, b, range, 1, &list);
+  if (list.size == 0) Collect(a, b, range, 2, &list);
+  const Hit* best = 0; if (list.size != 0) { for (HitNode* n = list.head->next; n != list.head; n = n->next) { const Hit* c = &n->item; if (!best || c->dist < best->dist || ((float)fabs((double)c->dist) <= g_eps1 && c->t < best->t)) best = c; } if (best) { *sel = *best; found = true; } }
+  return found;
+}
 
 void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPitch, Vec3* outAngles)
 {
@@ -367,7 +407,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
     float yawD = 0.0f, pitchD = yawD;
     char c6 = o2->CallVirtual50();
     if (o2->f1a8 == 0) {
-        Biped* b = o1->h11c.Get();
+        BipedHandle& owner = o1->h11c; Biped* b = owner.Get();
         int e = 0;
         if (b != 0)
             e = b->tA0.Lookup();
@@ -388,7 +428,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
             if (w != 0) {
                 Data* d = w->h1c.LookupIdValue();
                 float fov = b->f80c;
-                struct { float lo, hi; } cone; cone.lo = d->f3b4;
+                float lo = d->f3b4;
                 float r1 = d->f3b0;
                 float h1 = tanf(d->f3ac * fov) * r1;
                 float f3b8 = d->f3b8;
@@ -399,10 +439,10 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                 if (d->f394 > 0.0f)
                     b5 = true;
                 fov = (float)(f3c8 * h2 / r2);
-                cone.hi = (float)(f3b8 * h1 / r1);
+                float hi = (float)(f3b8 * h1 / r1);
                 Hit hit; float range; Hit& hr = hit; // the same object; reading through the reference keeps the source operand order
                 ReadLock lock;
-                range = fov > cone.hi ? fov : cone.hi;
+                range = fov > hi ? fov : hi;
                 if (FindTarget(&pos, &dir, range, &hit)) {
                     m_hitP1.x = hit.p1.x;
                     m_hitP1.y = hit.p1.y;
@@ -411,7 +451,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                     m_hitP2.y = hit.p2.y;
                     m_hitP2.z = hr.p2.z;
                     if (hit.t >= 0.0f) {
-                        float s1 = Eval(hit.t, cone.lo, r1, (float)(r1 * 2.0));
+                        float s1 = Eval(hit.t, lo, r1, (float)(r1 * 2.0));
                         Entity* tgt = hit.target;
                         float nr1 = (float)(hit.t * h1 / r1);
                         float nr1b = (float)(nr1 * f3b8);
@@ -446,7 +486,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                             float nr2b = (float)(nr2 * f3c8);
                             float R2 = Eval(hr.dist, 0.0f, nr2, nr2b);
                             Vec3 vel = *b->GetVelocity();
-                            Vec3 tp; tp = *((Biped*)tgt)->GetVelocity();
+                            Biped* other = (Biped*)tgt; Vec3 tp; tp = *other->GetVelocity();
                             Vec3 bps; bps.x = vel.x * dt; bps.y = vel.y * dt; bps.z = vel.z * dt;
                             Vec3 rel; float speed = bps.LengthSquared();
                             Vec3 tps; tps.x = tp.x * dt; tps.y = tp.y * dt; tps.z = tp.z * dt;
