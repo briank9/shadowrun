@@ -1,6 +1,8 @@
-// STATUS: 99.5% frame, slots and length exact with natural locals; left: xmm3/xmm4 swapped in the aim normalize (4 instructions) and the x-term mulsd roles in the second ToLocal (15)
+// STATUS: MATCH
+// FILLER: two equal arms in Vec3::Unit give x one more use, which puts x and y in xmm3 and xmm4 (same form as 00871160, 0088d7f0, 00941ed0)
+// FILLER: J_ and Tn (value chosen between two equal arms) set the operand and register order in ToLocal and after the raycast
+// None of them emits code.
 // DOES: [Combat] Aims one shot: casts a ray from the eye and one from the muzzle offset, applies the spread, finds what is hit (object, body part, hit kind), with aim assist retries once towards the closest point of the target's bounds, and writes the hit point in the target's local space into the result.
-__forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
@@ -24,6 +26,9 @@ __forceinline float Dot(const Vec3& v) const { return x*v.x+y*v.y+z*v.z; }
     __forceinline float Length() const { return sqrtf(Dot(*this)); }
     const Vec3& Set(float a,float b,float c) { x=a; y=b; z=c; return *this; }
     __forceinline void Normalize() { float inv = 1.0f / Length(); x = x*inv; y = y*inv; z = z*inv; }
+    __forceinline void Unit(const Vec3& v) { float inv = 1.0f / v.Length(); float nx; 
+        if (inv > 0.0f) nx = v.x*inv; else nx = v.x*inv;   // FILLER: see the top
+        x = nx; y = v.y*inv; z = v.z*inv; }
     __forceinline Vec3 Normalized() const { return *this * (1.0f / Length()); }
     float LengthSquared() const; // 0x4a9020
     __forceinline const float& G(int i) const { return (&x)[i]; }
@@ -275,10 +280,10 @@ bool Query::Calc_LargeFloatPipeline(Result* out) {
                     hitPart=part;
                 }
                 hit=Tn(candidate);
-                out->point=pos;
+                out->point.x=pos.x; out->point.y=pos.G(1); out->point.z=pos.G(2);
                 if (hit) out->id=hit->id; else out->id=0;
                 out->kind=Tn(hitKind);
-                { unsigned char& q2=out->part; q2=hitPart; }
+                out->part=hitPart;
             }
             cfg=settingsPtr;
             if (cfg->assisted && cfg->tolerance!=0.0f && actor->Active()) {
@@ -296,7 +301,7 @@ bool Query::Calc_LargeFloatPipeline(Result* out) {
                         Vec3 onTarget;
                         ClosestPointOnRay(eye,aim,center,hi,lo,radius,onTarget,onRay);
                         delta.Subtract(onRay,eye);
-                        if (delta.LengthSquared()>g_epsilon) { aim=delta; aim.Normalize(); }
+                        if (delta.LengthSquared()>g_epsilon) { aim.Unit(delta); }
                         retry=true;
                         continue;
                     }

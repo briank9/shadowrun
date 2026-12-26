@@ -5051,3 +5051,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - xmm registers rotated by one in a vector mix loop: `vW = load(p) * vWet; p += 4;` before vW is used.
   - Tail loop wants `coef * [p]` with coef first: no named product. `x *= x` instead of a second local moves the symbol numbers. Denormal removal is one expression, `f = (f + k) - k`.
   - Wrong base in a strength-reduced loop: cl takes the array that the inline helper reads second. Early slot swap: declare `i` in each `for`, not once for all (009e64e0).
+- SSE2 matrix functions (0088a1f0 MATCH without filler, 0056e4c0 95.1 to 99.8%, 00896190 MATCH):
+  - Operand order wrong in only some rows of a product: write all products in one plain form first, then move the numbers with used named references (`const Vec3& b3 = b.r[3]`, a named `view` declared before `projection`).
+  - All address temporaries of a later product off by 2 mod 4 at equal size: clamp from an initialised variable (`lo = MAX; lo = d > lo ? lo : d;`) instead of a literal in both arms.
+  - Products of a local struct sort wrongly although the form is right: fill its fields through a setter with `const float&` parameters (by-value setters change the code).
+  - Pointer operand off by one mod 8: add or remove one named pointer elsewhere, for example an index loop instead of `dest++`. A named `float half` moves address temporaries by one without changing code.
+  - `addsd` slips past the next `mov eax,[edi]`: use the other statement order in the inlined Resolve.
+  - Two slots with equal keys: get cl's own counts and simulate the sort before trying source forms.
