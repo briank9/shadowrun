@@ -54,10 +54,10 @@ struct WString { wchar_t* Str() const { return s; }
   }
 };
 inline void SetText(int h, const WString& w) { Wrap_Init4FieldsInvoke(h, w.s); }
-struct WStr {
+struct WStr467320 {
   wchar_t* s;
-  WStr(const wchar_t* p);      // 0x467320
-  ~WStr() throw();             // 0x40114f
+  WStr467320(const wchar_t* p);      // 0x467320
+  ~WStr467320() throw();             // 0x40114f
 };
 
 struct Vec { int al; int* b; int* e; int* c; int At(unsigned i) const { return b[i]; } bool Lt(const volatile unsigned& i) const { unsigned n = size(); return i < n; } bool Has(unsigned i) const { return i < (unsigned)size(); } int size() const { if (b == 0) return 0; return e - b; } };
@@ -81,7 +81,7 @@ void __cdecl Wrap_ForwardTypedHeaderToWalk(int h);           // 0x45f830
 void __cdecl Xui_PlaySoundAccept();                          // 0x4277d0
 bool __stdcall Input_IsSpecialCode(int k);                   // 0x45fe80
 void __cdecl ShowMsg(int scene, int id);                     // 0x73f630
-void __cdecl ShowMsg2(int scene, int id, int z, WStr* s);    // 0x73f7b0
+void __cdecl ShowMsg2(int scene, int id, int z, WStr467320* s);    // 0x73f7b0
 
 struct Ctl { int h; int H() const { return h; } };
 struct CSRLogo {
@@ -158,7 +158,7 @@ void CSettings_Control_PC::vf12()
           ShowMsg(scene, 0x29);
           f1f0 = 6;
         } else if (id != 0 && id != f1ec && slot.row >= 0) {
-          WStr s(Xui_GetText(begin[slot.row].Child(slot.col)));
+          WStr467320 s(Xui_GetText(begin[slot.row].Child(slot.col)));
           ShowMsg2(scene, 0x2a, 0, &s);
           f1f0 = 3;
         } else {

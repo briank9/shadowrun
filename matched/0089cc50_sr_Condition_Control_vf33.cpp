@@ -30,19 +30,19 @@ struct Target {
 };
 
 struct Node;
-struct Cache {
+struct HandleList480fc0 {
   int al;
   Node* head;
   int size;
   int link;
   Node* Buynode();   // 0x46c750
-  Cache() { head = Buynode(); size = 0; link = -1; }
-  ~Cache();          // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; link = -1; }
+  ~HandleList480fc0();          // 0x480fc0
 };
 struct CacheIter {
-  Cache* cache;
+  HandleList480fc0* cache;
   int pos;
-  CacheIter(Cache* c) : cache(c), pos(0) {}
+  CacheIter(HandleList480fc0* c) : cache(c), pos(0) {}
   void Reset();          // 0x480c70
   Target* Next();        // 0x480de0
   void Release();        // 0x480d20
@@ -55,7 +55,7 @@ struct Condition_Control {
   bool result;       // +0x6c
   int Mode();                          // 0x5b28d0
   Target* StateOutputByTag();          // 0x5b2870
-  void LookupEntryAndCall(Cache* c);   // 0x5b2810
+  void LookupEntryAndCall(HandleList480fc0* c);   // 0x5b2810
   void vf33();
 };
 
@@ -68,7 +68,7 @@ void Condition_Control::vf33()
       result = result || e->TestBit(value);
     return;
   }
-  __declspec(align(8)) Cache c;
+  __declspec(align(8)) HandleList480fc0 c;
   LookupEntryAndCall(&c);
   CacheIter it(&c);
   it.Reset();

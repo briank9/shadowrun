@@ -182,12 +182,12 @@ struct AssetID {
     AssetID& operator=(const AssetID& rhs) { id=rhs.id; return *this; }
     __forceinline AssetID& operator=(Obj* p) { if (p) id = p->id; else id = 0; return *this; }
 };
-struct Ref {
+struct Ref49b540 {
     unsigned id;
-    Ref& operator=(const Ref&);
-    Ref& operator=(Obj*);
+    Ref49b540& operator=(const Ref49b540&);
+    Ref49b540& operator=(Obj*);
 };
-struct AssetLink { Ref handle; unsigned char enabled; unsigned value; };
+struct AssetLink { Ref49b540 handle; unsigned char enabled; unsigned value; };
 struct AssetBinding {
     AssetLink current, previous;
     AssetBinding& operator=(const AssetBinding& o) {

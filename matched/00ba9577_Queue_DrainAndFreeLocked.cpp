@@ -2,21 +2,21 @@
 // FLAGS: /O1 /Gy
 #include <windows.h>
 extern void __stdcall Free(void*);
-struct Node {
+struct Nodeba866e {
     char reserved[24];
-    Node* next;
+    Nodeba866e* next;
     int Ready();
-    ~Node();
+    ~Nodeba866e();
     void operator delete(void* p) { Free(p); }
 };
 extern CRITICAL_SECTION queueLock;
-extern Node* head;
+extern Nodeba866e* head;
 
 // FUNCTION: 00ba9577
 void Queue_DrainAndFreeLocked() {
     EnterCriticalSection(&queueLock);
-    Node* previous = 0;
-    Node* item = head;
+    Nodeba866e* previous = 0;
+    Nodeba866e* item = head;
     while (item) {
         if (item->Ready()) {
             if (!previous)

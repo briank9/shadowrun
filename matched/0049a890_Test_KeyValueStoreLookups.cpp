@@ -5,12 +5,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 
-struct String {
+struct String467360 {
     char* data;
-    String(const char*);
-    String& operator=(const char*);
+    String467360(const char*);
+    String467360& operator=(const char*);
     long* Count() const { return reinterpret_cast<long*>(data) - 1; }
-    ~String() {
+    ~String467360() {
         if (data && InterlockedDecrement(Count()) == 0) {
             long* rc = Count();
             Mem_FreeOrRelease(rc, g_heap);
@@ -18,16 +18,16 @@ struct String {
     }
 };
 struct Registry {
-    bool Registry_CheckGameKeyValue(const String&, String&);
-    bool Registry_ReadSRValue(const String&, const String&);
+    bool Registry_CheckGameKeyValue(const String467360&, String467360&);
+    bool Registry_ReadSRValue(const String467360&, const String467360&);
     void Test_KeyValueStoreLookups();
 };
 
 // FUNCTION: 0049a890
 void Registry::Test_KeyValueStoreLookups()
 {
-    String value("");
-    String saved("");
+    String467360 value("");
+    String467360 saved("");
     Registry_CheckGameKeyValue("KeyThatDoesNotExist", value);
     value = "Value";
     saved = value.data;

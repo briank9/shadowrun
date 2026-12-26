@@ -36,7 +36,7 @@ struct ConnBase {
 };
 
 namespace PCNetwork {
-struct GameConnection : ConnBase {
+struct Bitstream65df80 : ConnBase {
   Vec v0;
   Vec v1;
   Vec v2;
@@ -45,12 +45,12 @@ struct GameConnection : ConnBase {
   int f113c;
   char pad1140[0x1158 - 0x1140];
   MemberB b;
-  GameConnection(int x);
-  virtual ~GameConnection();
+  Bitstream65df80(int x);
+  virtual ~Bitstream65df80();
   static void operator delete(void* p) { Allocator* a = g_allocator; a->Free(p, MemTag(9)); }
 };
 }
 
-PCNetwork::GameConnection::~GameConnection() {
+PCNetwork::Bitstream65df80::~Bitstream65df80() {
 }
 // FUNCTION: 00bcb1b0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z

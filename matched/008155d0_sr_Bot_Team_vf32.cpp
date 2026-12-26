@@ -45,11 +45,11 @@ struct Tuning {
     virtual float GetScale(int, int);                        // +0x8c
 };
 extern Tuning* g_tuning;
-struct __declspec(align(16)) Transform {
+struct __declspec(align(16)) ViewDirection5f8db0 {
     Vec3 axes[9];
     Vec3 direction;
     Vec3 pad78[2];
-    Transform();
+    ViewDirection5f8db0();
     void Init(Info*, Vec3*);
 };
 struct HandleEntry { void* obj; unsigned tag; };
@@ -109,7 +109,7 @@ bool Bot_Team::vf32()
     }
     Vec3* target = path->SelectEntry(act, &entry);
     Info* info = act->GetInfo();
-    Transform transform;
+    ViewDirection5f8db0 transform;
     transform.Init(info, target);
     Angles angles;
     angles.FromVector(&transform.direction);

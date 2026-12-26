@@ -38,7 +38,7 @@ struct ConnBase {
 };
 
 namespace PCNetwork {
-struct GameConnection : ConnBase {
+struct MessengerMessageClassDyconetBootMessage643d30 : ConnBase {
   Vec v0;
   Vec v1;
   Vec v2;
@@ -47,12 +47,12 @@ struct GameConnection : ConnBase {
   int f113c;
   char pad1140[0x1158 - 0x1140];
   MemberB b;
-  GameConnection(int x);
-  virtual ~GameConnection();
+  MessengerMessageClassDyconetBootMessage643d30(int x);
+  virtual ~MessengerMessageClassDyconetBootMessage643d30();
   static void operator delete(void* p) { Allocator* a = g_allocator; a->Free(p, MemTag(0x17)); }
 };
 }
 
-PCNetwork::GameConnection::~GameConnection() {
+PCNetwork::MessengerMessageClassDyconetBootMessage643d30::~MessengerMessageClassDyconetBootMessage643d30() {
 }
 // FUNCTION: 00643db0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z

@@ -6,7 +6,7 @@
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);
 extern int g_Heap;
 
-struct Obj {
+struct CExecuteScriptRequest988470 {
     int data[23];
     static void* operator new(unsigned int size) {
         void* p = Mem_AllocWithTlsHeap(size, g_Heap);
@@ -14,15 +14,15 @@ struct Obj {
         return p;
     }
     static void operator delete(void* p);
-    Obj(int, int, int);
+    CExecuteScriptRequest988470(int, int, int);
 };
 
 struct Factory {
-    Obj* Create(int a0, int a1, int a2);
+    CExecuteScriptRequest988470* Create(int a0, int a1, int a2);
 };
 
 // FUNCTION: 00985c40
-Obj* Factory::Create(int a0, int a1, int a2)
+CExecuteScriptRequest988470* Factory::Create(int a0, int a1, int a2)
 {
-    return new Obj(a0, a1, a2);
+    return new CExecuteScriptRequest988470(a0, a1, a2);
 }

@@ -8,8 +8,8 @@ void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();   // 0x466680
 extern int DAT_011e86d8;
 extern int DAT_01279348;
 
-struct Component {
-  virtual ~Component();                                         // 0x46dee0
+struct Component46dee0 {
+  virtual ~Component46dee0();                                         // 0x46dee0
 };
 
 struct Releasable {
@@ -19,10 +19,10 @@ struct Releasable {
 };
 struct SoundBank : Releasable { void UnloadNonInit(); };      // 0x52c760
 
-struct List {
+struct HandleList480fc0 {
   char pad_0[0x10];
   void DrainAndRelease();                                       // 0x481030
-  ~List();                                                      // 0x480fc0
+  ~HandleList480fc0();                                                      // 0x480fc0
 };
 struct Vec {
   void* b; void* e; void* c;
@@ -61,12 +61,12 @@ __forceinline Releasable* ResolveH2(HandleEntry* p, unsigned h) {
 }
 
 namespace Adept {
-struct Mission : Component {
+struct Mission : Component46dee0 {
   char pad_4[0xc];
-  List field_10;
+  HandleList480fc0 field_10;
   int pad_20;
   Vec vec_24;
-  List field_30;
+  HandleList480fc0 field_30;
   Buf<unsigned> handles_40;
   int handle_count_44;
   Buf<int> rec_array_48;

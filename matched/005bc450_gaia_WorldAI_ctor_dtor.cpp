@@ -61,8 +61,8 @@ struct Field {
     int data[12];
     ~Field();                                               // 0x5cd310
 };
-struct Buffer {
-    ~Buffer();                                              // 0x5d87a0
+struct AIMap5d87a0 {
+    ~AIMap5d87a0();                                              // 0x5d87a0
     static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
 struct Link {
@@ -94,7 +94,7 @@ struct WorldAI : AI {
     int pad20c;
     Field fields[8];                                        // +0x210
     Field extra;                                            // +0x390
-    Buffer* buffer;                                         // +0x3c0
+    AIMap5d87a0* buffer;                                         // +0x3c0
     virtual ~WorldAI();
 };
 extern WorldAI* g_worldAI;

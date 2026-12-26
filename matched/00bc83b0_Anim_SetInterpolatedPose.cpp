@@ -5,7 +5,7 @@ struct Quat {
   void Slerp(const Quat& a, const Quat& b, float t);
 };
 struct Curve {
-  float Eval(float t);
+  float Eval_004b4d10(float t);
 };
 struct Pose {
   char done;
@@ -29,6 +29,6 @@ void Pose::Update() {
     return;
   }
   volatile float r = t / d;
-  r = curve.Eval(r);
+  r = curve.Eval_004b4d10(r);
   cur.Slerp(from, to, r);
 }

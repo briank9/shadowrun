@@ -27,7 +27,7 @@ struct Vec3 {
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
-struct Event {
+struct Event8eb190 {
     P2 a;
     P2 b;
     Vec3 u;
@@ -45,7 +45,7 @@ struct Event {
     float f44;
     int i48;
     float f4c;
-    Event();                    // 0x8eb190
+    Event8eb190();                    // 0x8eb190
 };
 const Vec3* Singleton_GetGlobalTable();   // 0x4a0620
 float Rand01();                           // 0x4662a0
@@ -67,9 +67,9 @@ struct Scene {
     V16(a) V16(b) V16(c) V16(d) V16(e) V4(f0) V4(f1) V4(f2) virtual void g0();
     virtual void SetColor(Vec4* c);                     // +0x174
     V16(h) virtual void i1();
-    virtual void SendEvent(Actor* a, Event* ev);        // +0x1bc
+    virtual void SendEvent(Actor* a, Event8eb190* ev);        // +0x1bc
     V16(j) V16(k) V16(l) V4(n0) V4(n1) virtual void n2(); virtual void n3();
-    virtual void SendEventF(Actor* a, Event* ev, float f);   // +0x2a8
+    virtual void SendEventF(Actor* a, Event8eb190* ev, float f);   // +0x2a8
     char pad_8[0x284 - 8];
     PVal v284;
     PVal v29c;
@@ -151,13 +151,13 @@ void Scene::UpdateFrame(Ctx* ctx, float dt)
             if (cap > cur && a->f6c4 + db90 < g_clock->now) {
                 float s1 = a->f6c8 * dt;
                 float s2 = a->f6c0 * dt;
-                Event ev;
+                Event8eb190 ev;
                 ev.f28 = s2;
                 SendEventF(a, &ev, s1);
             }
         } else if (!a->b9ca || (!b905 && !bbb8)) {
             float amt = -a->f6c0 * dt;
-            Event ev;
+            Event8eb190 ev;
             ev.f28 = amt;
             ev.i2c = 0x14;
             ev.u = *Singleton_GetGlobalTable();

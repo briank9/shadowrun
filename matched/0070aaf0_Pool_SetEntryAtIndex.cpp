@@ -10,13 +10,13 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct Vec4 { float x, y, z, w; };
 
-struct __declspec(align(16)) Entry {   // 0x40 bytes
+struct __declspec(align(16)) Entry705800 {   // 0x40 bytes
     char pad_0[0x20];
     Vec4 v;                     // +0x20
     char pad_30[0x10];
-    Entry();                    // 0x705800
-    ~Entry();                   // 0x705830
-    Entry& operator=(const Entry& o);   // 0x709ef0
+    Entry705800();                    // 0x705800
+    ~Entry705800();                   // 0x705830
+    Entry705800& operator=(const Entry705800& o);   // 0x709ef0
 };
 
 template<class T> struct Array {
@@ -43,7 +43,7 @@ template<class T> struct Array {
 
 struct Pool {
     char pad_0[0xc];
-    Array<Entry> entries;       // +0xc
+    Array<Entry705800> entries;       // +0xc
 };
 
 struct HandleEntry { Pool* obj; unsigned tag; };

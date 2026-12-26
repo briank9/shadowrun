@@ -5,7 +5,7 @@ struct Obj {
   int value;
   char pad_2e8[0x464 - 0x2e8];
   unsigned flags;
-  void Update(int value);
+  void Update_00633ff0(int value);
   void SetBit0x200(bool clear);
 };
 
@@ -18,5 +18,5 @@ void Obj::SetBit0x200(bool clear) {
     if (flags & 0x200) return;
     flags |= 0x200;
   }
-  Update(value);
+  Update_00633ff0(value);
 }

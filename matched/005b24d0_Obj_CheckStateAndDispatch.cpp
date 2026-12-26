@@ -19,7 +19,7 @@ __forceinline Object* Resolve(const unsigned* handle) {
 }
 
 struct Handle { unsigned value; Object* Get(); };
-struct Owner { char pad[0x70]; Handle handle; void Dispatch(); };
+struct Owner { char pad[0x70]; Handle handle; void Dispatch_005b4b60(); };
 struct State {
     char data[0x54 - 0x1c];
     int Check(Object*);
@@ -36,7 +36,7 @@ struct Self {
 void Self::Obj_CheckStateAndDispatch()
 {
     if (state.Check(Resolve(&owner->handle.value)) == 12)
-        owner->Dispatch();
+        owner->Dispatch_005b4b60();
     else
         state.Update(owner->handle.Get());
 }

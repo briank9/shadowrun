@@ -16,17 +16,17 @@ struct UserBase {
 struct UserIdentifier : UserBase {
     virtual void v0();
 };
-struct Record {
+struct Record65fe70 {
     char data[0x458];
-    Record();
-    ~Record();
+    Record65fe70();
+    ~Record65fe70();
 };
 struct Kind { int value; Kind(int k) : value(k) {} };
 struct Profile {
     UserIdentifier user;
     Kind kind;
     int reserved;
-    Record records[3];
+    Record65fe70 records[3];
     bool active;
     Profile();
 };

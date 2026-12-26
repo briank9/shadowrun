@@ -1,9 +1,9 @@
 // STATUS: MATCH
 // DOES: [Player] Creates the note of a player about another character: whether and when it was seen.
 // NAME: SeenCharacter_Construct
-struct Transform {
+struct ViewDirection5f8db0 {
     char data[0x90];
-    Transform();
+    ViewDirection5f8db0();
 };
 
 struct Class {
@@ -11,7 +11,7 @@ struct Class {
     unsigned int id;
     double time;
     char pad[0x10];
-    Transform transform;
+    ViewDirection5f8db0 transform;
     double lastTime;
 
     Class(const Class* source);

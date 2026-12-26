@@ -26,9 +26,9 @@ extern Key g_key;                                              // 0x1942da0
 extern void* g_heap;                                           // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();        // 0x466680
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-struct Entry { int words[26]; ~Entry(); };                     // 0x710550
+struct Entry710550 { int words[26]; ~Entry710550(); };                     // 0x710550
 struct Entries {
-    Entry* data;
+    Entry710550* data;
     int capacity;
     __declspec(noalias) Entries(const Entries&);               // 0x715410
     ~Entries() { delete[] data; }                              // 0x7111b0

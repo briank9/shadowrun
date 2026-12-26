@@ -31,9 +31,9 @@ __forceinline HObj* Resolve(HandleEntry* p, unsigned h) {
 
 extern int g_12790c4;
 
-struct List {
+struct HandleList480fc0 {
   int d[4];
-  ~List();
+  ~HandleList480fc0();
   void DrainAndRelease();
   void DrainHandleQueue();
 };
@@ -56,7 +56,7 @@ struct Lock {
 };
 
 struct LockedList {
-  List list;
+  HandleList480fc0 list;
   CountedCS cs;
 };
 
@@ -68,17 +68,17 @@ struct Entity {
 }
 
 struct __declspec(novtable) Engine : Adept::Entity {
-  List m88;            // 0x88
+  HandleList480fc0 m88;            // 0x88
   unsigned h98;        // 0x98
   unsigned h9c;        // 0x9c
   int pad_a0[2];
-  List ma8;            // 0xa8
+  HandleList480fc0 ma8;            // 0xa8
   int pad_b8;
   CS mbc;              // 0xbc
   int pad_d4[2];
   LockedList mdc;      // 0xdc
-  List m108;           // 0x108
-  List m118;           // 0x118
+  HandleList480fc0 m108;           // 0x108
+  HandleList480fc0 m118;           // 0x118
   virtual ~Engine();
 };
 

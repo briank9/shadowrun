@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // Array_PushBackIndex16: hkArray with 16-bit size/capacity: pushBack of a 4-byte element (grow when full).
-struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
+struct hkArrayUtil { static void _reserveMore_00bd95e0(void* array, int elemSize); };
 struct hkSmallArray {
   int* m_data;                                         // +0x00
   unsigned short m_size;                               // +0x04
@@ -10,6 +10,6 @@ struct hkSmallArray {
 
 // FUNCTION: 00ac32b0
 void hkSmallArray::pushBack(const int& e) {
-  if (m_size == (m_capacityAndFlags & 0x3fff)) hkArrayUtil::_reserveMore(this, sizeof(int));
+  if (m_size == (m_capacityAndFlags & 0x3fff)) hkArrayUtil::_reserveMore_00bd95e0(this, sizeof(int));
   m_data[m_size++] = e;
 }

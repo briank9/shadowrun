@@ -3,14 +3,14 @@
 // NAME: sr::Action_HUD::MovePanel
 struct Obj;
 struct Cache;
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct CacheIter {
@@ -98,14 +98,14 @@ struct Actors {
   Quat rotation;
   char pad_180[0x1b4 - 0x180];
   int value;
-  void Collect(List* l);   // 0x5b23d0
+  void Collect(HandleList480fc0* l);   // 0x5b23d0
   void BroadcastStateToEntries();
 };
 
 // FUNCTION: 00827b60
 void Actors::BroadcastStateToEntries()
 {
-  List l;
+  HandleList480fc0 l;
   Collect(&l);
   CacheIter it((Cache*)&l);
   it.Reset();

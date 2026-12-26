@@ -9,10 +9,10 @@ struct P44 { char pad[0x44]; };
 struct P48 { char pad[0x48]; };
 struct X4 : P44, Id4 { };
 struct X8 : P48, Id8 { };
-struct D {
+struct DyconetClientTransaction6405e0 {
     char p0[0xd0]; int type; char p1[0x4]; bool flag; char p2[0x3f]; Id4 id; char p3[0x2c]; float f; char p4[0x4];
-    D();
+    DyconetClientTransaction6405e0();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x46)); } static void operator delete(void*, Tag);
 };
 // FUNCTION: 0065a5d0
-D* Create(X4* x, float f) { D* d = new D; d->type = 3; Id4* ip = x; d->id = *ip; d->flag = false; d->f = f; return d; }
+DyconetClientTransaction6405e0* Create(X4* x, float f) { DyconetClientTransaction6405e0* d = new DyconetClientTransaction6405e0; d->type = 3; Id4* ip = x; d->id = *ip; d->flag = false; d->f = f; return d; }

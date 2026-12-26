@@ -155,7 +155,7 @@ struct Obj {
   virtual int V(int a);
   char pad_4[0x1d4];
   P* p;
-  void Set(int v);
+  void Set_005c2ab0(int v);
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -188,6 +188,6 @@ void Bot_Melee::vf36()
   Bot_MeleeBase::vf36();
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   o->p->Ext();
-  o->Set(o->V(1));
+  o->Set_005c2ab0(o->V(1));
 }
 }

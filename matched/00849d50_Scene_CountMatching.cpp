@@ -13,7 +13,7 @@ struct __declspec(align(8)) Iterator {
     void *node;
     void Begin();
     Object *Get();
-    void Advance();
+    void Advance_00480d20();
 };
 struct Scene {
     char pad[0x8c];
@@ -28,7 +28,7 @@ int Scene::Count(bool filter) {
     Iterator it = {&cache, 0};
     it.Begin();
     while (Object *object = it.Get()) {
-        it.Advance();
+        it.Advance_00480d20();
         if (!object->methods->Excluded(object)) ++result;
     }
     return result;

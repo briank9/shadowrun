@@ -40,7 +40,7 @@ struct hkMatrix3 {
   __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
   __forceinline void setZero() { hkVector4 zero; zero.setZero4(); getColumn(0) = zero; getColumn(1) = zero; getColumn(2) = zero; }
   __forceinline void setDiagonal(hkReal m00, hkReal m11, hkReal m22) { setZero(); (*this)(0,0) = m00; (*this)(1,1) = m11; (*this)(2,2) = m22; }
-  void setMul(const hkMatrix3& a, const hkMatrix3& b); // 00b41e60
+  void setMul_00b41e60(const hkMatrix3& a, const hkMatrix3& b); // 00b41e60
   void transpose(); // 00b41300
   inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
   inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
@@ -133,7 +133,7 @@ void __cdecl solveSingleContact(hkResponseModifierListener* listener, const hkCo
         tmp.getColumn(0).setMul4(d0, coreFromWorld.getColumn(0));
         tmp.getColumn(1).setMul4(d1, coreFromWorld.getColumn(1));
         tmp.getColumn(2).setMul4(d2, coreFromWorld.getColumn(2));
-        in.m_invInertia.setMul(tmp, coreFromWorld);
+        in.m_invInertia.setMul_00b41e60(tmp, coreFromWorld);
         in.m_invInertia.transpose();
       }
       acc = accB;

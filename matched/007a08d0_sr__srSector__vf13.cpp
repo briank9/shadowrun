@@ -3,7 +3,7 @@
 // NAME: sr::srSector::Unload
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
-struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
+struct Obj { char pad_0[0xc]; long rc; void Destroy_0046d8c0(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -33,7 +33,7 @@ void srSector::vf13()
 {
   s1ec.Clear();
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+  if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
   h = 0;
   _ReadWriteBarrier();
   b1e4 = false;

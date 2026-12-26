@@ -79,16 +79,16 @@ struct Vec4 {
     float x, y, z, w;
     Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-struct __declspec(align(16)) Entry {
+struct __declspec(align(16)) Entry705800 {
     int first[2], second[2];
     Array<WS> names;
     char pad18[8];
     Vec4 color;
     Array<Vec4> values;
     Array<int> handles;
-    Entry() throw();
-    ~Entry();
-    Entry& operator=(const Entry&);
+    Entry705800() throw();
+    ~Entry705800();
+    Entry705800& operator=(const Entry705800&);
 };
 struct KeyValue {
     int a, b;
@@ -116,7 +116,7 @@ struct LightingBase {
     void vf01(Stream*, const Version&, Ctx*);
 };
 struct LightingEnv : LightingBase {
-    Array<Entry> entries;
+    Array<Entry705800> entries;
     Buffer tables;
     Array<KeyValue> lookup;
     Array<Vec4> shared;

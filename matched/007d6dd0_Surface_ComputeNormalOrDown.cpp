@@ -258,7 +258,7 @@ struct Obj {
   virtual void v43();
   virtual Vec3 Velocity();                // +0x110
   Vec3 Forward();                         // 0x7af330
-  bool IsIdle();                          // 0x959570
+  bool IsIdle_00959570();                          // 0x959570
   bool TimerRunning();                    // 0x7a9550
   Vec3* ComputeDirection(Vec3* out);
   char pad_4[0x8ec - 4];
@@ -336,7 +336,7 @@ Vec3* Obj::ComputeDirection(Vec3* out) {
   }
   if (vel.LengthSq() < 0.01f) {
     if (!StatDir(out, f)) goto check;
-  } else if (IsIdle() && !TimerRunning()) {
+  } else if (IsIdle_00959570() && !TimerRunning()) {
     if (!StatDir(out, f)) goto check;
   } else {
     static Vec3 s_e(g_zero, g_zero, g_zero);

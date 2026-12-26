@@ -13,7 +13,7 @@ struct __declspec(align(8)) Iterator {
     void *node;
     void Begin();
     Object *Get();
-    void Advance();
+    void Advance_00480d20();
 };
 struct Encounter {
     char pad[0x8c];
@@ -27,7 +27,7 @@ float Encounter::vf5E() {
     Iterator it = {&cache, 0};
     it.Begin();
     while (Object *object = it.Get()) {
-        it.Advance();
+        it.Advance_00480d20();
         result += object->methods->Query(object, 1, 0);
     }
     return result;

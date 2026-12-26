@@ -47,7 +47,7 @@ struct Owner {
     float value;
     char pad988[0xf98-0x988];
     int state;
-    bool IsEnabled(int);
+    bool IsEnabled_007d8ca0(int);
     bool IsActive();
     bool IsEntryActive();
 };
@@ -95,7 +95,7 @@ struct Glider {
 // FUNCTION: 00874de0
 void Glider::vf17() {
     Owner* owner = (Owner*)ResolveMid(&g_HandleTable[hOwner & 0xffff], hOwner);
-    bool enabled = owner->IsEnabled(11);
+    bool enabled = owner->IsEnabled_007d8ca0(11);
     Entity* entity = (Entity*)ResolveMid(&g_HandleTable[hEntity & 0xffff], hEntity);
     if (enabled) {
         if (!entity) {

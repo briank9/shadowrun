@@ -43,12 +43,12 @@ template<class T> struct Array {
     }
 };
 
-struct Pair {
+struct Pair409360 {
     int a, b;
-    Pair() : a(0), b(0) {}
+    Pair409360() : a(0), b(0) {}
 
 };
-void ReadPairs(Stream*, Array<Pair>*);
+void ReadPairs(Stream*, Array<Pair409360>*);
 
 namespace sr {
 struct PhenomenaModel {
@@ -58,9 +58,9 @@ struct PhenomenaModel {
 };
 struct TransferPhenomenaModel : PhenomenaModel {
     bool f_c0, f_c1;
-    Array<Pair> pairs;
+    Array<Pair409360> pairs;
     int f_cc;
-    Pair f_d0;
+    Pair409360 f_d0;
     int f_d8, f_dc, f_e0;
     bool f_e4;
     virtual void vf01(Stream*, const Id&, Ctx*);
@@ -74,7 +74,7 @@ void TransferPhenomenaModel::vf01(Stream* s, const Id& id, Ctx* c) {
         if ((id.v & 0xfff00000) >= 0xd00000)
             ReadPairs(s, &pairs);
         else {
-            Pair old;
+            Pair409360 old;
             s->Read(&old, 8);
             pairs.Resize(1);
             pairs.data[0] = old;

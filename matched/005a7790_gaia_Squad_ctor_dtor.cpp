@@ -35,12 +35,12 @@ struct Array {
     int count;
     ~Array() { if (data) Mem_FreeOrRelease(data, g_heap); }
 };
-struct List {
+struct HandleList480fc0 {
     int al;
     void* head;
     int size;
     int index;
-    ~List();                                              // 0x480fc0
+    ~HandleList480fc0();                                              // 0x480fc0
 };
 struct Str {
     char* s;
@@ -68,7 +68,7 @@ struct AI {
     char pad_4[0x178 - 4];
 };
 struct Squad : AI {
-    List l178;
+    HandleList480fc0 l178;
     char pad_188[0x19c - 0x188];
     Str s19c, s1a0;
     char pad_1a4[0x1bc - 0x1a4];
@@ -83,11 +83,11 @@ struct Squad : AI {
     bool f280;
     StrPair o284;
     bool f2b0, f2b1;
-    List l2b4, l2c4;
+    HandleList480fc0 l2b4, l2c4;
     std::vector<StrPair> v2d4, v2e4;
-    List l2f4, l304;
+    HandleList480fc0 l2f4, l304;
     std::vector<StrPair> v314, v324, v334;
-    List l344;
+    HandleList480fc0 l344;
     int tail[4];
     virtual ~Squad();
 };

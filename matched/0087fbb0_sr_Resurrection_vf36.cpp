@@ -3,14 +3,14 @@
 // NAME: sr::Magic::SyncObjects
 struct Obj;
 struct Cache;
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
   void Remove(Obj* o); // 0x480b20
 };
 
@@ -31,14 +31,14 @@ struct Resurrection {
   virtual void x30(); virtual void x31(); virtual void x32();
   virtual void OnRemoved(Obj* o);     // 0xcc
   virtual void OnAdded(Obj* o);       // 0xd0
-  virtual void Collect(List* l);      // 0xd4
+  virtual void Collect(HandleList480fc0* l);      // 0xd4
   void vf36(Cache* prev);
 };
 
 // FUNCTION: 0087fbb0
 void Resurrection::vf36(Cache* prev)
 {
-  List l;
+  HandleList480fc0 l;
   Collect(&l);
   __declspec(align(8)) CacheIter it(prev);
   it.Reset();

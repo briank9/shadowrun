@@ -56,11 +56,11 @@ struct Header {
     char data[0x5c];
     void Parse(Lines*, int*);                           // 0x58b2b0
 };
-struct Entry {
+struct Entry596e90 {
     char data[0x40];
-    Entry();                                            // 0x596e90
-    ~Entry();                                           // 0x5dfe10
-    Entry& operator=(const Entry&);                      // 0x5e1b50
+    Entry596e90();                                            // 0x596e90
+    ~Entry596e90();                                           // 0x5dfe10
+    Entry596e90& operator=(const Entry596e90&);                      // 0x5e1b50
     void Parse(Lines*, int*);                           // 0x5e05f0
 };
 struct Slot {
@@ -96,7 +96,7 @@ struct Loader {
     int slotCount;
     Array<Group> groups;
     int groupCount;
-    Array<Entry> entries[2];
+    Array<Entry596e90> entries[2];
     Header headers[2];
     Array<Tile> tiles;
     bool Parse(Lines* input);

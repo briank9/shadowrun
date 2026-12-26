@@ -8,7 +8,7 @@ int __stdcall Ordinal_5021(int a, int b, FArg f);
 struct Game { char pad[0xa8]; int mode; };
 extern Game* g_game;
 
-struct HandleRef { int Resolve(); };
+struct HandleRef { int Resolve_0071ea70(); };
 struct TableRef { int Get(); };
 
 namespace sr {
@@ -46,7 +46,7 @@ void Minion::vf17(float dt)
     if (active) {
         timer = (float)((double)timer - dt);
         if (timer <= 0.0f) {
-            int h = handle.Resolve();
+            int h = handle.Resolve_0071ea70();
             int t = table.Get();
             active = false;
             vf23(1);

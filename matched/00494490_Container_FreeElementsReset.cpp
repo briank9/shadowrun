@@ -2,10 +2,10 @@
 // DOES: [Data] Destroys all entries of a settings page and forgets the present entry.
 extern void* g_heap;
 void __stdcall Free(void*, void*);
-struct Entry { ~Entry(); void operator delete(void* p) { Free(p, g_heap); } };
+struct ConfigEntry494800 { ~ConfigEntry494800(); void operator delete(void* p) { Free(p, g_heap); } };
 struct Vec {
     int count, reserved;
-    Entry** p;
+    ConfigEntry494800** p;
     int capacity;
     void SetCount(int);
 };

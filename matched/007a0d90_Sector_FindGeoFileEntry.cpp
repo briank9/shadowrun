@@ -7,19 +7,19 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_strHeap;
 
-struct String {
+struct String467360 {
     char* s;
-    String(const char*);
-    String(const String& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
-    String GetNthToken(int index, const char* delimiter) const;
+    String467360(const char*);
+    String467360(const String467360& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+    String467360 GetNthToken(int index, const char* delimiter) const;
     bool operator!=(const char* str) const { if (!s) return true; return strcmp(s, str) != 0; }
     bool IsBlank() const;
     void Append(char);
     void Append(const char*);
     static void Free(void* p) { Mem_FreeOrRelease(p, g_strHeap); }
     long* Rc() const { return (long*)(s - 4); }
-    ~String() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Free(Rc()); }
-    String& operator=(const String& o) {
+    ~String467360() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Free(Rc()); }
+    String467360& operator=(const String467360& o) {
         if (s != 0 && InterlockedDecrement(Rc()) == 0) Free(Rc());
         s = o.s;
         if (s) InterlockedIncrement(Rc());
@@ -44,19 +44,19 @@ struct Resource {
 struct Sector {
     char pad[0x210];
     Id id;
-    String FindGeoFileEntry();
+    String467360 FindGeoFileEntry();
 };
 
 // FUNCTION: 007a0d90
-String Sector::FindGeoFileEntry() {
-    String result("???");
+String467360 Sector::FindGeoFileEntry() {
+    String467360 result("???");
     if (id != g_nullId) {
         IO::Resource resource(id, 0, 1);
-        String path(resource.path);
+        String467360 path(resource.path);
         result = path.GetNthToken(3, "\\");
         int i = 4;
         for (;;) {
-            String part = path.GetNthToken(i++, "\\");
+            String467360 part = path.GetNthToken(i++, "\\");
             if (part.IsBlank()) break;
             if (part != "sector.geo") {
                 result.Append('\\');

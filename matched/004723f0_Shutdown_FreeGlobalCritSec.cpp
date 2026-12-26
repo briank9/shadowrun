@@ -12,11 +12,11 @@ struct CriticalSection {
     ~CriticalSection() { DeleteCriticalSection(this); }
 };
 struct Log { ~Log(); };
-struct Cache { ~Cache(); };
+struct EventLog480100 { ~EventLog480100(); };
 extern bool g_active;
 extern CriticalSection* g_lock;
 extern Log* g_log;
-extern Cache* g_cache;
+extern EventLog480100* g_cache;
 
 // FUNCTION: 004723f0
 void Shutdown_FreeGlobalCritSec() {

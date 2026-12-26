@@ -16,14 +16,14 @@ __forceinline void* ResolveH(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct Hnd {
@@ -39,7 +39,7 @@ struct Owner {
 struct Lazy {
   int GetLazyHandle(void* o);          // 0x587d40
   int GetOutput(void* o);              // 0x588470
-  void Dispatch(List* l, void* p);     // 0x587d60
+  void Dispatch(HandleList480fc0* l, void* p);     // 0x587d60
 };
 
 struct Container { int d; };
@@ -59,9 +59,9 @@ struct Condition_IsNear : ConditionBase {
   Container ca8;                           // +0xa8
   int Mode();                              // 0x5b28d0
   int StateOutputByTag();                  // 0x5b2870
-  int LookupEntryAndCall(List* l);         // 0x5b2810
+  int LookupEntryAndCall(HandleList480fc0* l);         // 0x5b2810
   void ResetAndNotify(Container* c, int v);   // 0x5ae860
-  void Rebuild(Container* c, List* l);        // 0x5ae770
+  void Rebuild(Container* c, HandleList480fc0* l);        // 0x5ae770
   void vf31();
 };
 
@@ -74,14 +74,14 @@ void Condition_IsNear::vf31()
   if (lazy.GetLazyHandle(o) == 1) {
     ResetAndNotify(&ca8, lazy.GetOutput(o));
   } else {
-    List l;
+    HandleList480fc0 l;
     lazy.Dispatch(&l, owner->h.Self());
     Rebuild(&ca8, &l);
   }
   if (Mode() == 1) {
     ResetAndNotify(&c98, StateOutputByTag());
   } else {
-    List l;
+    HandleList480fc0 l;
     LookupEntryAndCall(&l);
     Rebuild(&c98, &l);
   }

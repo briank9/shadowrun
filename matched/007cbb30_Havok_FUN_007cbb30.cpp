@@ -6,7 +6,7 @@ struct Ctx {
 };
 
 struct Obj {
-  void Method(int v);
+  void Method_007cb0a0(int v);
 };
 
 typedef void (__thiscall *VSlot3)(void* self, int a);
@@ -20,6 +20,6 @@ bool Havok_FUN_007cbb30(Obj* obj) {
   VSlot3 f = (VSlot3)vt[0x130 / 4];
   f(g_mgr_127967c, 3);
   g_ctx_1941a58->Call(obj, 0);
-  obj->Method(0xf);
+  obj->Method_007cb0a0(0xf);
   return true;
 }

@@ -38,7 +38,7 @@ struct Elements {
     const hkMassElement& operator[](int i) const { return data[i]; }
 };
 enum hkResult { HK_SUCCESS, HK_FAILURE };
-void shiftInertia(const hkVector4& shift, float mass, hkMatrix3& inertia);
+void shiftInertia_00b5eec0(const hkVector4& shift, float mass, hkMatrix3& inertia);
 
 // FUNCTION: 00b60140
 hkResult Math_WeightedCentroidMatrix(const Elements& elements, hkMassProperties& result)
@@ -70,7 +70,7 @@ hkResult Math_WeightedCentroidMatrix(const Elements& elements, hkMassProperties&
         hkVector4 shift;
         shift.setTransformedPos(elements[i].transform, elements[i].properties.center);
         shift.sub4(center);
-        shiftInertia(shift, elements[i].properties.mass, inertia);
+        shiftInertia_00b5eec0(shift, elements[i].properties.mass, inertia);
         result.inertia.add(inertia);
     }
     return HK_SUCCESS;

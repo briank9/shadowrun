@@ -9,8 +9,8 @@ struct List {
     int alloc;          // +0x0
     void* head;         // +0x4
     unsigned size;      // +0x8
-    void clear() throw();
-    ~List()  { clear(); HeapFree(head); head = 0; }
+    void clear_00498670() throw();
+    ~List()  { clear_00498670(); HeapFree(head); head = 0; }
 };
 union Word { unsigned v; struct { unsigned refs : 14; unsigned state : 2; unsigned base : 16; } b; };
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* p, unsigned long size, unsigned long type);

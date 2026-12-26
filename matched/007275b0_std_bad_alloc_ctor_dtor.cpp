@@ -81,7 +81,7 @@ struct Iterator {
     Iterator(List* l) : list(l), pos(0) { Reset(); }
     void Reset();
     Entry* Get();
-    void Advance();
+    void Advance_00480d20();
 };
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
@@ -138,7 +138,7 @@ void Controller::Add(Actor* actor, const Data* data, int maxCount)
         if (buckets.first[i]->count >= capacity) {
             Iterator it(&buckets.first[i]->list);
             for (Entry* e = it.Get(); e; e = it.Get()) {
-                it.Advance();
+                it.Advance_00480d20();
                 bool skip = false;
                 if ((unsigned char)(e->flags >> 3) & 1) skip = true;
                 if (e->flag340) skip = true;

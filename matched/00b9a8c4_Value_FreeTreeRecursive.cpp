@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
-struct Object { void release(); };
+struct Object { void release_00b97136(); };
 struct Array {
     int count;
     int stride;
@@ -33,7 +33,7 @@ void __stdcall Value_FreeTreeRecursive(Value* value)
         freeData(value->data);
     } else if (value->flags & 2) {
         if (value->flags & 16)
-            value->object->release();
+            value->object->release_00b97136();
         else
             freeData(value->data);
     } else if (value->flags & 8) {

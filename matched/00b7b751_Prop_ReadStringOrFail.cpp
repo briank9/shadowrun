@@ -29,7 +29,7 @@ struct XUIData {
     int f0;
 };
 
-static __declspec(noinline) void __stdcall Alloc_TypedRecord22_ZeroField(XUIMessage* pMsg, XUIData* pData)
+static __declspec(noinline) void __stdcall Alloc_TypedRecord22_ZeroField_00b74ab1(XUIMessage* pMsg, XUIData* pData)
 {
     pMsg->Init(0x22);
     _XuiMessageExtra(pMsg, pData, sizeof(*pData));
@@ -44,7 +44,7 @@ int __stdcall Lookup_DataByHandleOrZero(int h)
 {
     XUIMessage msg;
     XUIData d;
-    Alloc_TypedRecord22_ZeroField(&msg, &d);
+    Alloc_TypedRecord22_ZeroField_00b74ab1(&msg, &d);
     if (Tree_VisitAncestorsCallback(Handle_ToObject(h), &msg) < 0)
         return 0;
     return d.f0;

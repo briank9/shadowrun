@@ -36,6 +36,6 @@ template<class T> struct Vec {
     void SetCount(int n);
 };
 template<class T> void Vec<T>::SetCount(int n) { Reserve(n, count); count = n; }
-struct KeyPair { int a[4]; KeyPair(); ~KeyPair(); KeyPair& operator=(const KeyPair&); };
-template struct Vec<KeyPair>;
+struct KeyPair4b9920 { int a[4]; KeyPair4b9920(); ~KeyPair4b9920(); KeyPair4b9920& operator=(const KeyPair4b9920&); };
+template struct Vec<KeyPair4b9920>;
 // FUNCTION: 004bab60 ?SetCount@?$Vec@UKeyPair@@@@QAEXH@Z

@@ -39,7 +39,7 @@ struct hkReferencedObject {
     unsigned short size;
     short references;
     __forceinline void addReference() { if (size) ++references; }
-    void removeReference();
+    void removeReference_00ac8c60();
 };
 struct hkAabb {
     unsigned data[8];
@@ -150,7 +150,7 @@ void hkPendingOperations::queueOperation(const hkWorldOperation& src)
         --world->m_pendingOperationsCount;
         break;
     case 30:
-        op.object->removeReference();
+        op.object->removeReference_00ac8c60();
         --pending.size;
         --world->m_pendingOperationsCount;
         break;

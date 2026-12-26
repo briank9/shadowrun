@@ -40,10 +40,10 @@ template<class T> struct Array {
         capacity = n;
     }
 };
-struct Pair {
+struct Pair409360 {
   int a, b;
-  Pair() throw();              // 0x409360
-  Pair(int x, int y) : a(x), b(y) {}
+  Pair409360() throw();              // 0x409360
+  Pair409360(int x, int y) : a(x), b(y) {}
 };
 struct Blob8 { int d[2]; };
 struct Thing110 { int d[2]; };
@@ -59,7 +59,7 @@ struct BaseModel {
 struct ObjectModel : BaseModel {
   char c88, c89, c8a, c8b, c8c, c8d, c8e, c8f, c90, c91, c92, c93;
   int i94, i98, i9c, ia0, ia4, ia8, iac, ib0, ib4, ib8, ibc, ic0, ic4, ic8, icc, id0;
-  Array<Pair> arr;     // 0xd4
+  Array<Pair409360> arr;     // 0xd4
   int dc;
   Blob8 qe0, qe8, qf0, qf8, q100, q108;
   Thing110 t110;
@@ -97,7 +97,7 @@ void sr::ObjectModel::vf01(Stream* s, const Id& id, Ctx* c)
     s->Read(&n, 4);
     arr.Resize(n);
     for (int i = 0; i < n; ++i) {
-      Pair e(0, 0);
+      Pair409360 e(0, 0);
       s->Read(&e, 8);
       arr.data[i] = e;
     }

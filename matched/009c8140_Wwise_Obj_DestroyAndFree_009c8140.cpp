@@ -8,11 +8,11 @@ int __cdecl Free(long poolId, void* p);
 
 struct Obj {
     virtual ~Obj();
-    void Term();
+    void Term_009ceb60();
 };
 
 void __cdecl Wwise_Obj_DestroyAndFree_009c8140(Obj* p) {
-    p->Term();
+    p->Term_009ceb60();
     delete p;
     Free(g_poolId, p);
 }

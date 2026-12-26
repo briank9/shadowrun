@@ -7,7 +7,7 @@ struct Obj {
     virtual void Vf0();
     virtual void Vf4();
     virtual void Release();
-    void Set(int x);
+    void Set_009c0f60(int x);
 };
 
 struct Sub264 {
@@ -38,7 +38,7 @@ int Owner::RemoveChild(int id) {
         return 0xf;
     int r = m_subAC.Remove(p);
     if (r == 1) {
-        p->Set(0);
+        p->Set_009c0f60(0);
         p->Release();
     }
     p->Release();

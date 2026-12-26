@@ -52,30 +52,30 @@ struct Object {
     unsigned field8;
     volatile long refs;
 };
-struct Ref {
+struct Ref49b540 {
     unsigned handle;
     Object* Get();
     void Assign(Object*);
-    Ref(Object* obj) {
+    Ref49b540(Object* obj) {
         handle = obj ? obj->handle : 0;
         if (obj) InterlockedIncrement(&obj->refs);
     }
-    ~Ref();
-    Ref& operator=(const Ref&);
+    ~Ref49b540();
+    Ref49b540& operator=(const Ref49b540&);
 };
 struct Entry {
     char pad[0x18];
-    Ref value;
+    Ref49b540 value;
 };
 struct Cache {
     int field;
     Entry* head;
     unsigned size;
     Lock lock;
-    Ref& operator[](const Key&);
-    void Store(const Key& key, const Ref& ref) {
+    Ref49b540& operator[](const Key&);
+    void Store(const Key& key, const Ref49b540& ref) {
         lock.Enter();
-        Ref& value = (*this)[key];
+        Ref49b540& value = (*this)[key];
         value = ref;
         lock.Leave();
     }
@@ -92,7 +92,7 @@ struct Request {
     char pad[8];
     Stream* stream;
     char padC[0x10];
-    Ref* result;
+    Ref49b540* result;
 };
 struct Job {
     Request* request;
@@ -120,7 +120,7 @@ int LoadResource(Job* job)
             if (Debug_Report(L"%S : failed load, check spew log", stream->Name()))
                 __debugbreak();
         }
-        Ref ref(object);
+        Ref49b540 ref(object);
         g_cache->Store(stream->Id(), ref);
     }
     request = job->request;

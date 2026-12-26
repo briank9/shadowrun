@@ -26,15 +26,15 @@ struct ErrorLog {
 struct Sync { void LockedDispatch(int a); };              // 0x4899c0
 struct RefObj { int a; int b; Sync* sync; };
 
-struct Ref {
+struct Ref489230 {
   RefObj* h;
-  Ref();                          // 0x00489070
-  ~Ref();                         // 0x00489250
-  Ref& operator=(const Ref& o);   // 0x00489230
+  Ref489230();                          // 0x00489070
+  ~Ref489230();                         // 0x00489250
+  Ref489230& operator=(const Ref489230& o);   // 0x00489230
 };
 
 struct RingQueue {
-  Ref Drain();                    // 0x004b5380
+  Ref489230 Drain();                    // 0x004b5380
 };
 
 struct Waiter {
@@ -59,7 +59,7 @@ void Conn::Shutdown(int unused)
 {
   ErrorLog log;
   {
-    Ref p;
+    Ref489230 p;
     while ((p = queue.Drain()).h != 0)
       p.h->sync->LockedDispatch(1);
   }

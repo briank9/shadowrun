@@ -23,7 +23,7 @@ static __declspec(noinline) void Helper_0(TaggedRec* self, Data_0* p) {
 }
 int __stdcall Send(int h, TaggedRec* m);
 int __stdcall Resolve(int h);
-static __declspec(noinline) int Query_GetValueWithOptOut(int h, int* out) {
+static __declspec(noinline) int Query_GetValueWithOptOut_00450ec0(int h, int* out) {
     TaggedRec m; Data_0 d;
     Helper_0(&m, &d);
     Send(h, &m);
@@ -76,11 +76,11 @@ int CSettings_Control_Xbox_Advanced::vf03(int id, void* eventData, int* handled)
 
     int backID = back;
     if ((id == backID || id == firstButton || id == secondButton) && g_game->f20 < 4) {
-        switch (Query_GetValueWithOptOut(firstChoice, 0)) {
+        switch (Query_GetValueWithOptOut_00450ec0(firstChoice, 0)) {
         case 0: { unsigned pl = player; settings.primary[pl] = true; } break;
         case 1: { unsigned pl = player; settings.primary[pl] = false; } break;
         }
-        switch (Query_GetValueWithOptOut(secondChoice, 0)) {
+        switch (Query_GetValueWithOptOut_00450ec0(secondChoice, 0)) {
         case 0: { unsigned pl = player; settings.secondary[pl] = true; } break;
         case 1: { unsigned pl = player; settings.secondary[pl] = false; } break;
         }

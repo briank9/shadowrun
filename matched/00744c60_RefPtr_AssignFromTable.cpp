@@ -7,12 +7,12 @@ extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
-struct String {
+struct String467360 {
     char* data;
-    String(const char*);
-    ~String();
+    String467360(const char*);
+    ~String467360();
     long* count() const { return (long*)(data - 4); }
-    String& operator=(const String& other) {
+    String467360& operator=(const String467360& other) {
         if (data && !InterlockedDecrement(count()))
             Free(count());
         data = other.data;
@@ -23,7 +23,7 @@ struct String {
         return *this;
     }
 };
-struct Info { char pad[0x38]; String name; };
+struct Info { char pad[0x38]; String467360 name; };
 struct Entry { char pad[0x18]; Info* info; };
 struct Table {
     int reserved;
@@ -32,8 +32,8 @@ struct Table {
 };
 
 // FUNCTION: 00744c60
-String __stdcall lookupName(Table& table, const int& id) {
-    String result("");
+String467360 __stdcall lookupName(Table& table, const int& id) {
+    String467360 result("");
     if (table[id])
         result = table[id]->info->name;
     return result;

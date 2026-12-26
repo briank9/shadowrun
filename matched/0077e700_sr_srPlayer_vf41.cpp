@@ -20,7 +20,7 @@ struct Obj {
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26();
     virtual bool v27();          // +0x9c
-    bool IsReady();              // 0x7afa30
+    bool IsReady_007afa30();              // 0x7afa30
 };
 
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -57,7 +57,7 @@ struct srPlayer {
 void sr::srPlayer::vf41()
 {
     Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-    if (o && o->IsReady() && o->v27()) {
+    if (o && o->IsReady_007afa30() && o->v27()) {
         NetLock lock;
         if (g_mode == 7 && g_cfg->F())
             g_switcher->SwitchIdEntries(o);

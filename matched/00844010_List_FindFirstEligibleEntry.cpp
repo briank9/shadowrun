@@ -16,7 +16,7 @@ struct __declspec(align(8)) Iterator {
     void *node;
     void Begin();
     Object *Get();
-    void Advance();
+    void Advance_00480d20();
 };
 struct Owner {
     char pad[0x190];
@@ -29,7 +29,7 @@ void *Owner::Find() {
     Iterator it = { &cache, 0 };
     it.Begin();
     while (Object *object = it.Get()) {
-        it.Advance();
+        it.Advance_00480d20();
         if (!object->methods->Skip(object) && object->active) return object->GetValue();
     }
     return 0;

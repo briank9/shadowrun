@@ -2,9 +2,9 @@
 // DOES: [Menus] Destroys an object of the menu system: runs its destructor and frees its memory, unless it is null; always returns zero.
 extern int g_csrBasicTag;
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
-struct CSRBasicTrainingLoading { void ctor_dtor(); };
+struct CAsserts43faf0 { void ctor_dtor(); };
 // FUNCTION: 00413dc0
-int __stdcall CSRBasicTrainingLoading_ScalarDtor(CSRBasicTrainingLoading* p) {
+int __stdcall CSRBasicTrainingLoading_ScalarDtor(CAsserts43faf0* p) {
     if (p != 0) {
         p->ctor_dtor();
         Mem_FreeOrRelease(p, g_csrBasicTag);

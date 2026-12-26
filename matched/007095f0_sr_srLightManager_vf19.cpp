@@ -15,7 +15,7 @@ struct Lock {
 struct Obj {
   int pad[3];
   long rc;
-  void Destroy();
+  void Destroy_0046d8c0();
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -88,7 +88,7 @@ void srLightManager::vf19()
   sub = 0;
   Obj* o = handle.Get();
   if (o && InterlockedDecrement(&o->rc) == 0)
-    o->Destroy();
+    o->Destroy_0046d8c0();
   handle.h = 0;
 }
 }

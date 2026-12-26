@@ -7,12 +7,12 @@ extern Pair g_zeroPair;   // 0x1277b08
 struct PairM { int a; int b; PairM() : a(0), b(0) {} void operator=(const Pair& o) { a = o.a; b = o.b; } };
 
 namespace PixelStorm {
-struct Component {
-  Component(int a);                    // 0x46e410
-  virtual ~Component();
+struct Component46e410 {
+  Component46e410(int a);                    // 0x46e410
+  virtual ~Component46e410();
   int f4, f8, fc;
 };
-struct Feedback : Component {
+struct Feedback : Component46e410 {
   PairM f10, f18, f20, f28;
   bool f30, f31, f32;
   float f34, f38, f3c, f40, f44, f48, f4c, f50, f54, f58, f5c;
@@ -31,7 +31,7 @@ struct Feedback : Component {
 };
 
 // FUNCTION: 006bb360
-Feedback::Feedback(int a) : Component(a) {
+Feedback::Feedback(int a) : Component46e410(a) {
   f10 = g_zeroPair;
   f18 = g_zeroPair;
   f20 = g_zeroPair;

@@ -3,14 +3,14 @@
 // NAME: sr::Action_HUD::SetPanelVisible
 struct Obj;
 struct Cache;
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct CacheIter {
@@ -69,14 +69,14 @@ struct Entity {
 struct Actors {
   char pad_0[0x58];
   int key;           // +0x58
-  void Collect(List* l);   // 0x5b23d0
+  void Collect(HandleList480fc0* l);   // 0x5b23d0
   void NotifyMatchingEntities(int a);
 };
 
 // FUNCTION: 008279c0
 void Actors::NotifyMatchingEntities(int a)
 {
-  List l;
+  HandleList480fc0 l;
   Collect(&l);
   __declspec(align(8)) CacheIter it((Cache*)&l);
   it.Reset();

@@ -83,11 +83,11 @@ static __forceinline float WrapAngle(float a)
 }
 const Vec3& ZeroVector();
 int Rand_NextWord();
-struct Array {
+struct Array4dc090 {
     Vec3* data;
     int capacity;
-    Array() : data(0), capacity(0) {}
-    ~Array() throw();                                           // 0x4dc090
+    Array4dc090() : data(0), capacity(0) {}
+    ~Array4dc090() throw();                                           // 0x4dc090
 };
 struct Pair {  float lo, hi; };
 struct Bounds {
@@ -158,7 +158,7 @@ struct Body {
     void Pending(int);
     void SetVector(const Vec3&);
     void SetDirection(const Vec3&);
-    void SetPath(const Array&, const float&);
+    void SetPath(const Array4dc090&, const float&);
     __forceinline bool Can1() const { if (!(!flag1e3 && !flag1e5)) return false; return lock1 == 0; }
     __forceinline bool Can2() const { if (flag1e3) return false; const float v = speed; if (v < 2.f) return false; return lock2 == 0; }
     __forceinline bool IsHorizontal() const {
@@ -187,8 +187,8 @@ struct Grid { char pad[0x20]; short* blocks; };
 struct Agent;
 struct GridCell {
     bool Hits(Bounds*, Bounds*, float, int);
-    bool SweepB(Bounds*, Bounds*, const Pair&, const float&, float, Array&, Vec3&, Vec3&);
-    bool Contact(Bounds*, Bounds*, const Pair&, const Pair&, Array&);
+    bool SweepB(Bounds*, Bounds*, const Pair&, const float&, float, Array4dc090&, Vec3&, Vec3&);
+    bool Contact(Bounds*, Bounds*, const Pair&, const Pair&, Array4dc090&);
     bool StepB(Bounds*, Bounds*, const Pair&, const float&, Vec3&, Vec3&);
     char pad[0x40];
 };
@@ -205,8 +205,8 @@ struct Map {
     int Index(const Bounds&);
     bool Neighbor(const Vec3&, const Vec3&, int, const float&, int);
     bool Sweep(const Vec3&, const Vec3&, int, const Pair&, const float&, float,
-               Array&, Vec3&, Vec3&);
-    bool Collide(const Vec3&, const Vec3&, int, const Pair&, const Pair&, Array&);
+               Array4dc090&, Vec3&, Vec3&);
+    bool Collide(const Vec3&, const Vec3&, int, const Pair&, const Pair&, Array4dc090&);
     bool Step(const Vec3&, const Vec3&, int, const Pair&, const float&, Vec3&, Vec3&);
 };
 struct MapRef { Map* p; };
@@ -295,7 +295,7 @@ struct Actor {
     bool Tick(unsigned);
     char Commit(int);
     bool Follow(const Vec3&, int, int);
-    __forceinline bool TrySweep(const Vec3& from, const Vec3& target, Array& steps, Vec3& start, Vec3& end) {
+    __forceinline bool TrySweep(const Vec3& from, const Vec3& target, Array4dc090& steps, Vec3& start, Vec3& end) {
 Map* m = GetMap(); Parameters* p = m->Get(body->type); const float& height = p->Gheight(); const Pair* s0 = &p->sweep; const Pair* s; memcpy(&s, &s0, 4); return m->Sweep(from, target, body->type, *s, height, Radius(), steps, start, end);
     }
     bool FUN_00775e80(Polar*);
@@ -324,7 +324,7 @@ NI inline bool Map::Neighbor(const Vec3& ev1, const Vec3& ev2, int type, const f
     if (a.first == -1 || b.first == -1) return false;
     GridCell* cell = &table[a.count].cells[a.first];
     return cell->Hits(&a, &b, r, p5); }
-NI inline bool Map::Sweep(const Vec3& ev1, const Vec3& ev2, int type, const Pair& p, const float& h, float r, Array& s, Vec3& u, Vec3& v) {
+NI inline bool Map::Sweep(const Vec3& ev1, const Vec3& ev2, int type, const Pair& p, const float& h, float r, Array4dc090& s, Vec3& u, Vec3& v) {
     Bounds a; Dispatch((Vec3&)ev1, a, type); Bounds b; Dispatch((Vec3&)ev2, b, type);
     if (a.first == -1 || b.first == -1) return false;
     GridCell* cell = &table[a.count].cells[a.first];
@@ -389,7 +389,7 @@ bool Actor::FUN_00775e80(Polar* out) {
     }
 
     if (!b->special) {
-        Array steps;
+        Array4dc090 steps;
         if (slot->HasTarget()) {
             Vec3 target = slot->DynamicPos();
             Vec3 snapshot = slot->Snapshot();
@@ -515,7 +515,7 @@ Vec3 velocity = body->velocity.Flat(); Vec3 flatEnd = end.Flat(); Angles pathAng
             Vec3 from(body->frame.position);
             Vec3 to = slot->DynamicPos();
             if (to.Minus(from).LengthSq() < 16.f && from.y-to.y > 2.f) {
-                Array steps;
+                Array4dc090 steps;
                 b->SetPath(steps, 0.1f);
             }
         }

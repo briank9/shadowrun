@@ -2,16 +2,16 @@
 // DOES: [Map] Loads the three collision files of a map sector, one after the other.
 // NAME: sr::srSector::LoadCollision
 namespace Connect {
-struct ParamErrorBase {
+struct ParamErrorBase7a1040 {
     bool ctor_dtor();
 };
 }
 
 struct ConnectObj {
     char pad_0[0x180];
-    Connect::ParamErrorBase* at180() { return (Connect::ParamErrorBase*)((char*)this + 0x180); }
-    Connect::ParamErrorBase* at198() { return (Connect::ParamErrorBase*)((char*)this + 0x198); }
-    Connect::ParamErrorBase* at1b0() { return (Connect::ParamErrorBase*)((char*)this + 0x1b0); }
+    Connect::ParamErrorBase7a1040* at180() { return (Connect::ParamErrorBase7a1040*)((char*)this + 0x180); }
+    Connect::ParamErrorBase7a1040* at198() { return (Connect::ParamErrorBase7a1040*)((char*)this + 0x198); }
+    Connect::ParamErrorBase7a1040* at1b0() { return (Connect::ParamErrorBase7a1040*)((char*)this + 0x1b0); }
     int CheckThreeParams();
 };
 

@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [Map] Lets go of the model that belongs to the whole map, probably the sky.
 // NAME: sr::srSectorMap::ReleaseSkyModel
-struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
+struct Obj { char pad_0[0xc]; long rc; void Destroy_0046d8c0(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -27,6 +27,6 @@ struct Self {
 void Self::Handle_ReleaseAndClear_007bf2b0()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+  if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
   h = 0;
 }

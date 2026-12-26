@@ -8,7 +8,7 @@ struct Id4 { int a; };
 struct Id8 { int a, b; };
 struct P44 { char pad[0x44]; };
 struct X4 : P44, Id4 { };
-struct D {
+struct DyconetClientTransaction6405e0 {
     char p0[0xd0];
     int type;
     char p1[0x4];
@@ -20,13 +20,13 @@ struct D {
     volatile int a;
     int b;
     char p4[0x20];
-    D() throw();
+    DyconetClientTransaction6405e0() throw();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x46)); }
     static void operator delete(void*);
 };
 // FUNCTION: 00646a00
-D* Create(X4* x, int p, const Id8* q, int r) {
-    D* d = new D;
+DyconetClientTransaction6405e0* Create(X4* x, int p, const Id8* q, int r) {
+    DyconetClientTransaction6405e0* d = new DyconetClientTransaction6405e0;
     d->type = 0;
     Id4* ip = x;
     d->id = *ip;

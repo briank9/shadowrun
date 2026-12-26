@@ -19,7 +19,7 @@ struct Object {
     Vector position;
     char pad6c[0x18];
     bool active;
-    void reset();
+    void reset_005f9470();
     void init(const Matrix& matrix, const Vector& position);
 };
 
@@ -33,5 +33,5 @@ void Object::init(const Matrix& m, const Vector& p) {
     e = false;
     f = false;
     active = false;
-    reset();
+    reset_005f9470();
 }

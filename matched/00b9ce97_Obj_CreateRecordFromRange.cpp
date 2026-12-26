@@ -2,16 +2,16 @@
 // FLAGS: /O1 /Gy
 struct Owner;
 void* __stdcall allocate(unsigned);
-struct Record {
-    virtual ~Record();
+struct Recordb9b0f0 {
+    virtual ~Recordb9b0f0();
     char data[0x24];
-    Record();
+    Recordb9b0f0();
     static void* operator new(unsigned size) { return allocate(size); }
     int init(Owner*, int, int);
 };
 struct Owner {
     int ready();
-    int link(Record*);
+    int link(Recordb9b0f0*);
     void notify(int);
     int create(int, int);
 };
@@ -20,7 +20,7 @@ struct Owner {
 int Owner::create(int start, int length) {
     if (!ready())
         return 0;
-    Record* record = new Record;
+    Recordb9b0f0* record = new Recordb9b0f0;
     if (!record)
         return 0x8007000e;
     int status = record->init(this, start, start + length);

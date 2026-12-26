@@ -9,7 +9,7 @@ struct RefHolder {
 };
 
 struct ClassHandle { int h; ClassHandle(int v); };
-struct Transform { char d[0x90]; Transform(); };
+struct ViewDirection5f8db0 { char d[0x90]; ViewDirection5f8db0(); };
 struct Z2 { int a, b; Z2() : a(0), b(0) {} };
 struct Z1 { int a; Z1() : a(0) {} };
 struct Flags4 { unsigned v; Flags4() { v &= ~0xfu; } };
@@ -24,11 +24,11 @@ struct Threat {
     ClassHandle h_140;
     ClassHandle h_144;
     char pad_148[0x28];
-    Transform t0;
-    Transform t1;
-    Transform t2;
-    Transform t3;
-    Transform t4;
+    ViewDirection5f8db0 t0;
+    ViewDirection5f8db0 t1;
+    ViewDirection5f8db0 t2;
+    ViewDirection5f8db0 t3;
+    ViewDirection5f8db0 t4;
     char pad_440[0x30];
     Flags4 f_470;
     char pad_474[0x54];

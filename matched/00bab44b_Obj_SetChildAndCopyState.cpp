@@ -19,7 +19,7 @@ struct Holder {
   State state;
   char pad1[0xc8 - 0x10 - sizeof(State)];
   char target[4];
-  void ReleaseTwo();
+  void ReleaseTwo_00bab019();
   int Obj_SetChildAndCopyState(Child* c, const State* s);
 };
 
@@ -27,7 +27,7 @@ struct Holder {
 int Holder::Obj_SetChildAndCopyState(Child* c, const State* s) {
   if (c != child) {
     c->AddRef();
-    ReleaseTwo();
+    ReleaseTwo_00bab019();
     child = c;
   }
   Child* cc = child;

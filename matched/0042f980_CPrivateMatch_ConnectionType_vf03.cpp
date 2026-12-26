@@ -9,7 +9,7 @@ extern "C" void _ReadWriteBarrier();
 struct Mode { int v; Mode(int x) : v(x) {} Mode(const Mode& o) : v(o.v) {} };
 void RaceIdentifier_Start(Mode mode, bool flag, int a3, int a4, bool a5);   // 0x713e40
 void Net_Error(int a, int code);                                            // 0x73f630
-int Screen_BeginTransition(int a, int b, bool flag);                        // 0x420630
+int Screen_BeginTransition_00420630(int a, int b, bool flag);                        // 0x420630
 struct Game { char pad[0x2d4]; bool offline; bool IsOffline() const { return offline; } };
 extern Game* g_game;   // 0x1279fd8
 extern char g_flag;    // 0x11b6409
@@ -30,7 +30,7 @@ int CPrivateMatch_ConnectionType::vf03(int id, int a, int& h) {
     f4277d0();
     int t = fc; if (id == t) {
         f4277f0();
-        Screen_BeginTransition(f2c, f30, true);
+        Screen_BeginTransition_00420630(f2c, f30, true);
         h = 1;
         busy = true;
     } else if (id == f54) {

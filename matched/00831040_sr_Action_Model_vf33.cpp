@@ -3,14 +3,14 @@
 // NAME: sr::Action_Model::Execute
 struct Obj;
 
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct Tree { bool IsAncestorOf(void* g); };   // 0x488ca0
@@ -37,9 +37,9 @@ struct Entry { char pad_0[8]; Tree* tree; char pad_c[0x1d8 - 0xc]; Holder* holde
 static __forceinline Target* R(Entry* e) { Holder* h = e->holder; return h->ref.ResolveSelf(); }
 
 struct CacheIter {
-  List* list;
+  HandleList480fc0* list;
   int pos;
-  CacheIter(List* l) : list(l), pos(0) {}
+  CacheIter(HandleList480fc0* l) : list(l), pos(0) {}
   void Reset();          // 0x480c70
   Entry* Next();         // 0x480de0
   void Release();        // 0x480d20
@@ -63,8 +63,8 @@ struct Action_Model : Adept::AIInterface {
   int mode;                   // +0x58
   int Class_LazyHandleFromLookup();      // 0x5b2470
   Entry* GetEntry();                     // 0x5b24d0
-  void DispatchStateCheck(List* l);      // 0x5b2330
-  void DispatchByStateCode(List* l);     // 0x5b23d0
+  void DispatchStateCheck(HandleList480fc0* l);      // 0x5b2330
+  void DispatchByStateCode(HandleList480fc0* l);     // 0x5b23d0
   void Handle(Entry* e);                 // 0x830fa0
   void Update1(Target* t);               // 0x830e30
   void Notify(Target* t);                // 0x8305f0
@@ -83,7 +83,7 @@ void Action_Model::Update()
     if (Class_LazyHandleFromLookup() == 1) {
       Handle(GetEntry());
     } else if (Class_LazyHandleFromLookup() == 0xf) {
-      List l;
+      HandleList480fc0 l;
       DispatchStateCheck(&l);
       __declspec(align(8)) CacheIter it(&l);
       it.Reset();
@@ -92,7 +92,7 @@ void Action_Model::Update()
         Handle(e);
       }
     } else {
-      List l;
+      HandleList480fc0 l;
       DispatchByStateCode(&l);
       __declspec(align(8)) CacheIter it(&l);
       it.Reset();

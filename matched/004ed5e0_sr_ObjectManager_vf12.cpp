@@ -79,11 +79,11 @@ struct Obj {
 #undef SLOT4
     Handle handle;
 };
-struct Cache {
+struct HandleList480fc0 {
     L items;
-    Cache* next;
-    Cache() : next((Cache*)-1) {}
-    ~Cache();
+    HandleList480fc0* next;
+    HandleList480fc0() : next((HandleList480fc0*)-1) {}
+    ~HandleList480fc0();
     void Add(Obj* o) {
         Handle h;
         if (o) h = o->handle;
@@ -92,9 +92,9 @@ struct Cache {
     }
 };
 struct CacheIter {
-    Cache* cache;
+    HandleList480fc0* cache;
     void* node;
-    CacheIter(Cache* c) : cache(c), node(0) { Reclaim(); }
+    CacheIter(HandleList480fc0* c) : cache(c), node(0) { Reclaim(); }
     void Reclaim();
     void Advance();
     Obj* FindNext();
@@ -120,7 +120,7 @@ extern ObjectManager* g_manager;
 // FUNCTION: 004ed5e0
 void ObjectManager::vf12(Stream* stream, Context* context)
 {
-    Cache cache;
+    HandleList480fc0 cache;
     int count;
     stream->Read(&count, sizeof(count));
     for (int i = 0; i < count; ++i) {

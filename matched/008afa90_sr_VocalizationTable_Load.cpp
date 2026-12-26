@@ -58,10 +58,10 @@ struct BinTable {
   int FindIndexBinary(unsigned* key, int table);       // 0x48dec0
 };
 
-struct Pair {
+struct Pair409360 {
   int a, b;
-  Pair();                                              // 0x409360
-  Pair& operator=(const Pair& o) { a = o.a; b = o.b; return *this; }
+  Pair409360();                                              // 0x409360
+  Pair409360& operator=(const Pair409360& o) { a = o.a; b = o.b; return *this; }
 };
 
 template<class T> struct Array {
@@ -84,11 +84,11 @@ template<class T> struct Array {
         capacity = n;
     }
 };
-void __cdecl Serialize(Stream* s, Array<Pair>* a);     // 0x4e6750
+void __cdecl Serialize(Stream* s, Array<Pair409360>* a);     // 0x4e6750
 
 struct EncVal {
   int v;
-  void Decode(Array<Pair>* tbl);                       // 0x4ea9b0
+  void Decode(Array<Pair409360>* tbl);                       // 0x4ea9b0
 };
 
 struct Def8 { __int64 v; };
@@ -120,7 +120,7 @@ struct ResBase {
 namespace sr {
 struct VocalizationTable : ResBase {
   VPtrVec list;                                        // +0x0c
-  Array<Pair> table;                                   // +0x1c
+  Array<Pair409360> table;                                   // +0x1c
   void Load(Stream* s, unsigned* key, Rec* r);
 };
 
@@ -136,7 +136,7 @@ void VocalizationTable::Load(Stream* s, unsigned* key, Rec* r)
     Serialize(s, &table);
   } else {
     table.Resize(11);
-    Pair* d = table.data;
+    Pair409360* d = table.data;
     s->Read(d, 8);
   }
   int count;

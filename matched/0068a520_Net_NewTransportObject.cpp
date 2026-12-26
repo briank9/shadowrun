@@ -9,22 +9,22 @@ struct Allocator {
 };
 extern Allocator* g_allocator;
 
-struct Record {
+struct GameStateTransaction680020 {
   char pad_0[0xd0];
   int type;
   char pad_d4[0x13c - 0xd4];
   int a;
   int b;
   char pad_144[0x238 - 0x144];
-  Record();
+  GameStateTransaction680020();
   static void* operator new(unsigned int size) { Allocator* a = g_allocator; return a->Alloc(size, MemTag(0x38)); }
   static void operator delete(void* p) { g_allocator->Free(p, MemTag(0x38)); }
 };
 
 // FUNCTION: 0068a520
-Record* Net_NewTransportObject(int a, int b)
+GameStateTransaction680020* Net_NewTransportObject(int a, int b)
 {
-  Record* r = new Record;
+  GameStateTransaction680020* r = new GameStateTransaction680020;
   r->type = 6;
   r->a = a;
   r->b = b;

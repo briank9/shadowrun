@@ -34,7 +34,7 @@ struct hkReferencedObject {
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
 
-    void removeReference();
+    void removeReference_00ac1820();
 };
 
 struct hkBaseObject {
@@ -55,7 +55,7 @@ struct hkRagdollInstance : hkBaseObject {
 hkRagdollInstance::~hkRagdollInstance() {
     vftable = (void**)g_00feb080;
     for (int i = 0; i < m_rigidBodies.m_size; ++i) {
-        m_rigidBodies.m_data[i]->removeReference();
+        m_rigidBodies.m_data[i]->removeReference_00ac1820();
     }
     for (int i = 0; i < m_constraints.m_size; ++i) {
         hkReferencedObject* c = m_constraints.m_data[i];

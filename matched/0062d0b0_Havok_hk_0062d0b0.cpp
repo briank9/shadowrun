@@ -22,7 +22,7 @@ struct hkReferencedObject {
     void* vtbl;
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
-    void removeReference(); // 0xac1820
+    void removeReference_00ac1820(); // 0xac1820
 };
 
 struct hkpShapePhantom : hkReferencedObject {};
@@ -111,6 +111,6 @@ hkpCharacterProxy* hk_0062d0b0(hkpShapePhantom* phantom, Archive* ar, void* unus
     *keepDistanceOut = info.m_keepDistance;
     info.m_shapePhantom = phantom;
     hkpCharacterProxy* proxy = new hkpCharacterProxy(info);
-    phantom->removeReference();
+    phantom->removeReference_00ac1820();
     return proxy;
 }

@@ -4,10 +4,10 @@
 // STATUS: MATCH
 
 struct Obj {
-    void Cleanup();
+    void Cleanup_009e2df0();
     Obj(int a);
 };
 
 Obj::Obj(int a) {
-    Cleanup();
+    Cleanup_009e2df0();
 }

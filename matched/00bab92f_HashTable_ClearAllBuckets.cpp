@@ -7,7 +7,7 @@ extern void __stdcall Release(void*);
 struct Node {
     char reserved[0x3c];
     Node* next;
-    void Cleanup();
+    void Cleanup_00bab51d();
 };
 struct HashTable {
     int unknown;
@@ -24,7 +24,7 @@ void HashTable::ClearAllBuckets() {
         Node* node = buckets[i];
         while (node) {
             Node* next = node->next;
-            node->Cleanup();
+            node->Cleanup_00bab51d();
             Release(node);
             node = next;
         }

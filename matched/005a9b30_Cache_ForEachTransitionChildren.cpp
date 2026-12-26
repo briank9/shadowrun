@@ -10,7 +10,7 @@ struct __declspec(align(8)) Iterator {
     int index;
     void Begin();
     Child* Current();
-    void Advance();
+    void Advance_00480d20();
     Iterator(List* l) : list(l), index(0) { Begin(); }
 };
 struct Cache {
@@ -22,7 +22,7 @@ struct Cache {
 void Cache::ForEachTransitionChildren(Parent* parent, Map* map, int) {
     Iterator it(&parent->children);
     while (Child* child = it.Current()) {
-        it.Advance();
+        it.Advance_00480d20();
         unsigned value = map->Lookup(child->key);
         Add(child, value, 6);
     }

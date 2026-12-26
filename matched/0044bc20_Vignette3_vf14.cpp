@@ -7,11 +7,11 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct String {
+struct String467360 {
     char* s;
     long* Rc() const { return (long*)(s - 4); }
-    String(const char* str);       // 0x467360
-    ~String() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } }
+    String467360(const char* str);       // 0x467360
+    ~String467360() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } }
 };
 struct WString {
     wchar_t* s;
@@ -21,7 +21,7 @@ struct WString {
 };
 struct Images {
     int d[4];
-    void Add(const String& s);     // 0x43bee0
+    void Add(const String467360& s);     // 0x43bee0
 };
 struct LoaderImages {
     int d[4];
@@ -40,19 +40,19 @@ struct Vignette3 {
 void Vignette3::vf14()
 {
     Shutdown();
-    { String s("xuiscenes\\shell\\images\\vin_ch03_1.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_10.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_2a.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_2b.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_3a.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_3b.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_4.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_5.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_6.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_7.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_8.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch03_9.png"); images.Add(s); }
-    { String s("xuiscenes\\shell\\images\\vin_ch05_01.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_1.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_10.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_2a.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_2b.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_3a.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_3b.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_4.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_5.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_6.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_7.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_8.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch03_9.png"); images.Add(s); }
+    { String467360 s("xuiscenes\\shell\\images\\vin_ch05_01.png"); images.Add(s); }
     { WString s(L"loader://images\\vin_ch03_1.png"); loaderImages.Add(s); }
     { WString s(L"loader://images\\vin_ch03_10.png"); loaderImages.Add(s); }
     { WString s(L"loader://images\\vin_ch03_2a.png"); loaderImages.Add(s); }

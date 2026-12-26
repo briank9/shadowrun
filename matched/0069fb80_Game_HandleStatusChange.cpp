@@ -98,7 +98,7 @@ struct Session {
     int state;
     void setFlag(bool);
     void onUsers(User&, User&);
-    bool ready();
+    bool ready_0063d190();
     bool active();
     Server* pick(int, bool);
     void migrate(User&);
@@ -284,7 +284,7 @@ void Game::handleStatusChange(Change* event) {
         } else {
             pending = false;
         }
-        if (session.ready() && session.state == 7 && !session.active() && currentMode != 1) {
+        if (session.ready_0063d190() && session.state == 7 && !session.active() && currentMode != 1) {
             bool prefer = false;
             if (service && !service->check())
                 prefer = true;

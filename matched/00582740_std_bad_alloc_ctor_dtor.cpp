@@ -95,7 +95,7 @@ struct Iterator {
     Iterator(Cache* c) : cache(c), node(0) { Reclaim(); }
     void Reclaim();
     Job* FindNext();
-    void Advance();
+    void Advance_00480d20();
 };
 
 namespace gaia {
@@ -117,7 +117,7 @@ void gaia::gaiaThread::Update()
     bool all = g_config->allJobs;
     jobs.SetCount(0);
     while (Job* job = it.FindNext()) {
-        it.Advance();
+        it.Advance_00480d20();
         if (all || job->Ready()) {
             jobs.Push(job);
             job->Prepare();

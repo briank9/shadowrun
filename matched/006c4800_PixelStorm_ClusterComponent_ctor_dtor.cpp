@@ -12,8 +12,8 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h);
 struct Obj {
   char pad_0[0xc];
   long rc;            // +0xc
-  void Destroy();     // 0x46d8c0
-  void Release() { if (InterlockedDecrement(&rc) == 0) Destroy(); }
+  void Destroy_0046d8c0();     // 0x46d8c0
+  void Release() { if (InterlockedDecrement(&rc) == 0) Destroy_0046d8c0(); }
 };
 __forceinline void Clear(unsigned& h) {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);

@@ -18,9 +18,9 @@ struct Buf {
     ~Buf() { if (p) Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
 
-struct List {
+struct HandleList480fc0 {
     int d[4];
-    ~List();                 // 0x480fc0
+    ~HandleList480fc0();                 // 0x480fc0
     void Clear();            // 0x481030
     Item* PopFirstValid();   // 0x4f7a60
 };
@@ -31,7 +31,7 @@ struct CS {
 };
 
 struct LockedQueue {
-    List list;
+    HandleList480fc0 list;
     CS cs;
     int pad[2];
 };
@@ -44,9 +44,9 @@ struct EntityBase {
 struct Queue : EntityBase {
     Buf b0;          // c0
     Buf b1;          // c8
-    List pending;    // d0
+    HandleList480fc0 pending;    // d0
     LockedQueue q;   // e0
-    List l110;       // 110
+    HandleList480fc0 l110;       // 110
     ~Queue();
 };
 

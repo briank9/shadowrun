@@ -8,7 +8,7 @@ struct Vector { float x, y, z; };
 struct Interpolator {
     char pad[0x194 - 0x4c];
     void init(Vector*, void*, float, int);
-    void update();
+    void update_00bc8190();
 };
 struct Object {
     int state;
@@ -34,5 +34,5 @@ void Object::setMode(void* target, float time, volatile int mode)
     default: code = 0; break;
     }
     interp.init(&start, target, time, code);
-    interp.update();
+    interp.update_00bc8190();
 }

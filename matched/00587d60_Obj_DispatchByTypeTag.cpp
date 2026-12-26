@@ -2,24 +2,24 @@
 // DOES: [AI] Collects the characters that a script value stands for, such as all members of a group or all players.
 // NAME: gaia::ScriptValue::CollectCharacters
 struct Obj;
-struct Cache {
+struct HandleList480fc0 {
   int alloc;
   void* head;
   int size, index;
-  Cache();                       // 0x587210
-  ~Cache();                      // 0x480fc0
+  HandleList480fc0();                       // 0x587210
+  ~HandleList480fc0();                      // 0x480fc0
 };
 
 struct Iterator {
-  Cache* cache;
+  HandleList480fc0* cache;
   int position;
-  Iterator(Cache& c) : cache(&c), position(0) { Reset(); }
+  Iterator(HandleList480fc0& c) : cache(&c), position(0) { Reset(); }
   void Reset();                  // 0x480c70
   Obj* Get();                    // 0x480de0
-  void Advance();                // 0x480d20
+  void Advance_00480d20();                // 0x480d20
 };
 struct ResultIterator : Iterator {
-  ResultIterator(Cache& c);      // 0x586c70
+  ResultIterator(HandleList480fc0& c);      // 0x586c70
 };
 
 struct Type { bool IsA(Type*); };
@@ -40,8 +40,8 @@ struct Obj {
   unsigned handle;
   Type* type;
   char pad[0x8c - 0xc];
-  Cache children;
-  void Collect(Cache&);          // 0x5b6510
+  HandleList480fc0 children;
+  void Collect(HandleList480fc0&);          // 0x5b6510
 };
 
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -109,14 +109,14 @@ void Query::DispatchByTypeTag(List* out, Obj* context) {
   case 5: {
     __declspec(align(8)) Iterator a(root->children);
     for (Obj* p = a.Get(); p; p = a.Get()) {
-      a.Advance();
+      a.Advance_00480d20();
       __declspec(align(8)) Iterator b(p->children);
       for (Obj* q = b.Get(); q; q = b.Get()) {
-        b.Advance();
+        b.Advance_00480d20();
         __declspec(align(8)) Iterator c(q->children);
         for (Obj* r = c.Get(); r; r = c.Get()) {
           out->Append(r ? r->handle : 0);
-          c.Advance();
+          c.Advance_00480d20();
         }
       }
     }
@@ -125,11 +125,11 @@ void Query::DispatchByTypeTag(List* out, Obj* context) {
   case 6: {
     __declspec(align(8)) Iterator a(root->children);
     for (Obj* p = a.Get(); p; p = a.Get()) {
-      a.Advance();
+      a.Advance_00480d20();
       __declspec(align(8)) Iterator b(p->children);
       for (Obj* q = b.Get(); q; q = b.Get()) {
         out->Append(q ? q->handle : 0);
-        b.Advance();
+        b.Advance_00480d20();
       }
     }
     break;
@@ -138,17 +138,17 @@ void Query::DispatchByTypeTag(List* out, Obj* context) {
     __declspec(align(8)) Iterator a(root->children);
     for (Obj* p = a.Get(); p; p = a.Get()) {
       out->Add(p);
-      a.Advance();
+      a.Advance_00480d20();
     }
     break;
   }
   case 12:
     if (context->type->IsA(g_collectable)) {
-      Cache matches;
+      HandleList480fc0 matches;
       context->Collect(matches);
       __declspec(align(8)) ResultIterator it(matches);
       for (Obj* p = it.Get(); p; p = it.Get()) {
-        it.Advance();
+        it.Advance_00480d20();
         switch (filter) {
         case 1: if (!p->Test()) out->Add(p); break;
         case 2: if (p->Test()) out->Add(p); break;

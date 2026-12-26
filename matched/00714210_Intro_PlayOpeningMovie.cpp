@@ -5,10 +5,10 @@ void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_StringHeap;
 extern unsigned char g_language;
 
-struct String {
+struct String467360 {
   char* p;
-  String(const char* s);
-  ~String() {
+  String467360(const char* s);
+  ~String467360() {
     if (p != 0) {
       if (InterlockedDecrement((long*)p - 1) == 0)
         Mem_FreeOrRelease((long*)p - 1, g_StringHeap);
@@ -16,7 +16,7 @@ struct String {
   }
 };
 
-void Init_ConfigureSession(const String& name, int a, int b, int c, int d);
+void Init_ConfigureSession(const String467360& name, int a, int b, int c, int d);
 
 // FUNCTION: 00714210
 void Intro_PlayOpeningMovie(int a) {
@@ -26,6 +26,6 @@ void Intro_PlayOpeningMovie(int a) {
     "opening_zh_tw.bik", "opening_en_us.bik", "opening_en_us.bik",
   };
   int lang = g_language;
-  String s(names[lang]);
+  String467360 s(names[lang]);
   Init_ConfigureSession(s, a, 0, 0, 4);
 }

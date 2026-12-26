@@ -6,10 +6,10 @@ extern IAlloc* g_alloc;
 struct Id { int a, b; };
 struct X1 { char pad[0x48]; };
 struct X : X1, Id { };
-struct D {
+struct GameUserTransaction67cb80 {
     char p0[0xd0]; int type; char p1[8]; bool flag; char p2[0x120 - 0xdd]; Id id; char p3[0x204 - 0x128]; int v; char p4[0x2f0 - 0x208];
-    D();
+    GameUserTransaction67cb80();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x38)); } static void operator delete(void*, Tag);
 };
 // FUNCTION: 0073deb0 ?Create@@YAPAUD@@PAUX@@PBH@Z
-D* Create(X* x, const int* p) { D* d = new D; d->type = 7; Id* ip = x; d->id = *ip; d->flag = false; d->v = *p; return d; }
+GameUserTransaction67cb80* Create(X* x, const int* p) { GameUserTransaction67cb80* d = new GameUserTransaction67cb80; d->type = 7; Id* ip = x; d->id = *ip; d->flag = false; d->v = *p; return d; }

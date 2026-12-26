@@ -56,7 +56,7 @@ struct Owned {
   virtual ~Owned();
 };
 struct State { ~State(); };       // 0x5eff10
-struct List { ~List(); };         // 0x480fc0
+struct HandleList480fc0 { ~HandleList480fc0(); };         // 0x480fc0
 
 namespace gaia {
 struct AI {
@@ -81,7 +81,7 @@ struct MoverAI : AI {
   char pad_258[8];
   std::vector<E> m_260;
   WS m_270;
-  List m_274;
+  HandleList480fc0 m_274;
   virtual ~MoverAI();
 };
 

@@ -11,20 +11,20 @@ struct Entry {
     int pad;
     Tree* tree;
 };
-struct List {
+struct HandleList480fc0 {
     int allocator;
     void* head;
     int size;
     int last;
     void* Buynode();
-    List() : head(Buynode()), size(0), last(-1) {}
+    HandleList480fc0() : head(Buynode()), size(0), last(-1) {}
     int Count();
-    ~List();
+    ~HandleList480fc0();
 };
 struct Iterator {
-    List* list;
+    HandleList480fc0* list;
     int index;
-    Iterator(List* l) : list(l), index(0) {}
+    Iterator(HandleList480fc0* l) : list(l), index(0) {}
     void Reset();
     void Release();
     Entry* Next();
@@ -38,7 +38,7 @@ struct Condition {
     int field34;
     char pad38[0x68 - 0x38];
     bool vf32();
-    void Gather(List*);
+    void Gather(HandleList480fc0*);
     Entry* Lookup();
 };
 struct Condition_Exist : Condition {
@@ -53,7 +53,7 @@ bool Condition_Exist::vf32() {
     field34 = 0;
     if (multiple) {
         if (wantPresent) {
-            List list;
+            HandleList480fc0 list;
             Gather(&list);
             result = false;
             if (list.Count()) {
@@ -68,7 +68,7 @@ bool Condition_Exist::vf32() {
                 }
             }
         } else {
-            List list;
+            HandleList480fc0 list;
             Gather(&list);
             result = true;
             if (list.Count()) {

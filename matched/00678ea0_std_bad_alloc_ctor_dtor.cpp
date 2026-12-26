@@ -150,16 +150,16 @@ void LoadGraphicsSettings(void*);
 int AssertFail(const wchar_t*);
 const char* __stdcall D3DXGetVertexShaderProfile(IDev9*);
 
-struct String {
+struct String467360 {
   char* s;
   long* Rc() const { return (long*)(s - 4); }
-  String(const char*);
-  ~String() {
+  String467360(const char*);
+  ~String467360() {
     if (s && InterlockedDecrement(Rc()) == 0)
       Mem_FreeOrRelease(s - 4, DAT_011e86d8);
   }
 };
-bool CompareBytes(const String&, const char*);
+bool CompareBytes(const String467360&, const char*);
 
 // FUNCTION: 00678ea0
 Renderer* Renderer::Create(void* window, bool flag, bool fullscreen) {
@@ -203,7 +203,7 @@ Renderer* Renderer::Create(void* window, bool flag, bool fullscreen) {
   } else {
     bool ok = g_d3d->CreateDevice(0, 1, g_renderer->pp.hDeviceWindow, bf, &g_renderer->pp, &p->device) >= 0;
     if (ok) {
-      String profile(D3DXGetVertexShaderProfile(p->device));
+      String467360 profile(D3DXGetVertexShaderProfile(p->device));
       if (!CompareBytes(profile, "vs_1_1")) {
         ((ReleaseFn)p->device->vt[2])(p->device);
         p->device = 0;

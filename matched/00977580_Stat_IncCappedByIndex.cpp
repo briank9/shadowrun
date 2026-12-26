@@ -8,7 +8,7 @@ struct Config {
     unsigned short threshold;
 };
 struct Timer {
-    double ElapsedSinceMark();
+    double ElapsedSinceMark_0051da70();
 };
 struct Clock {
     char pad[0x30];
@@ -94,12 +94,12 @@ void Stats::IncCappedByIndex(int index)
     case 19: Increment(values[24]); break;
     case 20:
         Increment(values[25]);
-        if (time5 + 5.0 > (float)g_timer->ElapsedSinceMark()) {
+        if (time5 + 5.0 > (float)g_timer->ElapsedSinceMark_0051da70()) {
             if (++count5 == 2)
                 Increment(values[26]);
         } else {
             count5 = 0;
-            time5 = (float)g_timer->ElapsedSinceMark();
+            time5 = (float)g_timer->ElapsedSinceMark_0051da70();
         }
         break;
     case 21: Increment(values[27]); break;

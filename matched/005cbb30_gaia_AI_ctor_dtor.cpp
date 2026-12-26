@@ -37,10 +37,10 @@ struct Owned {
   virtual void Destroy(int);
 };
 
-struct List {
+struct HandleList480fc0 {
   char pad_0[0x10];
   void DrainAndRelease();                                       // 0x481030
-  ~List();                                                      // 0x480fc0
+  ~HandleList480fc0();                                                      // 0x480fc0
 };
 struct StrPair { char pad[8]; ~StrPair(); };                  // 0x5865e0
 
@@ -59,13 +59,13 @@ struct AI : Adept::AIInterface {
   StrPair m_48;
   char pad_50[0x38];
   Owned* m_88;
-  List m_8c;
+  HandleList480fc0 m_8c;
   std::vector<E> m_9c;
   char pad_ac[0xc];
   WS m_b8;
   char pad_bc[0x10];
-  List m_cc;
-  List m_dc;
+  HandleList480fc0 m_cc;
+  HandleList480fc0 m_dc;
   char pad_ec[0x10];
   std::vector<Item*> m_fc;
   WS m_10c;

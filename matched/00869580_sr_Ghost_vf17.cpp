@@ -80,16 +80,16 @@ struct Resurrection {
   float time;                    // +0xd8
   float fade;                    // +0xdc
   bool fading;                   // +0xe0
-  void vf17(float dt);           // 0x87e980
+  void vf17_0087e980(float dt);           // 0x87e980
 };
 struct Ghost : Resurrection {
   float CalcFade();              // 0x8694d0
-  void vf17(float dt);
+  void vf17_0087e980(float dt);
 };
 }
 
 // FUNCTION: 00869580
-void sr::Ghost::vf17(float dt)
+void sr::Ghost::vf17_0087e980(float dt)
 {
   Body* body = (Body*)hBody.Get();
   Unit* u = (Unit*)hUnit.Get();
@@ -150,5 +150,5 @@ void sr::Ghost::vf17(float dt)
     e->pz = p->z;
   }
   if ((double)u->timer > 0.05000000074505806) u->Expire(0);
-  Resurrection::vf17(dt);
+  Resurrection::vf17_0087e980(dt);
 }

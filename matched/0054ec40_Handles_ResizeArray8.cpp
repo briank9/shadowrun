@@ -10,7 +10,7 @@ void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct Obj { int f0, f4, f8; long rc; void Destroy(); };
+struct Obj { int f0, f4, f8; long rc; void Destroy_0046d8c0(); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -32,7 +32,7 @@ struct NodeRef {
   void Handle_AssignNodeRefChecked(const NodeRef* p);
   __forceinline void Reset() {
     Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
     h = 0;
   }
 };

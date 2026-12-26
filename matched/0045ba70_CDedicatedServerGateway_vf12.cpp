@@ -73,18 +73,18 @@ extern void* g_heap;                                // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 int __stdcall Xui_SetText(int control, const wchar_t* text) throw(); // 0xb81a47
 
-struct WStr {
+struct WStr467320 {
     wchar_t* s;
-    WStr() : s(0) {}
-    WStr(const wchar_t* p);                         // 0x467320
+    WStr467320() : s(0) {}
+    WStr467320(const wchar_t* p);                         // 0x467320
     long* Rc() const { return (long*)s - 1; }
     static void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
     __forceinline void Release() {
         if (s && InterlockedDecrement(Rc()) == 0)
             Free(Rc());
     }
-    __forceinline ~WStr() { Release(); }
-    __forceinline WStr& operator=(const WStr& other) {
+    __forceinline ~WStr467320() { Release(); }
+    __forceinline WStr467320& operator=(const WStr467320& other) {
         Release();
         s = other.s;
         if (s)
@@ -93,7 +93,7 @@ struct WStr {
     }
     __declspec(noalias) void Append(const wchar_t* p);                  // 0x4010fa
 };
-WStr operator+(const WStr& a, const WStr& b);         // 0x455500
+WStr467320 operator+(const WStr467320& a, const WStr467320& b);         // 0x455500
 
 struct CDedicatedServerGateway {
     char pad_0[0x54];
@@ -102,10 +102,10 @@ struct CDedicatedServerGateway {
     int motd[7];
     int xButton, removeButton, selectButton, cannotFind;
     char pad_9c[0xa8 - 0x9c];
-    WStr title;
+    WStr467320 title;
     char pad_ac[0x1c4 - 0xac];
     int latency, players, capacity;
-    WStr map, mode, field1d8, lines[7];
+    WStr467320 map, mode, field1d8, lines[7];
     bool isGold, needsPassword, latencyKnown, canRemove, found, dirty;
     void vf12();
 };
@@ -120,7 +120,7 @@ void CDedicatedServerGateway::vf12()
     const wchar_t* caption = title.s;
     SetHeader(control, caption);
     if (found) {
-        WStr text;
+        WStr467320 text;
         wchar_t buf[12];
         int box = gold;
         SetChecked(box, isGold);
@@ -128,12 +128,12 @@ void CDedicatedServerGateway::vf12()
         SetT(info[0], latencyKnown ? buf : L"???");
         int playerCount = players;
         _itow_s(playerCount, buf, 12, 10);
-        text = buf + WStr(L" / ");
+        text = buf + WStr467320(L" / ");
         int cap = capacity;
         _itow_s(cap, buf, 12, 10);
         text.Append(buf);
         { int c1 = info[1]; Xui_SetText(c1, text.s); }
-        text = map + WStr(L" - ") + mode;
+        text = map + WStr467320(L" - ") + mode;
         Xui_SetText(info[2], text.s);
         for (int i = 0; i < 7; ++i)
             Xui_SetText(motd[i], lines[i].s);

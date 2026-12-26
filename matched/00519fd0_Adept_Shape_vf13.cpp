@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [Rendering] Lets go of the meshes of a rigid model.
 // NAME: Adept::Shape::Unload
-struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
+struct Obj { char pad_0[0xc]; long rc; void Destroy_0046d8c0(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -31,7 +31,7 @@ void Shape::vf13()
   for (int i = 0; i < n; i++) {
     unsigned* ph = &handles[i];
     Obj* o = Resolve(&g_HandleTable[*ph & 0xffff], *ph);
-    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
     *ph = 0;
   }
 }

@@ -13,16 +13,16 @@ struct WideString {
     void Assign(const wchar_t*);             // 0x467320
     ~WideString() throw();                  // 0x40114f
 };
-struct String {
+struct String467360 {
     char* data;
-    String(const char*);                    // 0x467360
-    String& operator=(const String&) throw(); // 0x438c00
-    ~String() {
+    String467360(const char*);                    // 0x467360
+    String467360& operator=(const String467360&) throw(); // 0x438c00
+    ~String467360() {
         if (data && InterlockedDecrement((long*)(data - 4)) == 0)
             Mem_FreeOrRelease(data - 4, g_heap);
     }
 };
-struct TempString : String {
+struct TempString : String467360 {
     ~TempString() throw();                  // 0x40152d
 };
 TempString ToNarrow(const WideString&);      // 0x469760
@@ -158,7 +158,7 @@ void PlayerIdentifier::ctor_dtor(const PlayerId* id, Object* object, bool skip, 
     if (!other || !self) return;
 
     NameTable* names = g_names;
-    String name("Unknown");
+    String467360 name("Unknown");
     if (names) {
         Model* model = self->GetModel(0);
         Match* m = names->Find(&model->key, 0.0f, 0);

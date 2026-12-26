@@ -38,7 +38,7 @@ struct ConnBase {
 };
 
 namespace PCNetwork {
-struct GameConnection : ConnBase {
+struct PipeMessageClassStartReplicationResponseMessage642fa0 : ConnBase {
   Vec v0;
   Vec v1;
   Vec v2;
@@ -47,12 +47,12 @@ struct GameConnection : ConnBase {
   int f113c;
   char pad1140[0x1158 - 0x1140];
   MemberB b;
-  GameConnection(int x);
-  virtual ~GameConnection();
+  PipeMessageClassStartReplicationResponseMessage642fa0(int x);
+  virtual ~PipeMessageClassStartReplicationResponseMessage642fa0();
   static void operator delete(void* p) { Allocator* a = g_allocator; a->Free(p, MemTag(0x17)); }
 };
 }
 
-PCNetwork::GameConnection::~GameConnection() {
+PCNetwork::PipeMessageClassStartReplicationResponseMessage642fa0::~PipeMessageClassStartReplicationResponseMessage642fa0() {
 }
 // FUNCTION: 00643020 ??_GGameConnection@PCNetwork@@UAEPAXI@Z

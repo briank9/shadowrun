@@ -9,7 +9,7 @@ struct __declspec(align(8)) Iterator {
     void *node;
     void Begin();
     Object *Get();
-    void Advance();
+    void Advance_00480d20();
 };
 struct Owner {
     char pad[0x8c];
@@ -25,7 +25,7 @@ void Owner::Set(Target *target) {
     Iterator it = {&cache, 0};
     it.Begin();
     while (Object *object = it.Get()) {
-        it.Advance();
+        it.Advance_00480d20();
         object->Set(target);
     }
 }

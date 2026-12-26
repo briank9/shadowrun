@@ -4,13 +4,13 @@
 // NAME: sr::State_Strangle::Create
 namespace sr {
 extern int g_emitterType;
-struct Object {
+struct State5b7f20 {
     virtual void Update();
     int pad[2];
-    Object(int) throw();
+    State5b7f20(int) throw();
 };
-struct __declspec(novtable) Mid : Object {
-    Mid() throw() : Object(g_emitterType) {
+struct __declspec(novtable) Mid : State5b7f20 {
+    Mid() throw() : State5b7f20(g_emitterType) {
         m40 = 0; m44 = 0; m48 = 0; m50 = 0;
         m24 = 0; m61 = false; m5c = 0; m58 = 0;
     }

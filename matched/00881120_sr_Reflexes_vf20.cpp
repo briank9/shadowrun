@@ -3,14 +3,14 @@
 // NAME: sr::Tech::SyncObjects
 struct Obj;
 struct Cache;
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
   void Remove(Obj* o); // 0x480b20
 };
 
@@ -31,14 +31,14 @@ struct Reflexes {
   virtual void x1c();
   virtual void OnRemoved(Obj* o);     // 0x74
   virtual void OnAdded(Obj* o);       // 0x78
-  virtual void Collect(List* l);      // 0x7c
+  virtual void Collect(HandleList480fc0* l);      // 0x7c
   void vf20(Cache* prev);
 };
 
 // FUNCTION: 00881120
 void Reflexes::vf20(Cache* prev)
 {
-  List l;
+  HandleList480fc0 l;
   Collect(&l);
   __declspec(align(8)) CacheIter it(prev);
   it.Reset();

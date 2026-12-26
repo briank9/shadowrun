@@ -37,15 +37,15 @@ struct Group {
     ~Group();
 };
 
-struct Entry {
+struct Entry5cd2e0 {
     int data[12];
-    Entry();
-    ~Entry();
+    Entry5cd2e0();
+    ~Entry5cd2e0();
 };
 
-struct Context {
+struct AIMap5d86b0 {
     int data[3];
-    Context();
+    AIMap5d86b0();
     static void* operator new(unsigned size) {
         void* p = Mem_AllocWithTlsHeap(size, g_tlsHeap);
         if (!p) throw std::bad_alloc();
@@ -77,9 +77,9 @@ struct WorldAI : AI {
     Group group1cc, group1e4;
     Vector vector1fc;
     int field20c;
-    Entry entries[8];
-    Entry entry390;
-    Context* context;
+    Entry5cd2e0 entries[8];
+    Entry5cd2e0 entry390;
+    AIMap5d86b0* context;
     WorldAI(int arg);
     virtual ~WorldAI();
 };
@@ -90,7 +90,7 @@ WorldAI::WorldAI(int arg) : AI(arg)
 {
     g_worldAI = this;
     name.Assign(L"worldai");
-    context = new Context;
+    context = new AIMap5d86b0;
     flag178 = false;
     flag179 = false;
     Register(8, g_worldAIClass);

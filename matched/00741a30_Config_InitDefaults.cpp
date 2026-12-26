@@ -50,9 +50,9 @@ struct WS {
     static void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
     ~WS() { if (s && InterlockedDecrement(Rc()) == 0) Free(s - 4); }
 };
-struct Record {
+struct Record45b7b0 {
     int data[4];
-    ~Record();
+    ~Record45b7b0();
 };
 struct PlayerProfile {
     char pad[12];
@@ -77,7 +77,7 @@ struct PlayerProfile {
     bool fF4, fF5, fF6, fF7;
     int fF8, fFC, f100;
     bool f104, f105, f106;
-    Array<Record> left, right;
+    Array<Record45b7b0> left, right;
     void Config_InitDefaults(bool resetName);
 };
 struct ProfileTable { PlayerProfile* Find(const WS& key); };

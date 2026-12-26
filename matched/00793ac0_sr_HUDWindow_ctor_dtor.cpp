@@ -26,12 +26,12 @@ struct Layout {
     char pad[0x3c];
     ~Layout();                                                 // 0x7893c0
 };
-struct List {
+struct HandleList480fc0 {
     int allocator;
     void* head;
     int count, index;
     void DrainAndRelease();                                    // 0x481030
-    ~List();                                                   // 0x480fc0
+    ~HandleList480fc0();                                                   // 0x480fc0
 };
 struct Handle {
     unsigned value;
@@ -162,7 +162,7 @@ struct HUDWindow : Base {
     Entry* entry;
     int field1c;
     Layout layout;
-    List list;
+    HandleList480fc0 list;
     int field6c, field70, field74, field78, field7c, field80;
     Vector<Handle> vec84;
     Vector<IntVec> vec94;

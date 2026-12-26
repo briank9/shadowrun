@@ -99,7 +99,7 @@ struct Obj : ObjBase {
   unsigned flagsdcc;                               // +0xdcc
 
   bool IsBelow(Unit* u);                           // 0x8dc7e0
-  bool IsIdle();                                   // 0x959570
+  bool IsIdle_00959570();                                   // 0x959570
   bool IsStateNotThree(int s);                     // 0x7d8ca0
   bool GetByte2C();                                // 0x7d91f0
   bool SubReady();                                 // 0x9403a0
@@ -134,7 +134,7 @@ void Obj::ProcessAlertState(Unit* u) {
     if (HasRange(0x11)) GetRange(0x11)->Do(0);
     Tail();
   } else {
-    if (IsIdle()) {
+    if (IsIdle_00959570()) {
       if (IsStateNotThree(0xb) && !GetByte2C() && !SubReady())
         UpdateAlertState(1);
       else if (GetByte2C())

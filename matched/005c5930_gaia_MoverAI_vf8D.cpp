@@ -45,7 +45,7 @@ struct Cache {
     bool Check(int);
 };
 struct Distance { float x,y,z,squared; };
-struct Entry {
+struct Threat5ce5a0 {
     V4(a) virtual void v4();
     virtual bool AlwaysUpdate();
     virtual int Evaluate(bool);
@@ -73,23 +73,23 @@ struct Entry {
     bool IsVisible();
     bool IsMarked();
     void CacheData();
-    ~Entry();
+    ~Threat5ce5a0();
     Owner* Get() { return Resolve(&g_HandleTable[handle & 0xffff], handle); }
     Distance& GetDistance() { return IsVisible() || special ? nearPos : farPos; }
 };
 struct Listener {
     V4(a) V4(b) V4(c) virtual void va(); virtual void vb();
-    virtual void Changed(Entry*);
-    virtual void Found(Entry*);
+    virtual void Changed(Threat5ce5a0*);
+    virtual void Found(Threat5ce5a0*);
     V4(d) V4(e)
-    virtual void Nearby(Entry*);
-    virtual void Enabled(Entry*);
-    virtual void Alert(Entry*);
+    virtual void Nearby(Threat5ce5a0*);
+    virtual void Enabled(Threat5ce5a0*);
+    virtual void Alert(Threat5ce5a0*);
 };
-template<> inline void std::allocator<Entry*>::deallocate(Entry** p, size_t) {
+template<> inline void std::allocator<Threat5ce5a0*>::deallocate(Threat5ce5a0** p, size_t) {
     Mem_FreeOrRelease(p,g_heap);
 }
-typedef std::vector<Entry*> Entries;
+typedef std::vector<Threat5ce5a0*> Entries;
 struct Player {};
 struct PlayerRef { Player* Get(); };
 struct Body {
@@ -116,12 +116,12 @@ namespace gaia {
 struct MoverAI : Owner {
     virtual void v67();
     V16(j) V16(k) V4(l) V4(m)
-    virtual Entry* Create(Player*);                           // +0x240
+    virtual Threat5ce5a0* Create(Player*);                           // +0x240
     virtual void NotifyChange();
     virtual void v92();
     virtual int GetState(int);
     V4(n) V4(o) virtual void v9c(); virtual void v9d();
-    virtual double Delay(Entry*);
+    virtual double Delay(Threat5ce5a0*);
     char padD0[0x180-0xd0];
     Listener* listener;
     char pad184[0x1d8-0x184];
@@ -132,7 +132,7 @@ struct MoverAI : Owner {
     Entries primary;
     Entries secondary;
     bool Has(Player*);
-    void Retire(Entry*);
+    void Retire(Threat5ce5a0*);
     void UpdateTimer();
     void vf8D();
 };
@@ -147,14 +147,14 @@ void MoverAI::vf8D() {
     for (Player* p = iter.Get(); p; p = iter.Get()) {
         iter.Next();
         if (p == self || Has(p)) continue;
-        Entry* e = Create(p);
+        Threat5ce5a0* e = Create(p);
         if (!e) continue;
         e->Refresh();
         switch (e->Evaluate(false)) {
         case 0: first.push_back(e); break;
         case 1: second.push_back(e); break;
         case 2:
-            e->~Entry();
+            e->~Threat5ce5a0();
             Mem_FreeOrRelease(e,g_heap);
             e = 0;
             continue;
@@ -163,7 +163,7 @@ void MoverAI::vf8D() {
     }
     bool evaluate = true;
     for (Entries::iterator it = primary.begin(); it != primary.end();) {
-        Entry* e = *it;
+        Threat5ce5a0* e = *it;
         e->Refresh();
         e->Update();
         if (evaluate || currentFrame == e->frame) {
@@ -184,7 +184,7 @@ void MoverAI::vf8D() {
         } else ++it;
     }
     for (Entries::iterator it = secondary.begin(); it != secondary.end();) {
-        Entry* e = *it;
+        Threat5ce5a0* e = *it;
         e->Refresh();
         e->Update();
         if (currentFrame == e->frame || e->AlwaysUpdate()) {
@@ -207,7 +207,7 @@ void MoverAI::vf8D() {
     primary.insert(primary.end(),first.begin(),first.end());
     secondary.insert(secondary.end(),second.begin(),second.end());
     for (Entries::iterator it = primary.begin(); it != primary.end(); ++it) {
-        Entry* e = *it;
+        Threat5ce5a0* e = *it;
         e->Update();
         if (!e->enabled) {
             double elapsed = time - e->timestamp;
@@ -238,7 +238,7 @@ void MoverAI::vf8D() {
     if (primary.size() > 3) {
         int count = 0;
         for (Entries::iterator it = primary.begin(); it != primary.end();) {
-            Entry* e = *it;
+            Threat5ce5a0* e = *it;
             e->Update();
             if (e->cache.active || e->category == 6) ++it;
             else if (count >= 3) {

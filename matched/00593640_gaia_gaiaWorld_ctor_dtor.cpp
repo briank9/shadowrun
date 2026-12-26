@@ -1,10 +1,10 @@
 // STATUS: MATCH
 // DOES: [Objects] Destroys the game world with its lists of objects and named places.
 // NAME: gaia::gaiaWorld::~gaiaWorld
-struct List { char pad[0x10]; ~List(); };                  // 0x480fc0
+struct HandleList480fc0 { char pad[0x10]; ~HandleList480fc0(); };                  // 0x480fc0
 
-struct ListA { List l; ~ListA() {} };                      // out of line 0x4eaaa0
-struct Queue { List l; void DrainAndRelease(); ~Queue() {} };  // 0x481030 / dtor 0x5935a0  // 0x481030 / 0x5935a0
+struct ListA { HandleList480fc0 l; ~ListA() {} };                      // out of line 0x4eaaa0
+struct Queue { HandleList480fc0 l; void DrainAndRelease(); ~Queue() {} };  // 0x481030 / dtor 0x5935a0  // 0x481030 / 0x5935a0
 
 struct Service {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

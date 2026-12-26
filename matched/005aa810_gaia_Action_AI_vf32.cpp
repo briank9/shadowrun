@@ -92,14 +92,14 @@ struct Entry {
     virtual void f158(int);
 };
 
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct CacheIter {
@@ -120,7 +120,7 @@ struct Action_AI : Action_Migrate {
   bool done;               // +0x50
   char pad_51[7];
   int mode;                // +0x58
-  void Collect(List* l);   // 0x5b23d0
+  void Collect(HandleList480fc0* l);   // 0x5b23d0
   bool vf32();
 };
 
@@ -128,7 +128,7 @@ struct Action_AI : Action_Migrate {
 bool Action_AI::vf32()
 {
   if (!Action_Migrate::vf32()) {
-    List l;
+    HandleList480fc0 l;
     Collect(&l);
     __declspec(align(8)) CacheIter it((Cache*)&l);
     it.Reset();

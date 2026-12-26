@@ -20,7 +20,7 @@ struct Stream {
 };
 
 struct Obj {
-  void Save(Stream* s, Rec* r);                        // 0x46e150
+  void Save_0046e150(Stream* s, Rec* r);                        // 0x46e150
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -83,7 +83,7 @@ void GameType::vf02(Stream* s, Rec* r) {
   s->Write(&n, 4);
   for (int i = 0; i < n; i++) {
     unsigned* ph = &hB[i];
-    Resolve(&g_HandleTable[*ph & 0xffff], *ph)->Save(s, r);
+    Resolve(&g_HandleTable[*ph & 0xffff], *ph)->Save_0046e150(s, r);
   }
   Stream_WriteU32(s, &f3c);
   Stream_WritePairArray(s, &pairs);
@@ -91,10 +91,10 @@ void GameType::vf02(Stream* s, Rec* r) {
   s->Write(&n, 4);
   for (int i = 0; i < n; i++) {
     unsigned* ph = &hA[i];
-    Resolve(&g_HandleTable[*ph & 0xffff], *ph)->Save(s, r);
+    Resolve(&g_HandleTable[*ph & 0xffff], *ph)->Save_0046e150(s, r);
   }
   s->Write(&f60, 4);
-  f64->Save(s, r);
+  f64->Save_0046e150(s, r);
   Archive_WritePtr(s, &f40);
 }
 }

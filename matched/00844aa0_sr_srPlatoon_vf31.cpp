@@ -3,15 +3,15 @@
 namespace gaia {
 struct MissCineCoreAI {
     void** vptr;
-    void vf33();
+    void vf33_005a2330();
 };
 struct Encounter : MissCineCoreAI {
-    void vf33();
+    void vf33_005a2330();
 };
 }
 // FUNCTION: 00844aa0
-void gaia::Encounter::vf33()
+void gaia::Encounter::vf33_005a2330()
 {
-    MissCineCoreAI::vf33();
+    MissCineCoreAI::vf33_005a2330();
     ((void (__thiscall *)(void*))vptr[0x108 / 4])(this);
 }

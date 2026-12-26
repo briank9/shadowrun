@@ -8,7 +8,7 @@ struct Handler {
   virtual void Dispatch(int a, int b, int c);
 };
 
-struct Flags { bool Test(int f); };
+struct Flags { bool Test_00488ca0(int f); };
 extern int g_dispatchFlag;
 
 struct Child {
@@ -57,7 +57,7 @@ void Node::Dispatch(int a, int b, int c)
     Handler* h0 = ch->handler;
     if (h0) {
       h0->Dispatch(a, b, c);
-    } else if (ch->flags->Test(g_dispatchFlag)) {
+    } else if (ch->flags->Test_00488ca0(g_dispatchFlag)) {
       for (int j = 0; j < ch->subCount; j++) {
         Handler* h = ch->subs[j];
         if (h) h->Dispatch(a, b, c);

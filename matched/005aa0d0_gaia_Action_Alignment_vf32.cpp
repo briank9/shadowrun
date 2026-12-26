@@ -92,14 +92,14 @@ struct Entry {
     virtual void f158(int);
 };
 
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct Id {
@@ -130,7 +130,7 @@ struct Action_Alignment : Action_Migrate {
   int val;                 // +0x5c
   int mode;                // +0x60
   int extra;               // +0x64
-  void Collect(List* l);   // 0x5b23d0
+  void Collect(HandleList480fc0* l);   // 0x5b23d0
   bool vf32();
 };
 
@@ -140,7 +140,7 @@ bool Action_Alignment::vf32()
   if (!Action_Migrate::vf32()) {
     switch (mode) {
     case 1: {
-      List l;
+      HandleList480fc0 l;
       Collect(&l);
       __declspec(align(8)) CacheIter it((Cache*)&l);
       it.Reset();

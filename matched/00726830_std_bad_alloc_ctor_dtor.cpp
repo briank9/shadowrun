@@ -19,12 +19,12 @@ struct Item {
 };
 
 struct Owner {
-    void Add(Item* it);
+    void Add_007249d0(Item* it);
     void AddNew(int a, int b, int c, int d);
 };
 
 // FUNCTION: 00726830
 void Owner::AddNew(int a, int b, int c, int d)
 {
-    Add(new Item(a, b, c, d));
+    Add_007249d0(new Item(a, b, c, d));
 }

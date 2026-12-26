@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [HUD] Empties a piece of drawing work of the HUD so that it can be used again.
 // NAME: HudDrawItem::Reset
-struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
+struct Obj { char pad_0[0xc]; long rc; void Destroy_0046d8c0(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -18,7 +18,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 }
 
 struct Hnd { unsigned h; __forceinline Obj* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
-  __forceinline void Release() { Obj* o = Get(); if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy(); h = 0; } };
+  __forceinline void Release() { Obj* o = Get(); if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0(); h = 0; } };
 struct Name { int v; void Assign(const void* src); };
 extern char g_emptyName[];
 extern const float g_minusOne;

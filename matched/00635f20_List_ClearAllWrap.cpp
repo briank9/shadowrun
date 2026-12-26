@@ -1,15 +1,15 @@
 // STATUS: MATCH
 // NAME: GameSession::PlayerQueue::~PlayerQueue
 // DOES: [Network] Destroys a queue of waiting players and empties its list.
-struct List {
+struct List635a90 {
   char pad[0x20];
-  ~List();
+  ~List635a90();
 };
 struct Member {
   ~Member();
 };
 struct Container {
-  List nodes;
+  List635a90 nodes;
   Member member;
   ~Container();
 };

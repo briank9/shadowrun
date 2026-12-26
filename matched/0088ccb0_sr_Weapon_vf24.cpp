@@ -2,7 +2,7 @@
 // DOES: [Weapons] Passes a call on to the two further models of a weapon and then does the base class step.
 // NAME: sr::Weapon::ForwardToModels
 // sr::Weapon::vf24: forward the call to the two attached objects (if alive), then to the base
-struct Obj { void F(int a); };   // 0x401636
+struct Obj { void F_00404a10(int a); };   // 0x401636
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -32,9 +32,9 @@ struct Weapon : WeaponBase {
 void Weapon::vf24(int a)
 {
   Obj* o = Resolve(&g_HandleTable[h1 & 0xffff], h1);
-  if (o) o->F(a);
+  if (o) o->F_00404a10(a);
   o = Resolve(&g_HandleTable[h2 & 0xffff], h2);
-  if (o) o->F(a);
+  if (o) o->F_00404a10(a);
   WeaponBase::vf24(a);
 }
 }

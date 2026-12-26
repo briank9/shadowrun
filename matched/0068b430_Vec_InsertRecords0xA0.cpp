@@ -5,14 +5,14 @@
 void __stdcall Mem_FreeOrRelease(void* p, void* pool) throw();
 extern void* g_pool;
 #include <vector>
-struct Rec {
+struct Rec683e70 {
   char data[0xa0];
-  Rec(const Rec& o);
-  Rec& operator=(const Rec& o) throw();
+  Rec683e70(const Rec683e70& o);
+  Rec683e70& operator=(const Rec683e70& o) throw();
 };
-template<> inline void std::allocator<Rec>::deallocate(Rec* p, size_t) { Mem_FreeOrRelease(p, g_pool); }
+template<> inline void std::allocator<Rec683e70>::deallocate(Rec683e70* p, size_t) { Mem_FreeOrRelease(p, g_pool); }
 
 // FUNCTION: 0068b430
-void Vec_InsertRecords0xA0(std::vector<Rec>& v, std::vector<Rec>::iterator where, unsigned int n, const Rec& r) {
+void Vec_InsertRecords0xA0(std::vector<Rec683e70>& v, std::vector<Rec683e70>::iterator where, unsigned int n, const Rec683e70& r) {
   v.insert(where, n, r);
 }

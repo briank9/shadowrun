@@ -102,11 +102,11 @@ public:
 };
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
-struct List {
+struct HandleList480fc0 {
     std::list<Handle, GameAlloc<Handle> > items;
     int next;
-    List() : next(-1) {}
-    ~List();
+    HandleList480fc0() : next(-1) {}
+    ~HandleList480fc0();
     TestNode* Get(int n);
     void Remove(TestNode* node);
     void Push(const Handle& h) { items.push_back(h); }
@@ -138,9 +138,9 @@ int __stdcall TestHandlePools(void* context)
     }
 
     unsigned live = 0, created = 0, removed = 0;
-    List regular;
+    HandleList480fc0 regular;
     unsigned regularCount = 0;
-    List retained;
+    HandleList480fc0 retained;
     unsigned retainedCount = 0;
     while (created < 100000 || removed < created) {
         batch = Rand_NextWord() % 49 + 1;

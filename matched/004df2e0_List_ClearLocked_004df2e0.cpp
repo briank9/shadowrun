@@ -18,7 +18,7 @@ struct Tree {
     Node* head;
     unsigned size;
     Lock lock;
-    void Erase(Node* root);
+    void Erase_004dd8f0(Node* root);
     void ClearLocked();
 };
 
@@ -26,7 +26,7 @@ struct Tree {
 void Tree::ClearLocked()
 {
     lock.Enter();
-    Erase(head->parent);
+    Erase_004dd8f0(head->parent);
     head->parent = head;
     size = 0;
     head->left = head;

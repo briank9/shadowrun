@@ -43,13 +43,13 @@ struct HArray {
 };
 
 namespace Adept {
-struct Entity {
-  virtual ~Entity();
+struct Element5455d0 {
+  virtual ~Element5455d0();
   int pad[0x2f];
 };
 }
 namespace PixelStorm {
-struct EffectElement : Adept::Entity {
+struct EffectElement : Adept::Element5455d0 {
   HArray handles;       // 0xc0
   int pad_c8[2];
   unsigned h;           // 0xd0

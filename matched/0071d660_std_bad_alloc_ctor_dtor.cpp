@@ -13,11 +13,11 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct String {
+struct String467360 {
     char* s;
-    String(const char* p);                 // 0x467360
-    String(const String& o);
-    ~String() { if (s != 0 && InterlockedDecrement((long*)(s - 4)) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
+    String467360(const char* p);                 // 0x467360
+    String467360(const String467360& o);
+    ~String467360() { if (s != 0 && InterlockedDecrement((long*)(s - 4)) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
 };
 
 template<class T> struct Array {
@@ -53,7 +53,7 @@ template<class T> struct Vec {
 
 struct ResEntry {
     int d[3];
-    ResEntry(String a, String b, int c);   // 0x71d260
+    ResEntry(String467360 a, String467360 b, int c);   // 0x71d260
     static void* operator new(unsigned int size) {
         void* p = Mem_AllocWithTlsHeap(size, g_resHeap);
         if (p == 0) throw std::bad_alloc();
@@ -85,5 +85,5 @@ sr::srResourceManager::srResourceManager()
 {
     f48 = 0.0f;
     g_srResourceManager = this;
-    entries.PushBack(new ResEntry(String("game"), String("resources"), 0));
+    entries.PushBack(new ResEntry(String467360("game"), String467360("resources"), 0));
 }

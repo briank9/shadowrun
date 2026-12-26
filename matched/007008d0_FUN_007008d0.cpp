@@ -7,7 +7,7 @@ struct Buf {
   void* p;
   ~Buf() { if (p) Mem_FreeOrRelease(p, g_heap); }
 };
-struct __declspec(align(16)) Big {
+struct __declspec(align(16)) Big6fda10 {
   char pad0[0x9c];
   Buf b1;
   char pad1[0x3c];
@@ -17,4 +17,4 @@ struct __declspec(align(16)) Big {
   static void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
 // FUNCTION: 007008d0 ??_EBig@@QAEPAXI@Z
-void DeleteArray(Big* p) { delete[] p; }
+void DeleteArray(Big6fda10* p) { delete[] p; }

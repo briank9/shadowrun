@@ -1,14 +1,14 @@
 // STATUS: MATCH
 // DOES: [Audio] Mission script action that makes the chosen characters say a given line.
 // NAME: sr::Action_Vocalization::Execute
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct Id {
@@ -25,9 +25,9 @@ struct Entry {
 };
 
 struct CacheIter {
-    List* cache;
+    HandleList480fc0* cache;
     int pos;
-    CacheIter(List* c) : cache(c), pos(0) {}
+    CacheIter(HandleList480fc0* c) : cache(c), pos(0) {}
     void Reset();          // 0x480c70
     Entry* Next();         // 0x480de0
     void Release();        // 0x480d20
@@ -39,7 +39,7 @@ struct AIInterface {
   char pad_4[0x4c];
   bool done;                  // +0x50
   void vf33();                // 0x50afe0
-  void DispatchStateCheck(List* l);   // 0x5b23d0
+  void DispatchStateCheck(HandleList480fc0* l);   // 0x5b23d0
 };
 }
 
@@ -57,7 +57,7 @@ void Action_Vocalization::vf33()
 {
   Adept::AIInterface::vf33();
   if (!done) {
-    List l;
+    HandleList480fc0 l;
     DispatchStateCheck(&l);
     __declspec(align(8)) CacheIter it(&l);
     it.Reset();

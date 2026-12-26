@@ -8,14 +8,14 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 
-struct Entry {             // 0x10, dtor 0x480fc0
+struct HandleList480fc0 {             // 0x10, dtor 0x480fc0
   int al;
   void* head;
   int size;
   int idx;
-  ~Entry();
+  ~HandleList480fc0();
 };
-template<> inline void std::allocator<Entry*>::deallocate(Entry** p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+template<> inline void std::allocator<HandleList480fc0*>::deallocate(HandleList480fc0** p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 
 struct Member8 { ~Member8(); };
 
@@ -46,13 +46,13 @@ struct ObjectManagerBase {
 };
 
 struct ObjectManager : ObjectManagerBase {
-  Entry e138;
-  Entry e148;
+  HandleList480fc0 e138;
+  HandleList480fc0 e148;
   int field_158;
-  std::vector<Entry*> vec;   // 0x15c
+  std::vector<HandleList480fc0*> vec;   // 0x15c
   char pad_16c[0x14];
   List l180;
-  Entry e18c;
+  HandleList480fc0 e18c;
   Member8* p19c;
   LockedList l1a0;
   void vf21();
@@ -62,10 +62,10 @@ struct ObjectManager : ObjectManagerBase {
 // FUNCTION: 00723d80 ??1ObjectManager@@UAE@XZ
 ObjectManager::~ObjectManager() {
   vf21();
-  std::vector<Entry*>::iterator it = vec.begin();
+  std::vector<HandleList480fc0*>::iterator it = vec.begin();
   while (it != vec.end()) {
-    Entry* e = *it;
-    if (e) { e->~Entry(); Mem_FreeOrRelease(e, DAT_011e86d8); }
+    HandleList480fc0* e = *it;
+    if (e) { e->~HandleList480fc0(); Mem_FreeOrRelease(e, DAT_011e86d8); }
     it = vec.erase(it);
   }
   Member8* m = p19c;

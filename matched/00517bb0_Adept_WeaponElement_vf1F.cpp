@@ -39,13 +39,13 @@ template<class T> struct Array {
 struct Id {
   unsigned lo, hi;
 };
-struct Record {
+struct Record514290 {
   int flags, reserved;
   Id id;
   int data[6];
-  Record();                                            // 0x514290
-  ~Record();                                           // 0x513e90
-  Record& operator=(const Record&);                     // 0x517990
+  Record514290();                                            // 0x514290
+  ~Record514290();                                           // 0x513e90
+  Record514290& operator=(const Record514290&);                     // 0x517990
 };
 
 struct Elem {
@@ -53,10 +53,10 @@ struct Elem {
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
   virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
   virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-  virtual void v10(); virtual void vf11(Record&); virtual void v12(); virtual void v13();
+  virtual void v10(); virtual void vf11(Record514290&); virtual void v12(); virtual void v13();
   virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
   virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-  virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void vf1F(Array<Record>&);
+  virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void vf1F(Array<Record514290>&);
   char pad4[0xc];
   Id id;
 };
@@ -88,11 +88,11 @@ struct WeaponElement {
   Id extraId;             // +0x210
   char pad218[0x2c];
   int flags;              // +0x244
-  void vf1F(Array<Record>& result);
+  void vf1F(Array<Record514290>& result);
 };
 
 // FUNCTION: 00517bb0
-void WeaponElement::vf1F(Array<Record>& result)
+void WeaponElement::vf1F(Array<Record514290>& result)
 {
   int base = result.capacity;
   Elem* tail = extra.Get();
@@ -102,7 +102,7 @@ void WeaponElement::vf1F(Array<Record>& result)
   for (; i < elemCount; ++i) {
     Elem* e = elems[i].Get();
     if (e) {
-      Record* records = result.data;
+      Record514290* records = result.data;
       records[base + i].id.lo = e->id.lo;
       records[base + i].id.hi = e->id.hi;
       result[base + i].flags = flags;
@@ -110,7 +110,7 @@ void WeaponElement::vf1F(Array<Record>& result)
     }
   }
   if (tail) {
-    Record* records = result.data;
+    Record514290* records = result.data;
     records[base + i].id.lo = extraId.lo;
     records[base + i].id.hi = extraId.hi;
     tail->vf11(result[base + i]);

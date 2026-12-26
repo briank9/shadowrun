@@ -83,7 +83,7 @@ struct AddrBase {
 };
 struct Address : AddrBase { virtual void Init(); };
 #pragma pack(push, 4)
-struct Record {
+struct DedicatedServerInfo6f0670 {
     int pad[2];
     unsigned __int64 key;
     char pad10[0x44 - 0x10];
@@ -99,7 +99,7 @@ struct Record {
     Array<void*> second, third;
     char pad1f0[0x27c - 0x1f0];
     short checksum;
-    Record() throw() : flag88(true), flag92(true), nameA(0), nameB(0), nameC(0) {
+    DedicatedServerInfo6f0670() throw() : flag88(true), flag92(true), nameA(0), nameB(0), nameC(0) {
         first.data = 0;
         first.capacity = 0;
         second.data = 0;
@@ -107,8 +107,8 @@ struct Record {
         third.data = 0;
         third.capacity = 0;
     }
-    ~Record();                                                 // 0x6efca0
-    Record& operator=(const Record&);                          // 0x6f26e0
+    ~DedicatedServerInfo6f0670();                                                 // 0x6efca0
+    DedicatedServerInfo6f0670& operator=(const DedicatedServerInfo6f0670&);                          // 0x6f26e0
     static void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
     static void operator delete[](void* p, AllocDesc&) { Mem_FreeOrRelease(p, g_heap); }
     static __forceinline void* operator new[](unsigned n, AllocDesc& desc) {
@@ -123,7 +123,7 @@ struct Session {
     char pad[0x18];
     SyncInner inner;
     char pad34[0x50 - 0x34];
-    Array<Record> records;
+    Array<DedicatedServerInfo6f0670> records;
     char pad58[0x2e4 - 0x58];
     short checksum;
     char pad2e6[0x304 - 0x2e6];
@@ -134,7 +134,7 @@ struct Session {
     unsigned count;
     char pad338[0x340 - 0x338];
     double last, now;
-    void ReadRecord(const RawRecord&, Record&);                // 0x6f06d0
+    void ReadRecord(const RawRecord&, DedicatedServerInfo6f0670&);                // 0x6f06d0
     int Poll();
 };
 
@@ -155,7 +155,7 @@ int Session::Poll()
         for (unsigned i = 0; i < count; ++i) {
             state = 3;
             last = now;
-            Record entry;
+            DedicatedServerInfo6f0670 entry;
             ReadRecord(results[i], entry);
             bool add = true;
             if (entry.checksum != checksum) add = false;

@@ -19,7 +19,7 @@ struct __declspec(align(8)) Iterator {
     unsigned pos;
     void Start();
     Item* Get();
-    void Advance();
+    void Advance_00480d20();
 };
 
 // FUNCTION: 0075b0b0
@@ -31,7 +31,7 @@ int __stdcall List_CountMatching(Owner* owner)
     Iterator it = { &owner->list, 0 };
     it.Start();
     while (Item* item = it.Get()) {
-        it.Advance();
+        it.Advance_00480d20();
         if (!item->disabled && item->Matches())
             ++count;
     }

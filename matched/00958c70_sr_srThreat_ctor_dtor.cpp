@@ -5,7 +5,7 @@
 struct Tree { bool IsAncestorOf(Tree* t); };
 extern Tree* g_tree;
 
-struct HandleRef { int Resolve(); };
+struct HandleRef { int Resolve_006fd750(); };
 
 struct Source {
   char pad_0[0x8];
@@ -33,6 +33,6 @@ srThreat::srThreat(int a, Source* b) : gaia::Threat(a, b)
   f4e8 = 0.0f;
   f[8] = 0; f[9] = 0; f[10] = 0; f[0xb] = 0; f[0xc] = 0;
   if (b->tree->IsAncestorOf(g_tree))
-    Attach(b, b->h1c.Resolve());
+    Attach(b, b->h1c.Resolve_006fd750());
 }
 }

@@ -26,14 +26,14 @@ struct Name {
 };
 
 struct Cache;
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct CacheIter {
@@ -55,7 +55,7 @@ struct Action_Migrate {
   bool done;                  // +0x50
   Owner* owner;               // +0x54
   bool vf32();                // 0x5b22c0
-  void DispatchStateCheck(List* l);   // 0x5b23d0
+  void DispatchStateCheck(HandleList480fc0* l);   // 0x5b23d0
 };
 }
 
@@ -80,7 +80,7 @@ bool Action_Threat::vf32()
 {
   if (!gaia::Action_Migrate::vf32()) {
     Obj* o = FindTarget();
-    List l;
+    HandleList480fc0 l;
     DispatchStateCheck(&l);
     CacheIter it((Cache*)&l);
     it.Reset();

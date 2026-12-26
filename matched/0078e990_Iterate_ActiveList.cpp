@@ -16,7 +16,7 @@ struct __declspec(align(8)) Iterator {
     unsigned pos;
     void Start();
     Item* Get();
-    void Advance();
+    void Advance_00480d20();
 };
 struct Owner {
     char pad[0x5c];
@@ -30,7 +30,7 @@ void Owner::Iterate_ActiveList(int id)
     Iterator it = { &list, 0 };
     it.Start();
     while (Item* item = it.Get()) {
-        it.Advance();
+        it.Advance_00480d20();
         if (item->type->IsA(g_type) && item->id == id) {
             item->Process();
             break;

@@ -22,7 +22,7 @@ static __declspec(noinline) void Helper1(TaggedRec* self, Data1* p) {
     SetPtr(self, p, 0x8);
 }
 int __stdcall Send(int h, TaggedRec* m);
-static __declspec(noinline) int Query_GetValueWithOptOut(int h, int* out) {
+static __declspec(noinline) int Query_GetValueWithOptOut_00451e40(int h, int* out) {
     TaggedRec m; Data1 d;
     Helper1(&m, &d);
     Send(h, &m);
@@ -38,7 +38,7 @@ struct Screen {
 // FUNCTION: 00452060 ?CSettings_Control_Xbox_Thumbsticks_vf0A@Screen@@QAEHHHH@Z
 int Screen::CSettings_Control_Xbox_Thumbsticks_vf0A(int a, int b, int c) {
     if (a == f54) {
-        int fr = frames[Query_GetValueWithOptOut(f54, 0)];
+        int fr = frames[Query_GetValueWithOptOut_00451e40(f54, 0)];
         XuiElementPlayTimeline(h, fr, fr, fr + 1, 1, 1);
     }
     return Base(a, b, c);

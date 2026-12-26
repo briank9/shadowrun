@@ -6,7 +6,7 @@ struct Rel { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 
 struct Queue {
     int d[4];
-    void Drain();
+    void Drain_00481030();
     void Unlink();
     ~Queue() { Unlink(); }
 };
@@ -30,7 +30,7 @@ struct gaiaGameType : Adept::GameTypeRounds {
 
 // FUNCTION: 00590d80
 gaiaGameType::~gaiaGameType() {
-    q.Drain();
+    q.Drain_00481030();
     if (r128) r128->Release();
     if (r138) r138->Release();
 }

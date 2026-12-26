@@ -11,7 +11,7 @@ struct Buf { void* p; int n; Buf() : p(0), n(0) {} ~Buf(); };
 struct RefBuf { void* p; RefBuf() : p(0) {} ~RefBuf(); };
 struct StrBuf { void* p; StrBuf() : p(0) {} ~StrBuf(); };
 struct Quad { int a, b, c, d; Quad() : a(0), b(0), c(0), d(0) {} };
-struct Obf { unsigned enc; void Store(unsigned v); Obf() { Store(0); } ~Obf(); };
+struct Obf { unsigned enc; void Store_004ea950(unsigned v); Obf() { Store_004ea950(0); } ~Obf(); };
 
 namespace Adept {
 struct GameTypeMapReference : Base8 {

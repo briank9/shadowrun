@@ -10,7 +10,7 @@ struct Iface {
 struct Obj {
     int pad[2];
     Iface iface;
-    void Term();
+    void Term_009db090();
 };
 struct Sub {
     void fn();
@@ -18,7 +18,7 @@ struct Sub {
 // FUNCTION: 009db330
 void Sub::fn() {
     Obj* obj = (Obj*)((char*)this - 8);
-    obj->Term();
+    obj->Term_009db090();
     if (obj) obj->iface.v4(1);
     AkFree(g_pool, obj);
 }

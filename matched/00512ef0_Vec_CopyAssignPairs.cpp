@@ -7,7 +7,7 @@ extern void* g_heap;                                  // 0x011e86d8
 void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-struct Pair { int a; int b; Pair(); };
+struct Pair409360 { int a; int b; Pair409360(); };
 template<class T> struct Array {
     T* data;
     int capacity;
@@ -29,11 +29,11 @@ template<class T> struct Array {
         capacity = n;
     }
 };
-struct Vec4 { void SetCount(int n); int pad[4]; };
-struct Src { int count; int pad4; Pair* pairs; int padc; int* ints; };
+struct Vec4 { void SetCount_00512c30(int n); int pad[4]; };
+struct Src { int count; int pad4; Pair409360* pairs; int padc; int* ints; };
 struct Obj {
     char pad[0x294];
-    Array<Pair> pairs;   // 0x294
+    Array<Pair409360> pairs;   // 0x294
     Vec4 v;              // 0x29c
     int* ints;           // 0x2ac
     void CopyFrom(const Src& s);
@@ -42,7 +42,7 @@ struct Obj {
 void Obj::CopyFrom(const Src& s) {
     int n = s.count;
     pairs.Resize(n);
-    v.SetCount(n);
+    v.SetCount_00512c30(n);
     for (int i = 0; i < n; i++) {
         pairs.data[i] = s.pairs[i];
         ints[i] = s.ints[i];

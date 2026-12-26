@@ -51,19 +51,19 @@ struct Target {
 };
 struct Entry { char pad_0[8]; Tree* tree; char pad_c[0x1d8 - 0xc]; Hold* hold; };
 struct Node;
-struct Cache {
+struct HandleList480fc0 {
   int al;
   Node* head;
   int size;
   int link;
   Node* Buynode();   // 0x46c750
-  Cache() { head = Buynode(); size = 0; link = -1; }
-  ~Cache();          // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; link = -1; }
+  ~HandleList480fc0();          // 0x480fc0
 };
 struct CacheIter {
-  Cache* cache;
+  HandleList480fc0* cache;
   int pos;
-  CacheIter(Cache* c) : cache(c), pos(0) {}
+  CacheIter(HandleList480fc0* c) : cache(c), pos(0) {}
   void Reset();          // 0x480c70
   Entry* Next();         // 0x480de0
   void Release();        // 0x480d20
@@ -90,7 +90,7 @@ void Action_Magic::vf33()
   Adept::AIInterface::vf33();
   if (!done) {
     if (kind == 0) { done = true; return; }
-    Cache c;
+    HandleList480fc0 c;
     DispatchStateCheck(&c);
     CacheIter it(&c);
     it.Reset();

@@ -14,10 +14,10 @@ struct Record88 {
     Record88();                                    // 0x556b40
     Record88& operator=(const Record88&);          // 0x556b50
 };
-struct Record38 {
+struct ParameterScope555520 {
     unsigned words[14];
-    Record38();                                    // 0x555510
-    Record38& operator=(const Record38&);          // 0x555520
+    ParameterScope555520();                                    // 0x555510
+    ParameterScope555520& operator=(const ParameterScope555520&);          // 0x555520
 };
 struct Record0C { unsigned words[3]; };
 struct Record10 { unsigned words[4]; };
@@ -79,7 +79,7 @@ struct Snapshot {
     int used10,used14,used18,used1c,used20,used24,used28;
     char pad2c[0x200];
     Vec<Record88> a22c;
-    Vec<Record38> a23c;
+    Vec<ParameterScope555520> a23c;
     Vec<Record0C,g_Default> a24c;
     Vec<Record10> a25c;
     Vec<Short4> a26c;

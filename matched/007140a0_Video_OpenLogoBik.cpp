@@ -4,10 +4,10 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_StringHeap;
 
-struct String {
+struct String467360 {
   char* p;
-  String(const char* s);
-  ~String() {
+  String467360(const char* s);
+  ~String467360() {
     if (p != 0) {
       if (InterlockedDecrement((long*)p - 1) == 0)
         Mem_FreeOrRelease((long*)p - 1, g_StringHeap);
@@ -15,10 +15,10 @@ struct String {
   }
 };
 
-void Init_ConfigureSession(const String& name, int a, int b, int c, int d);
+void Init_ConfigureSession(const String467360& name, int a, int b, int c, int d);
 
 // FUNCTION: 007140a0
 void Credits_PlayMovie(int a) {
-  String s("logo_pc.bik");
+  String467360 s("logo_pc.bik");
   Init_ConfigureSession(s, a, 1, 0x258, 0);
 }

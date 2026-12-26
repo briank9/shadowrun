@@ -101,7 +101,7 @@ struct Session {
 extern Session g_session;                // 0x193e520
 struct AppState;
 extern AppState g_stateA, g_stateB;
-void Subsystems_ShutdownAll();
+void Subsystems_ShutdownAll_00609500();
 struct State { char pad_0[0x291]; bool flag; };
 extern State* g_state;
 struct Lists { void ClearLocked(); };
@@ -172,7 +172,7 @@ bool Game::Game_UnloadGameState(AppState* next)
     }
     Worker_Loop(reset);
     ResetState(false, false);
-    Subsystems_ShutdownAll();
+    Subsystems_ShutdownAll_00609500();
 
     if (g_session.state == 7 && g_session.GetFlagAF8())
       g_session.AuthorizeUserSlot(1);

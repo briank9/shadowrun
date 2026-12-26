@@ -16,9 +16,9 @@ struct z_stream {
     unsigned long adler;
     unsigned long reserved;
 };
-int __stdcall inflateInit2_(z_stream* strm, int windowBits, const char* version, int stream_size);
-int __stdcall inflate(z_stream* strm, int flush);
-int __stdcall inflateEnd(z_stream* strm);
+int __stdcall inflateInit2__00bb8b36(z_stream* strm, int windowBits, const char* version, int stream_size);
+int __stdcall inflate_00bb79ae(z_stream* strm, int flush);
+int __stdcall inflateEnd_00bb7bdc(z_stream* strm);
 
 // FUNCTION: 00bb31c0
 int __stdcall Hdr_ValidateVersion(unsigned char* dest, unsigned long* destLen, unsigned char* source,
@@ -35,15 +35,15 @@ int __stdcall Hdr_ValidateVersion(unsigned char* dest, unsigned long* destLen, u
     stream.zfree = 0;
     stream.opaque = 0;
 
-    err = inflateInit2_(&stream, windowBits, "1.1.4", sizeof(z_stream));
+    err = inflateInit2__00bb8b36(&stream, windowBits, "1.1.4", sizeof(z_stream));
     if (err != 0) return err;
 
-    err = inflate(&stream, 4);
+    err = inflate_00bb79ae(&stream, 4);
     if (err != 1) {
-        inflateEnd(&stream);
+        inflateEnd_00bb7bdc(&stream);
         return err == 0 ? -5 : err;
     }
     *destLen = stream.total_out;
-    err = inflateEnd(&stream);
+    err = inflateEnd_00bb7bdc(&stream);
     return err;
 }

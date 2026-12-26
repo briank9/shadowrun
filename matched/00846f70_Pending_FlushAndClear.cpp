@@ -8,9 +8,9 @@
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
-struct Node {
+struct HandleList480fc0 {
   char pad_0[0x10];
-  ~Node();                                   // 0x480fc0
+  ~HandleList480fc0();                                   // 0x480fc0
   void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
 struct List {
@@ -25,7 +25,7 @@ struct Rec {
 struct Pending {
   char pad_0[0x20c];
   std::vector<Rec> recs;                     // 0x20c
-  std::vector<Node*> nodes;                  // 0x21c
+  std::vector<HandleList480fc0*> nodes;                  // 0x21c
   List list;                                 // 0x22c
   int count;                                 // 0x24c
   void FlushAndClear();
@@ -34,8 +34,8 @@ struct Pending {
 // FUNCTION: 00846f70
 void Pending::FlushAndClear()
 {
-  std::vector<Node*>::iterator e = nodes.end();
-  for (std::vector<Node*>::iterator it = nodes.begin(); it != e; ++it)
+  std::vector<HandleList480fc0*>::iterator e = nodes.end();
+  for (std::vector<HandleList480fc0*>::iterator it = nodes.begin(); it != e; ++it)
     delete *it;
   nodes.clear();
   recs.clear();

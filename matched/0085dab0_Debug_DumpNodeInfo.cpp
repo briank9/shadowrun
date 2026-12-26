@@ -32,14 +32,14 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
-struct String {
+struct String467360 {
     char* p;
-    String(const char*);                    // 0x467360
-    String& operator=(const String&) throw(); // 0x438c00
-    String& operator=(const char*);          // 0x467930
+    String467360(const char*);                    // 0x467360
+    String467360& operator=(const String467360&) throw(); // 0x438c00
+    String467360& operator=(const char*);          // 0x467930
     bool Blank() const;                     // 0x466df0
     long* RC() const { return (long*)p - 1; }
-    ~String() { if (p && !InterlockedDecrement(RC())) Free(RC()); }
+    ~String467360() { if (p && !InterlockedDecrement(RC())) Free(RC()); }
 };
 struct WString {
     wchar_t* p;
@@ -55,7 +55,7 @@ struct ClassData {
 };
 extern ClassData *g_nodeClass, *g_namedClass;
 struct Resource { int id[2]; };
-String ModelName(const Resource&);          // 0x48a2b0
+String467360 ModelName(const Resource&);          // 0x48a2b0
 void Skill_NameLookupMagicTech(WString*, int); // 0x881330
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct Node {
@@ -105,7 +105,7 @@ struct Update {
 // FUNCTION: 0085dab0
 void Update::Debug_DumpNodeInfo(Change* change)
 {
-    String model("<NO NODE>");
+    String467360 model("<NO NODE>");
     unsigned short id = 0;
     WString name(L"<EMPTY>");
     int number = change->number;

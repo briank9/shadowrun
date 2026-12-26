@@ -3,12 +3,12 @@
 // NAME: sr::Tech::Create
 namespace sr {
 extern int g_emitterType;
-struct Object {
+struct Object8812b0 {
     virtual void Update();
     char pad[0x24];
-    Object(int) throw();
+    Object8812b0(int) throw();
 };
-struct srEmitter : Object {
+struct srEmitter : Object8812b0 {
     static void* operator new(unsigned, void*);
     static void operator delete(void*, void*);
     virtual void Update();
@@ -22,7 +22,7 @@ struct srEmitter : Object {
     volatile float f3c;
     volatile float f40;
     volatile int f44;
-    srEmitter() throw() : Object(g_emitterType) {
+    srEmitter() throw() : Object8812b0(g_emitterType) {
         f28 = 0;
         f30 = 0;
         f34 = 0;

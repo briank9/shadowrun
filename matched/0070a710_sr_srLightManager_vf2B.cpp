@@ -54,14 +54,14 @@ struct Index {
     int value;
     Index();                                     // 0x555b60
 };
-struct __declspec(align(16)) Entry {
+struct __declspec(align(16)) Entry705800 {
     char pad_0[0x10];
     Array<WS> names;                             // +0x10
     char pad_18[0x38 - 0x18];
     Array<Index> indices;                        // +0x38
-    Entry();                                     // 0x705800
-    ~Entry();                                    // 0x705830
-    Entry& operator=(const Entry& o);            // 0x709ef0
+    Entry705800();                                     // 0x705800
+    ~Entry705800();                                    // 0x705830
+    Entry705800& operator=(const Entry705800& o);            // 0x709ef0
 };
 struct Source {
     char pad_0[0x4c0];
@@ -69,7 +69,7 @@ struct Source {
 };
 struct Scene {
     char pad_0[0xc];
-    Array<Entry> entries;
+    Array<Entry705800> entries;
     void CopyFlaggedNodeValue(Source* src, int index, int value, int flag);   // 0x7a3f60
 };
 struct HandleEntry { Scene* obj; unsigned tag; };
@@ -100,7 +100,7 @@ void srLightManager::vf2B(Source* src, int i, int j)
     Scene* s = Resolve(&g_HandleTable[hScene & 0xffff], hScene);
     if (i >= s->entries.capacity)
         s->entries.Resize(i + 1);
-    Array<Entry>& entries = s->entries;
+    Array<Entry705800>& entries = s->entries;
     if (j >= entries.data[i].names.capacity) {
         entries.data[i].names.Resize(j + 1);
         entries.data[i].indices.Resize(j + 1);

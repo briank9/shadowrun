@@ -3,10 +3,10 @@
 // NAME: sr::AnimObeyCommand::Create
 namespace sr {
 extern int g_emitterType2;
-struct Object {
+struct Object46e410 {
     virtual void Update();
     int pad[2];
-    Object(int) throw();
+    Object46e410(int) throw();
 };
 struct Sub {
     int a1, a2;
@@ -20,13 +20,13 @@ struct Sub {
         a3 = 10;
     }
 };
-struct Obj : Object {
+struct Obj : Object46e410 {
     static void* operator new(unsigned, void*);
     static void operator delete(void*, void*);
     virtual void Update();
     int a0;
     Sub s;
-    Obj() throw() : Object(g_emitterType2), a0(0) {}
+    Obj() throw() : Object46e410(g_emitterType2), a0(0) {}
 };
 
 // FUNCTION: 00834430

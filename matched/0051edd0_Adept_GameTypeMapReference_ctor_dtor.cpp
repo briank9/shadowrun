@@ -5,9 +5,9 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();   // 0x466680
 extern int DAT_011e86d8;
 
-struct Component {
+struct Component46dee0 {
   char pad_4[0x8];
-  virtual ~Component();                                         // 0x46dee0
+  virtual ~Component46dee0();                                         // 0x46dee0
 };
 
 struct Pairs {
@@ -34,7 +34,7 @@ struct Obf {
 };
 
 namespace Adept {
-struct GameTypeMapReference : Component {
+struct GameTypeMapReference : Component46dee0 {
   Pairs pairs_0c;
   WSW s14;
   WS s18;

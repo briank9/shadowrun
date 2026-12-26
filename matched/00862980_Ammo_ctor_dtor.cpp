@@ -9,12 +9,12 @@ struct Obfuscated {
   ~Obfuscated();
 };
 
-struct Component {
+struct Component885830 {
   char pad_0[0x30];
-  virtual ~Component();
+  virtual ~Component885830();
 };
 
-struct Ammo : Component {
+struct Ammo : Component885830 {
   Obfuscated field_34;
   Obfuscated field_4c;
   virtual ~Ammo();

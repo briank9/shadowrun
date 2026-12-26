@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [Core] Frees all entries of a part of a sorted tree.
 // NAME: Tree_EraseSubtree_0049bac0
-struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
+struct Obj { char pad_0[0xc]; long rc; void Destroy_0046d8c0(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
 extern int g_heap;
@@ -23,7 +23,7 @@ struct TableRef {
   unsigned h;
   ~TableRef() {
     Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
   }
 };
 struct Value {

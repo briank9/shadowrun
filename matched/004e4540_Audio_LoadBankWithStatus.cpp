@@ -9,7 +9,7 @@ AKRESULT LoadBank(const wchar_t*, long, AkBankStatus&, unsigned long&);
 struct Key { const wchar_t* name; const wchar_t* Get() const { return name; } };
 struct Info { int field, value; };
 struct Iterator { void* node; };
-struct Map {
+struct Map4e3c90 {
   void* allocator;
   void* end;
   Iterator Find(const Key&);
@@ -17,7 +17,7 @@ struct Map {
 };
 struct Banks {
   char pad[8];
-  Map entries;
+  Map4e3c90 entries;
 };
 struct Audio {
   char pad[0xd];

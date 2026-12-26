@@ -40,16 +40,16 @@ template<class T> struct Array {
         capacity = n;
     }
 };
-struct Pair {
+struct Pair409360 {
   int a, b;
-  Pair() throw();              // 0x409360
-  Pair(int x, int y) : a(x), b(y) {}
+  Pair409360() throw();              // 0x409360
+  Pair409360(int x, int y) : a(x), b(y) {}
 };
 struct Index {
     unsigned value;
-    void Bind(const Array<Pair>&);            // 0x4ea9b0
+    void Bind(const Array<Pair409360>&);            // 0x4ea9b0
 };
-void ReadPairArray(Stream*, Array<Pair>*);    // 0x4e6750
+void ReadPairArray(Stream*, Array<Pair409360>*);    // 0x4e6750
 void ReadIndex(Stream*, Index*);              // 0x4eaa20
 struct ExtraData {
     int pad[2];
@@ -71,8 +71,8 @@ struct ObjectModel {
     void vf01(Stream*, const Id&, Ctx*);
 };
 struct ProjectileModel : ObjectModel {
-    Pair pairs[5];
-    Array<Pair> pairArray;
+    Pair409360 pairs[5];
+    Array<Pair409360> pairArray;
     Index field368;
     unsigned field36c;
     Block blocks[3];
@@ -128,7 +128,7 @@ void ProjectileModel::vf01(Stream* s, const Id& id, Ctx* c)
         s->Read(&field3b8, 12);
     s->Read(&flags[3], 1);
     if ((id.v & 0xfff00000) < 0x2100000) {
-        Pair unused(0, 0);
+        Pair409360 unused(0, 0);
         s->Read(&unused, 8);
     }
     s->Read(&flags[4], 1);

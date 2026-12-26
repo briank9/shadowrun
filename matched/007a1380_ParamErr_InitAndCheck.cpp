@@ -2,17 +2,17 @@
 // DOES: [Map] Marks a map sector as loaded and loads its collision files.
 // NAME: sr::srSector::LoadCollisionNow
 namespace Connect {
-struct ParamErrorBase {
+struct ParamErrorBase7a1040 {
   bool ctor_dtor();
 };
 }
 struct ParamHolder {
   char pad_0[0x180];
-  Connect::ParamErrorBase e180;
+  Connect::ParamErrorBase7a1040 e180;
   char pad_1[0x198 - 0x180 - 1];
-  Connect::ParamErrorBase e198;
+  Connect::ParamErrorBase7a1040 e198;
   char pad_2[0x1b0 - 0x198 - 1];
-  Connect::ParamErrorBase e1b0;
+  Connect::ParamErrorBase7a1040 e1b0;
   char pad_3[0x1e4 - 0x1b0 - 1];
   bool flag_1e4;
   void ParamErr_InitAndCheck();

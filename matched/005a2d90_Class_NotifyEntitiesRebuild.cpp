@@ -39,7 +39,7 @@ struct __declspec(align(8)) Iterator {
     void *node;
     void Begin();
     Entity *Get();
-    void Advance();
+    void Advance_00480d20();
 };
 struct Scene {
     char pad[0x8c];
@@ -54,7 +54,7 @@ void Scene::NotifyAndRebuild() {
     Iterator a = {&entities, 0};
     a.Begin();
     while (Entity *e = a.Get()) {
-        a.Advance();
+        a.Advance_00480d20();
         if (!e->methods->GetName(e).Blank()) {
             Name name; name.Assign(prefix);
             name.Append(separator);
@@ -66,7 +66,7 @@ void Scene::NotifyAndRebuild() {
     Iterator b = {&targets, 0};
     b.Begin();
     while (Entity *e = b.Get()) {
-        b.Advance();
+        b.Advance_00480d20();
         Name name; name.Assign(prefix);
         name.Append(separator);
         const wchar_t *text = e->name.p;

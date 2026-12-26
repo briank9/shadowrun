@@ -9,10 +9,10 @@ struct P44 { char pad[0x44]; };
 struct P48 { char pad[0x48]; };
 struct X4 : P44, Id4 { };
 struct X8 : P48, Id8 { };
-struct D {
+struct PartyUserTransaction67d030 {
     char p0[0xd0]; int type; char p1[0x8]; bool flag; char p2[0x43]; Id8 id; char p3[0xe0];
-    D();
+    PartyUserTransaction67d030();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x38)); } static void operator delete(void*, Tag);
 };
 // FUNCTION: 0074d570
-D* Create(X8* x) { D* d = new D; d->type = 1; Id8* ip = x; d->id = *ip; d->flag = false; return d; }
+PartyUserTransaction67d030* Create(X8* x) { PartyUserTransaction67d030* d = new PartyUserTransaction67d030; d->type = 1; Id8* ip = x; d->id = *ip; d->flag = false; return d; }

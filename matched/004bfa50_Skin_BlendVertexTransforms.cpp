@@ -22,12 +22,12 @@ struct Extra {
     return *this;
   }
 };
-struct Buffer {
+struct ChannelData471220 {
   char pad[0xc];
   int count[5], extraCount;
   char* data;
   int bytes, offset[5];
-  Buffer& operator=(const Buffer&);
+  ChannelData471220& operator=(const ChannelData471220&);
 };
 struct Mappings {
   char pad[0x60];
@@ -36,7 +36,7 @@ struct Mappings {
 };
 struct Mesh {
   char pad[0x40];
-  Buffer* buffers[2];
+  ChannelData471220* buffers[2];
 };
 struct HandleEntry { Mesh* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -62,19 +62,19 @@ struct Options { char pad[0xb8]; bool alternate; };
 struct Part { Options* options; Model* model; };
 struct Skin {
   Part parts[1];
-  void BlendVertexTransforms(unsigned, const Buffer*, Buffer*);
+  void BlendVertexTransforms(unsigned, const ChannelData471220*, ChannelData471220*);
 };
 
 inline void Prefetch(const void* p) { _mm_prefetch((const char*)p, _MM_HINT_NTA); }
 
 __forceinline void CopyExtra(Extra& d, const Extra& s, const Index* idx) { d = s; d.index = idx[s.index]; }
 // FUNCTION: 004bfa50
-void Skin::BlendVertexTransforms(unsigned slot, const Buffer* src, Buffer* dst)
+void Skin::BlendVertexTransforms(unsigned slot, const ChannelData471220* src, ChannelData471220* dst)
 {
   Model* m = parts[slot].model;
   Options* opt = parts[slot].options;
   Mesh* mesh = m->Resolve();
-  Buffer* initial = opt->alternate ? mesh->buffers[1] : mesh->buffers[0];
+  ChannelData471220* initial = opt->alternate ? mesh->buffers[1] : mesh->buffers[0];
 
   Vec4* src0 = (Vec4*)(src->data + src->offset[0]);
   Vec4* src1 = (Vec4*)(src->data + src->offset[1]);

@@ -45,12 +45,12 @@ struct VArr {                   // Array<Vec4> with out-of-line members
     VArr& operator=(const VArr& o);   // 0x7a4960
 };
 
-struct __declspec(align(16)) Entry {   // 0x40 bytes
+struct __declspec(align(16)) Entry705800 {   // 0x40 bytes
     char pad_0[0x30];
     Array<Vec4> vals;           // +0x30
-    Entry();                    // 0x705800
-    ~Entry();                   // 0x705830
-    Entry& operator=(const Entry& o);   // 0x709ef0
+    Entry705800();                    // 0x705800
+    ~Entry705800();                   // 0x705830
+    Entry705800& operator=(const Entry705800& o);   // 0x709ef0
 };
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -72,7 +72,7 @@ struct KeyValue {
 
 struct Grid {
     char pad_0[0xc];
-    Array<Entry> entries;       // +0x0c
+    Array<Entry705800> entries;       // +0x0c
     Array<VArr> tables;         // +0x14
     Array<KeyValue> lookup;     // +0x1c
     Array<Vec4> shared;         // +0x24

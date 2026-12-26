@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
 struct Obj {
-    void ReleaseMemberPointers();
+    void ReleaseMemberPointers_00ba3293();
 };
 void __stdcall SafeFree_Object(Obj* p);
 
@@ -11,7 +11,7 @@ int __stdcall Obj_ReleaseMembersAndFree(Obj* p) {
     if (p == 0) {
         r = 0x80070057;
     } else {
-        p->ReleaseMemberPointers();
+        p->ReleaseMemberPointers_00ba3293();
         SafeFree_Object(p);
         r = 0;
     }

@@ -52,13 +52,13 @@ struct InlineArrayAlloc {
     }
 };
 struct Index : InlineArrayAlloc { short value; };
-struct Entry {
+struct Entry596a00 {
     int fields[6];
-    ~Entry();                                       // 0x596a00
+    ~Entry596a00();                                       // 0x596a00
 };
 struct IntLinesTable : InlineArrayAlloc {
     int a, b;
-    Entry items[10];
+    Entry596a00 items[10];
     int fields[25], c;
     IntLinesTable() throw();                        // 0x5ec0c0
     IntLinesTable& operator=(const IntLinesTable&); // 0x5ec190

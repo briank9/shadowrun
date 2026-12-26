@@ -2,7 +2,7 @@
 // DOES: [Core] Calls a function of the given object with this object as the argument (double dispatch).
 namespace Netlib {
 struct DyconetHive {
-    void EnsureInitialized(void* tx);
+    void EnsureInitialized_0065b1b0(void* tx);
 };
 
 struct InitializeDyconetHiveTransaction {
@@ -12,5 +12,5 @@ struct InitializeDyconetHiveTransaction {
 
 // FUNCTION: 0065b790
 void Netlib::InitializeDyconetHiveTransaction::vf02(DyconetHive* hive) {
-    hive->EnsureInitialized(this);
+    hive->EnsureInitialized_0065b1b0(this);
 }

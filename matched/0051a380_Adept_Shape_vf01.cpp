@@ -59,10 +59,10 @@ __forceinline void ReleaseHandle(HandleEntry* p, const unsigned& h) {
   }
 }
 
-struct Ref {
-  Ref();                                  // 0x511750
-  ~Ref();                                 // 0x4d2f30
-  Ref& operator=(const Ref&);             // 0x49b540
+struct Ref49b540 {
+  Ref49b540();                                  // 0x511750
+  ~Ref49b540();                                 // 0x4d2f30
+  Ref49b540& operator=(const Ref49b540&);             // 0x49b540
   unsigned handle;
   __forceinline void Release() {
     ReleaseHandle(&g_HandleTable[handle & 0xffff], handle);
@@ -98,7 +98,7 @@ struct ShapeBase {
 };
 struct Shape : ShapeBase {
     Array<Slot> slots;           // +0x150
-    Array<Ref> refs;             // +0x158
+    Array<Ref49b540> refs;             // +0x158
     Array<ResourceId> ids;       // +0x160
     unsigned short index;        // +0x168
     void vf01(Stream* s, const Id& id, Ctx* c);

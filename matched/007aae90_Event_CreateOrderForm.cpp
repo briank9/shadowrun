@@ -56,7 +56,7 @@ struct Obj {
   int sel;                                         // +0xcec
   char pad_cf0[0xd50 - 0xcf0];
   Kind kind;                                       // +0xd50
-  bool IsIdle();                                   // 0x959570
+  bool IsIdle_00959570();                                   // 0x959570
   void Toggle(Unit* u, int b);                     // 0x7d9270
   void CreateOrderForm(Unit* u);
 };
@@ -64,7 +64,7 @@ struct Obj {
 // FUNCTION: 007aae90
 void Obj::CreateOrderForm(Unit* u) {
   sel = -1;
-  if (!IsIdle()) {
+  if (!IsIdle_00959570()) {
     if (!(u->team == g_NoTeam)) {
       OrderFormsrEvent* ev = new OrderFormsrEvent(u->team, kind, 3, 0, ref.Get()->Xf(), 0, 0, Order_Callback);
       ev->SetId(GetId(this, this, 0, 0, 0, 0, 1, 0));

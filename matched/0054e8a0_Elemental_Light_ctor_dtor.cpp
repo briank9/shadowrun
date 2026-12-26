@@ -59,7 +59,7 @@ struct WS {
     ~WS() { if (s) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } }
 };
 
-struct Entry { int data[2]; ~Entry(); };
+struct Entry402cf0 { int data[2]; ~Entry402cf0(); };
 template<class T> struct Array {
     T* data;
     int count;
@@ -77,7 +77,7 @@ struct Light : Base {
     Array<WS> names;
     Array<int> first;
     Array<int> second;
-    Array<Entry> entries;
+    Array<Entry402cf0> entries;
     char pad_214[0x4b0-0x214];
     Ref refA, refB, refC;   // +0x4b0, +0x4b4, +0x4b8
     TargetHandle target;

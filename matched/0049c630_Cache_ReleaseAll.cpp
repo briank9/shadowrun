@@ -49,7 +49,7 @@ struct Obj {
     Key64 key;                  // +0x10
     Key64 Key() const { return key; }
     const Key64& KeyRef() const { return key; }
-    void Destroy();             // 0x46d8c0
+    void Destroy_0046d8c0();             // 0x46d8c0
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -181,7 +181,7 @@ void Cache_ReleaseAll(Registry* reg)
                 }
                 Obj* o2 = r.Get();
                 if (InterlockedDecrement(&o2->rc) == 0) {
-                    o2->Destroy();
+                    o2->Destroy_0046d8c0();
                     r.h = 0;
                     done = false;
                 } else {

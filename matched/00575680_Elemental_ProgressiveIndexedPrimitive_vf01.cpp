@@ -51,13 +51,13 @@ template<class T> struct Array {
     }
 };
 
-struct Record {
+struct Record574cd0 {
     float a, b;
     int type;
     void* data;
     unsigned short count, size, first, last, index;
-    Record() throw();
-    Record& operator=(const Record& r) {
+    Record574cd0() throw();
+    Record574cd0& operator=(const Record574cd0& r) {
         a = r.a;
         b = r.b;
         type = r.type;
@@ -76,7 +76,7 @@ namespace Elemental {
 struct ProgressiveIndexedPrimitive : IndexedPrimitive {
     char pad0[0x120];
     unsigned fields[2];
-    Array<Record> records;
+    Array<Record574cd0> records;
     void vf01(Stream*, unsigned*, Ctx*);
 };
 
@@ -95,7 +95,7 @@ void ProgressiveIndexedPrimitive::vf01(Stream* s, unsigned* key, Ctx* c) {
         s->Serialize(&records.data[i].index, 2);
         s->Serialize(&records.data[i].first, 2);
         s->Serialize(&records.data[i].last, 2);
-        Record& r = records.data[i];
+        Record574cd0& r = records.data[i];
         r.data = ReadData(s, &records.data[i].count, &records.data[i].size, 8, 1);
     }
 }

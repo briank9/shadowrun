@@ -40,12 +40,12 @@ struct Part {                                           // +0x168
 struct Tail { Hd h1d0; int f1d8, f1dc; };
 struct Five { int f1e0, f1e4; Five() : f1e0(5) {} };
 struct T4 { int a, b; T4() : a(4), b((int)0x80000000) {} };
-struct Q {                                              // 0x198 bytes
+struct TrafficStatistics66a230 {                                              // 0x198 bytes
     int pad[0x64];
     int f190;
     int f194;
-    Q();                                                // 0x66a230
-    ~Q();                                               // 0x669f50
+    TrafficStatistics66a230();                                                // 0x66a230
+    ~TrafficStatistics66a230();                                               // 0x669f50
     void SetTickRate(unsigned v);                       // 0x66a020
 };
 struct Buf78 { int d[0x1e]; Buf78() { memset(d, 0, sizeof d); } };
@@ -82,8 +82,8 @@ struct Conduit {
     Part part;              // +0x168
     Tail tail;
     Five five;
-    Q q1;                   // +0x1e8
-    Q q2;                   // +0x380
+    TrafficStatistics66a230 q1;                   // +0x1e8
+    TrafficStatistics66a230 q2;                   // +0x380
     int f518;
     bool b51c;
     int f520;

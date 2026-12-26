@@ -43,13 +43,13 @@ struct Lines {
     wchar_t** data;
     const wchar_t* Get(int index) const { return data[index]; }
 };
-struct Entry {
+struct Entry596a00 {
     int fields[6];
-    ~Entry();                                       // 0x596a00
+    ~Entry596a00();                                       // 0x596a00
 };
 struct IntLinesTable {
     int a, b;
-    Entry items[10];
+    Entry596a00 items[10];
     int fields[25], c;
     IntLinesTable() throw();                        // 0x5ec0c0
     IntLinesTable& operator=(const IntLinesTable&); // 0x5ec190

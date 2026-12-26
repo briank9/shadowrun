@@ -56,12 +56,12 @@ struct Handle { int id; Handle(int); }; // 0x4e8df0
 extern int g_defaults;
 extern int g_params;
 extern const float g_transitionTime;
-struct List { int d[6]; ~List(); }; // 0x599460
+struct List599460 { int d[6]; ~List599460(); }; // 0x599460
 struct Path {
     Target a, b, c;
     bool valid;
     int pad64[5];
-    List list;
+    List599460 list;
     int rest[9];
     Path(); // 0x6015e0
     void BeginTransition(Target*, void*, int*, int*, Handle*, int, int, int, int, float); // 0x601680

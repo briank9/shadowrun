@@ -5,7 +5,7 @@ struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+__forceinline Obj* Resolve_006fd750(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
@@ -26,7 +26,7 @@ struct Target {
 };
 
 struct HandleRef {
-  int Resolve();     // 0x6fd750
+  int Resolve_006fd750();     // 0x6fd750
 };
 
 struct Obj {
@@ -50,15 +50,15 @@ struct Scene {
 // FUNCTION: 007c4e70
 void Scene::SetupAndForward()
 {
-  Obj* t = Resolve(&g_HandleTable[targetHandle & 0xffff], targetHandle);
-  Obj* me = Resolve(&g_HandleTable[handle & 0xffff], handle);
+  Obj* t = Resolve_006fd750(&g_HandleTable[targetHandle & 0xffff], targetHandle);
+  Obj* me = Resolve_006fd750(&g_HandleTable[handle & 0xffff], handle);
   if (me && t && timer == 0.0f) {
     Target* info = t->GetTargetInfo();
     int tg = info->GetTarget();
     int slot = info->GetSlot();
     bool r;
     if (tg != -1) {
-      int h = me->ref.Resolve();
+      int h = me->ref.Resolve_006fd750();
       Vec3 v;
       v.x = 3.402823466e+38F;
       v.y = 3.402823466e+38F;

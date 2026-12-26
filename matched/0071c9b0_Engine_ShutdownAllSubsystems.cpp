@@ -78,7 +78,7 @@ void Global_ReleaseHandleF_007f9470();             // 0x007f9470
 void Singleton_Destroy9();                         // 0x007f9760
 void Global_ReleaseObj1959550();                   // 0x007f9ef0
 void Global_ReleaseObj1959554();                   // 0x007fdfe0
-void Global_ReleaseHandleD();                      // 0x0076a290
+void Global_ReleaseHandleD_0076a290();                      // 0x0076a290
 void ReleaseGlobalPtr_007fe330();                  // 0x007fe330
 void Global_ReleaseSingletonG_007ffe40();          // 0x007ffe40
 void Global_ReleaseSingletonC_00800130();          // 0x00800130
@@ -418,7 +418,7 @@ int Engine_ShutdownAllSubsystems() {
         Singleton_Destroy9();
         Global_ReleaseObj1959550();
         Global_ReleaseObj1959554();
-        Global_ReleaseHandleD();
+        Global_ReleaseHandleD_0076a290();
         ReleaseGlobalPtr_007fe330();
         Global_ReleaseSingletonG_007ffe40();
         Global_ReleaseSingletonC_00800130();

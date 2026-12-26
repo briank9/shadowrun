@@ -30,7 +30,7 @@ struct Iterator {
     Cache* cache;
     unsigned index;
     void Begin();
-    void Advance();
+    void Advance_00480d20();
     Node* Current();
     Iterator(Cache* c) : cache(c), index(0) { Begin(); }
 };
@@ -96,7 +96,7 @@ void MoverAI::RebuildLinkedLists()
 
     Iterator it0(obj->First());
     while (Node* node = it0.Current()) {
-        it0.Advance();
+        it0.Advance_00480d20();
         unsigned* p = node->begin;
         unsigned* end = node->end;
         for (; p != end; ++p)
@@ -105,7 +105,7 @@ void MoverAI::RebuildLinkedLists()
 
     Iterator it1(obj->Second());
     while (Node* node = it1.Current()) {
-        it1.Advance();
+        it1.Advance_00480d20();
         unsigned* p = node->begin;
         unsigned* end = node->end;
         for (; p != end; ++p)
@@ -114,7 +114,7 @@ void MoverAI::RebuildLinkedLists()
 
     Iterator it2(obj->Third());
     while (Node* node = it2.Current()) {
-        it2.Advance();
+        it2.Advance_00480d20();
         unsigned* p = node->begin;
         unsigned* end = node->end;
         for (; p != end; ++p)

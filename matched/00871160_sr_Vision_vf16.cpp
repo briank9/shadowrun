@@ -244,7 +244,7 @@ struct Reflexes {
     unsigned owner;
     bool enabled;
     char pad2d[3];
-    void vf16(float dt);
+    void vf16_00880320(float dt);
     void vf29(int);
 };
 struct Vision : Reflexes {
@@ -255,7 +255,7 @@ struct Vision : Reflexes {
     Vec<VisionEntry>* results;
     float Factor(Config* p, float t);
     void Add(Obj* a, Obj* b, float unused, float w);
-    void vf16(float dt);
+    void vf16_00880320(float dt);
 };
 
     __declspec(noinline) float Vision::Factor(Config* p, float t) {
@@ -284,8 +284,8 @@ struct Vision : Reflexes {
     }
 
 // FUNCTION: 00871160
-void Vision::vf16(float dt) {
-    Reflexes::vf16(dt);
+void Vision::vf16_00880320(float dt) {
+    Reflexes::vf16_00880320(dt);
     Config* cfg = (Config*)ResolveMid(&g_HandleTable[hRef & 0xffff], hRef);
     Obj* self = ResolveMid(&g_HandleTable[owner & 0xffff], owner);
     Transform* xform = (Transform*)ResolveMid(&g_HandleTable[self->transform.h & 0xffff], self->transform.h);

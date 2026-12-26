@@ -38,7 +38,7 @@ struct Obj {
     char dead;
     char pad_905[0xf90 - 0x905];
     Hnd self;
-    bool IsReady();                   // 0x7afa30
+    bool IsReady_007afa30();                   // 0x7afa30
     bool Check(int e);                // 0x8dc880
     void GetPos(Vec3* out);           // 0x77d520
 };
@@ -72,7 +72,7 @@ void Scene::Scene_ProcessProximityEvents()
     if (g_ctl == 0) return;
     int k = tbl.Get();
     Obj* p = player.Get();
-    if (!p->IsReady()) return;
+    if (!p->IsReady_007afa30()) return;
     if (!p->Check(p->h1c.Get())) return;
     if (p->dead) return;
     Game* game = g_game;

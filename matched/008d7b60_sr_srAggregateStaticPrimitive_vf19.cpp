@@ -61,12 +61,12 @@ struct Mat3x4 {
   float basis[12];
   Mat3x4& operator=(const Mat3x4&);
 };
-struct __declspec(align(16)) Xf : Mat3x4 {
+struct __declspec(align(16)) Xf8d7520 : Mat3x4 {
   float m[12];
   int state;
   NodeRef node;
-  Xf& operator=(const Xf& o);
-  __forceinline void CopyFrom(const Xf& o) {
+  Xf8d7520& operator=(const Xf8d7520& o);
+  __forceinline void CopyFrom(const Xf8d7520& o) {
     Mat3x4::operator=(o);
     m[0] = o.m[0];
     m[1] = o.m[1];
@@ -93,7 +93,7 @@ struct srAggregateStaticPrimitive {
   NodeRef* refs;
   int count;
   char pad_e8[8];
-  Xf* xfs;
+  Xf8d7520* xfs;
   void vf19();
 };
 
@@ -101,7 +101,7 @@ struct srAggregateStaticPrimitive {
 void srAggregateStaticPrimitive::vf19() {
   // Insertion sort keeps each primitive's transform alongside its node.
   NodeRef cur;
-  Xf tmp;
+  Xf8d7520 tmp;
   int i = 1;
   int n = count;
   if (i < n) for (; i < count; i++) {

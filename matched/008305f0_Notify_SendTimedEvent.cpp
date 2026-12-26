@@ -12,7 +12,7 @@ struct Vec3 {
 };
 inline const Vec3& StaticVec() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 
-struct Event {
+struct Event8eb190 {
     P2 a;
     P2 b;
     Vec3 u;
@@ -30,7 +30,7 @@ struct Event {
     float f44;
     int i48;
     float f4c;
-    Event();
+    Event8eb190();
 };
 
 struct Obj;
@@ -68,7 +68,7 @@ struct Sender {
     virtual void v58(); virtual void v59(); virtual void v5a(); virtual void v5b(); virtual void v5c(); virtual void v5d(); virtual void v5e(); virtual void v5f();
     virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
     virtual void v68(); virtual void v69(); virtual void v6a(); virtual void v6b(); virtual void v6c(); virtual void v6d(); virtual void v6e();
-    virtual void SendEvent(Obj* target, Event* ev);   // 0x1bc
+    virtual void SendEvent(Obj* target, Event8eb190* ev);   // 0x1bc
     int pad_4;
     Tree* tree;          // +0x08
     int pad_c[4];
@@ -82,7 +82,7 @@ void __stdcall Notify_SendTimedEvent(Sender* s)
 {
     if (s->tree->IsAncestorOf(g_1959ea8) && s->EntryIsValid())
         return;
-    Event ev;
+    Event8eb190 ev;
     ev.f28 = s->ReadFloat284();
     ev.u = StaticVec();
     ev.v = Vec3(0.0f, 1.0f, 0.0f);

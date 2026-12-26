@@ -20,7 +20,7 @@ struct XUIData {
     int f0; int f4; int f8; int fc;
     char pad0[24];
 };
-static __declspec(noinline) void __stdcall Rec_InitTag7E0StoreFourB(XUIMessage* pMsg, XUIData* pData, int a0, int a4, int a8, int ac) {
+static __declspec(noinline) void __stdcall Rec_InitTag7E0StoreFourB_00b74bc7(XUIMessage* pMsg, XUIData* pData, int a0, int a4, int a8, int ac) {
     pMsg->Init(0x7e0);
     _XuiMessageExtra(pMsg, pData, sizeof(*pData));
     pData->f0 = a0; pData->f4 = a4; pData->f8 = a8; pData->fc = ac;
@@ -32,6 +32,6 @@ int __stdcall FUN_00b75ba6(int h);
 int __stdcall Prop_WriteStringValue(int hObj, int a1) {
     XUIMessage msg;
     XUIData d;
-    Rec_InitTag7E0StoreFourB(&msg, &d, 0, 0, 0, a1);
+    Rec_InitTag7E0StoreFourB_00b74bc7(&msg, &d, 0, 0, 0, a1);
     return Resource_InvokeChainForHandle(FUN_00b75ba6(hObj), &msg);
 }

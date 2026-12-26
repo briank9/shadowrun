@@ -17,7 +17,7 @@ struct Node {
 };
 struct List {
     Node* head;
-    void FreeAllNodes();
+    void FreeAllNodes_009b5110();
 };
 struct PoolB {
     int pad;
@@ -62,7 +62,7 @@ Obj::~Obj() {
     for (Node* p = m_list.head; p; p = p->next) {
         p->sub.Release();
     }
-    m_list.FreeAllNodes();
+    m_list.FreeAllNodes_009b5110();
     m_poolB.DestroyEntriesB();
     if (this == g_cur) {
         g_cur = 0;

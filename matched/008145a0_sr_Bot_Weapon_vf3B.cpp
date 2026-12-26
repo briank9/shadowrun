@@ -2,10 +2,10 @@
 // DOES: [AI] Rates how much a bot wants a weapon that lies nearby: compares it with its own two weapons, their ammunition and its preferences.
 // NAME: sr::Bot_Weapon::GetDesire
 #include <math.h>
-struct Pair {
+struct Pair409360 {
     int a, b;
-    Pair();                                     // 0x409360
-    Pair(const Pair& o) : a(o.a), b(o.b) {}
+    Pair409360();                                     // 0x409360
+    Pair409360(const Pair409360& o) : a(o.a), b(o.b) {}
 };
 struct Sub { char pad[0x24]; int pos; };
 struct Ent {
@@ -85,7 +85,7 @@ struct Ent {
     virtual Sub* GetSub(int);                  // 0x124
     int id;              // +4
     char pad8[0x20 - 8];
-    Pair key;            // +0x20
+    Pair409360 key;            // +0x20
     char pad28[0x580 - 0x28];
     float f580;          // +0x580
 };
@@ -99,7 +99,7 @@ struct Owner {
     int cur[2];          // +0x260
     int max[2];          // +0x268
     char pad270[0x2a8 - 0x270];
-    Pair keys[2];        // +0x2a8
+    Pair409360 keys[2];        // +0x2a8
     char pad2b8[0x2d8 - 0x2b8];
     int al;              // +0x2d8
     Elem* first;         // +0x2dc
@@ -113,7 +113,7 @@ struct Obj {
     double time;         // +0x30
     char pad38[0x1d8 - 0x38];
     Owner* owner;        // +0x1d8
-    float Lookup(Pair key);                     // 0x778540
+    float Lookup(Pair409360 key);                     // 0x778540
     float GetFloat(Ent* e);                     // 0x7785b0
     float ScaleIfActive(void* who, float f, int* pos);   // 0x774780
 };
@@ -158,7 +158,7 @@ float Bot_Weapon::vf3B()
         return 0.0f;
     if (ow->b1e3)
         return 0.0f;
-    Pair keys[2];
+    Pair409360 keys[2];
     Ent* slots[2];
     float ratio[2];
     float scores[2];
@@ -187,7 +187,7 @@ float Bot_Weapon::vf3B()
         Ent* e = ow->Handle_ResolveIndexed(i);
         if (!e)
             continue;
-        Pair k = e->key;
+        Pair409360 k = e->key;
         float v = o->GetFloat(e);
         if (v <= 0.0f)
             continue;

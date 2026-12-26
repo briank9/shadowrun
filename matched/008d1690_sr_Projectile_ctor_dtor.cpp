@@ -25,12 +25,12 @@ struct Owned {
   }
 };
 
-struct Object {
-  virtual ~Object();
+struct Object8e4320 {
+  virtual ~Object8e4320();
 };
 
 namespace sr {
-struct Projectile : Object {
+struct Projectile : Object8e4320 {
   char pad_4[0x3c0 - 4];
   Owned m;        // +0x3c0
   virtual ~Projectile();

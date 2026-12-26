@@ -11,14 +11,14 @@ struct hkByteArray {
 };
 struct Atoms { int f0; short f4; };
 void freeAtoms(Atoms* a);                              // 0x00adeb70
-struct Entry { int f0, f4, f8, fc, f10, f14, f18; ~Entry(); };    // 0x00abda10
-void removeEntry(void* world, Entry* e, int flag);     // 0x00accf30
+struct Entryabda10 { int f0, f4, f8, fc, f10, f14, f18; ~Entryabda10(); };    // 0x00abda10
+void removeEntry(void* world, Entryabda10* e, int flag);     // 0x00accf30
 struct Data : hkBaseObject { int f4, f8;
     hkByteArray m_buf; int f18, f1c, f20, f24; Atoms* m_atoms; int f2c;
     __forceinline ~Data() { if (m_atoms) freeAtoms(m_atoms); }
 };
 struct Constraint : hkBaseObject {
-    int f4, f8; void* m_world; int f10; Data m_data; Entry m_entry;
+    int f4, f8; void* m_world; int f10; Data m_data; Entryabda10 m_entry;
     virtual ~Constraint();
 };
 // FUNCTION: 00acbc60

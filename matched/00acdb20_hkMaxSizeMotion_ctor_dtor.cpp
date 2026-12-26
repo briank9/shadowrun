@@ -40,7 +40,7 @@ struct hkSweptTransform {
     hkQuaternion m_rotation0, m_rotation1;
     hkVector4 m_centerOfMassLocal;
 };
-struct hkMotionState {
+struct hkMotionStateaa3cb0 {
     hkTransform m_transform;             // 0x00
     hkSweptTransform m_sweptTransform;   // 0x40
     hkVector4 m_deltaAngle;              // 0x90
@@ -51,8 +51,8 @@ struct hkMotionState {
     hkReal m_angularDamping;             // 0xb0
     hkUint16 m_deactivationClass, m_b6;
     int m_b8, m_bc;
-    __forceinline hkMotionState() {}
-    hkMotionState& operator=(const hkMotionState& o);
+    __forceinline hkMotionStateaa3cb0() {}
+    hkMotionStateaa3cb0& operator=(const hkMotionStateaa3cb0& o);
 };
 struct hkMaxSizeMotion;
 
@@ -66,7 +66,7 @@ struct hkMotion : public hkReferencedObject {
     hkUint8 m_type;                              // 0x08
     hkUint8 m_deactivationIntegrateCounter;      // 0x09
     hkUint16 m_deactivationNumInactiveFrames[2]; // 0x0a
-    hkMotionState m_motionState;                 // 0x10
+    hkMotionStateaa3cb0 m_motionState;                 // 0x10
     hkVector4 m_inertiaAndMassInv;               // 0xd0
     hkVector4 m_linearVelocity, m_angularVelocity; // 0xe0
     hkVector4 m_deactivationRefPosition[2];      // 0x100
@@ -132,7 +132,7 @@ struct hkRigidBody {
 void hkRigidBody_createMotion(int type, const hkVector4& position, const hkQuaternion& rotation, hkReal mass,
     const hkMatrix3& inertia, const hkVector4& centerOfMassLocal, hkReal maxLinearVelocity,
     hkReal maxAngularVelocity, hkMotion* motionBufferOut);
-void hkSweptTransformUtil_freezeMotionState(hkReal time, hkMotionState& motionState);
+void hkSweptTransformUtil_freezeMotionState(hkReal time, hkMotionStateaa3cb0& motionState);
 
 void setMotionType(hkRigidBody* body, int newState, bool toDynamic, bool preserveSaved, hkWorld* world)
 {

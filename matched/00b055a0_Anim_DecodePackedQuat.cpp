@@ -11,7 +11,7 @@ struct __declspec(align(16)) hkVector4 {
 
 struct hkQuaternion {
   hkVector4 m_vec;
-  void setShortestRotation(const hkVector4& from, const hkVector4& to);
+  void setShortestRotation_00b3c140(const hkVector4& from, const hkVector4& to);
 };
 
 unsigned Pack_Float4ToUint32(const float* p);
@@ -48,7 +48,7 @@ hkBool AnimDecoder::Decode(PackState* s) {
   }
   if (!s->valid) {
     hkQuaternion q;
-    q.setShortestRotation(ref, s->vec);
+    q.setShortestRotation_00b3c140(ref, s->vec);
     s->valid = true;
     s->packed = Pack_Float4ToUint32(&q.m_vec.x);
     return true;

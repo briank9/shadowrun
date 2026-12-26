@@ -43,8 +43,8 @@ __forceinline LogObj* CacheLog()
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                             // 0x11e86d8
 
-struct Node {
-    ~Node();                                     // 0x480fc0
+struct HandleList480fc0 {
+    ~HandleList480fc0();                                     // 0x480fc0
 };
 
 struct Entity {
@@ -72,7 +72,7 @@ struct CacheIter {
 
 struct World {
     char pad_0[0x15c];
-    std::vector<Node*> nodes;                    // +0x15c (first at +0x160)
+    std::vector<HandleList480fc0*> nodes;                    // +0x15c (first at +0x160)
     int current;                                 // +0x16c
     char pad_170[0x18c - 0x170];
     char cache[1];                               // +0x18c
@@ -92,12 +92,12 @@ void World::CleanDynamicEntities()
         if (!e->Dead() && e->CheckDeletesAfterRound())
             e->v15();
     }
-    std::vector<Node*>::iterator i = nodes.begin();
+    std::vector<HandleList480fc0*>::iterator i = nodes.begin();
     current = -1;
     while (i != nodes.end()) {
-        Node* n = *i;
+        HandleList480fc0* n = *i;
         if (n) {
-            n->~Node();
+            n->~HandleList480fc0();
             Mem_FreeOrRelease(n, g_heap);
         }
         nodes.erase(i);

@@ -5,9 +5,9 @@ struct Base {
     virtual ~Base();
     char pad[0x74];
 };
-struct List { ~List(); };
+struct List424030 { ~List424030(); };
 struct ScoreBoard : Base {
-    List entries;
+    List424030 entries;
     virtual ~ScoreBoard();
 };
 extern ScoreBoard* current;

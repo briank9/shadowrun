@@ -60,17 +60,17 @@ template<class T> struct Array {
         return *this;
     }
 };
-struct Pair {
+struct Pair409360 {
   int a, b;
-  Pair() throw();              // 0x409360
-  Pair& operator=(const Pair& p) { a = p.a; b = p.b; return *this; }
-  bool operator==(const Pair& p) const { return a == p.a && b == p.b; }
+  Pair409360() throw();              // 0x409360
+  Pair409360& operator=(const Pair409360& p) { a = p.a; b = p.b; return *this; }
+  bool operator==(const Pair409360& p) const { return a == p.a && b == p.b; }
 };
 struct Index {
     unsigned value;
-    void Bind(const Array<Pair>&);            // 0x4ea9b0
+    void Bind(const Array<Pair409360>&);            // 0x4ea9b0
 };
-void ReadPairArray(Stream*, Array<Pair>*);    // 0x4e6750
+void ReadPairArray(Stream*, Array<Pair409360>*);    // 0x4e6750
 void ReadIndex(Stream*, Index*);              // 0x4eaa20
 struct ExtraData {
     int pad[2];
@@ -79,7 +79,7 @@ struct ExtraData {
 extern Table* g_extraTable;                   // 0x1941a2c
 ExtraData* ReadExtra(Stream*, Ctx*, Table*);  // 0x6abdb0
 void ReadIntArray(Stream*, Array<int>*);     // 0x4b8a10
-extern Pair g_invalid;
+extern Pair409360 g_invalid;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct WString {
     char* data;
@@ -95,40 +95,40 @@ void ReadString(Stream*, WString*);           // 0x490350
 namespace sr {
 struct ObjectModel {
     char pad0[0x48];
-    Pair field48;
+    Pair409360 field48;
     char pad50[0x338 - 0x50];
     void vf01(Stream*, const Id&, Ctx*);
 };
 struct WeaponModel : ObjectModel {
-    Array<Pair> pairs;
+    Array<Pair409360> pairs;
     Index index;
     bool field344, field345, field346, field347;
     bool field348, field349, field34a, field34b;
     bool field34c, field34d, field34e, field34f, field350;
     int field354, field358, field35c, field360, field364, field368, field36c;
-    Pair field370;
+    Pair409360 field370;
     int field378, field37c, field380, field384;
     int field388, field38c, field390;
     float field394;
-    Pair field398;
+    Pair409360 field398;
     int field3a0;
     float field3a4, field3a8, field3ac, field3b0, field3b4;
     float field3b8, field3bc, field3c0, field3c4, field3c8;
-    Pair field3cc, field3d4, field3dc, field3e4, field3ec, field3f4;
+    Pair409360 field3cc, field3d4, field3dc, field3e4, field3ec, field3f4;
     int field3fc, field400, field404, field408, field40c, field410;
     ExtraData *field414, *field418, *field41c, *field420, *field424, *field428;
     int field42c, field430, field434, field438;
     float field43c, field440, field444, field448, field44c, field450, field454;
-    Pair field458, field460, field468, field470, field478, field480, field488;
-    Pair field490, field498, field4a0, field4a8, field4b0, field4b8, field4c0;
+    Pair409360 field458, field460, field468, field470, field478, field480, field488;
+    Pair409360 field490, field498, field4a0, field4a8, field4b0, field4b8, field4c0;
     int field4c8;
     bool field4cc, field4cd, field4ce, field4cf, field4d0;
     int field4d4, field4d8, field4dc, field4e0, field4e4;
-    Array<Pair> field4e8, field4f0, field4f8;
+    Array<Pair409360> field4e8, field4f0, field4f8;
     int field500, field504, field508, field50c, field510, field514;
-    Pair field518, field520, field528, field530, field538, field540;
+    Pair409360 field518, field520, field528, field530, field538, field540;
     int field548, field54c, field550, field554, field558, field55c;
-    Pair field560, field568, field570, field578, field580;
+    Pair409360 field560, field568, field570, field578, field580;
     Array<int> field588, field590;
     int field598, field59c, field5a0, field5a4, field5a8;
     Array<int> field5ac, field5b4;
@@ -193,7 +193,7 @@ void WeaponModel::vf01(Stream* s, const Id& id, Ctx* c)
         ReadPairArray(s, &pairs);
     else {
         pairs.Resize(11);
-        Pair* first = pairs.data;
+        Pair409360* first = pairs.data;
         s->Read(first, 8);
     }
     ReadIndex(s, &index);

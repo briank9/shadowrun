@@ -20,12 +20,12 @@ struct Mgr {
 };
 extern Mgr* g_mgr;                                     // DAT_0127967c
 
-struct DeferredDeleteable {
-  virtual ~DeferredDeleteable();                       // 0xbccad0
+struct DeferredDeleteablebccad0 {
+  virtual ~DeferredDeleteablebccad0();                       // 0xbccad0
 };
 
 namespace DirectX {
-struct DXCubeTexture : DeferredDeleteable {
+struct DXCubeTexture : DeferredDeleteablebccad0 {
   void* m_tex;                                         // +0x04 IDirect3DCubeTexture9*
   virtual void v1();
   virtual void Detach();

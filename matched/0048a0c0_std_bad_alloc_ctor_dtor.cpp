@@ -85,21 +85,21 @@ extern LogSlot* g_resLog;
 struct Target { char pad_0[0x18]; int id; };
 inline Target* Get(Target** t) { return *t; }
 
-namespace IO { struct Resource; }
+namespace IO { struct Resource489c90; }
 struct ResMgr {
-    void Register(IO::Resource* r, Target** t);     // 0x484fd0
+    void Register(IO::Resource489c90* r, Target** t);     // 0x484fd0
 };
 
 namespace IO {
 struct Owner { char pad_0[0x1c]; int id; };
-struct Resource {
+struct Resource489c90 {
     static void* operator new(unsigned size) {
         void* p = Mem_AllocWithTlsHeap(size, DAT_01268e30);
         if (p == 0) throw std::bad_alloc();
         return p;
     }
     static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_01268e30); }
-    Resource(const char* name, int a, int b);   // 0x489c90
+    Resource489c90(const char* name, int a, int b);   // 0x489c90
     char pad_0[0x28];
     const char* name;
     Owner* owner;
@@ -111,7 +111,7 @@ struct Resource {
 // FUNCTION: 0048a0c0
 void Resource_Create(const char* name, Target** t)
 {
-    IO::Resource* r = new IO::Resource(name, 0, 1);
+    IO::Resource489c90* r = new IO::Resource489c90(name, 0, 1);
     if (g_resLog == 0) {
         CritSect_EnterAddRef();
         static LogSlot s_slot(0, "resource");

@@ -209,12 +209,12 @@ struct PartyState {
     void InitUser(const UserIdentifier&);               // 6a0870
     void SetUser(const UserIdentifier&);                // 68fa10
 };
-struct Record {
+struct Record6a18e0 {
     int vt;
     char name[0x40];
     int d[(0x178 - 0x44) / 4];
-    Record(const PartyState&);                          // 691140
-    ~Record();                                          // 6a18e0
+    Record6a18e0(const PartyState&);                          // 691140
+    ~Record6a18e0();                                          // 6a18e0
     void CopyUser(const UserIdentifier&);               // 68f910
 };
 struct GamerTag { wchar_t s[0x20]; };
@@ -297,7 +297,7 @@ struct PartyConnection {
     void Kick(const GamerTag&);                         // 698540
     void OnLeaderLeft();                                // 698ec0
     bool HasUser(const UserIdentifier&);                // 63d930
-    void CreateKeyPairTxn(const Record&);               // 694b80
+    void CreateKeyPairTxn(const Record6a18e0&);               // 694b80
     PartyUser* GetPartyUser(const UserIdentifier&);     // 68cee0
     void PushNamedEntry(int, const GamerTag&);          // 690cf0
     bool IsLeader();                                    // 693710
@@ -339,7 +339,7 @@ void PartyConnection::Update()
     bool leader = host->leader;
     if (leader && !HasUser(s.user)) {
         s.SetUser(GetUserIdentifier());
-        Record record(s);
+        Record6a18e0 record(s);
         record.CopyUser(GetUserIdentifier());
         CreateKeyPairTxn(record);
         PARTY_LOG(1, "party has lost the leader, now assuming leadership")

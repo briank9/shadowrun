@@ -12,7 +12,7 @@ struct CRITICAL_SECTION_;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_*);
 
-int __cdecl w_vsprintf_s(char* buf, const char* fmt, ...);   // 0x633360
+int __cdecl w_vsprintf_s_00633360(char* buf, const char* fmt, ...);   // 0x633360
 
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
@@ -53,7 +53,7 @@ LogNode* LogNode::Register(const char* path, LogNode* parent) {
     strncpy_s(name, 0x100, path, len);
     _strlwr_s(name, 0x100);
     if (strnlen(this->full, 0x7fffffff) > 0)
-      w_vsprintf_s(full, "%s:%s", this->full, name);
+      w_vsprintf_s_00633360(full, "%s:%s", this->full, name);
     else
       strncpy_s(full, 0x100, name, 0x100);
     LogNode* c = new LogNode(full, name);

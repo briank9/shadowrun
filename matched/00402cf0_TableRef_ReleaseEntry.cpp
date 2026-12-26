@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [Core] Gives up a counted reference to an object behind a handle; the object is destroyed with the last one.
 // NAME: HandleRef_Release_00402cf0
-struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
+struct Obj { char pad_0[0xc]; long rc; void Destroy_0046d8c0(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -24,5 +24,5 @@ struct TableRef {
 void TableRef::TableRef_ReleaseEntry()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+  if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
 }

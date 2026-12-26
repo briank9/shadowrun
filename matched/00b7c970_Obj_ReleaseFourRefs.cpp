@@ -5,10 +5,10 @@ struct Entry {
   int field0;
   void *data;
 };
-struct Array {
+struct Arrayb7ad10 {
   void *data;
   int count, capacity;
-  ~Array();
+  ~Arrayb7ad10();
 };
 struct Other {
   void *data;
@@ -23,7 +23,7 @@ struct Entries {
 struct Obj {
   int field0;
   void *a, *b, *c;
-  Array first, second;
+  Arrayb7ad10 first, second;
   Other third;
   Entries entries;
   ~Obj();

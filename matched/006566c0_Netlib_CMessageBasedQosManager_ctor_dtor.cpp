@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [Network] Creates the object that asks the hosts of found matches by own messages.
 // NAME: Netlib::CMessageBasedQosManager::CMessageBasedQosManager
-struct KeyPair { KeyPair(); char d[0x10]; };
+struct QosProberPool654df0 { QosProberPool654df0(); char d[0x10]; };
 struct LNode { int p0; LNode* next; LNode* prev; };
 struct IList {
     int p0; LNode* first; int p8; LNode sentinel; int count;
@@ -18,8 +18,8 @@ extern QosManager* g_qos;
 struct QosManager {
     virtual ~QosManager();
     int pad4;
-    KeyPair kp;
-    char pad[0x36c0 - 0x8 - sizeof(KeyPair)];
+    QosProberPool654df0 kp;
+    char pad[0x36c0 - 0x8 - sizeof(QosProberPool654df0)];
     IList list;
     int f36dc;
     char f36e0;

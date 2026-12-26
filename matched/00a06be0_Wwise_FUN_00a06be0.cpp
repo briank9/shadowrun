@@ -3,12 +3,12 @@
 // Wwise factory `p = pool->Malloc(0x1ac); if (p) return new (p) D(); return 0;` (ctor out of line -> tail jmp).
 struct IAlloc { virtual void* Malloc(unsigned n); };
 inline void* operator new(unsigned, void* p) { return p; }
-struct D { int pad[0x6b]; D(); };
+struct Da06b40 { int pad[0x6b]; Da06b40(); };
 
 // FUNCTION: 00a06be0
-D* Create_00a06be0(IAlloc* a)
+Da06b40* Create_00a06be0(IAlloc* a)
 {
     void* p = a->Malloc(0x1ac);
-    if (p) return new (p) D();
+    if (p) return new (p) Da06b40();
     return 0;
 }

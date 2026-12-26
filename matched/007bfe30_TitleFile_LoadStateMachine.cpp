@@ -14,10 +14,10 @@ struct RetryTime {
     __forceinline void Set() { value = g_clock->Now() + 3600.0; }
 };
 extern RetryTime* g_retry;
-struct String {
+struct String467360 {
     char* text;
-    String(const char*);
-    ~String();
+    String467360(const char*);
+    ~String467360();
 };
 namespace IO {
 struct Stream {
@@ -31,7 +31,7 @@ struct Reader {
     void* source;
     int pad10[7];
     Reader(IO::Stream*);
-    Reader(const String&, int, int);
+    Reader(const String467360&, int, int);
     ~Reader();
 };
 struct Callback { virtual void Load(Reader&); };

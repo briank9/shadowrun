@@ -13,7 +13,7 @@ struct WString {
             Mem_FreeOrRelease((long*)data - 1, g_heap);
     }
 };
-struct Buffer { int data[4]; ~Buffer() throw(); };
+struct Buffer48cc00 { int data[4]; ~Buffer48cc00() throw(); };
 struct Entries { int data[4]; ~Entries() throw(); };
 struct RefPairs { int data[4]; ~RefPairs() throw(); };
 
@@ -21,9 +21,9 @@ namespace IO {
 struct ClientUser {
     char pad_4[8];
     WString name;
-    Buffer first;
+    Buffer48cc00 first;
     Entries entries;
-    Buffer second;
+    Buffer48cc00 second;
     RefPairs pairs;
     virtual ~ClientUser() throw();
 };

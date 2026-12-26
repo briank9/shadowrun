@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [App] Lets go of an object that the application holds.
 // NAME: Adept::Application::ReleaseHeldObject
-struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
+struct Obj { char pad_0[0xc]; long rc; void Destroy_0046d8c0(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -28,7 +28,7 @@ struct Application {
 void Application::vf25()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+  if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
   h = 0;
 }
 }

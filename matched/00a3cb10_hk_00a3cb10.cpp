@@ -67,7 +67,7 @@ template<class T> __forceinline T J_(T x) { return x ? x : x; }
     }                                                                     \
 } while (0)
 
-static __declspec(noinline) void DecompressBlockCache(CacheObj* o, unsigned int frame, float* out, unsigned int numTracks) {
+static __declspec(noinline) void DecompressBlockCache_00a3ca30(CacheObj* o, unsigned int frame, float* out, unsigned int numTracks) {
     TIMER_MARK("TtdecompressBlockCacheW");
     int base = o->m_54;
     BlockParams bp;
@@ -106,7 +106,7 @@ float* GetCachedBlock(CacheObj* self, unsigned int frame, int numTracks, SampleC
             TIMER_MARK(g_endMarker);
             return 0;
         }
-        DecompressBlockCache(o, frame, chunk, numTracks);
+        DecompressBlockCache_00a3ca30(o, frame, chunk, numTracks);
     }
     TIMER_MARK(g_endMarker);
     return chunk;

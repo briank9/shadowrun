@@ -6,16 +6,16 @@
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 
-struct Entry {
+struct Entry8ae510 {
     char pad[0x40];
-    ~Entry();               // 0x8ae510
+    ~Entry8ae510();               // 0x8ae510
 };
 
 struct Vec {
     int alloc;                                         // +0x00
-    Entry** first;                                     // +0x04
-    Entry** last;                                      // +0x08
-    Entry** end;                                       // +0x0c
+    Entry8ae510** first;                                     // +0x04
+    Entry8ae510** last;                                      // +0x08
+    Entry8ae510** end;                                       // +0x0c
     ~Vec() {
         if (first != 0) Mem_FreeOrRelease(first, g_heap);
         end = last = first = 0;
@@ -41,11 +41,11 @@ struct VocalizationTable : CtlBase {
 
 // FUNCTION: 008af3b0
 VocalizationTable::~VocalizationTable() {
-    Entry** stop = entries.last;
-    for (Entry** p = entries.first; p != stop; ++p) {
-        Entry* e = *p;
+    Entry8ae510** stop = entries.last;
+    for (Entry8ae510** p = entries.first; p != stop; ++p) {
+        Entry8ae510* e = *p;
         if (e) {
-            e->~Entry();
+            e->~Entry8ae510();
             Mem_FreeOrRelease(e, g_heap);
         }
     }

@@ -9,7 +9,7 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
-struct Pair { int a; int b; Pair(); };
+struct Pair409360 { int a; int b; Pair409360(); };
 template<class T> struct Array {
     T* data;
     int capacity;
@@ -75,13 +75,13 @@ struct KeyVec {
 
 struct Obj {
   char pad[0x294];
-  Array<Pair> pairs;   // 0x294
+  Array<Pair409360> pairs;   // 0x294
   KeyVec v;            // 0x29c
-  void AddPairUnique(int key, const Pair& val);
+  void AddPairUnique(int key, const Pair409360& val);
 };
 
 // FUNCTION: 00513010
-void Obj::AddPairUnique(int key, const Pair& val) {
+void Obj::AddPairUnique(int key, const Pair409360& val) {
   int i = v.Find(key);
   if (i == -1) {
     i = v.count;

@@ -4,19 +4,19 @@ struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;
 struct M { void Set(int v); };
-struct D {
+struct PartyStateTransaction67ce20 {
     char p0[0xd0];
     int type;
     char p1[4];
     M m;
     char p2[0x378 - 0xd9];
-    D();
+    PartyStateTransaction67ce20();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x38)); }
     static void operator delete(void*, Tag);
 };
 // FUNCTION: 00692d50
-D* Create(int x) {
-    D* d = new D;
+PartyStateTransaction67ce20* Create(int x) {
+    PartyStateTransaction67ce20* d = new PartyStateTransaction67ce20;
     d->type = 0;
     d->m.Set(x);
     return d;

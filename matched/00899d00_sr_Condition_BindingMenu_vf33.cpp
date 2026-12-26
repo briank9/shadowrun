@@ -39,19 +39,19 @@ struct Target {
 struct Entry { char pad_0[8]; Tree* tree; char pad_c[0x2e0 - 0xc]; unsigned h; };
 
 struct Node;
-struct Cache {
+struct HandleList480fc0 {
   int al;
   Node* head;
   int size;
   int link;
   Node* Buynode();   // 0x46c750
-  Cache() { head = Buynode(); size = 0; link = -1; }
-  ~Cache();          // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; link = -1; }
+  ~HandleList480fc0();          // 0x480fc0
 };
 struct CacheIter {
-  Cache* cache;
+  HandleList480fc0* cache;
   int pos;
-  CacheIter(Cache* c) : cache(c), pos(0) {}
+  CacheIter(HandleList480fc0* c) : cache(c), pos(0) {}
   void Reset();          // 0x480c70
   Entry* Next();         // 0x480de0
   void Release();        // 0x480d20
@@ -63,7 +63,7 @@ struct Condition_BindingMenu {
   int mode;          // +0x68
   int value;         // +0x6c
   bool result;       // +0x70
-  void LookupEntryAndCall(Cache* c);   // 0x5b2810
+  void LookupEntryAndCall(HandleList480fc0* c);   // 0x5b2810
   void vf33();
 };
 
@@ -71,7 +71,7 @@ struct Condition_BindingMenu {
 void Condition_BindingMenu::vf33()
 {
   result = false;
-  __declspec(align(8)) Cache c;
+  __declspec(align(8)) HandleList480fc0 c;
   LookupEntryAndCall(&c);
   CacheIter it(&c);
   it.Reset();

@@ -34,7 +34,7 @@ struct ErrorLog {
   virtual ~ErrorLog() {}
 };
 
-struct Obj { int pad[3]; long rc; void Destroy(); };
+struct Obj { int pad[3]; long rc; void Destroy_0046d8c0(); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -73,7 +73,7 @@ struct NodeRef {
   __forceinline Obj* Get() const { return ResolvePre(&g_HandleTable[h & 0xffff], h); }
   __forceinline void Reset() {
     Obj* o = ResolveMid(&g_HandleTable[h & 0xffff], h);
-    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
     h = 0;
   }
 };

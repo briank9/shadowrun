@@ -11,14 +11,14 @@ struct Resource {
     ~Resource();
 };
 }
-struct String {
+struct String467360 {
     char* value;
-    String(const char*);
-    ~String();
+    String467360(const char*);
+    ~String467360();
 };
 
 // FUNCTION: 0048a2b0
-String IO_OpenResourceStream(const IO::Key& key) {
+String467360 IO_OpenResourceStream(const IO::Key& key) {
     IO::Resource resource(key, 0, 1);
-    return String(resource.name);
+    return String467360(resource.name);
 }

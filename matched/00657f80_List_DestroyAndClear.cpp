@@ -4,11 +4,11 @@ struct ListBase {
     ~ListBase();
 };
 struct List : ListBase {
-    void clear();
+    void clear_00657a80();
     ~List();
 };
 
 // FUNCTION: 00657f80
 List::~List() {
-    clear();
+    clear_00657a80();
 }

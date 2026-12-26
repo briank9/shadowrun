@@ -20,7 +20,7 @@ struct Obj {
     unsigned char pad1[0xe8 - 0xb0];
     unsigned char active : 1;
 
-    void Cleanup();
+    void Cleanup_009ad9f0();
     int StopIfActive();
 };
 
@@ -29,7 +29,7 @@ int Obj::StopIfActive() {
     if (sub->IsActive()) {
         sub->Stop();
         active = 0;
-        Cleanup();
+        Cleanup_009ad9f0();
     }
     return 1;
 }

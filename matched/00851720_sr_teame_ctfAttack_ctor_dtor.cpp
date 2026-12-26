@@ -1,9 +1,9 @@
 // STATUS: MATCH
 // NAME: sr::teame_ctfAttack::~teame_ctfAttack
 // DOES: [AI] Destroys the plan of an attacking bot team with its four groups.
-struct List {
+struct HandleList480fc0 {
   char pad_0[0x10];
-  ~List();                                                      // 0x480fc0
+  ~HandleList480fc0();                                                      // 0x480fc0
 };
 
 namespace sr {
@@ -13,10 +13,10 @@ struct teame_State {
 };
 
 struct teame_ctfAttack : teame_State {
-  List list_48;
-  List list_58;
-  List list_68;
-  List list_78;
+  HandleList480fc0 list_48;
+  HandleList480fc0 list_58;
+  HandleList480fc0 list_68;
+  HandleList480fc0 list_78;
   virtual ~teame_ctfAttack();
 };
 

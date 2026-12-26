@@ -51,7 +51,7 @@ extern SlotMgrB* g_slotMgrB;
 extern int g_frameMs;
 
 int Audio_GetOrCreateSingleton();
-void w_EnterCriticalSection();
+void w_EnterCriticalSection_0099aa60();
 void Sound_ProcessCommandQueue();
 void w_LeaveCriticalSection();
 int Audio_UpdateAndFinish(int h);
@@ -78,12 +78,12 @@ void SchedObj::RunTimedLoop() {
         g_slotMgrA->Apply(nextFrame);
         g_slotMgrB->Apply(nextFrame);
         LeaveCriticalSection(&g_cs);
-        w_EnterCriticalSection();
+        w_EnterCriticalSection_0099aa60();
         Sound_ProcessCommandQueue();
         w_LeaveCriticalSection();
         h = Audio_UpdateAndFinish(h);
         EnterCriticalSection(&g_cs);
-        w_EnterCriticalSection();
+        w_EnterCriticalSection_0099aa60();
         Audio_FlushPendingPool();
         w_LeaveCriticalSection();
         g_frameMs = (int)(g_audioMgr->Tick2() * kFrameScale);

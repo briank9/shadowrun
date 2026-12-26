@@ -3,14 +3,14 @@
 // NAME: gaia::Action_Migrate::Execute
 struct Obj;
 
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct Ctx { int x; int Get(); };          // Get = 0x4807b0
@@ -50,7 +50,7 @@ void Action_Migrate::Update()
 {
   Adept::AIInterface::Update();
   if (!done) {
-    List l;
+    HandleList480fc0 l;
     Obj* a = from.Resolve(owner->ctx.Get());
     Obj* b = to.Resolve(owner->ctx.Get());
     switch (Class_LazyHandleFromLookup()) {

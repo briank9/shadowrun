@@ -50,16 +50,16 @@ struct P8 {
     int a, b;
     P8();
 };
-struct Ref {
+struct Ref49b540 {
     int h;
-    Ref();
-    ~Ref();
-    Ref& operator=(const Ref& o);
+    Ref49b540();
+    ~Ref49b540();
+    Ref49b540& operator=(const Ref49b540& o);
 };
 struct WeaponElement {
     char pad[0x224];
     Array<P8> arr;    // +0x228
-    Array<Ref> refs;  // +0x230
+    Array<Ref49b540> refs;  // +0x230
     virtual void vf26(const Array<P8>& a);
 };
 // FUNCTION: 00511ef0

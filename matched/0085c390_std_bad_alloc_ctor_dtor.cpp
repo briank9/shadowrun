@@ -6,7 +6,7 @@
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);
 extern int g_Heap;
 
-struct Obj {
+struct WeaponUpdate93ebb0 {
     int data[166];
     static void* operator new(unsigned int size) {
         void* p = Mem_AllocWithTlsHeap(size, g_Heap);
@@ -14,11 +14,11 @@ struct Obj {
         return p;
     }
     static void operator delete(void* p);
-    Obj(int, int, int);
+    WeaponUpdate93ebb0(int, int, int);
 };
 
 // FUNCTION: 0085c390
-Obj* Obj_Create(int a0, int a1, int a2)
+WeaponUpdate93ebb0* Obj_Create(int a0, int a1, int a2)
 {
-    return new Obj(a0, a1, a2);
+    return new WeaponUpdate93ebb0(a0, a1, a2);
 }

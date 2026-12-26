@@ -47,10 +47,10 @@ struct Rec {
 struct WS { char* s; };
 void __cdecl Stream_ReadWString(Stream* s, WS* w);    // 0x490460
 
-struct Pair {
+struct Pair409360 {
   int a;
   int b;
-  Pair();                                             // 0x409360
+  Pair409360();                                             // 0x409360
 };
 
 extern int DAT_01279344;
@@ -69,7 +69,7 @@ struct ControlBase {
 namespace Adept {
 struct Cinema : ControlBase {
   WS name;                                            // +0xc
-  Array<Pair> items;                                  // +0x10
+  Array<Pair409360> items;                                  // +0x10
   char pad_18[0x11];
   char flag;                                          // +0x29
   void vf01(Stream* s, int key, Rec* r);

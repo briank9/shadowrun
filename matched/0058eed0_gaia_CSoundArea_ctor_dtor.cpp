@@ -67,7 +67,7 @@ struct NodeCache {
   ~NodeCache();
   static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
-struct Queue { int data[4]; void Drain(); ~Queue(); };
+struct Queue { int data[4]; void Drain_00481030(); ~Queue(); };
 struct Holder {
   int pad;
   void* data;
@@ -105,7 +105,7 @@ gaiaMission::~gaiaMission() {
       it->Get()->Release();
     vec.clear();
   }
-  queue.Drain();
+  queue.Drain_00481030();
   if (g_manager) g_manager->SetMission(0);
   delete listener;
 }

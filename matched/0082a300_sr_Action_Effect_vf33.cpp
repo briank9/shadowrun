@@ -28,18 +28,18 @@ struct Entry {
     TargetRef* target;
 };
 
-struct Cache {
+struct HandleList480fc0 {
     int alloc;
     void* head;
     int count;
     int link;
-    Cache();
-    ~Cache();
+    HandleList480fc0();
+    ~HandleList480fc0();
 };
 struct CacheIter {
-    Cache* list;
+    HandleList480fc0* list;
     int pos;
-    void Init(Cache&);
+    void Init(HandleList480fc0&);
     Entry* Next();
     void Release();
 };
@@ -69,7 +69,7 @@ struct Action {
     void vf33();
     Target* GetTarget();
     int TargetCount();
-    void GetTargets(Cache&);
+    void GetTargets(HandleList480fc0&);
 };
 }
 
@@ -120,7 +120,7 @@ void Action_Effect::vf33()
                 Apply(GetTarget());
                 return;
             }
-            __declspec(align(8)) Cache list;
+            __declspec(align(8)) HandleList480fc0 list;
             GetTargets(list);
             it.targets.Init(list);
             for (Entry* e = it.targets.Next(); e; e = it.targets.Next()) {

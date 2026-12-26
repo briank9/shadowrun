@@ -8,11 +8,11 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
-struct String {
+struct String467360 {
     char* s;
-    String(const char* p);                 // 0x467360
+    String467360(const char* p);                 // 0x467360
     static void Free(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-    ~String() { if (s != 0) { if (InterlockedDecrement((long*)(s - 4)) == 0) Free(s - 4); } }
+    ~String467360() { if (s != 0) { if (InterlockedDecrement((long*)(s - 4)) == 0) Free(s - 4); } }
 };
 
 struct LogObj {
@@ -40,12 +40,12 @@ struct LogSlot {
         return false;
     }
     LogStream* Begin(unsigned id);                   // 0x472250
-    void WriteStr(LogStream* s, const String* ps);   // 0x472220
+    void WriteStr(LogStream* s, const String467360* ps);   // 0x472220
     void End(LogStream* s);                          // 0x4721c0
     void WriteInt(LogStream* s, int v);              // 0x471e30
 };
 
-__forceinline void Emit(LogSlot* q, const String* n, int v)
+__forceinline void Emit(LogSlot* q, const String467360* n, int v)
 {
     LogStream* s = 0;
     if (q->Enabled()) {
@@ -62,7 +62,7 @@ extern LogSlot* g_resLog;   // 0x1268e18
 __forceinline void LogRes(const char* name, int v)
 {
   if (g_resLog->Enabled()) {
-    String n(name);
+    String467360 n(name);
     Emit(g_resLog, &n, v);
   }
 }
@@ -79,15 +79,15 @@ struct ScopedLock {
     ~ScopedLock() { LeaveCriticalSection(cs); }
 };
 
-struct Ref {
+struct Ref489230 {
   int h;
-  Ref();                          // 0x00489070
-  ~Ref();                         // 0x00489250
-  Ref& operator=(const Ref& o);   // 0x00489230
+  Ref489230();                          // 0x00489070
+  ~Ref489230();                         // 0x00489250
+  Ref489230& operator=(const Ref489230& o);   // 0x00489230
 };
 
 struct RingQueue {
-  Ref Pop();                      // 0x0049a390
+  Ref489230 Pop_0049a390();                      // 0x0049a390
 };
 
 struct Resource {
@@ -103,7 +103,7 @@ struct Resource {
 
 struct LoadCtx {
   virtual void v0();
-  virtual void Loaded(Ref* r);
+  virtual void Loaded(Ref489230* r);
 };
 
 namespace IO {
@@ -135,14 +135,14 @@ void RecordCommand::vf01(int a)
         CritSection_ReleaseRef();
       }
       if (g_resLog->Enabled()) {
-        String n(res->name);
+        String467360 n(res->name);
         Emit(g_resLog, &n, f14);
       }
       res->field18 = f14;
       {
         ScopedLock l2(&g_resourceCS);
-        Ref p;
-        while ((p = res->queue.Pop()).h != 0) {
+        Ref489230 p;
+        while ((p = res->queue.Pop_0049a390()).h != 0) {
           InterlockedDecrement(&g_loadCount);
           ctx->Loaded(&p);
         }

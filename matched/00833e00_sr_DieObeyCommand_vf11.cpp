@@ -10,7 +10,7 @@ struct Vec3 {
 };
 inline const Vec3& StaticVec() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 
-struct Event {
+struct Event8eb190 {
     P2 a;
     P2 b;
     Vec3 u;
@@ -28,7 +28,7 @@ struct Event {
     float f44;
     int i48;
     float f4c;
-    Event();
+    Event8eb190();
 };
 
 struct Obj;
@@ -75,7 +75,7 @@ struct Sender {
     virtual void v58(); virtual void v59(); virtual void v5a(); virtual void v5b(); virtual void v5c(); virtual void v5d(); virtual void v5e(); virtual void v5f();
     virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
     virtual void v68(); virtual void v69(); virtual void v6a(); virtual void v6b(); virtual void v6c(); virtual void v6d(); virtual void v6e();
-    virtual void SendEvent(Obj* target, Event* ev);   // 0x1bc
+    virtual void SendEvent(Obj* target, Event8eb190* ev);   // 0x1bc
     int pad_4[6];
     unsigned handle;     // +0x1c
     float ReadFloat();   // 0x8dc580
@@ -96,7 +96,7 @@ void DieObeyCommand::vf11(Actor* actor, void* st)
 {
     unsigned* ph = &actor->owner->h;
     Sender* s = (Sender*)ResolvePre(&g_HandleTable[*ph & 0xffff], *ph);
-    Event ev;
+    Event8eb190 ev;
     ev.f28 = s->ReadFloat();
     ev.v = StaticVec();
     ev.i2c = 0x11;

@@ -61,7 +61,7 @@ struct Obj {
   char pad_4[0x830 - 4];
   char b830, b831;
   __forceinline bool Flagged() const { return b830 || b831; }
-  bool IsReady();           // 0x9402d0
+  bool IsReady_009402d0();           // 0x9402d0
   bool TryFire(int x);      // 0x9401d0
 };
 
@@ -214,7 +214,7 @@ int Weapon::vf2D(Msg* m, int a, int b)
   if (InTimedState()) {
     f358 = f358 - m->dt;
     if (f358 <= 0.0f) {
-      if (o->IsReady() && o->Flagged()) {
+      if (o->IsReady_009402d0() && o->Flagged()) {
         SetTimer(ctx->f3a8);
       } else if (!o->TryFire(0)) {
         SetMode(2, 0);

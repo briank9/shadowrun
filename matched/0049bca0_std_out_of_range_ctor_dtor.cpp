@@ -36,7 +36,7 @@ template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-struct Obj { char pad_0[0xc]; long rc; void Destroy(); };   // Destroy 0x46d8c0
+struct Obj { char pad_0[0xc]; long rc; void Destroy_0046d8c0(); };   // Destroy_0046d8c0 0x46d8c0
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
@@ -55,7 +55,7 @@ struct TableRef {
   unsigned h;
   ~TableRef() {
     Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy();
+    if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy_0046d8c0();
   }
 };
 struct V {

@@ -48,8 +48,8 @@ struct Handle {
     Handle() throw();
     Handle(unsigned a, unsigned b) : id(a), tag(b) {}
 };
-struct Pair { int first, second; Pair() throw(); }; // 0x409360
-struct Entry { unsigned value; Entry() throw(); }; // 0x539310
+struct Pair409360 { int first, second; Pair409360() throw(); }; // 0x409360
+struct Entry539310 { unsigned value; Entry539310() throw(); }; // 0x539310
 struct Table;
 extern Table* g_elementalConfig; // 0x19430c8
 struct Id {
@@ -89,8 +89,8 @@ struct srConfig : Elemental::ElementalConfig {
     Handle hb8, hc0, hc8, hd0, hd8, he0, he8, hf0, hf8;
     Handle h100, h108, h110, h118, h120, h128, h130, h138, h140, h148;
     char pad_150[0x19c - 0x150];
-    Group<Pair> records;
-    Group<Entry> cache;
+    Group<Pair409360> records;
+    Group<Entry539310> cache;
     Range* range;
     int f1d0;
     Data* data;

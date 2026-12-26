@@ -35,12 +35,12 @@ template<class T> struct Array {
 
 struct Name { wchar_t c[32]; };
 struct Rec { int id; Name name; };
-struct Entry { int id; Name name; Entry();
-  Entry& operator=(const Entry& o) { id = o.id; name = o.name; return *this; } };
+struct Entry68fae0 { int id; Name name; Entry68fae0();
+  Entry68fae0& operator=(const Entry68fae0& o) { id = o.id; name = o.name; return *this; } };
 
 struct Registry {
   char pad_0[0x12d4];
-  Array<Entry> arr;     // 0x12d4
+  Array<Entry68fae0> arr;     // 0x12d4
   void AppendNamedEntry(int id, const wchar_t* name);
 };
 
@@ -54,7 +54,7 @@ void Registry::AppendNamedEntry(int id, const wchar_t* name)
     memset(&b.name, 0, sizeof(Name));
     wcsncpy_s(b.name.c, 32, name, 31);
     b.name.c[31] = 0;
-    Entry* e = &arr.data[i];
+    Entry68fae0* e = &arr.data[i];
     e->id = id;
     e->name = b.name;
   }

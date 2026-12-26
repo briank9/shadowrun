@@ -5,7 +5,7 @@ extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 
 struct Queue {             // 0x10 bytes
-  void Drain();            // 0x481030
+  void Drain_00481030();            // 0x481030
   ~Queue();                // 0x480fc0
   int d[4];
 };
@@ -66,13 +66,13 @@ struct srSector : SectorBase {
 // FUNCTION: 007a1730
 srSector::~srSector()
 {
-  q248.Drain();
-  q258.Drain();
-  q268.Drain();
-  q278.Drain();
-  q218.Drain();
-  q228.Drain();
-  q238.Drain();
+  q248.Drain_00481030();
+  q258.Drain_00481030();
+  q268.Drain_00481030();
+  q278.Drain_00481030();
+  q218.Drain_00481030();
+  q228.Drain_00481030();
+  q238.Drain_00481030();
   c1ec.Release();
   p180.Reset();
   p198.Reset();

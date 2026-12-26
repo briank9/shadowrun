@@ -6,10 +6,10 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void __stdcall eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));
 void Rec_Destructor(void* p);                          // LAB_00573ec0
 
-struct Node {
+struct Nodebccd60 {
   char pad_0[8];
   int refcount;
-  ~Node();
+  ~Nodebccd60();
   void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
 
@@ -17,11 +17,11 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct Rec {
   char pad_0[0x18];
-  Node* node;
+  Nodebccd60* node;
   int pad_1c;
   ~Rec();
   void Release() {
-    Node* n = node;
+    Nodebccd60* n = node;
     if (n != 0) {
       if (--n->refcount == 0) {
         delete n;

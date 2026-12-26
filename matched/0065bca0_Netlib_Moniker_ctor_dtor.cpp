@@ -53,9 +53,9 @@ struct ConnectionIndex : Index, Moniker {
     virtual void Format();
     ConnectionIndex() {}
 };
-struct NetworkAddress : Moniker {
+struct NetworkAddress63ef50 : Moniker {
     char pad44[0xb8 - 0x44];
-    NetworkAddress(const NetworkAddress&);            // 0063ef50
+    NetworkAddress63ef50(const NetworkAddress63ef50&);            // 0063ef50
     virtual void Format();
 };
 struct TrunkPortAddress : Moniker {
@@ -84,17 +84,17 @@ struct Conduit {
     void Start();                                     // 0066dbf0
 };
 struct PortTable {
-    Conduit* FindFree(DyconetClient*, const String&, const NetworkAddress&,
+    Conduit* FindFree(DyconetClient*, const String&, const NetworkAddress63ef50&,
                       const TrunkPortAddress&, int, int); // 00667040
 };
 struct Iterator { void* p; Iterator(void*); };
 struct PeerList {
-    Iterator Append(const NetworkAddress&, DyconetClient* const&); // 0065bb70
+    Iterator Append(const NetworkAddress63ef50&, DyconetClient* const&); // 0065bb70
 };
 struct Owner { char pad0[0xd0]; PeerList peers; };
 
 struct AddressTable {
-    bool CopyLookupFields(const NetworkAddress&, void*, TrunkPortAddress&);
+    bool CopyLookupFields(const NetworkAddress63ef50&, void*, TrunkPortAddress&);
 };
 extern AddressTable g_addresses;                      // 0153cc80
 unsigned PopCount(const unsigned&);                     // 00659780
@@ -124,7 +124,7 @@ struct DyconetClient : Moniker {
     ConnectionId id;
     ConnectionIndex index;
     int fieldE0;
-    NetworkAddress address;
+    NetworkAddress63ef50 address;
     String label;
     int field1A4;
     Stamp time1A8;
@@ -150,13 +150,13 @@ struct DyconetClient : Moniker {
     virtual ~DyconetClient();
     void RequestReplication();                         // 00659d70
     DyconetClient(Manager*, const ConnectionId&, const ConnectionIndex&, const int&,
-                  const String&, const NetworkAddress&, bool, bool, unsigned, unsigned);
+                  const String&, const NetworkAddress63ef50&, bool, bool, unsigned, unsigned);
 };
 
 // FUNCTION: 0065bca0
 DyconetClient::DyconetClient(Manager* manager, const ConnectionId& connection,
                              const ConnectionIndex& slot, const int& field,
-                             const String& name, const NetworkAddress& addr,
+                             const String& name, const NetworkAddress63ef50& addr,
                              bool isAuthority, bool isLocal, unsigned flags, unsigned start)
     : mgr(manager), id(connection), index(slot), fieldE0(field), address(addr),
       local(isLocal), authority(isAuthority), state(3), stateB20(3)

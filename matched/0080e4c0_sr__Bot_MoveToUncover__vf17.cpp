@@ -1,7 +1,7 @@
 // STATUS: MATCH
 // DOES: [AI] The bot has reached the place from which it wanted to see its enemy; notes the time for that enemy.
 // NAME: sr::Bot_MoveToUncover::OnReachedDestination
-struct X { void Set(double d); };
+struct X { void Set_005cfe00(double d); };
 struct Obj {
   virtual void v0();
   virtual void v1();
@@ -179,6 +179,6 @@ void Bot_MoveToUncover::vf17(int a)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   X* x = o->V(1);
-  if (x) x->Set(0.0);
+  if (x) x->Set_005cfe00(0.0);
 }
 }

@@ -4,9 +4,9 @@
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 
-struct Entry {
+struct Entry402cf0 {
     int fields[2];
-    ~Entry();
+    ~Entry402cf0();
     static void operator delete[](void* p)
     {
         Mem_FreeOrRelease(p, g_heap);
@@ -15,7 +15,7 @@ struct Entry {
 
 struct Object {
     char pad[0x20c];
-    Entry* entries;
+    Entry402cf0* entries;
     int capacity;
 
     void FreeEntryArrayIfSet();

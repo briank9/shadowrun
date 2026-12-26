@@ -17,7 +17,7 @@ static __forceinline void Lerp(Vec3& o, const Vec3& a, const Vec3& b, float t)
 }
 
 struct Curve {
-    float Eval(float t);   // 0x4b4d10
+    float Eval_004b4d10(float t);   // 0x4b4d10
 };
 
 struct LerpVec3 {
@@ -38,7 +38,7 @@ void LerpVec3::Update()
         return;
     }
     volatile float r = m_t / m_dur;
-    r = m_curve.Eval(r);
+    r = m_curve.Eval_004b4d10(r);
     float k = *(float*)&r;
     Lerp(m_cur, m_start, m_end, k);
 }

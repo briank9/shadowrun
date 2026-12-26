@@ -41,7 +41,7 @@ Node* Serial_CreateObjectFromClass(IoResource* r, ErrorLog* log, int b, ClassInf
 struct State {
     int data[8];
     void ReleasePair();
-    void CopyFrom(const State& other);
+    void CopyFrom_0056d2c0(const State& other);
 };
 struct Entry {
     char pad0[8];
@@ -104,7 +104,7 @@ void sr::srCinema::vf15()
     if (slot->count > 0) {
         Entry* entry = slot->entries->Resolve();
         if (entry && entry->type->IsAncestorOf(g_cinemaType))
-            state.CopyFrom(entry->state);
+            state.CopyFrom_0056d2c0(entry->state);
     }
 
     if (first != g_nullId)

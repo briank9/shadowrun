@@ -15,7 +15,7 @@ struct __declspec(align(8)) Iterator {
     int index;
     void Begin();
     Node* Current();
-    void Advance();
+    void Advance_00480d20();
     Iterator(List* l) : list(l), index(0) { Begin(); }
 };
 struct Pool {
@@ -28,7 +28,7 @@ struct Pool {
 Node* Pool::FindMatchingNode(unsigned key) {
     Iterator it(&list);
     while (Node* node = it.Current()) {
-        it.Advance();
+        it.Advance_00480d20();
         if (node->Matches(key))
             return node;
     }

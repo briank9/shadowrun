@@ -11,21 +11,21 @@ struct Allocator {
 };
 extern Allocator* DAT_0153caa8;
 
-struct Session {
+struct GameStateTransaction680020 {
   char pad0[0xd0];
   int type;
   
   char pa[0x15c - 0xd4]; int x15c;
   char pb[0x168 - 0x15c - 4]; int x168;
   char pad2[0x238 - 0x168 - 4];
-  Session();
+  GameStateTransaction680020();
   void* operator new(unsigned int sz) { Allocator* a = DAT_0153caa8; return a->Alloc(sz, MemTag(0x38)); }
   void operator delete(void* p) { Allocator* a = DAT_0153caa8; a->Free(p, MemTag(0x38)); }
 };
 
 // FUNCTION: 0068a810
-Session* Factory_NewRecordType10(int a, int b) {
-  Session* s = new Session;
+GameStateTransaction680020* Factory_NewRecordType10(int a, int b) {
+  GameStateTransaction680020* s = new GameStateTransaction680020;
   s->type = 10;
   s->x15c = b;
   s->x168 = a;

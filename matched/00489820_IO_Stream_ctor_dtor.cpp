@@ -8,11 +8,11 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
-struct String {
+struct String467360 {
     char* s;
-    String(const char* p);                 // 0x467360
+    String467360(const char* p);                 // 0x467360
     static void Free(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-    ~String() { if (s != 0) { if (InterlockedDecrement((long*)(s - 4)) == 0) Free(s - 4); } }
+    ~String467360() { if (s != 0) { if (InterlockedDecrement((long*)(s - 4)) == 0) Free(s - 4); } }
 };
 
 struct LogObj {
@@ -41,11 +41,11 @@ struct LogSlot {
         return false;
     }
     LogStream* Begin(unsigned id);                   // 0x472250
-    void WriteStr(LogStream* s, const String* ps);   // 0x472220
+    void WriteStr(LogStream* s, const String467360* ps);   // 0x472220
     void End(LogStream* s);                          // 0x4721c0
 };
 
-__forceinline void Emit(LogSlot* q, const String* n)
+__forceinline void Emit(LogSlot* q, const String467360* n)
 {
     LogStream* s = 0;
     if (q->Enabled()) {
@@ -101,7 +101,7 @@ Resource::~Resource()
             CritSection_ReleaseRef();
         }
         if (g_resLog->Enabled()) {
-            String n(name);
+            String467360 n(name);
             Emit(g_resLog, &n);
         }
         ResMgr* m = mgr;

@@ -40,10 +40,10 @@ struct Cmd {
 };
 extern Cmd* g_cmd;
 
-void RenderAudio_dup();
+void RenderAudio_dup_00631550();
 void Network_CheckLockHoldTime();
 struct RenderGuard {
-  RenderGuard() { RenderAudio_dup(); }
+  RenderGuard() { RenderAudio_dup_00631550(); }
   ~RenderGuard() { Network_CheckLockHoldTime(); }
 };
 

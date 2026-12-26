@@ -6,18 +6,18 @@
 struct Base {
   virtual ~Base();                                              // 0x509e00
 };
-struct List {
+struct HandleList480fc0 {
   char pad_0[0x10];
   void DrainAndRelease();                                       // 0x481030
-  ~List();                                                      // 0x480fc0
+  ~HandleList480fc0();                                                      // 0x480fc0
 };
 
 namespace sr {
 struct srPortal : Base {
   char pad_4[0x130];
-  List a_134;
-  List b_144;
-  List c_154;
+  HandleList480fc0 a_134;
+  HandleList480fc0 b_144;
+  HandleList480fc0 c_154;
   virtual ~srPortal();
 };
 

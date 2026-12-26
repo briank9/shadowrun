@@ -10,18 +10,18 @@ extern void* DAT_011e86d8;
 extern void* g_heap;
 extern int CSRResourceReader_vftable[];
 
-struct String {
+struct String467360 {
     char* s;
-    String(const char* p);                 // 0x467360
-    String(const String& o);
-    ~String() { if (s != 0 && InterlockedDecrement((long*)(s - 4)) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); }
+    String467360(const char* p);                 // 0x467360
+    String467360(const String467360& o);
+    ~String467360() { if (s != 0 && InterlockedDecrement((long*)(s - 4)) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); }
 };
 
 struct ResTable {
-    int FindValueAt0xC(String s);   // 0x448f40
-    int FindStringKey(String s);    // 0x449040
-    int FindValueAt8(String s);     // 0x448e40
-    bool ContainsSorted(String s);  // 0x449140
+    int FindValueAt0xC(String467360 s);   // 0x448f40
+    int FindStringKey(String467360 s);    // 0x449040
+    int FindValueAt8(String467360 s);     // 0x448e40
+    bool ContainsSorted(String467360 s);  // 0x449140
 };
 extern ResTable* g_resTable;
 
@@ -62,12 +62,12 @@ CSRResourceReader::CSRResourceReader(IStdObj* s, const char* path)
     refs = 1;
     src = s;
     s->AddRef();
-    if (g_resTable != 0 && g_resTable->ContainsSorted(String(path))) {
+    if (g_resTable != 0 && g_resTable->ContainsSorted(String467360(path))) {
         owns = 0;
-        f14 = g_resTable->FindValueAt0xC(String(path));
+        f14 = g_resTable->FindValueAt0xC(String467360(path));
         f18 = 0;
-        f1c = g_resTable->FindStringKey(String(path));
-        res = (void*)g_resTable->FindValueAt8(String(path));
+        f1c = g_resTable->FindStringKey(String467360(path));
+        res = (void*)g_resTable->FindValueAt8(String467360(path));
     } else {
         owns = 1;
         res = new IO::Resource(path, 0, 1);

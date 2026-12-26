@@ -8,7 +8,7 @@ struct List {
     int pad;
     void** values;
     int count;
-    void clear();
+    void clear_00b7f748();
 };
 extern List list;
 extern void* storage;
@@ -20,7 +20,7 @@ void Xui_ReleaseAllAndCleanup() {
     EnterCriticalSection(&lock);
     for (int i = 0; i < list.count; ++i)
         release(list.values[i]);
-    list.clear();
+    list.clear_00b7f748();
     if (storage) {
         freeStorage(storage);
         storage = 0;

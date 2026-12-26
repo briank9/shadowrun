@@ -10,8 +10,8 @@ struct M { void Set(int v); };
 struct Id4 { int a; };
 struct P44 { char pad[0x44]; };
 struct X4 : P44, Id4 { };
-struct D { char p0[0xd0]; int type; int v; M m1; char p1[0xb]; bool flag; char p2[0x128 - 0xe5]; Id8 id; char p3[4]; volatile bool flag2; char p5[0x174 - 0x135]; Id4 id2; M m; char p4[0x280 - 0x179];
-    D();
+struct DyconetConnectionTransaction6407e0 { char p0[0xd0]; int type; int v; M m1; char p1[0xb]; bool flag; char p2[0x128 - 0xe5]; Id8 id; char p3[4]; volatile bool flag2; char p5[0x174 - 0x135]; Id4 id2; M m; char p4[0x280 - 0x179];
+    DyconetConnectionTransaction6407e0();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x48)); } static void operator delete(void*, Tag); };
 // FUNCTION: 00646c20
-D* Create(X8* x, const int* v, int p, int q, X4* y) { D* d = new D; d->type = 0; Id8* ip = x; d->id = *ip; d->flag = false; d->v = *v; d->m1.Set(p); d->m.Set(q); Id4* jp = y; d->id2 = *jp; d->flag2 = false; return d; }
+DyconetConnectionTransaction6407e0* Create(X8* x, const int* v, int p, int q, X4* y) { DyconetConnectionTransaction6407e0* d = new DyconetConnectionTransaction6407e0; d->type = 0; Id8* ip = x; d->id = *ip; d->flag = false; d->v = *v; d->m1.Set(p); d->m.Set(q); Id4* jp = y; d->id2 = *jp; d->flag2 = false; return d; }

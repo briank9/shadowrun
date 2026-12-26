@@ -14,14 +14,14 @@ inline void* operator new(u32 size, int poolId) {
 }
 inline void operator delete(void*, int) {}
 
-struct Entry {
+struct Entry9c51a0 {
     virtual void v00();
     virtual void v04_Destroy();
     u8 m_4;
     u8 pad5;
     short m_6;
 
-    Entry();
+    Entry9c51a0();
 };
 
 struct SubAC {
@@ -33,15 +33,15 @@ struct SubAC {
 };
 
 struct Map {
-    Entry** Find(u32 key);
-    int Insert(u32 key, Entry* val);
+    Entry9c51a0** Find(u32 key);
+    int Insert(u32 key, Entry9c51a0* val);
 };
 
 struct Voice;
 
 struct Ctx {
     Voice* m_00;    // 0x00
-    Entry* m_04;    // 0x04
+    Entry9c51a0* m_04;    // 0x04
     short m_08;     // 0x08
     u8 m_b0 : 1;    // 0x0a bit 0
     u8 m_b1 : 1;    // 0x0a bit 1
@@ -63,7 +63,7 @@ struct Voice {
     SubAC* m_ac;    // 0xac
     Map m_map;      // 0xb0
     u8 padB1[0x1f];
-    Entry* m_d0;    // 0xd0
+    Entry9c51a0* m_d0;    // 0xd0
     u8 padD4[0x10];
     u32 m_e4;       // 0xe4
     u8 m_e8;        // 0xe8
@@ -86,14 +86,14 @@ void Voice::Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId)
     if ((m_e4 & 0x1c0) != 0x40)
         return;
 
-    Entry* e = 0;
+    Entry9c51a0* e = 0;
     if (!(m_e8 & 8))
     {
         if (m_e8 & 0x10)
         {
             if (!m_d0)
             {
-                m_d0 = new(g_poolId) Entry();
+                m_d0 = new(g_poolId) Entry9c51a0();
                 if (!m_d0)
                     return;
             }
@@ -101,10 +101,10 @@ void Voice::Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId)
         }
         else
         {
-            Entry** found = m_map.Find(key);
+            Entry9c51a0** found = m_map.Find(key);
             if (!found)
             {
-                e = new(g_poolId) Entry();
+                e = new(g_poolId) Entry9c51a0();
                 if (!e)
                     return;
                 if (!m_map.Insert(key, e))
@@ -128,7 +128,7 @@ void Voice::Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId)
             ctx.m_b0 = (m_ec != 1);
             ctx.m_00 = this;
             ctx.m_08 = 1;
-            Entry* ne = new(g_poolId) Entry();
+            Entry9c51a0* ne = new(g_poolId) Entry9c51a0();
             if (ne)
             {
                 ne->m_4 = 1;
@@ -141,7 +141,7 @@ void Voice::Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId)
         }
         if (!m_d0)
         {
-            m_d0 = new(g_poolId) Entry();
+            m_d0 = new(g_poolId) Entry9c51a0();
             if (!m_d0)
                 return;
         }

@@ -18,7 +18,7 @@ struct Stream {
 };
 
 struct Obj {
-  void Save(Stream* s, Rec* r);                        // 0x46e150
+  void Save_0046e150(Stream* s, Rec* r);                        // 0x46e150
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -124,17 +124,17 @@ void Squad::vf02(Stream* s, Rec* r)
     s->Write(&numHandles, 2);
     for (unsigned short i = 0; i < numHandles; ++i) {
         unsigned* ph = &handles[i];
-        Resolve(&g_HandleTable[*ph & 0xffff], *ph)->Save(s, r);
+        Resolve(&g_HandleTable[*ph & 0xffff], *ph)->Save_0046e150(s, r);
     }
 
     int count1c4 = v1c4.size();
     s->Write(&count1c4, 4);
     for (Obj** it = v1c4.first; it != v1c4.last; ++it)
-        (*it)->Save(s, r);
+        (*it)->Save_0046e150(s, r);
     int count1d4 = v1d4.size();
     s->Write(&count1d4, 4);
     for (Obj** it = v1d4.first; it != v1d4.last; ++it)
-        (*it)->Save(s, r);
+        (*it)->Save_0046e150(s, r);
     s->Write(&s230, 16);
     s->Write(&s240, 16);
     s->Write(&s250, 16);
@@ -142,15 +142,15 @@ void Squad::vf02(Stream* s, Rec* r)
     int count200 = v200.size();
     s->Write(&count200, 4);
     for (Obj** it = v200.first; it != v200.last; ++it)
-        (*it)->Save(s, r);
+        (*it)->Save_0046e150(s, r);
     int count210 = v210.size();
     s->Write(&count210, 4);
     for (Obj** it = v210.first; it != v210.last; ++it)
-        (*it)->Save(s, r);
+        (*it)->Save_0046e150(s, r);
     int count220 = v220.size();
     s->Write(&count220, 4);
     for (Obj** it = v220.first; it != v220.last; ++it)
-        (*it)->Save(s, r);
+        (*it)->Save_0046e150(s, r);
     s->Write(&f1b8, 4);
 }
 }

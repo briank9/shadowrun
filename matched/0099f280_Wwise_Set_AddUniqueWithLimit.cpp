@@ -5,7 +5,7 @@
 enum AKRESULT { AK_Success = 1, AK_Fail = 2, AK_Max = 0x28 };
 struct Array {
     unsigned long m_uReserved; int* m_pItems; int* m_pEnd;
-    int* AddLast(int val);                                  // 0x99f140
+    int* AddLast_0099f140(int val);                                  // 0x99f140
     unsigned long Length() const { return (unsigned long)(m_pEnd - m_pItems); }
     int* Exists(int val) const {
         int* it = m_pItems;
@@ -22,7 +22,7 @@ AKRESULT Obj::AddUnique(Item* pItem, int val)
     if (pItem->m_arr.Length() < 8) {
         res = AK_Max;
         if (!pItem->m_arr.Exists(val)) {
-            if (pItem->m_arr.AddLast(val)) {
+            if (pItem->m_arr.AddLast_0099f140(val)) {
                 res = AK_Success;
                 pItem->m_cnt++;
             }

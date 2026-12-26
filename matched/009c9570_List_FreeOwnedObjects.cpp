@@ -7,7 +7,7 @@ extern "C" int Free(int poolId, void* p);
 
 struct Obj {
     virtual ~Obj();
-    void Term();
+    void Term_009ceb60();
 };
 
 struct Node {
@@ -23,7 +23,7 @@ extern int g_poolId;
 void List_FreeOwnedObjects() {
     for (Node* n = g_head; n != 0; n = n->next) {
         Obj* o = n->obj;
-        o->Term();
+        o->Term_009ceb60();
         delete o;
         Free(g_poolId, o);
     }

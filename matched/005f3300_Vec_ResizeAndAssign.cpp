@@ -4,11 +4,11 @@
 #define _SECURE_SCL 0
 #include <vector>
 
-struct Entry {
-    ~Entry();
+struct PositionInfo5e6e10 {
+    ~PositionInfo5e6e10();
     char data[40];
 };
-typedef std::vector<Entry> Entries;
+typedef std::vector<PositionInfo5e6e10> Entries;
 
 // FUNCTION: 005f3300
 Entries::iterator RemoveRange(Entries& v, Entries::iterator first, Entries::iterator last) {

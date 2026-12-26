@@ -3,7 +3,7 @@
 extern char srPCRenderThread_vftable;
 
 namespace Generic {
-struct TriggeredThread {
+struct Thread47acc0 {
     void* vptr_0;
     void __thiscall ctor_dtor();
 };
@@ -18,5 +18,5 @@ struct srPCRenderThread {
 void __thiscall srPCRenderThread::ctor_dtor()
 {
     this->vptr_0 = (void*)&srPCRenderThread_vftable;
-    return ((Generic::TriggeredThread*)this)->ctor_dtor();
+    return ((Generic::Thread47acc0*)this)->ctor_dtor();
 }

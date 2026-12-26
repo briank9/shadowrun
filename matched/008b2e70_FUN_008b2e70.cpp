@@ -4,7 +4,7 @@
 struct Controller {
     void setWeight(float);
     void setTarget(float, int);
-    void update();
+    void update_004b9450();
     void apply();
     void finish();
 };
@@ -27,7 +27,7 @@ void Object::getTransform(Vec3& pos, Vec4& rot)
     if (controller) {
         controller->setWeight(1.0f);
         controller->setTarget(1.0f, target);
-        controller->update();
+        controller->update_004b9450();
         controller->apply();
         controller->finish();
         pos.x = position.x;

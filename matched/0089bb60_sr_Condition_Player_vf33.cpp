@@ -25,19 +25,19 @@ struct Target { char pad_0[8]; Tree* tree; char pad_c[0x11c - 0xc]; unsigned h; 
 struct Entry { char pad_0[8]; Tree* tree; char pad_c[0x2e0 - 0xc]; unsigned h; };
 
 struct Node;
-struct Cache {
+struct HandleList480fc0 {
   int al;
   Node* head;
   int size;
   int link;
   Node* Buynode();   // 0x46c750
-  Cache() { head = Buynode(); size = 0; link = -1; }
-  ~Cache();          // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; link = -1; }
+  ~HandleList480fc0();          // 0x480fc0
 };
 struct CacheIter {
-  Cache* cache;
+  HandleList480fc0* cache;
   int pos;
-  CacheIter(Cache* c) : cache(c), pos(0) {}
+  CacheIter(HandleList480fc0* c) : cache(c), pos(0) {}
   void Reset();          // 0x480c70
   Entry* Next();         // 0x480de0
   void Release();        // 0x480d20
@@ -55,7 +55,7 @@ struct Condition_Player {
 // FUNCTION: 0089bb60
 void Condition_Player::vf33()
 {
-  __declspec(align(8)) Cache c;
+  __declspec(align(8)) HandleList480fc0 c;
   LookupEntryAndCall(&c);
   CacheIter it(&c);
   it.Reset();

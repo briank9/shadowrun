@@ -9,7 +9,7 @@ struct Obj {
   Type* type;
   char pad_c[0x23c - 0xc];
   int f23c;
-  void Set(int a);
+  void Set_00518bb0(int a);
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -37,7 +37,7 @@ struct Biped {
 void Biped::vf5F(int a)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o->type->IsA(g_1279334) && o->f23c) o->Set(1);
+  if (o->type->IsA(g_1279334) && o->f23c) o->Set_00518bb0(1);
   C(a);
 }
 }

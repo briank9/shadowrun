@@ -40,7 +40,7 @@ struct Obj {
     virtual void vf6C(); virtual void vf6D(); virtual void vf6E(); virtual void vf6F();
     virtual void vf70(); virtual void vf71(); virtual void vf72();
     virtual Node* GetNode();
-    float Distance(const Vec3& position, bool flat);
+    float Distance_005c6fc0(const Vec3& position, bool flat);
     float DistanceTo(Obj* other, bool flat);
 };
 
@@ -48,5 +48,5 @@ struct Obj {
 float Obj::DistanceTo(Obj* other, bool flat)
 {
     Vec3 position = other->GetNode()->position;
-    return Distance(position, flat);
+    return Distance_005c6fc0(position, flat);
 }

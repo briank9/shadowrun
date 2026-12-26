@@ -20,14 +20,14 @@ __forceinline void* ResolveH(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-struct List {
+struct HandleList480fc0 {
   int al;
   void* head;
   int size;
   int fc;
   void* Buynode();     // 0x46c750
-  List() { head = Buynode(); size = 0; fc = -1; }
-  ~List();             // 0x480fc0
+  HandleList480fc0() { head = Buynode(); size = 0; fc = -1; }
+  ~HandleList480fc0();             // 0x480fc0
 };
 
 struct Owner {
@@ -58,8 +58,8 @@ struct Condition_OnScreen : ConditionBase {
   int Mode();                              // 0x5b28d0
   int StateOutputByTag();                  // 0x5b2870
   void ClearItemFlags(int a);              // 0x5b0780
-  int LookupEntryAndCall(List* l);         // 0x5b2810
-  void RefreshEntryList(List* l);          // 0x5b06d0
+  int LookupEntryAndCall(HandleList480fc0* l);         // 0x5b2810
+  void RefreshEntryList(HandleList480fc0* l);          // 0x5b06d0
   bool UpdateNearbyFlags();                // 0x5af4c0
   void vf31();
 };
@@ -78,7 +78,7 @@ void Condition_OnScreen::vf31()
   if (Mode() == 1) {
     ClearItemFlags(StateOutputByTag());
   } else {
-    List l;
+    HandleList480fc0 l;
     LookupEntryAndCall(&l);
     RefreshEntryList(&l);
   }
