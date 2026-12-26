@@ -5292,3 +5292,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - A cross product reloads one component: name only that component in setCross, `const hkReal bx = v2.x;` after the x line. `add edi, 0xa0` one row off: declare the work reference before the axle reference (00c1f810).
   - Row pointer copied, then `add [esp+..], 0x90` at the loop top: `r = rp++` (00bf3cb0).
   - Counting rows with difflib can misalign badly (710 rows where a minimal diff gives 281) and hide a good form: count with `diff -d` (m2.py in hard_big86).
+- 00b13700 (exact frame, 1,491 to 744 wrong rows, 128 with slots masked; the byte score fell because the slots are still shifted); 006ae9b0 unchanged (leads in hard_view89/notes.md):
+  - Frame 16 bytes short: compare which rows share each 16-byte slot on both sides, then move the declarations into the block where the original uses them. Several loop temporaries and the final time in one slot are one reused variable.
+  - Wrong x87 stack order at a loop head: the order of the copies before the loop. `fld p; ...; fmulp; fsubrp`: `p -= w * n`, not `p += (-w) * n`. `fld step; fld st0; fadd; fcomp d`: `if (d < step * 2.0f)`.
+  - A field read between two subtractions: its assignment comes directly after the statement with the subtractions.
+  - When two functions are the same algorithm (00b13700 and 00b12630), carry whole blocks over from the better one.
