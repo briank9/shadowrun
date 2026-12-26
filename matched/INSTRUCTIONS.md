@@ -5029,3 +5029,13 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - cl 13.10 (Wwise) sorts by the same rule; a product adds 0x30 instead of 0x33, a sum 0x2e instead of 0x31 (2,312 of 2,348 pairs in 60 matched files; the others are mostly integer sums such as x + x*4).
   So you can calculate which number a variable needs instead of searching for it. The maintainers have a tool that prints the keys and numbers (why.py); ask for its output in the PR if you are stuck.
 - Work it out first: list the symbol numbers of the two operands, see which one has to be larger, and choose the change that does it.
+
+## LESSONS FROM THE EVENING OF DEC 25 (00a0a500, 00ae16a0, 006df570, 00964f70: all MATCH, no filler)
+- Two reloads in the wrong order after a call, equal priority in the instruction order rule: assign the function-local static through a named reference (`const Vec3& za = ZeroA(); v174 = za;`) (00964f70).
+- Matrix function with a few wrong operand pairs left: first give every helper ONE uniform form, then list the number each operand needs (addresses mod 4, pointers mod 8, floats mod 2048), then move the numbers with used named references. By-value float parameters are numbered z, y, x, so a pack boundary between y and x puts x far above y (006df570).
+- x87 `fld st(n); fmul [p]` wanted, cl gives `fld [p]; fmul st(n)`: make the scalar a float instead of a double, then bring the number of p to 0 or 1 mod 8 (00ae16a0).
+- One inlined helper called twice where each call needs another shift: test constants before and after the inner call show how many numbers each place needs; then replace them with used references at the same places (00ae16a0).
+- Big switch: all block locals are numbered before any inlined helper, so one more local in a late case moves the operand order in the first case (00c19c40).
+- cl 13.10, stack reloads in the wrong order and everything else exact: change how the min/clamp expressions elsewhere are written (ternary, assign-then-if, without named locals). They change the number of compiler temporaries, and that decides the reload order (00a0a500).
+- Adding or removing one named local moves operand order far away: remove one and add one elsewhere to cancel it (00a0a500).
+- A variant with more wrong rows can still hold the right form: print the detail you are after (reload order, operand pairs) next to the row count (00a0a500).

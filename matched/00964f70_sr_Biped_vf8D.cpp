@@ -1,4 +1,4 @@
-// STATUS: 99.3% one swapped pair left: after atan2f the original clears xmm3 before it reloads mx
+// STATUS: MATCH
 // DOES: [Animation] Updates a character's animation values each frame: movement amount, time spent moving or still, smoothed direction, turn and aim angles, and flags for the held item.
 #include <math.h>
 extern const float g_threshold; // 0xf4afa4, 0.1f
@@ -179,8 +179,8 @@ void Biped::vf8D()
     if (it->type->IsAncestorOf(g_itemType)) it->flag5d = false;
   }
   flag334 = false;
-  v174 = ZeroA();
-  v180 = ZeroB();
+  const Vec3& za = ZeroA(); v174 = za;
+  const Vec3& zb = ZeroB(); v180 = zb;
   flag804 = false;
   flag805 = false;
 }

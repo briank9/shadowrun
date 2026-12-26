@@ -1,4 +1,4 @@
-// STATUS: 99.9% 5.1 room reverb Execute; all 7281 bytes in place, 2 instructions differ: the scalar mix loop reloads three channel pointers from the stack in another order
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_Execute51
@@ -215,7 +215,8 @@ struct FiveVerbTank {
             }
             if (pC >= pEnd) pC = m_pCombStart[c];
             unsigned long uLeft = uFrames - uRun;
-            uRun = ((unsigned long)(pEnd - pC) < uLeft ? (unsigned long)(pEnd - pC) : uLeft);
+            uRun = pEnd - pC;
+            if (uRun >= uLeft) uRun = uLeft;
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fA = *pIn * fIn;
                 float fB = fFb * *pC;
@@ -262,9 +263,7 @@ struct FiveVerbTank {
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
-                unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
-                unsigned long uLeft = uFrames - uDone;
-                uRun = (uAvail < uLeft ? uAvail : uLeft);
+                uRun = ((unsigned long)(pEnd - pC) >> 1 < uFrames - uDone ? (unsigned long)(pEnd - pC) >> 1 : uFrames - uDone);
             }
             m_pAllPassCur[c] = pC;
         }
@@ -377,11 +376,10 @@ long FiveVerbFX::Execute51(FiveVerbBuffer* pBuf, bool bEOF) {
 
     unsigned long uLeft = uFrames;
     while (uLeft != 0) {
-        unsigned long uVec = (uLeft < 32 ? uLeft : 32);
-        unsigned long n = uVec;
+        unsigned long n = (uLeft < 32 ? uLeft : 32);
         uLeft -= n;
 
-        uVec >>= 2;
+        unsigned long uVec = n >> 2;
         DownmixN(p0, p1, p2, p4, p5, pMono, uVec);
         m_DCFilter.Process(pMono, n);
         m_Tank.Process(pMono, pOut, n, uLeft == 0);

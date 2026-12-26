@@ -1,4 +1,4 @@
-// STATUS: 99.8% exact length, no filler; left: the operand order of one product (t * v1.x) in the first inlined setInterpolate4 (2 rows)
+// STATUS: MATCH
 // DOES: [Physics] Resolves one contact between two moving bodies at the moment of impact: works out the collision impulse, tells the listener before and after, reports the approach speed of each body and gives both their new velocities.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
@@ -14,7 +14,7 @@ __declspec(align(16)) struct hkVector4 {
 
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline void _setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
-  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
   __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
@@ -24,11 +24,11 @@ __declspec(align(16)) struct hkVector4 {
     this->set(nx, ny, nz, 0.0f);
   }
   __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, const hkSimdReal& t) {
-    const hkReal s = 1.0f - t; const double tt = t;
-    x = (hkReal)(s * v0.x + tt * v1.x); y = (hkReal)(v0.y * s + v1.y * tt); z = (hkReal)(v0.z * s + v1.z * tt); w = (hkReal)(v0.w * s + v1.w * tt);
+    const hkReal s = 1.0f - t; const hkReal tt = t;
+    x = v0.x * s + v1.x * tt; y = v0.y * s + v1.y * tt; z = v0.z * s + v1.z * tt; w = v0.w * s + v1.w * tt;
   }
   __forceinline void setZero4() { x = y = z = w = 0.0f; }
-  __forceinline void mul4S(const hkSimdReal& s) { const hkReal& r = s.m_real; x *= r; y *= r; z *= r; w *= r; }
+  __forceinline void mul4S(const hkSimdReal& s) { const hkReal r = s; x *= r; y *= r; z *= r; w *= r; }
   __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
   __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
   __forceinline hkReal lengthInverse3() const { hkReal inv; hkReal l2 = lengthSquared3(); if (l2 != 0.0f) inv = 1.0f / hkMathSqrt(l2); else inv = 0.0f; return inv; }
@@ -125,17 +125,20 @@ struct hkResponseModifierListener {
 struct hkSolveSingleOutput { hkReal m_impulse; hkReal m_projectedVelocityA; hkReal m_projectedVelocityB; };
 static __forceinline void initInput(const hkContactPoint& cp, hkReal time, const hkRigidMotion* motion, hkSimpleConstraintInfoInitInput& in, hkVector4& com)
 {
+  hkMatrix3& inertia = in.m_invInertia;
   in.m_invMass = motion->getMassInv();
   const hkReal t = motion->m_sweptTransform.getInterpolationValue(time);
-  com.setInterpolate4(motion->m_sweptTransform.m_centerOfMass0, motion->m_sweptTransform.m_centerOfMass1, t);
-  in.m_massRelPos.setSub4(cp.getPosition(), com);
-  motion->getInertiaInvWorld(in.m_invInertia);
+  const hkVector4& c1 = motion->m_sweptTransform.m_centerOfMass1; const hkVector4& c0 = motion->m_sweptTransform.m_centerOfMass0; com.setInterpolate4(c0, c1, t);
+  hkVector4& rel = in.m_massRelPos;
+  rel.setSub4(cp.getPosition(), com);
+  motion->getInertiaInvWorld(inertia);
 }
 static __forceinline void initSweptVelocity(const hkRigidMotion* motion, hkBodyVelocity& v)
 {
   v.m_linear.setSub4(motion->m_sweptTransform.m_centerOfMass1, motion->m_sweptTransform.m_centerOfMass0);
   v.m_linear.mul4S(motion->m_sweptTransform.getInvDeltaTimeRef());
-  v.m_angular.setMul4(motion->m_sweptTransform.getInvDeltaTimeRef(), motion->m_deltaAngle);
+  const hkVector4& da = motion->m_deltaAngle;
+  v.m_angular.setMul4(motion->m_sweptTransform.getInvDeltaTimeRef(), da);
 }
 
 // FUNCTION: 00ae16a0
