@@ -5330,3 +5330,6 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - 00c1bb70 (10 rows) and 00b038d0 (27 rows) unchanged, exact symbol targets are in hard_x8775/notes.md, also for 00c19c40 (18 rows):
   - x87 operands swapped at several reads of one vector: name the vector with a `const` reference that is really used; unused declarations add no numbers (00c19c40).
   - Only the x product of `a*b` through two pointers is swapped, y/z/w are right: the first operand's symbol number must be 0 mod 8. Swapping the arguments flips all four and is the wrong fix (00b038d0).
+- Afternoon of Dec 26: 008d1820 137 rows (2 real, the rest stack offsets); 004fb030 unchanged at 4 rows (exact targets in hard_fin97/notes.md):
+  - `mulsd` with the component as destination instead of the factor in an inlined Normalize: the scale helper takes `const float&`, and the zero arm assigns the members one by one instead of `*this = Vec3(...)` (008d1820).
+  - Equal-key stack slots in the wrong order while all visible counts agree: look for a spilled compiler temporary (int to double conversion, `?:`) whose use was folded away (008d1820).

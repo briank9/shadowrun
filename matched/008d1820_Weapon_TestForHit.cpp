@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (97.6% by bytes, 139 wrong rows, 4 apart from stack offsets and address noise; length 9067 and frame 0x478 as in the original); left: operand order of x and z in the first dir.Normalize(), order of equal stack slots
+// STATUS: PARTIAL (97.6% by bytes, 137 wrong rows, 2 apart from stack offsets and address noise; length 9067 and frame 0x478 as in the original); left: operand order of y in the first dir.Normalize(), order of equal stack slots
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Fires a weapon's shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 // Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
@@ -38,7 +38,7 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);        // 472900
 struct Vec3 {
     float x, y, z;
     static __forceinline float Mul(float a, float b) { return a * b; }
-    __forceinline Vec3& Sc(float s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
+    __forceinline Vec3& Sc(const float& s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
     __forceinline float& operator[](int i) { return (&x)[i]; }
     __forceinline const float& operator[](int i) const { return (&x)[i]; }
     Vec3() {}
@@ -51,7 +51,9 @@ struct Vec3 {
     __forceinline void Normalize() {
         float len = Length();
         if (len <= kEpsilon) {
-            *this = Vec3(0, -1, 0);
+            x = 0;
+            y = -1;
+            z = 0;
         } else {
             Sc((float)(1.0 / len));
         }
