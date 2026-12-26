@@ -5358,3 +5358,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Normalize with an arm that sets (0,-1,0): write it in the function body, `float len = dir.Length(); if (len <= kEpsilon) {...} else dir.Sc(1.0f / len);`. By value or `const float&` in `Sc` decides which component's order comes out right (008ca730, 008d1820).
   - Base and index kept in two registers over an inner loop where ours merges them: take references or the raw pointer (`const Vec3* pts = clipped.first;`) once before the loop, not `&clipped[i]` (00508340).
   - The way each matrix row is written in an inlined product (`b[k][c]`, `b[k].x`, `b.r0.x`, a reference) moves all later symbol numbers by 32 to 128: shifts without filler (008d1820).
+- 00507d60, 00b99f33 and 0096ba50 unchanged; study forms with single regions solved are in hard_fin106/notes.md:
+  - Two saved vertices with z loaded before x and y, then stored and pushed: an inline helper that takes them by value, `AddTriangle(output, at, Vec3 a, Vec3 b, Vec3 c)` (00507d60).
+  - Wrong operand order across a whole matrix product: read b's rows through an accessor that returns `const Vec3&`, chosen per row (0096ba50). Casts, pointer arithmetic or named references on a local matrix element never change its reference count.
+  - Check a "fewer rows" result against check.py's starred rows too: the aligned count can fall by 15 while the starred count falls by 1.
