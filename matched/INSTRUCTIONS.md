@@ -5058,3 +5058,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Pointer operand off by one mod 8: add or remove one named pointer elsewhere, for example an index loop instead of `dest++`. A named `float half` moves address temporaries by one without changing code.
   - `addsd` slips past the next `mov eax,[edi]`: use the other statement order in the inlined Resolve.
   - Two slots with equal keys: get cl's own counts and simulate the sort before trying source forms.
+- Numbers and registers (008cc4e0, 00897f20, 00ae23c0: all MATCH, no filler):
+  - Best search order: calculate the conditions the numbers must meet, score variants on those numbers with why.py, and compare code only for forms that meet all of them. 00ae23c0 needed 58 forms in the final search.
+  - Wrap at 1024: the form of the copy and subtract helpers sets the number mod 32, most other helper changes move it by whole packs of 32. Find the right remainder first, then add or remove a pack (008cc4e0).
+  - Only the x product of a dot is the other way round: a member at offset 0 gets its number at its first use by name; write the vector by index (`v(i) = ...`) before that point (008cc4e0).
+  - `xor ebx,ebx` for the high half of a 64-bit handle check although a zero is already in esi: read the handle into a local for the table index and read the member again for the check (00897f20).
+  - A register fix that adds a local can flip `x*x + y*y` far away: remove one local in an inlined helper (00897f20).
+  - `fld v1; fmul [m]` roles wrong in one of two rotations that share a helper: name the output pointer in the wrapper and in the loop helper (00ae23c0).

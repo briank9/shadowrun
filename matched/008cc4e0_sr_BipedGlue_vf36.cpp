@@ -1,4 +1,4 @@
-// STATUS: 98.1% Vec4 copy and the velocity sum written as loops move cl's temporaries past the 1024 wrap and fix four of the six cross product roles; left: the two ang.z products (its temporary must be number 1018-1023, ours 1031) and the y conversion order in the dot product after Normalize3.
+// STATUS: MATCH 100% no filler; Vec4 copy with walking pointers, velocity sum and Normalize3 as loops (operand order of the cross product), horizontal set by index and its first use by name in Dot3
 // DOES: [Physics] Goes through the contact points of a character's body: remembers the material it stands on, records climbable surfaces with their normal and speed, and works out how squarely the character is moving against the steepest wall.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
@@ -57,14 +57,14 @@ struct __declspec(align(16)) Vec4 {
     __forceinline float& operator()(int i) { return (&x)[i]; }
     __forceinline const float& operator()(int i) const { return (&x)[i]; }
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Vec4(const Vec4& o) { for (int i = 0; i < 4; i++) (*this)(i) = o(i); }
+    Vec4(const Vec4& o) { const float* s = &o.x; float* q = &x; for (int i = 0; i < 4; i++) *q++ = *s++; }
     float Dot3(const Vec4& v) const { return x*v.x + y*v.y + z*v.z; }
     __forceinline void Normalize3() {
         float d = Dot3(*this);
         float inv;
         if (d != 0.0f) inv = 1.0f / sqrtf(d);
         else inv = 0.0f;
-        x *= inv; y *= inv; z *= inv;
+        for (int i = 0; i < 3; i++) (*this)(i) *= inv;
     }
 };
 void Struct_CopyWithZeroTail(Vec4*, const Vec3*);     // 0x609fd0
@@ -180,8 +180,8 @@ void BipedGlue::vf36(ContactArray* array, Biped* biped, Vec3 input)
             Vec4 up(0, 1, 0, 0);
             if (normal.Dot3(up) < 0.707106781) {
                 Vec4 horizontal;
-                horizontal.x = normal.x; horizontal.y = 0; horizontal.z = normal.z; horizontal.w = 0;
-                float sum = horizontal.x + horizontal.z;
+                horizontal(0) = normal.x; horizontal(1) = 0; horizontal(2) = normal.z; horizontal(3) = 0;
+                float sum = normal.x + normal.z;
                 if ((float)fabs(sum) <= kEpsilon) continue;
                 horizontal.Normalize3();
                 float dot = dir.Dot3(horizontal);

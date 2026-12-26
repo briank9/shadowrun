@@ -1,4 +1,4 @@
-// STATUS: PARTIAL, 9 wrong rows, 3 of them real (was 90 and 11), exact length, no filler; left: the high half of the second handle check takes the zero that is already in esi, the original clears ebx for it
+// STATUS: MATCH 100% no filler; the actor handle is read into a local for the table index and read again for the check (one more value in that block), the check compares against (unsigned __int64)hh without a second 64-bit local
 // DOES: [Combat] Handles what an attack motion touched: creates a hit effect and an aim record for every character it struck, reports hits between players to the orders system, and spawns the separate surface effect once when a surface contact is pending.
 // FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
 // The surface effect uses the kind of the contact that was checked last (it is stored into first). The callback gets the motion object.
@@ -49,8 +49,7 @@ __forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
   unsigned hh = h;
   e.tag = t;
   unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == (unsigned __int64)hh) return e.obj;
   return 0;
 }
 
@@ -179,7 +178,8 @@ struct Motion {
 void Motion::Motion_UpdateLargeState(int index, void* context, bool busy)
 {
     Settings* settings = (Settings*)ResolveMid(&g_HandleTable[settingsHandle & 0xffff], settingsHandle);
-    Actor* actor = (Actor*)ResolveMid(&g_HandleTable[actorHandle & 0xffff], actorHandle);
+    unsigned handle = actorHandle;
+    Actor* actor = (Actor*)ResolveMid(&g_HandleTable[handle & 0xffff], actorHandle);
     if (!actor) return;
 
     Vector<unsigned> hits;
