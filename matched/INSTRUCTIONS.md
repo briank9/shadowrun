@@ -5153,3 +5153,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Constant 0 takes ebx instead of constant 1: make a loop body that uses only 1 longer before registers are given out, for example a by-value inline for one member (0074b650).
   - A `je` jumps past a reload and the value stays in one register: the store after the call stands in both arms. The loop pointer sits on the wrong one of two arrays: the array with more counted references wins (0074b650).
   - Reload order of it/end/bits after a scan loop: the end expression is also used before the loop (00b20630).
+- 00ad60d0 (MATCH, no filler), 00b21c40 (80.8% to 91.8%), and what blocks 00b1bcb0 and 00b2eb10:
+  - Sum of squares takes y before x: move the check into a bool inline helper with getters and `operator()(i)`; it adds about 96 symbol numbers. The order of `case` labels changes symbol numbers but not the layout (00ad60d0).
+  - Two spilled loop values swapped, and `mov eax,edx; add eax,4` instead of `add edx,4`: loop body as an inline helper with all parameters by const reference. eax/ecx/edx rotated after a loop: put the FOLLOWING loop into an inline helper with a `const int&` parameter (00b21c40).
+  - Local vector y/z members are numbered after the whole function, so extra symbols anywhere, even later in the source, can flip an early loop once the number passes 2048 (00b2eb10). Dump the sort keys, measure the number cost of each helper form, then calculate the combination.
+  - Wait loops with `pgrep -f <script>` match each other and never end: wait on the pid.
