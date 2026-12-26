@@ -1,6 +1,5 @@
-// STATUS: 99.3% read loop fixed by binding the element twice (ReadKey2(s, a40.data[i], a40.data[i])); both Resize loops are while (c) { --c; ... }; left: Elem Resize copy loop adds the base offset before the index (4 instructions)
+// STATUS: MATCH
 // DOES: [Rendering] Loads the ShaderBall element from a stream, resolves its cached resources and removes entry 0x2e.
-// NOTE: The volatile reference to data in Array::Resize is a no-code knob that only steers the address form.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct Table;
@@ -55,8 +54,10 @@ struct Handle {
   Handle() : h(0) {}
   ~Handle();                                   // 0x40155f
   void Assign(const Handle* o);                // 0x49b540
+  Handle& operator=(const Handle& o) { Assign(&o); return *this; }
+  __forceinline TestNode* Object() const { HandleEntry* entry = &g_HandleTable[h & 0xffff]; return Resolve(entry, h); }
   __forceinline void Release() {
-    TestNode* o = Resolve(&g_HandleTable[h & 0xffff], h);
+    TestNode* o = Object();
     if (o && InterlockedDecrement(&o->rc) == 0) o->vf07();
     h = 0;
   }
@@ -68,27 +69,31 @@ struct Elem {
   union { unsigned __int64 key; unsigned k2[2]; };
   int f10;
   Elem() : key(0) {}
-  Elem& operator=(const Elem& o) { a = o.a; h.Assign(&o.h); key = o.key; f10 = o.f10; return *this; }
+  Elem& operator=(const Elem& o) { a = o.a; h = o.h; k2[0] = o.k2[0]; k2[1] = o.k2[1]; f10 = o.f10; return *this; }
 };
 
 struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 
+inline int Min(int a, int b) { return a < b ? a : b; }
 template<class T> struct Array {
     T* data;
     int capacity;
+    int Size() const { return capacity; }
+    T& At(int i) { T& r = data[i]; return r; }
+    T& operator[](int i) { return At(i); }
+    __forceinline void Free() { delete[] data; data = 0; }
     __forceinline void Resize(int n) {
-        if (n == capacity) return;
+        if (n == Size()) return;
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
-                int c = n < capacity ? n : capacity;
-                while (c) { --c; T* volatile& dr = (T* volatile&)data; nd[c] = dr[c]; }
+                int c = Min(n, Size());
+                while (c) { --c; T& from = (*this)[c]; T& to = nd[c]; to = from; }
                 delete[] data;
             }
             data = nd;
         } else {
-            delete[] data;
-            data = 0;
+            Free();
         }
         capacity = n;
     }
@@ -97,19 +102,22 @@ template<class T> struct Array {
 template<class T> struct Array2 {
     T* data;
     int capacity;
+    int Size() const { return capacity; }
+    T& At(int i) { T& r = data[i]; return r; }
+    T& operator[](int i) { return At(i); }
+    __forceinline void Free() { delete[] data; data = 0; }
     __forceinline void Resize(int n) {
-        if (n == capacity) return;
+        if (n == Size()) return;
         if (n > 0) {
             T* nd = new (g_tls) T[n];
             if (data) {
-                int c = n < capacity ? n : capacity;
-                while (c) { --c; nd[c] = data[c]; }
+                int c = Min(n, Size());
+                while (c) { --c; T& from = (*this)[c]; T& to = nd[c]; to = from; }
                 delete[] data;
             }
             data = nd;
         } else {
-            delete[] data;
-            data = 0;
+            Free();
         }
         capacity = n;
     }
@@ -118,8 +126,8 @@ template<class T> struct Array2 {
 void __cdecl ReadArrayInt(Stream* s, Array2<int>* a);   // 0x55e470
 void __cdecl ReadArrayV4(Stream* s, Array2<V4>* a);     // 0x50fd10
 
-inline void ReadKey(Stream* s, Elem& e) { s->Read(&e.key, 8)->Read(&e.a, 4); }
-inline void ReadKey2(Stream* s, Elem& e1, Elem& e2) { s->Read(&e1.key, 8)->Read(&e2.a, 4); }
+template<class T> inline Stream* ReadValue(Stream* s, T& v) { return s->Read(&v, sizeof(T)); }
+inline void ReadKey2(Stream* s, Elem& e1, Elem& e2) { Stream* next = s->Read(&e1.key, 8); next->Read(&e2.a, 4); }
 
 namespace Elemental {
 struct Base49 {
@@ -147,32 +155,32 @@ void ShaderBall::vf01(Stream* s, const Id& id, Ctx* c)
 {
   Base49::vf01(s, Id(id, DAT_01279b04), c);
   if (c->count > 0) return;
-  s->Read(&key78, 8);
+  ReadValue(s, key78);
   Cache_FindOrCreatePush(&key78, 0, this, &ref, (void*)&Callback_564600, (char*)this + 0x2c);
   int n;
-  s->Read(&n, 4);
+  ReadValue(s, n);
   a40.Resize(n);
   for (int i = 0; i < n; i++) {
-    ReadKey2(s, a40.data[i], a40.data[i]);
-    s->Read(&a40.data[i].f10, 4);
-    a40.data[i].h.Release();
-    if (a40.data[i].key != 0)
-      Cache_FindOrCreatePush(&a40.data[i].key, 0, this, &a40.data[i].h.h, (void*)&Callback_546840, (char*)this + 0x2c);
+    ReadKey2(s, a40[i], a40[i]);
+    ReadValue(s, a40[i].f10);
+    a40[i].h.Release();
+    if (a40[i].key != 0)
+      Cache_FindOrCreatePush(&a40[i].key, 0, this, &a40[i].h.h, (void*)&Callback_546840, (char*)this + 0x2c);
   }
   ReadArrayInt(s, &a48);
   ReadArrayV4(s, &a50);
-  s->Read(&field_80, 4);
-  s->Read(&flag_84, 1);
+  ReadValue(s, field_80);
+  ReadValue(s, flag_84);
   f58 = 0.0f;
-  for (int i = 0; i < a48.capacity; i++) {
-    if (a48.data[i] == 0x2e) {
-      f58 = a50.data[i].x;
-      for (int j = i + 1; j < a48.capacity; j++) {
-        a48.data[j - 1] = a48.data[j];
-        a50.data[j - 1] = a50.data[j];
+  for (int i = 0; i < a48.Size(); i++) {
+    if (a48[i] == 0x2e) {
+      f58 = a50[i].x;
+      for (int j = i + 1; j < a48.Size(); j++) {
+        a48[j - 1] = a48[j];
+        a50[j - 1] = a50[j];
       }
-      a48.Resize(a48.capacity - 1);
-      a50.Resize(a50.capacity - 1);
+      a48.Resize(a48.Size() - 1);
+      a50.Resize(a50.Size() - 1);
       i--;
     }
   }

@@ -5123,3 +5123,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Index and base swapped in `[base+index]`: put pointer and index in a small struct set by its constructor, both read by `get()` (0095a9f0).
   - An int assigned twice, with a copy taken in between, stays a value of its own; a copy of an int assigned once is folded away (00b2a620).
   - `last - i > 0` as a loop test becomes a countdown loop (00560770).
+- 0092f040 (9,115 bytes) and 0055f3c0, both MATCH with their old filler removed; 006c38b0 97.5% to 99.0%:
+  - x of a sum `origin.x + u.x` turned at some sites only: use the offset-0 member by name for the first time at the later place, member functions before it (0092f040).
+  - Load order of the pair in `(~m & v) | (~v & m)` wrong at one site: swap the arguments of the decode helper there (0092f040).
+  - `mov r,[data]; add r,diff; [r+dst]` with diff and dst exchanged: the two temporaries must lie on both sides of a multiple of 1024. Copying a 64-bit member as two halves gives +12; the score drops until the wrap is passed, so follow the numbers (0055f3c0).
+  - Scratch registers one or two steps off after an if/else: write the common last statement or call in both arms; cl merges the tails but the picks stay used (006c38b0).
+  - That moves the stack slot of the value: put it and its neighbour into one 8-byte struct (006c38b0).

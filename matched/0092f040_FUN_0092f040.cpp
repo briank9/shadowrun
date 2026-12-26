@@ -1,6 +1,5 @@
-// STATUS: 99.3% add order of origin.x at three sites (list start, both detail blocks) and the load order of one balance decode differ
+// STATUS: MATCH
 // DOES: [HUD] Draws the buy menu for items and item groups: title and money texts, rows with prices and owned state, and the details of the selected entry.
-// NOTE: the unused `{ float z = scale.y; }` makes no code; it only sets the operand order of the later scale products.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -80,6 +79,8 @@ struct Vec2 {
     Vec2(float a, float b) : x(a), y(b) {}
     float GX() const { return x; }
     float GY() const { return y; }
+    void AddX(float v) { x += v; }
+    void SetX(float v) { x = v; }
     template<class P> void Set(const Vec2& a, const P& c) { x = a.x + c.X(); y = a.y + c.Y(); }
     Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
     Vec2& operator=(const Vec2& v) { x = v.x; y = v.y; return *this; }
@@ -183,6 +184,15 @@ struct Player {
         }
         return Decode(mask, value);
     }
+    // same value as Balance(), key and value passed the other way round
+    __forceinline int Funds() const {
+        if (protectedValue) {
+            int out;
+            Ordinal_5020(a, b, &out);
+            return out;
+        }
+        return Decode(value, mask);
+    }
     bool Owns(int);                                              // 0077d040
 };
 struct Slots {
@@ -271,12 +281,12 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
     if (selected < 0) selected = count - 1;
     if (selected >= count) selected = 0;
     Vec2 scale;
-    scale = factor;
+    scale.SetX(factor.x);
+    scale.y = factor.y;
     Vec2 origin;
     game->Layout(offset, horizontal, vertical, origin, scale);
-    origin.x += at.GX();
+    origin.AddX(at.GX());
     origin.y = at.y + origin.GY();
-    { float z = scale.y; }
     Sprites::Iterator cursor;
     cursor = background.Begin();
     {
@@ -290,7 +300,7 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
         {
             ofs = (const Pair&)balance.offset;
             Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
-            pos.x = origin.x + u.x;
+            pos.x = origin.GX() + u.x;
             pos.y = origin.GY() + u.y;
         }
         Arguments args;
@@ -308,7 +318,7 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
             {
                 ofs = (const Pair&)selection.offset;
                 Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
-                pos.x = origin.x + u.x;
+                pos.x = origin.GX() + u.x;
                 pos.y = origin.GY() + u.y;
             }
             WS value = Text_ExpandTimeTokens(game->selection.Text(), &args, 0);
@@ -318,7 +328,7 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
         {
             ofs = (const Pair&)item.offset;
             Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
-            pos.x = origin.x + u.x;
+            pos.x = origin.GX() + u.x;
             pos.y = origin.GY() + u.y;
         }
         {
@@ -329,7 +339,7 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
         {
             ofs = (const Pair&)title.offset;
             Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
-            pos.x = origin.x + u.x;
+            pos.x = origin.GX() + u.x;
             pos.y = origin.GY() + u.y;
         }
         {
@@ -340,7 +350,7 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
         {
             ofs = (const Pair&)previous.offset;
             Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
-            pos.x = origin.x + u.x;
+            pos.x = origin.GX() + u.x;
             pos.y = origin.GY() + u.y;
         }
         if (prevActive) {
@@ -355,7 +365,7 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
         {
             ofs = (const Pair&)next.offset;
             Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
-            pos.x = origin.x + u.x;
+            pos.x = origin.GX() + u.x;
             pos.y = origin.GY() + u.y;
         }
         if (nextActive) {
@@ -450,7 +460,7 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
                 } else if (player->Owns(items[i].id)) {
                     ownedItem = true;
                     color = i == selected ? ownedHighlight : owned;
-                } else if (player->Balance() >= items[i].price && !items[i].locked) {
+                } else if (player->Funds() >= items[i].price && !items[i].locked) {
                     color = i == selected ? highlight : normal;
                 } else {
                     color = disabled;
@@ -571,8 +581,9 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
             for (int k = 0; k < total; ++k) {
                 cursor = pips.Begin();
                 cursor.Draw(pos, scale, game, 1, 1);
-                pos.x += usesStep.x;
-                pos.y += usesStep.y;
+                const Vec2& advance = usesStep;
+                pos.x += advance.x;
+                pos.y += advance.y;
             }
         } else {
             {

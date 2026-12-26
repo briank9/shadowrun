@@ -1,4 +1,4 @@
-// STATUS: 97.5%, 19 wrong rows, no filler (an older version with a volatile read and J_ had 99.2% and 9); left: one scratch register step between the 0x37 and 0x38 lookups
+// STATUS: 99.0%, 3 wrong rows, no filler; left: in the second handle lookup the tag is loaded after the handle instead of before the first store (with a named local for the tag, table takes ebx from initial)
 // DOES: [Particles] Draws the projection component of a PixelStorm effect: works out the eye position and up vector from the frame, then calls the component renderer for each particle; for its own particle buffer it skips those whose second value is not above zero.
 extern const float zdum;
 struct Vec3 {
@@ -57,19 +57,7 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-__forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
+__forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) { volatile HandleEntry* q = p; void* o = q->obj; volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = q->tag; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return e.obj; return 0; }
 namespace PixelStorm { struct ProjectionComponent; }
 struct Renderer {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -124,19 +112,28 @@ struct ProjectionComponent {
     unsigned short stride;
     char pad146[0x214 - 0x146];
     unsigned short count, start, last;
-    unsigned Stride() const { return stride; } unsigned Col() const { return col; } unsigned Count() const { return count; } float* Vertex(unsigned i) const { return data + stride * i + col; } float* First() const { return data + col; } float* Vert2(unsigned i) const { return data + (stride * i + col); } unsigned Start() const { return start; }
     void vf13(Context*, Table*, unsigned);
+    void DrawOwnParticles(Table* table, Renderer* r, Params* initial, const Vec3& eye, const Vec3& up, void*& cursor);
 };
 
-__forceinline int Deref(const int* p) { return *p; }
-__forceinline int DerefR(int* const& p) { return *p; }
-__forceinline int DerefP(int** p) { int* q = *p; return *q; }
-template<class T> inline T* Prop(Table* t, Context* c, int k) { T* v; Entry* e = t->Find(c, k); if (e) e->Get(c, &v); return v; }
-template<class T> inline T PropV(Table* t, Context* c, int k) { T* v; Entry* e = t->Find(c, k); if (e) e->Get(c, &v); return *v; }
-template<class T> inline bool PropB(Table* t, Context* c, int k, T*& v) { Entry* e = t->Find(c, k); if (!e) return false; e->Get(c, &v); return true; }
-__forceinline void GetI(Entry* e, Context* c, int*& v) { e->Get(c, &v); }
-__forceinline void GetK(Table* t, Context* c, int k, int*& v) { Entry* e = t->Find(c, k); if (e) e->Get(c, &v); }
-__forceinline bool GetKR(Table* t, Context* c, int k, int*& v) { Entry* e = t->Find(c, k); if (!e) return false; e->Get(c, &v); return true; }
+struct VertexSource { int* size; int* offset; };
+__forceinline void ProjectionComponent::DrawOwnParticles(Table* table, Renderer* r, Params* initial, const Vec3& eye, const Vec3& up, void*& cursor) {
+unsigned i = start; float* p = data + (stride * i + col);
+        for (;;) {
+            if (p[1] > 0.0f) {
+                initial->values[0] = p[0];
+                initial->values[1] = p[2];
+                r->Render(this, initial, &eye, &up, p, &cursor);
+            }
+            p += stride;
+            if (i == last) break;
+            if (++i == rowCount) {
+                i = 0;
+                p = data + col;
+            }
+        }
+    EndPass(table);
+}
 // FUNCTION: 006c38b0
 void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
 {
@@ -165,29 +162,26 @@ void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
     Renderer* r = renderer.Get();
     Entry* first = table->Find(ctx, 0x37);
     if (first) {
-int* offset; int* size; first->Get(ctx, &offset); Entry* sizeEntry = table->Find(ctx, 0x38); if (sizeEntry) sizeEntry->Get(ctx, &size); int n = *size; float* p = ctx->data + *offset;
+        VertexSource vs;
+        first->Get(ctx, &vs.offset);
+        Entry* sizeEntry = table->Find(ctx, 0x38);
+        int n;
+        if (!sizeEntry) {
+            n = *vs.size;
+        } else {
+            sizeEntry->Get(ctx, &vs.size);
+            n = *vs.size;
+        }
+        float* p = ctx->data + *vs.offset;
         for (int j = 0; j < n; ++j) {
             initial->values[0] = p[0];
             initial->values[1] = p[2];
             r->Render(this, initial, &eye, &up, p, &cursor);
             p += stride;
         }
+        EndPass(table);
     } else {
-unsigned i = start; float* p = data + (stride * i + col);
-        for (;;) {
-            if (p[1] > 0.0f) {
-                initial->values[0] = p[0];
-                initial->values[1] = p[2];
-                r->Render(this, initial, &eye, &up, p, &cursor);
-            }
-            p += stride;
-            if (i == last) break;
-            if (++i == rowCount) {
-                i = 0;
-                p = data + col;
-            }
-        }
+        DrawOwnParticles(table, r, initial, eye, up, cursor);
     }
-    EndPass(table);
 }
 }
