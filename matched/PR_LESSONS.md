@@ -4,6 +4,81 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2746: hard: 00c0c220 to 24.8% (block layout fixed)
+
+- **Label moved by cl:** a `goto` label whose code just above ends in `break` is moved by cl to follow the jump (pair2 landed after pair1, and case 15 dropped below case 20). Give the label a fall-through predecessor with a test cl can't drop, e.g. `do{...; t = s[0x30]; s += 0x30;} while (t == 0xf); if (t != 0xf) break;` before `L_pair2:`. The blocks then follow source order, and the exit keeps the original's `fstp st(0); mov [esp+X],edx; jmp`. This probably fixes the twin 00c02460 and the sister 00bf6bb0 too, without their extra 0x11 test.
+- **The stray fstp is a symptom:** the extra `fstp st(0)` at the loop top, shared by two exits, comes from block order alone. Changing the exit test (`goto`, `continue`, `else break`) gives identical code.
+- **A layout fix can score lower at first:** right after the layout fix the byte score fell to 11-16% while instruction alignment rose. 24.8% came only after the per-copy tweaks and the J_ sweep.
+- **Helper clones:** pair1 and pair2 are two inlined copies of one helper. A clone (solvePair2) lets each be tuned on its own. A named `const Jac* j0 = &pc->j0;` in one copy changed the byte score by 2.7 points at the same length.
+- **Element 0 at offset 0:** `fld [ebx]; fld s; fld st(0); fmulp st(2),st; fxch`, where the original has `fld s; fld st(0); fmul [ebx]`, happens only for element 0 at offset 0. Six setMul3 forms didn't fix it.
+- **Tools:** matched/scratch/hard_1853_greedy.py (a greedy sweep that switches named helpers per call site) and hard_1853_rd.py (diff of one byte range).
+
+## PR 2745: 00b0eb80 42.3% to 71.7% at exact length, 0090f600 logged
+
+- **00b0eb80, loop pointer computed too early:** a pointer set before a for loop (`cp = &arr[i]`) is computed above the loop guard. In the original it sits after the `jae`. Writing `if (i < n)` before the loop puts it in the entry block, with the same length, and makes the prologue exact.
+- **00b0eb80, normalize3:** mul4 had the x component backwards (ours `fld [x]`, the original `fld s; fld st0; fmul [x]`). Fix: take the scale from a by-value static helper, `mul4(invLen(len2))`, instead of a local `inv`. That fixes both call sites (cases 7 and 13).
+- **00b0eb80, the old exact length was luck:** the two wrong normalizes added 8 bytes, and the loop-align padding before the compaction loop absorbed the rest of the drift. That padding depends on the total drift before it.
+- **00b0eb80, accept-tail dot:** read the struct fields directly (`r.normal.dotT(r.diff)`) instead of through the named `hkVector4&` references. That puts diff first in the y and z products, as in the original, and brings the length back to 5854.
+  - The x product's order is shared across the whole function, because diff.x is numbered once.
+  - dotT and dot3 sort their terms differently.
+- **00b0eb80, one extra used local:** it shifts the number of every inlined variable by one. That fixes one interpolate but breaks the case 7 cross.
+- **00b0eb80, still open:** in mul4's `x *= s`, none of these flip the x87 order of the x component: value or ref parameters, a value copy, swapped operands, or chained references. Extra references spill and cost 5 to 10 points.
+- **0090f600, the hud-load hoist can be blocked, but only from the `then` side of the inner test (the selected arm).**
+  - A direct `hud->GetColor(member)` there leaves the normal and disabled arms exactly in the original's shape.
+  - The same form on an else-side arm is hoisted like the inline Tint.
+  - A copy `int c = member;` is hoisted again, so the blocker is the member load as a direct call argument.
+- **0090f600, why it is not installed:** an arm with a direct GetColor always gets "ecx index, push, ecx hud", and edx keeps hud after the call. Its tail then does not merge with the Tint arms, so the function is 32 bytes too long (61.6%).
+  - The draft is in scratch as `hard_1858_mGTT.cpp`.
+  - Still open: a selected arm that blocks the hoist while keeping eax for the index and ecx for hud.
+
+## PR 2744: 004c1a00 to 99.5%, 0054bab0 logged (requeued hard)
+
+- **004c1a00, the swapped first two terms of r.y and r.z:** these are in `d0 = b0 * a0`, the first product after the first `Mat4_LoadFourVec4` call.
+  - Writing the terms the other way round in the source changes nothing, so their keys are not equal. The order follows how the left operand was filled.
+  - `b0.Assign(Quat(c0))`, an extra temporary copy at that one site, fixes it (34 to 30 wrong rows). The same copy at any of the other 7 sites makes things worse.
+- **0054bab0, where the 7 rows are:** one `addsd` one slot late at the end of the inlined Mul, plus one Normalize. There, the original uses `inv` as the mulsd destination for x and z.
+  - Passing the factor as an inline parameter (`Scale(1.0f / Length())`) fixes x, but a named `float inv` never does. z does not follow, probably because members at nonzero offsets are numbered late. That draft is in scratch as `hard_1578_scale.cpp`.
+- **0054bab0, dead Pad block:** it changes nothing at any depth from 1 to 64. In a straight-line function, Pad's locals reuse freed symbol numbers. It only worked in 004c1a00 because the Pad sat inside a loop.
+- **0054bab0, tick byte:** the read-modify-write already matches, so no volatile is needed.
+
+## PR 2743: Log and lessons for 3 Havok near-misses (00be3ff0, 00b45780, 00b63610)
+
+- **00be3ff0:** a dead Pad block hurts at every depth from 1 to 64 and at all 5 places tried (best: 7 wrong rows, against 4 today). The depth sweep that helped 004c1a00 does not carry over.
+  - The `[ecx+eax]` order in the 8-byte struct copy `m_lastResults = results[i]` does not move with a ref pin, a pointer pin or `i[results]`.
+  - Binding the source as a `const T&` changes the size.
+- **00b45780:** the two int-copy loads of the rb velocity land one row late. Sweeping the copy statement over all 32 positions in both blocks, and 7 setMul4 forms for the damping product, left them in place. This is probably a scheduler priority tie.
+  - `hkVector4` cannot be an inline by-value parameter (C2719).
+- **00b63610 (RTM):** splitting cases 8 and 9 into separate bodies removes the dead `cmp eax,8`, but the eax/ecx/edx rotation in the case arms stays. So the rotation is fixed before the switch dispatch, not by the compare's use count.
+  - Named pointers, accessors and hkMassProperties ctor forms did not move it either (23 variants, all identical).
+
+## PR 2742: hard_1563/1564: Havok near-miss rounds logged
+
+- **00b2ca40, the esi/edi swap:** the swap of plane/planesOut is fixed only when cl holds the constant 0x3fffffff in ebx early. That happens when the capacity mask is tested twice: a real `setSize(0)` with a reserve test, or `if ((cap & 0x3fffffff) < 0) cap = 0;` before clear. Either gives instruction alignment of 99.4-99.6% but costs +10-14 B. An `if (size)` or a call that doesn't use the mask keeps the swap. Foldable forms (an unsigned compare) fold away.
+- **00b2ca40, no branch to recover:** the original has no call or branch before the first plane load. The only one is the first pushBack's `jne` to reserveMore, which comes after the negated plane.
+- **00b2ca40, no effect:** hkArray by pointer, a non-const plane, `m_size = 0`, the init-list form of the hkArray(int, const T&) ctor, `__assume` or do-while around clear, noalias, dummy size reads, expandOne for pushBack, and local copies of numPoints/plane/planesOut.
+- **00bed6f0, let cl do the strength reduction:** the three induction pointers are set up in the same order as the original; only their slots differ. Explicit pointer IVs stepped in the for header, or base pointers as locals before the loop, drop the score to 15-53%. The original lets cl strength-reduce indexed `s->m_motors[i]` / `m_angJacobians[3*i+j]`.
+- **00bed6f0, no effect:** `while(--i>=0)`, an unsigned compare, an inner do-while, or no motor local. A short counter is worse.
+
+## PR 2741: wwise: 00a102a0 to 93%, 00a11a50 to 45%, two more raised
+
+- **Byte-exact `fsub dword` (00a102a0, 00a0fde0):** the inline-asm round `fsub dword [mem]; fistp` gets its `fsub dword` byte-exact from `double t = ((double)f - g_fHalf) + 6755399441055744.0;` with `extern const float g_fHalf;`. A literal `0.5f` is widened to `fsub qword`.
+- **Avoid an aligned frame (00a115b0):** a double magic-round local can force a `push ebp; mov ebp,esp; and esp,-8` frame when there is no other 8-byte local. Use the float magic `(float)(((double)f - g_fHalf) + 12582912.0f)` instead.
+- **Biquad (00a102a0):** splitting `y = b0*in + b1*x1 + b2*x2 - (a1*y1 + a2*y2)` into `float fb = ...; float fa = ...; y = fb - fa;` fixed whole filters. Factor order in the source never mattered.
+- **Symbol numbers:** used named constants (`const int kOverSample = 4;`, also inside inline helpers) shift symbol numbers without filler, the same as dummy ints. In cl 13.10 the score repeats with period 8 in the local count. A dummy inside an inlined helper shifts every inline copy.
+- **00a11a50:** the 44.9% comes from knobs.py J_ joins (fPeak, the channel buffer pointer, fMax). The float join adds one `ucomiss` the original lacks, so it helps bytes but not instruction alignment. Without it the score is 16.9%.
+- **check.py:** the right-hand address column shows only the low 12 bits and wraps past 0xfff. Compare by offset mod 0x1000 (matched/scratch/retry2_2723_od.py).
+
+## PR 2740: hard: 0095bc00 foot IK to 28.3% (loop drift diagnosed)
+
+- **Standard handle form:** the 64-bit tag compare in the prologue (obj/tag stored to [esp+1c]/[esp+20], tag reloaded, `xor edx,edx / xor edi,edi`) is the repo's standard volatile-entry handle form: `volatile HandleEntry e; e.obj = o; e.tag = g; if ((*(unsigned __int64*)&e >> 32) == hh)`. It makes the prologue byte-exact and gives the exact 7D4h frame.
+- **Stack-local operand in setMul:** when an inlined setMul's `a` operand is a stack local, passing it through a named `const hkQsTransform& wfm = worldFromModel;` lines up blocks 3-6 in length. Differing lines drop from 1424 to 1056.
+- **Commutative operand swaps do nothing:** on VS2005 SSE2, swapping the operands of `*` or `+` gives identical code (setMul4, dot3, setCross, addMul4, the quaternion real part). So different `mulsd` destination registers can't be fixed by operand order.
+- **Register allocation, not source:** stock setRotatedDir/quat setMul reproduce the original's order in a one-block harness, and the original's six inlined blocks differ among themselves (similarity 0.57-0.83). The leftover differences are global register allocation. For example, block 1 of the original spills a dot3 partial to [esp+0xb8].
+- **`const hkReal& getReal()`:** this moves the spill to other blocks (block 1 right, blocks 2 and 5 18 B longer), so spills can't be fixed one block at a time.
+- **Bone-flag loop (the remaining key):** adding `m_modelInSync = false;` after `|= 2; &= ~4;` in the second bone-flag loop gives the original's 0x22-byte loop, and everything after it lines up (77.3%). But the original has no store there: it only fills the space of the dead `mov ecx,edx / lea ecx,[eax+edx]`. The natural loop form that gives those dead copies is the open question. Writes after the loop, other members, conditional writes and member reads of the bound all lose (19-28%).
+- **Measure setMul tweaks only after realigning:** with the 4 B drift every setMul tweak looked neutral. After realigning, `const hkReal& getReal()`, a struct-returning `dot3`, `getSimdAt` via `(*this)(i)` and `const hkQsTransform& lb = local[bone]` all helped (77.3%).
+- **Left:** the block 1/2 dot3 spill, the frame-bucket order, and the loop shape (the original keeps the counter in eax with no store inside the loop).
+
 ## PR 2739: Log and lessons for hard_1572 (0090f600)
 
 - **The active arm can be made exact.** Two changes do it:
