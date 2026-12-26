@@ -5353,3 +5353,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - One operand pair wrong in one case of a big switch: add one named local in an earlier case and drop one in a later case; only the code between them moves (00c18080).
   - The tmp loaded first for the early components and the pointer first for the late ones, from the same helper: the numbers cross a multiple of 2048 there. Count them, do not change the helper (00c18080, 00b2eb10).
   - `fldz` enters or leaves a long loop after an unrelated edit: drop a named local or an inline helper elsewhere (00b69fb0). Extra inline levels shift later temps by whole packs of 32, so mod 4 stays the same.
+- 008d1820 97.6% to 99.98% (2 rows, no filler); 0096c5f0 (19 rows) and 00508340 (21 rows) unchanged, leads in hard_fin104/notes.md:
+  - An unexplained 8-byte, 8-aligned stack slot at a call: the callee returns an 8-byte union with an `__int64` member (hkPropertyValue). Check the callee's real return type before searching for spilled temporaries (008d1820).
+  - Normalize with an arm that sets (0,-1,0): write it in the function body, `float len = dir.Length(); if (len <= kEpsilon) {...} else dir.Sc(1.0f / len);`. By value or `const float&` in `Sc` decides which component's order comes out right (008ca730, 008d1820).
+  - Base and index kept in two registers over an inner loop where ours merges them: take references or the raw pointer (`const Vec3* pts = clipped.first;`) once before the loop, not `&clipped[i]` (00508340).
+  - The way each matrix row is written in an inlined product (`b[k][c]`, `b[k].x`, `b.r0.x`, a reference) moves all later symbol numbers by 32 to 128: shifts without filler (008d1820).

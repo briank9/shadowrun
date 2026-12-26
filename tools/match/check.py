@@ -120,7 +120,7 @@ def check(src, flags=None, quiet=False, show=True):
             res.append((va, name, sym, max(sc, 0.0), olen, elen))
             if not quiet:
                 tag = 'MATCH' if sc == 100.0 else 'DIFF '
-                print(f'{tag} {va:08x} {name}: {max(sc,0):.1f}%  sym {sym}  (ours {olen} bytes, original {elen})')
+                print(f'{tag} {va:08x} {name}: {sc if sc == 100.0 else min(max(sc, 0), 99.9):.1f}%  sym {sym}  (ours {olen} bytes, original {elen})')
                 if sc < 100.0 and show and sym:
                     side_by_side(disasm_obj(made, sym), disasm_exe(va, size))
         return res

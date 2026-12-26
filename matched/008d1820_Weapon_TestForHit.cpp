@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (97.6% by bytes, 137 wrong rows, 2 apart from stack offsets and address noise; length 9067 and frame 0x478 as in the original); left: operand order of y in the first dir.Normalize(), order of equal stack slots
+// STATUS: PARTIAL (99.98% by bytes, 2 wrong rows; length, frame and all slots right); left: operand order of z in the first normalize of dir (mulsd at 0x930)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Combat] Fires a weapon's shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
 // Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
@@ -38,7 +38,7 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);        // 472900
 struct Vec3 {
     float x, y, z;
     static __forceinline float Mul(float a, float b) { return a * b; }
-    __forceinline Vec3& Sc(const float& s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
+    __forceinline Vec3& Sc(float s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
     __forceinline float& operator[](int i) { return (&x)[i]; }
     __forceinline const float& operator[](int i) const { return (&x)[i]; }
     Vec3() {}
@@ -220,11 +220,11 @@ struct Object : ObjectBase {
     void GetBlend(Object*, int, int*, float*, int*);               // 941ed0
     bool HasSmartLink();                                           // 940b20
 };
-struct Pair { int a, b, c; Pair(); };
+union PropertyValue { unsigned __int64 data; int asInt; float asReal; int GetInt() const { return asInt; } };   // hkPropertyValue
 struct Found { bool b; Found(); Found(const Found&); };
 struct Shape {
     Found Contains(int);                                           // 60c780, result through a pointer
-    Pair Find(int) const;                                          // 60c720
+    PropertyValue GetProperty(int) const;                                          // 60c720
 };
 struct Surface { int v; Surface(); Surface(const Surface&); };
 struct __declspec(align(16)) RayCast {
@@ -462,7 +462,7 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
                     if (hit->type->IsA(g_actorType)) {
                         Shape* shape = ray.GetShape();
                         if (shape->Contains(2).b) {
-                            bone = hit->GetBone(shape->Find(2).a);
+                            bone = hit->GetBone(shape->GetProperty(2).GetInt());
                             Mat34 inv;
                             InvertRigid(&inv, bone->Row());
                             local.SetProduct(frame, inv);
@@ -557,11 +557,15 @@ bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
             local.SetProduct(frame, inv);
         }
         if (shooter && gunId.Differs(g_nullId)) {
-            Vec3 dir;
-            dir.x = to.x - from.x;
-            dir.y = to.y - from.y;
-            dir.z = to.z - from.z;
-            dir.Normalize();
+            Vec3 dir = to - from;
+            float len = dir.Length();
+            if (len <= kEpsilon) {
+                dir.x = 0;
+                dir.y = -1;
+                dir.z = 0;
+            } else {
+                dir.Sc(1.0f / len);
+            }
             if (locked) surface = LockSurface();
             if (blend) surface = (surface & 0xfffc0003) | (blendSurface << 2);
             HitEvent* ev = new HitEvent(&gunId, &surface, 3, 0, &frame, 0, 0, HitCallback);
