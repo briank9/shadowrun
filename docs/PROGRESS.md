@@ -62,13 +62,13 @@ _Updated 2026-12-26 02:48 by `tools/match/progress.py`. Every number here is re-
 
 ## Who is working on what
 
-_As of 2026-12-26 07:50 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-26 07:55 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | Bryman360 | 52: hard_1037, hard_1105, hard_1405, hard_1514, hard_1548, hard_1665, hard_1672, hard_1694, hard_1710, hard_1718, hard_1719, hard_1720 ... | 2,533 |
 | BumJamas2 | 1: hard_1953 | 120 |
-| briank9 | 34: far_384, hard_016, hard_1165, hard_1286, hard_1332, hard_1372, hard_1373, hard_1375, hard_1429, hard_1441, hard_1442, hard_1539 ... | 0 |
+| briank9 | 30: far_384, hard_016, hard_1165, hard_1286, hard_1332, hard_1372, hard_1373, hard_1375, hard_1429, hard_1539, hard_1541, hard_1608 ... | 0 |
 | Steve | 1: hard_1948 | 1 |
 
 ## Latest matches
