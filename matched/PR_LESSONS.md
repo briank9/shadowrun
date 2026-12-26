@@ -4,6 +4,15 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2755: 004c1a00: why its J_ filler can't be removed yet (log and lessons)
+
+- **What J_ does:** removing it costs 17 insndiff rows (99.1%), not just the `[edx+ecx]` order. In both Blend loops, the `old.x`/`old.w` loads move below `in.y`/`in.z`. J_ stores through a register temporary, which is a different symbol from the one `old` is read through.
+- **No in-place form does the same.** None of these change the Blend loops: `Vec4& out = *this`, `this->operator=`, Ref()/Ptr() getters, a temporary then assign, or Assign/Copy helpers.
+- **The caller-side form is the only natural fix for the Blend loops.** `dp[k] = Vec4::Blended(dp[k], p[k], t)` fixes every Blend-loop row, because the shared address temporary of `dp[k]` does what J_ did. But it moves the quaternion part (96.7%).
+  - The best natural version with it adds `Quat* q = dr + i;` and scores 97.7%.
+  - A test-only shift with unused locals peaks at 99.3%.
+  - What is left is cvtps2pd/mulsd register roles in the second quaternion group, so a J_-free 99.5% also needs a fix there.
+
 ## PR 2753: Logs and lessons: 4 near-misses, plus Catch_All funclets match via their parents
 
 - **Catch_All funclets come with their parent.** Seven free Catch_All rows are byte-exact (100%) when their parent, already MATCH on main, is compiled unchanged and its `__catch$` block is scored at the funclet address. The scorer helper is matched/scratch/catch_score.py. Rows and parents:
