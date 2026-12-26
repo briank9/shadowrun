@@ -1,4 +1,5 @@
-// STATUS: 99.9% one instruction left (jg where the original has jne after the test of the welding type; with == cl replaces the type by 0 in the table index of that arm); no filler
+// STATUS: MATCH
+// FILLER: equal arms around cosAngle give the rounded dot product a third reference (stack slot 0x14); about 6,000 natural forms did not
 // DOES: [Physics] Corrects the contact normal on a triangle's shared edges so objects slide smoothly over a mesh instead of catching on inner edges.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 #include <math.h>
@@ -62,8 +63,8 @@ struct hkWeldingUtility {
     static __forceinline bool shouldSnapOneSided(WeldingType weldingType, const hkVector4& triangleNormal, const hkVector4& collisionNormal, int edgeBitcode)
     {
 
-        hkReal cosAngle = triangleNormal.dot3(collisionNormal);
-hkReal* tbl = &m_sinCosTable[edgeBitcode].m_cosAccept0; return (weldingType <= WELDING_TYPE_ANTICLOCKWISE) ? cosAngle < tbl[weldingType] : cosAngle > tbl[weldingType];
+        const hkReal dot = triangleNormal.dot3(collisionNormal); /* FILLER: equal arms, third reference of the rounded dot product (slot 0x14) */ double cosAngle; if (weldingType == WELDING_TYPE_ANTICLOCKWISE) cosAngle = dot; else cosAngle = dot;
+const hkReal* const& tbl = &m_sinCosTable[edgeBitcode].m_cosAccept0; const double l = tbl[weldingType]; return (weldingType == WELDING_TYPE_ANTICLOCKWISE) ? cosAngle < l : cosAngle > l;
     }
     static __forceinline void calcSnapVector(const hkVector4& triangleNormal, const hkVector4& edge, int edgeBitcode, SectorType sector, hkVector4& snapVectorOut)
     { hkVector4 orthNormalEdge; orthNormalEdge.setCross(edge, triangleNormal); hkReal* tbl = &m_sinCosTable[edgeBitcode].m_cosAccept0; hkReal cosA = tbl[sector + 0]; hkReal sinA = tbl[sector + 1]; hkVector4 hVec0; hVec0.setMul4(cosA, triangleNormal); hkVector4 hVec1; hVec1.setMul4(sinA, orthNormalEdge); snapVectorOut.setAdd4(hVec0, hVec1); snapVectorOut.normalize3(); }
