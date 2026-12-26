@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Stores the value at +0x04 of the object minus the argument at +0x04.
+// NAME: Havok_Obj_StoreValues_00adf700
 struct Obj {
     char pad_0[4];
     int f_4;

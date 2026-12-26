@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of hkBreakableConstraintData: sets the vtable 00fe978c, gives up the reference to the object at +0x18 and sets the vtable back to 00f2011c (hkBaseObject).
+// NAME: hkBreakableConstraintData_dtor
 // FUNCTION: 00abf3c0 ??1hkBreakableConstraintData@@UAE@XZ
 class hkReferencedObject_abf3c0 {
 public:

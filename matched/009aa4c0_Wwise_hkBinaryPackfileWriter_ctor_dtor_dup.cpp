@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f63538 and calls Wwise_Obj_SetVtable (009c1760); used by Wwise::Node_dtor.
+// NAME: Wwise_Obj_SetValues_009aa4c0
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

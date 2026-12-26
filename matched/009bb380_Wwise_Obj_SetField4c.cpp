@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores the argument at +0x4c of the object; used by Wwise::RegistryMgr_SetActiveListeners.
 // FUN_00410280: stores its stack argument at this+0x4c (__thiscall, ret 4).
 struct Obj {
   char pad_0[0x4c];

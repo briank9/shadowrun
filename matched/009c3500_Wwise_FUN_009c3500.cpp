@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out an action for a sound object: adds a random share between the two limits to the value and calls virtual function 25 of the object with it; virtual function 01 in the vtable 00f649e8.
+// NAME: Wwise_Action_ExecSet_009c3500
 // FUNCTION: 009c3500
 extern "C" __declspec(dllimport) int __cdecl rand();
 struct Rg { int base; int mn; int mx;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (call through a function-pointer slot, loaded into eax)
+// DOES: [Physics] Calls virtual function 10 of the object at +0x08 of the object.
+// NAME: Havok_CallVirtual_10
 typedef void (__thiscall *VF)(void*);
 struct S {
     char pad_0[8];

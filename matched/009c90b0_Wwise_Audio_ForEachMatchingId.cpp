@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Goes through the global array that starts at the address in 0195b004 and the global list that starts at the one in 01106fa0 and calls Wwise_Audio_SetAltLinearGainFromDb (009ce9a0) with the second argument for every entry with the given number; used by Wwise_Audio_ForEachMatchingId.
 // FUNCTION: 009c90b0
 struct Inner {
     int GetId();

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sends a menu message to the object with the given handle and returns the answer: message number 2011 (hex 7db) with the second argument; used by Obj_UpdateSequence and 3 more functions.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

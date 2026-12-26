@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 08 of the object at +0x18 of the object; virtual function 08 of hkConvexTransformShape.
+// NAME: hkConvexTransformShape_CallVirtual_08
 struct hkConvexTransformShape_Inner {
     virtual void pad0();
     virtual void pad1();

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns the value at +0x18 of the object; used by Obj_BuildAndDispatchRecord and 1 more function.
 struct Get {
   char pad_0[0x18];
   int field_18;

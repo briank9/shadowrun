@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F28)
+// DOES: [Containers] Adds the argument to the end of the Havok array at +0x13c of the object (entries of 4 bytes) and doubles its room first when it is full.
+// NAME: HkArray_PushBack4_00aa5bb0
 // hkArray<T*>::pushBack(e) on a member array at +0x13c: grow via hkArrayUtil::_reserveMore when full.
 struct hkArrayUtil { static void __cdecl _reserveMore(void* array, int sizeElem); };
 struct hkArray {

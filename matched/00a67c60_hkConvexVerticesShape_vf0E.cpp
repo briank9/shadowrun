@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Copies 16 bytes from +0x30 of the object to the argument; virtual function 0E of hkConvexVerticesShape.
+// NAME: hkConvexVerticesShape_Obj_Copy
 // hkCapsuleShape::vf0A: copy the hkVector4 at +0x30 to the output.
 struct hkVector4 {
   float x, y, z, w;

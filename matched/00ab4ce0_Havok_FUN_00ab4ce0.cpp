@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template retarg)
+// DOES: [Shared] Returns the second argument.
+// NAME: Havok_ReturnArg2_00ab4ce0
 // FUNCTION: 00ab4ce0
 int Havok_FUN_00ab4ce0(int a0, int a1)
 {

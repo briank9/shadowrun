@@ -1,5 +1,7 @@
 // FUNCTION: 00a8a3f0 ?ScalarDelete@hkObj@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Deleting destructor of hkShapeCollectionAgent: frees the array at +0x0c (entries of 8 bytes) when the object owns it, sets the vtable back to 00f2011c and frees the memory of the object if asked to.
+// NAME: hkShapeCollectionAgent_DeletingDestructor
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

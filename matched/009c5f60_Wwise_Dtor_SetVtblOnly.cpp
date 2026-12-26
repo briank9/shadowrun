@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f64ec0; used by Wwise::SwitchCntr_dtor and 1 more function.
 extern char g_vftable_IO_Stream[];
 
 namespace IO {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Audio] Returns the 16-bit value at +0xcc of the object.
+// NAME: Wwise_GetWord_cc
 struct S {
     char pad_0[0xcc];
     short f_cc;

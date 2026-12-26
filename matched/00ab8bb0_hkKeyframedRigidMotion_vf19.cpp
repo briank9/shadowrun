@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Changes the reference at +0x120 of the object: adds a reference to the new object, gives up the one to the old object (destroying it when that was the last) and stores the new address; virtual function 19 of hkKeyframedRigidMotion and 2 more classes.
+// NAME: HkRef_Set_120
 // hkKeyframedRigidMotion::vf19 (00ab8bb0)
 class hkReferencedObject {
 public:

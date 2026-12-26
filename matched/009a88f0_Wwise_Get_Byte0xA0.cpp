@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns the byte at +0xa0 of the object; used by Event_DispatchWithArgs.
 // Owner class unknown: a thiscall getter for the byte at offset 0xa4.
 struct FUN_004a3860_Owner {
     char pad_0[0xa0];

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Destroys a Havok array for a short time (entries of 32 bytes): sets the stack memory of the thread back to its start; when the array has moved to other memory of its own, that is freed too.
 extern void* g_arg_195b754;
 typedef void* (__stdcall *FnT)(void*);
 extern FnT g_fp_198b184;

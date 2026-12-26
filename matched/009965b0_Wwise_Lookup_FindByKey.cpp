@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009965b0
 // STATUS: MATCH
+// DOES: [Containers] Looks in a linked list for the entry whose key at +0x04 equals the argument; returns the address of its value at +0x08 of the node, or zero; used by Wwise_Audio_SubmitEventWithDedupe.
 
 struct Node {
     Node* next;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0079cea0)
+// DOES: [Physics] Stores the low byte of the argument at +0x0c of the object.
+// NAME: Havok_Obj_StoreValues_00ab91c0
 namespace sr {
 struct HUDElement {
     char pad_0[0xc];

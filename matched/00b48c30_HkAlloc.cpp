@@ -1,5 +1,7 @@
 // FUNCTION: 00b48c30
 // FLAGS: /O2 /Gy
+// DOES: [Memory] Gets a block of up to 8192 bytes from the Havok memory of the thread: works out the size class from the number of bytes, takes the first free block of that class or fetches new ones.
+// NAME: HkMem_AllocBySize_00b48c30
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" void __debugbreak();

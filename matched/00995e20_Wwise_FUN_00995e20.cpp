@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Audio] Calls Queue_PushPairThreadSafe (009aa3c0) on the part at +0xac of the object with the same arguments.
+// NAME: Wwise_Call_Queue_PushPairThreadSafe
 struct M { void Call(); };
 struct S {
     char pad_0[0xac];

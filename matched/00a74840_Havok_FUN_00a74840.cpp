@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F04)
+// DOES: [Containers] Sorts the entries of a list with the given compare function; does nothing for less than two. The work is done by hkSort_Quick4_00a73aa0.
+// NAME: HkSort_StartWith_00a74840
 // Havok hkAlgorithm::quickSort(p, n, cmpLess): if (n > 1) quickSortRecursive(p, 0, n - 1, cmpLess).
 typedef bool (*Cmp)(const int&, const int&);
 void quickSortRecursive(int* p, int lo, int hi, Cmp c);

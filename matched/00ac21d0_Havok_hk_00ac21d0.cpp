@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Changes the reference at +0x8c of the object: adds a reference to the new object, gives up the one to the old object (destroying it when that was the last) and stores the new address; used by 2 functions.
+// NAME: Havok_HkRef_Set_8c
 // Havok::hk_00ac21d0 (00ac21d0)
 class hkReferencedObject {
 public:

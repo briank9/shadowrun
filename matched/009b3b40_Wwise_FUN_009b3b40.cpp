@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Clears +0x0c, +0x10 and +0x14 of the object, sets +0x1c to -1 and returns the object.
+// NAME: Wwise_Obj_Init_009b3b40
 struct S {
     char pad_0[0xc];
     int f_c;

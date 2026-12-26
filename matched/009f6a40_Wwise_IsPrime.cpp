@@ -1,6 +1,7 @@
 // STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /fp:fast
+// DOES: [Math] Returns whether a number is prime: tries all odd divisors up to its square root.
 #include <math.h>
 // FUNCTION: 009f6a40
 bool IsPrime(int n) {

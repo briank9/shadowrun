@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of hkSingleShapeContainer: sets the vtable 00fcd0d4, gives up the reference to the object at +0x04 and sets the vtable back to 00fcd014 (hkShapeContainer).
+// NAME: hkSingleShapeContainer_dtor
 // FUNCTION: 00a56920 ??1hkSingleShapeContainer@@UAE@XZ
 class hkReferencedObject_a56920 {
 public:

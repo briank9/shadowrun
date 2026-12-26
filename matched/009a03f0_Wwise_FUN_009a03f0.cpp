@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Audio] Returns the float at +0x8c of the object.
+// NAME: Wwise_GetFloat_8c
 struct S {
     char pad_0[0x8c];
     float f_8c;

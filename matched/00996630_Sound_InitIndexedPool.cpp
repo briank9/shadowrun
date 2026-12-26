@@ -1,6 +1,7 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Prepares a linked list of the sound engine: gets one block for the given number of nodes from a memory pool and strings them together as the reserve; returns 1, or a failure when there is no memory; used by Wwise::BankMgr_Init.
 // FUNCTION: 0x00996630
 
 namespace AK {

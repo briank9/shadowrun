@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls hkBoxBoxAgent_staticGetClosestPoints (00a81e80) with the same arguments; virtual function 03 of hkBoxBoxAgent.
+// NAME: hkBoxBoxAgent_Call_hkBoxBoxAgent_staticGetClosestPoints
 // hkBvTreeStreamAgent::vf02: virtual forwarder to the static (cdecl) implementation with the same 4 arguments.
 struct hkBvTreeStreamAgent {
   static void staticGetPenetrations(void* a, void* b, void* c, void* d);

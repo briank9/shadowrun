@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Sync_IncrementAndUnlock (00ac7390) on the value at +0x08 of the object; used by Havok_RunStepJob.
 struct World {
   void World_SimulateTick();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns bit 0 of the byte at +0xe8 of the object shifted right by 1.
+// NAME: Wwise_GetBits_009ab920
 // FUNCTION: 009ab920
 struct S {
     char pad_0[0xe8];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Counts down the value at +0x84 of the object.
+// NAME: Havok_Value_Advance_00ac45d0
 struct S {
     char pad_0[0x84];
     int f_84;

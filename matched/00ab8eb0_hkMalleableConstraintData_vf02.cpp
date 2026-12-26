@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Calls virtual function 02 of the object at +0x0c of the object with the argument and returns the argument; virtual function 02 of hkMalleableConstraintData.
+// NAME: hkMalleableConstraintData_CallVirtual_02
 struct hkBool { unsigned char m_bool; };
 struct Child {
     virtual void vf00();

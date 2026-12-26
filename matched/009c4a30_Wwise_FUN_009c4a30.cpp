@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Clears +0x00 and +0x02 of the object and returns the object.
+// NAME: Wwise_Obj_Clear_009c4a30
 struct S {
     short f_0;
     short f_2;

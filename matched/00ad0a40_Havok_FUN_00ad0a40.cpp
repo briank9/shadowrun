@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I67)
+// DOES: [Memory] Takes the given number of bytes from the stack memory of the Havok thread memory (rounded up to 16); when the stack is full, the slow way through a virtual function is used.
+// NAME: HkStack_AllocBytes_00ad0a40
 // hkThreadMemory stack allocation of n 0x1-byte elements (E15 with other element sizes).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

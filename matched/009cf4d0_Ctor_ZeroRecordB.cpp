@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Clears +0x00, +0x04, +0x08, +0x10 and +0x0c of the object and returns the object; used by Wwise_Ctor_ZeroFieldsAndRecord and 4 more functions.
 struct S {
     int f_0;
     unsigned short f_4;

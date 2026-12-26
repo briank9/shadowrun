@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 48 bytes from +0x20 of the object to the argument.
+// NAME: Havok_Obj_Copy_00ae3130
 struct Havok_Copy12 {
     char pad_0[0x20];
     float m[12];

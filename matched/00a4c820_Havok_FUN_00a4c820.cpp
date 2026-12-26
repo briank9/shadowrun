@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00a50290)
+// DOES: [Reflection] Returns the byte at +0x0d of the object.
+// NAME: Havok_GetByte_0d
 struct Getter {
   char pad_0[0xd];
   unsigned char field_d;

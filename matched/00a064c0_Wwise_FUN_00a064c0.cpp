@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the float at +0x1c of the object; calls the virtual functions 05 (lock) and 06 (unlock) around the reading.
+// NAME: Wwise_LockedGet_1c_00a064c0
 struct Obj {
   virtual void v0();
   virtual void v1();

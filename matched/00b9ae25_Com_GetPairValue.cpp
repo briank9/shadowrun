@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks the menu object with the given handle with message number 6 (hex 6) for two floats and writes them to the two given places; returns a menu error when nobody answered; used by Text_AppendLineIndex and 4 more functions.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

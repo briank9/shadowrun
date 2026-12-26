@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00a4c5b0)
+// DOES: [Physics] Stores the argument at +0x08 of the object.
+// NAME: Havok_SetValue_08_00aa4040
 struct Obj {
     char pad_0[8];
     int field_8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C11)
+// DOES: [Containers] Creates a Havok array with the given number of entries and room for 10 in the object itself, at +0x0c.
+// NAME: HkInplaceArray_ctor10
 // hkInplaceArray<T, 10>(int size) ctor: hkArray(m_storage, size, 10) -> data = inline storage (+0xc),
 // size, capacity 10 | DONT_DEALLOCATE_FLAG.
 struct Elem { int v; };

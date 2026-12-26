@@ -1,4 +1,5 @@
 // STATUS: MATCH (gen_clusters: F01)
+// DOES: [Audio] Releases the lock at +0x28 of the object.
 // one-line member wrapper: LeaveCriticalSection(&member at +0x28).
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* p);
 struct X {

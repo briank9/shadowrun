@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getteradd)
+// DOES: [Audio] Returns the value at +0x00 of the object plus 4.
+// NAME: Wwise_Get_Computed_00996a10
 struct S {
     char* f_0;
     char* Wwise_FUN_00996a10();

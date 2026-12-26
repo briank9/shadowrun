@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Counts up the value at +0x324 of the object in a thread-safe way; used by Wwise_Init_UniqueIdObject.
 // FUNCTION: 009a6a40
 extern "C" __declspec(dllimport) void __stdcall InterlockedIncrement(void* cs);
 

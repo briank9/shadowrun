@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: G43)
+// DOES: [Containers] Looks in a linked list for the entry whose key at +0x08 equals the argument; returns the address of its value at +0x10 of the node, or zero.
+// NAME: AkList_FindByKey_009cea70
 // Wwise singly linked list find: for (p = first; p; p = p->next) if (p->key == key) return &p->val; return 0;
 struct Item {
     Item* next;  // +0x0

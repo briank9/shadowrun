@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Containers] Creates an empty Havok array: no memory, no entries, and the mark at +0x08 that it owns nothing.
+// NAME: HkArray_ctor_00aaa820
 struct S {
     int f_0;
     int f_4;

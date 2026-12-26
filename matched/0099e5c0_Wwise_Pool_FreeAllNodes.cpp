@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Destroys a linked list of the sound engine: empties it, frees the nodes that lie outside the prepared block, then the block itself; used by Wwise::StateMgr_Term.
 // FUNCTION: 0099e5c0
 namespace AK {
 namespace MemoryMgr {

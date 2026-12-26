@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks the menu object with the given handle with message number 2000 (hex 7d0) and returns the value from the answer; used by Ui_UpdatePressDisable and 2 more functions.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

@@ -1,6 +1,7 @@
 // STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Prepares a linked list of the sound engine: gets one block for the given number of nodes from a memory pool and strings them together as the reserve; returns 1, or a failure when there is no memory; used by Wrap_AllocAudio8Bytes.
 // FUNCTION: 0x0099c6a0
 
 namespace AK {

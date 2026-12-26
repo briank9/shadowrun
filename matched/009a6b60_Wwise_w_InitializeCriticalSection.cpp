@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Prepares the lock in the object, clears +0x94 and returns the object.
 // w_InitializeCriticalSection: InitializeCriticalSection(this), then clears the field at +0x18.
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 

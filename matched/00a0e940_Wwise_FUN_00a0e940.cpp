@@ -2,6 +2,8 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00a0e940
 // STATUS: MATCH
+// DOES: [Audio] Calls virtual function 00 of the second argument with the first argument.
+// NAME: Wwise_CallVirtual_00_00a0e940
 
 struct IObj {
     virtual void V0(int a);

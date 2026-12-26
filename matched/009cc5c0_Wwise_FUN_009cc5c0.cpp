@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getteradd)
+// DOES: [Audio] Returns the low 4 bits of the value at +0x04 of the object.
+// NAME: Wwise_GetBits_009cc5c0
 struct S {
     char pad_0[0x4];
     int f_4;

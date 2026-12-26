@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E29)
+// DOES: [Containers] Looks in the array from the address at +0x04 to the one at +0x08 (entries of 8 bytes) for the entry with the given key; returns the address of its value (+0x04 of the entry), or zero.
+// NAME: AkMap_Find8_0099d160
 // Wwise AkKeyArray::Exists: linear search by key over 0x8-byte entries, -> &item or 0.
 struct E {
     int key;

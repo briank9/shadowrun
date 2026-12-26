@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getteradd)
+// DOES: [Core] Returns the value at +0x04 of the object plus 13.
+// NAME: Havok_Get_Computed_00a4ece0
 struct S {
     char pad_0[0x4];
     char* f_4;

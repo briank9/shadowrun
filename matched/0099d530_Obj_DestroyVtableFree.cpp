@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Deleting destructor of the class with the vtable 00f6338c: nothing to clean up, sets the vtable 00f62e0c; frees the memory of the object if asked to and returns it.
 extern void* g_vtbl;
 void __cdecl OpDelete(void* p, unsigned int sz);
 struct S {

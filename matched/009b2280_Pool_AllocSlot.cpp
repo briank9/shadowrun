@@ -1,6 +1,7 @@
 // FUNCTION: 0x009b2280
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Adds the value behind the argument to the end of an array of the sound engine (entries of 4 bytes), with more memory when it is full; returns the address of the entry, or zero when that fails; used by Wwise::LayerCntr_AddLayer.
 
 struct AkArray {
     unsigned int m_ulReserved;

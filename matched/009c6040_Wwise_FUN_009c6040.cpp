@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00659110)
+// DOES: [Audio] Deleting destructor of the class with the vtable 00f64ec0: nothing to clean up, sets the vtable 00f64ec0; frees the memory of the object if asked to and returns it.
+// NAME: Wwise_DeletingDestructor_009c6040
 // FUNCTION: 009c6040
 void Wrap_FreeWithAllocator(void* p);
 

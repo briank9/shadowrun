@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Reflection] Returns the byte at +0x0c of the object.
+// NAME: Havok_GetByte_0c
 struct S {
     char pad_0[0xc];
     unsigned char f_c;

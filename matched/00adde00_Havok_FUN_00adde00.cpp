@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: I03)
+// DOES: [Memory] Gets the first argument times 128 bytes from the Havok memory of the thread and returns the new memory.
+// NAME: Havok_Mem_Get_00adde00
 // hkAllocateChunk<T>(n, cls) for a 0x80-byte T: hkThreadMemory::getInstance().allocateChunk(n * sizeof(T), cls).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

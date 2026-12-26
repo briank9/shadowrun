@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f62e0c; used by Wwise_Obj_DeletingDestructor.
 extern char g_vftable_IO_Stream[];
 
 namespace IO {

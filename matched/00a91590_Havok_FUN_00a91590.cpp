@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Heap_FreeWithPoison (00a49f00) with the argument.
+// NAME: Havok_Call_Heap_FreeWithPoison_00a91590
 // cdecl(arg): pool = GetPool(g_pool_global) via an imported stdcall function; pool->DestroyPool(arg).
 struct Pool {
   void DestroyPool(int v);

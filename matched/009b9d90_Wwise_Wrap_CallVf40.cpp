@@ -2,6 +2,7 @@
 // FUNCTION: 0x009b9d90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls virtual function 10 of the object; used by Obj_BuildAndDispatchRecord.
 
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

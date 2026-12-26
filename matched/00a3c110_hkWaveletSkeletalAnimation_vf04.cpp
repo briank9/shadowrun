@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the value at +0x20 of the object; virtual function 04 of hkWaveletSkeletalAnimation.
+// NAME: hkWaveletSkeletalAnimation_GetValue_20
 struct Unk_Obj_0x20 {
     unsigned int FUN_00407ad0();
 };

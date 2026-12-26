@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F17)
+// DOES: [Audio] Stores the first argument at +0x30 of the object, stores the second argument at +0x34 and stores the third argument at +0x38.
+// NAME: Wwise_Obj_StoreValues_009c6f20
 // setter storing its arguments (and constants) into fields, in asm store order.
 struct X {
     char pad_0[0x30];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 08 of the object at +0x0c of the object; virtual function 08 of hkMapPointsToSubShapeContactMgr.
+// NAME: hkMapPointsToSubShapeContactMgr_CallVirtual_08
 struct hkMapPointsToSubShapeContactMgr_Inner {
     virtual void pad0();
     virtual void pad1();

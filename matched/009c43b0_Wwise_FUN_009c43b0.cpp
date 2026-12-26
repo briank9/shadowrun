@@ -1,6 +1,8 @@
 // STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Carries out an action for a sound object unless the object is in the list of exceptions: adds a random share between the two limits to the value and calls virtual function 2B of the object with it; virtual function 15 in the vtable 00f64ab0.
+// NAME: Wwise_Action_ExecSetExcept_009c43b0
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 

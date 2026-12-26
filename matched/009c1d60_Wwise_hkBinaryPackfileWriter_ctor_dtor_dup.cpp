@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f647c0 and calls 009a9250; used by Component_Destroy.
+// NAME: Wwise_Obj_SetValues_009c1d60
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

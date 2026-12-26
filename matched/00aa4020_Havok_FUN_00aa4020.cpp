@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Physics] Stores the low byte of the argument at +0x89 of the object.
+// NAME: Havok_Obj_StoreValues_00aa4020
 struct S {
     char pad_0[0x89];
     char f_89;

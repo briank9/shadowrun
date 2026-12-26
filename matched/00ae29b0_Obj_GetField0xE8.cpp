@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the value at +0xe8 of the object; used by Havok::RagDoll::SetJointStrength and 1 more function.
 struct Obj_GetField0xE8_T {
     unsigned int Get();
 };

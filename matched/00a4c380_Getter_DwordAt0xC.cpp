@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns the value at +0x0c of the object.
 struct Getter {
   char pad_0[0xc];
   int field_c;

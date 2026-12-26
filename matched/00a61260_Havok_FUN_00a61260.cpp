@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004025c0)
+// DOES: [Physics] Copies 16 bytes from the argument to +0x00 and returns the object.
+// NAME: Havok_Obj_Init_00a61260
 // FUNCTION: 00a61260
 struct Vec4 {
     float x, y, z, w;

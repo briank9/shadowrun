@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tells the border objects of the physics world about a pair of bodies that changed: when one of the two is a border (type 3) and the other is not, calls virtual function 06 of the border with the other body; virtual function 02 of hkBroadPhaseBorderListener.
+// NAME: hkBroadPhaseBorderListener_BorderListener_Notify_00ac8b70
 
 struct Listener {
     virtual void vf00();

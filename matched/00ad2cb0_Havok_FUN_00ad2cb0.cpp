@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0060ba90)
+// DOES: [Physics] Returns the address of +0x50 in the object.
+// NAME: Havok_GetAddress_50_00ad2cb0
 // sr::SightCaster::vf04
 struct S_0076e7f0 { char* vf04(); };
 // FUNCTION: 00ad2cb0

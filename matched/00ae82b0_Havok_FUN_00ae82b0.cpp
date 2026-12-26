@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Clears +0x04 of the object.
+// NAME: Havok_Obj_Clear_00ae82b0
 struct S {
     char pad_0[0x4];
     int f_4;

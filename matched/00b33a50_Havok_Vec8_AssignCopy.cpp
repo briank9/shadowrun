@@ -1,6 +1,7 @@
 // FUNCTION: 00b33a50
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // STATUS: MATCH (from twin 00b33a50)
+// DOES: [Containers] Copies a Havok array into another one (entries of 8 bytes); the target gets new memory first when it has too little room.
 
 struct Elem8 {
     int a, b;

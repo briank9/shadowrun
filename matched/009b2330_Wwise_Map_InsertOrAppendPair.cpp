@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Sets the value for a key in an array of pairs of the sound engine; adds a new pair at the end when the key is missing. Returns the address of the value, or zero when there is no memory; used by Mgr_LoadByIdAndInit and 1 more function.
 
 struct MapStruct {
     int key;

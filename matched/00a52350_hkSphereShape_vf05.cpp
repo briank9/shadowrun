@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Always returns 20; virtual function 05 of hkSphereShape.
+// NAME: hkSphereShape_Return20
 struct S_00a52350 {
     int run(int a);
 };

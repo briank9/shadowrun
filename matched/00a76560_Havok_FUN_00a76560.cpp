@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template vforward1)
+// DOES: [Physics] Calls virtual function 02 of the object and returns its result.
+// NAME: Havok_CallVirtual_02_00a76560
 struct S {
     virtual void v00();
     virtual void v01();

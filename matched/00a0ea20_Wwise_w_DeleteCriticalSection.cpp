@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f66c78, destroys the lock at +0x04 and returns the object.
 // Wwise::w_DeleteCriticalSection: scalar deleting destructor of the lock: DeleteCriticalSection; the class
 // operator delete is a no-op (pool-managed), so only the dtor body remains.
 struct CRITICAL_SECTION_ { int v[6]; };

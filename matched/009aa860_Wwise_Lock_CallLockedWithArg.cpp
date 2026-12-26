@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Takes the lock in the object, calls Wwise_Registry_RemoveById (009a7fb0) on the part at +0x18 of the object with the argument and releases the lock in the object.
 // Wwise::Sync_CallLocked: call the member at +0x18 under the object's own critical section (at +0).
 struct CRITICAL_SECTION_ { int v[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);

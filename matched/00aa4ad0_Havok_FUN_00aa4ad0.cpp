@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Looks for a value in the list at +0x118 of the object (number of entries at +0x11c, 4 bytes each) and clears the entry; the list keeps its length. The code expects the value to be there.
+// NAME: Havok_List_ClearEntry4_00aa4ad0
 struct HList {
     char pad[0x118];
     void** entries;

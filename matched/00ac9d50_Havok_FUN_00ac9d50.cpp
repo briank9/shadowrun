@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 005851c0)
+// DOES: [Physics] Returns the value at +0x08 of the object.
+// NAME: Havok_GetValue_08_00ac9d50
 struct Get {
   char pad_0[0x8];
   int field_8;

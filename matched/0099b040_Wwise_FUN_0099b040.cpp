@@ -2,6 +2,8 @@
 // ADDRESS: 0x0099b040
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns 1 when the address in the argument lies outside the block at +0x18 of the object (+0x14 entries of 20 bytes), else 0.
+// NAME: Wwise_Pool_IsOutside20_0099b040
 
 struct Item { int data[5]; };
 

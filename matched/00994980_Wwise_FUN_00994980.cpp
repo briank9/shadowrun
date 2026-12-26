@@ -1,6 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Returns whether the value at +0x0c of the object is zero.
+// NAME: Wwise_Check_Field_00994980
 struct S {
     char pad[12];
     void* f_c;

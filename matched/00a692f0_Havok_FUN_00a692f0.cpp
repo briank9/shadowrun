@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Physics] Calls Matrix4x4_Copy_005048d0 on the part at +0x20 of the object with the argument.
 struct M { void Call(); };
 struct S {
     char pad_0[0x20];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Audio] Returns the byte at +0x10 of the object.
+// NAME: Wwise_GetByte_10
 struct S {
     char pad_0[0x10];
     char f_10;

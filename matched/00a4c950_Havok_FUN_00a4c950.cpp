@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Finds the first used place in a hash table: returns the first index whose key is not empty (0), or one behind the last.
+// NAME: HkMap_First_00a4c950
 struct Scanner {
     int* items;
     int pad_04;

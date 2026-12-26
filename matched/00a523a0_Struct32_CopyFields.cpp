@@ -1,5 +1,6 @@
 // STATUS: MATCH (returns this (mov eax,ecx up front))
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Copies 32 bytes from the argument to +0x00 and returns the object; used by hkConvexListAgent_staticGetClosestPoints and 1 more function.
 // Struct32_CopyFields
 struct S_00a523a0 {
   float d[8];

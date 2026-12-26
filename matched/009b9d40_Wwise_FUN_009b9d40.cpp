@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Audio] Returns the value at +0x40 of the object; virtual function 31 in the vtable 00f638a0 (switch container) and 13 more classes.
+// NAME: Wwise_GetValue_40
 struct S {
     char pad_0[0x40];
     int f_40;

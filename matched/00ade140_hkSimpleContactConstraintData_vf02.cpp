@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Sets the value behind the argument to 1 and returns the argument; virtual function 02 of hkSimpleContactConstraintData.
+// NAME: hkSimpleContactConstraintData_Obj_SetValues
 // hkArrayStreamWriter::vf02: isOk() const -> hkBool(true) returned through the hidden pointer.
 struct hkBool {
   char m_bool;

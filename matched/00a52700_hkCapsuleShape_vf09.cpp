@@ -1,6 +1,8 @@
 // STATUS: pending
 // FUNCTION: 00a52700
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Physics] Copies 32 bytes from +0x20 of the object to the argument; virtual function 09 of hkCapsuleShape.
+// NAME: hkCapsuleShape_Obj_Copy_00a52700
 struct hkCapsuleShape {
     char pad00[0x20];
     float m_v[8];

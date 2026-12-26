@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00662ca0)
+// DOES: [Audio] Clears +0x00 of the object.
+// NAME: Wwise_Obj_Clear_009c4a60
 struct Obj {
   int field_0;
   void ClearDword();

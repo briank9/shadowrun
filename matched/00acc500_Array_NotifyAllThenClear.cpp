@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Goes through a list of listeners from the last to the first and calls virtual function 01 of each with the second argument, then clears the empty places out of the list with Array_RemoveZeroEntries (00acc470); used by Physics_RegisterMotionEntry.
 struct Listener {
     virtual void vf00();
     virtual void Notify(void*);

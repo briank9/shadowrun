@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a new entry to the end of the Havok array (entries of 80 bytes) and doubles its room first when it is full; returns the address of the entry.
 void __cdecl Buffer_GrowDoubleCopy(void* self, int elemSize);
 
 struct Pool0x50 {

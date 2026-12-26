@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 005eff70)
+// DOES: [Physics] Returns the address of +0x08 in the object.
+// NAME: Havok_GetAddress_08_00ad2be0
 struct Accessor_GetPlus8_Obj {
     void* Havok_FUN_00ad2be0();
 };

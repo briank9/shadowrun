@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0065ce30)
+// DOES: [Physics] Stores the argument at +0x14 of the object.
+// NAME: Havok_SetValue_14_00a82700
 struct Unk_0065ce30 {
     char pad_0[0x14];
     int field_14;

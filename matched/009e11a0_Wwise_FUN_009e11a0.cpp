@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Clears +0x04 of the object.
+// NAME: Wwise_Obj_Clear_009e11a0
 struct S {
     int f_0;
     float f_4;

@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Gives an array of the sound engine room for more entries of 4 bytes: gets new memory from the pool, copies the entries and frees the old memory; returns 0 when there is no memory.
+// NAME: AkArray_Grow4_0099ecc0
 
 namespace AK {
 namespace MemoryMgr {

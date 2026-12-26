@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 08 of the object at +0x0c of the object and returns its result; virtual function 08 of hkTransformAgent and 2 more classes.
+// NAME: CallVirtual_08_00a882f0
 struct hkTransformAgent_Inner {
     virtual void pad0();
     virtual void pad1();

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Sends a menu message to the object with the given handle and returns the answer: message number 2040 (hex 7f8) with the second argument; used by Ui_UpdatePressDisable and 1 more function.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

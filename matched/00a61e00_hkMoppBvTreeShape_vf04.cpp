@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Calls virtual function 04 of the object at +0x14 of the object; virtual function 04 of hkMoppBvTreeShape.
+// NAME: hkMoppBvTreeShape_CallVirtual_04
 
 struct hkChildShape {
     virtual void vf00();

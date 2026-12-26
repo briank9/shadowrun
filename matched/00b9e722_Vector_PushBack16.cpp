@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Adds an entry of 16 bytes to the end of a menu library array and doubles its memory first when it is full; returns 0 when there is no memory, else 1; used by Str_ParseWideTokens.
 void* __stdcall Realloc(void* ptr, unsigned bytes);
 
 struct Entry {

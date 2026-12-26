@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f64f08 and calls Wwise::Action_dtor (009c18c0); used by Wwise_Dtor_ResetVtblAndDelete and 9 more functions.
+// NAME: Wwise_Obj_SetValues_009c6ec0
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

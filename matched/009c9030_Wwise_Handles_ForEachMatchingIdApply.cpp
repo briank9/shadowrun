@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Goes through the global array that starts at the address in 0195b004 and the global list that starts at the one in 01106fa0 and calls _CIpow (009ce970) with the second argument for every entry with the given number; used by Wwise_Handles_ForEachMatchingIdApply.
 // FUNCTION: 009c9030
 struct Inner {
     int GetId();

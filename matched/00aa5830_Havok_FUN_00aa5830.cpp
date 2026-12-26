@@ -1,4 +1,5 @@
 // STATUS: MATCH (automatch: template ptrjmp)
+// DOES: [Physics] Calls hkCriticalSection::Enter (0060a190) on the value at +0xa8 of the object.
 struct M { void Call(); };
 struct S {
     char pad_0[0xa8];

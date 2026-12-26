@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores the argument at +0x98 of the object.
 struct AnimTimeHolder {
     char pad_0[0x98];
     int f80;

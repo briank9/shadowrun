@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template memberjmp)
+// DOES: [Audio] Calls Wwise::Source_SetPlugin (009aa080) on the part at +0xac of the object with the same arguments.
+// NAME: Wwise_Call_Source_SetPlugin
 struct M { void Call(); };
 struct S {
     char pad_0[0xac];

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets +0xa8 of the object to 3; used by Wwise_Media_LoadAndInit.
 struct GameTypeRounds_Obj {
     char pad_0[0xa8];
     int field_a8;

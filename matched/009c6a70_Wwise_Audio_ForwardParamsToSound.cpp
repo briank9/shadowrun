@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls Buffer_InitIfBothNonZero (0099e980) with 7 arguments; used by Wwise_Session_JoinOrAttachPlayer.
 struct SoundMgr {
     void Forward(int a, int f74, int f78, int f64, unsigned char f62, unsigned char fe, int b);
 };

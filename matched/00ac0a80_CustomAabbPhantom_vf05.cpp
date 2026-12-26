@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies 32 bytes from +0x70 of the object to the argument; virtual function 05 of CustomAabbPhantom and 1 more class.
+// NAME: Obj_Copy_00ac0a80
 struct Box {
   float v[8];
 };

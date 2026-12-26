@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00a4c500)
+// DOES: [Audio] Returns the value at +0x1c of the object.
+// NAME: Wwise_GetValue_1c
 struct Getter {
   char pad_0[0x1c];
   int field_1c;

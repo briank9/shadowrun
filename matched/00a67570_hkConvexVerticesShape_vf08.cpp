@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the value at +0x4c of the object; virtual function 08 of hkConvexVerticesShape.
+// NAME: hkConvexVerticesShape_GetValue_4c
 struct Unk_Obj_0x20 {
     unsigned int FUN_00407ad0();
 };

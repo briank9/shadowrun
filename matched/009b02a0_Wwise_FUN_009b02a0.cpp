@@ -1,6 +1,8 @@
 // FUNCTION: 009b02a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Takes the entry of an iterator out of a linked list of the sound engine, puts its node into the reserve and returns an iterator to the next entry.
+// NAME: AkList_Erase_009b02a0
 
 struct Node {
     Node* pNext;

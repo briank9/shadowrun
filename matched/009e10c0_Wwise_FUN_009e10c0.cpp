@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Clears +0x08, +0x0c and +0x04 of the object and returns the object.
+// NAME: Wwise_Obj_Clear_009e10c0
 // FUNCTION: 009e10c0
 struct Wwise_V9e10c0 {
     int f_0;

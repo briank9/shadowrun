@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Reflection] Returns the value at +0x00 of the object; used by Havok::RagDoll::Init and 38 more functions.
 struct Accessor_ReadFirstDword_Obj {
     unsigned int Accessor_ReadFirstDword();
 };

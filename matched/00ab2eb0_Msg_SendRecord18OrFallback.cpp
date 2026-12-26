@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Changes a value of the motion of a rigid body by a vector: while the world is locked it puts order number 24 with the vector into the waiting list of the world, otherwise it wakes the body and calls virtual function 0F of the motion object.
 struct Vec3 { float x, y, z; };
 struct Object;
 struct Command {

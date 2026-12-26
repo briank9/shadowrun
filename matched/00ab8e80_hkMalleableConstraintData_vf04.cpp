@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 04 of the object at +0x0c of the object and returns its result; virtual function 04 of hkMalleableConstraintData.
+// NAME: hkMalleableConstraintData_CallVirtual_04
 struct hkMalleableConstraintData_Inner {
     virtual void pad0();
     virtual void pad1();

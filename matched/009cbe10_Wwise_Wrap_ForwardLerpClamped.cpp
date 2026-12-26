@@ -2,6 +2,7 @@
 // FUNCTION: 0x009cbe10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls Wwise_Math_LerpClamped (009c7780) with 7 arguments and returns its result; used by Audio_ComputeNearestDistance.
 
 extern float Math_LerpClamped(float a, float b, float c, float d, float e);
 

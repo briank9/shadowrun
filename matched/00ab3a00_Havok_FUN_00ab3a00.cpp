@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Physics] Returns the float at +0xbc of the object.
+// NAME: Havok_GetFloat_bc
 struct S {
     char pad_0[0xbc];
     float f_bc;

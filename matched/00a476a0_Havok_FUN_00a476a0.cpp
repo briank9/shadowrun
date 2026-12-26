@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template arrayat)
+// DOES: [Containers] Returns the address of the entry with the given number (4 bytes each) in the list at +0x00 of the object.
+// NAME: Array_At4_00a476a0
 struct S {
     int f_0[1];
     int* Havok_FUN_00a476a0(int);

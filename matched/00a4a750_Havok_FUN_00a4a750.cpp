@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00a50c80)
+// DOES: [Core] Calls virtual function 03 of the object at +0x08 of the object and returns its result.
+// NAME: Havok_CallVirtual_03_00a4a750
 // hkSubStreamWriter::vf03_dup: forward to the child stream's virtual slot 3 (tail call).
 struct hkStreamWriter {
   virtual void v0(); virtual void v1(); virtual void v2();

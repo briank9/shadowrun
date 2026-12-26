@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Calls hkaPose::syncModelSpace (00a43a20) and returns the address of +0x10 in the object; used by RagdollCtrl::Drive (made up) and 1 more function.
 // Runs the pose update (no args, this kept in esi), then returns this+4.
 // FUNCTION: 00a443a0
 void Anim_ApplyBonePoseBlend();

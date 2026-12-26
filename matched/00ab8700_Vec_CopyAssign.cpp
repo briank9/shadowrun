@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Copies a Havok array into another one (entries of 4 bytes); the target gets new memory first when it has too little room.
 // hkArray<4-byte>::operator=(const hkArray&)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

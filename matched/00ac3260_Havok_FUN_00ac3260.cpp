@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the low 14 bits of the 16-bit value at +0x06 of the object.
+// NAME: Havok_GetBits_00ac3260
 struct W6Hold {
     char pad_0[6];
     unsigned short w;   // +6

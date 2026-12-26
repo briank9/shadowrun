@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls 00a7f180 with the same arguments; virtual function 02 of hkSphereCapsuleAgent.
+// NAME: hkSphereCapsuleAgent_Call_00a7f180
 // hkBvTreeStreamAgent::vf02: virtual forwarder to the static (cdecl) implementation with the same 4 arguments.
 struct hkBvTreeStreamAgent {
   static void staticGetPenetrations(void* a, void* b, void* c, void* d);

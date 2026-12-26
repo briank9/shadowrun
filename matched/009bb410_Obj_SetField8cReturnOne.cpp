@@ -1,6 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Audio] Stores the argument at +0x8c of the object and returns 1; used by Wwise::RegistryMgr_SetDryLevel.
 struct S {
     char pad[0x8c];
     int f_8c;

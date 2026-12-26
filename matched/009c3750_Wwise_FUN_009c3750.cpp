@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00408300)
+// DOES: [Audio] Sets the vtable 00f64a00 and calls 009c6ec0.
+// NAME: Wwise_Obj_SetValues_009c3750
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 03 of the object at +0x08 of the object and returns its result; used by hkClass::writeBinary and 6 more functions.
+// NAME: CallVirtual_03_00a50c80
 // hkSubStreamWriter::vf03_dup: forward to the child stream's virtual slot 3 (tail call).
 struct hkStreamWriter {
   virtual void v0(); virtual void v1(); virtual void v2();

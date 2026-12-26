@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Audio] Returns whether the value at +0x08 of the object minus the value at +0x04 is zero.
+// NAME: Wwise_Check_Field_0099f670
 struct S {
     int f_0;
     int f_4;

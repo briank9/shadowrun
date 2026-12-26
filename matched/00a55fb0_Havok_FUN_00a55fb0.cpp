@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Copies 16 bytes from the second argument to the list entry chosen by the first argument (16 bytes each, list at +0x20 of the object).
+// NAME: Havok_Obj_Copy_00a55fb0
 struct V4f { float x, y, z, w; };
 
 struct Arr4f {

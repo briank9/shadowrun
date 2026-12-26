@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E30)
+// DOES: [Audio] Returns 1 when the address in the argument lies outside the block at +0x18 of the object (+0x14 entries of 96 bytes), else 0.
+// NAME: Wwise_Pool_IsOutside96
 // Wwise pool: 0 when p lies inside [base, base + n) of 0x60-byte blocks, else 1.
 struct T { int v[24]; };
 struct A { char pad[0x14]; unsigned n; T* base; int IsOut(T* p); };

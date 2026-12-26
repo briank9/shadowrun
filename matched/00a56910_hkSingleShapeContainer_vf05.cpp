@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Returns the value at +0x04 of the object; virtual function 05 of hkSingleShapeContainer.
+// NAME: hkSingleShapeContainer_GetValue_04
 
 struct hkSingleShapeContainer {
     unsigned char pad[0x4];

@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [UI] Asks the menu object with the given handle with message number 27 (hex 1b) and returns the value from the answer; used by Obj_DispatchMessageCodes.
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 

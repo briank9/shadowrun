@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Clears +0x04, +0x08, +0x0c, +0x10 and +0x14 of the object and returns the object.
+// NAME: Wwise_Obj_Clear_009c0460
 struct S {
     char pad_0[0x4];
     int f_4;

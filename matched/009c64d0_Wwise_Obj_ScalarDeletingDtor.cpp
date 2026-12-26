@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Deleting destructor: calls Obj_ReleaseFiveMembers (009c6190); frees the memory of the object if asked to and returns it.
 // Wwise::Wrap_ReleaseVtableAndFree: scalar deleting destructor over an out-of-line virtual dtor, class-level
 // sized operator delete (p, 0x38).
 struct Obj {

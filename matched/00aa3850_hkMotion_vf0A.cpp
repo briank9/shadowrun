@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls 00b3f760 with the argument and the address of +0x10 in the object; virtual function 0A of hkMotion and 8 more classes.
+// NAME: Call_00b3f760
 // hkMotion::vf0A: forward (out, &m_10) to the cdecl helper.
 struct hkMotion {
   virtual void v0();

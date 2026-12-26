@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0065ce30)
+// DOES: [Audio] Stores the argument at +0x14 of the object; virtual function 04 in the vtable 00f64b08.
+// NAME: Wwise_SetValue_14_009c46b0
 struct Unk_0065ce30 {
     char pad_0[0x14];
     int field_14;

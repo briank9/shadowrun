@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls virtual function 04 of the object at +0x08 of the object.
+// NAME: Havok_CallVirtual_04_00a4a740
 struct Inner {
     virtual void v0();
     virtual void v1();

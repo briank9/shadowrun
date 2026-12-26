@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Reflection] Stores the argument at +0x08 of the object.
 struct Obj {
     char pad_0[8];
     int field_8;

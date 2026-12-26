@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Physics] Sets +0x00 of the object to -47, clears +0x04 and returns the object.
+// NAME: Havok_Obj_Init_00aa4120
 struct S {
     int f_0;
     short f_4;

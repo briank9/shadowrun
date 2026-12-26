@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a8970
 // STATUS: MATCH
+// DOES: [Audio] Sets +0x98 of the object to 1; used by Wwise::ContinuousPBI_PlayNext.
 
 struct Obj {
     unsigned char pad[0x98];

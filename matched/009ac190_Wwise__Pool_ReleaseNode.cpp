@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Takes a node out of a linked list of the sound engine; a node of the prepared block goes back to the reserve, any other is freed. The second argument is the node before it; used by Pool_PickRandomActiveEntry and 1 more function.
 // FUNCTION: 009ac190
 namespace AK { namespace MemoryMgr { int Free(int p, void* m); } }
 struct Item { Item* pNext; int data; };

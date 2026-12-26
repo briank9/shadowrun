@@ -1,5 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Prepares a linked list of the sound engine: gets one block for the given number of nodes from a memory pool and strings them together as the reserve; returns 1, or a failure when there is no memory.
+// NAME: AkList_Init_009c84b0
 namespace AK {
 namespace MemoryMgr {
 void* Malloc(long in_poolId, unsigned long in_uSize);

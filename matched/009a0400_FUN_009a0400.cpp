@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the float in the list entry chosen by the argument (4 bytes each, list at +0x90 of the object).
+// NAME: List_GetEntryField_009a0400
 struct S_009a0400 {
     char pad_0[0x90];
     float arr[16];

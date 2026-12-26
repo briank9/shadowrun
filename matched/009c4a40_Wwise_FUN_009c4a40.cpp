@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template listnext)
+// DOES: [Audio] Stores the value at +0x10 of the object at +0x00 of the object at +0x00 and returns the object.
+// NAME: Wwise_Obj_Init_009c4a40
 struct Node;
 struct Node {
     char pad_0[0x10];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Writes the value at +0x00 of the object to the place given by the argument and clears +0x04 of the argument.
+// NAME: Wwise_Value_Write_0099ab70
 // Wwise: copies the first dword of this into *out as a 64-bit value with a zero high dword (ret 4).
 struct Pair_0099ab70 { int lo; int hi; };
 struct Src_0099ab70 {

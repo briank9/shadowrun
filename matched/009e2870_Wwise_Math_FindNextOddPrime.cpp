@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Math] Returns the first odd prime number at or above the argument; used by Wwise_Table_InitPrimeBuckets.
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 

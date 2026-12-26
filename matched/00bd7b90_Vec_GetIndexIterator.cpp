@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Puts one entry of 4 bytes into a vector in front of the given place (through Vector_InsertCopies4B (00bd7880)) and writes the place of the new entry to the first argument.
 // Vector_IndexToIterator: VS2005 vector<T*>::insert(iterator where, const T& val):
 // off = size()==0 ? 0 : where-begin(); _Insert_n(where, 1, val); return begin()+off.
 typedef int Ty;

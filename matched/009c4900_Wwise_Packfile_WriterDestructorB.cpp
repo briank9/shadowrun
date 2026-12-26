@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Deleting destructor of the class with the vtable 00f64b44: sets the vtable 00f64b44 and calls 009c1ad0; frees the memory of the object if asked to and returns it.
 // Wwise::BinaryPackfileWriter_Dtor: scalar deleting destructor: empty virtual dtor over an out-of-line base dtor,
 // class-level sized operator delete (p, 0x44).
 struct Base {

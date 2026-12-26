@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a2640
 // STATUS: MATCH
+// DOES: [Audio] Writes the value at +0x00 of the object to the place given by the argument, clears +0x04 of the argument and returns the argument.
 
 struct Iter {
     void* cur;

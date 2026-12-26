@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns the float at +0x10 of the object; used by Obj_BuildAndDispatchRecord and 1 more function.
 namespace gaia {
 struct AIStimulus {
     float vf08();

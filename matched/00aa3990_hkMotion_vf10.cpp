@@ -1,6 +1,8 @@
 // STATUS: MATCH (/O2 /Gy)
 // FUNCTION: 00aa3990
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies 16 bytes from the argument to +0xf0 of the object; virtual function 10 of hkMotion and 8 more classes.
+// NAME: Obj_Copy_00aa3990
 struct V4 { float x, y, z, w; };
 struct hkMotion {
     char pad[0xf0];

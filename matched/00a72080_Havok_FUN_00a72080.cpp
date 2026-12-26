@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00b58ff0)
+// DOES: [Physics] Returns the address of +0x10 in the object.
+// NAME: Havok_GetAddress_10_00a72080
 struct Get {
   char pad_0[0x10];
   char* PtrOffset10();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Clears +0x00, +0x04, +0x08, +0x0c, +0x10 and +0x14 of the object and returns the object.
+// NAME: Wwise_Obj_Clear_009de730
 // FUNCTION: 009de730
 struct Z6 {
     float a, b, c, d;

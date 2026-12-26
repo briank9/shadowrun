@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Reflection] Always returns 1; virtual function 08 of hkSocket.
+// NAME: hkSocket_Return1
 struct S_00a4ffd0 {
     int run(int a, int b, int c);
 };

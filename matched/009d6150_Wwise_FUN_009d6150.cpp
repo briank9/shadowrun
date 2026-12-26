@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [Audio] Calls virtual function 08 of the object; virtual function 0B in the vtable 00f65614 (PCM stream) and 2 more classes.
+// NAME: Wwise_CallVirtual_08_009d6150
 struct S {
     virtual void v00();
     virtual void v01();

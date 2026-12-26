@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 009ae560
 // STATUS: MATCH (COMPILER 1310)
+// DOES: [Audio] Calls Wwise_Event_AllocQueueAndSignal (0098e850) with 14 arguments; used by Wwise_AkEvent_DispatchCopy.
 struct Vec4 { int x, y, z, w; };
 struct Nine { int d[9]; };
 struct SubObj { char pad[0xd0]; int val; };

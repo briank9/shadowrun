@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Copies 48 bytes from the argument to +0x00 and returns the object.
+// NAME: Havok_Obj_Init_00a6d9c0
 struct Blk32Int16 {
     float f[8];
     int k[4];

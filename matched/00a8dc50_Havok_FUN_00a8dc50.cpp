@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Returns the address of the list entry chosen by the value at +0x04 of the object (12 bytes each, list at +0x00).
+// NAME: Havok_List_GetEntryField_00a8dc50
 struct Havok_Rows3 {
     int* base;
     int count;

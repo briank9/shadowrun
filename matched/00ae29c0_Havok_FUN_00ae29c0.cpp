@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Changes the reference at +0xe8 of the object: adds a reference to the new object, gives up the one to the old object (destroying it when that was the last) and stores the new address.
+// NAME: Havok_HkRef_Set_e8
 struct Ref29c0 {
     virtual void Free(int flags);
     short w4;

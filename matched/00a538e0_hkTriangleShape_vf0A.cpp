@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Copies 16 bytes from +0x20 of the object to the argument; virtual function 0A of hkTriangleShape.
+// NAME: hkTriangleShape_Obj_Copy
 struct hkTriangleShape {
     char pad[0x20];
     float m_v[4];

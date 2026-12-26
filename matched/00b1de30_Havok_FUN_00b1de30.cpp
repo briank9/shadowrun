@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E15)
+// DOES: [Memory] Takes the argument times 4 bytes from the stack memory of the Havok thread memory (rounded up to 16); when the stack is full, the slow way through a virtual function is used.
+// NAME: HkStack_Alloc4_00b1de30
 // hkThreadMemory stack allocation of n 4-byte elements: size rounded with (n + 16) & ~15, bump m_cur unless it
 // passes m_end, else the virtual overflow handler (slot 5).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

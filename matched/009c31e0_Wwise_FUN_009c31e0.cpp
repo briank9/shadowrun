@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Calls virtual function 04 of the object.
+// NAME: Wwise_CallVirtual_04
 struct Base {
     virtual void v0() = 0;
     virtual void v1() = 0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the value at +0x0c of the object; virtual function 0A of hkMemoryStreamReader.
+// NAME: hkMemoryStreamReader_GetValue_0c
 struct GetField0C_Obj {
     unsigned int GetField0C();
 };

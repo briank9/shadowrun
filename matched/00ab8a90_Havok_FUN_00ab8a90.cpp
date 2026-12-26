@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0060ebf0)
+// DOES: [Memory] Gives the memory of the argument back to the Havok memory of the thread.
+// NAME: HkMem_Free_00ab8a90
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_tls_index_595050;
 struct PoolOwner {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Audio] Stores the argument at +0xd4 of the object.
+// NAME: Wwise_SetValue_d4
 struct S {
     char pad_0[0xd4];
     int f_d4;

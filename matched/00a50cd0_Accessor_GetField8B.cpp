@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the value at +0x08 of the object; used by hkObjectCopier::saveExtras and 2 more functions.
 struct Accessor {
   char pad_0[0x8];
   int field_8;

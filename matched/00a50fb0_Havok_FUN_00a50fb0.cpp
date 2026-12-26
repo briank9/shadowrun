@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Core] Calls hkOArchive::writeArrayGeneric (00a50ad0) with the first argument, 8 and the second argument and returns its result.
 struct Obj {
     int Helper(int a, int k, int b);
     int Call(int a, int b);

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Audio] Returns the value at +0xa4 of the object.
+// NAME: Wwise_GetValue_a4
 struct S {
     char pad_0[0xa4];
     int f_a4;

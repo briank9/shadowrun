@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Adds 4 to the value at +0x00 and returns the object.
+// NAME: Wwise_Value_Advance_0099f6c0
 struct S {
     int f_0;
     S* Wwise_FUN_0099f6c0();

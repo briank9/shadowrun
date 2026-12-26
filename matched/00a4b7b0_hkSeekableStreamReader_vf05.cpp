@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the value behind the argument to 1 and returns the argument; virtual function 05 of hkSeekableStreamReader.
+// NAME: hkSeekableStreamReader_Obj_SetValues_00a4b7b0
 // hkArrayStreamWriter::vf02: isOk() const -> hkBool(true) returned through the hidden pointer.
 struct hkBool {
   char m_bool;

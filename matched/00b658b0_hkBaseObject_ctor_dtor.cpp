@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destructor of hkCharacterContext: sets the vtable 00fed0d4, gives up the reference to the object at +0x08 and sets the vtable back to 00f2011c (hkBaseObject).
+// NAME: hkCharacterContext_dtor
 // hkBaseObject::ctor_dtor (00a50d90): destructor of an hkReferencedObject subclass holding a reference at +8:
 // own vptr, removeReference() on it, then the base dtor's vptr store.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

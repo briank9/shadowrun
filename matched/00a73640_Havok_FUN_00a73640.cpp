@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Clears +0x10 and +0x11 of the object and returns the object.
+// NAME: Havok_Obj_Clear_00a73640
 struct Flags2 {
     char pad_00[0x10];
     unsigned char a;

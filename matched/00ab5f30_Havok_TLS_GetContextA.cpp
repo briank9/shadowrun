@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Frees the memory of a Havok array (entries of 64 bytes), unless the array does not own it.
 struct MemMgr {
     void deallocateChunk(void* p, int size, int cls);
 };

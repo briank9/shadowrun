@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls hkHeightFieldAgent::staticLinearCast (00a83df0) with the same arguments; virtual function 04 of hkHeightFieldAgent and 1 more class.
 // hkBvTreeStreamAgent::vf04: member forwarding its five arguments to the static (cdecl) implementation.
 struct A; struct B; struct C; struct D; struct E;
 struct hkBvTreeStreamAgent {

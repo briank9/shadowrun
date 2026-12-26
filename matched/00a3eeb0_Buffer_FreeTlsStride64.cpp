@@ -1,4 +1,5 @@
 // STATUS: pending
+// DOES: [Containers] Frees the memory of a Havok array (entries of 64 bytes), unless the array does not own it.
 // FUNCTION: 00a3eeb0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;

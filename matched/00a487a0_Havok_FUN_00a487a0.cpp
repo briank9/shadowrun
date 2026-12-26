@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: F26)
+// DOES: [Animation] Calls hkaSkeletonUtils_ModelToLocal (00a48500) with 5 arguments and returns its result.
+// NAME: Havok_Call_hkaSkeletonUtils_ModelToLocal
 // cdecl forwarder to a cdecl function, arguments reordered / constants added.
 int Callee_00a48500(int, int, int, int, int);
 extern char g_01164260[];

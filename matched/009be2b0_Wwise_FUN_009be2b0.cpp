@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template fieldaddr)
+// DOES: [Audio] Returns the address of +0x110 in the object.
+// NAME: Wwise_GetAddress_110
 struct S {
     char pad_0[0x110];
     int f_110;

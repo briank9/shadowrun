@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Creates a Havok array for a short time: room for the given number of entries of 4 bytes from the stack memory of the thread, no entries yet; +0x0c keeps the address for giving it back.
 // Tls_AllocBlock: hkLocalArray<4-byte T>(capacity) constructor: empty non-deallocating hkArray, then the buffer from
 // the hkThreadMemory stack (16-byte multiple; overflow through the virtual slow path).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

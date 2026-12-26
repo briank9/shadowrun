@@ -1,6 +1,8 @@
 // FUNCTION: 0x00b4e380
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // STATUS: MATCH
+// DOES: [Containers] Copies a Havok array into another one (entries of 8 bytes); the target gets new memory first when it has too little room.
+// NAME: HkArray_Assign8
 
 struct Elem8 {
     int a, b;

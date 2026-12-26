@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] If bit 15 (value 8000) of the 16-bit value at +0x06 of the third argument is not set, calls virtual function 02 of the object with 5 arguments.
 struct Desc { void* ptr; unsigned short w4; unsigned short w6; };
 struct Mgr {
     virtual void v0();

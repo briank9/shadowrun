@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls hkCapsuleCapsuleAgent::staticGetPenetrations (00a7ae00) with the same arguments; virtual function 02 of hkCapsuleCapsuleAgent.
 // hkBvTreeStreamAgent::vf02: virtual forwarder to the static (cdecl) implementation with the same 4 arguments.
 struct hkBvTreeStreamAgent {
   static void staticGetPenetrations(void* a, void* b, void* c, void* d);

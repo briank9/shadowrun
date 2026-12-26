@@ -1,5 +1,7 @@
 // FUNCTION: 00a80ca0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Collision test of the swapped agent of hkSphereCapsuleAgent: calls 00a80780 with the two bodies in the other order, then turns the direction of every new contact point round and moves its position to the other surface; virtual function 05 in the vtable 00fce3ec.
+// NAME: hkSphereCapsuleAgent_processSwapped
 
 #include <intrin.h>
 

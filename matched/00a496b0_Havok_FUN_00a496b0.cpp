@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00620570)
+// DOES: [Containers] Frees the memory of a Havok array (entries of 1 byte), unless the array does not own it.
+// NAME: HkArray_Free1_00a496b0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex_00620570;
 struct Pool_00620570 {

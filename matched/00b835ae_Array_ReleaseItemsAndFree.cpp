@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Empties a menu library table: calls Obj_ReleaseAndClear3 (00b751b5) for each entry of 12 bytes, then frees the list and the second buffer and clears the numbers; used by Resource_UnloadByName and 3 more functions.
 // Buffer_ReleaseAll: destroy the 12-byte elements of the array at +0 (count at +8) and release it, release the
 // second buffer at +4, clear everything.
 void __stdcall Release(void* p);

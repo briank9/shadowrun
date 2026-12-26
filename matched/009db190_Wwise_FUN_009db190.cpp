@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Audio] Returns the value at +0x7c of the object; virtual function 03 in the vtable 00f658f8 and 1 more class.
+// NAME: Wwise_GetValue_7c_009db190
 struct S {
     char pad_0[0x7c];
     int f_7c;

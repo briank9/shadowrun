@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Containers] Adds a new entry to the end of the Havok array (entries of 96 bytes) and doubles its room first when it is full; returns the address of the entry.
 // Pool_AllocRecord60: hkArray<0x60-byte T>::expandOne: grow when full, return &m_data[m_size++].
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 struct T16 { int v[24]; };

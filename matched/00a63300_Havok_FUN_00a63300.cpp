@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D04)
+// DOES: [Containers] Sets the number of entries of a Havok array (entries of 16 bytes) and gives it more room first when needed; new entries are not filled in.
+// NAME: HkArray_SetSize16_00a63300
 // hkArray<T>::setSize(n) for a 0x10-byte T: inline reserve (grow to max(n, 2 * capacity)), then m_size = n.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };
 struct Elem { int v[4]; };               // sizeof 0x10

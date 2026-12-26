@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Physics] Returns the 16-bit value at +0xc6 of the object.
+// NAME: Havok_GetWord_c6
 struct S {
     char pad_0[0xc6];
     unsigned short f_c6;

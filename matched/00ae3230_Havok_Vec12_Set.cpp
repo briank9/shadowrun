@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Physics] Copies 48 bytes from the argument to +0xb0 of the object.
 struct Vec12Holder {
     char pad_0[0xb0];
     float f[12];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0060dfd0)
+// DOES: [Physics] Returns the value at +0x10 of the object.
+// NAME: Havok_GetValue_10_00a6bc20
 struct Unk_Obj_0x20 {
     unsigned int FUN_00407ad0();
 };

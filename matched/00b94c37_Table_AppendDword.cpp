@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
+// DOES: [Containers] Adds an entry of 4 bytes to the end of a menu library array and doubles its memory first when it is full; returns 0 when there is no memory, else 1; used by Obj_DispatchMessageCodes.
 // Vec_PushElement: growable array of 4-byte elements: double the capacity (1 when empty) through the stdcall
 // realloc, then construct the new element at the end; 1 on success, 0 when the realloc fails.
 void* __stdcall Mem_Realloc(void* p, unsigned int size);

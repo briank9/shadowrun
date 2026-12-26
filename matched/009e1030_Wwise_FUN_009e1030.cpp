@@ -1,6 +1,8 @@
 // STATUS: MATCH (COMPILER 1310 /O2 /Gy locked float getter)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns the float at +0x30 of the object; calls the virtual functions 05 (lock) and 06 (unlock) around the reading.
+// NAME: Wwise_LockedGet_30_009e1030
 struct LockedObj {
   virtual void vf0();
   virtual void vf1();

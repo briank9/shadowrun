@@ -1,6 +1,8 @@
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00ab8ce0
 // STATUS: MATCH (from twin 00ab8ce0)
+// DOES: [Math] Clears three vectors of four floats at the place given by the argument (all 48 bytes); virtual function 05 of hkKeyframedRigidMotion and 2 more classes.
+// NAME: Matrix_SetZero_00ab8ce0
 struct __declspec(align(16)) Mat {
     float m[12];
 };

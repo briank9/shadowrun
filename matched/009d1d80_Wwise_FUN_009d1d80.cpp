@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Audio] Returns the byte at +0x46 of the object; virtual function 04 in the vtable 00f6540c (DirectSound output).
+// NAME: Wwise_GetByte_46
 struct S {
     char pad_0[0x46];
     char f_46;

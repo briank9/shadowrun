@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00b65d40)
+// DOES: [Audio] Stores the low byte of the argument at +0x10 of the object.
+// NAME: Wwise_Obj_StoreValues_009cc690
 namespace sr {
 struct HUDWindow {
     char pad_0[0x10];

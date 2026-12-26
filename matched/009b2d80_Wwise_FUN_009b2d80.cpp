@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template setter)
+// DOES: [Audio] Stores the low byte of the argument at +0x30 of the object.
+// NAME: Wwise_Obj_StoreValues_009b2d80
 struct S {
     char pad_0[0x30];
     char f_30;

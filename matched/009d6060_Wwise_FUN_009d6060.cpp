@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template bitget)
+// DOES: [Audio] Returns bit 6 of the value at +0x1c of the object.
+// NAME: Wwise_GetBits_009d6060
 struct S {
     char pad_0[0x1c];
     unsigned int f_1c;

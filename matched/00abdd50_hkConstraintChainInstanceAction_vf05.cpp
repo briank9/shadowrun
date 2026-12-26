@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls virtual function 03 of the object at +0x18 of the object and returns its result; virtual function 05 of hkConstraintChainInstanceAction.
+// NAME: hkConstraintChainInstanceAction_CallVirtual_03
 struct hkConstraintChainInstanceAction_Inner {
     virtual void pad0();
     virtual void pad1();

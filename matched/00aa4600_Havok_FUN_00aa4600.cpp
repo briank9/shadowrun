@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Physics] Returns the value at +0x184 of the object.
+// NAME: Havok_GetValue_184
 struct S {
     char pad_0[0x184];
     int f_184;

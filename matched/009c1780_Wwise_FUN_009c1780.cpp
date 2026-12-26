@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Audio] Sets the vtable 00f6472c, sets +0x04 of the object to 1 and returns the object.
+// NAME: Wwise_Obj_ctor_009c1780
 extern char g_ref_0_0;
 struct S {
     void* f_0;

@@ -1,4 +1,5 @@
 // STATUS: MATCH (thiscall member forwarding to another member on this; pushed constant is a function address)
+// DOES: [Physics] Calls hkpSimulation::processAgentsOfEntities (00ac5330) with 5 arguments and returns its result.
 void FUN_00ac5280();
 struct HkObj {
     int __thiscall Callee5(int a, int b, int c, void (*k)(), int d);

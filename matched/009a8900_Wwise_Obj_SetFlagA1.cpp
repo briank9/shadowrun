@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Stores the low byte of the argument at +0xa1 of the object; used by Wwise_Voice_CreateAndStartFromHash and 1 more function.
 namespace Adept {
 struct Player {
     char pad_0[0xa1];

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 0061db90)
+// DOES: [Memory] Gives a block back to the Havok memory of the thread: puts it in front of the free list of size class 5; when that list is full, part of it goes to the common memory first.
+// NAME: HkMem_FreeClass5_00aab550
 extern int DAT_0195b754;
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 

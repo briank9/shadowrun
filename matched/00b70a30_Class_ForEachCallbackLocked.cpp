@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Takes the lock at +0x14, calls virtual function 01 of every object in the list at +0x08 (number at +0x0c) with the arguments, and releases the lock.
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
 

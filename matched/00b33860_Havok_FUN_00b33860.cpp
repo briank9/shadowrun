@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Containers] Destroys a Havok array for a short time (entries of 4 bytes): sets the stack memory of the thread back to its start; when the array has moved to other memory of its own, that is freed too.
+// NAME: HkLocalArray_dtor4_00b33860
 // hkLocalArray<int>::~hkLocalArray(): give the stack block back, then the inlined ~hkArray (0x622340).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 009c4970)
+// DOES: [Audio] Returns the address of +0x24 in the object.
+// NAME: Wwise_GetAddress_24_009c1580
 // sr::srEmitter::vf08
 struct S_007f7290 { char* vf08(); };
 // FUNCTION: 009c1580

@@ -1,5 +1,7 @@
 // FUNCTION: 00a7abb0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Collision test of the swapped agent of hkCapsuleTriangleAgent: calls hkCapsuleTriangleAgent_processCollision (00a7a6f0) with the two bodies in the other order, then turns the direction of every new contact point round and moves its position to the other surface; virtual function 05 in the vtable 00fce1cc.
+// NAME: hkCapsuleTriangleAgent_processSwapped
 
 #include <intrin.h>
 

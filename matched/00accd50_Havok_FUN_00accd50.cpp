@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template getter)
+// DOES: [Physics] Returns the 16-bit value at +0x20 of the object.
+// NAME: Havok_GetWord_20
 struct S {
     char pad_0[0x20];
     unsigned short f_20;

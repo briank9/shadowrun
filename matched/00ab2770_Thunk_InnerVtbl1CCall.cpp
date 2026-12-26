@@ -1,4 +1,5 @@
 // STATUS: MATCH (x?x:x on the vptr)
+// DOES: [Physics] Calls virtual function 07 of the part at +0xa0 of the object; used by Havok::RagDoll::InitBodies.
 struct Obj {
   void Thunk_InnerVtbl1CCall();
 };

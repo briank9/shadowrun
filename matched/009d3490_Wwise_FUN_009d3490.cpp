@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template memvforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [Audio] Calls virtual function 03 of the object at +0x08 of the object; virtual function 03 in the vtable 00f65204.
+// NAME: Wwise_CallVirtual_03_009d3490
 struct M {
     virtual void v00();
     virtual void v01();

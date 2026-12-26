@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Sets the vtable 00f634f4 and calls Wwise_Obj_SetVtable (009c1760); used by Wwise_Obj_DeletingDtorHkWriter and 19 more functions.
+// NAME: Wwise_Obj_SetValues_009a9250
 extern char srPCRenderThread_vftable;
 
 namespace Generic {

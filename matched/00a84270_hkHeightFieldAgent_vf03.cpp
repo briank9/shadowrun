@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls hkpHeightFieldAgent::getClosestPoints (00a838b0) with the same arguments; virtual function 03 of hkHeightFieldAgent.
 // hkBvTreeStreamAgent::vf02: virtual forwarder to the static (cdecl) implementation with the same 4 arguments.
 struct hkBvTreeStreamAgent {
   static void staticGetPenetrations(void* a, void* b, void* c, void* d);

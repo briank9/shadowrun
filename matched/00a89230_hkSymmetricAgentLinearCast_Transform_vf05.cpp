@@ -1,5 +1,7 @@
 // FUNCTION: 00a89230
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+// DOES: [Physics] Collision test of the swapped agent: calls 00a88440 with the two bodies in the other order, then turns the direction of every new contact point round and moves its position to the other surface; virtual function 05 in the vtable 00fce948 and 1 more class.
+// NAME: hkSymmetricAgent_processSwapped_00a89230
 
 #include <intrin.h>
 

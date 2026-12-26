@@ -1,6 +1,8 @@
 // FUNCTION: 0x009aea60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Containers] Takes the entry of an iterator out of an array of the sound engine: moves the entries behind it forward by 4 bytes and hands back an iterator to the same place.
+// NAME: AkArray_Erase4_009aea60
 
 struct AkArrayInt {
     int pad0;

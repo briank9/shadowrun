@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Copies 8 bytes from +0xc4 of the object to the argument.
+// NAME: Wwise_Obj_Copy_009d72d0
 struct P8 { int a; int b; };
 
 struct W_c4 {

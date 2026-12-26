@@ -2,6 +2,8 @@
 // FUNCTION: 0x00996a50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Returns whether the value at +0x00 of the object differs from the value behind the argument.
+// NAME: Wwise_Check_Field_00996a50
 
 struct Iter {
     volatile void* p;

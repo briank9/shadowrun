@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Physics] Calls Obj_ZeroField0xFC (00ac7020) on the value at +0x08 of the object.
 struct World {
   void World_SimulateTick();
 };

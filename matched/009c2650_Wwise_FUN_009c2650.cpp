@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004ab420)
+// DOES: [Audio] Stores the argument at +0x24 of the object.
+// NAME: Wwise_SetValue_24_009c2650
 // Wwise_FUN_009c2650: stores its stack argument at this+0x24 (__thiscall, ret 4).
 struct Obj {
   char pad_0[0x24];

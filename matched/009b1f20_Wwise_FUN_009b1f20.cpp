@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template vecsize2)
+// DOES: [Containers] Returns the number of entries of 4 bytes from the value at +0x04 of the object to the value at +0x08.
+// NAME: Wwise_List_Count_009b1f20
 struct S {
     char pad_0[0x4];
     int* f_4;
