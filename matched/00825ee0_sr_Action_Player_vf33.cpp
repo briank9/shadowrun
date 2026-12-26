@@ -91,7 +91,7 @@ struct Obj {
   char pad[0x100];
   int key;
   void Map(int, int, int, int);
-  void Forward(int, int, int, int);
+  void Forward_0077bef0(int, int, int, int);
   void SetActive(void*);
 };
 struct Settings {
@@ -167,8 +167,8 @@ void Action_Player::vf33()
         switch (kind) {
         case 1: p->Map(argA, 1, 0, -1); break;
         case 2: p->Map(argA, 0, 0, -1); break;
-        case 3: p->Forward(argB, 1, 0, -1); break;
-        case 4: p->Forward(argB, 0, 0, -1); break;
+        case 3: p->Forward_0077bef0(argB, 1, 0, -1); break;
+        case 4: p->Forward_0077bef0(argB, 0, 0, -1); break;
         case 5: p->SetActive(filter.Lookup(context->GetHandle()->Get(), 1)); break;
         case 13: if (s) { int v = s->A() == 0; g_registry.SetA(&id, v); } break;
         case 14: if (s) { int v = s->C() == 0; g_registry.SetC(&id, v); } break;

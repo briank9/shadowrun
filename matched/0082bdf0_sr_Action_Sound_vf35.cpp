@@ -8,9 +8,9 @@ struct Tree {
     int f0;
     Node* f4;
     unsigned int f8;
-    void Erase(Node* n);
+    void Erase_0082b6d0(Node* n);
     void Clear() {
-        Erase(f4->f4);
+        Erase_0082b6d0(f4->f4);
         f4->f4 = f4;
         f8 = 0;
         f4->f0 = f4;

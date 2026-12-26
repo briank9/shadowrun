@@ -12,7 +12,7 @@ struct Elem48 { unsigned char d[0x30]; };
 struct Elem64 { unsigned char d[0x40]; };
 
 struct hkReferencedObject {
-    void removeReference();
+    void removeReference_00ac1820();
 };
 
 template <typename T> struct hkArray {
@@ -43,6 +43,6 @@ struct ObjB44 {
 ObjB44::~ObjB44()
 {
     for (int i = 0; i < m_count; i++) {
-        m_ptrs[i]->removeReference();
+        m_ptrs[i]->removeReference_00ac1820();
     }
 }

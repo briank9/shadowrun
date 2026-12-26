@@ -12,7 +12,7 @@ extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
     __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
-    __declspec(dllimport) int __stdcall SetEvent(void*);
+    __declspec(dllimport) int __stdcall ResetEvent(void*);
 }
 
 struct AutoLock {
@@ -51,7 +51,7 @@ AKRESULT StreamTask::Sound_SetStateBits(int eNewState) {
             m_eState = eNewState;
             DeviceObj* pDev = m_pDevice;
             if (InterlockedDecrement(&pDev->m_lCount) == 0) {
-                SetEvent(pDev->m_hEvent);
+                ResetEvent(pDev->m_hEvent);
                 return AK_Success;
             }
         } else if (eNewState == 2) {

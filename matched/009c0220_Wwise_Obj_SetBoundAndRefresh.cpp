@@ -10,7 +10,7 @@ extern BoundMgr* g_pBoundMgr;
 struct Obj {
     char pad_0[0x24];
     void* m_pBound;
-    void Refresh();
+    void Refresh_009c0060();
     int SetBoundAndRefresh(void* pBound);
 };
 
@@ -28,7 +28,7 @@ int Obj::SetBoundAndRefresh(void* pBound) {
                 m_pBound = 0;
             }
         }
-        Refresh();
+        Refresh_009c0060();
     }
     return res;
 }

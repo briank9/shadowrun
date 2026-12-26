@@ -11,14 +11,14 @@ struct Vec3 {
         return *this;
     }
 };
-struct Color {
+struct Color4e8df0 {
     unsigned value;
-    Color(unsigned alpha);
+    Color4e8df0(unsigned alpha);
 };
 struct Obj {
     int id;
     Vec3 position;
-    Color color;
+    Color4e8df0 color;
     int field_14;
     float scale;
 

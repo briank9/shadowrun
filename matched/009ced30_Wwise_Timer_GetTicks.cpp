@@ -1,6 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall QueryPerformanceCounter(void* lpCriticalSection);
 
 struct TimerItem {
     char pad[0x10];
@@ -47,6 +47,6 @@ extern AkMap g_map;
 void __cdecl Timer_GetTicks(int key) {
     TimerItem* p = g_map.Set(key);
     if (p) {
-        EnterCriticalSection(p->cs);
+        QueryPerformanceCounter(p->cs);
     }
 }

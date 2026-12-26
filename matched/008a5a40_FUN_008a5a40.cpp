@@ -1,7 +1,7 @@
 // FUNCTION: 008a5a40
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-void* __cdecl Mem_AllocBytes_79d3e0(unsigned n, const void* hint);
-__declspec(noreturn) void __cdecl Std_LengthError_79d2e0();
+void* __cdecl Mem_AllocBytes_8a4380(unsigned n, const void* hint);
+__declspec(noreturn) void __cdecl Std_LengthError_8a3530();
 struct Vector20 {
   int pad_0; char* begin; char* end; char* cap;
   bool Reserve(unsigned n);
@@ -9,8 +9,8 @@ struct Vector20 {
 bool Vector20::Reserve(unsigned n) {
   begin = 0; end = 0; cap = 0;
   if (n == 0) return false;
-  if (n > 0xccccccc) Std_LengthError_79d2e0();
-  char* p = (char*)Mem_AllocBytes_79d3e0(n, 0);
+  if (n > 0xccccccc) Std_LengthError_8a3530();
+  char* p = (char*)Mem_AllocBytes_8a4380(n, 0);
   begin = p; end = p; cap = p + n * 0x14;
   return true;
 }

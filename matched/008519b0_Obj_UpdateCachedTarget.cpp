@@ -22,7 +22,7 @@ struct Actor {
     virtual int GetLevel();                                // 0x154
     V16(j) V4(k) V4(l) V1(o0) V1(o1) V1(o2) V1(o3) V1(o4)    // 86..114
     virtual Info* GetInfo();                               // 0x1cc
-    void Refresh();
+    void Refresh_00770cf0();
     void Clear(int);
     void Set(int);
 };
@@ -62,7 +62,7 @@ void Obj::UpdateCachedTarget()
             }
             if (t->Check(3, a->GetLevel())) {
                 if (flag) {
-                    a->Refresh();
+                    a->Refresh_00770cf0();
                     return;
                 }
                 Finder* f = m->GetFinder();

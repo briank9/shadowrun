@@ -4,7 +4,7 @@
 // DOES: [HUD] Draws the hit overlay and fading direction markers around the screen centre for the last four hits.
 #include <math.h>
 extern const float g_zero, g_epsilon;
-float RandomRange(float, float);                         // 0x4b2450
+float RandomRange_004b2450(float, float);                         // 0x4b2450
 
 struct Vec2 {
     float x, y;
@@ -130,9 +130,9 @@ void HUDHit::vf0F() {
             !(double(now) - hit->start >= hit->duration)) {
             if (hit->offset < -99.0f) {
                 if (hit->alternate)
-                    hit->offset = RandomRange(-altSpread, altSpread);
+                    hit->offset = RandomRange_004b2450(-altSpread, altSpread);
                 else
-                    hit->offset = RandomRange(-spread, spread);
+                    hit->offset = RandomRange_004b2450(-spread, spread);
             }
 
             Vec3 normal = hit->direction;

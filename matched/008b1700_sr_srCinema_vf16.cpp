@@ -3,7 +3,7 @@
 // NAME: sr::srCinema::End
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
-struct Timer { void Stop(); void Reset(); };     // 0x9787a0, 0x978780
+struct Timer { void Stop_009787a0(); void Reset(); };     // 0x9787a0, 0x978780
 struct Node { Node* left; Node* parent; Node* right; int key; Timer* val; char color; char isnil; };
 struct Tree;
 struct Range { Tree* owner; Node* cur; Node* end; };
@@ -103,7 +103,7 @@ __forceinline void Tree::StopAll() {
         it.end = e;
         while (p != e) {
             if (p->val) {
-                p->val->Stop();
+                p->val->Stop_009787a0();
                 p->val->Reset();
             }
             if (!p->isnil) {
