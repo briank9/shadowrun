@@ -5333,3 +5333,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
 - Afternoon of Dec 26: 008d1820 137 rows (2 real, the rest stack offsets); 004fb030 unchanged at 4 rows (exact targets in hard_fin97/notes.md):
   - `mulsd` with the component as destination instead of the factor in an inlined Normalize: the scale helper takes `const float&`, and the zero arm assigns the members one by one instead of `*this = Vec3(...)` (008d1820).
   - Equal-key stack slots in the wrong order while all visible counts agree: look for a spilled compiler temporary (int to double conversion, `?:`) whose use was folded away (008d1820).
+- 00bf5d30 94.6% (22 rows); 008f4c90 (12 rows) and 00a9e7f0 (30 rows; a 23-row study version y23.cpp is in hard_fin101) unchanged:
+  - x87 operand pairs off while the zeroing code is identical: try `setZero4` as a chain through `operator()` instead of `x = y = z = w` (00bf5d30).
+  - A push hoisted above a `je` into two calls of the same function: the first arm uses two more scratch registers than the visible code shows (008f4c90, not solved; 0x4433a2 is the only other place with this shape).
+  - Unused inline member functions of a class also shift cl's numbers: declare a helper only in the variants that use it, or scores cannot be compared (00a9e7f0).

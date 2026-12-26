@@ -1,4 +1,4 @@
-// STATUS: 94.5% exact length and frame, no filler; 24 of about 1100 instruction rows differ. Left: 12 x87 operand orders and one swapped base/index pair (cl temp numbers), and one lea in the j = 1 linear row that belongs 28 rows later
+// STATUS: 94.6% exact length and frame, no filler; 22 of about 1100 instruction rows differ. Left: 11 x87 operand orders and one swapped base/index pair (cl temp numbers), and one lea in the j = 1 linear row that belongs 28 rows later
 // NAME: hkPoweredChain_solve
 // DOES: [Physics] One solver step for a chain of joints with motors (powered chain): solves forward, limits the motors and applies the impulses.
 // COMPILER: RTM
@@ -13,7 +13,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline const hkReal& getAt(int i) const { return (&x)[i]; }
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { const hkReal* p = &x; return p[i]; }
-    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline void setZero4() { (*this)(0) = (*this)(1) = (*this)(2) = (*this)(3) = 0.0f; }
     __forceinline void setRotatedDir(const hkMatrix3& m, const hkVector4& a);
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setMul4(const hkSimdReal& rs, const hkVector4& a) { hkReal s = hkReal(rs); for (int k = 0; k < 4; k++) (*this)(k) = a(k) * s; }
