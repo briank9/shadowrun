@@ -1,4 +1,4 @@
-// STATUS: 99.8% same size; left: one pair of conversions in swapped registers in matrix row 0 and the place of one load of the fourth point. No filler.
+// STATUS: MATCH (byte-exact, 8660 bytes). No filler.
 // DOES: [Particles] Writes one ring of a 6-sided tube trail (36 vertices): transforms the six corner points by the scaled particle matrix, fills color and UV, and joins the ring to the previous one.
 // NAME: HexTubeRenderer::WriteRing
 struct Vec3 {
@@ -64,16 +64,18 @@ struct __declspec(align(16)) Mat44 {
     __forceinline float& at(int i, int j) { return m[i][j]; }
     __forceinline const float& at(int i, int j) const { return m[i][j]; }
 
-    __forceinline void Build(const float& scale, const Mat43& r) {
-        float zero = g_zero; float one = g_one; const float& r32 = r(3, 2);
+    __forceinline void Build(const float& scale, const Mat43& r, const float& one) {
+        const float& r31 = r(3, 1);
+        float zero = g_zero;
+        const float& r32 = r(3, 2);
         m[0][0] = r(0, 0) * scale + r(1, 0) * zero + r(2, 0) * zero + r(3, 0) * zero;
         at(1, 0) = r(0, 0) * zero + r(1, 0) * scale + r(2, 0) * zero + r(3, 0) * zero;
         at(2, 0) = r(0, 0) * zero + r(1, 0) * zero + r(2, 0) * scale + r(3, 0) * zero;
-        m[3][0] = r(0, 0) * zero + r(1, 0) * zero + r(2, 0) * zero + r.m[3][0] * one;
-        m[0][1] = r(0, 1) * scale + r(1, 1) * zero + r(2, 1) * zero + r(3, 1) * zero;
-        at(1, 1) = r(0, 1) * zero + r(1, 1) * scale + r(2, 1) * zero + r(3, 1) * zero;
-        at(2, 1) = r(0, 1) * zero + r(1, 1) * zero + r(2, 1) * scale + r(3, 1) * zero;
-        m[3][1] = r(0, 1) * zero + r(1, 1) * zero + r(2, 1) * zero + r.At(3, 1) * one;
+        m[3][0] = r(0, 0) * zero + r(1, 0) * zero + r(2, 0) * zero + r(3, 0) * one;
+        m[0][1] = r(0, 1) * scale + r(1, 1) * zero + r(2, 1) * zero + r31 * zero;
+        at(1, 1) = r(0, 1) * zero + r(1, 1) * scale + r(2, 1) * zero + r31 * zero;
+        at(2, 1) = r(0, 1) * zero + r(1, 1) * zero + r(2, 1) * scale + r31 * zero;
+        m[3][1] = r(0, 1) * zero + r(1, 1) * zero + r(2, 1) * zero + r31 * one;
         m[0][2] = r(0, 2) * scale + r(1, 2) * zero + r(2, 2) * zero + r32 * zero;
         at(1, 2) = r(0, 2) * zero + r(1, 2) * scale + r(2, 2) * zero + r32 * zero;
         at(2, 2) = r(0, 2) * zero + r(1, 2) * zero + r(2, 2) * scale + r32 * zero;
@@ -86,7 +88,7 @@ struct __declspec(align(16)) Mat44 {
 
     __forceinline const float* operator[](int i) const { return m[i]; }
     __forceinline void MulTo(Vec4& q, const Vec4& p) const {
-        const float& m00 = (*this)[0][0]; const float& m20 = (*this)[2][0]; const float& m33 = (*this)[3][3]; 
+        const float& m00 = (*this)[0][0]; const float& m20 = (*this)[2][0]; const float& m33 = (*this)[3][3];
         q.x = m00 * p[0] + (*this)[1][0] * p[1] + m20 * p[2] + (*this)[3][0] * p[3];
         q.y = (*this)[0][1] * p[0] + (*this)[1][1] * p[1] + (*this)[2][1] * p[2] + (*this)[3][1] * p[3];
         q.z = (*this)[0][2] * p[0] + (*this)[1][2] * p[1] + (*this)[2][2] * p[2] + (*this)[3][2] * p[3];
@@ -115,7 +117,8 @@ void HexTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
     Vertex* q = p - 36;
     Vec4 c[6];
     Mat44 t;
-    t.Build(radius, mat);
+    const float one = g_one;
+    t.Build(radius, mat, one);
     ColorSource* colors = source;
     const Vec3* points = *g_tubePoints;
     c[0] = points[0];

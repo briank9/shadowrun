@@ -1,4 +1,4 @@
-// STATUS: 99.6% same size; left: one store order in matrix row 3 and one operand order in the first point. No filler.
+// STATUS: MATCH (byte-exact, 7311 bytes). No filler.
 // DOES: [Particles] Writes one ring of a 5-sided tube trail (30 vertices): transforms the five corner points by the scaled particle matrix, fills color and UV, and joins the ring to the previous one.
 // NAME: PentaTubeRenderer::WriteRing
 extern const float g_zero, g_one; // 00f1b18c, 00f1b190
@@ -43,7 +43,7 @@ extern const Vec3** g_tubePoints;             // 0x1942148
 struct __declspec(align(16)) Vec4 : Vec3 {
     float w;
     Vec4() {}
-    Vec4(const Vec3& p) { x = p.x; y = p.y; z = p.z; w = 1.0f; }
+    Vec4(const Vec3& p) { const float one = 1.0f; x = p.x; y = p.y; z = p.z; w = one; }
     const float& operator[](int i) const { return (&x)[i]; }
     float W() const { return w; }
     __forceinline Vec3 To3() const { return *this * (g_one / w); }
@@ -82,7 +82,11 @@ struct __declspec(align(16)) Mat44 {
 };
 // Same product as the out-of-line 006cb0d0.
 __forceinline void Multiply(Mat44& o, const Mat44& s, const Mat43& r) {
-    const float& r02 = r(0, 2); const float& r10 = r(1, 0); const float& r22 = r(2, 2); const float& s13 = s(1, 3); 
+    const float& r02 = r(0, 2);
+    const float& r10 = r(1, 0);
+    const float& r22 = r(2, 2);
+    const float& s13 = s(1, 3);
+    const float r32 = r(3, 2);
     o[0][0] = s(0, 0) * r(0, 0) + s(0, 1) * r10 + s(0, 2) * r(2, 0) + s(0, 3) * r(3, 0);
     o[1][0] = s(1, 0) * r(0, 0) + s(1, 1) * r10 + s(1, 2) * r(2, 0) + s13 * r(3, 0);
     o[2][0] = s(2, 0) * r(0, 0) + s(2, 1) * r10 + s(2, 2) * r(2, 0) + s(2, 3) * r(3, 0);
@@ -91,20 +95,19 @@ __forceinline void Multiply(Mat44& o, const Mat44& s, const Mat43& r) {
     o[1][1] = s(1, 0) * r(0, 1) + s(1, 1) * r(1, 1) + s(1, 2) * r(2, 1) + s13 * r(3, 1);
     o[2][1] = s(2, 0) * r(0, 1) + s(2, 1) * r(1, 1) + s(2, 2) * r(2, 1) + s(2, 3) * r(3, 1);
     o[3][1] = s(3, 0) * r(0, 1) + s(3, 1) * r(1, 1) + s(3, 2) * r(2, 1) + s(3, 3) * r(3, 1);
-    o[0][2] = s(0, 0) * r02 + s(0, 1) * r(1, 2) + s(0, 2) * r22 + s(0, 3) * r(3, 2);
-    o[1][2] = s(1, 0) * r02 + s(1, 1) * r(1, 2) + s(1, 2) * r22 + s13 * r(3, 2);
-    o[2][2] = s(2, 0) * r02 + s(2, 1) * r(1, 2) + s(2, 2) * r22 + s(2, 3) * r(3, 2);
-    o[3][2] = s(3, 0) * r02 + s(3, 1) * r(1, 2) + s(3, 2) * r22 + s(3, 3) * r(3, 2);
+    o[0][2] = s(0, 0) * r02 + s(0, 1) * r(1, 2) + s(0, 2) * r22 + s(0, 3) * r32;
+    o[1][2] = s(1, 0) * r02 + s(1, 1) * r(1, 2) + s(1, 2) * r22 + s13 * r32;
+    o[2][2] = s(2, 0) * r02 + s(2, 1) * r(1, 2) + s(2, 2) * r22 + s(2, 3) * r32;
+    o[3][2] = s(3, 0) * r02 + s(3, 1) * r(1, 2) + s(3, 2) * r22 + s(3, 3) * r32;
     o[0][3] = s(0, 3);
-    o[1][3] = s(1, 3);
+    o[1][3] = s13;
     o[2][3] = s(2, 3);
     o[3][3] = s(3, 3);
 }
 __forceinline void Transform(Vec4& q, const Vec4& p, const Mat44& m) {
-    const float y = p[1]; 
-    const float& m01 = m[0][1]; 
+    const float y = p[1];
     q.x = m[0][0] * p[0] + m[1][0] * y + m[2][0] * p[2] + m[3][0] * p[3];
-    q.y = m01 * p[0] + m[1][1] * y + m[2][1] * p[2] + m[3][1] * p[3];
+    q.y = m[0][1] * p[0] + m[1][1] * y + m[2][1] * p[2] + m[3][1] * p[3];
     q.z = m[0][2] * p[0] + m[1][2] * y + m[2][2] * p[2] + m[3][2] * p[3];
     q.w = m[0][3] * p[0] + m[1][3] * y + m[2][3] * p[2] + m[3][3] * p[3];
 }
@@ -144,7 +147,8 @@ void PentaTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
         { Vec4 h; Transform(h, c2, t); p[10].position = h.To3(); }
         { Vec4 h; Transform(h, c3, t); p[16].position = h.To3(); }
         { Vec4 h; Transform(h, c4, t); p[22].position = h.To3(); }
-        p[0].color = colors->Sample(uv);
+        const unsigned color = colors->Sample(uv);
+        p[0].color = color;
         p[4].color = p[0].color;
         p[10].color = p[0].color;
         p[16].color = p[0].color;
@@ -182,7 +186,8 @@ void PentaTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
         { Vec4 h; Transform(h, c2, t); q[8].position = h.To3(); }
         { Vec4 h; Transform(h, c3, t); q[14].position = h.To3(); }
         { Vec4 h; Transform(h, c4, t); q[20].position = h.To3(); }
-        q[1].color = colors->Sample(uv);
+        const unsigned color = colors->Sample(uv);
+        q[1].color = color;
         if (clearAlpha) q[1].alpha = 0;
         else if (clearRGB) q[1].color &= 0xff000000;
         q[2].color = q[1].color;

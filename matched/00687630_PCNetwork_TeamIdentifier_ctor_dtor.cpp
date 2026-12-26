@@ -1,4 +1,4 @@
-// STATUS: 99.8% exact size, every instruction right; left: the two zero stores of sA and sB before CollectUserStats are in swapped order
+// STATUS: MATCH (100%, 1,232 bytes), no filler
 // DOES: [Network] Team balance: while the teams differ by more than one player, moves the best-fitting player (by skill, keeping parties together) from the bigger team to the smaller one and logs each move.
 #include <math.h>
 #include <cmath>
@@ -9,14 +9,14 @@ extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
 
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
-struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
+struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; bool Any() const { return a || b || c; } };
 struct LogChannel {
     LogCfg* cfg;
     int level;
     int f8;
     LogChannel(int on, const char* name);   // 0x473140
     bool Enabled();                          // 0x43e760
-    bool IsOn() { return (cfg->a || cfg->b || cfg->c) && level >= cfg->level; }
+    bool IsOn() { return cfg->Any() && level >= cfg->level; }
 };
 void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
 extern LogChannel* volatile g_tbMove;      // 0x193e448
@@ -173,7 +173,7 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
     if (state == 7 && o != 0 && busy == 0) {
         unsigned nA = 0;
         unsigned nB = 0;
-        float sA, sB; sA = sB = 0.0f;
+        float sA = 0.0f, sB = 0.0f;
         CollectUserStats(&nA, &nB, &sA, &sB);
         unsigned diff;
         bool flagA;
