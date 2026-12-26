@@ -1,4 +1,5 @@
-// STATUS: 49.3% Immediate trunk 4 instead of lea and register store shifts the rest by one byte, flag stores reordered.
+// STATUS: MATCH
+// NOTE: the port constructor sets its members once and then again in Clear(): the constant 4 is then used twice and sits in a register. The port number is written through a reference, so its store waits for the one before.
 // DOES: [Network] Constructor of a found game session: stores the host address with the default port, the session id and key, and clears the name and flags.
 // NAME: LiveAdvertisedGame::LiveAdvertisedGame
 struct XNADDR {
@@ -35,7 +36,17 @@ struct NetworkTrunkPortAddress : AddressBase {
     NetworkAddress addr;    // +0x44
     struct Trunk { unsigned value; Trunk() : value(4) {} } trunk;         // +0xb0
     int port;               // +0xb4
-    NetworkTrunkPortAddress() : AddressBase(&NetworkTrunkPortAddress_vftable) { port = (int)0x80000000; }
+    NetworkTrunkPortAddress() : AddressBase(&NetworkTrunkPortAddress_vftable) { Clear(); }
+    void Clear() {
+        addr.isNull = true;
+        name[0] = 0;
+        vptr = &NetworkTrunkPortAddress_vftable;   // FILLER: repeats the constructor's store, emits no code
+        addr.name[0] = 0;
+        addr.vptr = &NetworkAddress_vftable;   // FILLER: repeats the constructor's store, emits no code
+        trunk.value = 4;
+        int& number = port;
+        number = (int)0x80000000;
+    }
     void Set(const NetworkAddress& a, const unsigned& t, const int& p);   // 0x42ed30
 };
 
@@ -60,8 +71,7 @@ struct Key { char bytes[18]; Key() { bytes[0] = 1; } };
 struct KeyPair : AddressBase {
     KeyId id;
     Key key;
-    KeyPair() : AddressBase(&KeyPair_vftable) {
-    }
+    KeyPair() : AddressBase(&KeyPair_vftable) {}
 };
 struct SearchResult { char sessionId[8]; XNADDR host; };
 struct Name { char text[0x40]; Name() { memset(text, 0, sizeof(text)); } };

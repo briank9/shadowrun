@@ -5163,3 +5163,10 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - To test whether a missing or extra block is the cause, temporarily add a null check or use `(a < b || a > b)` for `a != b`. If the registers snap into place, look for a change of the block structure.
   - Two callee-saved registers swapped by 1 to 3 points, one alive across blocks that use a parameter: read that parameter through `const T& x = param;`. xmm numbers shifted after adding a named reference: remove another one (006c38b0).
   - One zero high half shared by two handle lookups, or an import load hoisted above a branch: use the 64-bit view `>> 32 == h` with volatile stores in ONE lookup only (006c1570).
+- 00a67d20 (27.4%), 004dd040 (34.9%), 00b3f340 (43.4%): all MATCH without filler; 00656750 (49.3%) MATCH with two labelled filler stores:
+  - Look for matched twins next to the address first: 00b3f260 gave most of 00b3f340.
+  - An unrolled loop is not aligned in the original but its short tail loop is: name the index parts inside the loop (`int block = i / 4; int slot = i % 4;`) (00a67d20).
+  - The same small return block appears twice and the copy reads a stack value again: one shared return after an if/else; it also changes the priorities and lets a callee be inlined. Loop pointer loaded only after the loop guard: `(char*)buf + i * SIZE` instead of a separate pointer. Scratch registers one step off: use the member directly instead of a getter (004dd040).
+  - Stores into an OVERLAPPED come before a later member load, the original has them after: declare the struct inside the else block (004dd040).
+  - A mask expression slides behind the sign computation: reuse the variable the mask is built from for the sign. Two registers swapped around a mask and its complement: write `~m1` at each use (00b3f340).
+  - A constant kept in a register for a single store: the source stores it twice and the first store is removed late. An immediate store jumps ahead of one that waits for a register: write it through a named reference (00656750).

@@ -1,9 +1,9 @@
-// STATUS: 27.4% all instructions right; left the alignment padding of three loops (11 bytes, shifts the rest) and one reload order
+// STATUS: MATCH
 // DOES: [Havok] Packs the vertices of a convex shape in groups of four and works out the center and half size of the box around them.
 // COMPILER: RTM
 // FUNCTION: 00a67d20
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NOTE: hkConvexVerticesShape::copyVertexData. With RTM every instruction is equal except the loop alignment: the original pads only the second loop.
+// NOTE: hkConvexVerticesShape::copyVertexData. Block and slot as named values: with them the compiler leaves the two unrolled loops unaligned, as in the original.
 typedef float hkReal;
 typedef double hkSimdReal;
 
@@ -64,16 +64,20 @@ void hkConvexVerticesShape::copyVertexData(const hkReal* vertexIn, int byteStrid
     const hkReal* v = vertexIn;
     int i = 0;
     for (; i < numVertices; i++) {
-        m_rotatedVertices[i / 4].m_x(i % 4) = v[0];
-        m_rotatedVertices[i / 4].m_y(i % 4) = v[1];
-        m_rotatedVertices[i / 4].m_z(i % 4) = v[2];
+        int block = i / 4;
+        int slot = i % 4;
+        m_rotatedVertices[block].m_x(slot) = v[0];
+        m_rotatedVertices[block].m_y(slot) = v[1];
+        m_rotatedVertices[block].m_z(slot) = v[2];
         v = hkAddByteOffsetConst(v, byteStriding);
     }
     v = hkAddByteOffsetConst(v, -byteStriding);
     for (; i < paddedSize; i++) {
-        m_rotatedVertices[i >> 2].m_x(i & 3) = v[0];
-        m_rotatedVertices[i >> 2].m_y(i & 3) = v[1];
-        m_rotatedVertices[i >> 2].m_z(i & 3) = v[2];
+        int block = i >> 2;
+        int slot = i & 3;
+        m_rotatedVertices[block].m_x(slot) = v[0];
+        m_rotatedVertices[block].m_y(slot) = v[1];
+        m_rotatedVertices[block].m_z(slot) = v[2];
     }
     hkAabb aabb;
     hkAabbUtil::calcAabb(vertexIn, numVertices, byteStriding, aabb);
