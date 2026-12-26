@@ -1,4 +1,4 @@
-// STATUS: 67.4% same frame, stack places right, 8 bytes short: the cross product reloads the normalized b.y and b.z from memory, ours reuses the registers; left: 132 rows, operand and load order in the relative and frame products, the two rotations and the cross product
+// STATUS: 97.7% same length and frame, 47 rows; left: load order of three sums that use the particle position after the simulation step, operand order in one normalize and one cross term
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Per-frame update of a PixelStorm particle component: moves and ages live particles, grows the bounds, updates child components, ages the effect.
 #include <math.h>
@@ -89,8 +89,6 @@ struct HandleList {
 extern HandleList* g_releaseList;                // 0x1941a34
 
 extern const float g_zero, g_one;
-__forceinline float Mul_(float a,float b){ return a*b; }
-__forceinline float Add_(float a,float b){ return a+b; }
 struct Vec {
     float x,y,z;
     __forceinline Vec() {}
@@ -102,7 +100,7 @@ struct Vec {
     }
     __forceinline Vec(float a,float b,float c) : x(a),y(b),z(c) {}
     __forceinline Vec(const Vec& v) : x(v.x),y(v.y),z(v.z) {}
-    __forceinline Vec& operator=(const Vec& v) { x=v.x; y=v.y; z=v.z; return *this; }
+    __forceinline Vec& operator=(const Vec& v) { (*this)[0] = v[0]; y = v.y; z = v.z; return *this; }
     __forceinline static const Vec& Zero() { static Vec v(g_zero,g_zero,g_zero); return v; }
 };
 struct Mat {
@@ -111,10 +109,8 @@ struct Mat {
     void Store(const Mat&);                    // 0x514b80
     void MakeBasis(const Vec&,int,int,int);    // 0x5294e0
     const float& operator()(int i,int j) const { return ((const float(*)[3])this)[i][j]; }
-    float at(int i,int j) const { return ((const float(*)[3])this)[i][j]; }
     float* operator[](int i) { return (float*)this + i*3; }
     const Vec& operator[](int i) const { return (&a)[i]; }
-    Vec& row(int i) { return (&a)[i]; }
     __forceinline Mat() {}
     __forceinline Mat(const Mat& v) : a(v.a),b(v.b),c(v.c),t(v.t) {}
     __forceinline Mat& operator=(const Mat& m) { a=m.a; b=m.b; c=m.c; t=m.t; return *this; }
@@ -211,51 +207,6 @@ struct Definition {
 };
 struct DefinitionRef { unsigned h; Definition* Get(); };  // 0x6acb40
 
-__forceinline void MulW(Mat& o, const Mat& a, const Mat& b) {
-  o.a.x = b[0][0] * a.a.x + b[1][0] * a.a.y + b[2][0] * a.a.z;
-  o.b.x = b[0][0] * a.b.x + b[1][0] * a.b.y + b[2][0] * a.b.z;
-  o.c.x = b[0][0] * a.c.x + b[1][0] * a.c.y + b[2][0] * a.c.z;
-  o.t.x = b(0,0) * a.t[0] + b(1,0) * a.t[1] + b(2,0) * a.t[2] + b[3][0];
-  o.a.y = b[0][1] * a.a.x + b[1][1] * a.a.y + b[2][1] * a.a.z;
-  o.b.y = b[0][1] * a.b.x + b[1][1] * a.b.y + b[2][1] * a.b.z;
-  o.c.y = b[0][1] * a.c.x + b[1][1] * a.c.y + b[2][1] * a.c.z;
-  o.t.y = b(0,1) * a.t[0] + b(1,1) * a.t[1] + b(2,1) * a.t[2] + b[3][1];
-  o.a.z = b[0][2] * a.a.x + b[1][2] * a.a.y + b[2][2] * a.a.z;
-  o.b.z = b[0][2] * a.b.x + b[1][2] * a.b.y + b[2][2] * a.b.z;
-  o.c.z = b[0][2] * a.c.x + b[1][2] * a.c.y + b[2][2] * a.c.z;
-  o.t.z = b(0,2) * a.t[0] + b(1,2) * a.t[1] + b(2,2) * a.t[2] + b[3][2];
-}
-__forceinline void MulR(const Mat& a, const Mat& b, Mat& o) {
-  const float& a32 = a.t.z;
-  o.a[0] = a[0].x * b[0][0] + a[0].y * b[1][0] + a[0].z * b[2][0];
-  o.b[0] = a[1].x * b[0][0] + a[1].y * b[1][0] + a[1].z * b[2][0];
-  o.c[0] = a[2].x * b[0][0] + a[2].y * b[1][0] + a[2].z * b[2][0];
-  o.t[0] = a.t[0] * b(0,0) + a.t[1] * b(1,0) + a32 * b(2,0) + b.t.x;
-  o.a[1] = a[0].x * b[0][1] + a[0].y * b[1][1] + a[0].z * b[2][1];
-  o.b[1] = a[1].x * b[0][1] + a[1].y * b[1][1] + a[1].z * b[2][1];
-  o.c[1] = a[2].x * b[0][1] + a[2].y * b[1][1] + a[2].z * b[2][1];
-  o.t[1] = a.t[0] * b(0,1) + a.t[1] * b(1,1) + a32 * b(2,1) + b.t.y;
-  o.a[2] = a[0].x * b[0][2] + a[0].y * b[1][2] + a[0].z * b[2][2];
-  o.b[2] = a[1].x * b[0][2] + a[1].y * b[1][2] + a[1].z * b[2][2];
-  o.c[2] = a[2].x * b[0][2] + a[2].y * b[1][2] + a[2].z * b[2][2];
-  o.t[2] = a.t[0] * b(0,2) + a.t[1] * b(1,2) + a32 * b(2,2) + b.t.z;
-}
-__forceinline void MulF(const Mat& b, Mat& o, const Mat& a) {
-  const float* Fb = (const float*)&b;
-  float* Fo = (float*)&o;
-  Fo[0] = b[0][0] * a[0][0] + b[1][0] * a[0][1] + b[2][0] * a[0][2];
-  Fo[3] = b[0][0] * a[1][0] + b[1][0] * a[1][1] + b[2][0] * a[1][2];
-  Fo[6] = b[0][0] * a[2][0] + b[1][0] * a[2][1] + b[2][0] * a[2][2];
-  Fo[9] = Fb[6] * a.t[2] + Fb[3] * a.t[1] + Fb[0] * a.t[0] + b[3].x;
-  Fo[1] = b[0][1] * a[0][0] + b[1][1] * a[0][1] + b[2][1] * a[0][2];
-  Fo[4] = b[0][1] * a[1][0] + b[1][1] * a[1][1] + b[2][1] * a[1][2];
-  Fo[7] = b[0][1] * a[2][0] + b[1][1] * a[2][1] + b[2][1] * a[2][2];
-  Fo[10] = Fb[7] * a.t[2] + Fb[4] * a.t[1] + Fb[1] * a.t[0] + b[3].y;
-  Fo[2] = b[0][2] * a[0][0] + b[1][2] * a[0][1] + b[2][2] * a[0][2];
-  Fo[5] = b[0][2] * a[1][0] + b[1][2] * a[1][1] + b[2][2] * a[1][2];
-  Fo[8] = b[0][2] * a[2][0] + b[1][2] * a[2][1] + b[2][2] * a[2][2];
-  Fo[11] = Fb[8] * a.t[2] + Fb[5] * a.t[1] + Fb[2] * a.t[0] + b[3].z;
-}
 __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.a.Set(m.a.x,m.b.x,m.c.x);
     inv.b.Set(m.a.y,m.b.y,m.c.y);
@@ -264,21 +215,57 @@ __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.t.y=-m.t.x*m.b.x - m.t.y*m.b.y - m.t.z*m.b.z;
     inv.t.z=-m.t.x*m.c.x - m.t.y*m.c.y - m.t.z*m.c.z;
 }
-__forceinline void RotateA(Vec& v, const Vec& p, const Mat& m) {
-    (&v.x)[0] = m[0][0]*p[0] + m[1][0]*p[1] + m[2][0]*p[2];
-    (&v.x)[1] = m[0][1]*p[0] + m[1][1]*p[1] + m[2][1]*p[2];
-    (&v.x)[2] = m[0][2]*p[0] + m[1][2]*p[1] + m[2][2]*p[2];
+__forceinline void Multiply(Mat& o, const Mat& b, const Mat& a) {
+    o.a.x = a[0].x*b.a[0] + a[0].y*b.b[0] + a[0].z*b.c[0];
+    o.b.x = a[1].x*b.a[0] + a[1].y*b.b[0] + a[1].z*b.c[0];
+    o.c.x = a[2].x*b.a[0] + a[2].y*b.b[0] + a[2].z*b.c[0];
+    o.t.x = b.b[0]*a.t[1] + b.a[0]*a.t[0] + b.c[0]*a.t[2] + b.t.x;
+    o.a.y = a[0].x*b.a[1] + a[0].y*b.b[1] + a[0].z*b.c[1];
+    o.b.y = a[1].x*b.a[1] + a[1].y*b.b[1] + a[1].z*b.c[1];
+    o.c.y = a[2].x*b.a[1] + a[2].y*b.b[1] + a[2].z*b.c[1];
+    o.t.y = b.b[1]*a.t[1] + b.a[1]*a.t[0] + b.c[1]*a.t[2] + b.t.y;
+    o.a.z = a[0].x*b.a[2] + a[0].y*b.b[2] + a[0].z*b.c[2];
+    o.b.z = a[1].x*b.a[2] + a[1].y*b.b[2] + a[1].z*b.c[2];
+    o.c.z = a[2].x*b.a[2] + a[2].y*b.b[2] + a[2].z*b.c[2];
+    o.t.z = b.b[2]*a.t[1] + b.a[2]*a.t[0] + b.c[2]*a.t[2] + b.t.z;
 }
-__forceinline void RotateB(Vec& v,const Mat& m,const Vec& p) {
-    v.x = p[0]*m(0,0) + p[1]*m(1,0) + p[2]*m(2,0);
-    v.y = p[0]*m(0,1) + p[1]*m(1,1) + p[2]*m(2,1);
-    v.z = p[0]*m(0,2) + p[1]*m(1,2) + p[2]*m(2,2);
+__forceinline void MultiplyIntoFrame(Mat& o, const Mat& b, const Mat& a) {
+    o.a[0] = a[0].x*b.a.x + a[0].y*b.b.x + a[0].z*b.c.x;
+    o.b[0] = a[1].x*b.a.x + a[1].y*b.b.x + a[1].z*b.c.x;
+    o.c[0] = a[2].x*b.a.x + a[2].y*b.b.x + a[2].z*b.c.x;
+    o.t[0] = b.b[0]*a[3][1] + b.a[0]*a[3][0] + b.c[0]*a[3][2] + b.t.x;
+    o.a[1] = a[0].x*b.a.y + a[0].y*b.b.y + a[0].z*b.c.y;
+    o.b[1] = a[1].x*b.a.y + a[1].y*b.b.y + a[1].z*b.c.y;
+    o.c[1] = a[2].x*b.a.y + a[2].y*b.b.y + a[2].z*b.c.y;
+    o.t[1] = b.b[1]*a[3][1] + b.a[1]*a[3][0] + b.c[1]*a[3][2] + b.t.y;
+    o.a[2] = a[0].x*b.a.z + a[0].y*b.b.z + a[0].z*b.c.z;
+    o.b[2] = a[1].x*b.a.z + a[1].y*b.b.z + a[1].z*b.c.z;
+    o.c[2] = a[2].x*b.a.z + a[2].y*b.b.z + a[2].z*b.c.z;
+    o.t[2] = b.b[2]*a[3][1] + b.a[2]*a[3][0] + b.c[2]*a[3][2] + b.t.z;
+}
+__forceinline void Rotate(Vec& v, const Mat& m, const Vec& q) {
+    Vec p;
+    p.y = q.y; p.x = q.x; p.z = q.z;
+    v[0] = p.x*m.a[0] + p.y*m.b[0] + p.z*m.c[0];
+    v[1] = p.x*m.a[1] + p.y*m.b[1] + p.z*m.c[1];
+    v[2] = p.x*m.a[2] + p.y*m.b[2] + p.z*m.c[2];
+}
+__forceinline void RotateToWorld(Vec& v, const Mat& m, const Vec& q) {
+    v[0] = m.a[0]*q[0] + m.b[0]*q[1] + m.c[0]*q[2];
+    v[1] = m.a[1]*q[0] + m.b[1]*q[1] + m.c[1]*q[2];
+    v[2] = m.a[2]*q[0] + m.b[2]*q[1] + m.c[2]*q[2];
 }
 __forceinline void Normalize(Vec& v) {
+    float inv = 1.0 / sqrtf(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
+    v[0] = inv*v[0];
+    v[1] = inv*v[1];
+    v[2] = inv*v[2];
+}
+__forceinline void NormalizeRow(Vec& v) {
     float inv = 1.0 / sqrtf(v.x*v.x + v.y*v.y + v.z*v.z);
-    v.x = inv*v.x;
-    v.y = inv*v.y;
-    v.z = inv*v.z;
+    v[0] = inv*v.x;
+    v[1] = inv*v.y;
+    v[2] = inv*v.z;
 }
 #pragma pack(push,4)
 namespace PixelStorm {
@@ -329,7 +316,7 @@ bool Component::vf1A(Params* params) {
     memcpy_s(channels,0x40,params->channels,0x40);
     __declspec(align(16)) Bounds initial;
     __declspec(align(16)) Mat world;
-    MulW(world,local,*params->matrix);
+    Multiply(world, *params->matrix, local);
     initial.pos = world.t;
     initial.rotation = Quat::Identity();
     initial.dimensions = Vec::Zero();
@@ -370,21 +357,24 @@ bool Component::vf1A(Params* params) {
                 if (Has(2)) {
                     __declspec(align(16)) Mat inverse, relative;
                     Inverse(inverse,*params->object);
-                    MulR(particle->frame, inverse, relative);
+                    Multiply(relative, inverse, particle->frame);
                     // Step receives its own position, separate from the relative transform.
-                    Vec pos(relative.t); Vec velocity; RotateA(velocity, speed, inverse);
+                    Vec pos;
+                    pos.x = relative.t.x; pos[1] = relative.t.y; pos.z = relative.t.z;
+                    Vec velocity;
+                    Rotate(velocity, inverse, speed);
                     sim->Step(values,this,particle,pos,velocity,0,params->dt,params->rest[0]);
-                    RotateB(speed,parent,velocity);
-                    relative.t.Set(pos);
-                    MulF(parent, particle->frame, relative);
+                    RotateToWorld(speed, parent, velocity);
+                    relative.t.x = pos[0]; relative.t.y = pos[1]; relative.t.z = pos[2];
+                    MultiplyIntoFrame(particle->frame, parent, relative);
                     Vec& a=particle->frame.a;
                     Vec& b=particle->frame.b;
                     Vec& c=particle->frame.c;
                     Normalize(a);
-                    Normalize(b);
-                    c.x=a.y*b.z - a.z*b.y;
-                    c.y=a.z*b.x - a.x*b.z;
-                    c.z=a.x*b.y - a.y*b.x;
+                    NormalizeRow(b);
+                    c.x=particle->frame.a.y*b.z - particle->frame.a.z*b.y;
+                    c.y=particle->frame.a.z*b.x - particle->frame.a.x*b.z;
+                    c.z=particle->frame.a.x*b.y - particle->frame.a.y*b.x;
                 } else {
                     Vec pos(particle->frame.t);
                     Vec velocity(speed);

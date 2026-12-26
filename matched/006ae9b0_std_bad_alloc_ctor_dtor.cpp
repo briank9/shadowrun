@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (42.9%) frame now 4 bytes right with the temp handle in one slot (`if (!n) h = 0; else {...}`); 2 bytes long: child in ebx not ebp (slot 0x14 vs 0x4c), visibility loop zero and views->positions reload, ErrorLog vptr store vs xor edi
+// STATUS: PARTIAL (43.9%) frame now 4 bytes right with the temp handle in one slot (`if (!n) h = 0; else {...}`); 2 bytes long: child in ebx not ebp (slot 0x14 vs 0x4c), visibility loop zero and views->positions reload, ErrorLog vptr store vs xor edi
 // DOES: [Effects] Starts the child effects whose time in the effect's event list has come, when a viewer is within the event's distance range; each child gets the event's transform and a random blend.
 // NAME: PixelStorm::Component::SpawnChildren
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -198,6 +198,7 @@ struct Event {
   Curve* gate;
 };
 struct EventNode { EventNode* next; EventNode* prev; Event* event; };
+inline EventNode* Next(EventNode* n) { return n->next; }
 struct Record {
   char pad[0x44];
   EventNode* end;
@@ -264,8 +265,9 @@ void Component::SpawnChildren(Context* ctx)
       if (Debug_Assert(L"failed load, check spew log")) __debugbreak();
     }
     children.Append(TempRef((TestNode*)child));
-    child->owner = owner;
-    current = current->next;
+    int newOwner = owner;
+    child->owner = newOwner;
+    current = Next(current);
     child->local.Copy(event->transform);
     float lo = rec->minBlend->Evaluate(&params);
     float range = rec->maxBlend->Evaluate(&params) - lo;

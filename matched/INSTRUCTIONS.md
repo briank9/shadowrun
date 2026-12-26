@@ -5217,3 +5217,9 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Early-exit branch inline with a merged tail: repeat the setup in the branch, do not `goto` a shared label (00ad43a0).
   - `mov edx,i; and 7; neg; shr 31; 1 - x`: `1 - int(((unsigned)-(i & 7)) >> 31)`, loop from `i = 1`. One register walking an array at a field offset: index `cps[i - 1]`, not a running `cp++` (00bf06c0).
   - `setne al; cmp al,bl` after a lookup: `bool found = !known.AtEnd();` (00bd7c50). An array value kept in memory instead of a register: read its neighbour through a reference (00afb2e0).
+- 00865100 (49.0% to MATCH, no filler), 006af7e0 67.4% to 97.7% (exact length, 47 rows left), 006ae9b0 43.9%:
+  - Vector members get their number at the first NAMED touch (`.x`); `v[i]` does not number them. To move a vector later in the order, access it with `[i]` until the other matrix has been named (006af7e0).
+  - Several hand-tuned matrix helpers in one file: try ONE shared helper first and search its accessors (006af7e0: four helpers to two, +30%). Row members reloaded after a normalize: store through `v[i] = inv*v.x` and read the other row by its full path.
+  - Vector copy constructor or `operator=` with an odd operand order after it: x written through `(*this)[0]`, y and z by name (00865100, 006af7e0).
+  - An object loses its register in a loop: `bool busy = x->GetState(); if (busy && ...)` raises the priority of x. `now` reloaded from the stack after a time check: use the 64-bit difference `now.v - start.v` (008935f0).
+  - Do not add an out-of-line helper call that the original does not have, not even to hold a stack slot: it is filler.
