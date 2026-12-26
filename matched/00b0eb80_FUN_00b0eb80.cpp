@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (71.7% of the bytes, 60 insndiff rows incl. the 19 jump-table/data rows, was 42.8% and 73), exact length (5854), no filler; normalize3 gets its scale from a by-value helper invLen() (fixes the x component of mul4 in cases 7 and 13); the accept tail reads `r.normal.dotT(r.diff)` (y and z products right); left: x component of that dot and of the case 13 n.dot3(diff), interpolate operand order in edge-edge, cross/dot operand roles in some cases, edge-edge mask register
+// STATUS: PARTIAL (99.2% of the bytes, 36 insndiff rows incl. the 19 jump-table/data rows, was 47), exact length (5854), no filler; tail dot reads x through r.diff and y,z through the named diff (dotM), edge-edge declares a, c, b, d and names dots.x before t, point-point names r2 = m_radiusSumSqrd; left: case 6 setCross second product order and interpolate x, case 10 one fmul [ecx+0xc] slot, case 13 n.dot3(diff) sum order, mov edx/ebx after the removePoint call. Any further used local (float or int, anywhere, even in the tail) breaks it
 // DOES: [Physics] Checks every stored contact point between two convex shapes against their current positions: writes out the points that still hold and removes the ones that do not.
 // hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
 // vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
@@ -23,6 +23,7 @@ struct __declspec(align(16)) hkVector4 {
     }
     __forceinline hkReal dot3(const hkVector4& o) const { return (x * o.x) + (y * o.y) + (z * o.z); }
     __forceinline hkReal dotT(const hkVector4& o) const { const hkReal r = x * o.x + y * o.y + z * o.z; return r; }
+    __forceinline hkReal dotM(const hkVector4& o1, const hkVector4& o2) const { const hkReal r = x * o1.x + y * o2.y + z * o2.z; return r; }
     __forceinline hkReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
@@ -105,7 +106,8 @@ static __forceinline hkResult hkGsk_pointPoint(const hkpGskManifoldWork& work, c
     const hkVector4& b = V(work, cp.m_vert[1]);
     hkVector4 d; d.setSub4(a, b);
     hkReal dist2 = d.lengthSquared3();
-    if (dist2 > work.m_radiusSumSqrd)
+    const hkReal r2 = work.m_radiusSumSqrd;
+    if (dist2 > r2)
         return hkRes(1);
     diff = d;
     normal = work.m_masterNormal;
@@ -187,8 +189,8 @@ static __forceinline hkResult hkGsk_edgeEdge(const hkpGskManifoldWork& work, con
     hkVector4& pointA, hkVector4& diff, hkVector4& normal)
 {
     const hkVector4& a = V(work, cp.m_vert[0]);
-    const hkVector4& b = V(work, cp.m_vert[1]);
     const hkVector4& c = V(work, cp.m_vert[2]);
+    const hkVector4& b = V(work, cp.m_vert[1]);
     const hkVector4& d = V(work, cp.m_vert[3]);
     hkVector4 eA; eA.setSub4(b, a);
     hkVector4 eB; eB.setSub4(d, c);
@@ -201,7 +203,8 @@ static __forceinline hkResult hkGsk_edgeEdge(const hkpGskManifoldWork& work, con
     hkVector4 dots; dots.set(ac.dot3(nB), ac.dot3(nA), bd.dot3(nB), bd.dot3(nA));
     int mask = dots.compareLessThanZero4();
     if (mask != 0xc && mask != 3) return hkRes(1);
-    hkReal t = dots.x / (dots.x - dots.z);
+    const hkReal dx = dots.x;
+    hkReal t = dx / (dx - dots.z);
     pointA.setInterpolate4(a, b, t);
     hkReal t2 = dots.y / (dots.y - dots.w);
     hkVector4 q; q.setInterpolate4(c, d, t2);
@@ -283,7 +286,7 @@ void hkGskManifold_verifyAndGetPoints(hkpGskManifold& manifold, const hkpGskMani
 
         if (fail.m_enum == 0)
         {
-            hkReal dist = r.normal.dotT(r.diff) - work.m_radiusB;
+            hkReal dist = r.normal.dotM(r.diff, diff) - work.m_radiusB;
             hkReal negDist = -dist;
             dist = dist - work.m_radiusA;
             if (dist < work.m_keepContact)
