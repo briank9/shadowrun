@@ -1,4 +1,4 @@
-// STATUS: 24.8% hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2). Block layout now = orig (17, 15, pair2, 20): case 15 ends `} while (t == 0xf); if (t != 0xf) break;}` before L_pair2 (an always-true test that gives L_pair2 a fall-through predecessor, so cl does not chain pair2 after pair1; also fixes the fstp st(0) tail merge). solvePair2 = per-copy clone for pair2 with a named `const Jac* j0 = &pc->j0`; applyImpulseQ/A/B = setMul3 forms per call; J_ (FILLER) knobs on horizontalAdd3 via getRelVelJ/getAngRelVelN per call. Left: x87 operand order in pair1 (fld [ebx] + fmulp/fxch vs fmul [ebx]), scalar zone 4 B low (tmp at esp+0x14, orig 0x18), case lengths 17 +24, 12 -8, 6 -10; 8 B long
+// STATUS: 25.2% hkSolveConstraints variant: body of sister 00c02460 without the init check; SolverTmp passed in (arg 2). Block layout now = orig (17, 15, pair2, 20): case 15 ends `} while (t == 0xf); if (t != 0xf) break;}` before L_pair2 (an always-true test that gives L_pair2 a fall-through predecessor, so cl does not chain pair2 after pair1; also fixes the fstp st(0) tail merge). solvePair2 = per-copy clone for pair2 with a named `const Jac* j0 = &pc->j0`; applyImpulseQ/A/B = setMul3 forms per call; J_ (FILLER) knobs on horizontalAdd3 via getRelVelJ/getAngRelVelN per call. Left: x87 operand order in pair1 (fld [ebx] + fmulp/fxch vs fmul [ebx]), scalar zone 4 B low (tmp at esp+0x14, orig 0x18), case lengths 17 +24 (= 6 sites of `fld [ebx]; fld s; fld st(0); fmulp; fxch` in pair1, set by symbol numbering, not by the setMul3 form), 12 -8 (orig has if/else there: then-path jumps to the loop end), 22 +4; case 6 -8 is only loop-top padding; case 21 now exact (reads through schemas, add moved up by cl); 8 B long
 // DOES: [Physics] Runs one solver pass over a constraint schema stream, applying impulses to the velocity accumulators.
 // NAME: hkSolveConstraints (variant with external SolverTmp)
 #include <math.h>
@@ -714,9 +714,9 @@ L_skip:
         case 21:
             {
                 const hkVector4* v = (const hkVector4*)schemas;
-                schemas += 0x20;
                 mA->m_invMasses.x = v[0].x; mA->m_invMasses.y = v[0].y; mA->m_invMasses.z = v[0].z; mA->m_invMasses.w = v[0].w;
                 mB->m_invMasses.x = v[1].x; mB->m_invMasses.y = v[1].y; mB->m_invMasses.z = v[1].z; mB->m_invMasses.w = v[1].w;
+                schemas += 0x20;
                 break;
             }
         case 22:
@@ -727,12 +727,12 @@ L_skip:
                 bodies[0] = mA;
                 bodies[1] = mB;
                 Acc* b = bodies[idx];
-                const hkVector4* v = (const hkVector4*)schemas;
-                schemas += 0x20;
-                hkVector4 t; t.setMul4(*v, f);
-                b->m_lin.add4(*v);
+                const hkVector4& v = *(const hkVector4*)schemas;
+                hkVector4 t; t.setMul4(v, f);
+                b->m_lin.add4(v);
                 b->m_lin.add4(t);
                 b->m_40.add4(t);
+                schemas += 0x20;
                 break;
             }
         case 2:
