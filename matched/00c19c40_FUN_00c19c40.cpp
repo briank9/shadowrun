@@ -1,4 +1,4 @@
-// STATUS: 98.9% schema walker, 7084 of 7084 bytes, all jump targets and stack slots equal; left: x87 operand orders of 17 pairs
+// STATUS: PARTIAL 99.0%, 7084 of 7084 bytes, all jump targets and stack slots equal; left: 28 rows, x87 operand order (before 98.9% and 30); notes in matched/scratch/hard_phys40/notes.md
 // DOES: [Physics] Walks the list of constraint records after a solver step and writes, for every constraint row, the impulse that was applied and the velocity error that is left for the next step.
 // FLAGS: /O2 /Gy
 
@@ -70,8 +70,9 @@ struct JacAng {
     hkVector4 m_angular1;
 
     __forceinline hkReal getVel(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
-        const hkVector4& rb2 = a.m_angularVel; hkVector4 ang0; ang0.setMul4(m_angular0, rb2);
-        const hkVector4& ra3 = b.m_angularVel; hkVector4 ang1; ang1.setMul4(ra3, m_angular1);
+        const hkVector4& wa = a.m_angularVel; const hkVector4& wb = b.m_angularVel; 
+        hkVector4 ang0; ang0.setMul4(m_angular0, wa);
+        hkVector4 ang1; ang1.setMul4(wb, m_angular1);
         ang0.add4(ang1);
         return ang0.horizontalAdd3();
     }
