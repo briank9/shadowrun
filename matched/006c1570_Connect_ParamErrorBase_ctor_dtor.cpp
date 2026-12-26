@@ -1,11 +1,8 @@
-// STATUS: 97.1% same length and frame; left: ebx (InterlockedDecrement pointer) loaded before instead of inside the found branch, ebp reload one row late
+// STATUS: MATCH, no filler
 // DOES: [Particles] Returns the description of an effect, from the cache when it is loaded already, otherwise from the game data.
 // NAME: PixelStorm::Specification::FindOrLoad
 // FLAGS: /O2 /Gy /EHsc
 // Lookup or create a PixelStorm specification and publish its handle before releasing the cache guard.
-extern "C" void _ReadWriteBarrier(); 
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -127,7 +124,14 @@ struct Node {
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve1(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag; unsigned hh = h; volatile HandleEntry e; e.obj = o; e.tag = t; unsigned __int64 a = e.tag; if (a == hh) return e.obj; return 0; }
+__forceinline Obj* Resolve1(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
+  *(Obj* volatile*)&e.obj = o; *(volatile unsigned*)&e.tag = t;
+  if ((*(unsigned __int64*)&e >> 32) == h) return e.obj;
+  return 0;
+}
 __forceinline Obj* Resolve2(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag; unsigned hh = h; volatile HandleEntry e; e.obj = o; e.tag = t; unsigned __int64 a = e.tag; if (a == hh) return e.obj; return 0; }
 struct Handle {
   unsigned h;

@@ -1,4 +1,4 @@
-// STATUS: 99.0%, 3 wrong rows, no filler; left: in the second handle lookup the tag is loaded after the handle instead of before the first store (with a named local for the tag, table takes ebx from initial)
+// STATUS: MATCH, no filler
 // DOES: [Particles] Draws the projection component of a PixelStorm effect: works out the eye position and up vector from the frame, then calls the component renderer for each particle; for its own particle buffer it skips those whose second value is not above zero.
 extern const float zdum;
 struct Vec3 {
@@ -57,7 +57,19 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-__forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) { volatile HandleEntry* q = p; void* o = q->obj; volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = q->tag; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return e.obj; return 0; }
+__forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
 namespace PixelStorm { struct ProjectionComponent; }
 struct Renderer {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -141,22 +153,22 @@ void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
 
     const Frame* frame = table->GetFrame(ctx);
     const Frame& f = *frame;
-    const Vec3& pos = f.pos;
-    float nx = -pos.x;
-    Vec3 eye(InverseTranslation(f.axes[0], nx, pos.y, pos.z),
-             InverseTranslation(f.axes[1], nx, pos.y, pos.z),
-             InverseTranslation(f.axes[2], nx, pos.y, pos.z));
+    float nx = -f.pos.x;
+    Vec3 eye(InverseTranslation(f.axes[0], nx, f.pos.y, f.pos.z),
+             InverseTranslation(f.axes[1], nx, f.pos.y, f.pos.z),
+             InverseTranslation(f.axes[2], nx, f.pos.y, f.pos.z));
     Frame copy(f);
     Vec3 up(copy.axes[0].y, copy.axes[1].y, copy.axes[2].y);
 
     unsigned* ph = &table->owner->material.id;
     Material* material = (Material*)Resolve(&g_HandleTable[*ph & 0xffff], *ph);
+    const unsigned& passIndex = pass; // read from the parameter slot, not kept in a register
     int flag;
-    unsigned id = Table_GetIdAndFlag(table, pass, &flag);
+    unsigned id = Table_GetIdAndFlag(table, passIndex, &flag);
     Resource* resource = (Resource*)ResolveMid(&g_HandleTable[material->resource.id & 0xffff], material->resource.id);
     g_device->Bind(resource->value);
     void* dst;
-    Draw_DispatchPass(ctx, flag, table, id, pass, drawMode, (unsigned short)(count * verticesPerSegment), &dst, flags);
+    Draw_DispatchPass(ctx, flag, table, id, passIndex, drawMode, (unsigned short)(count * verticesPerSegment), &dst, flags);
     if (!dst) return;
     void* cursor = dst;
     Renderer* r = renderer.Get();

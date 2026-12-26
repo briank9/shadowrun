@@ -5158,3 +5158,8 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - Two spilled loop values swapped, and `mov eax,edx; add eax,4` instead of `add edx,4`: loop body as an inline helper with all parameters by const reference. eax/ecx/edx rotated after a loop: put the FOLLOWING loop into an inline helper with a `const int&` parameter (00b21c40).
   - Local vector y/z members are numbered after the whole function, so extra symbols anywhere, even later in the source, can flip an early loop once the number passes 2048 (00b2eb10). Dump the sort keys, measure the number cost of each helper form, then calculate the combination.
   - Wait loops with `pgrep -f <script>` match each other and never end: wait on the pid.
+- 006c38b0, 006c1570, 00b2a620: all MATCH without filler:
+  - Parameters lose their callee-saved registers by 1 or 2 points, and an inline helper returns the same constant from two nesting levels: write the inner check out so there is ONE final `return 1`. Each duplicate block costs every value that crosses it 2 or more points and is invisible in the final code (00b2a620).
+  - To test whether a missing or extra block is the cause, temporarily add a null check or use `(a < b || a > b)` for `a != b`. If the registers snap into place, look for a change of the block structure.
+  - Two callee-saved registers swapped by 1 to 3 points, one alive across blocks that use a parameter: read that parameter through `const T& x = param;`. xmm numbers shifted after adding a named reference: remove another one (006c38b0).
+  - One zero high half shared by two handle lookups, or an import load hoisted above a branch: use the 64-bit view `>> 32 == h` with volatile stores in ONE lookup only (006c1570).
