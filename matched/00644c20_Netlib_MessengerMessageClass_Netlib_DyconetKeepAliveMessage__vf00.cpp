@@ -55,4 +55,4 @@ struct MessengerMessageClassDyconetKeepAliveMessage644ba0 : ConnBase {
 
 PCNetwork::MessengerMessageClassDyconetKeepAliveMessage644ba0::~MessengerMessageClassDyconetKeepAliveMessage644ba0() {
 }
-// FUNCTION: 00644c20 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00644c20 ??_GMessengerMessageClassDyconetKeepAliveMessage644ba0@PCNetwork@@UAEPAXI@Z

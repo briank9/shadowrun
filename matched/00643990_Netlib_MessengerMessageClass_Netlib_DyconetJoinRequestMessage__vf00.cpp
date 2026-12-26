@@ -55,4 +55,4 @@ struct MessengerMessageClassDyconetJoinRequestMessage643910 : ConnBase {
 
 PCNetwork::MessengerMessageClassDyconetJoinRequestMessage643910::~MessengerMessageClassDyconetJoinRequestMessage643910() {
 }
-// FUNCTION: 00643990 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00643990 ??_GMessengerMessageClassDyconetJoinRequestMessage643910@PCNetwork@@UAEPAXI@Z

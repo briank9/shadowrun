@@ -55,4 +55,4 @@ struct VoteResultMessage6839d0 : ConnBase {
 
 PCNetwork::VoteResultMessage6839d0::~VoteResultMessage6839d0() {
 }
-// FUNCTION: 00683ad0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00683ad0 ??_GVoteResultMessage6839d0@PCNetwork@@UAEPAXI@Z

@@ -55,4 +55,4 @@ struct DyconetHiveState65c5f0 : ConnBase {
 
 PCNetwork::DyconetHiveState65c5f0::~DyconetHiveState65c5f0() {
 }
-// FUNCTION: 0065c660 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0065c660 ??_GDyconetHiveState65c5f0@PCNetwork@@UAEPAXI@Z

@@ -55,4 +55,4 @@ struct PipeMessageClassDyconetHiveTransactionRequestMessage644e00 : ConnBase {
 
 PCNetwork::PipeMessageClassDyconetHiveTransactionRequestMessage644e00::~PipeMessageClassDyconetHiveTransactionRequestMessage644e00() {
 }
-// FUNCTION: 00644e80 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00644e80 ??_GPipeMessageClassDyconetHiveTransactionRequestMessage644e00@PCNetwork@@UAEPAXI@Z

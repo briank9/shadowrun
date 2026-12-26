@@ -55,4 +55,4 @@ struct AdvertisedGameMessage67c530 : ConnBase {
 
 PCNetwork::AdvertisedGameMessage67c530::~AdvertisedGameMessage67c530() {
 }
-// FUNCTION: 0067c5b0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0067c5b0 ??_GAdvertisedGameMessage67c530@PCNetwork@@UAEPAXI@Z

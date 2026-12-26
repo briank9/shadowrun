@@ -55,4 +55,4 @@ struct MessengerMessageClassDyconetJoinResponseMessage644410 : ConnBase {
 
 PCNetwork::MessengerMessageClassDyconetJoinResponseMessage644410::~MessengerMessageClassDyconetJoinResponseMessage644410() {
 }
-// FUNCTION: 00644490 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00644490 ??_GMessengerMessageClassDyconetJoinResponseMessage644410@PCNetwork@@UAEPAXI@Z

@@ -55,4 +55,4 @@ struct PartyConnection693650 : ConnBase {
 
 PCNetwork::PartyConnection693650::~PartyConnection693650() {
 }
-// FUNCTION: 00697ea0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00697ea0 ??_GPartyConnection693650@PCNetwork@@UAEPAXI@Z

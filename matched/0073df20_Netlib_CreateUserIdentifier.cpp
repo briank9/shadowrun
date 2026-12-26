@@ -11,5 +11,5 @@ struct GameUserTransaction67cb80 {
     GameUserTransaction67cb80();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x38)); } static void operator delete(void*, Tag);
 };
-// FUNCTION: 0073df20 ?Create@@YAPAUD@@PAUX@@PBH@Z
+// FUNCTION: 0073df20 ?Create@@YAPAUGameUserTransaction67cb80@@PAUX@@PBH@Z
 GameUserTransaction67cb80* Create(X* x, const int* p) { GameUserTransaction67cb80* d = new GameUserTransaction67cb80; d->type = 8; Id* ip = x; d->id = *ip; d->flag = false; d->v = *p; return d; }

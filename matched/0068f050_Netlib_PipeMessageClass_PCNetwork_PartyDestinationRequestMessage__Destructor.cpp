@@ -55,4 +55,4 @@ struct PartyDestinationRequestMessage68efd0 : ConnBase {
 
 PCNetwork::PartyDestinationRequestMessage68efd0::~PartyDestinationRequestMessage68efd0() {
 }
-// FUNCTION: 0068f050 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068f050 ??_GPartyDestinationRequestMessage68efd0@PCNetwork@@UAEPAXI@Z

@@ -55,4 +55,4 @@ struct PipeMessageClassStartReplicationResponseMessage642fa0 : ConnBase {
 
 PCNetwork::PipeMessageClassStartReplicationResponseMessage642fa0::~PipeMessageClassStartReplicationResponseMessage642fa0() {
 }
-// FUNCTION: 00643020 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00643020 ??_GPipeMessageClassStartReplicationResponseMessage642fa0@PCNetwork@@UAEPAXI@Z

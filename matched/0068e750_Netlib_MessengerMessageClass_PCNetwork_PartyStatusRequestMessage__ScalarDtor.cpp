@@ -55,4 +55,4 @@ struct PartyStatusRequestMessage68e6d0 : ConnBase {
 
 PCNetwork::PartyStatusRequestMessage68e6d0::~PartyStatusRequestMessage68e6d0() {
 }
-// FUNCTION: 0068e750 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068e750 ??_GPartyStatusRequestMessage68e6d0@PCNetwork@@UAEPAXI@Z

@@ -55,4 +55,4 @@ struct PartyMemberResponseMessage68f370 : ConnBase {
 
 PCNetwork::PartyMemberResponseMessage68f370::~PartyMemberResponseMessage68f370() {
 }
-// FUNCTION: 0068f3f0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068f3f0 ??_GPartyMemberResponseMessage68f370@PCNetwork@@UAEPAXI@Z

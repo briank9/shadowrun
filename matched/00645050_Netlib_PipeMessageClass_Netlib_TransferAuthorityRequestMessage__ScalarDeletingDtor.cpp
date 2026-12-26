@@ -55,4 +55,4 @@ struct PipeMessageClassTransferAuthorityRequestMessage644fd0 : ConnBase {
 
 PCNetwork::PipeMessageClassTransferAuthorityRequestMessage644fd0::~PipeMessageClassTransferAuthorityRequestMessage644fd0() {
 }
-// FUNCTION: 00645050 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00645050 ??_GPipeMessageClassTransferAuthorityRequestMessage644fd0@PCNetwork@@UAEPAXI@Z

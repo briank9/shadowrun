@@ -16,5 +16,5 @@ struct __declspec(align(16)) Big6fda10 {
   static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
   static void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
-// FUNCTION: 007008d0 ??_EBig@@QAEPAXI@Z
+// FUNCTION: 007008d0 ??_EBig6fda10@@QAEPAXI@Z
 void DeleteArray(Big6fda10* p) { delete[] p; }

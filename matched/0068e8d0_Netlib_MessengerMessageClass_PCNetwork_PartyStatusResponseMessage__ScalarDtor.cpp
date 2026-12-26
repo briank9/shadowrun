@@ -55,4 +55,4 @@ struct PartyStatusResponseMessage68e850 : ConnBase {
 
 PCNetwork::PartyStatusResponseMessage68e850::~PartyStatusResponseMessage68e850() {
 }
-// FUNCTION: 0068e8d0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068e8d0 ??_GPartyStatusResponseMessage68e850@PCNetwork@@UAEPAXI@Z

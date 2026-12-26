@@ -55,4 +55,4 @@ struct PipeMessageClassStopReplicationResponseMessage643460 : ConnBase {
 
 PCNetwork::PipeMessageClassStopReplicationResponseMessage643460::~PipeMessageClassStopReplicationResponseMessage643460() {
 }
-// FUNCTION: 006434e0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 006434e0 ??_GPipeMessageClassStopReplicationResponseMessage643460@PCNetwork@@UAEPAXI@Z

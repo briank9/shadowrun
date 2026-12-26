@@ -55,4 +55,4 @@ struct DyconetConnection63d080 : ConnBase {
 
 PCNetwork::DyconetConnection63d080::~DyconetConnection63d080() {
 }
-// FUNCTION: 00640c40 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00640c40 ??_GDyconetConnection63d080@PCNetwork@@UAEPAXI@Z

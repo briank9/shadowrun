@@ -55,4 +55,4 @@ struct GameStateTransaction6801a0 : ConnBase {
 
 PCNetwork::GameStateTransaction6801a0::~GameStateTransaction6801a0() {
 }
-// FUNCTION: 00680260 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00680260 ??_GGameStateTransaction6801a0@PCNetwork@@UAEPAXI@Z

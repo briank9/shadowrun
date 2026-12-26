@@ -52,5 +52,5 @@ typedef D::iterator (D::*PF4)(D::iterator); PF4 U8() { return &D::erase; }
 typedef D::iterator (D::*PF5)(D::iterator, D::iterator); PF5 U9() { return &D::erase; }
 typedef D::iterator (D::*PF6)(D::iterator, const E492d10&); PF6 U10() { return &D::insert; }
 
-// FUNCTION: 004930c0 ??$copy@V?$_Deque_iterator@UE@@V?$GameAlloc@UE@@@@$0A@@std@@V12@@std@@YA?AV?$_Deque_iterator@UE@@V?$GameAlloc@UE@@@@$0A@@0@V10@00@Z
+// FUNCTION: 004930c0 ??$copy@V?$_Deque_iterator@UE492d10@@V?$GameAlloc@UE492d10@@@@$0A@@std@@V12@@std@@YA?AV?$_Deque_iterator@UE492d10@@V?$GameAlloc@UE492d10@@@@$0A@@0@V10@00@Z
 void stl_anchor_00592220() {}

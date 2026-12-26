@@ -55,4 +55,4 @@ struct PipeMessageClassSetVoiceDestinationsMessage6457b0 : ConnBase {
 
 PCNetwork::PipeMessageClassSetVoiceDestinationsMessage6457b0::~PipeMessageClassSetVoiceDestinationsMessage6457b0() {
 }
-// FUNCTION: 00645830 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00645830 ??_GPipeMessageClassSetVoiceDestinationsMessage6457b0@PCNetwork@@UAEPAXI@Z

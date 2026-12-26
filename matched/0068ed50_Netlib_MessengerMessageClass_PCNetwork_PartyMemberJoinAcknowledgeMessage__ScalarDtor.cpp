@@ -55,4 +55,4 @@ struct PartyMemberJoinAcknowledgeMessage68ecd0 : ConnBase {
 
 PCNetwork::PartyMemberJoinAcknowledgeMessage68ecd0::~PartyMemberJoinAcknowledgeMessage68ecd0() {
 }
-// FUNCTION: 0068ed50 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068ed50 ??_GPartyMemberJoinAcknowledgeMessage68ecd0@PCNetwork@@UAEPAXI@Z

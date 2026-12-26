@@ -55,4 +55,4 @@ struct MessengerMessageClassDyconetBootMessage643d30 : ConnBase {
 
 PCNetwork::MessengerMessageClassDyconetBootMessage643d30::~MessengerMessageClassDyconetBootMessage643d30() {
 }
-// FUNCTION: 00643db0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00643db0 ??_GMessengerMessageClassDyconetBootMessage643d30@PCNetwork@@UAEPAXI@Z

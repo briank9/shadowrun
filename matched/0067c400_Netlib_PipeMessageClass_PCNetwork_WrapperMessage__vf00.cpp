@@ -55,4 +55,4 @@ struct WrapperMessage67c380 : ConnBase {
 
 PCNetwork::WrapperMessage67c380::~WrapperMessage67c380() {
 }
-// FUNCTION: 0067c400 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0067c400 ??_GWrapperMessage67c380@PCNetwork@@UAEPAXI@Z

@@ -55,4 +55,4 @@ struct StatisticsWriter667ce0 : ConnBase {
 
 PCNetwork::StatisticsWriter667ce0::~StatisticsWriter667ce0() {
 }
-// FUNCTION: 00631840 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00631840 ??_GStatisticsWriter667ce0@PCNetwork@@UAEPAXI@Z

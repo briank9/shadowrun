@@ -55,4 +55,4 @@ struct PartyClient6a0eb0 : ConnBase {
 
 PCNetwork::PartyClient6a0eb0::~PartyClient6a0eb0() {
 }
-// FUNCTION: 006a1130 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 006a1130 ??_GPartyClient6a0eb0@PCNetwork@@UAEPAXI@Z

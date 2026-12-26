@@ -55,4 +55,4 @@ struct GameConnection65e920 : ConnBase {
 
 PCNetwork::GameConnection65e920::~GameConnection65e920() {
 }
-// FUNCTION: 00631870 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00631870 ??_GGameConnection65e920@PCNetwork@@UAEPAXI@Z

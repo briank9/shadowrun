@@ -55,4 +55,4 @@ struct PipeMessageClassReplicationMessage643690 : ConnBase {
 
 PCNetwork::PipeMessageClassReplicationMessage643690::~PipeMessageClassReplicationMessage643690() {
 }
-// FUNCTION: 00643710 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00643710 ??_GPipeMessageClassReplicationMessage643690@PCNetwork@@UAEPAXI@Z

@@ -55,4 +55,4 @@ struct GameJoinResponseMessage683090 : ConnBase {
 
 PCNetwork::GameJoinResponseMessage683090::~GameJoinResponseMessage683090() {
 }
-// FUNCTION: 00683110 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00683110 ??_GGameJoinResponseMessage683090@PCNetwork@@UAEPAXI@Z

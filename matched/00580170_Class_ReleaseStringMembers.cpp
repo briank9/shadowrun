@@ -17,5 +17,5 @@ struct Record580170 {
   ~Record580170();
 };
 
-// FUNCTION: 00580170 ??1Record@@QAE@XZ
+// FUNCTION: 00580170 ??1Record580170@@QAE@XZ
 Record580170::~Record580170() {}

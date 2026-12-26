@@ -55,4 +55,4 @@ struct PartyStateTransaction67cef0 : ConnBase {
 
 PCNetwork::PartyStateTransaction67cef0::~PartyStateTransaction67cef0() {
 }
-// FUNCTION: 0067cf50 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0067cf50 ??_GPartyStateTransaction67cef0@PCNetwork@@UAEPAXI@Z

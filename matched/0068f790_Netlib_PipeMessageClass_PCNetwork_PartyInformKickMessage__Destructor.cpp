@@ -55,4 +55,4 @@ struct PartyInformKickMessage68f710 : ConnBase {
 
 PCNetwork::PartyInformKickMessage68f710::~PartyInformKickMessage68f710() {
 }
-// FUNCTION: 0068f790 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068f790 ??_GPartyInformKickMessage68f710@PCNetwork@@UAEPAXI@Z

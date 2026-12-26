@@ -55,4 +55,4 @@ struct MessengerMessageClassDyconetLeaveResponseMessage644710 : ConnBase {
 
 PCNetwork::MessengerMessageClassDyconetLeaveResponseMessage644710::~MessengerMessageClassDyconetLeaveResponseMessage644710() {
 }
-// FUNCTION: 00644790 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00644790 ??_GMessengerMessageClassDyconetLeaveResponseMessage644710@PCNetwork@@UAEPAXI@Z

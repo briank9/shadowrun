@@ -55,4 +55,4 @@ struct VoteCastMessage683770 : ConnBase {
 
 PCNetwork::VoteCastMessage683770::~VoteCastMessage683770() {
 }
-// FUNCTION: 006837f0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 006837f0 ??_GVoteCastMessage683770@PCNetwork@@UAEPAXI@Z

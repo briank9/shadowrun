@@ -55,4 +55,4 @@ struct Bitstream65df80 : ConnBase {
 
 PCNetwork::Bitstream65df80::~Bitstream65df80() {
 }
-// FUNCTION: 0067b160 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0067b160 ??_GBitstream65df80@PCNetwork@@UAEPAXI@Z

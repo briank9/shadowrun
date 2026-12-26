@@ -11,5 +11,5 @@ struct UserTransaction4d4bd0 {
     UserTransaction4d4bd0();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x47)); } static void operator delete(void*, Tag);
 };
-// FUNCTION: 0074d410 ?Create@@YAPAUD@@PAUX@@PBH@Z
+// FUNCTION: 0074d410 ?Create@@YAPAUUserTransaction4d4bd0@@PAUX@@PBH@Z
 UserTransaction4d4bd0* Create(X* x, const int* p) { UserTransaction4d4bd0* d = new UserTransaction4d4bd0; d->type = 2; Id* ip = x; d->id = *ip; d->flag = false; d->v = *p; return d; }

@@ -55,4 +55,4 @@ struct PartyUserCreateRequestMessage68f590 : ConnBase {
 
 PCNetwork::PartyUserCreateRequestMessage68f590::~PartyUserCreateRequestMessage68f590() {
 }
-// FUNCTION: 0068f610 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068f610 ??_GPartyUserCreateRequestMessage68f590@PCNetwork@@UAEPAXI@Z

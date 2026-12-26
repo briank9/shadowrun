@@ -55,4 +55,4 @@ struct PipeMessageClassRequestLeaveMessage6455e0 : ConnBase {
 
 PCNetwork::PipeMessageClassRequestLeaveMessage6455e0::~PipeMessageClassRequestLeaveMessage6455e0() {
 }
-// FUNCTION: 00645660 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00645660 ??_GPipeMessageClassRequestLeaveMessage6455e0@PCNetwork@@UAEPAXI@Z

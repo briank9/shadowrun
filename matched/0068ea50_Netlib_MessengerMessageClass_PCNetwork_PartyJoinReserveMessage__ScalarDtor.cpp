@@ -55,4 +55,4 @@ struct PartyJoinReserveMessage68e9d0 : ConnBase {
 
 PCNetwork::PartyJoinReserveMessage68e9d0::~PartyJoinReserveMessage68e9d0() {
 }
-// FUNCTION: 0068ea50 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068ea50 ??_GPartyJoinReserveMessage68e9d0@PCNetwork@@UAEPAXI@Z

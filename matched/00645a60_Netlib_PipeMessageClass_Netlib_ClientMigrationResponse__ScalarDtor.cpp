@@ -55,4 +55,4 @@ struct PipeMessageClassClientMigrationResponse6459e0 : ConnBase {
 
 PCNetwork::PipeMessageClassClientMigrationResponse6459e0::~PipeMessageClassClientMigrationResponse6459e0() {
 }
-// FUNCTION: 00645a60 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00645a60 ??_GPipeMessageClassClientMigrationResponse6459e0@PCNetwork@@UAEPAXI@Z

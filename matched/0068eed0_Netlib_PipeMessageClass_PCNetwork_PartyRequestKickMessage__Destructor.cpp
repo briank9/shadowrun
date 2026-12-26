@@ -55,4 +55,4 @@ struct PartyRequestKickMessage68ee50 : ConnBase {
 
 PCNetwork::PartyRequestKickMessage68ee50::~PartyRequestKickMessage68ee50() {
 }
-// FUNCTION: 0068eed0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0068eed0 ??_GPartyRequestKickMessage68ee50@PCNetwork@@UAEPAXI@Z

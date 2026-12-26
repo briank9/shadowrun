@@ -55,4 +55,4 @@ struct MessengerMessageClassDyconetTimeSyncResponseMessage644940 : ConnBase {
 
 PCNetwork::MessengerMessageClassDyconetTimeSyncResponseMessage644940::~MessengerMessageClassDyconetTimeSyncResponseMessage644940() {
 }
-// FUNCTION: 006449c0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 006449c0 ??_GMessengerMessageClassDyconetTimeSyncResponseMessage644940@PCNetwork@@UAEPAXI@Z

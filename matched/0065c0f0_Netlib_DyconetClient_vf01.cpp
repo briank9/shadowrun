@@ -55,4 +55,4 @@ struct DyconetClient65b7b0 : ConnBase {
 
 PCNetwork::DyconetClient65b7b0::~DyconetClient65b7b0() {
 }
-// FUNCTION: 0065c0f0 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 0065c0f0 ??_GDyconetClient65b7b0@PCNetwork@@UAEPAXI@Z

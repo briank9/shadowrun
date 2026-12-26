@@ -55,4 +55,4 @@ struct GameJoinReserveMessage682f10 : ConnBase {
 
 PCNetwork::GameJoinReserveMessage682f10::~GameJoinReserveMessage682f10() {
 }
-// FUNCTION: 00682f90 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00682f90 ??_GGameJoinReserveMessage682f10@PCNetwork@@UAEPAXI@Z

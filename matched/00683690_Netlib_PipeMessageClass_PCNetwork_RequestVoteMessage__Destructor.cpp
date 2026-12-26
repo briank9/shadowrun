@@ -55,4 +55,4 @@ struct RequestVoteMessage683580 : ConnBase {
 
 PCNetwork::RequestVoteMessage683580::~RequestVoteMessage683580() {
 }
-// FUNCTION: 00683690 ??_GGameConnection@PCNetwork@@UAEPAXI@Z
+// FUNCTION: 00683690 ??_GRequestVoteMessage683580@PCNetwork@@UAEPAXI@Z
