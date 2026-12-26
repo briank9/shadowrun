@@ -27,6 +27,7 @@ struct Vec3 { float x, y, z; float Length() const; };
 struct Frame { char pad0[0x24]; Vec3 pos; };
 float Dist_WeightedSquared(const Vec3&, const Vec3&);
 struct ActorHandle { void* Resolve(); };
+struct TransformHandle { void* Resolve(); };
 struct Actor {
   V16(a) V16(b) V16(c) V16(d)
   virtual void v64(); virtual void v65();
@@ -36,7 +37,7 @@ struct Actor {
   char pad4[0x1c - 4];
   ActorHandle animation;
   char pad1d[0x60 - 0x1d];
-  ActorHandle object;
+  TransformHandle object;
   bool IsGrounded(void*);
 };
 struct ActorLink { Actor* Get(); };

@@ -44,9 +44,14 @@ struct Handle {
   Obj* Get();                                 // 0x71ea70
 };
 
+struct OwnerRef {
+  unsigned h;
+  Obj* Get();                                 // 0x4f1460
+};
+
 struct Obj {
   char pad[0x84];
-  Handle owner;
+  OwnerRef owner;
   char rest[0xf8 - 0x88];
   int definition;
 };

@@ -19,6 +19,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 }
 
 struct Handle { unsigned h; Obj* Get(); };
+struct ResourceRef { unsigned h; Obj* Get(); };
 
 struct Vec2 {
   float x, y;
@@ -40,7 +41,7 @@ struct EntObj {
 
 struct GObj {
   char pad_0[0x37c];
-  Handle h37c;
+  ResourceRef h37c;
 };
 extern GObj* g_0127905c;
 

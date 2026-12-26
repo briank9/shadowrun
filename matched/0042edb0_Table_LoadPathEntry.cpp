@@ -18,7 +18,7 @@ struct BigTable {
     PathRec paths[50];
     int pad;
     Entry entries[50];
-    char pad2[0x19000];
+    char pad2[0x19af4];
     Selection selection;
 };
 extern BigTable g_table;

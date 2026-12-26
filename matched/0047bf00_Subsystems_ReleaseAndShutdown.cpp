@@ -4,7 +4,8 @@
 // Subsystems_ReleaseAndShutdown: refcount decrement; at zero shut down the subsystems in order.
 extern int g_subsys_refcount;     // 0x1268e2c
 void Global_ReleaseBuffer();
-void Stub_Empty();
+void Stub_Empty_004892c0();
+void Stub_Empty_004894d0();
 void Global_ShutdownA();
 void Cleanup_FreeLinkedPair();
 void w_TlsFree();
@@ -19,10 +20,10 @@ int Subsystems_ReleaseAndShutdown(void) {
   g_subsys_refcount = g_subsys_refcount - 1;
   if (g_subsys_refcount == 0) {
     Global_ReleaseBuffer();
-    Stub_Empty();
+    Stub_Empty_004892c0();
     Global_ShutdownA();
     Cleanup_FreeLinkedPair();
-    Stub_Empty();
+    Stub_Empty_004894d0();
     w_TlsFree();
     Global_FreeSingleton();
     Ptr_ReleasePair();

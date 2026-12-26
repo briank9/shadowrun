@@ -43,6 +43,11 @@ struct HRef {
     void* Get();
     __forceinline void* GetI();
 };
+struct DataRef {
+    unsigned h;
+    void* Get();                                      // 0x865bf0
+    __forceinline void* GetI();
+};
 
 struct M0 { char pad[0x48]; };
 struct IdHolder { Id id; };
@@ -352,6 +357,7 @@ __forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
 __forceinline void* GetH(const HRef& r) { return ResolveMid(&g_HandleTable[r.h & 0xffff], r.h); }
 
 __forceinline void* HRef::GetI() { return ResolveMid(&g_HandleTable[h & 0xffff], h); }
+__forceinline void* DataRef::GetI() { return ResolveMid(&g_HandleTable[h & 0xffff], h); }
 
 struct Finder {
     int d;
@@ -400,7 +406,7 @@ struct Self {
     virtual void v28(); virtual void v29(); virtual void v2a();
     virtual void vac(Actor* o);
     char pad_4[0x1c - 4];
-    HRef h1c;               // +0x1c
+    DataRef h1c;            // +0x1c
     char pad_20[0x38 - 0x20];
     HRef h38;               // +0x38
     char pad_3c[0xd8 - 0x3c];

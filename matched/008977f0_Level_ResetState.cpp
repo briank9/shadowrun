@@ -34,11 +34,15 @@ struct Handle {
     unsigned id;
     Object* Get();
 };
+struct ParentHandle {
+    unsigned id;
+    Object* Get();
+};
 struct Context {
     int field;
     unsigned id;
     char pad8[0x1c - 8];
-    Handle parent;
+    ParentHandle parent;
     char pad20[0x60 - 0x20];
     Handle handle;
     void Remove(Object*, Level*);

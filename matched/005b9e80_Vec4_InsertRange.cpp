@@ -44,7 +44,7 @@ typedef M::iterator (M::*PF1)(M::iterator, const E&); PF1 U2() { return &M::inse
 typedef void (M::*PF2)(unsigned int); PF2 U3() { return &M::reserve; }
 typedef void (M::*PF3)(unsigned int, E); PF3 U4() { return &M::resize; }
 typedef void (M::*PF4)(const E&); PF4 U5() { return &M::push_back; }
-void U6(M& v, M::iterator w, E* a, E* b) { v.insert(w, a, b); }
+void U6(M& v, M::iterator w, M::iterator a, M::iterator b) { v.insert(w, a, b); }
 typedef M::iterator (M::*PF5)(M::iterator); PF5 U7() { return &M::erase; }
 typedef M::iterator (M::*PF6)(M::iterator, M::iterator); PF6 U8() { return &M::erase; }
 void U9(M* d, const M& s) { new (d) M(s); }
@@ -54,5 +54,5 @@ void U12(M* d) { d->~M(); }
 typedef void (M::*PF8)(unsigned int); PF8 U13() { return &M::resize; }
 void U14(M& v, M::const_iterator a, M::const_iterator b) { v.insert(v.end(), a, b); }
 
-// FUNCTION: 005b9e80 ??$_Insert@PAUE@@@?$vector@UE@@V?$GameAlloc@UE@@@@@std@@QAEXV?$_Vector_iterator@UE@@V?$GameAlloc@UE@@@@@1@PAUE@@1Uforward_iterator_tag@1@@Z
+// FUNCTION: 005b9e80 ??$_Insert@V?$_Vector_iterator@UE@@V?$GameAlloc@UE@@@@@std@@@?$vector@UE@@V?$GameAlloc@UE@@@@@std@@QAEXV?$_Vector_iterator@UE@@V?$GameAlloc@UE@@@@@1@00Uforward_iterator_tag@1@@Z
 void stl_anchor_005b9e80() {}

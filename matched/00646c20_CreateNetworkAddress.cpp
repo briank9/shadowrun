@@ -6,11 +6,12 @@ extern IAlloc* g_alloc;
 struct Id8 { int a, b; };
 struct P48 { char pad[0x48]; };
 struct X8 : P48, Id8 { };
+struct Str { void Set(int v); };
 struct M { void Set(int v); };
 struct Id4 { int a; };
 struct P44 { char pad[0x44]; };
 struct X4 : P44, Id4 { };
-struct DyconetConnectionTransaction6407e0 { char p0[0xd0]; int type; int v; M m1; char p1[0xb]; bool flag; char p2[0x128 - 0xe5]; Id8 id; char p3[4]; volatile bool flag2; char p5[0x174 - 0x135]; Id4 id2; M m; char p4[0x280 - 0x179];
+struct DyconetConnectionTransaction6407e0 { char p0[0xd0]; int type; int v; Str m1; char p1[0xb]; bool flag; char p2[0x128 - 0xe5]; Id8 id; char p3[4]; volatile bool flag2; char p5[0x174 - 0x135]; Id4 id2; M m; char p4[0x280 - 0x179];
     DyconetConnectionTransaction6407e0();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x48)); } static void operator delete(void*, Tag); };
 // FUNCTION: 00646c20

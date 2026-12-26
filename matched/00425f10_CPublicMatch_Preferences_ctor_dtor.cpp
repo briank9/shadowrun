@@ -55,6 +55,12 @@ struct E {
   ~E() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); }
 };
 
+struct E2 {
+  char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  ~E2() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); }
+};
+
 struct IntList {
   int count;
   std::vector<int, GameAlloc<int> > v;
@@ -70,7 +76,7 @@ struct CPublicMatch_Preferences {
   std::vector<E, GameAlloc<E> > m_a;                // +0x218
   std::vector<E, GameAlloc<E> > m_b;                // +0x228
   IntList m_ints;                                   // +0x238
-  std::vector<E, GameAlloc<E> > m_c;                // +0x250
+  std::vector<E2, GameAlloc<E2> > m_c;              // +0x250
   virtual ~CPublicMatch_Preferences();
   void Shutdown();                                  // 0x438f30
 };

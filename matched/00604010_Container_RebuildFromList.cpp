@@ -39,8 +39,11 @@ template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<
 struct Item;
 typedef std::list<Item*, GameAlloc<Item*> > ItemList;
 template<> void ItemList::clear();
+struct PathNode;
+typedef std::list<PathNode*, GameAlloc<PathNode*> > TempList;
+template<> void TempList::clear();
 // the head-pointer reset of _Tidy is gone in the original (LTCG dead-store removal)
-template<> inline ItemList::~list() { clear(); this->_Alnod.deallocate(_Myhead, 1); }
+template<> inline TempList::~list() { clear(); this->_Alnod.deallocate(_Myhead, 1); }
 typedef std::vector<int, GameAlloc<int> > IntVec;   // same code as the Item* instance (ICF)
 template<> void IntVec::push_back(const int&);
 inline void Free(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
@@ -73,9 +76,9 @@ void Container::Rebuild(Src* src)
   m_items.clear();
   m_vec.clear();
   if (src) {
-    ItemList tmp;
+    TempList tmp;
     for (Src* s = src; s; s = s->next)
-      tmp.push_front((Item*)s->item);
+      tmp.push_front((PathNode*)s->item);
     LNode* h = J_((LNode*)tmp.end()._Mynode());
     for (LNode* n = h->next; n != h; n = n->next) m_vec.push_back(n->val);
     ((IntVec*)&m_vec)->push_back(*(int*)&m_c);

@@ -5,6 +5,7 @@
 // game heap when bit 0 of the flags is set; returns this.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_heap;                                   // DAT_011e86d8
+extern void* g_uiHeap;                                 // DAT_011e18b8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 
 struct RefBuf {
@@ -27,6 +28,6 @@ struct Obj {
 void* Obj::ScalarDelete(unsigned int flags) {
   m_buf.~RefBuf();
   if (flags & 1)
-    Mem_FreeOrRelease(this, g_heap);
+    Mem_FreeOrRelease(this, g_uiHeap);
   return this;
 }

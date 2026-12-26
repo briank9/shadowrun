@@ -4,12 +4,13 @@
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_19579e8;
-struct S { void A(); };
+struct S84 { void A(); };
+struct S1c { void A(); };
 struct Obj {
   char pad_0[0x8];
   Type* type;
   char pad_c[0x84 - 0xc];
-  S s84;
+  S84 s84;
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -32,7 +33,7 @@ struct srThreatBase {
   void vf0B();
 };
 struct srThreat : srThreatBase {
-  S s1c;
+  S1c s1c;
   void vf0B();
 };
 

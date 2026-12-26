@@ -17,6 +17,7 @@ struct CacheIter {
     void Release();        // 0x480d20
 };
 struct Hnd { Obj* Get(); };            // 0x71ea70
+struct SelfRef { Obj* Get(); };        // 0x71eac0
 struct HndE { int Get(); };            // 0x6fd750
 struct Xf { char pad_0[0xb4]; Vec3 pos; };
 struct XfRef { Xf* Get(); };           // 0x4ce200
@@ -37,7 +38,7 @@ struct Obj {
     char pad_2d9[0x904 - 0x2d9];
     char dead;
     char pad_905[0xf90 - 0x905];
-    Hnd self;
+    SelfRef self;
     bool IsReady_007afa30();                   // 0x7afa30
     bool Check(int e);                // 0x8dc880
     void GetPos(Vec3* out);           // 0x77d520

@@ -2,9 +2,10 @@
 // FLAGS: /O1 /Gy
 // Obj_ReleaseTwoIfFlag: scalar deleting destructor: the dtor releases the member at +4; operator delete releases
 // this through the same stdcall release.
-void __stdcall Release(void* p);
+void __stdcall Obj_ReleaseRefcounted_00bb24e1(void* p);
+void __stdcall SafeFree_Object(void* p);
 struct __declspec(novtable) Obj {
-  static void operator delete(void* p) { Release(p); }
+  static void operator delete(void* p) { SafeFree_Object(p); }
   static void* operator new(unsigned int, void* p) { return p; }
   static void operator delete(void*, void*) {}
   Obj() {}
@@ -13,7 +14,7 @@ struct __declspec(novtable) Obj {
     if (flags & 1) operator delete(this);
     return this;
   }
-  virtual ~Obj() { Release(m_p); }
+  virtual ~Obj() { Obj_ReleaseRefcounted_00bb24e1(m_p); }
   void* m_p;                                           // +0x04
 };
 

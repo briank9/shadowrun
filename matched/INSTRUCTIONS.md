@@ -5274,3 +5274,7 @@ Worked out in PR 2721, with additions from 2722, 2724, 2725, 2729. Holds for x87
   - One instruction about 28 rows too early: cl schedules in regions of 81 instructions; if a region border lies between the two places, the source position is wrong, not the priority (00bf5d30).
 - 00ba5d26 (79.2% to MATCH, 231 bytes, no filler); 009e64e0, 008f4c90, 00889d20 unchanged (leads in hard_few84/notes.md):
   - The release block stands at the first of several failure exits, registers are pushed only after the argument checks, and a last `mov eax,E`: argument checks as plain returns, first failures release and return directly, later ones share `fail: o->Release(); ret = err; done: return ret;`, success is `ret = 0; goto done;`, a missing pointer is `else return E`.
+- Names (72 files corrected on Dec 26): check.py ignores where a call or data reference points, so a 100% file can still use the wrong global.
+  - One name in one file must stand for ONE address. Before handing in, compare the addresses of all references with the same name (`info.py`): zero and epsilon constants, two heaps, two `Get`/`Release` functions, and two stores in swapped order are the usual mistakes.
+  - Two element types that are both called `E`, or two globals that are both called `g_src`: give them different names.
+  - StaticInit files with stores at +8 and +0x18: rows of a property table `{name, 0, value, type, id}`, 0x14 bytes each; write the rows with their real strings from the exe (see 00ea9950).

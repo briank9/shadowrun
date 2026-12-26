@@ -115,7 +115,8 @@ struct Segment {
     Vec3 dir;
     float length;
     Vec3 start;
-    Segment(const Vec3& a, const Vec3& b) {
+    // NOTE: length(g_zero) is a guess: it leaves no store in the code, but gives the original load order
+    Segment(const Vec3& a, const Vec3& b) : length(g_zero) {
         start = a;
         Vec3 v = b - a;
         length = v.Length();
@@ -247,8 +248,8 @@ bool RegionQuery::Run(Object* owner, Object* other, int id, float amount, const 
         }
         float dist = 0.0f;
         Vec3 delta = pos - center;
-        const Vec3& zero = Vec3::Zero();
-        if (!delta.Near(zero, Vec3::Epsilon()))
+        const Vec3& epsilon = Vec3::Epsilon();
+        if (!delta.Near(Vec3::Zero(), epsilon))
             dist = delta.Length();
         if (dist < radius) {
             if (curve) value = curve->Eval(dist / radius) * strength;

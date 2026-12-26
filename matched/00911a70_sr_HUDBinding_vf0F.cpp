@@ -58,11 +58,12 @@ struct SubEntry { char pad[0x30]; };
 struct Style { int d[4]; };
 struct TabEntry {
     const wchar_t* name;
-    int count;
+    char pad_4[0xc];
+    Style style;            // +0x10
+    int count;              // +0x20
     SubEntry* subs;
     float offset;
-    Style style;
-    char pad_20[0x10];
+    char pad_2c[4];
 };
 extern TabEntry g_tabs[];               // 0x11062a0
 struct Flags { bool b0, b1, b2, b3; int n; };

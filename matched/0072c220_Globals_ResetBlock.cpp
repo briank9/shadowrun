@@ -5,7 +5,7 @@
 struct Rec { int v[6]; };
 struct Block {
     Rec r[4];
-    int pad[7];
+    int pad[5];
     int b[17];
 };
 extern Block g_block;

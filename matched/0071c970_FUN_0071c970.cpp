@@ -5,4 +5,4 @@ struct Ob { void Flush(); ~Ob(); static void operator delete(void* p) { MF(p, g_
 extern Ob* g_o;
 extern int* g_x;
 // FUNCTION: 0071c970
-void F() { g_o->Flush(); delete g_o; g_x = 0; g_o = 0; }
+void F() { g_o->Flush(); delete g_o; g_o = 0; g_x = 0; }

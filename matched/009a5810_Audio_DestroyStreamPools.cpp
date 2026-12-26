@@ -50,7 +50,12 @@ struct List2 {
     void Term();
 };
 
-struct ListOther {
+struct ListOther12c {
+    unsigned char pad[0x20];
+    void Term();
+};
+
+struct ListOther16c {
     unsigned char pad[0x20];
     void Term();
 };
@@ -73,10 +78,10 @@ struct StreamPoolMgr {
     unsigned char pad8c[0x80];
     List1 m_list1;
     unsigned char pad120[0x0c];
-    ListOther m_list12c;
+    ListOther12c m_list12c;
     List2 m_list2;
     unsigned char pad160[0x0c];
-    ListOther m_list16c;
+    ListOther16c m_list16c;
 
     AKRESULT Audio_DestroyStreamPools();
 };

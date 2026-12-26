@@ -126,8 +126,8 @@ bool TestVisibility(Source* source, Target* target, const Vec3& dir, const Vec3&
             const Vec3& from = origin;
             Vec3 delta;
             Subtract(ends[i], from, delta);
-            const Vec3& zero = Vec3::Zero();
             const Vec3& epsilon = Vec3::Epsilon();
+            const Vec3& zero = Vec3::Zero();
             if (!delta.Near(zero, epsilon))
                 length = sqrtf(delta.Dot(delta));
             float t = Fraction(length);
@@ -178,8 +178,8 @@ bool TestVisibility(Source* source, Target* target, const Vec3& dir, const Vec3&
                 const Vec3& from = origin;
                 Vec3 delta;
                 delta.Subtract(ends[i], from);
-                const Vec3& zero = Vec3::Zero();
                 const Vec3& epsilon = Vec3::Epsilon();
+                const Vec3& zero = Vec3::Zero();
                 if (!delta.Near(zero, epsilon))
                     length = delta.Length();
                 float t;

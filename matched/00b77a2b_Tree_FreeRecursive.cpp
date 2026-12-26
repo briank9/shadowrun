@@ -17,8 +17,10 @@ struct Node {
     int field1c;
     void* data;
 };
-struct Registry { void remove(void*); };
-extern Registry g_keys, g_nodes;
+struct SlotPool { void remove(void*); };
+struct FreeListHolder { void remove(void*); };
+extern SlotPool g_keys;
+extern FreeListHolder g_nodes;
 extern int g_lock;
 extern void __stdcall releaseKey(void*);
 

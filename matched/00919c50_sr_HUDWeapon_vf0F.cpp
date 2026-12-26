@@ -86,18 +86,20 @@ struct HUDElement {
 };
 struct Group { Vec2 size; std::vector<Sprite*> sprites; };
 struct Icon { int group; std::vector<Sprite*> sprites; };
-struct Map {
+struct MapBase {
     struct Node { Node* l; Node* parent; Node* r; int key; void* value; };
     int alloc;
     Node* head;
     int count;
     int fields[2];
     struct Lookup {
-        Map* owner;
+        MapBase* owner;
         Node* node;
         Node* end;
         bool IsEnd() const { return !owner || node == owner->head; }
     };
+};
+template<class V> struct Map : MapBase {
     // stand-in body (the real ones, 0x919780 / 0x919740, call a separate tree search)
     __declspec(noinline) Lookup& Find(Lookup& out, const int& key) {
         Node* n = head->parent; Node* r = head;
@@ -113,8 +115,8 @@ struct HUDWeapon : HUDElement {
     Col tintA, tintB, empty;
     float period;
     std::vector<Sprite*> frame;
-    Map groups;
-    Map icons;
+    Map<Group> groups;
+    Map<Icon> icons;
     void vf0F();
 };
 
@@ -143,12 +145,12 @@ void HUDWeapon::vf0F()
         frame[i]->Draw(pos, factor, game, 1, 1, g_negOne);
     union { int key; Icon* icon; } u;
     u.key = item->Type();
-    Map::Lookup it;
-    const Map::Lookup& iconIt = icons.Find(it, u.key);
+    MapBase::Lookup it;
+    const MapBase::Lookup& iconIt = icons.Find(it, u.key);
     if (iconIt.IsEnd()) return;
     u.icon = (Icon*)iconIt.node->value;
 #define icon u.icon
-    const Map::Lookup& groupIt = groups.Find(it, icon->group);
+    const MapBase::Lookup& groupIt = groups.Find(it, icon->group);
     if (groupIt.IsEnd()) return;
     Group* group = (Group*)groupIt.node->value;
 

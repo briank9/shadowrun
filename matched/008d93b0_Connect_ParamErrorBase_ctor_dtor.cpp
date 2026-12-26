@@ -124,6 +124,7 @@ struct PubInfo {
 };
 
 struct Material { unsigned h; void* Lookup(); };
+struct TextureRef { unsigned h; void* Lookup(); };
 struct Key {
     int a, b;
     bool operator==(const Key& o) const {
@@ -158,7 +159,7 @@ Res* Resource_LoadAndPublish(Key* id, PubInfo* info);  // 0x49d0f0
 DebrisPrimitive* CreateStaticPrimitive(int k);                    // 0x8d7b10
 int Debug_Assert(const wchar_t* msg);                 // 0x4811e0
 
-struct Node { char pad[0x154]; Material sub; };
+struct Node { char pad[0x154]; TextureRef sub; };
 struct NodeMgr { Node* Find(const void* pos); };      // 0x6ff1f0
 extern NodeMgr* g_nodeMgr;                            // 0x1942c1c
 struct DefNode { void* Get(); };                      // 0x539ec0

@@ -2,6 +2,7 @@
 // FUNCTION: 00e98930
 struct StaticBase {
   StaticBase();
+  virtual ~StaticBase();
 };
 struct StaticDerived : StaticBase {
   virtual ~StaticDerived();
